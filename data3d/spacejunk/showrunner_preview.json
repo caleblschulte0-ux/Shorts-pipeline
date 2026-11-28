@@ -1,43 +1,43 @@
 {
-  "score": 44,
+  "score": 57,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
-    "data_demo": 1,
+    "hook": 3,
+    "data_demo": 2,
     "mascot": 1,
-    "craft": 1,
+    "craft": 2,
     "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "junk_imagery: mid1: a garbled battery-pack object is sliced off by the top-right frame edge over a stock backyard photo. mid4-payoff@-0.4: a stock European house with a cement bag, crate and ladder stands in for a Florida family home. None of these props tells the story.",
-    "decorative_mascot: mid1, mid2, mid4 and payoff@-0.4: Data stands and gestures beside the action. He never drops, catches or pushes the debris or the can. In mid3/mid4 he only clasps his hands next to the can."
+    "decorative_mascot: Data only reacts and gestures in every scene. He points at the hole in hook@1.5, stares up at houses in mid2, and stands with clasped hands beside the cement bag in payoff@-0.4. He never drops, carries or compares the fragment himself.",
+    "unreadable: mid2 shows a stray partial glyph cut off at the top-right edge of the frame. It is not readable as anything."
   ],
   "checks": {
     "junk_imagery": {
-      "present": true,
-      "evidence": "mid1: a garbled battery-pack object is sliced off by the top-right frame edge over a stock backyard photo. mid4-payoff@-0.4: a stock European house with a cement bag, crate and ladder stands in for a Florida family home. None of these props tells the story."
+      "present": false,
+      "evidence": "All imagery is the channel's own 3D scene work; the cement bag and crate at payoff@-1.8 are odd, but they are rendered props, not stock or AI junk."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "mid1, mid2, mid4 and payoff@-0.4: Data stands and gestures beside the action. He never drops, catches or pushes the debris or the can. In mid3/mid4 he only clasps his hands next to the can."
+      "evidence": "Data only reacts and gestures in every scene. He points at the hole in hook@1.5, stares up at houses in mid2, and stands with clasped hands beside the cement bag in payoff@-0.4. He never drops, carries or compares the fragment himself."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number on a background. mid3/mid4 show a physical soda can beside the hole."
+      "evidence": "No beat is a number on a background. The soda can beside the fragment in mid4 is a real comparison."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4 samples. mid2 shows little happening, but the frame is not frozen."
+      "evidence": "Code measured the longest static stretch at 0.0s and the longest held run at 0.88s."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full photo backplate. mid2 is dim but filled with field and trees."
+      "evidence": "mid2 has a large flat grey sky over its top half. It is weak composition, but it is not a black void."
     },
     "unreadable": {
-      "present": false,
-      "evidence": "Hook and beat captions (hook@0.3, mid1-mid5) are large white text with a black outline and stay readable. The cut-off object in mid1 has no text on it."
+      "present": true,
+      "evidence": "mid2 shows a stray partial glyph cut off at the top-right edge of the frame. It is not readable as anything."
     }
   },
   "motion": {
@@ -48,17 +48,17 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.068,
-    "effective_fps": 22.4,
-    "max_dup_run": 15,
+    "duplicate_ratio": 0.072,
+    "effective_fps": 22.3,
+    "max_dup_run": 11,
     "measured": true,
-    "frozen_ratio": 0.007,
+    "frozen_ratio": 0.008,
     "frozen_fps": 23.8,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.79,
-    "max_dup_at_s": 16.75,
+    "held_s": 0.88,
+    "max_dup_at_s": 16.79,
     "duration_s": 25.0
   },
   "judge": "headless-claude",
@@ -66,53 +66,53 @@
     "id": "seg1",
     "index": 1,
     "failure_class": "no_demonstration",
-    "visible_evidence": "mid2: Data stands in a dark field looking up at nothing, under the caption 'THE WHOLE THING'. Nothing burns up on re-entry and no piece survives.",
-    "root_cause": "The beat's claim (the whole pallet should have burned up, but one piece didn't) is said but never drawn. The scene is a stock photo backplate with the mascot parked in it.",
-    "repair_goal": "Draw the re-entry: a pallet-sized battery block streaks across the sky and breaks into glowing fragments that burn out one by one, and one small piece keeps falling. Data should cause or track it, for example by pulling a lever that releases the pallet or by sweeping a spotlight that follows the one surviving piece down."
+    "visible_evidence": "mid2 shows Data looking up at ordinary houses under an empty grey sky with only the caption 'THE WHOLE THING'. Nothing burns up, nothing is falling, and one piece surviving is never shown.",
+    "root_cause": "The scene puts the story's turn (everything burns up except one piece) in the narration and shows a neutral street, so the picture asserts nothing.",
+    "repair_goal": "Show the battery pallet streaking down as a fireball that breaks into embers that vanish, with one small glowing chunk that keeps falling toward a house roof. Data should be the cause: he heaves the pallet overboard from a hatch at the top, or tracks the surviving chunk with a pointer and catches it in his own hands. Land it by 0.72 of the beat."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "machine",
-      "bespoke": 1,
-      "proves_claim": 0,
-      "note": "A cropped battery object sits half off-frame. Nothing compares its weight to a pickup truck."
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A battery pallet tumbles over a backyard. It is the subject, but 'heavier than a pickup truck' is never shown against a truck."
     },
     {
       "id": "seg1",
       "kind": "machine",
       "bespoke": 0,
       "proves_claim": 0,
-      "note": "An empty night field. No re-entry, no burn-up, no surviving piece."
+      "note": "A plain street of houses under an empty sky. The burn-up and the one surviving piece are not depicted."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 2,
-      "note": "A hole in the floor tile beside a soda can and a small metal cylinder makes the size comparison readable. Data only watches."
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The hole in the floor, the skylight punched in the ceiling, and the fragment set beside a soda can show at a glance how small it was."
     },
     {
       "id": "seg3",
       "kind": "machine",
-      "bespoke": 0,
+      "bespoke": 1,
       "proves_claim": 0,
-      "note": "A stock house with a cement bag and ladder. It says nothing about NASA paying."
+      "note": "The closing shows a house, a crate and a cement bag. Nothing depicts NASA admitting it or the family asking it to pay."
     }
   ],
-  "one_line": "Strong true story, but the video is a mascot standing in front of stock photos: re-entry, burn-up and the weight comparison are never shown, and only the soda-can beat demonstrates anything.",
+  "one_line": "The hook and the soda-can beat land, but the middle beat shows nothing, the closing is random props, and Data only ever reacts.",
   "problems": [
-    "seg0: the battery pack is a garbled object cut off at the top-right edge, and nothing shows 'heavier than a pickup truck'",
-    "seg1: the burn-up beat is an empty night field with Data looking up",
-    "seg3/closing: the cement bag, crate and ladder over a European house are irrelevant props, not the family's damaged home or a NASA bill",
-    "Data never causes anything; he stands and gestures in every beat",
-    "The hook shows debris on a living-room floor but never the chunk punching through the roof"
+    "seg1 (mid2) depicts nothing from its line: no burn-up and no one piece surviving, just houses under an empty grey sky.",
+    "Data is a bystander throughout: he points, stares and clasps his hands, and he never causes anything that happens on screen.",
+    "seg0 never shows 'heavier than a pickup truck'. The pallet just floats at the top right with no yardstick.",
+    "The closing (payoff@-1.8 to -0.4) is a cement bag and a crate in front of a house. NASA paying is not depicted and the scene has no build.",
+    "There is a stray cut-off glyph at the top-right edge of mid2."
   ],
   "fixes": [
-    "seg0: draw the battery pallet beside a pickup truck on a scale that tips toward the pallet, with Data loading the pallet onto it",
-    "seg1: show the pallet glowing and breaking apart in the sky, all but one fragment burning out, with Data tracking the survivor",
-    "seg2: have Data set the soda can into the hole as a size gauge, and show the path through the roof and two floors",
-    "closing: show the damaged house with the hole in the roof and Data holding a repair bill addressed to NASA; drop the cement bag and ladder",
-    "hook: open on the finished picture of the chunk punching through the roof"
+    "Redraw seg1 as the pallet burning up in a fireball, with one glowing chunk surviving and falling toward a rooftop.",
+    "Make Data the agent: he shoves the batteries overboard in seg0, catches or places the fragment beside the soda can in seg2, and in the closing hands the family a bill stamped NASA or pushes a repair cart into the house.",
+    "In seg0, put a pickup truck beside the pallet on a scale or seesaw so 'heavier' is seen.",
+    "Give the closing a real image of the claim, like a NASA invoice or the hole in the roof with a price tag being patched, instead of loose construction props.",
+    "Remove the off-frame glyph in seg1."
   ]
 }
