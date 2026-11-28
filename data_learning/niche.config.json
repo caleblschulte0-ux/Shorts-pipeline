@@ -32224,7 +32224,7 @@
   {
    "slug": "back-to-sleep-campaign-cut-sids",
    "title": "Back Sleeping Halved SIDS, But Thousands Still Die",
-   "hook": "Parents changed one sleep position—and infant deaths fell sharply.",
+   "hook": "Your baby's sleeping position can be the difference between life and death.",
    "closing": "Putting babies on their backs remains a simple step parents can use tonight.",
    "question": "Do new parents know this rule?",
    "caption": "SIDS deaths in the US fell by more than half in under two decades -- not from new medicine, but from one changed instruction to parents. Here's how 'back to sleep' became one of the most effective public health campaigns ever. Did you know which way babies should sleep? 👇",
@@ -32249,18 +32249,18 @@
    "scorecard": {
     "scores": {
      "premise": 12,
-     "hook": 14,
-     "arc": 10,
+     "hook": 16,
+     "arc": 15,
      "factual": 13,
-     "visual_proof": 8,
-     "payoff": 6,
+     "visual_proof": 12,
+     "payoff": 8,
      "voice": 4
     },
-    "total": 67,
+    "total": 80,
     "fatal": [],
     "weakest": "arc",
-    "note": "Add a more compelling narrative arc that connects the statistics to a personal story or vivid example, rather than just listing data points.",
-    "fp": "b32ace80bf7cd20d"
+    "note": "Add a brief, relatable visual of a sleeping baby on its back to make the data feel personal and boost emotional impact.",
+    "fp": "9569c01d9adca4e7"
    },
    "segments": [
     {
@@ -39545,7 +39545,7 @@
    "slug": "school-is-not-as-evenly-spread-as-you-think",
    "title": "Education, School Enrollment, And Literacy Keep Expanding",
    "hook": "School grew upward and downward while one country packed the middle.",
-   "closing": "Education expanded at every level, changing how early learning starts and how far it can go.",
+   "closing": "School now starts earlier and runs longer, so more people gain skills that shape their jobs and lives.",
    "hashtags": [
     "education",
     "dataexplainer",
@@ -39563,7 +39563,7 @@
      "insight_type": "trend",
      "role": "1 · PUPILS PRIMARY EDU",
      "topic": "Primary Education",
-     "say": "Primary enrollment reached 780,852,608. The education ladder now starts with a much wider base.",
+     "say": "Primary school now has about 780 million pupils, nearly double the early seventies. The bottom rung got far wider.",
      "scene": {
       "title": true,
       "elements": [
@@ -39588,7 +39588,7 @@
      "insight_type": "rank",
      "role": "2 · PUPILS SECONDARY E",
      "topic": "Secondary Education",
-     "say": "India has 133,156,038 secondary students. One country now carries an enormous share of the middle.",
+     "say": "India alone has about 133 million secondary students, more than any other country. So the middle rung leans heavily on one nation.",
      "scene": {
       "title": true,
       "elements": [
@@ -39644,7 +39644,7 @@
      "insight_type": "trend",
      "role": "3 · TERTIARY SCHOOL EN",
      "topic": "Tertiary School Enrollment",
-     "say": "Tertiary enrollment reached 43.6 percent. School now extends far beyond childhood for a much larger share.",
+     "say": "Tertiary enrollment hit 43.6 percent, about four times its early seventies level. College-level study went from rare to common.",
      "scene": {
       "title": true,
       "elements": [
@@ -39668,7 +39668,7 @@
      "insight_type": "trend",
      "role": "4 · YOUTH TOTAL LITERA",
      "topic": "Youth Literacy Rate",
-     "say": "Youth literacy reached 93.1 percent. Wider education access is translating into a near-universal basic skill.",
+     "say": "Youth literacy hit 93.1 percent, up from about three in four in the seventies. Nearly every young person can read and write.",
      "scene": {
       "title": true,
       "elements": [
@@ -39692,7 +39692,7 @@
      "insight_type": "trend",
      "role": "5 · PREPRIMARY SCHOOL ",
      "topic": "Preprimary School Enrollment",
-     "say": "Preprimary enrollment reached 60.9 percent. School is expanding downward as well as upward.",
+     "say": "Preprimary enrollment reached 60.9 percent, up from under one in six in the seventies. School now reaches kids before first grade.",
      "scene": {
       "title": true,
       "elements": [
@@ -39740,8 +39740,9 @@
      }
     ]
    },
-   "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T13:03:01Z"
+   "words_by": "claude-retell",
+   "rewritten_at": "2026-11-28T15:29:32Z",
+   "retold": "retell/v4"
   },
   {
    "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
@@ -39860,7 +39861,7 @@
    "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
    "title": "Homicides, Battle Deaths, And Heating Rank Different Countries",
    "hook": "One danger shrank, another exploded, and a third changed leaders.",
-   "closing": "The metric you choose can redraw which country appears most at risk.",
+   "closing": "Pick a different yardstick and a different country looks most at risk, so ask which one.",
    "hashtags": [
     "data",
     "facts",
@@ -39879,7 +39880,7 @@
      "insight_type": "trend",
      "role": "1 · INTENTIONAL HOMICI",
      "topic": "Intentional Homicides",
-     "say": "The homicide rate fell to 5.2 per hundred-thousand people. One danger eased while other pressures moved elsewhere."
+     "say": "The homicide rate fell to 5.2 per hundred thousand people, about a quarter lower than in 2000. Everyday violence is slowly easing."
     },
     {
      "source": "offline",
@@ -39889,8 +39890,8 @@
      },
      "insight_type": "rank",
      "role": "2 · BATTLE-RELATED DEA",
-     "topic": "Battle-related Deaths",
-     "say": "Ukraine recorded 68,097 battle-related deaths. Country rankings look completely different when war replaces ordinary crime."
+     "topic": "Battle Deaths",
+     "say": "Ukraine recorded 68,097 battle deaths, more than triple the next country, Israel. When war is the danger, it outweighs ordinary crime completely."
     },
     {
      "source": "offline",
@@ -39901,17 +39902,18 @@
      "insight_type": "rank",
      "role": "3 · HEATING DEGREE DAY",
      "topic": "Heating Degree Days",
-     "say": "Greece led with 23,795 heating degree days. The country ranking shifts again when climate replaces violence."
+     "say": "Greece led with 23,795 heating degree days, nearly double the next country. That measures heating needs, and it crowns a different country."
     }
    ],
-   "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T13:03:01Z"
+   "words_by": "claude-retell",
+   "rewritten_at": "2026-11-28T15:27:19Z",
+   "retold": "retell/v4"
   },
   {
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
    "title": "Education Enrollment, Literacy, And Pupil-Teacher Ratios Improved",
    "hook": "The education ladder expanded while pressure per teacher fell.",
-   "closing": "Education expanded at every level without simply packing more pupils behind each teacher.",
+   "closing": "More kids learn, more women teach, and teachers aren't buried under bigger classes.",
    "hashtags": [
     "data",
     "facts",
@@ -39930,7 +39932,7 @@
      "insight_type": "trend",
      "role": "1 · SECONDARY SCHOOL E",
      "topic": "Secondary School Enrollment",
-     "say": "Secondary enrollment reached 77.3 percent. Education access nearly doubled from the earlier baseline."
+     "say": "Secondary school enrollment hit 77.3 percent, nearly double where it started. Far more teenagers now keep learning after primary school."
     },
     {
      "source": "offline",
@@ -39941,7 +39943,7 @@
      "insight_type": "trend",
      "role": "2 · ACADEMIC STAFF TER",
      "topic": "Tertiary Education Staff",
-     "say": "Women reached 43.9 percent of tertiary academic staff. Education expansion also changed who teaches at the top."
+     "say": "Women now hold 43.9 percent of university teaching jobs, up from about a third. Teachers at the top are nearly half women."
     },
     {
      "source": "offline",
@@ -39952,7 +39954,7 @@
      "insight_type": "trend",
      "role": "3 · ADULT FEMALE LITER",
      "topic": "Adult Female Literacy",
-     "say": "Adult female literacy reached 84.6 percent. Education gains now extend beyond classrooms into lifelong basic skills."
+     "say": "Adult female literacy reached 84.6 percent, up from barely over half decades ago. Far more women can now read a contract."
     },
     {
      "source": "offline",
@@ -39963,17 +39965,18 @@
      "insight_type": "trend",
      "role": "4 · PRIMARY PUPIL-TEAC",
      "topic": "Primary Pupil-Teacher Ratio",
-     "say": "The primary pupil-teacher ratio fell to 23.4. Education expansion did not require classrooms to grow more crowded."
+     "say": "The primary pupil-teacher ratio fell to 23.4 pupils per teacher, below where it started. Each young child gets more of the teacher's time."
     }
    ],
-   "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T13:03:01Z"
+   "words_by": "claude-retell",
+   "rewritten_at": "2026-11-28T15:28:09Z",
+   "retold": "retell/v4"
   },
   {
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
    "title": "Four Health Measures Tell Different National Stories",
    "hook": "Some health risks fell worldwide while one country led a different ranking.",
-   "closing": "Health progress depends on the measure; one headline can hide four very different realities.",
+   "closing": "Progress depends on the measure, so check which number a headline is really using.",
    "hashtags": [
     "data",
     "facts",
@@ -39992,7 +39995,7 @@
      "insight_type": "trend",
      "role": "1 · INCIDENCE OF TUBER",
      "topic": "Health Tuberculosis",
-     "say": "Tuberculosis incidence fell to 131 per hundred-thousand people. One health burden eased across the world."
+     "say": "Tuberculosis cases fell to 131 per hundred-thousand people, well below where they started this century. Fewer families now face this old killer."
     },
     {
      "source": "offline",
@@ -40003,7 +40006,7 @@
      "insight_type": "trend",
      "role": "2 · INFANT MORTALITY R",
      "topic": "Health Infant Survival",
-     "say": "Infant mortality fell to 27.7 per thousand births. Health gains continued from infection into early survival."
+     "say": "Infant mortality fell to 27.7 per thousand births, under half what it was long ago. Far more babies now live to grow up."
     },
     {
      "source": "offline",
@@ -40014,7 +40017,7 @@
      "insight_type": "rank",
      "role": "3 · LIFETIME RISK OF M",
      "topic": "Health Maternal Risk",
-     "say": "Belarus leads at one in 96,213 for lifetime maternal death risk. National health rankings can reverse the global pattern."
+     "say": "Belarus leads at 96,213, the lowest lifetime risk of a mother dying. Norway and Poland trail it, so rankings differ from global trends."
     },
     {
      "source": "offline",
@@ -40025,11 +40028,12 @@
      "insight_type": "trend",
      "role": "4 · PREVALENCE OF CURR",
      "topic": "Health Tobacco Use",
-     "say": "Tobacco use fell to 20.3 percent of adults. Another health risk moved downward, but these gains are not interchangeable."
+     "say": "Tobacco use fell to 20.3 percent of adults, down from much higher. Less tobacco means fewer lives cut short."
     }
    ],
-   "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T12:29:59Z"
+   "words_by": "claude-retell",
+   "rewritten_at": "2026-11-28T15:29:02Z",
+   "retold": "retell/v4"
   },
   {
    "slug": "girls-are-still-missing-from-the-world-s-high-schools",

@@ -4,41 +4,41 @@
  "scorecard": {
   "scores": {
    "premise": 12,
-   "hook": 14,
-   "arc": 10,
+   "hook": 16,
+   "arc": 15,
    "factual": 13,
-   "visual_proof": 8,
-   "payoff": 6,
+   "visual_proof": 12,
+   "payoff": 8,
    "voice": 4
   },
-  "total": 67,
+  "total": 80,
   "fatal": [],
   "weakest": "arc",
-  "note": "Add a more compelling narrative arc that connects the statistics to a personal story or vivid example, rather than just listing data points.",
-  "fp": "b32ace80bf7cd20d"
+  "note": "Add a brief, relatable visual of a sleeping baby on its back to make the data feel personal and boost emotional impact.",
+  "fp": "9569c01d9adca4e7"
  },
  "storyboard": [
   {
    "window": "hook",
-   "ears": "A safer sleep position transformed infant survival without ending the danger.",
+   "ears": "Parents changed one sleep position—and infant deaths fell sharply.",
    "eyes": "the first beat's finished picture",
    "evidence": "no number in the hook (hook_doctrine)"
   },
   {
    "window": "beat 0",
-   "ears": "The SIDS rate fell to 0.64 per thousand births by 2008. Back sleeping accompanied a drop of more than half.",
+   "ears": "The SIDS rate fell to 0.64 per thousand births. Back sleeping accompanied a drop of more than half.",
    "eyes": "a data picture (trend)",
    "evidence": "CDC / NICHD | US SIDS rate per 1,000 live births, before vs. after Back to Sleep | https://safetosleep.nichd.nih.gov/about/history | 2026-10-06"
   },
   {
    "window": "beat 1",
-   "ears": "Before the campaign, 85.4% of SIDS cases involved stomach-down placement. Sleep position became the prevention target.",
+   "ears": "Before the campaign, 85.4 percent of SIDS cases involved stomach-down placement. That explains why sleep position became the prevention target.",
    "eyes": "a data picture (comparison)",
    "evidence": "CDC / NICHD (Safe to Sleep) | Share of SIDS cases where the baby was placed stomach-down vs. back-up, before vs. after the campaign | https://safetosleep.nichd.nih.gov/about/history | 2026-10-06"
   },
   {
    "window": "beat 2",
-   "ears": "About 3,400 sleep-related infant deaths still occur yearly. The improvement did not erase the need for safer sleep.",
+   "ears": "About 3,400 sleep-related infant deaths still occur yearly. The campaign's success did not make safe sleep optional.",
    "eyes": "a data picture (trend)",
    "evidence": "CDC | Sleep-related infant deaths still recorded in the US each year | https://www.cdc.gov/sids/data.html | 2026-10-06"
   },

@@ -1,13 +1,139 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-28T14:14:16Z",
+ "updated": "2026-11-28T15:29:39Z",
  "open": [
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-11-28T15:29:39Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a specific, surprising hook or concrete contrast that viewers can picture, making it too generic."
+   ],
+   "request": "exchange/rewrites/20261128/school-is-not-as-evenly-spread-as-you-think__785e1c40.request.json",
+   "answer_path": "exchange/rewrites/20261128/school-is-not-as-evenly-spread-as-you-think__785e1c40.answer.json"
+  },
+  {
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5",
+   "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or specific contradiction for viewers."
+   ],
+   "request": "exchange/rewrites/20261128/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5.request.json",
+   "answer_path": "exchange/rewrites/20261128/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5.answer.json"
+  },
+  {
+   "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90",
+   "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or conflict for viewers."
+   ],
+   "request": "exchange/rewrites/20261128/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90.request.json",
+   "answer_path": "exchange/rewrites/20261128/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90.answer.json"
+  },
+  {
+   "id": "ocean-is-changing-color__2b715171",
+   "slug": "ocean-is-changing-color",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "thesis: seg1 ('Ocean Color Forecast') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Adds a separate prediction detail rather than a logical continuation of beat 0.",
+    "thesis: seg2 ('Ocean Color Area') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Provides an area statistic without a causal link to beat 1, just another fact."
+   ],
+   "request": "exchange/rewrites/20261128/ocean-is-changing-color__2b715171.request.json",
+   "answer_path": "exchange/rewrites/20261128/ocean-is-changing-color__2b715171.answer.json"
+  },
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261128/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13.request.json",
+   "answer_path": "exchange/rewrites/20261128/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13.answer.json"
+  },
+  {
+   "id": "pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c",
+   "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "narration: beat 1 reads off 5 numbers: say one, and what it means",
+    "narration: beat 2 reads off 3 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261128/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c.request.json",
+   "answer_path": "exchange/rewrites/20261128/pol3-immunization-is-4-6x-higher-than-in-1980__0d728f6c.answer.json"
+  },
+  {
+   "id": "secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85",
+   "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "premise: brain: The pitch merely lists generic improvements without a concrete surprise, threat, or striking contrast that would hook viewers"
+   ],
+   "request": "exchange/rewrites/20261128/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85.request.json",
+   "answer_path": "exchange/rewrites/20261128/secondary-school-enrollment-is-2-0x-higher-than-in-1972__cb15ff85.answer.json"
+  },
+  {
+   "id": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6",
+   "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, specific surprise or stakes for the viewer, using generic references instead of a clear, pictureable hook"
+   ],
+   "request": "exchange/rewrites/20261128/ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6.request.json",
+   "answer_path": "exchange/rewrites/20261128/ukraine-beats-everyone-on-battle-related-deaths-by-6-7x__204154d6.answer.json"
+  },
+  {
+   "id": "us-stops-making-pennies-232-years__237649ce",
+   "slug": "us-stops-making-pennies-232-years",
+   "filed": "2026-11-28T15:29:38Z",
+   "why": [
+    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn't directly prove the headline claim nor logically follow from beat 0.",
+    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: While it mentions nickel costs, it relies on a bridge that was not established (beat 1), so it doesn't cleanly follow th"
+   ],
+   "request": "exchange/rewrites/20261128/us-stops-making-pennies-232-years__237649ce.request.json",
+   "answer_path": "exchange/rewrites/20261128/us-stops-making-pennies-232-years__237649ce.answer.json"
+  },
+  {
+   "id": "feet-are-getting-bigger__2eff01d1",
+   "slug": "feet-are-getting-bigger",
+   "filed": "2026-11-28T15:29:37Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture, offering only generic statements about foot size and weight."
+   ],
+   "request": "exchange/rewrites/20261128/feet-are-getting-bigger__2eff01d1.request.json",
+   "answer_path": "exchange/rewrites/20261128/feet-are-getting-bigger__2eff01d1.answer.json"
+  },
+  {
+   "id": "cohabitation-overtakes-marriage__a21de2eb",
+   "slug": "cohabitation-overtakes-marriage",
+   "filed": "2026-11-28T15:29:36Z",
+   "why": [
+    "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult data without a logical link to the previous beat; it's just another fact rather than a continuati"
+   ],
+   "request": "exchange/rewrites/20261128/cohabitation-overtakes-marriage__a21de2eb.request.json",
+   "answer_path": "exchange/rewrites/20261128/cohabitation-overtakes-marriage__a21de2eb.answer.json"
+  },
+  {
+   "id": "frog-fungus-mass-extinction__a0af0679",
+   "slug": "frog-fungus-mass-extinction",
+   "filed": "2026-11-28T15:29:36Z",
+   "why": [
+    "premise: brain: The hook is vague and lacks a concrete, picture‑worthy surprise or stakes, making the pitch too weak."
+   ],
+   "request": "exchange/rewrites/20261128/frog-fungus-mass-extinction__a0af0679.request.json",
+   "answer_path": "exchange/rewrites/20261128/frog-fungus-mass-extinction__a0af0679.answer.json"
+  },
   {
    "id": "united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379",
    "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
    "filed": "2026-11-28T14:14:16Z",
    "why": [
-    "premise: brain: The pitch lacks a single concrete, compelling surprise or stake and mixes unrelated beats, making the hook vague and unfocused."
+    "premise: brain: The beats wander off topic and don’t deliver a clear, concrete surprise tied to the headline about US military spending outpacing Russia"
    ],
    "request": "exchange/rewrites/20261128/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379.request.json",
    "answer_path": "exchange/rewrites/20261128/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379.answer.json"
@@ -29,8 +155,8 @@
    "slug": "girls-are-still-missing-from-the-world-s-high-schools",
    "filed": "2026-11-28T13:53:27Z",
    "why": [
-    "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly prove or explain the headline about girls missing from high schools and is no",
-    "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment data, while related, does not follow logically from the previous beat about male literacy and "
+    "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly prove or explain the headline about girls missing from high schools.",
+    "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: While primary enrollment shows overall numbers, it does not logically follow from the previous beat about male literacy."
    ],
    "request": "exchange/rewrites/20261128/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f.request.json",
    "answer_path": "exchange/rewrites/20261128/girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f.answer.json"
@@ -52,27 +178,17 @@
    "slug": "blood-type-rarity",
    "filed": "2026-11-28T13:03:00Z",
    "why": [
-    "premise: brain: The pitch is a generic fun fact about blood type rarity with no concrete surprise or stake for the viewer, and the hook (\"supply depends on rarity and on who shows up to donate\") is a vague abstraction rather than a specific threat or contradiction."
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes for the viewer."
    ],
    "request": "exchange/rewrites/20261128/blood-type-rarity__a0ce30e1_r1.request.json",
    "answer_path": "exchange/rewrites/20261128/blood-type-rarity__a0ce30e1_r1.answer.json"
-  },
-  {
-   "id": "fifty-otters-survived-climate-fight__ba5d3132_r3",
-   "slug": "fifty-otters-survived-climate-fight",
-   "filed": "2026-11-28T13:03:00Z",
-   "why": [
-    "premise: brain: The pitch is a flat recovery fun fact: the hook is vague ('a tiny surviving group became the start of a coastal recovery') and names no threat, contradiction or stake, and the carbon angle is only 'measurable potential' with no surprise a viewer can picture."
-   ],
-   "request": "exchange/rewrites/20261128/fifty-otters-survived-climate-fight__ba5d3132_r3.request.json",
-   "answer_path": "exchange/rewrites/20261128/fifty-otters-survived-climate-fight__ba5d3132_r3.answer.json"
   },
   {
    "id": "hadza-gut-bacteria-vs-americans__cffe681a_r1",
    "slug": "hadza-gut-bacteria-vs-americans",
    "filed": "2026-11-28T13:03:00Z",
    "why": [
-    "premise: brain: The title is a flat list of three topics and the hook is vague (\"one gut community is far richer\"), with no concrete stake or twist for the viewer. The beats read as a fun fact about Hadza gut bacteria, and the 34% unnecessary-antibiotics figure is a loosely connected extra that doesn't turn over a belief the viewer holds."
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes for the viewer beyond generic comparisons."
    ],
    "request": "exchange/rewrites/20261128/hadza-gut-bacteria-vs-americans__cffe681a_r1.request.json",
    "answer_path": "exchange/rewrites/20261128/hadza-gut-bacteria-vs-americans__cffe681a_r1.answer.json"
@@ -82,7 +198,7 @@
    "slug": "normal-body-temperature-has-shifted",
    "filed": "2026-11-27T14:03:50Z",
    "why": [
-    "premise: brain: The hook is a vague, hedged statement ('hides both biological change and measurement error') that names no concrete subject or stake and promises no specific surprise the viewer can picture, even though 'your normal 98.6 is wrong' could have been a strong pitch."
+    "story: fatal: invented_fact, false_comparison, unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
    ],
    "request": "exchange/rewrites/20261127/normal-body-temperature-has-shifted__ce60494a.request.json",
    "answer_path": "exchange/rewrites/20261127/normal-body-temperature-has-shifted__ce60494a.answer.json"
@@ -102,7 +218,7 @@
    "slug": "runway-near-misses-climbing",
    "filed": "2026-11-27T14:03:50Z",
    "why": [
-    "premise: brain: The hook \"The runway danger is rising, but it is not spread evenly\" is vague and names no concrete subject or stake the viewer can picture, and the title reads like a report summary rather than a specific surprise or threat."
+    "thesis: seg2 ('Runway Airports') does not continue the story of the headline ('Runway Near-Misses Rose, With Risk Concentrated In Causes And Airports') — brain: Introduces airport concentration without a logical link to the previous cause-focused beat; it's an independent fact rat"
    ],
    "request": "exchange/rewrites/20261127/runway-near-misses-climbing__694ab71c.request.json",
    "answer_path": "exchange/rewrites/20261127/runway-near-misses-climbing__694ab71c.answer.json"
@@ -142,7 +258,7 @@
    "slug": "india-beats-everyone-on-general-pupils-secondary-education-b",
    "filed": "2026-11-27T14:03:49Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a clear stake for the viewer."
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture, offering only a generic statement about uneven resources."
    ],
    "request": "exchange/rewrites/20261127/india-beats-everyone-on-general-pupils-secondary-education-b__1ca2a845.request.json",
    "answer_path": "exchange/rewrites/20261127/india-beats-everyone-on-general-pupils-secondary-education-b__1ca2a845.answer.json"
@@ -152,7 +268,7 @@
    "slug": "nuclear-reactors-under-construction",
    "filed": "2026-11-27T14:03:49Z",
    "why": [
-    "premise: brain: The pitch is too vague and lacks a concrete, pictureable surprise or stakes for the viewer."
+    "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stake, making the pitch too generic."
    ],
    "request": "exchange/rewrites/20261127/nuclear-reactors-under-construction__b2a211b8.request.json",
    "answer_path": "exchange/rewrites/20261127/nuclear-reactors-under-construction__b2a211b8.answer.json"
@@ -162,8 +278,8 @@
    "slug": "vinyl-beats-cd-sales-again",
    "filed": "2026-11-27T14:03:49Z",
    "why": [
-    "thesis: seg1 ('Vinyl Units') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Adds a separate metric rather than a logical continuation of beat 0.",
-    "thesis: seg2 ('Vinyl Market') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Introduces streaming context without directly following from beat 1."
+    "thesis: seg1 ('Vinyl Units') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Different metric; does not follow logically from revenue claim.",
+    "thesis: seg2 ('Vinyl Market') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Provides broader context rather than a direct consequence of the previous beat."
    ],
    "request": "exchange/rewrites/20261127/vinyl-beats-cd-sales-again__15055d71.request.json",
    "answer_path": "exchange/rewrites/20261127/vinyl-beats-cd-sales-again__15055d71.answer.json"
@@ -173,8 +289,8 @@
    "slug": "south-korea-robot-density-record",
    "filed": "2026-11-27T12:37:41Z",
    "why": [
-    "thesis: seg1 ('Korea Vs US Robots') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Provides a comparative fact rather than a logical continuation of beat 0; it doesn't follow from the previous beat.",
-    "thesis: seg2 ('Robot Installs Vs Density') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Discusses China’s robot density, which neither supports nor follows from the South Korea focus of earlier beats."
+    "thesis: seg1 ('Korea Vs US Robots') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Provides a separate comparison instead of a logical continuation from beat 0",
+    "thesis: seg2 ('Robot Installs Vs Density') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Shifts focus to China and does not directly reinforce the claim about Korea’s robot density"
    ],
    "request": "exchange/rewrites/20261127/south-korea-robot-density-record__62573b7c_r3.request.json",
    "answer_path": "exchange/rewrites/20261127/south-korea-robot-density-record__62573b7c_r3.answer.json"
@@ -205,7 +321,8 @@
    "slug": "tattoo-mainstream-shift",
    "filed": "2026-11-25T10:59:52Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer despite presenting statistics."
+    "thesis: seg1 ('Tattooed women') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Adds a gender breakdown but doesn't follow logically from beat 0; it's just another fact, not a consequence.",
+    "thesis: seg2 ('Tattooed, then more') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Discusses multiple tattoos, which doesn't directly support the claim about one‑third of Americans having any tattoo and "
    ],
    "request": "exchange/rewrites/20261125/tattoo-mainstream-shift__1dd08721.request.json",
    "answer_path": "exchange/rewrites/20261125/tattoo-mainstream-shift__1dd08721.answer.json"
@@ -215,7 +332,7 @@
    "slug": "volcanoes-erupting-right-now",
    "filed": "2026-11-25T10:59:52Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook; it merely states generic facts without a specific, pictureable threat or twist."
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes for the viewer beyond generic statistics."
    ],
    "request": "exchange/rewrites/20261125/volcanoes-erupting-right-now__c4f5c8bb.request.json",
    "answer_path": "exchange/rewrites/20261125/volcanoes-erupting-right-now__c4f5c8bb.answer.json"
@@ -225,7 +342,7 @@
    "slug": "womens-college-hoops-out-rates-men",
    "filed": "2026-11-25T10:59:52Z",
    "why": [
-    "thesis: seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance figure is another metric but not shown as a direct consequence of the previous viewership fact, breaking the "
+    "thesis: seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance rise is presented as a separate fact, not shown as resulting from the previous viewership beat"
    ],
    "request": "exchange/rewrites/20261125/womens-college-hoops-out-rates-men__1e8da731.request.json",
    "answer_path": "exchange/rewrites/20261125/womens-college-hoops-out-rates-men__1e8da731.answer.json"
@@ -237,7 +354,7 @@
    "why": [
     "thesis: seg0 ('Autism Prevalence') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Does not address screening location, only overall prevalence.",
     "thesis: seg1 ('Autism By Sex') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Focuses on sex differences, unrelated to where screening occurs.",
-    "thesis: seg2 ('Autism By Site') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Shows location differences but does not logically follow from the previous beat about sex."
+    "thesis: seg2 ('Autism By Site') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: While about site differences, it does not logically follow from the previous beat about sex."
    ],
    "request": "exchange/rewrites/20261125/autism-diagnosis-rate-rise__c58fb06f.request.json",
    "answer_path": "exchange/rewrites/20261125/autism-diagnosis-rate-rise__c58fb06f.answer.json"
@@ -247,7 +364,7 @@
    "slug": "cruise-ship-outbreaks-climbing",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, picture‑worthy surprise or threat beyond generic numbers about outbreaks."
+    "story: fatal: unrenderable_visual — fix the words so it is true and pays off what it promises"
    ],
    "request": "exchange/rewrites/20261125/cruise-ship-outbreaks-climbing__64034cfe.request.json",
    "answer_path": "exchange/rewrites/20261125/cruise-ship-outbreaks-climbing__64034cfe.answer.json"
@@ -257,7 +374,7 @@
    "slug": "divorce-rate-quiet-decline",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives the viewer a clear, pictureable stake."
+    "premise: brain: The hook is vague and lacks a concrete, picture‑worthy surprise or stakes for the viewer."
    ],
    "request": "exchange/rewrites/20261125/divorce-rate-quiet-decline__b3f767af.request.json",
    "answer_path": "exchange/rewrites/20261125/divorce-rate-quiet-decline__b3f767af.answer.json"
@@ -267,8 +384,8 @@
    "slug": "flu-season-2024-25-worst-in-years",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "thesis: seg1 ('Flu season hospital rate') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: Focuses on age group rates, not directly proving why the season was brutal or linking to vaccination.",
-    "thesis: seg2 ('Flu shots') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: While it mentions low vaccination, it doesn't logically follow from the previous beat about elderly rates."
+    "thesis: seg1 ('Flu season hospital rate') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: Elderly hospitalization rate is a separate statistic, not a direct cause or continuation of the overall toll, so it does",
+    "thesis: seg2 ('Flu shots') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: Shot‑uptake statistic does not logically follow from the previous elderly‑rate fact; it's another isolated fact rather t"
    ],
    "request": "exchange/rewrites/20261125/flu-season-2024-25-worst-in-years__b5d9677e.request.json",
    "answer_path": "exchange/rewrites/20261125/flu-season-2024-25-worst-in-years__b5d9677e.answer.json"
@@ -288,7 +405,7 @@
    "slug": "plastic-in-your-body",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "thesis: seg2 ('Plastic raises heart risk') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: This beat discusses health risk rather than explaining why plastic appears inside organs, so it doesn't support the head"
+    "thesis: seg1 ('Plastic in the body') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: It merely adds another fact about plastic presence rather than following as a consequence of beat 0."
    ],
    "request": "exchange/rewrites/20261125/plastic-in-your-body__331fd88e.request.json",
    "answer_path": "exchange/rewrites/20261125/plastic-in-your-body__331fd88e.answer.json"
@@ -298,8 +415,8 @@
    "slug": "robotic-surgery-doubled",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "thesis: seg0 ('Robotic Surgeries Rose') does not continue the story of the headline ('Robots Now Handle 15.1% Of General Surgeries') — brain: Does not directly support the specific claim that robots handle 15.1% of general surgeries.",
-    "thesis: seg2 ('Robotic Surgeries Revenue') does not continue the story of the headline ('Robots Now Handle 15.1% Of General Surgeries') — brain: Focuses on revenue rather than confirming the 15.1% share claim."
+    "thesis: seg0 ('Robotic Surgeries Rose') does not continue the story of the headline ('Robots Now Handle 15.1% Of General Surgeries') — brain: Does not directly prove the 15.1% surgery share claim, only mentions overall rise.",
+    "thesis: seg2 ('Robotic Surgeries Revenue') does not continue the story of the headline ('Robots Now Handle 15.1% Of General Surgeries') — brain: Focuses on revenue, not the specific 15.1% share claim."
    ],
    "request": "exchange/rewrites/20261125/robotic-surgery-doubled__f8f9a4ec.request.json",
    "answer_path": "exchange/rewrites/20261125/robotic-surgery-doubled__f8f9a4ec.answer.json"
@@ -319,8 +436,8 @@
    "slug": "volcano-country-ranking",
    "filed": "2026-11-25T10:59:51Z",
    "why": [
-    "thesis: seg1 ('Indonesia versus Alaska') does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Introduces Alaska (a state) instead of a country and adds a separate fact rather than a logical continuation of beat 0.",
-    "thesis: seg2 (\"Indonesia's Ring of Fire\") does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Provides general Ring of Fire context that doesn't directly support the headline claim and doesn't follow from beat 1."
+    "thesis: seg1 ('Indonesia versus Alaska') does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Alaska is a US state, not a country, so it doesn't support the headline claim about another country having more volcanoe",
+    "thesis: seg2 (\"Indonesia's Ring of Fire\") does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: This beat explains the Ring of Fire rather than proving the headline claim and does not directly follow from the previou"
    ],
    "request": "exchange/rewrites/20261125/volcano-country-ranking__d1d5c228.request.json",
    "answer_path": "exchange/rewrites/20261125/volcano-country-ranking__d1d5c228.answer.json"
