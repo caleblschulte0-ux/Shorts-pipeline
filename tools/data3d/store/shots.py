@@ -323,6 +323,7 @@ if S.get("open_roof"):   # the camera is up in the roof: take the deck, joists, 
 style.follow_key(key, data, 1, NF)
 style.render_settings(sc, SPP, PCT)
 if S.get("after"): S["after"](sc)             # a director shot's last word on the render (its exposure for a photographed place)
+if os.environ.get("SAFE_RENDER"): sc.render.use_motion_blur = False   # render_range.py: this frame killed the render twice; try it once without blur
 if S.get("no_blur"): sc.render.use_motion_blur = False   # a still camera on swapping lanes: blur only smeared the swaps into ghosts (judge)
 if os.environ.get("TEMPORAL_SAFE", "1") == "1":
     cy = sc.cycles; cy.adaptive_threshold = 0.01; cy.denoising_prefilter = 'ACCURATE'
