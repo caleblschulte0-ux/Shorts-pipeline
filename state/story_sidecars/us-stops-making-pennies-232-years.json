@@ -5,22 +5,24 @@
   "scores": {
    "premise": 10,
    "hook": 18,
-   "arc": 14,
-   "factual": 12,
-   "visual_proof": 12,
-   "payoff": 7,
+   "arc": 17,
+   "factual": 15,
+   "visual_proof": 6,
+   "payoff": 9,
    "voice": 4
   },
-  "total": 77,
-  "fatal": [],
-  "weakest": "premise",
-  "note": "Make the beats flow as a story rather than a list of stats to strengthen the narrative arc.",
-  "fp": "b8848bb8d9cb997d"
+  "total": 79,
+  "fatal": [
+   "confusing"
+  ],
+  "weakest": "visual_proof",
+  "note": "The visual descriptions are too vague ('a data picture') or too conceptual ('beam tips') to ensure instant clarity and readability on a small phone screen.",
+  "fp": "9986a28fe6db49e6"
  },
  "storyboard": [
   {
    "window": "hook",
-   "ears": "Pocket change now costs more to make than its face value.",
+   "ears": "The penny is dead, and the nickel could be next.",
    "eyes": "the first beat's finished picture",
    "evidence": "no number in the hook (hook_doctrine)"
   },
@@ -33,7 +35,7 @@
   {
    "window": "beat 1",
    "ears": "The penny lasted 232 years. That long history still could not outweigh its recurring cost.",
-   "eyes": "a data picture (rank)",
+   "eyes": "substance: old copper and silver coins; cause: Data places each retired coin on the right pan and the beam tips, but the penny side stays down",
    "evidence": "United States Mint | Years in production before discontinued, selected US coins | https://www.usmint.gov/ | 2026-11-13"
   },
   {

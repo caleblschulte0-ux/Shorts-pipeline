@@ -92,12 +92,12 @@
   }
  ],
  "held_for": [
-  "thesis: seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Doesn't directly follow from beat 0; it's background info rather than a consequence supporting the same claim.",
-  "thesis: seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Jumping to current death numbers without a logical bridge from beat 1; not a direct continuation of the same argument."
+  "thesis: seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Beat 1 provides background rather than a direct consequence of Beat 0, so it doesn’t bridge the story",
+  "thesis: seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Beat 2 jumps to current death numbers without a logical link from Beat 1"
  ],
  "reasons": [
-  "thesis: seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Doesn't directly follow from beat 0; it's background info rather than a consequence supporting the same claim.",
-  "thesis: seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Jumping to current death numbers without a logical bridge from beat 1; not a direct continuation of the same argument."
+  "thesis: seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Beat 1 provides background rather than a direct consequence of Beat 0, so it doesn’t bridge the story",
+  "thesis: seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Beat 2 jumps to current death numbers without a logical link from Beat 1"
  ],
  "judge": null,
  "prior_rejection": [],
@@ -130,5 +130,6 @@
    }
   ]
  },
- "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
+ "refiled": "2026-11-28T21:58:39Z"
 }

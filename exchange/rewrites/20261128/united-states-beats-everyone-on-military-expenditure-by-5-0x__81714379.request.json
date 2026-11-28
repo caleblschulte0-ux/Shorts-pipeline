@@ -188,10 +188,16 @@
   }
  ],
  "held_for": [
-  "premise: brain: The pitch lacks a clear, concrete surprise or stake linking the hook to the beats, making it too vague and unfocused."
+  "thesis: seg0 ('Military versus classrooms') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Does not support the claim about US military spending; unrelated classroom statistics.",
+  "thesis: seg1 ('Military expenditure') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: While it mentions US military spending, it does not logically follow from beat 0, breaking the story flow.",
+  "thesis: seg2 ('Fewer births, military recruits') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Discusses fertility rates and future recruits, which does not directly prove the headline claim about current spending.",
+  "thesis: seg3 ('Aging nation, military budget') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Focuses on retiree-to-worker ratios, not on US military expenditure, and does not follow from beat 2."
  ],
  "reasons": [
-  "premise: brain: The pitch lacks a clear, concrete surprise or stake linking the hook to the beats, making it too vague and unfocused."
+  "thesis: seg0 ('Military versus classrooms') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Does not support the claim about US military spending; unrelated classroom statistics.",
+  "thesis: seg1 ('Military expenditure') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: While it mentions US military spending, it does not logically follow from beat 0, breaking the story flow.",
+  "thesis: seg2 ('Fewer births, military recruits') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Discusses fertility rates and future recruits, which does not directly prove the headline claim about current spending.",
+  "thesis: seg3 ('Aging nation, military budget') does not continue the story of the headline ('United States Beats Everyone On Military expenditure — By 5.0x') — brain: Focuses on retiree-to-worker ratios, not on US military expenditure, and does not follow from beat 2."
  ],
  "judge": null,
  "prior_rejection": [],
@@ -225,5 +231,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T18:26:41Z"
+ "refiled": "2026-11-28T21:58:42Z"
 }
