@@ -123,7 +123,9 @@ jobs:
     runs-on: ubuntu-latest
     # 2026-11-19: the lightning ridge's fire and smoke cost a FIXED ~60 s per frame in Cycles' scene sync (1 spp took as
     # long as 10), so its 31 proof frames took 62 min and the 60-min cap killed the proof before the judge saw it
-    timeout-minutes: 120
+    # 2026-11-28: lava shot 5's 39 proof frames cost ~166 s each; it finished in 114 min one run and was killed at 120
+    # the next, with five frames left, so the judge never ran
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
