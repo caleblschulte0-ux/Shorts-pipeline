@@ -9,7 +9,7 @@ was a pass from a panel that tops out near 78 against a bar of 70. A daily short
 
 | | legacy story | daily story (`"pipeline": "daily"` in script.json) |
 |---|---|---|
-| the place | a set built by hand | a real photographed place (`s.place(env)`, Poly Haven, CC0) |
+| the place | a set built by hand | a BUILT place from the kit: `s.room(...)`, or `s.sky` + `s.ground` + `s.kit("house")` (never a photograph: operator 2026-11-28) |
 | the props | modelled by hand | scanned models placed by where they are on the screen |
 | a shot | 200-400 lines | about 15 lines of `store/director.py` |
 | a look at it | 5 minutes | 20 seconds (`QUICK=1`) |
@@ -26,11 +26,15 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 2. **Script.** `stories/<slug>/script.json`: `pipeline: daily`, `title`, `voice`, five `lines` (about 15-20 spoken
    words each, a hook that names the thing, each line because-of or but the one before, a question to end),
    `links`, `sources`, `sets` (one place name per line, all different), `draft_windows`. Copy `stories/spacejunk`.
-3. **Places.** One photographed place per line, never one used before (`daily/used.json` lists them). Fetch new ones
-   with `env <id>` lines in `.github/triggers/data3d_assets` (the session's proxy refuses Poly Haven; the workflow
+3. **Places.** One BUILT place per line, each different from the others and from every place in `daily/used.json`.
+   The operator, 2026-11-28, of photographed backgrounds: *"It looks so weird just having random real-life
+   backgrounds in there."* `s.place` is retired and raises. Indoors: `s.room(floor=, tint=, window=, hole=)` (scanned
+   floor, painted walls, skirting, cornice, a window the sun comes through) dressed with scanned furniture
+   (`s.model(id, at=(x, y, 0))`). Outdoors: `s.sky(preset, sun_az)` (a pure sky, it only lights), `s.ground(kind)`,
+   `s.kit("house", loc=, wall=, roof=)`, `s.kit("road", ...)`, scanned shrubs, tables, lamps. Vary floor, wall colour,
+   furniture, sky and layout so no two places look alike. New models and textures come through `model <id>` /
+   `texture <id>` lines in `.github/triggers/data3d_assets` (the session's proxy refuses Poly Haven; the workflow
    reaches it), then `git fetch origin data3d-assets && git archive FETCH_HEAD polyhaven | tar -x -C cache`.
-   `python daily/scout.py <env>` prints the eight views a place offers: pick the turn whose floor is OPEN where he and
-   the props will stand (a photograph's own furniture cannot stand in front of him).
 4. **Shots.** `stories/<slug>/shots.py` with `store/director.py`. The grammar that passes (280 verdicts audited
    2026-11-27): the WORLD acts, Data reacts; one locked lens; three props at most; the event beside him, big.
    Look at each: `STORY=<slug> SHOT=n QUICK=1 KEYS=4 python -I store/shots.py /tmp/out 6 30` (four stills, 20 s).
@@ -44,7 +48,7 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 
 ## Rules that stay (the operator's, all still in force)
 
-Data is the approved model, never rebuilt. The world is real, never clay or glossy. Every beat is in its own place;
+Data is the approved model, never rebuilt. The world is BUILT in 3D, never a photograph, never clay or glossy. Every beat is in its own place;
 no set, prop gag or background is reused across videos. Props he is near match the place's look (no "Scooby-Doo
 effect"): scanned models or plain real materials, never toy boxes. No hold on a still picture: give him something to
 do every second or so (`s.act`). Always look at stills before a full render. Posting waits for the operator.

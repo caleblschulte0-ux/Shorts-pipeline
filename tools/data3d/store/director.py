@@ -9,7 +9,9 @@ one forty-minute judge round at a time. The audit of 280 panel verdicts (memory 
 shots pass: the WORLD acts, Data reacts, one locked camera, two or three props. This module is that grammar, with the
 place and the props taken from the real world instead of modelled:
 
-  a PLACE   s.place("suburban_garden")       one of Poly Haven's ~700 photographed environments: its HDRI lights the
+  a PLACE   BUILT, never a photograph (operator 2026-11-28: "It looks so weird just having random real-life
+            backgrounds in there"): s.room(...) indoors; s.sky + s.ground + s.kit("house"/"road") outdoors.
+            (retired) s.place("suburban_garden")       one of Poly Haven's ~700 photographed environments: its HDRI lights the
                                               scene and its plate is what the lens sees, so every beat stands in a
                                               real, new place and no set is ever built or reused. The ground under him
                                               is the plate's own ground (he and the props shade it where they stand).
@@ -72,6 +74,8 @@ class Shot:
         """a REAL place: the environment `env` (fetched by `env <id>` in .github/triggers/data3d_assets). turn (degrees)
         swings the whole place round him, so the lens looks at the part of it the beat is about. The ground he stands
         on is the photograph's own ground, darkened where he and the props stand on it."""
+        raise RuntimeError("s.place (a photograph as the visible world) is retired: operator 2026-11-28, 'It looks so weird just having "
+                           "random real-life backgrounds in there.' Build the place: s.room(...) or s.sky(...) + s.ground(...) + s.kit('house', ...)")
         hdr = FX.ph_path("hdri", f"{env}_2k.hdr")
         jpg = FX.ph_path("env", f"{env}.jpg")
         if not os.path.exists(jpg): jpg = FX.ph_path("hdri", f"{env}_4k.hdr") if os.path.exists(FX.ph_path("hdri", f"{env}_4k.hdr")) else hdr
@@ -113,6 +117,51 @@ class Shot:
         self._light = lambda: key
         self._env = dict(env=env, ground=g, turn=turn, world=(b_l, b_p), mat=m)
         return self._env
+
+    def room(self, floor="wood_floor", wall="beige_wall_001", tint="#F1E9DA", w=(-1.7, 2.9), d=(-3.6, 2.4), h=1.75, window=(0.9, 2.3),
+             sky="day", sun_az=-150, lamp=170.0, trim="#E9E4DA", floor_tile=1.2, hole=None):
+        """a BUILT room round him (he stands at the origin): a real scanned floor, plastered walls with a skirting
+        board and a cornice, a ceiling, a framed window in the back wall (window: its x range) that the sky's own sun
+        comes through, and a ceiling lamp. floor / wall: Poly Haven texture ids; tint: paint over the wall.
+        hole: (x, y, r) a hole through the ceiling that daylight falls through. Nothing in it is a photograph."""
+        x0, x1 = w; y0, y1 = d; th = 0.08
+        FX.sky(sky, sun_az=sun_az)
+        fm = FX.ph_mat(floor, scale=floor_tile, name=f"room floor {floor}")
+        wm = FX.ph_mat(wall, scale=1.4, tint=tint, name=f"room wall {wall} {tint}", paint=bool(tint))
+        cm = K.mat("room ceiling", "#F3F1EC", rough=0.9); tm = K.mat(f"room trim {trim}", trim, rough=0.45)
+        gm = K.mat("room window frame", "#F4F2EC", rough=0.35)
+        B = lambda n, loc, size, m, bev=0.0: K.box("room " + n, loc, size, m, bev=bev)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; W, D_ = x1 - x0, y1 - y0
+        objs = [B("floor", (cx, cy, -th / 2), (W, D_, th), fm)]
+        if hole:                                           # the ceiling in four slabs round the hole
+            hx, hy, hr = hole
+            for n, loc, size in (("ceiling l", ((x0 + hx - hr) / 2, cy, h + th / 2), (hx - hr - x0, D_, th)), ("ceiling r", ((hx + hr + x1) / 2, cy, h + th / 2), (x1 - hx - hr, D_, th)),
+                                 ("ceiling f", (hx, (y0 + hy - hr) / 2, h + th / 2), (2 * hr, hy - hr - y0, th)), ("ceiling b", (hx, (hy + hr + y1) / 2, h + th / 2), (2 * hr, y1 - hy - hr, th))):
+                objs.append(B(n, loc, size, cm))
+        else: objs.append(B("ceiling", (cx, cy, h + th / 2), (W, D_, th), cm))
+        for n, x in (("wall left", x0 - th / 2), ("wall right", x1 + th / 2)): objs.append(B(n, (x, cy, h / 2), (th, D_, h), wm))
+        objs.append(B("wall front", (cx, y0 - th / 2, h / 2), (W, th, h), wm))
+        if window:                                         # the back wall in four pieces round the opening, then its frame
+            a, b = window; s0, s1 = 0.42 * h, 0.86 * h; yb = y1 + th / 2
+            for n, loc, size in (("wall back l", ((x0 + a) / 2, yb, h / 2), (a - x0, th, h)), ("wall back r", ((b + x1) / 2, yb, h / 2), (x1 - b, th, h)),
+                                 ("wall back sill", ((a + b) / 2, yb, s0 / 2), (b - a, th, s0)), ("wall back head", ((a + b) / 2, yb, (s1 + h) / 2), (b - a, th, h - s1))):
+                objs.append(B(n, loc, size, wm))
+            f = 0.035
+            for n, loc, size in (("frame l", (a, y1, (s0 + s1) / 2), (f, th * 1.3, s1 - s0)), ("frame r", (b, y1, (s0 + s1) / 2), (f, th * 1.3, s1 - s0)),
+                                 ("frame t", ((a + b) / 2, y1, s1), (b - a + f, th * 1.3, f)), ("frame b", ((a + b) / 2, y1 - 0.02, s0), (b - a + 0.1, th * 1.9, f)),
+                                 ("frame mid", ((a + b) / 2, y1, (s0 + s1) / 2), (f * 0.7, th * 0.8, s1 - s0)), ("frame bar", ((a + b) / 2, y1, (s0 + s1) / 2), (b - a, th * 0.8, f * 0.7))):
+                objs.append(B(n, loc, size, gm, bev=0.006))
+        else: objs.append(B("wall back", (cx, y1 + th / 2, h / 2), (W, th, h), wm))
+        sk = 0.07
+        for n, loc, size in (("skirting back", (cx, y1 - 0.008, sk / 2), (W, 0.016, sk)), ("skirting left", (x0 + 0.008, cy, sk / 2), (0.016, D_, sk)), ("skirting right", (x1 - 0.008, cy, sk / 2), (0.016, D_, sk)),
+                             ("cornice back", (cx, y1 - 0.02, h - 0.025), (W, 0.04, 0.05)), ("cornice left", (x0 + 0.02, cy, h - 0.025), (0.04, D_, 0.05)), ("cornice right", (x1 - 0.02, cy, h - 0.025), (0.04, D_, 0.05))):
+            objs.append(B(n, loc, size, tm, bev=0.006))
+        ld = bpy.data.lights.new("room lamp", 'AREA'); ld.energy = lamp; ld.size = 2.2; ld.color = (1.0, 0.96, 0.9)
+        lo = bpy.data.objects.new("room lamp", ld); bpy.context.collection.objects.link(lo); lo.location = (cx * 0.6, -0.6, h - 0.04)
+        kd = bpy.data.lights.new("hero key", 'AREA'); kd.energy = 0.0; kd.size = 0.9
+        key = bpy.data.objects.new("hero key", kd); bpy.context.collection.objects.link(key); self._light = lambda: key
+        self._room = dict(w=w, d=d, h=h, objects=objs, lamp=lo)
+        return self._room
 
     def sky(self, preset="day", sun_az=-45, **kw):
         """a built outdoor place's sky (the realism kit's real HDRI skies); follow it with s.ground(...)"""

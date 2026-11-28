@@ -59,9 +59,11 @@ def hole(s, p, r=0.075, seed=3, wood=(0.55, 0.38, 0.2)):
 
 def shot1():
     """the living room: it comes through the ceiling and punches into the floor in front of him"""
-    s = D.Shot(globals(), "living_room"); s.place("lebombo", turn=135)
-    s.hero(u=0.3, height=0.4, face_v=0.47)
-    sofa = s.model("sofa_03", u=0.86, v=0.31, yaw=-25, scale=0.62)
+    s = D.Shot(globals(), "living_room"); s.room(floor="herringbone_parquet", hole=(0.8, 1.0, 0.18), floor_tile=0.9)
+    s.hero(u=0.3, height=0.4, face_v=0.47, cam_h=0.62)
+    sofa = s.model("sofa_03", at=(1.9, 1.9, 0), yaw=180)
+    tbl = s.model("CoffeeTable_01", at=(1.9, 1.1, 0), yaw=90)
+    tv = s.model("Television_01", at=(-1.2, 2.2, 0), yaw=180)
     hit = s.spot(0.63, 0.14); top = s.air(0.66, 1.25, (hit - s.C).length)
     j = junk(tuple(top), BIG); T = 0.24
     s.fall(j, top, hit + Vector((0, 0, 0.02)), T - 0.035, T, spin=(260, 120, 40))
@@ -99,8 +101,11 @@ def pallet(p, scale=1.0):
 
 def shot2():
     """the back garden by day: high over the hedge the pallet of old batteries drifts across the sky, tumbling"""
-    s = D.Shot(globals(), "back_garden_day"); s.place("suburban_garden", turn=45)
-    s.hero(u=0.3, height=0.4, face_v=0.5)
+    s = D.Shot(globals(), "back_garden_day"); s.sky("day", sun_az=-60); s.ground("lawn", area=(-14, 14, -6, 30), relief=0.03)
+    s.hero(u=0.3, height=0.4, face_v=0.5, cam_h=0.5)
+    s.kit("house", loc=(-2.5, 9.0, 0), yaw=8, seed=3, storeys=1, wall="#E9DCC0", roof="#8A5A44", weather=0.15); s.kit("house", loc=(4.5, 10.5, 0), yaw=-6, seed=8, storeys=2, wall="#C9D8DF", roof="#6B6F75", weather=0.15)
+    for k, (x, y) in enumerate(((1.0, 6.5), (2.2, 6.8), (3.4, 6.4), (-5.5, 6.0), (6.5, 6.2))): s.model(("shrub_01", "shrub_02", "shrub_03")[k % 3], at=(x, y, 0), yaw=40 * k)
+    s.model("wooden_picnic_table", at=(2.6, 3.4, 0), yaw=25); s.model("garden_gnome", at=(1.1, 1.2, 0), yaw=200)
     a, b = s.air(1.25, 0.9, 9.0), s.air(-0.2, 0.72, 9.0)
     pl = pallet(tuple(a), 1.7); pl.rotation_euler = (0.5, 0.2, 0.3)
     s.move(pl, [(0.0, a, (30, 10, 20)), (1.0, b, (160, 70, 110))], ease=False)
@@ -139,8 +144,13 @@ def fireball(s, a, b, t0, t1, r=0.16, tail=2.2, die=None, name="fireball", col=(
 def shot3():
     """the same sky at night, three years on: the pallet comes back as a fireball, breaks up, burns away piece by
     piece, and one piece keeps going down behind the trees"""
-    s = D.Shot(globals(), "night_field"); s.place("preller_drive", turn=180, light=3.2, plate=2.3)
-    s.hero(u=0.28, height=0.38, face_v=0.42)
+    s = D.Shot(globals(), "night_field"); s.sky("dusk", sun_az=120); s.ground("lawn", area=(-14, 14, -6, 30), relief=0.03)
+    s.kit("road", a=(-14, 5.0), b=(14, 6.0), width=2.2)
+    s.hero(u=0.28, height=0.38, face_v=0.42, cam_h=0.45)
+    s.kit("house", loc=(-3.5, 10.5, 0), yaw=5, seed=11, storeys=1, wall="#D9C9A8", weather=0.15, lit=(0, 1))
+    s.kit("house", loc=(2.5, 11.0, 0), yaw=-4, seed=14, storeys=2, wall="#B9C4B0", weather=0.15, lit=(1, 2))
+    s.kit("house", loc=(8.0, 10.0, 0), yaw=-10, seed=17, storeys=1, wall="#D8B9A8", weather=0.15, lit=(0,))
+    s.model("street_lamp_01", at=(3.6, 4.2, 0), yaw=90)
     a = s.air(1.15, 0.97, 14.0); m = s.air(0.62, 0.8, 14.0)
     main = fireball(s, a, m, 0.0, 0.42, r=0.8, tail=9.0, die=0.44, name="pallet burning")
     rnd = random.Random(7); pieces = []
@@ -158,8 +168,9 @@ def shot3():
 
 def shot4():
     """the room upstairs: the hole it left, and the piece itself on the tiles beside a soda can"""
-    s = D.Shot(globals(), "upstairs_room"); s.place("small_empty_house", turn=225)
-    s.hero(u=0.7, height=0.5, face_v=0.6)
+    s = D.Shot(globals(), "upstairs_room"); s.room(floor="laminate_floor_02", tint="#C9DCE6", w=(-3.0, 1.7), window=(-2.4, -1.0), hole=(-0.9, 0.9, 0.18), sun_az=150)
+    s.hero(u=0.7, height=0.5, face_v=0.6, cam_h=0.6)
+    s.model("GothicBed_01", at=(-2.0, 1.5, 0), yaw=90); s.model("painted_wooden_nightstand", at=(-0.6, 2.1, 0), yaw=180)
     hp = hole(s, s.spot(0.22, 0.22), r=0.09, seed=9, wood=(0.78, 0.72, 0.62))
     pj = s.spot(0.3, 0.07); pc = s.spot(0.46, 0.07)
     j = junk((pj.x, pj.y, 0.05 * D.U * 2.0 + 0.6), 2.0); can = soda_can((pc.x, pc.y, 0.0), 2.0)
@@ -173,10 +184,13 @@ def shot4():
 
 def shot5():
     """out front: the house, the repair kit on the drive, and the question"""
-    s = D.Shot(globals(), "front_drive"); s.place("suburban_parking_area", turn=225)
-    s.hero(u=0.32, height=0.46)
+    s = D.Shot(globals(), "front_drive"); s.sky("afternoon", sun_az=25); s.ground("lawn", area=(-14, 14, -6, 30), relief=0.03)
+    s.kit("road", a=(-14, -1.2), b=(14, -0.6), width=2.4)
+    s.hero(u=0.32, height=0.46, cam_h=0.5)
+    s.kit("house", loc=(1.2, 5.5, 0), yaw=-12, seed=21, storeys=1, wall="#EADFC6", roof="#8A5A44", weather=0.1)
+    s.model("potted_plant_01", at=(-0.9, 3.6, 0)); s.model("shrub_02", at=(3.4, 3.9, 0))
     crate = s.model("wooden_crate_01", u=0.72, v=0.2, yaw=20)
-    lad = s.model("ladder_sectioned_01", u=0.9, v=0.3, yaw=-70)
+    lad = s.model("ladder_sectioned_01", at=(2.6, 4.6, 0), yaw=-80)
     bag = s.model("cement_bag", u=0.55, v=0.1, yaw=30)
     top = D.compose.corners(s.parts(crate)); zt = max(c[2] for c in top); pc = s._point(crate)
     j = junk((pc.x, pc.y, zt + 0.05 * D.U * BIG + 1.2), BIG)

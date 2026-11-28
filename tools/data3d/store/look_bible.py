@@ -53,6 +53,8 @@ RULINGS = [
     ("look", "Clean frames: no shimmer, crawl or flicker between frames.",
      "2026-11-11", "had the Dr. Katz effect"),
     # ---- the story and the world
+    ("world", "The world is BUILT in 3D. Never a photograph as the background behind Data.",
+     "2026-11-28", "It looks so weird just having random real-life backgrounds in there"),
     ("world", "A 3D short is a STORY in one believable world the viewer buys into, not a list of 2D beats.",
      "2026-11-19", "Building a world that the viewer has to believe in. And you're just being very, very lazy about it"),
     ("world", "Every beat in its own place, built fresh. Reusing a set or prop is a rare, deliberate callback.",

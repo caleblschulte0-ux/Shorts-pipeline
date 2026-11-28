@@ -404,6 +404,7 @@ GROUNDS = {
     "scree":   (("gray_rocks",), 1.8, None),
     "burned":  (("burned_ground_01",), 2.0, None),
     "grass":   (("sparse_grass", "leafy_grass", "rocky_trail"), 2.0, None),
+    "lawn":    (("leafy_grass", "sparse_grass"), 1.6, "#B9D98E"),                       # a kept garden lawn
     "mud":     (("brown_mud", "rocky_trail"), 2.0, None),
     "sand":    (("sand_01", "coast_sand_01", "gravel_floor_02"), 2.0, None),
     "shore":   (("coast_sand_rocks_02", "rocky_trail"), 2.0, None),          # thin grass and stones above a beach (seen on the sheet: it is not sand)
@@ -413,7 +414,7 @@ GROUNDS = {
 }
 
 
-@element("ground", "real scanned ground with relief (kinds: rock, lava_field, gravel, trail, scree, burned, grass, meadow, shore, mud, "
+@element("ground", "real scanned ground with relief (kinds: rock, lava_field, gravel, trail, scree, burned, grass, lawn, meadow, shore, mud, "
                    "sand, snow, mountain): never a flat plane of one colour")
 def ground(kind="gravel", area=(-8, 8, -6, 12), zfn=None, relief=0.06, seed=0, step=0.25, tint=None, name=None):
     """a patch of ground over area (x0, x1, y0, y1). zfn(x, y) gives its height; without one it rolls gently by
