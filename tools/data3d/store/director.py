@@ -357,9 +357,11 @@ class Shot:
                 p = self.C if isinstance(arg, str) and arg == "lens" else self._point(arg)
                 d.look_at(Vector(p), t, max_yaw=55, max_pitch=45)
             elif what in EMOTES:
-                d.perform(what, t, hold=hold if hold is not None else 0.9)
+                h = hold if hold is not None else 0.9          # a hand that is carrying a thing (handle) keeps it: the body plays the emotion
+                d.perform(what, t, hold=h, arms=not self._busy(t - 0.4, t + h + 0.6))
             elif what in GESTURES:
-                d.act(what, t, dur=0.3, hold=hold if hold is not None else 0.7)
+                h = hold if hold is not None else 0.7; busy = self._busy(t - 0.4, t + h + 0.6)
+                if len(busy) < 2: d.act(what, t, dur=0.3, hold=h, side=({"L", "R"} - busy).pop() if busy else "R")
             elif what == "step":
                 p0 = d._obj_loc(t)[0]; tgt = (p0.x + arg[0], p0.y + arg[1]); yaw_keep = d._obj_loc(t)[1]
                 t1 = t + (hold if hold is not None else max(0.7, 1.6 * math.hypot(*arg)))
@@ -377,6 +379,48 @@ class Shot:
                 raise SystemExit(f"director: no act {what!r} (look, step, walk, turn, face, talk, {', '.join(EMOTES + GESTURES)})")
             last_t = max(last_t, t)
         self._acts = beats
+
+    # HE DOES IT (the showrunner held the first two daily shorts, 44 and 57, as `decorative_mascot`: "Data only reacts
+    # and gestures in every scene ... He never drops, carries or compares the fragment himself". act() had no verb
+    # that puts a hand on a thing, so he could not.)
+    HAND_AT = {"chest": (0.55, -0.3, -0.25), "show": (0.8, -0.15, 0.05), "up": (0.35, 0.1, 0.8), "out": (0.25, 0.75, 0.05),
+               "low": (0.45, 0.1, -0.6)}       # (toward where he faces, out to that side, up) as shares of his arm
+
+    def _busy(self, ta, tb):
+        """which of his hands are carrying something between ta and tb (seconds)"""
+        return {sd for sd, a, b in getattr(self, "_held", []) if a < tb and b > ta}
+
+    def hand_point(self, side, where, t=0.0):
+        """a point his `side` hand can hold a thing at: a name from HAND_AT, or (forward, out, up) shares of his arm"""
+        d = self.data; self.sc.frame_set(_F(self.T(t))); bpy.context.view_layer.update()
+        M = d.arm.matrix_world; sh = M @ d.pb[f"arm.{side}"].head
+        L = (d.pb[f"arm.{side}"].bone.length + d.pb[f"fore.{side}"].bone.length) * M.to_scale().z
+        fw = Vector(d.forward()); fw = Vector((fw[0], fw[1], 0)).normalized(); rt = Vector((fw.y, -fw.x, 0)) * (1 if side == "R" else -1)
+        a, b, c = self.HAND_AT[where] if isinstance(where, str) else where
+        return sh + (fw * a + rt * b + Vector((0, 0, c))) * L * 0.92
+
+    def handle(self, o, keys, side="R", back=0.45, under=None):
+        """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a world point (where the thing
+        rests: a table top, a crate, his other hand) or a hand_point name ("chest", "show", "up", "out", "low"). The
+        thing rides his palm from the first key to the last, then his arm falls back (back=None: he keeps holding it).
+        A thing he picks up or sets down has to be within his reach: on something at hand height, never on the floor.
+        Call it BEFORE s.act(); declare the event with s.happens(..., moves=[o]) and the cause check finds his hand on it."""
+        d = self.data; ps = self.parts(o) or [o]
+        if under is None:                                        # his palm sits under the thing: half its height below its origin
+            self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
+            import compose as _c
+            zs = [c[2] for c in _c.corners(ps)] or [o.matrix_world.translation.z]
+            under = max(0.0, o.matrix_world.translation.z - min(zs))
+        off = Vector((0, 0, under))
+        pts = [(t, self.hand_point(side, w, t) + off if isinstance(w, str) else Vector(w)) for t, w in keys]
+        self.move(o, [(t, p, None) for t, p in pts])
+        t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
+        def fn(t, o=o, off=off):
+            self.sc.frame_set(_F(t)); bpy.context.view_layer.update(); return o.matrix_world.translation - off
+        d.reach(side, fn, t0, t1, back=back)
+        self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
 
     def _point(self, x):
         if isinstance(x, dict): x = x.get("root") or x.get("objects", [None])[0]

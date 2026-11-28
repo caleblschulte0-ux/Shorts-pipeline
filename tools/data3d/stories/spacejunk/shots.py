@@ -175,10 +175,10 @@ def shot4():
     pj = s.spot(0.3, 0.07); pc = s.spot(0.46, 0.07)
     j = junk((pj.x, pj.y, 0.05 * D.U * 2.0 + 0.6), 2.0); can = soda_can((pc.x, pc.y, 0.0), 2.0)
     j.rotation_euler = (0, 0, 0.4)
-    s.fall(j, Vector((pj.x, pj.y, 0.9)), Vector((pj.x, pj.y, 0.05 * D.U * 2.0)), 0.3, 0.36, spin=(0, 0, 90), bounce=0.04)
-    s.appear(j, 0.29)
-    s.act([(0.02, "look", hp[0]), (0.05, "worried"), (0.2, "look", "lens"), (0.22, "shrug"), (0.36, "look", j), (0.42, "surprised"), (0.55, "whoa"), (0.64, "look", can), (0.74, "look", j), (0.86, "look", "lens"), (0.88, "wry")])
-    s.happens("the piece that did it lands on the tiles beside a soda can, and it is smaller", [j, can], 0.29, 0.5, moves=[j])
+    s.appear(j, 0.0)
+    s.handle(j, [(0.0, "chest"), (0.24, "chest"), (0.36, "show"), (0.58, "show"), (0.72, "low")], side="R", back=None)   # HE holds the piece up to the lens, then down beside the can
+    s.act([(0.02, "look", hp[0]), (0.05, "worried"), (0.2, "look", "lens"), (0.36, "look", j), (0.42, "surprised"), (0.64, "look", can), (0.74, "look", j), (0.86, "look", "lens"), (0.88, "wry")])
+    s.happens("he holds up the piece that did it, then lowers it beside a soda can, and it is smaller", [j, can], 0.24, 0.75, moves=[j])
     return s.done()
 
 

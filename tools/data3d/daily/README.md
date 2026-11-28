@@ -36,11 +36,16 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    `texture <id>` lines in `.github/triggers/data3d_assets` (the session's proxy refuses Poly Haven; the workflow
    reaches it), then `git fetch origin data3d-assets && git archive FETCH_HEAD polyhaven | tar -x -C cache`.
 4. **Shots.** `stories/<slug>/shots.py` with `store/director.py`. The grammar that passes (280 verdicts audited
-   2026-11-27): the WORLD acts, Data reacts; one locked lens; three props at most; the event beside him, big.
+   2026-11-27): HE does the thing (s.handle) or it happens to him; one locked lens; three props at most; the event beside him, big.
    Look at each: `STORY=<slug> SHOT=n QUICK=1 KEYS=4 python -I store/shots.py /tmp/out 6 30` (four stills, 20 s).
    The showrunner held the first daily short (spacejunk, 44) mainly as `decorative_mascot`: Data stood beside the
    event. In every beat HE does the thing or it happens TO him (he catches it, carries it, dodges it), and every prop
-   is the story's own, never set dressing. Fix what the stills show. Two looks a shot, three at most; a shot that still fails loses its hardest element.
+   is the story's own, never set dressing. The second (built world, 57) was held for the same thing, because the
+   director had no verb that put his hand on a thing. It has one now, so use it in most beats:
+   `s.handle(thing, [(0.0, "chest"), (0.35, "show"), (0.7, "low")], side="R", back=None)` and he carries the
+   thing on his palm through those points ("chest", "show", "up", "out", "low", or a world point within his reach
+   such as a table top), called BEFORE `s.act(...)`; then `s.happens(..., moves=[thing])`. A beat where he only
+   looks, shrugs and reacts is the defect. Fix what the stills show. Two looks a shot, three at most; a shot that still fails loses its hardest element.
 5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`. It voices, renders every
    shot, assembles, and puts `data3d_short.mp4` on the `preview-renders` branch under `data3d/<slug>/`.
 6. **Deliver.** Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
