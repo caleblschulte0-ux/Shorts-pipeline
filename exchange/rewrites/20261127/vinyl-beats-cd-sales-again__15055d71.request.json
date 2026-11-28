@@ -98,12 +98,10 @@
   }
  ],
  "held_for": [
-  "thesis: seg1 ('Vinyl Units') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Adds a separate metric rather than a logical continuation from revenue beat.",
-  "thesis: seg2 ('Vinyl Market') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Shifts to streaming context without a direct causal link from the previous unit-count beat."
+  "premise: brain: The pitch is a flat 'X beats Y but is small' fun fact whose hook has no concrete threat, twist or stake for the viewer, and it relies on vague phrasing ('the format once declared dead', 'a much smaller market') rather than a specific surprise they can picture."
  ],
  "reasons": [
-  "thesis: seg1 ('Vinyl Units') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Adds a separate metric rather than a logical continuation from revenue beat.",
-  "thesis: seg2 ('Vinyl Market') does not continue the story of the headline ('Vinyl Beats CDs But Remains Tiny Beside Streaming') — brain: Shifts to streaming context without a direct causal link from the previous unit-count beat."
+  "premise: brain: The pitch is a flat 'X beats Y but is small' fun fact whose hook has no concrete threat, twist or stake for the viewer, and it relies on vague phrasing ('the format once declared dead', 'a much smaller market') rather than a specific surprise they can picture."
  ],
  "judge": null,
  "prior_rejection": [],
@@ -137,5 +135,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T21:58:40Z"
+ "refiled": "2026-11-28T23:11:45Z"
 }

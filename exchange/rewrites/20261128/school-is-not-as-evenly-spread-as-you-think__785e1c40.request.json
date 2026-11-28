@@ -246,10 +246,16 @@
   }
  ],
  "held_for": [
-  "premise: brain: The hook is vague and the beats only list statistics without a concrete, surprising contradiction or stake for the viewer"
+  "thesis: seg1 ('Secondary Education') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Shifts to one country's dominance (India); doesn't follow from primary getting wider, and 'leans on one nation' isn't a ",
+  "thesis: seg2 ('Tertiary School Enrollment') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Tertiary growth is a separate 'and another level' fact; it doesn't happen because of or turn against India's share of se",
+  "thesis: seg3 ('Youth Literacy Rate') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Literacy is a different outcome measure; it is not caused by or opposed to tertiary growth, just another fact in the lis",
+  "thesis: seg4 ('Preprimary School Enrollment') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Preprimary enrollment is another stage added after literacy; no causal or contrasting link to the beat before it."
  ],
  "reasons": [
-  "premise: brain: The hook is vague and the beats only list statistics without a concrete, surprising contradiction or stake for the viewer"
+  "thesis: seg1 ('Secondary Education') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Shifts to one country's dominance (India); doesn't follow from primary getting wider, and 'leans on one nation' isn't a ",
+  "thesis: seg2 ('Tertiary School Enrollment') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Tertiary growth is a separate 'and another level' fact; it doesn't happen because of or turn against India's share of se",
+  "thesis: seg3 ('Youth Literacy Rate') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Literacy is a different outcome measure; it is not caused by or opposed to tertiary growth, just another fact in the lis",
+  "thesis: seg4 ('Preprimary School Enrollment') does not continue the story of the headline ('Education, School Enrollment, And Literacy Keep Expanding') — brain: Preprimary enrollment is another stage added after literacy; no causal or contrasting link to the beat before it."
  ],
  "judge": null,
  "prior_rejection": [],
@@ -283,5 +289,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T21:58:42Z"
+ "refiled": "2026-11-28T23:11:47Z"
 }

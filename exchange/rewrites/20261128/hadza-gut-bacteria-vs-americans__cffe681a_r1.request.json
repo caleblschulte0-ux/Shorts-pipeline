@@ -98,10 +98,10 @@
   }
  ],
  "held_for": [
-  "premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture; it merely states comparative facts without a specific stake or unexpected twist."
+  "premise: brain: The pitch is a flat comparison of three topics (bacteria count, fiber, antibiotics) with a vague hook ('why one gut community is far richer') that names no plain subject and no concrete stake or surprise for the viewer."
  ],
  "reasons": [
-  "premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture; it merely states comparative facts without a specific stake or unexpected twist."
+  "premise: brain: The pitch is a flat comparison of three topics (bacteria count, fiber, antibiotics) with a vague hook ('why one gut community is far richer') that names no plain subject and no concrete stake or surprise for the viewer."
  ],
  "judge": null,
  "prior_rejection": [
@@ -137,5 +137,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T21:58:41Z"
+ "refiled": "2026-11-28T23:11:45Z"
 }

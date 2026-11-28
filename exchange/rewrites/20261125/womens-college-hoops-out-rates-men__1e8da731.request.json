@@ -106,12 +106,10 @@
   }
  ],
  "held_for": [
-  "thesis: seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance is a separate metric, not a direct consequence of the viewership beat.",
-  "thesis: seg2 (\"Women's Basketball Rights\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Media rights increase is another fact, not shown to follow from the attendance beat."
+  "premise: brain: The pitch is a tidy 'women's basketball is growing' summary with no clear threat or contradiction, and its hook is vague (\"that year\"). The sources also mix NCAA viewership with WNBA attendance and rights, so the beats don't back up the 'women's NCAA catching up' premise."
  ],
  "reasons": [
-  "thesis: seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance is a separate metric, not a direct consequence of the viewership beat.",
-  "thesis: seg2 (\"Women's Basketball Rights\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Media rights increase is another fact, not shown to follow from the attendance beat."
+  "premise: brain: The pitch is a tidy 'women's basketball is growing' summary with no clear threat or contradiction, and its hook is vague (\"that year\"). The sources also mix NCAA viewership with WNBA attendance and rights, so the beats don't back up the 'women's NCAA catching up' premise."
  ],
  "judge": null,
  "prior_rejection": [],
@@ -145,5 +143,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T21:58:40Z"
+ "refiled": "2026-11-28T23:11:44Z"
 }

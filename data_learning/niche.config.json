@@ -40276,6 +40276,67 @@
    "words_by": "claude-retell",
    "retold": "retell/v4",
    "rewritten_at": "2026-11-28T14:14:12Z"
+  },
+  {
+   "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+   "title": "China Beats Everyone On Vocational pupils secondary education — By 4.2x",
+   "hook": "You'd guess Mexico leads on vocational pupils secondary education. It's China — 15.9 million to 3.8 million.",
+   "closing": "The numbers were public the whole time.",
+   "hashtags": [
+    "data",
+    "facts",
+    "statistics",
+    "shorts",
+    "worldbank"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "se_prm_uner_rank",
+     "params": {
+      "file": "se_prm_uner_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "1 · PRIMARY CHILDREN O",
+     "topic": "Primary children out of school",
+     "say": "Nigeria leads at 9.1 million; Ethiopia is 4.2 million."
+    },
+    {
+     "source": "offline",
+     "key": "se_sec_enrl_vo_rank",
+     "params": {
+      "file": "se_sec_enrl_vo_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · VOCATIONAL PUPILS ",
+     "topic": "Vocational pupils secondary education",
+     "say": "China leads at 15.9 million; India is 2.3 million."
+    },
+    {
+     "source": "offline",
+     "key": "ms_mil_mprt_kd_trend",
+     "params": {
+      "file": "ms_mil_mprt_kd_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · ARMS IMPORTS",
+     "topic": "Arms imports",
+     "say": "1972: 28720.0 million. 2025: 33327.0 million — 1.2 times higher."
+    },
+    {
+     "source": "offline",
+     "key": "sh_tbs_dtec_zs_trend",
+     "params": {
+      "file": "sh_tbs_dtec_zs_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "4 · TUBERCULOSIS CASE ",
+     "topic": "Tuberculosis case detection rate",
+     "say": "2000: 32 %, all forms. 2024: 78 %, all forms — 2.4 times higher."
+    }
+   ],
+   "words_by": "deterministic"
   }
  ]
 }

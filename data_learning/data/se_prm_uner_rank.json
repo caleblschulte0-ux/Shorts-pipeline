@@ -1,0 +1,38 @@
+{
+  "key": "se_prm_uner_rank",
+  "title": "Primary children out of school",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2025",
+  "insight_type": "rank",
+  "source": {
+    "name": "primary children out of school",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SE.PRM.UNER",
+    "officiality": "official",
+    "access_date": "2026-11-28"
+  },
+  "notes": "Fetched live from World Bank on 2026-11-28. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Nigeria",
+      "value": 9070702
+    },
+    {
+      "label": "China",
+      "value": 8248401
+    },
+    {
+      "label": "Pakistan",
+      "value": 5434996
+    },
+    {
+      "label": "Congo, Dem. Rep.",
+      "value": 5230149
+    },
+    {
+      "label": "Ethiopia",
+      "value": 4236782
+    }
+  ]
+}

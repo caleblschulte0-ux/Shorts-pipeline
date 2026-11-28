@@ -1,0 +1,38 @@
+{
+  "key": "se_sec_enrl_vo_rank",
+  "title": "Vocational pupils secondary education",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2019",
+  "insight_type": "rank",
+  "source": {
+    "name": "vocational pupils secondary education",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SE.SEC.ENRL.VO",
+    "officiality": "official",
+    "access_date": "2026-11-28"
+  },
+  "notes": "Fetched live from World Bank on 2026-11-28. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "China",
+      "value": 15927388
+    },
+    {
+      "label": "Indonesia",
+      "value": 4904031
+    },
+    {
+      "label": "Mexico",
+      "value": 3754609
+    },
+    {
+      "label": "Turkiye",
+      "value": 2713530
+    },
+    {
+      "label": "India",
+      "value": 2300769
+    }
+  ]
+}
