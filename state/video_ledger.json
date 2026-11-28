@@ -8607,6 +8607,106 @@
    "ending_type": "consequence",
    "franchise": "",
    "notes": "direction pass: kept existing validated scenes"
+  },
+  {
+   "slug": "tattoo-mainstream-shift",
+   "directed_at": "2026-11-28",
+   "video_id": null,
+   "topic_category": "society",
+   "hook_type": "inversion",
+   "hook_text": "Tattoos used to be a warning sign. Now they're just Tuesday.",
+   "words_first_10s": 21,
+   "scene_changes_before_5s": 3,
+   "depictions": [
+    "scene:illustrated+trend",
+    "mechanic:torso-ink-fill-duel",
+    "mechanic:skin-grid-more-than-one"
+   ],
+   "ending_type": "inversion",
+   "franchise": "Culture Shifts",
+   "notes": "Kept existing scenes; pre-render pass, no change",
+   "timeline": [
+    {
+     "t": 0,
+     "event": "hook",
+     "detail": "Tattoos used to be a warning sign. Now they're just Tuesday."
+    }
+   ]
+  },
+  {
+   "slug": "back-to-sleep-campaign-cut-sids",
+   "directed_at": "2026-11-28",
+   "video_id": null,
+   "topic_category": "body",
+   "hook_type": "stake",
+   "hook_text": "Your baby's sleeping position can be the difference between life and death.",
+   "words_first_10s": 22,
+   "scene_changes_before_5s": 3,
+   "depictions": [
+    "mechanic:crib-night-lights",
+    "scene:illustrated+comparison",
+    "mechanic:crib-census"
+   ],
+   "ending_type": "consequence",
+   "franchise": "Health Reversals",
+   "notes": "Kept existing scenes; pre-render pass, no change",
+   "timeline": [
+    {
+     "t": 0,
+     "event": "hook",
+     "detail": "Your baby's sleeping position can be the difference between life and death."
+    }
+   ]
+  },
+  {
+   "slug": "index-funds-own-corporate-america",
+   "directed_at": "2026-11-28",
+   "video_id": null,
+   "topic_category": "money",
+   "hook_type": "inversion",
+   "hook_text": "The biggest owners of corporate America aren't tycoons. They're index funds holding your money.",
+   "words_first_10s": 24,
+   "scene_changes_before_5s": 3,
+   "depictions": [
+    "mechanic:index-tiles-flip",
+    "mechanic:tower-owned-floors",
+    "scene:illustrated+rank"
+   ],
+   "ending_type": "inversion",
+   "franchise": "Who Owns It",
+   "notes": "Kept existing scenes; pre-render pass, no change",
+   "timeline": [
+    {
+     "t": 0,
+     "event": "hook",
+     "detail": "The biggest owners of corporate America aren't tycoons. They're index funds holding your money."
+    }
+   ]
+  },
+  {
+   "slug": "vinyl-beats-cd-sales-again",
+   "directed_at": "2026-11-28",
+   "video_id": null,
+   "topic_category": "culture",
+   "hook_type": "inversion",
+   "hook_text": "The format once declared dead now wins inside a much smaller market.",
+   "words_first_10s": 22,
+   "scene_changes_before_5s": 3,
+   "depictions": [
+    "scene:illustrated+comparison",
+    "mechanic:crate-records-drop-in",
+    "mechanic:streaming-tide-over-shelf"
+   ],
+   "ending_type": "consequence",
+   "franchise": "Culture Shifts",
+   "notes": "Kept existing scenes; pre-render pass, no change",
+   "timeline": [
+    {
+     "t": 0,
+     "event": "hook",
+     "detail": "The format once declared dead now wins inside a much smaller market."
+    }
+   ]
   }
  ],
  "entries": [

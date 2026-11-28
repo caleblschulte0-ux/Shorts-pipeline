@@ -3,21 +3,19 @@
  "brief": null,
  "scorecard": {
   "scores": {
-   "premise": 8,
-   "hook": 16,
-   "arc": 12,
-   "factual": 13,
-   "visual_proof": 10,
-   "payoff": 4,
+   "premise": 10,
+   "hook": 18,
+   "arc": 14,
+   "factual": 12,
+   "visual_proof": 12,
+   "payoff": 7,
    "voice": 4
   },
-  "total": 67,
-  "fatal": [
-   "missing_payoff"
-  ],
-  "weakest": "payoff",
-  "note": "Connect the closing to the opening more directly—clearly answer the hook’s question about the cost of pocket change rather than just asking if viewers miss the penny.",
-  "fp": "6709817af5937e37"
+  "total": 77,
+  "fatal": [],
+  "weakest": "premise",
+  "note": "Make the beats flow as a story rather than a list of stats to strengthen the narrative arc.",
+  "fp": "b8848bb8d9cb997d"
  },
  "storyboard": [
   {
@@ -28,25 +26,25 @@
   },
   {
    "window": "beat 0",
-   "ears": "The penny program lost 86 million dollars yearly. Ending production turns that recurring loss into savings.",
+   "ears": "The penny program lost 86 million dollars yearly. Ending production removes the loss that finally broke the coin's case.",
    "eyes": "a data picture (comparison)",
    "evidence": "United States Mint | US penny program: annual loss vs projected savings from ending it | https://www.usmint.gov/about/congressional-reports/annual-report | 2026-11-13"
   },
   {
    "window": "beat 1",
-   "ears": "The penny lasted 232 years. Its unusually long production run finally ends under mounting cost pressure.",
+   "ears": "The penny lasted 232 years. That long history still could not outweigh its recurring cost.",
    "eyes": "a data picture (rank)",
    "evidence": "United States Mint | Years in production before discontinued, selected US coins | https://www.usmint.gov/ | 2026-11-13"
   },
   {
    "window": "beat 2",
-   "ears": "A nickel costs 13.78 cents to produce. The next coin problem is already larger than its face value.",
+   "ears": "A nickel costs 13.78 cents to make. The penny's exit exposes the next coin already losing value.",
    "eyes": "a data picture (comparison)",
    "evidence": "United States Mint | Cost to produce one penny vs one nickel, 2024 | https://www.usmint.gov/about/congressional-reports/annual-report | 2026-11-13"
   },
   {
    "window": "closing",
-   "ears": "Ending the penny solves one coin loss while the nickel problem remains.",
+   "ears": "Ending the penny solves one coin loss while exposing the nickel's larger problem.",
    "eyes": "the last beat's finished picture",
    "evidence": "restates no new number"
   }
