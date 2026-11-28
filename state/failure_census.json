@@ -2,66 +2,52 @@
  "n_verdicts": 20,
  "classes": {
   "other": {
-   "count": 7,
+   "count": 9,
    "stories": {
-    "sports_tom_brady_ward_patrick": 2,
-    "sports_tom_brady_yard_fg_wins": 1,
-    "sports_kevin_durant_rooks_get_in": 1,
-    "sports_josh_hokit_s_ciryl_gane": 1,
-    "sports_tom_brady_aron_rodgers": 1,
-    "sports_aleksander_barkov_d_theft_auto": 1
+    "sports_tom_brady_aron_rodgers": 3,
+    "sports_aleksander_barkov_d_theft_auto": 1,
+    "sports_cody_garbrandt_t_will_be_on": 1,
+    "sports_josh_hokit_s_ciryl_gane": 2,
+    "sports_stan_van_gundy_ying_gta_ian": 1,
+    "sports_kirk_herbstreit_mpares_aaron": 1
    },
    "timestamps": [
-    "2026-11-27T11:46:55+00:00",
-    "2026-11-27T11:49:03+00:00",
-    "2026-11-27T11:51:14+00:00",
-    "2026-11-27T12:24:48+00:00",
-    "2026-11-27T12:43:34+00:00",
     "2026-11-27T13:32:45+00:00",
-    "2026-11-27T20:45:32+00:00"
+    "2026-11-27T20:45:32+00:00",
+    "2026-11-28T12:11:19+00:00",
+    "2026-11-28T12:24:18+00:00",
+    "2026-11-28T12:33:11+00:00",
+    "2026-11-28T12:39:47+00:00",
+    "2026-11-28T12:48:32+00:00",
+    "2026-11-28T13:43:20+00:00",
+    "2026-11-28T13:46:48+00:00"
    ],
    "examples": [
-    "unreadable: At hook@0.3, hook@1.5, mid0, mid3, mid4, mid5 and payoff@-0.4 our line 'Every sound Tom Brady made in Eagles vs. Cowboys' sits on top of the broadcast score bug (Eagles and Cowboys logos, ",
-    "unreadable: OUR line 'The sounds of Tom Brady \ud83d\ude02' is printed directly over the broadcast scorebug in hook@0.3, hook@2.2, mid0, mid5 and payoff@-0.4. It collides with the '2ND & 6' and '4TH & 11 :16 59 ",
-    "unreadable: In every frame from hook@0.3 to payoff@-0.4 our line 'Brady calls a 60 yard game winner' sits on top of the broadcast scorebug ('4TH & 11', '60 YD ATTEMPT', the score). In mid4 it also lan"
+    "unreadable: hook@0.3 to mid4: our line \"Brady responds to Rodgers on McCarthy\" sits directly under the source's own burned-in karaoke captions (\"THINK IN RESPONSE\"), so two caption layers stack over B",
+    "unreadable: In mid3 (t=18.34s) and mid4 (t=23.62s) our line 'Barkov on what injury did to him' is printed on top of the broadcast's own SHOOTOUT score bar: 'injury did to him' sits over 'SHOOTOUT RD: ",
+    "unreadable: hook@0.3, mid1, mid2, mid3: our line 'Brady defends the locker room' sits right under the source's own burned-in caption ('AND THAT'S ONE', 'YOU'RE FIGHTING WITH'). It is printed over the "
    ],
    "recurred_after_fix": false
   },
   "junk_imagery": {
-   "count": 7,
+   "count": 6,
    "stories": {
-    "sports_luka_doncic_ake_his_time": 1,
-    "sports_dylan_larkin_larkin_as_he": 1,
-    "sports_kevin_durant_rooks_get_in": 2,
-    "sports_josh_hokit_s_ciryl_gane": 2,
-    "sports_tom_brady_aron_rodgers": 1
+    "sports_tom_brady_aron_rodgers": 3,
+    "sports_cody_garbrandt_t_will_be_on": 1,
+    "sports_josh_hokit_s_ciryl_gane": 2
    },
    "timestamps": [
-    "2026-11-27T12:06:02+00:00",
-    "2026-11-27T12:08:12+00:00",
-    "2026-11-27T12:22:14+00:00",
-    "2026-11-27T12:24:48+00:00",
-    "2026-11-27T12:43:34+00:00",
-    "2026-11-27T12:49:43+00:00",
-    "2026-11-27T13:32:45+00:00"
+    "2026-11-27T13:32:45+00:00",
+    "2026-11-28T12:11:19+00:00",
+    "2026-11-28T12:24:18+00:00",
+    "2026-11-28T12:33:11+00:00",
+    "2026-11-28T12:39:47+00:00",
+    "2026-11-28T13:46:48+00:00"
    ],
    "examples": [
-    "junk_imagery: hook@1.5, mid0, mid2, mid4, mid5: the speaker is a reporter in a thin letterboxed strip about 80px tall. Luka never appears and Reaves only shows up in generic game B-roll (mid1, mid3), ",
-    "junk_imagery: mid3-payoff@-0.4 (8.8-14.6s) show wide broadcast play, then an empty zone and a lone goalie under a cropped 'er Eats' TV graphic. No crowd is shown chanting and Larkin is not framed. Onl",
-    "junk_imagery: payoff@-0.4: the only frame showing the nose-to-nose has Durant cropped to a sliver of shoulder and the back of his head at the right edge. The hook frames (hook@0.3-2.2) show Brooks sho"
-   ],
-   "recurred_after_fix": false
-  },
-  "empty_void": {
-   "count": 1,
-   "stories": {
-    "sports_luka_doncic_ake_his_time": 1
-   },
-   "timestamps": [
-    "2026-11-27T12:06:02+00:00"
-   ],
-   "examples": [
-    "empty_void: hook@0.3 is mostly black above and below a thin strip. In hook@1.5, mid0, mid2, mid4, mid5 and payoff@-0.4, roughly 85% of the frame is a huge blurred, pixelated enlargement of the reporte"
+    "junk_imagery: hook@0.3 through mid2: a repost of another channel's edit (\"SM HIGHLIGHTS\" watermark), with the same broadcast stacked twice in a split screen. In the top panel Brady is cut off at the r",
+    "junk_imagery: hook@0.3\u2013mid0: a repost of another channel's edit ('SM HIGHLIGHTS' watermark) with the same booth footage stacked twice, top and bottom, as a video inside a video. Brady is cut in half a",
+    "junk_imagery: hook@0.3 through payoff@-0.4: the bottom half of every frame is a restream layout, with another creator's webcam (a man at a mic, right) beside a still photo of Garbrandt with the belt u"
    ],
    "recurred_after_fix": false
   },
@@ -86,7 +72,7 @@
    "max": 3
   },
   "data_demo": {
-   "median": 3,
+   "median": 2,
    "min": 1,
    "max": 4
   },
@@ -108,34 +94,34 @@
   "payoff": {
    "median": 1,
    "min": 0,
-   "max": 2
+   "max": 1
   },
   "temporal_craft": {
    "median": 3,
-   "min": 2,
+   "min": 3,
    "max": 3
   }
  },
  "scores": [
-  70,
-  66,
-  66,
-  87,
-  79,
-  49,
-  53,
-  66,
-  62,
-  57,
-  66,
-  49,
-  87,
-  62,
   66,
   62,
   45,
   62,
   57,
+  79,
+  45,
+  83,
+  57,
+  62,
+  62,
+  62,
+  70,
+  70,
+  66,
+  53,
+  62,
+  45,
+  83,
   79
  ]
 }
