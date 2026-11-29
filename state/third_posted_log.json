@@ -23432,13 +23432,50 @@
       "director_cut": true
     },
     "clip-20261129-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/BreakableDignifiedOwlNononoCat-9DqFo8SETPO5BY7C",
-      "story_key": null,
-      "streamer": "moistcr1tikal",
+      "url": "https://youtube.com/shorts/zwCqFNpAZbw",
       "title": "Moistcr1Tikal Gets Handsy While Playing Pool Boy And Charlie Can't Stop",
       "kind": "twitch_clip",
-      "ts": "2026-11-29T12:28:02.481596+00:00",
+      "ts": "2026-11-29T12:28:12.165036+00:00",
+      "uploaded_at": "2026-11-29T12:28:12.165051+00:00",
+      "publish_at": "2026-11-29T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261129-moistcr1tikal-gets-handsy-while-playing-pool-boy-405d0513",
+        "tiktok": "queued for 2026-11-29T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/BreakableDignifiedOwlNononoCat-9DqFo8SETPO5BY7C",
+      "streamer": "moistcr1tikal",
+      "series": "chaos",
+      "hook": "Charlie gets handsy with the pool boy \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 7261,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 28.5
+      },
+      "director_cut": true
+    },
+    "rejected-smellycarefultildessssss-ojbdcaoknjtvgjbf": {
+      "source_url": "https://www.twitch.tv/pikabooirl/clip/SmellyCarefulTildeSSSsss-ojbDcaOknjtvgJBF",
+      "streamer": "pikabooirl",
+      "title": "Christmas Tree for the Stream!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Setup talk, tree reveal, no drama)",
+      "ts": "2026-11-29T12:28:52.549752+00:00"
+    },
+    "clip-20261129-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tminnzy/clip/FineGlutenFreePlumberRedCoat-AohGQY2Z95W_bCXV",
+      "story_key": null,
+      "streamer": "tminnzy",
+      "title": "Tminnzy Loses Control Of His Car In GTA 6 And Tries To Slide Cancel",
+      "kind": "twitch_clip",
+      "ts": "2026-11-29T12:34:19.476016+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
