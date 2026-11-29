@@ -46,6 +46,16 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    thing on his palm through those points ("chest", "show", "up", "out", "low", or a world point within his reach
    such as a table top), called BEFORE `s.act(...)`; then `s.happens(..., moves=[thing])`. A beat where he only
    looks, shrugs and reacts is the defect. Fix what the stills show. Two looks a shot, three at most; a shot that still fails loses its hardest element.
+   **Then a STRANGER looks (`daily/look.py`, 2026-11-29).** You know what every prop is meant to be, so your own eye
+   passes a white blob as a hailstone: the hailstone short was rendered in full twice in one night (52, then 65) for
+   defects its stills already showed. Push `.github/triggers/data3d_look` (`story=<slug>`, a new `rev=`); in about
+   ten minutes `preview-renders:data3d/<slug>/look/look.json` holds the showrunner's own read of four stills a shot:
+   what it sees, whether each thing the line names is visible, what it READS AS, whether the size reads, and a fix.
+   Fix every problem it names and look again, three looks at most, BEFORE step 5. What the picture must hold, learned
+   the hard way: the thing the story is about is the biggest prop in the frame and never behind his hand; a size is
+   shown against a familiar thing in the same still, both at the same scale-up (he is a cartoon: at true size a
+   pineapple reads as an egg, so scale the story's props about 2x together); a made prop has a real surface (bump,
+   colour variation, parts), never one smooth colour; what the line says happens is seen happening.
 5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`. It voices, renders every
    shot, assembles, and puts `data3d_short.mp4` on the `preview-renders` branch under `data3d/<slug>/`.
 6. **Deliver.** Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
