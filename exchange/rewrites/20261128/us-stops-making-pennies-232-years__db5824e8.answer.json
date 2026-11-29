@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "us-stops-making-pennies-232-years__db5824e8",
+  "slug": "us-stops-making-pennies-232-years",
+  "by": "chatgpt",
+  "written_at": "2026-11-29T12:18:48Z",
+  "title": "Coin Costs Killed The Penny And Exposed The Nickel",
+  "hook": "The penny survived centuries, then its own price finally ended it.",
+  "closing": "Removing one money-losing coin makes the nickel's even larger production loss impossible to ignore.",
+  "question": "Should the nickel go next?",
+  "segments": [
+    {
+      "topic": "Coin Annual Loss",
+      "say": "Making pennies lost 86 million dollars yearly. That recurring bill finally made tradition too expensive to defend."
+    },
+    {
+      "topic": "Coin Cost Legacy",
+      "say": "The penny survived 232 years. Its extraordinary run shows how long habit can delay a costly decision."
+    },
+    {
+      "topic": "Coin Cost Warning",
+      "say": "A nickel costs 13.78 cents to make. Once the penny went, the next money-losing coin became obvious."
+    }
+  ]
+}
