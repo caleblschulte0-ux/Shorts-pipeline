@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 844,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 844,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 28.133,
+ "bytes": 10645858,
+ "last_word_s": 27.035,
+ "tts": {
+  "engine": "speechify",
+  "voice": null,
+  "why_not_elevenlabs": "ELEVENLABS_API_KEY is not set",
+  "why_not_chatterbox": "not installed in this run",
+  "why_not_gemini": "a line came out at 4.8 words/s"
+ },
+ "lines": [
+  "The biggest hailstone in Texas history was the size of a pineapple, and the man who found it threw it away.",
+  "A storm chaser found it in a ditch with hail still falling, and at first he thought it was a jug of milk.",
+  "He had no ruler, so he set an empty energy drink can beside it and took a picture.",
+  "But it was melting fast and he had no cooler, so he tossed it back and drove on.",
+  "Two years later, experts measured that photo and made it the state record, seven inches wide. Would you have kept it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.6233130000000005
+  ],
+  [
+   5.6233130000000005,
+   11.070209
+  ],
+  [
+   11.070209,
+   15.930563
+  ],
+  [
+   15.930563,
+   20.806834
+  ],
+  [
+   20.806834,
+   27.497021999999998
+  ]
+ ]
+}

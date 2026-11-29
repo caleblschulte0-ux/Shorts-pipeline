@@ -1,0 +1,115 @@
+{
+  "score": 52,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 1,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are consistent 3D renders (field, road, room); no stray stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data plays the storm chaser: he holds the stone (hook@0.3), holds it beside a can (mid2) and holds up the photo with a ruler (mid4). These are weak bits, but they are tied to the story."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background. The issue is the opposite: the 7-inch size is never shown at all."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Code measured longest_static_s 0.0, and the poses and camera change from frame to frame."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a full-bleed environment, and dark_fraction is 0.0."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook text block and the caption chunks ('RULER, SO HE', 'WIDE. WOULD YOU') are high contrast and legible, with none cut off."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 84
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.073,
+    "effective_fps": 22.3,
+    "max_dup_run": 7,
+    "measured": true,
+    "frozen_ratio": 0.003,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 2,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.46,
+    "max_dup_at_s": 15.5,
+    "duration_s": 28.12
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "scale_not_shown",
+    "visible_evidence": "mid2: Data holds the white stone against his chest with a can hidden behind it. You barely see the can, and the stone is about the size of his hand, nowhere near pineapple size. There is no side-by-side comparison you can read.",
+    "root_cause": "The story is entirely about SIZE (pineapple, 7 inches, can as a ruler), but the hailstone is modelled about egg-sized and the can comparison is hidden by Data's hands, so the picture contradicts the claim.",
+    "repair_goal": "Put the hailstone on the ditch ground beside an upright energy drink can, both clearly visible at phone size. Make the stone visibly much wider than the can (about 7 in vs 2.6 in), with Data kneeling to set the can down and raise a phone to snap the photo, and the shutter flashing as the beat lands."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Hailstones scatter on a field, but there is no ditch, no falling hail and no milk-jug-sized stone. The stones are egg-sized."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 0,
+      "note": "The can-for-scale idea is right for this story, but the can is hidden behind the stone and Data's hands, so no size reads."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Data just holds a small stone in a sunny field. No visible melting, no toss, no drive away."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Data holds up a photo with a ruler under it, which ties to the record measurement. But the photo is a tiny grey icon and the 7-inch width never reads."
+    }
+  ],
+  "one_line": "A story about the record SIZE of a hailstone never shows its size: the stone is egg-sized in Data's hand, and the can and ruler meant to give scale are hidden or tiny.",
+  "problems": [
+    "The hailstone is modelled about egg-sized throughout (hook@0.3, mid1, mid3), which contradicts 'size of a pineapple' and '7 inches wide'.",
+    "seg1 (mid2): the energy drink can used for scale is hidden behind the stone and Data's hands.",
+    "seg0 (mid1): no ditch, no hail falling, no milk-jug comparison, just scattered small stones on a field.",
+    "seg2 (mid3): 'melting fast' and 'tossed it back' are not shown. Data simply holds the stone.",
+    "Closing (mid4, payoff@-0.4): the measured photo is a small grey icon, the 7-inch record never reads visually, and in the final frame Data's head covers the photo."
+  ],
+  "fixes": [
+    "Scale the hailstone to about 7 in against Data's body (two hands, heavy, like a pineapple) in every scene.",
+    "seg1: stone and upright can on the ground side by side, clearly visible, with Data photographing them.",
+    "seg0: the stone in a ditch with hail falling, set beside a milk jug so the 'thought it was a jug of milk' gag reads.",
+    "seg2: show meltwater dripping and shrinking, then Data tossing it into the ditch and walking to a car.",
+    "Closing: a large photo with a 7-inch ruler sweeping across the stone, and Data's head kept off the photo at the end."
+  ]
+}
