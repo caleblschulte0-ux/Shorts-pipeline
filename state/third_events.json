@@ -5526,7 +5526,7 @@
         "vodmine://2915383492/978-1218"
       ],
       "published_versions": [],
-      "last_updated": "2026-11-06"
+      "last_updated": "2026-11-29"
     },
     "emjayplayss-about-beard-2026w44": {
       "event_id": "emjayplayss-about-beard-2026w44",
@@ -6516,7 +6516,73 @@
       "published_versions": [
         "story-87ed5e968f0926b1"
       ],
-      "last_updated": "2026-11-28"
+      "last_updated": "2026-11-29"
+    },
+    "forsen-alright-forsen-2026w45": {
+      "event_id": "forsen-alright-forsen-2026w45",
+      "people": [
+        "forsen"
+      ],
+      "actions": [
+        "alright",
+        "forsen",
+        "woman",
+        "youtube"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-11-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920260555/1515-1755",
+        "https://www.twitch.tv/forsen/clip/ScrumptiousDrabAirGuitarDendiFace-h8bMAL3pSugQ7X82",
+        "vodmine://2920260555/1762-2002"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-11-29"
+    },
+    "yutapongo-gameplay-garbl-2026w48": {
+      "event_id": "yutapongo-gameplay-garbl-2026w48",
+      "people": [
+        "yutapongo"
+      ],
+      "actions": [
+        "gameplay",
+        "garbl",
+        "league",
+        "legend"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-11-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2938309776/17597-17837",
+        "https://www.twitch.tv/yutapongo/clip/CrunchyBusySpindleHeyGirl--o6MqhArz4xjAi6z",
+        "vodmine://2938309776/17894-18134"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-11-29"
+    },
+    "marlon-about-cheese-2026w45": {
+      "event_id": "marlon-about-cheese-2026w45",
+      "people": [
+        "marlon"
+      ],
+      "actions": [
+        "about",
+        "cheese",
+        "five",
+        "progress"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-11-29",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-11-29"
     }
   }
 }
