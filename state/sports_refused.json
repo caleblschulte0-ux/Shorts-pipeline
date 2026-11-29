@@ -11,6 +11,10 @@
   "n": 2,
   "why": "too short: the post runs 11.4s (< 15s)"
  },
+ "https://www.reddit.com/r/CFB/comments/1y7vup7/auerbach_ryan_day_mic_drop_remember_we_beat_the": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CollegeBasketball/comments/1xse798/a_guy_is_sleeping_in_the_rafters_near_the_end_of": {
   "n": 2,
   "why": "too short: the post runs 11.3s (< 15s)"
@@ -86,6 +90,10 @@
  "https://www.reddit.com/r/baseball/comments/1y4cqi6/bernie_brewer_showed_up_and_showed_out_in": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/baseball/comments/1y7r2b6/the_venezuelan_street_vendor_whom_william": {
+  "n": 2,
+  "why": "no sound: the post has no audio track"
  },
  "https://www.reddit.com/r/hockey/comments/1xse0o6/celebrini_showing_off_his_soccer_moves": {
   "n": 2,
@@ -191,6 +199,14 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1y7f1jz/luka_don\u010di\u0107_i_just_threw_my_wristband_like_i_do": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nba/comments/1y7qxhw/highlight_lebrons_interaction_with_a_pacers_fan": {
+  "n": 2,
+  "why": "too short: the post runs 14.7s (< 15s)"
+ },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
   "why": "too short: the post runs 7.6s (< 15s)"
@@ -264,6 +280,10 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nfl/comments/1y770l9/highlight_steeler_fans_cheer_we_want_ice_cream": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1y774vu/highlight_jalen_ramsey_on_how_the_locker_room": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
