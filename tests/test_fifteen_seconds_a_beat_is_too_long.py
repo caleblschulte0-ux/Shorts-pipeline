@@ -154,7 +154,7 @@ class TheGateHoldsAndTheMailboxAsks(unittest.TestCase):
 
     def test_post_stories_tightens_before_the_gate(self):
         src = (ROOT / "scripts/post_stories.py").read_text()
-        self.assertLess(src.index("_pacing.tighten(sc"), src.index("pre = _eg.pre_render_verdict(sc)"))
+        self.assertLess(src.index("_pacing.tighten(sc"), src.index("pre = _eg.judged(sc"))
         self.assertIn('facts["beat_s_max"]', src)
 
 
