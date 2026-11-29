@@ -23578,6 +23578,15 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (Viewing chat photos; needs context)",
       "ts": "2026-11-29T12:47:02.834344+00:00"
+    },
+    "rejected-tiredyawningkeyboardcharliebitme-p3etcatt1wjhsodx": {
+      "source_url": "https://www.twitch.tv/sodapoppin/clip/TiredYawningKeyboardCharlieBitMe-p3ETCATT1WjHsodx",
+      "streamer": "sodapoppin",
+      "title": "Sodapoppin ANNOUNCES his dislike of clippping culture",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (streamer talking opinion, no visible eve)",
+      "ts": "2026-11-29T12:52:58.468009+00:00"
     }
   }
 }

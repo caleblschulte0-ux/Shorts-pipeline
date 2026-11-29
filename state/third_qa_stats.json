@@ -3,303 +3,6 @@
     {
       "date": "20261121",
       "dry_run": false,
-      "ts": "2026-11-21T13:10:15+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 9,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 133,
-        "with_retention": 111,
-        "with_curve": 14,
-        "fetched_at": "2026-11-21T08:46:10.588826+00:00"
-      },
-      "brain": {
-        "ok": 20,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:lospollostv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:forsen": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:shylily": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:kyedae": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:sykkuno": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261121-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261121-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.7,
-              "why": "Searched name, GTA 6, vague title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA6 reaction, but sexual content, age-r",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ishowspeed GTA 6 Clip Has Chat Going Wild"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "Word caption is clipped at the right edge at 14.7s ('Yeah looking')",
-                "The 7.0s frame is an empty pool scene with no person, but it is brief",
-                "The hook card sits over the shirt on the face-cam frames, which is minor and does not cover his face"
-              ]
-            }
-          },
-          "took_s": 183.1
-        },
-        {
-          "slug": "clip-20261121-3",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about 16% of the canvas height. The rest is a large blurred area. This is far below t; vision: The in-game character and the streamer webcam are tiny and har",
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "IShowSpeed searched name, visible antics",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "GTA6 outfit browsing, no real event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ishowspeed Picks His Outfit And Says Chat Is Fired Up \ud83d\udd25"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.85,
-              "problems": [
-                "The sharp picture is a thin strip, about 16% of the canvas height. The rest is a large blurred area. This is far below t",
-                "The in-game character and the streamer webcam are tiny and hard to read on a phone. The subject is small and lost.",
-                "The blurred padding is a magnified crop of a character's body in a bodysuit. It dominates the frame and is suggestive, w",
-                "The clip is a static dressing-room menu with little action, and the hook card does not match what is visible. The framin"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 98.6
-        },
-        {
-          "slug": "clip-20261121-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, searched name CaseOh",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA 6 overpass body-dropping, dark-comed",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Caseoh Warns Chat Not To Snitch After Hearing About A Homicide Report"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Face is cropped slightly at the top in some frames, and one frame (12.7s) is zoomed tighter than the rest",
-                "A large dark area sits at the bottom, with only the hook text and captions in it",
-                "The gameplay region is fairly small",
-                "Hook card and caption text do not cover the face or the main action"
-              ]
-            }
-          },
-          "took_s": 217.4
-        },
-        {
-          "slug": "clip-20261121-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261121-6",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 134,
-                "refused_shown": 6,
-                "scouted": [],
-                "vod_arcs": 336,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2926,
-                "pool_with_vod": 2037,
-                "arc_sizes": [
-                  5,
-                  3,
-                  6,
-                  4,
-                  6,
-                  5,
-                  2,
-                  4,
-                  4,
-                  3
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "yololaryy@momentamericansmallramendendiface-apc4bgbszgqaunls",
-                  "outcome": "already_refused",
-                  "why": "2026-11-19: director judged: not a story \u2014 The three sources are one broadcast of yololaryy promoting a spin-the-wheel for 5 subs. No spin happens in any of them. The befor"
-                },
-                {
-                  "cluster": "illojuan@momentinexpensivepricklypigfeelsbadman-ref7s7hxbfk0",
-                  "outcome": "already_refused",
-                  "why": "2026-11-20: director judged: not a story \u2014 The popular clip is 8 seconds of illojuan with the GTA V map open. His on-screen subtitles say he was banned from a chat and 'loo"
-                },
-                {
-                  "cluster": "kaicenat@momentexquisiteinnocentgaragepoooound-mldj-ot7fg9jj",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 830.8
-        }
-      ]
-    },
-    {
-      "date": "20261121",
-      "dry_run": false,
       "ts": "2026-11-21T18:07:04+00:00",
       "feedback": {
         "snapshot": true,
@@ -6164,6 +5867,171 @@
             }
           },
           "took_s": 17.5
+        }
+      ]
+    },
+    {
+      "date": "20261129",
+      "dry_run": false,
+      "ts": "2026-11-29T12:52:58+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 136,
+        "with_retention": 98,
+        "with_curve": 15,
+        "fetched_at": "2026-11-29T08:54:14.222670+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:lospollostv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:erobb221": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:brucedropemoff": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nymn": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:kyedae": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:timthetatman": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:pokimane": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261129-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-6",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (streamer talking opinion, no visible eve)",
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "named streamer opinion, little visible e",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "streamer talking opinion, no visible eve",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 21.3
         }
       ]
     }
