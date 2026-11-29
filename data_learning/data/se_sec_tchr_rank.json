@@ -1,0 +1,38 @@
+{
+  "key": "se_sec_tchr_rank",
+  "title": "Teachers secondary education",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2025",
+  "insight_type": "rank",
+  "source": {
+    "name": "teachers secondary education",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SE.SEC.TCHR",
+    "officiality": "official",
+    "access_date": "2026-11-29"
+  },
+  "notes": "Fetched live from World Bank on 2026-11-29. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "China",
+      "value": 7407613
+    },
+    {
+      "label": "India",
+      "value": 7313857
+    },
+    {
+      "label": "Pakistan",
+      "value": 2039727
+    },
+    {
+      "label": "United States",
+      "value": 1742428
+    },
+    {
+      "label": "Indonesia",
+      "value": 1353459
+    }
+  ]
+}

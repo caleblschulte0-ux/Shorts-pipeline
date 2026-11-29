@@ -1,0 +1,48 @@
+{
+  "key": "ms_mil_xpnd_zs_trend",
+  "title": "Military expenditure",
+  "unit": "% of general government expenditure",
+  "geography": "World",
+  "time_coverage": "1995-2024",
+  "insight_type": "trend",
+  "source": {
+    "name": "Military expenditure",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/MS.MIL.XPND.ZS",
+    "officiality": "official",
+    "access_date": "2026-11-29"
+  },
+  "notes": "Fetched live from World Bank on 2026-11-29. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1995",
+      "value": 5.15,
+      "period": "1995"
+    },
+    {
+      "label": "2005",
+      "value": 6.98,
+      "period": "2005"
+    },
+    {
+      "label": "2010",
+      "value": 6.67,
+      "period": "2010"
+    },
+    {
+      "label": "2014",
+      "value": 6.32,
+      "period": "2014"
+    },
+    {
+      "label": "2019",
+      "value": 6.09,
+      "period": "2019"
+    },
+    {
+      "label": "2024",
+      "value": 6.63,
+      "period": "2024"
+    }
+  ]
+}

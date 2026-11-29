@@ -1,0 +1,48 @@
+{
+  "key": "se_prm_tchr_trend",
+  "title": "Teachers primary education",
+  "unit": "",
+  "geography": "World",
+  "time_coverage": "1972-2024",
+  "insight_type": "trend",
+  "source": {
+    "name": "teachers primary education",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SE.PRM.TCHR",
+    "officiality": "official",
+    "access_date": "2026-11-29"
+  },
+  "notes": "Fetched live from World Bank on 2026-11-29. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1972",
+      "value": 15421248,
+      "period": "1972"
+    },
+    {
+      "label": "1982",
+      "value": 19645512,
+      "period": "1982"
+    },
+    {
+      "label": "1993",
+      "value": 23007564,
+      "period": "1993"
+    },
+    {
+      "label": "2003",
+      "value": 25999980,
+      "period": "2003"
+    },
+    {
+      "label": "2014",
+      "value": 30920744,
+      "period": "2014"
+    },
+    {
+      "label": "2024",
+      "value": 34104248,
+      "period": "2024"
+    }
+  ]
+}

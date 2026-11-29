@@ -67,6 +67,7 @@
   "MS.MIL.MPRT.KD",
   "MS.MIL.TOTL.TF.ZS",
   "MS.MIL.XPND.CD",
+  "MS.MIL.XPND.ZS",
   "SE.ADT.1524.LT.FE.ZS",
   "SE.ADT.1524.LT.ZS",
   "SE.ADT.LITR.FE.ZS",
@@ -76,6 +77,7 @@
   "SE.PRM.ENRL",
   "SE.PRM.ENRL.TC.ZS",
   "SE.PRM.ENRR",
+  "SE.PRM.TCHR",
   "SE.PRM.UNER",
   "SE.SEC.ENRL",
   "SE.SEC.ENRL.GC",
@@ -84,6 +86,7 @@
   "SE.SEC.ENRL.VO",
   "SE.SEC.ENRR",
   "SE.SEC.PROG.ZS",
+  "SE.SEC.TCHR",
   "SE.TER.ENRL.TC.ZS",
   "SE.TER.ENRR",
   "SE.TER.TCHR.FE.ZS",
@@ -167,6 +170,7 @@
   "SE.PRM.AGES",
   "SE.PRM.DURS",
   "SE.PRM.ENRL.FE.ZS",
+  "SE.PRM.TCAQ.ZS",
   "SE.PRM.TENR",
   "SE.PRM.UNER.ZS",
   "SE.SEC.AGES",
@@ -174,6 +178,7 @@
   "SE.SEC.ENRL.FE.ZS",
   "SE.SEC.ENRL.LO.TC.ZS",
   "SE.SEC.ENRL.VO.FE.ZS",
+  "SE.SEC.TCAQ.ZS",
   "SE.SEC.UNER.LO.ZS",
   "SE.XPD.PRIM.ZS",
   "SE.XPD.SECO.ZS",
@@ -229,5 +234,5 @@
   "ST.INT.XPND.CD": 2,
   "ST.INT.XPND.MP.ZS": 2
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
