@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-11-29T12:18:48Z",
+  "title": "Global Progress Still Leaves Huge Gaps Behind",
+  "hook": "The world built bigger systems without solving every basic need.",
+  "closing": "Scale matters only when education, security, and health gains reach the same people.",
+  "question": "Which gap matters most?",
+  "segments": [
+    {
+      "topic": "Global School Gap",
+      "say": "Nigeria has 9,070,702 primary-age children out of school. Global systems can expand while millions still miss the first step."
+    },
+    {
+      "topic": "Global Vocational Scale",
+      "say": "China has 15,927,388 vocational secondary pupils. Training at that scale can reshape an entire workforce."
+    },
+    {
+      "topic": "Global Arms Demand",
+      "say": "Arms imports reached 33,327,000,000 in 2025. Global investment still flows heavily toward security instead of human development."
+    },
+    {
+      "topic": "Global TB Detection",
+      "say": "Tuberculosis detection reached 78 percent in 2024. Health systems improved, yet finding every case remains unfinished."
+    }
+  ]
+}
