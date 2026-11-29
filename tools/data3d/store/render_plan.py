@@ -179,12 +179,20 @@ def _gh(path, jq, pages=False):
     return [l for l in p.stdout.splitlines() if l.strip()]
 
 
-def find_reuse(repo, this_run, keys, workflow="data3d_render.yml", look_back=40):
+def find_reuse(repo, this_run, keys, workflow="data3d_render.yml", look_back=40, branch=""):
     """{shot: (run, key)} for each shot an earlier run of this workflow still holds under today's key"""
+    from urllib.parse import urlencode
+
     found = {}
-    runs = _gh(f"repos/{repo}/actions/workflows/{workflow}/runs?per_page={look_back}", ".workflow_runs[].id")[:look_back]
+    query = {"per_page": look_back}
+    if branch:
+        query["branch"] = branch
+    runs = _gh(f"repos/{repo}/actions/workflows/{workflow}/runs?{urlencode(query)}",
+               ".workflow_runs[].id")[:look_back]
     for run in runs:
-        if str(run) == str(this_run) or len(found) == len(keys):
+        if len(found) == len(keys):
+            break
+        if str(run) == str(this_run):
             continue
         names = _gh(f"repos/{repo}/actions/runs/{run}/artifacts?per_page=100", ".artifacts[]|select(.expired|not)|.name", pages=True)
         for n, k in keys.items():
@@ -216,7 +224,8 @@ def main(argv):
         why = "fresh=1: nothing reused"
     elif repo:
         try:
-            reuse = {n: r for n, r in find_reuse(repo, run, keys).items() if n not in reshoot}
+            reuse = {n: r for n, r in find_reuse(repo, run, keys, workflow=e.get("REUSE_WORKFLOW") or "data3d_render.yml",
+                                                   branch=e.get("GITHUB_REF_NAME", "")).items() if n not in reshoot}
             why = f"unchanged shots reused: {sorted(reuse)}" if reuse else "no earlier run holds a shot under today's key"
         except Exception as ex:                              # no lookup is no reuse: render it
             why = f"no reuse lookup ({ex}): render every shot"

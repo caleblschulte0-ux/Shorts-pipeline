@@ -352,8 +352,9 @@ jobs:
           sys.path.insert(0, '.')
           from scripts import showrunner_review as sr
           s = json.load(open('../branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json'))
-          ctx = {"slug": s["slug"], "title": s.get("title", ""), "hook": s["lines"][0], "closing": s["lines"][-1],
-                 "segments": s["lines"][1:-1], "style_arm": "3d"}
+          sys.path.insert(0, '../branch/tools/data3d/daily')
+          from ship import review_context     # the judge samples each beat inside its own narration window, not an even sweep
+          ctx = review_context(s, json.loads(Path('../art/narration/narration.json').read_text()))
           v = sr.review_video(Path('../out/data3d_short.mp4'), context=ctx)
           Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
           print("SHOWRUNNER (preview)", v.get("verdict"), v.get("score"), v.get("summary") or v.get("reason"))

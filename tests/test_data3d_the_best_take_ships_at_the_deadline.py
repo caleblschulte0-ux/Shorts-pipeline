@@ -46,3 +46,43 @@ def test_the_ship_workflow_asks_the_rule_and_never_posts():
 
 def test_lava_has_had_its_rounds():
     assert ship.owed("lava") == []
+
+
+def test_review_samples_the_rendered_middle_shots_under_the_matching_segment_labels():
+    script = {"slug": "hailstone", "lines": ["hook", "ditch", "can", "throw", "closing"]}
+    windows = [[0, 5.6], [5.6, 11.07], [11.07, 15.93], [15.93, 20.81], [20.81, 27.5]]
+    narration = {"slug": "hailstone", "lines": script["lines"], "windows": windows}
+    context = ship.review_context(script, narration)
+    assert context["segments"] == ["ditch", "can", "throw"]
+    assert context["manifest"]["segment_windows"] == windows[1:-1]
+
+
+def test_a_previous_narration_cannot_silently_voice_an_edited_script():
+    import pytest
+
+    script = {"slug": "hailstone", "lines": ["new hook", "closing"]}
+    with pytest.raises(ValueError, match="different story or script revision"):
+        ship.review_context(script, {"slug": "hailstone", "lines": ["old hook", "closing"],
+                                     "windows": [[0, 4], [4, 8]]})
+
+
+def test_the_delivery_artifact_is_saved_before_optional_vision_review():
+    import yaml
+
+    workflow = ROOT / ".github" / "workflows" / "data3d_ship.yml"
+    steps = yaml.safe_load(workflow.read_text())["jobs"]["assemble"]["steps"]
+    artifact = next(i for i, step in enumerate(steps) if step.get("with", {}).get("name") == "short")
+    review = next(i for i, step in enumerate(steps) if "review_video" in step.get("run", ""))
+    assert artifact < review
+    assert steps[review]["continue-on-error"] and steps[review]["timeout-minutes"] <= 15
+    assert steps[-1]["run"].rstrip().endswith("exit 1")
+
+
+def test_daily_render_measures_full_shot_staging_on_the_first_shard_only():
+    import yaml
+
+    workflow = ROOT / ".github" / "workflows" / "data3d_ship.yml"
+    steps = yaml.safe_load(workflow.read_text())["jobs"]["frames"]["steps"]
+    render = next(step for step in steps if "render_range.py" in step.get("run", ""))
+    assert render["env"]["STAGING"] == "on"
+    assert render["env"]["MEASURE_STAGING"] == "${{ matrix.part == 0 && '1' || '0' }}"

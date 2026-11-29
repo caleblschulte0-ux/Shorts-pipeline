@@ -18,7 +18,7 @@ cut, and posting is data3d_upload.yml, as before.
 
     python ship.py check STORY     exit 0 and why it may ship; exit 1 and what it still owes
 """
-import json, re, sys
+import json, math, re, sys
 from pathlib import Path
 
 STORIES = Path(__file__).resolve().parents[1] / "stories"
@@ -52,6 +52,33 @@ def owed(story, script=None, rounds_text=None):
         if not passed and rounds < CAP:
             out.append(f"shot {n}: judged {rounds} time(s), never passed; it gets {CAP} rounds before the best take ships")
     return out
+
+
+def review_context(script, narration):
+    """Pair the review's segN labels with the corresponding narrated beats."""
+    lines = script["lines"]
+    windows = narration["windows"]
+    if narration.get("slug") != script["slug"] or narration.get("lines") != lines:
+        raise ValueError("Narration belongs to a different story or script revision")
+    if len(windows) != len(lines) or len(windows) < 2:
+        raise ValueError("Narration needs one window per story line")
+    previous_end = 0.0
+    for start, end in windows:
+        if not (math.isfinite(start) and math.isfinite(end) and previous_end <= start < end):
+            raise ValueError("Narration windows must be finite, ordered and non-overlapping")
+        previous_end = end
+    return {
+        "slug": script["slug"],
+        "title": script.get("title", ""),
+        "hook": lines[0],
+        "segments": lines[1:-1],
+        "closing": lines[-1],
+        "style_arm": "3d",
+        "manifest": {
+            "segment_windows": [[start, windows[i + 1][0]] for i, (start, _) in enumerate(windows)
+                                if 0 < i < len(windows) - 1],
+        },
+    }
 
 
 if __name__ == "__main__":
