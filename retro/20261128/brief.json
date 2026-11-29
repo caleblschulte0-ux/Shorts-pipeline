@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261128",
-  "generated_at": "2026-11-28T23:30:56Z",
+  "generated_at": "2026-11-29T00:34:54Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -35,7 +35,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 65.76,
+          "days": 65.81,
           "samples": 3,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -44,7 +44,7 @@
         {
           "id": "20260925-superlative-science-family-explainer-topics-beat-t",
           "hypothesis": "Superlative/science-family explainer topics beat the broad mix on average-view-percentage",
-          "days": 64.76,
+          "days": 64.8,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1584,10 +1584,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "299eef3",
-    "commits_since": "2026-11-27",
+    "head": "fedcad1",
+    "commits_since": "2026-11-28",
     "commit_count": 50,
     "commits": [
+      "fedcad1 claim: mailbox verdicts 2026-11-28T23:47Z [skip ci]",
+      "efaa84e retro: brief + triage for 20261128 [skip ci]",
       "299eef3 explainer: update posted log + analytics [skip ci]",
       "4d2917d claim: mailbox verdicts 2026-11-28T22:56Z [skip ci]",
       "8ac33bd story forge: new real-data stories [skip ci]",
@@ -1625,9 +1627,7 @@
       "a7e854e sports: 2026-11-28 posted log + verdicts [skip ci]",
       "3659254 trending: posted kevin_durant_gets_separated_from_dillon_ [skip ci]",
       "e5db2be trending: claim upload slot kevin_durant_gets_separated_from_dillon_ [skip ci]",
-      "6d43fbb claim: mailbox verdicts 2026-11-28T13:55Z [skip ci]",
-      "aab6a06 third: analytics [skip ci]",
-      "60b1777 third: update posted log + analytics [skip ci]"
+      "6d43fbb claim: mailbox verdicts 2026-11-28T13:55Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
