@@ -3,426 +3,6 @@
     {
       "date": "20261122",
       "dry_run": false,
-      "ts": "2026-11-22T12:41:45+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 9,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 132,
-        "with_retention": 108,
-        "with_curve": 15,
-        "fetched_at": "2026-11-22T08:46:09.385509+00:00"
-      },
-      "brain": {
-        "ok": 48,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:lospollostv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:shylily": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nymn": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:sykkuno": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261122-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, unknown event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.45,
-              "why": "GTA6 club scene, unclear payoff, edgy",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Uhn Asks 'Can I Clip This...?' And Chat Loses It"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.65,
-              "problems": [
-                "The gameplay strip is fairly small and dark, so the action is hard to read on a phone",
-                "The bottom third is mostly blurred padding that holds only the hook caption"
-              ]
-            }
-          },
-          "took_s": 269.3
-        },
-        {
-          "slug": "clip-20261122-2",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Routine GTA 6 mission, dark, needs conte)",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "vague, insider caseoh content",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "Routine GTA 6 mission, dark, needs conte",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 30.3
-        },
-        {
-          "slug": "clip-20261122-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 132,
-                "refused_shown": 6,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat's first hours of GTA 6: confused by the game, then hitting six stars as Lucia and losing it.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "ohnePixel's GTA 6 stream: Mandy shows up to fix his sink, the cops won't shoot near civilians, then he calls the game to",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "IShowSpeed's GTA 6 marathon: his first robbery, then the shower scene, then 'nobody get to see my wife' as it escalates.",
-                    "shape": "one_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "Kai Cenat's GTA 6 night: the gyat moment leads to wanting a side girl, then his new in-game girlfriend confronts him abo",
-                    "shape": "one_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "StableRonaldo reacts to GTA 6, from the first 'OOOO' to the flash and a later jdab moment.",
-                    "shape": "one_stream",
-                    "n": 4
-                  }
-                ],
-                "vod_arcs": 337,
-                "moments": 40,
-                "candidates": 534,
-                "pool": 2937,
-                "pool_with_vod": 2049,
-                "arc_sizes": [
-                  5,
-                  3,
-                  4,
-                  4,
-                  6,
-                  5,
-                  6,
-                  4,
-                  4,
-                  4
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-menu-ohnepixel-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:kaicenat/kaicenat-cenat-charact-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [52, 72, 74] after 2 revision(s) \u2014 @9s missing_context: The jump from the convertible first look to the dark in-car chase is abrupt. Add a context_overlay such as 'Later in the stream' at the cut so the time jump is clear.; @14s confusing: The first clip's dark frames and cut-off lines ('Look"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.35,
-              "why": "unclear, foreign-language title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA 6 cat pickup in store, mild",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Illojuan Tells Chat 'Toma Gato' And Won't Stop Pointing At The Mouth"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Frames from 7.2s to 12.7s show the sharp picture as a smaller, wider shot with the character small in the frame, so it i",
-                "The hook caption sits over the lower part of the picture in the early frames, and the picture also contains the streamer",
-                "The picture is cropped tight at 6.1s, with the character half out of frame"
-              ]
-            }
-          },
-          "took_s": 217.9
-        },
-        {
-          "slug": "clip-20261122-4",
-          "ok": false,
-          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261122-4",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague reaction, Spanish title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 awkward cutscene, nudity risk, wea",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            }
-          },
-          "took_s": 24.9
-        },
-        {
-          "slug": "clip-20261122-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "action",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "Visible glitch, no context needed",
-              "blind": false
-            },
-            "content": {
-              "score": 0.74,
-              "why": "GTA 6 truck launched upward, visible gli",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Zoreee Hits The Craziest Gas Station Glitch And Can't Believe It"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Frames from about 1.9s to 8s are very dark car-interior shots with little readable action",
-                "Burned-in word captions overlap the game's own subtitles at 1.9s, 3.1s and 4.3s",
-                "The game subtitle is cut off at the frame edges at 0.6s and 1.9s"
-              ]
-            }
-          },
-          "took_s": 158.2
-        },
-        {
-          "slug": "clip-20261122-6",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly 30% of the canvas height, with the rest blurred padding. It should fill about; vision: The subjects are small and far away in a very dark night scene",
-          "judges": {
-            "banger": {
-              "score": 0.6,
-              "why": "GTA 6 favored, unclear moment",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "GTA 6 cutscene walking, no clear event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Djmariio Asks Chat If They Have To Catch Him For The Eggs GTA 6"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.72,
-              "problems": [
-                "The sharp picture is a thin strip, roughly 30% of the canvas height, with the rest blurred padding. It should fill about",
-                "The subjects are small and far away in a very dark night scene, which is hard to read on a phone. Several frames are alm",
-                "The streamer facecam overlay sits in the top-left corner of the sharp strip and takes up much of the small picture.",
-                "The hook card says 'chasing a chicken', but no chicken is visible in any frame. Only two people walking at night appear,"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Framing is inconsistent: at 3.8s, 6.2s, 8.8s and 23.8\u201328.8s the sharp picture is a thin strip with the characters tiny a",
-                "vision: The picture is very dark and murky throughout, so the action is hard to read on a phone.",
-                "vision: The hook card says 'djmariio chasing a chicken', but no chicken is visible in any sampled frame. It shows two people wal",
-                "vision: At 1.2s the hook caption sits on top of the source's own subtitles, which makes both unreadable.",
-                "vision: The streamer facecam overlay is tiny and shows only in some frames, which makes the framing look unintentional."
-              ]
-            }
-          },
-          "took_s": 289.6
-        }
-      ]
-    },
-    {
-      "date": "20261122",
-      "dry_run": false,
       "ts": "2026-11-22T13:51:29+00:00",
       "feedback": {
         "snapshot": true,
@@ -6034,6 +5614,58 @@
             }
           },
           "took_s": 377.9
+        }
+      ]
+    },
+    {
+      "date": "20261129",
+      "dry_run": false,
+      "ts": "2026-11-29T19:10:59+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 136,
+        "with_retention": 97,
+        "with_curve": 15,
+        "fetched_at": "2026-11-29T17:04:58.738255+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261129-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261129-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
