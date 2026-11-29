@@ -1,7 +1,18 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-29T12:25:00Z",
+ "updated": "2026-11-29T12:27:14Z",
  "open": [
+  {
+   "id": "us-stops-making-pennies-232-years__db5824e8_r2",
+   "slug": "us-stops-making-pennies-232-years",
+   "filed": "2026-11-29T12:27:14Z",
+   "why": [
+    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
+    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
+   ],
+   "request": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r2.request.json",
+   "answer_path": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r2.answer.json"
+  },
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r2",
    "slug": "pakistan-has-more-teachers-than-america",
@@ -12,17 +23,6 @@
    ],
    "request": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r2.request.json",
    "answer_path": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r2.answer.json"
-  },
-  {
-   "id": "us-stops-making-pennies-232-years__db5824e8_r1",
-   "slug": "us-stops-making-pennies-232-years",
-   "filed": "2026-11-29T12:25:00Z",
-   "why": [
-    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
-    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
-   ],
-   "request": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r1.request.json",
-   "answer_path": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r1.answer.json"
   },
   {
    "id": "ocean-is-changing-color__2b715171_r1",
