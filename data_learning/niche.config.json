@@ -40941,8 +40941,8 @@
   {
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
    "title": "Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x",
-   "hook": "You'd guess Mozambique leads on malaria cases reported. It's Congo, Dem. Rep. — 29.4 million to 11.6 million.",
-   "closing": "The numbers were public the whole time.",
+   "hook": "Not Mozambique: Congo, Dem. Rep. has 29.4 million malaria cases, against 11.6 million.",
+   "closing": "Progress is real, but malaria still hits hardest in places like Congo, Dem. Rep.",
    "hashtags": [
     "data",
     "facts",
@@ -40961,7 +40961,7 @@
      "insight_type": "rank",
      "role": "1 · MALARIA CASES REPO",
      "topic": "Malaria cases reported",
-     "say": "Congo, Dem. Rep. leads at 29.4 million; Angola is 10.6 million."
+     "say": "Congo, Dem. Rep. reported 29.4 million malaria cases, more than any other country listed. That is nearly triple Angola."
     },
     {
      "source": "offline",
@@ -40971,8 +40971,8 @@
      },
      "insight_type": "trend",
      "role": "2 · TUBERCULOSIS TREAT",
-     "topic": "Tuberculosis treatment success rate",
-     "say": "2000: 69 % of new cases. 2023: 88 % of new cases — 1.3 times higher."
+     "topic": "Tuberculosis cases cured",
+     "say": "Malaria isn't the only killer, but tuberculosis is losing: 88% of new cases were cured in 2023, far more than in 2000."
     },
     {
      "source": "offline",
@@ -40982,11 +40982,38 @@
      },
      "insight_type": "trend",
      "role": "3 · TOTAL LIFE EXPECTA",
-     "topic": "Total life expectancy at birth",
-     "say": "1972: 58.8 years. 2024: 73.5 years — 1.2 times higher."
+     "topic": "Life expectancy despite malaria",
+     "say": "People now live nearly 15 years longer than in 1972. Health progress is real, even with malaria still around."
     }
    ],
-   "words_by": "deterministic"
+   "words_by": "claude-retell",
+   "retold": "retell/v4",
+   "rewritten_at": "2026-11-29T14:23:09Z",
+   "editorial": {
+    "fp": "d736b7a537a0",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
+     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
+       "seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T14:23:11Z"
+   }
   },
   {
    "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",

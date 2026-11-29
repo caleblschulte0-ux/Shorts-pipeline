@@ -1,7 +1,18 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-29T13:39:51Z",
+ "updated": "2026-11-29T14:24:00Z",
  "open": [
+  {
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab",
+   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+   "filed": "2026-11-29T14:24:00Z",
+   "why": [
+    "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
+    "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
+   ],
+   "request": "exchange/rewrites/20261129/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab.request.json",
+   "answer_path": "exchange/rewrites/20261129/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab.answer.json"
+  },
   {
    "id": "fifty-otters-survived-climate-fight__a7c33b90",
    "slug": "fifty-otters-survived-climate-fight",
@@ -180,18 +191,6 @@
    ],
    "request": "exchange/rewrites/20261128/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379.request.json",
    "answer_path": "exchange/rewrites/20261128/united-states-beats-everyone-on-military-expenditure-by-5-0x__81714379.answer.json"
-  },
-  {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__f7c73ee3",
-   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-11-28T13:53:27Z",
-   "why": [
-    "narration: beat 1 reads off 2 numbers: say one, and what it means",
-    "narration: beat 2 reads off 3 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261128/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__f7c73ee3.request.json",
-   "answer_path": "exchange/rewrites/20261128/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__f7c73ee3.answer.json"
   },
   {
    "id": "girls-are-still-missing-from-the-world-s-high-schools__b1adfd2f",
