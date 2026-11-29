@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "us-stops-making-pennies-232-years__db5824e8_r2",
- "filed": "2026-11-29T12:27:14Z",
+ "filed": "2026-11-29T12:29:36Z",
  "status": "open",
  "channel": "explainer",
  "slug": "us-stops-making-pennies-232-years",
@@ -111,7 +111,8 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Penny Years') does not continue the story of the headline ('Penny Costs Ended Its Run And Exposed The Nickel') — brain: It adds background about the penny's age rather than a direct consequence of the cost loss, so it doesn't follow logical"
+  "still held by the gate: thesis: seg1 ('Penny Years') does not continue the story of the headline ('Penny Costs Ended Its Run And Exposed The Nickel') — brain: Adds background about longevity but doesn't follow logically from beat 0's cost argument",
+  "still held by the gate: thesis: seg2 ('Penny Nickel Cost') does not continue the story of the headline ('Penny Costs Ended Its Run And Exposed The Nickel') — brain: Introduces nickel cost without a direct logical link from beat 1"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
