@@ -26,12 +26,12 @@ def _ice(name="hail ice"):
     m = bpy.data.materials.get(name)
     if m: return m
     m = _mat(name, (0.93, 0.96, 1.0), 0.05); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; L = nt.links
-    for k, v in (("Transmission Weight", 0.25), ("IOR", 1.31), ("Coat Weight", 1.0), ("Coat Roughness", 0.015), ("Subsurface Weight", 0.35), ("Subsurface Scale", 0.02)):
+    for k, v in (("Transmission Weight", 0.6), ("IOR", 1.31), ("Coat Weight", 1.0), ("Coat Roughness", 0.015)):
         if k in b.inputs: b.inputs[k].default_value = v
     tc = nt.nodes.new("ShaderNodeTexCoord")
     n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 9.0; n1.inputs["Detail"].default_value = 6.0; L.new(tc.outputs["Object"], n1.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.36; ramp.color_ramp.elements[0].color = (0.38, 0.62, 0.9, 1)
-    ramp.color_ramp.elements[1].position = 0.56; ramp.color_ramp.elements[1].color = (0.98, 0.99, 1.0, 1)
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.36; ramp.color_ramp.elements[0].color = (0.45, 0.75, 1.0, 1)
+    ramp.color_ramp.elements[1].position = 0.56; ramp.color_ramp.elements[1].color = (0.8, 0.93, 1.0, 1)
     L.new(n1.outputs["Fac"], ramp.inputs["Fac"]); L.new(ramp.outputs["Color"], b.inputs["Base Color"])
     vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 26.0; L.new(tc.outputs["Object"], vo.inputs["Vector"])
     b1 = nt.nodes.new("ShaderNodeBump"); b1.inputs["Strength"].default_value = 0.3; b1.inputs["Distance"].default_value = 0.012; L.new(vo.outputs["Distance"], b1.inputs["Height"])
@@ -53,14 +53,14 @@ def stone(p, r, seed=1, name="hailstone", lumps=0.3, sub=5, clear=True):
     """a giant hailstone: knuckles of clear ice grown round a milky white heart, wider than it is tall"""
     from mathutils import noise
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=p); o = bpy.context.active_object; o.name = name
-    rnd = random.Random(seed); n = 70 if sub >= 5 else 12
-    knobs = [(Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 0.8))).normalized(), rnd.uniform(0.45, 1.0), rnd.uniform(0.035, 0.07)) for _ in range(n)]
+    rnd = random.Random(seed); n = 46 if sub >= 5 else 12
+    knobs = [(Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 0.8))).normalized(), rnd.uniform(0.5, 1.0), rnd.uniform(0.28, 0.42)) for _ in range(n)]
     for v in o.data.vertices:                                           # a BALL studded with hard knuckles of ice, never soft lobes (those read as a cloud)
         d = v.co.normalized(); k = 0.0
-        for kd, ka, kw in knobs: k = max(k, ka * max(0.0, (d.dot(kd) - (1 - kw)) / kw) ** 0.7)
+        for kd, ka, kw in knobs: k = max(k, ka * max(0.0, 1.0 - math.acos(max(-1.0, min(1.0, d.dot(kd)))) / kw))   # a straight-sided SPIKE of ice to a point: four tries at round knuckles all read as a cloud
         cr = noise.noise(d * 3.0 + Vector((seed, 0, 0))) * 0.05
-        v.co = d * r * (1.0 - lumps * 0.4 + lumps * k + cr); v.co.z *= 0.82
-    bpy.ops.object.shade_smooth(); o.data.materials.append(_ice() if clear else _frost())
+        v.co = d * r * ((0.8 + 0.42 * k + cr) if clear else (1.0 - lumps * 0.4 + lumps * k + cr)); v.co.z *= 0.82
+    (bpy.ops.object.shade_flat if clear else bpy.ops.object.shade_smooth)(); o.data.materials.append(_ice() if clear else _frost())
     return o
 
 
@@ -164,7 +164,7 @@ def shot2():
     s.kit("house", loc=(-5.5, 12.5, 0), yaw=14, seed=37, storeys=2, wall="#E4E0D4", roof="#7A3B2E", weather=0.3)
     for k, (x, y) in enumerate(((3.5, 5.0), (5.0, 5.6), (-5.0, 4.6))): s.model(("shrub_01", "shrub_03", "shrub_02")[k], at=(x, y, 0), yaw=50 * k)
     g = s.spot(0.62, 0.12); big = stone((g.x, g.y, 0.09 * D.U * STONE * 0.6), 0.09 * D.U * STONE, seed=3, name="the big one")
-    j = s.spot(0.86, 0.12); jg = jug((j.x, j.y, 0.0), PROP, yaw=-25)   # the two side by side, the whole beat: you cannot tell which is bigger
+    j = s.spot(0.86, 0.12); jg = jug((j.x, j.y, 0.0), PROP * 0.82, yaw=-25)   # the two side by side, the whole beat: you cannot tell which is bigger
     hs = hail(s, 40, 0.0, 0.85, seed=5, depth=(1.4, 6.0), r=(0.035, 0.05), keep=((0.42, 1.5), (0.14, 1.7), (0.92, 2.4)))
     s.shake(0.2, amp=0.01, dur=0.3)
     s.act([(0.02, "look", hs[0]), (0.08, "alarmed"), (0.2, "look", hs[1]), (0.24, "whoa"), (0.3, "look", jg), (0.52, "surprised"), (0.56, "look", big), (0.62, "whoa"), (0.7, "look", jg), (0.76, "look", big), (0.82, "look", "lens"), (0.9, "wry")])
@@ -237,7 +237,7 @@ def shot4():
     return s.done()
 
 
-def photo(p, scale=1.0):
+def photo(p, scale=1.0, ruler=True):
     """the one picture, as the experts marked it: the stone on the road beside the can, a ruler laid under it, a red
     line across it and the number. Returns (root, [the parts that are the measurement])"""
     w, h = 0.2 * D.U * scale, 0.15 * D.U * scale
@@ -245,9 +245,9 @@ def photo(p, scale=1.0):
     def slab(loc, sz, m, nm="photo part"):
         bpy.ops.mesh.primitive_cube_add(size=1, location=loc); o = bpy.context.active_object; o.scale = sz; o.data.materials.append(m); o.parent = root; o.name = nm; return o
     slab((0, 0, 0), (w, 0.006, h), _mat("photo paper", (0.96, 0.96, 0.94), 0.5))
-    slab((0, -0.004, 0), (w * 0.93, 0.002, h * 0.9), _mat("photo road", (0.16, 0.16, 0.17), 0.9))
-    sw = w * 0.44                                                       # the stone is this wide in the print
-    so = stone((0, 0, 0), sw / 2 / 0.95, seed=3, name="photo stone", clear=False); so.parent = root; so.location = (-w * 0.13, -0.012, -h * 0.06); so.scale = (1, 0.05, 1.0)
+    slab((0, -0.004, 0), (w * 0.93, 0.002, h * 0.9), _mat("photo road", (0.07, 0.07, 0.08), 0.9))
+    sw = w * 0.40                                                       # the stone is this wide in the print
+    so = stone((0, 0, 0), sw / 2 / 0.95, seed=3, name="photo stone"); so.parent = root; so.location = (-w * 0.13, -0.012, -h * 0.06); so.scale = (1, 0.05, 1.0)
     ch = sw * 15.8 / 18.0; cs = ch / (0.158 * D.U)                       # the can beside it, true to the stone
     cn = can((0, 0, 0), cs); cn.parent = root; cn.location = (w * 0.3, -0.012, -h * 0.06 - ch * 0.5); cn.scale = (1, 0.08, 1)
     red = _mat("measure red", (0.9, 0.05, 0.03), 0.5); red.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.9, 0.05, 0.03, 1)
@@ -256,31 +256,39 @@ def photo(p, scale=1.0):
     mark.append(slab((x0 + sw / 2, -0.018, z0), (sw, 0.002, h * 0.018), red, "measure line"))
     for x in (x0, x0 + sw): mark.append(slab((x, -0.018, z0), (h * 0.018, 0.002, h * 0.12), red, "measure end"))
     yl = _mat("ruler yellow", (0.95, 0.72, 0.05), 0.5); blk = _mat("ruler mark", (0.03, 0.03, 0.03), 0.6)
-    ru = slab((x0 + sw / 2, -0.014, z0 - h * 0.11), (sw * 8 / 7.1, 0.002, h * 0.12), yl, "ruler")
+    ru = slab((x0 + sw / 2, -0.014, z0 - h * 0.11), (sw * 8 / 7.1, 0.004, h * 0.12), yl, "ruler")
     inch = sw / 7.1
     for i in range(0, 8):
         mark.append(slab((x0 + inch * i, -0.017, z0 - h * 0.08), (h * 0.008, 0.002, h * 0.05), blk, "ruler tick"))
     bpy.ops.object.text_add(location=(0, 0, 0)); tx = bpy.context.active_object; tx.data.body = "7 INCHES"; tx.data.align_x = 'CENTER'; tx.data.size = h * 0.22
-    slab((0, -0.008, h * 0.36), (w * 0.93, 0.002, h * 0.2), _mat("photo header", (0.97, 0.97, 0.95), 0.5), "photo header")
-    ink = _mat("record ink", (0.02, 0.02, 0.03), 0.5); tx.data.extrude = 0.001; tx.data.materials.append(ink); tx.parent = root; tx.location = (0, -0.02, h * 0.29); tx.rotation_euler = (math.radians(90), 0, 0); tx.name = "seven inches"
+    slab((0, -0.008, h * 0.31), (w * 0.93, 0.002, h * 0.3), _mat("photo header", (0.97, 0.97, 0.95), 0.5), "photo header")
+    ink = _mat("record ink", (0.02, 0.02, 0.03), 0.5); tx.data.extrude = 0.001; tx.data.materials.append(ink); tx.parent = root; tx.location = (0, -0.02, h * 0.3); tx.data.size = h * 0.19; tx.rotation_euler = (math.radians(90), 0, 0); tx.name = "seven inches"
     gold = _mat("record gold", (0.95, 0.7, 0.1), 0.3, 0.8)
-    bpy.ops.object.text_add(location=(0, 0, 0)); rc = bpy.context.active_object; rc.data.body = "RECORD"; rc.data.align_x = 'CENTER'; rc.data.size = h * 0.1
-    rc.data.extrude = 0.001; rc.data.materials.append(red); rc.parent = root; rc.location = (w * 0.3, -0.02, h * 0.16); rc.data.size = h * 0.09; rc.rotation_euler = (math.radians(90), 0, 0); rc.name = "texas record"
-    mark += [ru, tx]; root["stamp"] = rc.name
+    bpy.ops.object.text_add(location=(0, 0, 0)); rc = bpy.context.active_object; rc.data.body = "TEXAS RECORD"; rc.data.align_x = 'CENTER'; rc.data.size = h * 0.1
+    rc.data.extrude = 0.001; rc.data.materials.append(_mat("stamp red", (0.55, 0.0, 0.0), 0.5)); rc.parent = root; rc.location = (0, -0.02, h * 0.185); rc.data.size = h * 0.1; rc.data.offset = h * 0.004; rc.data.extrude = 0.002; rc.rotation_euler = (math.radians(90), 0, 0); rc.name = "texas record"
+    mark += [tx]; root["stamp"] = rc.name; root["ruler"] = ru.name
+    for i in range(0, 8):
+        t_ = slab((0, 0, 0), (1, 1, 1), blk, "ruler tick"); t_.parent = ru; t_.location = ((i - 3.55) / 8.0, -0.6, 0.2); t_.scale = (0.012, 0.3, 0.5)
     return root, mark
 
 
 def shot5():
-    """the records office, two years on: he holds the photo up, and the ruler and the red line land on seven inches"""
+    """the records office, two years on: the one photo blown up on the wall beside him; he lays the ruler under the
+    stone, the red line snaps across it, and SEVEN INCHES and the record land in ink"""
     s = D.Shot(globals(), "records_office"); s.room(floor="wood_floor", tint="#DDE6D2", w=(-2.4, 2.4), window=(-1.9, -0.6), sun_az=-140, floor_tile=1.4)
-    s.hero(u=0.2, height=0.5, face_v=0.54, cam_h=0.58)
-    s.model("wooden_bookshelf_worn", at=(1.5, 2.2, 0), yaw=180); s.model("side_table_01", at=(-1.5, 1.9, 0)); s.model("potted_plant_02", at=(0.2, 2.1, 0))
-    ph, mark = photo((0, 0, 1.0), 3.0)
-    s.handle(ph, [(0.0, (0.5, 0.8, -0.5)), (0.1, (0.5, 0.8, -0.5)), (0.26, (0.85, 1.2, -0.2)), (1.0, (0.85, 1.2, -0.2))], side="R", back=None, under=0.075 * D.U * 3.0)
+    s.hero(u=0.24, height=0.5, face_v=0.5, cam_h=0.58)
+    s.model("wooden_bookshelf_worn", at=(1.9, 2.4, 0), yaw=180); s.model("side_table_01", at=(-1.5, 1.9, 0))
+    fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); d0 = (-s.C).dot(fh); SC = 5.4
+    B = s.at(0.65, d0 + 0.3); B.z = 0.62 * D.U
+    ph, mark = photo(B, SC); to = s.C - B; ph.rotation_euler = (0, 0, math.atan2(to.y, to.x) + math.pi / 2)   # its face to the lens
+    bpy.context.view_layer.update()
+    ru = bpy.data.objects[ph["ruler"]]; home = ru.matrix_world.translation.copy(); mw = ru.matrix_world.copy()
+    ru.parent = None; ru.matrix_world = mw; bpy.context.view_layer.update()
+    s.handle(ru, [(0.0, (0.6, 0.6, -0.6)), (0.2, (0.6, 0.6, -0.6)), (0.46, home), (1.0, home)], side="R", back=None)
     for m in mark: s.appear(m, 0.5)
-    s.appear(bpy.data.objects[ph["stamp"]], 0.68)
-    s.act([(0.02, "look", "lens"), (0.12, "look", ph), (0.3, "look", "lens"), (0.44, "look", ph), (0.54, "surprised"), (0.58, "whoa"), (0.72, "look", "lens"), (0.78, "face", "happy"), (0.9, "look", "lens")])
-    s.happens("he holds up the one photo of the stone beside the can, and a ruler and a red line mark it seven inches wide", [ph], 0.1, 0.6, moves=[ph])
+    s.appear(bpy.data.objects[ph["stamp"]], 0.66)
+    s.act([(0.02, "look", ph), (0.12, "look", "lens"), (0.22, "look", ph), (0.5, "surprised"), (0.56, "whoa"), (0.7, "look", "lens"), (0.78, "face", "happy"), (0.9, "look", "lens")])
+    s.happens("the photo of the stone beside the can hangs blown up beside him; he lays a ruler under the stone and a red line marks it seven inches wide, a Texas record", [ph, ru], 0.1, 0.66, moves=[ru])
     return s.done()
 
 
