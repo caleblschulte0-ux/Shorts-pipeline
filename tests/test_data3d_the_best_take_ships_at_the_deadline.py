@@ -76,3 +76,13 @@ def test_the_delivery_artifact_is_saved_before_optional_vision_review():
     assert artifact < review
     assert steps[review]["continue-on-error"] and steps[review]["timeout-minutes"] <= 6
     assert steps[-1]["run"].rstrip().endswith("exit 1")
+
+
+def test_daily_render_measures_full_shot_staging_on_the_first_shard_only():
+    import yaml
+
+    workflow = ROOT / ".github" / "workflows" / "data3d_ship.yml"
+    steps = yaml.safe_load(workflow.read_text())["jobs"]["frames"]["steps"]
+    render = next(step for step in steps if "render_range.py" in step.get("run", ""))
+    assert render["env"]["STAGING"] == "on"
+    assert render["env"]["MEASURE_STAGING"] == "${{ matrix.part == 0 && '1' || '0' }}"

@@ -182,6 +182,7 @@ jobs:
         env:
           LOOK: NYC
           STAGING: 'on'        # the measured checks report; they stop nothing (daily/ship.py)
+          MEASURE_STAGING: ${{ matrix.part == 0 && '1' || '0' }}
           CLIPPING: report
           STORY: ${{ needs.cfg.outputs.story }}
           RESHOOT: ${{ matrix.shot }}     # render_range.py renders only this shot's part of the range

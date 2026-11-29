@@ -329,9 +329,12 @@ if os.environ.get("TEMPORAL_SAFE", "1") == "1":
     cy = sc.cycles; cy.adaptive_threshold = 0.01; cy.denoising_prefilter = 'ACCURATE'
 
 QUICK = DAILY and bool(os.environ.get("QUICK"))   # a daily shot's look-see: build, render the stills, measure nothing (seconds, not minutes)
+# The deadline matrix runs advisory measurements on the first shard of each shot.
+# The other shards have identical scene geometry and timings.
+skip_advisory = os.environ.get("STAGING") == "on" and os.environ.get("MEASURE_STAGING") == "0"
 FAST = []; _bind = False; _nb = ""
 import staging, compose
-if not QUICK:
+if not QUICK and not skip_advisory:
     import staging    # the filmmaker's check: his face to the lens, big enough to read, MEASURED before a frame renders
     if not staging.check(data, sc.camera, NF, name=f"shot {SHOT}", cutaway=S.get("cutaway"), min_h=SCRIPT.get("min_h")) and os.environ.get("STAGING", "strict") == "strict":
         raise SystemExit(f"shot {SHOT} fails staging: restage it (his back to the lens, or too small to read)")
