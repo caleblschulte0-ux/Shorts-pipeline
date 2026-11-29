@@ -1,17 +1,17 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-29T09:31:02Z",
+ "updated": "2026-11-29T12:20:51Z",
  "open": [
   {
-   "id": "pakistan-has-more-teachers-than-america__496d1940",
+   "id": "pakistan-has-more-teachers-than-america__496d1940_r1",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-11-29T09:30:58Z",
+   "filed": "2026-11-29T12:20:51Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
    ],
-   "request": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940.request.json",
-   "answer_path": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940.answer.json"
+   "request": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r1.request.json",
+   "answer_path": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r1.answer.json"
   },
   {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf",
