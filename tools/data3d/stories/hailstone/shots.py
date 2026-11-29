@@ -25,12 +25,12 @@ def _ice(name="hail ice"):
     m = bpy.data.materials.get(name)
     if m: return m
     m = _mat(name, (0.93, 0.96, 1.0), 0.2); nt = m.node_tree; b = nt.nodes["Principled BSDF"]; L = nt.links
-    for k, v in (("Subsurface Weight", 0.55), ("Subsurface Scale", 0.03), ("Coat Weight", 0.7), ("Coat Roughness", 0.04), ("IOR", 1.31), ("Transmission Weight", 0.18)):
+    for k, v in (("Subsurface Weight", 0.3), ("Subsurface Scale", 0.03), ("Coat Weight", 0.7), ("Coat Roughness", 0.04), ("IOR", 1.31), ("Transmission Weight", 0.5)):
         if k in b.inputs: b.inputs[k].default_value = v
     if "Subsurface Radius" in b.inputs: b.inputs["Subsurface Radius"].default_value = (0.7, 0.85, 1.0)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 7.0; n1.inputs["Detail"].default_value = 8.0; L.new(tc.outputs["Object"], n1.inputs["Vector"])
-    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.38; ramp.color_ramp.elements[0].color = (0.50, 0.66, 0.84, 1)
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.38; ramp.color_ramp.elements[0].color = (0.42, 0.62, 0.86, 1)
     ramp.color_ramp.elements[1].position = 0.62; ramp.color_ramp.elements[1].color = (0.99, 0.995, 1.0, 1)
     L.new(n1.outputs["Fac"], ramp.inputs["Fac"]); L.new(ramp.outputs["Color"], b.inputs["Base Color"])
     rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs["To Min"].default_value = 0.08; rr.inputs["To Max"].default_value = 0.42
@@ -47,12 +47,12 @@ def stone(p, r, seed=1, name="hailstone", lumps=0.5, sub=5):
     """a giant hailstone: a hard core grown over with spiky lobes of ice, wider than it is tall, crinkled all over"""
     from mathutils import noise
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=r, location=p); o = bpy.context.active_object; o.name = name
-    rnd = random.Random(seed); n = 34 if sub >= 5 else 14
-    knobs = [(Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 0.6))).normalized(), rnd.uniform(0.45, 1.0), rnd.uniform(0.2, 0.34)) for _ in range(n)]
+    rnd = random.Random(seed); n = 22 if sub >= 5 else 12
+    knobs = [(Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 0.6))).normalized(), rnd.uniform(0.45, 1.0), rnd.uniform(0.26, 0.4)) for _ in range(n)]
     for v in o.data.vertices:
         d = v.co.normalized(); k = 0.0
         for kd, ka, kw in knobs: k = max(k, ka * max(0.0, (d.dot(kd) - (1 - kw)) / kw) ** 0.8)
-        cr = noise.noise(d * 5.0 + Vector((seed, 0, 0))) * 0.06 + noise.noise(d * 13.0) * 0.025
+        cr = noise.noise(d * 4.0 + Vector((seed, 0, 0))) * 0.04
         v.co = d * r * (1.0 - lumps * 0.55 + lumps * k + cr); v.co.z *= 0.78
     bpy.ops.object.shade_smooth(); o.data.materials.append(_ice())
     return o
@@ -101,6 +101,29 @@ def hail(s, n, t0, t1, seed=0, near=(0.08, 0.95), depth=(1.2, 7.0), r=(0.03, 0.0
     return out
 
 
+def pineapple(p, scale=1.0):
+    """a pineapple: a golden body cut into diamonds, a crown of stiff green leaves"""
+    h = 0.2 * D.U * scale; r = 0.065 * D.U * scale
+    m = _mat("pineapple skin", (0.78, 0.5, 0.08), 0.6); nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 4.5 / r
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.9, 0.62, 0.1, 1); ramp.color_ramp.elements[1].position = 0.5; ramp.color_ramp.elements[1].color = (0.3, 0.17, 0.03, 1)
+    nt.links.new(vo.outputs["Distance"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 1.0; bp.inputs["Distance"].default_value = r * 0.25; bp.invert = True
+    nt.links.new(vo.outputs["Distance"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    leaf = _mat("pineapple leaf", (0.07, 0.3, 0.08), 0.5)
+    root = bpy.data.objects.new("pineapple", None); bpy.context.collection.objects.link(root); root.location = p
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, segments=32, ring_count=20, location=(0, 0, h * 0.5)); o = bpy.context.active_object; o.scale = (1, 1, h * 0.5 / r)
+    bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.parent = root; o.name = "pineapple body"
+    rnd = random.Random(7)
+    for k in range(16):
+        a = k * 2.4; tilt = 0.12 + 0.045 * (k % 6); L = h * (0.75 - 0.03 * (k % 6))
+        bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=r * 0.42, radius2=0.0, depth=L, location=(math.sin(tilt) * math.cos(a) * L * 0.5, math.sin(tilt) * math.sin(a) * L * 0.5, h * 0.95 + math.cos(tilt) * L * 0.5),
+                                        rotation=(0, tilt, a)); c = bpy.context.active_object; c.scale = (1, 0.5, 1)
+        c.data.materials.append(leaf); c.parent = root; c.name = "pineapple leaf"
+    return root
+
+
 def _top(s, o):
     """the top face of a thing standing on the ground: (its centre, the height of its top)"""
     import compose as _c
@@ -112,15 +135,17 @@ def shot1():
     """the farm road under the storm: from the first frame he has the stone up at the lens, hail hammering down round him"""
     s = D.Shot(globals(), "storm_road"); s.sky("evening", sun_az=40); s.ground("grass", area=(-14, 14, -6, 30), relief=0.05)
     s.kit("road", a=(-14, 4.2), b=(14, 5.6), width=2.6)
-    s.hero(u=0.42, height=0.46, face_v=0.5, cam_h=0.55)
+    s.hero(u=0.46, height=0.58, face_v=0.58, cam_h=0.58)
     s.kit("house", loc=(5.0, 11.0, 0), yaw=-8, seed=31, storeys=1, wall="#B8402E", roof="#5A5F66", weather=0.3)       # a red farm building across the road
     for k, (x, y) in enumerate(((-4.5, 7.5), (-2.8, 8.2), (1.2, 8.0), (8.0, 7.4))): s.model(("shrub_02", "shrub_03", "shrub_01")[k % 3], at=(x, y, 0), yaw=70 * k)
     st = stone((0, 0, 1.0), 0.09 * D.U * STONE, seed=3)
     s.handle(st, [(0.0, (0.95, 0.4, -0.3)), (0.5, (0.95, 0.4, -0.3)), (0.66, (0.7, 0.35, -0.42)), (0.82, (0.95, 0.4, -0.3))], side="R", back=None)
-    hs = hail(s, 34, 0.0, 0.92, seed=1, depth=(1.6, 7.5), r=(0.035, 0.055), keep=((0.78, 1.6), (0.12, 1.9), (0.86, 2.4), (0.2, 2.8)))
+    pa = pineapple((0, 0, 1.0), PROP)
+    s.handle(pa, [(0.0, (0.5, 0.7, -0.9)), (0.28, (0.5, 0.7, -0.9)), (0.44, (0.75, 0.8, -0.72)), (1.0, (0.75, 0.8, -0.72))], side="L", back=None, under=0.0)
+    hs = hail(s, 40, 0.0, 0.92, seed=1, depth=(1.6, 7.5), r=(0.035, 0.055), keep=((0.78, 1.6), (0.12, 1.9), (0.86, 2.4), (0.2, 2.8)))
     s.shake(0.3, amp=0.008, dur=0.3)
-    s.act([(0.02, "look", "lens"), (0.06, "surprised"), (0.22, "look", st), (0.34, "look", "lens"), (0.5, "look", hs[0]), (0.54, "alarmed"), (0.7, "look", st), (0.86, "look", "lens")])
-    s.happens("he holds a hailstone the size of a pineapple up to the lens while hail hammers down round him", [st] + hs[:6], 0.0, 0.9, moves=[st] + hs[:6])
+    s.act([(0.02, "look", "lens"), (0.06, "surprised"), (0.22, "look", st), (0.34, "look", "lens"), (0.44, "look", pa), (0.56, "look", st), (0.6, "alarmed"), (0.74, "look", hs[0]), (0.86, "look", "lens")])
+    s.happens("he holds the hailstone up in one hand and a pineapple of the same size in the other while hail hammers down round him", [st, pa] + hs[:6], 0.0, 0.9, moves=[st, pa] + hs[:6])
     return s.done()
 
 
@@ -128,16 +153,17 @@ def shot2():
     """the ditch: hail lands round him as he walks up to the big one, lying beside a real jug of milk that is no bigger"""
     s = D.Shot(globals(), "hail_ditch"); s.sky("overcast", sun_az=-120); s.ground("grass", area=(-14, 14, -6, 30), relief=0.14, seed=4)
     s.kit("road", a=(-14, 7.5), b=(14, 6.2), width=2.4)
-    s.hero(u=0.3, height=0.4, face_v=0.5, cam_h=0.5)
+    s.hero(u=0.32, height=0.5, face_v=0.54, cam_h=0.52)
     s.model("concrete_road_barrier", at=(-2.6, 5.2, 0), yaw=12); s.model("old_tyre", at=(1.6, 2.6, 0), yaw=40)
     s.kit("house", loc=(-5.5, 12.5, 0), yaw=14, seed=37, storeys=2, wall="#E4E0D4", roof="#7A3B2E", weather=0.3)
     for k, (x, y) in enumerate(((3.5, 5.0), (5.0, 5.6), (-5.0, 4.6))): s.model(("shrub_01", "shrub_03", "shrub_02")[k], at=(x, y, 0), yaw=50 * k)
-    g = s.spot(0.6, 0.12); big = stone((g.x, g.y, 0.09 * D.U * STONE * 0.6), 0.09 * D.U * STONE, seed=3, name="the big one")
-    j = s.spot(0.84, 0.15); jg = jug((j.x, j.y, 0.0), PROP, yaw=-25)
-    hs = hail(s, 22, 0.02, 0.75, seed=5, depth=(1.4, 6.0), r=(0.035, 0.05), keep=((0.42, 1.5), (0.14, 1.7), (0.92, 2.4)))
+    g = s.spot(0.68, 0.12); big = stone((g.x, g.y, 0.09 * D.U * STONE * 0.6), 0.09 * D.U * STONE, seed=3, name="the big one")
+    jg = jug((g.x, g.y, 0.0), PROP, yaw=-25)            # what he THINKS it is, until he is close: then it is the stone
+    s.appear(jg, 0.5, show=False); s.appear(big, 0.5); s.flash(Vector((g.x, g.y - 0.3, 0.5)), 0.5, power=250.0, col=(0.9, 0.95, 1.0), dur=0.25)
+    hs = hail(s, 40, 0.0, 0.85, seed=5, depth=(1.4, 6.0), r=(0.035, 0.05), keep=((0.42, 1.5), (0.14, 1.7), (0.92, 2.4)))
     s.shake(0.2, amp=0.01, dur=0.3)
-    s.act([(0.02, "look", hs[0]), (0.08, "alarmed"), (0.2, "look", hs[1]), (0.24, "whoa"), (0.38, "look", big), (0.56, "look", jg), (0.6, "surprised"), (0.7, "look", big), (0.8, "look", "lens"), (0.9, "wry")])
-    s.happens("hail lands round him and he finds one as big as the jug of milk lying beside it in the ditch", hs + [big, jg], 0.02, 0.75, moves=hs)
+    s.act([(0.02, "look", hs[0]), (0.08, "alarmed"), (0.2, "look", hs[1]), (0.24, "whoa"), (0.3, "look", jg), (0.36, "step", (0.12, -0.05)), (0.52, "surprised"), (0.56, "whoa"), (0.7, "look", big), (0.82, "look", "lens"), (0.9, "wry")])
+    s.happens("hail lands round him; what looks like a jug of milk in the grass turns out, when he steps up to it, to be a hailstone that size", hs + [big, jg], 0.02, 0.75, moves=hs)
     return s.done()
 
 
@@ -158,13 +184,14 @@ def shot3():
     s.hero(u=0.3, height=0.5, face_v=0.56, cam_h=0.52)
     s.kit("house", loc=(4.5, 12.0, 0), yaw=-15, seed=41, storeys=1, wall="#C9B79A", roof="#4E5A4A", weather=0.35)
     s.model("fire_hydrant", at=(-1.9, 3.6, 0)); s.model("shrub_02", at=(3.6, 6.0, 0)); s.model("barrel_03", at=(2.6, 4.4, 0))
-    g = s.spot(0.68, 0.1); cr = s.model("wooden_crate_01", at=(g.x, g.y, 0), yaw=18, scale=1.0)
+    g = s.spot(0.62, 0.1); cr = s.model("wooden_crate_01", at=(g.x, g.y, 0), yaw=18, scale=1.0)
     bpy.context.view_layer.update(); c, top = _top(s, cr)
-    R = 0.09 * D.U * STONE; st = stone((c.x + 0.12, c.y, top + R * 0.5), R, seed=3)
-    rest = Vector((c.x - 0.17, c.y - 0.02, top)); cn = can((0, 0, 1.0), PROP)
+    R = 0.09 * D.U * STONE; st = stone((c.x + 0.04, c.y, top + R * 0.5), R, seed=3)
+    rest = Vector((c.x - 0.04 - R - 0.033 * D.U * PROP, c.y - 0.02, top)); cn = can((0, 0, 1.0), PROP)
     s.handle(cn, [(0.0, "chest"), (0.14, "chest"), (0.36, rest), (0.44, rest)], side="R", back=0.4, under=0.0)
     ph = phone((0, 0, 1.0), 1.7)
-    s.handle(ph, [(0.0, "low"), (0.46, "low"), (0.6, (0.8, 0.3, -0.3)), (1.0, (0.8, 0.3, -0.3))], side="L", back=None)
+    s.handle(ph, [(0.0, "low"), (0.46, "low"), (0.6, (0.85, 0.1, -0.5)), (1.0, (0.85, 0.1, -0.5))], side="L", back=None)
+    s.appear(ph, 0.4)
     s.flash(Vector((c.x - 0.3, c.y - 0.5, top + 0.5)), 0.7, power=900.0, col=(1.0, 0.98, 0.95), dur=0.3)
     s.act([(0.02, "look", st), (0.14, "look", cn), (0.36, "look", st), (0.46, "look", ph), (0.6, "look", st), (0.72, "surprised"), (0.8, "look", "lens"), (0.86, "face", "pleased")])
     s.happens("he stands an empty can beside the stone, which is wider than the can is tall, and takes its picture", [st, cn, ph], 0.14, 0.72, moves=[cn, ph])
@@ -173,22 +200,28 @@ def shot3():
 
 def shot4():
     """the field as the sky clears: it drips into a puddle and shrinks in his hand, and he throws it back"""
-    s = D.Shot(globals(), "clearing_field"); s.sky("day", sun_az=-150); s.ground("meadow", area=(-14, 14, -6, 30), relief=0.08)
+    s = D.Shot(globals(), "clearing_field"); s.sky("dawn", sun_az=-150); s.ground("meadow", area=(-14, 14, -6, 30), relief=0.08)
     s.hero(u=0.36, height=0.46, face_v=0.52, cam_h=0.5)
     s.model("boulder_01", at=(3.4, 5.5, 0)); s.model("island_tree_01", at=(-3.0, 7.0, 0)); s.model("shrub_03", at=(1.5, 6.5, 0)); s.model("shrub_01", at=(5.5, 8.0, 0))
     st = stone((0, 0, 1.0), 0.09 * D.U * STONE, seed=3)
     hold = (0.85, 0.5, -0.4)
     s.handle(st, [(0.0, hold), (0.5, hold), (0.58, "chest"), (0.66, "up")], side="R", back=0.5)
     T = 0.66; s.sc.frame_set(D._F(s.T(T))); a = st.matrix_world.translation.copy(); land = s.at(0.8, 2.6)
-    s.fall(st, a, Vector((land.x, land.y, 0.05)), T, T + 0.16, spin=(260, 140, 0), bounce=0.2)
+    b_ = Vector((land.x, land.y, 0.05)); fa, fb = D._F(s.T(T)), D._F(s.T(T + 0.2))   # a thrown arc you can follow, not a vanish
+    for f in range(fa, fb + 1):
+        u = (f - fa) / max(1, fb - fa); st.location = a.lerp(b_, u) + Vector((0, 0, 0.9 * 4 * u * (1 - u) * 0.5)); st.keyframe_insert("location", frame=f)
+        st.rotation_euler = (4.0 * u, 2.4 * u, 0); st.keyframe_insert("rotation_euler", frame=f)
     for f, k in ((1, 1.0), (D._F(s.T(0.56)), 0.5)):                    # it is melting: half the size by the time he lets go
         st.scale = (k, k, k); st.keyframe_insert("scale", frame=f)
     water = _mat("melt water", (0.75, 0.88, 1.0), 0.03, 0.0, **{"Transmission Weight": 0.8, "IOR": 1.33}); drops = []
     s.sc.frame_set(D._F(s.T(0.2))); hp = st.matrix_world.translation.copy()
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=0.14, depth=0.006, location=(hp.x, hp.y, 0.012)); pud = bpy.context.active_object; pud.name = "puddle"
-    pud.data.materials.append(_mat("puddle", (0.05, 0.07, 0.06), 0.02, 0.0, **{"Coat Weight": 1.0})); bpy.ops.object.shade_smooth()
-    for f, k in ((1, 0.05), (D._F(s.T(0.56)), 1.0)):                   # and the water is on the ground under his hand
-        pud.scale = (k, k * 0.8, 1); pud.keyframe_insert("scale", frame=f)
+    wet = _mat("puddle", (0.03, 0.045, 0.04), 0.03, 0.0, **{"Coat Weight": 1.0, "Coat Roughness": 0.02})
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.15, depth=0.004, location=(hp.x, hp.y, 0.012)); pud = bpy.context.active_object; pud.name = "puddle"
+    for v in pud.data.vertices:                                        # a puddle's edge wanders: it is not a plate
+        an = math.atan2(v.co.y, v.co.x); k = 1.0 + 0.22 * math.sin(3 * an + 0.6) + 0.12 * math.sin(7 * an); v.co.x *= k; v.co.y *= k
+    pud.data.materials.append(wet); bpy.ops.object.shade_smooth()
+    for f, sc_ in ((1, 0.05), (D._F(s.T(0.56)), 1.0)):
+        pud.scale = (sc_ * 1.3, sc_ * 0.8, 1); pud.keyframe_insert("scale", frame=f)
     for k in range(16):                                                # it runs off his hand the whole time he holds it
         t = 0.02 + 0.032 * k; s.sc.frame_set(D._F(s.T(t))); p = st.matrix_world.translation.copy()
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.03, segments=12, ring_count=8, location=p); d = bpy.context.active_object; d.scale = (1, 1, 1.7)
@@ -209,12 +242,12 @@ def photo(p, scale=1.0):
     slab((0, 0, 0), (w, 0.006, h), _mat("photo paper", (0.96, 0.96, 0.94), 0.5))
     slab((0, -0.004, 0), (w * 0.93, 0.002, h * 0.9), _mat("photo road", (0.16, 0.16, 0.17), 0.9))
     sw = w * 0.5                                                        # the stone is this wide in the print
-    so = stone((0, 0, 0), sw / 2 / 0.95, seed=3, name="photo stone"); so.parent = root; so.location = (-w * 0.13, -0.012, h * 0.1); so.scale = (1, 0.05, 1.0)
+    so = stone((0, 0, 0), sw / 2 / 0.95, seed=3, name="photo stone"); so.parent = root; so.location = (-w * 0.13, -0.012, h * 0.0); so.scale = (1, 0.05, 1.0)
     ch = sw * 15.8 / 18.0; cs = ch / (0.158 * D.U)                       # the can beside it, true to the stone
-    cn = can((0, 0, 0), cs); cn.parent = root; cn.location = (w * 0.3, -0.012, h * 0.1 - ch * 0.5); cn.scale = (1, 0.08, 1)
+    cn = can((0, 0, 0), cs); cn.parent = root; cn.location = (w * 0.3, -0.012, h * 0.0 - ch * 0.5); cn.scale = (1, 0.08, 1)
     red = _mat("measure red", (0.9, 0.05, 0.03), 0.5); red.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.9, 0.05, 0.03, 1)
     red.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.6
-    x0 = -w * 0.13 - sw / 2; z0 = h * 0.1 - sw * 0.39 - h * 0.05; mark = []
+    x0 = -w * 0.13 - sw / 2; z0 = h * 0.0 - sw * 0.39 - h * 0.05; mark = []
     mark.append(slab((x0 + sw / 2, -0.018, z0), (sw, 0.002, h * 0.018), red, "measure line"))
     for x in (x0, x0 + sw): mark.append(slab((x, -0.018, z0), (h * 0.018, 0.002, h * 0.12), red, "measure end"))
     yl = _mat("ruler yellow", (0.95, 0.72, 0.05), 0.5); blk = _mat("ruler mark", (0.03, 0.03, 0.03), 0.6)
@@ -222,8 +255,8 @@ def photo(p, scale=1.0):
     inch = sw / 7.1
     for i in range(0, 8):
         mark.append(slab((x0 + inch * i, -0.017, z0 - h * 0.08), (h * 0.008, 0.002, h * 0.05), blk, "ruler tick"))
-    bpy.ops.object.text_add(location=(0, 0, 0)); tx = bpy.context.active_object; tx.data.body = "7 in"; tx.data.align_x = 'CENTER'; tx.data.size = h * 0.2
-    tx.data.extrude = 0.001; tx.data.materials.append(red); tx.parent = root; tx.location = (x0 + sw / 2, -0.02, z0 - h * 0.33); tx.rotation_euler = (math.radians(90), 0, 0); tx.name = "seven inches"
+    bpy.ops.object.text_add(location=(0, 0, 0)); tx = bpy.context.active_object; tx.data.body = "7 INCHES"; tx.data.align_x = 'CENTER'; tx.data.size = h * 0.22
+    tx.data.extrude = 0.001; tx.data.materials.append(red); tx.parent = root; tx.location = (0, -0.02, h * 0.3); tx.rotation_euler = (math.radians(90), 0, 0); tx.name = "seven inches"
     mark += [ru, tx]
     return root, mark
 
@@ -231,10 +264,10 @@ def photo(p, scale=1.0):
 def shot5():
     """the records office, two years on: he holds the photo up, and the ruler and the red line land on seven inches"""
     s = D.Shot(globals(), "records_office"); s.room(floor="wood_floor", tint="#DDE6D2", w=(-2.4, 2.4), window=(-1.9, -0.6), sun_az=-140, floor_tile=1.4)
-    s.hero(u=0.36, height=0.52, face_v=0.56, cam_h=0.58)
+    s.hero(u=0.3, height=0.52, face_v=0.56, cam_h=0.58)
     s.model("wooden_bookshelf_worn", at=(1.5, 2.2, 0), yaw=180); s.model("side_table_01", at=(-1.5, 1.9, 0)); s.model("potted_plant_02", at=(0.2, 2.1, 0))
     ph, mark = photo((0, 0, 1.0), 3.3)
-    s.handle(ph, [(0.0, (0.5, 0.8, -0.5)), (0.1, (0.5, 0.8, -0.5)), (0.26, (0.85, 0.95, -0.12)), (1.0, (0.85, 0.95, -0.12))], side="R", back=None, under=0.075 * D.U * 3.3)
+    s.handle(ph, [(0.0, (0.5, 0.8, -0.5)), (0.1, (0.5, 0.8, -0.5)), (0.26, (0.85, 0.85, -0.12)), (1.0, (0.85, 0.85, -0.12))], side="R", back=None, under=0.075 * D.U * 3.3)
     for m in mark: s.appear(m, 0.5)
     s.act([(0.02, "look", "lens"), (0.12, "look", ph), (0.3, "look", "lens"), (0.44, "look", ph), (0.54, "surprised"), (0.58, "whoa"), (0.72, "look", "lens"), (0.78, "face", "happy"), (0.9, "look", ph)])
     s.happens("he holds up the one photo of the stone beside the can, and a ruler and a red line mark it seven inches wide", [ph], 0.1, 0.6, moves=[ph])
