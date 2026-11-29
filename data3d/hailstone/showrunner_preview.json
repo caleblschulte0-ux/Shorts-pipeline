@@ -1,6 +1,6 @@
 {
   "score": 74,
-  "verdict": "block",
+  "verdict": "ship",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
@@ -10,33 +10,31 @@
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [
-    "unreadable: At mid5 and payoff@-1.8, the small red 'RECORD' tag on the grey board is tiny and low-contrast, tucked under '7 INCHES'. At phone size you have to work out what it says."
-  ],
+  "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All props (pineapple, milk jug, energy can, chest, photo board) are rendered in the same 3D kit and each matches its line (hook@0.3, mid1, mid2, mid4)."
+      "evidence": "hook@0.3 through payoff@-0.4: every prop (pineapple, hailstone, milk jug, energy can, ruler board) is a consistent 3D asset that belongs to the story; no stock photos or garbled cutouts"
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data holds the pineapple beside the hailstone (hook@0.3), raises the can to measure it (mid2), holds the melting stone as it drips (mid3), and presents the photo board (mid4). In mid1 he only gestures, but in most beats he is acting."
+      "evidence": "Data holds the pineapple beside the hailstone (hook@0.3), holds up the can (mid2), and handles the melting stone while it drips (mid3). mid1 is the weakest: he only gestures beside the props"
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "'7 INCHES' (mid5) sits over the photo of the stone and the can, with a ruler sliding under it (payoff@-1.8). The number is measured on screen, not printed on a blank card."
+      "evidence": "payoff@-1.8 '7 INCHES / TEXAS RECORD' is on a board with the stone, a ruler and the can laid against it, so it is a measurement shot, not a number on a blob"
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Hail keeps falling in the hook frames, drips fall in mid3, and the ruler animates in the payoff."
+      "evidence": "Code measured longest_static_s 0.0 and max_frozen_run 5. The closing frames payoff@-1.8 to payoff@-0.4 are a near-identical hold of about 1.4s, which stays under the 4s limit"
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0. Every frame is filled by a full scene (field and barn, roadside and house, room and shelf)."
+      "evidence": "mid3 has a lot of open sky and empty field, but it is a lit landscape with a horizon and a rock. dark_fraction is 0.0"
     },
     "unreadable": {
-      "present": true,
-      "evidence": "At mid5 and payoff@-1.8, the small red 'RECORD' tag on the grey board is tiny and low-contrast, tucked under '7 INCHES'. At phone size you have to work out what it says."
+      "present": false,
+      "evidence": "The hook text at hook@0.3 is white on overcast sky with an outline and reads clearly. Captions at mid1 and mid5 sit over the lab coat and the board edge but are outlined and still readable at phone size"
     }
   },
   "motion": {
@@ -47,69 +45,71 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.099,
-    "effective_fps": 21.6,
-    "max_dup_run": 12,
+    "duplicate_ratio": 0.136,
+    "effective_fps": 20.7,
+    "max_dup_run": 13,
     "measured": true,
-    "frozen_ratio": 0.001,
-    "frozen_fps": 24.0,
-    "max_frozen_run": 2,
+    "frozen_ratio": 0.007,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 5,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 1.08,
-    "max_dup_at_s": 27.62,
+    "held_s": 1.42,
+    "max_dup_at_s": 27.58,
     "duration_s": 28.12
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg3",
-    "index": 4,
-    "failure_class": "unreadable_label_and_weak_payoff",
-    "visible_evidence": "Closing (mid4\u2013payoff@-0.4): the photo board shows a cotton-cloud blob plus a can, with a tiny red 'RECORD' on grey under '7 INCHES'. Data stands and points while the ruler slides in small at the bottom of the board.",
-    "root_cause": "The payoff (the state record, 7 inches) is a small board inside an empty room. The measuring happens at thumbnail scale, and the 'record' idea is a low-contrast micro-label.",
-    "repair_goal": "Make the measurement the shot. Data lays a big ruler across a life-size stone (or the photo blown up full-frame) beside the can, the 7-inch span snaps on, and a bold readable 'TEXAS RECORD' stamp lands by about 70% of the beat. Drop the tiny red tag."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "story_fit",
+    "visible_evidence": "mid1: Data stands on an open field gesturing at nothing. A crumpled foil-like hailstone sits on the ground next to a milk jug that is clearly bigger than it. There is no ditch and no falling hail.",
+    "root_cause": "The beat's picture puts the props side by side instead of showing the moment of discovery. The jug and the stone are not shown to look alike, so the line 'he thought it was a jug of milk' is never proven, and Data has no task in the scene.",
+    "repair_goal": "Put the scene in a roadside ditch with hail still falling. Have Data crouch and pull the stone out of the mud with both hands. On the first read, the stone should be roughly the jug's size and pale like milk, then turn to reveal it is ice, with the jug shown beside it as the mistaken comparison."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 2,
-      "note": "The milk jug next to the stone in the ditch gives the size, but the stone reads as a cotton/cloud blob, not ice, and Data only gestures."
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "The props are just set side by side: the milk jug sits next to the stone and is visibly larger than it, so the picture does not support the 'mistook it for milk' line. No ditch is shown."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 3,
+      "bespoke": 2,
       "proves_claim": 2,
-      "note": "Data holds the energy can up to the stone on a chest. The can is the actual yardstick from the story."
+      "note": "Data holds the energy can up next to the stone on a crate, which is the story's own scale reference. It would read better with the can actually set beside the stone, the way the photo was taken."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 2,
-      "note": "Data holds a stone that is visibly dripping onto a puddle. The melting is shown, but the toss and drive-off are not seen."
+      "note": "The stone drips and leaves a puddle while Data looks at it in his hand. The melting is shown, but the toss itself is not visible."
     },
     {
       "id": "seg3",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "A photo board with the can and a ruler measures 7 inches. It is the right idea but small and flat; the record moment does not land big."
+      "note": "An evidence board shows the stone with a ruler and the can for scale. The ruler does span the stone, but the '7 INCHES' label does most of the work."
     }
   ],
-  "one_line": "A real story with yardsticks taken from the subject (pineapple, milk jug, can), but the hailstone reads as a cotton cloud and the 7-inch record payoff is a small board with an unreadable red 'RECORD' tag.",
+  "one_line": "This is a real story with props from the story itself and a strong pineapple-comparison hook, but the discovery beat is flat side-by-side props and the payoff ends on a static sign board.",
   "problems": [
-    "The hailstone in every scene is a white puffy cloud blob that reads as cotton or foam, not ice (hook@0.3, mid1, mid2).",
-    "The closing payoff is small: the 7-inch measurement happens on a board in a mostly empty room (mid4\u2013payoff@-0.4).",
-    "The red 'RECORD' tag on the board is tiny and low-contrast (mid5).",
-    "Seg0: Data only gestures beside the jug and stone; he doesn't pick it up or mistake it for milk (mid1)."
+    "seg0 (mid1): no ditch and no falling hail are shown, the milk jug is bigger than the hailstone so the mistake doesn't make sense, and Data just gestures",
+    "The hailstone in the hook (hook@0.3) looks smaller than the pineapple it is supposed to match",
+    "The hailstone model looks like crumpled foil or crystal clusters rather than a solid lump of ice",
+    "The closing (payoff@-1.8 to -0.4) is a static board with a '7 INCHES' label; the measurement is never acted out as a reveal",
+    "seg2: the actual toss and drive-off is never shown, only the stone melting in his hand"
   ],
   "fixes": [
-    "Draw the hailstone as clear, layered ice with a lumpy, spiky outline and a glassy sheen, not a cloud.",
-    "Stage the closing as a full-frame measurement: Data lays a large ruler across the stone or the enlarged photo, the 7-inch span locks in, and a bold, high-contrast 'TEXAS RECORD' stamp lands.",
-    "Remove or enlarge the 'RECORD' micro-label so it uses ink-colored text at a readable size.",
-    "In seg0, have Data reach for the stone as if it were the milk jug, then recoil when it turns out to be ice."
+    "Redraw seg0 as a ditch in falling hail, with Data pulling up a stone that is roughly jug-sized and milky white, and the jug beside it as the comparison",
+    "Scale the hook's hailstone to match the pineapple, or let it grow past the pineapple",
+    "Model the hailstone as a solid, layered lump of ice instead of a faceted cluster",
+    "In the payoff, have Data lay the ruler across the photo and let it stretch out to 7 inches before the label appears",
+    "End seg2 with Data tossing the stone into the ditch and turning away"
   ]
 }
