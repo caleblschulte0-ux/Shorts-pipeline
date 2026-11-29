@@ -1,33 +1,38 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261128",
-  "judged_date": "20261127",
+  "date": "20261129",
+  "judged_date": "20261128",
   "alarm": {
-    "date": "20261127",
+    "date": "20261128",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
+        "code": "sports_source_dead",
         "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261127 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261127.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+        "detail": "trending: the sports run found ZERO Reddit video posts for 20261128 (sports_report.json pool=0) \u2014 every route (API, PullPush, RSS) refused the runner, so nothing was cut or judged.",
+        "fix": "Authenticate the Reddit reads: create a 'script' app at reddit.com/prefs/apps and set the repository secrets REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET \u2014 the OAuth path (funnel/media_funnel._reddit_token) is already built and sports.yml already passes both. Until then the channel posts nothing, however healthy every brain is."
       },
       {
         "code": "no_posts_explainer",
         "severity": "critical",
-        "detail": "explainer: ZERO videos posted for 20261127 (registry wants 4).",
-        "fix": "Check the explainer workflow run for 20261127. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+        "detail": "explainer: ZERO videos posted for 20261128 (registry wants 4).",
+        "fix": "Check the explainer workflow run for 20261128. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
+      },
+      {
+        "code": "short_slate_third",
+        "severity": "warning",
+        "detail": "third: 4/6 posted for 20261128.",
+        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (80 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (81 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
-      "third: 6/6 posted",
       "trending: 5/5 posted"
     ],
     "deferred": false
@@ -4532,13 +4537,12 @@
     }
   },
   "recent_commits": [
-    "a7e854e 2026-11-28 sports: 2026-11-28 posted log + verdicts [skip ci]",
-    "3659254 2026-11-28 trending: posted kevin_durant_gets_separated_from_dillon_ [skip ci]"
+    "8f61d91 2026-11-29 exchange: phase A bundle for 20261129 [skip ci]",
+    "852ded0 2026-11-29 claim: mailbox verdicts 2026-11-29T04:47Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-14": 5,
         "2026-11-15": 5,
         "2026-11-16": 5,
         "2026-11-17": 4,
@@ -4553,7 +4557,6 @@
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-11-14": 5,
         "2026-11-15": 4,
         "2026-11-16": 2,
         "2026-11-18": 3,
@@ -4569,7 +4572,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-14": 6,
         "2026-11-15": 3,
         "2026-11-16": 6,
         "2026-11-17": 1,
@@ -4606,67 +4608,67 @@
       "top_by_vph": [
         {
           "title": "Why America Basically Killed The Landline",
-          "vph": 14.25,
-          "views": 1004
+          "vph": 12.57,
+          "views": 1003
         },
         {
           "title": "Why Grandparents Now Outnumber Toddlers Worldwide",
-          "vph": 13.13,
-          "views": 965
+          "vph": 11.67,
+          "views": 966
         },
         {
           "title": "Lightning Hits Earth 100 Times a Second. Would You Survive?",
-          "vph": 8.69,
+          "vph": 8.06,
           "views": 1045
         },
         {
-          "title": "Why This Is Really The Planet Of The Bugs",
-          "vph": 7.76,
-          "views": 352
+          "title": "Only 0.007 Percent Of Earth's Water Sits In Rivers And Lakes",
+          "vph": 6.76,
+          "views": 996
         },
         {
-          "title": "Only 0.007 Percent Of Earth's Water Sits In Rivers And Lakes",
-          "vph": 7.21,
-          "views": 996
+          "title": "Why This Is Really The Planet Of The Bugs",
+          "vph": 6.55,
+          "views": 358
         }
       ],
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 136,
+      "videos": 135,
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 3.25,
-          "views": 657
+          "vph": 3.18,
+          "views": 660
         },
         {
           "title": "Jasontheween News: Chat Loses It When His Girl Walks In \ud83d\ude33",
           "vph": 0.84,
-          "views": 581
+          "views": 586
         },
         {
           "title": "Xqc Can't Believe This 13 Years Moment \ud83d\ude2d",
-          "vph": 0.75,
-          "views": 10
+          "vph": 0.7,
+          "views": 13
         },
         {
           "title": "Loltyler1 Gets Muted By Allstars And Can't Believe It",
-          "vph": 0.57,
+          "vph": 0.56,
           "views": 214
         },
         {
-          "title": "Pokimane Reveals Why These Photos Hit Different And It's Not Okay",
-          "vph": 0.48,
-          "views": 344
+          "title": "Kyedae Can't Believe He Said She Was Toxic To Him 3 Years Ago",
+          "vph": 0.46,
+          "views": 110
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261125/brief.json",
       "retro/20261126/brief.json",
-      "retro/20261127/brief.json"
+      "retro/20261127/brief.json",
+      "retro/20261128/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
