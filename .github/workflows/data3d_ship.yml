@@ -8,8 +8,8 @@ name: Data 3D short - SHIP at the deadline (render the best take in full, assemb
 #     ship.CAP (3) times, or the story was born in the daily pipeline ("pipeline": "daily"), which bounds its own looks;
 #   - it renders every shot at the code as it stands, with the measured checks REPORTING (STAGING=on, CLIPPING=report):
 #     what they find is in the log, and they stop nothing. Only a shot that does not build stops the run;
-#   - the finished mp4, its sheet, render metadata and the showrunner's PREVIEW verdict go to preview-renders under
-#     data3d/<story>/, exactly as data3d_render.yml puts them. Nothing here posts anywhere: posting is
+#   - the assembled short is uploaded as a CI artifact before review, then delivered to preview-renders under
+#     data3d/<story>/. A bounded preview review is attached when available. Posting is
 #     data3d_upload.yml on main, where the showrunner gate judges the cut again and is not changed by any of this.
 #
 # .github/triggers/data3d_ship:  story=<folder>
@@ -27,7 +27,7 @@ permissions:
 
 concurrency:
   group: data3d-ship-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   cfg:
@@ -108,12 +108,13 @@ jobs:
 
   plan:
     needs: [cfg, narrate]
-    if: always() && needs.cfg.result == 'success' && needs.narrate.result != 'failure'
+    if: ${{ !cancelled() && needs.cfg.result == 'success' && (needs.narrate.result == 'success' || needs.narrate.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       total: ${{ steps.p.outputs.total }}
+      assets_sha: ${{ steps.p.outputs.assets_sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 1}
@@ -125,17 +126,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STORY: ${{ needs.cfg.outputs.story }}
+          REUSE_WORKFLOW: data3d_ship.yml
           RENDER_ENV: 'LOOK=NYC bpy==5.0.0 numpy==1.26.4 ship'   # what the frames job installs and sets; a change renders every shot again
         run: |
           cfg=.github/triggers/data3d_ship
           export SPP=$(sed -n 's/^spp=//p' $cfg) PCT=$(sed -n 's/^pct=//p' $cfg); export SPP=${SPP:-32} PCT=${PCT:-100}
           export REUSE_RUN=$(sed -n 's/^reuse_run=//p' $cfg) RESHOOT="$(sed -n 's/^reshoot=//p' $cfg)" FRESH=$(sed -n 's/^fresh=//p' $cfg)
-          export ASSETS_SHA=$(git ls-remote origin refs/heads/data3d-assets | cut -f1)
-          NARR="$GITHUB_WORKSPACE/narr/narration.json" python tools/data3d/store/render_plan.py plan
+          set -o pipefail
+          ASSETS_SHA=$(git ls-remote --exit-code origin refs/heads/data3d-assets | cut -f1)
+          echo "assets_sha=$ASSETS_SHA" >> "$GITHUB_OUTPUT"
+          export ASSETS_SHA
+          export NARR="$GITHUB_WORKSPACE/narr/narration.json"
+          PYTHONPATH=tools/data3d/daily python - <<'PYVALIDATE'
+          import json, os
+          from pathlib import Path
+          from ship import review_context
+          script = Path('tools/data3d/stories') / os.environ["STORY"] / 'script.json'
+          review_context(json.loads(script.read_text()), json.loads(Path(os.environ["NARR"]).read_text()))
+          PYVALIDATE
+          python tools/data3d/store/render_plan.py plan
 
   frames:
     needs: [cfg, plan]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     name: frames s${{ matrix.shot }} ${{ matrix.part }}/${{ matrix.parts }}${{ matrix.reuse_run != '' && ' (copied)' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -155,13 +168,15 @@ jobs:
         if: matrix.reuse_run != ''
         with: {pattern: '${{ matrix.pattern }}', merge-multiple: true, path: frames, run-id: '${{ matrix.reuse_run }}', github-token: '${{ github.token }}'}
       - name: Deps
+        env:
+          ASSETS_SHA: ${{ needs.plan.outputs.assets_sha }}
         if: matrix.reuse_run == ''
         run: |
           timeout 240 sudo apt-get install -y -q --no-download libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 \
             || timeout 300 sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 || true
           pip install -q bpy==5.0.0 numpy==1.26.4 pillow
           # the real CC0 skies, textures and props (Poly Haven, fetched by data3d_assets.yml to its own branch)
-          git fetch -q --depth 1 origin data3d-assets && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache && du -sh cache/polyhaven
+          git fetch -q --depth 1 origin "$ASSETS_SHA" && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache && du -sh cache/polyhaven
       - name: Render this part of the shot
         if: matrix.reuse_run == ''
         env:
@@ -170,10 +185,11 @@ jobs:
           CLIPPING: report
           STORY: ${{ needs.cfg.outputs.story }}
           RESHOOT: ${{ matrix.shot }}     # render_range.py renders only this shot's part of the range
+        shell: bash
         run: |
           echo "shot ${{ matrix.shot }} part ${{ matrix.part }}/${{ matrix.parts }}: frames ${{ matrix.a }}-${{ matrix.b }} of ${{ needs.plan.outputs.total }} at ${{ matrix.spp }}spp ${{ matrix.pct }}%"
           cd tools/data3d/store
-          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py ${{ matrix.a }} ${{ matrix.b }} "$GITHUB_WORKSPACE/frames" "${{ matrix.spp }}" "${{ matrix.pct }}" 2>&1 | grep -v "^Fra:"
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py ${{ matrix.a }} ${{ matrix.b }} "$GITHUB_WORKSPACE/frames" "${{ matrix.spp }}" "${{ matrix.pct }}" 2>&1 | sed '/^Fra:/d'
       - name: Every frame of the range is here (an artifact is only ever a whole part; a later run copies it on that word)
         run: |
           miss=0
@@ -191,7 +207,7 @@ jobs:
     # caaleb 2026-11-12 ("What the fuck were you doing for the past 10 hours"): a judge that re-rolls +-10 a run held
     # the video all night. The video is always assembled once its frames exist; the panel's verdict ships BESIDE it
     # (data3d/proof_verdict.json) so the review sees the scores. Nothing here posts anywhere.
-    if: always() && needs.frames.result == 'success'
+    if: ${{ !cancelled() && needs.frames.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -243,8 +259,14 @@ jobs:
           python3 branch/tools/data3d/store/sheet.py frames out/data3d_short_2fps.jpg 8 15
           echo '{"panel": 0, "note": "shipped at the deadline (tools/data3d/daily/ship.py): no panel gated this render"}' > out/proof_verdict.json
           cp branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/judge_rounds.md out/ 2>/dev/null || true   # every judge round so far, shot by shot (store/rounds.py)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: short
+          path: out/*
+          if-no-files-found: error
       - name: The showrunner watches the finished cut (a PREVIEW verdict, beside the video; the posting run judges it again)
         continue-on-error: true
+        timeout-minutes: 6
         working-directory: main
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -256,24 +278,41 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, '.')
           from scripts import showrunner_review as sr
-          s = json.load(open('../branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json'))
-          ctx = {"slug": s["slug"], "title": s.get("title", ""), "hook": s["lines"][0], "closing": s["lines"][-1],
-                 "segments": s["lines"][1:-1], "style_arm": "3d"}
+          sys.path.insert(0, '../branch/tools/data3d/daily')
+          from ship import review_context
+          s = json.loads(Path('../branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json').read_text())
+          narration = json.loads(Path('../art/narration/narration.json').read_text())
+          ctx = review_context(s, narration)
           v = sr.review_video(Path('../out/data3d_short.mp4'), context=ctx)
           Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
           print("SHOWRUNNER (preview)", v.get("verdict"), v.get("score"), v.get("summary") or v.get("reason"))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: short
-          path: out/*
+          name: showrunner-preview
+          path: out/showrunner_preview.json
+          if-no-files-found: ignore
       - name: Push to preview-renders/data3d
         run: |
+          set -euo pipefail
           cd branch
           git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4; do
-            git fetch -q --depth 1 origin preview-renders && git checkout -q -B pr FETCH_HEAD || { git checkout -q --orphan pr; git rm -rqf . ; }
-            d=data3d/${{ needs.cfg.outputs.story }}; mkdir -p $d && cp ../out/* $d/ && cp ../art/narration/narration.json $d/
-            git add -f data3d && git commit -qm "data3d short ${{ needs.cfg.outputs.story }} $(date -u +%FT%TZ)" && git push -q origin pr:preview-renders && break
+            if ! git fetch -q --depth 1 origin preview-renders; then
+              sleep $((i*3))
+              continue
+            fi
+            git checkout -q -B pr FETCH_HEAD
+            d=data3d/${{ needs.cfg.outputs.story }}
+            mkdir -p "$d"
+            cp ../out/* ../art/narration/narration.json "$d/"
+            # A review failure must not leave an older verdict next to the new cut.
+            if [ ! -f ../out/showrunner_preview.json ]; then rm -f "$d/showrunner_preview.json"; fi
+            git add -f -- "$d"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm "data3d short ${{ needs.cfg.outputs.story }} $(date -u +%FT%TZ)"
+            if git push -q origin pr:preview-renders; then exit 0; fi
             sleep $((i*3))
           done
+          echo "::error::Preview delivery failed after four pushes. Download the short artifact from this run."
+          exit 1

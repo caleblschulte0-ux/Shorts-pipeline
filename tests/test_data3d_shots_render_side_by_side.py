@@ -343,3 +343,20 @@ def test_a_cross_shot_check_can_fail_a_shot_the_panel_passed_never_the_reverse(t
     assert out[3]["pass"] is False and out[3]["hard"] == ["BROKEN: x"]
     src = (STORE / "board_ci.py").read_text()
     assert not re.search(r'\[\s*"pass"\s*\]\s*=\s*True', src) and "PASS_SCORE =" not in src.replace('r"^PASS_SCORE = (\\d+)"', "")
+
+
+def test_daily_frame_cache_reads_previous_ship_runs_on_the_same_branch(monkeypatch):
+    requests = []
+
+    def fake_gh(path, jq, pages=False):
+        requests.append(path)
+        if "/workflows/" in path:
+            return ["42", "41", "40"]
+        assert path.endswith("/41/artifacts?per_page=100")
+        assert pages
+        return [rp.artifact(1, KEYS[1], 0, 1)]
+
+    monkeypatch.setattr(rp, "_gh", fake_gh)
+    assert rp.find_reuse("owner/project", "42", {1: KEYS[1]}, workflow="data3d_ship.yml",
+                         branch="codex/daily") == {1: ("41", KEYS[1])}
+    assert requests[0].endswith("/data3d_ship.yml/runs?per_page=40&branch=codex%2Fdaily")

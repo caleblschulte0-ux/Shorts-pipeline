@@ -419,7 +419,16 @@ for f in frames:
     _pp = [q for q in _pp if q.z > 0]
     _seen.append((path, (min(q.x for q in _pp), max(q.x for q in _pp), min(q.y for q in _pp), max(q.y for q in _pp)) if _pp else None))
     if os.path.exists(path) and os.path.getmtime(path) > SOURCE_MTIME: continue   # a frame older than the code is stale
-    t0 = time.time(); sc.render.filepath = path; bpy.ops.render.render(write_still=True)
+    # Blender can die while writing a PNG. The range runner only sees complete files.
+    t0 = time.time()
+    partial = os.path.join(OUT, f".f{G0 + f:04d}.png")
+    if os.path.exists(partial):
+        os.unlink(partial)
+    sc.render.filepath = partial
+    result = bpy.ops.render.render(write_still=True)
+    if "FINISHED" not in result or not os.path.getsize(partial):
+        raise RuntimeError(f"Blender did not finish frame {G0 + f}")
+    os.replace(partial, path)
     print(f"FRAME {G0 + f} {time.time() - t0:.1f}", flush=True)
 import empty      # the set reads flat and bare (the lightning rough cut: "a flat lawn with cutout pines", "an empty plane")
 if not empty.check([(p, b) for p, b in _seen if os.path.exists(p)], name=f"shot {SHOT}" + _nb) and _bind \
