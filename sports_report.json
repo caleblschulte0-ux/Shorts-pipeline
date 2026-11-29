@@ -5,97 +5,15 @@
  "dry_run": false,
  "slots": [
   {
-   "sub": "nba",
-   "who": "Luka Doncic",
-   "why": "Luka explains in his own words why he went back for the wristband and got pushed by a fan.",
-   "post_title": "Luka Don\u010di\u0107: \u201cI just threw my wristband, like I do almost every game. And then I heard she didn\u2019t want it so I went back to grab it. And then he pushed me. And then I gave it to somebody else.\u201d",
-   "upvotes": 4235,
-   "url": "https://streamable.com/cyybb8",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7f1jz/luka_don\u010di\u0107_i_just_threw_my_wristband_like_i_do",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "LeBron James",
-   "why": "LeBron interacts with a Pacers fan, a quick human moment anyone can get.",
-   "post_title": "[Highlight] LeBrons interaction with a Pacers fan",
-   "upvotes": 1809,
-   "url": "https://streamable.com/03ay82",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7qxhw/highlight_lebrons_interaction_with_a_pacers_fan",
-   "skipped": "too short: the post runs 14.7s (< 15s)"
-  },
-  {
-   "sub": "nba",
-   "who": "Luka Doncic",
-   "why": "Luka snaps and glares at a Lakers assistant who tries to high-five him after a miss.",
-   "post_title": "Luka Doncic Snaps at a Lakers Assistant Coach and Glares at Him for Trying to High-Five Him After a Missed Shot",
-   "upvotes": 1319,
-   "url": "https://streamable.com/zpb2iq",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7lra2/luka_doncic_snaps_at_a_lakers_assistant_coach_and",
-   "title": "Luka Doncic Snaps At A Lakers Coach After A Missed Shot",
-   "hook": "Luka glares at coach's high-five \ud83d\ude33",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
-     "shots": [
-      {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "crop": [
-      540,
-      720,
-      208,
-      0
-     ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The crop misses the moment: the glare at the coach is never clearly shown and the clip ends on a white shirt.",
-    "score": 49
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The crop misses the moment: the glare at the coach is never clearly shown and the clip ends on a white shirt."
-  },
-  {
-   "sub": "baseball",
-   "who": "William Contreras",
-   "why": "Contreras and Wilson surprise the street vendor he tipped before, with Brewers gear.",
-   "post_title": "The Venezuelan street vendor whom William Contreras generously tipped in their previous encounter got another surprise when William (and Wilson) dropped by to gift him Brewers championship merch and t",
-   "upvotes": 1208,
-   "url": "https://www.reddit.com/r/baseball/comments/1y7r2b6/the_venezuelan_street_vendor_whom_william/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1y7r2b6/the_venezuelan_street_vendor_whom_william",
-   "skipped": "no sound: the post has no audio track"
-  },
-  {
    "sub": "nfl",
    "who": "Jalen Ramsey",
-   "why": "Ramsey describes how the locker room told the coach 'you good' during the turmoil.",
-   "post_title": "[Highlight] Jalen Ramsey on how the locker room responded to this week's turmoil: \"We were like, 'Coach, you good' - let us turn this up. Let us get in our zone.\"",
-   "upvotes": 6984,
-   "url": "https://www.reddit.com/r/nfl/comments/1y774vu/highlight_jalen_ramsey_on_how_the_locker_room/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1y774vu/highlight_jalen_ramsey_on_how_the_locker_room",
-   "title": "Jalen Ramsey Reveals What The Locker Room Told Their Coach During The Turmoil",
-   "hook": "Players told their coach 'you good' \ud83d\udc40",
+   "why": "Ramsey talks about Aaron Rodgers still being his brother after the release, a human moment about a teammate.",
+   "post_title": "[Highlight] Jalen Ramsey reveals he has spoken with Aaron Rodgers since his release: \"We're not going to act like Aaron wasn't our brother for these past two years\"",
+   "upvotes": 2597,
+   "url": "https://www.reddit.com/r/nfl/comments/1y77an4/highlight_jalen_ramsey_reveals_he_has_spoken_with/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y77an4/highlight_jalen_ramsey_reveals_he_has_spoken_with",
+   "title": "Jalen Ramsey Says Aaron Rodgers Is Still 'One Of Us' After The Release",
+   "hook": "Jalen Ramsey on Aaron Rodgers after release",
    "ledger": {
     "moves": [],
     "mood": null,
@@ -104,16 +22,18 @@
      "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
      "shots": [],
      "subtitle_spans": [
-      0.023,
-      0.82,
-      0.82,
-      0.81,
-      0.786
+      0.733,
+      0.562,
+      0.743,
+      0.698,
+      0.726
      ]
     },
     "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
+    "cut_in": [
+     "Aaron Rodgers Jalen Ramsey@10.11"
+    ],
+    "cut_in_s": 3.88,
     "shown": [],
     "music": [],
     "own_captions": true,
@@ -123,74 +43,134 @@
   },
   {
    "sub": "nfl",
-   "who": "Tom Brady",
-   "why": "Brady answers Rodgers' comments about McCarthy with a pointed line on locker room sanctity.",
-   "post_title": "[Highlight] Tom Brady Responds To Aaron Rodgers Comments About Mike McCarthy: \u201cThe sanctity of the NFL locker room is, is a very sacred place and we shouldn\u2019t ever lose track of that as players. It\u2019s ",
-   "upvotes": 11705,
-   "url": "https://www.reddit.com/r/nfl/comments/1y6fshk/highlight_tom_brady_responds_to_aaron_rodgers/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1y6fshk/highlight_tom_brady_responds_to_aaron_rodgers",
-   "title": "Tom Brady Fires Back At Aaron Rodgers Over His Mike McCarthy Comments",
-   "hook": "Brady responds to Rodgers on McCarthy",
+   "who": "Tony Gonzalez",
+   "why": "A former star calls Aaron Rodgers a narcissist on live TV, and the reaction is instant.",
+   "post_title": "[Highlight] Tony Gonzalez calls Aaron Rodgers a narcissist on live TV.",
+   "upvotes": 4330,
+   "url": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a",
+   "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
+   "hook": "Gonzalez says Rodgers nuked his teammates",
    "ledger": {
     "moves": [
-     "whoa@4.0"
+     "whoa@8.58"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.5,
+       "reason": "the framer: Speaker in maroon coat with Black Friday Football mic; face spans cols 5-6, shoulders and mic to 7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.5,
+       "t1": 14.17,
+       "reason": "the framer: Two hosts far apart: maroon-coat speaker at left (cols 1-3) and bearded man in beanie at right (cols 7-9) \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        152,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.17,
+       "t1": 24.33,
+       "reason": "the framer: Speaker in maroon coat, face at cols 4-6 with mic at 5-6 and gesturing hand to 8",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.33,
+       "t1": 30.3,
+       "reason": "the framer: Wide shot of the whole desk with five panelists spread across cols 1-9 (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 30.3,
+       "t1": 39.87,
+       "reason": "the framer: Maroon-coat speaker with mic and gesturing hand at cols 7-9; the woman at left is a listener",
+       "crop": [
+        404,
+        720,
+        876,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.494
+      0.653,
+      0.104,
+      0.363,
+      0.463,
+      0.423
      ],
-     "n_subjects": 2,
+     "n_subjects": 0,
      "face_bands": [
       [
-       0.03,
-       0.231
+       0.0,
+       0.463
       ],
       [
-       0.533,
-       0.741
+       0.008,
+       0.452
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "Aaron Rodgers Mike McCarthy@2.82"
+     "Mike McCarthy Aaron Rodgers Packers@3.18",
+     "Aaron Rodgers Packers@11.46"
     ],
-    "cut_in_s": 6.5,
-    "shown": [],
+    "cut_in_s": 11.5,
+    "shown": [
+     "Aaron Rodgers@5.78"
+    ],
     "music": [],
     "own_captions": false,
     "talking": true
    },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands."
+    }
+   ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: This is a re-upload of another channel's split-screen edit: duplicated footage, a foreign watermark, two caption tracks, and unrelated game b-roll where Brady should be on camera making his point.",
-    "score": 49
+    "reason": "showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands.",
+    "score": 62
    },
-   "skipped": "showrunner_block: showrunner BLOCK: This is a re-upload of another channel's split-screen edit: duplicated footage, a foreign watermark, two caption tracks, and unrelated game b-roll where Brady should be on camera making his point."
+   "skipped": "showrunner_block: showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands."
   },
   {
    "sub": "nfl",
    "who": "Kirk Herbstreit",
-   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents, which is a funny and honest take.",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents on air, which is funny and unexpected.",
    "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
    "upvotes": 7594,
    "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
    "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
-   "title": "Kirk Herbstreit Says Aaron Rodgers And Mike McCarthy Remind Him Of His Divorced Parents",
-   "hook": "Herbstreit's parents divorced, now Rodgers and McCarthy \ud83d\udc80",
+   "title": "Kirk Herbstreit Compares Rodgers And McCarthy To His Parents' Divorce",
+   "hook": "Herbstreit compares Rodgers and McCarthy to his divorced parents",
    "ledger": {
     "moves": [],
     "mood": null,
@@ -202,11 +182,11 @@
        "mode": "camera",
        "t0": 0.0,
        "t1": 3.6,
-       "reason": "the framer: Line of scrimmage scrum and the players around the ball in columns 3-5; the play is here.",
+       "reason": "the framer: The line of scrimmage with the pile of players and the runner just beside it, in columns 3-6.",
        "crop": [
-        404,
+        540,
         720,
-        374,
+        370,
         0
        ]
       },
@@ -214,7 +194,7 @@
        "mode": "camera",
        "t0": 3.6,
        "t1": 26.3,
-       "reason": "the framer: Steelers #13 and the two players in a huddle at columns 5-7. The Denver receiver at column 1-2 is too far away to include in the crop.",
+       "reason": "the framer: Two Steelers players in conversation (columns 5-7) with the #13 player beside them. The Denver player at the far left is left out.",
        "crop": [
         540,
         720,
@@ -226,7 +206,7 @@
        "mode": "camera",
        "t0": 26.3,
        "t1": 28.7,
-       "reason": "the framer: Steelers #94 and the defenders clustered around #6 at columns 3-6, with the ball at column 5.",
+       "reason": "the framer: Steelers defenders, including #94 and the group around #6, are standing in columns 3-6.",
        "crop": [
         540,
         720,
@@ -238,14 +218,19 @@
        "mode": "camera",
        "t0": 28.7,
        "t1": 34.8,
-       "reason": "the framer: Close-up of a coach in a yellow beanie and headset. The face, hat and headset are in columns 3-7. (whole frame)",
-       "crop": null
+       "reason": "the framer: Close-up of a coach in a yellow beanie and headset. His head and headset sit in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
       },
       {
        "mode": "camera",
        "t0": 34.8,
        "t1": 37.97,
-       "reason": "the framer: Offense lined up at the line of scrimmage, columns 2-4, with the nearest defenders at columns 4-5.",
+       "reason": "the framer: Both lines at the snap, with the Denver offense and the Steelers defensive front in columns 2-5.",
        "crop": [
         540,
         720,
@@ -268,377 +253,71 @@
     "cut_in": [
      "Aaron Rodgers Mike McCarthy@2.56"
     ],
-    "cut_in_s": 5.0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: A funny booth line, but it plays over random live-play footage with our hook printed on the scorebug, and it ends on a pre-snap hold instead of the comparison landing."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: A funny broadcast line laid over generic Broncos-Steelers footage that never shows Rodgers, McCarthy or Herbstreit, so the moment doesn't land visually.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: A funny broadcast line laid over generic Broncos-Steelers footage that never shows Rodgers, McCarthy or Herbstreit, so the moment doesn't land visually."
-  },
-  {
-   "sub": "nba",
-   "who": "Stan Van Gundy",
-   "why": "Van Gundy and Ian Eagle trade an awkward on-air exchange about GTA.",
-   "post_title": "Stan Van Gundy: \"Have you been playing GTA?\" Ian Eagle: \"I have not. You?\" Van Gundy: \"No. Not at all. I'm not a gamer though. I figured you were.\" Eagle: \"Well, great discussion though.\"",
-   "upvotes": 4947,
-   "url": "https://streamable.com/qswvyx",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7aufk/stan_van_gundy_have_you_been_playing_gta_ian",
-   "title": "Stan Van Gundy Gets Asked If He Plays GTA And Shuts It Down Fast",
-   "hook": "Van Gundy gets asked about GTA \ud83d\ude33",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "5 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 2.53,
-       "reason": "the framer: Heat player in white jersey, face in profile (cols 4-5) with his shoulder and torso in cols 3-5",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 2.53,
-       "t1": 3.27,
-       "reason": "the framer: Heat player seen from behind, 'ANTETOKOUNMPO' #7 jersey and head in cols 3-6",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.27,
-       "t1": 10.3,
-       "reason": "the framer: Bearded man in black headband, face whole in cols 4-6, looking at the court",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 10.3,
-       "t1": 15.1,
-       "reason": "the framer: Heat player with the ball in cols 4-6 and Mitchell #2 in cols 7-8, Knicks #5 at the far left, so the action is wider than a tall crop (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 15.1,
-       "t1": 17.8,
-       "reason": "the framer: Wide court shot with the play spread across cols 3-8, from Heat players at left to the ball handler at right (whole frame)",
-       "crop": null
-      }
-     ],
-     "subtitle_spans": [
-      0.022,
-      0.0,
-      0.0,
-      0.0,
-      0.021
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: Our hook line is printed over the TV scorebug, and the clip never clearly shows the steal or the two commentators it is about, so the GTA joke doesn't land for a stranger."
-    },
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: A funny awkward booth exchange, but the picture never shows the steal or the speakers: half the run is a blurred Prime logo, a half-cropped face and a letterboxed strip of wide game footage."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Van Gundy being asked about GTA, but every frame is a badly cropped or letterboxed Knicks-Heat game feed: the speakers are never shown, and with no captions a stranger cannot follow the joke.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Van Gundy being asked about GTA, but every frame is a badly cropped or letterboxed Knicks-Heat game feed: the speakers are never shown, and with no captions a stranger cannot follow the joke."
-  },
-  {
-   "sub": "CFB",
-   "who": "Ryan Day",
-   "why": "Ryan Day drops a mic line about beating the team up North.",
-   "post_title": "[Auerbach] Ryan Day mic drop: \u201cRemember we beat the shit out of the team up North.\u201d",
-   "upvotes": 2033,
-   "url": "https://x.com/NicoleAuerbach/status/2126776294532616647?a=qCB0Z7AlD5Qqcz-2IAM&s=19",
-   "topic": "https://www.reddit.com/r/CFB/comments/1y7vup7/auerbach_ryan_day_mic_drop_remember_we_beat_the",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "hockey",
-   "who": "Nic Deslauriers",
-   "why": "Deslauriers says he is proud of Nikishin after the fight he influenced.",
-   "post_title": "Nic Deslauriers shares his influence on the Nikishin fight, \u201cI\u2019m so proud of him\u201d",
-   "upvotes": 220,
-   "url": "https://www.reddit.com/r/hockey/comments/1y81vwi/nic_deslauriers_shares_his_influence_on_the/",
-   "topic": "https://www.reddit.com/r/hockey/comments/1y81vwi/nic_deslauriers_shares_his_influence_on_the",
-   "title": "Nic Deslauriers Says \"I'm So Proud\" After Nikishin's Fight, And Why It Meant More",
-   "hook": "Deslauriers is proud of Nikishin's fight",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 22.37,
-       "reason": "the framer: The player being interviewed (helmeted, bearded face) fills columns 3-5, and the microphone is at column 5. The reporter sits at columns 7-9, too far away to fit in the same crop. \u2014 overruled: every face in the shot fits a tall crop on them",
-       "crop": [
-        404,
-        720,
-        752,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.03,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": [
-      [
-       0.219,
-       0.746
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Alex Nikishin@4.86",
-     "Alex Nikishin Kleven@9.16",
-     "Alex Nikishin@19.94"
-    ],
-    "cut_in_s": 13.65,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The interview crop shows the reporter while Deslauriers, the man saying 'I'm so proud,' is cut out of frame from the hook to the payoff.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The interview crop shows the reporter while Deslauriers, the man saying 'I'm so proud,' is cut out of frame from the hook to the payoff."
-  },
-  {
-   "sub": "hockey",
-   "who": "Nikishin",
-   "why": "Nikishin drops the gloves with Kleven, who knocked him out in last year's playoffs.",
-   "post_title": "[OTT - CAR] Nikishin drops the gloves with Kleven, who knocked him out in the first round of the 2026 playoffs",
-   "upvotes": 1335,
-   "url": "https://www.reddit.com/r/hockey/comments/1y80xco/ott_car_nikishin_drops_the_gloves_with_kleven_who/",
-   "topic": "https://www.reddit.com/r/hockey/comments/1y80xco/ott_car_nikishin_drops_the_gloves_with_kleven_who",
-   "title": "Nikishin Drops The Gloves With Kleven, Who Knocked Him Out Of The Playoffs",
-   "hook": "Nikishin finally squares up with Kleven \ud83e\udd4a",
-   "ledger": {
-    "moves": [
-     "whoa@15.89"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 40.13,
-       "reason": "the framer: The fight: #21 in dark jersey grappling with the opponent in white/red, with the referee in front, centered around columns 4-6",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 40.13,
-       "t1": 41.47,
-       "reason": "the framer: Nikishin (back to camera, columns 4-6) with the referee, and Kleven's head and jersey at the bottom in columns 3-4",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Nikishin Kleven@3.39"
-    ],
     "cut_in_s": 5.5,
     "shown": [],
     "music": [],
     "own_captions": false,
     "talking": false
    },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The revenge fight is real and it is in the clip, but it shows up late, shrunk into a letterbox strip, and is framed by badly cropped bench footage with the faces cut off."
-    }
-   ],
    "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows random snaps and players standing around, so the moment never appears on screen.",
+    "score": 53
    },
-   "video_url": "https://youtube.com/shorts/qMeVe_ZqWFU",
-   "ok": true,
-   "publish_at": "2026-11-29T15:00:00Z",
-   "seconds": 696,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-nikishin-drops-the-gloves-with-kleven-who-knocke-41b3e2fb",
-    "tiktok": "queued for 2026-11-29T15:00:00Z"
-   }
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows random snaps and players standing around, so the moment never appears on screen."
   },
   {
-   "sub": "CollegeBasketball",
-   "who": "John Calipari",
-   "why": "Calipari and Izzo deliver funny quotes from their press conferences.",
-   "post_title": "Some fantastic quotes from Jon Calipari and Tom Izzo\u2019s respective press conferences last night",
-   "upvotes": 549,
-   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1y6uf2c/some_fantastic_quotes_from_jon_calipari_and_tom/",
-   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1y6uf2c/some_fantastic_quotes_from_jon_calipari_and_tom",
-   "title": "John Calipari: Tom Izzo Says He Got On His Knees And Begged His Team At Halftime",
-   "hook": "Izzo wanted to refund the tickets \ud83d\ude2d",
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "Al Michaels jokes that he had the scorigami on Kalshi, and the line lands with no context.",
+   "post_title": "[Highlight] \u201cOh, I knew that. I had that. On Kalshi.\" - Al Michaels when told that the Steelers 27-5 win was an NFL scorigami",
+   "upvotes": 2824,
+   "url": "https://www.reddit.com/r/nfl/comments/1y78bn9/highlight_oh_i_knew_that_i_had_that_on_kalshi_al/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y78bn9/highlight_oh_i_knew_that_i_had_that_on_kalshi_al",
+   "title": "Al Michaels Casually Admits He Had The Steelers' Wildest Score On Kalshi",
+   "hook": "Al Michaels had this score on Kalshi \ud83d\ude33",
    "ledger": {
     "moves": [
-     "zoom@25.0"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [
-     "Knute Rockne@18.76"
-    ],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The line credits Calipari with a quote Tom Izzo is seen delivering. A stranger gets the wrong coach, and our text also lands on a game score bug."
-    }
-   ],
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 83
-   },
-   "video_url": "https://youtube.com/shorts/0uOL4T-uTLU",
-   "ok": true,
-   "publish_at": "2026-11-29T18:00:00Z",
-   "seconds": 511,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-john-calipari-tom-izzo-says-he-got-on-his-knees--42a3ee80",
-    "tiktok": "queued for 2026-11-29T18:00:00Z"
-   }
-  },
-  {
-   "sub": "MMA",
-   "who": "Israel Adesanya",
-   "why": "Adesanya admits he wasn't thinking straight when he tried to get jacked and prove he was tough.",
-   "post_title": "Israel Adesanya says he made a mistake trying to 'get jacked and just flatline dudes': \u201cI was trying to prove I'm tough, I don\u2019t need to, I don't know why. I just need to outsmart these fools because ",
-   "upvotes": 1002,
-   "url": "https://streamable.com/o0d206",
-   "topic": "https://www.reddit.com/r/MMA/comments/1y6et5v/israel_adesanya_says_he_made_a_mistake_trying_to",
-   "title": "Israel Adesanya Admits He Lost Himself Trying To Prove He's Tough",
-   "hook": "Adesanya on why he stopped outsmarting people",
-   "ledger": {
-    "moves": [
-     "whoa@31.87"
+     "zoom@6.5"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
+     "reason": "3 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 14.72,
-       "reason": "the framer: Adesanya's face (cols 6-7) and upper body with gesturing hands (cols 5-6) in the chair; the shelves to the left are empty set.",
+       "t1": 3.13,
+       "reason": "the framer: Steelers coach's face under the cap, with the cap logo and beard, sits in columns 4-7",
        "crop": [
         540,
         720,
-        626,
+        498,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 14.72,
-       "t1": 40.92,
-       "reason": "the framer: Adesanya's face close-up (cols 6.5-8) with his raised hand (col 6); the shelves and backdrop to the left are set.",
+       "t0": 3.13,
+       "t1": 9.53,
+       "reason": "the framer: Dim booth interior with a person seated near the center in columns 4-6, plus the screens beside them",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.53,
+       "t1": 16.53,
+       "reason": "the framer: Coach in profile in the dark jacket with cap and gray beard, in columns 5-7",
        "crop": [
         404,
         720,
-        758,
+        630,
         0
        ]
       }
@@ -650,164 +329,8 @@
       0.0,
       0.0
      ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.0,
-       0.55
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Israel Adesanya@3.75",
-     "Israel Adesanya@9.71",
-     "Israel Adesanya@31.95"
-    ],
-    "cut_in_s": 7.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 79,
-     "reason": "showrunner BLOCK: A real, honest admission with fitting fight cutaways, but it opens on a weak letterboxed wide shot and trails off without a clear payoff line."
-    },
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: A real Adesanya quote, but half of every frame is a wasted crop of shelves and a jacket, and the clip fades out before the 'outsmart these fools' punchline lands."
-    }
-   ],
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 79
-   },
-   "video_url": "https://youtube.com/shorts/uxbrtXkO100",
-   "ok": true,
-   "publish_at": "2026-11-29T21:00:00Z",
-   "seconds": 1091,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-israel-adesanya-admits-he-lost-himself-trying-to-bec5b3e2",
-    "tiktok": "queued for 2026-11-29T21:00:00Z"
-   }
-  },
-  {
-   "sub": "MMA",
-   "who": "Josh Hokit",
-   "why": "Hokit breaks character and says Ciryl Gane was kind to him at the hospital.",
-   "post_title": "Josh Hokit breaks character and admits Ciryl Gane is a nice guy and they had an encounter later in the hospital: \"We are both at the hospital till like 6 AM. And he's all talking 'You're gonna be a ch",
-   "upvotes": 802,
-   "url": "https://x.com/Home_of_Fight/status/2125297204399399080?a=Zxf3oUBhkOcOJGeIgPQ&s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1y4qtqc/josh_hokit_breaks_character_and_admits_ciryl_gane",
-   "title": "Josh Hokit Admits Ciryl Gane Is A Nice Guy, Then Says He Still Wants Revenge",
-   "hook": "Josh Hokit admits Gane is a nice guy \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "whoa@0.3"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
-     "shots": [
-      {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.059,
-      0.0,
-      0.068,
-      0.064
-     ],
-     "n_subjects": 2,
-     "face_bands": [
-      [
-       0.02,
-       0.306
-      ],
-      [
-       0.549,
-       0.789
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Ciryl Gane@6.16",
-     "Josh Hokit@32.92"
-    ],
-    "cut_in_s": 9.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: Real moment with the right speaker in frame, but our hook line is printed over the UFC broadcast lower third in the cutaway, and the split-screen crop leaves duplicate panel slivers at the edges."
-    }
-   ],
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 70
-   },
-   "video_url": "https://youtube.com/shorts/iGUa4Qw0Xpg",
-   "ok": true,
-   "publish_at": "2026-11-30T00:00:00Z",
-   "seconds": 1063,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-josh-hokit-admits-ciryl-gane-is-a-nice-guy-then--1345c490",
-    "tiktok": "queued for 2026-11-30T00:00:00Z"
-   }
-  },
-  {
-   "sub": "MMA",
-   "who": "Wonderboy",
-   "why": "Wonderboy explains why he chose the prelims over the main card.",
-   "post_title": "Wonderboy: \"I know a lot of you guys were upset that I wasn't on the main card. Well, it was my choice. I chose prelims because I wanted to enjoy fight week and usually when you're on the main card, t",
-   "upvotes": 2444,
-   "url": "https://x.com/PollGuyUFC/status/2124204914372956605",
-   "topic": "https://www.reddit.com/r/MMA/comments/1y33g49/wonderboy_i_know_a_lot_of_you_guys_were_upset",
-   "title": "Wonderboy Says Fans Have It Wrong About Why He Wasn't On The Main Card",
-   "hook": "Wonderboy says skipping the main card was his choice",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
-     "shots": [
-      {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 2,
-     "face_bands": [
-      [
-       0.047,
-       0.277
-      ],
-      [
-       0.5,
-       0.725
-      ]
-     ]
+     "n_subjects": 0,
+     "face_bands": []
     },
     "outro": null,
     "cut_in": [],
@@ -815,14 +338,19 @@
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": true
+    "talking": false
    },
-   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The clip promises Al Michaels' Kalshi quip but never clearly shows him. The footage is a field staffer, jacket backs and an unreadable dark booth shot, so the joke doesn't land.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The clip promises Al Michaels' Kalshi quip but never clearly shows him. The footage is a field staffer, jacket backs and an unreadable dark booth shot, so the joke doesn't land."
   }
  ],
- "already_today": 0,
- "pool": 135,
- "already_posted": 7,
- "refused_before": 13,
- "shipped": 4
+ "already_today": 4,
+ "pool": 129,
+ "already_posted": 10,
+ "refused_before": 9,
+ "shipped": 0
 }
