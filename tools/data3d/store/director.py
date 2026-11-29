@@ -395,13 +395,15 @@ class Shot:
         d = self.data; self.sc.frame_set(_F(self.T(t))); bpy.context.view_layer.update()
         M = d.arm.matrix_world; sh = M @ d.pb[f"arm.{side}"].head
         L = (d.pb[f"arm.{side}"].bone.length + d.pb[f"fore.{side}"].bone.length) * M.to_scale().z
-        fw = Vector(d.forward()); fw = Vector((fw[0], fw[1], 0)).normalized(); rt = Vector((fw.y, -fw.x, 0)) * (1 if side == "R" else -1)
+        fw = Vector(d.forward()); fw = Vector((fw[0], fw[1], 0)).normalized()
+        rt = sh - M @ d.pb[f"arm.{'L' if side == 'R' else 'R'}"].head; rt = Vector((rt.x, rt.y, 0)).normalized()   # out to THAT side: from the other shoulder to this one
         a, b, c = self.HAND_AT[where] if isinstance(where, str) else where
         return sh + (fw * a + rt * b + Vector((0, 0, c))) * L * 0.92
 
     def handle(self, o, keys, side="R", back=0.45, under=None):
-        """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a world point (where the thing
-        rests: a table top, a crate, his other hand) or a hand_point name ("chest", "show", "up", "out", "low"). The
+        """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a hand_point name ("chest", "show", "up",
+        "out", "low"), a tuple (forward, out, up) of shares of his arm, or a world point as a Vector (where the thing
+        rests: a table top, a crate). The
         thing rides his palm from the first key to the last, then his arm falls back (back=None: he keeps holding it).
         A thing he picks up or sets down has to be within his reach: on something at hand height, never on the floor.
         Call it BEFORE s.act(); declare the event with s.happens(..., moves=[o]) and the cause check finds his hand on it."""
@@ -412,7 +414,7 @@ class Shot:
             zs = [c[2] for c in _c.corners(ps)] or [o.matrix_world.translation.z]
             under = max(0.0, o.matrix_world.translation.z - min(zs))
         off = Vector((0, 0, under))
-        pts = [(t, self.hand_point(side, w, t) + off if isinstance(w, str) else Vector(w)) for t, w in keys]
+        pts = [(t, self.hand_point(side, w, t) + off if isinstance(w, (str, tuple)) else Vector(w)) for t, w in keys]
         self.move(o, [(t, p, None) for t, p in pts])
         t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
         def fn(t, o=o, off=off):
