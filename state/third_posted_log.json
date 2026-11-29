@@ -23534,14 +23534,50 @@
       "director_cut": true
     },
     "clip-20261129-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/caseoh_/clip/PrettiestFastHamJebaited-dmfYeM9YNFLNsFxB",
-      "story_key": null,
-      "streamer": "caseoh_",
+      "url": "https://youtube.com/shorts/OQlxMF5FPKs",
       "title": "Caseoh Tries To Help His Wife But The Game Won't Let Him",
       "kind": "twitch_clip",
-      "ts": "2026-11-29T12:45:07.910272+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-11-29T12:45:15.382751+00:00",
+      "uploaded_at": "2026-11-29T12:45:15.382764+00:00",
+      "publish_at": "2026-11-29T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261129-caseoh-tries-to-help-his-wife-but-the-game-won-t-50fc6d41",
+        "tiktok": "queued for 2026-11-29T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/caseoh_/clip/PrettiestFastHamJebaited-dmfYeM9YNFLNsFxB",
+      "streamer": "caseoh_",
+      "series": "chaos",
+      "hook": "Caseoh calls about his wife in a concrete truck \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 7600,
+      "banger": 0.3,
+      "cut": {
+        "start": 7.0,
+        "end": 57.2
+      },
+      "director_cut": true
+    },
+    "rejected-deadspikydonkeyrulefive-e0grgpxt9wjybyqd": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/DeadSpikyDonkeyRuleFive-e0GrGpXt9WjyBYQD",
+      "streamer": "jynxzi",
+      "title": "boobies",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Menu browsing, blurred content, no payof)",
+      "ts": "2026-11-29T12:46:45.322647+00:00"
+    },
+    "rejected-saltyyawningpotatocharlietheunicorn-yshr2q0w4gnhgv0l": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/SaltyYawningPotatoCharlietheUnicorn-YshR2Q0w4gNHGV0l",
+      "streamer": "erobb221",
+      "title": "hdd",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Viewing chat photos; needs context)",
+      "ts": "2026-11-29T12:47:02.834344+00:00"
     }
   }
 }
