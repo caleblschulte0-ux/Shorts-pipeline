@@ -1,0 +1,115 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 3,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: In every frame Data stands and talks or gestures beside the action. In mid0 he holds a radio while the excavator builds the wall, in mid1 he points at lava he has no part in, in mid3 he cringes beside the crack, and in payoff@-0.4 he stands with folded arms. He never builds the wall, stops the lava or does anything that causes what happens."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one coherent 3D world (Icelandic street, rock berm, lava, burning houses); no stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "In every frame Data stands and talks or gestures beside the action. In mid0 he holds a radio while the excavator builds the wall, in mid1 he points at lava he has no part in, in mid3 he cringes beside the crack, and in payoff@-0.4 he stands with folded arms. He never builds the wall, stops the lava or does anything that causes what happens."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. Every beat is a staged 3D scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. The plumes, lava, fire and mascot all move."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction is 0.0, and every frame is filled with street, berm or houses."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook text and the bottom captions (mid0 'A WALL OF', mid3 'GROUND SPLIT OPEN', mid4 'THREE HOUSES BURNED.') are white with an outline and readable on a phone."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 63
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.02,
+    "effective_fps": 23.5,
+    "max_dup_run": 4,
+    "measured": true,
+    "frozen_ratio": 0.008,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.0,
+    "max_dup_at_s": 17.0,
+    "duration_s": 20.88
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "claim_not_shown",
+    "visible_evidence": "mid1: a lava flow glows at the foot of a dark rocky slope, and Data stands left of it gesturing. You cannot see that this slope is a man-made wall, that a town sits safe behind it, or that the lava stopped.",
+    "root_cause": "The camera faces the berm with nothing behind it to protect, so 'the wall held' has no before-and-after. Data stands beside the lava instead of being part of the defence.",
+    "repair_goal": "Use a high side view: lava piles up and stops against the wall on one side while the town's houses stay untouched on the other. Have Data on top of the wall packing the last rocks or bracing it as the flow hits and stalls, so the hold is visible without words."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "An excavator builds a rock berm next to a house, but the berm does not clearly stand taller than the house, so 'taller than a house' is not shown."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Lava sits at the foot of a slope, but it is not shown as the wall holding with the town protected behind it."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A glowing fissure snakes up the street between the houses. It is made of the subject and reads at a glance."
+    },
+    {
+      "id": "seg3",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Lava-covered hill with three burning houses above an intact street. 'Three burned, the rest stand' reads well."
+    }
+  ],
+  "one_line": "The volcano story is well told in a solid 3D world, but Data is only a bystander and the hook hides the volcano behind his body.",
+  "problems": [
+    "Hook: Data's head and body fill most of the frame, so the eruption is only faint plumes at the far end of the street. The threat does not land in the first second.",
+    "Mascot: in every scene Data talks or gestures beside events and never causes or fights them (radio at the wall build, pointing at the lava, cringing at the crack, arms folded at the end).",
+    "seg1: the wall holding is not visible, because there is no town behind the berm and no lava stopping.",
+    "seg0: the wall is not shown taller than the house."
+  ],
+  "fixes": [
+    "Hook: shrink or move Data and open on the eruption glowing over the end of the street, with lava or fire visible from frame one.",
+    "Make Data the agent: have him drive the excavator or stack rocks onto the wall in seg0, and brace the wall as the lava hits in seg1.",
+    "seg1: switch to a side or high view with lava stopping against the wall and the houses untouched behind it.",
+    "seg0: put the house right against the finished wall so the wall visibly rises past the roofline."
+  ]
+}

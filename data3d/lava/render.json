@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 622,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 626,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 20.867,
+ "bytes": 21006994,
+ "last_word_s": 19.961,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A volcano keeps erupting right beside one Icelandic town, and everyone had to run.",
+  "So Iceland built a wall of rock taller than a house.",
+  "So when the lava came, it hit the wall, and the wall held.",
+  "But then the ground split open inside the wall, and lava poured into the streets.",
+  "Three houses burned. The rest still stand, but almost nobody moved back. Would you?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.377833
+  ],
+  [
+   4.377833,
+   7.863416
+  ],
+  [
+   7.863416,
+   11.002791
+  ],
+  [
+   11.002791,
+   14.989749
+  ],
+  [
+   14.989749,
+   20.097999
+  ]
+ ]
+}
