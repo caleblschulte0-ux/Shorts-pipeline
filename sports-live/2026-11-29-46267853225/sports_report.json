@@ -1,0 +1,258 @@
+{
+ "date": "2026-11-29",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "soccer",
+   "who": "Columbus Crew fans",
+   "why": "Thousands of fans serenade their team with Elvis after the Crew knock Messi's Inter Miami out.",
+   "post_title": "Fantastic scenes in Columbus, Ohio as Crew fans serenaded their team with Can't Help Falling in Love by Elvis Presley. Crew then ended up beating Lionel Messi and Inter Miami, knocking them out of MLS",
+   "upvotes": 6426,
+   "url": "https://www.reddit.com/r/soccer/comments/1y7bu0q/fantastic_scenes_in_columbus_ohio_as_crew_fans/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y7bu0q/fantastic_scenes_in_columbus_ohio_as_crew_fans",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents, a raw personal confession that stops the scroll.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Compares Aaron Rodgers and Mike McCarthy to His Divorced Parents",
+   "hook": "Herbstreit compares Rodgers and McCarthy to divorce \ud83d\udc94",
+   "ledger": {
+    "moves": [
+     "whoa@21.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.3,
+       "reason": "the framer: Snap action: the QB at col 2, the offensive line and defenders in cols 3-5, with the play unfolding around them.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.3,
+       "t1": 27.97,
+       "reason": "the framer: Steelers defenders in black, #13 at col 5 and the two players together at cols 6-7. The Broncos receiver at col 1-2 is too far to include.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.97,
+       "t1": 30.37,
+       "reason": "the framer: Steelers defense in black, #94 at col 3-4 and the huddle at cols 5-6, with the ball at col 4-5.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.37,
+       "t1": 36.47,
+       "reason": "the framer: Close-up of a coach in a yellow beanie and headset, seen from behind or the side, filling cols 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 36.47,
+       "t1": 39.63,
+       "reason": "the framer: Line of scrimmage: Broncos offense at cols 2-4 and the Steelers front at cols 4-5, which is the play being set.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.029,
+      0.0,
+      0.023,
+      0.023
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@4.24"
+    ],
+    "cut_in_s": 6.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A good quote laid over generic game footage: Rodgers and McCarthy show up for one moment, and our line sits on top of the TV scorebug."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A good quote laid over generic game footage: Rodgers and McCarthy show up for one moment, and our line sits on top of the TV scorebug.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A good quote laid over generic game footage: Rodgers and McCarthy show up for one moment, and our line sits on top of the TV scorebug."
+  },
+  {
+   "sub": "nfl",
+   "who": "Tom Brady",
+   "why": "Brady answers Rodgers' comments about McCarthy and calls the locker room sacred.",
+   "post_title": "[Highlight] Tom Brady Responds To Aaron Rodgers Comments About Mike McCarthy: \u201cThe sanctity of the NFL locker room is, is a very sacred place and we shouldn\u2019t ever lose track of that as players. It\u2019s ",
+   "upvotes": 11705,
+   "url": "https://www.reddit.com/r/nfl/comments/1y6fshk/highlight_tom_brady_responds_to_aaron_rodgers/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y6fshk/highlight_tom_brady_responds_to_aaron_rodgers",
+   "title": "Tom Brady Fires Back At Aaron Rodgers Over Mike McCarthy Comments",
+   "hook": "Brady responds to Rodgers on McCarthy",
+   "ledger": {
+    "moves": [
+     "whoa@4.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.494
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.03,
+       0.231
+      ],
+      [
+       0.533,
+       0.741
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@2.24"
+    ],
+    "cut_in_s": 6.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a stacked re-upload of another account's edit. Brady speaks half out of frame and then disappears behind unrelated game B-roll, so the moment never lands.",
+    "score": 45
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a stacked re-upload of another account's edit. Brady speaks half out of frame and then disappears behind unrelated game B-roll, so the moment never lands."
+  },
+  {
+   "sub": "nba",
+   "who": "Stan Van Gundy",
+   "why": "Van Gundy awkwardly asks Ian Eagle if he's been playing GTA and the broadcast stalls in an uncomfortable exchange.",
+   "post_title": "Stan Van Gundy: \"Have you been playing GTA?\" Ian Eagle: \"I have not. You?\" Van Gundy: \"No. Not at all. I'm not a gamer though. I figured you were.\" Eagle: \"Well, great discussion though.\"",
+   "upvotes": 4947,
+   "url": "https://streamable.com/qswvyx",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7aufk/stan_van_gundy_have_you_been_playing_gta_ian",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Lillard picks which teammate he'd trust to bring a Thanksgiving dish, and his reason makes it a fun, easy watch.",
+   "post_title": "Damian Lillard when asked which teammate he would trust to bring a dish (Thanksgiving): \"I'm gonna go with Ja. Just 'cause that Southern hospitality, I know he got some in him, so I'm gonna go with Ja",
+   "upvotes": 4023,
+   "url": "https://streamable.com/unx5ym",
+   "topic": "https://www.reddit.com/r/nba/comments/1y5x2jb/damian_lillard_when_asked_which_teammate_he_would",
+   "title": "Damian Lillard Picks Which Teammate He'd Trust With Thanksgiving Dinner",
+   "hook": "Dame picks who brings the dish \ud83e\udd83",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 23.98,
+       "reason": "the framer: Damian Lillard talking in the interview: his face spans columns 4-5 and the ESPN mic is at column 5-6. Columns 3-6 keep his face whole.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.286,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Ja Morant@13.82"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  }
+ ],
+ "already_today": 4,
+ "pool": 133,
+ "already_posted": 9,
+ "refused_before": 9,
+ "shipped": 0
+}
