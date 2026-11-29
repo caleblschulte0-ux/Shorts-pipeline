@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r1",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-11-29T12:25:05Z",
+  "title": "Five Numbers Show Education Reaching Further Across Life",
+  "hook": "School now starts earlier and keeps far more people learning longer.",
+  "closing": "Longer access to education gives more people skills that shape work and opportunity.",
+  "question": "Which education level changed most?",
+  "segments": [
+    {
+      "topic": "Primary Education",
+      "say": "Primary pupils reached 780,852,608 in 2024. The foundation of worldwide education is now far wider."
+    },
+    {
+      "topic": "Secondary Education",
+      "say": "India has 133,156,038 secondary pupils. One country alone carries an enormous share of the next education rung."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent in 2024. Advanced study moved much closer to the mainstream."
+    },
+    {
+      "topic": "Youth Literacy Rate",
+      "say": "Youth literacy reached 93.1 percent in 2024. Education now leaves far fewer young people unable to read."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent in 2020. Education now begins before primary school for most children."
+    }
+  ]
+}
