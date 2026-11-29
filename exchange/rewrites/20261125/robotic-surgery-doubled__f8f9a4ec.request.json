@@ -115,10 +115,10 @@
   }
  ],
  "held_for": [
-  "premise: brain: The pitch is a flat adoption-stat summary with no stake, villain or contradiction for the viewer, and the hook 'the operating room has a new surgeon' is a generic, vague claim rather than a concrete surprise they can picture or a threat to them."
+  "premise: brain: The pitch only lists statistics without a vivid surprise, threat, or contradictory hook that gives the viewer a clear, pictureable stake."
  ],
  "reasons": [
-  "premise: brain: The pitch is a flat adoption-stat summary with no stake, villain or contradiction for the viewer, and the hook 'the operating room has a new surgeon' is a generic, vague claim rather than a concrete surprise they can picture or a threat to them."
+  "premise: brain: The pitch only lists statistics without a vivid surprise, threat, or contradictory hook that gives the viewer a clear, pictureable stake."
  ],
  "judge": null,
  "prior_rejection": [],
@@ -152,5 +152,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T23:11:44Z"
+ "refiled": "2026-11-29T09:30:57Z"
 }

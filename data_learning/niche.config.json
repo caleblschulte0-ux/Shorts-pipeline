@@ -20036,7 +20036,25 @@
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-27T14:00:14Z",
    "hook_was": "Only 1 percent of people carry the rarest blood type.",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "84ce1feec4e8",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is generic about blood type rarity and donor demographics without a vivid, specific surprise or stakes for the viewer"
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is generic about blood type rarity and donor demographics without a vivid, specific surprise or stakes for the viewer"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:28:08Z"
+   }
   },
   {
    "slug": "boomerang-generation",
@@ -21328,6 +21346,31 @@
     "weakest": "factual",
     "note": "Add credible sources for the statistics and simplify the visual concepts so they are clearly understandable on a phone screen.",
     "fp": "e71c18491ad6f3d9"
+   },
+   "editorial": {
+    "fp": "4db198fa274b",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Plastic in the body') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: Adds a separate fact about plastic in placenta/blood rather than a logical continuation from brain tissue evidence.",
+     "thesis: seg2 ('Plastic raises heart risk') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: Introduces a health‑risk correlation with artery plaque; it doesn't directly follow from the previous beat about blood/p"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Plastic in the body') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: Adds a separate fact about plastic in placenta/blood rather than a logical continuation from brain tissue evidence.",
+       "seg2 ('Plastic raises heart risk') does not continue the story of the headline ('Why Plastic Keeps Showing Up Inside Your Organs') — brain: Introduces a health‑risk correlation with artery plaque; it doesn't directly follow from the previous beat about blood/p"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:12Z"
    }
   },
   {
@@ -22574,6 +22617,31 @@
     "weakest": "visual_proof",
     "note": "The planned visuals are far too abstract and rely on a conceptual 'Data' character that would be extremely difficult to render clearly and quickly on a phone screen. The visuals need to be concrete and instantly understandable representatio",
     "fp": "c2a23f1d7a55b34c"
+   },
+   "editorial": {
+    "fp": "d77782e9031d",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Indonesia versus Alaska') does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Introduces Alaska without a causal link to beat 0; just another fact, not a direct continuation.",
+     "thesis: seg2 (\"Indonesia's Ring of Fire\") does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Provides a general explanation of the Ring of Fire rather than directly supporting the headline claim and doesn't follow"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Indonesia versus Alaska') does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Introduces Alaska without a causal link to beat 0; just another fact, not a direct continuation.",
+       "seg2 (\"Indonesia's Ring of Fire\") does not continue the story of the headline (\"Why Indonesia Isn't Actually The Volcano Capital\") — brain: Provides a general explanation of the Ring of Fire rather than directly supporting the headline claim and doesn't follow"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:17Z"
    }
   },
   {
@@ -27537,7 +27605,28 @@
      },
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _wed_arch(cr, cx, base, t, a=1.0):\n    # two white posts standing back into the picture, a flowered half-round\n    # arch over them, a brass bell hung at its crown, ribbons in the wind\n    R, PH, PW = 170, 400, 38\n    top = base - PH\n    for px in (cx - R - PW / 2, cx + R - PW / 2):\n        box(cr, px, base, PW, PH, (238, 234, 226), depth=16, a=a)\n    cr.new_path()\n    cr.arc(cx, top, R + 22, math.pi, 2 * math.pi)\n    cr.arc_negative(cx, top, R - 22, 2 * math.pi, math.pi)\n    cr.close_path()\n    solid(cr, (240, 236, 228), finish=\"gloss\", a=a)\n    for i in range(15):\n        ang = math.pi + math.pi * i / 14\n        fx = cx + R * math.cos(ang)\n        fy = top + R * math.sin(ang)\n        disc(cr, fx - 10, fy + 8, 20, (92, 132, 76), a=a)\n        col = [(232, 140, 164), (248, 244, 238), (214, 86, 118)][i % 3]\n        disc(cr, fx, fy, 24 if i % 2 else 19, col, finish=\"gloss\", a=a)\n    for side in (-1, 1):\n        sx = cx + side * R\n        for j in range(3):\n            disc(cr, sx + side * 8, top + 40 + j * 60, 16,\n                 [(232, 140, 164), (248, 244, 238), (92, 132, 76)][j % 3], a=a)\n        cr.set_source_rgba(*_c(P[\"accent2\"], a))\n        cr.set_line_width(8)\n        cr.move_to(sx, top + 20)\n        cr.curve_to(sx + side * 30, top + 90, sx + side * (20 + 14 * math.sin(t * 2.2 + side)),\n                    top + 170, sx + side * (34 + 22 * math.sin(t * 1.8 + side)), top + 250)\n        cr.stroke()\n    cr.set_source_rgba(*_c((70, 60, 40), a))\n    cr.set_line_width(4)\n    cr.move_to(cx, top - R + 20)\n    cr.line_to(cx, top - R + 70)\n    cr.stroke()\n    swing = 10 * math.sin(t * 1.6)\n    cr.new_path()\n    cr.move_to(cx + swing - 30, top - R + 120)\n    cr.curve_to(cx + swing - 30, top - R + 70, cx + swing - 18, top - R + 62, cx + swing, top - R + 62)\n    cr.curve_to(cx + swing + 18, top - R + 62, cx + swing + 30, top - R + 70, cx + swing + 30, top - R + 120)\n    cr.close_path()\n    solid(cr, P[\"brass\"], finish=\"metal\", a=a)\n\n\ndef _wed_arch_outline(cr, cx, base):\n    R, PH = 170, 400\n    top = base - PH\n    cr.new_path()\n    cr.move_to(cx - R - 22, base)\n    cr.line_to(cx - R - 22, top)\n    cr.arc(cx, top, R + 22, math.pi, 2 * math.pi)\n    cr.line_to(cx + R + 22, base)\n\n\ndef _wed_car(cr, x, y, s):\n    contact_shadow(cr, x + 110 * s, y + 4, 240 * s, a=0.3)\n    box(cr, x, y - 18 * s, 230 * s, 52 * s, (244, 242, 238), depth=30 * s, finish=\"gloss\")\n    box(cr, x + 50 * s, y - 70 * s, 120 * s, 44 * s, (232, 230, 226), depth=24 * s, finish=\"gloss\")\n    cr.rectangle(x + 62 * s, y - 108 * s, 44 * s, 30 * s)\n    cr.rectangle(x + 114 * s, y - 108 * s, 44 * s, 30 * s)\n    solid(cr, (120, 150, 176), finish=\"glass\", rim=False)\n    for wx in (x + 46 * s, x + 184 * s):\n        disc(cr, wx, y - 12 * s, 22 * s, (40, 40, 46))\n    for j in range(3):\n        cr.set_source_rgba(*_c((90, 90, 96)))\n        cr.set_line_width(2)\n        cr.move_to(x, y - 30 * s)\n        cr.line_to(x - 40 * s - j * 18 * s, y - 6 * s + j * 4)\n        cr.stroke()\n        cylinder(cr, x - 54 * s - j * 18 * s, y + j * 4, 14 * s, 18 * s, (190, 194, 200), finish=\"metal\")\n\n\ndef _wed_chair(cr, x, y, s):\n    contact_shadow(cr, x + 40 * s, y + 4, 110 * s, a=0.35)\n    box(cr, x, y, 12 * s, 70 * s, (236, 232, 224), depth=6 * s)\n    box(cr, x + 70 * s, y, 12 * s, 70 * s, (236, 232, 224), depth=6 * s)\n    box(cr, x - 4 * s, y - 64 * s, 90 * s, 14 * s, (244, 240, 232), depth=26 * s)\n    box(cr, x - 4 * s, y - 78 * s, 90 * s, 80 * s, (240, 236, 228), depth=10 * s)\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a flowered wedding arch\n    SUBSTANCE: the wedding arch itself\n    CAUSE: Data shoves the wedding arch further down the garden path, one push per year marriage waits\n    The wedding waits longer: the arch at the end of the aisle stands where\n    the 1990 median bride (23.9) reached it, and push by push Data shoves it\n    down the garden path to where today's bride (28.6) meets it. Distance\n    along the path is the age, so the 1990 arch stays as a dashed ghost with\n    its year on it and the gap between them is the extra years of waiting.\n    Done by 0.56 and held: a just-married car keeps rolling past behind, the\n    ribbons blow, and Data gives the arch one more shove now and then.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    n = len(rows)\n    steps = max(1, n - 1)\n    a0, a1 = 0.08, 0.56\n    span = (a1 - a0) / steps\n    k = int(clamp((u - a0) / span, 0, steps - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    slide = ease(seg(f, 0.1, 0.8))\n    lo, hi = rows[0][1], rows[-1][1]\n    if u < a0 or n < 2:\n        age = lo\n        reached = 0\n    else:\n        age = rows[k][1] + (rows[k + 1][1] - rows[k][1]) * slide\n        reached = k + 1 if slide >= 0.999 else k\n    keep = sorted({round(i * (n - 1) / max(1, READOUT_SHOWS - 1))\n                   for i in range(READOUT_SHOWS)}) if n > READOUT_SHOWS else list(range(n))\n    named = max((i for i in keep if i <= reached), default=0)\n    shown = rows[named]\n\n    def ax(v):\n        return 390 + (v - lo) / ((hi - lo) or 1.0) * 480\n\n    BASE = 1450\n    cx = ax(age)\n\n    landscape(cr, t, \"field\")\n    # the white chapel far off on the hill\n    contact_shadow(cr, 880, 1172, 220, a=0.25)\n    ch = building(cr, 790, 960, 1170, 150, (236, 232, 222), roof_rgb=(96, 92, 100), roof=\"gable\")\n    box(cr, 850, ch[\"peak\"] + 10, 40, 70, (236, 232, 222), depth=12)\n    haze(cr, 900, 1200, (214, 220, 228), a=0.4)\n    # a lane in the middle distance, the just-married car rolling along it\n    cr.rectangle(0, 1238, W, 34)\n    solid(cr, (176, 168, 150), edge=False, rim=False)\n    car_x = -320 + ((t * 150) % 1720)\n    _wed_car(cr, car_x, 1262, 0.9)\n\n    # the garden path the aisle runs along, stepping stones on it\n    cr.move_to(0, 1418)\n    cr.line_to(W, 1408)\n    cr.line_to(W, 1490)\n    cr.line_to(0, 1500)\n    cr.close_path()\n    solid(cr, (206, 190, 160), edge=False)\n    for i in range(9):\n        sx = 60 + i * 120\n        cr.save()\n        cr.translate(sx, 1456)\n        cr.scale(1, 0.32)\n        cr.arc(0, 0, 44, 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, (168, 160, 150), rim=False)\n\n    # THE SCALE on the path: the 1990 arch as a ghost where it stood\n    if u >= a0 and cx - ax(lo) > 30:\n        _wed_arch_outline(cr, ax(lo), BASE)\n        ghost(cr, a=0.85)\n        text(cr, rows[0][0], ax(lo), BASE - 400 - 170 - 40, 34, look.INK,\n             face=\"bold\", anchor=\"center\")\n\n    cast_shadow(cr, cx - 190, cx + 190, BASE, length=320, a=0.28)\n    contact_shadow(cr, cx, BASE + 4, 420, a=0.4)\n    _wed_arch(cr, cx, BASE, t)\n\n    # right by the camera: the guests' chairs waiting for the wedding\n    for i, (chx, chy, cs) in enumerate([(30, 1760, 1.5), (210, 1800, 1.6),\n                                        (720, 1790, 1.6), (900, 1750, 1.5)]):\n        _wed_chair(cr, chx, chy, cs)\n    foreground(cr, \"field\")\n    vignette(cr, a=0.28)\n\n    # Data stands just behind the arch's left post and travels with it\n    hx = max(120.0, cx - 230)\n    if u < a0:\n        host(\"point\", max(120.0, hx - 30), 1452, 220)\n    elif u < a1 + 0.04:\n        host(\"shove\", hx, 1452, 220, beat=k)\n    else:\n        host(\"shove\", hx, 1452, 220, beat=n + int((u - a1) / 0.14))\n\n    lab, v = shown\n    fit_readout(cr, f\"{v:.1f} years\", f\"women's median age at first marriage · {lab}\",\n                80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n    if reached >= n - 1 and n > 1:\n        text(cr, f\"+{hi - lo:.1f} yrs\", W - 80, 720, 90, look.INK, face=\"display\",\n             anchor=\"right\", alpha=ease(seg(u, a1 - 0.02, a1 + 0.04)))\n"
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "81d3fb8a7754",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "length: only 2 beats — a story needs at least 3 to say the number, what it means and why it matters"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:08Z"
+   }
   },
   {
    "slug": "blood-supply-three-percent",
@@ -28221,6 +28310,29 @@
     "weakest": "factual",
     "note": "Add a verifiable source for the percentage and growth figures to avoid invented facts.",
     "fp": "e7605c82e395c60a"
+   },
+   "editorial": {
+    "fp": "6798ed23da12",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('English Rival Growth') does not continue the story of the headline ('English Lost Its Web Monopoly But Still Leads Today') — brain: Shows another language’s growth but isn’t a direct consequence of beat 0; it’s just an additional fact rather than a log"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('English Rival Growth') does not continue the story of the headline ('English Lost Its Web Monopoly But Still Leads Today') — brain: Shows another language’s growth but isn’t a direct consequence of beat 0; it’s just an additional fact rather than a log"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:47Z"
    }
   },
   {
@@ -28490,7 +28602,32 @@
    "words_by": "claude-rewrite",
    "rewritten_at": "2026-11-25T09:55:40Z",
    "hook_was": "Tattoos went from rebel mark to 32% of Americans.",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "96618075d384",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Tattooed women') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Adds a subgroup detail but doesn’t follow from beat 0’s overall statistic",
+     "thesis: seg2 ('Tattooed, then more') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Discusses multiple tattoos, not the proportion of people with any tattoo"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Tattooed women') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Adds a subgroup detail but doesn’t follow from beat 0’s overall statistic",
+       "seg2 ('Tattooed, then more') does not continue the story of the headline ('Why A Third Of America Is Now Tattooed') — brain: Discusses multiple tattoos, not the proportion of people with any tattoo"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:52Z"
+   }
   },
   {
    "slug": "dating-app-user-exodus",
@@ -32310,7 +32447,32 @@
      },
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _rr(cr, x, y, w, h, r):\n    r = max(1.0, min(r, w / 2, h / 2))\n    cr.new_path()\n    cr.move_to(x + r, y)\n    cr.line_to(x + w - r, y)\n    cr.arc(x + w - r, y + r, r, -math.pi / 2, 0)\n    cr.line_to(x + w, y + h - r)\n    cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)\n    cr.line_to(x + r, y + h)\n    cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi)\n    cr.line_to(x, y + r)\n    cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)\n    cr.close_path()\n\n\nQUILT = (206, 120, 132)\nBIND = (246, 236, 220)\n\n\ndef _drape_path(cr, x0, x1, ytop, length, t, sway):\n    w = x1 - x0\n    cr.new_path()\n    cr.move_to(x0, ytop)\n    cr.curve_to(x0 + w * 0.3, ytop - 14, x0 + w * 0.7, ytop - 14, x1, ytop)\n    cr.curve_to(x1 + 10, ytop + length * 0.4, x1 - 6 + sway, ytop + length * 0.8,\n                x1 - 14 + sway, ytop + length)\n    nb = 6\n    for i in range(nb):\n        xa = x1 - 14 + sway - (w - 28) * (i + 1) / nb\n        xm = x1 - 14 + sway - (w - 28) * (i + 0.5) / nb\n        dip = 22 + 6 * math.sin(t * 2.0 + i)\n        cr.curve_to(xm + 10, ytop + length + dip, xm - 10, ytop + length + dip,\n                    xa, ytop + length + (4 if i % 2 else -4))\n    cr.curve_to(x0 + 6, ytop + length * 0.8, x0 - 10, ytop + length * 0.4, x0, ytop)\n    cr.close_path()\n\n\ndef _quilt_detail(cr, x0, x1, ytop, length):\n    cr.set_source_rgba(*_c((250, 226, 228), 0.75))\n    cr.set_line_width(2.5)\n    cr.set_dash([9, 7])\n    w = x1 - x0\n    for i in range(-6, 12):\n        cx = x0 + i * 44\n        cr.move_to(cx, ytop)\n        cr.line_to(cx + length, ytop + length)\n        cr.move_to(cx + 44, ytop)\n        cr.line_to(cx + 44 - length, ytop + length)\n    cr.stroke()\n    cr.set_dash([])\n    for i in range(1, 5):\n        fx = x0 + w * i / 5\n        cr.set_source_rgba(*_c((120, 56, 70), 0.35))\n        cr.set_line_width(9)\n        cr.move_to(fx, ytop + 20)\n        cr.curve_to(fx - 8, ytop + length * 0.4, fx + 10, ytop + length * 0.7,\n                    fx + 2, ytop + length + 10)\n        cr.stroke()\n        cr.set_source_rgba(*_c((240, 180, 186), 0.45))\n        cr.set_line_width(5)\n        cr.move_to(fx + 12, ytop + 24)\n        cr.curve_to(fx + 4, ytop + length * 0.4, fx + 22, ytop + length * 0.7,\n                    fx + 14, ytop + length + 6)\n        cr.stroke()\n    for i in range(5):\n        for j in range(3):\n            disc(cr, x0 + w * (i + 0.5) / 5, ytop + length * (j + 0.4) / 3, 5, BIND)\n\n\ndef _blanket_hang(cr, x0, x1, ytop, length, t, sway=0.0):\n    _drape_path(cr, x0, x1, ytop, length, t, sway)\n    solid(cr, QUILT)\n    cr.save()\n    _drape_path(cr, x0, x1, ytop, length, t, sway)\n    cr.clip()\n    _quilt_detail(cr, x0, x1, ytop, length)\n    cr.restore()\n    _drape_path(cr, x0, x1, ytop, length, t, sway)\n    cr.set_source_rgba(*_c(BIND))\n    cr.set_line_width(10)\n    cr.stroke()\n    cr.move_to(x0, ytop)\n    cr.curve_to(x0 + (x1 - x0) * 0.3, ytop - 14, x0 + (x1 - x0) * 0.7, ytop - 14, x1, ytop)\n    cr.set_source_rgba(*_c((150, 80, 92)))\n    cr.set_line_width(4)\n    cr.stroke()\n\n\ndef _blanket_mound(cr, x0, x1, base, h):\n    cr.new_path()\n    cr.move_to(x0, base)\n    n = 5\n    w = x1 - x0\n    for i in range(n):\n        xa = x0 + w * i / n\n        xb = x0 + w * (i + 1) / n\n        hh = h * (0.7 + 0.3 * math.sin(i * 1.7 + 0.6))\n        cr.curve_to(xa + 6, base - hh, xb - 6, base - hh, xb, base - h * 0.35)\n    cr.line_to(x1, base)\n    cr.close_path()\n    solid(cr, QUILT)\n    for i in range(n - 1):\n        xb = x0 + w * (i + 1) / n\n        cr.set_source_rgba(*_c((120, 56, 70), 0.45))\n        cr.set_line_width(6)\n        cr.move_to(xb, base - h * 0.35)\n        cr.curve_to(xb + 4, base - h * 0.2, xb - 4, base - h * 0.1, xb + 2, base)\n        cr.stroke()\n    for i in range(n):\n        disc(cr, x0 + w * (i + 0.5) / n, base - h * 0.45, 5, BIND)\n\n\ndef _pillow(cr, x, y, w=240, h=116, ang=0.0):\n    cr.save()\n    cr.translate(x, y)\n    cr.rotate(ang)\n    cr.new_path()\n    cr.move_to(-w / 2, -h / 2)\n    cr.curve_to(-w / 6, -h / 2 + 12, w / 6, -h / 2 + 12, w / 2, -h / 2)\n    cr.curve_to(w / 2 - 16, -h / 6, w / 2 - 16, h / 6, w / 2, h / 2)\n    cr.curve_to(w / 6, h / 2 - 12, -w / 6, h / 2 - 12, -w / 2, h / 2)\n    cr.curve_to(-w / 2 + 16, h / 6, -w / 2 + 16, -h / 6, -w / 2, -h / 2)\n    cr.close_path()\n    solid(cr, (232, 238, 250))\n    cr.new_path()\n    cr.move_to(-w / 2 + 14, -h / 2 + 10)\n    cr.curve_to(-w / 6, -h / 2 + 22, w / 6, -h / 2 + 22, w / 2 - 14, -h / 2 + 10)\n    cr.curve_to(w / 2 - 28, -h / 6, w / 2 - 28, h / 6, w / 2 - 14, h / 2 - 10)\n    cr.curve_to(w / 6, h / 2 - 22, -w / 6, h / 2 - 22, -w / 2 + 14, h / 2 - 10)\n    cr.curve_to(-w / 2 + 28, h / 6, -w / 2 + 28, -h / 6, -w / 2 + 14, -h / 2 + 10)\n    cr.close_path()\n    edge(cr, (170, 182, 214), width=3)\n    for sx in (-1, 1):\n        cr.set_source_rgba(*_c((170, 182, 214), 0.7))\n        cr.set_line_width(3)\n        cr.move_to(sx * (w / 2 - 4), -h / 2 + 4)\n        cr.line_to(sx * (w / 2 - 30), -h / 2 + 22)\n        cr.move_to(sx * (w / 2 - 4), h / 2 - 4)\n        cr.line_to(sx * (w / 2 - 30), h / 2 - 22)\n        cr.stroke()\n    cr.set_source_rgba(*_c((190, 200, 228), 0.6))\n    cr.set_line_width(4)\n    cr.move_to(-w / 4, -6)\n    cr.curve_to(-w / 8, 8, w / 8, 8, w / 4, -4)\n    cr.stroke()\n    cr.restore()\n\n\ndef _chair(cr, x0, x1, seat_y, back_top, floor):\n    rgb, cush = (120, 150, 132), (150, 178, 160)\n    w = x1 - x0\n    contact_shadow(cr, (x0 + x1) / 2, floor + 2, w + 40, a=0.38)\n    for lx in (x0 + 18, x1 - 34):\n        box(cr, lx, floor, 16, floor - seat_y - 60, (110, 80, 54), depth=6)\n    _rr(cr, x0 + 20, back_top, w - 40, seat_y - back_top + 20, 40)\n    solid(cr, rgb)\n    seams(cr, x0 + 44, back_top + 30, x1 - 44, seat_y - 10, rgb, n=3, axis=\"v\")\n    for i in range(3):\n        for j in range(2):\n            disc(cr, x0 + 40 + (w - 80) * (i + 0.5) / 3, back_top + 70 + j * 90, 5,\n                 (90, 116, 100))\n    _rr(cr, x0 + 6, seat_y, w - 12, 58, 18)\n    solid(cr, cush)\n    trim(cr, x0 + 10, seat_y + 4, x1 - 10, seat_y + 54, cush, w=4)\n    _rr(cr, x0, seat_y + 54, w, floor - seat_y - 110, 10)\n    solid(cr, rgb)\n    seams(cr, x0 + 6, seat_y + 60, x1 - 6, floor - 60, rgb, n=2, axis=\"h\")\n    for ax in (x0 - 14, x1 - 46):\n        _rr(cr, ax, seat_y - 60, 60, 170, 28)\n        solid(cr, rgb)\n        disc(cr, ax + 30, seat_y - 50, 26, cush)\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a baby crib with a quilt and pillow\n    SUBSTANCE: a pink quilt and pillow\n    CAUSE: Data lifts the pillow and the quilt out of the crib by hand and carries them to the armchair\n    Safe sleep, done by hand. A sunny nursery, the crib big in\n    three-quarter view with its mobile turning over it: a fat white pillow\n    propped at the back and a pink quilted blanket heaped on the mattress\n    and hanging over the front rail. Data grips the pillow by its sides,\n    lifts it over the rail and sets it on the armchair; then takes the\n    quilt by its two top corners, lifts it out so it hangs from his hands,\n    walks it over and drapes it over the chair. The crib is left bare, just\n    the fitted sheet, the safe way. The one number stands over it: the\n    infant sleep deaths that still happen every year. Done by 0.68, then he\n    keeps his hands on the quilt, smoothing it on the chair, while the\n    mobile turns and the curtains sway.\"\"\"\n    rows = [(str(l), float(v)) for l, v in pts]\n    lab, val = rows[0]\n    FY, HH = 1480, 320\n    S0 = (0.13, 0.33)\n    S1 = (0.33, 0.68)\n    PREST = (470, 1150, -0.12)\n    PDEST = (905, 1262, 0.05)\n    QX0, QX1, QTOP = 150, 520, 1300\n    QW = 250\n    QL = 230\n    CHX0, CHX1, CHSEAT, CHBACK = 770, 1050, 1320, 1050\n    QDEST_TOP = 1210\n    LIFT_Y = 1120\n\n    def phase(s):\n        return clamp((u - s[0]) / (s[1] - s[0]))\n\n    fp, fq = phase(S0), phase(S1)\n\n    if fp <= 0.12:\n        pil = PREST\n        p_state = \"crib\"\n    elif fp < 0.3:\n        e = ease(seg(fp, 0.12, 0.3))\n        pil = (PREST[0], PREST[1] + (LIFT_Y - 40 - PREST[1]) * e, PREST[2] * (1 - e))\n        p_state = \"air\"\n    elif fp < 0.7:\n        e = ease(seg(fp, 0.3, 0.7))\n        pil = (PREST[0] + (PDEST[0] - PREST[0]) * e, LIFT_Y - 40, 0.0)\n        p_state = \"air\"\n    elif fp < 0.88:\n        e = ease(seg(fp, 0.7, 0.88))\n        pil = (PDEST[0], LIFT_Y - 40 + (PDEST[1] - LIFT_Y + 40) * e, PDEST[2] * e)\n        p_state = \"air\"\n    else:\n        pil = PDEST\n        p_state = \"chair\"\n\n    qcx0 = (QX0 + QX1) / 2\n    qdx = (CHX0 + CHX1) / 2\n    if fq <= 0.1:\n        q_state, qc, qt = \"crib\", qcx0, QTOP\n    elif fq < 0.25:\n        q_state = \"air\"\n        qc, qt = qcx0, QTOP + (LIFT_Y - QTOP) * ease(seg(fq, 0.1, 0.25))\n    elif fq < 0.6:\n        q_state = \"air\"\n        qc, qt = qcx0 + (qdx - qcx0) * ease(seg(fq, 0.25, 0.6)), LIFT_Y\n    elif fq < 0.78:\n        q_state = \"air\"\n        qc, qt = qdx, LIFT_Y + (QDEST_TOP - LIFT_Y) * ease(seg(fq, 0.6, 0.78))\n    else:\n        q_state, qc, qt = \"chair\", qdx, QDEST_TOP\n    sway = 0.0\n    if q_state == \"air\" and 0.25 < fq < 0.6:\n        sway = -26 * math.sin(math.pi * seg(fq, 0.25, 0.6))\n\n    # ---- the nursery wall, the window, the room\n    vgrad(cr, [(0, (214, 204, 182)), (0.6, (238, 228, 206)), (1, (224, 212, 190))], 0, 1212)\n    seams(cr, 0, 0, W, 1188, (238, 228, 206), n=18, axis=\"v\", a=0.25)\n    for i in range(10):\n        disc(cr, 60 + i * 108, 1150, 16, (244, 240, 232))\n        disc(cr, 80 + i * 108, 1144, 20, (244, 240, 232))\n    WX0, WX1, WY0, WY1 = 640, 980, 630, 960\n    cr.save()\n    cr.rectangle(WX0, WY0, WX1 - WX0, WY1 - WY0)\n    cr.clip()\n    vgrad(cr, [(0, (128, 182, 226)), (1, (220, 232, 236))], WY0, WY1, WX0, WX1)\n    disc(cr, 900, 700, 26, (255, 244, 206))\n    building(cr, 690, 800, 940, 90, (200, 150, 120), roof=\"gable\", depth=30)\n    treeline(cr, 950, (100, 144, 94), n=6, seed=5)\n    haze(cr, WY0, WY1, (224, 234, 238), a=0.35)\n    cr.restore()\n    trim(cr, WX0, WY0, WX1, WY1, (248, 244, 236), w=14)\n    for rx, ry, rw, rh in ((WX0, 790, WX1 - WX0, 12), (804, WY0, 12, WY1 - WY0)):\n        cr.rectangle(rx, ry, rw, rh)\n        solid(cr, (248, 244, 236))\n    box(cr, WX0 - 24, WY1 + 22, WX1 - WX0 + 48, 18, (248, 244, 236), depth=26)\n    cr.rectangle(600, 608, 420, 10)\n    solid(cr, (150, 140, 128), finish=\"metal\")\n    sw = 14 * math.sin(t * 1.3)\n    for x0, x1, s_ in ((602, 690, 1), (930, 1018, -1)):\n        cr.move_to(x0, 616)\n        cr.line_to(x1, 616)\n        cr.curve_to(x1, 780, x1 + sw * s_, 900, x1 + sw * s_ + 6, 1010)\n        cr.line_to(x0 + sw * s_, 1010)\n        cr.curve_to(x0, 860, x0, 740, x0, 616)\n        cr.close_path()\n        solid(cr, (196, 150, 104))\n        seams(cr, x0 + 8, 622, x1 - 8, 1006, (196, 150, 104), n=4, axis=\"v\")\n    cr.rectangle(110, 660, 300, 150)\n    solid(cr, (250, 246, 236))\n    trim(cr, 110, 660, 410, 810, (150, 104, 66), w=10)\n    for i, col in enumerate(((206, 92, 84), (240, 186, 80), (84, 140, 196))):\n        box(cr, 150 + i * 80, 780, 60, 60, col, depth=14)\n        text(cr, \"ABC\"[i], 180 + i * 80, 768, 34, (250, 246, 236), anchor=\"center\",\n             shadow=False)\n    cr.rectangle(0, 1188, W, 26)\n    solid(cr, (246, 242, 234))\n\n    # ---- the wooden floor\n    vgrad(cr, [(0, (176, 128, 86)), (1, (128, 88, 56))], 1212, H)\n    cr.save()\n    cr.rectangle(0, 1214, W, H - 1214)\n    cr.clip()\n    cr.set_source_rgba(*_c((90, 60, 38), 0.45))\n    cr.set_line_width(3)\n    for i in range(18):\n        cr.move_to(540, 880)\n        cr.line_to(-1500 + i * 230, H)\n    cr.stroke()\n    cr.set_source_rgba(*_c((90, 60, 38), 0.3))\n    for j in range(6):\n        y = 1240 + j * j * 22 + j * 30\n        for i in range(8):\n            x = (i * 190 + j * 97) % W\n            cr.move_to(x, y)\n            cr.line_to(x + 40, y)\n    cr.stroke()\n    cr.restore()\n    glow(cr, 820, 1330, 420, (255, 236, 196), 0.22)\n\n    # ---- the armchair it all goes to\n    _chair(cr, CHX0, CHX1, CHSEAT, CHBACK, 1478)\n\n    # ---- the crib, three-quarter, back first\n    WOOD, WSH = (248, 244, 236), (214, 206, 194)\n    cast_shadow(cr, 70, 700, 1474, length=240, a=0.22)\n    contact_shadow(cr, 380, 1476, 680, a=0.35)\n    box(cr, 140, 1300, 22, 300, WSH, depth=8)\n    box(cr, 690, 1300, 22, 300, WSH, depth=8)\n    cr.rectangle(150, 1004, 550, 16)\n    solid(cr, WSH)\n    for i in range(14):\n        cr.rectangle(168 + i * 38, 1020, 12, 160)\n        solid(cr, WSH, rim=False)\n    cr.move_to(640, 1296)\n    cr.line_to(700, 1004)\n    cr.line_to(700, 1022)\n    cr.line_to(640, 1318)\n    cr.close_path()\n    solid(cr, WOOD)\n    cr.set_source_rgba(*_c(WSH))\n    cr.set_line_width(8)\n    for j in range(4):\n        x = 652 + j * 12\n        yt = 1296 - (x - 640) * 4.8\n        cr.move_to(x, yt + 20)\n        cr.line_to(x, yt + 150)\n    cr.stroke()\n    cr.move_to(90, 1300)\n    cr.line_to(636, 1300)\n    cr.line_to(696, 1180)\n    cr.line_to(150, 1180)\n    cr.close_path()\n    solid(cr, (232, 238, 248))\n    for i in range(9):\n        for j in range(3):\n            disc(cr, 160 + i * 56 + j * 20, 1200 + j * 34, 4, (180, 196, 226))\n\n    # the mobile over the crib, turning\n    cr.rectangle(686, 760, 12, 250)\n    solid(cr, (180, 140, 100))\n    cr.rectangle(390, 754, 308, 12)\n    solid(cr, (180, 140, 100))\n    disc(cr, 390, 790, 14, (200, 160, 110))\n    MOB = [(246, 196, 60), (70, 130, 200), (220, 96, 90), (110, 170, 110)]\n    order = sorted(range(4), key=lambda i: math.sin(t * 1.4 + i * math.pi / 2))\n    for i in order:\n        ang = t * 1.4 + i * math.pi / 2\n        mx = 390 + 150 * math.cos(ang)\n        my = 930 + 30 * math.sin(ang) + 20 * (i % 2)\n        sc = 0.9 + 0.2 * math.sin(ang)\n        cr.set_source_rgba(*_c((90, 80, 70)))\n        cr.set_line_width(2.5)\n        cr.move_to(390, 796)\n        cr.line_to(mx, 806 + 12 * math.sin(ang))\n        cr.line_to(mx, my - 34 * sc)\n        cr.stroke()\n        if i % 2 == 0:\n            cr.new_path()\n            for q in range(10):\n                rr = (40 if q % 2 == 0 else 17) * sc\n                aa = -math.pi / 2 + q * math.pi / 5\n                cr.line_to(mx + rr * math.cos(aa), my + rr * math.sin(aa))\n            cr.close_path()\n            solid(cr, MOB[i])\n        else:\n            disc(cr, mx, my, 30 * sc, MOB[i])\n            disc(cr, mx - 22 * sc, my + 10 * sc, 18 * sc, MOB[i])\n            disc(cr, mx + 22 * sc, my + 10 * sc, 18 * sc, MOB[i])\n\n    if p_state == \"crib\":\n        _pillow(cr, *PREST[:2], ang=PREST[2])\n    if q_state == \"crib\":\n        _blanket_mound(cr, 140, 600, 1296, 96)\n\n    # the front of the crib\n    cr.rectangle(70, 1438, 580, 16)\n    solid(cr, WOOD)\n    for i in range(15):\n        cr.rectangle(86 + i * 37.5, 1318, 14, 120)\n        solid(cr, WOOD)\n    cr.rectangle(62, 1296, 600, 22)\n    solid(cr, WOOD)\n    box(cr, 56, 1476, 28, 210, WOOD, depth=10)\n    box(cr, 640, 1476, 28, 210, WOOD, depth=10)\n    for px in (70, 654):\n        disc(cr, px + 4, 1262, 16, WOOD)\n    if q_state == \"crib\":\n        _blanket_hang(cr, QX0, QX1, QTOP, 120, t, 0.0)\n\n    if p_state != \"crib\":\n        _pillow(cr, *pil[:2], ang=pil[2])\n    if q_state != \"crib\":\n        qw = QW if q_state == \"air\" else (CHX1 - CHX0 - 30)\n        _blanket_hang(cr, qc - qw / 2, qc + qw / 2, qt, QL, t, sway)\n\n    # right by the camera: the rug, a rattle, a little sock\n    cr.save()\n    cr.translate(540, 1750)\n    cr.scale(1, 0.3)\n    cr.arc(0, 0, 540, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, (92, 130, 156))\n    for rr_, col in ((420, (236, 226, 200)), (330, (120, 160, 184)), (220, (236, 226, 200))):\n        cr.save()\n        cr.translate(540, 1750)\n        cr.scale(1, 0.3)\n        cr.arc(0, 0, rr_, 0, 2 * math.pi)\n        cr.restore()\n        edge(cr, col, width=8)\n    contact_shadow(cr, 260, 1782, 140, a=0.35)\n    cr.set_source_rgba(*_c((240, 236, 226)))\n    cr.set_line_width(16)\n    cr.move_to(210, 1790)\n    cr.line_to(290, 1750)\n    cr.stroke()\n    disc(cr, 310, 1740, 34, (236, 186, 80))\n    disc(cr, 190, 1798, 16, (226, 120, 110))\n    contact_shadow(cr, 860, 1710, 110, a=0.3)\n    _rr(cr, 820, 1670, 50, 34, 14)\n    solid(cr, (150, 190, 220))\n    _rr(cr, 840, 1690, 60, 26, 12)\n    solid(cr, (150, 190, 220))\n    vignette(cr, a=0.26)\n\n    # ---- Data does it with his own hands\n    def grip(hands, guess, lower=\"follow\", expr=\"strain\"):\n        gx = stand_at(hands, FY, HH, guess)\n        if gx is None:\n            host(\"hold_up\", guess, FY, HH)\n        else:\n            host(\"grip\", gx, FY, HH, hands=hands, lower=lower, expr=expr)\n\n    def p_hands(p):\n        return [(p[0] - 112, p[1] + 6), (p[0] + 112, p[1] + 6)]\n\n    def q_hands(c, top):\n        return [(c - QW / 2 + 8, top), (c + QW / 2 - 8, top)]\n\n    if u < S0[0]:\n        host(\"point\", 760 - 120 * ease(seg(u, 0.0, S0[0])), FY, HH)\n    elif u < S0[1]:\n        if fp < 0.12:\n            host(\"think\", 640 - 60 * ease(seg(fp, 0.0, 0.12)), FY, HH)\n        else:\n            grip(p_hands(pil), pil[0])\n    elif u < S1[1]:\n        if fq < 0.1:\n            host(\"point\", 760 - 200 * ease(seg(fq, 0.0, 0.1)), FY, HH)\n        else:\n            grip(q_hands(qc, qt), qc - 20)\n    else:\n        grip(q_hands(qdx, QDEST_TOP), qdx - 40, lower=\"stand\", expr=\"happy\")\n\n    fit_readout(cr, f\"{int(round(val)):,}\", \"infant sleep deaths a year, still\",\n                80, 520, a=ease(seg(u, 0.0, 0.05)), size=150)\n"
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "bacf12186a3a",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Provides background rather than a direct consequence of beat 0, breaking the causal chain.",
+     "thesis: seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Introduces a new statistic without directly following from beat 1, so the narrative jump is not sequential."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('SIDS Sleeping Position') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Provides background rather than a direct consequence of beat 0, breaking the causal chain.",
+       "seg2 ('SIDS Sleeping Deaths') does not continue the story of the headline ('Back Sleeping Halved SIDS, But Thousands Still Die') — brain: Introduces a new statistic without directly following from beat 1, so the narrative jump is not sequential."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:21Z"
+   }
   },
   {
    "slug": "lightning-deaths-collapsed-not-the-storms",
@@ -32909,6 +33071,25 @@
     "weakest": "visual_proof",
     "note": "Simplify the visual concepts so they’re instantly understandable on a phone screen.",
     "fp": "637e99e5c040213e"
+   },
+   "editorial": {
+    "fp": "ed7783f85161",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:25Z"
    }
   },
   {
@@ -33609,6 +33790,25 @@
     "weakest": "visual_proof",
     "note": "Create clearer, simpler visuals that are easily readable on a phone screen.",
     "fp": "308b7930aada4b0a"
+   },
+   "editorial": {
+    "fp": "520141681241",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:01Z"
    }
   },
   {
@@ -34361,7 +34561,25 @@
       "code": "rec = subject_image('vinyl record')\nif rec is not None:\n    paste(rec, 540 - 110, RTOP + 20, w=220, h=220)\ntide = clamp(reveal * 1.05) * 100.0\nstream = values[0]\nphys = values[1]\nfor k in range(100):\n    r, c = k // 10, k % 10\n    cx = RX0 + 50 + c * 100\n    cy = RTOP + 330 + r * 112\n    if k < stream:\n        hit = tide > k\n        if hit:\n            d.rounded_rectangle([cx - 42, cy - 42, cx + 42, cy + 42], radius=14, fill=rgba(REST, 150))\n            d.polygon([(cx - 14, cy - 22), (cx - 14, cy + 22), (cx + 24, cy)], fill=rgba(TEXT, 230))\n        else:\n            d.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill=rgba((24, 24, 30), 255), outline=rgba(TEXT, 60), width=2)\n            d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=rgba(SUBTLE, 255))\n    else:\n        isphys = k < stream + phys\n        d.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill=rgba((24, 24, 30), 255), outline=rgba(HIGHLIGHT if isphys else SUBTLE, 255), width=6 if isphys else 2)\n        d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=rgba(HIGHLIGHT if isphys else SUBTLE, 255))\nfront = int(tide)\nif front < stream:\n    fr, fc = front // 10, front % 10\n    d.rectangle([RX0 + 5, RTOP + 330 + fr * 112 - 50, RX1 - 5, RTOP + 330 + fr * 112 + 50], outline=rgba(HIGHLIGHT, 120), width=3)\ntext(fmt(stream * clamp(reveal * 1.05)) + ' STREAMING', 540, RTOP + 1470 - 130, size=64, color=TEXT, center=True)\ntext(str(labels[1]) + ': ' + fmt(phys), 540, RTOP + 1470 - 55, size=46, color=HIGHLIGHT, center=True)\n"
      }
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "7e9337c7db7c",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or contradiction for viewers"
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, pictureable surprise or contradiction for viewers"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:06Z"
+   }
   },
   {
    "slug": "pickleball-fastest-growing-sport",
@@ -34927,7 +35145,30 @@
      "topic": "USPS Stamp Price",
      "say": "A stamp now costs 68 cents, more than double what it cost back in 1995."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "7025c95854d4",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg2 ('USPS Stamp Price') does not continue the story of the headline ('Why Your Stamp Keeps Getting More Expensive') — brain: Shows the current price but doesn't explain why it rose; it's the claim itself, not supporting evidence."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg2 ('USPS Stamp Price') does not continue the story of the headline ('Why Your Stamp Keeps Getting More Expensive') — brain: Shows the current price but doesn't explain why it rose; it's the claim itself, not supporting evidence."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:29Z"
+   }
   },
   {
    "slug": "great-lakes-freshwater-scale",
@@ -36374,6 +36615,30 @@
     "weakest": "arc",
     "note": "The hook (\"two out of three hospitalized had skipped the shot\") and beat 3 (\"only about one in three had gotten a shot\") state one statistic twice, so there is no escalation. Beat 2, on the 75+ rate, is a separate point that never connects ",
     "fp": "b461def4db8af04c"
+   },
+   "editorial": {
+    "fp": "3f56ae4c3516",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg2 ('Flu shots') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: Beat 2 introduces vaccination status, which is not a logical consequence of the elderly hospitalization rate presented i",
+     "beats (noted): seg1: the line's headline number (75) is 1x away from anything this beat's picture can show — say a number the picture shows"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg2 ('Flu shots') does not continue the story of the headline ('Why Last Flu Season Was So Brutal') — brain: Beat 2 introduces vaccination status, which is not a logical consequence of the elderly hospitalization rate presented i"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:34Z"
    }
   },
   {
@@ -36857,7 +37122,26 @@
      "topic": "Right Whale Mothers",
      "say": "Only 70 right whales are breeding females. The entire recovery ultimately depends on this small group."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "cb2c85e0147e",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:13Z"
+   }
   },
   {
    "slug": "pedestrian-deaths-outlier",
@@ -37068,6 +37352,24 @@
     "weakest": "visual_proof",
     "note": "Simplify the visual concepts so they are instantly recognizable on a phone screen; replace abstract metaphors with clear, concrete images.",
     "fp": "27b2eeb0fb550eaf"
+   },
+   "editorial": {
+    "fp": "dc4154eee278",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, picture‑worthy surprise or threat beyond generic numbers about outbreaks."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, picture‑worthy surprise or threat beyond generic numbers about outbreaks."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:37Z"
    }
   },
   {
@@ -37334,7 +37636,34 @@
    "retold": "retell/v4",
    "words_by": "claude-rewrite",
    "rewritten_at": "2026-11-25T09:55:38Z",
-   "hook_was": "Autism once seemed rare. Diagnoses now reach 32.2 per thousand."
+   "hook_was": "Autism once seemed rare. Diagnoses now reach 32.2 per thousand.",
+   "editorial": {
+    "fp": "7756ba9890e8",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg0 ('Autism Prevalence') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Discusses overall prevalence, not why rates depend on screening location.",
+     "thesis: seg1 ('Autism By Sex') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Focuses on sex differences, unrelated to screening location claim.",
+     "thesis: seg2 ('Autism By Site') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: While about site differences, it does not logically follow from the previous beat about sex."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg0 ('Autism Prevalence') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Discusses overall prevalence, not why rates depend on screening location.",
+       "seg1 ('Autism By Sex') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: Focuses on sex differences, unrelated to screening location claim.",
+       "seg2 ('Autism By Site') does not continue the story of the headline ('Why Autism Rates Depend On Where A Child Is Screened') — brain: While about site differences, it does not logically follow from the previous beat about sex."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:41Z"
+   }
   },
   {
    "slug": "elephant-poaching-decline",
@@ -37598,7 +37927,25 @@
    "retold": "retell/v4",
    "words_by": "claude-rewrite",
    "rewritten_at": "2026-11-25T09:55:37Z",
-   "hook_was": "Robotic surgery isn't rare anymore: robots handle 15.1% of general surgeries."
+   "hook_was": "Robotic surgery isn't rare anymore: robots handle 15.1% of general surgeries.",
+   "editorial": {
+    "fp": "590768091f96",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch only lists statistics without a vivid surprise, threat, or contradictory hook that gives the viewer a clear, pictureable stake."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch only lists statistics without a vivid surprise, threat, or contradictory hook that gives the viewer a clear, pictureable stake."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:44Z"
+   }
   },
   {
    "slug": "nuclear-reactors-under-construction",
@@ -37680,6 +38027,24 @@
     "weakest": "payoff",
     "note": "Provide a clear payoff that directly answers the opening hook and on-screen question, tying the data to a concrete conclusion about future nuclear growth.",
     "fp": "5e53179fe0f96253"
+   },
+   "editorial": {
+    "fp": "83a58da7bf86",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The hook is vague and doesn’t promise a specific, picture‑worthy surprise or contradiction, making the pitch insufficiently concrete."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The hook is vague and doesn’t promise a specific, picture‑worthy surprise or contradiction, making the pitch insufficiently concrete."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:48Z"
    }
   },
   {
@@ -37913,6 +38278,29 @@
     "weakest": "visual_proof",
     "note": "Simplify and clarify the visual descriptions so they clearly illustrate each beat and are easily readable on a phone screen.",
     "fp": "ba72ca98077b256c"
+   },
+   "editorial": {
+    "fp": "50b205252994",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance increase is presented as a separate fact, not a direct consequence of the previous viewership increase."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 (\"Women's Basketball Attendance\") does not continue the story of the headline (\"Why Women's College Basketball Is Catching Up Fast\") — brain: Attendance increase is presented as a separate fact, not a direct consequence of the previous viewership increase."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:52Z"
    }
   },
   {
@@ -38334,6 +38722,25 @@
     "weakest": "arc",
     "note": "Provide clear, simple visuals that can be easily understood on a phone screen, such as labeled maps or before‑after graphics, instead of vague 'data picture' descriptions.",
     "fp": "2775075506219cc9"
+   },
+   "editorial": {
+    "fp": "916f584a2ffe",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist.",
+     "beats (noted): seg0: the line's headline number (501) is 1x away from anything this beat's picture can show — say a number the picture shows"
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook that gives viewers a clear stake or unexpected twist."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:18Z"
    }
   },
   {
@@ -38414,7 +38821,30 @@
    "retold": "retell/v4",
    "words_by": "chatgpt-rewrite",
    "rewritten_at": "2026-11-28T12:29:59Z",
-   "hook_was": "9% of young adults live with a partner — not a spouse."
+   "hook_was": "9% of young adults live with a partner — not a spouse.",
+   "editorial": {
+    "fp": "94b6fa203ea9",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:23Z"
+   }
   },
   {
    "slug": "ocean-is-changing-color",
@@ -38495,6 +38925,29 @@
     "weakest": "payoff",
     "note": "Provide a clear, relatable implication or answer to the opening question instead of just restating the statistic.",
     "fp": "4854b7b372c29b71"
+   },
+   "editorial": {
+    "fp": "bbb2cf14e8ad",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg2 ('Ocean Color Area') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Adds a new fact about area without stemming from beat 1; it's not a consequence or contrast, just another statistic."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg2 ('Ocean Color Area') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Adds a new fact about area without stemming from beat 1; it's not a consequence or contrast, just another statistic."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:31Z"
    }
   },
   {
@@ -38557,7 +39010,25 @@
    "retold": "retell/v4",
    "words_by": "chatgpt-rewrite",
    "rewritten_at": "2026-11-27T12:37:40Z",
-   "hook_was": "Modern life might be starving your gut."
+   "hook_was": "Modern life might be starving your gut.",
+   "editorial": {
+    "fp": "fbb1ed50710c",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a clear stakes‑driven narrative for the viewer."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook that frames a clear stakes‑driven narrative for the viewer."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:37Z"
+   }
   },
   {
    "slug": "runway-near-misses-climbing",
@@ -38646,7 +39117,26 @@
      "topic": "Runway Airports",
      "say": "Eight airports account for 33% of the worst runway incursions. Serious risk clusters at a small set of locations."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "ea93dd8b7a39",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:44Z"
+   }
   },
   {
    "slug": "feet-are-getting-bigger",
@@ -38726,6 +39216,24 @@
     "weakest": "factual",
     "note": "Add verifiable sources for the shoe size increase and overweight statistics, and design clear, phone‑friendly graphics that directly illustrate the data.",
     "fp": "56835bb279a0341c"
+   },
+   "editorial": {
+    "fp": "856de18129b6",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook or clear stakes for the viewer beyond generic trends."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:50Z"
    }
   },
   {
@@ -38808,7 +39316,26 @@
      "topic": "Reef Recovery Time",
      "say": "A reef typically needs ten years to recover. Bleaching returns long before that recovery can finish."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "6003b6b5af86",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:25:56Z"
+   }
   },
   {
    "slug": "normal-body-temperature-has-shifted",
@@ -38890,6 +39417,29 @@
     "weakest": "factual",
     "note": "Provide verifiable data sources and simplify the visual of the mercury column so it clearly illustrates the temperature drop on a phone screen.",
     "fp": "15dd6c7135ddb002"
+   },
+   "editorial": {
+    "fp": "60161b8b95be",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg2 ('Body Temperature Standard') does not continue the story of the headline ('Body Temperature Changed Across Eras, Sexes, And Measurements') — brain: Introduces measurement explanation without a direct causal link to the previous beat about sex differences"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg2 ('Body Temperature Standard') does not continue the story of the headline ('Body Temperature Changed Across Eras, Sexes, And Measurements') — brain: Introduces measurement explanation without a direct causal link to the previous beat about sex differences"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:27:55Z"
    }
   },
   {
@@ -38953,7 +39503,25 @@
    "retold": "retell/v4",
    "words_by": "brain-tighten",
    "rewritten_at": "2026-11-25T10:54:39Z",
-   "hook_was": "Earth never actually stops erupting. It just moves around."
+   "hook_was": "Earth never actually stops erupting. It just moves around.",
+   "editorial": {
+    "fp": "89774042d214",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes for the viewer."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes for the viewer."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:01Z"
+   }
   },
   {
    "slug": "south-korea-robot-density-record",
@@ -39017,7 +39585,32 @@
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-25T10:59:36Z",
    "retold": "retell/v4",
-   "hook_was": "One country now has way more robot coworkers than you have fingers."
+   "hook_was": "One country now has way more robot coworkers than you have fingers.",
+   "editorial": {
+    "fp": "b6e868e901b3",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Korea Vs US Robots') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: It's a comparative fact, not a logical continuation of beat 0.",
+     "thesis: seg2 ('Robot Installs Vs Density') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Introduces China, unrelated to Korea and doesn't follow from beat 1."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Korea Vs US Robots') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: It's a comparative fact, not a logical continuation of beat 0.",
+       "seg2 ('Robot Installs Vs Density') does not continue the story of the headline ('Why South Korea Has More Robots Than People On Its Factory Floors') — brain: Introduces China, unrelated to Korea and doesn't follow from beat 1."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:06Z"
+   }
   },
   {
    "slug": "people-over-65-outnumber-kids-under-5",
@@ -39213,18 +39806,21 @@
    "scorecard": {
     "scores": {
      "premise": 10,
-     "hook": 12,
-     "arc": 8,
-     "factual": 12,
-     "visual_proof": 8,
-     "payoff": 7,
+     "hook": 14,
+     "arc": 16,
+     "factual": 10,
+     "visual_proof": 10,
+     "payoff": 5,
      "voice": 4
     },
-    "total": 61,
-    "fatal": [],
-    "weakest": "arc",
-    "note": "Add a clearer narrative arc that links the otters' comeback to the carbon benefit, making the story feel like a progression rather than three separate facts.",
-    "fp": "1bb5a164b2443e04"
+    "total": 69,
+    "fatal": [
+     "missing_payoff",
+     "invented_fact"
+    ],
+    "weakest": "payoff",
+    "note": "Tie the closing directly to the opening promise and cite a credible source for the 8.7 million‑ton carbon figure to avoid the invented‑fact flag.",
+    "fp": "096d63fc9ff4296d"
    },
    "hook_was": "Fifty otters survived the fur trade, then ended up protecting a carbon sink.",
    "segments": [
@@ -39263,7 +39859,26 @@
      "say": "Otter-protected kelp could store 8.7 million metric tons of carbon dioxide yearly. Their range carries measurable carbon potential.",
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _urchin(cr, x, y, r, rot, a=1.0):\n    cr.set_source_rgba(*_c((40, 14, 46), a))\n    cr.set_line_width(max(2.0, r * 0.12))\n    for i in range(22):\n        ang = rot + i * 2 * math.pi / 22\n        ln = r * (1.45 + 0.22 * ((i * 7) % 3))\n        cr.move_to(x + math.cos(ang) * r * 0.6, y + math.sin(ang) * r * 0.6)\n        cr.line_to(x + math.cos(ang) * ln, y + math.sin(ang) * ln)\n    cr.stroke()\n    disc(cr, x, y, r, (112, 46, 118), a=a)\n\n\ndef _rock(cr, x, y, w, h, rgb, seed):\n    n = 11\n    cr.move_to(x - w / 2, y)\n    for i in range(n):\n        ang = math.pi + i * math.pi / (n - 1)\n        rj = 0.78 + 0.22 * (((seed * 7 + i * 3) % 5) / 4.0)\n        cr.line_to(x + math.cos(ang) * w / 2 * (0.9 + 0.1 * rj), y + math.sin(ang) * h * rj)\n    cr.close_path()\n    solid(cr, rgb)\n    # a crack and a crust of pink coralline on its lit shoulder\n    cr.set_source_rgba(*_c((40, 36, 40), 0.55))\n    cr.set_line_width(3)\n    cr.move_to(x - w * 0.1, y - h * 0.8)\n    cr.line_to(x + w * 0.02, y - h * 0.45)\n    cr.line_to(x - w * 0.06, y - h * 0.15)\n    cr.stroke()\n    for q in range(3):\n        px = x - w * 0.28 + q * w * 0.12\n        py = y - h * (0.72 - 0.08 * (q % 2))\n        cr.save()\n        cr.translate(px, py)\n        cr.scale(1, 0.5)\n        cr.arc(0, 0, max(4, w * 0.05), 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, (184, 104, 126), edge=False, rim=False)\n\n\ndef _kelp(cr, x, base, hh, t, ph, col, stipe=(96, 72, 30), bladder=(196, 158, 70), a=1.0, wd=1.0):\n    amp = 0.06 * hh + 8\n\n    def pos(s):\n        return (x + amp * s ** 1.4 * math.sin(t * 0.9 + ph + s * 1.3), base - hh * s)\n\n    n = 16\n    left, right = [], []\n    for i in range(n + 1):\n        s = i / n\n        px, py = pos(s)\n        w = (7 - 4 * s) * wd\n        left.append((px - w, py))\n        right.append((px + w, py))\n    cr.move_to(*left[0])\n    for p_ in left[1:]:\n        cr.line_to(*p_)\n    for p_ in reversed(right):\n        cr.line_to(*p_)\n    cr.close_path()\n    solid(cr, stipe, a=a, rim=False)\n    nb = max(3, int(hh / 52))\n    for j in range(nb):\n        s = (j + 1) / (nb + 1)\n        px, py = pos(s)\n        side = 1 if j % 2 else -1\n        L = 74 * wd * (0.65 + 0.35 * (1 - s)) * (0.9 + 0.2 * ((j * 3) % 2))\n        Wd = (15 + 4 * (j % 3)) * wd\n        droop = 16 + 9 * math.sin(t * 1.1 + ph + j)\n        cr.move_to(px, py)\n        cr.curve_to(px + side * L * 0.3, py - Wd, px + side * L * 0.8, py - Wd * 0.4 + droop * 0.5,\n                    px + side * L, py + droop)\n        cr.curve_to(px + side * L * 0.7, py + Wd * 0.7 + droop * 0.4, px + side * L * 0.3,\n                    py + Wd * 0.5, px, py)\n        cr.close_path()\n        solid(cr, col, a=a)\n        disc(cr, px + side * 6 * wd, py + 2, 6 * wd, bladder, a=a)\n    tx, ty = pos(1.0)\n    for side in (-1, 1):\n        cr.move_to(tx, ty)\n        cr.curve_to(tx + side * 14, ty - 30, tx + side * 30, ty - 52, tx + side * 22, ty - 78)\n        cr.curve_to(tx + side * 8, ty - 50, tx - side * 4, ty - 24, tx, ty)\n        cr.close_path()\n        solid(cr, col, a=a)\n    for q in range(4):\n        disc(cr, x - 14 + q * 9, base - 4 - (q % 2) * 5, 7, (88, 64, 34), a=a)\n\n\ndef _otter(cr, ox, oy, s, t):\n    # floating on its back, belly up, an urchin held on its chest\n    cr.move_to(ox - 150 * s, oy + 4 * s)\n    cr.curve_to(ox - 176 * s, oy - 4 * s, ox - 200 * s, oy + 8 * s, ox - 222 * s, oy + 2 * s)\n    cr.curve_to(ox - 200 * s, oy + 20 * s, ox - 172 * s, oy + 18 * s, ox - 140 * s, oy + 14 * s)\n    cr.close_path()\n    solid(cr, (58, 42, 32))\n    cr.move_to(ox - 150 * s, oy + 6 * s)\n    cr.curve_to(ox - 110 * s, oy - 40 * s, ox + 70 * s, oy - 46 * s, ox + 112 * s, oy - 10 * s)\n    cr.curve_to(ox + 90 * s, oy + 26 * s, ox - 90 * s, oy + 30 * s, ox - 150 * s, oy + 6 * s)\n    cr.close_path()\n    solid(cr, (72, 54, 42))\n    cr.move_to(ox - 110 * s, oy - 6 * s)\n    cr.curve_to(ox - 70 * s, oy - 34 * s, ox + 50 * s, oy - 38 * s, ox + 86 * s, oy - 14 * s)\n    cr.curve_to(ox + 40 * s, oy - 4 * s, ox - 60 * s, oy - 2 * s, ox - 110 * s, oy - 6 * s)\n    cr.close_path()\n    solid(cr, (120, 94, 72), edge=False)\n    for i in range(6):                      # fur seams on the belly\n        fx = ox - 80 * s + i * 26 * s\n        cr.set_source_rgba(*_c((60, 44, 34), 0.5))\n        cr.set_line_width(2)\n        cr.move_to(fx, oy - 22 * s)\n        cr.line_to(fx + 8 * s, oy - 10 * s)\n        cr.stroke()\n    for j, fx in enumerate((ox - 130 * s, ox - 112 * s)):   # hind flippers up\n        cr.move_to(fx, oy - 6 * s)\n        cr.curve_to(fx - 10 * s, oy - 30 * s, fx + 10 * s, oy - 44 * s + 4 * math.sin(t * 2 + j) * s,\n                    fx + 20 * s, oy - 30 * s)\n        cr.curve_to(fx + 18 * s, oy - 16 * s, fx + 8 * s, oy - 6 * s, fx, oy - 6 * s)\n        cr.close_path()\n        solid(cr, (50, 36, 28))\n    hx, hy = ox + 128 * s, oy - 18 * s\n    disc(cr, hx - 18 * s, hy - 22 * s, 9 * s, (70, 52, 40))\n    disc(cr, hx + 18 * s, hy - 24 * s, 9 * s, (70, 52, 40))\n    disc(cr, hx, hy, 32 * s, (98, 76, 60))\n    disc(cr, hx + 4 * s, hy + 6 * s, 22 * s, (196, 176, 150))\n    disc(cr, hx - 10 * s, hy - 8 * s, 4.5 * s, (20, 16, 14), finish=\"gloss\")\n    disc(cr, hx + 14 * s, hy - 8 * s, 4.5 * s, (20, 16, 14), finish=\"gloss\")\n    disc(cr, hx + 3 * s, hy + 4 * s, 6 * s, (34, 26, 24))\n    cr.set_source_rgba(*_c((240, 234, 220), 0.8))\n    cr.set_line_width(1.6)\n    for side in (-1, 1):\n        for w_ in range(3):\n            cr.move_to(hx + 3 * s + side * 8 * s, hy + 8 * s + w_ * 3 * s)\n            cr.line_to(hx + 3 * s + side * 34 * s, hy + 2 * s + w_ * 7 * s)\n    cr.stroke()\n    _urchin(cr, ox + 54 * s, oy - 40 * s, 15 * s, t * 0.3)\n    disc(cr, ox + 36 * s, oy - 36 * s, 9 * s, (62, 46, 36))\n    disc(cr, ox + 72 * s, oy - 34 * s, 9 * s, (62, 46, 36))\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a giant kelp forest underwater\n    SUBSTANCE: golden kelp fronds\n    CAUSE: Data sweeps the urchins off the reef with a broom and the kelp grows tall where they were\n    Under the otters' water, one rocky reef is the WHOLE. Urchins carpet it\n    purple and have grazed it to stubs; Data sweeps them off the ledge patch\n    by patch and the kelp shoots up where they were. The low estimate is the\n    share of the reef regrown after his first two sweeps (about half of it);\n    the high estimate is the whole reef standing tall. Done by 0.56 and held:\n    the fronds sway, an otter floats overhead cracking an urchin, and Data\n    keeps sweeping stragglers off the edge.\"\"\"\n    rows = [(str(l), float(v)) for l, v in pts]\n    lo_l, lo_v = min(rows, key=lambda r: r[1])\n    hi_l, hi_v = max(rows, key=lambda r: r[1])\n    hi_v = hi_v or 1.0\n    N = 8\n    L = int(clamp(round(N * lo_v / hi_v), 1, N - 1))\n\n    def step_of(i):\n        if i < L:\n            return 0 if i < (L + 1) // 2 else 1\n        return 2 if i < L + (N - L + 1) // 2 else 3\n\n    n = 4\n    a0, a1 = 0.08, 0.56\n    span = (a1 - a0) / n\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n\n    def fstep(s):\n        if u < a0:\n            return 0.0\n        if u >= a1 or s < k:\n            return 1.0\n        if s == k:\n            return f\n        return 0.0\n\n    XS = [330 + i * 94 + (14 if i % 3 == 1 else -10 if i % 3 == 2 else 0) for i in range(N)]\n    VAR = [0.94, 0.84, 1.0, 0.88, 0.97, 0.82, 0.99, 0.9]\n    WD = [1.15, 1.0, 1.2, 1.05, 1.15, 0.95, 1.2, 1.05]\n    COLS = [(176, 126, 42), (156, 116, 38), (184, 138, 50), (150, 120, 44),\n            (170, 128, 46), (160, 112, 36), (180, 134, 48), (154, 122, 42)]\n    BASE = 1430\n    HK = 800.0\n\n    def spot(s):\n        first = min(i for i in range(N) if step_of(i) == s) if any(step_of(i) == s for i in range(N)) else 0\n        return XS[first] - 85\n\n    # the water: bright surface far above, deepening to blue\n    vgrad(cr, [(0, (168, 222, 228)), (0.14, (80, 168, 196)), (0.55, (26, 88, 128)),\n               (1, (10, 36, 62))], 0, H)\n    for i in range(5):\n        tilt = 40 * math.sin(t * 0.4 + i * 1.7)\n        xt = 140 + i * 210\n        cr.move_to(xt - 30, 250)\n        cr.line_to(xt + 30, 250)\n        cr.line_to(xt + 150 + tilt, 1450)\n        cr.line_to(xt - 120 + tilt, 1450)\n        cr.close_path()\n        cr.set_source_rgba(*_c((230, 248, 240), 0.07))\n        cr.fill()\n\n    def wave(x):\n        return 250 + 14 * math.sin(x / 90 + t * 1.6) + 7 * math.sin(x / 37 - t * 2.3)\n    cr.save()\n    cr.move_to(0, 0)\n    for xi in range(0, W + 30, 30):\n        cr.line_to(xi, wave(xi))\n    cr.line_to(W, 0)\n    cr.close_path()\n    cr.clip()\n    vgrad(cr, [(0, (240, 252, 250)), (1, (170, 226, 232))], 0, 300)\n    cr.restore()\n    _otter(cr, 660, 250 + 8 * math.sin(t * 1.3), 1.25, t)\n    cr.set_source_rgba(*_c((255, 255, 255), 0.75))\n    cr.set_line_width(5)\n    cr.move_to(0, wave(0))\n    for xi in range(0, W + 30, 30):\n        cr.line_to(xi, wave(xi))\n    cr.stroke()\n\n    # the far forest, fading into the blue\n    for i in range(11):\n        _kelp(cr, 40 + i * 104 + (i % 2) * 30, 1380, 700 + 160 * ((i * 0.618) % 1.0), t * 0.8,\n              i * 1.9, (52, 96, 92), stipe=(40, 78, 78), bladder=(70, 112, 104), a=0.75, wd=0.8)\n    haze(cr, 260, 1440, (38, 116, 148), a=0.6)\n\n    # the reef: a rocky shelf, strata in its face, boulders on its back\n    ridge(cr, BASE + 8, 26, seed=2.0, n=6)\n    solid(cr, (86, 78, 80), edge=False)\n    cr.set_source_rgba(*_c((54, 48, 52), 0.6))\n    cr.set_line_width(3)\n    for j in range(6):\n        yy = BASE + 70 + j * 70\n        cr.move_to(0, yy)\n        for xi in range(0, W + 60, 60):\n            cr.line_to(xi, yy + 10 * math.sin(xi / 70 + j * 1.3))\n        cr.stroke()\n    for i in range(9):\n        _rock(cr, 40 + i * 128 + (i % 2) * 30, BASE + 14, 120 + (i * 37) % 50,\n              46 + (i * 13) % 24, (102 + (i % 3) * 8, 94, 96), i)\n    cast_shadow(cr, 300, 1040, BASE, length=220, a=0.22)\n\n    # the forest that grows back where the urchins were swept off\n    for i in range(N):\n        fs = fstep(step_of(i))\n        g = 0.12 + 0.88 * ease(seg(fs, 0.3, 0.9))\n        contact_shadow(cr, XS[i], BASE + 2, 70, a=0.3)\n        _kelp(cr, XS[i], BASE, HK * VAR[i] * g, t, i * 1.3, COLS[i], wd=WD[i])\n\n    # the barren: a carpet of urchins at each stalk until his sweep tips them off the ledge\n    falling = []\n    for i in range(N):\n        fs = fstep(step_of(i))\n        r = ease(seg(fs, 0.18, 0.7))\n        for q, off in enumerate((-38, -4, 30)):\n            rr = 19 + 4 * ((i + q) % 3)\n            ux = XS[i] + off + 50 * r\n            uy = BASE + 2 - 4 * (q % 2) + 620 * r * r\n            if r >= 0.999:\n                continue\n            if r <= 0.0:\n                _urchin(cr, ux, uy, rr, i + q)\n            else:\n                falling.append((ux, uy, rr * (1.0 + 1.2 * r), i + q + r * 6))\n\n    # the front lip of the ledge\n    for i in range(7):\n        _rock(cr, 80 + i * 160 + (i % 2) * 40, BASE + 110 + (i % 3) * 20, 150 + (i * 29) % 60,\n              60 + (i * 17) % 30, (92 + (i % 2) * 10, 86, 90), i + 4)\n\n    # Data sweeps his way along the reef\n    if u < a0:\n        hx = 190.0\n    elif u >= a1:\n        hx = float(spot(n - 1))\n    else:\n        prev = spot(k - 1) if k > 0 else 190.0\n        hx = prev + (spot(k) - prev) * ease(seg(f, 0.0, 0.25))\n\n    extra = 0\n    if u >= a1:\n        m = (u - a1) / 0.14\n        extra = int(m)\n        g = m % 1.0\n        r = ease(seg(g, 0.2, 0.75))\n        falling.append((hx + 90 + 50 * r, BASE - 2 + 620 * r * r, 20 * (1 + 1.2 * r), extra + r * 6))\n\n    for ux, uy, ur, rot in falling:\n        _urchin(cr, ux, uy, ur, rot)\n\n    # right by the camera: a frond swaying at the edge, boulders, an urchin, a sea star\n    _kelp(cr, 1020, H + 30, 560, t, 0.7, (130, 96, 34), stipe=(80, 58, 24),\n          bladder=(170, 132, 56), wd=1.6)\n    _rock(cr, 150, H + 20, 360, 210, (74, 68, 74), 3)\n    _rock(cr, 900, H + 30, 320, 170, (70, 66, 74), 8)\n    _urchin(cr, 360, 1790, 40, 0.4)\n    cr.save()\n    cr.translate(640, 1800)\n    cr.rotate(0.3)\n    cr.move_to(0, -56)\n    for j in range(10):\n        ang = -math.pi / 2 + (j + 1) * math.pi / 5\n        rr = 56 if j % 2 == 1 else 22\n        cr.line_to(rr * math.cos(ang), rr * math.sin(ang))\n    cr.close_path()\n    cr.restore()\n    solid(cr, (226, 120, 60))\n    for j in range(5):\n        ang = -math.pi / 2 + 0.3 + j * 2 * math.pi / 5\n        disc(cr, 640 + 30 * math.cos(ang), 1800 + 30 * math.sin(ang), 4, (250, 200, 150))\n    vignette(cr, a=0.3)\n\n    if u < a0:\n        host(\"point\", hx, BASE, 310)\n    else:\n        host(\"broom\", hx, BASE, 310, beat=(k if u < a1 else n + extra))\n\n    done = sum(1 for s in range(n) if fstep(s) >= 0.9)\n    if done >= 4:\n        fit_readout(cr, f\"{hi_v:.1f}M tons\", f\"of CO2 a year · {hi_l.lower()}\", 80, 520, size=130)\n    elif done >= 2:\n        fit_readout(cr, f\"{lo_v:.1f}M tons\", f\"of CO2 a year · {lo_l.lower()}\", 80, 520, size=130)\n    else:\n        fit_readout(cr, \"Kelp forests\", \"regrown where otters eat the urchins\", 80, 520,\n                    a=ease(seg(u, 0.0, 0.05)), size=130)\n"
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "5b67dc94b9aa",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:14Z"
+   }
   },
   {
    "slug": "us-stops-making-pennies-232-years",
@@ -39344,7 +39959,32 @@
      "topic": "Coin Nickel Cost",
      "say": "A nickel costs 13.78 cents to make. The penny's exit exposes the next coin already losing value."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "b6c585bd541e",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
+     "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
+       "seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:28:02Z"
+   }
   },
   {
    "slug": "india-beats-everyone-on-general-pupils-secondary-education-b",
@@ -39423,7 +40063,25 @@
      "topic": "School Preschool",
      "say": "Tanzania has 114 preschool pupils per teacher. The attention gap can begin before primary school."
     }
-   ]
+   ],
+   "editorial": {
+    "fp": "5464c1535d9e",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and doesn’t promise a specific, picture‑able surprise or contradiction; it merely lists stats without a concrete hook that viewers can easily grasp."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and doesn’t promise a specific, picture‑able surprise or contradiction; it merely lists stats without a concrete hook that viewers can easily grasp."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:28Z"
+   }
   },
   {
    "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
@@ -39748,7 +40406,25 @@
    },
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-28T15:29:32Z",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "f5c0af18c676",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:30:53Z"
+   }
   },
   {
    "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
@@ -39863,7 +40539,25 @@
    ],
    "words_by": "chatgpt-rewrite",
    "retold": "retell/v4",
-   "rewritten_at": "2026-11-28T12:30:00Z"
+   "rewritten_at": "2026-11-28T12:30:00Z",
+   "editorial": {
+    "fp": "db65bf2e4bab",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:31Z"
+   }
   },
   {
    "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
@@ -39915,7 +40609,25 @@
    ],
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-28T15:27:19Z",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "6a16932e53c3",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The hook is vague and the beats lack a concrete, picture‑able surprise or conflict that viewers can immediately grasp"
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The hook is vague and the beats lack a concrete, picture‑able surprise or conflict that viewers can immediately grasp"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:29:36Z"
+   }
   },
   {
    "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
@@ -39978,7 +40690,25 @@
    ],
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-28T15:28:09Z",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "3c667451a757",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook that frames a specific, picture‑able conflict or scale for the viewer."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:30:19Z"
+   }
   },
   {
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
@@ -40041,7 +40771,25 @@
    ],
    "words_by": "claude-retell",
    "rewritten_at": "2026-11-28T15:29:02Z",
-   "retold": "retell/v4"
+   "retold": "retell/v4",
+   "editorial": {
+    "fp": "aee0a41047c3",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:30:23Z"
+   }
   },
   {
    "slug": "girls-are-still-missing-from-the-world-s-high-schools",
@@ -40162,7 +40910,32 @@
      }
     ]
    },
-   "words_by": "brain(attempt 2, judge llm-pass)"
+   "words_by": "brain(attempt 2, judge llm-pass)",
+   "editorial": {
+    "fp": "51ec27d2a86e",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly support the claim about girls' high‑school enrollment and is not a logical co",
+     "thesis: seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment, while related to education, does not follow logically from the male literacy discussion in be"
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Adult male literacy rate') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Adult male literacy rate does not directly support the claim about girls' high‑school enrollment and is not a logical co",
+       "seg2 ('Primary school enrollment') does not continue the story of the headline (\"Girls Are Still Missing From The World's High Schools\") — brain: Primary school enrollment, while related to education, does not follow logically from the male literacy discussion in be"
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:29:40Z"
+   }
   },
   {
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
@@ -40275,7 +41048,26 @@
    ],
    "words_by": "claude-retell",
    "retold": "retell/v4",
-   "rewritten_at": "2026-11-28T14:14:12Z"
+   "rewritten_at": "2026-11-28T14:14:12Z",
+   "editorial": {
+    "fp": "e6927a8edc2d",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "premise: brain: The pitch lacks a clear, concrete narrative linking the hook to the beats, making the surprise about US military spending feel disjointed and weak.",
+     "beats (noted): seg3: the line's headline number (1.7) is 1x away from anything this beat's picture can show — say a number the picture shows"
+    ],
+    "brain": {
+     "premise": {
+      "ok": false,
+      "reasons": [
+       "brain: The pitch lacks a clear, concrete narrative linking the hook to the beats, making the surprise about US military spending feel disjointed and weak."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:30:26Z"
+   }
   },
   {
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
@@ -40419,7 +41211,32 @@
      }
     ]
    },
-   "words_by": "brain(attempt 3, judge llm-pass)"
+   "words_by": "brain(attempt 3, judge llm-pass)",
+   "editorial": {
+    "fp": "a385d8d582a9",
+    "judged": "editorial/v1",
+    "ok": false,
+    "reasons": [
+     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
+     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
+    ],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": false,
+      "reasons": [
+       "seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
+       "seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
+      ],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-11-29T09:26:35Z"
+   }
   }
  ]
 }

@@ -98,10 +98,10 @@
   }
  ],
  "held_for": [
-  "premise: brain: The pitch is a flat demographic fact (cohabitation now rivals marriage) with a vague hook and no concrete threat, surprise or stake for the viewer, and the title is a bland headline; the beats' numbers also mix up different age groups, so the supposed contradiction isn't clear."
+  "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
  ],
  "reasons": [
-  "premise: brain: The pitch is a flat demographic fact (cohabitation now rivals marriage) with a vague hook and no concrete threat, surprise or stake for the viewer, and the title is a bland headline; the beats' numbers also mix up different age groups, so the supposed contradiction isn't clear."
+  "thesis: seg2 ('Living Together Older') does not continue the story of the headline ('Living Together Replaced Marriage At Both Ends Of Adulthood') — brain: Introduces older‑adult cohabitation as a separate fact rather than a consequence or contrast of the previous beat"
  ],
  "judge": null,
  "prior_rejection": [],
@@ -135,5 +135,5 @@
   ]
  },
  "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request.",
- "refiled": "2026-11-28T23:11:45Z"
+ "refiled": "2026-11-29T09:30:59Z"
 }
