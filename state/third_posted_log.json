@@ -23404,13 +23404,41 @@
       "director_cut": true
     },
     "clip-20261129-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/xqc/clip/BoldAbstemiousMagpieAMPTropPunch-PkCLG_WxQCd6Kna-",
-      "story_key": null,
-      "streamer": "xqc",
+      "url": "https://youtube.com/shorts/-zxH8v4Th1c",
       "title": "Xqc Calls Out GTA 6 For Making You Kill 300 Men But Not One Woman",
       "kind": "twitch_clip",
-      "ts": "2026-11-29T12:22:30.932587+00:00",
+      "ts": "2026-11-29T12:22:41.239129+00:00",
+      "uploaded_at": "2026-11-29T12:22:41.239143+00:00",
+      "publish_at": "2026-11-29T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261129-xqc-calls-out-gta-6-for-making-you-kill-300-men--a0bbc76e",
+        "tiktok": "queued for 2026-11-29T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/xqc/clip/BoldAbstemiousMagpieAMPTropPunch-PkCLG_WxQCd6Kna-",
+      "streamer": "xqc",
+      "series": "argument",
+      "hook": "xQc on GTA 6's weird double standard",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 32794,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 36.88
+      },
+      "director_cut": true
+    },
+    "clip-20261129-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/BreakableDignifiedOwlNononoCat-9DqFo8SETPO5BY7C",
+      "story_key": null,
+      "streamer": "moistcr1tikal",
+      "title": "Moistcr1Tikal Gets Handsy While Playing Pool Boy And Charlie Can't Stop",
+      "kind": "twitch_clip",
+      "ts": "2026-11-29T12:28:02.481596+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
