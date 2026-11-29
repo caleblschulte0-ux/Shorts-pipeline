@@ -2,39 +2,41 @@
   "score": 65,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
+    "hook": 3,
     "data_demo": 2,
-    "mascot": 3,
+    "mascot": 2,
     "craft": 2,
     "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [],
+  "auto_fails": [
+    "unreadable: payoff@-0.4: Data's head cuts off the '7' in '7 INCHES', and the small yellow 'TEXAS RECORD' fades into the grey board. In hook@0.3 the hook text sits right on top of Data's face and glasses."
+  ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are consistent 3D scenes (field, barn, ditch, office); nothing in them is stock or off-topic."
+      "evidence": "All objects match the story: pineapple and hailstone (hook@0.3), milk jug (mid1), energy can (mid2), melting stone (mid3), measured photo board (mid4)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data holds the giant hailstone in hook@0.8, tosses it in mid3 and holds a ruler to the photo in mid4/payoff@-0.4, so his actions follow the story."
+      "evidence": "Data holds the pineapple next to the hailstone (hook@0.8), drips the melting stone (mid3) and points the ruler at the board (payoff@-1.8). In mid2 he drinks the can when he should be setting it beside the stone, which is weak but still an action."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number on a background. The record is shown as a photo plus a ruler (mid4)."
+      "evidence": "The 7-inch figure sits on a photo of the stone with a ruler under it (mid5), not on a bare background."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The longest measured static run is 0.0s and held_s is 1.21. Hail bounces in during hook@0.8 to hook@2.2."
+      "evidence": "Measured longest static stretch is 0.0s. Every scene changes setting and action."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is filled by a lit environment, Data and the hailstone (mid1, mid3, mid4)."
+      "evidence": "Every frame is a full lit set: farm (hook), ditch field (mid1), house lot (mid2), indoor room (mid4)."
     },
     "unreadable": {
-      "present": false,
-      "evidence": "The hook text (hook@0.3) and the caption words (mid1 'A DITCH WITH', mid4 'TWO YEARS LATER,') are high-contrast and fully inside the frame."
+      "present": true,
+      "evidence": "payoff@-0.4: Data's head cuts off the '7' in '7 INCHES', and the small yellow 'TEXAS RECORD' fades into the grey board. In hook@0.3 the hook text sits right on top of Data's face and glasses."
     }
   },
   "motion": {
@@ -45,27 +47,27 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.11,
-    "effective_fps": 21.4,
-    "max_dup_run": 19,
+    "duplicate_ratio": 0.142,
+    "effective_fps": 20.6,
+    "max_dup_run": 13,
     "measured": true,
-    "frozen_ratio": 0.015,
-    "frozen_fps": 23.6,
-    "max_frozen_run": 9,
+    "frozen_ratio": 0.006,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 1.21,
-    "max_dup_at_s": 27.33,
+    "held_s": 1.25,
+    "max_dup_at_s": 27.58,
     "duration_s": 28.12
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "missing_story_object",
-    "visible_evidence": "mid2: Data hugs the white blob to his face on an empty lot with fire hydrants. No energy drink can, no camera and no photo are anywhere in the frame.",
-    "root_cause": "The scene did not draw the beat's key prop. The can used for scale, which is the whole point of the story, never appears, so the size is never shown.",
-    "repair_goal": "Put the hailstone on the ground in the ditch with a normal-sized energy drink can standing next to it, so the stone visibly dwarfs the can. Data should crouch and frame a photo with a phone, and a camera flash should freeze the side-by-side as the payoff."
+    "id": "closing",
+    "index": 4,
+    "failure_class": "unreadable_payoff",
+    "visible_evidence": "In payoff@-0.4 Data's head overlaps the '7' of '7 INCHES', and 'TEXAS RECORD' is thin yellow on grey. The record number, the whole payoff, cannot be read at phone size.",
+    "root_cause": "The board is placed behind and right of Data with no clearance check against his head, and the subtitle colour has almost no contrast with the board.",
+    "repair_goal": "Move Data or the board so '7 INCHES' is never covered. Put 'TEXAS RECORD' in dark ink, or drop it. Land the stone's 7-inch width against the can for scale so the record reads without the label."
   },
   "depictions": [
     {
@@ -73,45 +75,41 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "There is a ditch with hail lying around, but the big stone is a white lump. It is not compared to a milk jug and reads more like a cloud or marshmallow than ice."
+      "note": "A milk jug sits in a hail-strewn ditch, but the big stone is not shown next to it, so the 'thought it was a jug of milk' joke does not land."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 1,
       "proves_claim": 0,
-      "note": "There is no can for scale. Data is just holding the blob, so the scene asserts nothing about size."
+      "note": "Data drinks the energy can while the stone sits on a chest. The can is never set beside the stone, so the scale photo, the whole point of the beat, is missing."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "There is a toss gesture, but the stone does not visibly melt, drip or shrink, and no truck drives on."
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "The stone drips into a puddle in Data's hand, which shows the melting well. The toss is not visible in this frame."
     },
     {
       "id": "seg3",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A ruler is held against a printed photo of the stone, which fits the measuring, but the seven inches is never read off the ruler and there is no familiar object to compare it to."
+      "proves_claim": 2,
+      "note": "The photo board with a ruler measuring the stone suits the record, but there is no can beside it for scale and the label is partly hidden."
     }
   ],
-  "one_line": "A strong human story, but the pictures never prove the size: the hailstone is a featureless white blob and the can that measured it never appears.",
+  "one_line": "The story is told well with real objects, but the 7-inch payoff is covered by Data's head and the can-for-scale beat shows him drinking the can instead.",
   "problems": [
-    "The hailstone is drawn as a smooth white cloud-like blob with no icy, layered or lumpy hail texture, so it can read as a marshmallow or a cloud.",
-    "seg1 (mid2) leaves out the energy drink can that is the beat's whole point.",
-    "seg0 never shows the 'milk jug' mistake, so that joke is lost.",
-    "seg2 does not show melting; the stone stays the same size and nothing drips.",
-    "The payoff ruler does not visibly land on seven inches, and nothing at pineapple scale is shown, so the 'whoa' is weak.",
-    "The hook is Data holding a blob in front of a barn. It does not hit as a shock in the first second."
+    "payoff@-0.4: '7 INCHES' is clipped by Data's head and 'TEXAS RECORD' is low-contrast yellow on grey",
+    "mid2: Data drinks the energy can rather than setting it beside the hailstone, so the scale comparison never appears",
+    "mid1: the milk-jug mix-up is shown without the hailstone in the shot, so the comparison is lost",
+    "hook@0.3: the hook text covers Data's face and glasses"
   ],
   "fixes": [
-    "Redraw the hailstone as translucent, lumpy ice with layered rings and a glassy shine.",
-    "seg1: put an ordinary energy drink can next to the stone in the ditch and have Data take the photo with a flash.",
-    "seg0: briefly show a milk-jug silhouette that resolves into the hailstone.",
-    "seg2: show the stone shrinking and dripping in Data's hands before he tosses it, then a pickup drives away.",
-    "Closing: have the ruler tick fill to 7 inches against the photo, with a pineapple appearing beside it for scale.",
-    "Hook: open on the finished picture of the giant stone dropping into the ditch next to the can."
+    "Clear the board's headline from Data's silhouette and redraw the subtitle in dark ink",
+    "In seg1, have Data place the can on the chest beside the stone so the stone visibly dwarfs it",
+    "In seg0, show the hailstone next to the milk jug so their shapes rhyme",
+    "Lift the hook text above Data's head, or shift Data down so the text does not cover his face"
   ]
 }
