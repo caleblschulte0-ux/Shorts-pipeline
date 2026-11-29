@@ -109,8 +109,18 @@ on Tuesday. Now:
   count; every spoken quantity derivable from that beat's data through the
   gate's own matcher (`shared.beat_match`); no named entity the data does
   not name; topics ≤ 4 words, says inside the registry's `pacing` budget
-  (one sentence, `say_words` at most — `shared/pacing.py`); and the same deterministic gate
-  the run applies must PASS on the rewritten story. Only then does
+  (one sentence, `say_words` at most — `shared/pacing.py`); the same deterministic gate
+  the run applies must PASS on the rewritten story; and (2026-11-29) the
+  same BRAIN JUDGES the run applies — the premise judge and the thesis
+  judge, `editorial_gate.judged` — must pass it too, or the refusal
+  carries the brain's own reason back to the writer. Their verdict is kept
+  ON THE STORY (`editorial`: fingerprint of the words, `JUDGED` stamp, the
+  two answers) and the posting run honours it for those exact words instead
+  of asking again — one brain verdict per wording, as the scorecard already
+  was. Until then the claim checked the deterministic gate alone, so a
+  rewrite APPLIED at 13:03 was held by the thesis brain at 18:26 and
+  re-filed (back-to-sleep, 2026-11-28; 42 open requests, 0 posted).
+  Only then does
   `niche.config.json` change (`words_by: chatgpt-rewrite`), the slug's old
   scene plan is dropped, and the persist commit goes out **without**
   `[skip ci]` so the explainer's push trigger renders it within the hour.

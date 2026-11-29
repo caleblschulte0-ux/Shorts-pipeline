@@ -229,7 +229,7 @@ class ItIsWiredIn(unittest.TestCase):
         src = (ROOT / "scripts" / "post_stories.py").read_text()
         i = src.index("_narration.retell(")
         self.assertLess(src.index("_pacing.tighten("), i)
-        self.assertLess(i, src.index("_eg.pre_render_verdict(sc)"))
+        self.assertLess(i, src.index("_eg.judged(sc"))
 
 
 if __name__ == "__main__":

@@ -94,27 +94,40 @@ jobs:
           fi
           echo "judge of record for this workflow: the ChatGPT mailbox verdict, decided by code"
 
-      # REWRITES: ChatGPT's words for held explainer stories, validated by
-      # code (numbers derivable from the data, no new entities, the same
-      # deterministic gate must pass) before they touch niche.config.json.
-      - name: Claim rewrites (validate + apply)
-        id: rewrites
-        if: steps.any.outputs.open != '0'
-        run: |
-          out=$(python scripts/claim_rewrites.py claim 2>&1 | tee /dev/stderr)
-          applied=$(echo "$out" | grep -o 'applied=[0-9]*' | tail -1 | cut -d= -f2)
-          echo "applied=${applied:-0}" >> "$GITHUB_OUTPUT"
-
       # The showrunner itself re-judges what nobody answered, once it can
       # watch again (`claim_reviews.py --rejudge`, 2026-10-07): a held render
       # waits for a judge, it is never lost for want of a mailbox reader.
-      - name: Install the headless brain (re-judges unanswered requests)
+      # Installed BEFORE the rewrite claim (2026-11-29): the claim now puts
+      # ChatGPT's words to the same brain judges the posting run applies,
+      # and the headless brain is the backend that answers when the free
+      # keys are benched.
+      - name: Install the headless brain (judges rewrites, re-judges unanswered requests)
         if: steps.any.outputs.open != '0'
         run: |
           command -v claude >/dev/null 2>&1 && { echo "claude CLI present"; exit 0; }
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 \
             && echo "claude CLI installed" \
             || echo "::warning::claude CLI install failed — re-judge falls back to Gemini"
+
+      # REWRITES: ChatGPT's words for held explainer stories, validated by
+      # code (numbers derivable from the data, no new entities, the same
+      # deterministic gate must pass) AND by the same brain judges the run
+      # applies (`editorial_gate.judged`: premise + thesis, one verdict per
+      # wording, kept on the story) before they touch niche.config.json.
+      # Without these secrets the claim can only check the floor, and the
+      # run holds hours later what the claim could have refused with a
+      # reason (back-to-sleep, 2026-11-28).
+      - name: Claim rewrites (validate + apply)
+        id: rewrites
+        if: steps.any.outputs.open != '0'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          out=$(python scripts/claim_rewrites.py claim 2>&1 | tee /dev/stderr)
+          applied=$(echo "$out" | grep -o 'applied=[0-9]*' | tail -1 | cut -d= -f2)
+          echo "applied=${applied:-0}" >> "$GITHUB_OUTPUT"
 
       - name: Decide, then publish only a code-decided ship
         if: steps.any.outputs.open != '0'

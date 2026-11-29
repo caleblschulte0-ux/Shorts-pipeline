@@ -167,7 +167,8 @@ class TheScorecardIsBlindAndDecidesByTheRegistry(unittest.TestCase):
     def test_the_posting_run_calls_the_gate_before_the_render(self):
         src = (REPO / "scripts/post_stories.py").read_text()
         i_gate = src.index("_sb.gate(sc")
-        self.assertLess(src.index("_eg.pre_render_verdict(sc)"), i_gate)
+        # the gate, through its memory (editorial_gate.judged, 2026-11-29)
+        self.assertLess(src.index("_eg.judged(sc"), i_gate)
         self.assertLess(i_gate, src.index("studio_render.render(slug"))
 
 

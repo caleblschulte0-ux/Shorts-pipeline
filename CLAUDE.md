@@ -158,7 +158,11 @@ is better videos, never a weaker gate.
   word reasons or the judge blocks goes to `exchange/rewrites/` with its
   data, the rules and the reasons; ChatGPT rewrites; code validates
   (numbers derivable from the beat's data via `shared.beat_match`, no new
-  entities, the same gate must pass) before `niche.config.json` changes.
+  entities, the same gate must pass — the BRAIN judges included, since
+  2026-11-29: `editorial_gate.judged` keeps one premise + thesis verdict
+  per wording on the story, honoured by the claim and the run alike, so
+  an applied rewrite is never held hours later for a reason the claim
+  could have given) before `niche.config.json` changes.
   The gate does not move; the story does.
 
 ## Data (the mascot) performs a bespoke pose PER SCENE
