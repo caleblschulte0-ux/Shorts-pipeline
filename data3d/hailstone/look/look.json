@@ -1,0 +1,237 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a grassy field in front of a red barn, holding a lumpy white ball about the size of his head, while small white balls fall and pile up around him.",
+   "props": [
+    {
+     "name": "giant hailstone",
+     "visible": true,
+     "reads_as": "lumpy white cotton or cauliflower ball",
+     "size_reads": false
+    },
+    {
+     "name": "pineapple (size comparison)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": false
+    },
+    {
+     "name": "the man throwing it away",
+     "visible": false,
+     "reads_as": "absent; Data just holds it",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the hailstone in one hand for all four stills and talks; it never moves.",
+   "problems": [
+    "Nothing in frame shows the pineapple size, so the record size has no scale.",
+    "The hailstone looks like a cotton or cauliflower puff, not clear layered ice.",
+    "The hook, that he threw it away, never happens; all four stills are almost identical.",
+    "Data's body hides most of the falling hail, and the top half of the frame is empty grey sky.",
+    "A static medium shot of a cartoon holding a puff would not stop a scrolling thumb in one second.",
+    "giant hailstone: its size does not read",
+    "pineapple (size comparison): not visible",
+    "pineapple (size comparison): its size does not read",
+    "the man throwing it away: not visible"
+   ],
+   "fix": "Push in tight so a translucent, layered, spiky ice ball fills the lower third of the frame next to a real pineapple of the same size. In still 3 Data winds up, and in still 4 the hailstone is mid-air flying out of frame while Data's face shows shock. Drop the sky and the barn out of frame.",
+   "line": "The biggest hailstone in Texas history was the size of a pineapple, and the man who found it threw it away."
+  },
+  {
+   "shot": 2,
+   "sees": "Data stands on a flat, empty prairie beside a white puff on the ground and a white plastic milk jug, while a few small white balls drop around him.",
+   "props": [
+    {
+     "name": "hailstone",
+     "visible": true,
+     "reads_as": "white cotton/cauliflower lump on the ground",
+     "size_reads": true
+    },
+    {
+     "name": "ditch",
+     "visible": false,
+     "reads_as": "flat ground, no ditch",
+     "size_reads": null
+    },
+    {
+     "name": "falling hail",
+     "visible": true,
+     "reads_as": "a few small white balls, some blurred",
+     "size_reads": null
+    },
+    {
+     "name": "jug of milk",
+     "visible": true,
+     "reads_as": "white milk jug with a blue cap and label",
+     "size_reads": true
+    },
+    {
+     "name": "storm chaser",
+     "visible": false,
+     "reads_as": "Data in a lab coat; no chaser cues such as a car or radar",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands with his back half-turned, then spreads his arms and shrugs; he never looks at or touches the hailstone.",
+   "problems": [
+    "There is no ditch; the ground is flat.",
+    "Not enough hail is falling to read as a storm, and the sky is calm and grey.",
+    "The mistake between hailstone and milk jug is not acted out; they simply sit side by side, and the jug reads more clearly than the hailstone.",
+    "Data stands apart from both objects and shrugs at the camera.",
+    "More than half the frame is empty sky and flat field.",
+    "ditch: not visible",
+    "storm chaser: not visible"
+   ],
+   "fix": "Put the camera low in a muddy roadside ditch, with dense hail streaking down and bouncing. Data crouches at the ditch edge and reaches toward a white, roughly jug-sized shape half-buried in the grass. Cut close: he lifts it, and in the last still it turns in his hands to show clear, bumpy ice instead of a jug, with a ghost jug outline fading beside it.",
+   "line": "A storm chaser found it in a ditch with hail still falling, and at first he thought it was a jug of milk."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands in front of a farmhouse holding up a black phone, beside a wooden crate with a white puff on one end and a black-and-green energy drink can that appears on the other end.",
+   "props": [
+    {
+     "name": "hailstone",
+     "visible": true,
+     "reads_as": "white cloud/cotton puff, cut off by the right edge of the frame",
+     "size_reads": false
+    },
+    {
+     "name": "empty energy drink can",
+     "visible": true,
+     "reads_as": "black can with green bands, clearly an energy drink",
+     "size_reads": false
+    },
+    {
+     "name": "photo / phone",
+     "visible": true,
+     "reads_as": "black rectangle in his hand, plausibly a phone",
+     "size_reads": null
+    },
+    {
+     "name": "ruler (absent)",
+     "visible": false,
+     "reads_as": "correctly absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the phone near his chest and smiles; the can pops in by itself, and he never aims the phone at the hailstone.",
+   "problems": [
+    "The can is not beside the hailstone; a large gap separates them, so the comparison doesn't read.",
+    "The right frame edge crops the hailstone.",
+    "The can appears by itself; Data doesn't place it.",
+    "No photo is shown being taken: the phone faces the camera, with no flash and no framed preview.",
+    "hailstone: its size does not read",
+    "empty energy drink can: its size does not read",
+    "ruler (absent): not visible"
+   ],
+   "fix": "Frame the crate top tightly, with the hailstone centred and fully in frame and the can touching its side. In still 1 Data's hand sets the can down. In stills 3 and 4 shoot over his shoulder at the phone screen, which shows the hailstone and can side by side, and end on a white camera flash.",
+   "line": "He had no ruler, so he set an empty energy drink can beside it and took a picture."
+  },
+  {
+   "shot": 4,
+   "sees": "On a sunny grassy field Data holds the white puff, which shrinks and drips; then his hands are empty, a dark disc sits on the ground and a small white ball rolls away.",
+   "props": [
+    {
+     "name": "hailstone",
+     "visible": true,
+     "reads_as": "white cotton puff that shrinks to a small blob",
+     "size_reads": true
+    },
+    {
+     "name": "melting (drips/puddle)",
+     "visible": true,
+     "reads_as": "a blue blurry drip in mid-air and a dark grey disc on the ground that looks like a manhole cover or plate",
+     "size_reads": null
+    },
+    {
+     "name": "cooler (absent)",
+     "visible": false,
+     "reads_as": "absent; no empty space or open trunk shows it is missing",
+     "size_reads": null
+    },
+    {
+     "name": "toss back",
+     "visible": false,
+     "reads_as": "hands are simply empty; a tiny ball appears far away",
+     "size_reads": null
+    },
+    {
+     "name": "driving on (car)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the hailstone and looks at it, stares down, then opens his empty hands.",
+   "problems": [
+    "The sunny blue sky contradicts the hailstorm from the earlier shots.",
+    "The puddle reads as a dark plate or manhole cover, not water.",
+    "The toss is never shown; the hailstone just vanishes between stills.",
+    "There is no car and no driving away, and nothing shows that a cooler is missing.",
+    "The shrinking is easy to miss because the hailstone is small in frame and has nothing to compare against.",
+    "cooler (absent): not visible",
+    "toss back: not visible",
+    "driving on (car): not visible"
+   ],
+   "fix": "Keep the stormy roadside. Show a close-up of dripping, glossy ice shrinking in Data's hands across stills 1 and 2, with a shiny wet puddle spreading under them. In still 3 he glances into an open, empty car trunk, which shows there is no cooler. In still 4 the hailstone arcs mid-air into the ditch while his car pulls out of frame.",
+   "line": "But it was melting fast and he had no cooler, so he tossed it back and drove on."
+  },
+  {
+   "shot": 5,
+   "sees": "Indoors in a wood-floored room, Data presents a framed board showing a white puff beside an energy drink can; a yellow ruler with a red bracket then slides in under the puff, and Data grins.",
+   "props": [
+    {
+     "name": "the photo",
+     "visible": true,
+     "reads_as": "grey poster/whiteboard with a cloud and a can on it",
+     "size_reads": null
+    },
+    {
+     "name": "expert measurement",
+     "visible": true,
+     "reads_as": "yellow ruler with a red span bracket",
+     "size_reads": true
+    },
+    {
+     "name": "seven inches wide",
+     "visible": false,
+     "reads_as": "no number shown",
+     "size_reads": false
+    },
+    {
+     "name": "state record",
+     "visible": false,
+     "reads_as": "no record badge, trophy or Texas mark",
+     "size_reads": null
+    },
+    {
+     "name": "two years later",
+     "visible": false,
+     "reads_as": "no time cue",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the board and gestures at it, then grins at the camera.",
+   "problems": [
+    "The answer, 7 inches and state record, is never written or shown; the ruler has no number.",
+    "The board reads as a poster, not as the storm chaser's phone photo.",
+    "The hailstone on the board is still a cotton cloud, not ice.",
+    "There is no Texas or record stamp, and no cue that two years have passed.",
+    "Data's head covers the left part of the board.",
+    "seven inches wide: not visible",
+    "seven inches wide: its size does not read",
+    "state record: not visible",
+    "two years later: not visible"
+   ],
+   "fix": "Move Data to the side of the frame and fill two-thirds of the frame with the phone photo, shown as a phone screen. A ruler slides across the hailstone, and a big '7 IN' callout pops up over it. In still 3 a red 'TEXAS STATE RECORD' stamp slams down. In still 4 Data points at the camera with a 'Would you keep it?' look.",
+   "line": "Two years later, experts measured that photo and made it the state record, seven inches wide. Would you have kept it?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "one_line": "The props exist, but every key action (the throw, the mistaken-for-milk moment, taking the photo, tossing it back, the 7-inch record) happens off-screen, and the hailstone reads as a cotton puff, not ice.",
+ "rev": "1",
+ "sha": "c19e8c67ed4149ffafe0b135a818b176fc2f0956"
+}
