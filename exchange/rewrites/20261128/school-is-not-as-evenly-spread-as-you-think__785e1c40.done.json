@@ -1,0 +1,11 @@
+{
+ "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40",
+ "slug": "school-is-not-as-evenly-spread-as-you-think",
+ "settled": "2026-11-29T12:22:52Z",
+ "decision": "rejected",
+ "problems": [
+  "segment 0: new named entity not in the data: Growth",
+  "segment 1: new named entity not in the data: Scale",
+  "segment 2: new named entity not in the data: College, Growth"
+ ]
+}
