@@ -741,7 +741,8 @@ def _topic_entities(topic: str, original: str, label_words: set,
 
 def validate(sc: dict, ans: dict, *,
              narration: bool = False,
-             posted_titles: list | None = None) -> tuple[dict | None, list[str]]:
+             posted_titles: list | None = None,
+             brain: bool = False) -> tuple[dict | None, list[str]]:
     """(candidate story, problems). A candidate is returned only with no
     problems; it is `sc` with the words replaced, and it has PASSED the same
     deterministic gate the run applies. With `narration`, it has also
@@ -753,7 +754,19 @@ def validate(sc: dict, ans: dict, *,
     candidate's TITLE must not repeat one of them by the run's own
     near-duplicate matcher -- a retitle asked for because the packaging
     repeated, that still repeats, would only be held `duplicate_hold`
-    again (the claim passes the run's own corpus, `posted_titles()`)."""
+    again (the claim passes the run's own corpus, `posted_titles()`).
+
+    With `brain`, the candidate has also been put to the JUDGES the run
+    applies -- the premise brain and the thesis brain, `editorial_gate.
+    judged` -- and carries their verdict (`editorial`) into the queue, so
+    the run honours the pass this wording earned instead of rolling the
+    dice again. Until 2026-11-29 the claim checked the deterministic gate
+    only: ChatGPT's back-to-sleep rewrite was APPLIED at 13:03 and held by
+    the thesis brain at 18:26 the same day, then filed again -- 42 open
+    requests, 0 posted. A brain refusal is returned here with the brain's
+    own reason, so the re-filed request teaches the writer what the run
+    will say. No brain reachable: the deterministic gate decides, as before,
+    and the run asks the brain itself."""
     import copy
     problems: list[str] = []
     segs = sc.get("segments") or []
@@ -837,6 +850,12 @@ def validate(sc: dict, ans: dict, *,
                          f"video already up: {hit!r}")
     if still:
         return None, ["still held by the gate: " + r for r in still]
+    if brain:
+        from scripts import editorial_gate as eg
+        v = eg.judged(cand, persist=False, log=lambda m: None)
+        if not v["ok"]:
+            held = words_only(v["reasons"]) or [str(r) for r in v["reasons"]]
+            return None, ["still held by the gate: " + r for r in held]
     return cand, []
 
 
@@ -893,7 +912,8 @@ def claim_all(config_path: Path | None = None, *, rewrites_dir: Path | None = No
         if not (req["id"] == base or req["id"].startswith(base + "_r")):
             settle(req, {"decision": "superseded", "problems": ["the story's words changed since this was filed"]})
             continue
-        cand, problems = validate(sc, ans, narration=True, posted_titles=titles)
+        cand, problems = validate(sc, ans, narration=True, posted_titles=titles,
+                                  brain=True)
         if problems:
             settle(req, {"decision": "rejected", "problems": problems})
             report["rejected"].append({"id": req["id"], "problems": problems})

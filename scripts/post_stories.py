@@ -976,8 +976,14 @@ def main() -> int:
         # updated"): it stays in the queue and the next run retells it again.
         try:
             from shared import narration as _narration
-            _narration.retell(sc, config_path=args.config,
-                              log=lambda m: print(f"[{slug}] {m}", flush=True))
+            _rt = _narration.retell(sc, config_path=args.config,
+                                    log=lambda m: print(f"[{slug}] {m}", flush=True))
+            # A retell that did nothing says WHY: until 2026-11-29 a story
+            # the deterministic gate held on its words was skipped here in
+            # silence and then held `not_current` as "kept for the next
+            # retell" -- five forge stories, every run of 11-28.
+            if _rt and not _rt.get("changed") and _rt.get("reasons"):
+                print(f"[{slug}] not retold: {_rt['reasons'][0]}", flush=True)
         except Exception as _ne:  # noqa: BLE001
             print(f"[{slug}] retell skipped: {_ne}", flush=True)
         if not args.dry_run:
@@ -990,7 +996,11 @@ def main() -> int:
                 results.append({"slug": slug, "ok": False,
                                 "error": "not_current", "reasons": _told})
                 continue
-        pre = _eg.pre_render_verdict(sc)
+        # The brain's verdict on these words is kept on the story
+        # (`editorial_gate.judged`): asked once per wording, honoured by the
+        # rewrite mailbox's claim and by this run alike.
+        pre = _eg.judged(sc, config_path=args.config,
+                         log=lambda m: print(f"[{slug}] {m}", flush=True))
         if not pre["ok"]:
             print(f"[{slug}] EDITORIAL HOLD (pre-render): "
                   + "; ".join(pre["reasons"][:8]), flush=True)

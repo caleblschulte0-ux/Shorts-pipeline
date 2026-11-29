@@ -671,9 +671,16 @@ def beats_support_one_thesis(sc: dict, *, use_llm: bool = True) -> dict:
             "deterministic (llm unavailable)")
 
 
-def pre_render_verdict(sc: dict, *, use_llm: bool = True) -> dict:
+def pre_render_verdict(sc: dict, *, use_llm: bool = True,
+                       memo: dict | None = None) -> dict:
     """Real-data + premise checks, combined. Run BEFORE rendering so a story
-    that can never publish doesn't burn a render."""
+    that can never publish doesn't burn a render.
+
+    `memo` is what a BRAIN already said about these exact words — the
+    `premise` / `thesis` verdicts `judged()` keeps on the story — and is used
+    in place of asking again. Every deterministic check still runs fresh (a
+    data file can change under unchanged words); only the brain's answers
+    are remembered, and only by `judged()`, which checks the fingerprint."""
     prov = data_provenance(sc)
     # The numbers themselves, not just the citation over them.
     finding = data_is_a_finding(sc)
@@ -688,7 +695,9 @@ def pre_render_verdict(sc: dict, *, use_llm: bool = True) -> dict:
     # and every postable story waited on the same budget. The thesis judge
     # below has honoured this since the budget comment was written.
     data_ok = prov["ok"] and finding["ok"]
-    prem = premise_ok(sc, use_llm=use_llm and data_ok)
+    prem = (memo or {}).get("premise") if use_llm else None
+    if not _brain_said(prem):
+        prem = premise_ok(sc, use_llm=use_llm and data_ok)
     # A story that says one thing three times can never be a good video, and
     # finding that out costs one file read rather than a render.
     dist = beats_are_distinct(sc)
@@ -700,8 +709,11 @@ def pre_render_verdict(sc: dict, *, use_llm: bool = True) -> dict:
     # documents at its own call site.
     other_ok = (prov["ok"] and finding["ok"] and spoken["ok"] and prem["ok"]
                 and dist["ok"])
-    thesis = (beats_support_one_thesis(sc, use_llm=use_llm) if other_ok
-              else {"ok": True, "reasons": [], "judge": "skipped"})
+    thesis = (memo or {}).get("thesis") if use_llm else None
+    if not other_ok:
+        thesis = {"ok": True, "reasons": [], "judge": "skipped"}
+    elif not _brain_said(thesis):
+        thesis = beats_support_one_thesis(sc, use_llm=use_llm)
     # PACE (operator, 2026-10-05: "15 seconds per beat is far too long"). A
     # word reason: the mailbox asks for a rewrite, and post_stories has the
     # brain tighten the story before this verdict is taken.
@@ -728,7 +740,95 @@ def pre_render_verdict(sc: dict, *, use_llm: bool = True) -> dict:
             "beats_ok": dist["ok"] and spoken["ok"],
             "thesis_ok": thesis["ok"],
             "pace_ok": not pace,
-            "length_ok": not few}
+            "length_ok": not few,
+            # What a brain said, if one did — `judged()` keeps these on the
+            # story so the same words are not judged twice.
+            "brain": {k: v for k, v in (("premise", prem), ("thesis", thesis))
+                      if _brain_said(v)}}
+
+
+# ---------------------------------------------------------------------------
+# One brain verdict per wording — kept on the story
+# ---------------------------------------------------------------------------
+#: Bumped whenever a rule the brain judges above depend on changes (their
+#: prompts, what counts as a bridge, the premise bar). A verdict kept on a
+#: story under an older stamp is judged again.
+JUDGED = "editorial/v1"
+
+
+def _brain_said(v) -> bool:
+    """True when `v` is a verdict a BRAIN actually gave: `premise_ok` labels
+    those `llm` / `llm-pass`, `beats_support_one_thesis` `llm` / `llm
+    (partial ...)`. A `deterministic (llm unavailable ...)` floor is not one,
+    and is never remembered — the next run asks again."""
+    return isinstance(v, dict) and str(v.get("judge") or "").startswith("llm")
+
+
+def fingerprint(sc: dict) -> str:
+    """The words the brain judged: title, hook and every beat's topic and
+    narration. The same fields the rewrite mailbox hashes a request on."""
+    import hashlib
+    words = {"title": sc.get("title") or "", "hook": sc.get("hook") or "",
+             "segments": [{"topic": (s or {}).get("topic") or "",
+                           "say": (s or {}).get("say") or ""}
+                          for s in sc.get("segments") or []]}
+    return hashlib.sha1(json.dumps(words, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def _persist_verdict(slug: str, kept: dict, config_path) -> None:
+    path = Path(config_path or REPO / "data_learning" / "niche.config.json")
+    cfg = json.loads(path.read_text())
+    for s in cfg.get("stories") or []:
+        if s.get("slug") == slug:
+            if s.get("editorial") == kept:
+                return
+            s["editorial"] = kept
+            from shared.fsutil import write_json_if_changed
+            write_json_if_changed(path, cfg, ensure_ascii=False)
+            return
+
+
+def judged(sc: dict, *, config_path=None, persist: bool = True,
+           log=print) -> dict:
+    """`pre_render_verdict` with the brain, remembered per wording.
+
+    Every judge here is a brain that never answers twice the same way, and
+    until 2026-11-29 nothing remembered what it said: the posting run asked
+    the premise judge and the thesis judge about every queued story on
+    every run (eight runs a day, 34 brain-held stories — the budget both
+    brains kept 429-ing on), and the rewrite mailbox validated ChatGPT's
+    answer against the DETERMINISTIC gate alone, so a rewrite it APPLIED at
+    13:03 was held by the thesis brain at 18:26 and filed again (back-to-
+    sleep, 2026-11-28; 42 requests open, 0 posted). Now the mailbox and the
+    run call this: the brain's verdict on a wording is kept on the story
+    (`editorial`: fingerprint, stamp, the premise and thesis answers) and
+    honoured until the words — or `JUDGED` — change. A pass travels with the
+    rewrite that earned it; a hold is not re-asked, the mailbox already has
+    it. Nothing deterministic is remembered, and no verdict is invented: with
+    no brain the floor governs, unremembered, exactly as before."""
+    fp = fingerprint(sc)
+    kept = sc.get("editorial") if isinstance(sc.get("editorial"), dict) else None
+    memo = None
+    if kept and kept.get("fp") == fp and kept.get("judged") == JUDGED:
+        memo = {k: v for k, v in (kept.get("brain") or {}).items()
+                if k in ("premise", "thesis") and _brain_said(v)}
+    v = pre_render_verdict(sc, use_llm=True, memo=memo)
+    brain = v.get("brain") or {}
+    if brain and brain != (memo or {}):
+        from datetime import datetime, timezone
+        sc["editorial"] = {
+            "fp": fp, "judged": JUDGED, "ok": bool(v["ok"]),
+            "reasons": [str(r) for r in v["reasons"]][:12],
+            "brain": brain,
+            "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        if persist:
+            try:
+                _persist_verdict(sc.get("slug"), sc["editorial"], config_path)
+            except Exception as e:  # noqa: BLE001
+                log(f"[editorial] verdict persist skipped: {e}")
+    elif memo:
+        v["remembered"] = sorted(memo)
+    return v
 
 
 if __name__ == "__main__":
