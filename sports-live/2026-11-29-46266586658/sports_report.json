@@ -1,0 +1,356 @@
+{
+ "date": "2026-11-29",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Jalen Ramsey",
+   "why": "Ramsey talks about Aaron Rodgers still being his brother after the release, a human moment about a teammate.",
+   "post_title": "[Highlight] Jalen Ramsey reveals he has spoken with Aaron Rodgers since his release: \"We're not going to act like Aaron wasn't our brother for these past two years\"",
+   "upvotes": 2597,
+   "url": "https://www.reddit.com/r/nfl/comments/1y77an4/highlight_jalen_ramsey_reveals_he_has_spoken_with/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y77an4/highlight_jalen_ramsey_reveals_he_has_spoken_with",
+   "title": "Jalen Ramsey Says Aaron Rodgers Is Still 'One Of Us' After The Release",
+   "hook": "Jalen Ramsey on Aaron Rodgers after release",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.733,
+      0.562,
+      0.743,
+      0.698,
+      0.726
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Jalen Ramsey@10.11"
+    ],
+    "cut_in_s": 3.88,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Tony Gonzalez",
+   "why": "A former star calls Aaron Rodgers a narcissist on live TV, and the reaction is instant.",
+   "post_title": "[Highlight] Tony Gonzalez calls Aaron Rodgers a narcissist on live TV.",
+   "upvotes": 4330,
+   "url": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a",
+   "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
+   "hook": "Gonzalez says Rodgers nuked his teammates",
+   "ledger": {
+    "moves": [
+     "whoa@8.58"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.5,
+       "reason": "the framer: Speaker in maroon coat with Black Friday Football mic; face spans cols 5-6, shoulders and mic to 7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.5,
+       "t1": 14.17,
+       "reason": "the framer: Two hosts far apart: maroon-coat speaker at left (cols 1-3) and bearded man in beanie at right (cols 7-9) \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        152,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.17,
+       "t1": 24.33,
+       "reason": "the framer: Speaker in maroon coat, face at cols 4-6 with mic at 5-6 and gesturing hand to 8",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.33,
+       "t1": 30.3,
+       "reason": "the framer: Wide shot of the whole desk with five panelists spread across cols 1-9 (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 30.3,
+       "t1": 39.87,
+       "reason": "the framer: Maroon-coat speaker with mic and gesturing hand at cols 7-9; the woman at left is a listener",
+       "crop": [
+        404,
+        720,
+        876,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.653,
+      0.104,
+      0.363,
+      0.463,
+      0.423
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.0,
+       0.463
+      ],
+      [
+       0.008,
+       0.452
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Mike McCarthy Aaron Rodgers Packers@3.18",
+     "Aaron Rodgers Packers@11.46"
+    ],
+    "cut_in_s": 11.5,
+    "shown": [
+     "Aaron Rodgers@5.78"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real Gonzalez rant, but it is filmed off a TV, the crop loses his face mid-clip, and a stranger never learns what Rodgers actually did, so the moment never lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents on air, which is funny and unexpected.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Compares Rodgers And McCarthy To His Parents' Divorce",
+   "hook": "Herbstreit compares Rodgers and McCarthy to his divorced parents",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.6,
+       "reason": "the framer: The line of scrimmage with the pile of players and the runner just beside it, in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.6,
+       "t1": 26.3,
+       "reason": "the framer: Two Steelers players in conversation (columns 5-7) with the #13 player beside them. The Denver player at the far left is left out.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.3,
+       "t1": 28.7,
+       "reason": "the framer: Steelers defenders, including #94 and the group around #6, are standing in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.7,
+       "t1": 34.8,
+       "reason": "the framer: Close-up of a coach in a yellow beanie and headset. His head and headset sit in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 34.8,
+       "t1": 37.97,
+       "reason": "the framer: Both lines at the snap, with the Denver offense and the Steelers defensive front in columns 2-5.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.244
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@2.56"
+    ],
+    "cut_in_s": 5.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows random snaps and players standing around, so the moment never appears on screen.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows random snaps and players standing around, so the moment never appears on screen."
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "Al Michaels jokes that he had the scorigami on Kalshi, and the line lands with no context.",
+   "post_title": "[Highlight] \u201cOh, I knew that. I had that. On Kalshi.\" - Al Michaels when told that the Steelers 27-5 win was an NFL scorigami",
+   "upvotes": 2824,
+   "url": "https://www.reddit.com/r/nfl/comments/1y78bn9/highlight_oh_i_knew_that_i_had_that_on_kalshi_al/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y78bn9/highlight_oh_i_knew_that_i_had_that_on_kalshi_al",
+   "title": "Al Michaels Casually Admits He Had The Steelers' Wildest Score On Kalshi",
+   "hook": "Al Michaels had this score on Kalshi \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@6.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.13,
+       "reason": "the framer: Steelers coach's face under the cap, with the cap logo and beard, sits in columns 4-7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.13,
+       "t1": 9.53,
+       "reason": "the framer: Dim booth interior with a person seated near the center in columns 4-6, plus the screens beside them",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.53,
+       "t1": 16.53,
+       "reason": "the framer: Coach in profile in the dark jacket with cap and gray beard, in columns 5-7",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The clip promises Al Michaels' Kalshi quip but never clearly shows him. The footage is a field staffer, jacket backs and an unreadable dark booth shot, so the joke doesn't land.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The clip promises Al Michaels' Kalshi quip but never clearly shows him. The footage is a field staffer, jacket backs and an unreadable dark booth shot, so the joke doesn't land."
+  }
+ ],
+ "already_today": 4,
+ "pool": 129,
+ "already_posted": 10,
+ "refused_before": 9,
+ "shipped": 0
+}
