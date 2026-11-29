@@ -1,0 +1,121 @@
+{
+ "date": "2026-11-29",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "hockey",
+   "who": "Dylan Larkin",
+   "why": "Montreal fans chant \"We Got Larkin\" as he takes his first shift with the Habs, a crowd welcoming a new player in real time.",
+   "post_title": "[LAK - MTL] Montreal fans chant \"We Got Larkin\" as he takes his first shift with the Habs",
+   "upvotes": 3031,
+   "url": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he",
+   "title": "Dylan Larkin Hears Montreal Fans Welcome Him Like This On His First Shift",
+   "hook": "Montreal fans chant for Larkin \ud83d\udd25",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.17,
+       "reason": "the framer: Close-up of the Montreal player in the red helmet (number 88), face and helmet in columns 2-5.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.17,
+       "t1": 15.0,
+       "reason": "the framer: The play along the boards: players battling at the wall in columns 2-5, with the 14 player and the skater at the center of the cluster.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is another channel's captioned edit reposted. It shows a faceoff and random play, but never the chant the line promises.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is another channel's captioned edit reposted. It shows a faceoff and random play, but never the chant the line promises."
+  },
+  {
+   "sub": "baseball",
+   "who": "Teruaki Sato",
+   "why": "A baseball player gets a warm welcome from the crowd at a Bulls game, a feel-good fan moment.",
+   "post_title": "[Highlight] Teruaki Sato gets a warm welcome in Chicago at tonight's Bulls game",
+   "upvotes": 1203,
+   "url": "https://www.reddit.com/r/baseball/comments/1y82gt6/highlight_teruaki_sato_gets_a_warm_welcome_in/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1y82gt6/highlight_teruaki_sato_gets_a_warm_welcome_in",
+   "title": "Teruaki Sato Gets A Warm Welcome In Chicago At The Bulls Game",
+   "hook": "Teruaki Sato gets a warm welcome in Chicago",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 74
+   },
+   "video_url": "https://youtube.com/shorts/70OUhGyJA80",
+   "ok": true,
+   "publish_at": "2026-11-30T03:00:00Z",
+   "seconds": 95,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-teruaki-sato-gets-a-warm-welcome-in-chicago-at-t-fce31bbd",
+    "tiktok": "queued for 2026-11-30T03:00:00Z"
+   }
+  }
+ ],
+ "already_today": 4,
+ "pool": 128,
+ "already_posted": 5,
+ "refused_before": 12,
+ "shipped": 1
+}
