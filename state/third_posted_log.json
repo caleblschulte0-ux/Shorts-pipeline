@@ -23469,13 +23469,50 @@
       "ts": "2026-11-29T12:28:52.549752+00:00"
     },
     "clip-20261129-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tminnzy/clip/FineGlutenFreePlumberRedCoat-AohGQY2Z95W_bCXV",
-      "story_key": null,
-      "streamer": "tminnzy",
+      "url": "https://youtube.com/shorts/hkXFCee0aa4",
       "title": "Tminnzy Loses Control Of His Car In GTA 6 And Tries To Slide Cancel",
       "kind": "twitch_clip",
-      "ts": "2026-11-29T12:34:19.476016+00:00",
+      "ts": "2026-11-29T12:34:32.118446+00:00",
+      "uploaded_at": "2026-11-29T12:34:32.118462+00:00",
+      "publish_at": "2026-11-29T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261129-tminnzy-loses-control-of-his-car-in-gta-6-and-tr-3dbe9d77",
+        "tiktok": "queued for 2026-11-29T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tminnzy/clip/FineGlutenFreePlumberRedCoat-AohGQY2Z95W_bCXV",
+      "streamer": "tminnzy",
+      "series": "fail",
+      "hook": "tminnzy tries to slide cancel in GTA 6 \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 60117,
+      "banger": 0.72,
+      "cut": {
+        "start": 0.0,
+        "end": 46.5
+      },
+      "director_cut": true
+    },
+    "rejected-credulousdarlinghippotf2john-98ehycogjwmew1ca": {
+      "source_url": "https://www.twitch.tv/jotta/clip/CredulousDarlingHippoTF2John-98eHyCogJwMeW1ca",
+      "streamer": "jotta",
+      "title": "-",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Portuguese dashcam footage, no visible e)",
+      "ts": "2026-11-29T12:35:13.911666+00:00"
+    },
+    "clip-20261129-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/cinna/clip/EnchantingTolerantNewtDansGame-cpEU4BEZLc8sJf8b",
+      "story_key": null,
+      "streamer": "cinna",
+      "title": "Cinna Gets Set Up On Stream And Can't Believe It After This",
+      "kind": "twitch_clip",
+      "ts": "2026-11-29T12:38:40.510585+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
