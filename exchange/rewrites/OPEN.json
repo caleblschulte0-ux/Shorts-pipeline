@@ -1,7 +1,17 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-29T12:29:36Z",
+ "updated": "2026-11-29T13:39:51Z",
  "open": [
+  {
+   "id": "fifty-otters-survived-climate-fight__a7c33b90",
+   "slug": "fifty-otters-survived-climate-fight",
+   "filed": "2026-11-29T13:39:51Z",
+   "why": [
+    "story: fatal: invented_fact, unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261129/fifty-otters-survived-climate-fight__a7c33b90.request.json",
+   "answer_path": "exchange/rewrites/20261129/fifty-otters-survived-climate-fight__a7c33b90.answer.json"
+  },
   {
    "id": "us-stops-making-pennies-232-years__db5824e8_r2",
    "slug": "us-stops-making-pennies-232-years",

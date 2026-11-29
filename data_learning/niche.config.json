@@ -39806,21 +39806,22 @@
    "scorecard": {
     "scores": {
      "premise": 10,
-     "hook": 14,
-     "arc": 16,
-     "factual": 10,
-     "visual_proof": 10,
-     "payoff": 5,
+     "hook": 12,
+     "arc": 15,
+     "factual": 8,
+     "visual_proof": 7,
+     "payoff": 8,
      "voice": 4
     },
-    "total": 69,
+    "total": 64,
     "fatal": [
-     "missing_payoff",
-     "invented_fact"
+     "invented_fact",
+     "unrenderable_visual",
+     "confusing"
     ],
-    "weakest": "payoff",
-    "note": "Tie the closing directly to the opening promise and cite a credible source for the 8.7 million‑ton carbon figure to avoid the invented‑fact flag.",
-    "fp": "096d63fc9ff4296d"
+    "weakest": "visual_proof",
+    "note": "Verify and source the claim that otter‑protected kelp can store 8.7 million metric tons of CO₂ per year; without solid evidence this fact looks fabricated and harms credibility.",
+    "fp": "f3bc80fa405a79a5"
    },
    "hook_was": "Fifty otters survived the fur trade, then ended up protecting a carbon sink.",
    "segments": [
