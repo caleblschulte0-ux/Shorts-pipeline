@@ -33,6 +33,10 @@ For EVERY shot answer:
   the line says is not visible in the picture; what the line says HAPPENS (melts, falls, is thrown, is measured) is
   not shown happening across the four stills; Data only stands beside the event; the frame is mostly empty ground
   and sky; the first shot would not stop a scrolling thumb in one second; the last shot does not show the answer.
+  Also a problem: a word or number written on a prop that the frame edge or Data's body cuts into, or that has
+  little contrast with what it is written on; Data's face or the story's prop inside the band from 14% to 28% down
+  the frame in SHOT 1 (the hook text is laid there on the finished video and will cover it); a prop held at his
+  mouth, which reads as him eating or drinking it; two things the line compares that are never in one still together.
 - fix: one concrete restaging that would solve the shot's problems (where each thing is in frame, how big, what moves).
 
 Be exacting. A shot with no problems is rare. Return ONLY JSON:

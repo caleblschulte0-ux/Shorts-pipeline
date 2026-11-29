@@ -55,7 +55,7 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    the hard way: the thing the story is about is the biggest prop in the frame and never behind his hand; a size is
    shown against a familiar thing in the same still, both at the same scale-up (he is a cartoon: at true size a
    pineapple reads as an egg, so scale the story's props about 2x together); a made prop has a real surface (bump,
-   colour variation, parts), never one smooth colour; what the line says happens is seen happening.
+   colour variation, parts), never one smooth colour; what the line says happens is seen happening. In shot 1 his face and the prop stay below the top 28% of the frame (the hook text is laid there). A number on a prop is dark ink on a light band, clear of his head at every still and inside the frame. Nothing is held at his mouth. Two things a line compares stand side by side for the whole beat.
 5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`. It voices, renders every
    shot, assembles, and puts `data3d_short.mp4` on the `preview-renders` branch under `data3d/<slug>/`.
 6. **Deliver.** Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
