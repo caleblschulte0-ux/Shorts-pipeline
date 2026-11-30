@@ -23799,13 +23799,41 @@
       "ts": "2026-11-30T12:51:23.752292+00:00"
     },
     "clip-20261130-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/SpicyUnusualRaisinWutFace-Yz679hAdfT-EIqi3",
-      "story_key": null,
-      "streamer": "moistcr1tikal",
+      "url": "https://youtube.com/shorts/9cOXRHGTNgo",
       "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-11-30T12:55:59.551097+00:00",
+      "ts": "2026-11-30T12:56:11.690448+00:00",
+      "uploaded_at": "2026-11-30T12:56:11.690463+00:00",
+      "publish_at": "2026-12-01T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261130-moistcr1tikal-says-i-do-not-negotiate-with-terro-32ebcc67",
+        "tiktok": "queued for 2026-12-01T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/SpicyUnusualRaisinWutFace-Yz679hAdfT-EIqi3",
+      "streamer": "moistcr1tikal",
+      "series": "fail",
+      "hook": "Moist realizes he just said it \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3057,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 26.5
+      },
+      "director_cut": true
+    },
+    "clip-20261130-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/hasanabi/clip/GoldenPoisedKeyboardRedCoat-HO3GxS3GCBEqzXcR",
+      "story_key": null,
+      "streamer": "hasanabi",
+      "title": "Hasanabi Parachute Gets WASTED And He Can't Believe It",
+      "kind": "twitch_clip",
+      "ts": "2026-11-30T13:40:00.888177+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
