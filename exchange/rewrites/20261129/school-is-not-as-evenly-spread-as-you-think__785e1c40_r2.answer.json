@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r2",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-11-30T12:34:00Z",
+  "title": "School Expanded From Preschool Through College",
+  "hook": "Education did not just grow—it stretched across nearly every age.",
+  "closing": "Longer access matters because each added school stage changes future choices.",
+  "question": "Which school stage changed most?",
+  "segments": [
+    {
+      "topic": "School Primary",
+      "say": "Primary schools enrolled 780.9 million pupils. The base of global education became dramatically wider."
+    },
+    {
+      "topic": "School Secondary",
+      "say": "India alone enrolled 133.2 million secondary pupils. One country carries an extraordinary share of the middle-school scale."
+    },
+    {
+      "topic": "School College",
+      "say": "Tertiary enrollment reached 43.6 percent. College-level study shifted from rare opportunity toward a mass institution."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent. The expansion now shows up in a near-universal basic skill."
+    },
+    {
+      "topic": "School Preschool",
+      "say": "Preprimary enrollment reached 60.9 percent. Education increasingly begins before children ever enter first grade."
+    }
+  ]
+}
