@@ -6024,12 +6024,13 @@
       "duration_s": 28.1
     },
     "tumbleweeds-buried-utah-3d": {
-      "claimed_at": "2026-11-30T12:57:01.613545+00:00",
+      "url": "https://youtube.com/shorts/nMLmvkkjD1g",
       "title": "Tumbleweeds Buried a Whole Utah Neighborhood Ten Feet Deep",
+      "at": "2026-11-30T12:57:15.721281+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 23.9
     }
   },
   "uploads": [
@@ -7803,10 +7804,11 @@
       "claimed_at": "2026-11-30T12:57:01.613545+00:00",
       "title": "Tumbleweeds Buried a Whole Utah Neighborhood Ten Feet Deep",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/nMLmvkkjD1g",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "tumbleweeds-buried-utah-3d"
+      "slug": "tumbleweeds-buried-utah-3d",
+      "at": "2026-11-30T12:57:15.721281+00:00"
     }
   ]
 }
