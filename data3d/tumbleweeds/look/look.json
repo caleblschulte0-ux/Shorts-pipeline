@@ -1,0 +1,257 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a lawn in front of a house whose wall is covered by a big heap of dry straw-coloured brush, and from the second still he holds a tangle of it up beside his chest.",
+   "props": [
+    {
+     "name": "tumbleweeds",
+     "visible": true,
+     "reads_as": "pile of dry straw or hay heaped against a building",
+     "size_reads": null
+    },
+    {
+     "name": "Utah neighborhood / houses",
+     "visible": true,
+     "reads_as": "one brown roof edge behind a hay pile",
+     "size_reads": null
+    },
+    {
+     "name": "ten feet deep",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "front doors",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Holds up one clump of tumbleweed by his chest and talks; he never looks at or points to the buried house.",
+   "problems": [
+    "No front door is visible, so 'right up to the front doors' is not shown.",
+    "Ten feet deep cannot be read: there is no door, person-height mark or window to measure the pile against, and Data stands in front of it rather than next to it.",
+    "Only one roof edge shows, so there is no 'whole neighborhood'; it looks like a haystack beside a single shed.",
+    "The top of the pile and the roof sit inside the 14\u201328% hook-text band, so the hook text will cover the top of the heap that shows its height.",
+    "Data's large head and body cover the left half of the pile, which is the actual story.",
+    "The clump he holds blends into the pile behind it, so it does not stand out as a single tumbleweed.",
+    "The first frame is a still mascot in front of a brown mass; it would not stop a thumb in one second.",
+    "ten feet deep: not visible",
+    "ten feet deep: its size does not read",
+    "front doors: not visible",
+    "front doors: its size does not read"
+   ],
+   "fix": "Pull the camera back and lower it so a row of 2\u20133 houses fills the middle of the frame, with brush heaped to the top of each front door and a red door half-swallowed. Put Data small, bottom-left, standing against the pile with the brush reaching above his head, and have him point up at the top. Keep the band 14\u201328% down for sky and rooftops only, and start the shot with a tumbleweed rolling onto the pile for motion.",
+   "line": "Tumbleweeds buried a whole Utah neighborhood ten feet deep, right up to the front doors."
+  },
+  {
+   "shot": 2,
+   "sees": "Data stands in a flat desert with a power pole; a few dry bushes sit behind him, he briefly holds a clump at his chest, and by the end the bushes have rolled off-frame to a dust puff on the left.",
+   "props": [
+    {
+     "name": "windstorm",
+     "visible": false,
+     "reads_as": "clear calm sky with a small dust puff",
+     "size_reads": null
+    },
+    {
+     "name": "thousands of tumbleweeds",
+     "visible": true,
+     "reads_as": "three or four dry bushes",
+     "size_reads": false
+    },
+    {
+     "name": "roots snapping",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "town",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a clump at his chest for a moment, then stands with his hands clasped and reacts.",
+   "problems": [
+    "No windstorm is visible: the sky is clear and calm, and there is no blowing dust, bent poles or streaks.",
+    "Only a handful of bushes appear, not thousands.",
+    "The snap at the root never happens; no plant is shown attached and then breaking off.",
+    "The weeds roll away to the left, toward nothing; no town is in frame, so 'into town' is not shown.",
+    "Holding a clump at chest height right under his open mouth borders on looking like he's eating it.",
+    "Most of the frame is empty sky and flat dirt.",
+    "windstorm: not visible",
+    "thousands of tumbleweeds: its size does not read",
+    "roots snapping: not visible",
+    "town: not visible"
+   ],
+   "fix": "Make the sky hazy brown with blowing dust. In the foreground, put one rooted tumbleweed whose stem visibly snaps in still 2, and have Data crouch beside it, tugging at it. Behind him, a stream of dozens of tumbleweeds bounces right toward a cluster of rooftops on the horizon, which the last still shows them reaching.",
+   "line": "A windstorm snapped thousands of them off at the root and rolled them straight into town."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands in a dim, empty room with wood floors in front of a long window whose panes are filled with brownish texture, holding out a small brass lantern.",
+   "props": [
+    {
+     "name": "dark / waking up",
+     "visible": true,
+     "reads_as": "warm-lit empty room, not dark",
+     "size_reads": null
+    },
+    {
+     "name": "dry weeds packed against window",
+     "visible": true,
+     "reads_as": "blurry brown wallpaper or frosted glass in the window",
+     "size_reads": null
+    },
+    {
+     "name": "garage",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "people",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "lantern",
+     "visible": true,
+     "reads_as": "small brass lantern",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a lantern out at arm's length and looks worried; he never goes to the window.",
+   "problems": [
+    "The weeds in the window read as flat brown texture, not packed tumbleweeds; they have no depth, stems or tangle.",
+    "The room is evenly lit and warm, so the 'dark' is not felt.",
+    "No garage appears.",
+    "No one wakes up: there is no bed and no person.",
+    "The window is small, behind Data, and partly covered by his head, so the key image is upstaged.",
+    "The lantern is tiny and is not a thing the line names.",
+    "garage: not visible",
+    "people: not visible"
+   ],
+   "fix": "Make the room truly dark, lit only by thin light through gaps. Data, in pajamas or next to a bed, walks to a large window that fills the right half of the frame, with 3D tumbleweeds pressed flat against the glass and stems poking through the gaps. He pushes on the glass and it won't budge. Cut in, or show through a side window, a garage door buried to its handle.",
+   "line": "So people woke up in the dark, with dry weeds packed against every window and garage."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands on a street in front of a blue house and a red pickup with brush around it, holding a clump of brush that he lifts to his face, beside a metal trash can.",
+   "props": [
+    {
+     "name": "cars",
+     "visible": true,
+     "reads_as": "red pickup truck",
+     "size_reads": null
+    },
+    {
+     "name": "tumbleweeds around car",
+     "visible": true,
+     "reads_as": "dry hay tufts beside the truck",
+     "size_reads": null
+    },
+    {
+     "name": "digging by hand",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "twenty five truckloads",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "dump",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "trash can",
+     "visible": true,
+     "reads_as": "rusty metal trash can",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a clump of weeds and raises it to his mouth, then shrugs with empty hands.",
+   "problems": [
+    "The weed clump held at his mouth in still 3 reads as him eating hay.",
+    "The car is barely buried, with only a few tufts around it, so nobody would need to dig it out.",
+    "No one digs; the weeds are never pulled off the car across the stills.",
+    "No dump trucks or count of twenty-five truckloads appear; a single trash can undercuts the scale.",
+    "No neighbors or other people are shown.",
+    "Data's head covers the left side of the truck.",
+    "digging by hand: not visible",
+    "twenty five truckloads: not visible",
+    "twenty five truckloads: its size does not read",
+    "dump: not visible"
+   ],
+   "fix": "Bury the red truck up to its windows, with only the roof showing. Data, at the left, yanks armfuls off and tosses them aside, so the truck emerges more with each still. On the right, a line of dump trucks heaped with tumbleweeds drives off, with a big '25' counter overlaid in high contrast. Keep everything he holds at waist height.",
+   "line": "So neighbors dug their cars out by hand, and the city hauled twenty five truckloads to the dump."
+  },
+  {
+   "shot": 5,
+   "sees": "Data holds a magnifying glass in an empty dirt lot with a house behind him; a tumbleweed rolls past dropping pale cubes, and by the end green grassy clumps have sprouted around his feet.",
+   "props": [
+    {
+     "name": "tumbleweed",
+     "visible": true,
+     "reads_as": "dry bush, only on the right edge in still 2",
+     "size_reads": null
+    },
+    {
+     "name": "seeds",
+     "visible": true,
+     "reads_as": "scattered white dice or sugar cubes",
+     "size_reads": false
+    },
+    {
+     "name": "thousands of seeds",
+     "visible": false,
+     "reads_as": "about a dozen cubes",
+     "size_reads": false
+    },
+    {
+     "name": "next wall already planted",
+     "visible": true,
+     "reads_as": "green grass tufts",
+     "size_reads": null
+    },
+    {
+     "name": "magnifying glass",
+     "visible": true,
+     "reads_as": "magnifying glass",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a magnifying glass beside his face and never points it at the seeds; stands and reacts.",
+   "problems": [
+    "The tumbleweed appears in only one still, cut off by the right edge, so 'drops seeds as it rolls' is barely shown.",
+    "The seeds are oversized white cubes that read as dice or sugar cubes, not seeds, and there are about a dozen, not thousands.",
+    "The sprouts are green grass tufts, not young tumbleweeds (Russian thistle), and they never grow into the 'next wall' that threatens the house.",
+    "The magnifying glass is held next to his face and never aimed at a seed, so it measures nothing.",
+    "Seeds and the house are never linked; the answer, a new wall heading for the house, is not shown.",
+    "'Would you stay?' has no visual beat, such as a choice or the house at risk.",
+    "seeds: its size does not read",
+    "thousands of seeds: not visible",
+    "thousands of seeds: its size does not read"
+   ],
+   "fix": "Have the tumbleweed roll across the whole frame, left to right, through stills 1\u20133, trailing a stream of hundreds of tiny dark seeds. Data kneels and aims the magnifier at the ground so the lens shows the seeds enlarged. In still 4, rows of spiky round sprouts cover the lot up to the house's red door, and Data turns to camera, gesturing between the house and the sprouts.",
+   "line": "But a tumbleweed drops its seeds as it rolls, thousands of them, so the next wall is already planted. Would you stay?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "one_line": "The sets are on-topic, but none of the scale claims (ten feet, thousands, 25 truckloads) can be seen and the key events (snapping, burying the doors, digging, seeding) never happen on screen; Data mostly holds a clump of hay, once at his mouth, beside static piles.",
+ "rev": "1",
+ "sha": "c5003b321af2f74227ae2637dd4fa00e816955c5"
+}
