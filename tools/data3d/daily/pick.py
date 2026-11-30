@@ -101,9 +101,9 @@ def check(script, used):
     out = []
     f = Path(__file__).parent / "picks" / f"{p.get('date')}.pick.json"
     if not f.exists(): return [f"{slug}: {f.name} is not in daily/picks/"]
-    d = json.loads(f.read_text())
-    if slug not in d.get("order", []): out.append(f"{slug}: the stranger did not pass this candidate ({f.name}: order {d.get('order')})")
-    elif d["order"][0] != slug and not str(p.get("why_not_first", "")).strip(): out.append(f"{slug}: not the first pick ({d['order'][0]}) and no `why_not_first`")
+    d = json.loads(f.read_text()); cid = p.get("id") or slug          # the candidate's id, when the story folder is named differently
+    if cid not in d.get("order", []): out.append(f"{slug}: the stranger did not pass candidate {cid!r} ({f.name}: order {d.get('order')})")
+    elif d["order"][0] != cid and not str(p.get("why_not_first", "")).strip(): out.append(f"{slug}: not the first pick ({d['order'][0]}) and no `why_not_first`")
     return out
 
 

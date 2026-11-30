@@ -32,7 +32,7 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    friend and with what message, could they say "so what". Code takes the best of those it would stop for. Copy that
    file to `daily/picks/<date>.pick.json` and make `order[0]`; take a later one in `order` only when the kit cannot
    stage the first, and say why. `ok: false` means none was worth stopping for: write a new batch, twice at most,
-   then make the best of the last ranking. The script records it: `"pick": {"date": "<date>", "why": "<the
+   then make the best of the last ranking. The script records it: `"pick": {"date": "<date>", "id": "<candidate id>", "why": "<the
    stranger's words>", "why_not_first": ""}`; the ship run refuses a daily story without one. Every claim in the
    lines needs a source with the sentence that says it.
 2. **Script.** `stories/<slug>/script.json`: `pipeline: daily`, `title`, `voice`, five `lines` (about 15-20 spoken
