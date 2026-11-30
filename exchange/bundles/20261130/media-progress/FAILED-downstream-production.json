@@ -1,0 +1,95 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261130",
+  "status": "blocked_downstream",
+  "observed_at": "2026-11-30T12:28:00Z",
+  "bundle_identity": "a1147311ad6622f3e3b7a231f9fb0b7a485708c86c493058493e53cfd235b10a",
+  "attempted": [
+    "Committed and validated media-progress/STARTED.json before every other producer write.",
+    "Completed the mandatory mailbox round in the required order: reviews, asks, then rewrites; repeated the round after Phase B.",
+    "Confirmed the first 20 ask keys under the per-round cap already existed in their authorized answer files; all 56 indexed ask keys are settled without overwriting answers.",
+    "Committed 10 supported rewrite answers at the per-round cap, read back every answer, and reused those settled paths in the second round.",
+    "Searched Drive for deterministic 20261130 image filenames; none existed and the frozen bundle required no ChatGPT-supplied media.",
+    "Committed and read back response.json with seven authorized Explainer rewrites, then committed DONE separately.",
+    "Observed Exchange Phase B apply commit 68c3ec530a1f4054dba90b4ee4104d63956c312e: four Explainer rewrites applied and three were rejected by existing gates.",
+    "Verified actual output only from accepted YouTube URLs in posted logs; did not count DONE, Phase B handoff, rejected clips, scheduled claims, or pending uploads as completed."
+  ],
+  "channels": {
+    "explainer": {
+      "required": 4,
+      "verified_posted": 2,
+      "pending": 2,
+      "verified_urls": [
+        "https://youtube.com/shorts/K1dic2ZSWlI",
+        "https://youtube.com/shorts/FNDrvbcns58"
+      ],
+      "detail": "Two accepted 2026-11-30 Explainer URLs exist. Two additional required uploads remain unverified."
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 6,
+      "verified_urls": [],
+      "detail": "clip-20261130-3 is explicitly pending without a URL. Four attempted clips were rejected; five required accepted uploads still have no URL."
+    },
+    "trending": {
+      "required": 5,
+      "verified_posted": 3,
+      "pending": 2,
+      "verified_urls": [
+        "https://youtube.com/shorts/iGUa4Qw0Xpg",
+        "https://youtube.com/shorts/70OUhGyJA80",
+        "https://youtube.com/shorts/WGzjTh7BhAo"
+      ],
+      "detail": "Three distinct sports moments have accepted 2026-11-30 URLs. Two required uploads remain unverified."
+    }
+  },
+  "mailboxes": {
+    "rounds": 2,
+    "reviews": {
+      "open_observed": 0,
+      "answered": 0,
+      "skipped": 0,
+      "reason": "No open review requests in either round."
+    },
+    "asks": {
+      "open_index_keys": 56,
+      "inspected_under_cap": 20,
+      "answered_this_run": 0,
+      "settled_reused": 20,
+      "remaining_unanswered": 0,
+      "skipped": 36,
+      "skipped_reason": "The per-round cap is 20 keys. All indexed keys already exist in the authorized answer files; no settled answer was overwritten."
+    },
+    "rewrites": {
+      "initial_open_index_requests": 84,
+      "current_open_index_requests": 84,
+      "answered_this_run": 10,
+      "settled_reused_second_round": 10,
+      "remaining_unanswered": 74,
+      "skipped": 74,
+      "skipped_reason": "Section 7 caps rewrites at 10 per round. The current top ten now have answers awaiting claim/apply processing; 74 older indexed requests remain outside the cap."
+    }
+  },
+  "commits": {
+    "started": "233161702e689d106fa424647653e042e3afda57",
+    "rewrite_answers": [
+      "e862cc1be184bbf1625c2d66b88297e2ea9deb00",
+      "1a4869e2bdc2bda80e3851b441276e34cec17e0f",
+      "f689431223ac91244b87254db63658c395c6c3dc",
+      "b3fed1a0eee2466ede8bd24151870fe63c3c8b60",
+      "fd4d2e754442ca164eeec44d8ec866baf278d273",
+      "ee43a22831cfd23e747dc67e8a7770511a4f1bb8",
+      "77ea11f2bf99a5d994b15aa302fa23a5d7fb48ca",
+      "bf4bac60cbc43f5d2c001d8d30a68b0cc2c7a7da",
+      "70fe89e630cb3bf8c97f4be37e6d08356ac5ad6d",
+      "2c4596bf39aabf9f084d61fa72c24f438c0ea078"
+    ],
+    "response": "e9a9839ab1a032349f1bdcaf6b0ffebd96ee3350",
+    "done": "4c43e2416c80e29d89776c2a2a7f6380696acf15",
+    "phase_b_apply": "68c3ec530a1f4054dba90b4ee4104d63956c312e",
+    "mailbox_claim_commits": []
+  },
+  "exact_failed_step": "Actual output verification did not reach the frozen contract: Explainer is 2/4, Third is 0/6, and Trending is 3/5 by distinct accepted upload URL. Third has one explicitly pending upload, four rejected attempts, and five required accepted URLs still missing; the remaining downstream render, QA, and upload work has not produced accepted URLs.",
+  "day_closed": false
+}
