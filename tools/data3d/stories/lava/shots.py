@@ -1402,272 +1402,370 @@ def lw_cut(cam, main, wide, t0, t1, lens_main, lens_wide):
 # ====================================================================================================
 """BEAT 1, THE HOOK: "A volcano keeps erupting right beside one Icelandic town, and everyone had to run."
 
-THE TOWN, AND IT ERUPTS (coordinator, 2026-11-27, after the audit of every recorded verdict: the shots that passed have
-the WORLD doing the event while Data reacts, one camera, two or three props). One lens, low in Grindavik's main street,
-looking up it past him to the roofs and the ridge over them. Behind the roofs the eruption comes and grows still by
-still: nothing (still 1), an orange glow along the ridge (still 2), a lava fountain bursting up over the roofs (still
-3), the fountain under a towering black ash plume (still 4). Data, in the foreground at the left, three-quarter to us,
-looks at us, turns his head at the glow, flinches at the fountain, and on still 4 runs at the lens, out of the street."""
+THE WORLD ACTS, A NEW EVENT IN EVERY STILL (coordinator, 2026-11-30, after the s1g pre-flight: "the same event only
+bigger ... the fountain reads as soft fire ... nothing around it changes"). One locked lens low in Grindavik's main
+street, looking up it to the ridge right behind the last houses; Data near the lens at the left, full body, a suitcase
+in his hand. Four events, each leaving its result in the street:
+  1 a lava fountain bursts on the ridge behind the houses, the town's GRINDAVIK sign by the road; he turns his head to it, shocked
+  2 a bright lava river runs down the ridge toward the far houses; the cars parked down the street pull out, headlights
+    on, and stream down the street past him; he turns back from the road as they go
+  3 the lava reaches the end of the street, glowing on the far houses; the last car goes by; he walks toward us,
+    looking back over his shoulder
+  4 the street empty, every window dark, lava pooled across the far end of the road; he faces us, scared, the suitcase
+    hugged to his chest
+The lava is lava: an opaque glowing orange-yellow fountain of clots with dark crust, spatter arcing up and falling back,
+grey-brown ash above; the river and the pool are the crusted lava material shots 4 and 5 pass with."""
 
-S1_RIDGE_Y = 20.0                      # the fissure's line on the ridge's crest (coordinator, after p1c: no ridge showed: a dark bare lava ridge right across the end of the street, its crest just over the roofs)
-S1_FX = 1.6                            # the fissure's middle (x)
-S1_HOME_BASE = 0.05
-S1_P0 = (0.1, -3.15)   # (render 46114914517 TALKING: head at x 0.42: in the left third, the street, car and fountain own the middle)                   # where he stands: in the street, 0.95 m in front of the lens and below it (p1d: at 1.15 m he measured 0.26-0.30) (coordinator, r1za: margin all round)
-S1_CAM = (0.3, -4.07, 1.25)   # (p1e FRAME: feet cut on 3-4 at 1.35 m: 0.43 m over his hat, tipped 22 deg)            # (coordinator, after p1c, option (a): a HIGH lens, 1.35 m over a 0.82 m Data, tipped 16 degrees down the street; higher cannot hold him at a third of the frame) the one lens
+S1_RIDGE_Y = 14.0              # the fissure's line on the ridge's crest, right behind the last houses
+S1_FX = 1.0                    # the fissure's middle (x)
+S1_STREET_END = 10.0           # where the street ends at the ridge's foot
+S1_CAM = (-0.5, -4.35, 0.5)    # the one lens: low in the street's left lane, looking up it to the ridge
+S1_YAW = 4.0                   # degrees to the left of straight up the street (room for him at the left)
+S1_TILT = 9.0                  # degrees up
+S1_LENS = 26.0
+S1_P0 = (-0.85, -2.6)          # where he stands: near the lens at the left, on the edge of the street
+S1_WALK = 0.53                 # how far he walks toward us after the last car (m)
+S1_CAR_X = 0.72                # the parked cars' line along the right kerb
+S1_LANE_X = 0.55               # the right lane they drive down
+S1_CARS = (0.6, 3.2, 5.8, 8.4)   # where each car is parked (y), the nearest first
+S1_SIGN = (1.75, 3.0)          # the town sign on the right pavement
 
 
 def s1_ground_z(x, y):
-    """the street flat, the land round the town rolling, and the ridge rising behind it to the fissure"""
+    """the street flat, the land round the town rolling, and the ridge rising right behind the last houses to the fissure"""
     z = -0.07 if abs(x) < 1.1 else 0.0                    # (the road's own deck lies in this shallow bed: the kit's road, never the rock showing through it)
     if abs(x) > 2.4: z += 0.15 * lw_fbm(x * 0.3, y * 0.3, 3) + 0.03 * (abs(x) - 2.4)
-    r = max(0.0, (y - 14.0) / 6.0)
-    z += 3.6 * (r * r * (3 - 2 * r) if r < 1 else 1.0) + (0.4 * lw_fbm(x * 0.25, y * 0.3, 7) if y > 13.5 else 0.0)     # (p1d: 6 m at y 16 stood as a cliff over the whole top band: lower and further, its crest just over the roofs)
+    r = max(0.0, (y - (S1_STREET_END + 0.5)) / (S1_RIDGE_Y - S1_STREET_END - 0.5))
+    z += 3.0 * (r * r * (3 - 2 * r) if r < 1 else 1.0) + (0.35 * lw_fbm(x * 0.25, y * 0.3, 7) if y > S1_STREET_END + 0.3 else 0.0)
     if y > S1_RIDGE_Y: z -= 0.6 * min(1.0, (y - S1_RIDGE_Y) / 2.0)
     return z
 
 
+def s1_fountain_mat(name="fountain lava"):
+    """FOUNTAIN LAVA (s1g pre-flight: "the fountain reads as soft fire"): opaque molten rock, not a gas. Orange-yellow
+    light through it, darker orange where it thins, and black clots of crust riding in it"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
+    bs.inputs["Roughness"].default_value = 0.7
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.5; nz.inputs["Detail"].default_value = 6
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB"); el = cr.color_ramp.elements
+    el[0].position = 0.36; el[0].color = (0.012, 0.006, 0.004, 1)
+    el[1].position = 0.78; el[1].color = (1.0, 0.62, 0.12, 1)
+    e2 = el.new(0.47); e2.color = (0.7, 0.12, 0.01, 1)
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], bs.inputs["Base Color"]); nt.links.new(cr.outputs["Color"], bs.inputs["Emission Color"])
+    bs.inputs["Emission Strength"].default_value = 14.0
+    return m
+
+
+def s1_suitcase(name="suitcase"):
+    """his suitcase: a canvas case with a rubber handle on top, corner caps and two clasps; its origin is the handle's
+    grip, its width along local X, its thickness along Y, hanging down -Z"""
+    W_, T_, H_ = 0.3, 0.11, 0.18
+    root = K.empty(name, (0, 0, 0))
+    shell = lw_canvas("suitcase canvas", "#2F4A63")
+    rub = lw_rubber("suitcase rubber")
+    clasp = lw_metal("suitcase clasp", "#A9ADB1")
+    top = -0.035
+    K.box(name + " body", (0, 0, top - H_ / 2), (W_, T_, H_), shell, bev=0.02, parent=root)
+    K.box(name + " seam", (0, 0, top - 0.035), (W_ + 0.006, T_ + 0.006, 0.012), rub, bev=0.004, parent=root)
+    for sx in (-1, 1):
+        for sz in (0, 1):
+            K.box(name + " corner", (sx * (W_ / 2 - 0.012), 0, top - 0.012 - sz * (H_ - 0.024)), (0.03, T_ + 0.008, 0.03), rub, bev=0.008, parent=root)
+        K.box(name + " clasp", (sx * 0.075, -T_ / 2 - 0.004, top - 0.03), (0.03, 0.008, 0.02), clasp, bev=0.003, parent=root)
+        K.box(name + " handle post", (sx * 0.045, 0, top + 0.015), (0.014, 0.022, 0.032), rub, bev=0.004, parent=root)
+    K.box(name + " handle", (0, 0, 0.0), (0.11, 0.024, 0.016), rub, bev=0.007, parent=root)
+    return root
+
+
+def s1_sign(name="town sign"):
+    """GRINDAVIK's town sign by the road: a white plate with a black border and the name in black, on two grey posts,
+    facing down the street at us"""
+    X, Y = S1_SIGN; z0 = s1_ground_z(X, Y)
+    root = K.empty(name, (X, Y, z0))
+    post = lw_paint("town sign post", "#8C9196")
+    white = K.mat("town sign face", "#F2F2EE", rough=0.45)
+    ink = K.mat("town sign ink", "#111111", rough=0.5)
+    PW, PH, PZ = 1.5, 0.42, 0.95
+    for sx in (-1, 1):
+        K.cyl(name + " post", (sx * 0.55, 0.03, PZ / 2), 0.03, PZ + PH / 2, post, v=12, parent=root)
+    K.box(name + " plate", (0, 0, PZ), (PW, 0.03, PH), ink, bev=0.01, parent=root)
+    K.box(name + " plate face", (0, -0.017, PZ), (PW - 0.06, 0.006, PH - 0.06), white, bev=0.0, parent=root)
+    cu = bpy.data.curves.new(name + " text", 'FONT'); cu.body = "GRINDAVÍK"; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    cu.size = 0.26; cu.extrude = 0.003
+    tx = lw_link(bpy.data.objects.new(name + " text", cu)); tx.data.materials.append(ink)
+    tx.parent = root; tx.location = (0, -0.022, PZ); tx.rotation_euler = (math.pi / 2, 0, 0)
+    try: tx.data.body = "GRINDAVÍK"
+    except Exception: pass
+    return root
+
+
 def place_grindavik_street():
     """GRINDAVIK'S MAIN STREET: the asphalt street with its kerbs running away from the lens up to the ridge, the low
-    coloured-roof houses down both sides and one across its end, the old lava field and moss round the town, the ridge
-    above it where the fissure opens (its glowing slot built here, hidden until the eruption comes), far blue
-    mountains. Nothing else in the street: no cars, flags, poles or trucks (coordinator: two or three props)."""
+    coloured-roof houses down both sides with their windows lit, the town's sign by the road, four cars parked along the
+    right kerb, the old lava field round the town, the ridge right behind the last houses where the fissure opens, far
+    blue mountains."""
     rnd = lw_random.Random(5)
-    lw_grid("lava field ground", -50, 50, -14, 60, 160, 180, s1_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#4E4A45", name="lava field rock ground"))     # (coordinator, after p1c: shots 3-5's bare dark lava rock, not green moss)     # (r1w EMPTY 34%: the moss read as one smooth sheet joining sky to street: a tighter, higher-contrast moss)     # (coordinator, p1c: the hill read beige: green moss, darker)
-    # (coordinator, p1c: the kit's scanned asphalt read as a CRACKED street before anything happened, stealing shot 4's
-    # crack: an intact grey deck, its centre line painted fresh)
-    asph = lw_noise("street asphalt", "#28292C", "#4E5054", scale=40.0, rough=0.85, bump=0.35, detail=12, lo=0.38, hi=0.62)     # (r1za pre-flight: "blurry noise": a fine aggregate grain)     # (r1y EMPTY: the near street still one smooth plane at phone size: a coarse aggregate grain)     # (r1w EMPTY: worn patches, still intact)
-    K.box("street road", (0, 2.5, -0.035), (2.3, 20, 0.07), asph, bev=0.0)
+    lw_grid("lava field ground", -50, 50, -14, 60, 160, 180, s1_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#4E4A45", name="lava field rock ground"))
+    asph = lw_noise("street asphalt", "#28292C", "#4E5054", scale=40.0, rough=0.85, bump=0.35, detail=12, lo=0.38, hi=0.62)
+    L0, L1 = -7.0, S1_STREET_END + 0.4
+    K.box("street road", (0, (L0 + L1) / 2, -0.035), (2.3, L1 - L0, 0.07), asph, bev=0.0)
     paint = K.mat("street line paint", "#E6E2D6", rough=0.6)
-    y_ = -7.2
-    while y_ < 12.0:
+    y_ = L0
+    while y_ < L1 - 1.0:
         K.box("street road line", (0, y_ + 0.5, 0.0015), (0.07, 1.0, 0.004), paint, bev=0.0); y_ += 2.2
-    for sx in (-1, 1):                                     # (r1x EMPTY 38%: the near street read as one smooth grey plane) its painted edge lines
-        K.box("street road edge line", (sx * 0.98, 2.5, 0.0015), (0.06, 20, 0.004), paint, bev=0.0)
+    for sx in (-1, 1):
+        K.box("street road edge line", (sx * 0.98, (L0 + L1) / 2, 0.0015), (0.06, L1 - L0, 0.004), paint, bev=0.0)
     iron = lw_noise("street cast iron", "#232325", "#45474A", scale=30.0, rough=0.6, bump=0.6)
-    K.cyl("street manhole cover", (0.9, -3.1, 0.004), 0.32, 0.012, iron, v=40, bev=0.003)     # the near street's own furniture: a manhole cover by the lens
-    for gy in (-3.3, -0.4, 2.6):                           # and the drain grates along the kerbs
+    K.cyl("street manhole cover", (0.15, -3.4, 0.004), 0.3, 0.012, iron, v=40, bev=0.003)
+    for gy in (-3.0, 0.2, 3.4):
         for sx in (-1, 1):
             K.box("street drain grate", (sx * 1.0, gy, 0.003), (0.22, 0.45, 0.01), iron, bev=0.0)
-    for k in range(7):                                     # and the zebra crossing just behind him
-        K.box("street crossing stripe", (-0.84 + 0.28 * k, -1.35, 0.0016), (0.15, 0.9, 0.004), paint, bev=0.0)
     kerb = ph_mat("concrete_wall_008", scale=1.0, tint="#C8C4BC", name="kerb concrete")
     for sx in (-1, 1):
-        K.box("kerb", (sx * 1.15, 2.5, 0.04), (0.12, 20, 0.08), kerb, bev=0.01)
-        K.box("pavement", (sx * 1.45, 2.5, 0.035), (0.5, 20, 0.07), ph_mat("concrete_wall_008", scale=1.6, tint="#A8A49C", name="pavement"), bev=0.005)
+        K.box("kerb", (sx * 1.15, (L0 + L1) / 2, 0.04), (0.12, L1 - L0, 0.08), kerb, bev=0.01)
+        K.box("pavement", (sx * 1.45, (L0 + L1) / 2, 0.035), (0.5, L1 - L0, 0.07), ph_mat("concrete_wall_008", scale=1.6, tint="#A8A49C", name="pavement"), bev=0.005)
     houses = []
     for sx in (-1, 1):
-        y = -7.2 if sx < 0 else -6.6
+        y = -6.2 if sx < 0 else -5.6
         k = 0
-        while y < 9.5:
-            w = rnd.uniform(3.2, 4.0); d = rnd.uniform(2.6, 3.0)
+        while True:
+            w = rnd.uniform(3.2, 3.8); d = rnd.uniform(2.6, 3.0)
+            if y + w > S1_STREET_END - 0.8: break                # the last houses stop short of the street's end, where the lava pools
             hs = town_house(f"town house {sx}_{k}", (sx * (1.65 + d / 2), y + w / 2, 0), yaw=-sx * math.pi / 2, w=w, d=d, storeys=1,
-                            roof=("#B8352B", "#2F5E8C", "#3F7A4A", "#C9A23A")[(k + (sx > 0)) % 4], wall=("#B44A3C", "#E9D9A2", "#BFD3DD", "#F1EEE6", "#7E9A86")[(k + 2 * (sx > 0)) % 5], base=0.3, seed=k)
-            houses.append(hs); y += w + rnd.uniform(0.4, 0.8); k += 1
-    px, py = S1_P0
-    # (coordinator, p1c: no cinders on the street: nothing has happened yet)
+                            roof=("#B8352B", "#2F5E8C", "#3F7A4A", "#C9A23A")[(k + (sx > 0)) % 4], wall=("#B44A3C", "#E9D9A2", "#BFD3DD", "#F1EEE6", "#7E9A86")[(k + 2 * (sx > 0)) % 5],
+                            base=0.3, seed=k, lit=tuple(range(0, 12, 2)))
+            houses.append(hs); y += w + rnd.uniform(0.4, 0.7); k += 1
     lava_rock("lava field rock", 60, (-14, 14, -6, 8), s1_ground_z, seed=3, r=(0.04, 0.12), moss=0.6, avoid=lambda x, y: abs(x) < 5.2)
-    lava_rock("ridge slope stone", 320, (-12, 14, 14.0, 20.5), s1_ground_z, seed=12, r=(0.08, 0.22), moss=0.0)     # (r1w EMPTY: the slope needs its rocks big enough to read at phone size)
-    for k in range(6):                                     # the far blue mountains over the ridge
+    lava_rock("ridge slope stone", 300, (-12, 14, S1_STREET_END + 0.6, S1_RIDGE_Y + 0.5), s1_ground_z, seed=12, r=(0.08, 0.22), moss=0.0,
+              avoid=lambda x, y: abs(x - S1_FX * (y - S1_STREET_END) / (S1_RIDGE_Y - S1_STREET_END)) < 1.6)
+    for k in range(6):
         x = -40 + 16 * k
         K.sph("far mountain", (x, 70, -4), 14.0, K.mat("far mountain", "#7D8A9C", rough=1.0), scale=(1.4, 0.5, 0.7 + 0.15 * (k % 3)), seg=24, ring=12)
-    # the fissure: a torn glowing slot along the ridge top (lava, never neon), hidden until the eruption comes
     fl = lava_mat("fissure lava", heat=2.0, scale=3.0, fresh=1.0)
-    slot = []
-    for k in range(14):
-        x = S1_FX - 6.0 + 12.0 * k / 13; w_ = 0.45 + 0.25 * math.sin(1.7 * k)
-        o = K.box("fissure glow", (x, S1_RIDGE_Y + 0.12 * math.sin(2.3 * k), s1_ground_z(x, S1_RIDGE_Y) + 0.12), (0.95, w_ * 1.6, 0.3), fl, bev=0.05)     # (p1a: sunk in the ridge, the glow never showed)
-        o.rotation_euler = (0, 0, 0.15 * math.sin(3.1 * k)); slot.append(o)
-    fz = s1_ground_z(S1_FX, S1_RIDGE_Y)
-    # (coordinator, after p1c: the house across the street's end read as the thing on fire: gone, the ridge stands there)
+    for k in range(10):                                     # the fissure: a torn glowing slot along the ridge top
+        x = S1_FX - 4.0 + 8.0 * k / 9; w_ = 0.45 + 0.25 * math.sin(1.7 * k)
+        o = K.box("fissure glow", (x, S1_RIDGE_Y + 0.12 * math.sin(2.3 * k), s1_ground_z(x, S1_RIDGE_Y) + 0.12), (0.95, w_ * 1.6, 0.3), fl, bev=0.05)
+        o.rotation_euler = (0, 0, 0.15 * math.sin(3.1 * k))
+    sign = s1_sign()
     bpy.context.view_layer.update()
     for o in bpy.data.objects:                             # (the near houses' door steps stood in the frame's corner as bare pale blocks: cut)
         if o.name.endswith(" step") or " step." in o.name:
             c = o.matrix_world.translation
-            if -4.5 < c.y < 3.5: o.hide_render = True; o.hide_viewport = True
+            if -4.5 < c.y < 2.5: o.hide_render = True; o.hide_viewport = True
     def light():
-        k = iceland_light(sun_elev=30, sun_az=-30, sun=3.2, sky=0.45, haze=1.2)           # (coordinator, after p1c: shot 4's light and sky exactly)
-        bg = ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(20))   # (r1v EMPTY 25%: clouds over the street) the same REAL sky as the wall's beats (Poly Haven)
-        nt = sc.world.node_tree; env = next(n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT')       # (world block "cold and bright": shot 2's drained, cold pale sky)
+        k = iceland_light(sun_elev=30, sun_az=-30, sun=3.2, sky=0.45, haze=1.2)           # shot 4's light and sky exactly
+        bg = ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(20))
+        nt = sc.world.node_tree; env = next(n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT')
         hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.45; hs.inputs["Value"].default_value = 1.05
         nt.links.new(env.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], bg.inputs["Color"])
         return k
-    return dict(light=light, slot=slot, houses=houses, fz=fz)
+    return dict(light=light, houses=houses, sign=sign, fz=s1_ground_z(S1_FX, S1_RIDGE_Y))
 
 
 def shot1():
-    """THE TOWN, AND IT ERUPTS. See the module's head. (coordinator, after p1c: a real ridge across the end of the street,
-    its fountain three times the size and bright, a lava streak down its face; one car; he really recoils.)"""
+    """THE ERUPTION, THE TOWN EMPTIES, AND HE GOES. See the module's head."""
     W = lw_win
     yaw_of = lambda dx, dy: math.atan2(dx, -dy)
     TS = [f_ * DUR for f_ in (0.08, 0.38, 0.68, 0.98)]           # the four stills
-    T_GLOW = TS[0] + 0.3                                         # the smoking ridge starts to glow; the car's lamps come on
-    T_BURST = TS[2] - 0.55                                       # the fountain erupts out of it (still 3: he ducks from it)
-    T_PLUME = TS[2] - 0.3                                        # the ash plume climbs over it
-    T_CARS = TS[1] + 0.15                                        # the parked car pulls out and speeds out of town, past him
+    T_RIVER = 0.45                                               # the lava river leaves the fissure
+    T_FOOT = TS[2] - 0.55                                        # it reaches the ridge's foot, the end of the street
+    T_POOL = TS[3] - 0.45                                        # pooled right across the street's end
+    T_DARK = TS[2] + 0.35                                        # every window in the street goes dark
+    T_W0, T_W1 = TS[1] + 0.55, TS[2] + 0.55                      # he walks toward us
+    T_H0, T_H1 = T_W1 - 0.1, T_W1 + 0.35                         # and hugs the suitcase to his chest
     P = place_grindavik_street()
-    light = P["light"]
-    FZ = P["fz"]
-    # ---- still 1: thin smoke already rising off the ridge; thicker at the glow
-    smoke = [lw_steam(f"ridge smoke {k}", (S1_FX + dx, S1_RIDGE_Y + 0.3, s1_ground_z(S1_FX + dx, S1_RIDGE_Y) - 0.1), w=2.0, h=9.0,
-                      keys=[(0.0, 0.35), (T_GLOW, 0.75), (T_BURST, 0.9)], t_end=DUR + 1.0, seed=1.3 + k, col=(0.55, 0.55, 0.57), dens=2.5, lean=(0.04, 0.02))
-             for k, dx in enumerate((-5.0, 0.5, 5.5))]
-    for o in P["slot"]:
-        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=F(T_GLOW))
-        o.hide_render = False; o.keyframe_insert("hide_render", frame=F(T_GLOW) + 1)
-    # (coordinator, after p1c: three or four times the fountain, wide and bright, up and off the top edge)
-    fountain = lw_fire_column("lava fountain", (S1_FX, S1_RIDGE_Y, FZ - 0.3), w=8.0, h_fire=14.0, h_smoke=5.0,
-                              lean=(0.03, 0.06), t_end=DUR + 1.0, seed=2.3, fire=14.0, smoke_d=3.0, rise=5.0, spread=0.35, flame_d=5.0,
-                              keys=[(T_BURST - 0.05, 0.0), (T_BURST + 0.4, 0.75), (TS[2], 1.0)], grow=True)
-    flanks = [lw_fire_column(f"lava fountain flank {k}", (S1_FX + dx, S1_RIDGE_Y + dy, s1_ground_z(S1_FX + dx, S1_RIDGE_Y) - 0.3), w=3.6, h_fire=h_, h_smoke=3.0,
-                             lean=(0.03 * (k * 2 - 1), 0.05), t_end=DUR + 1.0, seed=5.7 + 3.1 * k, fire=11.0, smoke_d=3.0, rise=4.5, spread=0.3, flame_d=4.5,
-                             keys=[(T_BURST, 0.0), (T_BURST + 0.45, 0.7), (TS[2], 1.0)], grow=True)
-              for k, (dx, dy, h_) in enumerate(((-3.0, 0.6, 10.0), (2.8, -0.4, 11.5)))]
-    # its light on the ridge's face and down the street: the slot's glow, then the fountain's
-    glows = [lw_point(f"eruption glow {k}", (S1_FX + dx, S1_RIDGE_Y - 1.5, FZ + 1.5), 0.0, col=(1.0, 0.42, 0.1), r=1.5) for k, dx in enumerate((-4.0, 0.0, 4.0))]
-    for g in glows:
-        for t_, e_ in ((0.0, 0.0), (T_GLOW, 0.0), (T_GLOW + 0.3, 2500.0), (T_BURST, 2500.0), (T_BURST + 0.4, 16000.0)):
-            g.data.energy = e_; g.data.keyframe_insert("energy", frame=F(t_))
-    # a lava streak running down the ridge face from the fissure by still 4, segment by segment
-    rl = lava_mat("ridge lava", heat=2.2, scale=3.0, fresh=1.0)
-    streak = []
-    for k in range(7):
-        y1 = S1_RIDGE_Y - 0.2 - 0.8 * k; y0 = y1 - 0.85; wd = 0.55 + 0.1 * k
-        cx = S1_FX + 0.3 * math.sin(1.3 * k)
-        o = lw_grid(f"ridge lava streak {k}", cx - wd, cx + wd, y0, y1, 10, 8, lambda x, y: s1_ground_z(x, y) + 0.06, rl)
-        t_on = T_BURST + 0.3 + k * (TS[3] - 0.15 - T_BURST - 0.3) / 7
-        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=F(t_on))
-        o.hide_render = False; o.keyframe_insert("hide_render", frame=F(t_on) + 1); streak.append(o)
-    PX, PY = S1_FX - 1.0, S1_RIDGE_Y + 2.5; PZ = s1_ground_z(PX, PY)
-    plumes, base0 = [], []
-    for k, (dx, w_, h_, dy) in enumerate(((0.0, 13.0, 64.0, 0.0), (-5.5, 9.0, 44.0, 1.5), (5.0, 9.5, 50.0, 1.0))):     # (coordinator, p1c: towering out of the top of the frame by still 4)
-        o = ash_plume((PX + dx, PY + dy, PZ - 0.5), w=w_, h=h_, S=8.0, dens=20.0, lean=(-0.02 + 0.02 * k, 0.03), col=(0.05, 0.047, 0.045),
-                      seed=4.1 + 2.7 * k, t_end=DUR + 1.0, name=f"eruption plume {k}")
-        plumes.append(o); base0.append((Vector((PX + dx, PY + dy, PZ - 0.5)), o.location.copy(), o.scale.x))
-    for o, (b, l0, s0) in zip(plumes, base0):
-        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=F(T_PLUME))
-        o.hide_render = False; o.keyframe_insert("hide_render", frame=F(T_PLUME) + 1)
-        for f in range(F(T_PLUME), NF + 8, 2):
-            t = (f - 1) / FPS
-            g = max(0.08, 0.08 + 0.92 * W(t, T_PLUME, TS[3] - T_PLUME))          # (a volume scaled near zero crashes Cycles: never under 0.08)
-            o.scale = (s0 * g,) * 3; o.location = b + (l0 - b) * g
-            o.keyframe_insert("scale", frame=f); o.keyframe_insert("location", frame=f)
-    # ---- the town flees (coordinator, after p1c: ONE car, whole in the frame on every still): parked at the kerb up the
-    # street; its lamps come on at the glow; it pulls out and speeds down the street toward us, past him, dust behind
-    cars, dust = [], []
-    for k, (x0, x1, y0, y4, col) in enumerate(((-0.65, -0.9, 8.4, 1.3, "#B8352B"),)):
-        c = FX.car(name=f"getaway car {k}", loc=(x0, y0, 0.0), yaw=0.0, kind="hatch", col=col, lights=True, seed=4 + k, dirt=0.4, power=30.0)
-        t0 = T_CARS; T = TS[3] - t0; ra = 0.6
-        v = (y0 - y4) / (T - ra / 2)
-        def cy(t, y0=y0, t0=t0, v=v, ra=ra):
-            u = max(0.0, t - t0)
-            return y0 - (v * u * u / (2 * ra) if u < ra else v * (ra / 2 + (u - ra)))
-        for f in range(1, NF + 8):
-            t = (f - 1) / FPS
-            u = max(0.0, t - t0); pull = W(t, t0, 0.8)
-            c["root"].location = (x0 + (x1 - x0) * pull, cy(t), 0.0)
-            c["root"].rotation_euler = (0.0, 0.0, -0.25 * (x1 - x0) / abs(x1 - x0) * math.sin(math.pi * min(1.0, u / 0.8)))     # it noses out from the kerb and straightens
-            c["root"].keyframe_insert("location", frame=f); c["root"].keyframe_insert("rotation_euler", frame=f)
-        for L_ in c["lights"]:                                   # its lamps: off while it is parked, on at the glow
-            L_.data.keyframe_insert("energy", frame=F(T_GLOW) + 3); e = L_.data.energy
-            L_.data.energy = 0.0; L_.data.keyframe_insert("energy", frame=1); L_.data.keyframe_insert("energy", frame=F(T_GLOW)); L_.data.energy = e
-        for kk, yd in enumerate((y0 - 1.4, y0 - 4.0)):         # its dust: off the street where its tail has passed
-            tk = t0
-            while cy(tk) > yd - 1.2 and tk < DUR + 1.0: tk += 1.0 / FPS
-            dust.append(lw_steam(f"car dust {k}_{kk}", (x1, yd, 0.0), w=1.0, h=1.0, keys=[(tk - 0.05, 0.0), (tk + 0.25, 0.8), (tk + 1.5, 0.5)],
-                                 t_end=DUR + 1.0, seed=7.1 + 2 * k + kk, col=(0.58, 0.54, 0.47), dens=2.5, lean=(0.0, 0.05)))
-        cars.append(c)
-    for kind in ("head", "tail"):                              # the lamp lenses light with the lamps
-        m = bpy.data.materials.get(f"fx lens {kind} on")
-        if m:
-            bs = m.node_tree.nodes["Principled BSDF"]; si = bs.inputs["Emission Strength"]; e = si.default_value
-            si.keyframe_insert("default_value", frame=F(T_GLOW) + 3)
-            si.default_value = 0.0; si.keyframe_insert("default_value", frame=1); si.keyframe_insert("default_value", frame=F(T_GLOW)); si.default_value = e
-    # ---- him (coordinator, after p1c): 1 facing us, calm; 2 his head turned back to the ridge; 3 a real recoil: knees
-    # bent, shoulders hunched, arms up guarding his head, mouth open, leaning away from the ridge toward us; 4 the same
-    # crouch, wide-eyed at us
-    data = load_data()
-    CAM0 = Vector(S1_CAM); D = Vector((-0.02, math.cos(math.radians(22.0)), -math.sin(math.radians(22.0)))).normalized(); LOOK0 = CAM0 + D * 5.0     # (p1d: nearer, so tipped further down to keep his feet)
-    X0, Y0 = S1_P0; Z0 = 0.0
-    LENS = yaw_of(CAM0.x - X0, CAM0.y - Y0)
-    YAW = LENS + math.radians(8)                               # 1 facing us
-    data.place(X0, Y0, math.degrees(YAW))
-    kit = hard_hat(data)
-    TO = Vector((CAM0.x - X0, CAM0.y - Y0, 0)).normalized()     # toward the lens
-    SIDE = Vector((-TO.y, TO.x, 0))
-    T_DUCK = T_BURST + 0.06
-    ST0, STD, STX = T_DUCK + 0.1, 1.1, 0.32     # (local proof POP: in 0.75 s it moved 0.105 of the frame in 4 frames)                   # the stumble: when, how long, how far
-    ANK = __import__("character").SCALE
-    sc.frame_set(1); bpy.context.view_layer.update(); M1 = data.arm.matrix_world
-    ACROSS = (M1 @ data.J["L"]["an"]) - (M1 @ data.J["R"]["an"])
-    # every move of his root is STEPPED (no foot slides): (start, seconds, how far, steps). (local proof READ: 1.37 s
-    # still on screen from the glow to the burst) a step toward the glowing ridge to look, then the recoil: three
-    # stumbling steps back from it and sideways out of the car's side of the street
-    MOVES = [(T_GLOW + 1.05, 0.6, -TO * 0.12, 2), (ST0, STD, SIDE * STX + TO * 0.12, 3)]
-    def foot_frac(lead, n, u):
-        """share of a move a foot has made at u (0..1): its steps eased, with the lift of the one in the air"""
-        if n == 2: steps = [(0.0, 0.5, 0.0, 1.0)] if lead else [(0.5, 1.0, 0.0, 1.0)]
-        else: steps = [(0.0, 1 / 3, 0.0, 0.5), (2 / 3, 1.0, 0.5, 1.0)] if lead else [(1 / 3, 2 / 3, 0.0, 1.0)]
-        off, up = 0.0, 0.0
-        for a, b, x0, x1 in steps:
-            if u >= b: off = x1
-            elif u > a:
-                v = (u - a) / (b - a); off = x0 + (x1 - x0) * (v * v * (3 - 2 * v)); up = 0.035 * math.sin(math.pi * v); break
-            else: break
-        return off, up
-    def body_off(t):
-        return sum((vec * W(t, t0, d) for t0, d, vec, n in MOVES), Vector((0, 0, 0)))
-    def stumble_feet(t):
-        sc.frame_set(F(t)); M = data.arm.matrix_world
-        for sd in ("L", "R"):
-            fo = Vector((0, 0, 0)); up = 0.0
-            for t0, d, vec, n in MOVES:
-                lead = (ACROSS.dot(vec) > 0) == (sd == "L")
-                o, u_ = foot_frac(lead, n, min(1.0, max(0.0, (t - t0) / d))); fo += vec * o; up = max(up, u_)
-            an = M @ data.J[sd]["an"] + fo - body_off(t); an.z = data.J[sd]["an"].z * ANK + Z0 + up
-            data._leg_ik(sd, an, t)
+    light = P["light"]; FZ = P["fz"]
+    # ---- the fountain: opaque clots of molten rock thrown up off the fissure, arcing and falling back, under grey-brown ash
+    fm = s1_fountain_mat()
+    sp = lava_mat("spatter lava", heat=2.6, scale=12.0, fresh=1.0)
+    core = []
+    for k, (dx, h_, r_) in enumerate(((0.0, 7.5, 1.0), (-1.6, 5.0, 0.75), (1.5, 5.8, 0.8))):
+        o = lw_billow(f"lava fountain core {k}", (S1_FX + dx, S1_RIDGE_Y, FZ), r_, fm, seed=20 + k, scale=(1.0, 0.8, 1.0))
+        core.append((o, h_, r_))
     for f in range(1, NF + 8):
         t = (f - 1) / FPS
-        p = (Vector((X0, Y0, Z0)) + SIDE * (0.04 * W(t, 0.1, 0.35) - 0.04 * W(t, T_GLOW + 0.15, 0.45))
-             + TO * (0.03 * W(t, T_DUCK, 0.3)) - Vector((0, 0, 0.07)) * W(t, T_DUCK, 0.3)     # the duck: a half-step away from it and down on bent knees
-             + body_off(t))     # (render 46114914517 TALKING: "his feet inside 0.04 m") the recoil is a stumble: three steps sideways, out of the car's side of the street
-        data._kobj(t, loc=tuple(p), rot=YAW + math.radians(20) + math.radians(18) * W(t, T_GLOW, 0.6) - math.radians(14) * W(t, T_DUCK, 0.35)
-                   - math.radians(24) * W(t, TS[2] + 0.35, 0.5))     # (p1d FACE: square to us with it all behind him on three stills) three-quarter on 1-3, square to us on 4
-        stumble_feet(t)
-    lw_layer(data, "spine", lambda t: (-3 * W(t, T_GLOW + 0.2, 0.5) + 2 * W(t, T_DUCK, 0.3), 0, 0), 0, DUR + 0.4)     # hunched forward, away from the ridge behind him (p1d: at 13 his hat hid his face from the high lens)
-    lw_layer(data, "chest", lambda t: (0 * W(t, T_DUCK, 0.3), 0, 0), 0, DUR + 0.4)
-    RIDGE = Vector((S1_FX, S1_RIDGE_Y, FZ + 3.0))
-    data.look_at(CAM0 + Vector((0, 0, 0.1)), 0.0, max_yaw=55, max_pitch=20, blend=0.0)                 # 1 at us, calm
-    data.look_at(RIDGE, T_GLOW + 0.1, max_yaw=35, max_pitch=12, blend=0.35)                             # 2 back round at the glow (FACE)
-    data.look_at(Vector((X0 - 1.6, Y0 + 2.5, 1.0)), T_DUCK, max_yaw=45, max_pitch=15, blend=0.2)      # 3 (p1e: ducked at the fountain, his hat hid his face from the high lens) round at the car coming down the street, head up
-    data.look_at(CAM0 + Vector((0, 0, 0.1)), TS[2] + 0.45, max_yaw=40, max_pitch=20, blend=0.35)       # 4 wide-eyed at us
-    data.expression("determined", 0.0, T_GLOW, blend=0.15)
-    data.expression("surprised", T_GLOW, T_DUCK, blend=0.15)
-    data.expression("alarmed", T_DUCK, DUR + 1.0, blend=0.1)
-    LOW = lambda sg: ((-4, 0, sg * 5), (-22, 0, 0), (0, 0, 0))                    # (r2e pre-flight 'talking with his hands out': his arms hang)
-    DOWN = lambda sg: ((-8, 0, sg * 8), (-28, 0, 0), (-4, 0, 0))                  # 2 still down, a little tense
-    GUARD = lambda sg: ((-58, 0, -sg * 12), (-48, 0, -sg * 22), (-10, sg * -12, -sg * 15))     # 3 (p1c, p1d: these read as arms crossed at his belly) shot 4's UP, which its board passed: both arms thrown up beside his head
-    WHOA = lambda sg: ((-16, 0, -sg * 18), (-20, 0, -sg * 40), (-10, sg * -12, -sg * 15))         # 4 still crouched, hands out: whoa (shot 4's WHOA)
-    FISTS = lambda sg: data.ARMS["fists"](sg)                                       # braced, fists balled, as the glow builds
-    # (local proof HOLD: 1.83 s with only his head turning, from the glow to the burst) a start at the glow, hands up,
-    # then down and braced, a new act inside every 0.8 s
-    keys = [0.0, 0.45, 0.8, 1.25, 1.6, 2.05, T_DUCK, T_DUCK + 0.3, TS[2] + 0.25, TS[2] + 0.8, DUR + 0.5]
-    for sd in "LR":
-        sg = -1 if sd == "L" else 1
-        seq = [LOW, LOW, WHOA, WHOA, DOWN, WHOA, FISTS, GUARD, GUARD, WHOA, WHOA]     # (local proof HOLD 0.90 s at f46-73: the fists were too small a change: hands up again as the glow swells)
-        for tk, pose in zip(keys, seq):
-            for bn, r in zip((f"arm.{sd}", f"fore.{sd}", f"hand.{sd}"), pose(sg)): data._k(bn, tk, rot=r)
-        for tk, lift in ((0.0, 0), (T_DUCK, 0), (T_DUCK + 0.3, -18), (DUR + 0.5, -18)):          # the shoulders hunch up
-            data._k(f"clav.{sd}", tk, rot=(0, 0, sg * lift))
+        for k, (o, h_, r_) in enumerate(core):
+            g = 0.85 + 0.15 * W(t, 0.0, TS[2]) + 0.06 * math.sin(2 * math.pi * (t * 3.1 + 0.3 * k))
+            o.scale = (1.0 + 0.05 * math.sin(7.0 * t + k), 0.8, h_ * g / (2 * r_)); o.location.z = FZ - 0.3 + h_ * g / 2 - r_ * 0.3
+            o.keyframe_insert("scale", frame=f); o.keyframe_insert("location", frame=f)
+    rb = lw_random.Random(17); clots = []
+    for k in range(130):
+        r_ = rb.uniform(0.1, 0.32)
+        o = lw_billow(f"lava fountain clot {k}", (0, 0, -50), r_, fm if r_ > 0.22 else sp, seed=40 + k)
+        x0 = S1_FX + rb.uniform(-2.4, 2.4); vz = rb.uniform(9.0, 13.5); vx = rb.uniform(-2.2, 2.2) + 0.25 * (x0 - S1_FX); vy = rb.uniform(-1.6, 1.0)
+        life = 2 * vz / 9.8; ph = rb.uniform(0, life)
+        clots.append((o, x0, vx, vy, vz, life, ph))
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS
+        for o, x0, vx, vy, vz, life, ph in clots:
+            u = (t + ph) % life
+            o.location = (x0 + vx * u, S1_RIDGE_Y + vy * u, FZ + 0.2 + vz * u - 4.9 * u * u)
+            o.keyframe_insert("location", frame=f)
+    glows = [lw_point(f"eruption glow {k}", (S1_FX + dx, S1_RIDGE_Y - 1.5, FZ + 2.0), 14000.0, col=(1.0, 0.45, 0.12), r=1.5) for k, dx in enumerate((-3.0, 0.0, 3.0))]
+    ash_m = lw_billow_mat("eruption ash billow", col="#6A5E54", glow="#FF6A1E")
+    ash_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.08
+    rb_ = lw_random.Random(11); billows = []
+    for k in range(16):                                          # the grey-brown ash over it, billowing up
+        bx = S1_FX + rb_.uniform(-8.0, 9.0); bz = FZ + rb_.uniform(9.5, 15.0); br = rb_.uniform(1.8, 3.0)
+        o_ = lw_billow(f"eruption ash billow {k}", (bx, S1_RIDGE_Y + rb_.uniform(2.0, 5.0), bz), br, ash_m, seed=k, scale=(1.0, 0.8, 0.85))
+        billows.append((o_, bz, br, rb_.uniform(0.3, 0.7)))
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS
+        for o_, bz, br, rise in billows:
+            o_.location.z = bz + rise * t; o_.keyframe_insert("location", index=2, frame=f)
+    PX, PY = S1_FX - 0.5, S1_RIDGE_Y + 3.0; PZ = s1_ground_z(PX, PY)
+    plumes = []
+    for k, (dx, w_, h_, dy) in enumerate(((0.0, 9.0, 40.0, 0.0), (-5.0, 6.5, 30.0, 1.5), (5.0, 7.0, 34.0, 1.0))):
+        plumes.append(ash_plume((PX + dx, PY + dy, PZ + 6.0), w=w_, h=h_, S=8.0, dens=12.0, lean=(-0.02 + 0.02 * k, 0.03), col=(0.2, 0.17, 0.15),
+                                seed=4.1 + 2.7 * k, t_end=DUR + 1.0, name=f"eruption plume {k}"))
+    # ---- the lava river: out of the fissure, down the ridge's face to the end of the street, then pooling across it
+    rl = lava_mat("ridge lava", heat=2.2, scale=4.0, fresh=0.7)
+    path = [(S1_FX, S1_RIDGE_Y - 0.2), (S1_FX - 0.2, S1_RIDGE_Y - 1.4), (S1_FX - 0.5, S1_RIDGE_Y - 2.6), (S1_FX - 0.7, S1_STREET_END + 0.6), (0.2, S1_STREET_END - 0.1)]
+    segs = []
+    NSEG = 8
+    for k in range(NSEG):
+        u0, u1 = k / NSEG, (k + 1) / NSEG
+        def at(u):
+            s = u * (len(path) - 1); i = min(len(path) - 2, int(s)); a = s - i
+            return (path[i][0] + (path[i + 1][0] - path[i][0]) * a, path[i][1] + (path[i + 1][1] - path[i][1]) * a)
+        (xa, ya), (xb, yb) = at(u0), at(u1)
+        wd = 0.85 + 0.35 * u1
+        o = lw_grid(f"ridge lava river {k}", min(xa, xb) - wd, max(xa, xb) + wd, min(ya, yb) - 0.05, max(ya, yb) + 0.05, 12, 8,
+                    lambda x, y: s1_ground_z(x, y) + 0.1, rl)
+        t_on = T_RIVER + (T_FOOT - T_RIVER) * u0
+        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=max(1, F(t_on)))
+        o.hide_render = False; o.keyframe_insert("hide_render", frame=F(t_on) + 1)
+        segs.append(o)
+    front = lava("ridge lava front", [(0.9 * math.cos(2 * math.pi * k / 30), 0.55 * math.sin(2 * math.pi * k / 30) + 0.05 * math.sin(7 * k)) for k in range(30)],
+                 z=0.0, thick=0.3, m=rl, seed=3, lumpy=0.12, n=30)
+    def path_at(u):
+        s = max(0.0, min(1.0, u)) * (len(path) - 1); i = min(len(path) - 2, int(s)); a = s - i
+        return (path[i][0] + (path[i + 1][0] - path[i][0]) * a, path[i][1] + (path[i + 1][1] - path[i][1]) * a)
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS; u = W(t, T_RIVER, T_FOOT - T_RIVER)
+        x_, y_ = path_at(u); front.location = (x_, y_, s1_ground_z(x_, y_) + 0.02)
+        front.hide_render = t < T_RIVER; front.keyframe_insert("location", frame=f); front.keyframe_insert("hide_render", frame=f)
+    pm = lava_mat("street end lava", heat=1.6, scale=6.0, fresh=0.35)
+    for n_ in pm.node_tree.nodes:                             # black crust plates over bright seams, as shot 4's street lava
+        if n_.type == 'MAP_RANGE' and abs(n_.inputs["To Max"].default_value - 0.35) < 1e-4 and abs(n_.inputs["From Min"].default_value - 0.5) < 1e-4:
+            n_.inputs["To Max"].default_value = 0.06
+    out = [(1.0 * math.cos(2 * math.pi * k / 40) + 0.04 * math.sin(5 * k), 1.0 * math.sin(2 * math.pi * k / 40) + 0.08 * math.cos(9 * k)) for k in range(40)]
+    pool = lava("street end lava", out, z=0.0, thick=0.4, m=pm, seed=6, lumpy=0.12, n=40)
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS; u = W(t, T_FOOT - 0.1, T_POOL - T_FOOT + 0.1)
+        pool.location = (0.1, S1_STREET_END + 0.2 - 0.5 * u, -0.05)
+        pool.scale = (0.4 + 3.4 * u, 0.4 + 0.6 * u, 0.6 + 0.4 * u)
+        pool.hide_render = t < T_FOOT - 0.1; pool.keyframe_insert("location", frame=f); pool.keyframe_insert("scale", frame=f); pool.keyframe_insert("hide_render", frame=f)
+    lava_flow_key(rl, 0.0, DUR + 0.5, 0.35, axis=1); lava_flow_key(pm, 0.0, DUR + 0.5, 0.15)
+    # its glow on the far houses as it comes (a warm light low by the lava, rising as it arrives)
+    hglow = [lw_point(f"street end lava glow {k}", (x_, S1_STREET_END - 0.6, 0.5), 0.0, col=(1.0, 0.42, 0.1), r=0.4) for k, x_ in enumerate((-2.4, 0.1, 2.4))]
+    fglow = lw_point("ridge lava front glow", (0, 0, 0), 900.0, col=(1.0, 0.45, 0.12), r=0.5)
+    for f in range(1, NF + 8, 2):
+        t = (f - 1) / FPS
+        for l_ in hglow:
+            l_.data.energy = 700.0 * W(t, T_FOOT - 0.2, 0.6); l_.data.keyframe_insert("energy", frame=f)
+        x_, y_ = path_at(W(t, T_RIVER, T_FOOT - T_RIVER)); fglow.location = (x_, y_ - 0.8, s1_ground_z(x_, y_) + 0.8); fglow.keyframe_insert("location", frame=f)
+        fglow.data.energy = 900.0 * W(t, T_RIVER, 0.3); fglow.data.keyframe_insert("energy", frame=f)
+    # every window in the street goes dark as the lava takes the end of the street (the power is cut)
+    win = bpy.data.materials.get("window lit")
+    if win:
+        es = win.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+        for t_, v_ in ((0.0, 2.5), (T_DARK, 2.5), (T_DARK + 0.06, 0.4), (T_DARK + 0.12, 1.8), (T_DARK + 0.2, 0.0)):
+            es.default_value = v_; es.keyframe_insert("default_value", frame=F(t_))
+        bc = win.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
+        for t_, v_ in ((T_DARK + 0.12, (*K.lin("#FFC070"), 1)), (T_DARK + 0.2, (*K.lin("#2B3238"), 1))):
+            bc.default_value = v_; bc.keyframe_insert("default_value", frame=F(t_))
+    # ---- the cars: parked along the right kerb, headlights on; one after another they pull out and stream down the street at us
+    cars = []
+    for k, y0 in enumerate(S1_CARS):
+        c = FX.car(name=f"fleeing car {k}", loc=(S1_CAR_X, y0, 0.0), yaw=0.0, kind="hatch", lights=True, seed=3 + k, power=70.0)
+        ts = 0.7 + 0.27 * k + 0.08 * k * k
+        cars.append((c, y0, ts))
+        A, V = 5.0, 6.5
+        for f in range(1, NF + 8):
+            t = (f - 1) / FPS; u = max(0.0, t - ts)
+            s = 0.5 * A * u * u if u < V / A else V * V / (2 * A) + V * (u - V / A)
+            w_ = W(t, ts, 0.6)
+            c["root"].location = (S1_CAR_X + (S1_LANE_X - S1_CAR_X) * w_, y0 - s, 0.0)
+            c["root"].rotation_euler = (0, 0, -0.14 * math.sin(math.pi * w_))
+            c["root"].keyframe_insert("location", frame=f); c["root"].keyframe_insert("rotation_euler", frame=f)
+    # ---- him: near the lens at the left, the suitcase in his right hand, three-quarter to us
+    data = load_data()
+    CAM0 = Vector(S1_CAM)
+    D = Vector((-math.sin(math.radians(S1_YAW)) * math.cos(math.radians(S1_TILT)), math.cos(math.radians(S1_YAW)) * math.cos(math.radians(S1_TILT)), math.sin(math.radians(S1_TILT))))
+    LOOK0 = CAM0 + D * 5.0
+    X0, Y0 = S1_P0
+    LENS = yaw_of(CAM0.x - X0, CAM0.y - Y0)
+    YAW0 = LENS + math.radians(30)                               # three-quarter to us, turned toward the road and the ridge
+    YAW1 = LENS + math.radians(8)                                # turned back from the road as the cars go by
+    data.place(X0, Y0, math.degrees(YAW0))
+    kit = hard_hat(data)
+    for f in range(1, F(TS[1] - 0.55) + 1):
+        t = (f - 1) / FPS
+        data._kobj(t, loc=(X0, Y0, 0.0), rot=YAW0); data._plant_feet_here(t)
+    data.turn_to(math.degrees(YAW1), TS[1] - 0.55, TS[1] - 0.1)
+    for f in range(F(TS[1] - 0.1) + 1, F(T_W0) + 1):
+        t = (f - 1) / FPS
+        data._kobj(t, loc=(X0, Y0, 0.0), rot=YAW1); data._plant_feet_here(t)
+    to_cam = Vector((CAM0.x - X0, CAM0.y - Y0, 0)).normalized()
+    END = Vector((X0, Y0, 0)) + to_cam * S1_WALK
+    data.walk_to((END.x, END.y), T_W0, T_W1)
+    lw_layer(data, "spine", lambda t: (-9 * lw_kick(t - 0.15, 0.35) - 7 * W(t, TS[1] - 0.35, 0.25) * (1 - W(t, T_W0 - 0.2, 0.3)) - 6 * W(t, T_H0, 0.4), 0, 0), 0, DUR + 0.6)
+    RIDGE = Vector((S1_FX, S1_RIDGE_Y, FZ + 5.0))
+    CARPT = Vector((S1_LANE_X, Y0 + 3.0, 0.5))
+    data.look_at(RIDGE, 0.0, max_yaw=32, max_pitch=22, blend=0.0)                              # 1 round at it, shocked
+    data.look_at(CARPT, TS[1] - 0.5, max_yaw=40, max_pitch=15, blend=0.25)                     # 2 the cars coming down at him
+    data.look_at(RIDGE, T_W0 + 0.25, max_yaw=50, max_pitch=20, blend=0.3)                     # 3 looking back over his shoulder as he goes
+    data.look_at(CAM0 + Vector((0, 0, 0.15)), T_W1 - 0.15, max_yaw=50, max_pitch=25, blend=0.3)  # 4 scared, at us
+    data.expression("surprised", 0.0, TS[1] - 0.4, blend=0.1)
+    data.expression("alarmed", TS[1] - 0.4, DUR + 1.0, blend=0.15)
+    case = s1_suitcase()
+    def hang(t):
+        sc.frame_set(F(t)); sh, fw, out, up = lw_frame(data, "R")
+        return sh + fw * 0.02 + out * 0.05 + Vector((0, 0, -0.2)), fw, out
+    def hug(t):
+        sc.frame_set(F(t)); bpy.context.view_layer.update()
+        shs = [acts._shoulder(data, s_) for s_ in "LR"]; mid = (shs[0] + shs[1]) / 2
+        yaw = data.arm.rotation_euler.z; fw = Vector((math.sin(yaw), -math.cos(yaw), 0)); rt = Vector((math.cos(yaw), math.sin(yaw), 0))
+        return mid + fw * 0.15 + Vector((0, 0, -0.06)), fw, rt
+    def case_at(t):
+        """(grip point, yaw, R hand point, L hand point) of the suitcase at t"""
+        g0, fw0, out0 = hang(t); w_ = W(t, T_H0, T_H1 - T_H0)
+        y_hang = math.atan2(fw0.y, fw0.x)
+        if w_ <= 0.0:
+            return g0, y_hang, g0 + Vector((0, 0, 0.012)), None
+        c1, fw1, rt1 = hug(t)
+        g1 = c1 + Vector((0, 0, 0.13))
+        y_hug = math.atan2(rt1.y, rt1.x)
+        while y_hug - y_hang > math.pi: y_hug -= 2 * math.pi
+        while y_hug - y_hang < -math.pi: y_hug += 2 * math.pi
+        g = g0.lerp(g1, w_); yw = y_hang + (y_hug - y_hang) * w_
+        rh = (g0 + Vector((0, 0, 0.012))).lerp(c1 + rt1 * 0.165 + Vector((0, 0, 0.02)), w_)
+        return g, yw, rh, c1 - rt1 * 0.165 + Vector((0, 0, 0.02))
+    data.reach("R", lambda t: case_at(t)[2], 0.0, DUR + 1.0, lead=0.05, back=None, elbow_out=0.35)
+    data.reach("L", lambda t: case_at(max(t, T_H1))[3], T_H1, DUR + 1.0, lead=0.45, back=None, elbow_out=0.5)
     data.finish()
-    cam = K.camera(tuple(CAM0), tuple(LOOK0), lens=24.0, fstop=11.0)
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS; g, yw, _r, _l = case_at(t)
+        case.location = g; case.rotation_euler = (0, 0, yw)
+        case.keyframe_insert("location", frame=f); case.keyframe_insert("rotation_euler", frame=f)
+    cam = K.camera(tuple(CAM0), tuple(LOOK0), lens=S1_LENS, fstop=11.0)
     print("S1 CAM", tuple(round(v, 2) for v in CAM0), "look", tuple(round(v, 2) for v in LOOK0), "data", tuple(round(v, 2) for v in data.pos()),
-          "stills", [round(t, 2) for t in TS], "glow", round(T_GLOW, 2), "burst", round(T_BURST, 2), flush=True)
+          "end", tuple(round(v, 2) for v in END), "stills", [round(t, 2) for t in TS], "walk", round(T_W0, 2), round(T_W1, 2),
+          "cars", [round(ts, 2) for _c, _y, ts in cars], flush=True)
     def cam_at(t):
-        return CAM0, LOOK0, data.pos() + Vector((0, 0, 0.5))          # (coordinator, r1za: LOCKED)
-    lw_cut(cam, cam_at, cam_at, -1.0, -1.0, 24.0, 24.0)
-    return dict(lanes=[], kiosks=[], place="grindavik_street", light=light, data=data, rest=1, grips=(), cutaway=None,
+        return CAM0, LOOK0, data.pos() + Vector((0, 0, 0.5))          # LOCKED
+    lw_cut(cam, cam_at, cam_at, -1.0, -1.0, S1_LENS, S1_LENS)
+    return dict(lanes=[], kiosks=[], place="grindavik_street", light=light, data=data, rest=1, grips=("suitcase",), cutaway=None,
                 boxes=[],
-                conseq=[("the ridge over the town erupts in a tall lava fountain under a black plume, lava running down its face", lambda: [fountain] + flanks + plumes + streak, T_BURST + 0.35, DUR, {"whole": False})])
+                conseq=[("a lava river runs down the ridge from the fountain and pools across the end of the street",
+                         lambda: segs + [front, pool], T_FOOT - 0.2, DUR, {"whole": False}),
+                        ("the cars parked down the street pull out and drive away down it past him",
+                         lambda: [o for c, _y, _t in cars for o in c["objects"]], TS[1] - 0.3, TS[2] + 0.2, {"whole": False})])
 
 
 # ====================================================================================================
@@ -1675,27 +1773,30 @@ def shot1():
 # ====================================================================================================
 """BEAT 2: "So Iceland built a wall of rock taller than a house."
 
-THE WALL RISES (coordinator, 2026-11-27: after the audit of every recorded verdict the shots that passed have the WORLD
-doing the action while Data reacts, one camera, two or three props; then r2e's and r2i's pre-flights; the purpose
-clause "to keep the lava out" is line 3's picture now). One LOCKED lens, low on the town side: one painted tin house
-whole at the right of the frame, its back to the wall; Data planted in the foreground at the left, clear of it. Behind
-the house a long bank of black boulders grows still by still, one grade throughout, and its BUILDER rides up with it: a
-digger on its crest placing a boulder, its arm somewhere new each still. Knee-high (still 1, the digger at ground level
-beside the low row), window-high (2), at the eaves (3), far over the ridge and chimney with sky above it (4). Data: hands
-on hips facing us; a thumb jerked back at the wall, grinning; half-turned, looking up; leaning right back, arms dropped,
-mouth open. No fire and no lava in this shot."""
+THE WALL RISES (the coordinator, 2026-11-29, after the cab sheets were blocked at pre-flight -- "his hand does not
+clearly grip a joystick", "the boom and bucket vanish in stills 2-4": "the four stills must differ by the WALL's height
+(low row, half, above the house roofline), with the bucket in frame tipping rock on that same wall in every still ...
+If the cab pose cannot be read, put him standing beside the digger holding a remote/lever box"). One locked lens, three
+props: the wall, the house, the digger. Data stands in the yard in the foreground holding the digger's remote box in
+both hands, facing us. Behind him a big yellow digger stands beside a painted tin house whose back is right against the
+wall, and on every still its bucket is up over that same wall tipping rock onto its crest: the wall is a low row, then
+up to the eaves, then over the ridge, then finished well over the roof. Between the tips he glances round at it; at the
+end he grins at us."""
 
-S2_CREST = 3.0 # (coordinator, after board 46083546367: a flat bench of rock at the crest for the digger to sit on)                          # beat 3's crest (S3_CREST)
-S2_SLOPE = 3.5 # (same: a sloped, rubbly bank, not a vertical slab) # (r2zf pre-flight: "the wall only a little above the roof": a steeper face brings its crest nearer the lens)                          # (w2b: a shallow face put its top 6 m back, barely over the ridge) a steep face of piled boulders
-S2_H = 8.0                              # the finished wall: from this low lens its top stands well over the house's ridge
-S2_HOUSE = (-1.75, 1.1, 3.2, 2.6)    # (coordinator, after r3d: shot 4's real house size: 1.2 m read as a toy, so the lens stands back 5 m) # (coordinator, r2zh: a CENTRE GAP for the digger: the house takes the right ~35%, its gable end to us)         # (coordinator, r2y: composition) the house: centre x, y, width, depth; the right half of the frame, just clear of the wall's foot (y 0)
-S2_P0 = (0.35, 10.57)   # (r4b FAR: 0.29 of the frame, the measured floor is 0.32: 0.12 m nearer, the lens tipped a little less up to keep his feet)                   # Data: the left foreground, 1.65 m from the lens (r3f pre-flight CONSEQUENCE: "the wall small, Data dominates": he stands back to a third of the frame)
-S2_CAM = (0.0, 12.0, 0.55)             # (after r3d: 6 m further back (r3e: at 5 m the house ran off the right edge) for the real-sized house, same height and tilt)
-S2_DIG = (1.2, 0.2)                     # (after r3d: side-on along the crest, in the gap left of the house, driving right as it goes; r3c/r3d: end-on its arm read as a pole) # (coordinator, after r2zu: the digger is the CAUSE, bigger: its body on the crest behind the house (r3a: behind his head it hid him and its bucket), its arm out over the gap where the bucket tips at the lip) x, and y off the crest's middle
-
-
-def s2_base(h):
-    return 2.0 * (S2_CREST / 2 + 0.1 + 0.97 * h / S2_SLOPE)
+S2_H = 4.4                     # the finished wall (beat 3's S3_H)
+S2_CREST = 1.2
+S2_BASE = 3.6                  # a steep heaped face, so its top stands close over the house's back
+S2_WY = -9.0                   # the wall's crest (y), behind the house
+S2_HOUSE = (2.15, -5.9, 3.2, 2.6)     # centre x, y, width (x), depth (y): its back on the wall's foot (y -7.2)
+S2_TOPS = (1.0, 1.6, 2.9, 4.4)  # the wall's height on the four stills: a low row (s2y: 0.7 hid behind the digger's tracks), the eaves (1.6), over the ridge (2.7), finished (beat 3's)
+S2_DIG = (-1.7, -5.3)          # the digger's side of the yard (x, y): it stands on the line from here to the tip
+S2_TIP = (-0.45, -8.75)        # where its bucket tips (x, y): over the wall's crest, just left of the house
+S2_SCALE = 1.6                 # a full-size digger: its bucket reaches over the finished wall
+S2_REACH = 3.5                 # its tracks' centre to the tip (m)
+S2_DATA = (0.15, 3.25)         # him, in the yard in front of it all (s2y CLOSE: 0.24 of the frame: nearer the lens)
+S2_CAM = (0.0, 4.15, 1.05)     # the lens: in the yard behind him, a little over his head
+S2_LOOK = (0.0, -5.85, -1.45)  # tipped down: him whole in the foreground, the wall from its foot to its top over his head
+S2_LENS = 21.0                 # wide enough for the house, the whole digger and its bucket over the finished wall
 
 
 def s2_ground_z(x, y):
@@ -1704,102 +1805,66 @@ def s2_ground_z(x, y):
     return 0.06 + 0.06 * lw_fbm(x * 0.3, y * 0.3, 19)
 
 
-def s2_flag(base, pole_h=2.3, fw=0.62, seed=0.0):
-    """(coordinator, after r3g "nothing shows Iceland": a real Icelandic flag on a short pole by the house's gable,
-    stirring in the wind) the flag: blue field, the red Nordic cross edged in white (18:25), its cloth a fine grid
-    waving off the pole"""
-    W_, H_ = 250, 180
-    img = bpy.data.images.new("iceland flag", W_, H_)
-    px = []
-    for j in range(H_):
-        for i in range(W_):
-            u, v = i / W_ * 25.0, j / H_ * 18.0
-            if 8.0 <= u < 10.0 or 8.0 <= v < 10.0: c = (0.86, 0.12, 0.21)
-            elif 7.0 <= u < 11.0 or 7.0 <= v < 11.0: c = (0.95, 0.95, 0.95)
-            else: c = (0.0, 0.32, 0.61)
-            px += [c[0] ** 2.2, c[1] ** 2.2, c[2] ** 2.2, 1.0]
-    img.pixels = px
-    m = bpy.data.materials.new("iceland flag cloth"); m.use_nodes = True; nt = m.node_tree
-    bs = nt.nodes["Principled BSDF"]; tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = img
-    nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.8
-    fh = fw * 18.0 / 25.0; NX, NY = 16, 11
-    vs = [(fw * i / NX, 0.0, fh * j / NY) for j in range(NY + 1) for i in range(NX + 1)]
-    fs = [(j * (NX + 1) + i, j * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i + 1, (j + 1) * (NX + 1) + i) for j in range(NY) for i in range(NX)]
-    me = bpy.data.meshes.new("iceland flag"); me.from_pydata(vs, [], fs); me.update()
-    uv = me.uv_layers.new(name="UVMap")
-    for poly in me.polygons:
-        for li in poly.loop_indices:
-            x, _, z = me.vertices[me.loops[li].vertex_index].co
-            uv.data[li].uv = (x / fw, z / fh)          # the hoist (the cross's short arm) at the pole
-    me.materials.append(m)
-    o = lw_link(bpy.data.objects.new("iceland flag", me))
-    o.location = (base[0], base[1], base[2] + pole_h - fh - 0.02)
-    sol = o.modifiers.new("cloth", 'SOLIDIFY'); sol.thickness = 0.006
-    sk0 = o.shape_key_add(name="rest", from_mix=False)
-    keys = []
-    for k in range(8):                                   # eight phases of the ripple as shape keys, crossfaded in turn
-        sk = o.shape_key_add(name=f"ripple {k}", from_mix=False)
-        for i, vt in enumerate(sk.data):
-            x = me.vertices[i].co.x / fw
-            vt.co.y = 0.035 * x * math.sin(6.0 * x - 2 * math.pi * k / 8 + seed)
-        keys.append(sk)
-    period = 1.6
-    for f in range(1, NF + 8):
-        ph = ((f - 1) / FPS / period * 8) % 8
-        for k, sk in enumerate(keys):
-            d = min(abs(ph - k), 8 - abs(ph - k))
-            sk.value = max(0.0, 1.0 - d); sk.keyframe_insert("value", frame=f)
-    pole_m = lw_metal("flag pole", "#D8D8D4")
-    K.cyl("flag pole", (base[0], base[1], base[2] + pole_h / 2), 0.018, pole_h, pole_m, v=12)
-    K.sph("flag pole knob", (base[0], base[1], base[2] + pole_h + 0.02), 0.03, pole_m, seg=12, ring=8)
-    return o
+S2_X_IN, S2_X_OUT, S2_BEND = 3.0, -1.0, 2.0     # the straight stretch (x) and the radius it curves away on at both ends (s2y: the right end still ran to the frame's edge)
 
 
-def s2_radio():
-    """a black hand-held radio, matte plastic: a rounded body, a ribbed grille, a stubby rubber antenna. Its local Z runs
-    up its length from the butt in his fist (lw_ride keys it along his fingers)"""
-    root = K.empty("radio", (0, 0, 0))
-    body = K.mat("radio plastic", "#151516", rough=0.75)
-    rub = K.mat("radio rubber", "#0C0C0D", rough=0.9)
-    K.box("radio body", (0, 0, 0.045), (0.042, 0.026, 0.1), body, bev=0.008, parent=root)
-    for k in range(4):
-        K.box("radio grille", (0, -0.0135, 0.07 + 0.01 * k), (0.03, 0.002, 0.004), rub, bev=0.001, parent=root)
-    K.cyl("radio antenna", (0.012, 0.0, 0.12), 0.0055, 0.06, rub, v=10, parent=root)
-    K.cyl("radio knob", (-0.011, 0.0, 0.1), 0.006, 0.014, rub, v=10, parent=root)
-    root.scale = (1.7, 1.7, 1.7)                               # (r3m: at 0.1 m it hid inside his fist) the size of a real handset in his hand
-    return root
+def s2_wall_path():
+    """the stretch being built (coordinator, after s2w's pre-flight "the rock wall runs off both edges"): straight
+    behind the house and the digger, curving away from us at both ends, each end inside the frame"""
+    pts = []
+    for k in range(8):                                   # the left-of-frame end: curving in from behind the house
+        ph = math.radians(20 + 70 * k / 8); pts.append((S2_X_IN + S2_BEND * math.cos(ph), S2_WY - S2_BEND + S2_BEND * math.sin(ph)))
+    x = S2_X_IN
+    while x > S2_X_OUT:
+        pts.append((x, S2_WY)); x -= 0.5
+    for k in range(9):                                   # the right-of-frame end: curving away behind the digger
+        ph = math.radians(90 + 70 * k / 8); pts.append((S2_X_OUT + S2_BEND * math.cos(ph), S2_WY - S2_BEND + S2_BEND * math.sin(ph)))
+    return pts
+
+
+def s2_wall_ends(root, m, rnd):
+    """each end of the stretch tapers into a heap of its own rubble, from the crest down to the ground, never a cut face"""
+    path = s2_wall_path()
+    for (e, b_) in ((path[0], path[1]), (path[-1], path[-2])):
+        E = Vector((e[0], e[1], 0)); T = (E - Vector((b_[0], b_[1], 0))).normalized(); N = Vector((-T.y, T.x, 0))
+        L_ = 2.4
+        for k in range(230):
+            s_ = rnd.uniform(-0.3, L_); hs = S2_H * max(0.0, 1 - max(0.0, s_) / L_) ** 1.15
+            half = max(0.3, S2_BASE / 2 * (1 - 0.55 * max(0.0, s_) / L_)); u = rnd.uniform(-1, 1)
+            z = hs * (1 - abs(u) ** 1.6) - 0.1; r_ = rnd.uniform(0.2, 0.5)
+            if z < -0.2: continue
+            bo = lw_block("wall end rubble", (0, 0, 0), r_, m, rnd, squash=0.75); bo.parent = root
+            bo.location = E + T * s_ + N * (u * half) + Vector((0, 0, max(0.0, z)))
 
 
 def place_wall_works():
-    """THE WALL'S FOOT IN TOWN: moss ground and yard stones, one painted tin house with its front to the wall, the wall
-    (risen by the shot), the black field beyond it."""
+    """THE WALL GOING UP BEHIND THE TOWN: the dark volcanic ground and yard stones, the wall running across behind one
+    painted tin house (its back on the wall's foot)."""
     lw_grid("lava field ground", -60, 60, -60, 0.6, 90, 70, s2_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#4E4A45", name="lava field rock ground"))
-    lw_grid("town ground", -40, 40, 0.0, 30, 80, 40, s2_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#5A5650", name="town ground rock"))     # (coordinator, after board 46083546367: the dark volcanic ground of shots 4-5, not a lawn)
-    # (r3o pre-flight HARD DEFECT look: shot 1's ash column read as "a soft, blurry dark vertical smudge ... a flat sprite"; the world
-    # block still promises the eruption's dark smoke, CI 46083546367 WEATHER): shot 4's rolling gas column (it passed the board), darker, leaning off on the wind
-    lw_steam("eruption smoke", (6.5, -22.0, 2.0), w=6.0, h=22.0, seed=3.3, col=(0.3, 0.29, 0.3), dens=2.5, lean=(0.3, 0.1), rise=1.2, t_end=DUR + 1.0)
-    px, py = S2_P0
+    lw_grid("town ground", -40, 40, 0.0, 30, 80, 40, s2_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#5A5650", name="town ground rock"))
     hx, hy, hw, hd = S2_HOUSE
-    in_house = lambda x, y: abs(x - hx) < hd / 2 + 0.3 and abs(y - hy) < hw / 2 + 0.3
-    lava_rock("town yard stones", 520, (-9, 9, 0.2, 14), lambda x, y: s2_ground_z(x, y) + 0.02, seed=78, r=(0.03, 0.1), moss=0.0,     # (after r3d: no moss: it read as flat green discs)
-              avoid=lambda x, y: in_house(x, y) or (abs(x - px) < 0.5 and abs(y - py) < 0.5))
-    lava_rock("near yard stones", 360, (-3.5, 2.5, py - 1.0, py + 2.0), lambda x, y: s2_ground_z(x, y) + 0.015, seed=91, r=(0.012, 0.045), moss=0.0,   # (r2g EMPTY 22-24%: the foreground read as one smooth plane)
-              avoid=lambda x, y: in_house(x, y) or (abs(x - px) < 0.4 and abs(y - py) < 0.4))
-    b = s2_base(S2_H)
-    wall = earth_wall("earth wall", [(float(x), -b / 2) for x in range(-30, 31, 1)], h=S2_H, crest=S2_CREST, base=b, seed=8)
-    for m_ in [bpy.data.materials.get("wall heaped rock")]:      # (r2zd pre-flight: "the wall a flat dark slab"; coordinator: lighter rock, sunlit) this shot's wall only: a grey basalt, not a black block
+    in_house = lambda x, y: abs(x - hx) < hw / 2 + 0.3 and abs(y - hy) < hd / 2 + 0.3
+    in_dig = lambda x, y: (x - S2_DIG[0]) ** 2 + (y - S2_DIG[1]) ** 2 < 2.6 ** 2
+    in_him = lambda x, y: (x - S2_DATA[0]) ** 2 + (y - S2_DATA[1]) ** 2 < 0.6 ** 2
+    lava_rock("town yard stones", 700, (-5.0, 6.0, -7.0, 5.0), lambda x, y: s2_ground_z(x, y) + 0.02, seed=78, r=(0.03, 0.12), moss=0.0,
+              avoid=lambda x, y: in_house(x, y) or in_dig(x, y) or in_him(x, y))
+    lava_rock("near yard stones", 260, (-2.2, 2.8, 3.25, 4.8), lambda x, y: s2_ground_z(x, y) + 0.02, seed=79, r=(0.04, 0.14), moss=0.0,
+              avoid=lambda x, y: in_him(x, y))            # (s2r EMPTY 24%: bare ground right in front of the lens)
+    lava_rock("mid yard stones", 320, (-3.0, 3.2, -4.0, 2.4), lambda x, y: s2_ground_z(x, y) + 0.02, seed=80, r=(0.05, 0.16), moss=0.0,
+              avoid=lambda x, y: in_house(x, y) or in_dig(x, y) or in_him(x, y))     # (s2s EMPTY 24%: the yard behind him read bare)
+    wall = earth_wall("earth wall", s2_wall_path(), h=S2_H, crest=S2_CREST, base=S2_BASE, seed=8)
+    for m_ in [bpy.data.materials.get("wall rock"), bpy.data.materials.get("wall heaped rock")]:      # (r2zd pre-flight: "the wall a flat dark slab") a grey basalt, sunlit
         if m_ and m_.use_nodes:
             for n_ in m_.node_tree.nodes:
                 if n_.bl_idname == "ShaderNodeMix" and n_.blend_type == 'MULTIPLY': n_.inputs[7].default_value = (*K.lin("#8E877E"), 1)
-    house = town_house("town house by the wall", (hx, hy, s2_ground_z(hx, hy)), yaw=math.pi / 2, w=hw, d=hd, storeys=1, base=0.3, pitch=40, roof="#B8352B", wall="#E9D9A2", seed=5)     # shot 4's own build and size (its houses: 3.2-4.0 by 2.6-3.0, base 0.3, one storey)
+    house = town_house("town house by the wall", (hx, hy, s2_ground_z(hx, hy)), yaw=math.pi, w=hw, d=hd, storeys=1, base=0.3, pitch=40, roof="#B8352B", wall="#E9D9A2", seed=5)
     bpy.context.view_layer.update()
-    for o in house["root"].children_recursive:                 # (r3d pre-flight BROKEN: "a dark vertical rod or post beside the house": its downpipes)
+    for o in house["root"].children_recursive:                 # (r3d pre-flight BROKEN: "a dark vertical rod": its downpipes)
         if "downpipe" in o.name: o.hide_render = True; o.hide_viewport = True
-    s2_flag((hx - hd / 2 - 0.2, hy + hw / 2 + 0.45, s2_ground_z(hx, hy)))     # at the house's far corner, the flag flying over its gable (clear of the digger's bucket)
     def light():
-        k = iceland_light(sun_elev=30, sun_az=160, sun=3.2, sky=0.45, haze=1.2)       # (coordinator, r2e: lit so the boulders read) the sun raking across the wall's town face from the right
-        bg = ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(185))      # (r2za EMPTY 48%: turned so its clouds stand over the house) a REAL sky with cloud in it (Poly Haven)
-        nt = sc.world.node_tree; env = next(n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT')       # (CI 46083546367 WEATHER: "saturated blue ... warm and summery", not the world's "cold and bright"): the same real sky, its blue drained to a cold pale one
+        k = iceland_light(sun_elev=30, sun_az=160, sun=3.2, sky=0.45, haze=1.2)
+        bg = ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(185))
+        nt = sc.world.node_tree; env = next(n for n in nt.nodes if n.type == 'TEX_ENVIRONMENT')
         hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 0.45; hs.inputs["Value"].default_value = 1.05
         nt.links.new(env.outputs["Color"], hs.inputs["Color"]); nt.links.new(hs.outputs["Color"], bg.inputs["Color"])
         return k
@@ -1807,226 +1872,198 @@ def place_wall_works():
 
 
 def shot2():
-    """THE WALL RISES. See the module's head. (coordinator, after r2zu: the DIGGER is the cause and is seen causing it:
-    on every still its bucket is at the crest's lip, tipping, rocks leaving it onto the wall's face; Data only REACTS.)"""
+    """THE WALL RISES. See the module's head."""
     W = lw_win
-    TS = [f_ * DUR for f_ in (0.08, 0.38, 0.68, 0.98)]           # the four stills
-    TOPS = [1.2, 2.9, 4.1, 5.4]  # (coordinator, after r2zu: back to 5.4 so the digger has headroom and the smoke shows over it)
-    def top(t):
-        if t <= TS[0]: return TOPS[0]
-        for k in range(3):
-            if t <= TS[k + 1]: return TOPS[k] + (TOPS[k + 1] - TOPS[k]) * W(t, TS[k], TS[k + 1] - TS[k])
-        return TOPS[3]
+    TS = [f_ * DUR for f_ in (0.08, 0.38, 0.68, 0.98)]
     P = place_wall_works()
     light = P["light"]; wall = P["wall"]
-    b = s2_base(S2_H); yc = -b / 2
-    DX, DY = S2_DIG
-    # (coordinator, after r3d: "the wall's top a flat slab edge", "the digger hovers on it") a rubble crest: loose
-    # boulders heaped all along the top, riding up with the wall, and a lane of them on both sides of the digger's tracks
+    def top(t):
+        if t <= TS[0]: return S2_TOPS[0]
+        for k in range(3):
+            if t <= TS[k + 1]: return S2_TOPS[k] + (S2_TOPS[k + 1] - S2_TOPS[k]) * W(t, TS[k] + 0.25, TS[k + 1] - TS[k] - 0.45)
+        return S2_TOPS[3]
+    # rubble on the crest and boulders proud of the town face (r3d/r4a: "a flat slab edge", "a flat textured backdrop")
     crest_m = lw_noise("crest rubble", "#3A3633", "#8E877E", scale=10, rough=0.95, bump=0.9, detail=10)
     rr = lw_random.Random(31)
-    lane = (yc + DY - 1.3, yc + DY + 1.3)
-    for k in range(260):
-        x = rr.uniform(-14.0, 14.0); y = rr.uniform(yc - S2_CREST / 2, yc + S2_CREST / 2)
-        if -3.4 < x < 3.4 and lane[0] < y < lane[1]: continue
-        r_ = rr.uniform(0.18, 0.42)
-        bo = lw_block(f"crest rubble {k}", (0, 0, 0), r_, crest_m, rr, squash=0.75)
-        bo.parent = wall["root"]; bo.location = (x, y, S2_H + r_ * 0.35)
-    for k in range(70):                                            # heaped against the tracks' sides: it sits IN the rubble
-        x = rr.uniform(-3.4, 3.4); y = rr.choice((lane[0] - rr.uniform(-0.05, 0.25), lane[1] + rr.uniform(-0.05, 0.12)))
-        r_ = rr.uniform(0.16, 0.34)
-        bo = lw_block(f"crest rubble lane {k}", (0, 0, 0), r_, crest_m, rr, squash=0.75)
-        bo.parent = wall["root"]; bo.location = (x, y, S2_H + r_ * 0.3)
-    # (r4a pre-flight: "the wall looks like a flat textured backdrop panel") boulders standing proud of its town face, shadowed gaps between
-    fh = S2_H * 0.97; fy0 = yc + b / 2; run = b / 2 - S2_CREST / 2 - 0.1
+    for k in range(240):
+        x = rr.uniform(S2_X_OUT, S2_X_IN); y = rr.uniform(S2_WY - S2_CREST / 2, S2_WY + S2_CREST / 2); r_ = rr.uniform(0.16, 0.36)
+        bo = lw_block(f"crest rubble {k}", (0, 0, 0), r_, crest_m, rr, squash=0.75); bo.parent = wall["root"]; bo.location = (x, y, S2_H + r_ * 0.35)
+    fh = S2_H * 0.97; foot = S2_WY + S2_BASE / 2; run = S2_BASE / 2 - S2_CREST / 2 - 0.1
     nrm_ = Vector((0.0, fh, run)).normalized()
     for k in range(300):
-        x = rr.uniform(-11.0, 11.0); z = rr.uniform(S2_H - TOPS[3] - 0.2, fh - 0.15)
-        r_ = rr.uniform(0.16, 0.42)
-        q = Vector((x, fy0 - run * z / fh, z)) + nrm_ * r_ * 0.35
-        bo = lw_block(f"wall face boulder {k}", (0, 0, 0), r_, crest_m, rr, squash=0.7)
-        bo.parent = wall["root"]; bo.location = q
+        x = rr.uniform(S2_X_OUT, S2_X_IN); z = rr.uniform(0.3, fh - 0.15); r_ = rr.uniform(0.14, 0.36)
+        q = Vector((x, foot - run * z / fh, z)) + nrm_ * r_ * 0.35
+        bo = lw_block(f"wall face boulder {k}", (0, 0, 0), r_, crest_m, rr, squash=0.7); bo.parent = wall["root"]; bo.location = q
+    s2_wall_ends(wall["root"], crest_m, rr)
     for f in range(1, NF + 8):
         t = (f - 1) / FPS
         wall["root"].location = (0, 0, top(t) - S2_H); wall["root"].keyframe_insert("location", frame=f)
-    # ---- its builder: one digger on the crest, riding up with it. On each still it TIPS a bucket of boulders over the
-    # lip onto the town face (the rocks fall out of it); between the stills it swings back loaded. The kit's digger is
-    # posed when it is built, so each pose is its own digger, shown for its moment. Solved offline (bucket hinge 0.35 m
-    # past the lip, 0.5-0.7 m over the crest): still 1 in the gap left of the house, then along the crest over its roof.
-    rnd = lw_random.Random(12)
+    # ---- the digger: its arm over the wall's crest. Its kit is posed when built, so each arm pose is its own digger
+    # shown for its moment: on each still its bucket tips at the crest's height then; between, it curls up and back
+    S = S2_SCALE
+    tip = Vector((S2_TIP[0], S2_TIP[1], 0.0)); d0 = Vector((S2_DIG[0], S2_DIG[1], 0.0))
+    F_ = (tip - d0).normalized(); RT = Vector((-F_.y, F_.x, 0.0))
+    th = math.atan2(F_.x, -F_.y)
+    base = tip - F_ * S2_REACH
+    gz = s2_ground_z(base.x, base.y)
+    hz = 0.59; AY, AZ = -0.5, hz + 0.3; L1, L2 = 1.75, 1.05
+    def solve(h):
+        """boom and stick (deg) that put the bucket's pin over the crest at height h (m)"""
+        fwd = S2_REACH / S + AY; zz = (h + 0.55 - gz) / S - AZ
+        d = min(L1 + L2 - 1e-3, math.hypot(fwd, zz))
+        a = math.atan2(zz, fwd) + math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))
+        bx, bz = L1 * math.cos(a), L1 * math.sin(a)
+        b2 = math.atan2(zz - bz, fwd - bx)
+        return math.degrees(a), math.degrees(b2 - a)
+    POSES = [solve(h) + (80,) for h in S2_TOPS]               # tipping at each still's height
+    up = solve(S2_TOPS[3] + 1.2); POSES.append((up[0] + 6, up[1] - 25, -24))     # curled, swung up loaded
     rock_m = lw_noise("loose lava rock", "#141312", "#3E3A36", scale=12, rough=0.95, bump=0.9, detail=10)
-    #         slew, boom, stick, curl(+ = mouth out and down: tipping), loaded
-    TIP = [(-45, 9, -135, 81), (-45, 10, -136, 81), (-45, 11, -137, 80), (-45, 13, -137, 80)]      # the bucket's hinge 0.35 m past the lip, 0.5-0.65 m over the crest: x -0.8, -1.3, -1.9, -2.5
-    LOAD = [(-37.5, 26, -152, -24), (-37.5, 26, -152, -24), (-37.5, 26, -152, -24)]     # between: swung back up over the crest, the bucket curled full
-    RXS = [DX, DX - 0.1, DX - 0.9, DX - 1.7]   # (r4a pre-flight BROKEN: on still 2 its tracks hid behind the roof, "hovering": it stays left of the roof until the wall is over it)                      # it drives along the crest toward the house as the wall passes the roof it drives along the crest as it goes, its arm side-on to us
-    def rx(t):
-        if t <= TS[0]: return RXS[0]
-        for k in range(3):
-            if t <= TS[k + 1]: return RXS[k] + (RXS[k + 1] - RXS[k]) * W(t, TS[k], TS[k + 1] - TS[k])
-        return RXS[3]
-    POSES = [p_ + (False,) for p_ in TIP] + [p_ + (True,) for p_ in LOAD]
+    rnd = lw_random.Random(12)
     diggers = []; lips = []
-    for k, (slew, boom, stick, bucket, loaded) in enumerate(POSES):
+    for k, (boom, stick, bucket) in enumerate(POSES):
         before = set(bpy.data.objects)
         d = FX.digger(name=f"digger {k}", loc=(0, 0, 0), yaw=0.0, slew=0.0, boom=boom, stick=stick, bucket=bucket, lights=False, seed=3)
-        pass     # (board rev 6 pre-check FX HAND: the hand-built dark driver boxes "stand in for digger": removed; the kit's cab stays empty)
-        d["house"].rotation_euler[2] = math.radians(slew)
-        d["root"].rotation_euler[2] = -math.pi / 2               # its tracks along the crest, side-on to us
-        d["root"].scale = (1.6, 1.6, 1.6)                         # (coordinator, after r2zu: bigger) (r2y: real scale: as long as the house is wide)
+        d["root"].rotation_euler[2] = th; d["root"].scale = (S, S, S); d["root"].location = (base.x, base.y, gz)
         bpy.context.view_layer.update()
+        for o in d["house"].children_recursive:
+            if "beacon" in o.name or "work lamp" in o.name: o.hide_render = True; o.hide_viewport = True
         scoop = [o for o in d["bucket"].children_recursive if o.type == 'MESH']
         vs = [o.matrix_world @ v.co for o in scoop for v in o.data.vertices]
-        lips.append(min(vs, key=lambda v: v.z) if vs else d["bucket"].matrix_world.translation.copy())    # tipping, its lip is its lowest point
-        if loaded:
-            tip = d["bucket"].matrix_world.translation
-            for j in range(2):
-                bo = lw_block(f"digger {k} boulder {j}", (tip.x + 0.12 * (j - 0.5), tip.y + 0.1, tip.z + 0.05), 0.14, rock_m, rnd, squash=0.8); bo.parent = d["house"]
+        lips.append(min(vs, key=lambda v: v.z) if vs else d["bucket"].matrix_world.translation.copy())
+        if k == len(POSES) - 1:
+            bt = d["bucket"].matrix_world.translation
+            for j in range(3):
+                bo = lw_block(f"digger {k} boulder {j}", (bt.x + 0.15 * (j - 1), bt.y, bt.z + 0.1), 0.17, rock_m, rnd, squash=0.8); bo.parent = d["house"]
                 bo.matrix_parent_inverse = d["house"].matrix_world.inverted()
-        objs = [o for o in bpy.data.objects if o not in before]
-        for f in range(1, NF + 8):
-            t = (f - 1) / FPS
-            d["root"].location = (rx(t), yc + DY, top(t)); d["root"].keyframe_insert("location", frame=f)
-        diggers.append(objs)
-    WIN = (0.45, 0.35)                                            # each still sits in its tipping pose: from 0.45 s before to 0.35 s after
+        diggers.append([o for o in bpy.data.objects if o not in before])
+    # tip at each still, curl up and back between (pose index by time)
+    CYC = [(0.0, 0)]
+    for k in range(1, 4):
+        CYC += [(TS[k - 1] + 0.3, 4), (TS[k] - 0.3, k)]
     def pose_at(t):
-        for k, ts in enumerate(TS):
-            if ts - WIN[0] <= t < ts + WIN[1]: return k
-        nxt = next((k for k, ts in enumerate(TS) if t < ts), 3)
-        return 4 + max(0, min(2, nxt - 1))
-    print("S2 digger poses at the stills", [pose_at(t) for t in TS], "lips", [tuple(round(v, 2) for v in l) for l in lips[:4]], flush=True)
+        k = 0
+        for t_, p_ in CYC:
+            if t >= t_: k = p_
+        return k
+    perm = {o.name for objs in diggers for o in objs if o.hide_render}
     for k, objs in enumerate(diggers):
         prev = None
         for f in range(1, NF + 8):
             t = (f - 1) / FPS; hid = pose_at(t) != k
             if hid != prev:
                 for o in objs:
-                    o.hide_render = hid; o.hide_viewport = hid
+                    o.hide_render = hid or o.name in perm; o.hide_viewport = o.hide_render
                     o.keyframe_insert("hide_render", frame=f); o.keyframe_insert("hide_viewport", frame=f)
                 prev = hid
-    # the load leaving the bucket: boulders pour off its lip and fall down the town face, a few in the air on each still
+    # the load leaving the bucket on each tip: boulders pour off its lip onto the crest
     G_ = 9.8
-    tip_m = lw_noise("tipped rock", "#4A4642", "#8E877E", scale=12, rough=0.95, bump=0.9, detail=10)     # the wall's own grey basalt
-    for k, ts in enumerate(TS):
-        for j in range(10):                                       # (r4a pre-flight: "no still shows rock being tipped until still 3") a stream over the lip on every still
-            t0 = ts - 0.62 + j * 0.06; life = 0.85
-            vx, vy = rnd.uniform(-0.35, 0.35), rnd.uniform(0.45, 0.8)
-            bo = lw_block(f"tipped boulder {k}_{j}", (0, 0, 0), rnd.uniform(0.16, 0.26), tip_m, rnd, squash=0.8)     # (r3b: 0.1 m dark rocks did not read leaving the bucket)
+    tip_m = lw_noise("tipped rock", "#4A4642", "#8E877E", scale=12, rough=0.95, bump=0.9, detail=10)
+    for k in range(4):
+        ts = 0.0 if k == 0 else TS[k] - 0.3
+        for j in range(8):
+            t0 = ts + j * 0.04; life = 0.55
+            v_ = F_ * rnd.uniform(0.2, 0.6) + RT * rnd.uniform(-0.4, 0.4)
+            bo = lw_block(f"tipped boulder {k}_{j}", (0, 0, 0), rnd.uniform(0.14, 0.24), tip_m, rnd, squash=0.8)
             prev = None
             for f in range(1, NF + 8):
                 t = (f - 1) / FPS; tau = t - t0; on = 0.0 <= tau < life
                 if on:
-                    l0 = lips[k] + Vector((rx(t0), yc + DY, top(t0)))
-                    bo.location = (l0.x + vx * tau, l0.y + vy * tau, l0.z - 0.5 * G_ * tau * tau)
+                    l0 = lips[k]
+                    bo.location = (l0.x + v_.x * tau, l0.y + v_.y * tau, max(top(t) + 0.1, l0.z - 0.5 * G_ * tau * tau))
                     bo.rotation_euler = (3.0 * tau + j, 2.0 * tau, 0.0)
                     bo.keyframe_insert("location", frame=f); bo.keyframe_insert("rotation_euler", frame=f)
                 if on != prev:
                     bo.hide_render = not on; bo.hide_viewport = not on
                     bo.keyframe_insert("hide_render", frame=f); bo.keyframe_insert("hide_viewport", frame=f); prev = on
-    # ---- him: planted in the foreground, he only REACTS (coordinator, after r2zu: no signalling)
+    # ---- him: standing in the yard, the digger's remote box in both hands, facing us
+    X0, Y0 = S2_DATA
+    Z0 = s2_ground_z(X0, Y0)
+    CAM = Vector(S2_CAM); LOOK = Vector(S2_LOOK)
+    to_cam = Vector((CAM.x - X0, CAM.y - Y0, 0)).normalized()
+    YAW = math.atan2(to_cam.x, -to_cam.y) + math.radians(10)      # chest to us, a little round towards the digger
     data = load_data()
-    CAM0 = Vector(S2_CAM); LOOK0 = CAM0 + Vector((0.0, -1.0, 0.245)) * 5.0      # (coordinator, r2y: LOW, tilted up, close)
-    X0, Y0 = S2_P0; Z0 = s2_ground_z(X0, Y0) + 0.02
-    yaw_of = lambda dx, dy: math.atan2(dx, -dy)
-    LENS = math.degrees(yaw_of(CAM0.x - X0, CAM0.y - Y0))
-    data.place(X0, Y0, LENS)
+    data.place(X0, Y0, math.degrees(YAW))
     data.arm.location.z = Z0
     kit = hard_hat(data)
-    T1, T2, T3 = 0.17 * DUR, 0.45 * DUR, 0.8 * DUR             # the changes between the poses
-    TO = Vector((CAM0.x - X0, CAM0.y - Y0, 0)).normalized()
+    fw = Vector((math.sin(YAW), -math.cos(YAW), 0)); right = Vector((math.cos(YAW), math.sin(YAW), 0))
+    sc.frame_set(1); bpy.context.view_layer.update()
+    SH = sum(((data.arm.matrix_world @ data.pb[f"arm.{sd}"].head) for sd in "LR"), Vector()) / 2
+    box_m = K.mat("digger remote", "#E3A008", rough=0.5)
+    stk_m = K.mat("digger remote stick", "#1D1E20", rough=0.6)
+    BW = 0.2
+    rem = K.empty("digger remote", (0, 0, 0))
+    K.box("digger remote box", (0, 0, 0), (BW, 0.11, 0.06), box_m, bev=0.012, parent=rem)
+    for sg in (-1, 1):
+        K.cyl("digger remote stick", (sg * 0.05, 0.0, 0.055), 0.008, 0.07, stk_m, v=10, parent=rem)
+        K.sph("digger remote knob", (sg * 0.05, 0.0, 0.095), 0.014, stk_m, seg=12, ring=8, parent=rem)
+    R0 = Vector((SH.x, SH.y, SH.z)) + fw * 0.14 + Vector((0, 0, -0.13))     # at his belly, out in front, in his hands' reach
+    # he works it: jabs it up as each load swings up, eases it down as it tips; glances round at the wall between
+    def rem_at(t):
+        lift = sum(lw_kick(t - (TS[k - 1] + 0.3), 0.22) for k in range(1, 4)) * 0.07
+        dip = sum(lw_kick(t - (TS[k] - 0.42), 0.22) for k in range(1, 4)) * 0.05
+        up_ = 0.08 * W(t, TS[3] - 0.6, 0.4)                  # at the end he lifts it up to his chest
+        return R0 + Vector((0, 0, lift - dip + up_))
     for f in range(1, NF + 8):
         t = (f - 1) / FPS
-        SD = Vector((-TO.y, TO.x, 0))
-        p = (Vector((X0, Y0, Z0)) + TO * (0.05 * W(t, T1, 0.45) + 0.04 * W(t, T2 + 0.15, 0.45))     # (r3e FRAME: 0.15 m nearer the lens put his feet under the bottom edge)     # a step back as it passes the roof, then another
-             + SD * (0.05 * W(t, 0.1, 0.35) - 0.05 * W(t, T2 + 0.3, 0.4) + 0.05 * W(t, TS[2] + 0.15, 0.35))     # (r4b HOLD: a weight shift after still 3)
-             + SD * 0.09 * W(t, 0.27 * DUR, 0.4))     # (r4b/r4d READ: still for 1.6 s on screen; a step toward the lens reads as nothing) a side-step along the yard as the wall climbs
-        yaw = LENS - (41 - 10 * (W(t, 0.25 * DUR, 0.4) - W(t, T2 - 0.1, 0.35)) + 4 * W(t, T2, 0.45) - 45 * W(t, T3, 0.5))     # (r4c READ: 1.77 s still) a step back from it, half round toward us (FACE_MAX 70 on still 2), and in again     # (r3g/r3i FACE: 48 put a still at 75)     # (r3f pre-flight: "he never looks at the wall", "no turn to us") 1-3 turned well round to the digger; 4 right round to us
-        data._kobj(t, loc=tuple(p), rot=math.radians(yaw))
+        rem.location = rem_at(t); rem.rotation_euler = (0.25, 0, YAW); rem.keyframe_insert("location", frame=f); rem.keyframe_insert("rotation_euler", frame=f)
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS
+        bob = -0.025 * sum(lw_kick(t - (TS[k] - 0.3), 0.2) for k in range(1, 4))
+        sway = 0.09 * math.sin(2 * math.pi * t / 1.6)                  # he shifts his weight foot to foot as he works it
+        data._kobj(t, loc=tuple(Vector((X0, Y0, Z0 + bob)) + right * sway), rot=YAW)
         data._plant_feet_here(t, lift=(Z0, Z0))
-    sc.frame_set(1); bpy.context.view_layer.update()
-    def pts(t):
-        sc.frame_set(F(t)); bpy.context.view_layer.update(); M = data.arm.matrix_world
-        fw = data.forward(); rt = Vector((math.cos(data.arm.rotation_euler.z), math.sin(data.arm.rotation_euler.z), 0))
-        return M, fw, rt
-    UP = Vector((0, 0, 1))
-    def arms(tt, want):
-        """want[side] is 'hang', 'hip' or 'thumb'"""
-        M_, fw, rt = pts(tt)
-        for s_, sg in (("L", -1), ("R", 1)):
-            if s_ == "L": continue                                 # his near hand holds the radio all shot (data.reach below)
-            sh = M_ @ data.J[s_]["sh"]; hp = M_ @ data.J[s_]["hip"]; w_ = want.get(s_, "hang")
-            if w_ in ("hip", "hip_out"):
-                data._arm_ik(s_, hp + rt * sg * (0.05 if w_ == "hip" else 0.085) - fw * 0.03 + UP * 0.1, tt, 3.0)     # (r3c: at full stretch the hands hung by his hips: nearer the shoulder, the elbows jut out); data._k(f"hand.{s_}", tt, rot=(0, 0, sg * 20))
-            elif w_ == "open":                                    # (r3e: the thumbs up read as a fist: dropped) hands open at his sides, relieved
-                for bn, r in zip((f"arm.{s_}", f"fore.{s_}", f"hand.{s_}"), data.ARMS["open"](sg)): data._k(bn, tt, rot=r)
-            elif w_ == "whoa":
-                for bn, r in zip((f"arm.{s_}", f"fore.{s_}", f"hand.{s_}"), data.ARMS["whoa"](sg)): data._k(bn, tt, rot=r)
-            elif w_ == "thumb":
-                data._arm_ik(s_, sh + fw * 0.16 + rt * sg * 0.05 - UP * 0.01, tt, 0.4); data._k(f"hand.{s_}", tt, rot=(-85, 0, sg * 15))     # (r3c: out at his side it read as a wave; r3d: this comment had swallowed the fist's turn) in front of his shoulder at chest height, the thumb UP (character.act thumbs_up)
-            else:
-                for bn in (f"arm.{s_}", f"fore.{s_}", f"hand.{s_}"): data._k(bn, tt, rot=data.RELAXED[bn])
-    # 1 watching it work, one hand on his hip
-    for tt in (0.0, T1 - 0.05): arms(tt, {"R": "hip"})
-    # 2 the wall reaches the roof: a step back, looking up at it, hands out: whoa (r3f pre-flight: four near-identical poses)
-    for tt in (T1 + 0.4, TS[1] + 0.1): arms(tt, {"R": "whoa"})
-    arms(TS[1] + 0.45, {"R": "hip"})     # (r4c HOLD 0.87 s) the hand drops to his hip as the wall tops the roof
-    # 3 head up further, leaning back, both hands on his hips
-    for tt in (T2 + 0.45, T3 - 0.05): arms(tt, {"R": "hip_out"})     # (r3t CLIPPING: leaning back, his hand on his hip sank into his coat: further out)
-    # 4 round to us: hands open, a relieved grin
-    for tt in (T3 + 0.5, DUR + 0.5): arms(tt, {"R": "open"})
-    # (coordinator, after r3j BODY "holds nothing, nothing links him to the work": he RADIOS the digger) a hand-held
-    # radio in his near hand the whole shot: at his mouth on stills 1-2, lowered to his chest on 3, down at his side on 4
-    lw_layer(data, "spine", lambda t: (-4 * W(t, T1, 0.4) - 7 * W(t, T2, 0.45) + 11 * W(t, T3, 0.45), 0, 0), 0, DUR + 0.4)     # leaning back further as it climbs
-    lw_layer(data, "chest", lambda t: (-3 * W(t, T1, 0.4) - 4 * W(t, T2, 0.45) + 7 * W(t, T3, 0.45), 0, 0), 0, DUR + 0.4)
-    BK = [lips[k] + Vector((RXS[k], yc + DY, TOPS[k])) for k in range(4)]      # the bucket on each still
-    data.look_at(BK[0], 0.0, max_yaw=20, max_pitch=6, blend=0.0)              # 1 at the bucket (r3g FACE: 75 degrees off the lens at 30)
-    data.look_at(BK[1], T1 + 0.3, max_yaw=30, max_pitch=13, blend=0.35)      # 2 up at it
-    data.look_at(BK[2] - Vector((0, 0, 2.2)), T2 + 0.1, max_yaw=30, max_pitch=12, blend=0.3)     # (r4b HOLD 1.13 s) down the wall's face where the rocks land, then...
-    data.look_at(BK[2], TS[2] - 0.15, max_yaw=30, max_pitch=20, blend=0.35)     # 3 further up (the rest is his lean back: r2ze, the glasses float on a big head pitch)
-    data.look_at(CAM0 + Vector((0, 0, 0.1)), T3 + 0.35, max_yaw=15, max_pitch=8, blend=0.4)     # 4 to us
-    data.perform("happy", T3 + 0.4, hold=DUR - T3, arms=False)                # 4 a happy bounce, his grin (r3f: "not clearly a grin")
-    radio = s2_radio()     # (r3v FLUID f105: solved before his lean and the happy bounce, the hand fell out of reach: solved after them)
-    path = lw_hand(data, "L", [(0.0, (0.12, 0.08, -0.02)), (T1 - 0.15, (0.12, 0.08, -0.02)), (T1 + 0.3, (0.14, 0.04, 0.04)), (T1 + 0.4, (0.14, 0.04, 0.04)), (T2 - 0.1, (0.14, 0.04, 0.04)),     # (r3w: held out it never read as radioing; r3x: at his mouth on still 1 his forearm cut his head; r3y: the spline overshot into it) up by his shoulder on 1, at his mouth on 2     # (r3r CLIPPING: in his face) beside his cheek, clear of it
-                               (T2 + 0.4, (0.15, 0.05, -0.01)), (TS[2], (0.16, 0.04, -0.07)), (T3 - 0.05, (0.12, 0.06, -0.13)), (T3 + 0.45, (0.05, 0.05, -0.14)), (DUR + 1.0, (0.05, 0.05, -0.14))])
-    data.reach("L", path, 0.0, DUR + 1.0, lead=0.05, back=None, elbow_out=1.0)     # (r3z: at 0.5 the elbow flipped at his mouth)
-    data.expression("determined", 0.0, T1 + 0.2, blend=0.15)
-    data.expression("surprised", T1 + 0.2, T3 + 0.2, blend=0.2)
-    data.expression("happy", T3 + 0.2, DUR + 1.0, blend=0.2)
+    lw_layer(data, "spine", lambda t: (4 + 6 * sum(lw_kick(t - (TS[k - 1] + 0.3), 0.22) for k in range(1, 4)) - 9 * W(t, TS[3] - 0.55, 0.35), 0, 0), 0, DUR + 0.6)
+    WALLPT = Vector((S2_TIP[0], S2_TIP[1], 2.5))
+    for k in range(3):                                         # round at the wall going up between the stills, back to us on each
+        data.look_at(WALLPT, TS[k] + 0.25, max_yaw=70, max_pitch=25, blend=0.2)
+        data.look_at(CAM, TS[k] + 0.6, max_yaw=60, max_pitch=20, blend=0.2)
+    data.look_at(CAM, 0.0, max_yaw=60, max_pitch=20, blend=0.0)
+    data.expression("determined", 0.0, TS[3] - 0.45, blend=0.15)
+    data.expression("happy", TS[3] - 0.5, DUR + 1.0, blend=0.2)
+    data.perform("happy", TS[3] - 0.5, hold=DUR - TS[3] + 1.0, arms=False)      # the grin, mouth open, at us
+    for sd in "LR":                                            # his hands ON the box's two ends the whole shot
+        sg = -1 if sd == "L" else 1
+        on = right * (sg * (BW / 2 + 0.015)) + Vector((0, 0, 0.01))
+        data.reach(sd, (lambda t, on=on: rem_at(t) + on), 0.0, DUR + 1.0, lead=0.05, back=None, elbow_out=0.6)
     data.finish()
-    for f in range(1, NF + 8):                                 # held UPRIGHT in his fist, antenna up, its face to us: the fist round its middle
-        sc.frame_set(f); bpy.context.view_layer.update()
-        M = data.arm.matrix_world @ data.pb["hand.L"].matrix
-        radio.location = M.translation + (M.to_3x3() @ Vector((0, 0.045, 0))) - Vector((0, 0, 0.077))
-        aw = radio.location - data.arm.matrix_world.translation; aw.z = 0.0
-        if aw.length > 1e-4: radio.location += aw.normalized() * 0.015      # (r3s CLIPPING: at his side it brushed his coat) on the outer side of his fist
-        radio.rotation_euler = (0.0, 0.0, math.atan2(CAM0.x - radio.location.x, -(CAM0.y - radio.location.y)))
-        radio.keyframe_insert("location", frame=f); radio.keyframe_insert("rotation_euler", frame=f)
-    cam = K.camera(tuple(CAM0), tuple(LOOK0), lens=24.0, fstop=11.0)     # (p2n, r2y: a wider lens: him, the digger and the house side by side, none hiding another)
-    print("S2 CAM", tuple(round(v, 2) for v in CAM0), "look", tuple(round(v, 2) for v in LOOK0), "data", tuple(round(v, 2) for v in data.pos()), flush=True)
-    still = lambda t: (CAM0, LOOK0, data.pos() + Vector((0, 0, 0.5)))
-    lw_cut(cam, still, still, -1.0, -1.0, 24.0, 24.0)
-    return dict(lanes=[], kiosks=[], place="wall_works", light=light, data=data, rest=1, grips=("radio",), cutaway=None,
+    cam = K.camera(tuple(CAM), tuple(LOOK), lens=S2_LENS, fstop=11.0)
+    def cam_at(t):
+        return CAM, LOOK, data.pos() + Vector((0, 0, 0.5))          # LOCKED
+    lw_cut(cam, cam_at, cam_at, -1.0, -1.0, S2_LENS, S2_LENS)
+    print("S2 data", tuple(round(v, 2) for v in data.pos()), "digger", tuple(round(v, 2) for v in base), "poses", [tuple(round(v, 1) for v in p_) for p_ in POSES],
+          "lips", [tuple(round(v, 2) for v in l) for l in lips], flush=True)
+    return dict(lanes=[], kiosks=[], place="wall_works", light=light, data=data, rest=1, grips=("digger remote",), cutaway=None,
                 boxes=[],
-                conseq=[("a digger tips rock onto a wall behind the house, from its knee to over its roof", lambda: [wall["body"]], TS[0], TS[3], {"whole": False})])
+                conseq=[("the digger he works by remote tips rock onto the wall's crest, and the wall behind the house climbs from a low row to well over its roof",
+                         lambda: [wall["body"]], TS[0], TS[3], {"whole": False})])
 
 
 # ====================================================================================================
 # shot3.py
 # ====================================================================================================
-"""BEAT 3: "So when the lava came, it hit the wall and turned away from the town."
+"""BEAT 3: "So when the lava came, it hit the wall, and the wall held."
 
-IN FRONT OF THE WALL, on the lava side. A wide lens low on the black field looking at the wall: its boulder face
-towers across the frame behind him to its crest and the sky. A river of lava comes past him across the field, slams
-into the foot of the face and heaps up; it stops dead against the rock, its crust going dark; he throws his arms up
-and grins at us. The WALL stops it: no hose."""
+ONE LENS ALONG THE WALL (the coordinator, 2026-11-29, after the finished video's judge -- "lava piles up and stops
+against the wall on one side, the town's houses untouched on the other" -- and seven blocked pre-flight sheets: "lens
+on/just above the crest looking ALONG the wall ... The four stills differ by the LAVA"). The lens stands on the crest
+behind him and looks down the wall's length: the wall runs from the bottom of the frame away up its middle; on the left
+is the lava field at its foot, on the right the town's houses, a metre lower, never touched. Data stands on the crest in
+front of the lens, on its town side, braced with both hands on a boulder on the lip, looking down at the lava. The
+glowing front comes across the field; it hits the face below him in a burst of steam; it builds up bright against the
+face, part-way up it; it stops and crusts dark, its cracks still glowing, and he throws his arms wide to us."""
 
 S3_H = 4.4                     # the wall (as built in the works beat)
 S3_CREST = 1.6
-S3_BASE = 8.6
+S3_BASE = 6.4
 S3_FOOT = -S3_BASE / 2         # the outer face's foot (y); the lava field is y < this
-S3_P0 = (-0.65, S3_FOOT - 2.6)  # where he stands: on the field at the wall's foot
-S3_NOSE = (0.95, S3_FOOT + 0.55) # where the river's front meets the face
-S3_SRC = (4.0, -44.0)         # where it comes from: the fissure on the ridge
-S3_WIDE = 0.95                 # the river's half width at its front
+S3_X0, S3_X1 = -52.0, 12.0     # how far the wall runs (x): from far down its length to past the lens
+S3_P0 = (0.0, -0.3)            # where he stands: on the crest's outer half
+S3_CAM = (1.3, -0.3, 0.85)       # the lens: on the crest's outer edge in front of him, just over his head
+S3_YAW, S3_PITCH = -6.0, 13.0  # where it looks: along the wall's length (a touch to the town side), tipped down
+S3_LENS = 24.0
+S3_FX0, S3_FX1 = 6.0, -30.0     # the flow's front along the face (x): from past the lens, beside him, to far down the wall
+S3_HOUSE_Y = (4.75, 10.6)       # the town's two rows of houses (y of their middles)
+S3_ROAD_Y = 7.65               # the town's street between them
 
 
 def s3_face_z(y):
@@ -2036,148 +2073,222 @@ def s3_face_z(y):
 
 
 def s3_ground_z(x, y):
-    """the black lava field outside the wall; inside, the town's ground"""
-    if y > 0.5: return 0.08 * lw_fbm(x * 0.3, y * 0.3, 19) - 1.0 * ease(max(0.0, min(1.0, (y - 4.2) / 1.6)))
+    """the black lava field outside the wall; inside, the town's ground a metre lower"""
+    if y > 0.5: return 0.08 * lw_fbm(x * 0.3, y * 0.3, 19) - 1.0 * ease(max(0.0, min(1.0, (y - 3.1) / 1.2)))
     return 0.2 + 0.07 * lw_fbm(x * 0.3, y * 0.3, 19)
 
 
-def s3_river_d(x, y):
-    """how far (x, y) is from the lava river's centre line (the ridge to the wall's foot)"""
-    ax, ay = S3_NOSE; bx, by = S3_SRC
-    dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
-    u = max(-0.1, min(1.3, ((x - ax) * dx + (y - ay) * dy) / L2))
-    return math.hypot(x - ax - u * dx, y - ay - u * dy)
-
-
-def s3_river(x, y, pad=0.0):
-    return s3_river_d(x, y) < S3_WIDE + 0.5 + pad
+def s3_front_y(x):
+    """where the flow's front comes to rest along the wall: up the foot of the outer face, lobed"""
+    return S3_FOOT + 0.55 + 0.22 * math.sin(0.61 * x + 0.4) + 0.12 * math.sin(1.73 * x)
 
 
 def place_wall_crest():
-    """THE LAVA SIDE OF THE WALL: the black field, the wall's boulder face along it, the
-    river's road in across it."""
-    lw_grid("lava field ground", -30, 30, -50, 30, 90, 110, s3_ground_z, ph_mat("aerial_rocks_02", scale=1.4, tint="#4E4A45", name="lava field rock ground"))   # REAL rock (Poly Haven)
-    wall = earth_wall("earth wall", [(x, 0.0) for x in range(-24, 26, 2)], h=S3_H, crest=S3_CREST, base=S3_BASE, seed=8)
-    off = lambda x, y: s3_river(x, y) or (abs(x - S3_P0[0]) < 0.45 and abs(y - S3_P0[1]) < 0.4)
-    lava_rock("lava field rock", 140, (-12, 12, -30, S3_FOOT - 0.3), s3_ground_z, seed=9, r=(0.1, 0.35), moss=0.0, avoid=off)
-    lava_rock("field block", 420, (-8, 8, -14, S3_FOOT - 0.1), s3_ground_z, seed=19, r=(0.05, 0.22), moss=0.0, avoid=off)   # the field outside the wall: broken black blocks
-    lava_rock("wall face rock", 420, (-9, 10, S3_FOOT + 0.1, -1.0), lambda x, y: max(s3_ground_z(x, y), s3_face_z(y)), seed=27, r=(0.08, 0.26), moss=0.0,
-              avoid=None)       # the black rock it is built of, on its face
-    lava_rock("wall foot rubble", 160, (-7, 9, S3_FOOT - 0.5, S3_FOOT + 0.3), lambda x, y: max(s3_ground_z(x, y), s3_face_z(y)), seed=29, r=(0.06, 0.2), moss=0.0, avoid=off)
+    """THE WALL FROM ITS CREST: the black lava field outside it, the wall running away from the lens, the town's two rows
+    of tin houses and its street inside it, a metre lower."""
+    lw_grid("lava field ground", S3_X0 - 14, S3_X1 + 10, -50, 30, 120, 110, s3_ground_z,
+            ph_mat("aerial_rocks_02", scale=1.4, tint="#4E4A45", name="lava field rock ground"))   # REAL rock (Poly Haven)
+    px, py = S3_P0
+    clear = lambda x, y: abs(x - px) < 0.55 and abs(y - py) < 0.5          # his footing and the lip he packs: no loose stones
+    wall = earth_wall("earth wall", [(x, 0.0) for x in range(int(S3_X0), int(S3_X1) + 1, 2)], h=S3_H, crest=S3_CREST, base=S3_BASE, seed=8,
+                      clear=clear)
+    off = lambda x, y: y > S3_FOOT - 0.3
+    lava_rock("lava field rock", 160, (S3_X0, S3_X1, -30, S3_FOOT - 0.3), s3_ground_z, seed=9, r=(0.1, 0.35), moss=0.0, avoid=off)
+    lava_rock("wall face rock", 260, (-30, S3_X1, S3_FOOT + 0.1, -1.0), lambda x, y: max(s3_ground_z(x, y), s3_face_z(y)), seed=27,
+              r=(0.08, 0.24), moss=0.0, avoid=lambda x, y: abs(x - px) < 0.6 and y > -1.4)      # the black rock it is built of, on its face
+    lava_rock("wall face boulder", 320, (-7.0, 2.5, S3_FOOT + 0.3, -1.0), lambda x, y: max(s3_ground_z(x, y), s3_face_z(y)), seed=29,
+              r=(0.12, 0.3), moss=0.0, avoid=lambda x, y: abs(x - px) < 0.6 and y > -1.4)      # (s3Q EMPTY 23%: the face under the close lens read as a smooth slope) its boulders, near the lens
+    # the town inside it: its street and two rows of painted tin houses facing the wall, untouched
+    K.box("town street", ((S3_X0 + S3_X1) / 2, S3_ROAD_Y, -0.97), (S3_X1 - S3_X0, 2.3, 0.06),
+          ph_mat("asphalt_02", scale=1.6, tint="#55575B", name="town street asphalt"), bev=0.0)
+    houses = []
+    for row, hy in enumerate(S3_HOUSE_Y):
+        x = -2.5 - 1.7 * row; k = 0
+        while x > S3_X0 + 8:
+            w = 3.4 + 0.5 * math.sin(2.1 * k + row); d = 2.9
+            hs = town_house(f"town house {row}_{k}", (x, hy, s3_ground_z(x, hy)), yaw=0.0 if row == 0 else math.pi, w=w, d=d, storeys=1 + ((k + row) % 3 == 0),
+                            roof=ROOFS[(k + 3 * row) % len(ROOFS)], wall=WALLS[(2 * k + row) % len(WALLS)], base=0.3, seed=20 + k + 9 * row)
+            houses.append(hs); x -= w + 1.4; k += 1
+    lw_steam("eruption smoke", (-120.0, -16.0, -6.0), w=16.0, h=34.0, seed=3.3, col=(0.3, 0.29, 0.3), dens=2.5, lean=(0.3, 0.1), rise=1.2, t_end=DUR + 1.0)   # (s3O EMPTY 28%: a bare sky) the eruption's plume down the field, where the flow came from
     def light():
-        k = iceland_light(sun_elev=30, sun_az=-140, sun=3.0, sky=0.4, haze=1.4)
-        ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(20))     # a REAL sky with cloud in it (Poly Haven)
+        k = iceland_light(sun_elev=28, sun_az=-120, sun=3.0, sky=0.45, haze=1.3)
+        ph_sky("kloofendal_48d_partly_cloudy_puresky", strength=0.6, rot=math.radians(200))     # a REAL sky with cloud in it (Poly Haven)
         return k
-    return dict(light=light, wall=wall)
+    return dict(light=light, wall=wall, houses=houses)
 
 
 def shot3():
     """THE WALL HOLDS. See the module's head."""
-    T_HIT = 0.3 * DUR; T_STOP = 0.52 * DUR; T_DARK = 0.66 * DUR; T_SLAP = 0.84 * DUR
     W = lw_win
+    TS = [f_ * DUR for f_ in (0.08, 0.38, 0.68, 0.98)]
+    T_HIT = 0.85                                             # the front hits the face (still 1: coming; still 2: the steam burst)
+    T_FULL = TS[2] - 0.1                                     # built up part-way up the face by still 3
+    T_STOP = T_FULL; T_DARK = TS[3] - 0.15                   # then it stops and crusts dark by still 4
+    T_LET = 2.3; T_UP = 2.55                                 # he comes up off the boulder and throws his arms wide
     P = place_wall_crest()
     light = P["light"]
+    X0, Y0 = S3_P0
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    hit = sc.ray_cast(dg, Vector((X0, Y0, S3_H + 3.0)), Vector((0, 0, -1)))
+    Z0 = (hit[1].z if hit[0] else S3_H) + 0.01
     data = load_data()
-    YAW = math.radians(12)                                   # three-quarter to the lens, which is on the field at his front left
-    X0, Y0 = S3_P0; Z0 = s3_ground_z(X0, Y0) + 0.02
+    CAM0 = Vector((X0 + S3_CAM[0], Y0 + S3_CAM[1], Z0 + S3_CAM[2]))
+    ya, pa = math.radians(S3_YAW), math.radians(S3_PITCH)
+    LOOK0 = CAM0 + 10.0 * Vector((-math.cos(ya) * math.cos(pa), -math.sin(ya) * math.cos(pa), -math.sin(pa)))
+    to_cam = Vector((CAM0.x - X0, CAM0.y - Y0, 0)).normalized()
+    FACE = Vector((math.cos(math.radians(17)), math.sin(math.radians(17)), 0))   # chest to us, a little round to his boulder
+    YAW = math.atan2(FACE.x, -FACE.y)
     data.place(X0, Y0, math.degrees(YAW))
     data.arm.location.z = Z0
     kit = hard_hat(data)
-    # ---- the river: a long band of lava from the ridge, its front as wide as a street, sliding in along its own line
-    ax, ay = S3_NOSE; bx, by = S3_SRC
-    L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L; nx, ny = -uy, ux
+    fw = Vector((math.sin(YAW), -math.cos(YAW), 0)); right = Vector((math.cos(YAW), math.sin(YAW), 0))
+    BASE = Vector((X0, Y0, Z0))
+    # ---- the boulder he braces on: a real scanned one (Poly Haven), hip high, on the lip in front of him
+    sc.frame_set(1); bpy.context.view_layer.update()
+    B0 = BASE + Vector((0.15, 0.16, 0))                          # in front of him on the town side: clear of his legs from the lens
+    bo = ph_model("boulder_01", (B0.x, B0.y, Z0), rot=(0.05, -0.08, 1.1), name="brace boulder")
+    bpy.context.view_layer.update()
+    ms = [c for c in bo.children_recursive if c.type == 'MESH']
+    pts = [c.matrix_world @ Vector(b) for c in ms for b in c.bound_box]
+    span = max(max(q.x for q in pts) - min(q.x for q in pts), max(q.y for q in pts) - min(q.y for q in pts), 1e-3)
+    hgt = max(q.z for q in pts) - min(q.z for q in pts)
+    s_ = 0.34 / span; sz = 0.4 / max(hgt * s_, 1e-3)
+    bo.scale = (s_, s_, s_ * sz)
+    bpy.context.view_layer.update()
+    zmin = min((c.matrix_world @ Vector(b)).z for c in ms for b in c.bound_box)
+    bo.location.z += Z0 - zmin - 0.03                        # sat into the crest, never perched on it
+    bpy.context.view_layer.update()
+    vs = [c.matrix_world @ v.co for c in ms for v in c.data.vertices]
+    tops = {}
+    for sd, sg in (("L", -1), ("R", 1)):
+        want = B0 + right * (sg * 0.08) - (B0 - BASE).normalized() * 0.05
+        ztop = max(q.z for q in vs)
+        up_ = [q for q in vs if q.z > ztop - 0.1]
+        v_ = max((q for q in up_ if (Vector((q.x, q.y, 0)) - Vector((want.x, want.y, 0))).length < 0.06), key=lambda q: q.z,
+                 default=min(up_, key=lambda q: (Vector((q.x, q.y, 0)) - Vector((want.x, want.y, 0))).length))   # a point ON the boulder's own top, his hand's width apart
+        tops[sd] = v_ + Vector((0, 0, 0.02))
+    print("S3 boulder top", tuple(round(v, 2) for v in (tops["L"] - BASE)), tuple(round(v, 2) for v in (tops["R"] - BASE)), flush=True)
+    clear = lambda x, y: (Vector((x, y, 0)) - Vector((X0, Y0, 0))).length < 0.5 or (Vector((x, y, 0)) - Vector((B0.x, B0.y, 0))).length < 0.4
+    lava_rock("crest gravel", 520, (-5.0, X0 + 3.0, -0.75, 0.75), lambda x, y: S3_H + 0.02, seed=41, r=(0.025, 0.07), moss=0.0, avoid=clear)
+    # ---- the flow: a broad sheet of lava across the field, its front coming in and hitting the whole face
     out = []
-    NS = 46
-    for k in range(NS + 1):                                # up one bank, round the front, down the other (counter-clockwise)
-        d = L * (k / NS) ** 1.6; wd = S3_WIDE * (1.0 + 0.03 * d) * (1 + 0.14 * math.sin(d * 0.9 + 1.0) + 0.09 * math.sin(d * 2.3))
-        out.append((ax + ux * d + nx * wd, ay + uy * d + ny * wd))
-    for k in range(NS, -1, -1):
-        d = L * (k / NS) ** 1.6; wd = S3_WIDE * (1.0 + 0.03 * d) * (1 + 0.14 * math.sin(d * 1.1) + 0.09 * math.sin(d * 2.9 + 2.0))
-        out.append((ax + ux * d - nx * wd, ay + uy * d - ny * wd))
-    for k in range(1, 8):                                  # the front itself: a blunt lobed nose
-        a = math.pi * k / 8
-        out.append((ax - nx * S3_WIDE * math.cos(a) - ux * 1.1 * math.sin(a) * (1 + 0.15 * math.sin(5 * a)), ay - ny * S3_WIDE * math.cos(a) - uy * 1.1 * math.sin(a) * (1 + 0.15 * math.sin(5 * a))))
+    for k in range(60):
+        x = S3_FX0 + (S3_FX1 - S3_FX0) * k / 59
+        out.append((x, s3_front_y(x)))
+    out += [(S3_FX1 - 3.0, -12.0), (S3_FX1 - 5.0, -42.0), (S3_FX0 - 4.0, -42.0), (S3_FX0 + 1.5, -11.0)]
     sgn = sum(out[i][0] * out[(i + 1) % len(out)][1] - out[(i + 1) % len(out)][0] * out[i][1] for i in range(len(out)))
     if sgn < 0: out.reverse()
     lm = lava_mat("lava river", heat=2.2, scale=6.0, fresh=0.3)
-    river = lava("lava river", out, z=0.0, thick=0.34, m=lm, seed=7, lumpy=0.2)
-    home = Vector(river.location); RUN = 5.5                # how far out the front is at the start
-    for f in range(1, NF + 1):
-        t = (f - 1) / FPS; u = min(1.0, max(0.0, (t + 0.5) / (T_HIT + 0.5))); back = RUN * (1 - u) ** 1.1      # it comes fast and SLAMS: no easing into the face
-        heap = W(t, T_HIT - 0.05, 0.45)
-        river.location = (home.x + ux * back, home.y + uy * back, 0.16 + 0.05 * heap); river.scale = (1, 1, 1.0 + 0.45 * heap)
-        river.keyframe_insert("location", frame=f); river.keyframe_insert("scale", frame=f)
+    river = lava("lava river", out, z=0.0, thick=0.4, m=lm, seed=7, lumpy=0.22, n=80)
+    home = Vector(river.location); RUN = 8.0                 # still 1: its front a few metres out from the face
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS; u = min(1.0, max(0.0, (t + 0.6) / (T_HIT + 0.6))); back = RUN * (1 - u) ** 1.1
+        river.location = (home.x, home.y - back, 0.16); river.keyframe_insert("location", frame=f)
     lava_flow_key(lm, 0.0, DUR + 0.5, 0.25, axis=1)
-    # broken crust plates heap and tip up against the face along the whole front as it hits
-    cm_ = lava_mat("lava crust block", heat=1.4, scale=1.6, fresh=0.0); rb = lw_random.Random(23); fb = []
-    for k in range(70):
-        along = rb.uniform(-1.0, 1.0); o_ = lw_block("front crust", (0, 0, -6), rb.uniform(0.09, 0.24), cm_, rb, squash=0.55)
-        fb.append((o_, along, rb.uniform(-0.5, 0.35), rb.uniform(-0.4, 0.4), rb.uniform(0, 6.3), rb.uniform(0.0, 0.3)))
-    for f in range(1, NF + 1):
+    # it builds up against the face: a bank of the same lava rising part-way up it, from the hit to still 3
+    bank = [(S3_FX0 + 0.5 + (S3_FX1 - S3_FX0 - 0.5) * k / 40, S3_FOOT - 0.6) for k in range(41)]
+    bank += [(x, S3_FOOT + 1.5) for x, _y in reversed(bank)]
+    sgn = sum(bank[i][0] * bank[(i + 1) % len(bank)][1] - bank[(i + 1) % len(bank)][0] * bank[i][1] for i in range(len(bank)))
+    if sgn < 0: bank.reverse()
+    heap = lava("lava bank", bank, z=0.0, thick=0.5, m=lm, seed=9, lumpy=0.3, n=60)
+    hh = Vector(heap.location)
+    for f in range(1, NF + 8):
         t = (f - 1) / FPS
-        for o_, along, dy_, tilt, spin, lag in fb:
+        heap.location = (hh.x, hh.y, -1.6 + 3.6 * W(t, T_HIT, T_FULL - T_HIT)); heap.keyframe_insert("location", frame=f)
+    # broken crust plates tip up against the face along its front as it hits
+    cm_ = lava_mat("lava crust block", heat=1.4, scale=1.6, fresh=0.0); rb = lw_random.Random(23); fb = []
+    for k in range(110):
+        x_ = rb.uniform(S3_FX1 + 1.0, S3_FX0 - 0.5); o_ = lw_block("front crust", (0, 0, -6), rb.uniform(0.12, 0.3), cm_, rb, squash=0.55)
+        fb.append((o_, x_, rb.uniform(-0.4, 0.4), rb.uniform(-0.4, 0.4), rb.uniform(0, 6.3), rb.uniform(0.0, 0.3)))
+    for f in range(1, NF + 8):
+        t = (f - 1) / FPS
+        lift = 1.6 * W(t, T_HIT, T_FULL - T_HIT)
+        for o_, x_, dy_, tilt, spin, lag in fb:
             on = t >= T_HIT - 0.05 + lag * 0.5; buck = W(t, T_HIT + lag, 0.5)
-            x_ = ax + 0.9 * along; y_ = S3_FOOT + 0.25 + dy_ * (1 - 0.5 * buck) + 0.3 * buck
-            o_.location = (x_, y_, (s3_face_z(y_) + 0.3 + 0.45 * buck * (1 - 0.4 * along * along)) if on else -6.0)
-            o_.rotation_euler = (tilt + 1.0 * buck, 0.5 * buck * along, spin)
+            y_ = s3_front_y(x_) - 0.5 + dy_ * (1 - 0.5 * buck)
+            o_.location = (x_, y_, (s3_face_z(y_) + 0.1 + 0.15 * buck + lift) if on else -6.0)     # riding the lava as it builds, never thrown
+            o_.rotation_euler = (tilt + 1.0 * buck, 0.5 * buck * dy_, spin)
             o_.keyframe_insert("location", frame=f); o_.keyframe_insert("rotation_euler", frame=f)
     heat = lm.node_tree.nodes["lava heat"].inputs[1]; heat_c = cm_.node_tree.nodes["lava heat"].inputs[1]
-    for f in range(1, NF + 1, 2):                           # stopped, it crusts over: its seams go dark
-        t = (f - 1) / FPS; cool = 1 - 0.93 * W(t, T_STOP, T_DARK + 0.5 - T_STOP)
+    for f in range(1, NF + 8, 2):                           # stopped, it crusts over: its seams go dark, its cracks still glow
+        t = (f - 1) / FPS; cool = 1 - 0.85 * W(t, T_STOP, T_DARK - T_STOP)
         heat.default_value = 2.4 * (1 + 0.6 * lw_kick(t - T_HIT, 0.35)) * cool; heat.keyframe_insert("default_value", frame=f)
         heat_c.default_value = 1.5 * cool; heat_c.keyframe_insert("default_value", frame=f)
-    # the heat is LOCAL light: lamps low along the front, on the rock face and on him, never on the lava's own crust
-    glows = [(lw_point(f"lava front glow {k_}", (ax - 0.9 + 0.36 * k_, S3_FOOT - 0.35, 0.8), 0.0, col=(1.0, 0.42, 0.1), r=0.25), 26.0) for k_ in range(6)]
-    steam = lw_steam("front steam", (ax, S3_FOOT + 0.3, 0.7), w=0.8, h=1.8, seed=8.5, col=(0.96, 0.96, 0.96), dens=4.0, lean=(0.3, 0.1), rise=1.6,
-                     keys=[(T_HIT - 0.1, 0.0), (T_HIT + 0.35, 1.0), (T_DARK, 0.7), (DUR + 1.0, 0.35)], t_end=DUR + 1.0)    # steam comes free off the front where it hit wet rock
+    glows = [(lw_point(f"lava front glow {k_}", (x_, S3_FOOT - 0.6, 1.0), 0.0, col=(1.0, 0.42, 0.1), r=0.4), 90.0) for k_, x_ in enumerate(range(-26, 5, 3))]
+    steam = [lw_steam(f"front steam {k_}", (x_, S3_FOOT + 0.4, 0.8), w=1.6, h=3.6, seed=8.5 + k_, col=(0.96, 0.96, 0.96), dens=1.4, lean=(0.1, 0.25), rise=1.6,
+                      keys=[(T_HIT - 0.1, 0.0), (T_HIT + 0.3, 1.0), (T_HIT + 1.0, 0.35), (DUR + 1.0, 0.25)], t_end=DUR + 1.0) for k_, x_ in enumerate((-9.0, -14.0, -20.0))]
     try:
         gc = bpy.data.collections.new("glow receivers"); bpy.context.scene.collection.children.link(gc)
-        for o_ in [river] + [b[0] for b in fb] + ([steam] if hasattr(steam, "name") else []): gc.objects.link(o_)
+        for o_ in [river, heap] + [b[0] for b in fb]: gc.objects.link(o_)
         for co_ in gc.collection_objects: co_.light_linking.link_state = 'EXCLUDE'
         for l_, _e in glows: l_.light_linking.receiver_collection = gc
     except Exception as e_:
         print("S3 light linking unavailable:", e_, flush=True)
-    for f in range(1, NF + 1, 2):
+    for f in range(1, NF + 8, 2):
         t = (f - 1) / FPS
         for l_, e_ in glows:
-            l_.data.energy = e_ * W(t, T_HIT - 0.25, 0.4) * (1 - 0.93 * W(t, T_STOP, T_DARK + 0.5 - T_STOP)); l_.data.keyframe_insert("energy", frame=f)
-    # ---- him: braced at the foot watching it come, a flinch as it slams in, a look, then both arms up
-    for f in range(1, NF + 1):
+            l_.data.energy = e_ * (0.25 + 0.75 * W(t, T_HIT - 0.25, 0.4)) * (1 - 0.8 * W(t, T_STOP, T_DARK - T_STOP)); l_.data.keyframe_insert("energy", frame=f)
+    # ---- him: braced on the boulder, looking down at the lava; the hit jolts him; he slaps the boulder as it
+    # builds up; it stops; he steps off the boulder toward us and throws his arms wide
+    LAVA_AT = Vector((X0 + 3.0, S3_FOOT - 0.3, 1.2))           # the lava below him on his left, at the face's foot
+    T_STEP0, T_STEP1 = T_LET, T_LET + 0.5                    # he steps off the boulder, toward us (real steps)
+    STEP = Vector((CAM0.x - X0, CAM0.y - Y0, 0)).normalized()
+    YAW_W = math.atan2(STEP.x, -STEP.y)
+    STEP = STEP * 0.24
+    for f in range(1, NF + 8):
         t = (f - 1) / FPS
-        z_ = -0.07 * W(t, 0.1, 0.4) * (1 - W(t, T_STOP, 0.4)) + 0.05 * lw_kick(t - T_HIT, 0.2) + 0.04 * lw_kick(t - T_SLAP, 0.25)   # knees bent, braced; a jolt at the hit
-        y_ = -0.07 * W(t, T_HIT - 0.05, 0.25) - 0.04 * W(t, T_SLAP - 0.5, 0.45)                    # a step back against the wall at the hit, another to lean on it
-        x_ = -0.05 * W(t, T_HIT, 0.3) + 0.2 * W(t, T_SLAP - 0.5, 0.45) + 0.04 * math.sin(2 * math.pi * t / 1.1) * (1 - W(t, T_HIT - 0.2, 0.3))
-        data._kobj(t, loc=(X0 + x_, Y0 + y_, Z0 + z_), rot=YAW + math.radians(26) * W(t, T_HIT - 0.45, 0.4) - math.radians(22) * W(t, T_STOP + 0.1, 0.5))
-        data._plant_feet_here(t, lift=(Z0, Z0))
-    lw_layer(data, "spine", lambda t: (10 * W(t, 0.1, 0.4) * (1 - W(t, T_HIT - 0.1, 0.2)) - 18 * lw_kick(t - T_HIT, 0.3) - 8 * W(t, T_SLAP - 0.2, 0.4), 0, 0), 0, DUR + 0.4)
-    CAM0 = Vector((-0.8, S3_FOOT - 4.3, Z0 + 0.85)); LOOK0 = CAM0 + Vector((0.25, 0.97, 0.08))
-    FRONT = Vector((ax, S3_FOOT, 0.9))
-    data.look_at(Vector((X0 + 0.9, Y0 - 0.6, 0.3)), 0.0, max_yaw=18, max_pitch=16, blend=0.0)       # at it coming across the field
-    data.look_at(FRONT, T_HIT - 0.1, max_yaw=20, max_pitch=14, blend=0.2)
-    data.look_at(CAM0, T_STOP + 0.2, max_yaw=55, max_pitch=40, blend=0.3)
-    data.expression("alarmed", 0.0, T_SLAP - 0.3, blend=0.12)
-    data.expression("pleased", T_SLAP - 0.25, DUR + 1.0, blend=0.25)
-    sides = sorted("LR", key=lambda s_: -acts._shoulder(data, s_).x)          # sides[0] is the arm toward the lava, sides[1] toward the wall
-    WHOA = lambda sg: ((-16, 0, -sg * 18), (-20, 0, -sg * 40), (-10, sg * -12, -sg * 15))
-    UP = lambda sg: ((-58, 0, -sg * 12), (-48, 0, -sg * 22), (-10, sg * -12, -sg * 15))
-    LOW = lambda sg: ((-2, 0, -sg * 26), (-38, 0, -sg * 16), (-10, sg * -30, -sg * 10))
-    for sd in sides:
+        j = lw_kick(t - T_HIT, 0.2)
+        z_ = -0.04 * j - 0.03 * lw_kick(t - 1.15, 0.24) - 0.05 * (1 - W(t, T_LET, 0.3)) + 0.03 * lw_kick(t - T_UP - 0.1, 0.22)
+        p_ = BASE + Vector((0, 0, z_)) + fw * (-0.015 * j + 0.03 * W(t, 0.1, 0.6)) + right * (0.04 * math.sin(math.pi * W(t, 1.25, 0.8)) - 0.04 * math.sin(math.pi * W(t, 0.15, 0.7)))
+        u_ = W(t, T_STEP0, T_STEP1 - T_STEP0)
+        p_ = p_ + STEP * u_ + Vector((0, 0, 0.012 * math.sin(math.pi * u_)))
+        data._kobj(t, loc=tuple(p_), rot=YAW + (YAW_W - YAW) * u_)
+        if t <= T_STEP0 or t >= T_STEP1: data._plant_feet_here(t, lift=(Z0, Z0))
+    # the step itself: left foot then right, each lifted and set down on the crest, never sliding
+    ank = {}
+    for tt in (T_STEP0, T_STEP1):
+        sc.frame_set(F(tt)); bpy.context.view_layer.update(); M_ = data.arm.matrix_world
+        for sd in "LR":
+            a_ = M_ @ data.J[sd]['an']; a_.z = data.J[sd]['an'].z * 0.2 + Z0; ank[(sd, tt)] = a_
+    half = (T_STEP1 - T_STEP0) / 2
+    for f in range(F(T_STEP0) + 1, F(T_STEP1)):
+        t = (f - 1) / FPS
+        for sd, t0_ in (("L", T_STEP0), ("R", T_STEP0 + half)):
+            u = min(1.0, max(0.0, (t - t0_) / half))
+            a_ = ank[(sd, T_STEP0)].lerp(ank[(sd, T_STEP1)], ease(u)) + Vector((0, 0, 0.03 * math.sin(math.pi * u)))
+            data._leg_ik(sd, a_, t)
+    lw_layer(data, "spine", lambda t: ((8 + 9 * W(t, 0.05, 0.7) + 6 * W(t, T_HIT, 0.3) + 6 * lw_kick(t - T_HIT, 0.2) - 6 * W(t, T_STOP, 0.4)) * (1 - 0.7 * W(t, T_LET, 0.35)), 0, 0), 0, DUR + 0.6)
+    data.look_at(LAVA_AT + Vector((-0.5, -3.0, -0.8)), 0.0, max_yaw=60, max_pitch=26, blend=0.0)      # 1 down at the front coming
+    data.look_at(LAVA_AT + Vector((0.0, -1.5, -0.5)), 0.45, max_yaw=60, max_pitch=26, blend=0.3)
+    data.look_at(LAVA_AT, T_HIT - 0.15, max_yaw=60, max_pitch=26, blend=0.2)                           # 2, 3 down at it hitting, building
+    data.look_at(CAM0, T_LET + 0.05, max_yaw=60, max_pitch=35, blend=0.4)                              # 4 round to us (s3f2: turning his chest while both hands were still on the boulder threw the left arm out of reach)
+    data.expression("worried", 0.0, T_HIT, blend=0.12)
+    data.expression("determined", T_HIT, T_LET - 0.1, blend=0.12)
+    data.expression("happy", T_LET - 0.1, DUR + 1.0, blend=0.25)
+    for sd in "LR":
+        up = (lambda t: 0.0) if sd == "L" else (lambda t: math.sin(math.pi * W(t, 1.15, 0.65)))      # his right hand lifts and slaps down on the boulder as it builds
+        data.reach(sd, (lambda t, sd=sd, up=up: tops[sd] + Vector((0, 0, 0.11 * up(t))) - (B0 - BASE).normalized() * (0.05 * up(t))), 0.0, T_LET, lead=0.05, back=None, elbow_out=0.7)
+    for sd in "LR":                                          # then his arms thrown wide, out to his sides at his shoulders
         sg = -1 if sd == "L" else 1
-        seq = (WHOA, LOW, UP, WHOA, WHOA, UP, UP) if sd == sides[0] else (LOW, WHOA, UP, WHOA, LOW, UP, UP)
-        for tk, pose in zip((0.0, 0.5 * T_HIT, T_HIT + 0.05, T_HIT + 0.5, T_DARK, T_SLAP, DUR + 0.5), seq):
-            for bn, r in zip((f"arm.{sd}", f"fore.{sd}", f"hand.{sd}"), pose(sg)): data._k(bn, tk, rot=r)
+        sc.frame_set(F(T_UP + 0.5)); bpy.context.view_layer.update()
+        sh_ = data.arm.matrix_world @ data.pb[f"arm.{sd}"].head
+        rt_ = Vector((math.cos(YAW_W), math.sin(YAW_W), 0)); fw_ = Vector((rt_.y, -rt_.x, 0))
+        mid = sh_ + rt_ * (sg * 0.05) + fw_ * 0.16 + Vector((0, 0, -0.1))       # up off the boulder in front of his chest, each hand on its own side
+        wide = sh_ + rt_ * (sg * 0.11) + fw_ * 0.14 + Vector((0, 0, 0.02))      # then wide open to us
+        data.reach(sd, (lambda t, mid=mid: mid), T_LET + 0.25, T_LET + 0.3, lead=0.25, back=None, elbow_out=0.5)
+        data.reach(sd, (lambda t, wide=wide: wide), T_LET + 0.75, DUR + 1.0, lead=0.45, back=None, elbow_out=0.4)
+    data.perform("happy", T_UP, hold=DUR - T_UP + 0.6, arms=False)
     data.finish()
-    CAM, LOOK = compose.frame_data(data, CAM0, LOOK0, 24.0, face_at=(0.33, 0.47), height=0.35, t=T_HIT)
-    cam = K.camera(tuple(CAM), tuple(LOOK), lens=24.0, fstop=11.0)
-    print("S3 CAM", tuple(round(v, 2) for v in CAM), "data", tuple(round(v, 2) for v in data.pos()), flush=True)
+    cam = K.camera(tuple(CAM0), tuple(LOOK0), lens=S3_LENS, fstop=11.0)
     def cam_at(t):
-        shake = Vector((0.02 * math.sin(2 * math.pi * 13 * t), 0, 0.015 * math.sin(2 * math.pi * 17 * t))) * lw_kick(t - T_HIT, 0.3) * 2
-        return CAM + shake, LOOK + shake, data.pos() + Vector((0, 0, 0.5))
-    lw_cut(cam, cam_at, cam_at, -1.0, -1.0, 24.0, 24.0)
-    return dict(lanes=[], kiosks=[], place="wall_crest", light=light, data=data, rest=1, grips=(), cutaway=None,
+        return CAM0, LOOK0, data.pos() + Vector((0, 0, 0.5))          # LOCKED
+    lw_cut(cam, cam_at, cam_at, -1.0, -1.0, S3_LENS, S3_LENS)
+    print("S3 CAM", tuple(round(v, 2) for v in CAM0), "data", tuple(round(v, 2) for v in data.pos()), "Z0", round(Z0, 2), "stills", [round(t, 2) for t in TS], flush=True)
+    return dict(lanes=[], kiosks=[], place="wall_crest", light=light, data=data, rest=1, grips=("brace boulder",), cutaway=None,
                 boxes=[],
-                conseq=[("the lava river comes across the field and slams into the wall's face, heaping up", lambda: [river] + [b[0] for b in fb], T_HIT - 0.3, T_STOP, {"whole": False}),
-                        ("it stops dead against the rock and its crust goes dark", lambda: [river], T_STOP, DUR, {"whole": False})])
+                conseq=[("the lava comes across the field and hits the wall's outer face, building up part-way up it", lambda: [river, heap] + [b[0] for b in fb], T_HIT - 0.4, T_FULL, {"whole": False}),
+                        ("it stops against the wall and its crust goes dark", lambda: [river, heap], T_STOP, DUR, {"whole": False})])
 
 
 # ====================================================================================================

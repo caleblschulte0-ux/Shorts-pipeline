@@ -1,5 +1,5 @@
 {
- "note": "Written 2026-11-26 from shots 3, 4 and 5 AS THEY PASSED the board (71, 72, 72): the plan they would have started from. Shots 1 and 2 were written 2026-11-26 by the session restaging them (not yet passed).",
+ "note": "Written 2026-11-26 from shots 3, 4 and 5 AS THEY PASSED the board (71, 72, 72): the plan they would have started from. Shots 1, 2 and 3 were rewritten 2026-11-29 for the restaging after the finished video's judge (not yet passed).",
  "shots": [
   {
    "prop": "eruption",
@@ -7,180 +7,180 @@
     {
      "name": "eruption",
      "objects": [
-      "ridge smoke",
-      "fissure glow",
       "lava fountain",
-      "eruption plume"
+      "eruption plume",
+      "eruption ash billow",
+      "fissure glow",
+      "ridge lava river",
+      "ridge lava front",
+      "street end lava"
      ],
      "whole": false,
-     "built_as": "the volcano on the ridge over the town: thin smoke rising off it first, then a glowing slot of lava along its top, a lava fountain bursting up out of it, a huge black ash plume over it"
-    },
-    {
-     "name": "houses",
-     "objects": [
-      "town house"
-     ],
-     "whole": false,
-     "built_as": "Grindavik's low painted houses with coloured tin roofs down both sides of the main street"
+     "built_as": "a lava fountain on the ridge right behind the town: opaque glowing orange-yellow clots of molten rock with dark crust thrown up off a fissure and falling back, grey-brown ash over it, and the lava river that runs from it down the ridge and pools across the end of the street"
     },
     {
      "name": "cars",
      "objects": [
-      "getaway car"
+      "fleeing car"
+     ],
+     "whole": false,
+     "built_as": "four hatchback cars with headlights, number plates, mirrors, wipers and wheels, parked along the right kerb of the street"
+    },
+    {
+     "name": "suitcase",
+     "objects": [
+      "suitcase"
      ],
      "whole": true,
-     "built_as": "one small red hatchback parked at the kerb up the main street; its lamps come on at the glow, then it pulls out and speeds down the street toward the lens, past him, dust behind it"
+     "held": true,
+     "built_as": "a blue canvas suitcase with a rubber handle, rubber corner caps and two metal clasps"
+    },
+    {
+     "name": "town",
+     "objects": [
+      "town house",
+      "town sign"
+     ],
+     "whole": false,
+     "built_as": "Grindavik's low painted houses with coloured tin roofs and lit windows down both sides of the main street, and the white GRINDAVÍK town sign on two posts by the road"
     }
    ],
    "framing": "close",
    "data": {
     "stands": "in front of",
     "side": "left",
-    "frame_h": 0.36
+    "frame_h": 0.33
    },
-   "action": "the ridge behind the town glows orange",
-   "consequence": "the ridge erupts in a tall lava fountain",
-   "says_still": 3,
+   "action": "a lava river runs down the ridge toward the town",
+   "consequence": "the lava reaches the end of the street",
+   "says_still": 2,
    "unseen": [
     {
      "word": "keeps",
-     "why": "how"
-    },
-    {
-     "word": "everyone",
      "why": "how"
     }
    ],
    "stills": [
     {
      "event": "before",
-     "shows": "low in the main street of the Icelandic town: painted houses with tin roofs, a car parked at the kerb up the street, the dark ridge over the town smokes; Data stands centred in the street facing us, calm",
-     "hands": "free",
+     "shows": "low in Grindavik's main street: a fissure erupts in a lava fountain on the ridge right behind the houses, the GRINDAVÍK sign by the road, cars parked down the street; Data near us at the left, suitcase in hand, turns his head to it, shocked",
+     "hands": "suitcase",
      "new": [],
      "visible": [
       {
        "prop": "eruption",
-       "as": "the dark ridge over the town smokes"
+       "as": "a fissure erupting in a lava fountain on the ridge right behind the houses"
       },
       {
-       "prop": "houses",
-       "as": "the painted tin-roofed houses of one Icelandic town"
+       "prop": "town",
+       "as": "the painted tin-roofed houses of Grindavik, one Icelandic town, and its town sign"
       },
       {
        "prop": "cars",
-       "as": "a car parked at the kerb up the street"
+       "as": "cars parked down the street"
       },
       {
        "prop": "data",
-       "as": "Data in his hard hat in the street, calm"
+       "as": "Data in his hard hat, his suitcase in his hand, turning his head to it, shocked"
       }
      ]
     },
     {
      "event": "action",
-     "shows": "the ridge behind the town glows orange along its top; Data's head and shoulders turn toward it, arms down; the parked car's headlights come on",
-     "hands": "free",
+     "shows": "a bright lava river runs down the ridge toward the town; the cars pull out, headlights on, and stream down the street past him; everyone had to run; he turns back from the road, suitcase in hand",
+     "hands": "suitcase",
      "new": [
       {
        "what": "eruption",
-       "how": "lights",
-       "cause": "lava breaks out along the ridge"
+       "how": "comes",
+       "cause": "lava pours from the fountain's fissure and runs down the ridge"
       },
       {
        "what": "cars",
-       "how": "lights",
-       "cause": "its driver starts it as the ridge glows"
+       "how": "moves",
+       "cause": "the town's people drive away from the eruption"
       },
       {
        "what": "data",
        "how": "pose",
-       "cause": "he turns his head and shoulders to the glow"
+       "cause": "he turns back from the road as the cars stream past"
       }
      ],
      "visible": [
       {
        "prop": "eruption",
-       "as": "the ridge glows orange over the roofs"
+       "as": "a lava river runs down the ridge from the volcano right beside the town"
       },
       {
        "prop": "cars",
-       "as": "the parked car, headlights on"
+       "as": "everyone had to run: the cars flee down the street past him"
       },
       {
        "prop": "data",
-       "as": "he turns toward the glow"
+       "as": "he turns back from the road, his suitcase in his hand"
       }
      ]
     },
     {
      "event": "result",
-     "shows": "the volcano on the ridge erupting right beside the town in a tall lava fountain under a black plume; Data recoils, knees bent, arms up, mouth open, looking round at the car; the car pulls out into the street, dust behind it",
-     "hands": "free",
+     "shows": "the lava reaches the end of the street, glowing on the far houses; the last car goes past; he walks toward us with his suitcase, looking back over his shoulder",
+     "hands": "suitcase",
      "new": [
       {
        "what": "eruption",
-       "how": "grows",
-       "cause": "the lava fountain erupts out of the ridge"
+       "how": "fills",
+       "cause": "the lava river runs on to the end of the street and spreads across it"
       },
       {
        "what": "cars",
-       "how": "moves",
-       "cause": "it speeds out of town away from it"
+       "how": "goes",
+       "cause": "the last car drives away down the street"
       },
       {
        "what": "data",
        "how": "pose",
-       "cause": "he recoils from it"
+       "cause": "he walks toward us, looking back over his shoulder"
       }
      ],
      "visible": [
       {
        "prop": "eruption",
-       "as": "the volcano erupts right beside the town in a tall lava fountain"
-      },
-      {
-       "prop": "cars",
-       "as": "the car pulls out into the street, dust behind it"
+       "as": "the lava at the end of the street, glowing on the far houses"
       },
       {
        "prop": "data",
-       "as": "Data recoils, arms up"
+       "as": "he leaves with his suitcase, walking toward us, looking back"
       }
      ]
     },
     {
      "event": "reaction",
-     "shows": "the black plume fills the top of the sky over the town; the car speeds down the street toward us, past him, dust trailing; Data, stumbled sideways out of the car's side of the street, turns to us wide-eyed, hands out",
-     "hands": "free",
+     "shows": "the street empty and every window dark, lava pooled across the far end of the road; he faces us, scared, the suitcase hugged to his chest",
+     "hands": "suitcase",
      "new": [
       {
-       "what": "eruption",
-       "how": "grows",
-       "cause": "the ash plume climbs off the fountain"
-      },
-      {
-       "what": "cars",
-       "how": "moves",
-       "cause": "it speeds out of town"
+       "what": "town",
+       "how": "darkens",
+       "cause": "the lava cuts the town's power and every window goes dark"
       },
       {
        "what": "data",
        "how": "pose",
-       "cause": "he turns to us wide-eyed"
+       "cause": "he stops, faces us and hugs his suitcase to his chest"
       }
      ],
      "visible": [
       {
        "prop": "eruption",
-       "as": "the lava fountain under a black plume filling the sky"
+       "as": "lava pooled across the far end of the empty street"
       },
       {
-       "prop": "cars",
-       "as": "everyone had to run: a car speeds out of town past him, dust trailing"
+       "prop": "town",
+       "as": "the houses with every window dark"
       },
       {
        "prop": "data",
-       "as": "Data, still crouched, wide-eyed at us, hands out"
+       "as": "scared, facing us, his suitcase hugged to his chest"
       }
      ]
     }
@@ -195,17 +195,15 @@
       "earth wall"
      ],
      "whole": false,
-     "built_as": "a long bank of heaped black lava boulders, loose rubble along its crest, running the full width behind the house"
+     "built_as": "a long bank of heaped grey-black lava boulders, rubble along its crest, running across behind the house; it rises from a low row to well over the roof"
     },
     {
      "name": "house",
      "objects": [
-      "town house by the wall",
-      "iceland flag",
-      "flag pole"
+      "town house by the wall"
      ],
-     "whole": true,
-     "built_as": "a painted tin house at the town's real size, red tin roof and chimney, its gable end to us, its back to the wall, Iceland's flag on a short pole at its corner"
+     "whole": false,
+     "built_as": "a painted tin house at the town's real size, red tin roof, its front to us, its back right against the wall's foot"
     },
     {
      "name": "digger",
@@ -213,160 +211,140 @@
       "digger"
      ],
      "whole": false,
-     "built_as": "a yellow tracked digger on the wall's crest, riding up with it, tipping a bucket of boulders over the lip onto the wall's face"
+     "built_as": "a big yellow tracked digger beside the house, its arm up over the wall's crest tipping buckets of boulders onto it"
     },
     {
-     "name": "radio",
+     "name": "remote",
      "objects": [
-      "radio"
+      "digger remote"
      ],
      "whole": true,
      "held": true,
-     "built_as": "a black hand-held radio with a short antenna, matte plastic, in his hand the whole shot"
+     "built_as": "a small yellow remote control for the digger: a plastic handset with two little control sticks on top, held in both his hands"
     }
    ],
    "framing": "close",
    "data": {
-    "stands": "beside",
+    "stands": "in front of",
     "side": "left",
-    "frame_h": 0.36
+    "frame_h": 0.34
    },
-   "action": "his digger tips rock onto a wall behind a house",
-   "consequence": "the rock wall rises taller than the roof",
+   "action": "his digger tips a bucket of rock onto the wall",
+   "consequence": "the rock wall behind the house rises taller than its roof",
    "says_still": 3,
    "stills": [
     {
      "event": "before",
-     "shows": "a painted tin house; behind it a knee-high bank of black boulders, a big digger on it tipping a bucket of rock over its lip; the radio up in his hand, his other hand on his hip",
-     "hands": "radio",
+     "shows": "Data in the yard holding the digger's remote box, facing us; behind him the big digger tips a bucket of rock onto a low row of wall behind a tin house",
+     "hands": "remote",
      "new": [],
      "visible": [
       {
-       "prop": "house",
-       "as": "a painted tin house in Iceland, the Icelandic flag flying by it"
-      },
-      {
-       "prop": "wall",
-       "as": "a knee-high bank of black rock boulders behind it"
+       "prop": "data",
+       "as": "Data in his hard hat holding a remote box in both hands"
       },
       {
        "prop": "digger",
-       "as": "a big digger on the bank, its bucket tipping rock at the lip"
+       "as": "a yellow digger, its bucket down tipping rock onto the wall's low row"
       },
       {
-       "prop": "data",
-       "as": "the driver in his hard hat, a radio up in his hand, a hand on his hip"
+       "prop": "wall",
+       "as": "a low row of rock behind the house"
+      },
+      {
+       "prop": "house",
+       "as": "a painted tin house in Iceland"
       }
      ]
     },
     {
      "event": "action",
-     "shows": "the digger tips rock onto the wall behind the house; it rises up to the roof; he steps back and radios it, looking up, his other hand out",
-     "hands": "radio",
+     "shows": "the bucket swings back over and tips another load: the wall is up to the house's eaves; he glances round to watch it",
+     "hands": "remote",
      "new": [
       {
        "what": "wall",
        "how": "grows",
-       "cause": "the digger tips boulders onto it"
-      },
-      {
-       "what": "digger",
-       "how": "rises",
-       "cause": "it rides up on the wall it builds"
-      },
-      {
-       "what": "data",
-       "how": "pose",
-       "cause": "he steps back and radios it, his other hand out"
+       "cause": "the digger tips rock onto it"
       }
      ],
      "visible": [
       {
-       "prop": "digger",
-       "as": "the digger tips a bucket of rock onto it: Iceland built it"
+       "prop": "wall",
+       "as": "the rock wall up to the house's eaves"
       },
       {
-       "prop": "wall",
-       "as": "the rock wall rises up to the roof"
+       "prop": "digger",
+       "as": "its bucket tipping rock onto the wall"
       },
       {
        "prop": "house",
-       "as": "the house's roof"
+       "as": "the house in front of the wall"
       },
       {
        "prop": "data",
-       "as": "he radios it, the radio at his mouth, his other hand out"
+       "as": "he works the digger from the remote box in his hands, jabbing it up"
       }
      ]
     },
     {
      "event": "result",
-     "shows": "the rock wall over the roof, the digger on its crest tipping rock, boulders falling down its face; he leans back, the radio lowered to his chest, a hand on his hip, looking up",
-     "hands": "radio",
+     "shows": "the rock wall behind the house rises level with its roof, the bucket tipping on its crest",
+     "hands": "remote",
      "new": [
       {
        "what": "wall",
        "how": "grows",
-       "cause": "the digger keeps tipping boulders onto it"
-      },
-      {
-       "what": "digger",
-       "how": "rises",
-       "cause": "it rides up on the crest"
-      },
-      {
-       "what": "data",
-       "how": "pose",
-       "cause": "he lowers the radio to his chest, a hand on his hip"
+       "cause": "the digger keeps tipping rock onto it"
       }
      ],
      "visible": [
       {
        "prop": "wall",
-       "as": "the rock wall over the roof, taller and taller: Iceland built it"
+       "as": "Iceland built it: the rock wall behind the house rises level with its roof"
+      },
+      {
+       "prop": "digger",
+       "as": "its bucket tipping rock on the crest"
       },
       {
        "prop": "house",
        "as": "the house's roof under it"
       },
       {
-       "prop": "digger",
-       "as": "the digger on its crest, rocks falling from its bucket"
-      },
-      {
        "prop": "data",
-       "as": "the radio lowered to his chest, a hand on his hip, looking up"
+       "as": "he holds the remote box"
       }
      ]
     },
     {
      "event": "reaction",
-     "shows": "the rock wall stands taller than the house's roof, the digger on its crest still tipping rock, sky above; he turns to us, grinning, the radio at his side, his other hand open",
-     "hands": "radio",
+     "shows": "the finished wall stands well over the roof, the bucket tipping its last load; he grins at us",
+     "hands": "remote",
      "new": [
       {
-       "what": "digger",
-       "how": "moves",
-       "cause": "it drives along the crest and tips another bucket"
+       "what": "wall",
+       "how": "grows",
+       "cause": "the last load finishes it"
       },
       {
        "what": "data",
        "how": "pose",
-       "cause": "he turns to us, grinning, the radio at his side"
+       "cause": "he lifts the remote up to his chest, leans back and grins at us"
       }
      ],
      "visible": [
       {
        "prop": "wall",
-       "as": "the wall stands taller than the roof: taller than the house"
+       "as": "a finished wall of rock that stands taller than a house"
       },
       {
-       "prop": "digger",
-       "as": "the digger on its crest tipping rock, sky above it"
+       "prop": "house",
+       "as": "the house right against its foot"
       },
       {
        "prop": "data",
-       "as": "he turns to us, grinning, the radio at his side, his other hand open"
+       "as": "he grins at us"
       }
      ]
     }
@@ -379,137 +357,162 @@
      "name": "lava river",
      "objects": [
       "lava river",
+      "lava bank",
       "front crust"
      ],
      "whole": false,
-     "built_as": "a river of glowing lava under a broken black crust, crust plates heaping at its front"
+     "built_as": "a broad sheet of glowing lava under a broken black crust coming across the field at the foot of the wall's outer face, building up bright against the face"
     },
     {
      "name": "earth wall",
      "objects": [
       "earth wall",
-      "wall face rock"
+      "crest gravel",
+      "brace boulder"
      ],
      "whole": false,
-     "built_as": "a wall of piled black lava boulders, its face of broken rock"
+     "built_as": "the wall of piled black lava boulders seen from just over its crest, running away down the middle of the frame; a scanned boulder on the crest that Data braces on"
+    },
+    {
+     "name": "houses",
+     "objects": [
+      "town house"
+     ],
+     "whole": false,
+     "built_as": "the town's painted tin houses in rows on the wall's inner side, on the right, out of the lava's light"
     }
    ],
    "framing": "close",
    "data": {
     "stands": "in front of",
-    "side": "left",
-    "frame_h": 0.35
+    "side": "right",
+    "frame_h": 0.38
    },
-   "action": "a river of glowing lava slams into the foot of the wall beside him",
-   "consequence": "the lava stops dead against the rock, its crust going dark",
-   "says_still": 3,
+   "action": "the lava comes across the field and hits the wall's outer face below him",
+   "consequence": "the lava builds up against the face and stops, its crust going dark, the houses untouched",
+   "says_still": 1,
    "stills": [
     {
      "event": "before",
-     "shows": "he stands braced in front of the wall as a river of glowing lava comes across the black field at it",
-     "hands": "free",
+     "shows": "from his crest, looking along the wall: on the left a glowing lava front comes across the field towards the wall's foot; on the right the town's houses; Data braced on a boulder, looking down at it",
+     "hands": "earth wall",
      "new": [],
      "visible": [
       {
-       "prop": "data",
-       "as": "the driver in his hard hat stands braced in front of the wall"
+       "prop": "lava river",
+       "as": "when the lava came: a glowing front beside him, reaching for the wall's foot across the dark field"
       },
       {
        "prop": "earth wall",
-       "as": "the black boulder face of the wall, rock to its foot"
+       "as": "the wall he stands on, running away down the middle"
       },
       {
-       "prop": "lava river",
-       "as": "a river of glowing lava comes across the black field"
+       "prop": "houses",
+       "as": "the town's houses on the other side"
+      },
+      {
+       "prop": "data",
+       "as": "he braces both hands on a boulder, looking down at the lava"
       }
      ]
     },
     {
      "event": "action",
-     "shows": "the river of glowing lava slams into the foot of the boulder face of the wall beside him and builds up against it, steam rising off it",
-     "hands": "free",
+     "shows": "the lava hits the wall's face below him in a burst of steam; he braces on the boulder, looking down at it; the houses untouched",
+     "hands": "earth wall",
      "new": [
       {
        "what": "lava river",
        "how": "moves",
-       "cause": "it runs in across the field and hits the wall"
+       "cause": "it flows in and hits the wall's face"
       },
       {
        "what": "data",
        "how": "pose",
-       "cause": "he flinches from the hit"
+       "cause": "the hit jolts him and he braces harder"
       }
      ],
      "visible": [
       {
-       "prop": "data",
-       "as": "he flinches beside it"
-      },
-      {
        "prop": "lava river",
-       "as": "when the lava came it hit the wall: it slams into the foot of the face and builds up against it, steam rising"
+       "as": "it hit the wall's face below him, steam bursting off it"
       },
       {
        "prop": "earth wall",
-       "as": "the wall it slams against"
+       "as": "the wall it hits"
+      },
+      {
+       "prop": "data",
+       "as": "he braces both hands on the boulder, looking down at it"
+      },
+      {
+       "prop": "houses",
+       "as": "the houses, untouched"
       }
      ]
     },
     {
      "event": "result",
-     "shows": "the lava stops dead against the rock of the wall, its crust going dark; it hit the wall and the wall held",
-     "hands": "free",
+     "shows": "the lava piled bright against the face, part-way up it, and stopped; he shifts on the boulder, still looking down at it; the houses untouched",
+     "hands": "earth wall",
      "new": [
       {
        "what": "lava river",
-       "how": "darkens",
-       "cause": "stopped by the wall, it cools"
-      },
-      {
-       "what": "data",
-       "how": "pose",
-       "cause": "he turns to us"
+       "how": "grows",
+       "cause": "it builds up against the wall's face"
       }
      ],
      "visible": [
       {
        "prop": "lava river",
-       "as": "the lava stops dead against the rock, its crust going dark"
+       "as": "it stops, built up bright against the wall's face"
       },
       {
        "prop": "earth wall",
        "as": "the wall held"
       },
       {
+       "prop": "houses",
+       "as": "the town's houses behind the wall stay untouched"
+      },
+      {
        "prop": "data",
-       "as": "he turns to us"
+       "as": "he braces on the boulder, looking down at it"
       }
      ]
     },
     {
      "event": "reaction",
-     "shows": "he punches the air and grins at us, the dark crust heaped at the wall behind his shoulder",
+     "shows": "beside him the lava that reached the wall and hit it with steam stops there, crusting dark with glowing cracks; he throws his arms wide to us, happy; the houses safe",
      "hands": "free",
      "new": [
       {
+       "what": "lava river",
+       "how": "darkens",
+       "cause": "stopped by the wall, it crusts over"
+      },
+      {
        "what": "data",
        "how": "pose",
-       "cause": "both fists up"
+       "cause": "he steps off the boulder toward us and throws his arms wide"
       }
      ],
      "visible": [
       {
        "prop": "data",
-       "as": "he punches the air and grins"
+       "as": "he throws his arms wide to us, happy"
       },
       {
        "prop": "lava river",
-       "as": "the dark crust heaped at the wall"
+       "as": "the lava crusted dark against the wall, its cracks still glowing"
+      },
+      {
+       "prop": "houses",
+       "as": "the town's houses safe"
       }
      ]
     }
-   ],
-   "unseen": []
+   ]
   },
   {
    "prop": "crack",

@@ -482,29 +482,83 @@
    "stills": 4,
    "unticked": []
   },
-  "205edd20b643be48e99b982564ae40f7c819a790456137c0e4fbb9ce8b04fbbb": {
-   "at": "2026-11-26 04:02:18Z",
-   "claims": 16,
-   "claims_key": "3e09a79669a55b9b",
+  "285d33aa769bdc75aadd838f797da3d10fdf25c82efe6dc762a4a162c26c38e1": {
+   "at": "2026-11-29 16:56:01Z",
+   "claims": 7,
+   "claims_key": "fe309294f9e2a164",
    "continuity": [
     {
      "id": "props",
-     "note": "In still 1 Data holds one boulder and a second lies at his feet. In still 2 neither is in his hands or on the ground, and only one is airborne, so one boulder has vanished. Still 4 shows rocks on the wall crest and none at his feet.",
+     "note": "The grey rock beside Data changes place between stills (by his hand in 1, at his hip in 2, and on the ground in 3 and 4) with no placing shown. The steam wisp appears in 3 and 4 with no cause.",
      "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
-     "stills": "1-2"
+     "stills": "1-4"
     },
     {
-     "id": "feet",
-     "note": "In still 3 Data's foot hangs above the ground with no contact, and in still 2 his shoes also look slightly off the ground. Still 4 looks grounded.",
-     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
-     "stills": "3"
+     "id": "edges",
+     "note": "His hard hat is cropped by the top frame edge in still 4 and nearly so in 3. He is very large in frame, and the lava and wall subject is cut by the left edge.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "1,3,4"
+    },
+    {
+     "id": "different",
+     "note": "All four show Data standing in nearly the same spot on the same rubble ridge with the same lava and houses behind. Only his head angle and pose shift slightly, so no new event is shown.",
+     "rule": "the stills are clearly different from each other: each shows a new state (before, action, result, reaction), not one picture repeated",
+     "stills": "1-4"
     }
    ],
-   "sha256": "205edd20b643be48e99b982564ae40f7c819a790456137c0e4fbb9ce8b04fbbb",
-   "shot": 2,
+   "defects": [
+    {
+     "id": "gag",
+     "note": "The stills are the same pose and framing repeated, a character turning slightly, with no distinct events.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "1-4"
+    },
+    {
+     "id": "broken",
+     "note": "His head looks oversized and tilted unnaturally. The rock beside his hand sits with no hand on it. The hat and head are cut by the top frame edge in still 4.",
+     "rule": "BROKEN: nothing in any still is broken: no stray rod, bar or streak, no flat sprite or card, nothing floating with no support, nothing that changes place between stills with no cause shown, and no object half cut off by a frame edge",
+     "stills": "2-4"
+    },
+    {
+     "id": "body",
+     "note": "No hand is clearly on a rock or tool. In still 3 his arm is hidden behind his body and the rock rests beside him unheld. In 2 and 3 his torso twists oddly under the huge head.",
+     "rule": "BODY: Data's hands are on whatever he holds, carries or works (nothing of his floats beside him or rests on him with no hand on it), his limbs bend as limbs do, and his feet are down unless he is mid-stride",
+     "stills": "2-4"
+    },
+    {
+     "id": "consequence",
+     "note": "Nothing visibly changes. The lava never meets the wall, no rock is packed, and the last still looks like the first.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "285d33aa769bdc75aadd838f797da3d10fdf25c82efe6dc762a4a162c26c38e1",
+   "shot": 3,
    "status": "blocked",
    "stills": 4,
-   "unticked": []
+   "unticked": [
+    {
+     "from": "FOR",
+     "id": "c1",
+     "kind": "ACTION",
+     "note": "Data is on the wall and a grey rock sits near his hand in stills 1-4. No still shows him placing or packing a last rock. His hands are by his sides or on the rock in a way that doesn't read as packing.",
+     "text": "On top of the wall he packs a last rock"
+    },
+    {
+     "from": "FOR",
+     "id": "c2",
+     "kind": "ACTION",
+     "note": "Lava is at the left edge, and there is a faint wisp of steam in stills 3 and 4. No still shows the lava slamming into the wall and stopping. The lava sits beside the wall and there is no impact. The houses are visible at right, so 'untouched' is partly shown, but the main event is not.",
+     "text": "the lava slams into it and stops dead, the town's houses untouched"
+    },
+    {
+     "from": "SAYS",
+     "id": "c3",
+     "kind": "SAYS",
+     "note": "A stranger sees a man on a rubble ridge with lava to one side and houses behind. Nothing shows lava coming at the wall, hitting it, or the wall holding. The impact event is missing, and only a generic stand-in for the wall (a rubble ridge) is there.",
+     "text": "a stranger with the sound off would say the stills show what this line says: So when the lava came, it hit the wall, and the wall held"
+    }
+   ]
   },
   "2a521376d46b3b057523a0520664c67c2e81650edc62d1e3fad80c63b3cebeb0": {
    "at": "2026-11-26 09:24:16Z",
@@ -676,6 +730,45 @@
    "stills": 4,
    "unticked": []
   },
+  "3b6339e9d5f0d8bd72d6dfb7f5f1ccce8c2cfbb6972a751f9c38ac9918df2b12": {
+   "at": "2026-11-29 23:53:57Z",
+   "claims": 8,
+   "claims_key": "4cd2af05dcf0b1d3",
+   "continuity": [],
+   "defects": [
+    {
+     "id": "gag",
+     "note": "The stills are mostly the same event: Data stands or walks toward the camera while the same fountain gets slightly bigger. Nothing new happens beyond growth and approach, so it reads as one beat.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "2-4"
+    },
+    {
+     "id": "look",
+     "note": "The fountain and plume look like soft fire or an explosion rather than lava. Data is a toy-like cartoon character against a realistic street. The look is mixed, and a stranger would likely notice the lava does not read as real.",
+     "rule": "OFF THE LOOK: every element belongs to one realistic look: no toy, no flat untextured box or slab, no sprite or clip-art thing beside realistic ones; fire, smoke, lava, dust and water read as the real thing",
+     "stills": "1-4"
+    },
+    {
+     "id": "consequence",
+     "note": "The eruption grows, but nothing around it visibly changes. The street and houses are the same, and the last still is only Data closer, with no clear result.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "3b6339e9d5f0d8bd72d6dfb7f5f1ccce8c2cfbb6972a751f9c38ac9918df2b12",
+   "shot": 1,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": [
+    {
+     "from": "SAYS",
+     "id": "c4",
+     "kind": "SAYS",
+     "note": "The volcano eruption is there, and the town reads as a small row of houses. 'Icelandic' is not conveyed. Nothing shows 'everyone had to run': the street is empty, but Data is walking, not fleeing, and the eruption looks like a big fire. A stranger would only partly get the line.",
+     "text": "a stranger with the sound off would say the stills show what this line says: A volcano keeps erupting right beside one Icelandic town, and everyone had to run"
+    }
+   ]
+  },
   "3ce8307b7d104eee2eebad02d8d260b2062023f00f130a1e01c89058304b1aec": {
    "at": "2026-11-26 23:16:05Z",
    "claims": 15,
@@ -751,160 +844,6 @@
      "kind": "HERO",
      "note": "Yellow hard hat and orange hi-vis vest with silver stripes are visible. The coat underneath reads grey/white, not clearly his own white coat.",
      "text": "Data as the town's digger driver: a yellow hard hat and an orange hi-vis vest with silver stripes over his own white coat"
-    }
-   ]
-  },
-  "442e4a71de3d2cd241ecf77f7ee7fb77353fc54e0cfeb25f775483d7e4146d48": {
-   "at": "2026-11-26 04:53:08Z",
-   "claims": 17,
-   "claims_key": "6e43e3092e891385",
-   "continuity": [],
-   "sha256": "442e4a71de3d2cd241ecf77f7ee7fb77353fc54e0cfeb25f775483d7e4146d48",
-   "shot": 5,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "FOR",
-     "id": "c4",
-     "kind": "PLACE",
-     "note": "Three burning rooftops are visible, but no clear black lava slope. Under the fire there is only brownish-orange rubble, which does not read as a slope of black lava.",
-     "text": "three houses burning on the black lava slope above them"
-    },
-    {
-     "from": "FOR",
-     "id": "c10",
-     "kind": "ACTION",
-     "note": "In still 2 his eyes glance toward the window, but it is still dark. No still shows him looking round at the lit window.",
-     "text": "he looks round at it"
-    },
-    {
-     "from": "SAYS",
-     "id": "c12",
-     "kind": "SAYS",
-     "note": "Burned houses and a saved row are visible, but no wall appears in any still. 'Almost nobody moved back' and 'would you?' are not shown.",
-     "text": "a stranger with the sound off would say the stills show what this line says: Three houses burned. The wall saved the rest, but almost nobody moved back. Would you?"
-    },
-    {
-     "from": "WORLD",
-     "id": "c17",
-     "kind": "CONTINUITY",
-     "note": "No clear glowing lava round the burning houses. Only a dark orange-brown rubble heap shows under them, which is not recognisably the eruption's lava.",
-     "text": "the lava is in this shot and is the same one as in the rest of the story (the one eruption: the fissure's fountains in beat 1, the river against the wall in 3, up through the crack in 4, glowing round the burning houses in 5)"
-    }
-   ]
-  },
-  "4a5f4d0678f64f6b7a1303f7607cebaf7edde72962cafc09ada28ca2df8d8ae3": {
-   "at": "2026-11-26 04:08:52Z",
-   "claims": 17,
-   "claims_key": "41cef8052ec876a1",
-   "continuity": [
-    {
-     "id": "edges",
-     "note": "The window and house are cut by the left frame edge in every still. The smoke plume and burning houses are cut at the top edge. In still 1 the left of his own house is cropped.",
-     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
-     "stills": "1-4"
-    }
-   ],
-   "sha256": "4a5f4d0678f64f6b7a1303f7607cebaf7edde72962cafc09ada28ca2df8d8ae3",
-   "shot": 5,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "FOR",
-     "id": "c1",
-     "kind": "PLACE",
-     "note": "Sky is pale blue daylight; nothing reads as early or dawn light (no low warm sun, long shadows).",
-     "text": "early light in his street"
-    },
-    {
-     "from": "FOR",
-     "id": "c4",
-     "kind": "PLACE",
-     "note": "Several buildings burn on top of a black lava slope, but the burning houses are small and hard to count. You cannot clearly count three houses.",
-     "text": "three houses burning on the black lava slope above them"
-    },
-    {
-     "from": "FOR",
-     "id": "c5",
-     "kind": "CAMERA",
-     "note": "Camera is roughly level with him and tilts up slightly, but the hill reads as only mildly rising. This is weak at best, and the framing is mostly a medium shot of Data.",
-     "text": "level with him, tipped up the hill"
-    },
-    {
-     "from": "FOR",
-     "id": "c6",
-     "kind": "ACTION",
-     "note": "Flames and black smoke are visible over a burning row on the slope. Three separate houses are not distinguishable; it reads as one burning cluster with three flame tips.",
-     "text": "three houses burn in a row on the slope above the street, black smoke over them"
-    },
-    {
-     "from": "FOR",
-     "id": "c7",
-     "kind": "ACTION",
-     "note": "He wears the hard hat and carries a lit lantern. The lantern hangs from a bracket by the window in 3 and 4, but it hangs on the hook in no still while he is hanging it. Hands do not clearly show the hanging. The house is not clearly his own.",
-     "text": "The driver in his hard hat carries a lit lantern to his own house and hangs it on the hook by the window"
-    },
-    {
-     "from": "FOR",
-     "id": "c9",
-     "kind": "ACTION",
-     "note": "His head is turned toward the window in 3, but the face is mostly turned away and not clearly looking at it. Weak.",
-     "text": "he looks round at it"
-    },
-    {
-     "from": "SAYS",
-     "id": "c11",
-     "kind": "SAYS",
-     "note": "The stills show burning houses and a row of intact houses, but not that three burned, a wall, or people not moving back.",
-     "text": "a stranger with the sound off would say the stills show what this line says: Three houses burned. The wall saved the rest, but almost nobody moved back. Would you?"
-    },
-    {
-     "from": "SAYS",
-     "id": "c12",
-     "kind": "NUMBER",
-     "note": "The burning houses cannot be counted as three; they are tiny and merge together.",
-     "text": "Three houses burned: seen as that count or that size"
-    }
-   ]
-  },
-  "4b31defb6b3adbbfe57234f11aff713902b2cc6a9a98ff3d137ab33b43b633b8": {
-   "at": "2026-11-26 04:33:17Z",
-   "claims": 16,
-   "claims_key": "3e09a79669a55b9b",
-   "continuity": [
-    {
-     "id": "props",
-     "note": "In still 1 he holds one boulder and another lies at his feet. In still 2 neither is in his hands or at his feet, and only one blob is in the air, so a boulder vanishes. In stills 3-4 no thrown boulders are visible, only a few blocks on the crest.",
-     "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
-     "stills": "1-2"
-    },
-    {
-     "id": "feet",
-     "note": "In still 4 his feet hover with no contact shadow, and in still 3 he is on tiptoe at a lean. Still 2 also looks slightly floating.",
-     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
-     "stills": "3-4"
-    }
-   ],
-   "sha256": "4b31defb6b3adbbfe57234f11aff713902b2cc6a9a98ff3d137ab33b43b633b8",
-   "shot": 2,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "FOR",
-     "id": "c8",
-     "kind": "ACTION",
-     "note": "A black blob flies up above his head, but the wall behind him is still low, only just above the roof. It has not grown up over the roof. The boulder at his feet has gone, and the blob is nowhere near the wall. His throwing pose is weak, with one arm up.",
-     "text": "He hurls the second boulder up over his hard hat at the wall, which has grown up over the roof behind him"
-    },
-    {
-     "from": "FOR",
-     "id": "c9",
-     "kind": "ACTION",
-     "note": "A tall black wall towers over the house and hides the fountains. Data's head is turned to the side with an open-mouth smile, so he is not clearly looking up at the wall's face.",
-     "text": "He looks up at the wall's black face towering over the house, the fountains hidden behind it"
     }
    ]
   },
@@ -1034,25 +973,6 @@
      "kind": "ACTION",
      "note": "In still 4 Data faces us with one hand out, but his shoulders aren't raised and the arm is not a clear shrug.",
      "text": "He turns to us and shrugs"
-    }
-   ]
-  },
-  "5c6e1df0f6e498d7dbb1565119d45f8923ea6fa26ea48799f17244dd91f5fe47": {
-   "at": "2026-11-26 04:41:50Z",
-   "claims": 17,
-   "claims_key": "6e43e3092e891385",
-   "continuity": [],
-   "sha256": "5c6e1df0f6e498d7dbb1565119d45f8923ea6fa26ea48799f17244dd91f5fe47",
-   "shot": 5,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "SAYS",
-     "id": "c12",
-     "kind": "SAYS",
-     "note": "The burning houses show 'three burned' and the intact row shows 'the rest'. No wall appears anywhere. Nothing shows that almost nobody moved back: no people, no empty-street trace. Only the voice could say that, so a stranger could not get the line's fact from the stills.",
-     "text": "a stranger with the sound off would say the stills show what this line says: Three houses burned. The wall saved the rest, but almost nobody moved back. Would you?"
     }
    ]
   },
@@ -1235,25 +1155,20 @@
     }
    ]
   },
-  "61a6a252a04ad31c2e6b8b29e16c377c8332defc02a827dc075f63730cfdc3d2": {
-   "at": "2026-11-26 05:03:02Z",
-   "claims": 16,
-   "claims_key": "3e09a79669a55b9b",
+  "6c35eb54aa5e177a7282e86381f8fd6e2182239a327a9eeb582494293db066a5": {
+   "at": "2026-11-29 23:07:52Z",
+   "claims": 7,
+   "claims_key": "011bca9f0b633c6b",
    "continuity": [
     {
-     "id": "props",
-     "note": "The boulder in his hands and the one at his feet in still 1 are both gone in still 2, where only one boulder is in the air. The other is not shown anywhere. Still 4 shows only vague lumps on the wall crest.",
-     "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
-     "stills": "1-2"
-    },
-    {
-     "id": "feet",
-     "note": "In still 3 one foot is lifted mid-step. In still 4 both feet look to hover above the ground.",
-     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
-     "stills": "3-4"
+     "id": "edges",
+     "note": "The excavator's cab and tracks are cut by the right frame edge in every still. The house is cut by the left edge. In still 4 the rock wall runs off both edges.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "1-4"
     }
    ],
-   "sha256": "61a6a252a04ad31c2e6b8b29e16c377c8332defc02a827dc075f63730cfdc3d2",
+   "defects": [],
+   "sha256": "6c35eb54aa5e177a7282e86381f8fd6e2182239a327a9eeb582494293db066a5",
    "shot": 2,
    "status": "blocked",
    "stills": 4,
@@ -1401,6 +1316,46 @@
      "kind": "HERO",
      "note": "The yellow hard hat, orange hi-vis vest with silver stripes and white coat are all visible. No red tie can be seen in any still.",
      "text": "Data as the town's digger driver: a yellow hard hat and an orange hi-vis vest with silver stripes over his own white coat and red tie"
+    }
+   ]
+  },
+  "70d5e7a03aa6e63ad906d44690609581f2d6d9514bafc81867bf4eb9945fe4be": {
+   "at": "2026-11-29 18:52:55Z",
+   "claims": 7,
+   "claims_key": "7b9f1aabf57f808a",
+   "continuity": [
+    {
+     "id": "different",
+     "note": "Stills 2-4 are nearly the same picture: Data close-up holding a rock on the wall top, with only small turns of his body. Only still 1 differs, as a wide framing.",
+     "rule": "the stills are clearly different from each other: each shows a new state (before, action, result, reaction), not one picture repeated",
+     "stills": "2-4"
+    }
+   ],
+   "defects": [
+    {
+     "id": "gag",
+     "note": "The same pose, Data holding a rock, repeated three times at the same distance. No new event happens in any of them.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "2-4"
+    },
+    {
+     "id": "consequence",
+     "note": "Lava and wall are small in still 1 and barely visible in stills 2-4. The last still repeats the middle ones and shows no rock slam and no visible result.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "70d5e7a03aa6e63ad906d44690609581f2d6d9514bafc81867bf4eb9945fe4be",
+   "shot": 3,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": [
+    {
+     "from": "FOR",
+     "id": "c2",
+     "kind": "ACTION",
+     "note": "Data holds a rock against his chest in stills 2, 3 and 4. No still shows him slamming it down. Stills 2-4 look almost the same, with small pose changes only.",
+     "text": "on top he slams down a last rock"
     }
    ]
   },
@@ -1682,38 +1637,6 @@
      "kind": "HERO",
      "note": "Yellow hard hat and orange vest with silver stripes over a white coat are visible. The red tie is not visible in any still.",
      "text": "Data as the town's digger driver: a yellow hard hat and an orange hi-vis vest with silver stripes over his own white coat and red tie"
-    }
-   ]
-  },
-  "91ed1f796e5910b85996008a5f0a3706d26f76e4dbf4bd2a09461f437245908d": {
-   "at": "2026-11-26 05:30:54Z",
-   "claims": 16,
-   "claims_key": "3e09a79669a55b9b",
-   "continuity": [
-    {
-     "id": "props",
-     "note": "In still 1 he has two boulders, one in his hands and one at his feet. In still 2 only one is in the air, and the other has gone without being shown. The lava fountains also disappear behind the wall.",
-     "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
-     "stills": "1-2"
-    },
-    {
-     "id": "feet",
-     "note": "Feet look slightly lifted off the ground in 2 and 4, with a visible gap above the shadow. In 3 one foot is raised.",
-     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
-     "stills": "2-4"
-    }
-   ],
-   "sha256": "91ed1f796e5910b85996008a5f0a3706d26f76e4dbf4bd2a09461f437245908d",
-   "shot": 2,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "FOR",
-     "id": "c9",
-     "kind": "ACTION",
-     "note": "The wall's black face towers behind the house and the fountains are hidden. Data is turned in profile, smiling, and is not clearly looking up at the wall.",
-     "text": "He looks up at the wall's black face towering over the house, the fountains hidden behind it"
     }
    ]
   },
@@ -2245,6 +2168,46 @@
     }
    ]
   },
+  "ce7991031b1879d7545fe814c009fba34b564b5340f5e108351ae845518522e2": {
+   "at": "2026-11-29 22:15:02Z",
+   "claims": 7,
+   "claims_key": "011bca9f0b633c6b",
+   "continuity": [
+    {
+     "id": "feet",
+     "note": "In still 4 Data's feet sit higher in the frame and look slightly raised, and the whole figure shifts up. His feet may not be on the ground.",
+     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
+     "stills": "4"
+    },
+    {
+     "id": "edges",
+     "note": "In still 4 the digger bucket and arm touch the top frame edge, and the digger cab is cut off at the right edge. In still 1 the house is cut at the left edge. The wall is also cropped at the right.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "4"
+    }
+   ],
+   "defects": [
+    {
+     "id": "broken",
+     "note": "The digger bucket is cut off at the top frame edge, and the house and digger are cropped at the sides. Data's feet may float in still 4.",
+     "rule": "BROKEN: nothing in any still is broken: no stray rod, bar or streak, no flat sprite or card, nothing floating with no support, nothing that changes place between stills with no cause shown, and no object half cut off by a frame edge",
+     "stills": "4"
+    }
+   ],
+   "sha256": "ce7991031b1879d7545fe814c009fba34b564b5340f5e108351ae845518522e2",
+   "shot": 2,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": [
+    {
+     "from": "FOR",
+     "id": "c3",
+     "kind": "ACTION",
+     "note": "Data's mouth is a flat, closed line in every still, so no grin is visible.",
+     "text": "He grins"
+    }
+   ]
+  },
   "cf41307d1e6bff63102402cc0b490b8d310289e194806b6442cbe6d4fc772ca7": {
    "at": "2026-11-26 12:04:12Z",
    "claims": 17,
@@ -2308,6 +2271,56 @@
     }
    ]
   },
+  "d057acc981ef36d179b71eca0355dd39205cba53bd08edf0a4003c058f50b3f0": {
+   "at": "2026-11-29 20:08:25Z",
+   "claims": 8,
+   "claims_key": "5c6b7bbc85b373d2",
+   "continuity": [
+    {
+     "id": "feet",
+     "note": "Data's feet are not clearly planted. In still 2 he is leaning or tilted, and in 3-4 he looks like he is perched on rocks with his feet partly hidden or not obviously on the ground. In still 1 he is tiny but standing.",
+     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
+     "stills": "2-4"
+    },
+    {
+     "id": "edges",
+     "note": "Data's head is cut off or tight against the top or right frame edge in stills 2 and 4. The hard hat is cropped in 4. The wall is cut by the frame in every still.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "2-4"
+    }
+   ],
+   "defects": [
+    {
+     "id": "gag",
+     "note": "Stills 2-4 are essentially the same pose, Data on the wall with the steam, shown nearer or at a slightly different angle. Little new happens in each.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "2-4"
+    },
+    {
+     "id": "broken",
+     "note": "Data's head is cropped by the frame edge in 2 and 4. In still 2 he is tilted with his face hidden. His hand holds nothing in 3 while rocks sit beside it.",
+     "rule": "BROKEN: nothing in any still is broken: no stray rod, bar or streak, no flat sprite or card, nothing floating with no support, nothing that changes place between stills with no cause shown, and no object half cut off by a frame edge",
+     "stills": "2,4"
+    },
+    {
+     "id": "body",
+     "note": "Data's hands rest on nothing. His fist hovers near the rocks, with no tool and no clear grip. His posture in still 2 is odd, as if tilted or crouched. His feet are hard to see.",
+     "rule": "BODY: Data's hands are on whatever he holds, carries or works (nothing of his floats beside him or rests on him with no hand on it), his limbs bend as limbs do, and his feet are down unless he is mid-stride",
+     "stills": "2-4"
+    },
+    {
+     "id": "consequence",
+     "note": "The wall holding is only implied. Still 1 already shows the lava stopped at the wall and the houses safe. The last still adds only a closer Data with dimmer lava, so the result is weak and the subject is small in still 1.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "d057acc981ef36d179b71eca0355dd39205cba53bd08edf0a4003c058f50b3f0",
+   "shot": 3,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": []
+  },
   "d161407fd6b66b36396ebaf3e3d636e0f88ebdc9bca27300d1684464f0d5f6d5": {
    "at": "2026-11-27 17:13:38Z",
    "claims": 6,
@@ -2354,25 +2367,6 @@
     }
    ]
   },
-  "d27875fca29fa176d450e59ae252c7759114c72b6458fb448b3d710ac64a37be": {
-   "at": "2026-11-26 04:39:14Z",
-   "claims": 15,
-   "claims_key": "f334979ae68e4a9e",
-   "continuity": [],
-   "sha256": "d27875fca29fa176d450e59ae252c7759114c72b6458fb448b3d710ac64a37be",
-   "shot": 1,
-   "status": "blocked",
-   "stills": 4,
-   "unticked": [
-    {
-     "from": "FOR",
-     "id": "c8",
-     "kind": "ACTION",
-     "note": "Data does get larger from still 1 to 4, as if coming toward the camera. But he faces the camera in every still and never looks back over his shoulder at the fire.",
-     "text": "He bolts down the street toward us, looking back at it over his shoulder"
-    }
-   ]
-  },
   "d3b60c52ef334abf93ca4417a91caefa069544cd716f581cb5323c8192b09c9c": {
    "at": "2026-11-28 02:38:09Z",
    "claims": 7,
@@ -2416,6 +2410,179 @@
      "kind": "ACTION",
      "note": "The wall visibly rises across the stills, but Data's thumbs up is not shown. In still 4 he points or gestures with one hand and has his mouth open. His gaze is at the camera, not the wall.",
      "text": "He watches it rise and gives a thumbs up"
+    }
+   ]
+  },
+  "d3ef6753a235d803bcaa3526bae8d19dd931f17187fd52497fd3d83e7d3f78fa": {
+   "at": "2026-11-29 20:15:26Z",
+   "claims": 8,
+   "claims_key": "5c6b7bbc85b373d2",
+   "continuity": [
+    {
+     "id": "props",
+     "note": "Still 1 shows Data tiny and no rocks. Still 2 introduces large grey crystalline rocks beside him with no explanation. In 3-4 the lava has also faded to a dim, mostly off-screen sliver, which looks like it vanished.",
+     "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
+     "stills": "1-2"
+    },
+    {
+     "id": "grade",
+     "note": "Still 1 is darker and greyer with a pale sky. Stills 2-4 have a bluer sky. The lava glows brightly in still 2 and is much darker in 3-4.",
+     "rule": "the grade and the lighting are the same in every still (the same time of day and colour of light; no still darker, greyer or tinted differently from the others) unless a claim says the light changes",
+     "stills": "1-4"
+    },
+    {
+     "id": "feet",
+     "note": "Data is crouched or sitting in still 2, with his feet partly hidden or touching the rocks. In still 4 one foot appears to hover and the pose is ambiguous. Still 1 is too small to judge.",
+     "rule": "Data's feet are on the ground in every still: not floating above it, not sunk into it (a jump the claims name is the only exception)",
+     "stills": "2-4"
+    },
+    {
+     "id": "edges",
+     "note": "In still 2 Data's head is tilted and partly cropped by the frame edge. In stills 3-4 his hat or head is crowded against the top or right edge, and the plume is cut by the top edge. The wall runs out of frame.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "2-4"
+    },
+    {
+     "id": "different",
+     "note": "Stills 2, 3 and 4 are nearly the same framing and the same crouched pose beside the same rocks, with only minor head or arm changes. Only still 1 is distinct.",
+     "rule": "the stills are clearly different from each other: each shows a new state (before, action, result, reaction), not one picture repeated",
+     "stills": "2-4"
+    }
+   ],
+   "defects": [
+    {
+     "id": "gag",
+     "note": "Three of the four stills repeat the same pose and framing, with Data close to camera beside the rocks. This is one gag shown three times, not three events.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "2-4"
+    },
+    {
+     "id": "broken",
+     "note": "The big grey crystal-like rocks look like flat low-poly shapes and float oddly on the wall. Data's hands only loosely touch them. The wall's ground texture is stretched and smeared at the bottom. His coat looks pasted together.",
+     "rule": "BROKEN: nothing in any still is broken: no stray rod, bar or streak, no flat sprite or card, nothing floating with no support, nothing that changes place between stills with no cause shown, and no object half cut off by a frame edge",
+     "stills": "2-4"
+    },
+    {
+     "id": "look",
+     "note": "Data is a glossy cartoon character against a realistic wall and lava, and the pale low-poly rocks look like clean toy props against the dark gritty rubble. This is the Scooby-Doo effect. The lava and smoke themselves read as real.",
+     "rule": "OFF THE LOOK: every element belongs to one realistic look: no toy, no flat untextured box or slab, no sprite or clip-art thing beside realistic ones; fire, smoke, lava, dust and water read as the real thing",
+     "stills": "2-4"
+    },
+    {
+     "id": "body",
+     "note": "In stills 3-4 Data's hand rests near the rock but does not clearly grip it. In still 4 his other arm is out to the side with no purpose, and his legs are folded oddly beneath his body.",
+     "rule": "BODY: Data's hands are on whatever he holds, carries or works (nothing of his floats beside him or rests on him with no hand on it), his limbs bend as limbs do, and his feet are down unless he is mid-stride",
+     "stills": "2-4"
+    },
+    {
+     "id": "consequence",
+     "note": "The lava, the wall's subject, is small or dim and mostly off-frame in most stills. Nothing visibly changes between the first and last still except Data's face getting closer. The result, lava stopped and crusted, is not shown.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "d3ef6753a235d803bcaa3526bae8d19dd931f17187fd52497fd3d83e7d3f78fa",
+   "shot": 3,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": [
+    {
+     "from": "FOR",
+     "id": "c1",
+     "kind": "ACTION",
+     "note": "Lava is in the field and steam rises where it meets the wall (still 2). No still shows the lava flowing across the field or arriving at the wall. In still 1 the lava is a small patch at the far left edge, and in stills 3-4 it is dim and mostly out of frame. The crusting dark at the wall is only weak",
+     "text": "Lava flows across the field, hits the wall with steam and stops, crusting dark"
+    },
+    {
+     "from": "FOR",
+     "id": "c3",
+     "kind": "ACTION",
+     "note": "In still 4 Data is on the wall crest, smiling, with one arm out. He is not clearly cheering: no raised arms, and the pose is not a celebration. Stills 2-3 show him crouched over rocks.",
+     "text": "On the crest, he cheers"
+    },
+    {
+     "from": "SAYS",
+     "id": "c4",
+     "kind": "SAYS",
+     "note": "A stranger would see a wall, lava with steam, houses and a hard-hatted character. The stills do not show lava hitting the wall and the wall holding, because no lava advance or arrival is shown. The line's events are only partly implied.",
+     "text": "a stranger with the sound off would say the stills show what this line says: So when the lava came, it hit the wall, and the wall held"
+    }
+   ]
+  },
+  "d7c3b615137ad3512f85e3ff48ce6e064d08629782dca5f8f6edf9b9a35dba3d": {
+   "at": "2026-11-29 17:38:23Z",
+   "claims": 7,
+   "claims_key": "a67276570ae28207",
+   "continuity": [
+    {
+     "id": "props",
+     "note": "In still 1 the digger has a boom, arm and bucket with rock, and a trench in front. In stills 2-4 the boom and bucket are gone from the frame. The wall behind the house is absent or hidden in still 1, then appears in still 2 and grows in stills 3-4 with no cause shown.",
+     "rule": "every prop and every thing that matters in still n is still there in still n+1, or the stills show where it went (nothing vanishes, nothing appears from nowhere)",
+     "stills": "1-2"
+    },
+    {
+     "id": "edges",
+     "note": "In still 1 the digger's left side and the house are cut by the frame edge. In stills 2-4 the digger, its tracks and the lever on the right are cut off, and the house is partly cut on the left.",
+     "rule": "the shot's subject and Data are whole in the frame in every still: nothing that is the subject is cut by a frame edge",
+     "stills": "1-4"
+    },
+    {
+     "id": "different",
+     "note": "Stills 2-4 are nearly the same framing and pose. Only the expression changes (neutral to grin) and the camera drifts slightly. Still 1 is a different wide view.",
+     "rule": "the stills are clearly different from each other: each shows a new state (before, action, result, reaction), not one picture repeated",
+     "stills": "2-4"
+    }
+   ],
+   "defects": [
+    {
+     "id": "gag",
+     "note": "Stills 2, 3 and 4 show the same pose from the same distance, and only his expression and the wall height change. They are not distinct events.",
+     "rule": "ONE-SECOND GAG: the stills are different EVENTS, something new happens in each one. It fails when two or more stills show the same pose or the same action only bigger, nearer, or from another distance",
+     "stills": "2-4"
+    },
+    {
+     "id": "broken",
+     "note": "The wall appears and grows between stills with no visible cause. The digger and the house are cut off by the frame edges, and the boom and bucket are missing from stills 2-4.",
+     "rule": "BROKEN: nothing in any still is broken: no stray rod, bar or streak, no flat sprite or card, nothing floating with no support, nothing that changes place between stills with no cause shown, and no object half cut off by a frame edge",
+     "stills": "2-4"
+    },
+    {
+     "id": "look",
+     "note": "Data and the digger are glossy toy-like plastic, with big cartoon eyes in still 4, beside a realistic rock wall and smoke. The house is a clean simple box with a flat red roof, and the whole set reads as a toy diorama.",
+     "rule": "OFF THE LOOK: every element belongs to one realistic look: no toy, no flat untextured box or slab, no sprite or clip-art thing beside realistic ones; fire, smoke, lava, dust and water read as the real thing",
+     "stills": "1-4"
+    },
+    {
+     "id": "body",
+     "note": "In stills 2 and 3 Data's hand does not clearly grip a joystick. One lever stands apart from his body, and in still 4 the near lever is in front of his legs and not clearly in his hand.",
+     "rule": "BODY: Data's hands are on whatever he holds, carries or works (nothing of his floats beside him or rests on him with no hand on it), his limbs bend as limbs do, and his feet are down unless he is mid-stride",
+     "stills": "2-3"
+    },
+    {
+     "id": "consequence",
+     "note": "The wall grows only subtly in the background and no action is shown causing it. The rock tipping is tiny in still 1, and the last still does not read as the result of an action.",
+     "rule": "CONSEQUENCE: what happens in the shot visibly changes something a phone viewer can see: its subject is big enough to read at a glance, and the last still shows the result, not the same picture as the first",
+     "stills": "1-4"
+    }
+   ],
+   "sha256": "d7c3b615137ad3512f85e3ff48ce6e064d08629782dca5f8f6edf9b9a35dba3d",
+   "shot": 2,
+   "status": "blocked",
+   "stills": 4,
+   "unticked": [
+    {
+     "from": "FOR",
+     "id": "c1",
+     "kind": "ACTION",
+     "note": "Still 1 shows the digger with its bucket tipping rock, but Data is tiny and his hands on the joysticks are not readable. Stills 2-4 show him at the levers (still 4 has a hand on a lever) with no bucket or rock in frame. No single still shows both.",
+     "text": "He works a digger's joysticks, its bucket tipping rock"
+    },
+    {
+     "from": "SAYS",
+     "id": "c4",
+     "kind": "SAYS",
+     "note": "A house and a rock wall behind it are visible, and the wall grows taller across the stills. It does not read as a wall built by the digger: no wall is being built, the rock wall looks like a natural cliff or quarry face, and the digger's rock tipping is only seen tiny in still 1. Nothing shows Icela",
+     "text": "a stranger with the sound off would say the stills show what this line says: So Iceland built a wall of rock taller than a house"
     }
    ]
   },

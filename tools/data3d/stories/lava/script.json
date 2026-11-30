@@ -98,101 +98,100 @@
   }
  },
  "ideas": [
-  "over the roofs of an Icelandic street the dark ridge smokes, glows, then erupts in a tall lava fountain; he recoils as a car speeds out of town past him",
-  "behind a tin house a digger tips bucket after bucket of black boulders onto a bank until it stands taller than the roof; he watches it rise",
-  "in front of the wall's towering boulder face he braces as a river of lava comes across the black field, slams into the wall's foot beside him and builds up against it; it stops dead against the rock and goes dark, and he punches the air and grins",
+  "low in Grindavik's main street a lava fountain bursts on the ridge behind the houses; a lava river runs down toward the street as the cars flee past him; the lava pools across the street's end and the windows go dark; he walks toward us with his suitcase and hugs it, scared",
+  "in the yard he holds the remote box of a big digger that tips bucket after bucket of rock onto the wall behind a tin house, until it stands taller than its roof; he grins at us",
+  "from just over the wall's crest, looking along it: on the left the lava comes across the field, hits the wall's outer face with steam, builds up against it and stops, crusting dark; on the right the town's houses stand untouched; he braces on a boulder on the crest, then throws his arms wide to us",
   "walking down an empty street inside the wall, the road cracks open at his feet, glowing orange, and lava wells up out of the crack and runs down the street past the house doors",
   "three houses burn in a row on the lava slope above his street; he hangs his lit lantern on the hook by his own dark window and the window lights up warm"
  ],
  "storyboard": [
-  "The ridge behind the town smokes, glows, then erupts in a tall lava fountain. He recoils as a car speeds out of town past him.",
-  "2 He radios a digger as it tips rock onto a wall behind a house until it stands taller than the roof. He turns to us, grinning.",
-  "3 the wall holds (the lava side of the earth wall: its black boulder face towering across the frame behind him, up to its crest and the sky; low on the black lava field, looking at the wall): the driver in his hard hat stands braced in front of the wall as a river of glowing lava comes across the black field at it. It slams into the foot of the boulder face beside him and builds up against it, steam rising off it. It stops dead against the rock, its crust going dark, and he punches the air and grins at us.",
+  "A fissure erupts behind Grindavik; lava runs down toward the street as cars flee past him. He leaves with his suitcase, looking back.",
+  "Holding its remote box, he works a digger tipping rock onto the wall behind a house until it stands taller than the roof. He grins.",
+  "Beside him lava reaches the wall, hits it with steam and stops, crusting dark; the houses behind stay untouched. He throws his arms wide.",
   "4 the crack (an empty street of town houses inside the wall, the earth wall across its far end; a little above him, looking up the street): the driver in his hard hat walks down the empty street. A zig-zag crack tears open down the middle of the road at his feet, glowing orange, and he staggers back from it, arms flung out; lava wells up out of the crack and runs down the street past the doors of the houses, and he throws a hand up against the heat.",
   "5 the payoff (the morning after in his empty street: his own house beside him with its dark window, a row of saved houses up the street, their windows dark, three houses burning on the black lava slope above them; level with him): three houses burn side by side on the slope above the street, black smoke over them. The driver in his hard hat hangs a lit lantern on the hook by his own dark window. The window lights up warm and he looks round at it. He looks round to us and opens his hands."
  ],
  "staging": [
   {
-   "camera": "high",
-   "data": "in the street below a high lens: looks at us, turns his head to the glow on the ridge, recoils on bent knees, arms up, as the fountain bursts and a car speeds past him, then wide-eyed at us, hands out",
+   "camera": "low",
+   "data": "near the low lens at the left of the street, his suitcase in his right hand: he turns his head to the fountain, shocked; turns back from the road as the cars stream past him; walks toward us looking back over his shoulder; stops and hugs the suitcase to his chest, scared, facing us",
    "props": [
     "eruption",
-    "town houses"
+    "cars",
+    "suitcase",
+    "town"
    ],
    "arc": [
     {
      "at": 0.08,
-     "what": "the quiet street, the painted houses and the dark ridge over the roofs smoking; he looks at us"
+     "what": "a lava fountain bursts on the ridge right behind the houses, the GRINDAVÍK sign by the road; he turns his head to it, shocked"
     },
     {
      "at": 0.38,
-     "what": "the ridge glows orange along its top, the parked car's lamps on; he turns his head to it"
+     "what": "a lava river runs down the ridge; the cars pull out and stream down the street past him"
     },
     {
      "at": 0.68,
-     "what": "a lava fountain bursts up off the ridge; he recoils, knees bent, arms up, as the car pulls out"
+     "what": "the lava reaches the end of the street; the last car goes; he walks toward us, looking back"
     },
     {
      "at": 0.98,
-     "what": "the fountain under its plume, lava running down the ridge; the car speeds past him; he is wide-eyed at us, hands out"
-    }
-   ]
-  },
-  {
-   "camera": "low",
-   "data": "radios the digger as it builds: the radio at his mouth with a hand on his hip, then a step back with his other hand out as it reaches the roof, the radio lowered to his chest as he leans back, then round to us, grinning, the radio at his side",
-   "props": [
-    "earth wall",
-    "house by the wall",
-    "digger",
-    "radio"
-   ],
-   "arc": [
-    {
-     "at": 0.08,
-     "what": "a knee-high bank of boulders behind the house; the digger on it tips a bucket of rock over its lip; he radios it, a hand on his hip"
-    },
-    {
-     "at": 0.38,
-     "what": "the bank up to the roof, the digger tipping rock at its lip; a step back, he radios it, his other hand out"
-    },
-    {
-     "at": 0.68,
-     "what": "the bank over the roof, rocks falling from the digger's bucket down its face; he leans back, the radio at his chest, looking up"
-    },
-    {
-     "at": 0.98,
-     "what": "the bank stands taller than the roof, the digger still tipping rock at its crest; he turns to us, grinning, the radio at his side"
+     "what": "the street empty and dark, lava pooled across its far end; he hugs his suitcase, scared"
     }
    ]
   },
   {
    "camera": "wide",
-   "data": "braces in front of his wall as the lava slams into its foot and stops, then punches the air and grins",
+   "data": "standing in the yard in front of it all, the digger's remote box in both hands, facing us; he shifts foot to foot, jabs it up as each load swings and glances round at the wall between the stills; at the end he lifts it to his chest and grins at us",
    "props": [
-    "lava river",
-    "earth wall"
+    "earth wall",
+    "house by the wall",
+    "digger",
+    "remote box"
    ],
    "arc": [
     {
-     "at": 0.05,
-     "what": "he stands braced in front of the wall, the lava river coming across the black field beside him"
+     "at": 0.08,
+     "what": "he holds the remote box; behind him the digger tips rock onto a low row of wall behind the house"
     },
     {
-     "at": 0.3,
-     "what": "it slams into the foot of the boulder face and builds up against it, steam rising"
-    },
-    {
-     "at": 0.55,
-     "what": "it has stopped dead against the rock and he turns to us"
+     "at": 0.38,
+     "what": "the bucket tips again: the wall up to the house's eaves"
     },
     {
      "at": 0.68,
-     "what": "its crust goes dark"
+     "what": "tipping again: the wall over the house's roof"
     },
     {
-     "at": 0.86,
-     "what": "he punches the air and grins at us"
+     "at": 0.98,
+     "what": "the finished wall well over the roof; he grins at us"
+    }
+   ]
+  },
+  {
+   "camera": "high",
+   "data": "on the wall's crest, both hands braced on a boulder, looking down at the lava on his left; the hit jolts him; he slaps the boulder as it builds up; then he steps off it toward us and throws his arms wide, happy",
+   "props": [
+    "lava river",
+    "earth wall",
+    "the town inside the wall"
+   ],
+   "arc": [
+    {
+     "at": 0.08,
+     "what": "from just over the crest looking along the wall: a glowing lava front comes across the field on the left towards its foot, the houses on the right; he braces on a boulder"
+    },
+    {
+     "at": 0.38,
+     "what": "the lava hits the face below him, steam bursting off it; he braces, looking down at it"
+    },
+    {
+     "at": 0.68,
+     "what": "the lava built up bright against the face, part-way up it, and stopped"
+    },
+    {
+     "at": 0.98,
+     "what": "crusted dark, its cracks still glowing; he throws his arms wide to us; the houses untouched"
     }
    ]
   },
