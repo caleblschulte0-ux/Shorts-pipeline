@@ -2,111 +2,104 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 10,
+   "count": 8,
    "stories": {
-    "sports_stan_van_gundy_ying_gta_ian": 1,
-    "sports_nic_deslauriers_uence_on_the": 1,
-    "sports_nikishin_h_kleven_who": 1,
-    "sports_john_calipari_pari_and_tom": 1,
-    "sports_israel_adesanya_ke_trying_to": 1,
-    "sports_tony_gonzalez_on_rodgers_a": 1,
-    "sports_kirk_herbstreit_mpares_aaron": 1,
-    "sports_al_michaels_on_kalshi_al": 1,
-    "sports_tom_brady_aron_rodgers": 1,
-    "sports_dylan_larkin_larkin_as_he": 1
+    "sports_dylan_larkin_larkin_as_he": 1,
+    "sports_kirk_cousins_um_cake_from": 1,
+    "sports_blake_griffin_ave_received": 1,
+    "sports_cody_garbrandt_t_will_be_on": 2,
+    "sports_dricus_du_plessis_dislike_josh": 1,
+    "sports_luka_doncic_cic_and_fans": 1,
+    "sports_gary_neville_gary_neville": 1
    },
    "timestamps": [
-    "2026-11-29T12:03:44+00:00",
-    "2026-11-29T12:11:04+00:00",
-    "2026-11-29T12:15:17+00:00",
-    "2026-11-29T12:28:18+00:00",
-    "2026-11-29T12:41:36+00:00",
-    "2026-11-29T13:32:19+00:00",
-    "2026-11-29T13:36:22+00:00",
-    "2026-11-29T13:38:20+00:00",
-    "2026-11-29T13:57:13+00:00",
-    "2026-11-29T19:51:41+00:00"
+    "2026-11-29T19:51:41+00:00",
+    "2026-11-30T11:43:55+00:00",
+    "2026-11-30T12:11:41+00:00",
+    "2026-11-30T12:15:00+00:00",
+    "2026-11-30T12:24:10+00:00",
+    "2026-11-30T13:15:02+00:00",
+    "2026-11-30T13:20:29+00:00",
+    "2026-11-30T13:26:50+00:00"
    ],
    "examples": [
-    "junk_imagery: hook@0.3 to mid1: the line promises Van Gundy being asked about GTA, but the footage shows an extreme crop of a Knicks player's raised arm and shoulder (hook@0.3), the back of a Heat jer",
-    "junk_imagery: hook@0.3-2.2 and payoff@-0.4: the crop sits on the female interviewer (the listener) while Deslauriers, the speaker the line is about, is cut off past the left edge. Only a sliver of his",
-    "junk_imagery: Bad crop. In hook@0.3\u2013hook@2.2 the frame is mostly #43's jersey with his face cut off at the top edge (at hook@1.5 his eyes are out of frame). At payoff@-0.4 the frame sits on the bench "
+    "junk_imagery: hook@0.3 through mid3: this is another channel's edit reposted inside our frame. It has its own burned-in word captions ('THEIR FANS JUST', 'A IT'S A', 'THE GAME DAY') and blurred letter",
+    "junk_imagery: mid0-mid3: the frame is split into two copies of the same press conference, and Kirk is cut off in both halves: a shoulder and a jacket at the right edge on top, half a face at the left ",
+    "junk_imagery: hook@0.3 to mid0: a different man in an NY cap sits in a webcam box over the desk shot. That is a reaction-cam restream, and Griffin is a small letterboxed strip in the middle of the fra"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 6,
+   "count": 8,
    "stories": {
-    "sports_john_calipari_pari_and_tom": 1,
-    "sports_josh_hokit_s_ciryl_gane": 1,
-    "sports_tony_gonzalez_on_rodgers_a": 1,
+    "sports_kirk_cousins_um_cake_from": 1,
     "sports_kirk_herbstreit_mpares_aaron": 2,
-    "sports_tom_brady_aron_rodgers": 1
+    "sports_cody_garbrandt_t_will_be_on": 2,
+    "sports_dricus_du_plessis_dislike_josh": 2,
+    "sports_luka_doncic_cic_and_fans": 1
    },
    "timestamps": [
-    "2026-11-29T12:28:18+00:00",
-    "2026-11-29T12:54:36+00:00",
-    "2026-11-29T13:32:19+00:00",
-    "2026-11-29T13:36:22+00:00",
-    "2026-11-29T13:53:54+00:00",
-    "2026-11-29T13:57:13+00:00"
+    "2026-11-30T11:43:55+00:00",
+    "2026-11-30T11:53:10+00:00",
+    "2026-11-30T12:15:00+00:00",
+    "2026-11-30T12:24:10+00:00",
+    "2026-11-30T12:32:35+00:00",
+    "2026-11-30T13:02:31+00:00",
+    "2026-11-30T13:15:02+00:00",
+    "2026-11-30T13:26:50+00:00"
    ],
    "examples": [
-    "unreadable: mid1: our line 'Calipari wanted to refund the tickets' sits directly on the broadcast's KENTUCKY/LSU score bug, so the TV graphic and our text collide",
-    "unreadable: mid1 (t=9.36s): our line 'Josh Hokit breaks character on Gane' sits right on the UFC broadcast lower third ('GANE ... HOKIT / UFC HEAVYWEIGHT CHAMPIONSHIP'). The line and the TV graphic co",
-    "unreadable: The TV ticker is cut off at both frame edges ('aron Rodgers released by Steelers on We' in hook@0.3, 's on Wednesday / f season today' in mid5), and that ticker is the only thing that expl"
+    "unreadable: mid1-mid3: the TV chyron ('QB 8 KIR CO / 19-29, 186 YDS') is cut off at the right edge, and a second chyron ('...NS / ...AY IN WIN vs FALCONS') is cut off at the bottom left of the lower p",
+    "unreadable: At hook@0.3 two word captions are printed on top of each other ('I DON'T KNOW' under 'IF ANYBODY EVER'). From mid1 to payoff@-0.4, our two-line hook sits directly on the TV scorebug ('4TH ",
+    "unreadable: In mid1 (t=8.22s), our hook line 'Garbrandt says his last fight is coming' sits directly over the fight broadcast's own lower-third graphic ('SILVA vs GARBRANDT / JAN 3, 2015'), so both se"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
    "count": 5,
    "stories": {
-    "sports_stan_van_gundy_ying_gta_ian": 1,
-    "sports_nikishin_h_kleven_who": 1,
-    "sports_israel_adesanya_ke_trying_to": 2,
-    "sports_al_michaels_on_kalshi_al": 1
+    "sports_kirk_cousins_um_cake_from": 1,
+    "sports_dylan_larkin_larkin_as_he": 1,
+    "sports_blake_griffin_ave_received": 1,
+    "sports_luka_doncic_cic_and_fans": 1,
+    "sports_gary_neville_gary_neville": 1
    },
    "timestamps": [
-    "2026-11-29T12:03:44+00:00",
-    "2026-11-29T12:15:17+00:00",
-    "2026-11-29T12:38:17+00:00",
-    "2026-11-29T12:41:36+00:00",
-    "2026-11-29T13:38:20+00:00"
+    "2026-11-30T11:43:55+00:00",
+    "2026-11-30T12:04:48+00:00",
+    "2026-11-30T12:11:41+00:00",
+    "2026-11-30T13:15:02+00:00",
+    "2026-11-30T13:20:29+00:00"
    ],
    "examples": [
-    "empty_void: mid3, mid5 and payoff@-0.4: the real footage is a thin letterboxed strip, about 30% of the frame height. The top and bottom thirds are blurred copies of the same shot, and the players are ",
-    "empty_void: At mid2 and mid3 the fight is shrunk into a letterboxed strip with blurred filler, so about 60% of the frame is wasted at the climax.",
-    "empty_void: hook@0.3 through mid1 sit inside heavy black letterbox bars at the top and bottom, about a quarter of the frame. The measured dark_fraction is 0.626. From mid2 on the shot is cropped full-"
+    "empty_void: mid0-mid3: about half of each panel is the empty purple Vikings backdrop, and Kirk sits at the edges. In mid4-payoff the black RedZone frame and red border take up large dead areas.",
+    "empty_void: In mid0 through payoff@-0.4 the 16:9 broadcast sits in the middle of the frame with dead blurred bands about 95px tall above and below it. Roughly a quarter of the vertical frame is wasted",
+    "empty_void: hook@0.3 to mid0: the 16:9 desk shot fills only about 25% of the vertical frame. Above and below it is dark blurred fill, and the measured dark fraction is 0.295."
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
-   "count": 2,
+   "count": 1,
    "stories": {
-    "sports_kirk_herbstreit_mpares_aaron": 1,
     "sports_dylan_larkin_larkin_as_he": 1
    },
    "timestamps": [
-    "2026-11-29T13:36:22+00:00",
     "2026-11-29T19:51:41+00:00"
    ],
    "examples": [
-    "dead_air: mid5 and payoff@-0.4 show the same static pre-snap formation with nothing happening, and the captions run out at the end. mid1 to mid3 show players idling between plays while the voiceover c",
     "dead_air: mid5 to payoff@-0.4: about the last 4 seconds are a wide shot of a lone skater and then a goalie behind the net. The moment is over, and nothing tied to the chant happens."
    ],
    "recurred_after_fix": false
   },
   "temporal_gate": {
-   "count": 2,
+   "count": 1,
    "stories": {
-    "longform:foreign-aid-never-broke-0-32-of-health-spending": 2
+    "longform:foreign-aid-never-broke-0-32-of-health-spending": 1
    },
    "timestamps": [
-    "2026-11-29T17:36:25+00:00",
     "2026-11-29T23:06:37+00:00"
    ],
    "examples": [
-    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
     "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
    ],
    "recurred_after_fix": false
@@ -145,30 +138,30 @@
   },
   "temporal_craft": {
    "median": 3,
-   "min": 3,
+   "min": 2,
    "max": 3
   }
  },
  "scores": [
   53,
-  53,
-  62,
-  87,
-  66,
-  83,
-  79,
-  62,
-  79,
-  70,
-  70,
-  62,
-  53,
-  53,
-  62,
-  45,
-  14,
-  53,
   74,
-  14
+  14,
+  45,
+  62,
+  83,
+  62,
+  58,
+  66,
+  62,
+  70,
+  70,
+  82,
+  83,
+  66,
+  79,
+  62,
+  57,
+  62,
+  70
  ]
 }
