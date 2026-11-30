@@ -306,7 +306,8 @@ jobs:
             git checkout -q -B pr FETCH_HEAD
             d=data3d/${{ needs.cfg.outputs.story }}
             mkdir -p "$d"
-            cp ../out/* ../art/narration/narration.json "$d/"
+            find ../out -maxdepth 1 -type f -exec cp {} "$d/" \;
+            cp ../art/narration/narration.json "$d/"
             # A review failure must not leave an older verdict next to the new cut.
             if [ ! -f ../out/showrunner_preview.json ]; then rm -f "$d/showrunner_preview.json"; fi
             git add -f -- "$d"
