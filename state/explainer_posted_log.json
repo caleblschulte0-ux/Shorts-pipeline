@@ -6015,12 +6015,13 @@
       }
     },
     "texas-record-hailstone-3d": {
-      "claimed_at": "2026-11-30T00:31:06.233002+00:00",
+      "url": "https://youtube.com/shorts/FNDrvbcns58",
       "title": "The Biggest Hailstone in Texas History Got Thrown Away",
+      "at": "2026-11-30T00:31:19.879327+00:00",
       "publish_at": "2026-11-30T03:27:11Z",
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 28.1
     }
   },
   "uploads": [
@@ -7784,10 +7785,11 @@
       "claimed_at": "2026-11-30T00:31:06.233002+00:00",
       "title": "The Biggest Hailstone in Texas History Got Thrown Away",
       "publish_at": "2026-11-30T03:27:11Z",
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/FNDrvbcns58",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "texas-record-hailstone-3d"
+      "slug": "texas-record-hailstone-3d",
+      "at": "2026-11-30T00:31:19.879327+00:00"
     }
   ]
 }
