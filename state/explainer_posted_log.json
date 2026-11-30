@@ -6001,12 +6001,18 @@
       "scene_changes_before_5s": 3
     },
     "grindavik-lava-walls-3d": {
-      "claimed_at": "2026-11-30T00:27:05.328724+00:00",
+      "url": "https://youtube.com/shorts/K1dic2ZSWlI",
       "title": "A Volcano Keeps Erupting Next to This Town. So Iceland Built Walls.",
+      "at": "2026-11-30T00:27:11.151271+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 20.9,
+      "operator_overruled_showrunner": {
+        "operator_said": "Also, fuck it. Just go ahead and post those videos. Like, I don't even give a shit anymore at this point. The two that we made, like, and just move on to something new. Like, clearly, you're struggling with these two, but, like, get them posted. The Hail video and the Lava one. (caaleb 2026-11-30 00:18Z)",
+        "score": 56,
+        "reason": "showrunner BLOCK: The look is polished and on-subject, but Data watches every event instead of causing one, and the 'taller than a house' wall is never actually shown."
+      }
     }
   },
   "uploads": [
@@ -7760,10 +7766,11 @@
       "claimed_at": "2026-11-30T00:27:05.328724+00:00",
       "title": "A Volcano Keeps Erupting Next to This Town. So Iceland Built Walls.",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/K1dic2ZSWlI",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "grindavik-lava-walls-3d"
+      "slug": "grindavik-lava-walls-3d",
+      "at": "2026-11-30T00:27:11.151271+00:00"
     }
   ]
 }
