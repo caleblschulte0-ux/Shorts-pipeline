@@ -23662,13 +23662,77 @@
       "ts": "2026-11-30T11:50:00.066789+00:00"
     },
     "clip-20261130-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kyedae/clip/SpookyProductiveMeatloafRlyTho-nhFrMHTCBslopiCZ",
-      "story_key": null,
-      "streamer": "kyedae",
+      "url": "https://youtube.com/shorts/z78IRH8NC6o",
       "title": "Kyedae Gets Confronted About His Ex-Girlfriend In Prison And Loses It",
       "kind": "twitch_clip",
-      "ts": "2026-11-30T11:55:44.763473+00:00",
+      "ts": "2026-11-30T11:55:55.904024+00:00",
+      "uploaded_at": "2026-11-30T11:55:55.904037+00:00",
+      "publish_at": "2026-11-30T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261130-kyedae-gets-confronted-about-his-ex-girlfriend-i-0bf6586e",
+        "tiktok": "queued for 2026-11-30T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kyedae/clip/SpookyProductiveMeatloafRlyTho-nhFrMHTCBslopiCZ",
+      "streamer": "kyedae",
+      "series": "drama",
+      "hook": "Kyedae's GTA date turns into a meltdown \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 7049,
+      "banger": 0.55,
+      "cut": {
+        "start": 9.7,
+        "end": 58.5
+      },
+      "director_cut": true
+    },
+    "rejected-cuteviscouswoodcockbcouch-j9fqagl83mz8kztl": {
+      "source_url": "https://www.twitch.tv/buster/clip/CuteViscousWoodcockBCouch-J9fQAgl83mZ8kZTL",
+      "streamer": "buster",
+      "title": "\u0439\u043e\u0442\u0430",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.05 < 0.35 (Russian referral-scheme webpage talk, no)",
+      "ts": "2026-11-30T12:32:45.358542+00:00"
+    },
+    "rejected-healthypiliablefriessupervinlin-wo72zoya95pelitd": {
+      "source_url": "https://www.twitch.tv/shroud/clip/HealthyPiliableFriesSuperVinlin-WO72zoyA95pELITd",
+      "streamer": "shroud",
+      "title": "disgusting",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-11-30T12:34:10.367775+00:00"
+    },
+    "rejected-shinysingleladiesswiftrage-c2vhkn2j5aj2idew": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ShinySingleLadiesSwiftRage-C2Vhkn2j5AJ2IdEW",
+      "streamer": "ohnepixel",
+      "title": "s1mple",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Streamer browsing stats pages; no visibl)",
+      "ts": "2026-11-30T12:36:05.277412+00:00"
+    },
+    "rejected-bitterstylishlemurssssss-bthg6igi-vdprf1u": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/BitterStylishLemurSSSsss-bthG6IGi-VdPRf1u",
+      "streamer": "kaicenat",
+      "title": "ron and marlon?",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Streamer reacting, cause unseen, needs c)",
+      "ts": "2026-11-30T12:37:18.283820+00:00"
+    },
+    "clip-20261130-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/MuddyThankfulHamburgerWOOP-32I2qIowZGpSVcd8",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel \"60-Second Break\" Goes Wrong When Chat Yells Don't Let Go",
+      "kind": "twitch_clip",
+      "ts": "2026-11-30T12:40:13.522605+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
