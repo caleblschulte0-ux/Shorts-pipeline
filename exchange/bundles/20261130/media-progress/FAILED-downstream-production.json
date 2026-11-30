@@ -2,7 +2,7 @@
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261130",
   "status": "blocked_downstream",
-  "observed_at": "2026-11-30T12:28:00Z",
+  "observed_at": "2026-11-30T12:31:00Z",
   "bundle_identity": "a1147311ad6622f3e3b7a231f9fb0b7a485708c86c493058493e53cfd235b10a",
   "attempted": [
     "Committed and validated media-progress/STARTED.json before every other producer write.",
@@ -12,7 +12,9 @@
     "Searched Drive for deterministic 20261130 image filenames; none existed and the frozen bundle required no ChatGPT-supplied media.",
     "Committed and read back response.json with seven authorized Explainer rewrites, then committed DONE separately.",
     "Observed Exchange Phase B apply commit 68c3ec530a1f4054dba90b4ee4104d63956c312e: four Explainer rewrites applied and three were rejected by existing gates.",
-    "Verified actual output only from accepted YouTube URLs in posted logs; did not count DONE, Phase B handoff, rejected clips, scheduled claims, or pending uploads as completed."
+    "Verified actual output only from accepted YouTube URLs in posted logs; did not count DONE, Phase B handoff, rejected clips, scheduled claims, or pending uploads as completed.",
+    "Inspected claim commit d7090f367985e82c84fcdb166918501f203d7097, which rejected one rewrite for the unsupported topic label Lifespan and filed a supported retry.",
+    "Answered the supported retry at its named path using Life Expectancy from the segment data, then read the answer back; it is awaiting claim processing."
   ],
   "channels": {
     "explainer": {
@@ -45,7 +47,7 @@
     }
   },
   "mailboxes": {
-    "rounds": 2,
+    "rounds": 3,
     "reviews": {
       "open_observed": 0,
       "answered": 0,
@@ -64,11 +66,11 @@
     "rewrites": {
       "initial_open_index_requests": 84,
       "current_open_index_requests": 84,
-      "answered_this_run": 10,
+      "answered_this_run": 11,
       "settled_reused_second_round": 10,
-      "remaining_unanswered": 74,
-      "skipped": 74,
-      "skipped_reason": "Section 7 caps rewrites at 10 per round. The current top ten now have answers awaiting claim/apply processing; 74 older indexed requests remain outside the cap."
+      "remaining_unanswered": 73,
+      "skipped": 73,
+      "skipped_reason": "Section 7 caps rewrites at 10 per round. A claim-filed retry was repaired at its supported answer path; it is awaiting claim. Seventy-three other indexed requests remain outside the latest cap."
     }
   },
   "commits": {
@@ -83,12 +85,15 @@
       "77ea11f2bf99a5d994b15aa302fa23a5d7fb48ca",
       "bf4bac60cbc43f5d2c001d8d30a68b0cc2c7a7da",
       "70fe89e630cb3bf8c97f4be37e6d08356ac5ad6d",
-      "2c4596bf39aabf9f084d61fa72c24f438c0ea078"
+      "2c4596bf39aabf9f084d61fa72c24f438c0ea078",
+      "c83e207837e80a32eb99d71355341677defc4eed"
     ],
     "response": "e9a9839ab1a032349f1bdcaf6b0ffebd96ee3350",
     "done": "4c43e2416c80e29d89776c2a2a7f6380696acf15",
     "phase_b_apply": "68c3ec530a1f4054dba90b4ee4104d63956c312e",
-    "mailbox_claim_commits": []
+    "mailbox_claim_commits": [
+      "d7090f367985e82c84fcdb166918501f203d7097"
+    ]
   },
   "exact_failed_step": "Actual output verification did not reach the frozen contract: Explainer is 2/4, Third is 0/6, and Trending is 3/5 by distinct accepted upload URL. Third has one explicitly pending upload, four rejected attempts, and five required accepted URLs still missing; the remaining downstream render, QA, and upload work has not produced accepted URLs.",
   "day_closed": false
