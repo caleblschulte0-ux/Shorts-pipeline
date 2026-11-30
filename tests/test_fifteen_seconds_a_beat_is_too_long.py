@@ -96,17 +96,34 @@ class EveryWriterIsTold(unittest.TestCase):
 
     def test_the_forge_feeds_an_over_length_draft_back(self):
         from scripts import story_forge as SF
+        # The loop judges the WHOLE story by the publish gate now (2026-11-30),
+        # so the dataset carries the provenance a real one has.
+        src = {"publisher": "World Bank", "officiality": "official",
+               "access_date": "2026-11-30", "url": "https://x"}
+        # Three views of ONE indicator, as the forge builds a story (2026-11-30):
+        # the loop judges the whole story by the publish gate, which wants
+        # real provenance and the registry's min_beats.
         dss = [{"key": "k1", "title": "Rural power", "unit": "percent",
-                "insight_type": "trend", "geography": "World",
-                "points": [{"label": "1990", "value": 61.0}, {"label": "2022", "value": 83.0}]}]
+                "insight_type": "trend", "geography": "World", "source": src,
+                "points": [{"label": "1990", "value": 61.0}, {"label": "2022", "value": 83.0}]},
+               {"key": "k2", "title": "Rural power", "unit": "percent",
+                "insight_type": "rank", "geography": "Top 5 countries", "source": src,
+                "points": [{"label": "Norway", "value": 100.0}, {"label": "Chad", "value": 11.0}]},
+               {"key": "k3", "title": "Rural power", "unit": "percent",
+                "insight_type": "trend", "geography": "United States", "source": src,
+                "points": [{"label": "1990", "value": 97.0}, {"label": "2022", "value": 100.0}]}]
+        fine = ["Norway's villages are all lit, while Chad's sit at 11 percent.",
+                "America hit 100 percent before most of the world got started."]
         drafts = [{"title": "Rural Homes Caught Up On Electricity 30 Years Late",
                    "hook": "Your town's lights came on 30 years late.",
                    "closing": "The grid got there.", "question": "Did yours?",
-                   "says": [LONG], "hashtags": ["data"]},
+                   "says": [LONG] + fine, "hashtags": ["data"]},
                   {"title": "Rural Homes Caught Up On Electricity 30 Years Late",
                    "hook": "Your town's lights came on 30 years late.",
                    "closing": "The grid got there.", "question": "Did yours?",
-                   "says": ["Rural power went from 61 percent to 83 percent."],
+                   # one number a beat (shared/narration.MAX_NUMBERS): the
+                   # publish gate the loop now applies holds a readout
+                   "says": ["By 2022 rural power had climbed to 83 percent."] + fine,
                    "hashtags": ["data"]}]
         notes = []
 

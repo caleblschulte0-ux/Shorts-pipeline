@@ -626,6 +626,23 @@ country list stops the run before it judges anything; a story the gate
 HOLDS on its words gives its data back with a strike (`held`, retired at
 `HOLD_STRIKES`); data already in a story is `used`.
 `tests/test_a_failed_fetch_is_not_a_dry_well.py`.
+**A story is ONE indicator seen from several places, judged by THE PUBLISH
+GATE before it is kept** (2026-11-30: the explainer posted nothing for
+three days and every story the forge had written that week was held by
+construction — a "health" story was Pol3 immunization, the crude death
+rate, child anaemia and maternal deaths under one headline, so the thesis
+judge refused it after the data was spent; the five no brain had written
+carried two-number template beats and were held `not_current` on every
+run). `fetch_story` builds the beats from one indicator — the world's
+trend, the countries that lead, the leader's own climb, home, the least —
+so every beat is about the headline's subject; `_judge` /
+`_passes_editorial` run `editorial_gate.pre_render_verdict` plus the
+narration rule and the hook floor on the datasets still in memory
+(`editorial_gate._seg_dataset`), feed the gate's reasons back to the brain
+three times, and keep nothing the run would hold; no brain answering is
+`NoBrain` — no story, no strike, said out loud — never a deterministic
+stat sheet; the brain's verdict travels with the story (`editorial`) so
+the run honours it. `tests/test_the_forge_writes_one_story_not_an_anthology.py`.
 Never refill the queue with LLM-invented numbers — the editorial gate
 refuses them, so a queue full of them still ships nothing.
 

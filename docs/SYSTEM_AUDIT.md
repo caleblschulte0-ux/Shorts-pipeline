@@ -1090,3 +1090,61 @@ died with the runner while CLAUDE.md promised them. It is persisted now.
 
 **Deliberately not done:** nothing in any gate moved. The queue's 74 held
 stories stay held; the rewrite mailbox (142 open) is the path for them.
+
+## The forge wrote anthologies, 2026-11-30 (doctor triage): one indicator, one story, judged like the run
+
+**Found.** The explainer posted 0 on 11-27, 11-28 and 11-29 (two 3D-arm
+shorts landed early on 11-30); eight posting runs a day each held every one
+of ~82 queued stories (`state/explainer_runs.json`). Every credential was
+green and the forge's heartbeat moved on 11-29, so supply was being written
+— and held by construction. Run 46321419537's log, story by story:
+
+* Every story the forge had written that week was held by the THESIS judge
+  ("seg1 ('Crude death rate') shares no keyword with the headline", "seg2
+  ('Military expenditure') does not continue the story"). The forge composed
+  a story from a THEME's next three-to-five indicators, and glued thin
+  themes' leftovers into a "mixed" one: `united-states-beats-everyone-on-
+  military-expenditure` was secondary enrolment, military spending, fertility
+  and old-age dependency. No brain can write a causal chain across that, and
+  the forge's own gate never asked — it checked provenance and the premise
+  and nothing else, so the data was spent before the run said no.
+* Five stories carried deterministic template words (`words_by:
+  deterministic`, written when no brain answered): title "Pol3 immunization
+  Is 4.6x Higher Than In 1980", beats "1980: 31. 2023: 84 — 4.6 times
+  higher". `shared/narration` holds a beat to one number, so each was held
+  `not_current` on every run, and `retell` skipped them as gate-held. The
+  health check failed the workflow red on exactly these five for 6+ runs.
+
+**Fixed** (`scripts/story_forge.py`, `scripts/editorial_gate.py`,
+`tests/test_the_forge_writes_one_story_not_an_anthology.py`, 16 of 17 fail
+on the old code):
+
+* **One indicator, one story.** `fetch_story` builds the beats from one
+  indicator seen from several places — the world's trend, the five countries
+  that lead, the leader's own climb, home (the viewer's yardstick), the five
+  with the least — so every beat is about the headline's subject and the
+  thesis judge has a chain to read. The "mixed" cross-theme story and the
+  leftover bank are gone; an indicator with fewer views than `min_beats` is
+  remembered as unusable; a held story strikes its one indicator once.
+* **The forge's gate is the publish gate.** `_judge` runs
+  `editorial_gate.pre_render_verdict` (data, premise, beats, thesis, pace,
+  length) plus the narration rule (`not_current`) and the hook floor on the
+  assembled story while its datasets are still in memory
+  (`editorial_gate._seg_dataset` reads `_datasets` before disk), feeds every
+  reason back to the brain for three drafts, and `_passes_editorial`
+  confirms with the brain's verdict remembered (no second call). The verdict
+  travels with the kept story as `editorial` (fingerprint + `JUDGED`), so the
+  posting run honours it instead of asking both judges again.
+* **No brain is no story.** `NoBrain` stops the run without a strike and
+  says so (`::warning::`); `_fallback_words` is deleted and the forge never
+  records `words_by: deterministic` again. The one-number filler `_say`
+  speaks one number. `shared/authoring_brief.py` still reads the mark on
+  stories already in the queue.
+
+**Deliberately not done:** nothing in any gate moved; the five template
+stories and the anthologies already in the queue stay held — the rewrite
+mailbox cannot fix a thesis hold (same segments, same order), so they will
+be retired from the queue by a later session once the forge has refilled it
+with postable stories. The forge was not exercised against the live World
+Bank from this sandbox (api.worldbank.org is refused here); the first
+`story_forge.yml` run after merge is the proof.

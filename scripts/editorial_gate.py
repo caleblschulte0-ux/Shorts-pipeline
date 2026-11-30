@@ -81,31 +81,52 @@ def _seg_data_path(seg: dict) -> Path | None:
     return p if p.exists() else None
 
 
+def _seg_dataset(sc: dict, seg: dict) -> tuple[str, dict | None, str | None]:
+    """A segment's dataset as (name, data, problem).
+
+    The story forge judges a story BEFORE its datasets are written (and on a
+    dry run they never are), so a story may carry them in memory under
+    `_datasets`, matched to the segment by `key`; the posting run's stories
+    carry none and are read from disk exactly as before. `problem` names
+    what stopped the read -- the wording `data_provenance` has always used.
+    """
+    key = seg.get("key")
+    for d in (sc.get("_datasets") or []):
+        if isinstance(d, dict) and key and d.get("key") == key:
+            return f"{key}.json", d, None
+    p = _seg_data_path(seg)
+    if p is None:
+        return "?", None, "no resolvable dataset file"
+    try:
+        return p.name, json.loads(p.read_text()), None
+    except Exception as e:  # noqa: BLE001
+        return p.name, None, f"unreadable dataset ({e})"
+
+
 def data_provenance(sc: dict) -> dict:
     """Check every segment's data source is real (not illustrative). Fail-closed:
     an unresolved / undated / unofficial source counts as NOT real."""
     reasons, checked = [], 0
     for i, seg in enumerate(sc.get("segments", [])):
-        p = _seg_data_path(seg)
-        if p is None:
-            reasons.append(f"seg{i} ({seg.get('key','?')}): no resolvable dataset file")
-            continue
-        try:
-            data = json.loads(p.read_text())
-        except Exception as e:  # noqa: BLE001
-            reasons.append(f"seg{i}: unreadable dataset ({e})")
+        name, data, problem = _seg_dataset(sc, seg)
+        if data is None:
+            if problem and problem.startswith("unreadable"):
+                reasons.append(f"seg{i}: {problem}")
+            else:
+                reasons.append(f"seg{i} ({seg.get('key','?')}): "
+                               f"{problem or 'no resolvable dataset file'}")
             continue
         checked += 1
         src = data.get("source") or {}
         off = str(src.get("officiality", "")).strip().lower()
         if off not in REAL_OFFICIALITY:
             reasons.append(
-                f"seg{i} ({p.name}): source officiality={off or 'missing'!r} "
+                f"seg{i} ({name}): source officiality={off or 'missing'!r} "
                 f"— not a real source (needs {sorted(REAL_OFFICIALITY)})")
         if not str(src.get("publisher", "")).strip():
-            reasons.append(f"seg{i} ({p.name}): no publisher")
+            reasons.append(f"seg{i} ({name}): no publisher")
         if not str(src.get("access_date", "")).strip():
-            reasons.append(f"seg{i} ({p.name}): no access_date")
+            reasons.append(f"seg{i} ({name}): no access_date")
     if checked == 0 and not reasons:
         reasons.append("no data segments to verify")
     return {"ok": not reasons, "reasons": reasons}
@@ -143,12 +164,8 @@ def data_is_a_finding(sc: dict) -> dict:
     """
     reasons = []
     for i, seg in enumerate(sc.get("segments", [])):
-        p = _seg_data_path(seg)
-        if p is None:
-            continue
-        try:
-            d = json.loads(p.read_text())
-        except Exception:  # noqa: BLE001 — data_provenance reports this
+        name, d, _problem = _seg_dataset(sc, seg)
+        if d is None:                 # data_provenance reports this
             continue
         pts = [x for x in (d.get("points") or [])
                if isinstance(x, dict) and x.get("value") is not None]
@@ -160,7 +177,7 @@ def data_is_a_finding(sc: dict) -> dict:
         if len(pts) >= 2 and len({(str(x.get("label")), x.get("value"))
                                   for x in pts}) == 1:
             reasons.append(
-                f"seg{i} ({p.name}): every point is the same row "
+                f"seg{i} ({name}): every point is the same row "
                 f"({pts[0].get('label')!r} = {pts[0].get('value')}) — the "
                 f"comparison this beat is about is missing from its data")
             continue
@@ -176,13 +193,13 @@ def data_is_a_finding(sc: dict) -> dict:
                  for x, v in zip(pts, vals) if v == 0.0]
         if zeros and max(vals) != 0.0:
             reasons.append(
-                f"seg{i} ({p.name}): a RANKING with {len(zeros)} of "
+                f"seg{i} ({name}): a RANKING with {len(zeros)} of "
                 f"{len(vals)} entries at exactly 0 "
                 f"({', '.join(zeros[:4])}) — in a list ordered by value that "
                 f"is missing data, not a result")
         elif vals and max(vals) == 0.0:
             reasons.append(
-                f"seg{i} ({p.name}): a RANKING where every entry is 0 — "
+                f"seg{i} ({name}): a RANKING where every entry is 0 — "
                 f"there is no finding here")
     return {"ok": not reasons, "reasons": reasons}
 
@@ -228,12 +245,11 @@ def beat_numbers_are_on_screen(sc: dict) -> dict:
     from shared import beat_match as bm
     reasons, notes = [], []
     for i, seg in enumerate(sc.get("segments", [])):
-        p = _seg_data_path(seg)
+        _name, d, _problem = _seg_dataset(sc, seg)
         say = str(seg.get("say") or "").strip()
-        if p is None or not say:
+        if d is None or not say:
             continue
         try:
-            d = json.loads(p.read_text())
             vals = [float(x["value"]) for x in (d.get("points") or [])
                     if isinstance(x, dict) and x.get("value") is not None]
         except Exception:  # noqa: BLE001 — data_provenance reports this
@@ -470,11 +486,10 @@ def beats_are_distinct(sc: dict) -> dict:
 
     beats = []
     for seg in sc.get("segments", []):
-        p = _seg_data_path(seg)
-        if p is None:
+        _name, d, _problem = _seg_dataset(sc, seg)
+        if d is None:
             continue
         try:
-            d = json.loads(p.read_text())
             pts = [DataPoint(label=str(x["label"]), value=float(x["value"]))
                    for x in d.get("points", []) if x.get("value") is not None]
         except Exception:  # noqa: BLE001 — data_provenance reports this

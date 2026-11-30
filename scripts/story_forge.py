@@ -16,13 +16,22 @@ This forge fixes the actual cause. It goes and GETS real data:
 
 For every series it fetches it writes a dataset under `data_learning/data/`
 with HONEST provenance (publisher, url, access_date, officiality=official /
-secondary), then composes 3-segment stories around a theme. The LLM only ever
-writes the WORDS (title / hook / narration); it never touches a number — the
-numbers come from the source and only from the source.
+secondary). A story is ONE indicator seen from several places — the world's
+trend, the countries that lead, the leader's own climb, home, the countries
+with the least (`fetch_story`) — never a theme anthology of unrelated
+measurements: until 2026-11-30 a "health" story was Pol3 immunization, the
+crude death rate, child anaemia and maternal deaths under one headline, and
+the publish gate's thesis judge held every one of them, by construction. The
+LLM only ever writes the WORDS (title / hook / narration); it never touches
+a number — the numbers come from the source and only from the source.
 
 Every candidate must then clear, before it is kept:
-  1. it builds (each segment produces a real insight),
-  2. the editorial gate (real-data provenance + premise bar),
+  1. THE PUBLISH GATE, the same one `post_stories` applies — data, premise,
+     thesis, beats, pace, length and a narration that is a story, not a
+     readout (`_judge`, `_passes_editorial`); the brain's draft is fed back
+     with the gate's own reasons up to three times, and no brain answering
+     is no story (`NoBrain`), never a deterministic stat sheet,
+  2. it builds (each segment produces a real insight),
   3. topic dedupe against everything the channel has already covered.
 
   python scripts/story_forge.py --top-up 8      # keep >=8 POSTABLE stories
@@ -335,6 +344,9 @@ def _speakable(topic: str) -> str:
 
 
 HOLD_STRIKES = 2     # a story held this often on its WORDS retires its data
+#: Indicators a run draws at most; each costs up to five World Bank calls
+#: (`fetch_story`), and a posting run has a render to get to.
+MAX_TRIES = 40
 
 
 def candidates(used: set[str], limit: int = 90, *,
@@ -387,9 +399,10 @@ def _round(v: float) -> float:
     return round(v, 2)
 
 
-def fetch_trend(spec: dict) -> dict | None:
-    """World-level time series for one indicator."""
-    js = _get_json(f"{WB}/country/WLD/indicator/{spec['id']}"
+def fetch_trend(spec: dict, *, geo: str = "WLD", place: str = "World") -> dict | None:
+    """Time series for one indicator at one PLACE: the world by default, or a
+    country by its iso3 code (the leader, or home)."""
+    js = _get_json(f"{WB}/country/{geo}/indicator/{spec['id']}"
                    f"?format=json&per_page=200&date={_YEAR_MIN}:2026"
                    + _wb_q(spec))
     if not js or len(js) < 2 or not js[1]:
@@ -408,12 +421,14 @@ def fetch_trend(spec: dict) -> dict | None:
     lo, hi = min(p["value"] for p in pts), max(p["value"] for p in pts)
     if lo == 0 or abs(hi - lo) / max(abs(lo), 1e-9) < 0.15:
         return None                      # a flat line is not a story
-    return _dataset(spec, pts, "trend", "World",
-                    f"{pts[0]['label']}-{pts[-1]['label']}")
+    return _dataset(spec, pts, "trend", place,
+                    f"{pts[0]['label']}-{pts[-1]['label']}",
+                    code=None if geo == "WLD" else geo)
 
 
-def fetch_rank(spec: dict, countries: dict) -> dict | None:
-    """Top-5 countries on one indicator, most recent value each."""
+def fetch_rank(spec: dict, countries: dict, *, least: bool = False) -> dict | None:
+    """Top-5 countries on one indicator, most recent value each — or, with
+    `least`, the five with the smallest value (who is left behind)."""
     js = _get_json(f"{WB}/country/all/indicator/{spec['id']}"
                    f"?format=json&per_page=400&mrnev=1" + _wb_q(spec))
     if not js or len(js) < 2 or not js[1]:
@@ -425,13 +440,13 @@ def fetch_rank(spec: dict, countries: dict) -> dict | None:
         if iso not in countries or r.get("value") is None:
             continue
         try:
-            rows.append((countries[iso], float(r["value"])))
+            rows.append((countries[iso], float(r["value"]), iso))
             years.append(str(r.get("date", "")))
         except (TypeError, ValueError):
             continue
     if len(rows) < 12:
         return None
-    rows.sort(key=lambda t: -t[1])
+    rows.sort(key=lambda t: t[1], reverse=not least)
     top = rows[:5]
     # A ZERO IN THE TAIL IS AN ABSENCE, NOT A SPREAD.
     #
@@ -450,25 +465,83 @@ def fetch_rank(spec: dict, countries: dict) -> dict | None:
     # has no row for it, and the title of the video was the missing number.
     #
     # In a ranking ordered by value, a 0 inside the top five means fewer than
-    # five entities have a value at all. That is never a finding.
-    lead, tail = top[0][1], abs(top[-1][1])
+    # five entities have a value at all. That is never a finding. The five
+    # with the LEAST are held to the same bar: every value real and above
+    # zero, and the five a real spread apart.
+    lead, tail = max(v for _, v, _ in top), min(abs(v) for _, v, _ in top)
     if lead <= 0 or tail <= 0:
         return None
     if lead / tail < 2.0:
         return None      # no spread -> five identical bars, and no "whoa"
-    pts = [{"label": n, "value": _round(v)} for n, v in top]
+    pts = [{"label": n, "value": _round(v)} for n, v, _ in top]
     yr = max((y for y in years if y), default="")
-    return _dataset(spec, pts, "rank", "Top 5 countries", yr)
+    ds = _dataset(spec, pts, "rank",
+                  "Bottom 5 countries" if least else "Top 5 countries", yr,
+                  code="least" if least else None)
+    # Who they are, for the story's next view (private: never written out).
+    ds["_leaders"] = [(iso, n) for n, _, iso in top]
+    return ds
 
 
-def _dataset(spec: dict, points: list, itype: str, geo: str, cover: str) -> dict:
+#: Where the viewer lives. The story's yardstick view — what normal is, at
+#: home — is this country's own series, skipped when it is the leader.
+HOME = ("USA", "United States")
+
+
+def fetch_story(spec: dict, countries: dict) -> list[dict]:
+    """ONE indicator, seen from several places, in story order:
+
+      1. the world's trend            (the move)
+      2. the five countries that lead (who is doing it)
+      3. the leader's own trend       (how it got there)
+      4. home, the viewer's country   (where you stand — the yardstick)
+      5. the five with the least      (who is left behind)
+
+    Every beat is about the headline's subject BY CONSTRUCTION, so the
+    publish gate's thesis judge has a chain to read — beat 2 happens because
+    of beat 1, beat 3 explains beat 2, beat 4 turns against it — instead of
+    "and another fact". A theme anthology could never give it one: the
+    posting run of 2026-11-29 held `united-states-beats-everyone-on-military-
+    expenditure` (secondary enrolment, military spending, fertility, old-age
+    dependency) and every other forged story on exactly that.
+
+    Views that are not a story (flat, thin, no spread) are left out; an
+    indicator whose world trend and ranking are BOTH nothing is nothing, and
+    costs no further call. Any view the World Bank does not answer raises
+    `Unreachable` — no answer is not a verdict, the indicator is asked again
+    next run. The caller keeps the first `BEATS` of what came back and
+    needs `MIN_BEATS` of them."""
+    world = fetch_trend(spec)
+    rank = fetch_rank(spec, countries)
+    if not world and not rank:
+        return []
+    dss = [d for d in (world, rank) if d]
+    leader = (rank or {}).get("_leaders") or [None]
+    leader = leader[0]
+    if leader and leader[0] != HOME[0]:
+        d = fetch_trend(spec, geo=leader[0], place=leader[1])
+        if d:
+            dss.append(d)
+    home = fetch_trend(spec, geo=HOME[0], place=HOME[1])
+    if home:
+        dss.append(home)
+    if rank:
+        least = fetch_rank(spec, countries, least=True)
+        if least:
+            dss.append(least)
+    return dss
+
+
+def _dataset(spec: dict, points: list, itype: str, geo: str, cover: str,
+             *, code: str | None = None) -> dict:
     src = dict(WB_SOURCE) if spec["src"] == "wb" else dict(spec["source"])
     src["access_date"] = TODAY
     if spec["src"] == "wb":
         src["url"] = f"https://data.worldbank.org/indicator/{spec['id']}"
         src["name"] = spec["topic"]
-    key = _snake(f"{spec['id']}_{itype}") if spec["src"] == "wb" \
-        else _snake(f"{spec['id']}_{itype}")
+    # The world trend and the top-5 ranking keep the keys they have always
+    # had; a further view of the same indicator carries where it looks.
+    key = _snake(f"{spec['id']}_{itype}" + (f"_{code}" if code else ""))
     return {"key": key,
             "title": spec["topic"][:1].upper() + spec["topic"][1:],
             "unit": spec.get("unit", ""),
@@ -501,52 +574,55 @@ def _fmt(v: float) -> str:
     return f"{v:g}"
 
 
+def _move_words(x: float) -> str:
+    """A change said in WORDS around the one number that matters (operator,
+    2026-10-09: "it nearly doubled", never "from 3,300 to 4,900")."""
+    if x >= 3.5:
+        return "more than tripled"
+    if x >= 1.9:
+        return "roughly doubled"
+    if x >= 1.4:
+        return "up by about half"
+    if x >= 1.15:
+        return "up"
+    if x <= 0.5:
+        return "down by more than half"
+    if x <= 0.87:
+        return "down"
+    return "barely moved"
+
+
 def _say(ds: dict) -> str:
+    """The filler a beat gets when the brain left its `say` blank. ONE number
+    (`shared/narration.MAX_NUMBERS`): the draft is judged whole by the
+    publish gate, and a filler that read two numbers was a `not_current`
+    hold waiting to happen — five forged stories sat on exactly that for
+    every run of 2026-11-28/29 ("beat 1 reads off 5 numbers")."""
     p, u = ds["points"], (ds["unit"] or "").strip()
     u = f" {u}" if u and len(u) < 22 else ""
     if ds["insight_type"] == "trend":
         a, b = p[0], p[-1]
         if a["value"] and b["value"]:
             x = b["value"] / a["value"]
-            move = (f"{x:.1f} times higher" if x >= 1.15
-                    else f"down to {abs(x)*100:.0f} percent of that"
-                    if x <= 0.87 else "barely moved")
-            # inside the pace budget (shared/pacing.py): one sentence, the
-            # two numbers and the move
-            return (f"{a['label']}: {_fmt(a['value'])}{u}. {b['label']}: "
-                    f"{_fmt(b['value'])}{u} — {move}.")
-    return (f"{p[0]['label']} leads at {_fmt(p[0]['value'])}{u}; "
-            f"{p[-1]['label']} is {_fmt(p[-1]['value'])}{u}.")
+            # inside the pace budget (shared/pacing.py): one sentence, one
+            # number, the move in words
+            return (f"By {b['label']} it was {_fmt(b['value'])}{u}, "
+                    f"{_move_words(x)} since {a['label']}.")
+    if str(ds.get("geography", "")).startswith("Bottom"):
+        return (f"{p[0]['label']} has the least, {_fmt(p[0]['value'])}{u}, "
+                f"with {p[-1]['label']} not far above.")
+    return (f"{p[0]['label']} leads at {_fmt(p[0]['value'])}{u}, far ahead "
+            f"of {p[-1]['label']}.")
 
 
-def _fallback_words(dss: list[dict]) -> dict:
-    """Deterministic title/hook that still names a real number (the premise gate
-    demands one) — used whenever no brain is reachable."""
-    # Lead with whichever segment has the most dramatic spread — the fallback
-    # headline should be the story's strongest number, not just the first one.
-    def _drama(d):
-        v = [abs(p["value"]) for p in d["points"]] or [1]
-        return max(v) / max(min(v), 1e-9)
-    d0 = max(dss, key=_drama)
-    p = d0["points"]
-    subj = re.split(r"[,:(]", d0["title"])[0].strip().rstrip(".")[:46]
-    if d0["insight_type"] == "trend" and p[0]["value"]:
-        x = p[-1]["value"] / p[0]["value"]
-        title = (f"{subj} Is {x:.1f}x Higher Than In {p[0]['label']}"
-                 if x >= 1 else
-                 f"{subj} Fell {100 - x * 100:.0f}% Since {p[0]['label']}")
-        hook = (f"In {p[0]['label']} it was {_fmt(p[0]['value'])}. "
-                f"Now it's {_fmt(p[-1]['value'])}, and almost nobody noticed.")
-    else:
-        x = p[0]["value"] / max(abs(p[2]["value"]), 1e-9)
-        title = f"{p[0]['label']} Beats Everyone On {subj} — By {x:.1f}x"
-        hook = (f"You'd guess {p[2]['label']} leads on {subj.lower()}. "
-                f"It's {p[0]['label']} — {_fmt(p[0]['value'])} to "
-                f"{_fmt(p[2]['value'])}.")
-    return {"title": title[:95], "hook": hook,
-            "closing": "The numbers were public the whole time.",
-            "question": "",
-            "hashtags": ["data", "facts", "statistics", "shorts", "worldbank"]}
+class NoBrain(Exception):
+    """No brain answered for the WORDS. Like `Unreachable`, it is not a
+    verdict: the data is not spent, nothing is struck, the next run asks
+    again. Until 2026-11-30 this fell to `_fallback_words`, a deterministic
+    template — "Pol3 immunization Is 4.6x Higher Than In 1980" over beats
+    that read two numbers each — and the forge BANKED it: five such stories
+    were held `not_current` on every run of 11-28/29 and the retell skipped
+    them as gate-held. A story no brain wrote is not supply."""
 
 
 def _claude_words(sysmsg: str, user: str) -> dict | None:
@@ -630,7 +706,12 @@ def _brain_words(dss: list[dict], reject_note: str | None = None,
         "THE STORY IS ONE ARC, not a row of facts: the hook makes a promise, "
         "each beat happens BECAUSE of the one before it or turns AGAINST it, "
         "and the closing pays off the promise and says why the viewer should "
-        "care. The comment question is optional: leave it \"\" unless a real "
+        "care. The datasets are VIEWS OF ONE MEASUREMENT, in story order -- "
+        "the world's move, who leads, how the leader got there, where the "
+        "viewer's own country stands, who is left behind -- so write the "
+        "beats as that chain: the ranking happens because of the world's "
+        "move, the leader's climb explains the ranking, home turns against "
+        "it. The comment question is optional: leave it \"\" unless a real "
         "question follows naturally from the payoff.\n"
         "\n" + _HOOK_DOCTRINE)
     kit = ("  object      — a drawable SUBJECT cut-out sized by its value. "
@@ -867,103 +948,38 @@ def _digest(dss: list[dict]) -> str:
         for d in dss)
 
 
-def _words_that_clear_the_bar(dss: list[dict]) -> tuple[dict | None, str]:
-    """Ask the brain for words until the PUBLISH-TIME premise judge accepts
-    them (up to 3 tries), feeding each rejection back in. A story that only
-    passes the deterministic floor gets held at publish and wastes a render."""
-    from scripts import editorial_gate as eg
-    from shared import beat_match as bm
-    # THE IDEA BRIEF COMES FIRST (story-first playbook §3/§13, operator
-    # 2026-11-17). Before a word of narration: what the viewer believes,
-    # what the data says instead, the stakes, the one picture that proves
-    # it, the promise and the payoff, and five different hook concepts the
-    # brain picks the best TRUE one from. A dataset whose only pitch is "here
-    # are some statistics" is refused here, before any words are written.
-    # No brain answering is no brief: the words are written as before, and
-    # the run says so.
-    from shared import story_brief as _sb
-    idea = _sb.pitch(_digest(dss))
-    if idea is None:
-        print("    [brief] no idea brief (no brain answered) — writing "
-              "without one")
-    elif idea["weak"]:
-        print(f"    [brief] WEAK PITCH, not written: "
-              f"{(idea['why_weak'] or 'only statistics')[:120]}")
-        return None, "weak-pitch"
-    else:
-        print(f"    [brief] {idea['angle'] or 'hook'}: {idea['hook'][:90]}")
-    last = None
-    for attempt in range(3):
-        w = _brain_words(dss, reject_note=last,
-                         **({"idea": idea} if idea else {}))
-        if not w:
-            break
-        v = eg.premise_ok({"title": w.get("title", ""), "hook": w.get("hook", ""),
-                           "segments": [{"topic": d["title"][:40],
-                                         "key": d["key"]} for d in dss]},
-                          use_llm=True)
-        reasons = list(v["reasons"]) if not v["ok"] else []
-        # BEAT MATCHING. Every `say` line is spoken OVER its own beat's
-        # picture, so the loudest number in it has to be one that picture can
-        # show. Measured over the 858 configured beats that speak a quantity,
-        # 15.5% failed this — and always the same way: the writer converts the
-        # measured figure into a bigger one the data does not contain ("34
-        # percent — 2.6 billion people", "on a 50 thousand dollar car"), and
-        # the viewer hears a number they cannot find on screen.
-        #
-        # Fed back to the brain rather than refused outright: the story is
-        # fine and the SENTENCE is fixable, which is exactly what this retry
-        # loop is for.
-        for i, (ds, say) in enumerate(zip(dss, w.get("says") or [])):
-            vals = [p.get("value") for p in (ds.get("points") or [])
-                    if isinstance(p, dict) and p.get("value") is not None]
-            m = bm.check(str(say), vals, ds.get("unit", ""))
-            if not m["ok"]:
-                reasons.append(f"say[{i}]: {m['why']}")
-        # THE HOOK HAS TO HIT (operator, 2026-09-25) and sound like a person
-        # said it (2026-10-08: "our word hooks are trash"). Only what code
-        # can see is refused here — a quiz, a hedge, a vague size, a formula
-        # tag; whether it would stop a thumb is the listener's call at render
-        # time (`hook_doctrine.sharpen`). This used to refuse any hook a
-        # keyword score put under 7, which is what taught the forge to staple
-        # "your" and "vanished" onto everything.
-        try:
-            from shared import hook_doctrine as _hd
-            _why = _hd.floor(w.get("hook", ""))
-            if _why:
-                reasons.append(f"hook: {'; '.join(_why)} — say the most "
-                               "surprising true fact in this story the way "
-                               "a person would say it to a friend")
-        except Exception:  # noqa: BLE001
-            pass
-        # PACE (operator, 2026-10-05: "15 seconds per beat is far too long").
-        # The budget is the registry's; a line over it is fed back, not banked.
-        reasons += [f"pace: {r}" for r in _pace.problems(
-            {"hook": w.get("hook"), "closing": w.get("closing"),
-             "question": w.get("question"),
-             "segments": [{"say": x} for x in (w.get("says") or [])]})]
-        if v["ok"] and not reasons:
-            if idea:
-                w["_idea"] = {k: idea[k] for k in (
-                    "belief", "surprise", "stakes", "visual_proof", "promise",
-                    "payoff", "hook", "angle", "hooks")}
-            return w, f"brain(attempt {attempt + 1}, judge {v['judge']})"
-        last = "; ".join(reasons)[:300]
-        print(f"    [words] rejected: {last[:140]}")
-    return _fallback_words(dss), "deterministic"
+#: What a view is called on screen, after the subject ("Life expectancy:
+#: top five"). A country keeps its name.
+_PLACE_LABEL = {"World": "worldwide", "Top 5 countries": "top five",
+                "Bottom 5 countries": "bottom five"}
 
 
-def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
-    # WHO wrote the words. The numbers always come from the source, but the
-    # title/hook/narration come from a brain — and when no brain is reachable
-    # (Claude out AND no Groq/Gemini key) the deterministic path produces
-    # lines like "Congo, Dem. Rep. Beats Everyone On Male primary school age
-    # children out-of-school". Recording it here is what lets the exchange
-    # SEE that Claude contributed nothing and hand the words to ChatGPT
-    # instead of shipping that. See shared/authoring_brief.py.
-    words, words_by = _words_that_clear_the_bar(dss)
-    if words is None:                 # a weak pitch: nothing is written
-        return None
+def _topic(ds: dict) -> str:
+    """The beat's ON-SCREEN label: the subject's first words, then where this
+    view looks — within `rewrite_mailbox.MAX_TOPIC_WORDS` for a one-word
+    place, and different on every beat (five beats all labelled "Life
+    expectancy at birth" told the viewer nothing). The subject stays in it
+    so the thesis floor has its keyword bridge with no brain."""
+    from shared import rewrite_mailbox as rw
+    place = str(ds.get("geography") or "").strip()
+    place = _PLACE_LABEL.get(place, place)
+    room = max(1, int(rw.MAX_TOPIC_WORDS) - max(1, len(place.split())))
+    head = str(ds.get("title") or "").split()[:room]
+    while len(head) > 1 and head[-1].lower() in _TRAILING:
+        head.pop()                   # "Life expectancy at" -> "Life expectancy"
+    subject = " ".join(head)
+    return f"{subject}: {place}"[:40] if place else str(ds.get("title") or "")[:40]
+
+
+#: A label never ends on one of these.
+_TRAILING = {"at", "of", "in", "per", "by", "the", "and", "for", "to", "on",
+             "with", "from"}
+
+
+def _assemble(words: dict, dss: list[dict], used_slugs: set[str]) -> dict:
+    """The story as the queue will hold it, from the brain's words and the
+    datasets in hand (`_datasets`, private, so the publish gate can read
+    them before they are written)."""
     title = str(words.get("title", "")).strip()
     slug = _slugify(title)
     if not slug or slug in used_slugs:
@@ -973,11 +989,11 @@ def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
     segs = []
     for i, d in enumerate(dss):
         say = str(says[i]).strip() if i < len(says) and says[i] else _say(d)
-        seg = {"source": "offline", "key": d["key"],
-               "params": {"file": f"{d['key']}.json"},
+        seg = {"source": "offline", "key": d.get("key"),
+               "params": {"file": f"{d.get('key')}.json"},
                "insight_type": d["insight_type"],
                "role": f"{i+1} · {d['title'].upper()[:18]}",
-               "topic": d["title"][:40],
+               "topic": _topic(d),
                "say": say}
         # A SCENE, not a chart. The gate blocks "the data is stated, not
         # demonstrated" — a scene sizes/stacks/fills a drawable subject by the
@@ -1001,9 +1017,144 @@ def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
             "hashtags": [t for t in tags if t][:12] or ["data", "facts", "shorts"],
             # Optional (playbook §9): "" closes on the payoff, no CTA.
             "question": str(words.get("question") or "").strip(),
-            "segments": segs, "_datasets": dss,
-            **({"brief": words["_idea"]} if words.get("_idea") else {}),
-            "words_by": words_by}
+            "segments": segs, "_datasets": dss}
+
+
+def _judge(story: dict, *, memo: dict | None = None) -> dict:
+    """THE PUBLISH GATE, on a story that is not written yet.
+
+    Exactly what `post_stories` holds a story on before a render —
+    `editorial_gate.pre_render_verdict` (data, premise, beats, thesis, pace,
+    length) plus the two word checks the run applies around it: a narration
+    that is a story, not a readout (`narration.problems`, the `not_current`
+    hold) and a hook over the floor. Until 2026-11-30 the forge judged the
+    PREMISE alone, so it kept stories the run held by construction: the
+    thesis judge's "seg1 ('Crude death rate') shares no keyword with the
+    headline" and "beat 1 reads off 5 numbers" were waiting for every one
+    of them. `memo` is what a brain already said about these words."""
+    from scripts import editorial_gate as eg
+    from shared import beat_match as bm
+    v = eg.pre_render_verdict(story, use_llm=True, memo=memo)
+    # Reported, not refused, by the gate itself (`WILD_NUMBER`).
+    reasons = [r for r in v["reasons"] if not r.startswith("beats (noted)")]
+    # BEAT MATCHING. Every `say` line is spoken OVER its own beat's picture,
+    # so the loudest number in it has to be one that picture can show.
+    # Measured over the 858 configured beats that speak a quantity, 15.5%
+    # failed this — and always the same way: the writer converts the measured
+    # figure into a bigger one the data does not contain ("34 percent — 2.6
+    # billion people"). The gate refuses only the wild ones; the forge feeds
+    # every miss back, because here the SENTENCE is still fixable.
+    # (`_assemble` put the writer's w.get("says") on the segments; a beat
+    # the writer left blank carries the one-number filler `_say`.)
+    for i, (ds, seg) in enumerate(zip(story.get("_datasets") or [],
+                                      story.get("segments") or [])):
+        vals = [p.get("value") for p in (ds.get("points") or [])
+                if isinstance(p, dict) and p.get("value") is not None]
+        m = bm.check(str(seg.get("say") or ""), vals, ds.get("unit", ""))
+        if not m["ok"]:
+            reasons.append(f"say[{i}]: {m['why']}")
+    reasons += [f"narration: {r}" for r in _narration.problems(story)]
+    # THE HOOK HAS TO HIT (operator, 2026-09-25) and sound like a person
+    # said it (2026-10-08: "our word hooks are trash"). Only what code can
+    # see is refused here — a quiz, a hedge, a vague size, a formula tag;
+    # whether it would stop a thumb is the listener's call at render time
+    # (`hook_doctrine.sharpen`). This used to refuse any hook a keyword
+    # score put under 7, which is what taught the forge to staple "your"
+    # and "vanished" onto everything.
+    try:
+        from shared import hook_doctrine as _hd
+        _why = _hd.floor(story.get("hook", ""))
+        if _why:
+            reasons.append(f"hook: {'; '.join(_why)} — say the most "
+                           "surprising true fact in this story the way "
+                           "a person would say it to a friend")
+    except Exception:  # noqa: BLE001
+        pass
+    return {"ok": bool(v["ok"]) and not reasons, "reasons": reasons,
+            "brain": dict(v.get("brain") or {})}
+
+
+def _words_that_clear_the_bar(dss: list[dict], used_slugs: set[str] | None = None
+                              ) -> tuple[dict | None, str]:
+    """Ask the brain for words until THE PUBLISH GATE accepts the whole story
+    they make (up to 3 tries), feeding each refusal back in. Returns
+    (words, how) — (None, why) when a weak pitch or three refused drafts
+    ended it — and raises `NoBrain` when no brain answered at all."""
+    # THE IDEA BRIEF COMES FIRST (story-first playbook §3/§13, operator
+    # 2026-11-17). Before a word of narration: what the viewer believes,
+    # what the data says instead, the stakes, the one picture that proves
+    # it, the promise and the payoff, and five different hook concepts the
+    # brain picks the best TRUE one from. A dataset whose only pitch is "here
+    # are some statistics" is refused here, before any words are written.
+    # No brain answering is no brief: the words are written as before, and
+    # the run says so.
+    from shared import story_brief as _sb
+    idea = _sb.pitch(_digest(dss))
+    if idea is None:
+        print("    [brief] no idea brief (no brain answered) — writing "
+              "without one")
+    elif idea["weak"]:
+        print(f"    [brief] WEAK PITCH, not written: "
+              f"{(idea['why_weak'] or 'only statistics')[:120]}")
+        return None, "weak-pitch"
+    else:
+        print(f"    [brief] {idea['angle'] or 'hook'}: {idea['hook'][:90]}")
+    last, answered = None, False
+    for attempt in range(3):
+        w = _brain_words(dss, reject_note=last,
+                         **({"idea": idea} if idea else {}))
+        if not w:
+            break
+        answered = True
+        v = _judge(_assemble(w, dss, set(used_slugs or ())))
+        if v["ok"]:
+            if idea:
+                w["_idea"] = {k: idea[k] for k in (
+                    "belief", "surprise", "stakes", "visual_proof", "promise",
+                    "payoff", "hook", "angle", "hooks")}
+            w["_verdict"] = v
+            return w, f"brain(attempt {attempt + 1})"
+        last = "; ".join(v["reasons"])[:300]
+        print(f"    [words] rejected: {last[:140]}")
+    if not answered:
+        raise NoBrain("no brain answered for the words")
+    return None, f"rejected: {last}"
+
+
+def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
+    """The story, or None when nothing the brain wrote cleared the publish
+    gate. Raises `NoBrain` when no brain answered: that is not a verdict.
+
+    Until 2026-11-30 a brain outage fell to deterministic template words
+    here, recorded as `words_by: deterministic` so the exchange could hand
+    the words to ChatGPT (shared/authoring_brief.py still reads that mark
+    on stories already in the queue). It never worked as supply: the
+    template's beats read two numbers each, so the run held every one of
+    them `not_current`, and the retell skipped them as gate-held."""
+    words, words_by = _words_that_clear_the_bar(dss, used_slugs)
+    if words is None:
+        if words_by != "weak-pitch":
+            print(f"    [words] no draft cleared the publish gate — "
+                  f"{words_by[:160]}")
+        return None
+    story = _assemble(words, dss, used_slugs)
+    if words.get("_idea"):
+        story["brief"] = words["_idea"]
+    story["words_by"] = words_by
+    v = words.get("_verdict") or {}
+    story["_verdict"] = v
+    if v.get("brain"):
+        # The brain's verdict on these exact words travels with the story
+        # (`editorial_gate.judged` reads it by fingerprint), so the posting
+        # run honours what the forge's judges said instead of asking both
+        # again on the budget they 429 on.
+        from datetime import datetime, timezone
+        from scripts import editorial_gate as eg
+        story["editorial"] = {
+            "fp": eg.fingerprint(story), "judged": eg.JUDGED, "ok": True,
+            "reasons": [], "brain": v["brain"],
+            "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    return story
 
 
 # --------------------------------------------------------------------------- #
@@ -1023,8 +1174,11 @@ def _builds(story: dict) -> bool:
 
 
 def _passes_editorial(story: dict) -> tuple[bool, list[str]]:
-    """Provenance is checked against the datasets IN HAND (they aren't on disk
-    yet on a dry run); the premise bar runs exactly as it will at publish."""
+    """THE PUBLISH GATE, before the story is written: provenance is checked
+    against the datasets IN HAND (they aren't on disk yet, and on a dry run
+    never are), then `_judge` — the same verdict `post_stories` takes —
+    with whatever a brain already said about these words remembered, so
+    the confirmation costs no second call."""
     from scripts import editorial_gate as eg
     bad = []
     for ds in story["_datasets"]:
@@ -1033,8 +1187,10 @@ def _passes_editorial(story: dict) -> tuple[bool, list[str]]:
             bad.append(f"{ds['key']}: officiality={s.get('officiality')}")
         if not s.get("publisher") or not s.get("access_date"):
             bad.append(f"{ds['key']}: incomplete provenance")
-    prem = eg.premise_ok(story, use_llm=True)
-    return (not bad and prem["ok"]), bad + [f"premise: {r}" for r in prem["reasons"]]
+    memo = {k: v for k, v in ((story.get("_verdict") or {}).get("brain")
+                              or {}).items() if eg._brain_said(v)}
+    v = _judge(story, memo=memo or None)
+    return (not bad and v["ok"]), bad + list(v["reasons"])
 
 
 def _too_similar(story: dict, cfg: dict) -> str | None:
@@ -1152,19 +1308,21 @@ def forge(count: int, dry_run: bool = False) -> int:
         return 0
     print(f"themes available: {', '.join(f'{t}({len(v)})' for t, v in pool.items())}")
 
-    made, leftovers, unreachable = 0, [], 0
+    made, unreachable, tried = 0, 0, 0
+    brain_down = False
 
     def release(dss: list) -> None:
         """A story that was NOT kept gives its data back: one strike per
-        indicator, retired after HOLD_STRIKES. The numbers were fine;
-        the words were not — different words next time may clear."""
-        for d in dss:
-            iid = d.get("_indicator")
+        indicator (a story is several views of ONE, so one strike),
+        retired after HOLD_STRIKES. The numbers were fine; the words
+        were not — different words next time may clear."""
+        for iid in {d.get("_indicator") for d in dss}:
             if iid:
                 held[iid] = held.get(iid, 0) + 1
 
     def keep(dss: list, label: str) -> bool:
-        """Compose + gate + persist one story. Returns True if it was kept."""
+        """Compose + gate + persist one story. Returns True if it was kept.
+        Raises `NoBrain` (no strike: nothing was judged)."""
         nonlocal made
         story = compose(dss, used_slugs)
         if not story:
@@ -1217,54 +1375,46 @@ def forge(count: int, dry_run: bool = False) -> int:
                 {"slugs": prev + [story["slug"]], "at": TODAY}, indent=1))
         return True
 
+    # ONE INDICATOR, ONE STORY. Themes take turns so a run's stories spread
+    # across the doctrine, and within a theme the rotation in `candidates`
+    # decides which indicator is drawn. Until 2026-11-30 a story was the
+    # theme's next three-to-five indicators under one headline (and the
+    # leftovers of thin themes were glued into a "mixed" story): real data,
+    # real premise, and an anthology — `pakistan-has-more-teachers-than-
+    # america` ran teachers, teachers, military expenditure — which the
+    # publish gate's thesis judge held every time, after the forge had
+    # already spent the data. See `fetch_story` for what a story is now.
+    #
+    # HOW MANY BEATS THIS STORY GETS.
+    #
+    # Every video this channel had posted was exactly three. Combined with a
+    # fixed "(3 Charts)" title suffix and four uploads a day, that is a
+    # template, and a template at volume is what YouTube's repetitious-
+    # content policy is written about. Keyed on the theme AND the indicator,
+    # so it is stable for a given story (one that re-forges keeps its shape)
+    # while still varying WITHIN a theme. Four or five since 2026-10-14
+    # ("Why are they coming out so short", of an 18-second two-beat video);
+    # three is the floor a story must reach to render (registry
+    # `pacing.min_beats`) — a story with fewer views of its subject than
+    # that is a fact and a footnote, and the indicator is remembered as
+    # unusable rather than drawn again.
     themes = sorted(pool, key=lambda t: -len(pool[t]))
-    for theme in themes:
-        if made >= count:
-            break
-        specs = pool[theme]
-        # HOW MANY BEATS THIS STORY GETS.
-        #
-        # Every video this channel has ever posted is exactly three. Combined
-        # with a fixed "(3 Charts)" title suffix and four uploads a day, that
-        # is a template, and a template at volume is what YouTube's
-        # repetitious-content policy is written about — the operator is being
-        # penalised for it right now.
-        #
-        # Keyed on the theme AND this attempt's leading indicator, so it is
-        # stable for a given story (one that re-forges keeps its shape) while
-        # still varying WITHIN a theme — keying on the theme alone would have
-        # given every health story ever made the identical length, which is a
-        # smaller template but still a template. Three or four since
-        # 2026-10-10 (operator, of a sixteen-second video: "the videos need to
-        # be longer ... We say one fun fact, and then that's it"): 3, 3, 4, 4.
-        # Four or five since 2026-10-14 ("Why are they coming out so short",
-        # of an 18-second two-beat video); three is the floor a story must
-        # reach to render (registry `pacing.min_beats`).
-        target = BEATS[_stable_hash(
-            theme + (specs[0]["id"] if specs else "")) % 4]
-        dss, tried, seen_fam = [], 0, set()
-        while specs and len(dss) < target and tried < 40:
-            spec = specs.pop(0)
-            tried += 1
-            # Each segment must be a DIFFERENT measurement: sibling indicators
-            # (same family stem) render as the same chart twice over.
-            fam = ".".join(spec["id"].split(".")[:2])
-            if fam in seen_fam:
+    while (made < count and tried < MAX_TRIES and not brain_down
+           and any(pool[t] for t in themes)):
+        for theme in themes:
+            if (made >= count or tried >= MAX_TRIES or brain_down
+                    or not pool[theme]):
                 continue
+            spec = pool[theme].pop(0)
+            tried += 1
             try:
-                ds = (fetch_trend(spec) if tried % 2 else None) \
-                    or fetch_rank(spec, countries) or fetch_trend(spec)
+                dss = fetch_story(spec, countries)
             except Unreachable:
                 # No answer is not a verdict. Not used, not unusable:
                 # the next run asks again.
                 unreachable += 1
                 continue
-            if not ds:
-                # Neither shape of this series is a story. Remember that,
-                # or the next run draws it again — and the one after.
-                unusable.add(spec["id"])
-                continue
-            if ds["key"] in used_keys:
+            if any(d["key"] in used_keys for d in dss):
                 # Its data is already in a story — that IS used. Until
                 # 2026-11-28 it was neither used nor unusable, so the same
                 # six indicators were drawn, fetched and dropped by every
@@ -1272,32 +1422,31 @@ def forge(count: int, dry_run: bool = False) -> int:
                 # population(3), health(1), work(1)", 0 usable).
                 used_inds.add(spec["id"])
                 continue
-            used_keys.add(ds["key"])
-            seen_fam.add(fam)
-            dss.append(ds)
-        if len(dss) < MIN_BEATS:
-            # A thin theme's series are still REAL, fetched data — bank them
-            # instead of throwing the fetch away; they become a cross-theme
-            # story below rather than a wasted API round trip. Two is the floor:
-            # one measurement is a stat, not a story you can build to.
-            print(f"[{theme}] only {len(dss)} usable series — banked")
-            leftovers += dss
-            continue
-        keep(dss, theme)
-    # Cross-theme fill: banked series that each cleared the same quality
-    # checks. Coherence comes from the words the brain writes over them. The
-    # count varies here too — a mixed story is not automatically a three.
-    while made < count and len(leftovers) >= MIN_BEATS:
-        n_mix = min(len(leftovers), BEATS[_stable_hash(
-            leftovers[0].get("key", "")) % 4])
-        keep(leftovers[:n_mix], "mixed")
-        leftovers = leftovers[n_mix:]
+            if len(dss) < MIN_BEATS:
+                # Fetched and judged: fewer views of this measurement are a
+                # story than a video needs. Remember that, or the next run
+                # draws it again — and the one after.
+                print(f"[{theme}] {spec['topic']}: {len(dss)} view(s) of it "
+                      f"are a story, {MIN_BEATS} needed — unusable")
+                unusable.add(spec["id"])
+                continue
+            for d in dss:
+                used_keys.add(d["key"])
+            target = BEATS[_stable_hash(theme + spec["id"]) % 4]
+            try:
+                keep(dss[:target], theme)
+            except NoBrain:
+                brain_down = True
     print(f"\nforged {made} real-data stor{'y' if made == 1 else 'ies'} "
           f"({'dry run' if dry_run else 'written'})")
     if unreachable:
         print(f"::warning::[forge] {unreachable} fetch(es) got NO ANSWER "
               "from the World Bank — those indicators were not judged and "
               "will be drawn again")
+    if brain_down:
+        print("::warning::[forge] NO BRAIN answered for the words — nothing "
+              "more was forged this run; the data is not spent and the next "
+              "run asks again (a story no brain wrote is not supply)")
     changed = (unusable != set(used_state.get("unusable", []))
                or used_inds != set(used_state.get("indicators", []))
                or held != {k: int(v) for k, v in
