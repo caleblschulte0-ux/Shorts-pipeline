@@ -1,0 +1,39 @@
+{
+ "slug": "planeflip",
+ "lines": [
+  "A passenger jet landed in Toronto, flipped onto its roof and burst into flames, and all eighty people lived.",
+  "It came down too fast in gusting wind, so the landing gear snapped and the right wing tore off.",
+  "So the plane rolled over, and everyone inside was left dangling upside down from their seat belts.",
+  "But all eighty climbed out of the upside down jet while fire crews put out the burning fuel.",
+  "So the airline offered every passenger thirty thousand dollars, no strings attached. Would you get back on a plane?"
+ ],
+ "windows": [
+  [
+   0.0,
+   6.9128750000000005
+  ],
+  [
+   6.9128750000000005,
+   11.775958000000001
+  ],
+  [
+   11.775958000000001,
+   16.320333
+  ],
+  [
+   16.320333,
+   20.836833000000002
+  ],
+  [
+   20.836833000000002,
+   27.456041000000003
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
