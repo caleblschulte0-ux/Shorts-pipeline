@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "ocean-is-changing-color__2b715171_r3",
- "filed": "2026-11-30T12:27:18Z",
+ "filed": "2026-11-30T12:29:42Z",
  "status": "open",
  "channel": "explainer",
  "slug": "ocean-is-changing-color",
@@ -101,7 +101,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Ocean Color Forecast') does not continue the story of the headline ('Ocean Color Shift Outgrew Every Landmass') — brain: Adds a separate forecast comparison rather than a direct consequence of beat 0"
+  "still held by the gate: thesis: seg2 ('Ocean Color Scale') does not continue the story of the headline ('Ocean Color Shift Outgrew Every Landmass') — brain: Introduces a new size metric without directly stemming from the forecast comparison in beat 1; it's an additional fact r"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",

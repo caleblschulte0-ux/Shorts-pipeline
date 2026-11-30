@@ -1,11 +1,10 @@
 {
  "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r2",
  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
- "settled": "2026-11-30T12:27:15Z",
+ "settled": "2026-11-30T12:29:39Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Global Health Gains Hide A Belarus Ranking Surprise') — brain: Infant mortality drop doesn't logically follow from the previous TB decline; it's a separate fact.",
-  "still held by the gate: thesis: seg2 ('Health Maternal Risk') does not continue the story of the headline ('Global Health Gains Hide A Belarus Ranking Surprise') — brain: Maternal ranking surprise isn't a consequence of the infant mortality drop; no causal link.",
-  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Global Health Gains Hide A Belarus Ranking Surprise') — brain: Tobacco use decline is unrelated to the maternal ranking; it doesn't follow from the prior beat."
+  "still held by the gate: thesis: seg1 ('Health Infant Survival') does not continue the story of the headline ('Global Health Gains Hide A Belarus Ranking Surprise') — brain: Adds another health gain but does not logically follow from the previous beat; it's just another fact.",
+  "still held by the gate: thesis: seg3 ('Health Tobacco Use') does not continue the story of the headline ('Global Health Gains Hide A Belarus Ranking Surprise') — brain: Introduces a new health gain unrelated to the surprise ranking and does not follow from the prior beat."
  ]
 }
