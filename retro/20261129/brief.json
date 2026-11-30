@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261129",
-  "generated_at": "2026-11-29T23:31:04Z",
+  "generated_at": "2026-11-30T00:31:01Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -35,7 +35,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 66.76,
+          "days": 66.8,
           "samples": 3,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -44,7 +44,7 @@
         {
           "id": "20260925-superlative-science-family-explainer-topics-beat-t",
           "hypothesis": "Superlative/science-family explainer topics beat the broad mix on average-view-percentage",
-          "days": 65.76,
+          "days": 65.8,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1713,10 +1713,14 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "354ece3",
-    "commits_since": "2026-11-28",
+    "head": "7d951eb",
+    "commits_since": "2026-11-29",
     "commit_count": 50,
     "commits": [
+      "7d951eb explainer: posted grindavik-lava-walls-3d [skip ci]",
+      "5ce53df explainer: claim upload slot grindavik-lava-walls-3d [skip ci]",
+      "c96195d claim: mailbox verdicts 2026-11-29T23:48Z [skip ci]",
+      "d616489 retro: brief + triage for 20261129 [skip ci]",
       "354ece3 explainer: update posted log + analytics [skip ci]",
       "cc353d0 explainer: long-form log [skip ci]",
       "a63387f claim: mailbox verdicts 2026-11-29T22:48Z [skip ci]",
@@ -1752,11 +1756,7 @@
       "11da8ef doctor: evidence pack + backlog 2026-11-29 [skip ci]",
       "ceda7a8 sports: 2026-11-29 posted log + verdicts [skip ci]",
       "ecb5b5b explainer: update posted log + analytics [skip ci]",
-      "0d68b40 claim: mailbox verdicts 2026-11-29T13:41Z [skip ci]",
-      "6aa4efc explainer: update posted log + analytics [skip ci]",
-      "0413663 sports: 2026-11-29 posted log + verdicts [skip ci]",
-      "78340e7 watchdog: chatgpt task verdicts 20261129 [skip ci]",
-      "1ada02a deadman: repaired 2026-11-29 [skip ci]"
+      "0d68b40 claim: mailbox verdicts 2026-11-29T13:41Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
