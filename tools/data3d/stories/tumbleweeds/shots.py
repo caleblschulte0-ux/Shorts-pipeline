@@ -86,13 +86,13 @@ def toss(s, o, a, b, t0, t1, up=0.8):
         o.rotation_quaternion = Quaternion(Vector((1, 0.3, 0)).normalized(), 3.0 * u) @ q0; o.keyframe_insert("rotation_quaternion", frame=f)
 
 
-def heap(c, w, depth, h, n, seed=0, r=(0.8, 1.15), toward=(0, -1)):
+def heap(c, w, depth, h, n, seed=0, r=(0.8, 1.15), toward=(0, -1), bias=1.0):
     """a drift of them against a wall: c is the foot of the wall's middle, w along it, `depth` out from it (toward),
     h high at the wall and sloping to nothing"""
     rnd = random.Random(seed); c = Vector(c); tw = Vector((toward[0], toward[1], 0)).normalized(); al = Vector((-tw.y, tw.x, 0)); out = []
     for k in range(n):
         d = rnd.uniform(0, 1) ** 1.4 * depth; top = h * (1 - d / depth) ** 0.8; rr = R0 * rnd.uniform(*r)
-        z = rr * 0.9 + rnd.uniform(0, 1) * max(0.0, top - rr)
+        z = rr * 0.9 + rnd.uniform(0, 1) ** bias * max(0.0, top - rr)
         out.append(weed(c + al * rnd.uniform(-w / 2, w / 2) + tw * d + Vector((0, 0, z)), rr, seed=seed * 131 + k))
     return out
 
@@ -132,8 +132,8 @@ def shot1():
     walls = []
     for k, (x, wall_, roof_, door_, st) in enumerate(((-3.9, "#D9CDB4", "#6B4A3A", "#B5332E", 1), (0.7, "#B9C4C9", "#4C4F55", "#2E5E8C", 2), (5.3, "#C9B79A", "#5A3A30", "#B5332E", 1))):
         s.kit("house", loc=(x, 6.2, 0), yaw=0, seed=51 + k, storeys=st, base=0.3, w=4.0, d=3.0, wall=wall_, roof=roof_, door=door_, weather=0.25)
-        walls += heap((x, 4.65, 0), 4.6, 3.0, 2.0, 130, seed=1 + k, r=(0.85, 1.2))
-    _sign((2.35, 4.4, 0), ["10 FT"], w=0.95, h=0.42, post=1.72, name="depth mark")
+        walls += heap((x, 4.6, 0), 4.7, 2.6, 2.5, 230, seed=1 + k, r=(1.0, 1.45), bias=0.55)
+    _sign((2.2, 3.2, 0), ["10 FT"], w=1.0, h=0.44, post=2.3, name="depth mark")
     rnd = random.Random(3); rolls = []
     for k in range(10):
         o = weed((0, 0, 0), R0 * rnd.uniform(0.8, 1.1)); t = 0.0 + 0.085 * k; y = rnd.uniform(1.6, 3.6)
@@ -144,8 +144,13 @@ def shot1():
         p0 = Vector((math.cos(a) * 0.3, math.sin(a) * 0.3 - 0.05, zz)); o = weed(p0, rr, seed=900 + k, name=f"off him {k}")
         o.keyframe_insert("location", frame=1); t0 = 0.05 + 0.004 * k
         toss(s, o, p0, (math.cos(a) * rnd.uniform(1.3, 2.2) + (0.4 if math.cos(a) > 0 else -0.6), math.sin(a) * 1.2 + 0.9, rr * 0.9), t0, t0 + 0.14, up=0.7); burst.append(o)
+    mine = weed((0, 0, 0), R0 * 0.85, seed=77, name="the one he throws back")   # and he heaves one back onto the drift
+    hold = (0.5, 0.5, 0.1); hp = s.hand_point("R", hold, 0.0) + Vector((0, 0, R0 * 0.5)); mine.location = hp; mine.keyframe_insert("location", frame=1)
+    s.handle(mine, [(0.0, hold), (0.3, hold), (0.42, (0.3, 0.5, 0.9)), (0.48, (0.7, 0.5, 0.8))], side="R", back=0.3, under=R0 * 0.5)
+    s.sc.frame_set(D._F(s.T(0.48))); bpy.context.view_layer.update(); a_ = mine.matrix_world.translation.copy()
+    toss(s, mine, a_, (0.9, 3.3, 2.3), 0.48, 0.64, up=1.0); rolls.append(mine)
     s.shake(0.06, amp=0.012, dur=0.3)
-    s.act([(0.04, "whoa"), (0.2, "look", "lens"), (0.3, "alarmed"), (0.46, "look", walls[130]), (0.6, "look", rolls[6]), (0.7, "worried"), (0.86, "look", "lens")])
+    s.act([(0.04, "whoa"), (0.2, "look", "lens"), (0.3, "alarmed"), (0.46, "look", walls[230]), (0.6, "look", rolls[6]), (0.7, "worried"), (0.86, "look", "lens")])
     s.happens("houses in a row are buried in tumbleweeds up to a ten foot mark, over their front doors; he bursts up out of the drift, throwing them off, and more roll in", walls[:6] + rolls + burst, 0.0, 0.9, moves=rolls + burst)
     return s.done()
 
@@ -156,14 +161,14 @@ def shot2():
     s.hero(u=0.24, height=0.32, face_v=0.34, cam_h=0.45)
     hs = [(1.6, 8.0), (5.2, 8.6)]
     for k, (x, y) in enumerate(hs): s.kit("house", loc=(x, y, 0), yaw=-6, seed=91 + k, storeys=1, base=0.3, w=3.6, weather=0.3)
-    _dusty(s, 6, seed=2, t=(0.0, 0.6), xs=(-2, 5), ys=(2, 7))
+    _dusty(s, 3, seed=2, t=(0.0, 0.6), xs=(-2, 5), ys=(2, 7))
     rnd = random.Random(11); goes = []; stem_m = _mat("tumbleweed stem", (0.3, 0.22, 0.1), 0.9)
-    for k in range(46):                                      # they come from behind the lens and from the left, and STOP against the walls: the pile grows
-        hx, hy = hs[k % 2]; lvl = k // 8
+    for k in range(86):                                      # they come from behind the lens and from the left, and STOP against the walls: the pile grows
+        hx, hy = hs[k % 2]; lvl = k // 14
         end = (hx + rnd.uniform(-1.9, 1.9), hy - 1.6 - rnd.uniform(0, 0.9) + 0.12 * lvl)
         st = (rnd.uniform(-7, 3.5), rnd.uniform(-3.0, 1.2)) if k % 3 else (-8 - rnd.uniform(0, 3), rnd.uniform(1.5, 5))
         if abs(st[0]) < 0.6 and abs(st[1]) < 0.6: st = (st[0] + 1.4, st[1])
-        rr = R0 * rnd.uniform(0.8, 1.15); o = weed((0, 0, 0), rr, seed=200 + k); t = 0.02 + 0.012 * k + rnd.uniform(0, 0.03)
+        rr = R0 * rnd.uniform(0.8, 1.15); o = weed((0, 0, 0), rr, seed=200 + k); t = 0.02 + 0.0068 * k + rnd.uniform(0, 0.03)
         roll(s, o, st, end, t, t + rnd.uniform(0.3, 0.4), hops=rnd.uniform(5, 8), hop=rnd.uniform(0.15, 0.45))
         if lvl:                                              # the later ones land on top of the earlier
             f1 = D._F(s.T(t + 0.42)); o.location.z = rr * 0.9 + 0.33 * lvl; o.keyframe_insert("location", frame=f1)
@@ -249,29 +254,43 @@ def shot4():
     for o in board.children:
         if o.name.startswith("tally LOADS"): o.location.z = 1.75 + 0.5; o.data.size = 0.13
     pulled = []; flown = []; load = []; lands = []
-    for i, ta in enumerate((0.04, 0.26, 0.48)):
-        o = weed((0, 0, 0), R0 * 0.6, seed=310 + i, name=f"armful {i}")
-        at_car = (0.95, 0.75, -0.45); pk = s.hand_point("R", at_car, ta) + Vector((0, 0, R0 * 0.3))
-        o.location = pk; o.keyframe_insert("location", frame=1)
-        s.handle(o, [(ta, at_car), (ta + 0.06, (0.5, 0.3, -0.5)), (ta + 0.12, (0.6, 0.7, 0.7))], side="R", back=0.1, under=R0 * 0.3)
+    # the pitchfork: its origin is his grip, the shaft leans up and toward the car, three tines at the top
+    fork = bpy.data.objects.new("pitchfork", None); bpy.context.collection.objects.link(fork)
+    dirv = Vector((0.45, 0.25, 0.86)).normalized(); wood = _mat("fork wood", (0.5, 0.33, 0.16), 0.7); steel = _mat("fork steel", (0.6, 0.62, 0.65), 0.3, 1.0)
+    def rod(pa, pb, rad, m, nm):
+        pa, pb = Vector(pa), Vector(pb); v = pb - pa
+        bpy.ops.mesh.primitive_cylinder_add(radius=rad, depth=v.length, vertices=10, location=(pa + pb) / 2); o = bpy.context.active_object
+        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(v.normalized()); o.data.materials.append(m); o.parent = fork; o.name = nm; return o
+    tipb = dirv * 0.62; side_ = dirv.cross(Vector((0, 1, 0))).normalized()
+    rod(dirv * -0.3, tipb, 0.022, wood, "pitchfork shaft"); rod(tipb - side_ * 0.13, tipb + side_ * 0.13, 0.014, steel, "pitchfork bar")
+    for q in (-0.13, 0.0, 0.13): rod(tipb + side_ * q, tipb + side_ * q + dirv * 0.3, 0.012, steel, "pitchfork tine")
+    tas = (0.03, 0.22, 0.41); at_car = (0.95, 0.75, -0.45); keys = []
+    for ta in tas: keys += [(ta, at_car), (ta + 0.05, (0.9, 0.6, -0.5)), (ta + 0.12, (0.5, 0.6, 0.55)), (ta + 0.16, (0.6, 0.6, 0.2))]
+    fork.location = s.hand_point("R", at_car, 0.0); fork.keyframe_insert("location", frame=1)
+    s.handle(fork, [(0.0, at_car)] + keys + [(0.7, (0.5, 0.6, -0.2)), (1.0, (0.5, 0.6, -0.2))], side="R", back=None, under=0.0)
+    for i, ta in enumerate(tas):
+        o = weed((0, 0, 0), 1.0, seed=310 + i, name=f"forkful {i}"); o.parent = fork; rf = R0 * 0.62; o.scale = (rf, rf, rf); o.location = tipb + dirv * 0.3
+        s.appear(o, ta + 0.03); s.appear(o, ta + 0.12, show=False)
         s.sc.frame_set(D._F(s.T(ta + 0.12))); bpy.context.view_layer.update(); a = o.matrix_world.translation.copy()
+        fly = weed(a, rf, seed=310 + i, name=f"forkful flies {i}"); s.appear(fly, ta + 0.12)
         tl = ta + 0.26; lands.append(tl)
-        for j, w_ in enumerate([o] + groups[i]):
+        for j, w_ in enumerate([fly] + groups[i]):
             loc = Vector((rnd.uniform(-0.45, 0.45), rnd.uniform(-0.1, 1.5), 1.15 + rnd.uniform(0, 0.25) + 0.3 * i)); end = TM @ loc
             st = a if j == 0 else w_.location.copy(); td = ta + 0.12 + 0.004 * j
             if j: w_.keyframe_insert("location", frame=1)
             toss(s, w_, st, end, td, tl + 0.004 * j, up=0.9 + rnd.uniform(0, 0.5)); s.appear(w_, tl + 0.004 * j + 0.005, show=False)
             tw = weed((0, 0, 0), w_.scale.x, seed=600 + i * 40 + j); tw.parent = tr["root"]; tw.location = loc; s.appear(tw, tl + 0.004 * j + 0.005); load.append(tw); flown.append(w_)
         pulled.append(o)
+    pulled.append(fork)
     for k in range(14):                                      # what it already carried
         tw = weed((0, 0, 0), R0 * rnd.uniform(0.6, 0.85), seed=680 + k); tw.parent = tr["root"]; tw.location = (rnd.uniform(-0.45, 0.45), rnd.uniform(-0.1, 1.5), 1.0 + rnd.uniform(0, 0.2)); load.append(tw)
     ts = [0.0] + lands
     for i, tx in enumerate(nums):
         if i > 0: s.appear(tx, ts[i])
         if i < 3: s.appear(tx, ts[i + 1], show=False)
-    s.move(tr["root"], [(0.0, tp, None), (0.78, tp, None), (1.0, (-7.0, 6.2, 0), None)])
+    s.move(tr["root"], [(0.0, tp, None), (0.7, tp, None), (0.96, (-7.0, 6.2, 0), None)])
     s.act([(0.02, "look", on[0]), (0.04, "determined"), (0.2, "look", tr["root"]), (0.26, "look", on[5]), (0.42, "look", nums[2]), (0.5, "look", on[9]), (0.66, "look", nums[3]), (0.74, "happy"), (0.8, "look", tr["root"]), (0.92, "look", "lens")])
-    s.happens("a red car is buried to its roof in tumbleweeds; he throws armful after armful off it up into a tipper truck, a tally board ticks up to 25 loads, and the full truck drives away", on[:8] + pulled + load[:6] + nums, 0.04, 0.98, moves=flown + load[:6])
+    s.happens("a red car is buried to its roof in tumbleweeds; with a pitchfork he digs forkful after forkful off it and pitches them up into a tipper truck, a tally board ticks up to 25 loads, and the full truck drives away", on[:8] + pulled + load[:6] + nums, 0.04, 0.98, moves=flown + load[:6])
     return s.done()
 
 
