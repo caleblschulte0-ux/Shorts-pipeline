@@ -1,18 +1,579 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "format": "sports_moment",
  "want": 5,
  "dry_run": false,
  "slots": [
   {
+   "sub": "nfl",
+   "who": "Mike Tomlin",
+   "why": "Tomlin's deadpan line from inside the Dawg Pound is a funny, instantly clear moment.",
+   "post_title": "[Highlight] Mike Tomlin in the Dawg Pound:\u201cYou talk about something that wasn\u2019t on my bingo card, particularly for 2026.\u201d",
+   "upvotes": 5367,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8ubt3/highlight_mike_tomlin_in_the_dawg_poundyou_talk/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8ubt3/highlight_mike_tomlin_in_the_dawg_poundyou_talk",
+   "title": "Mike Tomlin Can't Believe Where He Just Ended Up: The Dawg Pound",
+   "hook": "Tomlin standing in the Dawg Pound \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@5.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.839,
+      0.839,
+      0.839,
+      0.764,
+      0.839
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "The Dawg Pound@4.22"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins gets a rum cake from his old team's equipment staff, a warm and funny return moment.",
+   "post_title": "[Highlight] Kirk Cousins Received a Rum Cake from the Falcons' Equipment Team",
+   "upvotes": 6284,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from",
+   "title": "Kirk Cousins Gets A Rum Cake From His Old Falcons Crew Before Facing Them",
+   "hook": "Kirk's old Falcons crew sent him a cake \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.085,
+      0.527,
+      0.744,
+      0.215,
+      0.215
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.216
+      ],
+      [
+       0.5,
+       0.731
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Kirk Cousins Atlanta Falcons@22.6"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The cake moment is barely shown: Kirk is cut off at the frame edges in a doubled split-screen, and the last third is a RedZone restream of an unrelated Seahawks-49ers game.",
+    "score": 45
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The cake moment is barely shown: Kirk is cut off at the frame edges in a doubled split-screen, and the last third is a RedZone restream of an unrelated Seahawks-49ers game."
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Lillard picks which teammate he would trust with a Thanksgiving dish, and the answer is funny and easy to follow.",
+   "post_title": "Damian Lillard when asked which teammate he would trust to bring a dish (Thanksgiving): \"I'm gonna go with Ja. Just 'cause that Southern hospitality, I know he got some in him, so I'm gonna go with Ja",
+   "upvotes": 4023,
+   "url": "https://streamable.com/unx5ym",
+   "topic": "https://www.reddit.com/r/nba/comments/1y5x2jb/damian_lillard_when_asked_which_teammate_he_would",
+   "title": "Damian Lillard Picks The Teammate He Trusts Most To Bring The Thanksgiving Dish",
+   "hook": "Dame picks who brings the Thanksgiving dish \ud83e\udd83",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 23.98,
+       "reason": "the framer: Damian Lillard, the speaker, is in the red jersey with his face in columns 4-5. The ESPN microphone is in column 5-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.286,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents on air, which is a wild line.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Compares Rodgers and McCarthy To His Own Parents' Divorce",
+   "hook": "Herbstreit compares Rodgers and McCarthy to his parents' divorce",
+   "ledger": {
+    "moves": [
+     "zoom@6.82"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.6,
+       "reason": "the framer: The play at the line of scrimmage: the pile of linemen and the ball carrier around columns 3-5.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.6,
+       "t1": 26.3,
+       "reason": "the framer: Steelers players #13 and the two in a huddle at columns 4-7. The Broncos receiver at the left edge is a separate subject.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.3,
+       "t1": 28.7,
+       "reason": "the framer: Steelers #94 and the cluster of defenders around #6, with the ball on the turf at column 5.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.7,
+       "t1": 34.8,
+       "reason": "the framer: Close-up of a coach in a yellow beanie and Sony headset, filling columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 34.8,
+       "t1": 37.97,
+       "reason": "the framer: The offense lined up at columns 2-4 and the defensive line at column 4, with the 2nd & 10 marker.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.244
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@20.92",
+     "Aaron Rodgers Mike McCarthy@26.34"
+    ],
+    "cut_in_s": 8.62,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: An audio-only quote over unrelated Steelers game B-roll. The comparison never lands visually, Herbstreit is never seen, and our line collides with the scorebug."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: An audio-only quote over unrelated Steelers game B-roll. The comparison never lands visually, Herbstreit is never seen, and our line collides with the scorebug.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: An audio-only quote over unrelated Steelers game B-roll. The comparison never lands visually, Herbstreit is never seen, and our line collides with the scorebug."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kyle Juszczyk",
+   "why": "Juszczyk explains why Emmanwori's comments about his wife crossed a line, and you can feel how angry he is.",
+   "post_title": "[Highlight] Kyle Juszczyk said Seahawks DB Nick Emmanwori crossed a line with comments about his wife Kristin \u201cHe said he was going to F my wife. He called her the B word\u2026 The B word, the A word and t",
+   "upvotes": 7152,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8vdjl/highlight_kyle_juszczyk_said_seahawks_db_nick/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8vdjl/highlight_kyle_juszczyk_said_seahawks_db_nick",
+   "title": "Kyle Juszczyk Reveals What Emmanwori Said About His Wife",
+   "hook": "Juszczyk says Emmanwori crossed the line",
+   "ledger": {
+    "moves": [
+     "whoa@20.46"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Nick Emmanwori Seahawks@1.82",
+     "Kyle Juszczyk 49ers@18.88"
+    ],
+    "cut_in_s": 4.28,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/WGzjTh7BhAo",
+   "ok": true,
+   "publish_at": "2026-11-30T15:00:00Z",
+   "seconds": 280,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261130-kyle-juszczyk-reveals-what-emmanwori-said-about--14228ada",
+    "tiktok": "queued for 2026-11-30T15:00:00Z"
+   }
+  },
+  {
+   "sub": "CFB",
+   "who": "Ryan Day",
+   "why": "Ryan Day drops a mic line about beating the team up North after the win.",
+   "post_title": "[Auerbach] Ryan Day mic drop: \u201cRemember we beat the shit out of the team up North.\u201d",
+   "upvotes": 2165,
+   "url": "https://x.com/NicoleAuerbach/status/2126776294532616647?a=qCB0Z7AlD5Qqcz-2IAM&s=19",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y7vup7/auerbach_ryan_day_mic_drop_remember_we_beat_the",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CFB",
+   "who": "R.J. Day",
+   "why": "R.J. Day tells Luke Fahey on the sideline what he just did for the family, a heartfelt moment between a coach's son and his player.",
+   "post_title": "[Kunz] R.J. Day appears to tell Luke Fahey on the sideline \u201cyou have no idea what you just did right there for our family\u201d #Buckeyes #OhioStateFootball",
+   "upvotes": 1594,
+   "url": "https://x.com/robkunz_/status/2126778265926836599?a=Wnqhjur9eywrmluxqao&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y7yq7r/kunz_rj_day_appears_to_tell_luke_fahey_on_the",
+   "skipped": "too short: the post runs 12.0s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Kevin Durant",
+   "why": "Durant and Dillon Brooks get into a scuffle that ends with Brooks ejected.",
+   "post_title": "[Highlight] Kevin Durant and Dillion Brooks get in a Kerfuffle. Brooks is ejected with his second Technical",
+   "upvotes": 3085,
+   "url": "https://streamable.com/uq8feo",
+   "topic": "https://www.reddit.com/r/nba/comments/1y5rg78/highlight_kevin_durant_and_dillion_brooks_get_in",
+   "title": "Kevin Durant And Dillon Brooks Go Nose To Nose Until Brooks Is Ejected",
+   "hook": "KD and Brooks get into it \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "13 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.3,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.3,
+       "t1": 3.52,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.52,
+       "t1": 15.9,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.9,
+       "t1": 16.55,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.55,
+       "t1": 17.17,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        600,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.17,
+       "t1": 18.62,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        736,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 18.62,
+       "t1": 20.73,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        844,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.73,
+       "t1": 26.4,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.4,
+       "t1": 30.68,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1312,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.68,
+       "t1": 36.22,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        650,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 36.22,
+       "t1": 36.95,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        568,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 36.95,
+       "t1": 38.45,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        648,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 38.45,
+       "t1": 42.55,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.173,
+       0.715
+      ],
+      [
+       0.022,
+       0.572
+      ],
+      [
+       0.109,
+       0.635
+      ],
+      [
+       0.359,
+       0.818
+      ],
+      [
+       0.048,
+       0.589
+      ],
+      [
+       0.035,
+       0.635
+      ],
+      [
+       0.083,
+       0.546
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The face-off itself is real and well framed, but this is someone else's narrated repost: it opens on 10 seconds of normal play, its own captions crowd our line, and it ends on an inbound instead of the ejection."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The face-off itself is real and well framed, but this is someone else's narrated repost: it opens on 10 seconds of normal play, its own captions crowd our line, and it ends on an inbound instead of the ejection.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The face-off itself is real and well framed, but this is someone else's narrated repost: it opens on 10 seconds of normal play, its own captions crowd our line, and it ends on an inbound instead of the ejection."
+  },
+  {
    "sub": "hockey",
    "who": "Dylan Larkin",
-   "why": "Montreal fans chant \"We Got Larkin\" as he takes his first shift with the Habs, a crowd welcoming a new player in real time.",
+   "why": "Montreal fans chant \"We Got Larkin\" on his first shift as a Hab, a crowd moment that is easy to feel.",
    "post_title": "[LAK - MTL] Montreal fans chant \"We Got Larkin\" as he takes his first shift with the Habs",
    "upvotes": 3031,
    "url": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he/",
    "topic": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he",
-   "title": "Dylan Larkin Hears Montreal Fans Welcome Him Like This On His First Shift",
+   "title": "Dylan Larkin Gets A Montreal Welcome Before His First Shift As A Hab",
    "hook": "Montreal fans chant for Larkin \ud83d\udd25",
    "ledger": {
     "moves": [],
@@ -25,11 +586,11 @@
        "mode": "camera",
        "t0": 0.0,
        "t1": 1.17,
-       "reason": "the framer: Close-up of the Montreal player in the red helmet (number 88), face and helmet in columns 2-5.",
+       "reason": "the framer: Close-up of the Montreal player in the red #86 helmet; his whole face is in columns 3-5.",
        "crop": [
-        540,
+        404,
         720,
-        242,
+        374,
         0
        ]
       },
@@ -37,7 +598,7 @@
        "mode": "camera",
        "t0": 1.17,
        "t1": 15.0,
-       "reason": "the framer: The play along the boards: players battling at the wall in columns 2-5, with the 14 player and the skater at the center of the cluster.",
+       "reason": "the framer: The play along the boards, with the Montreal and LA players and the puck battle in columns 2-5.",
        "crop": [
         540,
         720,
@@ -66,56 +627,284 @@
    },
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: This is another channel's captioned edit reposted. It shows a faceoff and random play, but never the chant the line promises.",
-    "score": 53
+    "reason": "showrunner BLOCK: The line promises a fan chant, but the footage is generic wide shots of play: the crowd and Larkin's reaction are never shown, and it ends on a random goalie shot.",
+    "score": 58
    },
-   "skipped": "showrunner_block: showrunner BLOCK: This is another channel's captioned edit reposted. It shows a faceoff and random play, but never the chant the line promises."
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises a fan chant, but the footage is generic wide shots of play: the crowd and Larkin's reaction are never shown, and it ends on a random goalie shot."
   },
   {
-   "sub": "baseball",
-   "who": "Teruaki Sato",
-   "why": "A baseball player gets a warm welcome from the crowd at a Bulls game, a feel-good fan moment.",
-   "post_title": "[Highlight] Teruaki Sato gets a warm welcome in Chicago at tonight's Bulls game",
-   "upvotes": 1203,
-   "url": "https://www.reddit.com/r/baseball/comments/1y82gt6/highlight_teruaki_sato_gets_a_warm_welcome_in/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1y82gt6/highlight_teruaki_sato_gets_a_warm_welcome_in",
-   "title": "Teruaki Sato Gets A Warm Welcome In Chicago At The Bulls Game",
-   "hook": "Teruaki Sato gets a warm welcome in Chicago",
+   "sub": "hockey",
+   "who": "Huntsville Havoc",
+   "why": "A human slinky as intermission entertainment is a silly stunt a stranger will watch.",
+   "post_title": "The Huntsville Havoc had a human slinky as their intermission entrainment",
+   "upvotes": 4885,
+   "url": "https://www.reddit.com/r/hockey/comments/1y7l0ex/the_huntsville_havoc_had_a_human_slinky_as_their/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y7l0ex/the_huntsville_havoc_had_a_human_slinky_as_their",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CFB",
+   "who": "Kyle Whittingham",
+   "why": "Whittingham calls the 45-0 loss an embarrassment, and you can hear how rattled he is.",
+   "post_title": "[Z\u00fa\u00f1iga] Michigan HC Kyle Whittingham after the 45-0 loss to Ohio State: \"I didn't see this coming at all. It's an embarrassment.\u201d",
+   "upvotes": 3428,
+   "url": "https://x.com/byazuniga/status/2126779935193010436?s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y7wkiv/z\u00fa\u00f1iga_michigan_hc_kyle_whittingham_after_the_450",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nba",
+   "who": "Blake Griffin",
+   "why": "Blake Griffin speaks bluntly on stadium subsidies and ticket prices, a take with a real person behind it.",
+   "post_title": "Blake Griffin \"sports teams at large have received over $30 billion in subsidies for their stadiums and arenas. billions in local subsidies, ticket prices are shooting to the moon, and we still can't ",
+   "upvotes": 27024,
+   "url": "https://streamable.com/3994gp",
+   "topic": "https://www.reddit.com/r/nba/comments/1y4xzag/blake_griffin_sports_teams_at_large_have_received",
+   "title": "Blake Griffin Breaks Down Why Going To A Game Costs So Much",
+   "hook": "Blake Griffin on why tickets cost so much",
    "ledger": {
     "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.34,
+       "reason": "the framer: Blake Griffin, the speaker, is at the desk with his face in columns 6-7. His shoulders and hands run through columns 5-8. The inset guest on the left is left out. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 7.34,
+       "t1": 20.35,
+       "reason": "the framer: Blake Griffin is talking at the desk with his face in columns 6-7. His shoulders and hands fill columns 5-8. The TV RIGHTS graphic is on the left and is dropped. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        342,
+        608,
+        706,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.046,
+       0.526
+      ]
+     ]
     },
     "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
+    "cut_in": [
+     "sports stadium@5.91",
+     "NFL fans ticket prices@13.85"
+    ],
+    "cut_in_s": 11.7,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": null
+    "talking": true
    },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Griffin's subsidy bit is relevant, but it opens as a letterboxed restream with someone else's webcam on it and cuts off mid-sentence."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Griffin's subsidy bit is relevant, but it opens as a letterboxed restream with someone else's webcam on it and cuts off mid-sentence.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Griffin's subsidy bit is relevant, but it opens as a letterboxed restream with someone else's webcam on it and cuts off mid-sentence."
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Dame calls for the iso on Wemby, hits the three over him, and the celebration sells it.",
+   "post_title": "[Highlight] Dame calls for the Iso on Wemby and hits the 3 over him",
+   "upvotes": 7164,
+   "url": "https://streamable.com/yfbgef",
+   "topic": "https://www.reddit.com/r/nba/comments/1y5sl4s/highlight_dame_calls_for_the_iso_on_wemby_and",
+   "skipped": "too short: the post runs 11.5s (< 15s)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Cody Garbrandt",
+   "why": "Garbrandt announces his UFC retirement date, a farewell with a bigger career behind it.",
+   "post_title": "Cody Garbrandt says his UFC retirement will be on UFC Cleveland in February",
+   "upvotes": 886,
+   "url": "https://streamable.com/dff62s",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y73qdt/cody_garbrandt_says_his_ufc_retirement_will_be_on",
+   "title": "Cody Garbrandt Reveals The Date Of His Final UFC Fight",
+   "hook": "Garbrandt says his last fight is coming \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "sad@0.3(silent)"
+    ],
+    "mood": "sad",
+    "shot_plan": {
+     "layout": "two_shot",
+     "reason": "two conversation faces fit one deliberate wide crop (plan refused: containment guard)",
+     "shots": [],
+     "n_subjects": 3
+    },
+    "outro": null,
+    "cut_in": [
+     "Cody Garbrandt@5.95"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a repost of a repost: half of every frame is another channel's webcam and a still photo, and the retirement date never visibly lands."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a repost of a repost: half of every frame is another channel's webcam and a still photo, and the retirement date never visibly lands.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a repost of a repost: half of every frame is another channel's webcam and a still photo, and the retirement date never visibly lands."
+  },
+  {
+   "sub": "MMA",
+   "who": "Dricus Du Plessis",
+   "why": "Du Plessis explains why he became a fan of Josh Hokit after the Gane fight, a fighter praising a rival.",
+   "post_title": "Dricus Du Plessis says he used to dislike Josh Hokit but became a fan after his fight with Ciryl Gane: \u201cI mean, I think he\u2019s shorter than me, but he just goes forward. I\u2019m a fan now. He has no fear an",
+   "upvotes": 651,
+   "url": "https://x.com/Home_of_Fight/status/2125666046115770470?a=hlxT0unZHWWeOuN8OGE&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y5gko4/dricus_du_plessis_says_he_used_to_dislike_josh",
+   "title": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him",
+   "hook": "Dricus went from doubting Hokit to fan \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@11.32",
+     "whoa@18.92"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.15,
+       "reason": "the framer: Dricus seated in the chair, talking, face and torso in cols 6-8 (Hokit overlay on left is a separate image)",
+       "crop": [
+        1214,
+        2160,
+        2272,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.15,
+       "t1": 11.87,
+       "reason": "the framer: Dricus close-up with hand at his mouth, face in cols 6-7 and mic in col 6-7",
+       "crop": [
+        1620,
+        2160,
+        1878,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.87,
+       "t1": 14.02,
+       "reason": "the framer: Laughing interviewer with mic, face in cols 4-5 and mic and arm in col 4-5",
+       "crop": [
+        1214,
+        2160,
+        1504,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.02,
+       "t1": 23.75,
+       "reason": "the framer: Dricus speaking close-up, face in cols 6-7, mic and hands in cols 6-8",
+       "crop": [
+        1620,
+        2160,
+        1878,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.051,
+      0.051,
+      0.0,
+      0.0,
+      0.051
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.035,
+       0.566
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Josh Hokit Ciryl Gane@13.38",
+     "Josh Hokit@18.3"
+    ],
+    "cut_in_s": 7.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The interview is a clear, real turn from hater to fan, but our line runs over the UFC scoreboard on both fight cuts and the first fight crop cuts Gane in half."
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: A clean, correctly identified Dricus interview, but the hook is a seated man laughing, our line collides with the UFC lower third during the Hokit cutaway, and it ends flat on 'always respect that'."
+    }
+   ],
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 74
+    "score": 82
    },
-   "video_url": "https://youtube.com/shorts/70OUhGyJA80",
+   "video_url": "https://youtube.com/shorts/0rIHOA9I4Ks",
    "ok": true,
-   "publish_at": "2026-11-30T03:00:00Z",
-   "seconds": 95,
+   "publish_at": "2026-11-30T18:00:00Z",
+   "seconds": 1421,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261129-teruaki-sato-gets-a-warm-welcome-in-chicago-at-t-fce31bbd",
-    "tiktok": "queued for 2026-11-30T03:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261130-dricus-du-plessis-says-josh-hokit-won-him-over-a-8af967a8",
+    "tiktok": "queued for 2026-11-30T18:00:00Z"
    }
   }
  ],
- "already_today": 4,
- "pool": 128,
- "already_posted": 5,
- "refused_before": 12,
- "shipped": 1
+ "already_today": 0,
+ "pool": 131,
+ "already_posted": 10,
+ "refused_before": 11,
+ "shipped": 2
 }
