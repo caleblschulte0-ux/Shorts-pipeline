@@ -1,8 +1,8 @@
 {
- "checked_at": "2026-11-30T13:31:26+00:00",
+ "checked_at": "2026-11-30T14:41:48+00:00",
  "date": "20261130",
  "deadline_central": 8,
- "deadline_passed": false,
+ "deadline_passed": true,
  "expected": [
   "exchange/bundles/20261130/response.json",
   "exchange/bundles/20261130/DONE"
