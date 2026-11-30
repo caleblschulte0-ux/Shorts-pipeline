@@ -23624,6 +23624,52 @@
         "end": 45.6
       },
       "director_cut": true
+    },
+    "rejected-crazyadventurousgrousebiblethump-oozypdgpqtndggsa": {
+      "source_url": "https://www.twitch.tv/tminnzy/clip/CrazyAdventurousGrouseBibleThump-OozYPdgpqtNDGgsa",
+      "streamer": "tminnzy",
+      "title": "Tminnzy Can't Believe What He Just Walked Into In GTA 6",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin letterboxed strip, about 28% of the canvas height. The rest is blurred or black padding. It ; vision: The subject is small and dim inside that strip. The streamer facecam is tiny, and the GTA scenes are dark and hard to re; vision: Frames at 8.8s and 11.2s show an",
+      "ts": "2026-11-30T11:39:25.522812+00:00"
+    },
+    "rejected-scaryarbitraryflybigbrother-tm4dpzpwbjhgc_hb": {
+      "source_url": "https://www.twitch.tv/robcdee/clip/ScaryArbitraryFlyBigBrother-TM4DPZpwBJHGC_hb",
+      "streamer": "robcdee",
+      "title": "Robcdee Reacts As Angle Gets Plushie For Girls",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin landscape strip, about 30% of the 9:16 canvas, with no crop toward the action. The rest is b; vision: The subject is small on a phone. The claw machine and plushies are tiny, and the person, hands and reaction are hard to ; vision: Several frames (33.5s, 37.4s, 41",
+      "ts": "2026-11-30T11:44:48.292922+00:00"
+    },
+    "rejected-succulentadventurousrhinocerosgiveplz-eccjhd6nipaxcpw1": {
+      "source_url": "https://www.twitch.tv/rubius/clip/SucculentAdventurousRhinocerosGivePLZ-eCCjHd6niPAxcPw1",
+      "streamer": "rubius",
+      "title": "Monsieur Handcock \ud83d\udc80",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Explicit-adjacent, Spanish, dark, age-re)",
+      "ts": "2026-11-30T11:45:35.559121+00:00"
+    },
+    "rejected-wealthyabstrusemilklitfam-6usm0hhpcigxtb6q": {
+      "source_url": "https://www.twitch.tv/lirik/clip/WealthyAbstruseMilkLitFam-6UsM0hHPciGXtb6q",
+      "streamer": "lirik",
+      "title": "Lirik Can't Believe What Happens After This Motorcycle Stunt Goes Wrong",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about a quarter of the 9:16 canvas, with large blurred areas above and below. It; vision: The subject is small and hard to read on a phone. The rider and bike in the gameplay frames at 17-44s are tiny and dark.; vision: The first ~15s is a kitchen cuts",
+      "ts": "2026-11-30T11:50:00.066789+00:00"
+    },
+    "clip-20261130-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kyedae/clip/SpookyProductiveMeatloafRlyTho-nhFrMHTCBslopiCZ",
+      "story_key": null,
+      "streamer": "kyedae",
+      "title": "Kyedae Gets Confronted About His Ex-Girlfriend In Prison And Loses It",
+      "kind": "twitch_clip",
+      "ts": "2026-11-30T11:55:44.763473+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
