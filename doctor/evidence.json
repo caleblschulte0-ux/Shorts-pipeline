@@ -1,38 +1,27 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261129",
-  "judged_date": "20261128",
+  "date": "20261130",
+  "judged_date": "20261129",
   "alarm": {
-    "date": "20261128",
+    "date": "20261129",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261128 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261128.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
         "code": "no_posts_explainer",
         "severity": "critical",
-        "detail": "explainer: ZERO videos posted for 20261128 (registry wants 4).",
-        "fix": "Check the explainer workflow run for 20261128. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 4/6 posted for 20261128.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
+        "detail": "explainer: ZERO videos posted for 20261129 (registry wants 4).",
+        "fix": "Check the explainer workflow run for 20261129. A day that ships nothing has never once turned a check red \u2014 that is why this alarm exists."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (81 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (82 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
+      "third: 9/6 posted",
       "trending: 5/5 posted"
     ],
     "deferred": false
@@ -219,267 +208,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-11-27T11:39:01+00:00",
-      "slug": "sports_luis_fiallo__breaks_down",
-      "score": 87,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "A real, emotional signing reaction that lands at the end. The opening shows a hug without his face, and the tears come late.",
-      "auto_fails": [],
-      "problems": [
-        "The hook opens on a hug with Fiallo's face hidden. The tears come around 18-24s.",
-        "Nothing on screen shows him hearing the news. The 'hears' moment is implied by the text line only."
-      ],
-      "fixes": [
-        "Lay the doubled-over or face-in-hands reaction over the first second, or punch in on his face at the open.",
-        "Add a zoom with a sound hit when he bends over crying (mid4) so the payoff hits harder."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 94
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "soft_open",
-        "visible_evidence": "hook@0.3 to hook@2.2 show a hug already under way, with the player's face mostly turned away. The tears and his face only arrive at mid3 (t=18.6s).",
-        "root_cause": "The cut opens at the start of the source clip, not on the strongest reaction. Its most emotional frames, face in hands and doubling over, come in the back half.",
-        "repair_goal": "Flash the doubled-over or face-in-hands reaction (mid3/mid4 around 18-24s) over the first ~1s, or punch in on his face at the open, so a stranger sees tears in the first two seconds."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.001,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.001,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 31.33
-      },
-      "fingerprint": "?|-|soft_open"
-    },
-    {
-      "ts": "2026-11-27T11:41:03+00:00",
-      "slug": "sports_joe_milton_iii_i_is_greeted",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The real moment (Milton grinning and lifting the Turkey trophy with Big Dom) shows up only at about 12-21s. A blurry, empty opening and a back-of-heads ending bury it, so a stranger swipes away before he appears.",
-      "auto_fails": [
-        "dead_air: From hook@0.3 through mid1 (about 0-8s) the camera shows a blurry concourse crowd behind glass, a passing man's head (hook@0.8) and people standing at rope lines. Milton is not visible and nothing happens for roughly 7 seconds."
-      ],
-      "problems": [
-        "hook@0.3-mid1: about 8 seconds of concourse crowd and a head blocking the lens before the subject appears. That is a dead opening.",
-        "The 'applause' in the line is never shown clearly, and no crowd reaction is visible in frame.",
-        "payoff@-1.8 and payoff@-0.4 end on the backs of heads and a camera rig at the locker-room door, so the clip fades out instead of landing."
-      ],
-      "fixes": [
-        "Trim the head of the clip so it opens at about t=10s, with Milton coming through the doors holding the trophy.",
-        "Add a punch-in plus a cheer hit on the trophy lift (mid3) and on the laugh with Big Dom (mid4).",
-        "End at about t=22s on the smile with Big Dom, and cut the walk into the locker room."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 83
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "dead_air"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook_dead_open",
-        "visible_evidence": "hook@0.3 is a blurry crowd behind glass, and in hook@0.8 a man's head passes and fills the frame. In hook@1.5 and hook@2.2 people stand at rope lines with the subject nowhere in view, and he does not appear until mid2 at t=11.9s.",
-        "root_cause": "The cut starts at the beginning of the fan's phone clip instead of at the moment. The first 8 or more seconds are waiting in a concourse before Milton walks out with the trophy.",
-        "repair_goal": "Start the cut at about t=9-10s, when Milton comes through the doors smiling with the trophy (mid2). Open on him lifting the trophy beside Big Dom (mid3) with a punch-in and a crowd-cheer hit, and end on the laugh with Big Dom (mid4) instead of the backs of heads at the locker-room door (payoff@-0.4)"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.002,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.002,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 27.75
-      },
-      "fingerprint": "?|dead_air|weak_hook_dead_open"
-    },
-    {
-      "ts": "2026-11-27T11:42:38+00:00",
-      "slug": "sports_joe_milton_iii_i_is_greeted",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The moment is real and lands mid-clip, but the first ~5s is a blurry crowd shot from far away and the end fizzles on the backs of heads.",
-      "auto_fails": [
-        "dead_air: hook@0.3 to mid0 (~2.5s) is a blurry, distant crowd behind glass doors, and the subject does not clearly arrive until mid1 (7.2s); payoff@-1.8 to payoff@-0.4 is the backs of heads and a camera rig after he has left"
-      ],
-      "problems": [
-        "Hook (0-2.5s) is a shaky, distant crowd shot; Milton and the trophy are not identifiable",
-        "The subject does not clearly appear until about 7s",
-        "The ending (mid5 to payoff) is the backs of heads and a camera after he has left the frame",
-        "No zoom or sound hit on the trophy lift at mid2"
-      ],
-      "fixes": [
-        "Start the cut around mid1 with Milton walking toward the camera holding the trophy",
-        "Punch in on the trophy lift and his grin at mid2/mid3",
-        "End on the MILTON III #14 shot at mid4 and drop the trailing crowd footage"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 83
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "dead_air"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 to mid0: a shaky, blurry shot from far down a corridor of a crowd behind glass doors and stanchions; Milton is not identifiable and the trophy is not visible",
-        "root_cause": "The cut starts at the beginning of the fan's phone recording instead of the moment he walks into frame holding the trophy",
-        "repair_goal": "Trim the opening ~5s so frame one is Milton grinning toward the camera with the trophy (around the mid1 timestamp), and end the cut as he enters the locker room (around mid4) rather than on the backs of heads"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.002,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.002,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 27.75
-      },
-      "fingerprint": "?|dead_air|weak_hook"
-    },
-    {
-      "ts": "2026-11-27T11:44:13+00:00",
-      "slug": "sports_joe_milton_iii_i_is_greeted",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The moment is real and correctly identified, but the first 7 seconds are a distant hallway with no Milton and no trophy, and the clip ends on strangers' backs.",
-      "auto_fails": [],
-      "problems": [
-        "Hook (0-2.5s) shows a far-off glass doorway and staff, with no subject or trophy, so a stranger has no reason to stay",
-        "Milton first appears at about 7s and the trophy is first held up at about 12s, nearly halfway through",
-        "The applause is never clearly shown: nobody is visibly clapping in the sampled frames",
-        "The ending (mid5 and payoff) sits on backs of heads and a camera after he has walked away, so it trails off with no landing"
-      ],
-      "fixes": [
-        "Cold-open on the trophy raise (mid2) or the smiling close-up (mid3)",
-        "Trim the 0-6s hallway lead-in",
-        "End on the mid3/mid4 close-up of Milton with the trophy or the jersey reveal, cutting before the crowd at the door",
-        "Add a zoom or sound hit on the trophy raise so the reaction lands"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 83
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook_no_subject",
-        "visible_evidence": "hook@0.3 to mid0 (0-2.5s): a far-off shaky shot of a glass doorway with backs of staff and a woman in grey, and no Milton or trophy visible. He first appears at mid1 (7.2s) and the trophy only at mid2 (11.9s). payoff@-0.4 ends on the backs of staff and a camera, with Milton gone.",
-        "root_cause": "The cut starts at the start of the source clip instead of at the moment, so the first seconds are hallway filler and the clip runs past him into the locker room door",
-        "repair_goal": "Open on Milton raising the turkey trophy (about 11-12s, mid2) or on his close-up smile with it (mid3), then cut back to the walk-out. End on the mid3 or mid4 close-up before the camera loses him in the crowd."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.0,
-        "effective_fps": 24.0,
-        "max_dup_run": 1,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 27.75
-      },
-      "fingerprint": "?|-|weak_hook_no_subject"
-    },
     {
       "ts": "2026-11-27T11:46:55+00:00",
       "slug": "sports_tom_brady_ward_patrick",
@@ -4329,6 +4057,253 @@
         "duration_s": 18.33
       },
       "fingerprint": "?|junk_imagery+unreadable|junk_imagery"
+    },
+    {
+      "ts": "2026-11-29T17:36:25+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.394,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
+    },
+    {
+      "ts": "2026-11-29T19:51:41+00:00",
+      "slug": "sports_dylan_larkin_larkin_as_he",
+      "score": 53,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "This is another channel's captioned edit reposted. It shows a faceoff and random play, but never the chant the line promises.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 through mid3: this is another channel's edit reposted inside our frame. It has its own burned-in word captions ('THEIR FANS JUST', 'A IT'S A', 'THE GAME DAY') and blurred letterbox bars, so it is a video playing inside a video. From mid4 to payoff@-0.4 a cropped 'er Eats' broadcast graphic sits in the top-left. No frame shows fans chanting, and nothing identifies Larkin by face or name.",
+        "dead_air: mid5 to payoff@-0.4: about the last 4 seconds are a wide shot of a lone skater and then a goalie behind the net. The moment is over, and nothing tied to the chant happens."
+      ],
+      "problems": [
+        "The source has its own burned-in word captions and blur bars, so this is a repost of someone else's edit.",
+        "No frame shows fans chanting or Larkin reacting, so the promised moment is missing.",
+        "The last 4 seconds are an empty zone and a goalie next to a cropped 'er Eats' graphic.",
+        "Nothing identifies Larkin: no face, no name graphic, and the #89 helmet does not establish who he is."
+      ],
+      "fixes": [
+        "Pull clean broadcast footage with no third-party captions.",
+        "Cut to the crowd chant and Larkin's reaction in the first 2 seconds.",
+        "End on the reaction or the crowd, and trim the trailing generic play and the ad graphic.",
+        "Crop so the arena sound moment and Larkin are clearly framed."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 45
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "dead_air",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 11,
+        "failure_class": "moment_not_shown",
+        "visible_evidence": "payoff@-1.8 and payoff@-0.4: a wide shot of a goalie behind the net next to a cropped 'er Eats' ad. There is no crowd, no chant and no Larkin reaction.",
+        "root_cause": "The source is a reposted edit of a faceoff and generic play. Our cut never reaches the chant, and it runs on into unrelated play after the faceoff.",
+        "repair_goal": "Recut from the original broadcast so the clip shows the crowd chanting and Larkin hearing it, with nothing burned in by the other channel. End on the crowd or his reaction within about 8 seconds, and drop the trailing play."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.017,
+        "effective_fps": 23.6,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.011,
+        "frozen_fps": 23.7,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.011,
+        "judder_fps": 23.7,
+        "held_s": 0.0,
+        "max_dup_at_s": 2.79,
+        "duration_s": 15.0
+      },
+      "fingerprint": "?|dead_air+junk_imagery|moment_not_shown"
+    },
+    {
+      "ts": "2026-11-29T19:53:07+00:00",
+      "slug": "sports_teruaki_sato_m_welcome_in",
+      "score": 74,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 3,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "Clean, correct footage of Sato with his SATO #1 Bulls jersey, but it's one gesture repeated for 16s and we never see the crowd's 'warm welcome'.",
+      "auto_fails": [],
+      "problems": [
+        "The crowd's welcome is never shown. We only see Sato holding the jersey.",
+        "The jersey hold-up repeats in hook, mid0, mid3 and mid4 with no escalation.",
+        "No zoom or sound hit marks the wave, which is the emotional beat.",
+        "The ending (payoff@-0.4) is a mid-gesture shot with no peak.",
+        "Strangers may not know who Teruaki Sato is. The line never says he is a baseball star."
+      ],
+      "fixes": [
+        "Trim to the best jersey reveal plus the wave, about 8-10s.",
+        "Punch in and add a sound hit on the wave at mid1.",
+        "Add a cut of the crowd or jumbotron reacting if the source has one.",
+        "Change the line to give context, e.g. 'Japanese slugger Teruaki Sato gets his own Bulls jersey in Chicago'."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 48
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid4",
+        "index": 4,
+        "failure_class": "repetitive_beat",
+        "visible_evidence": "mid3, mid4 and mid5 repeat the same jersey hold-up we already saw in hook@1.5 and mid0. We never see the crowd cheering him, even though the line promises 'a warm welcome'.",
+        "root_cause": "The source clip is one continuous handheld shot of a single gesture. It has no reaction shot of the crowd or the jumbotron to prove the welcome.",
+        "repair_goal": "Cut the repeated jersey holds and save a punch-in plus a sound hit for the wave (mid1/mid2). If the source has a crowd or jumbotron shot, cut to it so the 'warm welcome' is actually shown."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.008,
+        "effective_fps": 23.8,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.005,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 16.0,
+        "duration_s": 16.12
+      },
+      "fingerprint": "?|-|repetitive_beat"
+    },
+    {
+      "ts": "2026-11-29T23:06:37+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.394,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
     }
   ],
   "showrunner_recurrence": {
@@ -4373,28 +4348,10 @@
         "2026-11-29"
       ]
     },
-    "?|-|soft_open": {
-      "count": 1,
+    "longform|temporal_gate|-": {
+      "count": 2,
       "days": [
-        "2026-11-27"
-      ]
-    },
-    "?|dead_air|weak_hook_dead_open": {
-      "count": 1,
-      "days": [
-        "2026-11-27"
-      ]
-    },
-    "?|dead_air|weak_hook": {
-      "count": 1,
-      "days": [
-        "2026-11-27"
-      ]
-    },
-    "?|-|weak_hook_no_subject": {
-      "count": 1,
-      "days": [
-        "2026-11-27"
+        "2026-11-29"
       ]
     },
     "?|-|muted_reaction": {
@@ -4618,46 +4575,56 @@
       "days": [
         "2026-11-29"
       ]
+    },
+    "?|dead_air+junk_imagery|moment_not_shown": {
+      "count": 1,
+      "days": [
+        "2026-11-29"
+      ]
+    },
+    "?|-|repetitive_beat": {
+      "count": 1,
+      "days": [
+        "2026-11-29"
+      ]
     }
   },
   "recent_commits": [
-    "ceda7a8 2026-11-29 sports: 2026-11-29 posted log + verdicts [skip ci]",
-    "ecb5b5b 2026-11-29 explainer: update posted log + analytics [skip ci]"
+    "0d07dec 2026-11-30 claim: mailbox verdicts 2026-11-30T04:54Z [skip ci]",
+    "07afa87 2026-11-30 claim: mailbox verdicts 2026-11-30T03:38Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-15": 5,
         "2026-11-16": 5,
         "2026-11-17": 4,
         "2026-11-25": 5,
         "2026-11-26": 5,
         "2026-11-27": 5,
         "2026-11-28": 5,
-        "2026-11-29": 4
+        "2026-11-29": 5
       },
-      "total_posted": 600,
-      "attempted": 600,
+      "total_posted": 601,
+      "attempted": 601,
       "rejected_or_pending": 0
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-11-15": 4,
         "2026-11-16": 2,
         "2026-11-18": 3,
         "2026-11-20": 1,
         "2026-11-22": 2,
         "2026-11-23": 1,
         "2026-11-25": 2,
-        "2026-11-26": 1
+        "2026-11-26": 1,
+        "2026-11-30": 2
       },
-      "total_posted": 424,
-      "attempted": 424,
+      "total_posted": 426,
+      "attempted": 426,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-15": 3,
         "2026-11-16": 6,
         "2026-11-17": 1,
         "2026-11-18": 5,
@@ -4690,32 +4657,32 @@
       "full_data": "state/analytics_curiosity/latest.json"
     },
     "analytics_explainer": {
-      "videos": 137,
+      "videos": 134,
       "top_by_vph": [
         {
           "title": "Why America Basically Killed The Landline",
-          "vph": 10.62,
-          "views": 1004
+          "vph": 9.67,
+          "views": 1006
         },
         {
           "title": "Why Grandparents Now Outnumber Toddlers Worldwide",
-          "vph": 9.88,
+          "vph": 9.01,
           "views": 964
         },
         {
           "title": "Lightning Hits Earth 100 Times a Second. Would You Survive?",
-          "vph": 7.24,
+          "vph": 6.79,
           "views": 1045
         },
         {
           "title": "Only 0.007 Percent Of Earth's Water Sits In Rivers And Lakes",
-          "vph": 6.14,
+          "vph": 5.81,
           "views": 997
         },
         {
           "title": "Why This Is Really The Planet Of The Bugs",
-          "vph": 5.15,
-          "views": 358
+          "vph": 4.49,
+          "views": 354
         }
       ],
       "full_data": "state/analytics_explainer/latest.json"
@@ -4725,36 +4692,36 @@
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 2.96,
+          "vph": 2.88,
           "views": 668
         },
         {
-          "title": "Jasontheween News: Chat Loses It When His Girl Walks In \ud83d\ude33",
-          "vph": 0.82,
-          "views": 586
-        },
-        {
           "title": "Loltyler1 Gets Muted By Allstars And Can't Believe It",
-          "vph": 0.54,
+          "vph": 0.53,
           "views": 214
         },
         {
+          "title": "Kyedae Can't Believe He Said She Was Toxic To Him 3 Years Ago",
+          "vph": 0.42,
+          "views": 110
+        },
+        {
           "title": "Xqc Can't Believe This 13 Years Moment \ud83d\ude2d",
-          "vph": 0.49,
+          "vph": 0.42,
           "views": 18
         },
         {
-          "title": "Kyedae Can't Believe He Said She Was Toxic To Him 3 Years Ago",
-          "vph": 0.43,
-          "views": 110
+          "title": "Jynxzi Screams Ahhh As Crowd Goes Wild",
+          "vph": 0.41,
+          "views": 129
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261126/brief.json",
       "retro/20261127/brief.json",
-      "retro/20261128/brief.json"
+      "retro/20261128/brief.json",
+      "retro/20261129/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
