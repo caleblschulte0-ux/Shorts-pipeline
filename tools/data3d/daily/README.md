@@ -20,9 +20,21 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 
 ## The run, in order (about three hours, most of it the render)
 
-1. **Topic.** A true, current, visually spectacular STORY (operator 2026-11-23): something happens to someone, with a
-   turn. No history, no lists of facts. Not one already in `daily/used.json`. Find it and its sources on the web; every
-   claim in the lines needs a source with the sentence that says it.
+1. **Topic: a batch, and a stranger picks (`daily/pick.py`, 2026-11-30).** The operator, of a short the judge passed
+   at 91: *"What's picking these topics? ... at the end of the day, it's still a video about tumbleweeds."* The run
+   that thinks of a topic never chooses it. Search the web for what happened THIS year or the last two, and write
+   at least ten candidates to `daily/picks/<date>.json` (shape in `pick.py`): each a true STORY (someone wants
+   something, a turn, a payoff), each with a `stake` for the viewer (`threat`, `money`, `villain` or `extreme`: a
+   curiosity about a plant, an animal or an object has none), the one picture a viewer would describe (`seen`), and a
+   source. None already in `daily/used.json`, no history. Push `.github/triggers/data3d_pick` (`date=<date>`, a new
+   `rev=`); in about three minutes `preview-renders:data3d/picks/<date>/pick.json` holds a blind brain's ranking,
+   read as a scrolling stranger who is not told whose videos they are: would they stop, would they send it to a
+   friend and with what message, could they say "so what". Code takes the best of those it would stop for. Copy that
+   file to `daily/picks/<date>.pick.json` and make `order[0]`; take a later one in `order` only when the kit cannot
+   stage the first, and say why. `ok: false` means none was worth stopping for: write a new batch, twice at most,
+   then make the best of the last ranking. The script records it: `"pick": {"date": "<date>", "why": "<the
+   stranger's words>", "why_not_first": ""}`; the ship run refuses a daily story without one. Every claim in the
+   lines needs a source with the sentence that says it.
 2. **Script.** `stories/<slug>/script.json`: `pipeline: daily`, `title`, `voice`, five `lines` (about 15-20 spoken
    words each, a hook that names the thing, each line because-of or but the one before, a question to end),
    `links`, `sources`, `sets` (one place name per line, all different), `draft_windows`. Copy `stories/spacejunk`.

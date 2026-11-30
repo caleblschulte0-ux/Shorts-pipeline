@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-01",
+ "candidates": [
+  {
+   "id": "blatten_glacier",
+   "hook": "A whole Swiss village was wiped off the map in under a minute, and almost nobody was home.",
+   "story": "Geologists watching a cracking mountain ordered all 300 people of Blatten out with two hours' notice. Nine days later the glacier above it collapsed and buried 130 houses and the church under millions of tons of ice and rock.",
+   "stake": "threat",
+   "seen": "a wall of ice and rock pouring down a mountain over a postcard village, then only roofs sticking out of grey rubble",
+   "when": 2025,
+   "sources": [
+    "https://npr.org/2025/05/29/g-s1-69527/switzerland-village-blatten-birch-glacier-landslide-alps",
+    "https://www.nbcnews.com/world/europe/village-destroyed-swiss-glacier-collapse-rcna209652"
+   ]
+  },
+  {
+   "id": "louvre_heist",
+   "hook": "Thieves robbed the Louvre in broad daylight in about seven minutes, with a ladder truck.",
+   "story": "Four men in work vests parked a truck with a lift under a window of the world's most visited museum, cut through the glass, smashed two cases of the French crown jewels and left on scooters. They dropped an empress's crown on the way out.",
+   "stake": "villain",
+   "seen": "a lift truck up against a palace window, men in yellow vests climbing in, a jewelled crown lying in the street",
+   "when": 2025,
+   "sources": [
+    "https://www.smithsonianmag.com/smart-news/burglars-just-broke-into-the-louvre-and-stole-historic-crown-jewels-in-a-daring-daylight-heist-180987539/",
+    "https://www.axios.com/2025/10/19/louvre-museum-robbery-break-in-paris"
+   ]
+  },
+  {
+   "id": "egg_heist",
+   "hook": "Someone stole a hundred thousand eggs in one night, and nobody saw a thing.",
+   "story": "With egg prices at a record because of bird flu, thieves emptied a trailer of 100,000 eggs worth forty thousand dollars at a Pennsylvania farm. Police never said how that many eggs left unnoticed.",
+   "stake": "villain",
+   "seen": "a truck trailer stacked floor to roof with egg cartons, then the same trailer empty",
+   "when": 2025,
+   "sources": [
+    "https://www.nbcnews.com/news/amp/rcna190667",
+    "https://www.cbsnews.com/news/stolen-eggs-pennsylvania-pete-and-gerry-farm"
+   ]
+  },
+  {
+   "id": "plane_upside_down",
+   "hook": "A passenger jet landed, flipped onto its roof and burned, and all eighty people walked out.",
+   "story": "A Delta flight hit the Toronto runway hard in a snowstorm, lost a wing and rolled upside down. Passengers hung from their seat belts like bats, dropped to the ceiling and climbed out as the fuel burned.",
+   "stake": "extreme",
+   "seen": "an airliner lying on its roof on a snowy runway, people climbing out of a door that is now upside down",
+   "when": 2025,
+   "sources": [
+    "https://www.npr.org/2025/02/17/nx-s1-5300145/delta-air-lines-passenger-jet-turbulent-landing-toronto",
+    "https://www.aljazeera.com/news/2025/2/18/toronto-plane-crash-why-the-delta-aircraft-flipped-upside-down-on-landing"
+   ]
+  },
+  {
+   "id": "five_second_blackout",
+   "hook": "Two whole countries lost power in five seconds, and it could happen where you live.",
+   "story": "At lunchtime Spain's grid lost more than half its power in five seconds and Spain and Portugal went dark: trains stopped in tunnels, traffic lights died, card machines and phones went down, and it took most of a day to bring it back.",
+   "stake": "threat",
+   "seen": "a city at midday with every traffic light, screen and train dead at once, people stuck in a lift",
+   "when": 2025,
+   "sources": [
+    "https://www.aljazeera.com/news/2025/4/29/what-we-know-about-power-outage-in-spain-portugal",
+    "https://www.yahoo.com/news/day-without-power-12-hours-110108798.html"
+   ]
+  },
+  {
+   "id": "rocket_rain",
+   "hook": "A rocket blew up over the Caribbean and airliners had to dodge the pieces.",
+   "story": "A Starship exploded minutes after launch and its wreckage streaked across the evening sky over Turks and Caicos. Air traffic controllers rushed planes out of the way, some low on fuel, and pieces landed on the islands.",
+   "stake": "threat",
+   "seen": "glowing streaks of rocket wreckage falling across a sunset sky seen from an airliner window",
+   "when": 2025,
+   "sources": [
+    "https://www.npr.org/2025/01/17/nx-s1-5266013/elon-musk-rocket-exploded",
+    "https://www.nbcnews.com/science/space/spacex-starship-debris-littered-islands-turks-caicos-rcna188223"
+   ]
+  },
+  {
+   "id": "glacier_flood_wall",
+   "hook": "Every summer a hidden lake bursts out of a glacier at a city in Alaska, and this year a wall of sandbags was all that stood between it and the houses.",
+   "story": "A basin beside the Mendenhall Glacier fills with meltwater until it breaks out under the ice. In 2025 the river hit its highest level ever and a new line of giant barriers along the back gardens held it off hundreds of homes.",
+   "stake": "threat",
+   "seen": "a brown river running level with the top of a wall of giant sand baskets, back gardens dry on the other side",
+   "when": 2025,
+   "sources": [
+    "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+    "https://www.pbs.org/newshour/nation/floodwaters-from-mendenhall-glacier-near-juneau-break-record-levels-and-prompt-evacuations"
+   ]
+  },
+  {
+   "id": "atm_jackpot",
+   "hook": "Crooks are making cash machines spit out every bill inside, and it happened seven hundred times last year.",
+   "story": "They open the machine's front with a generic key, swap in a drive with their own program and the machine empties itself in minutes without touching anyone's account. The FBI counted over twenty million dollars gone in one year.",
+   "stake": "villain",
+   "seen": "a cash machine with its front panel hanging open, firing banknotes out into a duffel bag",
+   "when": 2026,
+   "sources": [
+    "https://techcrunch.com/2026/02/19/fbi-says-atm-jackpotting-attacks-are-on-the-rise-and-netting-hackers-millions-in-stolen-cash/",
+    "https://www.securityweek.com/fbi-20-million-losses-caused-by-700-atm-jackpotting-attacks-in-2025/amp/"
+   ]
+  },
+  {
+   "id": "neighborhood_on_a_mine",
+   "hook": "A whole neighborhood was built on top of an abandoned mine, and nobody told the people who bought the houses.",
+   "story": "A giant hole opened in a South Dakota street and showed a forgotten mine running under the homes. Six years on, families from thirteen houses still cannot go home, still owe on them, and the hole is still there.",
+   "stake": "money",
+   "seen": "a suburban street with a hole the size of a house in it, and a cave of mine tunnels running under the lawns",
+   "when": 2026,
+   "sources": [
+    "https://abc11.com/story/was-supposed-forever-home-6-years-old-mine-caused-sinkhole-homeowners-remain-limbo/19913969/"
+   ]
+  },
+  {
+   "id": "sinkhole_not_covered",
+   "hook": "A sinkhole is eating a retired couple's yard, they paid for sinkhole insurance, and it will not pay.",
+   "story": "The hole in their Tennessee yard keeps growing toward the house. The insurer says the policy only counts once the house itself is damaged, and the town says it is not on town land.",
+   "stake": "money",
+   "seen": "a widening pit in a back lawn creeping toward a house, an insurance letter stamped denied",
+   "when": 2026,
+   "sources": [
+    "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/"
+   ]
+  }
+ ]
+}

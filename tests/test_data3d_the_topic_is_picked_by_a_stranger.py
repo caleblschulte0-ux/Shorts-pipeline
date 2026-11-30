@@ -1,0 +1,61 @@
+"""Operator, 2026-11-30: "What's picking these topics? ... it's still a video about tumbleweeds." The nightly run
+wrote one topic and took it. tools/data3d/daily/pick.py: a batch with stakes, ranked blind, and code decides."""
+import datetime, importlib.util, json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("pick", ROOT / "tools/data3d/daily/pick.py"); pick = importlib.util.module_from_spec(spec); spec.loader.exec_module(pick)
+Y = datetime.date.today().year
+
+
+def cand(i, **kw):
+    c = {"id": i, "hook": "h", "story": "s", "seen": "p", "stake": "threat", "when": Y, "sources": ["https://example.org"]}; c.update(kw); return c
+
+
+def batch(n=10, **kw): return {"date": "2099-01-01", "candidates": [cand(f"c{k}", **kw) for k in range(n)]}
+
+
+def test_one_idea_is_not_a_batch():
+    assert any("at least" in p for p in pick.problems(batch(1), {"stories": []}))
+    assert pick.problems(batch(10), {"stories": []}) == []
+
+
+def test_a_curiosity_with_no_stake_is_refused_before_any_brain():
+    assert any("stake" in p for p in pick.problems(batch(10, stake="neat"), {"stories": []}))
+
+
+def test_history_and_repeats_are_refused():
+    assert any("history" in p for p in pick.problems(batch(10, when=Y - 9), {"stories": []}))
+    assert any("already made" in p for p in pick.problems(batch(10), {"stories": [{"slug": "c3"}]}))
+
+
+def test_code_decides_from_the_strangers_numbers():
+    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol"},
+                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this"},
+                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": ""},
+                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow"},
+                       {"id": "zz", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "x"}]}
+    d = pick.decide(batch(10), raw)
+    assert d["ok"] and d["pick"] == "c2" and d["order"] == ["c2"]          # "so what", nothing to send, under 7, not a candidate: all out
+    none = pick.decide(batch(10), {"ranking": [{"id": "c1", "stop": 5, "send": 5, "so_what": False, "message_to_friend": "x"}]})
+    assert not none["ok"] and none["pick"] is None and none["why_not"]
+
+
+def test_the_stranger_is_not_told_whose_videos_these_are():
+    low = pick.PROMPT.lower()
+    for w in (" our ", " we ", "3d", "mascot", "pipeline", "explainer"): assert w not in low, w
+
+
+def test_a_new_daily_story_must_name_its_pick_and_old_ones_are_left_alone():
+    used = json.loads((ROOT / "tools/data3d/daily/used.json").read_text())
+    for s in used["stories"]:
+        sc = json.loads((ROOT / "tools/data3d/stories" / s["slug"] / "script.json").read_text()); assert pick.check(sc, used) == []
+    assert pick.check({"slug": "brand_new", "pipeline": "daily"}, used)
+    assert pick.check({"slug": "legacy_story"}, used) == []
+    assert pick.check({"slug": "brand_new", "pipeline": "daily", "pick": {"date": "1999-01-01"}}, used)
+
+
+def test_it_is_wired_into_the_ship_run_and_the_nightly_readme():
+    assert "daily/pick.py check" in (ROOT / ".github/workflows/data3d_ship.yml").read_text()
+    assert "pick.py rank" in (ROOT / ".github/workflows/data3d_pick.yml").read_text()
+    assert "data3d_pick" in (ROOT / "tools/data3d/daily/README.md").read_text()
