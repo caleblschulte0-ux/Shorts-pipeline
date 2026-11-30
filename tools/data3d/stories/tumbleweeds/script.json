@@ -1,0 +1,40 @@
+{
+ "slug": "tumbleweeds",
+ "pipeline": "daily",
+ "title": "Tumbleweeds Buried a Whole Utah Neighborhood Ten Feet Deep",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-11-30. South Jordan and Eagle Mountain, Utah, 2-5 March 2024. Built places only (operator 2026-11-28). In every beat Data has a tumbleweed in his hands or they are coming at him; the ending is an event (the seeds it dropped come up round him), not a sign.",
+ "lines": [
+  "Tumbleweeds buried a whole Utah neighborhood ten feet deep, right up to the front doors.",
+  "A windstorm snapped thousands of them off at the root and rolled them straight into town.",
+  "So people woke up in the dark, with dry weeds packed against every window and garage.",
+  "So neighbors dug their cars out by hand, and the city hauled twenty five truckloads to the dump.",
+  "But a tumbleweed drops its seeds as it rolls, thousands of them, so the next wall is already planted. Would you stay?"
+ ],
+ "links": ["so", "so", "so", "but"],
+ "sources": [
+  {"claim": "winds piled thousands of tumbleweeds up to ten feet high in South Jordan, Utah, in March 2024",
+   "says": "The winds blew thousands of weeds into piles up to 10 feet high in some places in South Jordan, located about 20 miles south of Salt Lake City.",
+   "url": "https://www.ksat.com/news/weird-news/2024/03/05/iconic-old-west-tumbleweeds-roll-in-and-blanket-parts-of-suburban-salt-lake-city/", "publisher": "Associated Press", "year": 2024},
+  {"claim": "they blocked streets, front doors and garages and wrapped round homes",
+   "says": "We had entire streets in some of our neighborhoods completely blocked. They wrapped around homes.",
+   "url": "https://www.accuweather.com/en/weather-news/tumbleweeds-invade-utah-neighborhoods-by-the-thousands-reaching-up-to-10-feet-high/1628219", "publisher": "AccuWeather", "year": 2024},
+  {"claim": "a tumbleweed is a plant that breaks off at its base and rolls in the wind",
+   "says": "The plant grows in a ball-like shoot structure that frequently breaks off at the base after senescence and rolls in the wind, dropping seeds as it bounces along.",
+   "url": "https://extension.usu.edu/rangeplants/forbs-herbaceous/russian-thistle", "publisher": "Utah State University Extension", "year": 2024},
+  {"claim": "residents cleared them by hand and the city made about 25 trips to the landfill",
+   "says": "We had seven dumpsters out in those neighborhoods, but we took about 25 trips to the landfill.",
+   "url": "https://kslnewsradio.com/2086874/tumbleweed-cleanup-effort-in-south-jordan-enters-new-phase/", "publisher": "KSL NewsRadio", "year": 2024},
+  {"claim": "a large plant can carry a quarter of a million seeds and scatters them as it tumbles",
+   "says": "the largest plants capable of producing over 250,000 seeds",
+   "url": "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_satr12.pdf", "publisher": "USDA NRCS", "year": 2024}
+ ],
+ "sets": ["buried_street", "open_range", "dark_room", "driveway_dig", "seed_lot"],
+ "sets_why": "one neighbourhood through one storm: the street with the wall against the house, the open range the wind tore them from, inside a house gone dark behind them, a driveway being dug out, and the bare lot where what they dropped comes up",
+ "world": {
+  "logline": "A man in a new Utah suburb wakes to find his street buried in tumbleweeds, digs out, and learns the weeds planted the next wall on their way in.",
+  "hero": "Data as the homeowner, in his own white coat",
+  "place": "a new suburb on the edge of the open range south of Salt Lake City"
+ },
+ "draft_windows": [[0.0, 6.6], [6.6, 13.2], [13.2, 19.6], [19.6, 26.6], [26.6, 35.2]]
+}
