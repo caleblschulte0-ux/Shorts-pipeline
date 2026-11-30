@@ -11,6 +11,10 @@
   "n": 2,
   "why": "too short: the post runs 11.4s (< 15s)"
  },
+ "https://www.reddit.com/r/CFB/comments/1y3vx99/on3_alabama_qb_keelon_russell_tells_clowfb_his": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CFB/comments/1y7vup7/auerbach_ryan_day_mic_drop_remember_we_beat_the": {
   "n": 2,
   "why": "download failed"
@@ -227,6 +231,10 @@
   "n": 2,
   "why": "too short: the post runs 14.7s (< 15s)"
  },
+ "https://www.reddit.com/r/nba/comments/1y8pwy2/rudy_gobert_when_asked_how_far_along_he_is_in_gta": {
+  "n": 2,
+  "why": "too short: the post runs 10.5s (< 15s)"
+ },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
   "why": "too short: the post runs 7.6s (< 15s)"
@@ -363,9 +371,21 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/soccer/comments/1y3ik7u/asked_which_of_his_current_players_has_manager": {
+  "n": 2,
+  "why": "not English (English p=0.06, 41% English words)"
+ },
  "https://www.reddit.com/r/soccer/comments/1y3m8ct/mourinho_on_players_complaining_about_a_lack_of": {
   "n": 2,
   "why": "not English (English p=0.07, 52% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1y3ol1n/mikel_arteta_answering_a_journalists_ringing": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/soccer/comments/1y3we2n/video_of_mbapp\u00e9_joking_after_missing_his_penalty": {
+  "n": 2,
+  "why": "not English (English p=0.02, 26% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1y4ji6p/cristiano_ronaldo_welcoming_sadio_man\u00e9_at_alnassr": {
   "n": 2,
