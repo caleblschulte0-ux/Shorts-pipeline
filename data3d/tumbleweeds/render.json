@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 712,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 716,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 23.867,
+ "bytes": 23453499,
+ "last_word_s": 22.96,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Tumbleweeds buried a Utah neighborhood ten feet deep, right up over the front doors.",
+  "A windstorm snapped thousands of them off at the root and rolled them straight into town.",
+  "So people woke up in the dark, with dry weeds packed tight against every window.",
+  "So neighbors dug their cars out by hand, and trucks hauled twenty five loads to the dump.",
+  "But a tumbleweed drops its seeds as it rolls, so the next wall is already planted. Would you stay?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.04725
+  ],
+  [
+   5.04725,
+   8.822958
+  ],
+  [
+   8.822958,
+   12.981916
+  ],
+  [
+   12.981916,
+   17.206916
+  ],
+  [
+   17.206916,
+   23.104166
+  ]
+ ]
+}

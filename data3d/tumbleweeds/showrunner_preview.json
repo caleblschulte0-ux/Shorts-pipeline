@@ -1,0 +1,107 @@
+{
+  "score": 69,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: In hook@0.8-2.2 Data stands and gestures. In seg0:start-end he stands in the foreground while tumbleweeds roll past him; he does not cause it. In seg2:start-end he stands beside the car while a LOADS sign counts, and never digs or hauls although the narration says neighbors dug by hand. Only seg1, where he holds a lantern, is a real bit."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame shows on-topic 3D tumbleweeds, houses, a buried truck and a seed-strewn yard. No stray stock or AI imagery anywhere (hook@0.3 to payoff@-0.4)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "In hook@0.8-2.2 Data stands and gestures. In seg0:start-end he stands in the foreground while tumbleweeds roll past him; he does not cause it. In seg2:start-end he stands beside the car while a LOADS sign counts, and never digs or hauls although the narration says neighbors dug by hand. Only seg1, where he holds a lantern, is a real bit."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The LOADS 22\u219225 sign in seg2 sits inside a scene where weeds get cleared off a truck. It is weak, but it is not just a number on a background."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Tumbleweeds roll or fly in every segment (seg0:mid, seg1:mid, seg2:mid)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction is 0.0. The upper third is sky in seg0 and seg2, but that is scenery, not a dead void."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The captions have a heavy outline and read clearly. In seg0:start the caption sits over Data's head but stays legible. The 10 FT and LOADS signs read cleanly (hook@0.3, seg2:end)."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 72
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.124,
+    "effective_fps": 21.0,
+    "max_dup_run": 16,
+    "measured": true,
+    "frozen_ratio": 0.023,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 6,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.04,
+    "max_dup_at_s": 20.92,
+    "duration_s": 23.88
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg2:start-end: Data stands at the left of frame gesturing while a LOADS sign ticks 22\u219224\u219225 and weeds lift off a red truck on their own. Nobody digs and no truck is shown hauling a load.",
+    "root_cause": "The beat's verb (dug out by hand, hauled to the dump) was given to an abstract counter sign instead of to Data with a tool, so the number is just a sign ticking up.",
+    "repair_goal": "Have Data dig the buried truck out with a pitchfork, one wind-up/strike/hold arc per scoop. Each forkful lands in a dump truck bed that visibly fills and drives off, and the loads count up as a row of hauled bales or trucks rather than a signpost number."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Tumbleweeds rolling up to a house is made of the subject, but 'thousands' reads as a few dozen and nothing shows them snapping at the root."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "An interior doorway packed solid with weeds, lit by Data's lantern, sells 'woke up in the dark' with no label."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A LOADS counter sign beside a weedy truck; the 25 loads are only a number on a post, never shown being hauled."
+    }
+  ],
+  "one_line": "Strong subject-made 3D world and a great seeds-sprouting ending, but Data mostly stands beside the action and the hook never shows weeds ten feet over the doors.",
+  "problems": [
+    "The hook shows tumbleweeds at roughly window-sill height (hook@0.3), not ten feet deep over the front doors, so the picture undersells the claim.",
+    "Data stands and gestures in the hook, seg0 and seg2 instead of causing the action.",
+    "In seg2 the 25 loads are a ticking signpost, not a visible haul, and no one digs a car out by hand.",
+    "seg0 shows a few dozen tumbleweeds while the narration says thousands."
+  ],
+  "fixes": [
+    "Bury the hook house to the eaves, with the door gone under weeds and the 10 FT mark on the pile itself.",
+    "In seg2, give Data a pitchfork to dig the truck out and fill dump-truck beds that leave one by one.",
+    "In seg0, have Data hold a snapping stalk or get bowled along by the rolling mass, and show a wall of weeds pouring in from the horizon."
+  ]
+}

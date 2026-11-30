@@ -1,0 +1,39 @@
+{
+ "slug": "tumbleweeds",
+ "lines": [
+  "Tumbleweeds buried a Utah neighborhood ten feet deep, right up over the front doors.",
+  "A windstorm snapped thousands of them off at the root and rolled them straight into town.",
+  "So people woke up in the dark, with dry weeds packed tight against every window.",
+  "So neighbors dug their cars out by hand, and trucks hauled twenty five loads to the dump.",
+  "But a tumbleweed drops its seeds as it rolls, so the next wall is already planted. Would you stay?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.04725
+  ],
+  [
+   5.04725,
+   8.822958
+  ],
+  [
+   8.822958,
+   12.981916
+  ],
+  [
+   12.981916,
+   17.206916
+  ],
+  [
+   17.206916,
+   23.104166
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
