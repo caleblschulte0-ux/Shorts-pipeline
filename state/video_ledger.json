@@ -17197,6 +17197,50 @@
    "ending_type": "consequence",
    "franchise": "",
    "notes": "direction pass: kept existing validated scenes"
+  },
+  {
+   "slug": "tattoo-mainstream-shift",
+   "directed_at": "2026-11-30",
+   "hook_text": "Tattoos used to be a warning sign. Now they're just Tuesday.",
+   "depictions": [
+    "viz:trend",
+    "torso-ink-fill-duel",
+    "skin-grid-more-than-one"
+   ],
+   "notes": "direction pass: re-validated existing scenes, no changes"
+  },
+  {
+   "slug": "back-to-sleep-campaign-cut-sids",
+   "directed_at": "2026-11-30",
+   "hook_text": "Your baby's sleeping position can be the difference between life and death.",
+   "depictions": [
+    "crib-night-lights",
+    "viz:trend",
+    "crib-census"
+   ],
+   "notes": "direction pass: re-validated existing scenes, no changes"
+  },
+  {
+   "slug": "index-funds-own-corporate-america",
+   "directed_at": "2026-11-30",
+   "hook_text": "The biggest owners of corporate America aren't tycoons. They're index funds holding your money.",
+   "depictions": [
+    "index-tiles-flip",
+    "tower-owned-floors",
+    "viz:comparison"
+   ],
+   "notes": "direction pass: re-validated existing scenes, no changes"
+  },
+  {
+   "slug": "vinyl-beats-cd-sales-again",
+   "directed_at": "2026-11-30",
+   "hook_text": "The format once declared dead now wins inside a much smaller market.",
+   "depictions": [
+    "viz:comparison",
+    "crate-records-drop-in",
+    "streaming-tide-over-shelf"
+   ],
+   "notes": "direction pass: re-validated existing scenes, no changes"
   }
  ]
 }
