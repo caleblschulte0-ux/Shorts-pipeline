@@ -1,11 +1,77 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-11-30T12:25:07Z",
+ "updated": "2026-11-30T12:27:21Z",
  "open": [
+  {
+   "id": "us-stops-making-pennies-232-years__db5824e8_r3",
+   "slug": "us-stops-making-pennies-232-years",
+   "filed": "2026-11-30T12:27:21Z",
+   "why": [
+    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
+    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
+   ],
+   "request": "exchange/rewrites/20261130/us-stops-making-pennies-232-years__db5824e8_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/us-stops-making-pennies-232-years__db5824e8_r3.answer.json"
+  },
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r3",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-11-30T12:27:20Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261130/school-is-not-as-evenly-spread-as-you-think__785e1c40_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/school-is-not-as-evenly-spread-as-you-think__785e1c40_r3.answer.json"
+  },
+  {
+   "id": "pakistan-has-more-teachers-than-america__496d1940_r4",
+   "slug": "pakistan-has-more-teachers-than-america",
+   "filed": "2026-11-30T12:27:19Z",
+   "why": [
+    "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
+    "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
+   ],
+   "request": "exchange/rewrites/20261130/pakistan-has-more-teachers-than-america__496d1940_r4.request.json",
+   "answer_path": "exchange/rewrites/20261130/pakistan-has-more-teachers-than-america__496d1940_r4.answer.json"
+  },
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r3",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-11-30T12:27:19Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261130/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r3.answer.json"
+  },
+  {
+   "id": "ocean-is-changing-color__2b715171_r3",
+   "slug": "ocean-is-changing-color",
+   "filed": "2026-11-30T12:27:18Z",
+   "why": [
+    "thesis: seg2 ('Ocean Color Area') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Adds a new fact about area without stemming from beat 1; it's not a consequence or contrast, just another statistic."
+   ],
+   "request": "exchange/rewrites/20261130/ocean-is-changing-color__2b715171_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/ocean-is-changing-color__2b715171_r3.answer.json"
+  },
+  {
+   "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r3",
+   "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+   "filed": "2026-11-30T12:27:16Z",
+   "why": [
+    "narration: beat 1 reads off 2 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261130/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r3.answer.json"
+  },
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r1",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-11-30T12:25:07Z",
+   "filed": "2026-11-30T12:27:16Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -14,100 +80,34 @@
    "answer_path": "exchange/rewrites/20261130/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r1.answer.json"
   },
   {
-   "id": "fifty-otters-survived-climate-fight__a7c33b90",
+   "id": "fifty-otters-survived-climate-fight__a7c33b90_r1",
    "slug": "fifty-otters-survived-climate-fight",
-   "filed": "2026-11-29T13:39:51Z",
+   "filed": "2026-11-30T12:27:16Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261129/fifty-otters-survived-climate-fight__a7c33b90.request.json",
-   "answer_path": "exchange/rewrites/20261129/fifty-otters-survived-climate-fight__a7c33b90.answer.json"
+   "request": "exchange/rewrites/20261130/fifty-otters-survived-climate-fight__a7c33b90_r1.request.json",
+   "answer_path": "exchange/rewrites/20261130/fifty-otters-survived-climate-fight__a7c33b90_r1.answer.json"
   },
   {
-   "id": "us-stops-making-pennies-232-years__db5824e8_r2",
-   "slug": "us-stops-making-pennies-232-years",
-   "filed": "2026-11-29T12:29:36Z",
-   "why": [
-    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
-    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
-   ],
-   "request": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/us-stops-making-pennies-232-years__db5824e8_r2.answer.json"
-  },
-  {
-   "id": "pakistan-has-more-teachers-than-america__496d1940_r3",
-   "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-11-29T12:29:33Z",
-   "why": [
-    "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
-    "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
-   ],
-   "request": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r3.request.json",
-   "answer_path": "exchange/rewrites/20261129/pakistan-has-more-teachers-than-america__496d1940_r3.answer.json"
-  },
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r2",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-11-29T12:29:33Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261129/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r2.answer.json"
-  },
-  {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r2",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-11-29T12:29:33Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261129/school-is-not-as-evenly-spread-as-you-think__785e1c40_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/school-is-not-as-evenly-spread-as-you-think__785e1c40_r2.answer.json"
-  },
-  {
-   "id": "ocean-is-changing-color__2b715171_r2",
-   "slug": "ocean-is-changing-color",
-   "filed": "2026-11-29T12:29:32Z",
-   "why": [
-    "thesis: seg2 ('Ocean Color Area') does not continue the story of the headline ('Satellites Found Half The Ocean Changing Color') — brain: Adds a new fact about area without stemming from beat 1; it's not a consequence or contrast, just another statistic."
-   ],
-   "request": "exchange/rewrites/20261129/ocean-is-changing-color__2b715171_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/ocean-is-changing-color__2b715171_r2.answer.json"
-  },
-  {
-   "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r2",
-   "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-11-29T12:29:29Z",
-   "why": [
-    "narration: beat 1 reads off 2 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261129/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r2.answer.json"
-  },
-  {
-   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r2",
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r3",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-11-29T12:29:28Z",
+   "filed": "2026-11-30T12:27:15Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
-   "request": "exchange/rewrites/20261129/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r2.answer.json"
+   "request": "exchange/rewrites/20261130/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r3.answer.json"
   },
   {
-   "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r2",
+   "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r3",
    "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
-   "filed": "2026-11-29T12:29:28Z",
+   "filed": "2026-11-30T12:27:15Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
    ],
-   "request": "exchange/rewrites/20261129/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r2.request.json",
-   "answer_path": "exchange/rewrites/20261129/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r2.answer.json"
+   "request": "exchange/rewrites/20261130/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r3.request.json",
+   "answer_path": "exchange/rewrites/20261130/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r3.answer.json"
   },
   {
    "id": "back-to-sleep-campaign-cut-sids__a3b793a5_r2",

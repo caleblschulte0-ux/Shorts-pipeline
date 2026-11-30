@@ -1,0 +1,247 @@
+{
+ "schema": "shorts-rewrite-request/v1",
+ "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r3",
+ "filed": "2026-11-30T12:27:16Z",
+ "status": "open",
+ "channel": "explainer",
+ "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+ "current": {
+  "title": "China Beats Everyone On Vocational pupils secondary education — By 4.2x",
+  "hook": "You'd guess Mexico leads on vocational pupils secondary education. It's China — 15.9 million to 3.8 million.",
+  "closing": "The numbers were public the whole time.",
+  "question": "",
+  "segments": [
+   {
+    "topic": "Primary children out of school",
+    "say": "Nigeria leads at 9.1 million; Ethiopia is 4.2 million."
+   },
+   {
+    "topic": "Vocational pupils secondary education",
+    "say": "China leads at 15.9 million; India is 2.3 million."
+   },
+   {
+    "topic": "Arms imports",
+    "say": "1972: 28720.0 million. 2025: 33327.0 million — 1.2 times higher."
+   },
+   {
+    "topic": "Tuberculosis case detection rate",
+    "say": "2000: 32 %, all forms. 2024: 78 %, all forms — 2.4 times higher."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "index": 0,
+   "topic": "Primary children out of school",
+   "say": "Nigeria leads at 9.1 million; Ethiopia is 4.2 million.",
+   "role": "1 · PRIMARY CHILDREN O",
+   "data": {
+    "file": "se_prm_uner_rank.json",
+    "unit": "",
+    "title": "Primary children out of school",
+    "points": [
+     {
+      "label": "Nigeria",
+      "value": 9070702
+     },
+     {
+      "label": "China",
+      "value": 8248401
+     },
+     {
+      "label": "Pakistan",
+      "value": 5434996
+     },
+     {
+      "label": "Congo, Dem. Rep.",
+      "value": 5230149
+     },
+     {
+      "label": "Ethiopia",
+      "value": 4236782
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 1,
+   "topic": "Vocational pupils secondary education",
+   "say": "China leads at 15.9 million; India is 2.3 million.",
+   "role": "2 · VOCATIONAL PUPILS ",
+   "data": {
+    "file": "se_sec_enrl_vo_rank.json",
+    "unit": "",
+    "title": "Vocational pupils secondary education",
+    "points": [
+     {
+      "label": "China",
+      "value": 15927388
+     },
+     {
+      "label": "Indonesia",
+      "value": 4904031
+     },
+     {
+      "label": "Mexico",
+      "value": 3754609
+     },
+     {
+      "label": "Turkiye",
+      "value": 2713530
+     },
+     {
+      "label": "India",
+      "value": 2300769
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 2,
+   "topic": "Arms imports",
+   "say": "1972: 28720.0 million. 2025: 33327.0 million — 1.2 times higher.",
+   "role": "3 · ARMS IMPORTS",
+   "data": {
+    "file": "ms_mil_mprt_kd_trend.json",
+    "unit": "SIPRI trend indicator values",
+    "title": "Arms imports",
+    "points": [
+     {
+      "label": "1972",
+      "value": 28720000000,
+      "period": "1972"
+     },
+     {
+      "label": "1983",
+      "value": 39126000000,
+      "period": "1983"
+     },
+     {
+      "label": "1993",
+      "value": 25792000000,
+      "period": "1993"
+     },
+     {
+      "label": "2004",
+      "value": 21275000000,
+      "period": "2004"
+     },
+     {
+      "label": "2014",
+      "value": 27033000000,
+      "period": "2014"
+     },
+     {
+      "label": "2025",
+      "value": 33327000000,
+      "period": "2025"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 3,
+   "topic": "Tuberculosis case detection rate",
+   "say": "2000: 32 %, all forms. 2024: 78 %, all forms — 2.4 times higher.",
+   "role": "4 · TUBERCULOSIS CASE ",
+   "data": {
+    "file": "sh_tbs_dtec_zs_trend.json",
+    "unit": "%, all forms",
+    "title": "Tuberculosis case detection rate",
+    "points": [
+     {
+      "label": "2000",
+      "value": 32.0,
+      "period": "2000"
+     },
+     {
+      "label": "2005",
+      "value": 42.0,
+      "period": "2005"
+     },
+     {
+      "label": "2010",
+      "value": 49.0,
+      "period": "2010"
+     },
+     {
+      "label": "2014",
+      "value": 54.0,
+      "period": "2014"
+     },
+     {
+      "label": "2019",
+      "value": 68.0,
+      "period": "2019"
+     },
+     {
+      "label": "2024",
+      "value": 78.0,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  }
+ ],
+ "held_for": [
+  "narration: beat 1 reads off 2 numbers: say one, and what it means",
+  "narration: beat 2 reads off 2 numbers: say one, and what it means",
+  "narration: beat 3 reads off 3 numbers: say one, and what it means",
+  "narration: beat 4 reads off 3 numbers: say one, and what it means",
+  "thesis: seg0 ('Primary children out of school') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "thesis: seg2 ('Arms imports') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "thesis: seg3 ('Tuberculosis case detection rate') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "pace: hook is 17 words (max 14)"
+ ],
+ "reasons": [
+  "narration: beat 1 reads off 2 numbers: say one, and what it means",
+  "narration: beat 2 reads off 2 numbers: say one, and what it means",
+  "narration: beat 3 reads off 3 numbers: say one, and what it means",
+  "narration: beat 4 reads off 3 numbers: say one, and what it means",
+  "thesis: seg0 ('Primary children out of school') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "thesis: seg2 ('Arms imports') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "thesis: seg3 ('Tuberculosis case detection rate') shares no keyword with the headline ('China Beats Everyone On Vocational pupils secondary education — By 4.2x') — no checkable bridge to the thesis",
+  "pace: hook is 17 words (max 14)"
+ ],
+ "judge": null,
+ "prior_rejection": [
+  "segment 0: new named entity not in the data: Global",
+  "segment 1: new named entity not in the data: Global",
+  "segment 2: new named entity not in the data: Global",
+  "segment 3: new named entity not in the data: Global"
+ ],
+ "rules": [
+  "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
+  "TITLE must be a PREMISE, not a searchable noun phrase: more than five words, or a number, or a question mark, or a tension word. 'Oldest Written Languages' is the failure; 'Why 3 of the 5 Oldest Scripts Are Still Unreadable' is the shape.",
+  "The beats are ONE STORY in order: each one helps prove the headline AND follows from the beat before it (it happens because of it, or turns against it) — never 'and another fact'. A judge reads every beat for that; with no judge answering, each TOPIC (a 2-4 word on-screen label) must share a real word with the TITLE, so name the topics for what they are about.",
+  "Every NUMBER you say in a segment's SAY must be one that segment's data can show: a listed value, a difference between two of them, a percent change, a share of the total, or the same value in a bigger unit. A number from nowhere is refused — a guard derives every spoken quantity from the listed points.",
+  "Keep every number that is already correct. Do not add a country, company or person the data does not name.",
+  "PACE: each SAY is at most two short spoken sentences and 24 words: the beat's number, then what it MEANS (why it is surprising, what it caused, why the viewer should care), nothing else; the HOOK at most 14 words, the CLOSING at most 18 words and it says why this matters to the viewer, the QUESTION at most 8. A beat is on screen about 8 seconds; a longer line is refused. Each SAY says its beat's headline number out loud.",
+  "Each beat is part of a STORY, not a readout, simple enough for a distracted viewer: at most ONE number a beat, said with what it means (a change in words: 'it nearly doubled'). Name no group a viewer would not know ('the experts', not 'the OECD'); the WHO, NASA and the White House are fine.",
+  "TOPIC labels are printed on the video: at most 4 words, no clause.",
+  "The HOOK is clickbait, never a scam: the most surprising TRUE fact in the story, 5-14 words, said the way a person tells a friend. It makes sense heard once. 'You' only when it is the viewer's own money, body or kids. No formula tags ('...and nobody told you', '...shocking everyone'), no quiz ('Which animal...', 'Did you know...'), no hedge (might, may), no vague size ('astonishing'). Exaggerate nothing."
+ ],
+ "answer_path": "exchange/rewrites/20261130/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r3.answer.json",
+ "answer_schema": {
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "<copied from the request>",
+  "slug": "<copied>",
+  "by": "chatgpt",
+  "written_at": "<ISO-8601 UTC>",
+  "title": "<the premise>",
+  "hook": "<one line that stops the thumb: the threat or twist, no number>",
+  "closing": "<lands the point>",
+  "question": "<an engagement question, optional>",
+  "segments": [
+   {
+    "topic": "<2-4 words>",
+    "say": "<the line>"
+   }
+  ]
+ },
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+}
