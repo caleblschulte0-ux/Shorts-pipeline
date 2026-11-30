@@ -103,128 +103,147 @@ def _top(s, o):
     return sum(cs, Vector()) / len(cs), max(c.z for c in cs)
 
 
+def _dusty(s, n=10, seed=0, t=(0.0, 0.9), xs=(-6, 6), ys=(2, 9)):
+    """the wind is seen: dust lifts off the ground all through the beat"""
+    rnd = random.Random(seed)
+    for k in range(n):
+        s.dust(Vector((rnd.uniform(*xs), rnd.uniform(*ys), 0.15)), t[0] + (t[1] - t[0]) * k / n, w=rnd.uniform(1.2, 2.4), h=rnd.uniform(0.6, 1.2), dur=2.2, col=(0.78, 0.7, 0.56), dens=0.8, seed=seed * 9 + k)
+
+
 def shot1():
-    """the street: a wall of them up to the eaves of the house, more rolling in, and one lands in his hands"""
-    s = D.Shot(globals(), "buried_street"); s.sky("day", sun_az=50); s.ground("lawn", area=(-14, 14, -6, 30), relief=0.03)
-    s.kit("road", a=(-14, 2.4), b=(14, 2.9), width=2.4)
-    s.hero(u=0.34, height=0.5, face_v=0.46, cam_h=0.58)
-    hs = s.kit("house", loc=(2.4, 5.6, 0), yaw=-10, seed=51, storeys=1, wall="#D9CDB4", roof="#6B4A3A", weather=0.25)
-    s.kit("house", loc=(-6.5, 9.5, 0), yaw=12, seed=52, storeys=2, wall="#B9C4C9", roof="#4C4F55", weather=0.25)
-    s.model("street_lamp_01", at=(-2.6, 4.2, 0))
-    wall = heap((2.4, 4.0, 0), 5.4, 2.6, 2.5, 170, seed=1)
+    """the street: three houses in a row, each buried past its front door; the drift beside him is over his head, and more roll onto it"""
+    s = D.Shot(globals(), "buried_street"); s.sky("day", sun_az=50); s.ground("lawn", area=(-16, 16, -6, 30), relief=0.03)
+    s.hero(u=0.2, height=0.36, face_v=0.34, cam_h=0.5)
+    walls = []
+    for k, (x, wall_, roof_, door_) in enumerate(((-4.6, "#D9CDB4", "#6B4A3A", "#B5332E"), (0.4, "#B9C4C9", "#4C4F55", "#2E5E8C"), (5.4, "#C9B79A", "#5A3A30", "#B5332E"))):
+        s.kit("house", loc=(x, 8.6, 0), yaw=0, seed=51 + k, storeys=1, base=0.3, w=4.2, d=3.0, wall=wall_, roof=roof_, door=door_, weather=0.25)
+        walls += heap((x, 7.05, 0), 4.6, 2.6, 1.55, 85, seed=1 + k, r=(0.85, 1.2))
+    near = heap((1.75, 1.6, 0), 2.6, 1.9, 1.45, 50, seed=8, r=(0.8, 1.1))                 # the drift he stands against: over his head
     rnd = random.Random(3); rolls = []
-    for k in range(9):
-        y = rnd.uniform(1.6, 4.2); o = weed((0, 0, 0), R0 * rnd.uniform(0.8, 1.1)); t = 0.04 + 0.09 * k
-        roll(s, o, (-7 - rnd.uniform(0, 2), y), (1.2 + rnd.uniform(0, 2.2), 4.4 + rnd.uniform(-0.3, 0.3)), t, t + 0.3, hops=rnd.uniform(2, 4)); rolls.append(o)
-    mine = weed((0, 0, 0), R0 * 0.6, seed=77, name="the one he catches")
-    hold = (0.9, 0.45, -0.7); hp = s.hand_point("R", hold, 0.3) + Vector((0, 0, R0 * 0.33))
-    roll(s, mine, (-6.0, -0.3), (hp.x - 0.05, hp.y), 0.0, 0.3, hops=2.5, hop=hp.z - R0 * 0.92 if False else 0.25)
-    s.handle(mine, [(0.3, hold), (0.5, hold), (0.66, (0.95, 0.6, -0.5)), (1.0, (0.95, 0.6, -0.5))], side="R", back=None, under=R0 * 0.33)
-    s.shake(0.3, amp=0.012, dur=0.3)
-    s.act([(0.02, "look", wall[0]), (0.08, "alarmed"), (0.2, "look", mine), (0.3, "surprised"), (0.44, "look", "lens"), (0.56, "look", wall[5]), (0.62, "whoa"), (0.78, "look", mine), (0.88, "look", "lens")])
-    s.happens("tumbleweeds are heaped against a house up to its roof, more roll in on the wind, and one rolls into his hands", wall[:8] + rolls + [mine], 0.0, 0.9, moves=rolls + [mine])
+    for k in range(10):
+        o = weed((0, 0, 0), R0 * rnd.uniform(0.8, 1.1)); t = 0.0 + 0.085 * k; y = rnd.uniform(3.0, 6.2)
+        roll(s, o, (-9 - rnd.uniform(0, 2), y), (rnd.uniform(-5, 6), 6.6 + rnd.uniform(-0.3, 0.2)), t, t + 0.32, hops=rnd.uniform(3, 5)); rolls.append(o)
+    mine = weed((0, 0, 0), R0 * 0.55, seed=77, name="the one he catches")
+    hold = (0.9, 0.5, -0.75); hp = s.hand_point("R", hold, 0.3) + Vector((0, 0, R0 * 0.3))
+    roll(s, mine, (-5.0, -0.4), (hp.x - 0.05, hp.y), 0.0, 0.3, hops=2.5, hop=0.25)
+    s.handle(mine, [(0.3, hold), (1.0, hold)], side="R", back=None, under=R0 * 0.3)
+    s.shake(0.3, amp=0.01, dur=0.3)
+    s.act([(0.02, "look", near[0]), (0.08, "alarmed"), (0.2, "look", mine), (0.3, "surprised"), (0.44, "look", walls[100]), (0.56, "look", near[10]), (0.62, "whoa"), (0.78, "look", walls[10]), (0.88, "look", "lens")])
+    s.happens("three houses in a row are buried in tumbleweeds past their front doors, the drift beside him is over his head, and more roll in and one lands in his hand", walls[:6] + near[:6] + rolls + [mine], 0.0, 0.9, moves=rolls + [mine])
     return s.done()
 
 
 def shot2():
-    """the open range: rooted plants snap off one after another and the wind bowls them past him; one hits him and is torn away"""
-    s = D.Shot(globals(), "open_range"); s.sky("afternoon", sun_az=-60); s.ground("sand", area=(-16, 16, -6, 34), relief=0.1, seed=7)
-    s.hero(u=0.66, height=0.46, face_v=0.5, cam_h=0.5)
-    s.model("modular_electricity_poles", at=(5.5, 9.0, 0), yaw=20); s.model("boulder_01", at=(4.6, 5.2, 0)); s.model("rock_moss_set_02", at=(-5.5, 7.5, 0))
-    green = _straw("tumbleweed rooted", (0.3, 0.36, 0.16), (0.5, 0.5, 0.25)); rnd = random.Random(11); goes = []
-    for k in range(26):                                      # rooted in rows on the left; each one snaps and goes
-        g = s.at(rnd.uniform(0.02, 0.5), rnd.uniform(1.8, 6.5)); rr = R0 * rnd.uniform(0.8, 1.15)
-        o = weed((g.x, g.y, rr * 0.9), rr, seed=200 + k); t = 0.04 + 0.032 * k + rnd.uniform(0, 0.03)
-        roll(s, o, (g.x, g.y), (g.x + 14 + rnd.uniform(0, 3), g.y + rnd.uniform(-1.2, 1.2)), t, t + rnd.uniform(0.3, 0.42), hops=rnd.uniform(4, 7), hop=rnd.uniform(0.15, 0.45))
-        st = bpy.data.objects.new(f"stump {k}", None); bpy.context.collection.objects.link(st)
-        if k % 3 == 0: s.dust(Vector((g.x, g.y, 0.1)), t, w=0.7, h=0.6, dur=1.0, col=(0.8, 0.72, 0.58), dens=1.0, seed=k)
-        goes.append(o)
-    for k in range(9):                                      # and more keep coming from beyond the frame
-        y = rnd.uniform(1.5, 6.0); o = weed((0, 0, 0), R0 * rnd.uniform(0.8, 1.1), seed=260 + k); t = 0.45 + 0.055 * k
-        roll(s, o, (-9 - rnd.uniform(0, 2), y), (9, y + rnd.uniform(-1, 1)), t, t + 0.5, hops=rnd.uniform(5, 8), hop=rnd.uniform(0.15, 0.4)); goes.append(o)
-    mine = weed((0, 0, 0), R0 * 0.62, seed=78, name="the one that hits him")
-    hold = (0.85, 0.2, -0.7); hp = s.hand_point("L", hold, 0.36) + Vector((0, 0, R0 * 0.34))
-    roll(s, mine, (hp.x - 6.5, hp.y + 0.4), (hp.x, hp.y), 0.1, 0.36, hops=3, hop=0.3)
-    s.handle(mine, [(0.36, hold), (0.56, hold), (0.62, (0.6, -0.5, -0.5))], side="L", back=0.3, under=R0 * 0.34)
-    s.sc.frame_set(D._F(s.T(0.62))); bpy.context.view_layer.update(); a = mine.matrix_world.translation.copy()
-    roll(s, mine, (a.x, a.y), (a.x + 9, a.y + 0.8), 0.62, 0.9, hops=5, hop=0.4)
-    s.shake(0.36, amp=0.015, dur=0.3)
-    s.act([(0.02, "look", goes[0]), (0.08, "alarmed"), (0.2, "look", mine), (0.36, "surprised"), (0.46, "look", mine), (0.62, "whoa"), (0.7, "look", goes[-1]), (0.84, "look", "lens"), (0.9, "worried")])
-    s.happens("across open ground the wind snaps tumbleweeds off one after another and bowls them past him; one slams into his arms and is torn away again", goes + [mine], 0.04, 0.9, moves=goes + [mine])
+    """the open range under a dust storm: the plant under his hand snaps off its root, and dozens more bowl past him toward the roofs of town"""
+    s = D.Shot(globals(), "open_range"); s.sky("evening", sun_az=-60); s.ground("sand", area=(-16, 16, -6, 34), relief=0.1, seed=7)
+    s.hero(u=0.3, height=0.44, face_v=0.48, cam_h=0.5)
+    s.model("modular_electricity_poles", at=(-3.5, 9.0, 0), yaw=20)
+    for k, x in enumerate((3.2, 5.6, 8.0)): s.kit("house", loc=(x, 15.5 + 0.6 * k, 0), yaw=-8, seed=91 + k, storeys=1, weather=0.3)      # town, where they are all going
+    _dusty(s, 14, seed=2)
+    rnd = random.Random(11); goes = []
+    stem_m = _mat("tumbleweed stem", (0.3, 0.22, 0.1), 0.9)
+    def rooted(g, rr, t, k, far):
+        o = weed((g.x, g.y, rr * 0.9), rr, seed=200 + k)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.02, depth=rr * 0.5, location=(g.x, g.y, rr * 0.2)); st = bpy.context.active_object; st.data.materials.append(stem_m); st.name = f"root {k}"
+        roll(s, o, (g.x, g.y), (g.x + far, g.y + 6 + rnd.uniform(-1, 1)), t, t + rnd.uniform(0.34, 0.45), hops=rnd.uniform(5, 8), hop=rnd.uniform(0.15, 0.45))
+        return o
+    for k in range(34):
+        g = s.at(rnd.uniform(0.0, 0.95), rnd.uniform(2.6, 8.0)); goes.append(rooted(g, R0 * rnd.uniform(0.8, 1.15), 0.3 + 0.017 * k + rnd.uniform(0, 0.03), k, 9 + rnd.uniform(0, 4)))
+    hold = (0.85, 0.6, -0.8); hp = s.hand_point("R", hold, 0.0)
+    mine = weed((hp.x, hp.y, 0), R0 * 0.75, seed=78, name="the one under his hand")
+    top = Vector((hp.x, hp.y, R0 * 0.75 * 1.75))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.025, depth=R0 * 0.5, location=(hp.x, hp.y, R0 * 0.2)); st = bpy.context.active_object; st.data.materials.append(stem_m); st.name = "its root"
+    grip = bpy.data.objects.new("grip on it", None); bpy.context.collection.objects.link(grip); grip.location = top
+    s.handle(grip, [(0.0, top), (0.24, top), (0.3, top + Vector((0.25, 0.1, 0.1)))], side="R", back=0.4, under=0.0)
+    roll(s, mine, (hp.x, hp.y), (hp.x + 10, hp.y + 6), 0.24, 0.62, hops=7, hop=0.4)
+    s.dust(Vector((hp.x, hp.y, 0.1)), 0.24, w=0.8, h=0.7, dur=1.2, col=(0.8, 0.72, 0.58), dens=1.4, seed=5)
+    s.shake(0.24, amp=0.012, dur=0.3)
+    s.act([(0.02, "look", mine), (0.1, "worried"), (0.24, "surprised"), (0.3, "look", mine), (0.44, "alarmed"), (0.5, "look", goes[5]), (0.66, "look", goes[20]), (0.74, "whoa"), (0.86, "look", "lens"), (0.92, "worried")])
+    s.happens("in a dust storm the tumbleweed under his hand snaps off its root and rolls away, and dozens more snap and bowl past him toward the roofs of a town", goes + [mine], 0.24, 0.92, moves=goes + [mine])
     return s.done()
 
 
 def shot3():
-    """inside: the window is packed with them and the room is dark; he lifts a lantern to the glass and another thuds against it"""
-    s = D.Shot(globals(), "dark_room"); s.room(floor="herringbone_parquet", tint="#C9B8A6", w=(-2.2, 2.6), d=(-3.6, 2.2), window=(0.2, 2.3), sky="overcast", sun_az=160, lamp=12.0, floor_tile=1.3)
-    s.hero(u=0.3, height=0.5, face_v=0.52, cam_h=0.56)
-    s.model("ArmChair_01", at=(-1.5, 1.5, 0), yaw=150); s.model("side_table_01", at=(2.1, 1.6, 0))
-    packed = heap((1.25, 2.3, 0), 3.6, 1.0, 3.0, 230, seed=5, toward=(0, 1), r=(0.9, 1.25))
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(1.25, 2.3 + R0 * 9.0, 1.2), rotation=(math.radians(90), 0, 0)); bk = bpy.context.active_object; bk.scale = (9, 5.0, 1); bk.name = "the weeds behind the weeds"; bk.data.materials.append(_mat("deep straw", (0.05, 0.035, 0.02), 0.95))
-    for o in packed: o.location.y = 2.3 + R0 * 0.75 + (o.location.y - 2.3) * 0.5        # hard against the glass
-    s.glow(Vector((1.25, 1.9, 1.62)), power=45.0, col=(1.0, 0.85, 0.65), r=0.5, name="what light there is on the weeds")
-    lan = s.model("Lantern_01", at=(0, 0, 1.0), scale=1.2)
-    s.handle(lan, [(0.0, (0.5, 0.5, -0.6)), (0.14, (0.5, 0.5, -0.6)), (0.36, (0.95, 0.75, 0.15)), (1.0, (0.95, 0.75, 0.15))], side="R", back=None)
-    s.sc.frame_set(D._F(s.T(0.5))); bpy.context.view_layer.update(); lp = lan.matrix_world.translation.copy()
-    gl = s.glow(Vector((0, 0, 1)), power=26.0, col=(1.0, 0.72, 0.4), keys=[(0.0, 0.5), (0.36, 1.0), (1.0, 1.0)], r=0.1, name="lantern light"); gl.parent = lan; gl.location = (0, 0, 0.12 / (D.U * 1.2))
-    late = weed((0, 0, 0), R0 * 1.05, seed=79, name="one more against the glass")
-    late.location = (1.2, 2.3 + R0 * 0.8, 3.2); late.keyframe_insert("location", frame=1); late.keyframe_insert("location", frame=D._F(s.T(0.56)))
-    late.location = (1.2, 2.3 + R0 * 0.8, 1.15); late.keyframe_insert("location", frame=D._F(s.T(0.64)))
-    s.shake(0.64, amp=0.012, dur=0.3)
-    s.act([(0.02, "look", packed[0]), (0.1, "worried"), (0.3, "look", packed[3]), (0.5, "look", "lens"), (0.64, "alarmed"), (0.66, "look", late), (0.8, "look", "lens"), (0.9, "worried")])
-    s.happens("the room is dark because dry weeds are packed against the whole window; he lifts a lantern to the glass and one more thuds against it", packed[:10] + [lan, late], 0.1, 0.7, moves=[lan, late])
+    """a bedroom before dawn, dark: the whole window is tumbleweeds; he lifts a lantern to the glass, and one more thuds against it"""
+    s = D.Shot(globals(), "dark_bedroom"); s.room(floor="laminate_floor_02", tint="#8E9AA8", w=(-2.4, 2.4), d=(-3.6, 1.5), window=(-0.3, 2.2), sky="blue_hour", sun_az=160, lamp=3.0, floor_tile=1.3)
+    s.hero(u=0.22, height=0.44, face_v=0.46, cam_h=0.56)
+    s.model("GothicBed_01", at=(-1.5, 0.6, 0), yaw=90)
+    packed = heap((0.95, 1.6, 0), 3.4, 0.5, 3.0, 150, seed=5, toward=(0, 1), r=(0.85, 1.2))
+    for o in packed: o.location.y = 1.6 + o.scale.x * 0.8
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.95, 1.6 + R0 * 2.4, 1.2), rotation=(math.radians(90), 0, 0)); bk = bpy.context.active_object; bk.scale = (9, 5.0, 1); bk.name = "the weeds behind the weeds"; bk.data.materials.append(_mat("deep straw", (0.05, 0.035, 0.02), 0.95))
+    lan = s.model("Lantern_01", at=(0, 0, 1.0), scale=1.6)
+    s.handle(lan, [(0.0, (0.6, 0.6, -0.6)), (0.14, (0.6, 0.6, -0.6)), (0.4, (0.75, 0.95, 0.0)), (1.0, (0.75, 0.95, 0.0))], side="R", back=None)
+    gl = s.glow(Vector((0, 0, 1)), power=14.0, col=(1.0, 0.7, 0.38), keys=[(0.0, 0.6), (0.4, 1.0), (1.0, 1.0)], r=0.08, name="lantern light")
+    for f in range(1, s.NF + 1):
+        s.sc.frame_set(f); gl.location = lan.matrix_world.translation + Vector((0, -0.05, 0.12)); gl.keyframe_insert("location", frame=f)
+    late = weed((0, 0, 0), R0 * 1.2, seed=79, name="one more against the glass")
+    late.location = (0.9, 1.6 + R0 * 0.5, 3.2); late.keyframe_insert("location", frame=1); late.keyframe_insert("location", frame=D._F(s.T(0.56)))
+    late.location = (0.9, 1.6 + R0 * 0.5, 1.1); late.keyframe_insert("location", frame=D._F(s.T(0.63)))
+    s.shake(0.63, amp=0.014, dur=0.3)
+    s.act([(0.02, "look", "lens"), (0.1, "worried"), (0.2, "look", packed[0]), (0.44, "look", packed[30]), (0.63, "alarmed"), (0.66, "look", late), (0.8, "look", "lens"), (0.9, "worried")])
+    s.happens("a bedroom is dark because tumbleweeds are packed against the whole window; he lifts a lantern to the glass and one more thuds against it", packed[:10] + [lan, late], 0.1, 0.7, moves=[lan, late])
     return s.done()
 
 
 def shot4():
-    """the driveway: a car buried to its roof; he pulls them off it one at a time and stuffs them in a bin that is already full"""
+    """the driveway: a car buried to its windows; he pulls armfuls off it and throws them aside, and a truck heaped with them pulls away"""
     s = D.Shot(globals(), "driveway_dig"); s.sky("noon", sun_az=-30); s.ground("gravel", area=(-14, 14, -6, 30), relief=0.02)
-    s.hero(u=0.28, height=0.5, face_v=0.52, cam_h=0.56)
-    s.kit("house", loc=(3.4, 7.5, 0), yaw=-6, seed=61, storeys=2, wall="#8FA7B8", roof="#3F4348", weather=0.2)
-    car = s.kit("car", loc=(1.45, 2.9, 0), yaw=1.0, col="#B5332E", lights=False, seed=4, dirt=0.3)
-    cc = Vector((1.45, 2.9, 0)); ctop = car["H"]
-    on = heap((cc.x + 0.3, cc.y + 1.3, 0), 4.0, 2.0, ctop * 1.5, 90, seed=9, r=(0.7, 1.0))
-    on = [o for o in on if not (o.location.y < cc.y - 0.1 and o.location.x < cc.x + 0.3 and bpy.data.objects.remove(o) is None)]   # its nose and roof still show
-    bin_ = s.model("metal_trash_can", at=(0.95, 0.35, 0), scale=0.8); bpy.context.view_layer.update(); bc, btop = _top(s, bin_)
-    full = [weed((bc.x + dx, bc.y + dy, btop + R0 * 0.5 * k), R0 * 0.62, seed=300 + i) for i, (dx, dy, k) in enumerate(((0, 0, 0.4), (0.05, -0.03, 1.3)))]
-    carried = []
-    for i, (ta, side) in enumerate(((0.08, "R"), (0.5, "R"))):
-        o = weed((0, 0, 0), R0 * 0.55, seed=310 + i, name=f"carried {i}")
-        pick = s.hand_point("R", (0.9, 0.9, -0.4), ta) + Vector((0, 0, R0 * 0.3))
-        o.location = pick; o.keyframe_insert("location", frame=1)
-        s.handle(o, [(ta, (0.9, 0.9, -0.4)), (ta + 0.12, (0.9, 0.7, -0.2)), (ta + 0.24, (0.95, 0.35, -0.3))], side="R", back=0.2, under=R0 * 0.3)
-        s.sc.frame_set(D._F(s.T(ta + 0.24))); bpy.context.view_layer.update(); a = o.matrix_world.translation.copy()
-        toss(s, o, a, (bc.x + 0.03 * i, bc.y, btop + R0 * (2.0 + 0.8 * i) * 0.5), ta + 0.24, ta + 0.34, up=0.25)
-        carried.append(o)
-    s.act([(0.02, "look", on[0]), (0.06, "determined"), (0.2, "look", carried[0]), (0.34, "look", bin_), (0.42, "look", on[3]), (0.62, "look", carried[1]), (0.78, "look", bin_), (0.86, "look", "lens"), (0.92, "wry")])
-    s.happens("a car is buried to its roof in tumbleweeds; he pulls them off it one at a time and stuffs them into a bin that is already overflowing", on[:8] + carried + [bin_, car], 0.08, 0.86, moves=carried)
+    s.hero(u=0.24, height=0.44, face_v=0.48, cam_h=0.56)
+    s.kit("house", loc=(-4.5, 9.5, 0), yaw=6, seed=61, storeys=2, wall="#8FA7B8", roof="#3F4348", weather=0.2)
+    cx, cy = 1.25, 1.9
+    car = s.kit("car", loc=(cx, cy, 0), yaw=1.25, col="#B5332E", lights=False, seed=4, dirt=0.3); H = car["H"]
+    rnd = random.Random(9); on = []
+    for k in range(70):                                      # round it and over its bonnet and boot: only the roof and glass show
+        a = rnd.uniform(0, 6.28); rad = rnd.uniform(0.75, 1.9); rr = R0 * rnd.uniform(0.6, 0.9)
+        x = cx + math.cos(a) * rad * 1.25; y = cy + math.sin(a) * rad * 0.8
+        z = rr * 0.9 + rnd.uniform(0, 1) * max(0.0, H * 0.7 - rr) * max(0.0, 1 - (rad - 0.75) / 1.3)
+        if y < cy - 0.2 and abs(x - cx) < 0.9 and z > H * 0.55: continue
+        on.append(weed((x, y, z), rr, seed=500 + k))
+    pulled = []
+    for i, ta in enumerate((0.06, 0.34, 0.62)):               # three armfuls, each off the car and thrown clear to the left
+        o = weed((0, 0, 0), R0 * 0.6, seed=310 + i, name=f"armful {i}")
+        at_car = (0.95, 0.85, -0.55); pk = s.hand_point("R", at_car, ta) + Vector((0, 0, R0 * 0.3))
+        o.location = pk; o.keyframe_insert("location", frame=1)
+        s.handle(o, [(ta, at_car), (ta + 0.1, (0.9, 0.5, -0.55)), (ta + 0.16, (0.6, -0.1, -0.5))], side="R", back=0.12, under=R0 * 0.3)
+        s.sc.frame_set(D._F(s.T(ta + 0.16))); bpy.context.view_layer.update(); a = o.matrix_world.translation.copy()
+        toss(s, o, a, (-2.2 - 0.5 * i, 0.6 + 0.5 * i, R0 * 0.55), ta + 0.16, ta + 0.27, up=0.35); pulled.append(o)
+    tr = s.kit("truck", loc=(3.4, 7.0, 0), yaw=math.radians(-100), col="#E0B020", body_col="#4A5560", load=0.0, lights=False, seed=2)
+    load = []
+    for k in range(26):
+        o = weed((0, 0, 0), R0 * rnd.uniform(0.6, 0.85), seed=600 + k); o.parent = tr["root"]
+        o.location = (rnd.uniform(-0.45, 0.45), rnd.uniform(-0.2, 1.5), 1.25 + rnd.uniform(0, 0.75)); load.append(o)
+    s.move(tr["root"], [(0.0, (3.4, 7.0, 0), None), (0.5, (3.4, 7.0, 0), None), (1.0, (-9.0, 9.2, 0), None)])
+    s.act([(0.02, "look", on[0]), (0.06, "determined"), (0.22, "look", pulled[0]), (0.34, "look", on[5]), (0.5, "look", pulled[1]), (0.6, "look", tr["root"]), (0.74, "look", pulled[2]), (0.86, "look", "lens"), (0.92, "wry")])
+    s.happens("a red car is buried to its windows in tumbleweeds; he pulls armfuls off it and throws them aside, and a truck heaped with tumbleweeds drives away", on[:8] + pulled + load[:6], 0.06, 0.95, moves=pulled + load[:6])
     return s.done()
 
 
 def shot5():
-    """a bare lot at sunset: one rolls past him dropping seeds, and where each fell a green one comes up, a row of them round his feet"""
+    """a bare lot by the houses: one rolls right across in front of him trailing seeds, and green ones come up row on row to the red front door"""
     s = D.Shot(globals(), "seed_lot"); s.sky("sunset", sun_az=-140); s.ground("mud", area=(-14, 14, -6, 30), relief=0.04, seed=3)
-    s.hero(u=0.3, height=0.48, face_v=0.52, cam_h=0.54)
-    s.kit("house", loc=(-5.0, 13.0, 0), yaw=8, seed=71, storeys=1, wall="#C8B9A2", roof="#5B3F36", weather=0.3)
-    s.kit("house", loc=(5.5, 14.0, 0), yaw=-12, seed=72, storeys=2, wall="#A9B5A0", roof="#4A4A4E", weather=0.3)
-    a = s.spot(-0.25, 0.16); b = s.spot(1.3, 0.2); w = weed((0, 0, 0), R0, seed=80, name="the one that plants")
-    t0, t1 = 0.04, 0.5; roll(s, w, (a.x, a.y), (b.x, b.y), t0, t1, hops=6, hop=0.3)
-    seedm = _mat("seed", (0.9, 0.8, 0.45), 0.6); grn = _straw("tumbleweed green", (0.16, 0.42, 0.1), (0.36, 0.6, 0.18)); rnd = random.Random(5); ups = []; seeds = []
-    for k in range(13):
-        u = (k + 0.5) / 13; p = Vector(a).lerp(Vector(b), u) + Vector((rnd.uniform(-0.12, 0.12), rnd.uniform(-0.45, 0.35), 0)); tk = t0 + (t1 - t0) * u
-        if abs(p.x) < 0.3 and abs(p.y) < 0.3: p.y -= 0.5
-        for j in range(4):
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.022, location=(p.x + rnd.uniform(-0.12, 0.12), p.y + rnd.uniform(-0.12, 0.12), 0.02)); sd = bpy.context.active_object
-            sd.data.materials.append(seedm); sd.name = f"seed {k} {j}"; s.fall(sd, (sd.location.x, sd.location.y, R0 * 1.2), tuple(sd.location), tk, tk + 0.03, bounce=0.03); s.appear(sd, tk); seeds.append(sd)
-        rr = R0 * rnd.uniform(0.5, 0.75); g = weed((p.x, p.y, 0.0), rr, seed=400 + k, mat=grn, name=f"green one {k}")
-        tg = 0.5 + 0.2 * u
-        for f, sc_ in ((1, 0.001), (D._F(s.T(tg)), 0.001), (D._F(s.T(tg + 0.06)), rr * 1.15), (D._F(s.T(tg + 0.09)), rr)):
+    s.hero(u=0.24, height=0.42, face_v=0.46, cam_h=0.54)
+    s.kit("house", loc=(1.8, 8.2, 0), yaw=-4, seed=71, storeys=1, base=0.3, wall="#E4DCCB", roof="#5B3F36", door="#B5332E", weather=0.3)
+    a = s.spot(-0.3, 0.2); b = s.spot(1.35, 0.26); w = weed((0, 0, 0), R0, seed=80, name="the one that plants")
+    t0, t1 = 0.0, 0.62; roll(s, w, (a.x, a.y), (b.x, b.y), t0, t1, hops=7, hop=0.3)
+    seedm = _mat("seed", (0.9, 0.76, 0.4), 0.6); grn = _straw("tumbleweed green", (0.12, 0.4, 0.08), (0.3, 0.6, 0.15)); rnd = random.Random(5); ups = []; seeds = []
+    sm = bpy.data.meshes.new("seed"); import bmesh; bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.017); bm.to_mesh(sm); bm.free(); sm.materials.append(seedm)
+    for k in range(170):                                     # a dark trail of them behind it, the whole way across
+        u = rnd.uniform(0, 1); p = Vector(a).lerp(Vector(b), u) + Vector((rnd.gauss(0, 0.08), rnd.gauss(0, 0.16), 0)); tk = t0 + (t1 - t0) * u + 0.01
+        sd = bpy.data.objects.new(f"seed {k}", sm); bpy.context.collection.objects.link(sd); sd.location = (p.x, p.y, 0.012); sd.scale = (1.0, 1.6, 0.7); s.appear(sd, tk); seeds.append(sd)
+    rows = [(Vector(a).lerp(Vector(b), (i + 0.5) / 9) + Vector((rnd.uniform(-0.1, 0.1), rnd.uniform(-0.2, 0.2), 0)), 0) for i in range(9)]
+    for r_ in range(1, 6):
+        for i in range(7): rows.append((Vector((-1.6 + 0.95 * i + rnd.uniform(-0.2, 0.2), a.y + 0.9 + 1.0 * r_ + rnd.uniform(-0.2, 0.2), 0)), r_))
+    for k, (p, r_) in enumerate(rows):
+        if abs(p.x) < 0.35 and abs(p.y) < 0.35: p.x += 0.6
+        rr = R0 * rnd.uniform(0.55, 0.8); g = weed((p.x, p.y, 0.0), rr, seed=400 + k, mat=grn, name=f"green one {k}")
+        tg = 0.56 + 0.045 * r_ + rnd.uniform(0, 0.03)
+        for f, sc_ in ((1, 0.001), (D._F(s.T(tg)), 0.001), (D._F(s.T(tg + 0.05)), rr * 1.15), (D._F(s.T(tg + 0.08)), rr)):
             g.scale = (sc_, sc_, sc_); g.location.z = sc_ * 0.9; g.keyframe_insert("scale", frame=f); g.keyframe_insert("location", frame=f)
         ups.append(g)
-    mg = s.model("magnifying_glass_01", at=(0, 0, 1.0), scale=2.2)
-    s.handle(mg, [(0.0, (0.5, 0.5, -0.6)), (0.5, (0.5, 0.5, -0.6)), (0.62, (0.9, 0.5, -0.75)), (1.0, (0.9, 0.5, -0.75))], side="R", back=None)
-    s.act([(0.02, "look", w), (0.1, "surprised"), (0.3, "look", w), (0.5, "look", seeds[20]), (0.58, "look", ups[4]), (0.66, "alarmed"), (0.72, "look", ups[9]), (0.8, "whoa"), (0.88, "look", "lens"), (0.94, "worried")])
-    s.happens("a tumbleweed rolls past him dropping seeds, and where each seed fell a green tumbleweed comes up, a row of them round his feet", [w] + ups + seeds[:8], 0.04, 0.72, moves=[w] + ups)
+    mg = s.model("magnifying_glass_01", at=(0, 0, 1.0), scale=2.4)
+    s.handle(mg, [(0.0, (0.6, 0.5, -0.6)), (0.3, (0.6, 0.5, -0.6)), (0.44, (0.95, 0.35, -0.95)), (1.0, (0.95, 0.35, -0.95))], side="R", back=None)
+    s.act([(0.02, "look", w), (0.1, "surprised"), (0.3, "look", w), (0.44, "look", seeds[20]), (0.6, "look", ups[4]), (0.66, "alarmed"), (0.74, "look", ups[30]), (0.8, "whoa"), (0.88, "look", "lens"), (0.94, "worried")])
+    s.happens("a tumbleweed rolls right across in front of him leaving a trail of seeds, and green tumbleweeds come up where they fell and then row on row back to the house's red door", [w] + ups + seeds[:8], 0.0, 0.84, moves=[w] + ups)
     return s.done()
 
 
