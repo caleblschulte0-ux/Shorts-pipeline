@@ -23892,14 +23892,32 @@
       "director_cut": true
     },
     "clip-20261130-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/velvet_7/clip/PlausibleThoughtfulCrabsPoooound-uEnJ_tqtfN_xVut5",
-      "story_key": null,
-      "streamer": "velvet_7",
+      "url": "https://youtube.com/shorts/w7nRSP954Kw",
       "title": "Velvet_7 Is Terrified As An Earthquake Hits Mid-Stream",
       "kind": "twitch_clip",
-      "ts": "2026-11-30T13:52:10.827867+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-11-30T13:52:22.335929+00:00",
+      "uploaded_at": "2026-11-30T13:52:22.335946+00:00",
+      "publish_at": "2026-12-01T08:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261130-velvet-7-is-terrified-as-an-earthquake-hits-mid--6d8157ec",
+        "tiktok": "queued for 2026-12-01T08:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/velvet_7/clip/PlausibleThoughtfulCrabsPoooound-uEnJ_tqtfN_xVut5",
+      "streamer": "velvet_7",
+      "series": "chaos",
+      "hook": "velvet_7 panics as the earthquake hits \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 5334,
+      "banger": 0.68,
+      "cut": {
+        "start": 0.0,
+        "end": 40.0
+      },
+      "director_cut": true
     }
   }
 }
