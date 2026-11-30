@@ -1,0 +1,609 @@
+{
+ "date": "2026-11-30",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Rudy Gobert",
+   "why": "Gobert shuts down a GTA 6 question with a deadpan Elden Ring answer.",
+   "post_title": "Rudy Gobert when asked how far along he is in GTA 6: \"I don't play GTA. I play Elden Ring, baby. Real game. Real challenges.\"",
+   "upvotes": 6868,
+   "url": "https://streamable.com/rglepz",
+   "topic": "https://www.reddit.com/r/nba/comments/1y8pwy2/rudy_gobert_when_asked_how_far_along_he_is_in_gta",
+   "skipped": "too short: the post runs 10.5s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Lillard picks which teammate he'd trust to bring a Thanksgiving dish and explains why.",
+   "post_title": "Damian Lillard when asked which teammate he would trust to bring a dish (Thanksgiving): \"I'm gonna go with Ja. Just 'cause that Southern hospitality, I know he got some in him, so I'm gonna go with Ja",
+   "upvotes": 4023,
+   "url": "https://streamable.com/unx5ym",
+   "topic": "https://www.reddit.com/r/nba/comments/1y5x2jb/damian_lillard_when_asked_which_teammate_he_would",
+   "title": "Damian Lillard Picks Which Teammate He'd Trust With Thanksgiving Dinner",
+   "hook": "Dame picks who brings the Thanksgiving dish",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 23.98,
+       "reason": "the framer: Damian Lillard, the speaker, with his full face in columns 4-5 and the ESPN microphone in front of him",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.286,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.763
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Ja Morant Memphis Grizzlies@13.82"
+    ],
+    "cut_in_s": 4.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/5ppoN3UG55I",
+   "ok": true,
+   "publish_at": "2026-11-30T21:00:00Z",
+   "seconds": 273,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261130-damian-lillard-picks-which-teammate-he-d-trust-w-2545b8fd",
+    "tiktok": "queued for 2026-11-30T21:00:00Z"
+   }
+  },
+  {
+   "sub": "soccer",
+   "who": "Jose Mourinho",
+   "why": "Mourinho gives an unexpected answer about which player has manager material.",
+   "post_title": "Asked which of his current players has manager material, Jos\u00e9 Mourinho gives an unexpected answer: \"I think Bernardo Silva will be president of Benfica.",
+   "upvotes": 793,
+   "url": "https://www.reddit.com/r/soccer/comments/1y3ik7u/asked_which_of_his_current_players_has_manager/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y3ik7u/asked_which_of_his_current_players_has_manager",
+   "skipped": "not English (English p=0.06, 41% English words)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Mikel Arteta",
+   "why": "Arteta calmly answers a journalist's ringing phone mid press conference.",
+   "post_title": "Mikel Arteta answering a journalist's ringing phone during his press conference",
+   "upvotes": 1051,
+   "url": "https://www.reddit.com/r/soccer/comments/1y3ol1n/mikel_arteta_answering_a_journalists_ringing/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y3ol1n/mikel_arteta_answering_a_journalists_ringing",
+   "title": "Mikel Arteta Stops His Press Conference To Answer A Journalist's Ringing Phone",
+   "hook": "Arteta answers a reporter's phone mid-presser \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@1.98"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "closeup",
+     "reason": "one large persistent face \u2014 the face is the content (plan refused: containment guard)",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "soccer",
+   "who": "Kylian Mbappe",
+   "why": "Mbappe jokes that he sent his missed penalty to the moon.",
+   "post_title": "Video of Mbapp\u00e9 joking after missing his penalty: \"I sent it to the moon, eh. Too high.\"",
+   "upvotes": 1134,
+   "url": "https://www.reddit.com/r/soccer/comments/1y3we2n/video_of_mbapp\u00e9_joking_after_missing_his_penalty/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y3we2n/video_of_mbapp\u00e9_joking_after_missing_his_penalty",
+   "skipped": "not English (English p=0.02, 26% English words)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents on air.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Compares Aaron Rodgers And Mike McCarthy To His Own Divorced Parents",
+   "hook": "Herbstreit compares Rodgers and McCarthy to divorce \ud83d\udc94",
+   "ledger": {
+    "moves": [
+     "zoom@21.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.3,
+       "reason": "the framer: Line of scrimmage with the QB at left and the pocket and rushers in columns 2-5; the play is here",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.3,
+       "t1": 27.97,
+       "reason": "the framer: Three Steelers players in black, one at column 5 and two together at 6-7; the Broncos player at column 1-2 is too far left to fit",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.97,
+       "t1": 30.37,
+       "reason": "the framer: Steelers defenders #94 and the group huddled at 5-6 around the ball; the far flanks are separate",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.37,
+       "t1": 36.47,
+       "reason": "the framer: Close-up of a coach in a yellow beanie and headset, seen from behind; the head and headset sit in columns 3-7 (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 36.47,
+       "t1": 39.63,
+       "reason": "the framer: Offensive formation at the line of scrimmage with the QB behind it, and the nearest defenders in columns 2-5",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.029,
+      0.0,
+      0.023,
+      0.023
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@4.24"
+    ],
+    "cut_in_s": 6.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The divorce comparison is heard rather than shown: most of the clip is unrelated Broncos-Steelers pre-snap footage, and our line sits on top of the broadcast scorebug."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The divorce comparison is heard rather than shown: most of the clip is unrelated Broncos-Steelers pre-snap footage, and our line sits on top of the broadcast scorebug.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The divorce comparison is heard rather than shown: most of the clip is unrelated Broncos-Steelers pre-snap footage, and our line sits on top of the broadcast scorebug."
+  },
+  {
+   "sub": "nfl",
+   "who": "Tony Gonzalez",
+   "why": "Gonzalez calls Aaron Rodgers a narcissist on live TV and the room reacts.",
+   "post_title": "[Highlight] Tony Gonzalez calls Aaron Rodgers a narcissist on live TV.",
+   "upvotes": 4330,
+   "url": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y777hz/highlight_tony_gonzalez_calls_aaron_rodgers_a",
+   "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
+   "hook": "Tony Gonzalez rips Aaron Rodgers on air",
+   "ledger": {
+    "moves": [
+     "whoa@30.98"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.5,
+       "reason": "the framer: Tony Gonzalez speaking into the mic, face in columns 5-6, mic and hand in 6-7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.5,
+       "t1": 14.17,
+       "reason": "the framer: Tony Gonzalez speaking with his face in columns 2-3 and his gesturing hand out to column 6. The bearded man at the right edge is left out.",
+       "crop": [
+        540,
+        720,
+        114,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.17,
+       "t1": 24.33,
+       "reason": "the framer: Tony Gonzalez's face is in columns 4-6 and the mic is in 5-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.33,
+       "t1": 30.3,
+       "reason": "the framer: Wide desk shot with five hosts spread across the frame. Tony Gonzalez is in columns 3-5. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 30.3,
+       "t1": 39.87,
+       "reason": "the framer: Tony Gonzalez speaking on the right, face in columns 7-9 with the mic and hand. The woman on the left is left out.",
+       "crop": [
+        540,
+        720,
+        740,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.653,
+      0.104,
+      0.338,
+      0.382,
+      0.425
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy Steelers@3.18",
+     "Aaron Rodgers Steelers@11.46"
+    ],
+    "cut_in_s": 14.48,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/gUh914MGl5U",
+   "ok": true,
+   "publish_at": "2026-12-01T00:00:00Z",
+   "seconds": 467,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261130-tony-gonzalez-calls-out-aaron-rodgers-on-live-tv-04ad57f1",
+    "tiktok": "queued for 2026-12-01T00:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "A heated altercation between Luka and fans at the end of a game.",
+   "post_title": "The full altercation between Luka Doncic and fans at the end of the Spurs vs. Lakers game - 11/27/26. HD quality.",
+   "upvotes": 7864,
+   "url": "https://streamable.com/tzwy5d",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7ecay/the_full_altercation_between_luka_doncic_and_fans",
+   "title": "Luka Doncic Gets Shoved By A Fan After Spurs-Lakers And It Gets Wild",
+   "hook": "Luka and a fan clash after the game \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@17.71"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.55,
+       "reason": "the framer: Luka in the Lakers jersey (cols 3-4), the fans reacting (cols 2-4), and the man pointing (cols 5-6) are spread over about five columns. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 1.55,
+       "t1": 7.57,
+       "reason": "the framer: The Spurs player hitting the Go Spurs Go drum, with the drum head and a teammate watching.",
+       "crop": [
+        540,
+        720,
+        0,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.57,
+       "t1": 34.28,
+       "reason": "the framer: The older fan and security (cols 3-4), the Lakers players being held back (cols 5-7), and Luka (col 7) are spread over about five columns. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: Real altercation footage, but an unrelated Spurs cheerleader clip sits right after the hook, the footage is a thin band, and the shove the title promises is never clearly shown."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Real altercation footage, but an unrelated Spurs cheerleader clip sits right after the hook, the footage is a thin band, and the shove the title promises is never clearly shown.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Real altercation footage, but an unrelated Spurs cheerleader clip sits right after the hook, the footage is a thin band, and the shove the title promises is never clearly shown."
+  },
+  {
+   "sub": "soccer",
+   "who": "Gary Neville",
+   "why": "Neville slaps himself on air and yells 'Wake up!' about Man United's loss.",
+   "post_title": "Former Manchester United captain Gary Neville slapped himself on air while talking about the 4-0 loss to Liverpool yesterday. \"Wake up! Wake up! You play for Man United,\" Neville said.",
+   "upvotes": 409,
+   "url": "https://www.reddit.com/r/soccer/comments/1y3klt0/former_manchester_united_captain_gary_neville/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y3klt0/former_manchester_united_captain_gary_neville",
+   "title": "Gary Neville Slaps Himself On Air Telling Man United To 'Wake Up'",
+   "hook": "Neville slaps himself on air \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@18.91"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.77,
+       "reason": "the framer: Roy Keane's face and beard fill columns 4-6, with his raised hand at column 3",
+       "crop": [
+        222,
+        296,
+        154,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.77,
+       "t1": 13.6,
+       "reason": "the framer: Wide studio shot with five panelists spread from column 1 to column 8 (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 13.6,
+       "t1": 19.93,
+       "reason": "the framer: Gary Neville's face and shoulders in columns 3-6, with the Man Utd crest behind \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        166,
+        296,
+        172,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.93,
+       "t1": 22.6,
+       "reason": "the framer: Wide studio shot with the panel laughing, spread from column 1 to column 8 (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 22.6,
+       "t1": 25.27,
+       "reason": "the framer: Neville's face with his hand slapped over it in columns 2-5",
+       "crop": [
+        222,
+        296,
+        100,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.27,
+       "t1": 28.43,
+       "reason": "the framer: Four panelists laughing across the whole frame, from Neville at the left edge to Keane at column 8 (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.276,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.0,
+       0.822
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Manchester United@4.61"
+    ],
+    "cut_in_s": 4.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Neville slapping himself, but the hook is Roy Keane talking, the slap never shows clearly in any sampled frame, and the studio footage is a small letterboxed strip.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Neville slapping himself, but the hook is Roy Keane talking, the slap never shows clearly in any sampled frame, and the studio footage is a small letterboxed strip."
+  },
+  {
+   "sub": "CFB",
+   "who": "Keelon Russell",
+   "why": "Alabama QB tears up talking about playing for his late sister.",
+   "post_title": "[On3] Alabama QB Keelon Russell tells @Clowfb his late sister, Kierston, is his reason why\u2764\ufe0f \u201cI will keep playing football for her until my number is called to join her up in Heaven.\u201d",
+   "upvotes": 283,
+   "url": "https://x.com/on3/status/2124903011080364452?a=Ebs_iEQPv6AxXVXItGU&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y3vx99/on3_alabama_qb_keelon_russell_tells_clowfb_his",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Cody Garbrandt",
+   "why": "Garbrandt announces his UFC retirement fight.",
+   "post_title": "Cody Garbrandt says his UFC retirement will be on UFC Cleveland in February",
+   "upvotes": 886,
+   "url": "https://streamable.com/dff62s",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y73qdt/cody_garbrandt_says_his_ufc_retirement_will_be_on",
+   "title": "Cody Garbrandt Says He's Done After One Last UFC Fight",
+   "hook": "Garbrandt says his last UFC fight is coming",
+   "ledger": {
+    "moves": [
+     "zoom@14.87"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "two_shot",
+     "reason": "two conversation faces fit one deliberate wide crop (plan refused: containment guard)",
+     "shots": [],
+     "n_subjects": 3
+    },
+    "outro": null,
+    "cut_in": [
+     "Cody Garbrandt@2.87",
+     "Cody Garbrandt@12.91"
+    ],
+    "cut_in_s": 14.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a repost of a repost: a split screen with another creator's webcam, and our line printed over the source's captions and a TV graphic. The promised date (February, Cleveland) is never clearly seen landing."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 70
+   },
+   "video_url": "https://youtube.com/shorts/d2su8DkIVk0",
+   "ok": true,
+   "publish_at": "2026-12-01T03:00:00Z",
+   "seconds": 625,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261130-cody-garbrandt-says-he-s-done-after-one-last-ufc-bccd3fd2",
+    "tiktok": "queued for 2026-12-01T03:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 134,
+ "already_posted": 12,
+ "refused_before": 16,
+ "shipped": 3
+}
