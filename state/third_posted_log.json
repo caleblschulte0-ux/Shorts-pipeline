@@ -23752,6 +23752,61 @@
         "end": 24.38
       },
       "director_cut": true
+    },
+    "rejected-aggressivefancyarmadillokeepo-m2ac5oysdzwskiwr": {
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/AggressiveFancyArmadilloKeepo-m2AC5oysDzwSKIWr",
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Tells Jason To Stop The Mind Games After This",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is only about a third of the canvas height, a thin strip between large blurred bands. The subjects are; vision: The renderer did not crop toward the action. The wide room shot is shown almost uncropped, with a streamer facecam and H; vision: Several frames show an apparentl",
+      "ts": "2026-11-30T12:47:07.926663+00:00"
+    },
+    "rejected-interestingculturedfinchbudblast-iwhgrgngbhpeqn-3": {
+      "source_url": "https://www.twitch.tv/dougdoug/clip/InterestingCulturedFinchBudBlast-iWHGrGngBHpeqn-3",
+      "streamer": "dougdoug",
+      "title": "Dougdoug Tells His Girlfriend He's Going To Destroy The Strip Club",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip across the middle, roughly a quarter of the canvas, with large blurred areas above and; vision: The gameplay subject is small and far away, and the streamer's face-cam is tiny. Neither is easy to read on a phone.; vision: The in-video captions collide with t",
+      "ts": "2026-11-30T12:49:31.039834+00:00"
+    },
+    "rejected-triumphantrockypresidentnononocat-rcdpjpbfoxa4fbac": {
+      "source_url": "https://www.twitch.tv/erby/clip/TriumphantRockyPresidentNononoCat-rcDPjpBFOXa4FBaC",
+      "streamer": "erby",
+      "title": "!print",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Printing thankful messages, no clear eve)",
+      "ts": "2026-11-30T12:49:57.566195+00:00"
+    },
+    "rejected-ironicprotectivesowcharliebitme-cgmz8mw2mmrwf9-d": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/IronicProtectiveSowCharlieBitMe-CGMz8mw2mmrwF9-d",
+      "streamer": "jynxzi",
+      "title": "baaaaaaaah",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Game-show quiz, needs context, no clear )",
+      "ts": "2026-11-30T12:50:20.036687+00:00"
+    },
+    "rejected-lovelytoughqueleaosfrog-d1irx5pnl052dooq": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/LovelyToughQueleaOSfrog-d1IRX5PNl052doOQ",
+      "streamer": "ohnepixel",
+      "title": "graphic-cards-prices-price-nvidia",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Browsing GPU prices; no visible event)",
+      "ts": "2026-11-30T12:51:23.752292+00:00"
+    },
+    "clip-20261130-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/SpicyUnusualRaisinWutFace-Yz679hAdfT-EIqi3",
+      "story_key": null,
+      "streamer": "moistcr1tikal",
+      "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-11-30T12:55:59.551097+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
