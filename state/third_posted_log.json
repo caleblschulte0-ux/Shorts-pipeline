@@ -23827,13 +23827,50 @@
       "director_cut": true
     },
     "clip-20261130-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/hasanabi/clip/GoldenPoisedKeyboardRedCoat-HO3GxS3GCBEqzXcR",
-      "story_key": null,
-      "streamer": "hasanabi",
+      "url": "https://youtube.com/shorts/RsKEh7czyZA",
       "title": "Hasanabi Parachute Gets WASTED And He Can't Believe It",
       "kind": "twitch_clip",
-      "ts": "2026-11-30T13:40:00.888177+00:00",
+      "ts": "2026-11-30T13:40:11.890096+00:00",
+      "uploaded_at": "2026-11-30T13:40:11.890108+00:00",
+      "publish_at": "2026-12-01T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261130-hasanabi-parachute-gets-wasted-and-he-can-t-beli-e1f8d15f",
+        "tiktok": "queued for 2026-12-01T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/hasanabi/clip/GoldenPoisedKeyboardRedCoat-HO3GxS3GCBEqzXcR",
+      "streamer": "hasanabi",
+      "series": "fail",
+      "hook": "Hasan's parachute got wasted \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3467,
+      "banger": 0.45,
+      "cut": {
+        "start": 0.0,
+        "end": 20.0
+      },
+      "director_cut": true
+    },
+    "rejected-artisticfitthymestinkycheese-vuzfqcy-lzfskpoa": {
+      "source_url": "https://www.twitch.tv/bratishkinoff/clip/ArtisticFitThymeStinkyCheese-VUZfqcY-lZFSkPOA",
+      "streamer": "bratishkinoff",
+      "title": "\u043e\u0433\u043e",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Watching a movie scene; nudity, no conte)",
+      "ts": "2026-11-30T13:41:42.262022+00:00"
+    },
+    "clip-20261130-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/banksatkin/clip/FaithfulRefinedAnteaterCurseLit-mlE3hLPIconBXi6n",
+      "story_key": null,
+      "streamer": "banksatkin",
+      "title": "Banksatkin: Banks Atkin Loses It Over The GTA 6 Cop Car After 13 Years Of Waiting",
+      "kind": "twitch_clip",
+      "ts": "2026-11-30T13:43:47.307747+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
