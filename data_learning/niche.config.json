@@ -38909,22 +38909,21 @@
    "scorecard": {
     "scores": {
      "premise": 5,
-     "hook": 15,
-     "arc": 8,
+     "hook": 12,
+     "arc": 6,
      "factual": 8,
-     "visual_proof": 5,
+     "visual_proof": 4,
      "payoff": 2,
      "voice": 3
     },
-    "total": 46,
+    "total": 40,
     "fatal": [
-     "invented_fact",
      "missing_payoff",
      "unrenderable_visual"
     ],
     "weakest": "payoff",
-    "note": "Provide a clear, relatable implication or answer to the opening question instead of just restating the statistic.",
-    "fp": "4854b7b372c29b71"
+    "note": "Provide a clear answer or implication to the opening claim in the closing, and ensure the visual concepts are simple enough to be recognizable on a phone screen.",
+    "fp": "cd8a0472c808c90a"
    },
    "editorial": {
     "fp": "eca55be8ee17",
@@ -39801,23 +39800,23 @@
    "rewritten_at": "2026-12-01T12:28:42Z",
    "scorecard": {
     "scores": {
-     "premise": 10,
-     "hook": 12,
-     "arc": 15,
-     "factual": 8,
-     "visual_proof": 7,
-     "payoff": 8,
-     "voice": 4
+     "premise": 8,
+     "hook": 10,
+     "arc": 14,
+     "factual": 6,
+     "visual_proof": 8,
+     "payoff": 4,
+     "voice": 3
     },
-    "total": 64,
+    "total": 53,
     "fatal": [
      "invented_fact",
-     "unrenderable_visual",
+     "missing_payoff",
      "confusing"
     ],
-    "weakest": "visual_proof",
-    "note": "Verify and source the claim that otter‑protected kelp can store 8.7 million metric tons of CO₂ per year; without solid evidence this fact looks fabricated and harms credibility.",
-    "fp": "f3bc80fa405a79a5"
+    "weakest": "factual",
+    "note": "Provide verified statistics (especially the kelp carbon figure) and ensure the ending directly answers the hook's promise.",
+    "fp": "67a4e6894cb3587b"
    },
    "hook_was": "Fifty otters survived the fur trade, then ended up protecting a carbon sink.",
    "segments": [

@@ -3,34 +3,34 @@
  "brief": null,
  "scorecard": {
   "scores": {
-   "premise": 10,
-   "hook": 12,
-   "arc": 15,
-   "factual": 8,
-   "visual_proof": 7,
-   "payoff": 8,
-   "voice": 4
+   "premise": 8,
+   "hook": 10,
+   "arc": 14,
+   "factual": 6,
+   "visual_proof": 8,
+   "payoff": 4,
+   "voice": 3
   },
-  "total": 64,
+  "total": 53,
   "fatal": [
    "invented_fact",
-   "unrenderable_visual",
+   "missing_payoff",
    "confusing"
   ],
-  "weakest": "visual_proof",
-  "note": "Verify and source the claim that otter‑protected kelp can store 8.7 million metric tons of CO₂ per year; without solid evidence this fact looks fabricated and harms credibility.",
-  "fp": "f3bc80fa405a79a5"
+  "weakest": "factual",
+  "note": "Provide verified statistics (especially the kelp carbon figure) and ensure the ending directly answers the hook's promise.",
+  "fp": "67a4e6894cb3587b"
  },
  "storyboard": [
   {
    "window": "hook",
-   "ears": "A tiny surviving population recovered beside a valuable kelp system.",
+   "ears": "A tiny California remnant rebuilt beside a carbon-storing kelp system.",
    "eyes": "the first beat's finished picture",
    "evidence": "no number in the hook (hook_doctrine)"
   },
   {
    "window": "beat 0",
-   "ears": "California sea otters fell to 50 by the 1930s. The entire population survived through a tiny remnant.",
+   "ears": "California sea otters fell to 50. The population survived through a tiny remnant.",
    "eyes": "substance: the floating otters; cause: Data hauls the fur hunters' net up out of the kelp, the otters caught inside it, until one mother is left",
    "evidence": "U.S. Fish & Wildlife Service | California sea otter population, before the fur trade vs the 1930s low point | https://www.fws.gov/ | 2026-11-13"
   },
@@ -42,13 +42,13 @@
   },
   {
    "window": "beat 2",
-   "ears": "Otter-protected kelp could store 8.7 million metric tons of carbon dioxide yearly. Their range carries enormous carbon potential.",
+   "ears": "Otter-protected kelp could store 8.7 million metric tons of carbon dioxide yearly. Their range carries major carbon potential.",
    "eyes": "substance: golden kelp fronds; cause: Data sweeps the urchins off the reef with a broom and the kelp grows tall where they were",
    "evidence": "Frontiers in Ecology and the Environment | Potential CO2 stored by otter-protected kelp forests, North Pacific range | https://esajournals.onlinelibrary.wiley.com/journal/15409309 | 2026-11-13"
   },
   {
    "window": "closing",
-   "ears": "Protecting sea otters preserves their recovery and the carbon potential measured across their range.",
+   "ears": "Sea otter recovery now protects both a population and measurable kelp carbon potential.",
    "eyes": "the last beat's finished picture",
    "evidence": "restates no new number"
   }

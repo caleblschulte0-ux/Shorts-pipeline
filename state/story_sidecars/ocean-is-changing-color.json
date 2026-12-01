@@ -4,51 +4,50 @@
  "scorecard": {
   "scores": {
    "premise": 5,
-   "hook": 15,
-   "arc": 8,
+   "hook": 12,
+   "arc": 6,
    "factual": 8,
-   "visual_proof": 5,
+   "visual_proof": 4,
    "payoff": 2,
    "voice": 3
   },
-  "total": 46,
+  "total": 40,
   "fatal": [
-   "invented_fact",
    "missing_payoff",
    "unrenderable_visual"
   ],
   "weakest": "payoff",
-  "note": "Provide a clear, relatable implication or answer to the opening question instead of just restating the statistic.",
-  "fp": "4854b7b372c29b71"
+  "note": "Provide a clear answer or implication to the opening claim in the closing, and ensure the visual concepts are simple enough to be recognizable on a phone screen.",
+  "fp": "cd8a0472c808c90a"
  },
  "storyboard": [
   {
    "window": "hook",
-   "ears": "Satellites found an ocean-wide shift larger than researchers expected.",
+   "ears": "Satellites found a color shift larger than every landmass combined.",
    "eyes": "the first beat's finished picture",
    "evidence": "no number in the hook (hook_doctrine)"
   },
   {
    "window": "beat 0",
-   "ears": "Ocean color changed across 56% of the surface. The shift is already visible at planetary scale.",
-   "eyes": "a data picture (share)",
+   "ears": "Ocean color changed across 56 percent of the surface. The shift is planetary, not local.",
+   "eyes": "substance: green-tinted sea water; cause: Data paddles a survey boat across the sea and the water he crosses shows its changed green colour",
    "evidence": "Nature / MIT (B.B. Cael et al.) | Share of ocean surface that changed color (2002-2022) | https://news.mit.edu/2023/study-oceans-color-changing-climate-change-0712 | 2026-11-06"
   },
   {
    "window": "beat 1",
-   "ears": "The model predicted 50% would change color. Satellite observations later exceeded that forecast.",
+   "ears": "Models predicted 50 percent would change. The later satellite result exceeded that forecast.",
    "eyes": "a data picture (comparison)",
    "evidence": "Nature / MIT (B.B. Cael et al.); model by Stephanie Dutkiewicz (2019) | Predicted vs observed share of ocean that would change color | https://news.mit.edu/2023/study-oceans-color-changing-climate-change-0712 | 2026-11-06"
   },
   {
    "window": "beat 2",
-   "ears": "Changed ocean color spans 203 million square kilometers. That area is larger than Earth's total land.",
+   "ears": "The changed ocean spans 203 million square kilometers. That forecast-breaking shift covers more area than all land on Earth.",
    "eyes": "a data picture (comparison)",
    "evidence": "Nature / MIT (B.B. Cael et al.) | Area of ocean that changed color vs all land on Earth | https://news.mit.edu/2023/study-oceans-color-changing-climate-change-0712 | 2026-11-06"
   },
   {
    "window": "closing",
-   "ears": "Ocean color change now covers an area larger than all land on Earth.",
+   "ears": "Ocean color tracks living systems, so a shift this large demands attention.",
    "eyes": "the last beat's finished picture",
    "evidence": "restates no new number"
   }
