@@ -1,16 +1,16 @@
 {
   "date": "20261201",
   "channel": "trending",
-  "done_marker": false,
-  "had_response": false,
+  "done_marker": true,
+  "had_response": true,
   "envelope_problems": [],
   "authored": {
     "promoted": 0,
     "rejected": 0,
     "other_channels": {
       "explainer": {
-        "applied": 0,
-        "rejected": 0
+        "applied": 4,
+        "rejected": 3
       },
       "curiosity": {
         "applied": 0,
@@ -26,10 +26,11 @@
   },
   "checkpoints": {
     "bundle_identity": "a590bada3934c7cea49fd201c3698bb78bbfd65ab0aa5d56191f9b97b232d642",
-    "required": false,
+    "required": true,
     "checked": 0,
     "ok": 0,
     "rejected": 0,
+    "warnings": 0,
     "rejected_detail": [],
     "warnings_detail": [],
     "recovered_rejected_detail": []
