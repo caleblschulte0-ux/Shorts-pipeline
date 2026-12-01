@@ -6033,12 +6033,18 @@
       "duration_s": 23.9
     },
     "toronto-plane-flipped-3d": {
-      "claimed_at": "2026-12-01T00:38:21.328820+00:00",
+      "url": "https://youtube.com/shorts/1Qpw_hpsjdc",
       "title": "This Jet Flipped Upside Down on Landing and Everyone Walked Out",
+      "at": "2026-12-01T00:38:29.729844+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 28.2,
+      "operator_overruled_showrunner": {
+        "operator_said": "Fuck it post it but Like, that's mid, too. Like, I see why I gave it a 70. Like, yeah, it's a video, but it's not great. (caaleb 2026-12-01 00:33Z)",
+        "score": 70,
+        "reason": "showrunner BLOCK: The cabin dangling upside down is excellent, but the escape beat shows an upright jet, which contradicts the 'flipped onto its roof' story at its climax."
+      }
     }
   },
   "uploads": [
@@ -7822,10 +7828,11 @@
       "claimed_at": "2026-12-01T00:38:21.328820+00:00",
       "title": "This Jet Flipped Upside Down on Landing and Everyone Walked Out",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/1Qpw_hpsjdc",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "toronto-plane-flipped-3d"
+      "slug": "toronto-plane-flipped-3d",
+      "at": "2026-12-01T00:38:29.729844+00:00"
     }
   ]
 }
