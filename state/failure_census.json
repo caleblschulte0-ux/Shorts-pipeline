@@ -2,105 +2,96 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 8,
+   "count": 10,
    "stories": {
-    "sports_dylan_larkin_larkin_as_he": 1,
+    "sports_fernando_mendoza_herefernando": 1,
+    "sports_luka_doncic_ucts_luka_to": 2,
     "sports_kirk_cousins_um_cake_from": 1,
-    "sports_blake_griffin_ave_received": 1,
-    "sports_cody_garbrandt_t_will_be_on": 2,
-    "sports_dricus_du_plessis_dislike_josh": 1,
-    "sports_luka_doncic_cic_and_fans": 1,
-    "sports_gary_neville_gary_neville": 1
+    "sports_dylan_larkin_larkin_as_he": 1,
+    "sports_juventus_ves_cambiaso": 1,
+    "sports_kirk_cousins_raiders_with": 1,
+    "sports_kirk_herbstreit_mpares_aaron": 1,
+    "sports_jazz_chisholm_jr___uniform_for": 2
    },
    "timestamps": [
-    "2026-11-29T19:51:41+00:00",
-    "2026-11-30T11:43:55+00:00",
-    "2026-11-30T12:11:41+00:00",
-    "2026-11-30T12:15:00+00:00",
-    "2026-11-30T12:24:10+00:00",
-    "2026-11-30T13:15:02+00:00",
-    "2026-11-30T13:20:29+00:00",
-    "2026-11-30T13:26:50+00:00"
+    "2026-12-01T01:01:07+00:00",
+    "2026-12-01T01:05:48+00:00",
+    "2026-12-01T01:08:29+00:00",
+    "2026-12-01T01:19:37+00:00",
+    "2026-12-01T01:22:19+00:00",
+    "2026-12-01T01:24:03+00:00",
+    "2026-12-01T01:26:59+00:00",
+    "2026-12-01T11:50:40+00:00",
+    "2026-12-01T11:59:37+00:00",
+    "2026-12-01T12:01:37+00:00"
    ],
    "examples": [
-    "junk_imagery: hook@0.3 through mid3: this is another channel's edit reposted inside our frame. It has its own burned-in word captions ('THEIR FANS JUST', 'A IT'S A', 'THE GAME DAY') and blurred letter",
-    "junk_imagery: mid0-mid3: the frame is split into two copies of the same press conference, and Kirk is cut off in both halves: a shoulder and a jacket at the right edge on top, half a face at the left ",
-    "junk_imagery: hook@0.3 to mid0: a different man in an NY cap sits in a webcam box over the desk shot. That is a reaction-cam restream, and Griffin is a small letterboxed strip in the middle of the fra"
+    "junk_imagery: mid4 and mid5 cut away from Mendoza to an old, letterboxed Vikings-Packers broadcast (Thielen #19, a blurred copy above and below it, a ticker reading 'Frank Gore: Passes Curtis Martin')",
+    "junk_imagery: hook@0.3: the crop sits on courtside fans and a camera while Luka is only a shoulder and arm cut off at the left edge. hook@1.5 and mid0 put the referee in the centre and leave Luka most",
+    "junk_imagery: hook@0.3 and hook@1.5: Luka is only a bare shoulder/arm sliver at the left edge while the frame sits on fans and the referee; mid0 sits on a ref and an unrelated player's hair; mid2 show"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 8,
+   "count": 9,
    "stories": {
+    "sports_fernando_mendoza_herefernando": 2,
+    "sports_luka_doncic_ucts_luka_to": 2,
     "sports_kirk_cousins_um_cake_from": 1,
-    "sports_kirk_herbstreit_mpares_aaron": 2,
-    "sports_cody_garbrandt_t_will_be_on": 2,
-    "sports_dricus_du_plessis_dislike_josh": 2,
-    "sports_luka_doncic_cic_and_fans": 1
+    "sports_juventus_ves_cambiaso": 1,
+    "sports_blake_davidson_emsons_blake": 1,
+    "sports_todd_monken_nken_after_a": 1,
+    "sports_kirk_herbstreit_mpares_aaron": 1
    },
    "timestamps": [
-    "2026-11-30T11:43:55+00:00",
-    "2026-11-30T11:53:10+00:00",
-    "2026-11-30T12:15:00+00:00",
-    "2026-11-30T12:24:10+00:00",
-    "2026-11-30T12:32:35+00:00",
-    "2026-11-30T13:02:31+00:00",
-    "2026-11-30T13:15:02+00:00",
-    "2026-11-30T13:26:50+00:00"
+    "2026-12-01T00:55:21+00:00",
+    "2026-12-01T01:01:07+00:00",
+    "2026-12-01T01:05:48+00:00",
+    "2026-12-01T01:08:29+00:00",
+    "2026-12-01T01:19:37+00:00",
+    "2026-12-01T01:24:03+00:00",
+    "2026-12-01T01:34:33+00:00",
+    "2026-12-01T11:41:17+00:00",
+    "2026-12-01T11:45:44+00:00"
    ],
    "examples": [
-    "unreadable: mid1-mid3: the TV chyron ('QB 8 KIR CO / 19-29, 186 YDS') is cut off at the right edge, and a second chyron ('...NS / ...AY IN WIN vs FALCONS') is cut off at the bottom left of the lower p",
-    "unreadable: At hook@0.3 two word captions are printed on top of each other ('I DON'T KNOW' under 'IF ANYBODY EVER'). From mid1 to payoff@-0.4, our two-line hook sits directly on the TV scorebug ('4TH ",
-    "unreadable: In mid1 (t=8.22s), our hook line 'Garbrandt says his last fight is coming' sits directly over the fight broadcast's own lower-third graphic ('SILVA vs GARBRANDT / JAN 3, 2015'), so both se"
-   ],
-   "recurred_after_fix": false
-  },
-  "empty_void": {
-   "count": 5,
-   "stories": {
-    "sports_kirk_cousins_um_cake_from": 1,
-    "sports_dylan_larkin_larkin_as_he": 1,
-    "sports_blake_griffin_ave_received": 1,
-    "sports_luka_doncic_cic_and_fans": 1,
-    "sports_gary_neville_gary_neville": 1
-   },
-   "timestamps": [
-    "2026-11-30T11:43:55+00:00",
-    "2026-11-30T12:04:48+00:00",
-    "2026-11-30T12:11:41+00:00",
-    "2026-11-30T13:15:02+00:00",
-    "2026-11-30T13:20:29+00:00"
-   ],
-   "examples": [
-    "empty_void: mid0-mid3: about half of each panel is the empty purple Vikings backdrop, and Kirk sits at the edges. In mid4-payoff the black RedZone frame and red border take up large dead areas.",
-    "empty_void: In mid0 through payoff@-0.4 the 16:9 broadcast sits in the middle of the frame with dead blurred bands about 95px tall above and below it. Roughly a quarter of the vertical frame is wasted",
-    "empty_void: hook@0.3 to mid0: the 16:9 desk shot fills only about 25% of the vertical frame. Above and below it is dark blurred fill, and the measured dark fraction is 0.295."
+    "unreadable: mid4 prints our white word caption 'SO TO BE' right on top of the footage's own yellow burned-in caption, making both a jumble; payoff@-0.4 has 'THAT' over 'THAT SUPPORT' ('THA[THAT]ORT');",
+    "unreadable: In mid4 and mid5 our line 'Mendoza on the Cousins family' is printed straight over the broadcast score bug ('21 PACKERS 29 :32'), so the two collide. In mid1 to mid3 it is stacked tight un",
+    "unreadable: Our line 'stop complaining' is printed on top of the TV scorebug in hook@0.3, hook@1.5, mid0 and mid1 (it overlaps the LAL/MEM 88-86 4TH 5:40 bar). In mid4 it covers the big LAKERS/MEM sco"
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
-   "count": 1,
+   "count": 4,
    "stories": {
-    "sports_dylan_larkin_larkin_as_he": 1
+    "sports_kirk_cousins_um_cake_from": 1,
+    "sports_juventus_ves_cambiaso": 1,
+    "sports_luka_doncic_uka_incident": 1,
+    "sports_kirk_herbstreit_mpares_aaron": 1
    },
    "timestamps": [
-    "2026-11-29T19:51:41+00:00"
+    "2026-12-01T01:19:37+00:00",
+    "2026-12-01T01:24:03+00:00",
+    "2026-12-01T01:29:14+00:00",
+    "2026-12-01T11:50:40+00:00"
    ],
    "examples": [
-    "dead_air: mid5 to payoff@-0.4: about the last 4 seconds are a wide shot of a lone skater and then a goalie behind the net. The moment is over, and nothing tied to the chant happens."
+    "dead_air: mid4 through payoff@-0.4 (about 34-44s) is a Seahawks huddle with no Cousins and nothing tied to the gift story. That is about 10s of unrelated filler.",
+    "dead_air: mid3 to payoff@-0.4 (8.8s to 14.6s): about 6s of a near-static shot of a bus door and a steward, with no visible event or reaction.",
+    "dead_air: hook@0.3-mid1: about 5 seconds of players slowly walking off an emptying court before anything happens. The motion facts show no frozen frames, but nothing meaningful happens."
    ],
    "recurred_after_fix": false
   },
-  "temporal_gate": {
+  "empty_void": {
    "count": 1,
    "stories": {
-    "longform:foreign-aid-never-broke-0-32-of-health-spending": 1
+    "sports_kirk_herbstreit_mpares_aaron": 1
    },
    "timestamps": [
-    "2026-11-29T23:06:37+00:00"
+    "2026-12-01T11:50:40+00:00"
    ],
    "examples": [
-    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+    "empty_void: mid4 through payoff@-0.4 put a small letterboxed wide shot in the middle of the frame, with more than 60% of the frame filled by blurred, dark duplicate background."
    ],
    "recurred_after_fix": false
   }
@@ -108,27 +99,27 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 0,
-   "max": 3
+   "min": 1,
+   "max": 4
   },
   "data_demo": {
-   "median": 2,
-   "min": 0,
+   "median": 3,
+   "min": 1,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 0,
+   "min": 4,
    "max": 4
   },
   "craft": {
    "median": 1,
-   "min": 0,
+   "min": 1,
    "max": 3
   },
   "pace": {
    "median": 1,
-   "min": 0,
+   "min": 1,
    "max": 2
   },
   "payoff": {
@@ -143,25 +134,25 @@
   }
  },
  "scores": [
-  53,
-  74,
-  14,
-  45,
-  62,
   83,
-  62,
-  58,
-  66,
-  62,
-  70,
-  70,
-  82,
-  83,
-  66,
   79,
-  62,
+  75,
+  96,
+  70,
+  61,
+  53,
+  53,
+  49,
+  49,
+  49,
+  70,
+  79,
   57,
   62,
-  70
+  49,
+  74,
+  70,
+  79,
+  79
  ]
 }
