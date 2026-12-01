@@ -23929,13 +23929,50 @@
       "ts": "2026-12-01T00:03:45.445144+00:00"
     },
     "clip-20261201-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/hachubby/clip/PopularShyJuicePhilosoraptor-AAV5jrRv32398a2L",
-      "story_key": null,
-      "streamer": "hachubby",
+      "url": "https://youtube.com/shorts/BF6okHgrZ2c",
       "title": "Hachubby Meets A Friendly Japanese Man Who Invites Her To Breakfast",
       "kind": "twitch_clip",
-      "ts": "2026-12-01T00:09:48.862842+00:00",
+      "ts": "2026-12-01T00:09:57.693848+00:00",
+      "uploaded_at": "2026-12-01T00:09:57.693864+00:00",
+      "publish_at": "2026-12-01T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261201-hachubby-meets-a-friendly-japanese-man-who-invit-6aaf0420",
+        "tiktok": "queued for 2026-12-01T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/hachubby/clip/PopularShyJuicePhilosoraptor-AAV5jrRv32398a2L",
+      "streamer": "hachubby",
+      "series": "chaos",
+      "hook": "Hachu gets invited to breakfast \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 8253,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "rejected-empathicoilyanteaterfungineer-p71qhsy1nefuniyl": {
+      "source_url": "https://www.twitch.tv/xqc/clip/EmpathicOilyAnteaterFUNgineer-P71qHsy1neFuniYL",
+      "streamer": "xqc",
+      "title": "liar",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (xQc rant, no visible event)",
+      "ts": "2026-12-01T01:01:11.440913+00:00"
+    },
+    "clip-20261201-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/anjelica_asa/clip/AnnoyingHelpfulIcecreamSmoocherZ-ZFxexrXg_Vtv4sbQ",
+      "story_key": null,
+      "streamer": "anjelica_asa",
+      "title": "Anjelica_Asa Asa Asks How Much This Flying Car Weighs",
+      "kind": "twitch_clip",
+      "ts": "2026-12-01T01:03:13.705448+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
