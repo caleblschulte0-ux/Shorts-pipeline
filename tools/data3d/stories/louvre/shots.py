@@ -92,7 +92,7 @@ def facade(name, loc, yaw=0.0, scale=1.0, W=30.0, H=8.4, bays=2.5, balcony_x=Non
         K.box(name + " balcony rail", (bx, -0.95, floor_z + 0.62), (bw, 0.1, 0.07), st, bev=0.02, parent=root)
         for k in range(15): K.cyl(name + " baluster", (bx - bw / 2 + 0.08 + k * (bw - 0.16) / 14, -0.95, floor_z + 0.38), 0.035, 0.44, st, parent=root, v=12)
     if sign_x is not None:
-        K.text(name + " name", "MUSEE DU LOUVRE", (sign_x, -0.23, floor_z - 0.12), 0.27, (RAD(90), 0, 0), _mat("carved letters", "#2A241A", rough=0.7), extrude=0.008, parent=root)
+        K.text(name + " name", "MUSEE DU LOUVRE", (sign_x, -0.23, floor_z - 0.12), 0.22, (RAD(90), 0, 0), _mat("carved letters", "#2A241A", rough=0.7), extrude=0.008, parent=root)
     return _put(root, loc, yaw, scale)
 
 
@@ -192,6 +192,10 @@ def tiara(name, s=1.0):
         hh = (0.05 + 0.07 * math.sin(a)) * s * (1.0 if k % 2 == 0 else 0.55); p = Vector((r * math.cos(a), r * math.sin(a) * 0.6, 0.01 * s))
         K.capsule(name + " point", tuple(p), tuple(p + Vector((0, 0, hh))), 0.009 * s, g, parent=root, seg=8)
         K.sph(name + " stone", tuple(p + Vector((0, 0, hh))), (0.02 if k % 2 == 0 else 0.012) * s, sa if k % 2 == 0 else di, parent=root, seg=10, ring=6)
+        if k < 12:                                          # the gold scrollwork between the points: a band, not pins
+            hb = (0.05 + 0.07 * math.sin(b)) * s * (1.0 if (k + 1) % 2 == 0 else 0.55); q = Vector((r * math.cos(b), r * math.sin(b) * 0.6, 0.01 * s))
+            K.capsule(name + " scroll", tuple(p + Vector((0, 0, hh))), tuple(q + Vector((0, 0, hb))), 0.008 * s, g, parent=root, seg=8)
+            K.capsule(name + " band", tuple(p + Vector((0, 0, 0.022 * s))), tuple(q + Vector((0, 0, 0.022 * s))), 0.012 * s, g, parent=root, seg=8)
     return root
 
 
@@ -282,24 +286,27 @@ def shot1():
     """under the palace window: a small truck stands at the kerb, its furniture lift run up to a first-floor balcony;
     he holds the lift's remote and sends the basket, with two men in work vests, up to the window"""
     s = D.Shot(globals(), "palace_lift"); s.sky("day", sun_az=-120)
-    _paving("worn_asphalt", (-30, 30, -8, 3.9), "street"); _paving("concrete_floor_worn_001", (-30, 30, 3.9, 6.0), "pavement", scale=1.2)
-    K.box("kerb", (0, 3.9, 0.03), (60, 0.12, 0.07), _mat("kerb stone", "#B9B4A8", rough=0.8), bev=0.02)
+    _paving("worn_asphalt", (-30, 30, -8, 3.0), "street"); _paving("concrete_floor_worn_001", (-30, 30, 3.0, 6.0), "pavement", scale=1.2)
+    K.box("kerb", (0, 3.0, 0.03), (60, 0.12, 0.07), _mat("kerb stone", "#B9B4A8", rough=0.8), bev=0.02)
     s.hero(u=0.24, height=0.3, face_v=0.3, cam_h=0.42)
     bx = 1.35                                                 # the balcony's place along the wall
-    fc = facade("louvre", (bx, 4.9, 0), scale=0.8, balcony_x=0.0, sign_x=-2.4)
-    top = Vector((bx, 4.05, 2.62))
-    tr = lift_truck("lift truck", (bx + 0.4, 2.7, 0), 0.0, top); bk = tr["basket"]
+    fc = facade("louvre", (bx, 4.0, 0), scale=0.8, balcony_x=0.0, sign_x=-2.3)
+    top = Vector((bx, 3.15, 2.62))
+    tr = lift_truck("lift truck", (bx + 0.4, 1.9, 0), 0.0, top); bk = tr["basket"]
     for k, (x, y, yw) in enumerate(((-0.17, 0.02, 180), (0.18, -0.04, 150))): _put(_worker(f"thief {k}"), (x, y, 0.03), yw, WS / 0.66, parent=bk)
     L = tr["local"]; t_go, t_top = 0.1, 0.6
-    s.move(bk, [(0.0, L(0.34), None), (t_go, L(0.34), None), (t_top, L(0.95), None), (1.0, L(0.95), None)])
-    for k, (x, y) in enumerate(((bx - 0.9, 1.8), (bx + 1.7, 1.9), (bx - 1.0, 3.5), (bx + 1.8, 3.5))): _cone(f"cone {k}", (x, y, 0))
-    s.model("street_lamp_01", at=(-2.6, 4.4, 0))
-    rc = _E("lift remote"); ye = _mat("control yellow", "#E8B91A", rough=0.5); dk = _mat("truck dark", "#17191C", rough=0.6)
-    K.box("remote body", (0, 0, 0.0), (0.12, 0.05, 0.16), ye, bev=0.015, parent=rc); K.capsule("remote aerial", (0.04, 0, 0.08), (0.04, 0, 0.2), 0.006, dk, parent=rc, seg=8)
-    K.cyl("remote button", (0, -0.028, 0.04), 0.022, 0.012, _mat("lever red", "#C8261E", rough=0.4), rot=(RAD(90), 0, 0), parent=rc, v=14); K.capsule("remote stick", (0, -0.03, -0.03), (0, -0.06, 0.0), 0.008, dk, parent=rc, seg=8)
-    s.handle(rc, [(0.0, (0.75, 0.25, -0.25)), (t_go, (0.75, 0.25, -0.2)), (t_top, (0.6, 0.7, 0.15)), (1.0, (0.6, 0.7, 0.1))], side="R", back=None, under=0.0)
+    s.move(bk, [(0.0, L(0.12), None), (t_go, L(0.12), None), (t_top, L(0.95), None), (1.0, L(0.95), None)])
+    for k, (x, y) in enumerate(((bx - 0.9, 1.1), (bx + 1.7, 1.2), (bx - 1.0, 2.7), (bx + 1.8, 2.7))): _cone(f"cone {k}", (x, y, 0))
+    s.model("street_lamp_01", at=(-2.2, 3.5, 0))
+    rc = _E("stopwatch"); dk = _mat("truck dark", "#17191C", rough=0.6)              # seven minutes: he starts the clock and they go up
+    K.cyl("stopwatch case", (0, 0.012, 0.17), 0.14, 0.03, _mat("stopwatch steel", "#B9BDC2", rough=0.25, metal=1.0), rot=(RAD(90), 0, 0), parent=rc, v=40)
+    K.cyl("stopwatch face", (0, -0.006, 0.17), 0.125, 0.012, _mat("stopwatch face", "#F8F7F2", rough=0.5), rot=(RAD(90), 0, 0), parent=rc, v=40, bev=0.0)
+    K.text("stopwatch time", "7:00", (0, -0.016, 0.165), 0.1, (RAD(90), 0, 0), _mat("board ink #0C0C0C", "#0C0C0C", rough=0.6), extrude=0.003, parent=rc)
+    K.cyl("stopwatch button", (0, 0.012, 0.325), 0.025, 0.04, _mat("lever red", "#C8261E", rough=0.4), parent=rc, v=14)
+    K.capsule("stopwatch grip", (0, 0.012, -0.02), (0, 0.012, 0.05), 0.022, dk, parent=rc, seg=10)
+    s.handle(rc, [(0.0, (0.6, 0.8, -0.45)), (t_go, (0.6, 0.8, -0.35)), (t_top, (0.55, 0.9, -0.2)), (1.0, (0.55, 0.9, -0.25))], side="R", back=None, under=0.0)
     s.act([(0.02, "look", "lens"), (0.07, "determined"), (0.18, "look", bk), (0.4, "happy"), (0.56, "look", "lens"), (0.66, "look", bk), (0.8, "wry"), (0.9, "look", "lens")])
-    s.happens("outside a pale stone palace marked MUSEE DU LOUVRE a small white truck has its furniture lift run up to a first-floor balcony; he works the lift's remote and its basket carries two masked men in yellow work vests up to the window", _meshes(bk)[:10] + _meshes(rc) + _meshes(tr["root"])[:6], 0.0, 0.9, moves=_meshes(bk)[:10] + _meshes(rc))
+    s.happens("outside a pale stone palace marked MUSEE DU LOUVRE a small white truck has its furniture lift run up to a first-floor balcony; he starts a stopwatch that reads 7:00 and the lift's basket carries two masked men in yellow work vests up to the window", _meshes(bk)[:10] + _meshes(rc) + _meshes(tr["root"])[:6], 0.0, 0.9, moves=_meshes(bk)[:10] + _meshes(rc))
     return s.done()
 
 
@@ -334,6 +341,7 @@ def shot2():
     K.box("balcony rail", (0.2, -1.24, 0.33), (2.8, 0.08, 0.06), st, bev=0.02, parent=root)
     seam = K.box("cut seam", (wx0 + 0.075, -0.026, (rows[1] + rows[3]) / 2), (0.01, 0.01, rows[3] - rows[1] - 0.05), _mat("cut seam bright", "#F4F0E6", rough=0.4), bev=0.0, parent=root)
     _put(root, tuple(org), yaw)
+    _put(_worker("thief on the balcony"), (-0.75, -0.75, 0.0), 200, WS, parent=root)
     W = lambda x, y, z: root.matrix_world @ Vector((x, y, z))
     cs = _case("case behind", (0, 0, 0)); _put(cs["root"], (cx - 0.05, 0.75, 0.045), 0.0, 1.0, parent=root); cr = crown("crown behind", 1.5); _put(cr, (0, 0, cs["cushion"]), 0, 1.0, parent=cs["root"])
     s.glow(W(cx, 0.7, 1.2), power=45.0, col=(1.0, 0.82, 0.55), r=0.5, name="gallery light")
@@ -392,10 +400,10 @@ def shot3():
     s.flash(cc + Vector((0, -0.2, 0.1)), t_hit, power=60.0, col=(1.0, 0.95, 0.85), dur=0.25, r=0.2); s.shake(t_hit, amp=0.02, dur=0.4)
     s.handle(ti, [(t_lift - 0.1, tuple(rest)), (t_lift + 0.1, (0.6, 0.75, 0.1)), (1.0, (0.6, 0.8, 0.15))], side="R", back=None, under=0.0)
     # the second case, further in, and the man in the vest who breaks it
-    c2 = _case("second case", (1.35, 1.3, 0), top=top); n2 = necklace("emerald necklace", 1.2); n2.location = (1.35, 1.27, c2["cushion"] + 0.01); n2.rotation_euler = (RAD(-90), 0, 0)
-    w = _put(_worker("thief in the gallery"), (1.35, 1.72, 0), 0, WS)
+    c2 = _case("second case", (0.95, 0.95, 0), top=top); n2 = necklace("emerald necklace", 1.2); n2.location = (0.95, 0.92, c2["cushion"] + 0.01); n2.rotation_euler = (RAD(-90), 0, 0)
+    w = _put(_worker("thief in the gallery"), (0.95, 1.37, 0), 0, WS)
     for p in c2["glass"]: s.appear(p, t_hit + 0.16, show=False)
-    sh2 = s.debris(Vector((1.35, 1.3, c2["top"] - 0.08)), 30, t_hit + 0.16, gm, speed=1.6, size=(0.012, 0.04), seed=9, up=0.9)
+    sh2 = s.debris(Vector((0.95, 0.95, c2["top"] - 0.08)), 30, t_hit + 0.16, gm, speed=1.6, size=(0.012, 0.04), seed=9, up=0.9)
     s.act([(0.02, "look", c1["root"]), (0.08, "determined"), (t_hit + 0.04, "surprised"), (0.42, "look", ti), (t_lift + 0.12, "happy"), (0.74, "look", "lens"), (0.84, "wry"), (0.93, "look", ti)])
     s.happens("in a red and gold museum gallery he smashes a glass display case with a hammer, the glass bursts, and he lifts a sapphire tiara out of it; the card on the case reads $100,000,000 and a man in a yellow vest breaks a second case behind him", _meshes(hm) + _meshes(ti)[:8] + sh[:10] + _meshes(tag) + _meshes(w)[:3], 0.1, 0.9, moves=_meshes(hm) + _meshes(ti) + sh)
     return s.done()
@@ -455,7 +463,7 @@ def shot5():
     s.move(lid, [(0.0, (0, 0, 0), (50, 0, 0)), (t_open, (0, 0, 0), (50, 0, 0)), (t_open + 0.14, (0, 0, 0), (50, -75, 0)), (1.0, (0, 0, 0), (50, -75, 0))])
     lid.parent = lh
     lp = Vector((grip.x, grip.y - 0.03, tz + 0.14))
-    s.handle(lh, [(0.0, lp), (t_open, lp), (t_open + 0.14, (0.2, 0.75, 0.3)), (1.0, (0.2, 0.75, 0.35))], side="R", back=None, under=0.0)
+    s.handle(lh, [(0.0, lp), (t_open, lp), (t_open + 0.14, (0.05, 0.98, 0.05)), (1.0, (0.05, 0.98, 0.1))], side="R", back=None, under=0.0)
     # what the police do have, each with its evidence tent
     gr = grinder("evidence grinder"); gr.scale = (0.6,) * 3; gr.location = (cx_ + 0.12, cy_ - 0.04, tz + 0.03); gr.rotation_euler = (RAD(90), 0, RAD(25))
     K.box("evidence vest", (cx_ + 0.36, cy_ + 0.03, tz + 0.025), (0.22, 0.18, 0.05), _mat("hi-vis yellow", "#E6E21A", rough=0.6), bev=0.015); K.box("evidence vest band", (cx_ + 0.36, cy_ + 0.03, tz + 0.052), (0.22, 0.04, 0.004), _mat("hi-vis band", "#C9CDD2", rough=0.35), bev=0.0)
@@ -467,13 +475,13 @@ def shot5():
     men = [_put(_worker(f"suspect {k}"), (0.52 + 0.38 * k, 1.85, 0), -10 + 6 * k, WS) for k in range(4)]
     for k in range(15): K.cyl("cell bar", (0.28 + k * 0.115, 1.5, 0.6), 0.012, 1.2, bars, v=10)
     for z in (0.05, 0.62, 1.2): K.box("cell cross bar", (1.09, 1.5, z), (1.68, 0.03, 0.04), bars, bev=0.004)
-    sign, _ = _board("missing board", ["STILL MISSING"], w=1.05, h=0.17, sizes=[0.1], col="#F6F4EC"); sign.location = (0.98, 1.49, 1.33)
+    sign, _ = _board("missing board", ["ONE YEAR LATER", "STILL MISSING"], w=1.05, h=0.3, sizes=[0.075, 0.1], col="#F6F4EC"); sign.location = (0.98, 1.49, 1.36)
     s.model("wooden_bookshelf_worn", at=(-1.2, 1.95, 0), yaw=0); s.model("wall_clock", at=(-0.35, 2.17, 1.15))
     for k, (x, y, z) in enumerate(((-0.45, 1.7, 0), (-0.2, 1.75, 0), (-0.38, 1.72, 0.3), (1.95, 0.9, 0))): s.model("cardboard_box_01", at=(x, y, z), yaw=20 * k, scale=1.0)
     mg = s.model("magnifying_glass_01", at=(0, 0, 0), scale=1.4, name="his magnifying glass"); mg.rotation_euler = (RAD(60), 0, RAD(20))
     s.handle(mg, [(0.0, (0.5, 0.5, -0.3)), (t_open + 0.2, (0.5, 0.5, -0.3)), (t_open + 0.34, (0.8, 0.4, -0.3)), (1.0, (0.8, 0.35, -0.25))], side="L", back=None, under=0.0)
     s.act([(0.02, "look", bx), (0.1, "happy"), (t_open + 0.16, "surprised"), (0.56, "look", bx), (0.66, "sad"), (0.76, "look", men[1]), (0.84, "look", "lens"), (0.9, "worried")])
-    s.happens("in a grey police evidence room four men in yellow vests stand behind cell bars; he lifts the lid of a jewel box on the table and its eight hollows are empty, then he searches it with a magnifying glass under a sign that reads STILL MISSING", _meshes(lid) + _meshes(bx)[:6] + _meshes(mg)[:2] + _meshes(sign) + _meshes(men[0])[:3], 0.1, 0.9, moves=_meshes(lid) + _meshes(mg))
+    s.happens("in a grey police evidence room four men in yellow vests stand behind cell bars; he lifts the lid of a jewel box on the table and its eight hollows are empty, then he searches it with a magnifying glass under a sign that reads ONE YEAR LATER, STILL MISSING", _meshes(lid) + _meshes(bx)[:6] + _meshes(mg)[:2] + _meshes(sign) + _meshes(men[0])[:3], 0.1, 0.9, moves=_meshes(lid) + _meshes(mg))
     return s.done()
 
 
