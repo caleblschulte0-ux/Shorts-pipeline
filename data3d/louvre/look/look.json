@@ -1,0 +1,234 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A cream stone museum facade labelled 'MUSEE DU LOUVRE' has a white truck with a scissor/ladder lift raising two figures in yellow vests to a balcony, while a teal cartoon scientist in the foreground holds a small yellow box with a red button.",
+   "props": [
+    {
+     "name": "the Louvre",
+     "visible": true,
+     "reads_as": "old stone building with arched windows and a 'MUSEE DU LOUVRE' sign",
+     "size_reads": null
+    },
+    {
+     "name": "furniture lift",
+     "visible": true,
+     "reads_as": "white truck with a ladder-like lift arm",
+     "size_reads": null
+    },
+    {
+     "name": "thieves",
+     "visible": true,
+     "reads_as": "two tiny workers in yellow vests",
+     "size_reads": null
+    },
+    {
+     "name": "seven minutes (timer)",
+     "visible": true,
+     "reads_as": "yellow box with a red button, maybe a remote or buzzer",
+     "size_reads": false
+    },
+    {
+     "name": "broad daylight",
+     "visible": false,
+     "reads_as": "dim, flat lighting with no sky in frame",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds up a yellow box with a red button and reacts. He does nothing with the lift or the building.",
+   "problems": [
+    "Seven minutes is never shown: the yellow box has no readable clock face or numbers.",
+    "The thieves are tiny (about 20px) and the lift only rises a short way between still 1 and still 2, then the frame is static for the last two stills.",
+    "Data stands off to one side of the event and doesn't take part.",
+    "The top third of the frame is empty upper windows. The hook-text band (14\u201328%) is safe, but it covers dead facade instead of something that pulls the eye.",
+    "'MUSEE DU LOUVRE' runs right into the left frame edge, so the M is crowded.",
+    "Broad daylight doesn't read: no sky, and the lighting is grey and dim.",
+    "Nothing here would stop a scrolling thumb in one second. It is a wide, static facade with small action in the middle.",
+    "seven minutes (timer): its size does not read",
+    "broad daylight: not visible"
+   ],
+   "fix": "Move in so the lift truck and balcony fill the right two-thirds of the frame at mid-height (35\u201365% down). Have the lift visibly extend from street level up to the balcony across all four stills, with the two vested thieves at least 60px tall. Put Data low-left, below 30%, holding a big digital timer with a white face and black '7:00' that counts down. Add bright sun and a blue sky strip at the very top.",
+   "line": "Thieves robbed the Louvre in broad daylight in just seven minutes, and they got in with a furniture lift."
+  },
+  {
+   "shot": 2,
+   "sees": "A close-up of a mullioned window where the teal scientist presses a black angle-grinder against the glass, sparks fly, and the window swings open on a red room with a gilded frame inside.",
+   "props": [
+    {
+     "name": "power tool",
+     "visible": true,
+     "reads_as": "black angle grinder with a silver disc",
+     "size_reads": null
+    },
+    {
+     "name": "window",
+     "visible": true,
+     "reads_as": "large white-framed dark window",
+     "size_reads": null
+    },
+    {
+     "name": "workmen disguise",
+     "visible": false,
+     "reads_as": "absent: Data wears his lab coat",
+     "size_reads": null
+    },
+    {
+     "name": "lift",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "balcony",
+     "visible": false,
+     "reads_as": "stone ground, not a balcony",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the grinder against the window himself while sparks fly, then grins as it opens.",
+   "problems": [
+    "The thieves in workmen clothes are missing. Data does the cutting, so he reads as the thief.",
+    "Neither the lift nor the ride up is shown; he is standing on stone ground.",
+    "Nothing reads as a balcony, and there is no height or drop.",
+    "The window swings open whole instead of being cut through; there is no cut line or hole in the glass.",
+    "The grinder disc is half hidden behind his hand in stills 2\u20134.",
+    "workmen disguise: not visible",
+    "lift: not visible",
+    "balcony: not visible"
+   ],
+   "fix": "Frame the lift basket at the bottom with a balcony railing, and the street far below at the frame's lower edge. Put two figures in yellow vests and hard hats in the basket, filling the middle of the frame, with one pressing the grinder into a pane so a bright cut line grows across the glass over the four stills, ending in a punched-out hole. Data peeks in from the left edge, pointing at the cut.",
+   "line": "Dressed as workmen, they rode the lift up to a balcony and cut through the window with a power tool."
+  },
+  {
+   "shot": 3,
+   "sees": "In a red-walled gallery the scientist stands beside a gold-trimmed glass vitrine of blue ball-topped pins labelled '$100,000,000'. A hammer and glass shards then appear on the floor, and more blue pins rise on a stand.",
+   "props": [
+    {
+     "name": "two glass cases",
+     "visible": true,
+     "reads_as": "one gold-framed glass display box (a second is a sliver at the right edge)",
+     "size_reads": false
+    },
+    {
+     "name": "crown jewels",
+     "visible": true,
+     "reads_as": "blue marbles and blue balls on sticks, like toy pins",
+     "size_reads": null
+    },
+    {
+     "name": "smashing (hammer and shards)",
+     "visible": true,
+     "reads_as": "wooden hammer and white shards on the floor",
+     "size_reads": null
+    },
+    {
+     "name": "$100,000,000 value",
+     "visible": true,
+     "reads_as": "white plaque reading $100,000,000",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Leans on the case, then gestures at the blue pins. He never smashes anything or holds a jewel.",
+   "problems": [
+    "Only one case is clearly visible, so 'two cases' isn't shown.",
+    "The jewels read as blue marbles or game pins, not tiaras, necklaces or brooches.",
+    "The smash happens off-camera: the shards and hammer just appear between still 1 and still 2, and the case's glass still looks whole.",
+    "Nobody grabs anything; the jewels stay in or on the case.",
+    "In still 1 Data's head covers the top of the display.",
+    "Data stands next to the event instead of doing it.",
+    "two glass cases: its size does not read"
+   ],
+   "fix": "Put two vitrines side by side across the middle of the frame. In still 1 a gloved hand swings the hammer at the left one, in still 2 its glass bursts outward, in still 3 the right one shatters, and in still 4 the hand lifts a sparkling sapphire necklace and tiara out. Make the jewels recognisable shapes with gold settings and faceted stones. Keep the '$100,000,000' plaque low on the front, and put Data at the left edge, below the band, looking shocked.",
+   "line": "So they smashed two glass cases and grabbed crown jewels worth around one hundred million dollars."
+  },
+  {
+   "shot": 4,
+   "sees": "Outside the stone building, the scientist holds a gold-and-red crown up by his face, fumbles it toward the camera, and it lands crushed on the cobbles with green and white gems scattered. A red scooter with two vested riders is in the background, then gone.",
+   "props": [
+    {
+     "name": "empress's crown",
+     "visible": true,
+     "reads_as": "gold arched crown with red velvet (in still 2 a blurry gold cage)",
+     "size_reads": null
+    },
+    {
+     "name": "street",
+     "visible": true,
+     "reads_as": "brick-paved plaza",
+     "size_reads": null
+    },
+    {
+     "name": "scooters",
+     "visible": true,
+     "reads_as": "one red scooter carrying two people in yellow vests",
+     "size_reads": null
+    },
+    {
+     "name": "thieves fleeing",
+     "visible": true,
+     "reads_as": "riders who are simply absent in stills 3\u20134",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the crown up, drops it, then stares at it on the ground.",
+   "problems": [
+    "Data is the one who drops the crown, so he reads as the thief.",
+    "In still 1 the crown covers half his face, and in still 2 it is a blurry gold blob in the near foreground.",
+    "The crown on the ground is cut off by the bottom frame edge in stills 3\u20134.",
+    "The escape isn't shown happening: the scooter is parked in stills 1\u20132, then disappears without riding off.",
+    "There is one scooter, not scooters (plural).",
+    "The top quarter of the frame is empty dark sky."
+   ],
+   "fix": "Lower the camera so the building fills the top. Put two scooters, each with a vested rider, crossing right to left through the middle of the frame across all four stills. Have the back rider's sack tip so the crown falls in still 2, bounces in still 3, and rests whole and fully in frame at 60\u201375% down in still 4. Data stands at the left, pointing at it, with his hand nowhere near it.",
+   "line": "But on the way out they dropped an empress's crown in the street, then fled on scooters."
+  },
+  {
+   "shot": 5,
+   "sees": "In a grey room with a 'STILL MISSING' sign over a jail cell holding four faceless figures in yellow vests, the scientist, holding a magnifying glass, opens a red case on a metal table to reveal a blue tray of empty dark slots.",
+   "props": [
+    {
+     "name": "four suspects in jail",
+     "visible": true,
+     "reads_as": "four dark figures in yellow vests behind bars",
+     "size_reads": null
+    },
+    {
+     "name": "missing jewels",
+     "visible": true,
+     "reads_as": "red briefcase with a blue tray of empty black holes",
+     "size_reads": null
+    },
+    {
+     "name": "a year later",
+     "visible": false,
+     "reads_as": "absent: no calendar or date",
+     "size_reads": false
+    },
+    {
+     "name": "'STILL MISSING' sign",
+     "visible": true,
+     "reads_as": "white sign with black text",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Opens the case lid, shows the empty tray, and peers through the magnifying glass.",
+   "problems": [
+    "In stills 3\u20134 the open lid covers one jailed suspect and the edge of Data's face.",
+    "The suspects are small and faceless, with only their vests reading.",
+    "Nothing shows that a year has passed.",
+    "The empty tray slots are black ovals that read as foam cut-outs; with no faint outlines of the jewels it is unclear what is missing.",
+    "The ending question gets no visual setup, like question marks or possible hiding spots.",
+    "a year later: not visible",
+    "a year later: its size does not read"
+   ],
+   "fix": "Open the case lid away from the camera to the right so it stops covering the cell and Data's face, and tilt the tray toward the camera with jewel-shaped empty recesses (tiara, necklace, brooch outlines). Add a wall calendar with a big red '+1 YEAR', and make the four suspects bigger behind the bars, at 30\u201355% down. In still 4 Data lowers the magnifier and turns to the camera with a shrug, with three floating question marks above the tray.",
+   "line": "So the four suspects are in jail, but a year later the jewels are still missing. Where would you hide them?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "one_line": "The places and props are there (Louvre facade, lift, grinder, $100M plaque, crown, jail, empty case), but Data keeps doing the thieves' actions himself while the real thieves are tiny or missing. The lift ride, the two-case smash, the jewel grab and the scooter escape are never shown happening, and the seven minutes, the two cases and the year never appear on screen.",
+ "rev": "1",
+ "sha": "b894f685f74e6fd9108bfc19d8dfd2a2f53feb0c"
+}
