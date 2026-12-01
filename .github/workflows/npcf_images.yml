@@ -1,0 +1,19 @@
+name: NPCF storybook - images
+on:
+  push:
+    branches: ['claude/npcf-storybook']
+    paths: ['.github/triggers/npcf_images']
+permissions: {contents: read}
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - name: Paint
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/npcf/images.py out "$(sed -n 's/^keys=//p' .github/triggers/npcf_images)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: npcf-images, path: out/}
