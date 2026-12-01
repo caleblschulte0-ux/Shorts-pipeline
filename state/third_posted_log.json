@@ -23966,13 +23966,95 @@
       "ts": "2026-12-01T01:01:11.440913+00:00"
     },
     "clip-20261201-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/anjelica_asa/clip/AnnoyingHelpfulIcecreamSmoocherZ-ZFxexrXg_Vtv4sbQ",
-      "story_key": null,
-      "streamer": "anjelica_asa",
+      "url": "https://youtube.com/shorts/7eoXLvsooJs",
       "title": "Anjelica_Asa Asa Asks How Much This Flying Car Weighs",
       "kind": "twitch_clip",
-      "ts": "2026-12-01T01:03:13.705448+00:00",
+      "ts": "2026-12-01T01:03:23.571821+00:00",
+      "uploaded_at": "2026-12-01T01:03:23.571835+00:00",
+      "publish_at": "2026-12-01T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261201-anjelica-asa-asa-asks-how-much-this-flying-car-w-9e1c98c6",
+        "tiktok": "queued for 2026-12-01T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/anjelica_asa/clip/AnnoyingHelpfulIcecreamSmoocherZ-ZFxexrXg_Vtv4sbQ",
+      "streamer": "anjelica_asa",
+      "series": "chaos",
+      "hook": "Anjelica sees a flying car \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1639,
+      "banger": 0.58,
+      "cut": {
+        "start": 0.0,
+        "end": 12.2
+      },
+      "director_cut": true
+    },
+    "rejected-pleasanthardsnakeeagleeye-4wjiulh4u70ewt0r": {
+      "source_url": "https://www.twitch.tv/sashagrey/clip/PleasantHardSnakeEagleEye-4WJIULH4u70Ewt0r",
+      "streamer": "sashagrey",
+      "title": "Chat typical complains",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (Streamer talking about audio levels, no )",
+      "ts": "2026-12-01T01:05:01.424573+00:00"
+    },
+    "rejected-sneakyzanyreindeergrammarking-kpyl3xcv90okawfh": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/SneakyZanyReindeerGrammarKing-kpyL3xCv90okawFH",
+      "streamer": "caseoh_",
+      "title": "wheelie crash",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-01T01:05:28.448959+00:00"
+    },
+    "rejected-wilddeliciousstarvotenay-wqeczyprb53pbxmg": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/WildDeliciousStarVoteNay-wqeCzYPrB53PbXMg",
+      "streamer": "ohnepixel",
+      "title": "ohnePixel zap",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Insider game and chat talk, no clear eve)",
+      "ts": "2026-12-01T01:06:46.604223+00:00"
+    },
+    "rejected-smellyhardcrabkappapride-ltjnmutjwlckna3m": {
+      "source_url": "https://www.twitch.tv/chloeyummyyy/clip/SmellyHardCrabKappaPride-ltjnMUTJWLcKNa3m",
+      "streamer": "chloeyummyyy",
+      "title": "Chloeyummyyy Loses Her Porsche In GTA And Can't Believe Who Shot Her",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.0s at 33.8s; render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about a third of the canvas height, with a large blurred area above and below. This i; vision: From 2.5s to 32.5s the game footage is extremely d",
+      "ts": "2026-12-01T01:10:58.726893+00:00"
+    },
+    "rejected-arbitraryantediluvianechidnathetarfu-nupzy7-qblkuea0u": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/ArbitraryAntediluvianEchidnaTheTarFu-NupzY7-qBLkUeA0U",
+      "streamer": "joe_bartolozzi",
+      "title": "Joe Joe_Bartolozzi Reacts In Total Shock To This Moment \ud83d\ude33",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about one third of the canvas height, not the roughly three quarters expected. The re; vision: The game character is small and far from the camera, and the streamer facecam is tiny and unreadable on a phone. The ren; vision: The clip shows a GTA character w",
+      "ts": "2026-12-01T01:15:04.888575+00:00"
+    },
+    "rejected-delightfulignorantcameljebaited-9oyolcej2nhhiewj": {
+      "source_url": "https://www.twitch.tv/jinnytty/clip/DelightfulIgnorantCamelJebaited-9oYoLcEJ2NHHIewj",
+      "streamer": "jinnytty",
+      "title": "kocks",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA6 exploring, phallic trophies, no pay)",
+      "ts": "2026-12-01T01:16:59.287199+00:00"
+    },
+    "clip-20261201-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/baupenner/clip/ComfortableCutePeppermintPJSalt-1HWGV4GIcMRsfTd5",
+      "story_key": null,
+      "streamer": "baupenner",
+      "title": "Baupenner Can't Believe What Just Happened With The Tire \ud83d\ude02",
+      "kind": "twitch_clip",
+      "ts": "2026-12-01T01:19:31.566147+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
