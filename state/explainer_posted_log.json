@@ -6031,6 +6031,14 @@
       "state": "posted",
       "style_arm": "3d",
       "duration_s": 23.9
+    },
+    "toronto-plane-flipped-3d": {
+      "claimed_at": "2026-12-01T00:38:21.328820+00:00",
+      "title": "This Jet Flipped Upside Down on Landing and Everyone Walked Out",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -7809,6 +7817,15 @@
       "style_arm": "3d",
       "slug": "tumbleweeds-buried-utah-3d",
       "at": "2026-11-30T12:57:15.721281+00:00"
+    },
+    {
+      "claimed_at": "2026-12-01T00:38:21.328820+00:00",
+      "title": "This Jet Flipped Upside Down on Landing and Everyone Walked Out",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "toronto-plane-flipped-3d"
     }
   ]
 }
