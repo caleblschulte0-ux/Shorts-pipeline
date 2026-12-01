@@ -59,7 +59,7 @@ def face(cr, x, y, s, mood="smile", look_dx=0.0, blink=False):
             cr.arc(cx + 2.5 * s, ey - 3.5 * s, 2.6 * s, 0, 2 * math.pi); cr.set_source_rgba(1, 1, 1, 0.95); cr.fill()
         # brows
         cr.set_line_width(3 * s); cr.set_source_rgba(*_c(INK, 0.8))
-        tilt = {"sad": -0.35, "tired": -0.3, "worried": -0.3}.get(mood, 0.15)
+        tilt = {"sad": 0.5, "tired": 0.4, "worried": 0.45}.get(mood, 0.0)
         cr.move_to(cx - 8 * s, ey - 16 * s + sx * tilt * 6 * s * (-1)); cr.line_to(cx + 8 * s, ey - 16 * s - sx * tilt * 6 * s * (-1)); cr.stroke()
     glow(cr, x - 30 * s, y + 14 * s, 13 * s, (236, 110, 110), 0.45); glow(cr, x + 30 * s, y + 14 * s, 13 * s, (236, 110, 110), 0.45)
     cr.set_source_rgba(*_c(INK)); cr.set_line_width(3.5 * s)
@@ -153,20 +153,39 @@ def bunny_toy(cr, x, y, s):
     disc(cr, x, y - 24 * s, 3 * s, (236, 130, 150))
 
 
-def person(cr, x, fy, s, scrub=(90, 150, 200), skin=(222, 178, 140), arms_up=0.0, hair=(70, 50, 40), t=0.0):
-    """a grown-up in the kit's simple style (a nurse, a parent): body, arms, head"""
+def person(cr, x, fy, s, scrub=(90, 150, 200), skin=(222, 178, 140), arms_up=0.0, hair=(70, 50, 40), t=0.0,
+           hands=None, long_hair=False, coat=False, mood="smile", pants=None, look_dx=0.0):
+    """a grown-up drawn like Maya (a nurse, her mom, a scientist), feet at (x, fy), about 400*s tall.
+    hands: two canvas points the hands hold (a pole, a blanket hem, a beaker), else arms_up 0..1 cheers."""
     contact_shadow(cr, x, fy, 120 * s, a=0.3)
-    for sx in (-1, 1): limb(cr, [(x + sx * 16 * s, fy - 150 * s), (x + sx * 18 * s, fy - 8 * s)], 30 * s, _mix(scrub, (40, 40, 50), 0.3))
-    blob(cr, [(x - 50 * s, fy - 300 * s), (x + 50 * s, fy - 300 * s), (x + 56 * s, fy - 140 * s), (x - 56 * s, fy - 140 * s)], scrub)
+    legc = pants or _mix(scrub, (40, 40, 50), 0.35)
     for sx in (-1, 1):
-        wav = math.sin(t * 8 + sx) * 0.15 * arms_up
-        hx = x + sx * (70 + 20 * arms_up) * s; hy = fy - (170 + 220 * arms_up) * s + wav * 60 * s
-        limb(cr, [(x + sx * 44 * s, fy - 285 * s), (x + sx * (62 + 10 * arms_up) * s, fy - (230 + 110 * arms_up) * s), (hx, hy)], 24 * s, scrub)
-        disc(cr, hx, hy, 13 * s, skin)
-    disc(cr, x, fy - 345 * s, 44 * s, skin)
-    cr.arc(x, fy - 352 * s, 46 * s, math.pi, 2 * math.pi); cr.close_path(); cr.set_source_rgba(*_c(hair)); cr.fill()
-    for sx in (-1, 1): disc(cr, x + sx * 15 * s, fy - 342 * s, 5 * s, INK)
-    cr.set_line_width(3 * s); cr.set_source_rgba(*_c(INK)); cr.arc(x, fy - 330 * s, 12 * s, 0.2 * math.pi, 0.8 * math.pi); cr.stroke()
+        limb(cr, [(x + sx * 18 * s, fy - 160 * s), (x + sx * 20 * s, fy - 10 * s)], 30 * s, legc)
+        disc(cr, x + sx * 24 * s, fy - 4 * s, 15 * s, (60, 56, 64))
+    if long_hair:
+        blob(cr, [(x - 56 * s, fy - 380 * s), (x + 56 * s, fy - 380 * s), (x + 62 * s, fy - 260 * s), (x - 62 * s, fy - 260 * s)], hair)
+    body = (240, 242, 246) if coat else scrub
+    blob(cr, [(x - 52 * s, fy - 300 * s), (x + 52 * s, fy - 300 * s), (x + 60 * s, fy - 130 * s), (x, fy - 120 * s), (x - 60 * s, fy - 130 * s)], body)
+    if coat:
+        cr.set_source_rgba(*_c(scrub)); cr.move_to(x - 16 * s, fy - 300 * s); cr.line_to(x, fy - 250 * s); cr.line_to(x + 16 * s, fy - 300 * s); cr.close_path(); cr.fill()
+        cr.set_source_rgba(*_c((190, 196, 206))); cr.set_line_width(3 * s); cr.move_to(x, fy - 250 * s); cr.line_to(x, fy - 125 * s); cr.stroke()
+    for k, sx in enumerate((-1, 1)):
+        sh = (x + sx * 46 * s, fy - 285 * s)
+        if hands:
+            hx, hy = hands[k]
+            d = math.hypot(hx - sh[0], hy - sh[1]); sag = max(0.0, 230 * s - d) * 0.35
+            el = ((sh[0] + hx) / 2 + sx * sag * 0.6, (sh[1] + hy) / 2 + sag)
+        else:
+            wav = math.sin(t * 8 + sx) * 0.15 * arms_up
+            hx = x + sx * (70 + 20 * arms_up) * s; hy = fy - (170 + 220 * arms_up) * s + wav * 60 * s
+            el = (x + sx * (62 + 10 * arms_up) * s, fy - (230 + 110 * arms_up) * s)
+        limb(cr, [sh, el, (hx, hy)], 24 * s, body)
+        disc(cr, hx, hy, 14 * s, skin)
+    disc(cr, x - 46 * s, fy - 350 * s, 10 * s, skin); disc(cr, x + 46 * s, fy - 350 * s, 10 * s, skin)
+    cr.arc(x, fy - 352 * s, 47 * s, 0, 2 * math.pi); solid(cr, skin)
+    cr.arc(x, fy - 360 * s, 49 * s, math.pi * 1.02, math.pi * 1.98); cr.close_path(); cr.set_source_rgba(*_c(hair)); cr.fill()
+    if long_hair: disc(cr, x, fy - 410 * s, 24 * s, hair)
+    face(cr, x, fy - 345 * s, 0.85 * s, mood, look_dx, blink=(int(t * 10 + x) % 41 == 0))
 
 
 def _mix(a, b, k): return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
@@ -290,7 +309,7 @@ def s1_chemo(cr, t, u, host):
     iv_pole(cr, 980, FLOOR + 10, 1.25)
     m = maya(cr, 420, FLOOR + 60, 1.9, t, cape=False, mood="wonder" if u < 0.5 else "grin", bunny=True,
              look_dx=0.6 if u < 0.5 else 0.0)
-    host("present", 800, FLOOR + 120, 520)
+    person(cr, 830, FLOOR + 120, 1.75, scrub=(196, 120, 150), skin=SKIN, hair=(34, 24, 26), long_hair=True, pants=(60, 70, 110), t=t, look_dx=-0.6, hands=[(560, FLOOR - 420), (700, FLOOR - 300)] if u < 0.45 else None, arms_up=0.15, mood="smile")
     # her idea: a thought bubble where CHEMO becomes a hero's badge
     k = pop(seg(u, 0.12, 0.26)); bx, by = 470, 330
     if k > 0:
@@ -345,7 +364,7 @@ def s2_hallway(cr, t, u, host):
     bob = abs(math.sin(t * 2 * math.pi * 2.2)) * 10
     px, pfy = 300, FLOOR + 90
     iv_pole(cr, px, pfy - bob * 0.3, 1.35)
-    host("grip", 170, FLOOR + 110 - bob, 500, hands=[(px - 4, pfy - 330 - bob), (px - 4, pfy - 250 - bob)], lower="brace", expr="happy")
+    person(cr, 160, FLOOR + 110 - bob, 1.6, scrub=(90, 150, 200), skin=(232, 190, 160), hair=(120, 80, 50), t=t, hands=[(px - 4, pfy - 360 - bob), (px - 4, pfy - 270 - bob)], mood="grin")
     maya(cr, 640, FLOOR + 80, 1.85, t, pose="run", run=1.0, mood="joy", flutter=1.0, arm_r=(760, FLOOR - 560))
     # speed lines
     cr.set_source_rgba(1, 1, 1, 0.55); cr.set_line_width(6); cr.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -370,7 +389,7 @@ def s3_tired(cr, t, u, host):
     cr.stroke()
     cov = ease(seg(u, 0.2, 0.6)); hem = 700 - 330 * cov
     top0 = FLOOR + 80 - 160 * 1.5
-    host("grip", hem + 150, FLOOR + 40, 640, hands=[(hem + 6, top0 - 36), (hem + 40, top0 - 18)], lower="stand", expr="think")
+    person(cr, hem + 150, FLOOR + 40, 1.75, scrub=(196, 120, 150), skin=SKIN, hair=(34, 24, 26), long_hair=True, pants=(60, 70, 110), t=t, hands=[(hem + 6, top0 - 30), (hem + 46, top0 - 14)], mood="sad", look_dx=-0.8)
     top = hospital_bed(cr, 40, FLOOR + 80, 1000, 1.5, sheet=(190, 200, 226))
     blob(cr, [(60, top - 60), (300, top - 90), (330, top + 4), (60, top + 16)], (206, 214, 236))
     head(cr, 230, top - 52, 1.6, mood="asleep")
@@ -410,7 +429,7 @@ def s4_bell(cr, t, u, host):
     person(cr, 120, FLOOR + 60, 1.35, scrub=(90, 150, 200), arms_up=1.0, t=t)
     person(cr, 960, FLOOR + 40, 1.3, scrub=(200, 120, 150), skin=(150, 100, 76), hair=(30, 22, 20), arms_up=1.0, t=t + 1)
     maya(cr, 470, FLOOR + 90, 1.85, t, mood="joy", flutter=0.5, arm_r=hand, arm_l=(400, FLOOR - 330), bob=abs(math.sin(t * 7)) * 18)
-    host("cheer", 780, FLOOR + 140, 470)
+    person(cr, 790, FLOOR + 140, 1.7, scrub=(196, 120, 150), skin=SKIN, hair=(34, 24, 26), long_hair=True, pants=(60, 70, 110), t=t, arms_up=1.0, mood="joy")
     confetti(cr, t, 0.55, 540, 700, n=110, seed=4)
 
 
@@ -431,7 +450,7 @@ def s4b_road(cr, t, u, host):
     cr.rectangle(-20, 300, 300, 1180); solid(cr, (230, 228, 220)); cr.rectangle(40, 700, 200, 780); solid(cr, (170, 210, 226), finish="glass")
     text(cr, "EXIT", 140, 650, 44, (40, 140, 80), face="display", anchor="center")
     maya(cr, 430, FLOOR + 120, 1.6, t, mood="smile", flutter=0.8, look_dx=0.5, arm_r=(560, FLOOR - 200))
-    host("grip", 720, FLOOR + 150, 480, hands=[(568, FLOOR - 198), (600, FLOOR - 190)], lower="stand", expr="think")
+    person(cr, 700, FLOOR + 150, 1.7, scrub=(196, 120, 150), skin=SKIN, hair=(34, 24, 26), long_hair=True, pants=(60, 70, 110), t=t, hands=[(568, FLOOR - 198), (790, FLOOR - 230)], mood="smile", look_dx=0.4)
 
 
 def kid_icon(cr, x, y, s, rgb, cape=False, a=1.0):
@@ -464,7 +483,6 @@ def s5_ninetyfive(cr, t, u, host):
     if u < 0.55: tag(cr, f"Age {age}", "every child here survived cancer", u, 0.05)
     else:
         tag(cr, f"{min(95, int(hit * 110))} in 100", "face serious health problems by 45", u, 0.55)
-    host("point_at", 160, 1560, 400)
 
 
 def s6_fourcents(cr, t, u, host):
@@ -487,7 +505,7 @@ def s6_fourcents(cr, t, u, host):
     for i in range(12): cr.line_to(6 * (i % 2), bh * i / 11)
     cr.line_to(strip, bh); cr.line_to(strip, 0); cr.close_path(); solid(cr, (255, 209, 102))
     cr.restore()
-    host("grip", sx + 130, by + bh + 420 + 160 * tear, 520, hands=[(sx + 10, sy + 160), (sx + 20, sy + 280)], lower="brace" if tear < 1 else "stand", expr="strain" if tear < 1 else "think")
+    person(cr, sx + 120, by + bh + 520 + 120 * tear, 1.5, scrub=(70, 120, 200), skin=(232, 190, 160), hair=(120, 80, 50), coat=True, pants=(60, 64, 80), t=t, hands=[(sx + 10, sy + 160), (sx + 20, sy + 280)], mood="worried")
     tag(cr, "4¢ of every $1", "of federal cancer research money goes to kids", u, 0.1)
 
 
@@ -538,7 +556,7 @@ def s7_research(cr, t, u, host):
         lip = (bxx + 70 * math.cos(tip) - (-70) * math.sin(tip) * 0, byy - 70 * math.cos(tip) + 45 * math.sin(tip))
         cr.set_source_rgba(*_c((110, 200, 255), 0.85)); cr.set_line_width(12)
         cr.move_to(bxx + 60, byy - 30); cr.curve_to(fx - 20, byy - 20, fx, 1120, fx, 1260); cr.stroke()
-    host("grip", bxx - 170, 1650, 560, hands=[(bxx - 50, byy), (bxx + 30, byy + 70)], lower="stand", expr="happy")
+    person(cr, bxx - 160, 1700, 1.7, scrub=(70, 120, 200), skin=(232, 190, 160), hair=(120, 80, 50), coat=True, pants=(60, 64, 80), t=t, hands=[(bxx - 50, byy), (bxx + 30, byy + 70)], mood="smile", look_dx=0.6)
     n = max(1, min(40, int(42 * ease(seg(u, 0.12, 0.7)))))
     tag(cr, f"{n}+" if n >= 40 else str(n), "children's hospitals, one research team", u, 0.12, y=250)
 
@@ -577,7 +595,6 @@ def s8_park(cr, t, u, host):
     hand = (720, FLOOR - 420)
     cr.set_source_rgba(1, 1, 1, 0.9); cr.set_line_width(3); cr.move_to(*hand); cr.curve_to(600, 700, 420, 640, kx, ky + 110); cr.stroke()
     kite(cr, kx, ky, t)
-    host("race_sprint", 250, FLOOR + 140, 470)
     maya(cr, 640, FLOOR + 90, 1.9, t, pose="run", run=1.0, mood="joy", hair=True, flutter=1.0, arm_r=hand)
 
 
@@ -609,7 +626,6 @@ def s9_fortythree(cr, t, u, host):
         x, y, w, h = wins[j]
         cr.rectangle(x, y, w, h); cr.set_source_rgba(*_c((255, 214, 120))); cr.fill(); glow(cr, x + w / 2, y + h / 2, 50, (255, 200, 110), 0.4)
     vgrad(cr, [(0, (40, 44, 62)), (1, (14, 14, 24))], 1400, H)
-    host("present", 820, 1640, 460)
     tag(cr, str(max(1, nlit)) if nlit < 43 else "43 kids", "hear the word every day in America", u, 0.05)
 
 
@@ -651,7 +667,7 @@ def s10_vote(cr, t, u, host):
     for i, ln in enumerate(FINE):
         text(cr, ln, 540, 1770 + i * 40, 28, (235, 230, 220), face="text", anchor="center", alpha=c * 0.85)
     maya(cr, 400, 1620, 1.1, t, mood="smile", hair=True, flutter=0.6, arm_r=(480, 1400))
-    host("grip", 630, 1640, 340, hands=[(492, 1400), (508, 1408)], lower="stand", expr="happy")
+    person(cr, 630, 1650, 1.15, scrub=(196, 120, 150), skin=SKIN, hair=(34, 24, 26), long_hair=True, pants=(60, 70, 110), t=t, hands=[(492, 1400), (720, 1440)], mood="smile", look_dx=-0.4)
 
 
 SCENES = [s1_chemo, s2_hallway, s3_tired, s4_bell, s4b_road, s5_ninetyfive, s6_fourcents, s7_research, s8_park,
