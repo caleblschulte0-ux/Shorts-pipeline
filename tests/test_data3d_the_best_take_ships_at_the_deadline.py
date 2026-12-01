@@ -86,3 +86,13 @@ def test_daily_render_measures_full_shot_staging_on_the_first_shard_only():
     render = next(step for step in steps if "render_range.py" in step.get("run", ""))
     assert render["env"]["STAGING"] == "on"
     assert render["env"]["MEASURE_STAGING"] == "${{ matrix.part == 0 && '1' || '0' }}"
+
+
+def test_a_seventy_is_not_brought_until_it_is_polished():
+    """operator, 2026-12-01, of a short the judge shipped at 70: "that's mid ... it's a video, but it's not great"."""
+    mid = {"verdict": "ship", "score": 70, "fixes": ["show the jet upside down"]}
+    assert ship.deliver(mid)["deliver"] is False and ship.deliver(mid)["fixes"] == mid["fixes"]
+    assert ship.deliver({"verdict": "ship", "score": ship.TARGET})["deliver"] is True
+    assert ship.deliver({"verdict": "block", "score": 95})["deliver"] is False
+    assert ship.deliver(mid, ship.POLISH)["deliver"] is True      # the day still gets its video, the score said plainly
+    assert ship.deliver(None)["deliver"] is False

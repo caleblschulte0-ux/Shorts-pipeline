@@ -287,6 +287,11 @@ jobs:
           ctx = review_context(s, narration)
           v = sr.review_video(Path('../out/data3d_short.mp4'), context=ctx)
           Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
+          import re
+          from ship import deliver
+          m = re.search(r'^polish=(\d+)', Path('../branch/.github/triggers/data3d_ship').read_text(), re.M)
+          d = deliver(v, int(m.group(1)) if m else 0)
+          Path('../out/deliver.json').write_text(json.dumps(d, indent=2)); print("DELIVER", d["deliver"], d["why"])
           print("SHOWRUNNER (preview)", v.get("verdict"), v.get("score"), v.get("summary") or v.get("reason"))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -311,6 +316,7 @@ jobs:
             cp ../art/narration/narration.json "$d/"
             # A review failure must not leave an older verdict next to the new cut.
             if [ ! -f ../out/showrunner_preview.json ]; then rm -f "$d/showrunner_preview.json"; fi
+            if [ ! -f ../out/deliver.json ]; then rm -f "$d/deliver.json"; fi
             git add -f -- "$d"
             if git diff --cached --quiet; then exit 0; fi
             git commit -qm "data3d short ${{ needs.cfg.outputs.story }} $(date -u +%FT%TZ)"

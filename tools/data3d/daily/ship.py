@@ -81,6 +81,21 @@ def review_context(script, narration):
     }
 
 
+TARGET = 85      # the judge's "ship" is 70; the operator's is not (2026-12-01, of a 70: "that's mid ... it's a video, but it's not great")
+POLISH = 2       # reshoot rounds a shipped-but-mid take gets from the judge's own fixes before the best take is brought
+
+
+def deliver(verdict, polish=0):
+    """is this take what the operator is brought? Pure. A take under TARGET is reshot from the judge's fixes, POLISH times."""
+    score = int((verdict or {}).get("score") or 0); ships = (verdict or {}).get("verdict") == "ship"
+    fixes = list((verdict or {}).get("fixes") or [])
+    if ships and score >= TARGET:
+        return {"deliver": True, "why": f"{score}: at or over the target of {TARGET}", "fixes": []}
+    if polish >= POLISH:
+        return {"deliver": True, "why": f"{score} after {polish} polish rounds: the best take is brought, with its score said plainly", "fixes": fixes}
+    return {"deliver": False, "why": f"{score} is under the target of {TARGET}: reshoot the shots the fixes name (reshoot=, reuse_run=, polish={polish + 1}), do not bring this take", "fixes": fixes}
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] != "check":
         sys.exit(__doc__)

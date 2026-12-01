@@ -70,7 +70,13 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    colour variation, parts), never one smooth colour; what the line says happens is seen happening. In shot 1 his face and the prop stay below the top 28% of the frame (the hook text is laid there). A number on a prop is dark ink on a light band, clear of his head at every still and inside the frame. Nothing is held at his mouth. Two things a line compares stand side by side for the whole beat.
 5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`. It voices, renders every
    shot, assembles, and puts `data3d_short.mp4` on the `preview-renders` branch under `data3d/<slug>/`.
-6. **Deliver.** Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
+6. **Deliver, at the target.** The judge ships at 70; the operator does not (2026-12-01, of the 70 jet short:
+   "that's mid ... it's a video, but it's not great"). The run writes `deliver.json` beside the verdict
+   (`ship.deliver`, target `ship.TARGET`): under the target, reshoot the shots the judge's `fixes` name
+   (`reshoot=`, `reuse_run=`, `polish=<n>`), `ship.POLISH` rounds at most, then bring the best take with its score.
+   The usual cause of a mid score is that the story's CLAIM is not on screen: what the hook line says (upside
+   down, buried, the size of a pineapple) must be unmistakable in shot 1's stills and must HAPPEN on screen once.
+   Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
    thread, nothing before it. Add the slug, its places and its gags to `daily/used.json`.
 
 ## Rules that stay (the operator's, all still in force)
