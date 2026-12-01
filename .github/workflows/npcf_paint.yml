@@ -1,0 +1,23 @@
+name: NPCF storybook - paint (SDXL Lightning on CPU)
+on:
+  push:
+    branches: ['claude/npcf-storybook']
+    paths: ['.github/triggers/npcf_paint']
+permissions: {contents: read}
+jobs:
+  paint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        scene: [s1, s2, s3, s4, s4b, s5, s6, s7, s8, s9, s10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers==0.31.0 transformers==4.46.3 accelerate safetensors huggingface_hub==0.26.2
+      - run: python tools/npcf/paint_sdxl.py ${{ matrix.scene }} out "$(sed -n 's/^n=//p' .github/triggers/npcf_paint)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: {name: 'paint-${{ matrix.scene }}', path: out/}
