@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 763,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 767,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 25.579,
+ "bytes": 13320845,
+ "last_word_s": 24.679,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Thieves robbed the Louvre in broad daylight in just seven minutes, and they got in with a furniture lift.",
+  "Dressed as workmen, they rode the lift up to a balcony and cut through the window with a power tool.",
+  "So they smashed two glass cases and grabbed crown jewels worth around one hundred million dollars.",
+  "But on the way out they dropped an empress's crown in the street, then fled on scooters.",
+  "So the four suspects are in jail, but a year later the jewels are still missing. Where would you hide them?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.7412920000000005
+  ],
+  [
+   5.7412920000000005,
+   9.885750000000002
+  ],
+  [
+   9.885750000000002,
+   14.803417000000001
+  ],
+  [
+   14.803417000000001,
+   18.976709
+  ],
+  [
+   18.976709,
+   24.812876
+  ]
+ ]
+}
