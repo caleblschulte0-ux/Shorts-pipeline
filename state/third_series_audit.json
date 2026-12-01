@@ -2,32 +2,32 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 54,
+      "n": 52,
       "median_vph": 0.02
     },
     "wholesome": {
       "n": 11,
-      "median_vph": 0.07
+      "median_vph": 0.06
     },
     "drama": {
-      "n": 9,
-      "median_vph": 0.01
+      "n": 10,
+      "median_vph": 0.015
     },
     "fail": {
-      "n": 9,
-      "median_vph": 0.06
+      "n": 10,
+      "median_vph": 0.05
+    },
+    "extended": {
+      "n": 10,
+      "median_vph": 0.005
     },
     "win": {
       "n": 9,
       "median_vph": 0.05
     },
-    "extended": {
-      "n": 9,
-      "median_vph": 0.01
-    },
     "rage": {
-      "n": 5,
-      "median_vph": 0.02
+      "n": 4,
+      "median_vph": 0.035
     },
     "argument": {
       "n": 4,
@@ -43,12 +43,12 @@
     }
   },
   "excluded": {
-    "story": {
+    "unknown": {
       "n": 3,
       "median_vph": 0.0
     },
-    "unknown": {
-      "n": 3,
+    "story": {
+      "n": 2,
       "median_vph": 0.0
     }
   }
