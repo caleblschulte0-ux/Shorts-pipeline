@@ -24048,14 +24048,32 @@
       "ts": "2026-12-01T01:16:59.287199+00:00"
     },
     "clip-20261201-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/baupenner/clip/ComfortableCutePeppermintPJSalt-1HWGV4GIcMRsfTd5",
-      "story_key": null,
-      "streamer": "baupenner",
+      "url": "https://youtube.com/shorts/8_t_A9E7jh8",
       "title": "Baupenner Can't Believe What Just Happened With The Tire \ud83d\ude02",
       "kind": "twitch_clip",
-      "ts": "2026-12-01T01:19:31.566147+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-01T01:19:38.510686+00:00",
+      "uploaded_at": "2026-12-01T01:19:38.510699+00:00",
+      "publish_at": "2026-12-02T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261201-baupenner-can-t-believe-what-just-happened-with--f403c367",
+        "tiktok": "queued for 2026-12-02T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/baupenner/clip/ComfortableCutePeppermintPJSalt-1HWGV4GIcMRsfTd5",
+      "streamer": "baupenner",
+      "series": "chaos",
+      "hook": "Baupenner sees the tire \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3978,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 16.1
+      },
+      "director_cut": true
     }
   }
 }

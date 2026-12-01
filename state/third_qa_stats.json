@@ -3,286 +3,6 @@
     {
       "date": "20261123",
       "dry_run": false,
-      "ts": "2026-11-23T14:09:14+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 132,
-        "with_retention": 106,
-        "with_curve": 15,
-        "fetched_at": "2026-11-23T08:46:28.410626+00:00"
-      },
-      "brain": {
-        "ok": 20,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261123-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 132,
-                "refused_shown": 6,
-                "scouted": [],
-                "vod_arcs": 333,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2906,
-                "pool_with_vod": 2031,
-                "arc_sizes": [
-                  5,
-                  4,
-                  3,
-                  4,
-                  5,
-                  6,
-                  2,
-                  4,
-                  4,
-                  3
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                },
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
-                  "outcome": "qa_failed",
-                  "why": "vision: In most frames (1.5s\u201313.1s and 21.8s\u201333.5s) the sharp picture is a thin strip, about a third of the canvas, with large b; vision: Fr"
-                },
-                {
-                  "cluster": "gilticus@momentlachrymosedullshield4head-_vhrkbymzsq0glvs/gi",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
-                  "outcome": "structure_failed",
-                  "why": "4.9s of dead air at 4s"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "possible unusual moment, unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA6 suggestive scene, shocked streamer ",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Stableronaldo Asks \"Is This Even Allowed?\" After What Just Happened"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The game footage in the middle is fairly small, with a streamer facecam on top. It is still readable and the layout is c",
-                "The hook caption sits on a mostly empty black lower third. It is clean and covers no faces or action.",
-                "The game content is suggestive (a woman crawling on a bed), so it may draw age-restriction on YouTube. This is a content"
-              ]
-            }
-          },
-          "took_s": 104.7
-        },
-        {
-          "slug": "clip-20261123-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-5",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "banger": {
-              "score": 0.82,
-              "why": "GTA 6 first reaction, searched name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.7,
-              "why": "GTA6 first reaction, visible hype, searc",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Plays GTA 6 For The First Time And Crashes Out"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.55,
-              "problems": [
-                "The sharp picture is a wide landscape strip filling only about 30% of the canvas, well under the roughly 75% target. It ",
-                "The streamer's facecam is small and sits in the bottom-left corner. It is still readable, so this is a weak framing rath"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: The hook caption is placed over the streamer's face and chest in nearly every frame, covering the main subject",
-                "vision: Most frames show only the facecam, with a dark empty overlay or background above it; the GTA gameplay that the title is ",
-                "vision: The framing is inconsistent: the facecam crop zooms and shifts between frames, and the last frame abruptly switches to a",
-                "vision: Several frames are very dark or empty in the sharp region (0.6s, 1.8s, 10.4s, 11.6s), so the picture fills little of the",
-                "vision: The last frame (14.1s) looks like a different layout: a small strip with the subject tiny, and a leftover stream UI elem"
-              ]
-            }
-          },
-          "took_s": 172.6
-        },
-        {
-          "slug": "clip-20261123-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261123-6",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, high velocity, Spanish",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 NPC insult, Spanish reaction",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Rubius Gets Told He Needs a Shower And Can't Believe It \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Source-stream Spanish subtitles (e.g. 'Lugare\u00f1a: A ver, un momento', '\u00a1Hueles a') are cut off at the frame edge, and the",
-                "First and last frames show mostly the back of a head, which is a weak opening and ending subject",
-                "Night scene is dark, but faces stay readable"
-              ]
-            }
-          },
-          "took_s": 124.9
-        }
-      ]
-    },
-    {
-      "date": "20261123",
-      "dry_run": false,
       "ts": "2026-11-23T22:50:08+00:00",
       "feedback": {
         "snapshot": true,
@@ -5869,6 +5589,428 @@
           "slug": "clip-20261130-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261201",
+      "dry_run": false,
+      "ts": "2026-12-01T01:19:38+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 10,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 133,
+        "with_retention": 94,
+        "with_curve": 15,
+        "fetched_at": "2026-11-30T21:35:58.384655+00:00"
+      },
+      "brain": {
+        "ok": 44,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261201-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "wholesome stranger moment, real encounte",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "Wholesome street chat, language barrier,",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Hachubby Meets A Friendly Japanese Man Who Invites Her To Breakfast"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "Hook caption sits on her jacket, not her face, and stays up for the whole clip. This is the intended style.",
+                "The picture fills the frame and the subject is large. The framing is tight and the same across frames.",
+                "The Japanese man she is invited by never appears. That is a content limit, not a render defect."
+              ]
+            }
+          },
+          "took_s": 330.2
+        },
+        {
+          "slug": "clip-20261201-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 135,
+                "refused_shown": 10,
+                "scouted": [
+                  {
+                    "premise": "On one GTA 6 stream, CaseOh takes a wild shortcut, can't help his wife in the game, and ends up soft-locked from finishi",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Mandy, the GTA 6 character who fixes Ohnepixel's sink, sets off a wave of streamer reactions, then Ohnepixel reveals he ",
+                    "shape": "multi_streamer",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Jynxzi's Elden Ring boss grind. He begs 'if there's a third one', then beats Midra, then finally beats the Putrescent Kn",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "CaseOh's Minecraft stream with Jason goes from a near miss to a creepy moment, and CaseOh ends up declaring himself the ",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA 6 saga. He hits 6 stars as Lucia, the trailer reaction has everyone talking, and a week later he's playi",
+                    "shape": "multi_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 318,
+                "moments": 40,
+                "candidates": 516,
+                "pool": 2930,
+                "pool_with_vod": 2021,
+                "arc_sizes": [
+                  3,
+                  3,
+                  5,
+                  3,
+                  5,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:caseoh/caseoh-caseoh-driv-2026w48",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 6.9s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
+                  "outcome": "already_refused",
+                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "rayasianboy@vod2919219781",
+                  "outcome": "already_refused",
+                  "why": "2026-11-30: director judged: not a story \u2014 Both clips are IRL walk-throughs of the same Taiwan car meet, but neither one gives a stranger anything to follow or enjoy. The t"
+                },
+                {
+                  "cluster": "scout:alanzoka+avoidingthepuddle+ohnepixel/alanzoka-avoiding",
+                  "outcome": "narrative_failed",
+                  "why": "scores [79, 78, 78] after 2 revision(s) \u2014 @2s missing_context: The first clip's audio is about scrolling and ingesting everything about a person, and Mandy is never named aloud. Start on the doorway/phone moment or add a line like 'Mandy, GTA 6's new NPC' so the ; @39s pacing: The 'Six days later, a"
+                },
+                {
+                  "cluster": "pokimane@momentfaintbrainydonutvotenay-yqjuck9sq4d4zcc1",
+                  "outcome": "already_refused",
+                  "why": "2026-11-06: its VOD is unavailable: preflight:source only 5.3s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "xqc@vod2943687503/xqc-about-content-2026w48",
+                  "outcome": "narrative_failed",
+                  "why": "scores [58, 62, 66] after 2 revision(s) \u2014 @42s other: The cut ends on the fragment 'I mean, what we doing here? It takes.' Trim the end of the second clip to finish on the complete 'you're fucking weird' line, around 37-38s.; @0s missing_context: The video opens on 'I really thought he would go woke"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.58,
+              "why": "GTA 6 flying car glitch",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "Car launches airborne, shocked streamer ",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Anjelica_Asa Asa Asks How Much This Flying Car Weighs"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The streamer fills most of the frame and the game footage is small, so the flying car is never visible.",
+                "The word captions sit close to the hook caption and the chest area, which is slightly cluttered."
+              ]
+            }
+          },
+          "took_s": 132.1
+        },
+        {
+          "slug": "clip-20261201-3",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "visible crash, physical fail",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "GTA 6 motorcycle crash, wasted, visible ",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 27.0
+        },
+        {
+          "slug": "clip-20261201-4",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: audio dead for 3.0s at 33.8s; render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about a third of the canvas height, with a la",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "GTA victim, vague moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "GTA 6 car stolen, dark, vague",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Chloeyummyyy Loses Her Porsche In GTA And Can't Believe Who Shot Her"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "audio dead for 3.0s at 33.8s",
+                "render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about a third of the canvas height, with a large blurred area above and below. This i",
+                "From 2.5s to 32.5s the game footage is extremely dark. The subject, a character walking on a dark road, is tiny and bare",
+                "From 37.5s the facecam is shown as a small inset with black bars on the sides and a blurred background. The streamer is ",
+                "The framing is inconsistent: the game feed uses a wide letterbox in the first half and the facecam uses a pillarboxed 4:",
+                "The 'I JUST FUCKING' caption at 42.5s sits at the bottom edge of the strip, partly over the facecam frame."
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "audio dead for 3.0s at 33.8s",
+                "render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source",
+                "vision: From about 37s to the end (about 25s of the 60s), the top of the sharp region is an empty wall and bed with a black bar ",
+                "vision: The streamer is small and off-centre in those late frames, with a lot of dead space around her.",
+                "vision: The gameplay panel from about 2s to 32s is very dark and low-contrast, and the robbery action is tiny and hard to read o"
+              ]
+            }
+          },
+          "took_s": 252.1
+        },
+        {
+          "slug": "clip-20261201-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about one third of the canvas height, not the roughly three quarters expected. The re; vision: The game character is small and far from the camera, and the s",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261201-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, unknown reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA6 walkthrough, vague banter, no clear",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Joe Joe_Bartolozzi Reacts In Total Shock To This Moment \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about one third of the canvas height, not the roughly three quarters expected. The re",
+                "The game character is small and far from the camera, and the streamer facecam is tiny and unreadable on a phone. The ren",
+                "The clip shows a GTA character walking through rooms and a pause menu. The reaction promised by the hook and title ('can",
+                "Several frames are very dark or show a pause menu or map overlay, so the action is hard to follow.",
+                "The hook text sits over the blurred area and the in-game subtitles are small and cramped, so the framing looks like a re"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: Word captions are garbled: at 10.0s the line reads 'of lago Sorry', and at 11.5s and 13.0s it reads 'sex That's lago', w",
+                "vision: The caption at 6.9s is clipped at the right edge ('rough gay showe').",
+                "vision: The word captions sit directly on top of the game's own subtitles in the bottom third (3.8s, 5.4s, 10.0s, 14.6s), so two",
+                "vision: The hook text overlaps the game's 'OCEAN BEACH' and menu text at 8.4s and 16.1s, which makes that area messy.",
+                "vision: The streamer facecam is tiny in the corner. The title promises a shock reaction, but the frame is mostly the back of a c"
+              ]
+            }
+          },
+          "took_s": 172.8
+        },
+        {
+          "slug": "clip-20261201-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "tire mishap, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA6 scooter crash, visible physical com",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Baupenner Can't Believe What Just Happened With The Tire \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "Minor: small burned-in stream captions are faintly visible behind the word captions at about 7.4s and 8.7s",
+                "Minor: the hook line and the word captions stack close together, which looks a little crowded"
+              ]
+            }
+          },
+          "took_s": 159.2
         }
       ]
     }
