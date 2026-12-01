@@ -34,6 +34,7 @@ Every candidate must then clear, before it is kept:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 
 try:
@@ -46,7 +47,9 @@ except ImportError:  # run as a script: the repo root is not on the path
     from shared.jsonreply import one_object  # noqa: E402
 import os
 import re
+import shutil
 import sys
+import tempfile
 import time
 import urllib.request
 import urllib.error
@@ -86,7 +89,15 @@ WB_SOURCE = {"name": "World Development Indicators",
 WB_SOURCES = {2: "World Development Indicators",
               16: "Health Nutrition and Population Statistics",
               12: "Education Statistics",
-              75: "Environment, Social and Governance Data"}
+              75: "Environment, Social and Governance Data",
+              # 2026-12-01: the four above ran dry a second time ten days
+              # after they were opened (run 46573466782: "themes
+              # available: learning(2)", 144 used + 67 unusable). These
+              # three carry the doctrine's own subjects -- people, women,
+              # the planet's goals -- under the same SP./SH./SE./EN. codes.
+              14: "Gender Statistics",
+              40: "Population estimates and projections",
+              46: "Sustainable Development Goals"}
 OWID_SOURCE = {"publisher": "Our World in Data",
                "officiality": "secondary"}
 
@@ -284,8 +295,14 @@ def wb_indicators() -> list[dict]:
                 if page >= int(js[0].get("pages", 1)):
                     break
                 page += 1
+            # The run log says which databases ANSWERED and with how much
+            # -- a source id that is wrong or down contributes nothing, and
+            # that has to be visible, not a smaller "themes available".
+            n = sum(1 for i in out if i["source"] == source)
+            print(f"    [catalogue] {WB_SOURCES.get(source, source)}: "
+                  f"{n} new indicator(s)")
         return out
-    return _cached("wb_indicators_v2.json", load) or []
+    return _cached("wb_indicators_v3.json", load) or []
 
 
 def _wb_q(spec: dict) -> str:
@@ -502,21 +519,37 @@ def _fmt(v: float) -> str:
 
 
 def _say(ds: dict) -> str:
+    """The deterministic line for one beat: ONE number and what it means
+    (`shared.narration.MAX_NUMBERS`), never a readout. Until 2026-12-01 this
+    read both ends of the series ("1980: 18.3. 2024: 84.2 -- 4.6 times
+    higher"), which the posting run holds as `not_current` on every run and
+    the retell may not fix (the gate would hold it anyway) -- four forged
+    stories sat in the queue that way, held eight times a day."""
     p, u = ds["points"], (ds["unit"] or "").strip()
-    u = f" {u}" if u and len(u) < 22 else ""
+    # a unit with a digit in it ("per 1,000 people") is read as a second
+    # number by `narration.problems`, so the line says the value alone
+    u = f" {u}" if u and len(u) < 22 and not re.search(r"\d", u) else ""
     if ds["insight_type"] == "trend":
         a, b = p[0], p[-1]
         if a["value"] and b["value"]:
             x = b["value"] / a["value"]
-            move = (f"{x:.1f} times higher" if x >= 1.15
-                    else f"down to {abs(x)*100:.0f} percent of that"
-                    if x <= 0.87 else "barely moved")
-            # inside the pace budget (shared/pacing.py): one sentence, the
-            # two numbers and the move
-            return (f"{a['label']}: {_fmt(a['value'])}{u}. {b['label']}: "
-                    f"{_fmt(b['value'])}{u} — {move}.")
-    return (f"{p[0]['label']} leads at {_fmt(p[0]['value'])}{u}; "
-            f"{p[-1]['label']} is {_fmt(p[-1]['value'])}{u}.")
+            if x >= 1.15:
+                return (f"By {b['label']} it had climbed to {_fmt(b['value'])}"
+                        f"{u}, several times what it was in {a['label']}."
+                        if x >= 2 else
+                        f"By {b['label']} it had climbed to {_fmt(b['value'])}"
+                        f"{u}, well above where {a['label']} left it.")
+            if x <= 0.87:
+                return (f"By {b['label']} it had fallen to {_fmt(b['value'])}"
+                        f"{u}, a fraction of what {a['label']} saw.")
+            return (f"From {a['label']} to {b['label']} it barely moved, "
+                    f"ending at {_fmt(b['value'])}{u}.")
+    # a ranking: the leader's number, the rest named, not numbered
+    # (fetch_rank only keeps a top five whose leader is at least twice its
+    # fifth, so "far ahead" is the data's own claim)
+    others = ", ".join(q["label"] for q in p[1:3])
+    return (f"{p[0]['label']} is out in front at {_fmt(p[0]['value'])}{u}, "
+            f"far ahead of {others} and the rest.")
 
 
 def _fallback_words(dss: list[dict]) -> dict:
@@ -530,19 +563,21 @@ def _fallback_words(dss: list[dict]) -> dict:
     d0 = max(dss, key=_drama)
     p = d0["points"]
     subj = re.split(r"[,:(]", d0["title"])[0].strip().rstrip(".")[:46]
+    # The hook says what the numbers MEAN, never two of them (the hook
+    # floor refuses "a stat sheet" and a decimal); the title carries the
+    # one number the premise floor may want.
     if d0["insight_type"] == "trend" and p[0]["value"]:
         x = p[-1]["value"] / p[0]["value"]
         title = (f"{subj} Is {x:.1f}x Higher Than In {p[0]['label']}"
                  if x >= 1 else
                  f"{subj} Fell {100 - x * 100:.0f}% Since {p[0]['label']}")
-        hook = (f"In {p[0]['label']} it was {_fmt(p[0]['value'])}. "
-                f"Now it's {_fmt(p[-1]['value'])}, and almost nobody noticed.")
+        hook = (f"{subj} did not just grow. It took off."
+                if x >= 1 else f"{subj} did not just dip. It collapsed.")
     else:
         x = p[0]["value"] / max(abs(p[2]["value"]), 1e-9)
         title = f"{p[0]['label']} Beats Everyone On {subj} — By {x:.1f}x"
-        hook = (f"You'd guess {p[2]['label']} leads on {subj.lower()}. "
-                f"It's {p[0]['label']} — {_fmt(p[0]['value'])} to "
-                f"{_fmt(p[2]['value'])}.")
+        hook = (f"{p[2]['label']} does not lead on {subj.lower()}. "
+                f"{p[0]['label']} does, by a mile.")
     return {"title": title[:95], "hook": hook,
             "closing": "The numbers were public the whole time.",
             "question": "",
@@ -938,19 +973,53 @@ def _words_that_clear_the_bar(dss: list[dict]) -> tuple[dict | None, str]:
             pass
         # PACE (operator, 2026-10-05: "15 seconds per beat is far too long").
         # The budget is the registry's; a line over it is fed back, not banked.
-        reasons += [f"pace: {r}" for r in _pace.problems(
-            {"hook": w.get("hook"), "closing": w.get("closing"),
-             "question": w.get("question"),
-             "segments": [{"say": x} for x in (w.get("says") or [])]})]
+        draft = _draft(dss, w)
+        reasons += [f"pace: {r}" for r in _pace.problems(draft)]
+        # ONE NUMBER A BEAT (operator, 2026-10-09: "this whole thing is just
+        # us reading off numbers to people"). The posting run holds a
+        # readout as `not_current` and its retell may not touch a story
+        # the gate holds -- so a readout banked here could never post.
+        # Fed back, like the rest.
+        reasons += [f"narration: {r}" for r in _narration.problems(draft)]
+        # ONE THESIS (editorial_gate.beats_support_one_thesis): every beat
+        # continues the headline's story. Asked only once everything else
+        # clears, as the publish gate does, to spend the judge on a story
+        # that could pass; its answer travels with the words (`_judged`)
+        # so the run does not ask again.
+        thesis = None
+        if v["ok"] and not reasons:
+            thesis = eg.beats_support_one_thesis(draft, use_llm=True)
+            reasons += [f"thesis: {r}" for r in thesis["reasons"]]
         if v["ok"] and not reasons:
             if idea:
                 w["_idea"] = {k: idea[k] for k in (
                     "belief", "surprise", "stakes", "visual_proof", "promise",
                     "payoff", "hook", "angle", "hooks")}
+            w["_judged"] = {k: j for k, j in (("premise", v), ("thesis", thesis))
+                            if eg._brain_said(j)}
             return w, f"brain(attempt {attempt + 1}, judge {v['judge']})"
         last = "; ".join(reasons)[:300]
         print(f"    [words] rejected: {last[:140]}")
     return _fallback_words(dss), "deterministic"
+
+
+def _say_for(i: int, d: dict, says: list) -> str:
+    """Beat i's narration: the brain's line, else the deterministic one."""
+    return str(says[i]).strip() if i < len(says) and says[i] else _say(d)
+
+
+def _draft(dss: list[dict], w: dict) -> dict:
+    """The story as the gate will read it, from a brain's answer: the same
+    title, hook, closing, question and per-beat topic/say `compose` stores,
+    so what is judged here is what is banked."""
+    says = w.get("says") or []
+    return {"title": str(w.get("title", "")).strip(),
+            "hook": str(w.get("hook", "")).strip(),
+            "closing": str(w.get("closing") or "").strip(),
+            "question": str(w.get("question") or "").strip(),
+            "segments": [{"topic": d["title"][:40], "key": d["key"],
+                          "say": _say_for(i, d, says)}
+                         for i, d in enumerate(dss)]}
 
 
 def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
@@ -972,7 +1041,7 @@ def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
     scenes = words.get("scenes") or []
     segs = []
     for i, d in enumerate(dss):
-        say = str(says[i]).strip() if i < len(says) and says[i] else _say(d)
+        say = _say_for(i, d, says)
         seg = {"source": "offline", "key": d["key"],
                "params": {"file": f"{d['key']}.json"},
                "insight_type": d["insight_type"],
@@ -1003,6 +1072,8 @@ def compose(dss: list[dict], used_slugs: set[str]) -> dict | None:
             "question": str(words.get("question") or "").strip(),
             "segments": segs, "_datasets": dss,
             **({"brief": words["_idea"]} if words.get("_idea") else {}),
+            # what a brain already said about these words, for the gate
+            "_judged": dict(words.get("_judged") or {}),
             "words_by": words_by}
 
 
@@ -1022,19 +1093,68 @@ def _builds(story: dict) -> bool:
     return True
 
 
-def _passes_editorial(story: dict) -> tuple[bool, list[str]]:
-    """Provenance is checked against the datasets IN HAND (they aren't on disk
-    yet on a dry run); the premise bar runs exactly as it will at publish."""
+@contextlib.contextmanager
+def _datasets_on_disk(dss: list[dict]):
+    """The publish gate reads a beat's data from its FILE under
+    `editorial_gate.DATA_DIR`; the forge judges a story before it has
+    written one. For the length of the verdict, the datasets in hand are
+    where the gate looks -- a dry run writes nothing anywhere else."""
     from scripts import editorial_gate as eg
+    tmp = Path(tempfile.mkdtemp(prefix="forge-gate-"))
+    saved = eg.DATA_DIR
+    try:
+        for d in dss:
+            (tmp / f"{d['key']}.json").write_text(json.dumps(
+                {k: v for k, v in d.items() if not k.startswith("_")}))
+        eg.DATA_DIR = tmp
+        yield tmp
+    finally:
+        eg.DATA_DIR = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _passes_editorial(story: dict) -> tuple[bool, list[str]]:
+    """THE PUBLISH GATE, before a story is banked.
+
+    Until 2026-12-01 this checked provenance and the premise and nothing
+    else, while the posting run holds a story on its data, premise,
+    distinct beats, on-screen numbers, thesis, pace, length, the hook floor
+    and a narration readout (`post_stories`: `pre_render_verdict` via
+    `judged`, `narration.problems`, `currency.problems`). Every story the
+    forge kept that cleared here and not there -- the deterministic
+    fallback's two-number readouts, the cross-theme anthologies the thesis
+    judge holds ("Pakistan Has More Teachers Than America" / "Military
+    expenditure") -- sat in the queue held on every run and never posted:
+    12 straight runs, 11-29 to 12-01, 82 held, 0 posted, with every brain
+    answering. A story the gate would hold is not supply; it gives its
+    data back (`release`) for different words next time.
+
+    One policy, in one place: this calls the posting run's own functions
+    on the datasets in hand, with the brain verdicts the retry loop already
+    earned (`_judged`) so the judges are not asked twice; what a brain said
+    is kept on the story (`editorial_gate.remember`) for the run to honour.
+    """
+    from scripts import editorial_gate as eg
+    from shared import hook_doctrine as _hd
     bad = []
     for ds in story["_datasets"]:
         s = ds.get("source") or {}
         if str(s.get("officiality", "")).lower() not in eg.REAL_OFFICIALITY:
-            bad.append(f"{ds['key']}: officiality={s.get('officiality')}")
+            bad.append(f"data: {ds['key']}: officiality={s.get('officiality')}")
         if not s.get("publisher") or not s.get("access_date"):
-            bad.append(f"{ds['key']}: incomplete provenance")
-    prem = eg.premise_ok(story, use_llm=True)
-    return (not bad and prem["ok"]), bad + [f"premise: {r}" for r in prem["reasons"]]
+            bad.append(f"data: {ds['key']}: incomplete provenance")
+    with _datasets_on_disk(story["_datasets"]):
+        v = eg.pre_render_verdict(story, use_llm=True,
+                                  memo=story.get("_judged") or None)
+    story["_verdict"] = v
+    reasons = bad + [str(r) for r in v["reasons"]]
+    floor = _hd.floor(story.get("hook", ""))
+    if floor:
+        reasons.append(f"hook: {'; '.join(floor)}")
+    told = _narration.problems(story)
+    reasons += [f"narration: {r}" for r in told]
+    ok = not bad and bool(v["ok"]) and not floor and not told
+    return ok, reasons
 
 
 def _too_similar(story: dict, cfg: dict) -> str | None:
@@ -1085,6 +1205,25 @@ def _save_used(used_inds: set, unusable: set, updated: str,
          "updated": updated}, indent=1))
 
 
+def _phantom_used(used_inds: set, used_keys: set) -> set:
+    """Indicators in `used` whose data is in NO story and NO dataset file.
+
+    `used` means "its data is in a story". Until 2026-11-28 a story the
+    gate held wrote its indicators down as used too, and on 2026-12-01
+    twenty-two of the 144 used indicators backed nothing on disk while the
+    catalogue was down to two usable series. A series no story holds is
+    not spent; it goes back in the well."""
+    out = set()
+    for iid in used_inds:
+        keys = {_snake(f"{iid}_trend"), _snake(f"{iid}_rank")}
+        if keys & used_keys:
+            continue
+        if any((DATA_DIR / f"{k}.json").exists() for k in keys):
+            continue
+        out.add(iid)
+    return out
+
+
 def _stable_hash(text: str) -> int:
     """A deterministic small integer for a string.
 
@@ -1130,6 +1269,13 @@ def forge(count: int, dry_run: bool = False) -> int:
     used_keys = {seg.get("key") for s in cfg.get("stories", [])
                  for seg in s.get("segments", [])}
     used_slugs = {s["slug"] for s in cfg.get("stories", [])}
+    phantom = _phantom_used(used_inds, used_keys)
+    if phantom:
+        print(f"[forge] {len(phantom)} indicator(s) were written down as used "
+              f"but back no story and no dataset — back in the well: "
+              f"{', '.join(sorted(phantom)[:6])}"
+              f"{'…' if len(phantom) > 6 else ''}")
+        used_inds -= phantom
     countries = wb_countries()
     if not countries:
         # No country list means the World Bank is not answering. Nothing
@@ -1172,7 +1318,11 @@ def forge(count: int, dry_run: bool = False) -> int:
             return False
         ok, why = _passes_editorial(story)
         if not ok:
-            print(f"[{label}] HELD by editorial gate: {why[:2]}")
+            # The gate that would hold it at publish holds it here, and the
+            # log says whose words these were: a run whose every story
+            # falls to "deterministic" has no brain, and that is the fault.
+            print(f"[{label}] HELD by the publish gate "
+                  f"({story.get('words_by')}): {why[:2]}")
             release(dss)
             return False
         if not _builds(story):
@@ -1197,6 +1347,10 @@ def forge(count: int, dry_run: bool = False) -> int:
                 out = {k: v for k, v in d.items() if not k.startswith("_")}
                 (DATA_DIR / f"{d['key']}.json").write_text(
                     json.dumps(out, indent=2))
+            # What the brain said about these words goes with them, so the
+            # posting run's `judged()` honours it instead of asking again.
+            from scripts import editorial_gate as _eg
+            _eg.remember(story, story.get("_verdict") or {})
             entry = {k: v for k, v in story.items() if not k.startswith("_")}
             cfg.setdefault("stories", []).append(entry)
             from shared.fsutil import write_json_if_changed
