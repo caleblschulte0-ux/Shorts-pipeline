@@ -24074,6 +24074,25 @@
         "end": 16.1
       },
       "director_cut": true
+    },
+    "rejected-respectfulencouragingdragonflypunchtrees-xcrsr9nn9fgqlrbf": {
+      "source_url": "https://www.twitch.tv/rubius/clip/RespectfulEncouragingDragonflyPunchTrees-XCRsR9nN9FGQLrBF",
+      "streamer": "rubius",
+      "title": "Rubius Reacts To This Insane Moment And Can't Believe It",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin letterboxed strip, roughly a third of the canvas height, with a large blurred area above and; vision: The subject is a small seaplane far in the distance on an empty beach. It is hard to read on a phone, and no clear actio; vision: The streamer facecam is tiny, tu",
+      "ts": "2026-12-01T11:38:14.274348+00:00"
+    },
+    "clip-20261201-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/GiantConcernedReindeerHeyGuys-BkGz-uZTJSswHazz",
+      "story_key": null,
+      "streamer": "joe_bartolozzi",
+      "title": "Joe_Bartolozzi Gets Run Over And Can't Believe How Terrible This City Is",
+      "kind": "twitch_clip",
+      "ts": "2026-12-01T11:42:21.881061+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
