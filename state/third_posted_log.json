@@ -23918,6 +23918,25 @@
         "end": 40.0
       },
       "director_cut": true
+    },
+    "rejected-mushyramshacklewaterfunrun-fztfk7m2t1mamzyc": {
+      "source_url": "https://www.twitch.tv/nickeh30/clip/MushyRamshackleWaterFunRun-Fztfk7M2t1maMZyc",
+      "streamer": "nickeh30",
+      "title": "NickEh30's thoughts on GTA 6 after completing it in 128 hours",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Talking over credits; no event)",
+      "ts": "2026-12-01T00:03:45.445144+00:00"
+    },
+    "clip-20261201-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/hachubby/clip/PopularShyJuicePhilosoraptor-AAV5jrRv32398a2L",
+      "story_key": null,
+      "streamer": "hachubby",
+      "title": "Hachubby Meets A Friendly Japanese Man Who Invites Her To Breakfast",
+      "kind": "twitch_clip",
+      "ts": "2026-12-01T00:09:48.862842+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
