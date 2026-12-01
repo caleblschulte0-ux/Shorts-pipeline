@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-01T12:40:44.630988+00:00",
+  "fetched_at": "2026-12-01T12:44:41.932592+00:00",
   "videos": [
     {
       "video_id": "CQpMuXedtow",
@@ -579,7 +579,7 @@
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 1.74
+      "views_per_hour": 1.73
     },
     {
       "video_id": "ZdFCO0O78jk",
@@ -615,7 +615,7 @@
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.64
+      "views_per_hour": 0.63
     },
     {
       "video_id": "jfCQ4MRbpXE",
@@ -4468,550 +4468,6 @@
       "early_retention": 0.949
     },
     {
-      "video_id": "bBYvJEbsRO8",
-      "url": "https://youtube.com/shorts/bBYvJEbsRO8",
-      "catalog_id": "clip-20261117-1",
-      "streamer": "ishowspeed",
-      "series": "wholesome",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "Speed talks to Obama in Indonesian",
-      "source_views": 11782,
-      "banger": 0.3,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Ishowspeed Shows Obama He Speaks Indonesian \ud83d\ude33",
-      "published_at": "2026-11-17T17:00:41Z",
-      "age_hours": 331.7,
-      "views": 68,
-      "engaged_views": 23,
-      "likes": 2,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 0.21,
-      "average_view_percentage": 69.3,
-      "average_view_duration_s": 25.0,
-      "estimated_minutes_watched": 10.0,
-      "shares": 0,
-      "subscribers_gained": 0,
-      "retention_curve": [
-        [
-          0.01,
-          1.391,
-          0.629
-        ],
-        [
-          0.02,
-          1.348,
-          0.604
-        ],
-        [
-          0.03,
-          1.304,
-          0.58
-        ],
-        [
-          0.04,
-          1.13,
-          0.559
-        ],
-        [
-          0.05,
-          1.087,
-          0.542
-        ],
-        [
-          0.06,
-          1.087,
-          0.529
-        ],
-        [
-          0.07,
-          1.0,
-          0.52
-        ],
-        [
-          0.08,
-          1.0,
-          0.513
-        ],
-        [
-          0.09,
-          1.0,
-          0.51
-        ],
-        [
-          0.1,
-          1.0,
-          0.507
-        ],
-        [
-          0.11,
-          1.0,
-          0.506
-        ],
-        [
-          0.12,
-          1.0,
-          0.505
-        ],
-        [
-          0.13,
-          1.0,
-          0.505
-        ],
-        [
-          0.14,
-          1.0,
-          0.505
-        ],
-        [
-          0.15,
-          1.0,
-          0.506
-        ],
-        [
-          0.16,
-          0.957,
-          0.507
-        ],
-        [
-          0.17,
-          0.957,
-          0.508
-        ],
-        [
-          0.18,
-          0.957,
-          0.51
-        ],
-        [
-          0.19,
-          0.87,
-          0.511
-        ],
-        [
-          0.2,
-          0.87,
-          0.513
-        ],
-        [
-          0.21,
-          0.87,
-          0.514
-        ],
-        [
-          0.22,
-          0.826,
-          0.516
-        ],
-        [
-          0.23,
-          0.826,
-          0.517
-        ],
-        [
-          0.24,
-          0.826,
-          0.519
-        ],
-        [
-          0.25,
-          0.826,
-          0.52
-        ],
-        [
-          0.26,
-          0.783,
-          0.522
-        ],
-        [
-          0.27,
-          0.783,
-          0.523
-        ],
-        [
-          0.28,
-          0.783,
-          0.525
-        ],
-        [
-          0.29,
-          0.783,
-          0.526
-        ],
-        [
-          0.3,
-          0.783,
-          0.528
-        ],
-        [
-          0.31,
-          0.783,
-          0.53
-        ],
-        [
-          0.32,
-          0.783,
-          0.532
-        ],
-        [
-          0.33,
-          0.783,
-          0.534
-        ],
-        [
-          0.34,
-          0.783,
-          0.536
-        ],
-        [
-          0.35,
-          0.783,
-          0.537
-        ],
-        [
-          0.36,
-          0.783,
-          0.539
-        ],
-        [
-          0.37,
-          0.783,
-          0.541
-        ],
-        [
-          0.38,
-          0.739,
-          0.543
-        ],
-        [
-          0.39,
-          0.739,
-          0.544
-        ],
-        [
-          0.4,
-          0.739,
-          0.546
-        ],
-        [
-          0.41,
-          0.739,
-          0.548
-        ],
-        [
-          0.42,
-          0.739,
-          0.55
-        ],
-        [
-          0.43,
-          0.739,
-          0.553
-        ],
-        [
-          0.44,
-          0.739,
-          0.555
-        ],
-        [
-          0.45,
-          0.739,
-          0.558
-        ],
-        [
-          0.46,
-          0.739,
-          0.562
-        ],
-        [
-          0.47,
-          0.652,
-          0.567
-        ],
-        [
-          0.48,
-          0.652,
-          0.571
-        ],
-        [
-          0.49,
-          0.652,
-          0.577
-        ],
-        [
-          0.5,
-          0.609,
-          0.584
-        ],
-        [
-          0.51,
-          0.609,
-          0.591
-        ],
-        [
-          0.52,
-          0.609,
-          0.599
-        ],
-        [
-          0.53,
-          0.609,
-          0.609
-        ],
-        [
-          0.54,
-          0.609,
-          0.619
-        ],
-        [
-          0.55,
-          0.609,
-          0.631
-        ],
-        [
-          0.56,
-          0.609,
-          0.644
-        ],
-        [
-          0.57,
-          0.609,
-          0.658
-        ],
-        [
-          0.58,
-          0.609,
-          0.673
-        ],
-        [
-          0.59,
-          0.609,
-          0.688
-        ],
-        [
-          0.6,
-          0.609,
-          0.704
-        ],
-        [
-          0.61,
-          0.609,
-          0.719
-        ],
-        [
-          0.62,
-          0.609,
-          0.734
-        ],
-        [
-          0.63,
-          0.609,
-          0.749
-        ],
-        [
-          0.64,
-          0.609,
-          0.763
-        ],
-        [
-          0.65,
-          0.609,
-          0.776
-        ],
-        [
-          0.66,
-          0.565,
-          0.788
-        ],
-        [
-          0.67,
-          0.565,
-          0.799
-        ],
-        [
-          0.68,
-          0.565,
-          0.809
-        ],
-        [
-          0.69,
-          0.565,
-          0.818
-        ],
-        [
-          0.7,
-          0.565,
-          0.826
-        ],
-        [
-          0.71,
-          0.565,
-          0.833
-        ],
-        [
-          0.72,
-          0.565,
-          0.839
-        ],
-        [
-          0.73,
-          0.565,
-          0.844
-        ],
-        [
-          0.74,
-          0.565,
-          0.849
-        ],
-        [
-          0.75,
-          0.565,
-          0.852
-        ],
-        [
-          0.76,
-          0.565,
-          0.855
-        ],
-        [
-          0.77,
-          0.522,
-          0.857
-        ],
-        [
-          0.78,
-          0.522,
-          0.859
-        ],
-        [
-          0.79,
-          0.522,
-          0.86
-        ],
-        [
-          0.8,
-          0.522,
-          0.861
-        ],
-        [
-          0.81,
-          0.478,
-          0.861
-        ],
-        [
-          0.82,
-          0.478,
-          0.86
-        ],
-        [
-          0.83,
-          0.478,
-          0.86
-        ],
-        [
-          0.84,
-          0.478,
-          0.859
-        ],
-        [
-          0.85,
-          0.478,
-          0.858
-        ],
-        [
-          0.86,
-          0.478,
-          0.858
-        ],
-        [
-          0.87,
-          0.478,
-          0.857
-        ],
-        [
-          0.88,
-          0.478,
-          0.857
-        ],
-        [
-          0.89,
-          0.478,
-          0.856
-        ],
-        [
-          0.9,
-          0.478,
-          0.856
-        ],
-        [
-          0.91,
-          0.478,
-          0.857
-        ],
-        [
-          0.92,
-          0.478,
-          0.858
-        ],
-        [
-          0.93,
-          0.478,
-          0.859
-        ],
-        [
-          0.94,
-          0.391,
-          0.861
-        ],
-        [
-          0.95,
-          0.391,
-          0.864
-        ],
-        [
-          0.96,
-          0.391,
-          0.867
-        ],
-        [
-          0.97,
-          0.391,
-          0.87
-        ],
-        [
-          0.98,
-          0.391,
-          0.873
-        ],
-        [
-          0.99,
-          0.391,
-          0.877
-        ],
-        [
-          1.0,
-          0.391,
-          0.88
-        ]
-      ],
-      "early_retention": 0.719
-    },
-    {
       "video_id": "OZSGoigwoEg",
       "url": "https://youtube.com/shorts/OZSGoigwoEg",
       "catalog_id": "clip-20261105-1",
@@ -5554,6 +5010,550 @@
         ]
       ],
       "early_retention": 0.789
+    },
+    {
+      "video_id": "bBYvJEbsRO8",
+      "url": "https://youtube.com/shorts/bBYvJEbsRO8",
+      "catalog_id": "clip-20261117-1",
+      "streamer": "ishowspeed",
+      "series": "wholesome",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "clip",
+      "hook": "Speed talks to Obama in Indonesian",
+      "source_views": 11782,
+      "banger": 0.3,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Ishowspeed Shows Obama He Speaks Indonesian \ud83d\ude33",
+      "published_at": "2026-11-17T17:00:41Z",
+      "age_hours": 331.7,
+      "views": 68,
+      "engaged_views": 23,
+      "likes": 2,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 0.2,
+      "average_view_percentage": 69.3,
+      "average_view_duration_s": 25.0,
+      "estimated_minutes_watched": 10.0,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "retention_curve": [
+        [
+          0.01,
+          1.391,
+          0.629
+        ],
+        [
+          0.02,
+          1.348,
+          0.604
+        ],
+        [
+          0.03,
+          1.304,
+          0.58
+        ],
+        [
+          0.04,
+          1.13,
+          0.559
+        ],
+        [
+          0.05,
+          1.087,
+          0.542
+        ],
+        [
+          0.06,
+          1.087,
+          0.529
+        ],
+        [
+          0.07,
+          1.0,
+          0.52
+        ],
+        [
+          0.08,
+          1.0,
+          0.513
+        ],
+        [
+          0.09,
+          1.0,
+          0.51
+        ],
+        [
+          0.1,
+          1.0,
+          0.507
+        ],
+        [
+          0.11,
+          1.0,
+          0.506
+        ],
+        [
+          0.12,
+          1.0,
+          0.505
+        ],
+        [
+          0.13,
+          1.0,
+          0.505
+        ],
+        [
+          0.14,
+          1.0,
+          0.505
+        ],
+        [
+          0.15,
+          1.0,
+          0.506
+        ],
+        [
+          0.16,
+          0.957,
+          0.507
+        ],
+        [
+          0.17,
+          0.957,
+          0.508
+        ],
+        [
+          0.18,
+          0.957,
+          0.51
+        ],
+        [
+          0.19,
+          0.87,
+          0.511
+        ],
+        [
+          0.2,
+          0.87,
+          0.513
+        ],
+        [
+          0.21,
+          0.87,
+          0.514
+        ],
+        [
+          0.22,
+          0.826,
+          0.516
+        ],
+        [
+          0.23,
+          0.826,
+          0.517
+        ],
+        [
+          0.24,
+          0.826,
+          0.519
+        ],
+        [
+          0.25,
+          0.826,
+          0.52
+        ],
+        [
+          0.26,
+          0.783,
+          0.522
+        ],
+        [
+          0.27,
+          0.783,
+          0.523
+        ],
+        [
+          0.28,
+          0.783,
+          0.525
+        ],
+        [
+          0.29,
+          0.783,
+          0.526
+        ],
+        [
+          0.3,
+          0.783,
+          0.528
+        ],
+        [
+          0.31,
+          0.783,
+          0.53
+        ],
+        [
+          0.32,
+          0.783,
+          0.532
+        ],
+        [
+          0.33,
+          0.783,
+          0.534
+        ],
+        [
+          0.34,
+          0.783,
+          0.536
+        ],
+        [
+          0.35,
+          0.783,
+          0.537
+        ],
+        [
+          0.36,
+          0.783,
+          0.539
+        ],
+        [
+          0.37,
+          0.783,
+          0.541
+        ],
+        [
+          0.38,
+          0.739,
+          0.543
+        ],
+        [
+          0.39,
+          0.739,
+          0.544
+        ],
+        [
+          0.4,
+          0.739,
+          0.546
+        ],
+        [
+          0.41,
+          0.739,
+          0.548
+        ],
+        [
+          0.42,
+          0.739,
+          0.55
+        ],
+        [
+          0.43,
+          0.739,
+          0.553
+        ],
+        [
+          0.44,
+          0.739,
+          0.555
+        ],
+        [
+          0.45,
+          0.739,
+          0.558
+        ],
+        [
+          0.46,
+          0.739,
+          0.562
+        ],
+        [
+          0.47,
+          0.652,
+          0.567
+        ],
+        [
+          0.48,
+          0.652,
+          0.571
+        ],
+        [
+          0.49,
+          0.652,
+          0.577
+        ],
+        [
+          0.5,
+          0.609,
+          0.584
+        ],
+        [
+          0.51,
+          0.609,
+          0.591
+        ],
+        [
+          0.52,
+          0.609,
+          0.599
+        ],
+        [
+          0.53,
+          0.609,
+          0.609
+        ],
+        [
+          0.54,
+          0.609,
+          0.619
+        ],
+        [
+          0.55,
+          0.609,
+          0.631
+        ],
+        [
+          0.56,
+          0.609,
+          0.644
+        ],
+        [
+          0.57,
+          0.609,
+          0.658
+        ],
+        [
+          0.58,
+          0.609,
+          0.673
+        ],
+        [
+          0.59,
+          0.609,
+          0.688
+        ],
+        [
+          0.6,
+          0.609,
+          0.704
+        ],
+        [
+          0.61,
+          0.609,
+          0.719
+        ],
+        [
+          0.62,
+          0.609,
+          0.734
+        ],
+        [
+          0.63,
+          0.609,
+          0.749
+        ],
+        [
+          0.64,
+          0.609,
+          0.763
+        ],
+        [
+          0.65,
+          0.609,
+          0.776
+        ],
+        [
+          0.66,
+          0.565,
+          0.788
+        ],
+        [
+          0.67,
+          0.565,
+          0.799
+        ],
+        [
+          0.68,
+          0.565,
+          0.809
+        ],
+        [
+          0.69,
+          0.565,
+          0.818
+        ],
+        [
+          0.7,
+          0.565,
+          0.826
+        ],
+        [
+          0.71,
+          0.565,
+          0.833
+        ],
+        [
+          0.72,
+          0.565,
+          0.839
+        ],
+        [
+          0.73,
+          0.565,
+          0.844
+        ],
+        [
+          0.74,
+          0.565,
+          0.849
+        ],
+        [
+          0.75,
+          0.565,
+          0.852
+        ],
+        [
+          0.76,
+          0.565,
+          0.855
+        ],
+        [
+          0.77,
+          0.522,
+          0.857
+        ],
+        [
+          0.78,
+          0.522,
+          0.859
+        ],
+        [
+          0.79,
+          0.522,
+          0.86
+        ],
+        [
+          0.8,
+          0.522,
+          0.861
+        ],
+        [
+          0.81,
+          0.478,
+          0.861
+        ],
+        [
+          0.82,
+          0.478,
+          0.86
+        ],
+        [
+          0.83,
+          0.478,
+          0.86
+        ],
+        [
+          0.84,
+          0.478,
+          0.859
+        ],
+        [
+          0.85,
+          0.478,
+          0.858
+        ],
+        [
+          0.86,
+          0.478,
+          0.858
+        ],
+        [
+          0.87,
+          0.478,
+          0.857
+        ],
+        [
+          0.88,
+          0.478,
+          0.857
+        ],
+        [
+          0.89,
+          0.478,
+          0.856
+        ],
+        [
+          0.9,
+          0.478,
+          0.856
+        ],
+        [
+          0.91,
+          0.478,
+          0.857
+        ],
+        [
+          0.92,
+          0.478,
+          0.858
+        ],
+        [
+          0.93,
+          0.478,
+          0.859
+        ],
+        [
+          0.94,
+          0.391,
+          0.861
+        ],
+        [
+          0.95,
+          0.391,
+          0.864
+        ],
+        [
+          0.96,
+          0.391,
+          0.867
+        ],
+        [
+          0.97,
+          0.391,
+          0.87
+        ],
+        [
+          0.98,
+          0.391,
+          0.873
+        ],
+        [
+          0.99,
+          0.391,
+          0.877
+        ],
+        [
+          1.0,
+          0.391,
+          0.88
+        ]
+      ],
+      "early_retention": 0.719
     },
     {
       "video_id": "qGHPbzC02Mw",
@@ -7927,7 +7927,7 @@
       "title": "Silky Hilariously Chants Jibba Jibba At Chibu Airlines Until Everyone Loses It",
       "published_at": "2026-11-16T00:30:29Z",
       "age_hours": 372.2,
-      "views": 42,
+      "views": 40,
       "engaged_views": 16,
       "likes": 1,
       "comments": 0,
@@ -8736,42 +8736,6 @@
       "shares": 0,
       "subscribers_gained": 0,
       "retention_insufficient_data": true
-    },
-    {
-      "video_id": "r6pXzvWCQZ8",
-      "url": "https://youtube.com/shorts/r6pXzvWCQZ8",
-      "catalog_id": "clip-20261130-6",
-      "streamer": "ohnepixel",
-      "series": "chaos",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "Ohne's 60 second break \ud83d\ude2d",
-      "source_views": 3482,
-      "banger": 0.5,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Ohnepixel \"60-Second Break\" Goes Wrong When Chat Yells Don't Let Go",
-      "published_at": "2026-12-01T00:30:25Z",
-      "age_hours": 12.2,
-      "views": 1,
-      "engaged_views": 1,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.08
     },
     {
       "video_id": "F8ts_chgzc4",
@@ -12872,6 +12836,42 @@
       "views_per_hour": 0.0
     },
     {
+      "video_id": "r6pXzvWCQZ8",
+      "url": "https://youtube.com/shorts/r6pXzvWCQZ8",
+      "catalog_id": "clip-20261130-6",
+      "streamer": "ohnepixel",
+      "series": "chaos",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "clip",
+      "hook": "Ohne's 60 second break \ud83d\ude2d",
+      "source_views": 3482,
+      "banger": 0.5,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Ohnepixel \"60-Second Break\" Goes Wrong When Chat Yells Don't Let Go",
+      "published_at": "2026-12-01T00:30:25Z",
+      "age_hours": 12.2,
+      "views": 0,
+      "engaged_views": 0,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.0
+    },
+    {
       "video_id": "RsKEh7czyZA",
       "url": "https://youtube.com/shorts/RsKEh7czyZA",
       "catalog_id": "clip-20261130-4",
@@ -13032,7 +13032,7 @@
   ],
   "summary": {
     "total_videos": 136,
-    "total_views": 3097,
+    "total_views": 3094,
     "avg_views_per_video": 22.8,
     "median_views_per_hour": 0.01,
     "top_5_by_vph": [
@@ -13045,14 +13045,14 @@
       },
       {
         "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
-        "views_per_hour": 1.74,
+        "views_per_hour": 1.73,
         "views": 16,
         "age_hours": 9.2,
         "url": "https://youtube.com/shorts/9cOXRHGTNgo"
       },
       {
         "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-        "views_per_hour": 0.64,
+        "views_per_hour": 0.63,
         "views": 23,
         "age_hours": 36.2,
         "url": "https://youtube.com/shorts/ZdFCO0O78jk"
@@ -13095,18 +13095,18 @@
         "url": "https://youtube.com/shorts/RsKEh7czyZA"
       },
       {
+        "title": "Ohnepixel \"60-Second Break\" Goes Wrong When Chat Yells Don't Let Go",
+        "views_per_hour": 0.0,
+        "views": 0,
+        "age_hours": 12.2,
+        "url": "https://youtube.com/shorts/r6pXzvWCQZ8"
+      },
+      {
         "title": "Kyedae Gets Confronted About His Ex-Girlfriend In Prison And Loses It",
         "views_per_hour": 0.0,
         "views": 0,
         "age_hours": 16.7,
         "url": "https://youtube.com/shorts/z78IRH8NC6o"
-      },
-      {
-        "title": "Caseoh Tries To Help His Wife But The Game Won't Let Him",
-        "views_per_hour": 0.0,
-        "views": 0,
-        "age_hours": 37.7,
-        "url": "https://youtube.com/shorts/OQlxMF5FPKs"
       }
     ],
     "opening": {
@@ -13198,7 +13198,7 @@
       "clip": {
         "n": 114,
         "n_mature_24h": 109,
-        "median_vph": 0.02,
+        "median_vph": 0.01,
         "avg_views": 25.7,
         "enough_data": true
       },
@@ -13244,11 +13244,11 @@
     }
   },
   "traffic_sources": {
-    "YT_SEARCH": 5078,
-    "SUBSCRIBER": 413,
-    "SHORTS": 176,
+    "YT_SEARCH": 5079,
+    "SUBSCRIBER": 412,
+    "SHORTS": 175,
     "EXT_URL": 93,
-    "YT_OTHER_PAGE": 39,
+    "YT_OTHER_PAGE": 40,
     "NO_LINK_OTHER": 10,
     "PLAYLIST": 10,
     "YT_CHANNEL": 9,
