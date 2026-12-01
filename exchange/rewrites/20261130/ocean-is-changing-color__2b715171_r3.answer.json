@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ocean-is-changing-color__2b715171_r3",
+  "slug": "ocean-is-changing-color",
+  "by": "chatgpt",
+  "written_at": "2026-12-01T12:35:00Z",
+  "title": "Ocean Color Change Exceeded Its Forecast And Every Landmass",
+  "hook": "Satellites found a color shift larger than every landmass combined.",
+  "closing": "Ocean color tracks living systems, so a shift this large demands attention.",
+  "question": "What could this shift mean?",
+  "segments": [
+    {
+      "topic": "Ocean surface changed",
+      "say": "Ocean color changed across 56 percent of the surface. The shift is planetary, not local."
+    },
+    {
+      "topic": "Predicted ocean change",
+      "say": "Models predicted 50 percent would change. The later satellite result exceeded that forecast."
+    },
+    {
+      "topic": "Ocean changed area",
+      "say": "The changed ocean spans 203 million square kilometers. That forecast-breaking shift covers more area than all land on Earth."
+    }
+  ]
+}
