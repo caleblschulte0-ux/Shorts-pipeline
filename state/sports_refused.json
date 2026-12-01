@@ -19,6 +19,10 @@
   "n": 2,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CFB/comments/1y7whfh/orr_as_if_a_450_loss_wasnt_bad_enough_michigans": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CFB/comments/1y7wkiv/z\u00fa\u00f1iga_michigan_hc_kyle_whittingham_after_the_450": {
   "n": 1,
   "why": "download failed"
@@ -26,6 +30,10 @@
  "https://www.reddit.com/r/CFB/comments/1y7yq7r/kunz_rj_day_appears_to_tell_luke_fahey_on_the": {
   "n": 2,
   "why": "too short: the post runs 12.0s (< 15s)"
+ },
+ "https://www.reddit.com/r/CFB/comments/1y8orci/dove_kleiman_utah_state_linebacker_harrison": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/CollegeBasketball/comments/1xse798/a_guy_is_sleeping_in_the_rafters_near_the_end_of": {
   "n": 2,
@@ -71,6 +79,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/MMA/comments/1y7ak7b/alex_pereira_sparring_with_sean_strickland": {
+  "n": 2,
+  "why": "not English (English p=0.15, 50% English words)"
+ },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
   "why": "too short: the post runs 12.1s (< 15s)"
@@ -102,6 +114,10 @@
  "https://www.reddit.com/r/baseball/comments/1y4cqi6/bernie_brewer_showed_up_and_showed_out_in": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/baseball/comments/1y7827g/triston_casas_hit_a_grand_slam_in_his_first_ab": {
+  "n": 2,
+  "why": "not English (English p=0.04, 23% English words)"
  },
  "https://www.reddit.com/r/baseball/comments/1y7r2b6/the_venezuelan_street_vendor_whom_william": {
   "n": 2,
@@ -152,7 +168,7 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/hockey/comments/1y7l0ex/the_huntsville_havoc_had_a_human_slinky_as_their": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/nba/comments/1xsgf35/highlight_wemby_questioning_why_he_even_tried_that": {
@@ -226,6 +242,10 @@
  "https://www.reddit.com/r/nba/comments/1y7f1jz/luka_don\u010di\u0107_i_just_threw_my_wristband_like_i_do": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nba/comments/1y7ojxb/highlight_lukas_eventual_wristband_victim": {
+  "n": 2,
+  "why": "too short: the post runs 3.2s (< 15s)"
  },
  "https://www.reddit.com/r/nba/comments/1y7qxhw/highlight_lebrons_interaction_with_a_pacers_fan": {
   "n": 2,
@@ -319,6 +339,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1y8u6zg/highlight_seahawks_and_niners_exchange_more_than": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
  "https://www.reddit.com/r/nfl/comments/1y8ubt3/highlight_mike_tomlin_in_the_dawg_poundyou_talk": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
@@ -406,6 +430,14 @@
  "https://www.reddit.com/r/soccer/comments/1y7bu0q/fantastic_scenes_in_columbus_ohio_as_crew_fans": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/soccer/comments/1y9a31l/u17_world_cup_croatian_goalkeepers_reaction_after": {
+  "n": 2,
+  "why": "not English (English p=0.03, 63% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1y9lcnb/hansi_flicks_reaction_to_raphinha_staying_on_the": {
+  "n": 2,
+  "why": "not English (English p=0.01, 55% English words)"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,

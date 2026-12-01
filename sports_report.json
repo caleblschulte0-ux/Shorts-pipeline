@@ -1,8 +1,728 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "format": "sports_moment",
  "want": 5,
  "dry_run": false,
- "slots": [],
- "already_today": 5
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Luka goes at fans after the final buzzer and you see the whole confrontation play out.",
+   "post_title": "The full altercation between Luka Doncic and fans at the end of the Spurs vs. Lakers game - 11/27/26. HD quality.",
+   "upvotes": 7864,
+   "url": "https://streamable.com/tzwy5d",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7ecay/the_full_altercation_between_luka_doncic_and_fans",
+   "title": "Luka Doncic Gets Shoved By A Fan After Spurs vs. Lakers, See What Led To It",
+   "hook": "Luka and a fan go at it in the tunnel \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@8.27"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 28.22,
+       "reason": "the framer: Luka in the purple Lakers jersey, held in a hug by the man in the white shirt, with the other player's face beside him, all in columns 4-6",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.22,
+       "t1": 31.42,
+       "reason": "the framer: Wide establishing shot of the empty arena court with small staff scattered across it, so there is no single subject to crop to (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/7o-d2vWT3zg",
+   "ok": true,
+   "publish_at": "2026-12-01T15:00:00Z",
+   "seconds": 294,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261201-luka-doncic-gets-shoved-by-a-fan-after-spurs-vs--63e8b0c2",
+    "tiktok": "queued for 2026-12-01T15:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Fernando Mendoza",
+   "why": "A star QB gets choked up that Kirk Cousins' young sons stayed up late to watch him play.",
+   "post_title": "[Highlight] \"Those are my guys right there.\"-Fernando Mendoza on Kirk Cousins' sons staying up to watch him on SNF",
+   "upvotes": 5686,
+   "url": "https://www.reddit.com/r/nfl/comments/1y90enf/highlight_those_are_my_guys_right_therefernando/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y90enf/highlight_those_are_my_guys_right_therefernando",
+   "title": "Fernando Mendoza Spots Kirk Cousins' Sons Staying Up To Watch Him On SNF",
+   "hook": "Cousins' sons stayed up to watch him \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": "showrunner BLOCK:"
+    },
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The split-screen hook (Mendoza beside Cousins and his son watching SNF) is a good one, but the back third drops him for old letterboxed Vikings-Packers b-roll with our line printed over the score bug."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 96
+   },
+   "video_url": "https://youtube.com/shorts/Z-5BW5t3vPA",
+   "ok": true,
+   "publish_at": "2026-12-01T18:00:00Z",
+   "seconds": 722,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261201-fernando-mendoza-spots-kirk-cousins-sons-staying-a66627fe",
+    "tiktok": "queued for 2026-12-01T18:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "A random voice yells \"STOP COMPLAINING\" at Luka and you wait to see how he reacts.",
+   "post_title": "[Highlight] Unknown individual instructs Luka to \"STOP COMPLAINING\"",
+   "upvotes": 5788,
+   "url": "https://streamable.com/fzia2k",
+   "topic": "https://www.reddit.com/r/nba/comments/1y8sbe0/highlight_unknown_individual_instructs_luka_to",
+   "title": "Luka Doncic Hears \"Stop Complaining!\" During A Lakers Timeout \ud83d\ude33",
+   "hook": "Luka hears \"stop complaining\" in a timeout",
+   "ledger": {
+    "moves": [
+     "zoom@11.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.32,
+       "reason": "the framer: Luka (back to camera, #77) in cols 3-6 and the ref pointing at him in cols 7-8, with the ref's face whole. The two are too far apart for one tall crop. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        764,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.32,
+       "t1": 12.67,
+       "reason": "the framer: Luka's face, clapping hands and jersey are in cols 6-8, and the rest is empty wall.",
+       "crop": [
+        404,
+        720,
+        758,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.67,
+       "t1": 15.0,
+       "reason": "the framer: Luka's face and #77 jersey are whole in cols 4-5, with a little of the ref's shoulder in col 3.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.107,
+      0.107
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.059,
+       0.403
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The moment lands, but the hook is cropped on fans with Luka cut off at the edge, and our line sits on top of the broadcast scorebug in most frames."
+    },
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK: The moment is real, but the crop misses Luka for most of the opening and the key 'STOP COMPLAINING!' caption sits on top of the TV scorebug."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment is real, but the crop misses Luka for most of the opening and the key 'STOP COMPLAINING!' caption sits on top of the TV scorebug.",
+    "score": 61
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is real, but the crop misses Luka for most of the opening and the key 'STOP COMPLAINING!' caption sits on top of the TV scorebug."
+  },
+  {
+   "sub": "CFB",
+   "who": "Michigan",
+   "why": "The postgame meal catches fire outside the locker room after a 45-0 loss.",
+   "post_title": "[Orr] As if a 45-0 loss wasn\u2019t bad enough, Michigan\u2019s postgame meal from Chick-Fil-A just caught fire outside their locker room.",
+   "upvotes": 6907,
+   "url": "https://x.com/tomorr4/status/2126778278845317274?a=ZyRYMcG2pF7NgXqiaXA&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y7whfh/orr_as_if_a_450_loss_wasnt_bad_enough_michigans",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Seahawks and 49ers",
+   "why": "A postgame handshake turns into something much more heated.",
+   "post_title": "[Highlight] Seahawks and Niners exchange more than a handshake after the game",
+   "upvotes": 4631,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8u6zg/highlight_seahawks_and_niners_exchange_more_than/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8u6zg/highlight_seahawks_and_niners_exchange_more_than",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "soccer",
+   "who": "Hansi Flick",
+   "why": "Flick's face when Raphinha stays down after scoring is the whole joke.",
+   "post_title": "Hansi Flick\u2019s reaction to Raphinha staying on the ground after scoring.",
+   "upvotes": 2742,
+   "url": "https://www.reddit.com/r/soccer/comments/1y9lcnb/hansi_flicks_reaction_to_raphinha_staying_on_the/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y9lcnb/hansi_flicks_reaction_to_raphinha_staying_on_the",
+   "skipped": "not English (English p=0.01, 55% English words)"
+  },
+  {
+   "sub": "CFB",
+   "who": "Harrison Taggart",
+   "why": "A player who was paralyzed drops the cane and walks to his family on Senior Day.",
+   "post_title": "[Dove Kleiman] Utah State linebacker Harrison Taggart suffered a brutal injury that left him paralyzed earlier this season. On Senior Day, he ditched the cane and walked to his family for the first ti",
+   "upvotes": 2109,
+   "url": "https://x.com/nfl_dovkleiman/status/2127078859841712520?a=E5F9iv-xQNNOEF0g3oY&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y8orci/dove_kleiman_utah_state_linebacker_harrison",
+   "title": "Harrison Taggart Walks To His Family On Senior Night After Being Paralyzed",
+   "hook": "Harrison Taggart walks again on senior night \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "The Falcons' equipment team hands Cousins a rum cake and his reaction is priceless.",
+   "post_title": "[Highlight] Kirk Cousins Received a Rum Cake from the Falcons' Equipment Team",
+   "upvotes": 7955,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from",
+   "title": "Kirk Cousins Gets Emotional Over A Surprise Gift From His Old Falcons Crew",
+   "hook": "Kirk Cousins gets a gift from his old team",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.084,
+      0.686,
+      0.539,
+      0.913,
+      0.216
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Kirk Cousins Atlanta Falcons@22.6"
+    ],
+    "cut_in_s": 4.0,
+    "shown": [
+     "Rum cake@32.5"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Only the first ~15s show Cousins and the gift. The rest is an unrelated college catch, a stock cake photo and a Seahawks RedZone broadcast, so the story never lands.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Only the first ~15s show Cousins and the gift. The rest is an unrelated college catch, a stock cake photo and a Seahawks RedZone broadcast, so the story never lands."
+  },
+  {
+   "sub": "hockey",
+   "who": "Dylan Larkin",
+   "why": "Montreal fans chant \"We Got Larkin\" the moment he takes his first shift as a Hab.",
+   "post_title": "[LAK - MTL] Montreal fans chant \"We Got Larkin\" as he takes his first shift with the Habs",
+   "upvotes": 3031,
+   "url": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y3zeqc/lak_mtl_montreal_fans_chant_we_got_larkin_as_he",
+   "title": "Dylan Larkin Hears Montreal Fans Chant His Name On His First Habs Shift",
+   "hook": "Habs fans chant for Larkin on his first shift",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.17,
+       "reason": "the framer: Close-up of the Habs player in the red helmet. His whole face and helmet sit in columns 2-5.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.17,
+       "t1": 15.0,
+       "reason": "the framer: The play along the boards, with players battling and one down on the ice in columns 3-5. The number 14 skater is at column 2-3 and number 40 is at column 5.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Habs fans chanting for Larkin, but the clip is a wide broadcast shift captioned with a sponsor read, and neither the chant nor Larkin's reaction is ever seen.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Habs fans chanting for Larkin, but the clip is a wide broadcast shift captioned with a sponsor read, and neither the chant nor Larkin's reaction is ever seen."
+  },
+  {
+   "sub": "soccer",
+   "who": "Juventus",
+   "why": "The team bus almost pulls away with Cambiaso still outside.",
+   "post_title": "[Sport Italia] Juventus bus nearly leaves Cambiaso behind in Como",
+   "upvotes": 614,
+   "url": "https://www.reddit.com/r/soccer/comments/1y8t633/sport_italia_juventus_bus_nearly_leaves_cambiaso/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y8t633/sport_italia_juventus_bus_nearly_leaves_cambiaso",
+   "title": "Juventus Bus Nearly Leaves Cambiaso Behind In Como",
+   "hook": "Cambiaso almost gets left behind \ud83d\ude2d",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment the line promises never appears: Cambiaso is never on screen, and our caption sits on top of the source's own caption box.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment the line promises never appears: Cambiaso is never on screen, and our caption sits on top of the source's own caption box."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins watches the Raiders game with the pound cake the Falcons gave him.",
+   "post_title": "[Highlight] Kirk Cousins Watching the Raiders With His Pound Cake the Falcons Gave Him",
+   "upvotes": 3948,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with",
+   "title": "Fernando Mendoza Says Time With Kirk Cousins Shaped Him, And Kirk's Family Photo Shows Why",
+   "hook": "Kirk Cousins watches the game at home \ud83c\udfc8",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 14.7,
+       "reason": "the framer: Kirk Cousins on the couch with the boy beside him, both whole, looking toward the TV. The dog and fireplace are off to the right and are left out.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.7,
+       "t1": 19.87,
+       "reason": "the framer: Raiders quarterback in a silver helmet with his face fully in view; his helmet and head span columns 4-7.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.87,
+       "t1": 22.57,
+       "reason": "the framer: Kicker lined up at the ball with the referee beside him and the field behind them, at the center of the frame.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.061,
+      0.061,
+      0.061,
+      0.469,
+      0.049
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A reposted narrated edit: 9 seconds of a man's back on a couch, then an unrelated kickoff. The pound cake never shows clearly and nothing lands.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A reposted narrated edit: 9 seconds of a man's back on a couch, then an unrelated kickoff. The pound cake never shows clearly and nothing lands."
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "The unedited in-person angle shows how fast the Luka incident happened.",
+   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
+   "upvotes": 4160,
+   "url": "https://streamable.com/yhxe1h",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
+   "title": "Luka Doncic: The In-Person Angle Shows How Fast The Incident Happened",
+   "hook": "In-person angle of the Luka incident",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The 'Luka incident' happens in tiny figures across a far-away crowd shot, so a stranger can't see or understand what the clip promises.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The 'Luka incident' happens in tiny figures across a far-away crowd shot, so a stranger can't see or understand what the clip promises."
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "The fan who got hit by the wristband throws shade at Luka during the game.",
+   "post_title": "[Highlight] Luka's eventual wristband victim throwing shade towards him during the game",
+   "upvotes": 12737,
+   "url": "https://streamable.com/nucug1",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7ojxb/highlight_lukas_eventual_wristband_victim",
+   "skipped": "too short: the post runs 3.2s (< 15s)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Croatia U-17",
+   "why": "The Croatian keeper's wild reaction when Uruguay misses a shootout penalty.",
+   "post_title": "U-17 World Cup: Croatian goalkeeper's reaction after Uruguay misses a penalty in the shootout. Ref called to review but maintained the yellow card.",
+   "upvotes": 532,
+   "url": "https://www.reddit.com/r/soccer/comments/1y9a31l/u17_world_cup_croatian_goalkeepers_reaction_after/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y9a31l/u17_world_cup_croatian_goalkeepers_reaction_after",
+   "skipped": "not English (English p=0.03, 63% English words)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Alex Pereira",
+   "why": "Pereira and Sean Strickland trade shots in a sparring session.",
+   "post_title": "Alex Pereira sparring with Sean Strickland",
+   "upvotes": 483,
+   "url": "https://streamable.com/fcglry",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y7ak7b/alex_pereira_sparring_with_sean_strickland",
+   "skipped": "not English (English p=0.15, 50% English words)"
+  },
+  {
+   "sub": "baseball",
+   "who": "Triston Casas",
+   "why": "He hits a grand slam in his first at-bat back after a long injury layoff.",
+   "post_title": "Triston Casas hit a GRAND SLAM in his first AB Back!!!!",
+   "upvotes": 459,
+   "url": "https://www.reddit.com/r/baseball/comments/1y7827g/triston_casas_hit_a_grand_slam_in_his_first_ab/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1y7827g/triston_casas_hit_a_grand_slam_in_his_first_ab",
+   "skipped": "not English (English p=0.04, 23% English words)"
+  },
+  {
+   "sub": "hockey",
+   "who": "Huntsville Havoc",
+   "why": "A human slinky is the intermission entertainment and the crowd loses it.",
+   "post_title": "The Huntsville Havoc had a human slinky as their intermission entrainment",
+   "upvotes": 4885,
+   "url": "https://www.reddit.com/r/hockey/comments/1y7l0ex/the_huntsville_havoc_had_a_human_slinky_as_their/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y7l0ex/the_huntsville_havoc_had_a_human_slinky_as_their",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Blake Davidson",
+   "why": "A Clemson debutant collects two fouls and a technical in under two minutes.",
+   "post_title": "With 10:14 left in the 1st half, Clemson's Blake Davidson makes his Tigers debut. He commits 2 personal fouls and a technical foul in the span of 1 minute 45 seconds and is subbed out",
+   "upvotes": 1187,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1y5ukcj/with_1014_left_in_the_1st_half_clemsons_blake/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1y5ukcj/with_1014_left_in_the_1st_half_clemsons_blake",
+   "title": "Clemson's Blake Davidson Fouls Twice, Then Gets Hit With A Technical On Debut",
+   "hook": "Blake Davidson's debut goes wrong fast \ud83d\ude2c",
+   "ledger": {
+    "moves": [
+     "whoa@23.22",
+     "line2@11.72"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.37,
+       "reason": "the framer: Blake Davidson (#4), the subject of the title, with his full face in profile and his orange jersey",
+       "crop": [
+        388,
+        692,
+        382,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.37,
+       "t1": 10.87,
+       "reason": "the framer: Wide shot of the half-court set: Clemson players in orange and Colorado State players in white spread across cols 2-8, so the play is too wide to crop (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 10.87,
+       "t1": 15.63,
+       "reason": "the framer: Colorado State huddle: #0 at cols 3-4, a player at cols 5-6, and another facing left at cols 7-8, with faces spread too wide to crop (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 15.63,
+       "t1": 20.13,
+       "reason": "the framer: Blake Davidson #4 faces the camera at cols 4-6, between Faulkner's back on the left and another player on the right",
+       "crop": [
+        388,
+        692,
+        510,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.13,
+       "t1": 26.87,
+       "reason": "the framer: Colorado State players seen from behind, #5 Pascarelli at cols 5-6 and a teammate at cols 3-4",
+       "crop": [
+        518,
+        692,
+        380,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.87,
+       "t1": 32.1,
+       "reason": "the framer: The play: a Colorado State player drives with the ball into a Clemson defender at cols 4-5, in contact",
+       "crop": [
+        518,
+        692,
+        380,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.507,
+      0.075,
+      0.454,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.061,
+       0.575
+      ],
+      [
+       0.076,
+       0.515
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The real footage shows Davidson's rough debut, but our hook line sits on top of the ESPN scorebug for most of the video, and the clip ends on an opponent's free throw instead of him being pulled."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/RSpARR_RC9M",
+   "ok": true,
+   "publish_at": "2026-12-01T21:00:00Z",
+   "seconds": 523,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261201-clemson-s-blake-davidson-fouls-twice-then-gets-h-83c47446",
+    "tiktok": "queued for 2026-12-01T21:00:00Z"
+   }
+  }
+ ],
+ "already_today": 0,
+ "pool": 135,
+ "already_posted": 13,
+ "refused_before": 14,
+ "shipped": 3
 }
