@@ -1,0 +1,386 @@
+{
+ "date": "2026-12-01",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Todd Monken",
+   "why": "A coach snaps at a reporter who keeps cutting him off, and the whole room reacts.",
+   "post_title": "[Highlight] Browns head coach Todd Monken after a reporter repeatedly tries cutting him off: \u201cF**k me, let me finish.\u201d",
+   "upvotes": 4864,
+   "url": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a",
+   "title": "Todd Monken Snaps At Reporter Mid-Answer: \"Let Me Finish\" After Deshaun Question",
+   "hook": "Monken snaps at reporter cutting him off",
+   "ledger": {
+    "moves": [
+     "whoa@16.23"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 33.9,
+       "reason": "the framer: Monken, the speaker, in a Browns cap: his face spans columns 3-5 and his torso is centered on column 4.",
+       "crop": [
+        404,
+        720,
+        368,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.653,
+      0.202,
+      0.104,
+      0.104,
+      0.435
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Deshaun Watson Browns@26.51"
+    ],
+    "cut_in_s": 6.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The title promises a coach snapping 'let me finish', but the sampled frames show a calm press-conference answer and a letterboxed game insert with our line printed over its scorebug; the outburst never visibly lands.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The title promises a coach snapping 'let me finish', but the sampled frames show a calm press-conference answer and a letterboxed game insert with our line printed over its scorebug; the outburst never visibly lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "Herbstreit compares Rodgers and McCarthy to his own divorced parents, a line a stranger gets right away.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Says Aaron Rodgers And Mike McCarthy Remind Him Of His Parents",
+   "hook": "Herbstreit on Rodgers and McCarthy \ud83d\udc94",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.3,
+       "reason": "the framer: Broncos QB dropping back at col 2 with the line, blockers and rushers at cols 3-4; the play itself",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.3,
+       "t1": 27.97,
+       "reason": "the framer: Broncos receiver #13 standing alone at cols 1-2; this reads as the clearest focal figure, and the Steelers pair at cols 6-7 is too far away to keep with him",
+       "crop": [
+        404,
+        720,
+        54,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.97,
+       "t1": 30.37,
+       "reason": "the framer: Steelers defenders #94 and #22 at cols 3-4 and the huddle at col 5, with the ball on the turf at col 4-5",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.37,
+       "t1": 36.47,
+       "reason": "the framer: Close-up of a coach in a headset and yellow beanie, seen from behind, with the headset and cap at cols 3-6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 36.47,
+       "t1": 39.63,
+       "reason": "the framer: Wide pre-snap formation: the offensive line at cols 3-4, a receiver at col 2, and the defense spread out to col 9, so the play is wider than a tall crop (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.029,
+      0.0,
+      0.023,
+      0.023
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@4.24",
+     "Aaron Rodgers Mike McCarthy@22.78"
+    ],
+    "cut_in_s": 13.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The audio is a good quote, but the picture is generic game footage, our line covers the TV scorebug throughout, and the clip ends on a pre-snap formation with no reaction or payoff shot."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his divorced parents, but he is never shown. Most of the clip is unrelated Broncos-Steelers b-roll, and it ends on a static letterboxed wide shot.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his divorced parents, but he is never shown. Most of the clip is unrelated Broncos-Steelers b-roll, and it ends on a static letterboxed wide shot."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins gets a rum cake from the Falcons' equipment team, a funny human moment with no backstory needed.",
+   "post_title": "[Highlight] Kirk Cousins Received a Rum Cake from the Falcons' Equipment Team",
+   "upvotes": 8350,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8rruz/highlight_kirk_cousins_received_a_rum_cake_from",
+   "title": "Kirk Cousins Gets Emotional Over Gift From His Old Falcons Team",
+   "hook": "Kirk gets a surprise from his old team \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.084,
+      0.686,
+      0.539,
+      0.913,
+      0.216
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Kirk Cousins Atlanta Falcons@22.6"
+    ],
+    "cut_in_s": 9.5,
+    "shown": [
+     "pound cake@32.1"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "hockey",
+   "who": "Sarrah Strimel Bentley",
+   "why": "An anthem singer gets invited back to sing the Canadian anthem again, and the crowd's reaction carries it.",
+   "post_title": "The Maple Leafs invited Sarrah Strimel Bentley (Islanders anthem singer)  to re-perform the Canadian anthem",
+   "upvotes": 4467,
+   "url": "https://www.reddit.com/r/hockey/comments/1y9p7rl/the_maple_leafs_invited_sarrah_strimel_bentley/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y9p7rl/the_maple_leafs_invited_sarrah_strimel_bentley",
+   "title": "Sarrah Strimel Bentley Gets Invited To Sing The Canadian Anthem And Nails It",
+   "hook": "Islanders singer re-performs the Canadian anthem",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 27.53,
+       "reason": "the framer: Head-down singer in a number 41 jersey, with the face and hair in columns 3-6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.53,
+       "t1": 31.07,
+       "reason": "the framer: Singer with the mic, face in columns 4-5 and the jersey and mic through column 6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 31.07,
+       "t1": 32.13,
+       "reason": "the framer: Singer with the mic, face in columns 4-5 and the jersey through column 6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 74
+   },
+   "video_url": "https://youtube.com/shorts/0EHF2Y0566U",
+   "ok": true,
+   "publish_at": "2026-12-02T00:00:00Z",
+   "seconds": 181,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261201-sarrah-strimel-bentley-gets-invited-to-sing-the--f5bdf263",
+    "tiktok": "queued for 2026-12-02T00:00:00Z"
+   }
+  },
+  {
+   "sub": "hockey",
+   "who": "Joseph Woll",
+   "why": "Two goalies share a warm moment during warm-up that a stranger feels right away.",
+   "post_title": "[Masters] Nice moment between Joseph Woll & Anthony Stolarz during warm-up",
+   "upvotes": 2325,
+   "url": "https://www.reddit.com/r/hockey/comments/1y9ob3r/masters_nice_moment_between_joseph_woll_anthony/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y9ob3r/masters_nice_moment_between_joseph_woll_anthony",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "baseball",
+   "who": "Jazz Chisholm Jr.",
+   "why": "Jazz puts on the Blue Jays uniform for the first time and the excitement shows.",
+   "post_title": "Jazz Chisholm Jr. dons the Blue Jays uniform for the first time",
+   "upvotes": 1690,
+   "url": "https://www.reddit.com/r/baseball/comments/1y9g4ty/jazz_chisholm_jr_dons_the_blue_jays_uniform_for/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1y9g4ty/jazz_chisholm_jr_dons_the_blue_jays_uniform_for",
+   "title": "Jazz Chisholm Jr. Shows Off The Blue Jays Jersey For The First Time",
+   "hook": "Jazz's first look in a Blue Jays jersey \ud83d\udc40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 19.67,
+       "reason": "the framer: Jazz stands alone in the Blue Jays jersey and cap, spanning columns 3-5 (face in 4, jersey and arms in 3-5)",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The moment lands when he turns to show CHISHOLM 3, but the first two seconds crop him half out of frame next to a suit, and the middle is a low-energy podium stand."
+    },
+    {
+     "score": 79,
+     "reason": "showrunner BLOCK: The reveal of '3' lands, but the opening crop has Jazz half out of frame at the left edge, and from 2.5s to about 11s nothing happens beyond him standing at the podium before the turn."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/2_J2ONVQWdo",
+   "ok": true,
+   "publish_at": "2026-12-02T03:00:00Z",
+   "seconds": 375,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261201-jazz-chisholm-jr-shows-off-the-blue-jays-jersey--75903b08",
+    "tiktok": "queued for 2026-12-02T03:00:00Z"
+   }
+  }
+ ],
+ "already_today": 3,
+ "pool": 130,
+ "already_posted": 9,
+ "refused_before": 14,
+ "shipped": 2
+}
