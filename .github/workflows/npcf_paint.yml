@@ -5,13 +5,22 @@ on:
     paths: ['.github/triggers/npcf_paint']
 permissions: {contents: read}
 jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs: {scenes: '${{ steps.c.outputs.scenes }}'}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - id: c
+        run: echo "scenes=$(sed -n 's/^scenes=//p' .github/triggers/npcf_paint | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> $GITHUB_OUTPUT
   paint:
+    needs: cfg
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        scene: [s1, s2, s3, s4, s4b, s5, s6, s7, s8, s9, s10]
+        scene: ${{ fromJSON(needs.cfg.outputs.scenes) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 1}
