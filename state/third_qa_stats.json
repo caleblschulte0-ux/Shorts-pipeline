@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261123",
-      "dry_run": false,
-      "ts": "2026-11-23T22:50:08+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 133,
-        "with_retention": 106,
-        "with_curve": 15,
-        "fetched_at": "2026-11-23T20:27:47.082603+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261123-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261123-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261124",
       "dry_run": false,
       "ts": "2026-11-24T12:06:51+00:00",
@@ -6011,6 +5959,267 @@
             }
           },
           "took_s": 159.2
+        }
+      ]
+    },
+    {
+      "date": "20261201",
+      "dry_run": false,
+      "ts": "2026-12-01T12:40:36+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 10,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 136,
+        "with_retention": 92,
+        "with_curve": 15,
+        "fetched_at": "2026-12-01T08:50:07.701593+00:00"
+      },
+      "brain": {
+        "ok": 22,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261201-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261201-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261201-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "possible thirst reaction, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA 6 car runs over scooter rider",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Joe_Bartolozzi Gets Run Over And Can't Believe How Terrible This City Is"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Frame at 1.2s shows a black gameplay area under the facecam for a moment",
+                "The in-game action is fairly small in the middle panel, but it is readable"
+              ]
+            }
+          },
+          "took_s": 261.1
+        },
+        {
+          "slug": "clip-20261201-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "vague title, no visible event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "GTA 6 timed run fails just short",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Caseoh Gets Stuck In Gridlock After Being Given The Fastest Car In The Game"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.55,
+              "problems": [
+                "Last ~10s (41-50s) is mostly black: a small facecam crop shows only a pink hoodie torso with the face cut off, so the su",
+                "The 41.2s frame is a dark, near-unreadable close-up of a truck part with 'MASTODON' text, which reads as a broken or uni",
+                "The picture size and framing change between the gameplay section (full-bleed) and the ending (small box on black), so fr",
+                "The persistent hook card sits over the lower part of the truck and the action, and collides with the source clip's own b"
+              ]
+            }
+          },
+          "took_s": 408.3
+        },
+        {
+          "slug": "clip-20261201-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 145,
+                "refused_shown": 13,
+                "scouted": [],
+                "vod_arcs": 317,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2897,
+                "pool_with_vod": 2003,
+                "arc_sizes": [
+                  3,
+                  5,
+                  3,
+                  3,
+                  2,
+                  5,
+                  4,
+                  2,
+                  2,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
+                  "outcome": "already_refused",
+                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "jynxzi@momentlittlebombasticpangolindoublerainbow-85e1yrxtrc",
+                  "outcome": "duration",
+                  "why": "22s outside 25-90s"
+                },
+                {
+                  "cluster": "pokimane@momentzealoushedonisticmetalimglitch-ku5zjuutw0ql2d",
+                  "outcome": "already_refused",
+                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pixel-art game. The stream before it is an anime compilation and then the "
+                },
+                {
+                  "cluster": "gadjiev57@momentthirstypreciouseaglehassanchop-1rd1xcpyajv6e",
+                  "outcome": "structure_failed",
+                  "why": "21.6s of dead air at 7s"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, famous name, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 IShowSpeed, mugging at ATM",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Gets Threatened And Tells Him To 'Take Your Ass On'"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Gameplay panel is fairly small and dark, with the action small in frame",
+                "Hook caption sits on the facecam for the whole clip, but it stays below the face"
+              ]
+            }
+          },
+          "took_s": 296.7
+        },
+        {
+          "slug": "clip-20261201-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }

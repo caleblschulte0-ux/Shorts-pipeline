@@ -24159,14 +24159,32 @@
       "ts": "2026-12-01T12:35:39.431579+00:00"
     },
     "clip-20261201-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/MildSmoggyAnteaterKappa-3WP2E55Pb1Nr6KEb",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/ygXi6c-KP9k",
       "title": "Ishowspeed Gets Threatened And Tells Him To 'Take Your Ass On'",
       "kind": "twitch_clip",
-      "ts": "2026-12-01T12:40:21.658616+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-01T12:40:36.126345+00:00",
+      "uploaded_at": "2026-12-01T12:40:36.126358+00:00",
+      "publish_at": "2026-12-02T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261201-ishowspeed-gets-threatened-and-tells-him-to-take-72e3525d",
+        "tiktok": "queued for 2026-12-02T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/MildSmoggyAnteaterKappa-3WP2E55Pb1Nr6KEb",
+      "streamer": "ishowspeed",
+      "series": "argument",
+      "hook": "Speed was not ready for this \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3745,
+      "banger": 0.5,
+      "cut": {
+        "start": 4.3,
+        "end": 29.4
+      },
+      "director_cut": true
     }
   }
 }
