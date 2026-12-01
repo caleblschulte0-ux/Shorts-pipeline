@@ -106,7 +106,10 @@ class EveryWriterIsTold(unittest.TestCase):
                   {"title": "Rural Homes Caught Up On Electricity 30 Years Late",
                    "hook": "Your town's lights came on 30 years late.",
                    "closing": "The grid got there.", "question": "Did yours?",
-                   "says": ["Rural power went from 61 percent to 83 percent."],
+                   # ONE number a beat (shared.narration.MAX_NUMBERS): the
+                   # forge's retry loop is also told about a readout, so the
+                   # second draft says the number and what it means
+                   "says": ["Rural power reached 83 percent, and the gap finally closed."],
                    "hashtags": ["data"]}]
         notes = []
 
