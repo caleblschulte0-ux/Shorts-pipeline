@@ -464,7 +464,7 @@ def check(date: str, now=None) -> dict:
               "shared/queue_supply.py); 'catalogue is EXHAUSTED' means "
               "widen WB_SOURCES/THEMES in scripts/story_forge.py; '[net]' "
               "lines mean the World Bank API is unreachable from the "
-              "runner; 'HELD by editorial gate' or 'WEAK PITCH' on every "
+              "runner; 'HELD by the publish gate' or 'WEAK PITCH' on every "
               "candidate means the words, not the well. The gate stays "
               "where it is.")
     sports_out = {}

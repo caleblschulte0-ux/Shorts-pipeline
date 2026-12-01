@@ -788,6 +788,26 @@ def _persist_verdict(slug: str, kept: dict, config_path) -> None:
             return
 
 
+def remember(sc: dict, v: dict) -> dict | None:
+    """Keep what a BRAIN said about these exact words ON the story
+    (`editorial`: fingerprint, stamp, the premise and thesis answers), so
+    no later run asks again until the words change. The forge calls this
+    when it banks a story it has judged (`story_forge._passes_editorial`)
+    and `judged()` when the posting run or the mailbox judges one: one
+    record, one shape. Returns the record kept, or None when no brain said
+    anything -- nothing deterministic is ever remembered."""
+    brain = v.get("brain") or {}
+    if not brain:
+        return None
+    from datetime import datetime, timezone
+    sc["editorial"] = {
+        "fp": fingerprint(sc), "judged": JUDGED, "ok": bool(v["ok"]),
+        "reasons": [str(r) for r in v["reasons"]][:12],
+        "brain": brain,
+        "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    return sc["editorial"]
+
+
 def judged(sc: dict, *, config_path=None, persist: bool = True,
            log=print) -> dict:
     """`pre_render_verdict` with the brain, remembered per wording.
@@ -815,12 +835,7 @@ def judged(sc: dict, *, config_path=None, persist: bool = True,
     v = pre_render_verdict(sc, use_llm=True, memo=memo)
     brain = v.get("brain") or {}
     if brain and brain != (memo or {}):
-        from datetime import datetime, timezone
-        sc["editorial"] = {
-            "fp": fp, "judged": JUDGED, "ok": bool(v["ok"]),
-            "reasons": [str(r) for r in v["reasons"]][:12],
-            "brain": brain,
-            "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        remember(sc, v)
         if persist:
             try:
                 _persist_verdict(sc.get("slug"), sc["editorial"], config_path)

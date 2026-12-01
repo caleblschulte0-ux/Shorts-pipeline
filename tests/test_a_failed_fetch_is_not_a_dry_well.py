@@ -216,7 +216,7 @@ class AHeldStoryGivesItsDataBack(ForgeCase):
         self.assertEqual(used["indicators"], [], "held on its words, not spent")
         self.assertEqual(used["unusable"], [])
         self.assertEqual(used["held"], {i: 1 for i in HEALTH})
-        self.assertIn("HELD by editorial gate", log)
+        self.assertIn("HELD by the publish gate", log)
 
     def test_hold_strikes_retire_the_data(self):
         with mock.patch.object(sf, "_passes_editorial",

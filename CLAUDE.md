@@ -626,6 +626,17 @@ country list stops the run before it judges anything; a story the gate
 HOLDS on its words gives its data back with a strike (`held`, retired at
 `HOLD_STRIKES`); data already in a story is `used`.
 `tests/test_a_failed_fetch_is_not_a_dry_well.py`.
+**The forge's self-check IS the publish gate** (2026-12-01: twelve
+straight runs held the same 82 stories with every brain answering, and
+the forge's own stories were among them — two-number readouts and
+cross-theme anthologies its provenance-and-premise check had passed).
+`_passes_editorial` runs `pre_render_verdict`, the hook floor and
+`narration.problems` on the datasets in hand; the brain is told about a
+readout or a wandering beat and retries; a story the gate would hold gives
+its data back with a strike, never banked; the brain's verdicts travel on
+the story (`editorial_gate.remember`) so the run does not ask again. An
+indicator written down as used that backs no story and no dataset goes
+back in the well. `tests/test_the_forge_writes_what_posts.py`.
 Never refill the queue with LLM-invented numbers — the editorial gate
 refuses them, so a queue full of them still ships nothing.
 
