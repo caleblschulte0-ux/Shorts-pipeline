@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261130",
-  "generated_at": "2026-11-30T23:31:04Z",
+  "generated_at": "2026-12-01T00:31:06Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -35,7 +35,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 67.76,
+          "days": 67.8,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -44,7 +44,7 @@
         {
           "id": "20260925-superlative-science-family-explainer-topics-beat-t",
           "hypothesis": "Superlative/science-family explainer topics beat the broad mix on average-view-percentage",
-          "days": 66.76,
+          "days": 66.8,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1674,10 +1674,14 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "af4bad4",
-    "commits_since": "2026-11-29",
+    "head": "e589525",
+    "commits_since": "2026-11-30",
     "commit_count": 50,
     "commits": [
+      "e589525 third: checkpoint posted log (claim upload slot) [skip ci]",
+      "a015df2 watchdog: phase A readiness 20261130 [skip ci]",
+      "3698671 claim: mailbox verdicts 2026-11-30T23:47Z [skip ci]",
+      "e6f9b7f retro: brief + triage for 20261130 [skip ci]",
       "af4bad4 watchdog: phase A readiness 20261130 [skip ci]",
       "b293d15 claim: mailbox verdicts 2026-11-30T22:47Z [skip ci]",
       "9c95bcd claim: mailbox verdicts 2026-11-30T21:48Z [skip ci]",
@@ -1713,11 +1717,7 @@
       "eed83a7 trending: claim upload slot tony_gonzalez_calls_out_aaron_rodgers_on [skip ci]",
       "8531819 explainer: posted tumbleweeds-buried-utah-3d [skip ci]",
       "9d5888a explainer: claim upload slot tumbleweeds-buried-utah-3d [skip ci]",
-      "01e9aa1 third: checkpoint posted log (claim upload slot) [skip ci]",
-      "9c8e2eb trending: posted damian_lillard_picks_which_teammate_he_d [skip ci]",
-      "3ba3e4a trending: claim upload slot damian_lillard_picks_which_teammate_he_d [skip ci]",
-      "52359ff deadman: repaired 2026-11-30 [skip ci]",
-      "92c33d6 deadman: repaired 2026-11-30 [skip ci]"
+      "01e9aa1 third: checkpoint posted log (claim upload slot) [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
@@ -2055,8 +2055,8 @@
       "test_youtube_duplicates.py"
     ],
     "open_ticket_docs": [
-      "ENGINE_REGISTRY.md",
-      "MEDIA_ACQUISITION.md"
+      "MEDIA_ACQUISITION.md",
+      "ENGINE_REGISTRY.md"
     ]
   },
   "channel_contract": {
