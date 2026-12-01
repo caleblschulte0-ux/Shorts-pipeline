@@ -1,9 +1,9 @@
 {
-  "score": 82,
+  "score": 87,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
-    "data_demo": 3,
+    "data_demo": 4,
     "mascot": 3,
     "craft": 3,
     "pace": 2,
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is rendered in one consistent 3D style that matches the story: the Louvre facade (hook@0.3), the gallery cases (seg1:mid), the crown and scooters (seg2:start) and the jail (payoff@-1.8)."
+      "evidence": "All frames are one consistent 3D world: the Louvre facade and lift in hook@0.3, the gallery window in seg0, the jewel case in seg1, the street with scooters in seg2 and the cell in payoff@-1.8. There is no stock photo or garbled cutout."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data does each action himself. He cuts the window with a power tool and the sparks fly (seg0:start to seg0:end), lifts the crown jewels from the smashed case (seg1:mid), holds the crown and then drops it in the street (seg2:start to seg2:mid), and checks the empty tray with a magnifier (payoff@-1.8)."
+      "evidence": "Data does the heist himself. He cuts the window with a power tool and sparks fly (seg0:mid, seg0:end), he holds the crown and jewel strings by a smashed case with a hammer and glass shards on the floor (seg1:mid), and he holds the crown before it lies dropped in the street (seg2:start to seg2:mid). He only holds a stopwatch in the hook."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number. The $100,000,000 placard (seg1:mid) sits under a smashed case with a hammer and broken glass, and the 7:00 is on a stopwatch Data holds in the hook scene (hook@0.3)."
+      "evidence": "The $100,000,000 placard in seg1 sits on a looted case surrounded by the stolen jewels. The 7:00 stopwatch in the hook sits in front of the lift as it rises. Neither is a number on a blank card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The longest static stretch measures 0.0s. Every segment changes between its start, mid and end frames: the window opens onto the gallery (seg0:end), the scooters leave (seg2:end), and the hook's lift rises (hook@0.3 to hook@2.2)."
+      "evidence": "The measured longest static stretch is 0.0s. Every segment changes between its start and end frames: the window opens in seg0, the crown is lifted in seg1, the crown drops and the scooters leave in seg2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Dark fraction is 0.0. Every frame is a full set: facade, gallery, street square and jail."
+      "evidence": "Every frame uses the full height with a built set: the facade, the gallery interior, the street with the building behind, and the evidence room with the cell. The measured dark fraction is 0.0."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The captions, the $100,000,000 placard and the 'ONE YEAR LATER STILL MISSING' sign all read clearly. Data's head briefly covers the 7 of the 7:00 stopwatch (hook@0.8, hook@1.5), but it reads fully at hook@0.3 and hook@2.2."
+      "evidence": "Captions are white with a dark outline and stay readable. In seg1:end, ONE HUNDRED MILLION sits over the black bag and crown but can still be read. Signs read cleanly: MUSEE DU LOUVRE in hook@0.3 and ONE YEAR LATER / STILL MISSING in payoff@-1.8."
     }
   },
   "motion": {
@@ -45,8 +45,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.134,
-    "effective_fps": 20.8,
+    "duplicate_ratio": 0.14,
+    "effective_fps": 20.6,
     "max_dup_run": 8,
     "measured": true,
     "frozen_ratio": 0.01,
@@ -54,18 +54,18 @@
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 1.17,
+    "held_s": 1.42,
     "max_dup_at_s": 3.08,
     "duration_s": 25.58
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "label_carries_number",
-    "visible_evidence": "seg1:mid and seg1:end show the $100,000,000 as a flat placard on the case plinth. The jewels in Data's hand are a small strand of blue beads that does not look like a hundred-million-dollar haul.",
-    "root_cause": "A price tag carries the value instead of the scene itself.",
-    "repair_goal": "Make the value visible in the loot itself: Data sweeps glittering crown jewels from two smashed cases into a bag that bulges and gleams, so the viewer sees a fortune without reading a sign."
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "weak_cause",
+    "visible_evidence": "In seg2:start Data holds the crown up while the scooter riders sit at the right edge. By seg2:mid the crown is already on the cobbles and Data just stands with his mouth open. The drop itself, the turn of this beat, is never shown, and the scooters leave half out of frame.",
+    "root_cause": "The beat's turn, the dropped crown, happens between samples with nobody causing it on screen, so Data reacts to the result instead of performing the fumble. The getaway gets only the frame edge.",
+    "repair_goal": "Have Data run toward the scooters carrying the crown, trip or fumble so it visibly tumbles out of his hands and bounces onto the cobbles with gems scattering, then glance back as the scooters peel away across the middle of the frame."
   },
   "depictions": [
     {
@@ -73,30 +73,33 @@
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 2,
-      "note": "Data cuts the balcony window himself with a power tool, sparks fly and the pane opens onto the gallery, so the scene shows exactly the break-in the line describes."
+      "note": "Data cuts a window open with a power tool, sparks fly and the gallery is revealed behind it. The break-in is made of the subject itself."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A smashed case with a hammer and glass shards is a real scene, but the $100M sits on a placard and the jewels look like a toy bead strand."
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A looted jewel case with a hammer and glass shards, and Data holding the crown and jewel strings. The $100,000,000 value is only a placard, so the scale of the money is read rather than felt."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
-      "proves_claim": 3,
-      "note": "The crown drops onto the cobbles and scatters gems while the scooters leave, so the botched getaway is clear at a glance."
+      "proves_claim": 2,
+      "note": "The dropped crown on the cobbles with scattered gems while the scooters leave. The fumble happens off-sample."
     }
   ],
-  "one_line": "A well-staged heist with Data doing each step himself; the only weak point is the $100M, which rides on a price-tag placard.",
+  "one_line": "A crisp, fully built heist told through Data's own hands from the window cut to the jewel grab. The dropped-crown beat shows only the aftermath, not the fumble.",
   "problems": [
-    "seg1: the $100,000,000 is a placard on the plinth, and the jewels are a small bead strand that does not look valuable",
-    "hook@0.8 and hook@1.5: Data's head partly covers the 7:00 stopwatch for a moment"
+    "seg2: the crown drop happens between frames, so Data reacts to a crown already on the ground instead of fumbling it",
+    "seg2: the getaway scooters sit half off the right edge and leave with little on-screen presence",
+    "hook: Data only holds up a 7:00 stopwatch beside the lift and does not take part in the climb",
+    "seg1: the $100M value rests on a placard rather than being felt through the size of the haul"
   ],
   "fixes": [
-    "seg1: make the haul look rich, with Data sweeping glittering crown jewels from both cases into a bulging bag, and shrink or drop the placard",
-    "hook: move the stopwatch so Data's head never covers the 7"
+    "seg2: show the fumble with the crown leaving Data's hands, bouncing and shedding gems, and move the scooters' getaway into the middle of the frame",
+    "hook: put Data on the lift platform rising with the workmen, with the stopwatch ticking on his wrist",
+    "seg1: show the haul's scale, such as a bag that visibly swells or sags as each piece goes in, so the value reads without the placard"
   ]
 }
