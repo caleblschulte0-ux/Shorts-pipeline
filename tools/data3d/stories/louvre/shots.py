@@ -304,7 +304,7 @@ def shot1():
     K.text("stopwatch time", "7:00", (0, -0.016, 0.165), 0.1, (RAD(90), 0, 0), _mat("board ink #0C0C0C", "#0C0C0C", rough=0.6), extrude=0.003, parent=rc)
     K.cyl("stopwatch button", (0, 0.012, 0.325), 0.025, 0.04, _mat("lever red", "#C8261E", rough=0.4), parent=rc, v=14)
     K.capsule("stopwatch grip", (0, 0.012, -0.02), (0, 0.012, 0.05), 0.022, dk, parent=rc, seg=10)
-    s.handle(rc, [(0.0, (0.6, 0.8, -0.45)), (t_go, (0.6, 0.8, -0.35)), (t_top, (0.55, 0.9, -0.2)), (1.0, (0.55, 0.9, -0.25))], side="R", back=None, under=0.0)
+    s.handle(rc, [(0.0, (0.45, 0.98, -0.75)), (t_go, (0.45, 0.98, -0.7)), (t_top, (0.45, 0.98, -0.6)), (1.0, (0.45, 0.98, -0.62))], side="R", back=None, under=0.0)
     s.act([(0.02, "look", "lens"), (0.07, "determined"), (0.18, "look", bk), (0.4, "happy"), (0.56, "look", "lens"), (0.66, "look", bk), (0.8, "wry"), (0.9, "look", "lens")])
     s.happens("outside a pale stone palace marked MUSEE DU LOUVRE a small white truck has its furniture lift run up to a first-floor balcony; he starts a stopwatch that reads 7:00 and the lift's basket carries two masked men in yellow work vests up to the window", _meshes(bk)[:10] + _meshes(rc) + _meshes(tr["root"])[:6], 0.0, 0.9, moves=_meshes(bk)[:10] + _meshes(rc))
     return s.done()
@@ -383,9 +383,9 @@ def shot3():
     # the case stands at his right hand; its glass is what the hammer meets
     rest = s.hand_point("R", (0.25, 0.95, -0.85), 0.0); top = rest.z - 0.07
     c1 = _case("jewel case", (rest.x + 0.13, rest.y - 0.03, 0), top=top)
-    ti = tiara("sapphire tiara", 1.8); ti.location = tuple(rest)
-    nk = necklace("sapphire necklace", 1.0, "#1638C8"); nk.location = (rest.x + 0.2, rest.y - 0.03, c1["cushion"] + 0.005); nk.rotation_euler = (RAD(-90), 0, RAD(15))
-    tag, _ = _board("price card", ["$100,000,000"], w=0.38, h=0.1, sizes=[0.052]); tag.location = (rest.x + 0.13, rest.y - 0.03 - c1["d"] / 2 - 0.012, top * 0.55)
+    ti = tiara("sapphire tiara", 2.3); ti.location = tuple(rest)
+    nk = necklace("sapphire necklace", 1.5, "#1638C8"); nk.location = (rest.x + 0.2, rest.y - 0.03, c1["cushion"] + 0.005); nk.rotation_euler = (RAD(-90), 0, RAD(15))
+    tag, _ = _board("price card", ["$100,000,000"], w=0.26, h=0.065, sizes=[0.034]); tag.location = (rest.x + 0.13, rest.y - 0.03 - c1["d"] / 2 - 0.012, top * 0.55)
     t_hit, t_lift = 0.24, 0.52
     hm = hammer("club hammer"); hm.scale = (0.62,) * 3; hm.rotation_mode = 'XYZ'; hh = _E("hammer in his hand")
     s.move(hm, [(0.0, (0, 0, 0), (0, 10, 0)), (t_hit - 0.09, (0, 0, 0), (0, -30, 0)), (t_hit, (0, 0, 0), (0, 80, 0)), (1.0, (0, 0, 0), (0, 80, 0))], ease=False)
@@ -398,14 +398,33 @@ def shot3():
     gm = _mat("broken glass", "#BFD3DC", rough=0.1); cc = Vector((rest.x + 0.13, rest.y - 0.03, c1["top"] - 0.08))
     sh = s.debris(cc, 46, t_hit, gm, speed=1.7, size=(0.012, 0.04), seed=3, up=0.9)
     s.flash(cc + Vector((0, -0.2, 0.1)), t_hit, power=60.0, col=(1.0, 0.95, 0.85), dur=0.25, r=0.2); s.shake(t_hit, amp=0.02, dur=0.4)
-    s.handle(ti, [(t_lift - 0.1, tuple(rest)), (t_lift + 0.1, (0.6, 0.75, 0.1)), (1.0, (0.6, 0.8, 0.15))], side="R", back=None, under=0.0)
+    sack = _E("loot sack"); cloth = FX.ph_mat("denim_fabric", scale=0.4, tint="#3A3F47", name="sack cloth"); body = _E("sack body"); body.parent = sack
+    K.sph("sack belly", (0, 0, -0.13), 0.15, cloth, scale=(1.0, 0.85, 1.05), parent=body, seg=24, ring=14); K.cyl("sack mouth", (0, 0, 0.0), 0.11, 0.05, cloth, parent=body, v=24)
+    loot = _E("sack loot"); loot.parent = sack; di = _mat("diamond", "#F2F8FF", rough=0.03, metal=0.9); rnd = random.Random(4)
+    cw = crown("sack crown", 1.0); cw.parent = loot; cw.location = (-0.03, 0.01, 0.0); cw.rotation_euler = (RAD(18), RAD(-12), 0)
+    for k in range(16):
+        a = rnd.uniform(0, 6.28); rr = rnd.uniform(0.02, 0.1); K.sph("sack gem", (rr * math.cos(a), rr * math.sin(a), rnd.uniform(0.0, 0.05)), rnd.uniform(0.014, 0.026), (di, _mat("emerald", "#0E8A4A", rough=0.08, metal=0.3), _mat("sapphire", "#1638C8", rough=0.06, metal=0.3), GOLD())[k % 4], parent=loot, seg=10, ring=6)
+    n3 = necklace("sack necklace", 1.3, "#C8102E"); n3.parent = loot; n3.location = (0.02, -0.11, 0.04); n3.rotation_euler = (RAD(-20), 0, 0)
+    t_in = t_lift + 0.26
+    for f in range(1, s.NF + 1):                              # it fills: the loot rises in the mouth and the sack swells
+        x = (f - 1) / D.FPS; u1 = D._ease((x - s.T(t_hit + 0.05)) / max(1e-6, s.T(0.18))); u2 = D._ease((x - s.T(t_in)) / max(1e-6, s.T(0.08)))
+        loot.location = (0, 0, -0.16 + 0.1 * u1 + 0.07 * u2); loot.keyframe_insert("location", frame=f)
+        k_ = 0.82 + 0.12 * u1 + 0.14 * u2; body.scale = (k_, k_, 0.9 + 0.1 * u1 + 0.08 * u2); body.keyframe_insert("scale", frame=f)
+    sack.scale = (0.66,) * 3
+    s.handle(sack, [(0.0, (0.7, 0.45, -0.75)), (t_hit, (0.7, 0.45, -0.75)), (t_in, (0.9, 0.1, -0.6)), (1.0, (0.9, 0.15, -0.55))], side="L", back=None, under=0.0)
+    bagp = s.hand_point("L", (0.9, 0.1, -0.6), 0.0) + Vector((0.02, -0.02, 0.07))
+    s.handle(ti, [(t_lift - 0.1, tuple(rest)), (t_lift + 0.08, (0.6, 0.75, 0.2)), (t_in - 0.03, (0.9, -0.2, -0.2)), (t_in + 0.02, (0.9, -0.2, -0.25))], side="R", back=0.3, under=0.0)
+    s.move(ti, [(t_in + 0.03, tuple(s.hand_point("R", (0.9, -0.2, -0.25), 0.0)), None), (t_in + 0.1, tuple(bagp), None), (1.0, tuple(bagp), None)])
+    for k, (x, y, col) in enumerate(((0.08, 0.06, "#0E8A4A"), (0.22, 0.05, "#F2F8FF"))):                      # more of it in the case, gone into the sack with the rest
+        e = necklace(f"case necklace {k}", 1.2, col); e.location = (rest.x + x, rest.y + y - 0.03, c1["cushion"] + 0.008); e.rotation_euler = (RAD(-90), 0, RAD(-10 + 25 * k)); s.appear(e, t_hit + 0.1 + 0.06 * k, show=False)
+    s.appear(nk, t_hit + 0.22, show=False)
     # the second case, further in, and the man in the vest who breaks it
     c2 = _case("second case", (0.95, 0.95, 0), top=top); n2 = necklace("emerald necklace", 1.2); n2.location = (0.95, 0.92, c2["cushion"] + 0.01); n2.rotation_euler = (RAD(-90), 0, 0)
     w = _put(_worker("thief in the gallery"), (0.95, 1.37, 0), 0, WS)
     for p in c2["glass"]: s.appear(p, t_hit + 0.16, show=False)
     sh2 = s.debris(Vector((0.95, 0.95, c2["top"] - 0.08)), 30, t_hit + 0.16, gm, speed=1.6, size=(0.012, 0.04), seed=9, up=0.9)
-    s.act([(0.02, "look", c1["root"]), (0.08, "determined"), (t_hit + 0.04, "surprised"), (0.42, "look", ti), (t_lift + 0.12, "happy"), (0.74, "look", "lens"), (0.84, "wry"), (0.93, "look", ti)])
-    s.happens("in a red and gold museum gallery he smashes a glass display case with a hammer, the glass bursts, and he lifts a sapphire tiara out of it; the card on the case reads $100,000,000 and a man in a yellow vest breaks a second case behind him", _meshes(hm) + _meshes(ti)[:8] + sh[:10] + _meshes(tag) + _meshes(w)[:3], 0.1, 0.9, moves=_meshes(hm) + _meshes(ti) + sh)
+    s.act([(0.02, "look", c1["root"]), (0.08, "determined"), (t_hit + 0.04, "surprised"), (0.42, "look", ti), (t_lift + 0.12, "happy"), (0.74, "look", sack), (0.86, "look", "lens"), (0.92, "happy")])
+    s.happens("in a red and gold museum gallery he smashes a glass display case with a hammer, the glass bursts, and he sweeps the necklaces and a sapphire tiara out of it into a sack that bulges with gold and jewels; the card on the case reads $100,000,000 and a man in a yellow vest breaks a second case behind him", _meshes(hm) + _meshes(ti)[:8] + sh[:10] + _meshes(sack)[:6] + _meshes(w)[:3], 0.1, 0.9, moves=_meshes(hm) + _meshes(ti) + sh + _meshes(sack))
     return s.done()
 
 
