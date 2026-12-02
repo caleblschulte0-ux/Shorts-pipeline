@@ -1019,6 +1019,11 @@
       "name": "Internally displaced persons, new displacement associated with conflict and violence (number of cases)",
       "subject": "New conflict displacement",
       "at": "2026-12-02"
+    },
+    "VC.IDP.NWDS": {
+      "name": "Internally displaced persons, new displacement associated with disasters (number of cases)",
+      "subject": "Disaster displacement cases",
+      "at": "2026-12-02"
     }
   },
   "updated": "2026-12-02"

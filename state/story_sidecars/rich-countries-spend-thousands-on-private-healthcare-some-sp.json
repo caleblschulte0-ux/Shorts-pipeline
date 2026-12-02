@@ -35,18 +35,18 @@
  "scorecard": {
   "scores": {
    "premise": 12,
-   "hook": 18,
+   "hook": 16,
    "arc": 17,
    "factual": 13,
    "visual_proof": 12,
    "payoff": 8,
    "voice": 4
   },
-  "total": 84,
+  "total": 82,
   "fatal": [],
-  "weakest": "payoff",
-  "note": "Clarify the time reference in the first beat (\"more than double 2000\") to avoid confusion and strengthen factual credibility.",
-  "fp": "14d62dc66841e7b1"
+  "weakest": "hook",
+  "note": "Make the hook more concrete by specifying the coffee price reference, so viewers instantly grasp the contrast between $1 and a typical coffee cost.",
+  "fp": "5a34b6a514f2c2e2"
  },
  "storyboard": [
   {
@@ -58,7 +58,7 @@
   {
    "window": "beat 0",
    "ears": "Worldwide, private health spending per person hit 510.2 dollars in 2023, more than double 2000. The world is spending more, but not evenly.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: the receipt paper; cause: Data drags the receipt out of the till with both hands, longer each year",
    "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
   },
   {

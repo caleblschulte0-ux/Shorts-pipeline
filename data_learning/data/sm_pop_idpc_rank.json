@@ -1,0 +1,38 @@
+{
+  "key": "sm_pop_idpc_rank",
+  "title": "Internally displaced people",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2025",
+  "insight_type": "rank",
+  "source": {
+    "name": "Internally displaced people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SM.POP.IDPC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Sudan",
+      "value": 9117000
+    },
+    {
+      "label": "Colombia",
+      "value": 7211000
+    },
+    {
+      "label": "Syrian Arab Republic",
+      "value": 5964000
+    },
+    {
+      "label": "Yemen, Rep.",
+      "value": 4796000
+    },
+    {
+      "label": "Afghanistan",
+      "value": 4355000
+    }
+  ]
+}

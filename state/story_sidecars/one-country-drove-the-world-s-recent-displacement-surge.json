@@ -1,0 +1,89 @@
+{
+ "slug": "one-country-drove-the-world-s-recent-displacement-surge",
+ "brief": {
+  "belief": "Most viewers assume that internally displaced populations are either stable or slowly growing worldwide, and that no single country dominates the trend.",
+  "surprise": "The data shows a massive global surge in IDPs, driven almost entirely by Sudan’s explosive increase, which alone will account for over 9 million people by 2025.",
+  "stakes": "These spikes strain humanitarian aid, destabilize regions, force families into precarious survival, and threaten global security and migration patterns.",
+  "visual_proof": "A world map where every country is a light‑gray silhouette except Sudan, which glows bright red and expands dramatically from 2009 to 2025.",
+  "promise": "Why is Sudan responsible for the world’s biggest jump in internally displaced people?",
+  "payoff": "Viewers realize that a single nation’s crisis can reshape global displacement statistics and that addressing Sudan is key to any meaningful humanitarian response.",
+  "hook": "Imagine a single nation housing more displaced people than whole continents combined.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought displacement was a distant problem—until I saw Sudan’s hidden crisis."
+   },
+   {
+    "angle": "reversal",
+    "line": "What looks like a global trend is actually one country’s sudden explosion."
+   },
+   {
+    "angle": "scale",
+    "line": "Imagine a single nation housing more displaced people than whole continents combined."
+   },
+   {
+    "angle": "mystery",
+    "line": "Why does one country’s numbers dwarf every other displacement story on Earth?"
+   },
+   {
+    "angle": "consequence",
+    "line": "If Sudan’s surge isn’t stopped, the world’s displacement crisis will skyrocket."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 8,
+   "hook": 16,
+   "arc": 10,
+   "factual": 13,
+   "visual_proof": 10,
+   "payoff": 8,
+   "voice": 3
+  },
+  "total": 68,
+  "fatal": [],
+  "weakest": "arc",
+  "note": "Add a more compelling narrative thread between beats—e.g., show how Sudan's surge directly drives the global total—to turn a list of stats into a story.",
+  "fp": "95178f79c1b4a10f"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Sudan now has more people driven from their homes than any country on Earth.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Worldwide, displaced people nearly tripled since 2009, to 68,595,080. And the climb still hasn't slowed.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "That surge has one clear face: Sudan, with 9,117,000 people displaced, more than any other country, ahead of Colombia and Syria.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "In 2022, Sudan had 3,553,000 displaced. Three years later that more than doubled, which is most of the world's rise since 2022.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "At the other end, tiny Comoros counts just 11 displaced people. Sudan's crisis dwarfs it, so one country really does carry the weight.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Where one country breaks, millions are uprooted, and the whole world's numbers move with it.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

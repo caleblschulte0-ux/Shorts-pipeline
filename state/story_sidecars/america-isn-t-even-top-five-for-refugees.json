@@ -34,19 +34,22 @@
  },
  "scorecard": {
   "scores": {
-   "premise": 8,
-   "hook": 15,
-   "arc": 10,
+   "premise": 10,
+   "hook": 12,
+   "arc": 8,
    "factual": 12,
-   "visual_proof": 10,
-   "payoff": 8,
+   "visual_proof": 6,
+   "payoff": 4,
    "voice": 4
   },
-  "total": 67,
-  "fatal": [],
+  "total": 56,
+  "fatal": [
+   "missing_payoff",
+   "unrenderable_visual"
+  ],
   "weakest": "arc",
-  "note": "Add a stronger narrative arc—show a clear shift in perspective or a surprising contrast between countries—to keep viewers engaged rather than just listing facts.",
-  "fp": "78f8c10916909118"
+  "note": "Provide a clear, visual-friendly way to show the refugee rankings (e.g., simple bar chart) and ensure the closing directly answers the hook by explaining why the U.S. isn’t in the top five.",
+  "fp": "463d19880dddc9cb"
  },
  "storyboard": [
   {
@@ -58,7 +61,7 @@
   {
    "window": "beat 0",
    "ears": "The world now hosts 28,461,306 refugees, about double a decade ago. Someone is taking them in, and it is not who you think.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: families walking through; cause: Data presses down the counterweight, lifting the border boom so the column of families streams through",
    "evidence": "World Bank | Refugees hosted | https://data.worldbank.org/indicator/SM.POP.RHCR.EA | 2026-12-02"
   },
   {

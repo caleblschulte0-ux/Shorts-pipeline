@@ -1,0 +1,48 @@
+{
+  "key": "sm_pop_idpc_trend_sdn",
+  "title": "Internally displaced people",
+  "unit": "",
+  "geography": "Sudan",
+  "time_coverage": "2009-2025",
+  "insight_type": "trend",
+  "source": {
+    "name": "Internally displaced people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SM.POP.IDPC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "2009",
+      "value": 4900000,
+      "period": "2009"
+    },
+    {
+      "label": "2012",
+      "value": 3000000,
+      "period": "2012"
+    },
+    {
+      "label": "2015",
+      "value": 3182000,
+      "period": "2015"
+    },
+    {
+      "label": "2019",
+      "value": 2134000,
+      "period": "2019"
+    },
+    {
+      "label": "2022",
+      "value": 3553000,
+      "period": "2022"
+    },
+    {
+      "label": "2025",
+      "value": 9117000,
+      "period": "2025"
+    }
+  ]
+}

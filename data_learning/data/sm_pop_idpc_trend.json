@@ -1,0 +1,48 @@
+{
+  "key": "sm_pop_idpc_trend",
+  "title": "Internally displaced people",
+  "unit": "",
+  "geography": "World",
+  "time_coverage": "2009-2025",
+  "insight_type": "trend",
+  "source": {
+    "name": "Internally displaced people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SM.POP.IDPC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "2009",
+      "value": 24952040,
+      "period": "2009"
+    },
+    {
+      "label": "2012",
+      "value": 26387120,
+      "period": "2012"
+    },
+    {
+      "label": "2015",
+      "value": 40369900,
+      "period": "2015"
+    },
+    {
+      "label": "2019",
+      "value": 44571441,
+      "period": "2019"
+    },
+    {
+      "label": "2022",
+      "value": 61190380,
+      "period": "2022"
+    },
+    {
+      "label": "2025",
+      "value": 68595080,
+      "period": "2025"
+    }
+  ]
+}
