@@ -25,9 +25,13 @@ permissions:
   contents: write   # preview-renders only
   actions: read     # the narration artifact of an earlier run
 
+# One lane PER STORY (caaleb 2026-12-02: "we need to be pushing out like 3 of these a day"). The group used to be the
+# branch alone, so starting the second video of the day CANCELLED the first one's render. The trigger push is its own
+# commit with the message exactly `data3d ship: <story>`; a newer push for the SAME story replaces the render nobody
+# will watch (caaleb 2026-11-12), and a push for another story renders beside it.
 concurrency:
-  group: data3d-ship-${{ github.ref }}
-  cancel-in-progress: true    # a newer trigger replaces the render nobody will watch (caaleb 2026-11-12)
+  group: data3d-ship-${{ github.ref }}-${{ github.event.head_commit.message }}
+  cancel-in-progress: true
 
 jobs:
   cfg:

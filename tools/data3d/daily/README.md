@@ -1,4 +1,4 @@
-# The daily 3D short: one a day, start to finish in one sitting
+# The daily 3D shorts: three a day, each start to finish in one sitting
 
 Operator, 2026-11-28, after the lava short spent 90 hours without a video: *"fix whatever is broken and make this into
 a fully autonomous system that produces a new 3d video in a timely manner like at the very least 1 a day."*
@@ -68,8 +68,13 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    shown against a familiar thing in the same still, both at the same scale-up (he is a cartoon: at true size a
    pineapple reads as an egg, so scale the story's props about 2x together); a made prop has a real surface (bump,
    colour variation, parts), never one smooth colour; what the line says happens is seen happening. In shot 1 his face and the prop stay below the top 28% of the frame (the hook text is laid there). A number on a prop is dark ink on a light band, clear of his head at every still and inside the frame. Nothing is held at his mouth. Two things a line compares stand side by side for the whole beat.
-5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`. It voices, renders every
-   shot, assembles, and puts `data3d_short.mp4` on the `preview-renders` branch under `data3d/<slug>/`.
+5. **Render.** Push `.github/triggers/data3d_ship` with `story=<slug>` and a new `rev=`, as a commit of its own with
+   the message exactly `data3d ship: <slug>`. It voices, renders every shot, assembles, and puts `data3d_short.mp4`
+   on the `preview-renders` branch under `data3d/<slug>/`. THREE A DAY (operator, 2026-12-02: *"we need to be
+   pushing out like 3 of these a day"*): the run starts at 7:17, 15:17 and 23:17 Central, and each start begins a
+   new video beside whatever is still rendering. The commit message is the render's lane: a new push for the same
+   story replaces its render, a push for another story renders beside it. Stagger ship pushes by about an hour so
+   three renders are not all on the twenty runners at once.
 6. **Deliver, at the target.** The judge ships at 70; the operator does not (2026-12-01, of the 70 jet short:
    "that's mid ... it's a video, but it's not great"). The run writes `deliver.json` beside the verdict
    (`ship.deliver`, target `ship.TARGET`): under the target, reshoot the shots the judge's `fixes` name
