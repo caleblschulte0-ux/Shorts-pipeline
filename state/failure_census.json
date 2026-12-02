@@ -2,96 +2,80 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 10,
+   "count": 6,
    "stories": {
-    "sports_fernando_mendoza_herefernando": 1,
-    "sports_luka_doncic_ucts_luka_to": 2,
-    "sports_kirk_cousins_um_cake_from": 1,
-    "sports_dylan_larkin_larkin_as_he": 1,
-    "sports_juventus_ves_cambiaso": 1,
     "sports_kirk_cousins_raiders_with": 1,
     "sports_kirk_herbstreit_mpares_aaron": 1,
-    "sports_jazz_chisholm_jr___uniform_for": 2
+    "sports_jazz_chisholm_jr___uniform_for": 2,
+    "sports_todd_monken_nken_after_a": 1,
+    "sports_mike_mccarthy_nt_more_time": 1
    },
    "timestamps": [
-    "2026-12-01T01:01:07+00:00",
-    "2026-12-01T01:05:48+00:00",
-    "2026-12-01T01:08:29+00:00",
-    "2026-12-01T01:19:37+00:00",
-    "2026-12-01T01:22:19+00:00",
-    "2026-12-01T01:24:03+00:00",
     "2026-12-01T01:26:59+00:00",
     "2026-12-01T11:50:40+00:00",
     "2026-12-01T11:59:37+00:00",
-    "2026-12-01T12:01:37+00:00"
+    "2026-12-01T12:01:37+00:00",
+    "2026-12-02T10:28:50+00:00",
+    "2026-12-02T10:57:25+00:00"
    ],
    "examples": [
-    "junk_imagery: mid4 and mid5 cut away from Mendoza to an old, letterboxed Vikings-Packers broadcast (Thielen #19, a blurred copy above and below it, a ticker reading 'Frank Gore: Passes Curtis Martin')",
-    "junk_imagery: hook@0.3: the crop sits on courtside fans and a camera while Luka is only a shoulder and arm cut off at the left edge. hook@1.5 and mid0 put the referee in the centre and leave Luka most",
-    "junk_imagery: hook@0.3 and hook@1.5: Luka is only a bare shoulder/arm sliver at the left edge while the frame sits on fans and the referee; mid0 sits on a ref and an unrelated player's hair; mid2 show"
+    "junk_imagery: mid3-payoff@-0.4: the back half is a Browns kickoff that has nothing to do with Kirk Cousins watching at home or the pound cake. The whole clip is also a repost of someone else's edit, i",
+    "junk_imagery: The line promises Herbstreit's comparison, but Herbstreit never appears in any frame. hook@0.3\u20132.2 and mid1 show unrelated Broncos game footage (a #13 receiver standing). mid3 is a coach",
+    "junk_imagery: hook@0.3 and hook@1.5: the crop sits left of Jazz, so his face is cut off at the top-left edge and the frame is mostly jersey and backdrop, with a suit on the right. He is not centred un"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 9,
+   "count": 5,
    "stories": {
-    "sports_fernando_mendoza_herefernando": 2,
-    "sports_luka_doncic_ucts_luka_to": 2,
-    "sports_kirk_cousins_um_cake_from": 1,
-    "sports_juventus_ves_cambiaso": 1,
     "sports_blake_davidson_emsons_blake": 1,
-    "sports_todd_monken_nken_after_a": 1,
-    "sports_kirk_herbstreit_mpares_aaron": 1
+    "sports_todd_monken_nken_after_a": 2,
+    "sports_kirk_herbstreit_mpares_aaron": 1,
+    "sports_caleb_williams_lcome_to_the": 1
    },
    "timestamps": [
-    "2026-12-01T00:55:21+00:00",
-    "2026-12-01T01:01:07+00:00",
-    "2026-12-01T01:05:48+00:00",
-    "2026-12-01T01:08:29+00:00",
-    "2026-12-01T01:19:37+00:00",
-    "2026-12-01T01:24:03+00:00",
     "2026-12-01T01:34:33+00:00",
     "2026-12-01T11:41:17+00:00",
-    "2026-12-01T11:45:44+00:00"
+    "2026-12-01T11:45:44+00:00",
+    "2026-12-02T10:28:50+00:00",
+    "2026-12-02T11:06:27+00:00"
    ],
    "examples": [
-    "unreadable: mid4 prints our white word caption 'SO TO BE' right on top of the footage's own yellow burned-in caption, making both a jumble; payoff@-0.4 has 'THAT' over 'THAT SUPPORT' ('THA[THAT]ORT');",
-    "unreadable: In mid4 and mid5 our line 'Mendoza on the Cousins family' is printed straight over the broadcast score bug ('21 PACKERS 29 :32'), so the two collide. In mid1 to mid3 it is stacked tight un",
-    "unreadable: Our line 'stop complaining' is printed on top of the TV scorebug in hook@0.3, hook@1.5, mid0 and mid1 (it overlaps the LAL/MEM 88-86 4TH 5:40 bar). In mid4 it covers the big LAKERS/MEM sco"
+    "unreadable: hook@0.3, hook@1.5, mid1, mid2, mid5, payoff@-0.4: our line 'goes wrong fast' is printed on top of the ESPN scorebug (19 / 1st 8:29 / 26), so both texts collide. At payoff@-0.4 the scorebu",
+    "unreadable: In mid5 and payoff@-1.8 our line 'reporter cutting him off' is printed straight over the broadcast scorebug (RAIDERS 16 / 4TH / CLE 13), so the text and the TV graphic fight each other",
+    "unreadable: Our hook line sits on top of the TV scorebug ('8-2 4TH 11:16 14') in hook@0.3, hook@1.5, mid0, mid5 and payoff@-0.4. The word captions also sit on the field's '1st & 10' graphic (hook@0.3,"
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
-   "count": 4,
+   "count": 2,
    "stories": {
-    "sports_kirk_cousins_um_cake_from": 1,
-    "sports_juventus_ves_cambiaso": 1,
     "sports_luka_doncic_uka_incident": 1,
     "sports_kirk_herbstreit_mpares_aaron": 1
    },
    "timestamps": [
-    "2026-12-01T01:19:37+00:00",
-    "2026-12-01T01:24:03+00:00",
     "2026-12-01T01:29:14+00:00",
     "2026-12-01T11:50:40+00:00"
    ],
    "examples": [
-    "dead_air: mid4 through payoff@-0.4 (about 34-44s) is a Seahawks huddle with no Cousins and nothing tied to the gift story. That is about 10s of unrelated filler.",
-    "dead_air: mid3 to payoff@-0.4 (8.8s to 14.6s): about 6s of a near-static shot of a bus door and a steward, with no visible event or reaction.",
-    "dead_air: hook@0.3-mid1: about 5 seconds of players slowly walking off an emptying court before anything happens. The motion facts show no frozen frames, but nothing meaningful happens."
+    "dead_air: hook@0.3-mid1: about 5 seconds of players slowly walking off an emptying court before anything happens. The motion facts show no frozen frames, but nothing meaningful happens.",
+    "dead_air: The measured max_dup_run is 76 samples (held 4.88s at about 36.5s). mid5, payoff@-1.8 and payoff@-0.4 are the same static wide pre-snap shot."
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 1,
+   "count": 2,
    "stories": {
-    "sports_kirk_herbstreit_mpares_aaron": 1
+    "sports_kirk_herbstreit_mpares_aaron": 1,
+    "sports_mike_mccarthy_nt_more_time": 1
    },
    "timestamps": [
-    "2026-12-01T11:50:40+00:00"
+    "2026-12-01T11:50:40+00:00",
+    "2026-12-02T10:57:25+00:00"
    ],
    "examples": [
-    "empty_void: mid4 through payoff@-0.4 put a small letterboxed wide shot in the middle of the frame, with more than 60% of the frame filled by blurred, dark duplicate background."
+    "empty_void: mid4 through payoff@-0.4 put a small letterboxed wide shot in the middle of the frame, with more than 60% of the frame filled by blurred, dark duplicate background.",
+    "empty_void: In hook@0.3, mid2, mid4 and payoff@-0.4, about 85% of the frame is a dark blurred fill above and below a thin letterboxed strip roughly 45px tall that holds the actual footage."
    ],
    "recurred_after_fix": false
   }
@@ -100,7 +84,7 @@
   "hook": {
    "median": 2,
    "min": 1,
-   "max": 4
+   "max": 3
   },
   "data_demo": {
    "median": 3,
@@ -113,9 +97,9 @@
    "max": 4
   },
   "craft": {
-   "median": 1,
-   "min": 1,
-   "max": 3
+   "median": 2,
+   "min": 0,
+   "max": 2
   },
   "pace": {
    "median": 1,
@@ -134,15 +118,6 @@
   }
  },
  "scores": [
-  83,
-  79,
-  75,
-  96,
-  70,
-  61,
-  53,
-  53,
-  49,
   49,
   49,
   70,
@@ -153,6 +128,15 @@
   74,
   70,
   79,
-  79
+  79,
+  70,
+  65,
+  57,
+  79,
+  70,
+  45,
+  57,
+  70,
+  83
  ]
 }
