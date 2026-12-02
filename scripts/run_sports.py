@@ -249,6 +249,77 @@ def repair_notes(v: dict, meta: dict) -> str:
     return "\n".join(lines)
 
 
+# THE SAME STORY FROM ANOTHER POST IS A REPEAT (2026-12-02: the Luka
+# Doncic fan incident went out on 11-28 and again on 12-01 from a second
+# Reddit post, and Josh Hokit three times in four days; the permalink was
+# the only dedupe). The guard is the shared one, `shared/near_duplicate`;
+# the person window is the registry's `repeat.same_person_days`.
+def person_days(reg_=None) -> int:
+    """`repeat.same_person_days` under trending's sports_moment; a registry
+    without it gets the whole no-repeat window (strict, never open)."""
+    from shared import near_duplicate as nd
+    try:
+        v = (reg.format_spec(CHANNEL, FORMAT, reg_).get("repeat") or {}) \
+            .get("same_person_days")
+    except Exception:  # noqa: BLE001
+        v = None
+    return nd.window_days(CHANNEL) if v is None else int(v)
+
+
+def recent_posts(now: datetime | None = None) -> list[dict]:
+    """Every trending upload posted or claimed inside the no-repeat window."""
+    from shared import near_duplicate as nd
+    return nd.posted_corpus(nd.window_days(CHANNEL), channels=(CHANNEL,),
+                            root=ROOT, now=now, claims=True)
+
+
+def _named(r: dict) -> str:
+    return f"{r.get('title')!r} ({r.get('at', '')[:10]}, {r.get('url') or r.get('topic')})"
+
+
+def repeats(c: dict, corpus: list[dict], *, title: str = "",
+            brain: bool = True, person: bool = True,
+            now: datetime | None = None, days: int | None = None,
+            log=print) -> str:
+    """Why posting `c` would repeat something on the channel, naming the
+    video it repeats; "" when it is new. `title` is ours once the author
+    wrote it, else the Reddit title stands in. Three checks, cheapest
+    first: the title words (`duplicate_of`); the person, who may not be
+    back inside `same_person_days` unless a brain ANSWERS that this is
+    clearly a different story (no brain keeps it out); and the brain over
+    the whole window, which fails open."""
+    from datetime import timedelta
+    from shared import near_duplicate as nd
+    text = (title or c.get("post_title") or "").strip()
+    if not text:
+        return ""
+    rows = [r for r in corpus if r.get("title")]
+    by_title = {r["title"]: r for r in rows}
+    hit = nd.duplicate_of(text, list(by_title))
+    if hit:
+        return f"same story: repeats {_named(by_title[hit])}"
+    cand = {"title": text}
+    if title and c.get("post_title"):
+        cand["topic"] = c["post_title"]
+    who = (c.get("who") or "").strip() if person else ""
+    if who:
+        now = now or datetime.now(timezone.utc)
+        since = (now - timedelta(days=person_days() if days is None
+                                 else days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        recent = [r for r in rows if r.get("at", "") >= since
+                  and nd.person_in(who, f"{r['title']} {r.get('topic', '')}")]
+        if recent and not (brain and nd.brain_says_different(
+                cand, [r["title"] for r in recent], log=log)):
+            return (f"same person: {who} was already in "
+                    f"{_named(recent[-1])} and no brain said this is "
+                    f"clearly a different story")
+    if brain:
+        hit = nd.brain_duplicate_of(cand, list(by_title), log=log)
+        if hit:
+            return f"same story (brain): repeats {_named(by_title[hit])}"
+    return ""
+
+
 def judge(mp4: Path, c: dict, meta: dict, hook: str, *,
           will_upload: bool) -> dict:
     from shared import showrunner_gate
@@ -326,6 +397,7 @@ def main() -> int:
         return 1
 
     picks = ss.pick(fresh, need * TRIES_PER_SLOT)
+    corpus = recent_posts()
     slots = [tuple(s) for s in
              reg.channel(CHANNEL).get("cadence", {})
              .get("publish_slots_central") or []] or None
@@ -340,6 +412,13 @@ def main() -> int:
                                      "upvotes", "url")}
         row["topic"] = permalink_key(c)
         report["slots"].append(row)
+        again_ = repeats(c, corpus)
+        if again_:
+            row["skipped"] = again_
+            print(f"[sports] REFUSED {c.get('post_title')!r}: {again_}",
+                  flush=True)
+            _save()
+            continue
         _save()
         t0 = time.time()
         info = ss.fetch(c, work)
@@ -368,6 +447,14 @@ def main() -> int:
             continue
         row.update(title=meta["title"], hook=made.get("hook"),
                    ledger=made.get("ledger"))
+        # our own title, words only: the person and the brain were asked
+        # before the cut
+        again_ = repeats(c, corpus, title=meta["title"], brain=False,
+                         person=False)
+        if again_:
+            row["skipped"] = again_
+            print(f"[sports] REFUSED {meta['title']!r}: {again_}", flush=True)
+            continue
         theirs = someone_elses_edit(made.get("ledger"))
         if theirs:
             row["skipped"] = theirs
@@ -492,6 +579,10 @@ def main() -> int:
             print(f"::error::[sports] {row['error']}", flush=True)
             continue
         last_slot = publish_at
+        corpus.append({"title": meta["title"], "topic": row["topic"],
+                       "channel": CHANNEL, "url": row["video_url"],
+                       "at": datetime.now(timezone.utc)
+                       .strftime("%Y-%m-%dT%H:%M:%SZ")})
         row.update(ok=True, publish_at=publish_at,
                    seconds=round(time.time() - t0))
         shipped += 1
