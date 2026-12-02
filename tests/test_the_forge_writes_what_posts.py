@@ -27,8 +27,11 @@ Held here:
   * the brain is TOLD about a readout and a wandering beat and gets to fix
     them, and its verdicts travel with the story (`editorial`) so the run
     does not ask the judges again;
-  * the deterministic lines say ONE number, and the fallback hook clears
-    the hook floor;
+  * the deterministic filler line says ONE number; no brain answering is
+    `NoBrain` -- nothing banked, nothing struck, said out loud -- never a
+    deterministic stat sheet (2026-11-30, PR #788: a story is ONE indicator
+    seen from several places, so every beat is about the headline's
+    subject by construction);
   * an indicator written down as used that backs nothing goes back in
     the well; one whose dataset is on disk stays spent;
   * the catalogue reads Gender Statistics, Population estimates and the
@@ -39,6 +42,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -70,7 +74,7 @@ NAMES = ["United States", "France", "Japan", "Brazil", "India", "Kenya",
          "Cuba"]
 COUNTRIES = [{"id": f"C{i:02d}", "name": n, "region": {"value": "Earth"}}
              for i, n in enumerate(NAMES)]
-RANK = [{"countryiso3code": f"C{i:02d}", "value": float(30 - 2 * i),
+RANK = [{"countryiso3code": f"C{i:02d}", "value": round(30.0 / (i + 1), 2),
          "date": "2020"} for i in range(len(NAMES))]
 
 # Words that clear the publish gate: a concrete premise over five words,
@@ -144,10 +148,11 @@ class ForgeCase(unittest.TestCase):
             return json.dumps([{"pages": 1}, CATALOGUE.get(source, [])]).encode()
         if "/country?format=json" in url:
             return json.dumps([{"pages": 1}, COUNTRIES]).encode()
-        if "/country/WLD/indicator/" in url:
-            return json.dumps([{}, RISING]).encode()
         if "/country/all/indicator/" in url:
             return json.dumps([{}, RANK]).encode()
+        if re.search(r"/country/[A-Z0-9]{3}/indicator/", url):
+            # the world, the leader's own climb, home: one rising series
+            return json.dumps([{}, RISING]).encode()
         raise AssertionError(f"unexpected URL {url}")
 
     def _brain(self, answers):
@@ -180,7 +185,10 @@ class AReadoutIsNotBanked(ForgeCase):
         self.assertEqual(self._cfg()["stories"], [])
         self.assertEqual(list(sf.DATA_DIR.iterdir()), [], "nothing written")
         self.assertIn("reads off 2 numbers", log)
-        self.assertIn("HELD by the publish gate", log)
+        # the gate's refusal is said either way: three drafts refused in the
+        # retry loop, or a composed story the final check holds
+        self.assertTrue("no draft cleared the publish gate" in log
+                        or "HELD by the publish gate" in log, log)
 
     def test_the_held_story_gives_its_data_back_with_a_strike(self):
         with self._brain([_readout]):
@@ -190,15 +198,22 @@ class AReadoutIsNotBanked(ForgeCase):
         self.assertEqual(set(used["held"]), {LE, OB, BEDS, MEAS})
         self.assertEqual(used.get("updated"), "", "nothing kept: no heartbeat")
 
-    def test_the_deterministic_fallback_is_not_banked_either(self):
-        # No brain at all: the fallback words are an anthology under one
-        # headline, which the thesis floor cannot bridge, and nothing is
-        # banked — a queue of stories the gate holds is not supply.
+    def test_no_brain_is_no_story_and_no_strike(self):
+        # No brain at all: until 2026-11-30 the forge fell to deterministic
+        # template words (an anthology under one headline the thesis floor
+        # could not bridge, two numbers a beat) and BANKED them. Now no
+        # brain is `NoBrain`: nothing is written, nothing is struck, the
+        # run says so, and the data waits for a brain.
         with self._brain([None]):
             made, log = self._forge(1)
         self.assertEqual(made, 0)
         self.assertEqual(self._cfg()["stories"], [])
-        self.assertIn("HELD by the publish gate (deterministic)", log)
+        self.assertEqual(list(sf.DATA_DIR.iterdir()), [], "nothing written")
+        self.assertIn("NO BRAIN", log)
+        self.assertNotIn("HELD by the publish gate", log)
+        used = self._used() if sf.USED.exists() else {}
+        self.assertEqual(used.get("held", {}), {}, "no strike for no verdict")
+        self.assertEqual(used.get("indicators", []), [], "nothing spent")
 
 
 class TheBrainIsToldAndTheVerdictTravels(ForgeCase):
@@ -211,7 +226,12 @@ class TheBrainIsToldAndTheVerdictTravels(ForgeCase):
         self.assertIn("narration: beat 1 reads off 2 numbers", self.notes[1])
         story = self._cfg()["stories"][0]
         self.assertEqual(story["title"], TITLE)
+        # one indicator, several views: the world, the top five, the
+        # leader's own climb, home (the fake's bottom five have no spread)
         self.assertEqual(len(story["segments"]), 4)
+        stems = {seg["key"].split("_trend")[0].split("_rank")[0]
+                 for seg in story["segments"]}
+        self.assertEqual(len(stems), 1, f"every beat is the same indicator: {stems}")
         self.assertEqual(narration.problems(story), [])
 
     def test_what_the_forge_keeps_the_posting_run_passes(self):
@@ -291,11 +311,6 @@ class TheDeterministicLinesSayOneNumber(unittest.TestCase):
                            for d in (self.TREND, self.FALL, self.RANK)]}
         self.assertEqual(narration.problems(sc), [])
 
-    def test_the_fallback_hook_clears_the_floor(self):
-        for dss in ([self.TREND, self.RANK], [self.FALL], [self.RANK]):
-            w = sf._fallback_words(dss)
-            self.assertEqual(hook_doctrine.floor(w["hook"]), [], w["hook"])
-
 
 class TheWellIsRefilledFromWhatNothingHolds(ForgeCase):
     def test_a_used_indicator_that_backs_nothing_is_drawn_again(self):
@@ -305,7 +320,9 @@ class TheWellIsRefilledFromWhatNothingHolds(ForgeCase):
         sf.USED.write_text(json.dumps(
             {"indicators": [MEAS, LE], "unusable": [], "held": {},
              "updated": "2026-11-01"}))
-        with self._brain([_one_number]):
+        # a story is one indicator now, so the catalogue holds just these two
+        two = {2: [i for i in CATALOGUE[2] if i["id"] in (LE, MEAS)]}
+        with self._brain([_one_number]), mock.patch.dict(CATALOGUE, two, clear=True):
             made, log = self._forge(1)
         self.assertEqual(made, 1, log)
         self.assertIn("back in the well", log)

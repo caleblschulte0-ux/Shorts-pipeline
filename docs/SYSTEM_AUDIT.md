@@ -1090,3 +1090,124 @@ died with the runner while CLAUDE.md promised them. It is persisted now.
 
 **Deliberately not done:** nothing in any gate moved. The queue's 74 held
 stories stay held; the rewrite mailbox (142 open) is the path for them.
+
+## The forge wrote anthologies, 2026-11-30 (doctor triage): one indicator, one story, judged like the run
+
+**Found.** The explainer posted 0 on 11-27, 11-28 and 11-29 (two 3D-arm
+shorts landed early on 11-30); eight posting runs a day each held every one
+of ~82 queued stories (`state/explainer_runs.json`). Every credential was
+green and the forge's heartbeat moved on 11-29, so supply was being written
+— and held by construction. Run 46321419537's log, story by story:
+
+* Every story the forge had written that week was held by the THESIS judge
+  ("seg1 ('Crude death rate') shares no keyword with the headline", "seg2
+  ('Military expenditure') does not continue the story"). The forge composed
+  a story from a THEME's next three-to-five indicators, and glued thin
+  themes' leftovers into a "mixed" one: `united-states-beats-everyone-on-
+  military-expenditure` was secondary enrolment, military spending, fertility
+  and old-age dependency. No brain can write a causal chain across that, and
+  the forge's own gate never asked — it checked provenance and the premise
+  and nothing else, so the data was spent before the run said no.
+* Five stories carried deterministic template words (`words_by:
+  deterministic`, written when no brain answered): title "Pol3 immunization
+  Is 4.6x Higher Than In 1980", beats "1980: 31. 2023: 84 — 4.6 times
+  higher". `shared/narration` holds a beat to one number, so each was held
+  `not_current` on every run, and `retell` skipped them as gate-held. The
+  health check failed the workflow red on exactly these five for 6+ runs.
+
+**Fixed** (`scripts/story_forge.py`, `scripts/editorial_gate.py`,
+`tests/test_the_forge_writes_one_story_not_an_anthology.py`, 16 of 17 fail
+on the old code):
+
+* **One indicator, one story.** `fetch_story` builds the beats from one
+  indicator seen from several places — the world's trend, the five countries
+  that lead, the leader's own climb, home (the viewer's yardstick), the five
+  with the least — so every beat is about the headline's subject and the
+  thesis judge has a chain to read. The "mixed" cross-theme story and the
+  leftover bank are gone; an indicator with fewer views than `min_beats` is
+  remembered as unusable; a held story strikes its one indicator once.
+* **The forge's gate is the publish gate.** `_judge` runs
+  `editorial_gate.pre_render_verdict` (data, premise, beats, thesis, pace,
+  length) plus the narration rule (`not_current`) and the hook floor on the
+  assembled story while its datasets are still in memory
+  (`editorial_gate._seg_dataset` reads `_datasets` before disk), feeds every
+  reason back to the brain for three drafts, and `_passes_editorial`
+  confirms with the brain's verdict remembered (no second call). The verdict
+  travels with the kept story as `editorial` (fingerprint + `JUDGED`), so the
+  posting run honours it instead of asking both judges again.
+* **No brain is no story.** `NoBrain` stops the run without a strike and
+  says so (`::warning::`); `_fallback_words` is deleted and the forge never
+  records `words_by: deterministic` again. The one-number filler `_say`
+  speaks one number. `shared/authoring_brief.py` still reads the mark on
+  stories already in the queue.
+
+**Deliberately not done:** nothing in any gate moved; the five template
+stories and the anthologies already in the queue stay held — the rewrite
+mailbox cannot fix a thesis hold (same segments, same order), so they will
+be retired from the queue by a later session once the forge has refilled it
+with postable stories. The forge was not exercised against the live World
+Bank from this sandbox (api.worldbank.org is refused here); the first
+`story_forge.yml` run after merge is the proof.
+
+## The well is ~230 indicators, 2026-12-02 (doctor triage): PR #788 rebased onto #789
+
+**Found.** #789 merged on 12-01 (self-check = publish gate, three more
+World Bank databases) and the next forge run still wrote nothing
+(run 46706991120: the catalogues answered 5,710 new indicators, `themes
+available: energy(2)`, one usable series, banked). Measured offline against
+the live catalogue (WDI 1,498, Education 3,200 of 8,450, Gender 1,411 —
+fetched through the compact `sources/<id>/series` endpoint; the sandbox
+cannot reach `api.worldbank.org` directly):
+
+| filter in `candidates()` | dropped |
+|---|---|
+| `_FAMILIES` prefix (DHS / PER / BAR / SABER / Findex survey tables) | 2,758 |
+| name longer than 95 characters | 1,296 |
+| `_BORING` (GNI, PPP, deflators, an index or a score) | 778 |
+| topic over five words | 362 |
+| no theme | 185 |
+| gendered topic | 111 |
+| comma left after `_speakable` | 27 |
+| **pass** | **228** |
+
+Of the 228 that pass, 122 were used, 77 unusable and 46 retired on
+strikes: **3 left** (expected years of schooling, two cooking-fuel series).
+The on-doctrine well is structurally about 230 indicators, and a story
+that is three to five of them under one headline spends it at three to
+five a story — so every widening since 11-21 (themes, families, three
+databases) bought days, not weeks. Of what the name filters drop, only
+~170 are not a gender / age-band / quintile / rural-urban split (107 over
+five words — the GHG sector series, "Land area where elevation is below 5
+meters", "Access to clean fuels and technologies for cooking"; 44 with no
+theme; 14 over 95 characters; 3 with a comma — "International tourism,
+number of arrivals"), so a smarter name filter is worth at most ~100
+more indicators. The multiplier is the story shape.
+
+**Fixed.** PR #788 (2026-11-30: one indicator is one story, judged by the
+publish gate, `NoBrain` instead of template words) sat `dirty` against
+#789 — both rewrote `_say`, `_words_that_clear_the_bar`, `compose` and
+`_passes_editorial`. Rebased here, keeping #788's design over the
+overlapping regions and #789's additions around it: `WB_SOURCES` with
+Gender / Population / SDG and the per-catalogue count in the log,
+`_phantom_used` (a used indicator that backs nothing goes back in the
+well), `editorial_gate.remember` for the verdict that travels with the
+story, the `HELD by the publish gate (<words_by>)` line. #789's
+`_datasets_on_disk` tempdir is gone — #788's `editorial_gate._seg_dataset`
+reads `_datasets` in memory, one mechanism. `tests/test_the_forge_writes_
+what_posts.py` (from #789) now describes the one-indicator forge: the fake
+World Bank answers any country's own series, the ranking has a real
+spread, no brain is `NoBrain` (nothing banked, nothing struck), the
+fallback-hook test went with the fallback, and the phantom test's
+catalogue holds just the spent and the phantom indicator. All 27 forge
+tests from both PRs pass together.
+
+**Deliberately not done:** the well itself is not widened in this change —
+with one indicator a story, the 3 available become 3 stories and the 122
+"used" are spent on anthologies that mostly never posted. The next slice
+is to let the BRAIN name the on-screen subject for the ~170 unsplit
+indicators the name filters refuse (the catalogue says "Land area where
+elevation is below 5 meters (% of total land area)"; a person says "Land
+below 5 metres"), with the deterministic filters kept for what they are
+good at (families, plumbing, splits), and to retire the held anthologies
+from the queue so `_phantom_used` releases their indicators. Both are
+recorded on doctor finding aaeb12de3ebd.
