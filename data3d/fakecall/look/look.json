@@ -3,195 +3,185 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal cartoon scientist stands at bottom-left in front of a big monitor showing a four-person video call. The cartoon faces then turn into grey robot heads stamped FAKE, and the face masks tumble onto the floor beside him.",
+   "sees": "Data stands at bottom-left in a dark room in front of a big monitor showing a four-person video call. The cartoon faces pop off the tiles, which turn into grey robot heads tagged FAKE, and the loose faces drop to the floor beside him.",
    "props": [
     {
-     "name": "video call",
+     "name": "video call with boss and coworkers",
      "visible": true,
-     "reads_as": "big monitor with a 2x2 grid of webcam faces, name tags and red/grey call buttons",
+     "reads_as": "big monitor with a 2x2 grid of cartoon people and name tags",
      "size_reads": null
     },
     {
-     "name": "boss",
+     "name": "fake people (every person on it)",
      "visible": true,
-     "reads_as": "grey-haired man tile labelled BOSS",
-     "size_reads": null
-    },
-    {
-     "name": "coworkers",
-     "visible": true,
-     "reads_as": "three cartoon people tiles labelled AMY, RAJ, TOM",
-     "size_reads": null
-    },
-    {
-     "name": "fake people",
-     "visible": true,
-     "reads_as": "small grey robot heads with red eyes under red FAKE labels, plus dropped face masks",
+     "reads_as": "grey robot heads with red eyes and FAKE labels, plus round cartoon heads lying on the floor",
      "size_reads": null
     }
    ],
-   "he_does": "points at the screen, then stands and reacts while the masks fall beside him",
+   "he_does": "Stands and reacts. In still 3 he grabs one fallen face and holds it up next to his chin.",
    "problems": [
-    "The top third of the frame is empty grey ceiling, so the call sits low and small.",
-    "Still 1 is an ordinary video-call grid with nothing wrong in it, so it won't stop a scrolling thumb in one second. The reveal only comes at 2s.",
-    "Data's head and glasses cut into the RAJ name tag in stills 1\u20132.",
-    "The robot faces are only thumbnail size inside the tiles, so 'fake' depends on the small red labels.",
-    "The fallen mask heads overlap Data's body and land in the dark floor area, which muddies the reveal.",
-    "Data mostly stands beside the event instead of doing anything to it."
+    "The top 35% of the frame is empty grey ceiling, and Data and the monitor are squeezed into the lower half, so the first second won't stop a scrolling thumb.",
+    "Still 1 already shows a red FAKE tag on the boss tile, which gives away the reveal before the line gets there and makes the before/after weaker.",
+    "In still 2 a falling head cuts into the FAKE label on the green tile.",
+    "The faces that drop off are smooth balls lying on the floor and read as toys more than people's faces.",
+    "In still 3 he holds a face right up by his chin, close enough to read as him biting it.",
+    "Data is small and off to the side. He mostly stands next to the event rather than causing it."
    ],
-   "fix": "Push in so the monitor fills the frame from about 30% to 75% down, with the grid big and nothing in the 14\u201328% band. Open on the frame where the BOSS mask is already half peeled off with the robot showing underneath. Put Data in the lower-right corner, clear of all name tags, pulling the last mask off a tile himself so it drops in front of the screen and away from his body.",
+   "fix": "Push in until the monitor fills the top two-thirds of the frame, with the tile faces just below the 28% line, and keep the empty ceiling out of shot. Show all four tiles as normal people with no tags at t=0. Then have Data reach up and peel the boss's face off the screen like a sticker, holding it out at arm's length at chest height, as the robot head and FAKE tag appear underneath. The other three faces should flip to FAKE one after another.",
    "line": "A man joined a video call with his boss and his coworkers, and every single person on it was fake."
   },
   {
    "shot": 2,
-   "sees": "Data holds up a white card reading 'FROM: THE BOSS / SECRET PAYMENT' with a red 'SCAM?' tag, squints at it, then tosses it aside and grins at a laptop on a desk showing four smiling call faces.",
+   "sees": "In a sunny office, Data holds up a big card reading NEW EMAIL / FROM THE BOSS / SECRET PAYMENT with a SCAM? tag on it. Then he drops it and smiles at a laptop where four friendly faces appear.",
    "props": [
     {
      "name": "email asking for secret payment",
      "visible": true,
-     "reads_as": "white sign/card with black text and a red SCAM? sticker",
+     "reads_as": "white card with a blue title bar reading SECRET PAYMENT",
      "size_reads": null
     },
     {
      "name": "scam suspicion",
      "visible": true,
-     "reads_as": "red 'SCAM?' tag on the card",
+     "reads_as": "red-lettered SCAM? tag on the card",
      "size_reads": null
     },
     {
-     "name": "faces and voices on the call",
+     "name": "faces on the call",
      "visible": true,
      "reads_as": "laptop screen with four small cartoon faces",
      "size_reads": null
+    },
+    {
+     "name": "voices",
+     "visible": false,
+     "reads_as": "nothing shows sound or speech",
+     "size_reads": null
     }
    ],
-   "he_does": "holds the email card up, squints suspiciously, drops it, then smiles at the laptop",
+   "he_does": "Holds up the email card and looks suspicious, then lowers it and grins at the laptop.",
    "problems": [
-    "The card doesn't look like an email. It reads as a placard, with no screen, envelope or inbox look.",
-    "The SCAM? tag covers part of 'PAYMENT', and Data's head and arm cut into the card in stills 1\u20132. 'FROM: THE BOSS' is cut off in still 2.",
-    "In still 3 the card is tilted and cut off by the left frame edge, and 'SCAM' is clipped.",
-    "The call faces show up only in stills 3\u20134 and are small, so the email and the convincing call are barely in one readable still together.",
-    "Nothing in the picture shows that the faces and voices seem real. They are the same flat cartoon tiles as before, with no voice cue or live motion.",
-    "Data's huge head takes up the middle of the frame and blocks the window."
+    "Data's glasses and head cut into NEW EMAIL at the top of the card in stills 1 and 2, so the words can't be read.",
+    "In still 3 the tilted card is cut off at the frame's left edge (SECRET PAYMENT and SCAM are clipped).",
+    "The laptop is black in stills 1 and 2. The faces only appear in stills 3 and 4, and they're small on a laptop at the far right.",
+    "Nothing in the picture stands for the voices: no speech bubbles or sound waves.",
+    "The email card vanishes between stills 3 and 4 without being seen thrown away, so we never see his doubt being overruled.",
+    "The laptop's faces are only about thumbnail size, so it isn't clear the call looks real.",
+    "voices: not visible"
    ],
-   "fix": "Set the laptop on the left half of the frame showing an inbox email 'SECRET PAYMENT \u2013 Boss' with a red SCAM? flag, text large and fully inside the frame. Have Data frown at it, then click, so the screen switches to a full-screen call. Put the boss tile at half-frame size, with a mouth moving and a speech-wave icon, while Data's expression relaxes from suspicious to trusting. Keep the email notification still visible in a corner of that screen so both are in one still.",
+   "fix": "Have Data hold the card at arm's length on the left, fully in frame with nothing in front of the text, while he frowns and the SCAM? tag flashes. Make the laptop bigger and move it to the centre-right, already lit with the four faces from still 1, with speech bubbles or sound waves coming from the faces. In stills 3 and 4 have him visibly toss the card into the bin and lean toward the laptop, smiling.",
    "line": "He got an email asking for a secret payment and smelled a scam, but the faces and voices on the call looked real."
   },
   {
    "shot": 3,
-   "sees": "Data presses a big red SEND button on a pedestal. Behind him a round vault door full of cash bundles sits under a 'SENT $25,000,000' sign, and a few green cash bricks roll away on a conveyor to the right.",
+   "sees": "Data presses a big red SEND button. A sign counting COMPANY MONEY SENT goes from $0 to $25,000,000 while stacks of cash leave a round bank vault on a conveyor until the vault is empty.",
    "props": [
     {
-     "name": "twenty five million dollars",
+     "name": "company's money",
      "visible": true,
-     "reads_as": "stacks of green-and-white cash bricks in a vault and a 'SENT $25,000,000' sign",
-     "size_reads": false
+     "reads_as": "pale green cash bundles in a round steel vault, riding out on a conveyor",
+     "size_reads": true
     },
     {
-     "name": "company's money / vault",
+     "name": "twenty five million dollars total",
      "visible": true,
-     "reads_as": "round steel vault door with cash inside",
-     "size_reads": null
+     "reads_as": "white sign with a counter going $0, $10,000,000, $20,000,000, $25,000,000",
+     "size_reads": true
     },
     {
-     "name": "wire transfers",
+     "name": "wire transfers (one after another)",
      "visible": true,
-     "reads_as": "red SEND button and cash bricks on a conveyor belt",
+     "reads_as": "red button on a yellow box labelled SEND",
      "size_reads": null
     }
    ],
-   "he_does": "presses the red SEND button repeatedly",
+   "he_does": "Keeps pressing the SEND button, looking more and more pleased.",
    "problems": [
-    "The 'SENT $25,000,000' number stays the same in all four stills. It never counts up, so 'one transfer after another' isn't shown adding up.",
-    "Only two or three small bricks move on the conveyor, in stills 2\u20133, and the belt is empty in still 4. The vault never empties, so the amount and the loss can't be seen.",
-    "Data's head and glasses cover the left part of the vault door, which partly hides the money.",
-    "Nothing marks the money as the company's. There's no logo or label on the vault.",
-    "Twenty-five million doesn't read as a size. The vault holds about 18 bricks with nothing to compare them against.",
-    "twenty five million dollars: its size does not read"
+    "His hand stays on the button in all four stills, so we never see separate presses, and 'one transfer after another' doesn't come across.",
+    "The cash leaves off the right edge of the frame on the conveyor. We never see it arrive anywhere or vanish, so 'wired out' looks like 'moved along a belt'.",
+    "The cash bundles are small and pale, close to white, against a grey wall, so the money doesn't hit hard in a thumbnail.",
+    "Data's head overlaps the left edge of the vault and hides part of the door ring."
    ],
-   "fix": "Move Data to the far left, pressing SEND at the bottom-left, and leave the vault door at the right with 'COMPANY' on it fully clear of him. Hang the counter sign high and centred and have it tick $5M \u2192 $10M \u2192 $15M \u2192 $25M across the four stills. With each press, a big pallet-sized stack of cash slides out on the conveyor and off the right edge, so the vault is visibly emptier in each still and bare in the last.",
+   "fix": "Shrink Data slightly and move him to the far left so the vault is fully clear. Make the cash bundles bigger and a strong green. Show the hand lifted in stills 1 and 3 and slammed down in stills 2 and 4. Each press shoots one big bundle along the conveyor into a glowing slot or a far-off building in frame, with a '+$' pop each time, as the counter jumps.",
    "line": "So he wired out twenty five million dollars of his company's money, one transfer after another."
   },
   {
    "shot": 4,
-   "sees": "Data stands by a green machine with film reels on top and an 'OLD VIDEOS' label. Cartoon heads of the boss and coworkers pop out onto its metal tray, and a hanging sign appears reading 'HEAD OFFICE: WHAT CALL?' while Data gapes.",
+   "sees": "Next to a green machine labelled OLD VIDEOS, with film reels on top and a screen reading COPYING BOSS, cartoon heads of the boss and coworkers come out onto a tray. A sign reading HEAD OFFICE: WHAT CALL? drops down while Data gapes.",
    "props": [
     {
      "name": "computer that made the faces",
      "visible": true,
-     "reads_as": "green cabinet with film reels and coloured lights, like an old projector or film machine",
+     "reads_as": "green arcade-like machine with film reels and a COPYING BOSS screen",
      "size_reads": null
     },
     {
      "name": "old videos",
      "visible": true,
-     "reads_as": "film reels and a label reading OLD VIDEOS",
+     "reads_as": "two film reels on top under an OLD VIDEOS sign",
      "size_reads": null
     },
     {
-     "name": "every face (fake)",
+     "name": "fake faces",
      "visible": true,
-     "reads_as": "cartoon heads of the boss, a red-haired woman and a dark-haired man sitting on a tray",
+     "reads_as": "round cartoon heads sitting on a steel tray",
      "size_reads": null
     },
     {
-     "name": "head office",
+     "name": "asking head office",
      "visible": true,
-     "reads_as": "hanging sign reading HEAD OFFICE: WHAT CALL?",
+     "reads_as": "hanging white sign reading HEAD OFFICE: WHAT CALL?",
      "size_reads": null
     }
    ],
-   "he_does": "lifts the boss head off the tray, then stares in shock at the sign",
+   "he_does": "Pats the boss head as it comes out, then stares up at the head office sign in shock.",
    "problems": [
-    "The machine reads as a film projector, not a computer, so 'made by a computer' isn't shown.",
-    "The old videos aren't shown going in. Heads just appear on the tray with no visible input or process.",
-    "In still 2 Data holds the boss head right beside his chin, which nearly reads as him holding it to his mouth.",
-    "The boss head covers part of the machine's front, and Data's head overlaps the boss head.",
-    "Asking head office isn't shown as an action. There's no phone or call, just a sign that drops in.",
-    "The scene is dark green on a near-black background, so it's low contrast and murky on a phone."
+    "The hanging HEAD OFFICE sign covers the left reel and the top of the OLD VIDEOS sign in stills 3 and 4, so the old videos stop reading.",
+    "We never see him ask head office: there's no phone or call, only a sign that drops in.",
+    "The film reels read as a movie projector more than a computer, so 'made by a computer' is only carried by small screen text.",
+    "The heads on the tray are featureless balls with faces. Nothing shows they're digital fakes, such as pixels or a wireframe seam.",
+    "In still 2 Data's arm and body hide the left half of the tray mouth."
    ],
-   "fix": "Make the machine a computer with a monitor and keyboard. Show old video clips (small screens with the boss's face) sliding into a slot on the left, and a fresh mask head printing out onto the tray on the right. Keep Data at the left edge with his hands on the tray, never near his face. In stills 3\u20134 he lifts a phone to his ear, away from his mouth, and a speech bubble from head office reading 'WHAT CALL?' appears high-centre. Brighten the key light.",
+   "fix": "Put the machine centre-right with its reels clear, and have a strip of film visibly feed from the reels into it while pixel-edged heads come out. Have Data stand left, holding a phone or desk phone to his ear rather than his mouth, labelled HEAD OFFICE, with the WHAT CALL? speech bubble coming out of the phone below the reels, not over them.",
    "line": "But every face was made by a computer from old videos, and he only found out when he asked head office."
   },
   {
    "shot": 5,
-   "sees": "Data holds up a phone showing a grandmotherly 'MOM' caller next to a tablet on a table with the same MOM call. In stills 3\u20134 the face on the tablet peels away to show a grey robot underneath, and Data turns serious.",
+   "sees": "In a living room, Data pokes a big phone-like screen showing a smiling grandma labelled MOM. He then pulls her face off like a mask to show a grey robot underneath, holding the mask while a sign reads ASK WHAT ONLY SHE WOULD KNOW.",
    "props": [
     {
      "name": "face and voice on a screen",
      "visible": true,
-     "reads_as": "phone and tablet each showing a cartoon grandma with a MOM label and green/red call buttons",
+     "reads_as": "tall blue phone screen showing a white-haired grandma with a MOM label",
      "size_reads": null
     },
     {
-     "name": "fake caller",
+     "name": "who is really calling (fake)",
      "visible": true,
-     "reads_as": "small grey robot head behind a peeling grandma face on the tablet",
+     "reads_as": "grey robot head behind the peeled-off face",
      "size_reads": null
     },
     {
-     "name": "the question to ask / answer",
-     "visible": false,
-     "reads_as": "nothing; there's no question card or check shown",
+     "name": "the question to ask",
+     "visible": true,
+     "reads_as": "white sign with ASK WHAT ONLY SHE WOULD KNOW",
      "size_reads": null
     }
    ],
-   "he_does": "holds the phone up beside his head, then stands and frowns at the viewer",
+   "he_does": "Pokes the face on the screen, then peels the mask off and holds it against his chest.",
    "problems": [
-    "The last shot doesn't show the answer. Nothing shows a check question or a call-back to verify, so the CTA has no picture.",
-    "The robot reveal is on the far-right tablet, small and near the frame edge. The peeling face cuts into the MOM label, so it reads as 'MO'.",
-    "The phone overlaps Data's glasses and head in stills 1\u20132, sitting close to his face.",
-    "The tablet and the phone show the same call, so it isn't clear why there are two screens.",
-    "Data's head blocks the window and the middle of the frame. The reveal happens beside him, not by him.",
-    "the question to ask / answer: not visible"
+    "In stills 3 and 4 the mask he holds hides the M of the MOM label (it reads OM) and most of the robot body.",
+    "The answer is only written on a sign. Data never acts it out by asking a question and having the robot fail to answer.",
+    "Nothing shows the voice part of the line.",
+    "His finger sits on her nose in stills 1 and 2, which looks like a gag rather than a check."
    ],
-   "fix": "Put the phone large in Data's hand at chest height, centre-left, with the MOM face filling the screen. Have Data pull the face back himself to reveal the robot. Then a big white card with dark text, 'ASK: WHAT DID WE EAT LAST SUNDAY?', fills the right half of the frame and a 'HANG UP & CALL BACK' button lights green. Keep everything well inside the frame edges and away from his mouth.",
+   "fix": "Keep the screen centre-right with MOM fully visible. Have Data peel off the mask and hold it out to the left at arm's length, clear of the screen, so the robot and label both show. Then he holds up a speech bubble reading 'What did we name the dog?', and the robot's screen fills with a red '???' error while the ASK sign stays up top.",
    "line": "So a face and a voice on a screen no longer prove who is calling. What would you ask to know it is really them?"
   }
  ],
  "unjudged": [],
- "worst": 1,
- "one_line": "Strong prop ideas (masks peeling off call tiles, a vault with a SEND button, faces printed from old videos), but the hook opens on an ordinary call with an empty ceiling. The $25M counter never moves, the 'computer' reads as a projector, and the ending shows the problem without the answer.",
- "rev": "1",
- "sha": "73877bc9b2faee9c369c43b0b65a2d8561de7f9c"
+ "worst": 2,
+ "one_line": "The story comes through clearly. Shot 3's money counter is the strongest moment, but the hook is a small Data under empty ceiling with the FAKE reveal already showing, and in several shots the text gets cut by heads and held props or the line's action (voices, asking head office, asking the question) is only written rather than shown.",
+ "rev": "2",
+ "sha": "7b0194317205c362b25fd76fd5a778fefe41d8b0"
 }
