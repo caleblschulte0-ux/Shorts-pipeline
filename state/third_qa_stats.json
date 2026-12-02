@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261124",
-      "dry_run": false,
-      "ts": "2026-11-24T21:07:23+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 132,
-        "with_retention": 100,
-        "with_curve": 15,
-        "fetched_at": "2026-11-24T19:38:46.072886+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261124-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261124-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261124-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261124-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261124-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261124-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261125",
       "dry_run": false,
       "ts": "2026-11-25T12:30:59+00:00",
@@ -6240,6 +6188,256 @@
           "slug": "clip-20261202-6",
           "ok": false,
           "skipped": "run budget reached"
+        }
+      ]
+    },
+    {
+      "date": "20261202",
+      "dry_run": false,
+      "ts": "2026-12-02T13:42:24+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 10,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 136,
+        "with_retention": 87,
+        "with_curve": 15,
+        "fetched_at": "2026-12-02T10:17:34.744038+00:00"
+      },
+      "brain": {
+        "ok": 12,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261202-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261202-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261202-3",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height, and the subject is tiny and far away, so it's har; vision: The frame still carries the source's stream overlays (purple b",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "unclear, polar bear vibing, searched nam",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Unclear polar bear bit, needs context",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Hasanabi Says You Can't Vibe With A Polar Bear After This"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about a third of the canvas height, and the subject is tiny and far away, so it's har",
+                "The frame still carries the source's stream overlays (purple banner, side panels, facecam box, HUD). These take up much ",
+                "Our word captions land on top of the source's own subtitles in several frames (e.g. 5.1s, 7.1s, 23.5s), which makes the ",
+                "The hook card sits in the blurred bottom area, but the picture above it is too small to hold attention."
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "vision: The game footage, which is the main action, is a thin strip in the middle of the frame. The polar bear and protesters ar",
+                "vision: The hook card text sits over Hasan's lower face and chin in every frame, partly covering the facecam.",
+                "vision: The embedded stream captions and HUD in the footage are too small to read.",
+                "vision: Most of the canvas is blurred padding or facecam, so the clip looks reposted rather than cropped toward the action."
+              ]
+            }
+          },
+          "took_s": 215.0
+        },
+        {
+          "slug": "clip-20261202-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261202-5",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 141,
+                "refused_shown": 16,
+                "scouted": [],
+                "vod_arcs": 305,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2909,
+                "pool_with_vod": 2011,
+                "arc_sizes": [
+                  2,
+                  3,
+                  5,
+                  4,
+                  3,
+                  2,
+                  5,
+                  4,
+                  2,
+                  6
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
+                  "outcome": "already_refused",
+                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "gadjiev57@momentthirstypreciouseaglehassanchop-1rd1xcpyajv6e",
+                  "outcome": "already_refused",
+                  "why": "2026-12-01: extended clip failed its checks: 21.6s of dead air at 7s"
+                },
+                {
+                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
+                  "outcome": "already_refused",
+                  "why": "2026-12-01: director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pix"
+                },
+                {
+                  "cluster": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (0) \u2014 preflight:source only 5.2s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "marlon@momentartsyyawningcrocodilemorecowbell-wp7s3g75wltbwd",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "marlon@momentartsyyawningcrocodilemorecowbell-wp7s3g75wltbwd",
+                  "outcome": "qa_failed",
+                  "why": "vision: The top crop of the face-and-content split is often badly framed. At 2.1s, 6.2s, 10.4s and 14.5s the face is cut off at ; vision: At"
+                },
+                {
+                  "cluster": "caseoh@momentamazonianmilddelicataresidentsleeper-rm42imfiwj",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                }
+              ]
+            }
+          },
+          "took_s": 1692.7
+        },
+        {
+          "slug": "clip-20261202-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "unclear Japanese title, maybe stunt",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Visible car flip, lands upright; VTuber",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "\u304b\u3057\u308f\u306d\u3053 Nails A Spin You Won't Believe Was Real"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.55,
+              "problems": [
+                "The car, which is the subject of the 'spin', is visible in only 2 of 12 frames (0.7s and 7.5s). The other frames show an",
+                "Framing is inconsistent. The first and 7.5s frames show the full game view with blurred bars, while the rest are a tight",
+                "The caption 'and that one spin' sits over the avatar's chin and neck for the whole clip.",
+                "From 8.9s to the end the picture is very dark and murky, so little action can be read on a phone."
+              ]
+            }
+          },
+          "took_s": 159.0
         }
       ]
     }
