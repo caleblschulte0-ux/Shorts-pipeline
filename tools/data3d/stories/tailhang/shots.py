@@ -144,21 +144,66 @@ def _stand(pl, anchor, P, yaw=0.0, pitch=0.0, scale=1.0):
     bpy.context.view_layer.update(); r.location = Vector(P) - r.matrix_world @ Vector(anchor); bpy.context.view_layer.update(); return r
 
 
-def wrap(name="reserve on the tail", rnd=None):
-    """the orange spare chute wrapped round the tailplane: bunched cloth in gores, a seam between each, loose panels
-    streaming aft (+X). Origin at the middle of the tailplane; it lies along Y. Returns (root, streamers)."""
-    rnd = rnd or random.Random(4); root = _E(name); seam = _mat("chute seam", "#7A2C06", rough=0.8); st = []
-    for k in range(9):
-        y = -0.5 + k * 0.125
-        K.sph(f"{name} bunch {k}", (rnd.uniform(-0.2, 0.12), y, rnd.uniform(-0.03, 0.06)), rnd.uniform(0.15, 0.23), ORANGE(k), scale=(1.5, 0.75, 0.6), parent=root, seg=18, ring=10)
-        if k < 8: K.capsule(f"{name} seam {k}", (-0.34, y + 0.06, 0.02), (0.3, y + 0.06, 0.04), 0.012, seam, parent=root, seg=6)
-    for k in range(3):                                       # loose cloth trailing behind the tail: three hinged lengths each
-        par = root; loc = (0.2, -0.36 + k * 0.36, 0.02)
-        for j in range(3):
-            pv = _E(f"{name} tail pivot {k}{j}", par, loc); pv.rotation_mode = 'XYZ'
-            K.box(f"{name} tail {k}{j}", (0.13, 0, 0), (0.3 - 0.03 * j, 0.2 - 0.04 * j, 0.014), ORANGE(k + j), bev=0.006, parent=pv)
-            st.append(pv); par = pv; loc = (0.26, 0, 0)
-    return root, st
+def _cloth_mats():
+    return [ORANGE(0), ORANGE(1), ORANGE(2), _mat("chute seam", "#8A3206", rough=0.8)]
+
+
+def wrap(name="reserve on the tail", rnd=None, tail=1.0):
+    """the orange spare chute wrapped round the tailplane: ONE sheet of nylon in gores, folded over the leading edge,
+    lying on top of and under the tailplane, its two loose ends streaming aft (+X) and rippling. Origin at the middle
+    of the tailplane; it lies along Y. Returns (root, [])."""
+    rnd = rnd or random.Random(4); root = _E(name)
+    path = [(0.36 + 0.95 * tail, 0.16), (0.36 + 0.54 * tail, 0.1), (0.36, 0.075), (-0.2, 0.08), (-0.42, 0.06), (-0.47, 0.0), (-0.42, -0.06), (-0.2, -0.075), (0.36, -0.07), (0.36 + 0.44 * tail, -0.16), (0.36 + 0.8 * tail, -0.3)]
+    seg = [0.0]
+    for a, b in zip(path, path[1:]): seg.append(seg[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    def at(u):
+        d = u * seg[-1]
+        for i in range(len(path) - 1):
+            if d <= seg[i + 1] or i == len(path) - 2:
+                k = (d - seg[i]) / max(1e-6, seg[i + 1] - seg[i]); return path[i][0] + (path[i + 1][0] - path[i][0]) * k, path[i][1] + (path[i + 1][1] - path[i][1]) * k
+    NU, NV = 56, 27; vs = []; wts = []
+    for i in range(NU + 1):
+        x, z = at(i / NU); w = max(0.0, (x - 0.36) / (0.95 * tail)) if x > 0.36 else 0.0
+        for j in range(NV + 1):
+            v = j / NV; y = (-0.56 + 1.12 * v) * (1 - 0.45 * w) + 0.02 * math.sin(i * 0.9 + j)
+            sc = 0.02 * abs(math.sin(v * math.pi * 9)) * (1 + 2 * w)             # each gore billows a little between its seams
+            vs.append((x, y, z + (sc if z >= 0 else -sc) + 0.012 * math.sin(i * 1.7) * math.cos(j * 1.3))); wts.append(w)
+    faces = []; mi = []
+    for i in range(NU):
+        for j in range(NV):
+            a = i * (NV + 1) + j; faces.append((a, a + 1, a + NV + 2, a + NV + 1)); mi.append(3 if j % 3 == 0 and j else (j // 3) % 3)
+    me = bpy.data.meshes.new(name + " cloth"); me.from_pydata(vs, [], faces); me.update()
+    for m in _cloth_mats(): me.materials.append(m)
+    for pl_, k in zip(me.polygons, mi): pl_.material_index = k; pl_.use_smooth = True
+    o = bpy.data.objects.new(name + " cloth", me); bpy.context.collection.objects.link(o); o.parent = root
+    vg = o.vertex_groups.new(name="tail")
+    for i, w in enumerate(wts):
+        if w > 0: vg.add([i], min(1.0, w * 1.4), 'REPLACE')
+    tx = bpy.data.textures.new(name + " wrinkle", 'CLOUDS'); tx.noise_scale = 0.09
+    dm = o.modifiers.new("wrinkle", "DISPLACE"); dm.texture = tx; dm.strength = 0.05; dm.mid_level = 0.5
+    for k, (h, wd, sp) in enumerate(((0.11, 0.55, 2.2), (0.05, 0.23, 3.4))):
+        wm = o.modifiers.new(f"ripple {k}", "WAVE"); wm.use_x = True; wm.use_y = bool(k); wm.use_cyclic = True; wm.height = h; wm.width = wd; wm.narrowness = 2.2 / wd; wm.speed = sp / 24.0; wm.vertex_group = "tail"; wm.time_offset = -40 * (k + 1)
+    sd = o.modifiers.new("thick", "SOLIDIFY"); sd.thickness = 0.012
+    return root, []
+
+
+def dome(name="spare chute", r=0.46):
+    """a round parachute canopy, open: a scalloped dome of orange gores with a vent at the top; origin at its mouth's
+    centre, the crown at +Z"""
+    root = _E(name); SEG, RNG = 28, 10; vs = []; faces = []; mi = []
+    for i in range(RNG + 1):
+        a = (i / RNG) * math.pi * 0.47 + 0.06
+        for j in range(SEG):
+            b = 2 * math.pi * j / SEG; rr = r * math.cos(a - 0.06) * (1 - 0.06 * (1 - i / RNG) * (j % 2)); vs.append((rr * math.cos(b), rr * math.sin(b), r * 0.8 * math.sin(a - 0.06)))
+    for i in range(RNG):
+        for j in range(SEG):
+            a, b = i * SEG + j, i * SEG + (j + 1) % SEG; faces.append((a, b, b + SEG, a + SEG)); mi.append((j // 2) % 3)
+    me = bpy.data.meshes.new(name + " canopy"); me.from_pydata(vs, [], faces); me.update()
+    for m in _cloth_mats(): me.materials.append(m)
+    for pl_, k in zip(me.polygons, mi): pl_.material_index = k; pl_.use_smooth = True
+    o = bpy.data.objects.new(name + " canopy", me); bpy.context.collection.objects.link(o); o.parent = root
+    sd = o.modifiers.new("thick", "SOLIDIFY"); sd.thickness = 0.012
+    return root
 
 
 def _flutter(s, pivots, amp=16.0, seed=0):
@@ -176,14 +221,27 @@ def line(name, top, bottom, parent=None, r=0.006):
     return pv
 
 
-def _clouds(s, seed=1, n=34, z=(-48.0, -24.0), drift=10.0, near=16.0):
-    """a broken deck of cloud far below, sliding past (+X: the plane flies toward frame left)"""
-    rnd = random.Random(seed); root = _E("cloud deck"); m = _mat("cloud white", "#FBFCFD", rough=1.0, emit=0.18)
+def _clouds(s, seed=1, n=9, z=(-46.0, -30.0), drift=10.0, near=22.0):
+    """the drop under him: a patchwork of fields, a river and a road far below, a few small clouds between, all
+    sliding past (+X: the plane flies toward frame left)"""
+    rnd = random.Random(seed); root = _E("far below"); m = _mat("cloud white", "#FBFCFD", rough=1.0, emit=0.18)
+    cols = ("#6E8F3E", "#8AA04A", "#B5A66A", "#4F7A3A", "#9C8A56", "#5E8748", "#C2B37A")
+    Z0 = -95.0; C = 16.0; N = 44; vs = []; faces = []; mi = []
+    for i in range(N + 1):
+        for j in range(N + 1): vs.append((-N * C / 2 + i * C + (rnd.uniform(-3, 3) if 0 < i < N else 0), -60 + j * C + (rnd.uniform(-3, 3) if 0 < j < N else 0), Z0))
+    for i in range(N):
+        for j in range(N): a = i * (N + 1) + j; faces.append((a, a + N + 1, a + N + 2, a + 1)); mi.append(rnd.randrange(len(cols)))
+    me = bpy.data.meshes.new("fields"); me.from_pydata(vs, [], faces); me.update()
+    for c in cols: me.materials.append(_mat(f"field {c}", c, rough=0.95))
+    for pl_, k in zip(me.polygons, mi): pl_.material_index = k
+    o = bpy.data.objects.new("fields", me); bpy.context.collection.objects.link(o); o.parent = root
+    K.box("river", (0, 150, Z0 + 0.3), (N * C, 7.0, 0.2), _mat("river", "#3E6E8C", rough=0.2), bev=0.0, parent=root).rotation_euler = (0, 0, RAD(14))
+    K.box("far road", (0, 90, Z0 + 0.3), (N * C, 1.6, 0.2), _mat("far road", "#D8D2C2", rough=0.9), bev=0.0, parent=root).rotation_euler = (0, 0, RAD(-8))
     for k in range(n):
-        cx, cy, cz = rnd.uniform(-70, 60), rnd.uniform(near, 110), rnd.uniform(*z); sc = rnd.uniform(2.2, 5.0) * (1 + cy / 60)
-        for j in range(11):
-            K.sph(f"cloud {k} {j}", (cx + rnd.uniform(-1.8, 1.8) * sc, cy + rnd.uniform(-1.0, 1.0) * sc, cz + rnd.uniform(-0.1, 0.55) * sc), sc * rnd.uniform(0.4, 0.9), m, scale=(1.15, 1.0, 0.7), parent=root, seg=16, ring=10)
-    for o in root.children: o.visible_shadow = False
+        cx, cy, cz = rnd.uniform(-90, 80), rnd.uniform(near, 150), rnd.uniform(*z); sc = rnd.uniform(1.6, 3.4) * (1 + cy / 80)
+        for j in range(10):
+            K.sph(f"cloud {k} {j}", (cx + rnd.uniform(-1.8, 1.8) * sc, cy + rnd.uniform(-1.0, 1.0) * sc, cz + rnd.uniform(-0.1, 0.5) * sc), sc * rnd.uniform(0.4, 0.9), m, scale=(1.15, 1.0, 0.65), parent=root, seg=16, ring=10)
+    for c in root.children: c.visible_shadow = False
     s.move(root, [(0.0, (0, 0, 0), None), (1.0, (drift, 0, 0), None)], ease=False)
     return root
 
@@ -208,9 +266,9 @@ def rig(s, handle=True):
     K.box("rig flap", (0, 0.152, 0.05), (half * 1.2, 0.012, 0.1), _mat("rig flap", "#27407A", rough=0.6), bev=0.006, parent=root)
     for sx in (-1, 1): K.box("rig shoulder strap", (sx * half * 0.6, -0.085, 0.02), (0.028, 0.014, 0.24), strap, bev=0.005, parent=root)
     K.box("rig chest strap", (0, -0.09, 0.03), (half * 1.3, 0.014, 0.026), strap, bev=0.005, parent=root)
-    hd = _E("reserve handle", root, (half * 0.6, -0.1, -0.03))
+    hd = _E("reserve handle", root, (-half * 0.62, -0.105, -0.02))
     if handle:
-        for k in range(8): a0, a1 = RAD(45 * k), RAD(45 * k + 45); K.capsule("handle ring", (0.024 * math.cos(a0), 0, 0.024 * math.sin(a0)), (0.024 * math.cos(a1), 0, 0.024 * math.sin(a1)), 0.007, red, parent=hd, seg=6)
+        for k in range(8): a0, a1 = RAD(45 * k), RAD(45 * k + 45); K.capsule("handle ring", (0.042 * math.cos(a0), 0, 0.042 * math.sin(a0)), (0.042 * math.cos(a1), 0, 0.042 * math.sin(a1)), 0.012, red, parent=hd, seg=6)
     _put(root, tuple(mid), yaw); _wear(s, root)
     return dict(root=root, handle=hd, shL=shL.copy(), shR=shR.copy())
 
@@ -220,7 +278,7 @@ def harness(top_pts, shL, shR, parent=None, conf=None):
     to his shoulders. Returns (pivots, confluence point)"""
     if conf is None:
         mid = (Vector(shL) + Vector(shR)) / 2; c = sum((Vector(p) for p in top_pts), Vector()) / len(top_pts); d = c - mid; d.z = 0; d = d.normalized() if d.length > 1e-6 else Vector((-1, 0, 0))
-        conf = mid + d * 0.2 + Vector((0, 0.03, 0.15))
+        conf = mid + d * 0.24 + Vector((0, -0.05, 0.16))
     conf = Vector(conf)
     out = [line(f"line {k}", p, conf, parent) for k, p in enumerate(top_pts)]
     root = _E("risers", parent)
@@ -249,7 +307,8 @@ def knife(name="hook knife", sc=1.0):
     for k in range(10): a0, a1 = RAD(36 * k), RAD(36 * k + 36); K.capsule(name + " finger ring", (0.022 * math.cos(a0), 0, -0.062 + 0.022 * math.sin(a0)), (0.022 * math.cos(a1), 0, -0.062 + 0.022 * math.sin(a1)), 0.007, og, parent=root, seg=6)
     pts = [(0, 0, 0.04), (0.006, 0, 0.075), (-0.008, 0, 0.1), (-0.034, 0, 0.103), (-0.05, 0, 0.082), (-0.05, 0, 0.058)]
     for a, b in zip(pts, pts[1:]): K.capsule(name + " hook", a, b, 0.0075, st, parent=root, seg=8)
-    K.box(name + " blade", (-0.02, 0, 0.066), (0.05, 0.003, 0.012), _mat("blade edge", "#E9EDF0", rough=0.15, metal=1.0), bev=0.001, parent=root).rotation_euler = (0, RAD(35), 0)
+    K.box(name + " blade", (-0.021, 0, 0.068), (0.062, 0.006, 0.024), _mat("blade edge", "#F4F7FA", rough=0.12, metal=1.0), bev=0.002, parent=root).rotation_euler = (0, RAD(38), 0)
+    K.box(name + " blade bevel", (-0.024, -0.004, 0.06), (0.06, 0.002, 0.008), _mat("blade bevel", "#5E666E", rough=0.2, metal=1.0), bev=0.0, parent=root).rotation_euler = (0, RAD(38), 0)
     root.scale = (sc,) * 3
     return root
 
@@ -259,168 +318,252 @@ def _tops(P, R, n=11):
     return [Vector(P) + R @ Vector((-0.16 + 0.05 * (k % 3), -0.5 + k * 0.1, -0.1)) for k in range(n)]
 
 
-def _hang(s, P, yaw=-18.0, pitch=0.0, sky="noon", sun=-120, clouds=1, drift=9.0, rock=2.5, dent=False):
-    """the picture three beats share and each frames differently: the plane's tail at P, the orange chute wrapped
-    round its left tailplane, eleven lines down to the link over his shoulders. Returns dict(...)"""
+def _carry(s, at=(0, 0, 0)):
+    """an empty that carries HIM (his armature rides it from where he stands): swing it, drop it, jerk it"""
+    e = _E("carrier", None, tuple(at)); e.rotation_mode = 'XYZ'; bpy.context.view_layer.update()
+    a = s.data.arm; a.parent = e; a.matrix_parent_inverse = e.matrix_world.inverted(); bpy.context.view_layer.update(); return e
+
+
+def _fr(s, u, v, y=0.0):
+    """the world point at (u across, v UP from the bottom) of the frame, at his depth (plus y metres further away)"""
+    dep = (Vector((0, y, 0.5)) - s.C).dot(s.fw); a, b = s.air(u, v, dep), s.air(u, 1 - v, dep)
+    return a if (a.z > b.z) == (v > 0.5) else b
+
+
+def _dangle(s, amp=13.0, knee=24.0, rate=2.6):
+    """his legs hang and pedal slowly in the air: he is not standing on anything"""
+    d = s.data; n = int(s.DUR / 0.2) + 2
+    for k in range(n):
+        tt = k * 0.2
+        for sg, sd in ((1, "L"), (-1, "R")):
+            a = sg * amp * math.sin(tt * rate)
+            try: d._k(f"leg.{sd}", tt, rot=(a - 6, 0, 0)); d._k(f"shin.{sd}", tt, rot=(knee + 10 * math.sin(tt * rate + sg), 0, 0))
+            except Exception as ex: print("dangle", ex); return
+
+
+def _hang(s, P, yaw=-18.0, pitch=0.0, sky="day", sun=-120, clouds=1, drift=9.0, rock=2.5, dent=False, swing=0.0, tail=1.0, conf=None, legs=True):
+    """the plane's tail at P, the orange chute wrapped round its left tailplane, eleven lines down to the link over
+    his shoulder. swing: degrees HE swings under it, lines and all, about the tail. Returns dict(...)"""
     s.sky(sky, sun_az=sun); cl = _clouds(s, seed=clouds, drift=drift)
     g = rig(s, handle=False)
     piv = _E("tail pivot", None, tuple(P)); piv.rotation_mode = 'XYZ'
     pl = plane(wrap_dent=dent); _stand(pl, STAB, P, yaw=yaw, pitch=pitch); _spin(s, pl["prop"])
     R = pl["root"].matrix_world.to_3x3().normalized()
-    wr, st = wrap(); wr.rotation_mode = 'XYZ'; wr.rotation_euler = (0, RAD(pitch), RAD(yaw)); wr.location = tuple(P); _flutter(s, st)
+    wr, st = wrap(tail=tail); wr.rotation_mode = 'XYZ'; wr.rotation_euler = (0, RAD(pitch), RAD(yaw)); wr.location = tuple(P)
     bpy.context.view_layer.update()
     for o in (pl["root"], wr): o.parent = piv; o.matrix_parent_inverse = piv.matrix_world.inverted()
     if rock:
         for f in range(1, s.NF + 1, 2): t = (f - 1) / D.FPS; piv.rotation_euler = (RAD(rock * 0.5 * math.sin(t * 2.3)), RAD(rock * math.sin(t * 1.7 + 0.6)), 0); piv.keyframe_insert("rotation_euler", frame=f)
-    lines, conf, ris = harness(_tops(P, R), g["shL"], g["shR"])
-    return dict(plane=pl, wrap=wr, lines=lines, conf=conf, risers=ris, pivot=piv, rig=g, clouds=cl, R=R)
+    lines, conf, ris = harness(_tops(P, R), g["shL"], g["shR"], conf=conf)
+    sw = None
+    if swing:
+        sw = _carry(s, P); bpy.context.view_layer.update()
+        for o in lines + [ris]: o.parent = sw; o.matrix_parent_inverse = sw.matrix_world.inverted()
+        for f in range(1, s.NF + 1, 2): t = (f - 1) / D.FPS; sw.rotation_euler = (RAD(swing * 0.3 * math.sin(t * 1.9 + 1.0)), RAD(swing * math.sin(t * 2.6)), 0); sw.keyframe_insert("rotation_euler", frame=f)
+    if legs: _dangle(s)
+    return dict(plane=pl, wrap=wr, lines=lines, conf=conf, risers=ris, pivot=piv, rig=g, clouds=cl, R=R, swing=sw)
 
 
 # ------------------------------------------------------------------------------------------------------------ the beats
-# He is about 0.75 tall and his arms are short. The plane flies toward frame LEFT (the jump door and the struck
-# tailplane are on its left side, the side the lens sees), so the tail is up and to the left of him and he trails it.
+# He is about 0.75 tall and his arms are short. Five DIFFERENT pictures (operator, 2026-12-02): from behind and above,
+# the whole plane with him swinging under its tail over the fields; close at the door, the handle caught on the flap;
+# from the side, far back, the nose tipping up and thirteen jumpers going past him; tight on the knife, eleven
+# numbered lines and a stopwatch; and the touchdown on the grass.
 
 def shot1():
-    """nearly three miles up: he hangs under the plane's tail by the orange chute wrapped round it, cloud far below"""
-    s = D.Shot(globals(), "tail_over_the_clouds")
-    s.hero(u=0.66, height=0.3, face_v=0.34, cam_h=0.42)
-    P = Vector((-0.62, 0.05, 1.2))
-    h = _hang(s, P, yaw=-16, sky="noon", sun=-120, clouds=1, drift=9.0, rock=3.0)
+    """nearly three miles up, seen from behind and above: the plane flies away from the lens, and he swings on eleven
+    lines under its tail from an orange chute wrapped round the tailplane, fields far below his feet"""
+    s = D.Shot(globals(), "tail_over_the_fields")
+    s.hero(u=0.46, height=0.17, face_v=0.17, cam_h=1.05, yaw=8)
+    P = Vector((-0.3, 0.3, 1.75))
+    h = _hang(s, P, yaw=-72, pitch=3, sun=-120, clouds=1, drift=16.0, rock=1.5, swing=7.0, tail=0.15)
     s.act([(0.02, "look", h["wrap"]), (0.04, "alarmed"), (0.22, "look", "lens"), (0.3, "whoa"), (0.5, "look", h["wrap"]), (0.62, "worried"), (0.78, "look", "lens"), (0.9, "alarmed")])
-    s.happens("high over a deck of cloud he hangs in the air under the tail of a small white plane, held by the lines of an orange parachute that is wrapped round its tailplane and streaming behind it, while the plane rocks", _meshes(h["wrap"])[:10] + _meshes(h["plane"]["root"])[:6] + sum((_meshes(l) for l in h["lines"]), []), 0.0, 0.95, moves=_meshes(h["wrap"]))
+    s.happens("seen from behind and above, a small white plane flies away over a patchwork of fields far below, and he swings in the air under its tail on white lines from an orange parachute that is wrapped round the tailplane, his legs dangling", _meshes(h["wrap"]) + _meshes(h["plane"]["root"])[:6] + sum((_meshes(l) for l in h["lines"]), []), 0.0, 0.95, moves=_meshes(h["wrap"]) + sum((_meshes(l) for l in h["lines"]), []))
     return s.done()
 
 
 def shot2():
-    """the side of the plane at the open jump door: he steps out, the red handle on his chest catches the wing flap,
-    the orange spare bursts out behind him, and the plane runs on until its tail slams in beside him and the chute
-    wraps it"""
+    """close at the open jump door: he steps out, the red handle on his chest hooks the corner of the wing flap and is
+    pulled out on its cable, the orange spare bursts out of his back and blows aft, and the plane runs on until its
+    tail slams in beside him and the chute whips round it and jerks him back"""
     s = D.Shot(globals(), "jump_door_side")
-    s.sky("day", sun_az=-70); _clouds(s, seed=5, drift=14.0, z=(-50.0, -26.0))
-    s.hero(u=0.36, height=0.36, face_v=0.46, cam_h=0.55, yaw=10)
-    g = rig(s, handle=True)
-    pl = plane(); r = pl["root"]
+    s.sky("day", sun_az=-70); _clouds(s, seed=5, drift=22.0)
+    s.hero(u=0.4, height=0.42, face_v=0.4, cam_h=0.6, yaw=10)
+    g = rig(s, handle=False)
+    pl = plane(); r = pl["root"]; red = _mat("handle red", "#E0201A", rough=0.4)
     for k, (col, hx) in enumerate((("#C63A2E", 0.24), ("#2E8F5A", 0.5))):      # two more jumpers waiting in the doorway
         K.sph(f"waiting helmet {k}", (hx, -W_ * 0.9 + 0.16, 0.16), 0.09, _mat(f"helmet {col}", col, rough=0.3), parent=r, seg=14, ring=8)
         K.box(f"waiting body {k}", (hx, -W_ * 0.9 + 0.16, -0.1), (0.2, 0.14, 0.3), _mat(f"suit {col}", col, rough=0.7), bev=0.05, parent=r)
-    _stand(pl, DOOR, (0.0, 0.14, -0.02), yaw=0.0); _spin(s, pl["prop"]); p0 = r.location.copy()
-    t_snag, t_burst, t_run, t_hit = 0.2, 0.3, 0.4, 0.6
-    # the handle's cable goes taut to the flap
-    bpy.context.view_layer.update(); hw = g["handle"].matrix_world.translation.copy(); fp = r.matrix_world @ (FLAP + Vector((0.12, 0.1, -0.02)))
-    cab = _E("snag"); K.capsule("snagged cable", tuple(hw), tuple(fp), 0.008, _mat("handle red", "#E0201A", rough=0.4), parent=cab, seg=6); K.sph("snag point", tuple(fp), 0.03, _mat("handle red", "#E0201A", rough=0.4), parent=cab, seg=10, ring=6)
-    s.appear(cab, t_snag); s.appear(cab, t_run, show=False); s.flash(fp, t_snag, power=40.0, col=(1.0, 0.3, 0.2), dur=0.3, r=0.1, name="snag light")
-    # the spare bursts out of his back: a small orange dome that swells behind and above him
-    dome = _E("spare chute"); rnd = random.Random(3)
-    for k in range(7): a = RAD(51 * k); K.sph(f"spare gore {k}", (0.2 * math.cos(a), 0.2 * math.sin(a), 0.0), 0.3, ORANGE(k), scale=(1, 1, 0.7), parent=dome, seg=16, ring=10)
-    K.sph("spare crown", (0, 0, 0.12), 0.3, ORANGE(1), scale=(1, 1, 0.6), parent=dome, seg=16, ring=10)
-    c0 = Vector((0.1, 0.16, 0.5)); c1 = Vector((0.62, 0.05, 0.95)); dome.location = c0
+    # the flap over the door, lowered for the jump run: a big grey panel with a yellow edge, its corner at head height
+    _stand(pl, DOOR, (0.0, 0.16, -0.02), yaw=0.0); _spin(s, pl["prop"]); p0 = r.location.copy()
+    t_snag, t_burst, t_run, t_hit = 0.16, 0.3, 0.42, 0.62
+    fl = _E("lowered flap")
+    K.box("flap panel", (-0.45, 0, 0), (0.9, 0.5, 0.05), _mat("plane grey", "#9AA0A6", rough=0.4), bev=0.01, parent=fl)
+    K.box("flap edge", (-0.02, 0, 0), (0.05, 0.5, 0.06), _mat("plane yellow", "#E8B21A", rough=0.4), bev=0.01, parent=fl)
+    fl.rotation_euler = (0, RAD(28), 0); fl.location = tuple(_fr(s, 0.2, 0.7)); bpy.context.view_layer.update()
+    fl.parent = r; fl.matrix_parent_inverse = r.matrix_world.inverted()
+    bpy.context.view_layer.update(); hw = g["handle"].matrix_world.translation.copy(); fp = fl.matrix_world @ Vector((0.0, -0.25, -0.03))
+    # the red handle: on his chest, then hooked on the flap's corner with its cable pulled out of the rig
+    ring = _E("spare handle")
+    for k in range(8): a0, a1 = RAD(45 * k), RAD(45 * k + 45); K.capsule("handle ring", (0.05 * math.cos(a0), 0, 0.05 * math.sin(a0)), (0.05 * math.cos(a1), 0, 0.05 * math.sin(a1)), 0.014, red, parent=ring, seg=6)
+    s.move(ring, [(0.0, tuple(hw), None), (t_snag - 0.04, tuple(hw), None), (t_snag, tuple(fp + Vector((0, 0, -0.05))), None), (1.0, tuple(fp + Vector((0, 0, -0.05))), None)], ease=False)
+    ring.parent = r; ring.matrix_parent_inverse = r.matrix_world.inverted()
+    cab = _E("snag"); K.capsule("snagged cable", tuple(hw), tuple(fp + Vector((0, 0, -0.1))), 0.009, red, parent=cab, seg=6)
+    s.appear(cab, t_snag); s.appear(cab, t_run, show=False); s.flash(fp, t_snag, power=40.0, col=(1.0, 0.3, 0.2), dur=0.3, r=0.1, name="snag light"); s.shake(t_snag, amp=0.012, dur=0.25)
+    # the spare bursts out of his back: an orange canopy that opens above and behind him and is blown aft
+    dm = dome(r=0.42); dm.rotation_mode = 'XYZ'
+    c0 = Vector((0.08, 0.2, 0.5)); c1 = Vector((0.34, 0.2, 0.98)); c2 = Vector((0.4, 0.1, 0.9))
     for f in range(1, s.NF + 1):
-        u = D._ease(((f - 1) / D.FPS - s.T(t_burst)) / max(1e-6, s.T(0.1))); dome.scale = (0.02 + 0.98 * u,) * 3; dome.keyframe_insert("scale", frame=f)
-        dome.location = c0.lerp(c1, u); dome.keyframe_insert("location", frame=f)
-    s.appear(dome, t_burst); s.appear(dome, t_hit, show=False)
-    dl = _E("spare lines"); [K.capsule(f"spare line {k}", tuple(c1 + Vector((0.25 * math.cos(RAD(72 * k)), 0.2 * math.sin(RAD(72 * k)), -0.1))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.05, 0.08))), 0.006, LINE(), parent=dl, seg=6) for k in range(5)]
-    s.appear(dl, t_burst + 0.08); s.appear(dl, t_hit, show=False)
-    # the plane runs on (he is dragged back along it): the tail arrives and stops beside him with the chute round it
-    end = Vector((0.6, -0.02, 0.84)); bpy.context.view_layer.update(); stab0 = r.matrix_world @ STAB; p1 = p0 + (end - stab0)
-    s.move(r, [(0.0, tuple(p0), None), (t_run, tuple(p0), None), (t_hit, tuple(p1), None), (1.0, tuple(p1 + Vector((-0.02, 0, 0.03))), None)], ease=False)
-    wr, st = wrap(); wr.parent = r; wr.location = tuple(STAB); _flutter(s, st); s.appear(wr, t_hit)
+        tt = (f - 1) / D.FPS; u = D._ease((tt - s.T(t_burst)) / max(1e-6, s.T(0.1))); w = D._ease((tt - s.T(t_run)) / max(1e-6, s.T(t_hit - t_run)))
+        dm.scale = (0.03 + 0.97 * u,) * 3; dm.keyframe_insert("scale", frame=f); dm.location = c0.lerp(c1, u).lerp(c2, w); dm.keyframe_insert("location", frame=f)
+        dm.rotation_euler = (0, RAD(25 + 50 * w + 6 * math.sin(tt * 14)), 0); dm.keyframe_insert("rotation_euler", frame=f)
+    s.appear(dm, t_burst); s.appear(dm, t_hit, show=False)
+    dl = _E("spare lines"); [K.capsule(f"spare line {k}", tuple(c1 + Vector((0.3 * math.cos(RAD(51 * k)), 0.22 * math.sin(RAD(51 * k)), 0.0))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.05, 0.08))), 0.006, LINE(), parent=dl, seg=6) for k in range(7)]
+    s.appear(dl, t_burst + 0.08); s.appear(dl, t_run + 0.04, show=False)
+    # the plane runs on: the tail arrives beside him and the chute whips round the tailplane
+    end = Vector((0.4, 0.12, 0.86)); bpy.context.view_layer.update(); stab0 = r.matrix_world @ STAB; p1 = p0 + (end - stab0)
+    s.move(r, [(0.0, tuple(p0), None), (t_run, tuple(p0), None), (t_hit, tuple(p1), None), (1.0, tuple(p1 + Vector((-0.03, 0, 0.03))), None)], ease=False)
+    wr, st = wrap(tail=0.7); wr.parent = r; wr.location = tuple(STAB); s.appear(wr, t_hit)
+    for f in range(D._F(s.T(t_hit)), D._F(s.T(t_hit + 0.09)) + 1):
+        u = D._ease(((f - 1) / D.FPS - s.T(t_hit)) / max(1e-6, s.T(0.09))); wr.scale = (0.25 + 0.75 * u, 0.5 + 0.5 * u, 1.6 - 0.6 * u); wr.keyframe_insert("scale", frame=f)
     wl, conf, ris = harness([end + Vector((-0.16 + 0.05 * (k % 3), -0.5 + k * 0.1, -0.1)) for k in range(11)], g["shL"], g["shR"])
+    # he is jerked back and up under it
+    car = _carry(s); bpy.context.view_layer.update()
     for o in wl + [ris]: s.appear(o, t_hit)
-    s.flash(end + Vector((-0.2, -0.4, 0)), t_hit, power=160.0, col=(1.0, 0.75, 0.5), dur=0.4, r=0.3, name="tail hit"); s.shake(t_hit, amp=0.03, dur=0.45)
-    s.act([(0.02, "look", "lens"), (0.05, "determined"), (0.12, "thumbs_up"), (t_snag + 0.03, "look", cab), (t_snag + 0.06, "surprised"), (t_burst + 0.04, "look", dome), (t_burst + 0.08, "alarmed"), (t_hit + 0.04, "look", wr), (0.74, "whoa"), (0.9, "look", "lens")])
-    s.happens("on the step outside the open jump door of a small plane he gives a thumbs up; the red handle on his chest catches on the wing flap above him, an orange parachute bursts out of the pack on his back, and the plane runs on until its tail slams in beside him and the orange chute is wrapped round the tailplane", _meshes(dome)[:6] + _meshes(wr)[:8] + _meshes(cab) + _meshes(r)[:6], 0.1, 0.95, moves=_meshes(dome) + _meshes(r)[:3])
+    s.move(car, [(0.0, (0, 0, 0), (0, 0, 0)), (t_hit - 0.01, (0, 0, 0), (0, 0, 0)), (t_hit + 0.05, (0.07, 0, 0.06), (0, -14, 0)), (t_hit + 0.14, (0.01, 0, 0.01), (0, 5, 0)), (t_hit + 0.24, (0.03, 0, 0.03), (0, -3, 0)), (1.0, (0.02, 0, 0.02), (0, 0, 0))])
+    s.flash(end + Vector((-0.2, -0.4, 0)), t_hit, power=160.0, col=(1.0, 0.75, 0.5), dur=0.4, r=0.3, name="tail hit"); s.shake(t_hit, amp=0.035, dur=0.45)
+    s.act([(0.02, "look", "lens"), (0.04, "determined"), (0.09, "thumbs_up"), (t_snag + 0.03, "look", ring), (t_snag + 0.06, "surprised"), (t_burst + 0.04, "look", dm), (t_burst + 0.08, "alarmed"), (t_hit + 0.04, "look", wr), (0.76, "whoa"), (0.9, "look", "lens")])
+    s.happens("on the step outside the open jump door of a small plane he gives a thumbs up; the red ring handle on his chest hooks the corner of the wing flap over the door and is pulled out on a red cable, an orange parachute bursts out of the pack on his back and blows backward, and the plane runs on until its tail slams in beside him and the orange chute whips round the tailplane and jerks him back", _meshes(dm) + _meshes(wr) + _meshes(cab) + _meshes(ring) + _meshes(fl) + _meshes(r)[:6], 0.1, 0.95, moves=_meshes(dm) + _meshes(ring) + _meshes(r)[:3])
     return s.done()
 
 
 def shot3():
-    """seen wide: the whole plane, nose high, mushing along with him on a string under its tail, and thirteen other
-    jumpers pour out of the door one after another and fall away past him"""
+    """from the side and far back: the whole plane with him on a string under its tail; its nose tips up and it slows,
+    and thirteen other jumpers pour out of the door one after another and fall close past him"""
     s = D.Shot(globals(), "stalling_plane_wide_sky")
-    s.hero(u=0.76, height=0.2, face_v=0.3, cam_h=0.5)
-    P = Vector((-0.62, 0.25, 1.3))
-    h = _hang(s, P, yaw=-58, pitch=13, sky="afternoon", sun=-30, clouds=9, drift=5.0, rock=4.0)
-    r = h["plane"]["root"]; bpy.context.view_layer.update()
-    door = r.matrix_world @ (DOOR + Vector((0, -0.15, 0.4))); out = (r.matrix_world.to_3x3() @ Vector((0.2, -1, 0))).normalized()
+    s.hero(u=0.74, height=0.15, face_v=0.3, cam_h=0.5, yaw=-20)
+    P = Vector((-0.5, 0.3, 1.25)); YAW = -48.0
+    h = _hang(s, P, yaw=YAW, pitch=0, sun=-30, clouds=9, drift=14.0, rock=0.0, tail=0.15)
+    r = h["plane"]["root"]; piv = h["pivot"]; bpy.context.view_layer.update()
+    ax = (h["R"] @ Vector((0, 1, 0))).normalized(); piv.rotation_mode = 'AXIS_ANGLE'
+    def ang(tt): return RAD(-3 + 24 * D._ease((tt - s.T(0.08)) / max(1e-6, s.T(0.5))) + 1.5 * math.sin(tt * 3.1))
+    for f in range(1, s.NF + 1, 2): piv.rotation_axis_angle = (ang((f - 1) / D.FPS), ax.x, ax.y, ax.z); piv.keyframe_insert("rotation_axis_angle", frame=f)
+    cl = h["clouds"]                                          # it slows: the ground under it stops sliding by
+    for f in range(1, s.NF + 1, 2): u = (f - 1) / max(1, s.NF - 1); cl.location.x = 14.0 * (u - 0.45 * u * u); cl.keyframe_insert("location", index=0, frame=f)
+    door0 = r.matrix_world @ (DOOR + Vector((0, -0.15, 0.4))) - P; out = (h["R"] @ Vector((0.0, -1, 0))).normalized()
     suits = ("#D9342B", "#2E8F5A", "#E8B21A", "#2F6FD0", "#8A3FB0", "#F26A12", "#1FA6A0", "#C2185B", "#5B7F1E", "#3A3F8F", "#B0413E", "#0F8F6A", "#D08A1E")
     js = []; rnd = random.Random(7)
-    for k, col in enumerate(suits):                          # thirteen, about a third of a second apart
-        j = jumper(f"jumper {k}", col); j.rotation_mode = 'XYZ'; t0 = 0.1 + k * 0.058; t1 = min(0.99, t0 + 0.3)
-        mid = door + out * 0.9 + Vector((0.5, 0, -0.5)); end = door + out * (1.6 + rnd.uniform(0, 1.2)) + Vector((2.6 + rnd.uniform(-0.5, 0.8), rnd.uniform(-0.5, 0.3), -4.2))
+    for k, col in enumerate(suits):                          # thirteen, one after another, each passing close by him
+        j = jumper(f"jumper {k}", col); j.rotation_mode = 'XYZ'; t0 = 0.1 + k * 0.05; t1 = min(0.995, t0 + 0.36)
+        door = P + Matrix.Rotation(ang(s.T(t0)), 3, ax) @ door0
+        mid = door + out * 0.5 + Vector((0.5, 0, -0.1)); near = Vector((-0.42 + rnd.uniform(-0.12, 0.2), -0.35 + rnd.uniform(-0.2, 0.1), 0.72 + rnd.uniform(-0.12, 0.2))); end = Vector((0.5 + rnd.uniform(-0.3, 0.5), -0.9, -2.6))
         s.appear(j, t0); s.appear(j, t1, show=False)
         for f in range(D._F(s.T(t0)), D._F(s.T(t1)) + 1):
-            u = ((f - 1) / D.FPS - s.T(t0)) / max(1e-6, s.T(t1) - s.T(t0)); p = door.lerp(mid, min(1, u * 2.2)) if u < 0.45 else mid.lerp(end, ((u - 0.45) / 0.55) ** 1.6)
-            j.location = p; j.keyframe_insert("location", frame=f); j.rotation_euler = (RAD(40 * u * (1 if k % 2 else -1)), RAD(-25 + 60 * u), RAD(-58 + 90 * u + 20 * k)); j.keyframe_insert("rotation_euler", frame=f)
+            u = ((f - 1) / D.FPS - s.T(t0)) / max(1e-6, s.T(t1) - s.T(t0))
+            p = door.lerp(mid, u / 0.2) if u < 0.2 else (mid.lerp(near, ((u - 0.2) / 0.4) ** 1.2) if u < 0.6 else near.lerp(end, ((u - 0.6) / 0.4) ** 1.7))
+            j.location = p; j.keyframe_insert("location", frame=f); j.rotation_euler = (RAD(30 * u * (1 if k % 2 else -1)), RAD(-20 + 50 * u), RAD(YAW + 70 * u + 25 * k)); j.keyframe_insert("rotation_euler", frame=f)
         js.append(j)
-    s.act([(0.02, "look", h["wrap"]), (0.05, "alarmed"), (0.16, "look", js[0]), (0.3, "whoa"), (0.42, "look", js[5]), (0.55, "wave"), (0.7, "look", js[10]), (0.82, "worried"), (0.92, "look", "lens")])
-    s.happens("seen from far back, a small white plane flies with its nose pitched high and him dangling on lines under its tail from an orange chute, and thirteen other skydivers in bright suits leap out of its side door one after another and fall away past him", sum((_meshes(j)[:2] for j in js), []) + _meshes(r)[:6] + _meshes(h["wrap"])[:6], 0.05, 0.98, moves=sum((_meshes(j) for j in js), []))
+    s.act([(0.02, "look", h["wrap"]), (0.05, "alarmed"), (0.2, "look", js[1]), (0.3, "whoa"), (0.44, "look", js[6]), (0.55, "wave"), (0.7, "look", js[11]), (0.84, "worried"), (0.93, "look", "lens")])
+    s.happens("seen from the side and far back, a small white plane with him dangling on lines under its tail tips its nose up and slows, and thirteen other skydivers in bright suits leap out of its side door one after another and fall close past him", sum((_meshes(j)[:2] for j in js), []) + _meshes(r)[:6] + _meshes(h["wrap"]), 0.05, 0.98, moves=sum((_meshes(j) for j in js), []) + _meshes(r)[:3])
     return s.done()
 
 
+def stopwatch(name="stopwatch", r=0.12):
+    """a big stopwatch, its face toward -Y: numerals 10..60 round the dial and a red hand on a pivot. Returns
+    (root, hand pivot): turn the pivot about Y, 6 degrees a second"""
+    root = _E(name); st = STEEL(); ink = _mat("dial ink", "#0C0C0C", rough=0.6)
+    K.cyl(name + " case", (0, 0, 0), r, 0.04, st, rot=(RAD(90), 0, 0), parent=root, v=40)
+    K.cyl(name + " dial", (0, -0.021, 0), r * 0.9, 0.006, _mat("dial white", "#F7F6F0", rough=0.5), rot=(RAD(90), 0, 0), parent=root, v=40)
+    K.cyl(name + " crown", (0, 0, r + 0.02), 0.022, 0.04, st, parent=root, v=14)
+    for n in range(1, 7):
+        a = RAD(60 * n); K.text(f"{name} {n * 10}", str(n * 10), (r * 0.66 * math.sin(a), -0.026, r * 0.66 * math.cos(a) - r * 0.1), r * 0.26, (RAD(90), 0, 0), ink, extrude=0.002, parent=root)
+    hp = _E(name + " hand", root); hp.rotation_mode = 'XYZ'
+    K.box(name + " hand bar", (0, 0, r * 0.38), (0.014, 0.006, r * 0.8), _mat("handle red", "#E0201A", rough=0.4), bev=0.002, parent=hp); hp.location = (0, -0.03, 0)
+    K.cyl(name + " hub", (0, -0.03, 0), 0.016, 0.01, ink, rot=(RAD(90), 0, 0), parent=root, v=14)
+    return root, hp
+
+
 def shot4():
-    """close on him and the lines: he saws at them with a small orange hook knife and they whip away one by one, all
-    eleven, until the last goes and the tail shoots up out of the picture"""
+    """tight on him, the knife and the lines: eleven numbered lines fan down from the orange chute on the tailplane
+    to the link at his shoulder; he hooks them with a small knife and they spring away one by one while the big
+    stopwatch on his harness runs to fifty; the last goes and the tail shoots up out of the picture"""
     s = D.Shot(globals(), "knife_on_the_lines")
-    s.hero(u=0.6, height=0.5, face_v=0.36, cam_h=0.6, yaw=-14)
-    P = Vector((-0.42, 0.06, 1.38))
-    h = _hang(s, P, yaw=-22, sky="noon", sun=150, clouds=14, drift=7.0, rock=0.0)
-    piv, conf = h["pivot"], h["conf"]
-    bpy.context.view_layer.update()
+    s.hero(u=0.5, height=0.44, face_v=0.3, cam_h=0.7, yaw=-10)
+    d = s.data; s.sc.frame_set(1); bpy.context.view_layer.update(); shL = d.arm.matrix_world @ d.pb["arm.L"].head
+    conf = shL + Vector((-0.12, -0.1, 0.1))
+    P = Vector((conf.x - 0.05, 0.12, 1.22))
+    h = _hang(s, P, yaw=-80, sun=150, clouds=14, drift=12.0, rock=0.0, tail=0.08, conf=conf)
+    piv = h["pivot"]; bpy.context.view_layer.update()
     for l in h["lines"]: l.parent = piv; l.matrix_parent_inverse = piv.matrix_world.inverted()
-    kn = knife(sc=1.5); kn.rotation_mode = 'XYZ'; kn.rotation_euler = (0, RAD(-20), 0)
+    tagm = _mat("line tag", "#FFE14A", rough=0.6); ink = _mat("dial ink", "#0C0C0C", rough=0.6)
+    for k, l in enumerate(h["lines"]):                       # every line wears its number: eleven, counted at a glance
+        v = (conf - l.matrix_world.translation) * (0.3 + 0.16 * (k % 2)); tg = _E(f"tag {k}")
+        K.box(f"tag card {k}", (0, 0, 0), (0.058, 0.008, 0.058), tagm, bev=0.006, parent=tg); K.text(f"tag number {k}", str(k + 1), (0, -0.007, -0.016), 0.04, (RAD(90), 0, 0), ink, extrude=0.002, parent=tg)
+        tg.parent = l; tg.location = tuple(v)
+    kn = knife(sc=1.9); kn.rotation_mode = 'XYZ'; kn.rotation_euler = (0, RAD(-25), 0)
     cuts = [0.12 + k * 0.058 for k in range(11)]; t_free = cuts[-1] + 0.05
-    a_ = conf + Vector((-0.045, -0.04, 0.035)); b_ = conf + Vector((-0.085, -0.04, 0.085)); keys = [(0.0, "chest"), (0.07, a_)]
+    a_ = conf + Vector((0.0, -0.05, 0.03)); b_ = conf + Vector((-0.05, -0.05, 0.1)); keys = [(0.0, "chest"), (0.07, a_)]
     for k, t in enumerate(cuts): keys += [(t - 0.02, b_ if k % 2 else a_), (t + 0.012, a_ if k % 2 else b_)]
-    s.handle(kn, keys + [(t_free + 0.04, a_), (0.9, "show"), (1.0, "show")], side="L", back=None, under=0.0)
-    order = [5, 2, 8, 0, 10, 4, 7, 1, 9, 3, 6]
-    for t, k in zip(cuts, order):                            # a cut line springs away from the knife, up toward the tail
-        l = h["lines"][k]; f0 = D._F(s.T(t)); sg = 1 if k % 2 else -1
+    s.handle(kn, keys + [(t_free + 0.04, a_), (0.9, "out"), (1.0, "out")], side="L", back=None, under=0.0)
+    order = [0, 10, 1, 9, 2, 8, 3, 7, 4, 6, 5]
+    for t, k in zip(cuts, order):                            # a cut line springs away up toward the tail; its frayed end stays on the link
+        l = h["lines"][k]; f0 = D._F(s.T(t)); sg = 1 if k < 5 else -1
         for f in range(f0, min(s.NF, f0 + 10) + 1):
-            u = (f - f0) / 10.0; l.rotation_euler = (RAD(sg * 28 * u), RAD(-70 * u), 0); l.scale = (1, 1, 1 - 0.55 * u); l.keyframe_insert("rotation_euler", frame=f); l.keyframe_insert("scale", frame=f)
+            u = (f - f0) / 10.0; l.rotation_euler = (RAD(-40 * u), RAD(sg * 75 * u), 0); l.scale = (1, 1, 1 - 0.5 * u); l.keyframe_insert("rotation_euler", frame=f); l.keyframe_insert("scale", frame=f)
         l.rotation_euler = (0, 0, 0); l.scale = (1, 1, 1); l.keyframe_insert("rotation_euler", frame=max(1, f0 - 1)); l.keyframe_insert("scale", frame=max(1, f0 - 1))
+        a = RAD(200 + 14 * k); stub = _E(f"cut end {k}"); K.capsule(f"frayed end {k}", tuple(conf), tuple(conf + Vector((0.09 * math.cos(a), -0.02, 0.09 * math.sin(a)))), 0.006, LINE(), parent=stub, seg=6)
+        K.sph(f"fray {k}", tuple(conf + Vector((0.09 * math.cos(a), -0.02, 0.09 * math.sin(a)))), 0.012, LINE(), parent=stub, seg=8, ring=5); s.appear(stub, t)
         s.flash(a_, t, power=6.0, col=(1.0, 0.9, 0.7), dur=0.12, r=0.05, name=f"cut {k}")
+    sw, hp = stopwatch(r=0.125); sw.location = tuple(_fr(s, 0.8, 0.2, -0.14)); bpy.context.view_layer.update()
+    K.capsule("stopwatch strap", (0, 0, 0.14), (-0.16, 0.1, 0.2), 0.008, _mat("rig strap", "#101827", rough=0.8), parent=sw, seg=6); _wear(s, sw)
+    for f in range(1, s.NF + 1):
+        tt = (f - 1) / D.FPS; u = min(1.0, max(0.0, (tt - s.T(cuts[0])) / max(1e-6, s.T(cuts[-1]) - s.T(cuts[0])))); hp.rotation_euler = (0, RAD(300 * u), 0); hp.keyframe_insert("rotation_euler", frame=f)
     s.appear(h["risers"], t_free, show=False)
-    s.move(piv, [(0.0, tuple(P), None), (t_free, tuple(P), None), (t_free + 0.1, tuple(P + Vector((-2.5, 0.5, 5.0))), None)], ease=False)
-    cl = h["clouds"]; f0 = D._F(s.T(t_free))                  # he drops: the cloud deck rushes up at him
-    for f in range(f0, s.NF + 1): u = (f - f0) / max(1, s.NF - f0); cl.location.z = 9.0 * u ** 1.4; cl.keyframe_insert("location", index=2, frame=f)
+    s.move(piv, [(0.0, tuple(P), None), (t_free, tuple(P), None), (t_free + 0.12, tuple(P + Vector((-1.5, 0.5, 5.0))), None)], ease=False)
+    cl = h["clouds"]; f0 = D._F(s.T(t_free))                  # he drops: the ground comes up at him
+    for f in range(f0, s.NF + 1): u = (f - f0) / max(1, s.NF - f0); cl.location.z = 22.0 * u ** 1.4; cl.keyframe_insert("location", index=2, frame=f)
     s.shake(t_free, amp=0.02, dur=0.4)
     s.act([(0.02, "look", h["wrap"]), (0.05, "determined"), (0.3, "look", kn), (0.5, "angry"), (0.66, "look", h["wrap"]), (t_free + 0.02, "surprised"), (t_free + 0.1, "look", kn), (0.9, "look", "lens"), (0.93, "happy")])
-    s.happens("close up, hanging by eleven white lines from an orange chute wrapped round the plane's tail above him, he saws at the lines with a small orange hook knife and they spring away one after another until the last is cut and the tail shoots up out of the picture as he drops", sum((_meshes(l) for l in h["lines"]), []) + _meshes(kn) + _meshes(h["wrap"])[:6], 0.05, 0.95, moves=_meshes(kn) + sum((_meshes(l) for l in h["lines"]), []))
+    s.happens("close up, eleven numbered white lines fan down from an orange chute on the plane's tail to a link at his shoulder; he hooks them with a small orange knife with a bright steel blade and they spring away one after another, leaving frayed ends, while the hand of the big stopwatch on his harness sweeps round to fifty; then the last is cut and the tail shoots up out of the picture as he drops", sum((_meshes(l) for l in h["lines"]), []) + _meshes(kn) + _meshes(sw) + _meshes(h["wrap"]), 0.05, 0.95, moves=_meshes(kn) + _meshes(hp) + sum((_meshes(l) for l in h["lines"]), []))
     return s.done()
 
 
 def shot5():
-    """a grass airstrip: he is down, his blue and yellow canopy settling on the grass behind him; the plane lands on
-    the strip with the orange rag still on its bent tail; he holds up the little knife beside a board that says it
-    is not required"""
+    """a grass airstrip: he comes down out of the sky under his own canopy and thumps onto the grass, the canopy
+    folds down behind him, the plane lands on the strip with its tailplane bent, and he holds the little knife out
+    beside a board that says it is not required"""
     s = D.Shot(globals(), "grass_airstrip")
     s.sky("day", sun_az=-50); s.ground("grass", area=(-30, 30, -8, 70), relief=0.04, seed=3)
-    s.hero(u=0.3, height=0.4, face_v=0.56, cam_h=0.6)
+    s.hero(u=0.34, height=0.36, face_v=0.5, cam_h=0.6)
     g = rig(s, handle=False)
     K.box("airstrip", (0, 5.4, 0.06), (70, 3.2, 0.04), _mat("strip gravel", "#8D8778", rough=0.95), bev=0.0)
     for k in range(-7, 8): K.box(f"strip marker {k}", (k * 2.5, 3.65, 0.14), (0.5, 0.12, 0.22), _mat("marker white", "#F2F2EE", rough=0.7), bev=0.02)
     s.kit("house", loc=(-7.5, 18, 0), w=6.0, d=4.5, h=2.4, wall="#B9C1C7", roof="#6C7A86", seed=2)
-    # his main canopy, seven cells, settling behind him
-    can = _E("main canopy"); cells = ("#1E63C8", "#F2C21A")
+    t_land = 0.36
+    # his own canopy, orange and white like the spare that is still up there on the tail: seven cells over his head
+    can = _E("main canopy"); cells = ("#F26A12", "#F4F2EA")
     for k in range(7):
-        a = RAD(-36 + 12 * k); K.box(f"canopy cell {k}", (1.9 * math.sin(a), 0, 1.9 * math.cos(a) - 1.9), (0.42, 1.0, 0.12), _mat(f"canopy {cells[k % 2]}", cells[k % 2], rough=0.7), bev=0.05, parent=can).rotation_euler = (0, a, 0)
-    can.rotation_mode = 'XYZ'
-    s.move(can, [(0.0, (-0.1, 0.5, 2.05), (0, 0, 12)), (0.12, (-0.15, 0.6, 1.95), (6, 0, 12)), (0.36, (-0.5, 1.7, 0.42), (62, 6, 20)), (1.0, (-0.52, 1.75, 0.4), (64, 6, 20))])
-    cl = _E("main lines"); [K.capsule(f"main line {k}", (-0.1 + 1.9 * math.sin(RAD(-36 + 12 * k)), 0.5, 2.0 + 1.9 * math.cos(RAD(-36 + 12 * k)) - 1.9), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.04, 0.06))), 0.005, LINE(), parent=cl, seg=6) for k in range(7)]
-    s.appear(cl, 0.1, show=False)
-    # the plane comes down the strip, the orange rag on its bent tail
-    pl = plane("landing plane", wrap_dent=True); r = pl["root"]; r.rotation_mode = 'XYZ'; _spin(s, pl["prop"], rps=6.0)
-    wr, st = wrap("rag on the tail", random.Random(8)); wr.parent = r; wr.location = tuple(STAB); wr.scale = (0.8,) * 3; _flutter(s, st, amp=10.0)
-    s.move(r, [(0.0, (13.0, 5.4, 1.7), (0, -5, 0)), (0.28, (6.0, 5.4, 1.0), (0, -2, 0)), (0.7, (0.5, 5.4, 0.98), (0, 0, 0)), (1.0, (0.0, 5.4, 0.98), (0, 0, 0))], ease=False)
-    s.dust((6.0, 5.2, 0.1), 0.3, w=1.4, h=0.8, dur=1.2, col=(0.6, 0.56, 0.48), dens=1.0)
-    # the knife, and the board beside him
-    kn = knife(sc=2.6); kn.rotation_mode = 'XYZ'
-    s.handle(kn, [(0.0, "low"), (0.4, "chest"), (0.56, "show"), (1.0, "show")], side="R", back=None, under=0.0)
+        a = RAD(-36 + 12 * k); K.box(f"canopy cell {k}", (1.5 * math.sin(a), 0, 1.5 * math.cos(a) - 1.5), (0.33, 0.8, 0.1), _mat(f"canopy {cells[k % 2]}", cells[k % 2], rough=0.7), bev=0.04, parent=can).rotation_euler = (0, a, 0)
+    can.rotation_mode = 'XYZ'; top = Vector((0.0, 0.25, 1.75))
+    cl = _E("main lines"); [K.capsule(f"main line {k}", tuple(top + Vector((1.5 * math.sin(RAD(-36 + 12 * k)), 0, 1.5 * math.cos(RAD(-36 + 12 * k)) - 1.5))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.04, 0.06))), 0.009, LINE(), parent=cl, seg=6) for k in range(7)]
     hp = s.hand_point("R", "show", 0.0)
+    car = _carry(s); cl.parent = car; drop = Vector((-0.5, 0.15, 0.75))
+    s.move(car, [(0.0, tuple(drop), (0, -10, 0)), (t_land - 0.05, (-0.12, 0.02, 0.2), (0, -6, 0)), (t_land, (0, 0, 0), (0, 0, 0)), (1.0, (0, 0, 0), (0, 0, 0))], ease=False)
+    s.move(can, [(0.0, tuple(top + drop), (0, 0, 8)), (t_land - 0.05, tuple(top + Vector((-0.12, 0.02, 0.2))), (0, 0, 8)), (t_land, tuple(top), (4, 0, 8)), (t_land + 0.24, (-0.5, 1.6, 0.4), (64, 6, 20)), (1.0, (-0.52, 1.65, 0.38), (66, 6, 20))], ease=False)
+    s.appear(cl, t_land + 0.02, show=False); s.dust((0, 0, 0.05), t_land, w=0.9, h=0.4, dur=0.9, col=(0.55, 0.6, 0.4), dens=1.0); s.shake(t_land, amp=0.02, dur=0.35)
+    # the plane comes down the strip behind him, its tailplane bent
+    pl = plane("landing plane", wrap_dent=True); r = pl["root"]; r.rotation_mode = 'XYZ'; _spin(s, pl["prop"], rps=6.0)
+    s.move(r, [(0.0, (16.0, 5.4, 2.6), (0, -5, 0)), (0.45, (8.0, 5.4, 1.2), (0, -3, 0)), (0.6, (5.0, 5.4, 0.98), (0, 0, 0)), (1.0, (1.4, 5.4, 0.98), (0, 0, 0))], ease=False)
+    s.dust((5.0, 5.2, 0.1), 0.6, w=1.4, h=0.8, dur=1.2, col=(0.6, 0.56, 0.48), dens=1.0)
+    # the knife, held out low and sideways, and the board beside him
+    kn = knife(sc=2.4); kn.rotation_mode = 'XYZ'; kn.rotation_euler = (0, RAD(70), 0)
+    held = Vector((hp.x + 0.03, hp.y, hp.z - 0.14))
+    s.handle(kn, [(0.0, "low"), (t_land + 0.12, "low"), (0.6, held), (1.0, held)], side="R", back=None, under=0.0)
     bd = _board("gear board", ["HOOK KNIFE", "NOT REQUIRED"], w=0.62, h=0.26, sizes=[0.07, 0.062], th=0.02)
-    bp = Vector((hp.x + 0.42, hp.y + 0.25, hp.z - 0.1)); _put(bd, tuple(bp), math.degrees(math.atan2((s.C - bp).x, -(s.C - bp).y)))
+    bp = Vector((hp.x + 0.6, hp.y + 0.25, hp.z + 0.1)); _put(bd, tuple(bp), math.degrees(math.atan2((s.C - bp).x, -(s.C - bp).y)))
     K.box("gear board post", (bp.x, bp.y + 0.02, (bp.z - 0.13) / 2), (0.05, 0.04, bp.z - 0.13), _mat("post wood", "#7A5A3A", rough=0.8), bev=0.006)
-    s.act([(0.02, "look", can), (0.06, "surprised"), (0.2, "happy"), (0.34, "look", r), (0.46, "whoa"), (0.58, "look", kn), (0.7, "look", bd), (0.8, "wry"), (0.9, "look", "lens")])
-    s.happens("on a grass airstrip he stands safe as his blue and yellow parachute settles onto the grass behind him, the small white plane lands on the strip with an orange rag still wrapped on its bent tail, and he holds up a little orange hook knife beside a board that reads HOOK KNIFE NOT REQUIRED", _meshes(kn) + _meshes(can)[:7] + _meshes(r)[:6] + _meshes(bd), 0.0, 0.95, moves=_meshes(kn) + _meshes(can) + _meshes(r)[:3])
+    s.act([(0.03, "look", (0.3, -1.0, 0.0)), (0.06, "alarmed"), (t_land + 0.03, "surprised"), (t_land + 0.1, "look", "lens"), (t_land + 0.14, "happy"), (0.56, "look", r), (0.64, "look", kn), (0.74, "look", bd), (0.82, "wry"), (0.9, "look", "lens")])
+    s.happens("he comes down out of the sky under an orange and white parachute and thumps onto a grass airstrip, the canopy folds down onto the grass behind him, the small white plane lands on the strip behind with its tailplane bent, and he holds a little orange hook knife out at his side beside a board that reads HOOK KNIFE NOT REQUIRED", _meshes(kn) + _meshes(can)[:7] + _meshes(r)[:6] + _meshes(bd), 0.0, 0.95, moves=_meshes(kn) + _meshes(can) + _meshes(r)[:3])
     return s.done()
 
 
