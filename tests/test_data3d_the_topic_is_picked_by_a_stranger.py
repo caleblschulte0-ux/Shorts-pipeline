@@ -9,7 +9,8 @@ Y = datetime.date.today().year
 
 
 def cand(i, **kw):
-    c = {"id": i, "hook": "h", "story": "s", "seen": "p", "stake": "threat", "when": Y, "sources": ["https://example.org"]}; c.update(kw); return c
+    c = {"id": i, "hook": "h", "story": "s", "seen": "p", "stake": "threat", "when": Y, "sources": ["https://example.org"],
+         "beats": [f"picture {k}" for k in range(pick.BEATS)]}; c.update(kw); return c
 
 
 def batch(n=10, **kw): return {"date": "2099-01-01", "candidates": [cand(f"c{k}", **kw) for k in range(n)]}
