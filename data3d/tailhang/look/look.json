@@ -1,0 +1,260 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands with his feet in the clouds, tied by a bundle of grey strings to a pile of orange sausage shapes on a white tail fin against a dark sky, and nothing changes across the four stills.",
+   "props": [
+    {
+     "name": "skydiver's parachute",
+     "visible": true,
+     "reads_as": "a heap of orange sausage-shaped balloons",
+     "size_reads": null
+    },
+    {
+     "name": "plane's tail",
+     "visible": true,
+     "reads_as": "white tail fin with a yellow stripe on a cropped white fuselage",
+     "size_reads": null
+    },
+    {
+     "name": "the jumper hanging underneath",
+     "visible": true,
+     "reads_as": "Data standing on the cloud tops, connected by strings",
+     "size_reads": null
+    },
+    {
+     "name": "nearly three miles up (altitude)",
+     "visible": false,
+     "reads_as": "a layer of clouds right under his feet",
+     "size_reads": false
+    }
+   ],
+   "he_does": "stands on the clouds with the strings coming off his chest, making small arm gestures",
+   "problems": [
+    "Data's feet rest on the cloud tops, so he reads as standing, not hanging under a plane.",
+    "The parachute reads as a lumpy orange sausage pile, not a canopy. It has no fabric, cells or panels.",
+    "Only a piece of the tail is in frame, so a stranger can't tell it's a plane in flight.",
+    "Nothing happens across the four stills: no swinging, no wind, no tug on the lines. It wouldn't stop a scrolling thumb.",
+    "Three miles up isn't shown. The clouds sit right at his feet and nothing shows the drop below.",
+    "The top of the tail fin, the story's prop, sits inside the 14\u201328% band and will be covered by the hook text.",
+    "The dark night sky doesn't match the daytime blue sky in shot 2.",
+    "nearly three miles up (altitude): not visible",
+    "nearly three miles up (altitude): its size does not read"
+   ],
+   "fix": "Use a low angle looking up. Put the whole plane, nose to tail, in the upper-middle 30\u201350% band with the canopy clearly draped over the tail as torn nylon panels. Hang Data by taut lines in the lower-middle, swinging left to right across the stills with his legs dangling and a long drop to tiny fields far below him. Keep the 14\u201328% band as empty sky.",
+   "line": "A skydiver's parachute snagged on the plane's tail nearly three miles up and left the jumper hanging underneath."
+  },
+  {
+   "shot": 2,
+   "sees": "Data stands smiling in a plane doorway, an orange balloon puffs out beside him, and then he stands in the clouds in front of a tail fin with orange blobs on it.",
+   "props": [
+    {
+     "name": "spare chute",
+     "visible": true,
+     "reads_as": "orange pumpkin or balloon blob",
+     "size_reads": null
+    },
+    {
+     "name": "spare chute's handle",
+     "visible": false,
+     "reads_as": "not visible",
+     "size_reads": null
+    },
+    {
+     "name": "wing",
+     "visible": false,
+     "reads_as": "not visible, only fuselage and tail",
+     "size_reads": null
+    },
+    {
+     "name": "tail it wrapped around",
+     "visible": true,
+     "reads_as": "white tail fin with orange blobs beside it",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands in the doorway, then stands in front of the tail and reacts",
+   "problems": [
+    "The handle catching on the wing, which is the cause the line names, is never shown. Neither the handle nor the wing is in frame.",
+    "The chute just appears as a puffed orange balloon. It never visibly wraps around the tail.",
+    "The chute is a featureless orange blob with no fabric, lines or cells.",
+    "Data stands calmly in the doorway and then on clouds. He doesn't fall out or get yanked.",
+    "Stills 3\u20134 look almost the same as shot 1.",
+    "spare chute's handle: not visible",
+    "wing: not visible"
+   ],
+   "fix": "Show Data stepping out of the door. Close in on a red handle on his rig snagging on the wing's edge and popping. Then cut wide as the canopy streams back and visibly wraps round the tail fin, while Data gets jerked backward under it.",
+   "line": "But nobody pulled it: the spare chute's handle caught on the wing on the way out, and it wrapped around the tail."
+  },
+  {
+   "shot": 3,
+   "sees": "A wide view of a small white plane with an orange heap on its tail and a tiny Data dangling below, while three or four tiny colored figures tumble away under the plane.",
+   "props": [
+    {
+     "name": "plane pitching up and slowing",
+     "visible": true,
+     "reads_as": "a flat white plane that never changes angle",
+     "size_reads": false
+    },
+    {
+     "name": "thirteen other jumpers",
+     "visible": true,
+     "reads_as": "three or four small colored stick figures",
+     "size_reads": false
+    },
+    {
+     "name": "the one left hanging",
+     "visible": true,
+     "reads_as": "small Data standing on the clouds under strings",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands on the clouds, waves an arm once, then fidgets",
+   "problems": [
+    "The plane doesn't pitch up or slow. Its angle is the same in all four stills.",
+    "Only three or four jumpers are visible, nowhere near thirteen.",
+    "The jumpers fall below and in front of the plane, not visibly past Data. They and he are never close.",
+    "Data still stands on the clouds instead of hanging.",
+    "Still 4 has no jumpers left and is the same picture as still 1.",
+    "This is the third shot of the plane tail with the orange heap and Data underneath.",
+    "plane pitching up and slowing: its size does not read",
+    "thirteen other jumpers: its size does not read"
+   ],
+   "fix": "Use a side-on view: the plane's nose tips up 20 degrees across the stills. A stream of thirteen colorful jumpers, counted out one by one, spills out of the door and falls past Data in the foreground, close enough that one nearly brushes him while he dangles mid-air.",
+   "line": "So the plane pitched up and slowed, and thirteen other jumpers leapt out past the one left hanging."
+  },
+  {
+   "shot": 4,
+   "sees": "In close-up, Data reaches up into a bundle of grey strings under the orange heap with a grey hook and orange ring, the strings thin out to one, and then he faces the camera holding the tool.",
+   "props": [
+    {
+     "name": "small hook knife",
+     "visible": true,
+     "reads_as": "a grey hook on an orange ring, like a carabiner or bottle opener",
+     "size_reads": true
+    },
+    {
+     "name": "eleven lines",
+     "visible": true,
+     "reads_as": "grey strings",
+     "size_reads": false
+    },
+    {
+     "name": "fifty seconds",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "nobody could reach (distance from plane)",
+     "visible": false,
+     "reads_as": "no plane door or crew in frame",
+     "size_reads": false
+    }
+   ],
+   "he_does": "reaches up and hooks the strings with the tool until only one is left, then holds it at his chest",
+   "problems": [
+    "The hook knife has no visible blade, so it reads as a carabiner or bottle opener rather than a knife.",
+    "Eleven lines can't be counted. The strings go from a bundle to one with no snapping or cut ends.",
+    "The fifty seconds isn't shown. There's no timer or clock.",
+    "\"Nobody could reach that far\" isn't shown: no crew, no door, no distance.",
+    "Still 4 is mostly empty dark sky above Data's head, and the canopy and lines are gone.",
+    "Data's glasses cover the knife at the cutting moment in stills 2 and 3.",
+    "eleven lines: its size does not read",
+    "fifty seconds: not visible",
+    "fifty seconds: its size does not read",
+    "nobody could reach (distance from plane): not visible",
+    "nobody could reach (distance from plane): its size does not read"
+   ],
+   "fix": "Frame the lines clearly in the upper half with the plane door far above, where a crew member's arm reaches but falls short. Data, at lower-left, saws the lines with a hook knife that has a visible silver blade edge. Each still shows fewer lines with frayed ends whipping away, plus a big countdown readout on his wrist (50s \u2192 0s) and a line counter (11 \u2192 0).",
+   "line": "But nobody could reach that far, so the skydiver pulled out a small hook knife and cut eleven lines in fifty seconds."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands in a grassy field under a blue-and-yellow canopy holding the orange-ringed hook up to his mouth beside a sign reading 'HOOK KNIFE NOT REQUIRED', with a plane behind him.",
+   "props": [
+    {
+     "name": "that knife",
+     "visible": true,
+     "reads_as": "grey hook with orange ring held at his mouth",
+     "size_reads": null
+    },
+    {
+     "name": "landing safely (ground)",
+     "visible": true,
+     "reads_as": "grassy field with a hangar and plane",
+     "size_reads": null
+    },
+    {
+     "name": "not required gear (sign)",
+     "visible": true,
+     "reads_as": "white sign, readable black text",
+     "size_reads": null
+    },
+    {
+     "name": "parachute",
+     "visible": true,
+     "reads_as": "a blue-and-yellow canopy, different from the orange one before",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands holding the hook knife up to his mouth",
+   "problems": [
+    "He holds the hook knife at his mouth in every still, so he reads as eating or sipping from it.",
+    "Falling free and landing are never shown happening. He's already standing on the ground.",
+    "The canopy is now blue and yellow, not the orange one from shots 1\u20134, which breaks continuity.",
+    "The plane behind still has an orange blob on its tail, which suggests the chute is still stuck.",
+    "The ending is static: four near-identical stills of him standing by a sign."
+   ],
+   "fix": "Still 1: Data drops free as the last line snaps under the plane. Still 2: his orange reserve opens. Still 3: his feet thump onto the grass. Still 4: he holds the hook knife out at arm's length toward the camera, chest height, next to the 'HOOK KNIFE NOT REQUIRED' sign, with the empty plane landing behind.",
+   "line": "So the skydiver fell free and landed safely, and that knife is not even required gear. Would you jump without one?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 4,
+ "repeats": [
+  {
+   "what": "The same picture of the white tail fin with an orange heap and Data under strings above the clouds, with no change in action",
+   "shots": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "what": "Shot 1 and shot 2's stills 3\u20134 can't be told apart at a glance (tail fin, orange blobs, Data on clouds)",
+   "shots": [
+    1,
+    2
+   ]
+  },
+  {
+   "what": "Data standing upright on cloud tops instead of hanging or falling",
+   "shots": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "Data just stands on clouds under a static tail. Nothing moves and there's no sense of danger or height."
+  },
+  {
+   "shot": 2,
+   "why": "He stands smiling in a doorway while a balloon puffs out. There's no snag, no yank and no wrap."
+  },
+  {
+   "shot": 5,
+   "why": "He just stands by a sign. The fall and landing are skipped and he seems to be sipping from the knife."
+  }
+ ],
+ "repeat_fix": "Shot 1: a dramatic low-angle wide of the whole plane with Data dangling and swinging over a huge drop. Shot 2: a close-up of the handle snagging on the wing edge, then the canopy whipping round the tail. Shot 3: a side view of the plane nosing up as thirteen jumpers stream past him. Shot 4: a tight close-up of the blade slicing lines with counter and timer overlays. Shot 5: the free fall, the reserve opening and the touchdown on grass.",
+ "one_line": "Every airborne shot reuses the same static tail-with-orange-blob picture with Data standing on clouds instead of hanging. The key events (snag on the wing, plane pitching up, thirteen jumpers, eleven lines cut in fifty seconds, falling free and landing) are never actually shown, and the ending has him seeming to sip from the knife.",
+ "rev": "1",
+ "sha": "55a342011153fa693f2a70ddb84754c4458ec77a"
+}
