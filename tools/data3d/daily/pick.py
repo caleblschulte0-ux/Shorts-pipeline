@@ -98,7 +98,7 @@ def decide(doc, raw):
     beats = {c["id"]: bool(c.get("beats")) for c in doc["candidates"]}
     for r in rows:
         r["score"] = int(r.get("stop") or 0) + int(r.get("send") or 0)
-        r["one_gag"] = beats.get(r["id"], False) and int(r.get("pictures") or 0) < MIN_PICTURES      # one twist retold: not picked
+        r["one_gag"] = beats.get(r["id"], False) and r.get("pictures") is not None and int(r.get("pictures") or 0) < MIN_PICTURES      # one twist retold: not picked
     rows.sort(key=lambda r: (not r.get("so_what"), r["score"]), reverse=True)
     ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
     return {"ok": bool(ok), "pick": ok[0]["id"] if ok else None, "order": [r["id"] for r in ok], "ranking": rows,
