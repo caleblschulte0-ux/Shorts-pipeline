@@ -24251,13 +24251,59 @@
       "director_cut": true
     },
     "clip-20261202-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
-      "story_key": null,
-      "streamer": "ohnepixel",
+      "url": "https://youtube.com/shorts/jJ2aaNMibcA",
       "title": "Ohnepixel Wrecks His Car And Refuses To Pay 6K For Repairs",
       "kind": "twitch_clip",
-      "ts": "2026-12-02T12:45:59.506750+00:00",
+      "ts": "2026-12-02T12:46:12.508134+00:00",
+      "uploaded_at": "2026-12-02T12:46:12.508149+00:00",
+      "publish_at": "2026-12-02T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261202-ohnepixel-wrecks-his-car-and-refuses-to-pay-6k-f-60a6aa5e",
+        "tiktok": "queued for 2026-12-02T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
+      "streamer": "ohnepixel",
+      "series": "fail",
+      "hook": "Ohnepixel says he won't pay 6k to fix it \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 10861,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 25.58
+      },
+      "director_cut": true
+    },
+    "rejected-cheerfulenticingcrabsohmydog-tlhqw1rk10omvesi": {
+      "source_url": "https://www.twitch.tv/xqc/clip/CheerfulEnticingCrabsOhMyDog-TlHqW1Rk10omVeSI",
+      "streamer": "xqc",
+      "title": "hasan clip 6767",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (static Minecraft frame, talk about Hasan)",
+      "ts": "2026-12-02T12:48:04.574451+00:00"
+    },
+    "rejected-spunkyculturedoryxphilosoraptor-dzykvhfi-gzgpr8j": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/SpunkyCulturedOryxPhilosoraptor-dzykvhfI-GZgPr8j",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Thinks The Guy Is Naked And Loses It After This",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin landscape strip, about a third of the 9:16 canvas, not roughly three quarters. The renderer ; vision: The streamer and the game action are small and hard to read on a phone.; vision: From about 14s to the end (about 12 of 26s) the frame is a mostly dark Xbox dashb",
+      "ts": "2026-12-02T12:50:42.074234+00:00"
+    },
+    "clip-20261202-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/sypherpk/clip/PlumpBombasticWerewolfKreygasm-StYJhDjrsdyLvhTK",
+      "story_key": null,
+      "streamer": "sypherpk",
+      "title": "Sypherpk Sees Bigfoot Then Loses Control Of His Car And Gets Eaten By An Alligator",
+      "kind": "twitch_clip",
+      "ts": "2026-12-02T13:01:02.986489+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
