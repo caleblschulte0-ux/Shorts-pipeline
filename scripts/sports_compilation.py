@@ -66,18 +66,38 @@ THEMES = {
 }
 
 PICK_SYSTEM = (
-    "You program a long-form sports compilation for a YouTube channel. "
-    "You are given the year's most upvoted sports video posts on Reddit, "
-    "one per line: [index] subreddit upvotes title. Keep only posts whose "
-    "moment fits the THEME and is a moment a stranger understands with no "
-    "context, in English, from American sports or English soccer. Drop "
-    "the same moment posted twice (keep the higher-voted one), anything "
-    "the title says is a press conference with no moment in it, and "
-    "highlight packages or full games. Rank what you keep: the last one "
-    "in your list is the best (#1 of the countdown). For each, write a "
-    "LABEL: what happens, 3-7 words, plain and punchy, no emoji, no "
+    "You program a long-form sports compilation for a YouTube channel "
+    "whose viewers are American sports fans. You are given the year's "
+    "most upvoted sports video posts on Reddit, one per line: [index] "
+    "subreddit upvotes title. Keep only posts whose moment fits the THEME "
+    "and is a moment a stranger understands with no context, in English. "
+    "The NFL, NBA, MLB, NHL, college sports and UFC come first; soccer "
+    "only when it is the Premier League, an English club or player, or "
+    "the US team, and never more than a quarter of what you keep. Skip "
+    "other countries' fans and national teams, anything about politics "
+    "or a politician (a president, an anthem protest, a chant about one), "
+    "and anything sad, sentimental or wholesome unless the THEME asks for "
+    "it. Drop the same moment posted twice (keep the higher-voted one), "
+    "a press conference with no moment in it, and highlight packages or "
+    "full games. SCORE each one you keep from 1 to 10 for how hard a "
+    "stranger reacts to it on THIS theme (10 = the moment everyone sends "
+    "their friends); the countdown is ordered by your score, so be "
+    "honest and spread the scores. For each, write a LABEL: what "
+    "happens, 3-7 words, plain and punchy, no swearing, no emoji, no "
     "hashtags, never invented beyond the title (it goes on screen). "
-    'Answer JSON only: {"keep": [{"i": <index>, "label": "..."}]}')
+    'Answer JSON only: {"keep": [{"i": <index>, "score": <1-10>, '
+    '"label": "..."}]}')
+
+#: Never in a compilation, whatever a brain says (Baller Bro is sports,
+#: not politics; 2026-12-02's first cut had a Trump chant and a
+#: "Leave Greenland alone" heckler).
+POLITICS = re.compile(
+    r"\b(trump|obama|biden|harris|vance|maga|greenland|president|"
+    r"election|congress|senator|democrat|republican|politic\w*)\b",
+    re.I)
+#: The most of a countdown soccer may take (the channel is American).
+SOCCER_SHARE = 0.25
+
 
 
 def _run(cmd: list[str], timeout: int = 900) -> None:
@@ -114,8 +134,9 @@ def discover(year: int) -> list[dict]:
 
 
 def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
-    """The posts that fit the theme, worst first (the countdown order),
-    each with its on-screen `label`."""
+    """The posts that fit the theme, worst first (the countdown order, by
+    the brain's score), each with its on-screen `label`; politics refused
+    and soccer held to `SOCCER_SHARE`."""
     import sports_samples as ss
     pool = sorted(pool, key=lambda c: -int(c.get("upvotes") or 0))[:220]
     lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['post_title']}"
@@ -134,8 +155,25 @@ def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
         label = re.sub(r"\s+", " ", str(k.get("label") or "")).strip()
         if c["permalink"] in seen or not label:
             continue
+        if POLITICS.search(str(c.get("post_title") or "") + " " + label):
+            print(f"[comp] refused (politics): {c['post_title'][:60]!r}",
+                  flush=True)
+            continue
+        try:
+            score = float(k.get("score"))
+        except (TypeError, ValueError):
+            score = 0.0
         seen.add(c["permalink"])
-        out.append(dict(c, label=label[:60]))
+        out.append(dict(c, label=label[:60], score=score))
+    # the countdown is the brain's SCORE, never its list order (the first
+    # cut took list order, which was upvote order, and put a goalkeeper
+    # consoling his team at #1 of "funniest")
+    out.sort(key=lambda c: (c["score"], int(c.get("upvotes") or 0)))
+    cap = max(2, int(len(out) * SOCCER_SHARE))
+    soccer = [c for c in out if c.get("sub") == "soccer"]
+    if len(soccer) > cap:
+        drop = {id(c) for c in soccer[:len(soccer) - cap]}
+        out = [c for c in out if id(c) not in drop]
     if not out:
         print("::warning::[comp] no brain answered the pick — nothing to "
               "compile (a compilation is never programmed by upvotes "
@@ -302,7 +340,11 @@ def thumbnail(src: Path, text: str, out: Path, at: float | None = None) -> Path:
     fr = out.with_suffix(".frame.png")
     at = max(0.5, _dur(src) * 0.45) if at is None else at
     _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(src),
-          "-frames:v", "1", "-vf", "scale=1280:720", str(fr)])
+          "-frames:v", "1", "-filter_complex",
+          "[0:v]split[a][b];[a]scale=1280:720:force_original_aspect_ratio="
+          "increase,crop=1280:720,boxblur=20:2[bg];[b]scale=1280:720:"
+          "force_original_aspect_ratio=decrease[fg];[bg][fg]overlay="
+          "(W-w)/2:(H-h)/2", str(fr)])
     im = Image.open(fr).convert("RGB")
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.35)) \
         .enhance(1.15)
