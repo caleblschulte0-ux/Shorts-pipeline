@@ -24343,13 +24343,58 @@
       "ts": "2026-12-02T13:11:18.990628+00:00"
     },
     "clip-20261202-5": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-81acea5ab7d4e12a",
-      "streamer": "caseoh_",
+      "url": "https://youtube.com/shorts/LTTySxq1Oso",
       "title": "Caseoh Says 'Never Mind' Then The Game Flips His Controls",
       "kind": "story",
-      "ts": "2026-12-02T13:39:20.870980+00:00",
+      "ts": "2026-12-02T13:39:31.710711+00:00",
+      "uploaded_at": "2026-12-02T13:39:31.710729+00:00",
+      "publish_at": "2026-12-03T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261202-caseoh-says-never-mind-then-the-game-flips-his-c-f09fe768",
+        "tiktok": "queued for 2026-12-03T00:30:00Z"
+      },
+      "story_key": "story-81acea5ab7d4e12a",
+      "member_keys": [
+        "vodmine://2921768812/5637-5877",
+        "https://www.twitch.tv/caseoh_/clip/AmazonianMildDelicataResidentSleeper-RM42iMFiwJfdTO6g",
+        "vodmine://2921768812/5891-6131"
+      ],
+      "streamer": "caseoh_",
+      "who": [
+        "caseoh"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 36.7,
+      "narrative_score": 0,
+      "narrative_summary": "CaseOh races a timer in Metro Anomaly, finds nothing wrong on car nine and says 'never mind', and the game later scrambles his controls.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-impartialoilybillbcouch-xot-eyozjibunnpz": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ImpartialOilyBillBCouch-Xot-eYOzJiBuNnPz",
+      "streamer": "ohnepixel",
+      "title": "Karma",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.8s \u2014 too short to edit",
+      "ts": "2026-12-02T13:39:45.576966+00:00"
+    },
+    "clip-20261202-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kashi_neko/clip/ShortPatientHerringBatChest-UQ2gF-IZUps8Nko-",
+      "story_key": null,
+      "streamer": "\u304b\u3057\u308f\u306d\u3053",
+      "title": "\u304b\u3057\u308f\u306d\u3053 Nails A Spin You Won't Believe Was Real",
+      "kind": "twitch_clip",
+      "ts": "2026-12-02T13:42:16.910665+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
