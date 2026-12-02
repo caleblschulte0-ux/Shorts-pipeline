@@ -35,7 +35,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 W, H, FPS = 1920, 1080, 30
 FONT = ROOT / "assets" / "fonts" / "Anton-Regular.ttf"
 LABEL_S = 4.0          # the countdown title stays this long on each clip
-MAX_CLIP_S = 75.0      # a longer post is a whole segment, not a moment
+MAX_CLIP_S = 45.0      # the most of one post a countdown plays
+TRIM_OVER = 30.0       # a longer post is cut down to its moment
 MIN_CLIP_S = 4.0
 TARGET_MIN = 8.5       # minutes: long enough for mid-roll ads, no padding
 
@@ -193,11 +194,62 @@ def corner_png(rank: int, out: Path) -> Path:
     return out
 
 
+MOMENT_SYSTEM = (
+    "You cut one clip for a sports compilation countdown. You get the "
+    "post's title, the THEME, the clip's length and what is said in it "
+    "with timestamps. Give the window that holds the moment the title "
+    "promises, with just enough lead-in to follow it, and that ends right "
+    "after the payoff (the laugh, the hit, the reaction), never mid-"
+    "sentence. 8 to 30 seconds. "
+    'Answer JSON only: {"start": <seconds>, "end": <seconds>}')
+
+
+def moment(c: dict, path: Path, theme: dict) -> tuple[float, float]:
+    """Where in a long post its moment is (start, end). A short post is
+    played whole; a long one is cut to the window a brain reads off the
+    transcript; with no brain or no speech, its first MAX_CLIP_S."""
+    import sports_samples as ss
+    from third_capture import clip_edit
+    dur = _dur(path)
+    if dur <= TRIM_OVER:
+        return 0.0, dur
+    fallback = (0.0, min(dur, MAX_CLIP_S))
+    try:
+        words = clip_edit.transcribe_words(path)
+    except Exception:  # noqa: BLE001
+        words = []
+    if len(words) < 12:
+        return fallback
+    lines, cur, t = [], [], None
+    for w in words:
+        if t is None:
+            t = float(w.get("s", 0))
+        cur.append(str(w.get("w", "")))
+        if len(cur) >= 12 or str(w.get("w", "")).endswith((".", "?", "!")):
+            lines.append(f"[{t:.1f}s] {' '.join(cur)}")
+            cur, t = [], None
+    if cur:
+        lines.append(f"[{t:.1f}s] {' '.join(cur)}")
+    got = ss._brain(f"TITLE: {c['post_title']}\nTHEME: {theme['fit']}\n"
+                    f"LENGTH: {dur:.1f}s\n\n" + "\n".join(lines),
+                    MOMENT_SYSTEM) or {}
+    try:
+        a, b = float(got["start"]), float(got["end"])
+    except (KeyError, TypeError, ValueError):
+        return fallback
+    a, b = max(0.0, a), min(dur, b)
+    if b - a < 6 or b - a > MAX_CLIP_S:
+        return fallback
+    return a, b
+
+
 def segment(src: Path, rank: int, label: str, out: Path, work: Path,
-            headline: str = "") -> Path | None:
+            headline: str = "", start: float = 0.0,
+            end: float | None = None) -> Path | None:
     """One clip at 1920x1080/30: the whole picture over a blur of itself,
     the plate for LABEL_S, the corner number after, sound at -16 LUFS."""
-    dur = min(_dur(src), MAX_CLIP_S)
+    end = _dur(src) if end is None else end
+    dur = min(end - start, MAX_CLIP_S)
     if dur < MIN_CLIP_S:
         return None
     plate = label_png(rank, label, work / f"plate{rank}.png", headline)
@@ -214,7 +266,8 @@ def segment(src: Path, rank: int, label: str, out: Path, work: Path,
         ["ffprobe", "-v", "quiet", "-select_streams", "a", "-show_entries",
          "stream=index", "-of", "csv=p=0", str(src)],
         capture_output=True, text=True).stdout.strip())
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src),
+    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.2f}",
+           "-i", str(src),
            "-loop", "1", "-i", str(plate), "-loop", "1", "-i", str(corner)]
     if not has_audio:
         cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
@@ -243,11 +296,11 @@ def concat(parts: list[Path], out: Path, work: Path) -> Path:
     return out
 
 
-def thumbnail(src: Path, text: str, out: Path) -> Path:
-    """1280x720: a frame from #1 with the theme in big type."""
+def thumbnail(src: Path, text: str, out: Path, at: float | None = None) -> Path:
+    """1280x720: a frame from #1's moment with the theme in big type."""
     from PIL import Image, ImageDraw, ImageEnhance
     fr = out.with_suffix(".frame.png")
-    at = max(0.5, _dur(src) * 0.45)
+    at = max(0.5, _dur(src) * 0.45) if at is None else at
     _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(src),
           "-frames:v", "1", "-vf", "scale=1280:720", str(fr)])
     im = Image.open(fr).convert("RGB")
@@ -311,15 +364,18 @@ def main() -> int:
             except Exception:  # noqa: BLE001
                 why = ""
         secs = _dur(Path(info["path"]))
-        if not why and secs > MAX_CLIP_S * 1.6:
-            why = f"too long for one moment ({secs:.0f}s)"
+        if not why and secs > 240:
+            why = f"a whole segment, not a moment ({secs:.0f}s)"
         if not why and secs < MIN_CLIP_S:
             why = f"too short ({secs:.1f}s)"
         if why:
             print(f"[comp] SKIP {c['post_title'][:60]!r}: {why}", flush=True)
             continue
-        got.append(dict(c, path=info["path"], secs=min(secs, MAX_CLIP_S)))
-        total += min(secs, MAX_CLIP_S)
+        a, b = moment(c, Path(info["path"]), theme)
+        print(f"[comp] KEEP {c['post_title'][:60]!r}: {a:.1f}-{b:.1f}s "
+              f"of {secs:.0f}s", flush=True)
+        got.append(dict(c, path=info["path"], start=a, end=b, secs=b - a))
+        total += b - a
     if len(got) < 8:
         print(f"::error::[comp] only {len(got)} clips survived; a countdown "
               "needs at least 8", flush=True)
@@ -333,7 +389,8 @@ def main() -> int:
         rank = n - k
         seg = segment(Path(c["path"]), rank, c["label"],
                       work / f"seg{k:02d}.mp4", work,
-                      headline=title if k == 0 else "")
+                      headline=title if k == 0 else "",
+                      start=c["start"], end=c["end"])
         if not seg:
             continue
         parts.append(seg)
@@ -341,8 +398,10 @@ def main() -> int:
         c["rank"] = rank
         at += _dur(seg)
     video = concat(parts, out / "video.mp4", work)
-    thumb = thumbnail(Path(got[-1]["path"]),
-                      theme["thumb"].format(year=a.year), out / "thumb.jpg")
+    best = got[-1]
+    thumb = thumbnail(Path(best["path"]), theme["thumb"].format(year=a.year),
+                      out / "thumb.jpg",
+                      at=best["start"] + 0.55 * (best["end"] - best["start"]))
     credits = "\n".join(f"#{c['rank']}: r/{c['sub']} {c['permalink']}"
                         for c in reversed(got) if c.get("rank"))
     desc = (f"{title}, counted down from #{n} to #1.\n\n"

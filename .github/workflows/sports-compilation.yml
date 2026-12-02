@@ -23,7 +23,7 @@ on:
         default: '30'
 
 permissions:
-  contents: read
+  contents: write          # the review copy goes to preview-renders
 
 jobs:
   compile:
@@ -72,3 +72,35 @@ jobs:
             output/compilation/meta.json
           retention-days: 14
           if-no-files-found: ignore
+      # A phone-and-browser copy on the preview-renders branch, so the cut
+      # can be watched from anywhere before anyone decides to post it
+      # (artifacts are not reachable from every reviewer's machine).
+      - name: Review copy to preview-renders
+        if: always()
+        run: |
+          set -eu
+          [ -f output/compilation/video.mp4 ] || { echo "no video"; exit 0; }
+          dest="compilations/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          mkdir -p "$RUNNER_TEMP/p"
+          for crf in 28 32 36; do
+            ffmpeg -y -v error -i output/compilation/video.mp4 \
+              -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf $crf \
+              -c:a aac -b:a 128k -movflags +faststart "$RUNNER_TEMP/p/video_720p.mp4"
+            [ "$(stat -c %s "$RUNNER_TEMP/p/video_720p.mp4")" -lt 95000000 ] && break
+          done
+          cp output/compilation/thumb.jpg output/compilation/meta.json "$RUNNER_TEMP/p/"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          rm -rf output
+          git stash -u -q || true
+          git fetch origin preview-renders --depth=1 || true
+          git checkout -B preview-renders origin/preview-renders
+          mkdir -p "$dest" && cp -r "$RUNNER_TEMP/p/." "$dest/"
+          git add -f "$dest"
+          git commit -m "compilation ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4; do
+            git push origin preview-renders && break
+            git pull --rebase origin preview-renders || true
+            sleep $((i * 2))
+          done
+          echo "published -> preview-renders:$dest"
