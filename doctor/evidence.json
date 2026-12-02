@@ -1,38 +1,33 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261201",
-  "judged_date": "20261130",
+  "date": "20261202",
+  "judged_date": "20261201",
   "alarm": {
-    "date": "20261130",
+    "date": "20261201",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
+        "code": "sports_source_dead",
         "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261130 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261130.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+        "detail": "trending: the sports run found ZERO Reddit video posts for 20261201 (sports_report.json pool=0) \u2014 every route (API, PullPush, RSS) refused the runner, so nothing was cut or judged.",
+        "fix": "Authenticate the Reddit reads: create a 'script' app at reddit.com/prefs/apps and set the repository secrets REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET \u2014 the OAuth path (funnel/media_funnel._reddit_token) is already built and sports.yml already passes both. Until then the channel posts nothing, however healthy every brain is."
       },
       {
         "code": "short_slate_explainer",
         "severity": "warning",
-        "detail": "explainer: 3/4 posted for 20261130.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 2/6 posted for 20261130.",
+        "detail": "explainer: 1/4 posted for 20261201.",
         "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (83 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (84 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
+      "third: 7/6 posted",
       "trending: 5/5 posted"
     ],
     "deferred": false
@@ -4642,13 +4637,12 @@
     }
   },
   "recent_commits": [
-    "68a67f3 2026-12-01 retro: brief + triage for 20261201 [skip ci]",
-    "5cbba32 2026-12-01 claim: mailbox verdicts 2026-12-01T22:48Z [skip ci]"
+    "db4198a 2026-12-02 exchange: phase A bundle for 20261202 [skip ci]",
+    "a1e6635 2026-12-02 claim: mailbox verdicts 2026-12-02T04:51Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-17": 4,
         "2026-11-25": 5,
         "2026-11-26": 5,
         "2026-11-27": 5,
@@ -4678,7 +4672,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-17": 1,
         "2026-11-18": 5,
         "2026-11-19": 3,
         "2026-11-20": 8,
