@@ -10,7 +10,8 @@ stranger in front of the stills: it is told the lines, shown four stills a shot,
 
 Writes <out>/look.jpg (every shot's stills, a row a shot) and <out>/look.json:
     {"ok": bool, "shots": [{"shot", "line", "sees", "props": [{"name", "visible", "reads_as", "size_reads"}],
-                            "he_does", "problems": [..], "fix": ".."}], "worst": n}
+                            "he_does", "problems": [..], "fix": ".."}], "worst": n,
+     "repeats": [{"what", "shots"}], "dull": [..], "repeat_fix": ".."}      (a gag in more than two shots is not ok)
 It judges nothing but the picture and stops nothing by itself: data3d_look.yml publishes it, and the session making
 the short fixes every problem it names before it ships (daily/README.md step 4). Three looks at most."""
 import glob, json, os, sys
@@ -39,9 +40,18 @@ For EVERY shot answer:
   mouth, which reads as him eating or drinking it; two things the line compares that are never in one still together.
 - fix: one concrete restaging that would solve the shot's problems (where each thing is in frame, how big, what moves).
 
+Then look at the WHOLE video, every shot side by side, as the viewer who has to stay to the end:
+- repeats: each visual gag, reveal or kind of event that more than TWO shots use (the same reveal shown again, the
+  same thing counted again, the same prop doing the same thing in another room). Say which shots. A gag is good
+  once, maybe twice; the third time the viewer swipes. Also list here a pair of shots a stranger could not tell
+  apart at a glance. Empty when every shot is a different picture of a different event.
+- dull: the shots (numbers) where nothing a viewer would call exciting, funny or alarming happens, and why.
+- repeat_fix: for each repeat, what DIFFERENT event that shot's line could show instead.
+
 Be exacting. A shot with no problems is rare. Return ONLY JSON:
 {"shots": [{"shot": 1, "sees": "", "props": [{"name": "", "visible": true, "reads_as": "", "size_reads": null}],
-            "he_does": "", "problems": [], "fix": ""}], "one_line": ""}
+            "he_does": "", "problems": [], "fix": ""}],
+ "repeats": [{"what": "", "shots": [1, 3, 5]}], "dull": [{"shot": 2, "why": ""}], "repeat_fix": "", "one_line": ""}
 """
 
 
@@ -78,8 +88,9 @@ def verdict(raw, lines):
         shots.append({**s, "shot": n, "line": lines[n - 1] if 0 < n <= len(lines) else "", "problems": list(dict.fromkeys(probs))})
     missing = [i + 1 for i in range(len(lines)) if i + 1 not in {s["shot"] for s in shots}]
     worst = max(shots, key=lambda s: len(s["problems"]))["shot"] if shots else None
-    return {"ok": bool(shots) and not missing and not any(s["problems"] for s in shots), "shots": shots, "unjudged": missing,
-            "worst": worst, "one_line": raw.get("one_line", "")}
+    reps = [r for r in raw.get("repeats") or [] if isinstance(r, dict) and str(r.get("what", "")).strip()]   # one gag all video: not retention worthy
+    return {"ok": bool(shots) and not missing and not reps and not any(s["problems"] for s in shots), "shots": shots, "unjudged": missing,
+            "worst": worst, "repeats": reps, "dull": raw.get("dull") or [], "repeat_fix": raw.get("repeat_fix", ""), "one_line": raw.get("one_line", "")}
 
 
 if __name__ == "__main__":
@@ -97,5 +108,6 @@ if __name__ == "__main__":
         v = {"ok": False, "error": f"no judge answered: {e}"[:300], "shots": []}
     json.dump(v, open(os.path.join(out, "look.json"), "w"), indent=1)
     print("LOOK", "clean" if v["ok"] else "problems", v.get("error") or v.get("one_line"))
+    for r in v.get("repeats") or []: print(f"  REPEATS in shots {r.get('shots')}: {r.get('what')}")
     for s in v["shots"]:
         print(f"  shot {s['shot']}: {s.get('sees')}"); [print(f"     - {p}") for p in s["problems"]]; print(f"     fix: {s.get('fix')}")

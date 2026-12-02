@@ -79,6 +79,28 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
    thread, nothing before it. Add the slug, its places and its gags to `daily/used.json`.
 
+## One gag once, and the judge reads high (operator, 2026-12-02)
+
+Of the fake video call short, which the judge scored 96: *"it's definitely not a 96, but it's probably like a 80
+... that gag only is good once, maybe twice ... not very exciting or retention worthy ... maybe more of the story
+we picked. Or maybe ... how we chose to show some of this stuff."* Four of its five shots showed a face coming off a
+machine head. The judge scores each shot for whether it reads and whether he does it; it does not see that the
+video tells one visual joke five times. So:
+
+- **Five beats are five different EVENTS.** Before any shot is written, write one line a beat saying what a viewer
+  would see happen, and no two may be the same kind of thing (a reveal, a count, a fall, a chase, a build). A reveal
+  is used once, twice at most. `look.py` now lists `repeats` across the whole video and is not ok with any.
+- **Pick the story for its pictures.** A story that is one twist ("they were all fake") has one picture. In the
+  pick batch, `seen` must be a story whose beats are different spectacles; take a later one in `order` when the
+  first is one twist retold, and say so in `why_not_first`.
+- **The judge's number is about 15 high against the operator's eye.** A 96 was his 80, an 87 would be his low 70s.
+  Clearing `ship.TARGET` is the floor to bring a take, never a reason to call it great.
+- **A fixed thing stays seated.** A button, lever, key or plunger is pressed with `s.press(thing, [times])`: it
+  dips and his hand travels. `s.handle` is only for a thing he carries. *"The button sticks to his hand ... it
+  looks really weird."*
+- **A place is recognised at a glance.** The vault room "doesn't look like a bank vault": build the thing that
+  names the place big and whole (a full round door with its wheel, bars, deposit boxes), not a dark hole in a wall.
+
 ## Rules that stay (the operator's, all still in force)
 
 Data is the approved model, never rebuilt. The world is BUILT in 3D, never a photograph, never clay or glossy. Every beat is in its own place;

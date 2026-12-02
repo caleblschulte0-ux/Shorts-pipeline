@@ -424,6 +424,36 @@ class Shot:
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
 
+    def press(self, o, times, side="R", depth=0.025, lift=0.07, dur=0.05, hover=0.02):
+        """HE presses a thing that stays where it is built: a button, a plunger, a key, a stamp pad. times: [t] shares
+        of the shot. The thing only dips `depth` at each press and springs back; HIS HAND travels: it waits `hover`
+        above it, lifts `lift`, comes down onto it, and lifts off again. Never s.handle a fixed thing: it would ride
+        his palm (operator, 2026-12-02: "The button sticks to his hand. The button should be seated ... and then his
+        hand moves"). The thing must be within his reach (build it at s.hand_point). Call BEFORE s.act()."""
+        d = self.data; bpy.context.view_layer.update()
+        import compose as _c
+        ps = self.parts(o) or [o]; home = Vector(o.location); zs = [c[2] for c in _c.corners(ps)] or [o.matrix_world.translation.z]
+        top = Vector((o.matrix_world.translation.x, o.matrix_world.translation.y, max(zs)))
+        times = sorted(times); D_ = self.T(dur)
+        def dip(t):                                               # 0 at rest, 1 fully down, seconds
+            for tp in (self.T(x) for x in times):
+                if tp - D_ * 0.35 <= t <= tp + D_: return 1.0 - abs(t - tp) / (D_ * 0.35 if t < tp else D_)
+            return 0.0
+        def up(t):                                                # how far his palm is above the thing's top, seconds
+            best = lift
+            for tp in (self.T(x) for x in times):
+                if abs(t - tp) < D_ * 2.2: best = min(best, lift * _ease(max(0.0, abs(t - tp) - D_ * 0.2) / (D_ * 2.0)))
+            return best
+        for f in range(1, self.NF + 1):
+            o.location = home - Vector((0, 0, depth * max(0.0, dip((f - 1) / FPS)))); o.keyframe_insert("location", frame=f)
+        t0, t1 = max(0.0, self.T(times[0]) - D_ * 4), min(self.DUR, self.T(times[-1]) + D_ * 3)
+        def fn(t):
+            return top + Vector((0, 0, hover * 0 + up(t) - depth * max(0.0, dip(t))))
+        d.reach(side, fn, t0, t1, back=0.4)
+        self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + 0.4)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
+
     def _point(self, x):
         if isinstance(x, dict): x = x.get("root") or x.get("objects", [None])[0]
         if hasattr(x, "matrix_world"):
