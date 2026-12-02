@@ -244,7 +244,7 @@ def _deck_mat():
     return m
 
 
-def _clouds(s, seed=1, n=26, z=(-46.0, -30.0), drift=10.0, near=22.0):
+def _clouds(s, seed=1, n=26, z=(-46.0, -30.0), drift=10.0, near=22.0, under=0):
     """the drop under him: a sea of cloud far below with the land showing dark and blue through its gaps, big
     cloud heads standing up out of it, all sliding past (+X: the plane flies toward frame left). Nothing within a
     hundred metres of him: he hangs in open air"""
@@ -256,6 +256,10 @@ def _clouds(s, seed=1, n=26, z=(-46.0, -30.0), drift=10.0, near=22.0):
         cx, cy = rnd.uniform(-900, 900), rnd.uniform(250, 2400); sc = rnd.uniform(28, 70)
         for j in range(8):
             K.sph(f"cloud {k} {j}", (cx + rnd.uniform(-1.6, 1.6) * sc, cy + rnd.uniform(-1.0, 1.0) * sc, Z0 + rnd.uniform(0.0, 0.5) * sc), sc * rnd.uniform(0.45, 0.9), m, scale=(1.3, 1.1, 0.55), parent=root, seg=16, ring=10)
+    for k in range(under):                                   # smaller heads right under him: a lens looking down sees texture, not a sheet
+        cx, cy = rnd.uniform(-260, 260), rnd.uniform(40, 320); sc = rnd.uniform(9, 22)
+        for j in range(6):
+            K.sph(f"under cloud {k} {j}", (cx + rnd.uniform(-1.4, 1.4) * sc, cy + rnd.uniform(-1.0, 1.0) * sc, Z0 + rnd.uniform(0.0, 0.5) * sc), sc * rnd.uniform(0.45, 0.9), m, scale=(1.3, 1.1, 0.55), parent=root, seg=14, ring=8)
     for c in root.children: c.visible_shadow = False
     s.move(root, [(0.0, (0, 0, 0), None), (1.0, (drift * 4, 0, 0), None)], ease=False)
     _far(s)
@@ -427,20 +431,21 @@ def shot2():
     pulled out on its cable, the orange spare bursts out of his back and blows aft, and the plane runs on until its
     tail slams in beside him and the chute whips round it and jerks him back"""
     s = D.Shot(globals(), "jump_door_side")
-    s.sky("day", sun_az=-70); _clouds(s, seed=5, drift=22.0)
-    s.hero(u=0.4, height=0.42, face_v=0.4, cam_h=0.6, yaw=10); _far(s)
+    s.sky("day", sun_az=-120); _clouds(s, seed=5, n=60, drift=22.0)
+    s.hero(u=0.34, height=0.2, face_v=0.42, cam_h=0.35, yaw=14); _low(s, 0.45); _far(s)   # wide, from behind: door, wing and tail in one picture
     g = rig(s, handle=False)
     pl = plane(); r = pl["root"]; red = _mat("handle red", "#E0201A", rough=0.4)
     for k, (col, hx) in enumerate((("#C63A2E", 0.24), ("#2E8F5A", 0.5))):      # two more jumpers waiting in the doorway
         K.sph(f"waiting helmet {k}", (hx, -W_ * 0.9 + 0.16, 0.16), 0.09, _mat(f"helmet {col}", col, rough=0.3), parent=r, seg=14, ring=8)
         K.box(f"waiting body {k}", (hx, -W_ * 0.9 + 0.16, -0.1), (0.2, 0.14, 0.3), _mat(f"suit {col}", col, rough=0.7), bev=0.05, parent=r)
     # the flap over the door, lowered for the jump run: a big grey panel with a yellow edge, its corner at head height
-    _stand(pl, DOOR, (0.0, 0.16, -0.02), yaw=0.0); _spin(s, pl["prop"]); p0 = r.location.copy()
-    t_snag, t_burst, t_run, t_hit = 0.16, 0.3, 0.42, 0.62
+    _stand(pl, DOOR, (0.0, 0.16, -0.02), yaw=-58.0); _spin(s, pl["prop"]); p0 = r.location.copy()   # seen from behind: the wing spans across, the tail is near
+    t_snag, t_burst, t_run, t_hit = 0.12, 0.24, 0.34, 0.52
     fl = _E("lowered flap")
     K.box("flap panel", (-0.45, 0, 0), (0.9, 0.5, 0.05), _mat("plane grey", "#9AA0A6", rough=0.4), bev=0.01, parent=fl)
     K.box("flap edge", (-0.02, 0, 0), (0.05, 0.5, 0.06), _mat("plane yellow", "#E8B21A", rough=0.4), bev=0.01, parent=fl)
-    fl.rotation_euler = (0, RAD(28), 0); fl.location = tuple(_fr(s, 0.27, 0.7)); bpy.context.view_layer.update()
+    bpy.context.view_layer.update(); hw0 = g["handle"].matrix_world.translation.copy()
+    fl.rotation_euler = (0, RAD(28), RAD(-58)); fl.location = tuple(hw0 + Vector((-0.12, 0.08, 0.42))); bpy.context.view_layer.update()
     fl.parent = r; fl.matrix_parent_inverse = r.matrix_world.inverted()
     bpy.context.view_layer.update(); hw = g["handle"].matrix_world.translation.copy(); fp = fl.matrix_world @ Vector((0.0, -0.25, -0.03))
     # the red handle: on his chest, then hooked on the flap's corner with its cable pulled out of the rig
@@ -461,9 +466,9 @@ def shot2():
     dl = _E("spare lines"); [K.capsule(f"spare line {k}", tuple(c1 + Vector((0.3 * math.cos(RAD(51 * k)), 0.22 * math.sin(RAD(51 * k)), 0.0))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.05, 0.08))), 0.006, LINE(), parent=dl, seg=6) for k in range(7)]
     s.appear(dl, t_burst + 0.08); s.appear(dl, t_run + 0.04, show=False)
     # the plane runs on: the tail arrives beside him and the chute whips round the tailplane
-    end = Vector((0.42, 0.14, 1.12)); bpy.context.view_layer.update(); stab0 = r.matrix_world @ STAB; p1 = p0 + (end - stab0)
+    end = Vector((0.42, 0.14, 1.22)); bpy.context.view_layer.update(); stab0 = r.matrix_world @ STAB; p1 = p0 + (end - stab0)
     s.move(r, [(0.0, tuple(p0), None), (t_run, tuple(p0), None), (t_hit, tuple(p1), None), (1.0, tuple(p1 + Vector((-0.03, 0, 0.03))), None)], ease=False)
-    wr, st = wrap(tail=0.7); wr.parent = r; wr.location = tuple(STAB); s.appear(wr, t_hit)
+    wr, st = wrap(tail=1.0); wr.parent = r; wr.location = tuple(STAB); s.appear(wr, t_hit)
     for f in range(D._F(s.T(t_hit)), D._F(s.T(t_hit + 0.09)) + 1):
         u = D._ease(((f - 1) / D.FPS - s.T(t_hit)) / max(1e-6, s.T(0.09))); wr.scale = (0.25 + 0.75 * u, 0.5 + 0.5 * u, 1.6 - 0.6 * u); wr.keyframe_insert("scale", frame=f)
     wl, conf, ris = harness([end + Vector((-0.16 + 0.05 * (k % 3), -0.5 + k * 0.1, -0.1)) for k in range(11)], g["shL"], g["shR"])
@@ -473,8 +478,8 @@ def shot2():
     _dangle(s, t0=s.T(t_hit))                                 # off the step: his legs hang from here on
     s.move(car, [(0.0, (0, 0, 0), (0, 0, 0)), (t_hit - 0.01, (0, 0, 0), (0, 0, 0)), (t_hit + 0.05, (0.22, 0, 0.2), (0, -18, 0)), (t_hit + 0.14, (0.12, 0, 0.12), (0, 7, 0)), (t_hit + 0.24, (0.16, 0, 0.16), (0, -4, 0)), (1.0, (0.15, 0, 0.15), (0, 2, 0))])
     s.flash(end + Vector((-0.2, -0.4, 0)), t_hit, power=160.0, col=(1.0, 0.75, 0.5), dur=0.4, r=0.3, name="tail hit"); s.shake(t_hit, amp=0.035, dur=0.45)
-    s.act([(0.02, "look", "lens"), (0.04, "determined"), (0.09, "thumbs_up"), (t_snag + 0.03, "look", ring), (t_snag + 0.06, "surprised"), (t_burst + 0.04, "look", dm), (t_burst + 0.08, "alarmed"), (t_hit + 0.04, "look", wr), (0.76, "whoa"), (0.9, "look", "lens")])
-    s.happens("on the step outside the open jump door of a small plane he gives a thumbs up; the red ring handle on his chest hooks the corner of the wing flap over the door and is pulled out on a red cable, an orange parachute bursts out of the pack on his back and blows backward, and the plane runs on until its tail slams in beside him and the orange chute whips round the tailplane and jerks him back", _meshes(dm) + _meshes(wr) + _meshes(cab) + _meshes(ring) + _meshes(fl) + _meshes(r)[:6], 0.1, 0.95, moves=_meshes(dm) + _meshes(ring) + _meshes(r)[:3])
+    s.act([(0.02, "look", "lens"), (0.04, "determined"), (0.07, "thumbs_up"), (t_snag + 0.03, "look", ring), (t_snag + 0.06, "surprised"), (t_burst + 0.04, "look", dm), (t_burst + 0.08, "alarmed"), (t_hit + 0.04, "look", wr), (0.7, "whoa"), (0.86, "look", "lens")])
+    s.happens("one wide picture of the whole back half of a small plane in flight, door, wing and tail together: on the step outside its open jump door he gives a thumbs up; the red ring handle on his chest hooks the corner of the wing flap over the door and is pulled out on a red cable, an orange parachute bursts out of the pack on his back and blows backward, and the plane runs on until its tail slams in beside him and the orange chute whips round the tailplane and jerks him back", _meshes(dm) + _meshes(wr) + _meshes(cab) + _meshes(ring) + _meshes(fl) + _meshes(r)[:6], 0.1, 0.95, moves=_meshes(dm) + _meshes(ring) + _meshes(r)[:3])
     return s.done()
 
 
@@ -483,11 +488,18 @@ def shot3():
     and thirteen other jumpers pour out of the door one after another and fall close past him"""
     s = D.Shot(globals(), "stalling_plane_wide_sky")
     s.hero(u=0.72, height=0.3, face_v=0.4, cam_h=0.3, yaw=-20); _low(s, 0.8)
-    P = Vector((-0.45, 0.3, 1.7)); YAW = -42.0
+    P = Vector((-0.45, 0.3, 1.7))
+    fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); rh = Vector((s.rt.x, s.rt.y, 0)).normalized()
+    nose = (-rh * math.cos(RAD(38)) + fh * math.sin(RAD(38))).normalized()   # the fuselage runs off to frame left: its tilt READS
+    YAW = math.degrees(math.atan2(-nose.y, -nose.x)); print("tailhang shot3 YAW", YAW)
     h = _hang(s, P, yaw=YAW, pitch=0, sun=-120, clouds=9, drift=14.0, rock=0.0, tail=0.15)
     r = h["plane"]["root"]; piv = h["pivot"]; bpy.context.view_layer.update()
     ax = (h["R"] @ Vector((0, 1, 0))).normalized(); piv.rotation_mode = 'AXIS_ANGLE'
-    def ang(tt): return RAD(-3 + 24 * D._ease((tt - s.T(0.08)) / max(1e-6, s.T(0.5))) + 1.5 * math.sin(tt * 3.1))
+    def ang(tt): return RAD(-2 + 34 * D._ease((tt - s.T(0.06)) / max(1e-6, s.T(0.42))) + 1.5 * math.sin(tt * 3.1))
+    hub = h["plane"]["prop"]; hub.animation_data_clear(); a_ = 0.0           # it slows: the propeller winds down until its blades show
+    for f in range(1, s.NF + 1):
+        tt = (f - 1) / D.FPS; rps = 9.0 - 7.6 * D._ease((tt - s.T(0.1)) / max(1e-6, s.T(0.5))); a_ += 2 * math.pi * rps / D.FPS
+        hub.rotation_euler = (a_, 0, 0); hub.keyframe_insert("rotation_euler", frame=f)
     for f in range(1, s.NF + 1, 2): piv.rotation_axis_angle = (ang((f - 1) / D.FPS), ax.x, ax.y, ax.z); piv.keyframe_insert("rotation_axis_angle", frame=f)
     cl = h["clouds"]                                          # it slows: the ground under it stops sliding by
     for f in range(1, s.NF + 1, 2): u = (f - 1) / max(1, s.NF - 1); cl.location.x = 14.0 * (u - 0.45 * u * u); cl.keyframe_insert("location", index=0, frame=f)
@@ -505,7 +517,7 @@ def shot3():
             j.location = p; j.keyframe_insert("location", frame=f); j.rotation_euler = (RAD(30 * u * (1 if k % 2 else -1)), RAD(-20 + 50 * u), RAD(YAW + 70 * u + 25 * k)); j.keyframe_insert("rotation_euler", frame=f)
         js.append(j)
     s.act([(0.02, "look", h["wrap"]), (0.05, "alarmed"), (0.2, "look", js[1]), (0.3, "whoa"), (0.44, "look", js[6]), (0.55, "wave"), (0.7, "look", js[11]), (0.84, "worried"), (0.93, "look", "lens")])
-    s.happens("seen from the side and far back, a small white plane with him dangling on lines under its tail tips its nose up and slows, and thirteen other skydivers in bright suits leap out of its side door one after another and fall close past him", sum((_meshes(j)[:2] for j in js), []) + _meshes(r)[:6] + _meshes(h["wrap"]), 0.05, 0.98, moves=sum((_meshes(j) for j in js), []) + _meshes(r)[:3])
+    s.happens("seen from the side and far back, a small white plane with him dangling on lines under its tail tips its nose steeply up against the level cloud sea and slows, its propeller winding down, and thirteen other skydivers in bright suits leap out of its side door one after another and fall close past him", sum((_meshes(j)[:2] for j in js), []) + _meshes(r)[:6] + _meshes(h["wrap"]), 0.05, 0.98, moves=sum((_meshes(j) for j in js), []) + _meshes(r)[:3])
     return s.done()
 
 
@@ -574,23 +586,27 @@ def shot5():
     folds down behind him, the plane lands on the strip with its tailplane bent, and he holds the little knife out
     beside a board that says it is not required"""
     s = D.Shot(globals(), "grass_airstrip")
-    s.sky("day", sun_az=-50); s.ground("grass", area=(-30, 30, -8, 70), relief=0.04, seed=3)
-    s.hero(u=0.42, height=0.26, face_v=0.32, cam_h=0.6)
+    s.sky("day", sun_az=-120); s.ground("grass", area=(-30, 30, -8, 70), relief=0.04, seed=3)
+    s.hero(u=0.42, height=0.2, face_v=0.36, cam_h=0.6)          # tall sky over him: the whole descent is in the picture
     g = rig(s, handle=False)
     K.box("airstrip", (0, 5.4, 0.06), (70, 3.2, 0.04), _mat("strip gravel", "#8D8778", rough=0.95), bev=0.0)
     for k in range(-7, 8): K.box(f"strip marker {k}", (k * 2.5, 3.65, 0.14), (0.5, 0.12, 0.22), _mat("marker white", "#F2F2EE", rough=0.7), bev=0.02)
     s.kit("house", loc=(-7.5, 18, 0), w=6.0, d=4.5, h=2.4, wall="#B9C1C7", roof="#6C7A86", seed=2)
-    t_land = 0.42
+    t_land = 0.48
     # his own canopy, orange and white like the spare that is still up there on the tail: seven cells over his head
     can = _E("main canopy"); cells = ("#F26A12", "#D9530A")
     for k in range(7):
         a = RAD(-36 + 12 * k); K.box(f"canopy cell {k}", (1.5 * math.sin(a), 0, 1.5 * math.cos(a) - 1.5), (0.33, 0.8, 0.1), _mat(f"canopy {cells[k % 2]}", cells[k % 2], rough=0.7), bev=0.04, parent=can).rotation_euler = (0, a, 0)
-    can.rotation_mode = 'XYZ'; top = Vector((0.0, 0.25, 1.75))
-    cl = _E("main lines"); [K.capsule(f"main line {k}", tuple(top + Vector((1.5 * math.sin(RAD(-36 + 12 * k)), 0, 1.5 * math.cos(RAD(-36 + 12 * k)) - 1.5))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.04, 0.06))), 0.009, LINE(), parent=cl, seg=6) for k in range(7)]
+    can.rotation_mode = 'XYZ'; can.scale = (0.62,) * 3; top = Vector((0.0, 0.25, 1.2))
+    cl = _E("main lines"); [K.capsule(f"main line {k}", tuple(top + 0.62 * Vector((1.5 * math.sin(RAD(-36 + 12 * k)), 0, 1.5 * math.cos(RAD(-36 + 12 * k)) - 1.5))), tuple((g["shL"] + g["shR"]) / 2 + Vector((0, 0.04, 0.06))), 0.009, LINE(), parent=cl, seg=6) for k in range(7)]
     hp = s.hand_point("R", "show", 0.0)
-    car = _carry(s); cl.parent = car; drop = Vector((-0.08, 0.1, 0.95))
-    s.move(car, [(0.0, tuple(drop), (0, -10, 0)), (t_land - 0.05, (-0.12, 0.02, 0.2), (0, -6, 0)), (t_land, (0, 0, 0), (0, 0, 0)), (1.0, (0, 0, 0), (0, 0, 0))], ease=False)
-    s.move(can, [(0.0, tuple(top + drop), (0, 0, 8)), (t_land - 0.05, tuple(top + Vector((-0.12, 0.02, 0.2))), (0, 0, 8)), (t_land, tuple(top), (4, 0, 8)), (t_land + 0.24, (-0.5, 1.6, 0.4), (64, 6, 20)), (1.0, (-0.52, 1.65, 0.38), (66, 6, 20))], ease=False)
+    car = _carry(s); cl.parent = car; drop = Vector((-0.1, 0.1, 1.45)); mid = Vector((-0.1, 0.06, 1.35))
+    t_open = 0.13                                             # falling free, then the canopy BURSTS open over him and brakes him
+    s.move(car, [(0.0, tuple(drop + Vector((0, 0, 0.35))), (0, -18, 0)), (t_open, tuple(drop), (0, -14, 0)), (t_open + 0.06, tuple(mid + Vector((0, 0, 0.3))), (0, 8, 0)), (t_land - 0.06, (-0.12, 0.02, 0.22), (0, -6, 0)), (t_land, (0, 0, 0), (0, 0, 0)), (1.0, (0, 0, 0), (0, 0, 0))], ease=False)
+    s.move(can, [(0.0, tuple(top + drop + Vector((0, 0, 0.1))), (0, 0, 8)), (t_open, tuple(top + drop), (0, 0, 8)), (t_open + 0.06, tuple(top + mid + Vector((0, 0, 0.3))), (0, 0, 8)), (t_land - 0.06, tuple(top + Vector((-0.12, 0.02, 0.22))), (0, 0, 8)), (t_land, tuple(top), (4, 0, 8)), (t_land + 0.22, (-0.5, 1.4, 0.3), (64, 6, 20)), (1.0, (-0.52, 1.45, 0.28), (66, 6, 20))], ease=False)
+    for f in range(1, s.NF + 1):                              # a bundle that blossoms: narrow and crumpled, then the full arc
+        tt = (f - 1) / D.FPS; u = D._ease((tt - s.T(t_open)) / max(1e-6, s.T(0.06))); can.scale = (0.62 * (0.18 + 0.82 * u), 0.62 * (0.3 + 0.7 * u), 0.62 * (1.6 - 0.6 * u)); can.keyframe_insert("scale", frame=f)
+    s.flash(top + drop, t_open, power=30.0, col=(1.0, 0.6, 0.3), dur=0.25, r=0.2, name="canopy open"); s.shake(t_open, amp=0.015, dur=0.3)
     s.appear(cl, t_land + 0.02, show=False); s.dust((0, 0, 0.05), t_land, w=0.9, h=0.4, dur=0.9, col=(0.55, 0.6, 0.4), dens=1.0); s.shake(t_land, amp=0.02, dur=0.35)
     # the plane comes down the strip behind him, its tailplane bent
     pl = plane("landing plane", wrap_dent=True); r = pl["root"]; r.rotation_mode = 'XYZ'; _spin(s, pl["prop"], rps=6.0)
@@ -600,11 +616,20 @@ def shot5():
     kn = knife(sc=2.4); kn.rotation_mode = 'XYZ'; kn.rotation_euler = (0, RAD(70), 0)
     held = Vector((hp.x + 0.03, hp.y, hp.z - 0.14))
     s.handle(kn, [(0.0, "low"), (t_land + 0.12, "low"), (0.6, held), (1.0, held)], side="R", back=None, under=0.0)
+    sk = ("#2F6FD0", "#E8B21A", "#2E8F5A", "#C2185B", "#D9342B")   # the thirteen are coming down too, far off over the strip
+    for k, col in enumerate(sk):
+        oc = _E(f"far canopy {k}"); m = _mat(f"far canopy {col}", col, rough=0.7)
+        for c in range(5): a = RAD(-30 + 15 * c); K.box(f"far cell {k} {c}", (0.9 * math.sin(a), 0, 0.9 * math.cos(a) - 0.9), (0.2, 0.5, 0.06), m, bev=0.02, parent=oc).rotation_euler = (0, a, 0)
+        K.box(f"far jumper {k}", (0, 0, -0.85), (0.1, 0.1, 0.24), _mat(f"suit {col}", col, rough=0.7), bev=0.04, parent=oc)
+        for c in (-1, 1): K.capsule(f"far line {k} {c}", (0.45 * c, 0, -0.1), (0, 0, -0.72), 0.008, LINE(), parent=oc, seg=5)
+        uu, vv, yy = ((0.12, 0.86, 9.0), (0.34, 0.7, 14.0), (0.62, 0.9, 11.0), (0.86, 0.76, 16.0), (0.5, 0.62, 20.0))[k]
+        a0 = _fr(s, uu, vv, yy); oc.rotation_mode = 'XYZ'
+        s.move(oc, [(0.0, tuple(a0), (0, 4 * (k % 2 * 2 - 1), 0)), (1.0, tuple(a0 + Vector((0.4 * (k % 2 * 2 - 1), 0, -1.6 - 0.3 * k))), (0, -4 * (k % 2 * 2 - 1), 0))], ease=False)
     bd = _board("gear board", ["HOOK KNIFE", "NOT REQUIRED"], w=0.54, h=0.24, sizes=[0.06, 0.054], th=0.02)
-    bp = _fr(s, 0.74, 0.6, 0.3); _put(bd, tuple(bp), math.degrees(math.atan2((s.C - bp).x, -(s.C - bp).y)))
+    bp = _fr(s, 0.74, 0.36, 0.3); _put(bd, tuple(bp), math.degrees(math.atan2((s.C - bp).x, -(s.C - bp).y)))
     K.box("gear board post", (bp.x, bp.y + 0.02, (bp.z - 0.13) / 2), (0.05, 0.04, bp.z - 0.13), _mat("post wood", "#7A5A3A", rough=0.8), bev=0.006)
-    s.act([(0.03, "look", (0.3, -1.0, 0.0)), (0.06, "alarmed"), (t_land + 0.03, "surprised"), (t_land + 0.1, "look", "lens"), (t_land + 0.14, "happy"), (0.56, "look", r), (0.64, "look", kn), (0.74, "look", bd), (0.82, "wry"), (0.9, "look", "lens")])
-    s.happens("he comes down out of the sky under an orange and white parachute and thumps onto a grass airstrip, the canopy folds down onto the grass behind him, the small white plane lands on the strip behind with its tailplane bent, and he holds a little orange hook knife out at his side beside a board that reads HOOK KNIFE NOT REQUIRED", _meshes(kn) + _meshes(can)[:7] + _meshes(r)[:6] + _meshes(bd), 0.0, 0.95, moves=_meshes(kn) + _meshes(can) + _meshes(r)[:3])
+    s.act([(0.02, "look", "lens"), (0.03, "alarmed"), (t_open + 0.02, "look", can), (t_open + 0.05, "happy"), (t_open + 0.16, "look", (0.3, -1.0, 0.0)), (t_land + 0.03, "surprised"), (t_land + 0.1, "look", "lens"), (t_land + 0.14, "happy"), (0.56, "look", r), (0.64, "look", kn), (0.74, "look", bd), (0.82, "wry"), (0.9, "look", "lens")])
+    s.happens("he drops free high in the sky, his orange and white parachute bursts open over him, he floats down under it and thumps onto a grass airstrip, the canopy folds down onto the grass behind him, the small white plane lands on the strip behind with its tailplane bent, and he holds a little orange hook knife out at his side beside a board that reads HOOK KNIFE NOT REQUIRED", _meshes(kn) + _meshes(can)[:7] + _meshes(r)[:6] + _meshes(bd), 0.0, 0.95, moves=_meshes(kn) + _meshes(can) + _meshes(r)[:3])
     return s.done()
 
 
