@@ -1211,3 +1211,50 @@ below 5 metres"), with the deterministic filters kept for what they are
 good at (families, plumbing, splits), and to retire the held anthologies
 from the queue so `_phantom_used` releases their indicators. Both are
 recorded on doctor finding aaeb12de3ebd.
+
+## The subject is the brain's word, 2026-12-02 (doctor triage, second slice)
+
+**Found.** With one indicator a story (above), the three indicators the
+name filters still had available become three stories and the well is dry
+again. Of the ~5,750 catalogue indicators, 2,758 are survey tables
+(`_FAMILIES`), 778 analyst plumbing (`_BORING`) and ~760 gender / age-band
+/ quintile / rural-urban splits — rightly refused — but the rest of what
+`candidates()` dropped was dropped for the SHAPE of its name: over five
+words, over 95 characters, or a comma `_speakable` could not turn round.
+Real subjects with analyst names: "Land area where elevation is below 5
+meters", "Access to clean fuels and technologies for cooking", "Total
+greenhouse gas emissions excluding LULUCF", "International tourism, number
+of arrivals", "Proportion of seats held by women in national parliaments",
+"Women who were first married by age 18". The forge's rule has always been
+that the brain writes the words and the source supplies the numbers; the
+on-screen subject of a measurement is a word.
+
+**Fixed** (`scripts/story_forge.py`, `tests/test_the_brain_names_the_subject.py`,
+12 tests): a name that does not speak for itself goes to `subject_names`
+— one brain call a run for up to `NAME_BATCH` (40) names, the headless CLI
+first and the API chain after, like the writer — and the brain's subject
+becomes the spec's `topic` (the dataset title, the on-screen label, the
+writer's brief); the unit stays the catalogue's. `clean_subject` refuses
+an answer over `rewrite_mailbox.MAX_TOPIC_WORDS`, with a comma, colon or
+code, or sharing no word with the catalogue name (the number is the
+source's, so the subject has to be the source's measurement). What the
+brain said is remembered by catalogue name in `state/forge_subjects.json`
+(persisted by `story_forge.yml` and `explainer.yml`): a refusal too, so a
+name is asked about once; an answer the brain skipped or that was not a
+subject is asked again; no brain at all remembers nothing and says the
+names wait. A sub-split is refused before any brain sees it: `_SPLIT` on
+the topic (female / male / both sexes / an age band / Q1-5 / rural / urban
+/ bounds / resident) and `_band_split` on the unit (an age band other than
+the standard bases 15-49, 15-64, 15+ …).
+
+Measured against the same catalogue with the current `forge_used.json`:
+**197 names would reach the brain** — society 69, population 24, energy
+23, climate 21, health 18, learning 16, water 10, travel 7, food 4, work
+3, nature 2 — beside the 3 speakable ones left. The brain will refuse some
+(the "decision maker about …: mainly husband" category splits); every one
+it names is a one-indicator story the well did not have.
+
+**Deliberately not done:** no gate moved; the brain's subject still has to
+carry a story through the publish gate like any other. The held
+anthologies in the queue are still not retired (their indicators stay
+"used" until a session does that).

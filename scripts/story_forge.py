@@ -358,6 +358,35 @@ def _speakable(topic: str) -> str:
 
 
 HOLD_STRIKES = 2     # a story held this often on its WORDS retires its data
+
+#: What the brain has called each catalogue name it was asked about
+#: (`subject_names`): {"names": {indicator id: {"name", "subject" | null,
+#: "at"}}}. A refusal (null) is remembered too; a name is asked about once.
+SUBJECTS = ROOT / "state" / "forge_subjects.json"
+#: How many catalogue names one run asks the brain to name (one call).
+NAME_BATCH = 40
+#: A sub-split of a measurement is not a subject, whatever it is called:
+#: the women's half, one age band, one wealth quintile, town or country.
+#: Checked on the TOPIC (the catalogue name minus its unit), so "% of women
+#: ages 20-24" in the unit does not refuse "Women who were first married by
+#: age 18".
+_SPLIT = re.compile(
+    r"(?<![a-z0-9])(female|male|females|males|both sexes|ages? \d+|"
+    r"\d{2}-\d{2}|\d+\+|q[1-5]|quintile|rural|urban|interpolated|"
+    r"lower bound|upper bound|richest|poorest|resident|nonresident)(?![a-z])",
+    re.I)
+#: The base population a gender or health series is measured over, in its
+#: unit: "(% of women ages 15-49)" is the whole, "(% of women ages 60-64)"
+#: is one band of it -- a split, however it is named.
+_WHOLE_BANDS = {"15-49", "15-64", "20-24", "15-24", "12-23", "25+", "15+", "18+"}
+
+
+def _band_split(unit: str) -> bool:
+    """An age band in the UNIT that is not one of the standard bases."""
+    for band in re.findall(r"\d{2}-\d{2}|\d+\+", unit or ""):
+        if band not in _WHOLE_BANDS:
+            return True
+    return False
 #: Indicators a run draws at most; each costs up to five World Bank calls
 #: (`fetch_story`), and a posting run has a render to get to.
 MAX_TRIES = 40
@@ -370,9 +399,10 @@ def candidates(used: set[str], limit: int = 90, *,
     `offset` moves the rotation on when nothing was used — a run whose
     every story was HELD would otherwise redraw the identical set."""
     by_theme: dict[str, list[dict]] = {}
+    unnamed: list[tuple[str, dict]] = []
     for ind in wb_indicators():
         iid, name = ind["id"], ind["name"]
-        if iid in used or _BORING.search(name) or len(name) > 95:
+        if iid in used or _BORING.search(name):
             continue
         if not iid.startswith(_FAMILIES):
             continue
@@ -381,17 +411,40 @@ def candidates(used: set[str], limit: int = 90, *,
             continue
         topic, unit = _split_unit(name)
         topic = _speakable(topic)
+        if not topic or re.match(r"^(male|female)\b", topic, re.I):
+            continue
         # WATCHABLE SUBJECT ONLY. An indicator can be perfectly real and still
         # be unspeakable on a Short: "Male primary school age children
         # out-of-school" and "Immunization, DPT" are catalogue entries, not
-        # topics. Keep short, ungendered subjects with no catalogue codes.
-        if (not topic or len(topic.split()) > 5 or "," in topic
-                or _ACRONYM.search(topic)
-                or re.match(r"^(male|female)\b", topic, re.I)):
+        # topics. A short, ungendered subject with no catalogue code is its
+        # own topic. Until 2026-12-02 everything else was REFUSED here, and
+        # measured against the live catalogue that left 228 on-doctrine
+        # indicators in all, 225 of them spent -- while "Land area where
+        # elevation is below 5 meters", "Access to clean fuels and
+        # technologies for cooking" and "International tourism, number of
+        # arrivals" sat refused for being seven words, or a comma. The
+        # catalogue's name is the analyst's; the SUBJECT a person says is the
+        # brain's to write (`subject_names`), like every other word on this
+        # channel. A sub-split (the female half, one age band, one quintile)
+        # is refused before any brain sees it.
+        spoken = not (len(topic.split()) > 5 or "," in topic
+                      or _ACRONYM.search(topic) or len(name) > 95)
+        if not spoken and (_SPLIT.search(topic) or _band_split(unit)):
             continue
-        by_theme.setdefault(theme, []).append(
-            {"src": "wb", "id": iid, "topic": topic, "unit": unit,
-             "wb_source": int(ind.get("source") or 2)})
+        spec = {"src": "wb", "id": iid, "topic": topic, "unit": unit,
+                "wb_source": int(ind.get("source") or 2)}
+        if not spoken:
+            spec["catalogue_name"] = name
+            unnamed.append((theme, spec))
+            continue
+        by_theme.setdefault(theme, []).append(spec)
+    if unnamed:
+        named = subject_names([s for _, s in unnamed])
+        for theme, spec in unnamed:
+            subject = named.get(spec["id"])
+            if subject:                       # None: refused; missing: waits
+                spec["topic"] = subject
+                by_theme.setdefault(theme, []).append(spec)
     # deterministic rotation so successive runs draw DIFFERENT indicators
     off = len(used) + offset
     for theme, lst in by_theme.items():
@@ -399,6 +452,127 @@ def candidates(used: set[str], limit: int = 90, *,
         k = off % max(1, len(lst))
         by_theme[theme] = (lst[k:] + lst[:k])[:limit]
     return by_theme
+
+
+def _load_subjects() -> dict:
+    try:
+        got = json.loads(SUBJECTS.read_text())
+    except Exception:  # noqa: BLE001
+        got = {}
+    if not isinstance(got, dict) or not isinstance(got.get("names"), dict):
+        got = {"names": {}}
+    return got
+
+
+def _save_subjects(rec: dict) -> None:
+    SUBJECTS.parent.mkdir(parents=True, exist_ok=True)
+    from shared.fsutil import write_json_if_changed
+    write_json_if_changed(SUBJECTS, {"names": dict(sorted(rec["names"].items())),
+                                     "updated": TODAY})
+
+
+def clean_subject(answer, catalogue_name: str) -> tuple[str, str | None]:
+    """What the brain called a measurement, checked.
+
+    Returns ("ok", subject), ("refused", None) for a null, or ("invalid",
+    None) for an answer that is not a subject this channel can put on
+    screen: over `rewrite_mailbox.MAX_TOPIC_WORDS` words (it is an
+    on-screen label), a comma or a colon, a catalogue code, or a name that
+    shares no word with the catalogue's own -- the number is the source's,
+    so the subject has to be the source's measurement, not a brain's idea
+    of a nearby one ("Beach erosion" is not "Land area where elevation is
+    below 5 meters"). Invalid is not remembered: it is asked again."""
+    from shared import rewrite_mailbox as rw
+    if answer is None:
+        return "refused", None
+    subject = re.sub(r"\s+", " ", str(answer)).strip(" .")
+    if not subject or len(subject.split()) > int(rw.MAX_TOPIC_WORDS):
+        return "invalid", None
+    if re.search(r"[,:;()\[\]{}\"/]", subject) or _ACRONYM.search(subject):
+        return "invalid", None
+    words = {w[:4] for w in re.findall(r"[a-z]{4,}", subject.lower())}
+    theirs = {w[:4] for w in re.findall(r"[a-z]{4,}", catalogue_name.lower())}
+    if not words & theirs:
+        return "invalid", None
+    return "ok", subject[:1].upper() + subject[1:]
+
+
+def _ask_subjects(specs: list[dict]) -> dict | None:
+    """ONE call for a batch of catalogue names: {id: subject | null}. None
+    when no brain answered (the headless CLI first, the API chain after,
+    like `_brain_words`)."""
+    from shared import rewrite_mailbox as rw
+    sysmsg = (
+        "You name measurements for the on-screen label of a data Short. For "
+        "each World Bank indicator name below, write the plain spoken SUBJECT "
+        "a person would say -- what is being counted, not its unit -- in at "
+        f"most {int(rw.MAX_TOPIC_WORDS)} words, no commas, no codes or "
+        "acronyms, keeping the measurement's exact meaning ('Land area where "
+        "elevation is below 5 meters' -> 'Land below 5 metres'; 'International "
+        "tourism, number of arrivals' -> 'Tourist arrivals'). Answer null for "
+        "a line that is analyst plumbing or a sub-measurement nobody would "
+        "watch a Short about. Return STRICT JSON: {\"<id>\": \"<subject>\" or "
+        "null, ...} with every id answered and nothing else.")
+    user = "\n".join(f"{s['id']}: {s['catalogue_name']}" for s in specs)
+    out = _claude_words(sysmsg, user)
+    if not isinstance(out, dict) or not out:
+        try:
+            from shared.script_generator import _call_llm, _strip_fence
+            raw = _strip_fence(_call_llm(sysmsg, user))
+            m = re.search(r"\{.*\}", raw, re.S)
+            out = one_object(m.group(0)) if m else None
+        except Exception as e:  # noqa: BLE001
+            print(f"    [subjects] no brain answered ({str(e)[:60]})")
+            return None
+    return out if isinstance(out, dict) else None
+
+
+def subject_names(specs: list[dict]) -> dict[str, str | None]:
+    """The brain's subject for each catalogue name it has been asked about:
+    id -> subject, id -> None when it refused, and no entry for a name no
+    brain has answered yet (it waits; nothing is remembered). Remembered in
+    `SUBJECTS` by catalogue name, so a name is asked about once; at most
+    `NAME_BATCH` new names a run, one call."""
+    rec = _load_subjects()
+    names = rec["names"]
+    out: dict[str, str | None] = {}
+    ask: list[dict] = []
+    for s in specs:
+        kept = names.get(s["id"])
+        if isinstance(kept, dict) and kept.get("name") == s["catalogue_name"]:
+            out[s["id"]] = kept.get("subject")
+        else:
+            ask.append(s)
+    ask = sorted(ask, key=lambda s: s["id"])[:NAME_BATCH]
+    if not ask:
+        return out
+    answers = _ask_subjects(ask)
+    if answers is None:
+        print(f"    [subjects] {len(ask)} catalogue name(s) wait for a brain "
+              "to name them")
+        return out
+    named = refused = invalid = 0
+    for s in ask:
+        if s["id"] not in answers:
+            continue                       # skipped: asked again next run
+        state, subject = clean_subject(answers[s["id"]], s["catalogue_name"])
+        if state == "invalid":
+            invalid += 1
+            continue                       # not a subject; asked again
+        names[s["id"]] = {"name": s["catalogue_name"], "subject": subject,
+                          "at": TODAY}
+        out[s["id"]] = subject
+        if subject:
+            named += 1
+            print(f"    [subjects] {s['id']}: {s['catalogue_name'][:60]!r} "
+                  f"-> {subject!r}")
+        else:
+            refused += 1
+    print(f"    [subjects] brain named {named} of {len(ask)} catalogue "
+          f"name(s), refused {refused}, {invalid} answer(s) were not a subject")
+    if named or refused:
+        _save_subjects(rec)
+    return out
 
 
 # --------------------------------------------------------------------------- #

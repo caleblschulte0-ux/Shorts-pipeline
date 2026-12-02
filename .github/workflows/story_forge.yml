@@ -140,4 +140,4 @@ jobs:
           bash scripts/ci_commit_state.sh \
             "story forge: new real-data stories [skip ci]" \
             data_learning/niche.config.json data_learning/data \
-            state/forge_used.json
+            state/forge_used.json state/forge_subjects.json

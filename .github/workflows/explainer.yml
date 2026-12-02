@@ -917,7 +917,7 @@ jobs:
             "explainer: update posted log + analytics [skip ci]" \
             state/explainer_posted_log.json state/explainer_runs.json \
             state/analytics_explainer \
-            state/forge_used.json \
+            state/forge_used.json state/forge_subjects.json \
             state/video_ledger.json state/brain_context.json \
             data_learning/niche.config.json data_learning/data \
             data_learning/viz_mechanics.json \

@@ -647,7 +647,21 @@ brain's verdict travels with the story (`editorial_gate.remember`) so the
 run honours it instead of asking again. An indicator written down as used
 that backs no story and no dataset goes back in the well.
 `tests/test_the_forge_writes_one_story_not_an_anthology.py`,
-`tests/test_the_forge_writes_what_posts.py`.
+`tests/test_the_forge_writes_what_posts.py`. **The on-screen SUBJECT of a
+measurement is the brain's word too** (2026-12-02: measured against the
+live catalogue, the forge's name filters passed 228 on-doctrine indicators
+in all and 225 were spent, while "Land area where elevation is below 5
+meters", "International tourism, number of arrivals" and "Proportion of
+seats held by women in national parliaments" sat refused for being seven
+words or a comma). `candidates` sends a mouthful of a catalogue name to
+`subject_names` — one brain call a run, `NAME_BATCH` names, remembered by
+catalogue name in `state/forge_subjects.json`, a refusal remembered too,
+an unanswered name waiting — and the brain's subject (at most the
+mailbox's `MAX_TOPIC_WORDS`, no comma, no code, sharing a word with the
+catalogue's own, `clean_subject`) is the topic the story is written with;
+a sub-split (the female half, one age band, one quintile, town or
+country: `_SPLIT`, `_band_split`) is refused before any brain sees it.
+`tests/test_the_brain_names_the_subject.py`.
 Never refill the queue with LLM-invented numbers — the editorial gate
 refuses them, so a queue full of them still ships nothing.
 
