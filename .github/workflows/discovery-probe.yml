@@ -10,6 +10,10 @@ on:
         description: "Subreddit"
         required: true
         default: "nfl"
+      period:
+        description: "week or year"
+        required: false
+        default: "week"
 
 permissions:
   contents: read
@@ -26,4 +30,5 @@ jobs:
       - name: Probe (publishes nothing)
         env:
           SUB: ${{ inputs.sub }}
-        run: python scripts/discovery_probe.py "$SUB"
+          PERIOD: ${{ inputs.period }}
+        run: python scripts/discovery_probe.py "$SUB" "${PERIOD:-week}"

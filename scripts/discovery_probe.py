@@ -15,14 +15,17 @@ UAS = {"bot": "shorts-pipeline/1.0 (sports discovery)",
                    "AppleWebKit/537.36 (KHTML, like Gecko) "
                    "Chrome/130.0 Safari/537.36")}
 SUB = sys.argv[1] if len(sys.argv) > 1 else "nfl"
-WEEK = int(time.time()) - 7 * 86400
+# "year" probes the routes a long-form compilation needs: the year's most
+# upvoted video posts, not the week's
+T = sys.argv[2] if len(sys.argv) > 2 else "week"
+WEEK = int(time.time()) - (365 if T == "year" else 7) * 86400
 ROUTES = [
-    ("json www", f"https://www.reddit.com/r/{SUB}/top.json?t=week&limit=50"),
-    ("json old", f"https://old.reddit.com/r/{SUB}/top.json?t=week&limit=50"),
-    ("json api", f"https://api.reddit.com/r/{SUB}/top?t=week&limit=50"),
-    ("rss www", f"https://www.reddit.com/r/{SUB}/top.rss?t=week"),
-    ("rss www/", f"https://www.reddit.com/r/{SUB}/top/.rss?t=week"),
-    ("rss old", f"https://old.reddit.com/r/{SUB}/top/.rss?t=week"),
+    ("json www", f"https://www.reddit.com/r/{SUB}/top.json?t={T}&limit=50"),
+    ("json old", f"https://old.reddit.com/r/{SUB}/top.json?t={T}&limit=50"),
+    ("json api", f"https://api.reddit.com/r/{SUB}/top?t={T}&limit=50"),
+    ("rss www", f"https://www.reddit.com/r/{SUB}/top.rss?t={T}"),
+    ("rss www/", f"https://www.reddit.com/r/{SUB}/top/.rss?t={T}"),
+    ("rss old", f"https://old.reddit.com/r/{SUB}/top/.rss?t={T}"),
     ("pullpush", "https://api.pullpush.io/reddit/search/submission/"
                  f"?subreddit={SUB}&size=50&after={WEEK}"
                  "&sort_type=score&sort=desc"),
@@ -33,6 +36,14 @@ ROUTES = [
     ("arctic 1d", "https://arctic-shift.photon-reddit.com/api/posts/search"
                   f"?subreddit={SUB}&after={WEEK}&before={WEEK + 86400}"
                   "&limit=100"),
+    ("arctic vid", "https://arctic-shift.photon-reddit.com/api/posts/search"
+                   f"?subreddit={SUB}&after={WEEK}&limit=100&sort=desc"
+                   "&url=https://v.redd.it"),
+    ("arctic auto", "https://arctic-shift.photon-reddit.com/api/posts/search"
+                    f"?subreddit={SUB}&after={WEEK}&before={WEEK + 30 * 86400}"
+                    "&limit=auto&url=https://v.redd.it"),
+    ("rss search", f"https://www.reddit.com/r/{SUB}/search.rss"
+                   f"?q=site%3Av.redd.it&restrict_sr=1&sort=top&t={T}"),
     ("arctic top", "https://arctic-shift.photon-reddit.com/api/posts/search"
                    f"?subreddit={SUB}&after={WEEK}&limit=100&sort=desc"
                    "&sort_type=score"),
