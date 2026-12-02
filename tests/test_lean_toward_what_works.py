@@ -79,3 +79,37 @@ class TheBioChangesOnlyTheDescription(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheLeaguesAreCounted(unittest.TestCase):
+    """2026-12-02: r/hockey posts had a median of 212 views against ~1,100
+    for the NFL, NBA and MLB, and the picker was never told."""
+
+    def test_league_medians_reach_the_picker(self):
+        import json as _j
+        import tempfile
+        vids = []
+        posted = []
+        for i in range(12):
+            sub = "hockey" if i < 4 else "nfl"
+            t = f"Clip number {i}"
+            vids.append({"format": "sports_moment", "age_hours": 72,
+                         "title": t, "views": 200 if sub == "hockey" else 1100,
+                         "published_at": f"2026-11-{10 + i:02d}T00:00:00Z"})
+            posted.append({"title": t, "topic":
+                           f"https://www.reddit.com/r/{sub}/comments/x{i}/y/"})
+        vids += _vids(20)
+        d = Path(tempfile.mkdtemp())
+        a, lg = d / "a.json", d / "log.json"
+        a.write_text(_j.dumps({"videos": vids}))
+        lg.write_text(_j.dumps({"posted": posted}))
+        txt = ss.track_record(a, lg)
+        self.assertIn("r/nfl: median 1100 views over 8 posts", txt)
+        self.assertIn("r/hockey: median 200 views over 4 posts", txt)
+        self.assertLess(txt.index("r/nfl"), txt.index("r/hockey"))
+
+    def test_a_league_with_too_few_posts_is_not_shown(self):
+        rows = ss.league_lines(
+            [{"title": "A", "views": 5}, {"title": "B", "views": 9}],
+            {"a": "golf", "b": "golf"})
+        self.assertEqual(rows, [])

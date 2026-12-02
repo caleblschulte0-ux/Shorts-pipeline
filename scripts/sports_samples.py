@@ -388,6 +388,7 @@ def discover(period: str) -> list[dict]:
 #: which it dropped, so it leans toward the kind that works. Only posts old
 #: enough to judge count; a lean, never a filter.
 ANALYTICS = ROOT / "state" / "analytics" / "latest.json"
+POSTED_LOG = ROOT / "state" / "posted_log.json"
 JUDGE_AGE_H = 48
 SHOW_N = 8
 #: Only the newest judged posts: a channel the feed has just started
@@ -395,32 +396,76 @@ SHOW_N = 8
 RECENT_N = 40
 
 
-def track_record(path: Path = ANALYTICS) -> str:
-    """Our best and worst sports moments by views, for the picker, or ''."""
+def _sub_of(log_path: Path) -> dict[str, str]:
+    """Posted title -> the subreddit its post came from (the trending
+    posted log keeps the Reddit permalink as `topic`)."""
+    try:
+        log = json.loads(log_path.read_text())
+    except (OSError, ValueError):
+        return {}
+    rows = log.get("posted") if isinstance(log, dict) else log
+    out = {}
+    for e in rows if isinstance(rows, list) else []:
+        m = re.search(r"/r/(\w+)/", str((e or {}).get("topic") or "")) \
+            if isinstance(e, dict) else None
+        if m and e.get("title"):
+            out[str(e["title"]).strip().lower()] = m.group(1)
+    return out
+
+
+#: A league needs this many judged posts before its median is shown.
+LEAGUE_MIN_N = 3
+
+
+def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
+    """Median views per subreddit, best first (operator, 2026-12-02: "we
+    need to be taking into account what the analytics is telling us" --
+    that day r/hockey posts had a median of 212 views against ~1,100 for
+    the NFL, NBA and MLB, and the picker was never told)."""
+    import statistics
+    by: dict[str, list[int]] = {}
+    for v in judged:
+        sub = subs.get(str(v.get("title") or "").strip().lower())
+        if sub:
+            by.setdefault(sub, []).append(int(v.get("views") or 0))
+    rows = [(statistics.median(x), len(x), s) for s, x in by.items()
+            if len(x) >= LEAGUE_MIN_N]
+    rows.sort(reverse=True)
+    return [f"  r/{s}: median {int(m)} views over {n} posts"
+            for m, n, s in rows]
+
+
+def track_record(path: Path = ANALYTICS,
+                 log_path: Path = POSTED_LOG) -> str:
+    """Our best and worst sports moments by views, and how each league
+    does, for the picker, or ''."""
     try:
         vids = json.loads(path.read_text()).get("videos") or []
     except (OSError, ValueError, AttributeError):
         return ""
-    ours = [v for v in vids if v.get("format") == "sports_moment"
-            and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
-            and v.get("title")]
-    ours = sorted(ours, key=lambda v: str(v.get("published_at") or ""))
+    judged = [v for v in vids if v.get("format") == "sports_moment"
+              and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
+              and v.get("title")]
+    ours = sorted(judged, key=lambda v: str(v.get("published_at") or ""))
     ours = ours[-RECENT_N:]
     if len(ours) < 2 * SHOW_N:
         return ""
     ours.sort(key=lambda v: -int(v.get("views") or 0))
     row = lambda v: f"  {int(v.get('views') or 0):>6} views  {v['title']}"
+    leagues = league_lines(judged, _sub_of(log_path))
     return ("\n\nWHAT THIS CHANNEL'S VIEWERS WATCHED (our own posts, "
             "older than two days, newest only). Most watched:\n"
             + "\n".join(row(v) for v in ours[:SHOW_N])
             + "\nLeast watched:\n"
             + "\n".join(row(v) for v in ours[-SHOW_N:])
-            + "\nLean toward posts like the most watched: a moment a "
-            "stranger feels in the first seconds with no backstory "
-            "(a fan, a family, a player choked up, a joke that lands), "
-            "and a team or city everyone is talking about this week. "
-            "Lean away from the kind that flopped. This is a lean, not a "
-            "rule: every rule above still holds.")
+            + ("\nHow each subreddit's posts have done for us:\n"
+               + "\n".join(leagues) if leagues else "")
+            + "\nWork out what the most watched have in common (who is "
+            "in them, what happens, which league) and what the least "
+            "watched have in common, and pick more of the first kind and "
+            "fewer of the second; a league far below the others needs a "
+            "moment far above its usual to earn a slot. This is a lean, "
+            "not a rule: every rule above still holds.")
 
 
 def in_scope(pool: list[dict]) -> list[dict]:
