@@ -1,20 +1,6 @@
 {
   "runs": [
     {
-      "ts": "2026-11-28T14:14:16+00:00",
-      "dry_run": false,
-      "posted": [],
-      "held": {
-        "editorial_hold": [
-          "united-states-beats-everyone-on-military-expenditure-by-5-0x"
-        ]
-      },
-      "example": {
-        "editorial_hold": "premise: brain: The pitch lacks a single concrete, compelling surprise or stake and mixes unrelated beats, making the hook vague and unfocused."
-      },
-      "faults": []
-    },
-    {
       "ts": "2026-11-28T15:29:39+00:00",
       "dry_run": false,
       "posted": [],
@@ -2777,6 +2763,20 @@
         "editorial_hold": "data: seg1 (helium_demand_2024_vs_2035.json): source officiality='illustrative' \u2014 not a real source (needs ['official', 'primary', 'secondary'])",
         "story_hold": "story: fatal: unrenderable_visual \u2014 fix the words so it is true and pays off what it promises",
         "not_current": "beat 1 reads off 5 numbers: say one, and what it means"
+      },
+      "faults": []
+    },
+    {
+      "ts": "2026-12-02T13:17:43+00:00",
+      "dry_run": false,
+      "posted": [],
+      "held": {
+        "not_current": [
+          "rich-countries-spend-thousands-on-private-healthcare-some-sp"
+        ]
+      },
+      "example": {
+        "not_current": "beat(s) [1, 2, 3, 4] have no verified scene and the 'current' look has no slot (1 drawn, kept)"
       },
       "faults": []
     }

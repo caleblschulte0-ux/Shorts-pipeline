@@ -1,0 +1,38 @@
+{
+  "key": "sh_xpd_pvtd_pc_cd_rank_least",
+  "title": "Private health spending",
+  "unit": "current US$",
+  "geography": "Bottom 5 countries",
+  "time_coverage": "2024",
+  "insight_type": "rank",
+  "source": {
+    "name": "Private health spending",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Tuvalu",
+      "value": 1.06
+    },
+    {
+      "label": "Solomon Islands",
+      "value": 3.58
+    },
+    {
+      "label": "Madagascar",
+      "value": 5.76
+    },
+    {
+      "label": "Somalia, Fed. Rep.",
+      "value": 7.03
+    },
+    {
+      "label": "Papua New Guinea",
+      "value": 7.28
+    }
+  ]
+}

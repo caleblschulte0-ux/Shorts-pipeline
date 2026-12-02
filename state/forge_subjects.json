@@ -575,6 +575,11 @@
       "subject": null,
       "at": "2026-12-02"
     },
+    "SG.VAW.HLPV.ZS": {
+      "name": "Proportion of women who have sought help to stop physical or sexual violence (% of ever-married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
     "SG.VAW.IPCB.NV.ZS": {
       "name": "Women whose husband or partner has never demonstrated controlling behaviors (% of ever-married women ages 15-49)",
       "subject": null,
@@ -585,9 +590,19 @@
       "subject": "Women with controlling partners",
       "at": "2026-12-02"
     },
+    "SG.VAW.IPEV.LT.ZS": {
+      "name": "Women who have ever experienced emotional violence committed by their husband/partner  (% of ever-married women ages 15-49)",
+      "subject": "Emotionally abused wives",
+      "at": "2026-12-02"
+    },
     "SG.VAW.IPEV.LY.ZS": {
       "name": "Women who have experienced emotional violence committed by their husband/partner in the 12 months (% of ever-married women ages 15-49)",
       "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPPV.LT.ZS": {
+      "name": "Women who have ever experienced physical violence committed by their husband/partner (% of ever-married women ages 15-49)",
+      "subject": "Women hit by partners",
       "at": "2026-12-02"
     },
     "SG.VAW.IPPV.LY.ZS": {
@@ -618,6 +633,11 @@
     "SG.VAW.NPSV.1549.ME.ZS": {
       "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in the last 12 months (modeled estimate, % of women ages 15-49)",
       "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.15PL.LT.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in their lifetime (modeled estimate, % of women ages 15+)",
+      "subject": "Sexual violence by strangers",
       "at": "2026-12-02"
     },
     "SG.VAW.NPSV.15PL.ME.ZS": {
@@ -690,6 +710,16 @@
       "subject": "Family planning demand met",
       "at": "2026-12-02"
     },
+    "SH.H2O.BASW.ZS": {
+      "name": "People using at least basic drinking water services (% of population)",
+      "subject": "Basic drinking water access",
+      "at": "2026-12-02"
+    },
+    "SH.H2O.SMDW.ZS": {
+      "name": "People using safely managed drinking water services (% of population)",
+      "subject": "Safe drinking water access",
+      "at": "2026-12-02"
+    },
     "SH.HIV.PMTC.ZS": {
       "name": "Antiretroviral therapy coverage for PMTCT (% of pregnant women living with HIV)",
       "subject": null,
@@ -698,6 +728,126 @@
     "SH.IMM.MEA2": {
       "name": "Immunization, measles second dose (% of children by the nationally recommended age)",
       "subject": "Second measles vaccine",
+      "at": "2026-12-02"
+    },
+    "SH.MLR.IPTP.ZS": {
+      "name": "Intermittent preventive treatment (IPT) of malaria in pregnancy (% of pregnant women)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.PRG.ANEM": {
+      "name": "Prevalence of anemia among pregnant women (%)",
+      "subject": "Anemic pregnant women",
+      "at": "2026-12-02"
+    },
+    "SH.STA.AIRP.P5": {
+      "name": "Mortality rate attributed to household and ambient air pollution, age-standardized (per 100,000 population)",
+      "subject": "Air pollution deaths",
+      "at": "2026-12-02"
+    },
+    "SH.STA.ANV4.ZS": {
+      "name": "Pregnant women receiving prenatal care of at least four visits (% of pregnant women)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.STA.ANVC.ZS": {
+      "name": "Pregnant women receiving prenatal care (%)",
+      "subject": "Prenatal care coverage",
+      "at": "2026-12-02"
+    },
+    "SH.STA.BASS.ZS": {
+      "name": "People using at least basic sanitation services (% of population)",
+      "subject": "Basic sanitation access",
+      "at": "2026-12-02"
+    },
+    "SH.STA.HYGN.ZS": {
+      "name": "People with basic handwashing facilities including soap and water (% of population)",
+      "subject": "Handwashing facilities at home",
+      "at": "2026-12-02"
+    },
+    "SH.STA.OWGH.ME.ZS": {
+      "name": "Prevalence of overweight, weight for height (modeled estimate, % of children under 5)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.STA.OWGH.ZS": {
+      "name": "Prevalence of overweight, weight for height (% of children under 5)",
+      "subject": "Overweight young children",
+      "at": "2026-12-02"
+    },
+    "SH.STA.POIS.P5": {
+      "name": "Mortality rate attributed to unintentional poisoning (per 100,000 population)",
+      "subject": "Accidental poisoning deaths",
+      "at": "2026-12-02"
+    },
+    "SH.STA.SMSS.ZS": {
+      "name": "People using safely managed sanitation services (% of population)",
+      "subject": "Safe sanitation access",
+      "at": "2026-12-02"
+    },
+    "SH.STA.STNT.ME.ZS": {
+      "name": "Prevalence of stunting, height for age (modeled estimate, % of children under 5)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.STA.STNT.ZS": {
+      "name": "Prevalence of stunting, height for age (% of children under 5)",
+      "subject": "Stunted children",
+      "at": "2026-12-02"
+    },
+    "SH.STA.TRAF.P5": {
+      "name": "Mortality caused by road traffic injury (per 100,000 population)",
+      "subject": "Road traffic deaths",
+      "at": "2026-12-02"
+    },
+    "SH.STA.WASH.P5": {
+      "name": "Mortality rate attributed to unsafe water, unsafe sanitation and lack of hygiene (per 100,000 population)",
+      "subject": "Unsafe water deaths",
+      "at": "2026-12-02"
+    },
+    "SH.STA.WAST.ZS": {
+      "name": "Prevalence of wasting, weight for height (% of children under 5)",
+      "subject": "Wasted children",
+      "at": "2026-12-02"
+    },
+    "SH.SVR.WAST.ZS": {
+      "name": "Prevalence of severe wasting, weight for height (% of children under 5)",
+      "subject": "Severely wasted children",
+      "at": "2026-12-02"
+    },
+    "SH.UHC.FBPR.ZS": {
+      "name": "Proportion of population pushed further below the 60% median consumption poverty line by out-of-pocket health care expenditure (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.UHC.OOPC.10.ZS": {
+      "name": "Proportion of population spending more than 10% of household consumption or income on out-of-pocket health care expenditure (%)",
+      "subject": "Families overspending on healthcare",
+      "at": "2026-12-02"
+    },
+    "SH.UHC.TOTR.ZS": {
+      "name": "Proportion of population pushed or further pushed below the 60% median consumption poverty line by out-of-pocket health expenditure (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.XPD.EHEX.EH.ZS": {
+      "name": "External health expenditure channeled through government (% of external health expenditure)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.XPD.GHED.PC.CD": {
+      "name": "Domestic general government health expenditure per capita (current US$)",
+      "subject": "Government health spending",
+      "at": "2026-12-02"
+    },
+    "SH.XPD.PVTD.PC.CD": {
+      "name": "Domestic private health expenditure per capita (current US$)",
+      "subject": "Private health spending",
+      "at": "2026-12-02"
+    },
+    "SL.EMP.INSV.FE.ZS": {
+      "name": "Share of women in wage employment in the nonagricultural sector (% of total nonagricultural employment)",
+      "subject": "Women in office jobs",
       "at": "2026-12-02"
     }
   },

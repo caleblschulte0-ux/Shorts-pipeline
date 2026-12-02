@@ -1,0 +1,38 @@
+{
+  "key": "sh_xpd_pvtd_pc_cd_rank",
+  "title": "Private health spending",
+  "unit": "current US$",
+  "geography": "Top 5 countries",
+  "time_coverage": "2024",
+  "insight_type": "rank",
+  "source": {
+    "name": "Private health spending",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Switzerland",
+      "value": 7885
+    },
+    {
+      "label": "United States",
+      "value": 6204
+    },
+    {
+      "label": "Liechtenstein",
+      "value": 3558
+    },
+    {
+      "label": "Netherlands",
+      "value": 2015
+    },
+    {
+      "label": "Canada",
+      "value": 1901
+    }
+  ]
+}

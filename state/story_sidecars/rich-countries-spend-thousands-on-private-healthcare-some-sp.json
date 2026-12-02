@@ -1,0 +1,95 @@
+{
+ "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+ "brief": {
+  "belief": "Most people assume private health spending is fairly uniform worldwide and that richer countries don’t spend dramatically more than poorer ones.",
+  "surprise": "The data reveals a staggering 7,000‑fold gap between the world’s highest private spenders and the lowest, with Switzerland spending billions per capita while tiny island nations spend just a few dollars.",
+  "stakes": "These disparities shape who can afford quality care, affect national health outcomes, influence personal financial planning, and expose socioeconomic inequities that ripple through families and societies.",
+  "visual_proof": "A split‑screen world map: left side a glowing heat‑map of the top‑spending nations, right side a dim map of the bottom‑spending islands, making the contrast instantly visible without sound.",
+  "promise": "Why does private health spending vary so wildly, and what does that mean for you?",
+  "payoff": "Viewers will walk away realizing that private health spending is not a modest global average but an extreme inequality that directly impacts access to care.",
+  "hook": "Private health spending differs by thousands of times between the wealthiest and poorest nations.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "Your health bill could be millions higher than your neighbor’s across the globe."
+   },
+   {
+    "angle": "reversal",
+    "line": "The richest private health spenders are tiny countries, not the biggest economies."
+   },
+   {
+    "angle": "scale",
+    "line": "Private health spending differs by thousands of times between the wealthiest and poorest nations."
+   },
+   {
+    "angle": "mystery",
+    "line": "What explains the secret gap between countries that spend billions and those that spend pennies?"
+   },
+   {
+    "angle": "consequence",
+    "line": "These spending gaps decide who gets life‑saving treatment and who doesn’t."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 12,
+   "hook": 18,
+   "arc": 17,
+   "factual": 13,
+   "visual_proof": 12,
+   "payoff": 8,
+   "voice": 4
+  },
+  "total": 84,
+  "fatal": [],
+  "weakest": "payoff",
+  "note": "Clarify the time reference in the first beat (\"more than double 2000\") to avoid confusion and strengthen factual credibility.",
+  "fp": "14d62dc66841e7b1"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Rich countries spend thousands on private healthcare. Some nations spend less than a coffee.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Worldwide, private health spending per person hit 510.2 dollars in 2023, more than double 2000. The world is spending more, but not evenly.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Switzerland tops the list at 7,885 dollars a person, over fifteen times the world average. Even the runner-up, America, is close behind.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "It started at 2,536 dollars in 2000 and more than tripled. Swiss families kept paying more, and the bill never came down.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "America's story is similar: spending more than doubled, reaching 6,204 dollars a person. Private health bills keep growing even in the richest places.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
+  },
+  {
+   "window": "beat 4",
+   "ears": "Now flip it. Tuvalu spends just 1.06 dollars a person on private health. A Swiss resident's share is thousands of times bigger.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Where you're born decides what care money can buy, and for some it buys almost nothing.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

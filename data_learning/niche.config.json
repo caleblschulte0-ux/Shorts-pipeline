@@ -42154,6 +42154,146 @@
     "note": "Make the visual data clearer and legible on a phone screen.",
     "fp": "e6b8531b9a7eca93"
    }
+  },
+  {
+   "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+   "title": "Rich Countries Spend Thousands On Private Healthcare, Some Spend A Dollar",
+   "hook": "Rich countries spend thousands on private healthcare. Some nations spend less than a coffee.",
+   "closing": "Where you're born decides what care money can buy, and for some it buys almost nothing.",
+   "hashtags": [
+    "healthcare",
+    "inequality",
+    "datastory",
+    "economics",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "sh_xpd_pvtd_pc_cd_trend",
+     "params": {
+      "file": "sh_xpd_pvtd_pc_cd_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · PRIVATE HEALTH SPE",
+     "topic": "Private health spending: worldwide",
+     "say": "Worldwide, private health spending per person hit 510.2 dollars in 2023, more than double 2000. The world is spending more, but not evenly.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _rx_y(x, sx, sy, ex, ey, sag):\n    s = clamp((x - sx) / max(1.0, ex - sx))\n    return sy + (ey - sy) * s + sag * 4.0 * s * (1.0 - s)\n\n\ndef _rx_ribbon(cr, sx, sy, ex, ey, sag, hw, dy=0.0):\n    n = 28\n    top, bot = [], []\n    for i in range(n + 1):\n        x = sx + (ex - sx) * i / n\n        y = _rx_y(x, sx, sy, ex, ey, sag) + dy\n        top.append((x, y - hw))\n        bot.append((x, y + hw))\n    cr.move_to(*top[0])\n    for p_ in top[1:]:\n        cr.line_to(*p_)\n    for p_ in reversed(bot):\n        cr.line_to(*p_)\n    cr.close_path()\n\n\ndef _rx_bottle(cr, x, y, s, body, cap):\n    contact_shadow(cr, x + 22 * s, y + 2, 60 * s, a=0.35)\n    cylinder(cr, x, y, 44 * s, 70 * s, body, finish=\"glass\")\n    cr.rectangle(x + 4 * s, y - 52 * s, 36 * s, 28 * s)\n    solid(cr, (246, 244, 236), rim=False)\n    cr.set_source_rgba(*_c((120, 120, 130), 0.7))\n    cr.set_line_width(2)\n    for j in range(3):\n        cr.move_to(x + 9 * s, y - 45 * s + j * 8 * s)\n        cr.line_to(x + (30 - 6 * j) * s, y - 45 * s + j * 8 * s)\n    cr.stroke()\n    cylinder(cr, x - 2 * s, y - 70 * s, 48 * s, 16 * s, cap)\n\n\ndef _rx_cart(cr, x, y, s, fill):\n    \"\"\"A pharmacy shopping trolley rolling past the camera: a dark wire\n    basket on a frame, four wheels, a handle, a bag of shopping in it.\"\"\"\n    contact_shadow(cr, x + 90 * s, y + 4, 200 * s, a=0.45)\n    for wx in (x + 20 * s, x + 150 * s):\n        disc(cr, wx, y - 10 * s, 12 * s, (34, 34, 38), finish=\"metal\")\n    cr.set_source_rgba(*_c((70, 72, 80)))\n    cr.set_line_width(6 * s)\n    cr.move_to(x + 10 * s, y - 24 * s)\n    cr.line_to(x + 170 * s, y - 24 * s)\n    cr.move_to(x + 20 * s, y - 24 * s)\n    cr.line_to(x + 6 * s, y - 70 * s)\n    cr.move_to(x + 150 * s, y - 24 * s)\n    cr.line_to(x + 166 * s, y - 70 * s)\n    cr.stroke()\n    # the bag of shopping inside\n    box(cr, x + 40 * s, y - 120 * s, 70 * s, 60 * s, fill, depth=14 * s)\n    cr.rectangle(x + 52 * s, y - 166 * s, 46 * s, 14 * s)\n    solid(cr, (246, 244, 236), rim=False)\n    # the basket\n    cr.move_to(x, y - 70 * s)\n    cr.line_to(x + 180 * s, y - 70 * s)\n    cr.line_to(x + 196 * s, y - 170 * s)\n    cr.line_to(x - 12 * s, y - 170 * s)\n    cr.close_path()\n    solid(cr, (58, 62, 72), finish=\"metal\")\n    seams(cr, x - 6 * s, y - 166 * s, x + 190 * s, y - 74 * s, (58, 62, 72), n=8, axis=\"v\")\n    seams(cr, x - 6 * s, y - 166 * s, x + 190 * s, y - 74 * s, (58, 62, 72), n=3, axis=\"h\")\n    trim(cr, x - 14 * s, y - 176 * s, x + 198 * s, y - 166 * s, (190, 40, 40), w=5 * s)\n    # handle\n    cr.set_source_rgba(*_c((190, 40, 40)))\n    cr.set_line_width(10 * s)\n    cr.move_to(x + 196 * s, y - 170 * s)\n    cr.line_to(x + 230 * s, y - 196 * s)\n    cr.stroke()\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a pharmacy till's long receipt\n    SUBSTANCE: the receipt paper\n    CAUSE: Data drags the receipt out of the till with both hands, longer each year\n    A neighbourhood pharmacy at the counter: the till prints the bill each\n    person pays privately for health care, and Data drags it out across the\n    counter with his own two hands. Its length is the dollars per person, so\n    each year he drags it further, from 2000's short slip to 2023's bill two\n    and a half times as long. THE SCALE is on the receipt itself: once it\n    passes 2000's length a red tear line marks where 2000's bill ended.\n    Every step is a drag that fills its whole slot, done by 0.66 and held;\n    shoppers' trolleys keep rolling past the counter by the camera and the\n    long paper sways as he keeps hold of it.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    n = len(rows)\n    top = max(v for _, v in rows) or 1.0\n    a0, a1 = 0.06, 0.66\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    slide = ease(seg(f, 0.0, 0.9))\n    prev = rows[k - 1][1] if k > 0 else 0.0\n    frac = 0.0 if u < a0 else (prev + (rows[k][1] - prev) * slide) / top\n    landed_to = k if slide >= 0.999 else k - 1\n    keep = sorted({round(i * (n - 1) / max(1, READOUT_SHOWS - 1))\n                   for i in range(READOUT_SHOWS)}) if n > READOUT_SHOWS else list(range(n))\n    named = max((i for i in keep if i <= landed_to), default=None)\n    shown = None if (u < a0 or named is None) else rows[named]\n\n    # the pharmacy: a warm ceiling, light panels, the back wall of shelves\n    vgrad(cr, [(0, (92, 98, 96)), (0.25, (214, 220, 212)), (1, (236, 232, 220))], 0, 1300)\n    for i in range(4):\n        lx = 70 + i * 250\n        glow(cr, lx + 90, 110, 170, (255, 246, 220), 0.45)\n        box(cr, lx, 120, 180, 18, (248, 246, 236), depth=36)\n    # the green cross sign, lit, on its bracket\n    cr.set_source_rgba(*_c((70, 72, 78)))\n    cr.set_line_width(8)\n    cr.move_to(1080, 300)\n    cr.line_to(960, 300)\n    cr.stroke()\n    glow(cr, 900, 380, 190, (90, 220, 120), 0.5)\n    cr.rectangle(870, 300, 60, 160)\n    cr.rectangle(820, 350, 160, 60)\n    solid(cr, (46, 176, 88))\n    trim(cr, 866, 296, 934, 464, (220, 240, 224), w=4)\n\n    cols = [(232, 236, 240), (214, 90, 80), (70, 130, 190), (238, 190, 80),\n            (120, 170, 120), (246, 244, 236), (160, 120, 180)]\n    for r_, sy_ in enumerate((780, 930, 1080, 1230)):\n        box(cr, 0, sy_ + 14, W, 14, (196, 184, 162), depth=24)\n        x = 14 + (r_ * 23) % 40\n        i = 0\n        while x < W - 40:\n            bw = 34 + (i * 37 + r_ * 11) % 30\n            bh = 54 + (i * 53 + r_ * 17) % 44\n            col = cols[(i * 3 + r_ * 5) % len(cols)]\n            box(cr, x, sy_, bw, bh, col, depth=10)\n            cr.rectangle(x + 3, sy_ - bh * 0.62, bw - 6, 8)\n            cr.set_source_rgba(*_c(cols[(i + r_ + 2) % len(cols)], 0.9))\n            cr.fill()\n            x += bw + 6 + (i * 7) % 10\n            i += 1\n    haze(cr, 640, 1300, (236, 232, 222), a=0.45)\n\n    # the floor running to the camera\n    vgrad(cr, [(0, (196, 186, 168)), (1, (150, 140, 124))], 1290, H)\n    cr.save()\n    cr.rectangle(0, 1470, W, H - 1470)\n    cr.clip()\n    cr.set_source_rgba(*_c((110, 100, 88), 0.35))\n    cr.set_line_width(3)\n    for i in range(14):\n        cr.move_to(540, 1100)\n        cr.line_to(-900 + i * 220, H)\n    for j in range(6):\n        y = 1500 + j * j * 14 + j * 40\n        cr.move_to(0, y)\n        cr.line_to(W, y)\n    cr.stroke()\n    cr.restore()\n\n    # the counter\n    cast_shadow(cr, 40, 1030, 1472, length=220, a=0.22)\n    contact_shadow(cr, 540, 1474, 1000, a=0.4)\n    box(cr, 40, 1472, 980, 172, (150, 108, 74), depth=54)\n    seams(cr, 40, 1300, 1020, 1472, (150, 108, 74), n=9, axis=\"v\")\n    box(cr, 30, 1302, 1000, 16, (222, 214, 198), depth=56)\n    trim(cr, 30, 1286, 1030, 1302, (232, 226, 212), w=4)\n\n    # the till\n    contact_shadow(cr, 290, 1288, 250, a=0.4)\n    box(cr, 170, 1288, 230, 120, (72, 76, 84), depth=56, finish=\"metal\")\n    for r_ in range(4):\n        for c_ in range(4):\n            disc(cr, 196 + c_ * 30, 1206 + r_ * 20, 8, (210, 212, 216))\n    cr.rectangle(178, 1262, 214, 18)\n    solid(cr, (56, 58, 64), rim=False)\n    disc(cr, 285, 1271, 5, (190, 190, 196), finish=\"metal\")\n    cylinder(cr, 240, 1176, 16, 40, (60, 62, 68), finish=\"metal\")\n    box(cr, 206, 1140, 110, 64, (44, 46, 52))\n    cr.rectangle(216, 1092, 86, 36)\n    solid(cr, (70, 160, 110), rim=False, edge=False)\n    glow(cr, 259, 1110, 60, (120, 230, 160), 0.35)\n    box(cr, 320, 1172, 80, 52, (58, 60, 66), finish=\"metal\")\n    sx, sy = 352.0, 1128.0\n    cr.rectangle(sx - 26, sy - 4, 52, 8)\n    cr.set_source_rgba(*_c((18, 18, 22)))\n    cr.fill()\n\n    # the receipt, dragged out across the counter\n    Lmax = 540.0\n    L = max(26.0, Lmax * frac)\n    ex, ey = sx + L, 1246.0\n    sag = (34.0 + 0.09 * L) * (1.0 + 0.45 * math.sin(t * 1.9))\n    hw = 40.0\n    _rx_ribbon(cr, sx, sy, ex, ey, sag, hw, dy=44)\n    cr.set_source_rgba(*_c((60, 44, 30), 0.18))\n    cr.fill()\n    _rx_ribbon(cr, sx, sy, ex, ey, sag, hw)\n    solid(cr, (248, 246, 238))\n    cr.set_line_width(3)\n    x = sx + 18\n    i = 0\n    while x < ex - 10:\n        y = _rx_y(x, sx, sy, ex, ey, sag)\n        ln = 22 + (i * 13) % 22\n        cr.set_source_rgba(*_c((70, 70, 80), 0.75))\n        cr.move_to(x, y - hw + 8)\n        cr.line_to(x, y - hw + 8 + ln)\n        cr.move_to(x, y + hw - 22)\n        cr.line_to(x, y + hw - 8)\n        cr.stroke()\n        x += 16\n        i += 1\n    # where 2000's bill ended: a red tear line on the paper\n    x2 = sx + Lmax * rows[0][1] / top\n    if u >= a0 and landed_to >= 1:\n        y2 = _rx_y(x2, sx, sy, ex, ey, sag)\n        cr.set_source_rgba(*_c(WARN))\n        cr.set_line_width(5)\n        cr.set_dash([10, 7])\n        cr.move_to(x2, y2 - hw - 8)\n        cr.line_to(x2, y2 + hw + 8)\n        cr.stroke()\n        cr.set_dash([])\n        text(cr, rows[0][0], x2, y2 - hw - 22, 32, look.INK, face=\"bold\", anchor=\"center\")\n\n    # right by the camera: prescription bottles, and shoppers' trolleys\n    # rolling past the counter the whole beat\n    for i, (bx, by, s_) in enumerate([(70, 1760, 1.5), (880, 1720, 1.3)]):\n        _rx_bottle(cr, bx, by, s_, [(226, 138, 52), (214, 122, 40)][i % 2],\n                   (244, 242, 236))\n    for j in range(2):\n        cxp = -300 + ((t * 230 + j * 800) % 1600)\n        _rx_cart(cr, cxp, 1820 + j * 70, 1.3 + 0.15 * j,\n                 [(70, 130, 190), (214, 90, 80)][j])\n    _rx_bottle(cr, 960, 1880, 1.9, (232, 150, 64), (244, 242, 236))\n    vignette(cr, a=0.28)\n\n    # Data drags the receipt with his own two hands\n    FY, HH = 1500.0, 320.0\n    if u < a0:\n        host(\"point\", 440, FY, HH)\n    else:\n        hands = [(ex, ey - 12), (ex + 24, ey + 12)]\n        hx = stand_at(hands, FY, HH, ex + 80)\n        if hx is None:\n            hx = ex + 60\n        host(\"grip\", hx, FY, HH, hands=hands, lower=\"brace\", expr=\"strain\")\n\n    if shown is not None:\n        lab, v = shown\n        fit_readout(cr, f\"${int(round(v))}\", f\"private health spending per person · {lab}\",\n                    80, 520, a=ease(seg(u, a0, a0 + 0.05)), size=130)\n        if named == n - 1:\n            ratio = rows[-1][1] / (rows[0][1] or 1.0)\n            text(cr, f\"{ratio:.1f}x\", W - 80, 690, 90, look.INK, face=\"display\",\n                 anchor=\"right\", alpha=ease(seg(u, a1, a1 + 0.03)))\n    else:\n        fit_readout(cr, \"The health bill\", f\"private spending per person, {rows[0][0]}–{rows[-1][0]}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
+    },
+    {
+     "source": "offline",
+     "key": "sh_xpd_pvtd_pc_cd_rank",
+     "params": {
+      "file": "sh_xpd_pvtd_pc_cd_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · PRIVATE HEALTH SPE",
+     "topic": "Private health: top five",
+     "say": "Switzerland tops the list at 7,885 dollars a person, over fifteen times the world average. Even the runner-up, America, is close behind."
+    },
+    {
+     "source": "offline",
+     "key": "sh_xpd_pvtd_pc_cd_trend_che",
+     "params": {
+      "file": "sh_xpd_pvtd_pc_cd_trend_che.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · PRIVATE HEALTH SPE",
+     "topic": "Private health spending: Switzerland",
+     "say": "It started at 2,536 dollars in 2000 and more than tripled. Swiss families kept paying more, and the bill never came down."
+    },
+    {
+     "source": "offline",
+     "key": "sh_xpd_pvtd_pc_cd_trend_usa",
+     "params": {
+      "file": "sh_xpd_pvtd_pc_cd_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "4 · PRIVATE HEALTH SPE",
+     "topic": "Private health: United States",
+     "say": "America's story is similar: spending more than doubled, reaching 6,204 dollars a person. Private health bills keep growing even in the richest places."
+    },
+    {
+     "source": "offline",
+     "key": "sh_xpd_pvtd_pc_cd_rank_least",
+     "params": {
+      "file": "sh_xpd_pvtd_pc_cd_rank_least.json"
+     },
+     "insight_type": "rank",
+     "role": "5 · PRIVATE HEALTH SPE",
+     "topic": "Private health: bottom five",
+     "say": "Now flip it. Tuvalu spends just 1.06 dollars a person on private health. A Swiss resident's share is thousands of times bigger."
+    }
+   ],
+   "brief": {
+    "belief": "Most people assume private health spending is fairly uniform worldwide and that richer countries don’t spend dramatically more than poorer ones.",
+    "surprise": "The data reveals a staggering 7,000‑fold gap between the world’s highest private spenders and the lowest, with Switzerland spending billions per capita while tiny island nations spend just a few dollars.",
+    "stakes": "These disparities shape who can afford quality care, affect national health outcomes, influence personal financial planning, and expose socioeconomic inequities that ripple through families and societies.",
+    "visual_proof": "A split‑screen world map: left side a glowing heat‑map of the top‑spending nations, right side a dim map of the bottom‑spending islands, making the contrast instantly visible without sound.",
+    "promise": "Why does private health spending vary so wildly, and what does that mean for you?",
+    "payoff": "Viewers will walk away realizing that private health spending is not a modest global average but an extreme inequality that directly impacts access to care.",
+    "hook": "Private health spending differs by thousands of times between the wealthiest and poorest nations.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "Your health bill could be millions higher than your neighbor’s across the globe."
+     },
+     {
+      "angle": "reversal",
+      "line": "The richest private health spenders are tiny countries, not the biggest economies."
+     },
+     {
+      "angle": "scale",
+      "line": "Private health spending differs by thousands of times between the wealthiest and poorest nations."
+     },
+     {
+      "angle": "mystery",
+      "line": "What explains the secret gap between countries that spend billions and those that spend pennies?"
+     },
+     {
+      "angle": "consequence",
+      "line": "These spending gaps decide who gets life‑saving treatment and who doesn’t."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 1)",
+   "editorial": {
+    "fp": "683b88a25b94",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T12:44:39Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 12,
+     "hook": 18,
+     "arc": 17,
+     "factual": 13,
+     "visual_proof": 12,
+     "payoff": 8,
+     "voice": 4
+    },
+    "total": 84,
+    "fatal": [],
+    "weakest": "payoff",
+    "note": "Clarify the time reference in the first beat (\"more than double 2000\") to avoid confusion and strengthen factual credibility.",
+    "fp": "14d62dc66841e7b1"
+   }
   }
  ]
 }
