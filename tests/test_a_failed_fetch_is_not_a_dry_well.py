@@ -62,9 +62,17 @@ CATALOGUE = {
 }
 RISING = [{"date": str(y), "value": 10.0 + (y - 2000)} for y in range(2000, 2013)]
 FLAT = [{"date": str(y), "value": 5.0} for y in range(2000, 2013)]
+# A dozen real countries: `fetch_rank` needs twelve rows to call five of
+# them a ranking, and `fetch_story` then asks for the leader's own series.
 COUNTRIES = [{"id": "USA", "name": "United States",
               "region": {"value": "North America"}},
-             {"id": "FRA", "name": "France", "region": {"value": "Europe"}}]
+             {"id": "FRA", "name": "France", "region": {"value": "Europe"}}] + [
+    {"id": f"C{i:02d}", "name": f"Country {i}", "region": {"value": "Europe"}}
+    for i in range(12)]
+RANKED = [{"countryiso3code": "FRA", "value": 40.0, "date": "2020"},
+          {"countryiso3code": "USA", "value": 9.0, "date": "2020"}] + [
+    {"countryiso3code": f"C{i:02d}", "value": 1.0 + i, "date": "2020"}
+    for i in range(12)]
 
 
 def _story(dss):
@@ -125,11 +133,12 @@ class ForgeCase(unittest.TestCase):
             return json.dumps([{"pages": 1}, CATALOGUE.get(source, [])]).encode()
         if "/country?format=json" in url:
             return json.dumps([{"pages": 1}, COUNTRIES]).encode()
+        if "/country/all/indicator/" in url:
+            return json.dumps([{}, RANKED]).encode()
         if "/country/WLD/indicator/" in url:
             return json.dumps([{}, self.series]).encode()
-        if "/country/all/indicator/" in url:
-            return json.dumps([{}, [{"countryiso3code": "USA", "value": 3.0,
-                                     "date": "2020"}]]).encode()
+        if "/country/FRA/indicator/" in url or "/country/USA/indicator/" in url:
+            return json.dumps([{}, RISING]).encode()     # the leader, and home
         raise AssertionError(f"unexpected URL {url}")
 
     def _used(self):
@@ -148,8 +157,8 @@ class ForgeCase(unittest.TestCase):
 class NoAnswerIsNotAVerdict(ForgeCase):
     def test_a_timeout_banks_nothing_and_is_said_out_loud(self):
         self.answers[f"/indicator/{LE}?"] = None          # no bytes at all
-        made, log = self._forge(1)
-        self.assertEqual(made, 1, log)
+        made, log = self._forge(len(HEALTH))        # one indicator, one story
+        self.assertEqual(made, len(HEALTH) - 1, log)
         used = self._used()
         self.assertNotIn(LE, used["unusable"],
                          "a fetch that failed says nothing about the series")
@@ -159,14 +168,14 @@ class NoAnswerIsNotAVerdict(ForgeCase):
 
     def test_a_page_that_is_not_json_is_no_answer_either(self):
         self.answers[f"/indicator/{LE}?"] = b"<html>503 Service Unavailable"
-        made, log = self._forge(1)
+        made, log = self._forge(len(HEALTH))
         self.assertNotIn(LE, self._used()["unusable"])
         self.assertIn("unreadable answer", log)
         self.assertIn("NO ANSWER", log)
 
     def test_the_next_run_asks_again(self):
         self.answers[f"/indicator/{LE}?"] = None
-        self._forge(1)
+        self._forge(len(HEALTH))
         self.urls.clear()
         self.answers.clear()
         self._forge(1)
@@ -177,7 +186,7 @@ class NoAnswerIsNotAVerdict(ForgeCase):
         self.answers[f"/indicator/{LE}?"] = json.dumps([{}, FLAT]).encode()
         self.answers[f"/country/all/indicator/{LE}?"] = json.dumps(
             [{}, [{"countryiso3code": "USA", "value": 3.0, "date": "2020"}]]).encode()
-        self._forge(1)
+        self._forge(len(HEALTH))
         self.assertIn(LE, self._used()["unusable"])
 
     def test_no_country_list_stops_the_run_before_it_judges(self):
@@ -200,7 +209,7 @@ class NoAnswerIsNotAVerdict(ForgeCase):
                     return None
             return real(url, **kw)
         with mock.patch.object(sf, "_get", flaky):
-            made, log = self._forge(1)
+            made, log = self._forge(len(HEALTH))
         self.assertEqual(calls["n"], 2)
         self.assertIn(LE, self._used()["indicators"], "the retry answered")
         self.assertNotIn("NO ANSWER", log)
@@ -236,8 +245,13 @@ class AHeldStoryGivesItsDataBack(ForgeCase):
         made, log = self._forge(1)
         self.assertEqual(made, 1)
         used = self._used()
-        self.assertEqual(sorted(used["indicators"]), sorted(HEALTH))
-        self.assertEqual(used["held"], {})
+        # ONE indicator is one story: the kept one is spent and its strike
+        # cleared; the three the run never reached keep theirs.
+        self.assertEqual(len(used["indicators"]), 1)
+        kept = used["indicators"][0]
+        self.assertIn(kept, HEALTH)
+        self.assertNotIn(kept, used["held"])
+        self.assertEqual(used["held"], {i: 1 for i in HEALTH if i != kept})
 
     def test_a_held_run_moves_the_rotation_on(self):
         """candidates() rotates by what was used; a run that used nothing
@@ -256,7 +270,7 @@ class DataAlreadyInAStoryIsUsed(ForgeCase):
         key = sf._snake(f"{LE}_trend")
         sf.CONFIG.write_text(json.dumps({"stories": [
             {"slug": "old", "segments": [{"key": key}]}]}))
-        self._forge(1)
+        self._forge(len(HEALTH))
         self.assertIn(LE, self._used()["indicators"])
         self.urls.clear()
         self._forge(1)

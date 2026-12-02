@@ -626,17 +626,28 @@ country list stops the run before it judges anything; a story the gate
 HOLDS on its words gives its data back with a strike (`held`, retired at
 `HOLD_STRIKES`); data already in a story is `used`.
 `tests/test_a_failed_fetch_is_not_a_dry_well.py`.
-**The forge's self-check IS the publish gate** (2026-12-01: twelve
-straight runs held the same 82 stories with every brain answering, and
-the forge's own stories were among them — two-number readouts and
-cross-theme anthologies its provenance-and-premise check had passed).
-`_passes_editorial` runs `pre_render_verdict`, the hook floor and
-`narration.problems` on the datasets in hand; the brain is told about a
-readout or a wandering beat and retries; a story the gate would hold gives
-its data back with a strike, never banked; the brain's verdicts travel on
-the story (`editorial_gate.remember`) so the run does not ask again. An
-indicator written down as used that backs no story and no dataset goes
-back in the well. `tests/test_the_forge_writes_what_posts.py`.
+**A story is ONE indicator seen from several places, judged by THE PUBLISH
+GATE before it is kept** (2026-11-30/12-01: the explainer posted nothing for
+three days and every story the forge had written that week was held by
+construction — a "health" story was Pol3 immunization, the crude death
+rate, child anaemia and maternal deaths under one headline, so the thesis
+judge refused it after the data was spent; the five no brain had written
+carried two-number template beats and were held `not_current` on every
+run; twelve straight runs held the same 82 stories with every brain
+answering). `fetch_story` builds the beats from one indicator — the world's
+trend, the countries that lead, the leader's own climb, home, the least —
+so every beat is about the headline's subject; `_judge` /
+`_passes_editorial` run `editorial_gate.pre_render_verdict` plus the
+narration rule and the hook floor on the datasets still in memory
+(`editorial_gate._seg_dataset`), feed the gate's reasons back to the brain
+three times, and keep nothing the run would hold — a held story gives its
+data back with a strike, never banked; no brain answering is `NoBrain` — no
+story, no strike, said out loud — never a deterministic stat sheet; the
+brain's verdict travels with the story (`editorial_gate.remember`) so the
+run honours it instead of asking again. An indicator written down as used
+that backs no story and no dataset goes back in the well.
+`tests/test_the_forge_writes_one_story_not_an_anthology.py`,
+`tests/test_the_forge_writes_what_posts.py`.
 Never refill the queue with LLM-invented numbers — the editorial gate
 refuses them, so a queue full of them still ships nothing.
 
