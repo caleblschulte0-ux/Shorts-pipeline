@@ -24323,6 +24323,34 @@
         "end": 59.98
       },
       "director_cut": true
+    },
+    "rejected-attractivewisecoffeerickroll-b2zequ8xoizitw_m": {
+      "source_url": "https://www.twitch.tv/aryssa614/clip/AttractiveWiseCoffeeRickroll-B2zeQU8XOIzItW_m",
+      "streamer": "aryssa614",
+      "title": "WE ARE BACK TO OG VICE CITY",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-02T13:07:44.008259+00:00"
+    },
+    "rejected-tsunderespeedyhareresidentsleeper-nvboccjtkuvbgtlv": {
+      "source_url": "https://www.twitch.tv/hasanabi/clip/TsundereSpeedyHareResidentSleeper-NVBoCCJtkUVbgTLV",
+      "streamer": "hasanabi",
+      "title": "Hasanabi Says You Can't Vibe With A Polar Bear After This",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height, and the subject is tiny and far away, so it's har; vision: The frame still carries the source's stream overlays (purple banner, side panels, facecam box, HUD). These take up much ; vision: Our word captions land on top of",
+      "ts": "2026-12-02T13:11:18.990628+00:00"
+    },
+    "clip-20261202-5": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-81acea5ab7d4e12a",
+      "streamer": "caseoh_",
+      "title": "Caseoh Says 'Never Mind' Then The Game Flips His Controls",
+      "kind": "story",
+      "ts": "2026-12-02T13:39:20.870980+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }

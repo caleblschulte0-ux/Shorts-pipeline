@@ -6516,7 +6516,7 @@
       "published_versions": [
         "story-87ed5e968f0926b1"
       ],
-      "last_updated": "2026-11-29"
+      "last_updated": "2026-12-02"
     },
     "forsen-alright-forsen-2026w45": {
       "event_id": "forsen-alright-forsen-2026w45",
@@ -6583,6 +6583,52 @@
       ],
       "published_versions": [],
       "last_updated": "2026-11-29"
+    },
+    "marlon-five-marlon-2026w45": {
+      "event_id": "marlon-five-marlon-2026w45",
+      "people": [
+        "marlon"
+      ],
+      "actions": [
+        "five",
+        "marlon",
+        "progress",
+        "push"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-02",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-02"
+    },
+    "caseoh-caseoh-first-2026w45": {
+      "event_id": "caseoh-caseoh-first-2026w45",
+      "people": [
+        "caseoh"
+      ],
+      "actions": [
+        "caseoh",
+        "first",
+        "person",
+        "subway"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-02",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2921768812/5637-5877",
+        "https://www.twitch.tv/caseoh_/clip/AmazonianMildDelicataResidentSleeper-RM42iMFiwJfdTO6g",
+        "vodmine://2921768812/5891-6131"
+      ],
+      "published_versions": [
+        "story-81acea5ab7d4e12a"
+      ],
+      "last_updated": "2026-12-02"
     }
   }
 }
