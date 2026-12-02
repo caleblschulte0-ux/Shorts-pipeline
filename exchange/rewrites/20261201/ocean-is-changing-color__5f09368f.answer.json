@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "ocean-is-changing-color__5f09368f",
+  "slug": "ocean-is-changing-color",
+  "by": "chatgpt",
+  "written_at": "2026-12-02T12:18:00Z",
+  "title": "Fifty-Six Percent Of Ocean Surface Changed Color",
+  "hook": "Satellites saw an ocean shift bigger than all Earth's land.",
+  "closing": "A shift larger than all land cannot be dismissed as a local change.",
+  "question": "What does this scale suggest?",
+  "segments": [
+    {
+      "topic": "Ocean surface changed",
+      "say": "Ocean color changed across 56 percent of the surface. The shift was planetary, not local."
+    },
+    {
+      "topic": "Predicted ocean change",
+      "say": "Models predicted 50 percent would change. Satellites later found the real share was larger."
+    },
+    {
+      "topic": "Ocean changed area",
+      "say": "The changed ocean spans 203 million square kilometers. That is more area than all land on Earth."
+    }
+  ]
+}
