@@ -332,25 +332,25 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=30,
                     help="most clips in the countdown")
     ap.add_argument("--out", default="output/compilation")
-    a = ap.parse_args()
+    args = ap.parse_args()
     import sports_samples as ss
-    theme = THEMES[a.theme]
-    title = theme["title"].format(year=a.year)
-    out = ROOT / a.out
+    theme = THEMES[args.theme]
+    title = theme["title"].format(year=args.year)
+    out = ROOT / args.out
     work = out / "work"
     work.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    pool = discover(a.year)
+    pool = discover(args.year)
     print(f"[comp] {len(pool)} posts in the pool", flush=True)
-    picks = pick(pool, theme, want=a.n * 2)
+    picks = pick(pool, theme, want=args.n * 2)
     print(f"[comp] the brain kept {len(picks)} for '{title}'", flush=True)
 
     # best first while fetching, so failures cost the bottom of the list
     got: list[dict] = []
     total = 0.0
     for c in reversed(picks):
-        if len(got) >= a.n or total >= TARGET_MIN * 60 * 1.15:
+        if len(got) >= args.n or total >= TARGET_MIN * 60 * 1.15:
             break
         info = ss.fetch(c, work)
         if not info:
@@ -399,7 +399,7 @@ def main() -> int:
         at += _dur(seg)
     video = concat(parts, out / "video.mp4", work)
     best = got[-1]
-    thumb = thumbnail(Path(best["path"]), theme["thumb"].format(year=a.year),
+    thumb = thumbnail(Path(best["path"]), theme["thumb"].format(year=args.year),
                       out / "thumb.jpg",
                       at=best["start"] + 0.55 * (best["end"] - best["start"]))
     credits = "\n".join(f"#{c['rank']}: r/{c['sub']} {c['permalink']}"
@@ -408,7 +408,7 @@ def main() -> int:
             + "\n".join(chapters)
             + "\n\nClips as posted on Reddit (credit to the original "
               "uploaders):\n" + credits)
-    meta = {"title": title, "description": desc, "theme": a.theme,
+    meta = {"title": title, "description": desc, "theme": args.theme,
             "duration_s": round(_dur(video), 1), "clips": [
                 {k: c.get(k) for k in ("rank", "label", "post_title", "sub",
                                        "upvotes", "permalink", "secs")}
