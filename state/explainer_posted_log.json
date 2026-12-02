@@ -6056,12 +6056,13 @@
       "duration_s": 28.3
     },
     "skydiver-stuck-on-plane-tail-3d": {
-      "claimed_at": "2026-12-02T19:23:37.417532+00:00",
+      "url": "https://youtube.com/shorts/Tu60YIh0N1o",
       "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+      "at": "2026-12-02T19:23:48.759277+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 29.5
     }
   },
   "uploads": [
@@ -7865,10 +7866,11 @@
       "claimed_at": "2026-12-02T19:23:37.417532+00:00",
       "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/Tu60YIh0N1o",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "skydiver-stuck-on-plane-tail-3d"
+      "slug": "skydiver-stuck-on-plane-tail-3d",
+      "at": "2026-12-02T19:23:48.759277+00:00"
     }
   ]
 }
