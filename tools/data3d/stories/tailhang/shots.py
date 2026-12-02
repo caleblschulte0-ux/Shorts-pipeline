@@ -225,18 +225,18 @@ def _clouds(s, seed=1, n=16, z=(-46.0, -30.0), drift=10.0, near=22.0):
     """the drop under him: a patchwork of fields, a river and a road far below, a few small clouds between, all
     sliding past (+X: the plane flies toward frame left)"""
     rnd = random.Random(seed); root = _E("far below"); m = _mat("cloud white", "#FBFCFD", rough=1.0, emit=0.18)
-    cols = ("#6E8F3E", "#8AA04A", "#B5A66A", "#4F7A3A", "#9C8A56", "#5E8748", "#C2B37A")
-    Z0 = -420.0; C = 9.0; N = 150; vs = []; faces = []; mi = []
+    cols = ("#86A39A", "#93AAA0", "#A9B0B0", "#7798A0", "#9EA6AC", "#7E9FA2", "#B0B5B8")   # fields seen through three miles of haze
+    Z0 = -420.0; C = 22.0; N = 90; vs = []; faces = []; mi = []
     for i in range(N + 1):
-        for j in range(N + 1): vs.append((-N * C / 2 + i * C + (rnd.uniform(-2, 2) if 0 < i < N else 0), -250 + j * C + (rnd.uniform(-2, 2) if 0 < j < N else 0), Z0))
+        for j in range(N + 1): vs.append((-N * C / 2 + i * C + (rnd.uniform(-2, 2) if 0 < i < N else 0), -400 + j * C + (rnd.uniform(-2, 2) if 0 < j < N else 0), Z0))
     for i in range(N):
         for j in range(N): a = i * (N + 1) + j; faces.append((a, a + N + 1, a + N + 2, a + 1)); mi.append(rnd.randrange(len(cols)))
     me = bpy.data.meshes.new("fields"); me.from_pydata(vs, [], faces); me.update()
     for c in cols: me.materials.append(_mat(f"field {c}", c, rough=0.95))
     for pl_, k in zip(me.polygons, mi): pl_.material_index = k
     o = bpy.data.objects.new("fields", me); bpy.context.collection.objects.link(o); o.parent = root
-    K.box("far land", (0, 4000, Z0 - 1.0), (30000, 30000, 0.5), _mat("far land", "#7C9A62", rough=1.0), bev=0.0, parent=root)
-    K.box("river", (0, 350, Z0 + 0.3), (N * C, 7.0, 0.2), _mat("river", "#3E6E8C", rough=0.2), bev=0.0, parent=root).rotation_euler = (0, 0, RAD(14))
+    K.box("far land", (0, 4000, Z0 - 1.0), (30000, 30000, 0.5), _mat("far land", "#93A9BC", rough=1.0), bev=0.0, parent=root)
+    K.box("river", (0, 350, Z0 + 0.3), (N * C, 7.0, 0.2), _mat("river", "#6C8FAE", rough=0.6), bev=0.0, parent=root).rotation_euler = (0, 0, RAD(14))
     K.box("far road", (0, 200, Z0 + 0.3), (N * C, 1.6, 0.2), _mat("far road", "#D8D2C2", rough=0.9), bev=0.0, parent=root).rotation_euler = (0, 0, RAD(-8))
     for k in range(n):
         cx, cy, cz = rnd.uniform(-420, 420), rnd.uniform(60, 800), rnd.uniform(-230, -130); sc = rnd.uniform(9, 20)
@@ -380,8 +380,8 @@ def shot1():
     """nearly three miles up, seen from behind and above: the plane flies away from the lens, and he swings on eleven
     lines under its tail from an orange chute wrapped round the tailplane, fields far below his feet"""
     s = D.Shot(globals(), "tail_over_the_fields")
-    s.hero(u=0.46, height=0.17, face_v=0.15, cam_h=1.05, yaw=8)
-    P = Vector((-0.3, 0.3, 1.6))
+    s.hero(u=0.46, height=0.16, face_v=0.2, cam_h=0.12, yaw=8)
+    P = Vector((-0.3, 0.3, 1.5))
     h = _hang(s, P, yaw=-72, pitch=3, sun=-120, clouds=1, drift=16.0, rock=1.5, swing=11.0, tail=0.15)
     s.act([(0.02, "look", h["wrap"]), (0.04, "alarmed"), (0.22, "look", "lens"), (0.3, "whoa"), (0.5, "look", h["wrap"]), (0.62, "worried"), (0.78, "look", "lens"), (0.9, "alarmed")])
     s.happens("seen from behind and above, a small white plane flies away over a patchwork of fields far below, and he swings in the air under its tail on white lines from an orange parachute that is wrapped round the tailplane, his legs dangling", _meshes(h["wrap"]) + _meshes(h["plane"]["root"])[:6] + sum((_meshes(l) for l in h["lines"]), []), 0.0, 0.95, moves=_meshes(h["wrap"]) + sum((_meshes(l) for l in h["lines"]), []))
@@ -447,7 +447,7 @@ def shot3():
     """from the side and far back: the whole plane with him on a string under its tail; its nose tips up and it slows,
     and thirteen other jumpers pour out of the door one after another and fall close past him"""
     s = D.Shot(globals(), "stalling_plane_wide_sky")
-    s.hero(u=0.76, height=0.26, face_v=0.24, cam_h=0.7, yaw=-20)
+    s.hero(u=0.76, height=0.26, face_v=0.24, cam_h=0.3, yaw=-20)
     P = Vector((-0.45, 0.3, 1.7)); YAW = -42.0
     h = _hang(s, P, yaw=YAW, pitch=0, sun=-30, clouds=9, drift=14.0, rock=0.0, tail=0.15)
     r = h["plane"]["root"]; piv = h["pivot"]; bpy.context.view_layer.update()
