@@ -6047,12 +6047,13 @@
       }
     },
     "fake-video-call-25-million-3d": {
-      "claimed_at": "2026-12-02T12:51:22.831116+00:00",
+      "url": "https://youtube.com/shorts/dyGj9aSUjJg",
       "title": "He Sent $25 Million After a Video Call Where Everyone Was Fake",
+      "at": "2026-12-02T12:51:35.083833+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 28.3
     }
   },
   "uploads": [
@@ -7846,10 +7847,11 @@
       "claimed_at": "2026-12-02T12:51:22.831116+00:00",
       "title": "He Sent $25 Million After a Video Call Where Everyone Was Fake",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/dyGj9aSUjJg",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "fake-video-call-25-million-3d"
+      "slug": "fake-video-call-25-million-3d",
+      "at": "2026-12-02T12:51:35.083833+00:00"
     }
   ]
 }
