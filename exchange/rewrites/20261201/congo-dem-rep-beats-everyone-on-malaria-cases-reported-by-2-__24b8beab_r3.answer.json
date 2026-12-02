@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r3",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-02T12:18:00Z",
+  "title": "Congo's 29.4 Million Malaria Cases Contrast With Tuberculosis And Life Expectancy Gains",
+  "hook": "Congo leads malaria cases even as two health measures improve.",
+  "closing": "The contrast shows why progress in one disease can hide another continuing crisis.",
+  "question": "Which health measure surprised you?",
+  "segments": [
+    {
+      "topic": "Malaria cases reported",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. That burden leads every country shown."
+    },
+    {
+      "topic": "Tuberculosis treatment success",
+      "say": "Tuberculosis treatment success reached 88 percent. One major disease improved while malaria remained widespread."
+    },
+    {
+      "topic": "Total life expectancy",
+      "say": "Total life expectancy reached 73.5 years. Longer lives sharpen the contrast with the continuing malaria burden."
+    }
+  ]
+}
