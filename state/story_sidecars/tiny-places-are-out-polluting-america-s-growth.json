@@ -1,0 +1,86 @@
+{
+ "slug": "tiny-places-are-out-polluting-america-s-growth",
+ "brief": {
+  "belief": "Most people assume global nitrous‑oxide emissions are rising steadily and mainly driven by big economies",
+  "surprise": "Tiny island nations have seen the biggest percentage jumps, dwarfing even the US trend",
+  "stakes": "These spikes affect climate change projections, influence international policy, and can impact vulnerable coastal communities",
+  "visual_proof": "A world map highlighting the five tiny countries in bright red while the US is a muted gray, instantly showing the contrast without numbers",
+  "promise": "Why are the world’s smallest nations showing the wildest nitrous‑oxide growth?",
+  "payoff": "A huge percentage rise doesn’t always mean a huge total amount – it’s often tiny economies with tiny baselines, but the signal matters for climate policy",
+  "hook": "The world’s biggest nitrous‑oxide growth comes from places you can’t see on a globe.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought only factories drove nitrous‑oxide spikes, but tiny islands are leading the surge."
+   },
+   {
+    "angle": "reversal",
+    "line": "Big countries aren’t the biggest jumpers; the smallest nations are skyrocketing."
+   },
+   {
+    "angle": "scale",
+    "line": "The world’s biggest nitrous‑oxide growth comes from places you can’t see on a globe."
+   },
+   {
+    "angle": "mystery",
+    "line": "What secret is causing tiny islands to explode in nitrous‑oxide emissions?"
+   },
+   {
+    "angle": "consequence",
+    "line": "These tiny spikes could reshape climate agreements and threaten vulnerable coastlines."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 8,
+   "hook": 12,
+   "arc": 15,
+   "factual": 8,
+   "visual_proof": 8,
+   "payoff": 7,
+   "voice": 3
+  },
+  "total": 61,
+  "fatal": [
+   "invented_fact",
+   "unrenderable_visual"
+  ],
+  "weakest": "factual",
+  "note": "Make the visual data clearer and legible on a phone screen.",
+  "fp": "e6b8531b9a7eca93"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "The fastest-growing nitrous oxide polluters are tiny places, not America.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Worldwide, nitrous oxide pollution is up 34.0 percent since 1990. That's about a third more, and it keeps climbing.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Nitrous oxide emissions growth | https://data.worldbank.org/indicator/EN.GHG.N2O.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Turks and Caicos Islands is up 4500 percent since 1990. It started tiny, so even small amounts look enormous.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Nitrous oxide emissions growth | https://data.worldbank.org/indicator/EN.GHG.N2O.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "America peaked at 8.71 percent in 1998. Now it's below its 1990 level, so the big economy is shrinking.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Nitrous oxide emissions growth | https://data.worldbank.org/indicator/EN.GHG.N2O.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "A huge percentage can hide a tiny total, but it shows where climate policy needs to look.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

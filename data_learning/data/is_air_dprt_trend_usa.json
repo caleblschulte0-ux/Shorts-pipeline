@@ -1,0 +1,48 @@
+{
+  "key": "is_air_dprt_trend_usa",
+  "title": "Airline flight departures",
+  "unit": "",
+  "geography": "United States",
+  "time_coverage": "1972-2023",
+  "insight_type": "trend",
+  "source": {
+    "name": "Airline flight departures",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/IS.AIR.DPRT",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1972",
+      "value": 4985200,
+      "period": "1972"
+    },
+    {
+      "label": "1982",
+      "value": 4572100,
+      "period": "1982"
+    },
+    {
+      "label": "1992",
+      "value": 6578100,
+      "period": "1992"
+    },
+    {
+      "label": "2003",
+      "value": 7789108,
+      "period": "2003"
+    },
+    {
+      "label": "2013",
+      "value": 9745498,
+      "period": "2013"
+    },
+    {
+      "label": "2023",
+      "value": 9267193,
+      "period": "2023"
+    }
+  ]
+}

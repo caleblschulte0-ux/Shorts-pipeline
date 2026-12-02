@@ -1,21 +1,6 @@
 {
   "runs": [
     {
-      "ts": "2026-11-28T12:23:48+00:00",
-      "dry_run": false,
-      "posted": [],
-      "held": {
-        "not_current": [
-          "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
-          "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by"
-        ]
-      },
-      "example": {
-        "not_current": "beat 1 reads off 3 numbers: say one, and what it means"
-      },
-      "faults": []
-    },
-    {
       "ts": "2026-11-28T13:53:27+00:00",
       "dry_run": false,
       "posted": [],
@@ -2684,6 +2669,24 @@
       "example": {
         "story_hold": "story: fatal: invented_fact, unrenderable_visual, missing_payoff \u2014 fix the words so it is true and pays off what it promises",
         "not_current": "beat(s) [3] have no verified scene and the 'current' look has no slot (3 drawn, kept)"
+      },
+      "faults": []
+    },
+    {
+      "ts": "2026-12-02T12:13:54+00:00",
+      "dry_run": false,
+      "posted": [],
+      "held": {
+        "not_current": [
+          "america-is-flying-less-while-the-world-flies-more"
+        ],
+        "story_hold": [
+          "tiny-places-are-out-polluting-america-s-growth"
+        ]
+      },
+      "example": {
+        "not_current": "beat(s) [2] have no verified scene and the 'current' look has no slot (2 drawn, kept)",
+        "story_hold": "story: fatal: invented_fact, unrenderable_visual \u2014 fix the words so it is true and pays off what it promises"
       },
       "faults": []
     }

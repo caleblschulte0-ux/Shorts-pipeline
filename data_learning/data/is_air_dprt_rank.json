@@ -1,0 +1,38 @@
+{
+  "key": "is_air_dprt_rank",
+  "title": "Airline flight departures",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2023",
+  "insight_type": "rank",
+  "source": {
+    "name": "Airline flight departures",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/IS.AIR.DPRT",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "United States",
+      "value": 9267193
+    },
+    {
+      "label": "China",
+      "value": 4909131
+    },
+    {
+      "label": "India",
+      "value": 1234696
+    },
+    {
+      "label": "Ireland",
+      "value": 1108607
+    },
+    {
+      "label": "Canada",
+      "value": 1078620
+    }
+  ]
+}

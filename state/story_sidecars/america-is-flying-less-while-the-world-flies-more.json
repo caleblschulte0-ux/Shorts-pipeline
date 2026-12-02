@@ -1,0 +1,83 @@
+{
+ "slug": "america-is-flying-less-while-the-world-flies-more",
+ "brief": {
+  "belief": "People assume that the number of airline flights keeps soaring everywhere, especially in the United States, as the world gets more connected.",
+  "surprise": "U.S. flight departures have actually dropped in the last decade while global departures keep climbing.",
+  "stakes": "Fewer flights affect airline jobs, ticket prices, tourism revenue, and the carbon footprint of travel, shaping how families and businesses move around the world.",
+  "visual_proof": "A single split‑screen line chart: left side shows world departures rising steadily; right side shows U.S. departures peaking and then sliding down, all without any captions.",
+  "promise": "Why are U.S. flight numbers falling even though the global aviation market is booming?",
+  "payoff": "Viewers realize that the U.S. aviation market is reaching saturation and shifting toward efficiency, alternative travel modes, and changing consumer habits.",
+  "hook": "While the world’s flights keep climbing, the United States is pulling back.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought I’d be boarding more flights every year, but the U.S. is actually flying less."
+   },
+   {
+    "angle": "reversal",
+    "line": "Everyone expects nonstop growth, yet U.S. departures have turned a corner downwards."
+   },
+   {
+    "angle": "scale",
+    "line": "While the world’s flights keep climbing, the United States is pulling back."
+   },
+   {
+    "angle": "mystery",
+    "line": "What’s causing the biggest airline market to shrink while others surge?"
+   },
+   {
+    "angle": "consequence",
+    "line": "Fewer U.S. flights mean ripple effects for jobs, prices, and the environment."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 10,
+   "hook": 14,
+   "arc": 12,
+   "factual": 13,
+   "visual_proof": 10,
+   "payoff": 8,
+   "voice": 4
+  },
+  "total": 71,
+  "fatal": [],
+  "weakest": "arc",
+  "note": "Add a clearer narrative arc that shows why the U.S. decline matters, rather than just listing stats, to make each beat feel like a story progression.",
+  "fp": "c0b33b4e0d32e5a5"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "While the world's flights keep climbing, the United States is pulling back.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Worldwide, airlines flew 34,764,894 departures in 2023, more than double the 1993 figure. The sky keeps filling up.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Airline flight departures | https://data.worldbank.org/indicator/IS.AIR.DPRT | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "The United States still leads the world with 9,267,193 departures, nearly double China. But leading isn't the same as growing.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Airline flight departures | https://data.worldbank.org/indicator/IS.AIR.DPRT | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "A decade ago America logged 9,745,498 departures. Today it's fewer, while the rest of the world keeps adding flights.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Airline flight departures | https://data.worldbank.org/indicator/IS.AIR.DPRT | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "A market this big can stall, which means ticket prices, airline jobs and your travel options may shift.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

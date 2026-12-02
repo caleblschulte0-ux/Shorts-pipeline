@@ -1,0 +1,38 @@
+{
+  "key": "en_ghg_n2o_zg_ar5_rank",
+  "title": "Nitrous oxide emissions growth",
+  "unit": "% change from 1990",
+  "geography": "Top 5 countries",
+  "time_coverage": "2024",
+  "insight_type": "rank",
+  "source": {
+    "name": "Nitrous oxide emissions growth",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.GHG.N2O.ZG.AR5",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Turks and Caicos Islands",
+      "value": 4500
+    },
+    {
+      "label": "Brunei Darussalam",
+      "value": 933.6
+    },
+    {
+      "label": "Chad",
+      "value": 726.5
+    },
+    {
+      "label": "Qatar",
+      "value": 532.3
+    },
+    {
+      "label": "Maldives",
+      "value": 529.2
+    }
+  ]
+}

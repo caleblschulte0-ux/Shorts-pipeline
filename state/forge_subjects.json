@@ -55,6 +55,11 @@
       "subject": null,
       "at": "2026-12-02"
     },
+    "EN.ATM.PM25.MC.ZS": {
+      "name": "PM2.5 air pollution, population exposed to levels exceeding WHO guideline value (% of total)",
+      "subject": "Air pollution exposure",
+      "at": "2026-12-02"
+    },
     "EN.GHG.ALL.LU.MT.CE.AR5": {
       "name": "Total greenhouse gas emissions including LULUCF (Mt CO2e)",
       "subject": "Total greenhouse gas emissions",
@@ -245,6 +250,11 @@
       "subject": "Greenhouse gas emissions growth",
       "at": "2026-12-02"
     },
+    "EN.H2O.BDYS.ZS": {
+      "name": "Proportion of bodies of water with good ambient water quality",
+      "subject": "Water quality",
+      "at": "2026-12-02"
+    },
     "ER.H2O.FWST.ZS": {
       "name": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
       "subject": "Freshwater withdrawal pressure",
@@ -373,6 +383,186 @@
     "SG.DMK.HLTH.SE.ZS": {
       "name": "Decision maker about a woman's own health care: someone else (% of women age 15-49)",
       "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.WF.ZS": {
+      "name": "Decision maker about a woman's own health care: mainly wife (% of women age 15-49)",
+      "subject": "Women deciding own healthcare",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.WH.ZS": {
+      "name": "Decision maker about a woman's own health care: wife and husband jointly (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.NONE.FN.ZS": {
+      "name": "Women participating in none of the three decisions (own health care, major household purchases, and visiting family) (% of women age 15-49)",
+      "subject": "Women with no say",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.FN.ZS": {
+      "name": "Women participating in making major household purchase decisions (% of women age 15-49)",
+      "subject": "Women deciding household purchases",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.HB.ZS": {
+      "name": "Decision maker about major household purchases: mainly husband (% of women age 15-49)",
+      "subject": "Husbands deciding household purchases",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.OT.ZS": {
+      "name": "Decision maker about major household purchases: other (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.SE.ZS": {
+      "name": "Decision maker about major household purchases: someone else (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.WF.ZS": {
+      "name": "Decision maker about major household purchases: mainly wife (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.PRCH.WH.ZS": {
+      "name": "Decision maker about major household purchases: wife and husband jointly (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.SRCR.FN.ZS": {
+      "name": "Women making their own informed decisions regarding sexual relations, contraceptive use and reproductive health care (% of women age 15-49)",
+      "subject": "Women's reproductive choice",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.FN.ZS": {
+      "name": "Women participating in decision of visits to family, relatives, friends (% of women age 15-49)",
+      "subject": "Women deciding family visits",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.HB.ZS": {
+      "name": "Decision maker about a woman's visits to her family or relatives: mainly husband (% of women age 15-49)",
+      "subject": "Husbands deciding family visits",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.OT.ZS": {
+      "name": "Decision maker about a woman's visits to her family or relatives: other (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.SE.ZS": {
+      "name": "Decision maker about a woman's visits to her family or relatives: someone else (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.WF.ZS": {
+      "name": "Decision maker about a woman's visits to her family or relatives: mainly wife (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.VISI.WH.ZS": {
+      "name": "Decision maker about Visits to her family or relatives: wife and husband jointly (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.GEN.MNST.ZS": {
+      "name": "Proportion of women in ministerial level positions (%)",
+      "subject": "Women government ministers",
+      "at": "2026-12-02"
+    },
+    "SG.GEN.PARL.ZS": {
+      "name": "Proportion of seats held by women in national parliaments (%)",
+      "subject": "Women in parliament",
+      "at": "2026-12-02"
+    },
+    "SG.H2O.PRMS.HH.ZS": {
+      "name": "Households with water on the premises (%)",
+      "subject": "Homes with running water",
+      "at": "2026-12-02"
+    },
+    "SG.H2O.TL30.HH.ZS": {
+      "name": "Households with water less than 30 minutes away round trip (%)",
+      "subject": "Homes near water",
+      "at": "2026-12-02"
+    },
+    "SG.H2O.TM30.HH.ZS": {
+      "name": "Households with water 30 minutes or longer away round trip (%)",
+      "subject": "Homes far from water",
+      "at": "2026-12-02"
+    },
+    "SG.NOD.CONS": {
+      "name": "Nondiscrimination clause mentions gender in the constitution (1=yes; 0=no)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.OWN.HSAJ.FE.ZS": {
+      "name": "Women who own a house both alone and jointly (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.OWN.HSAL.FE.ZS": {
+      "name": "Women who own a house alone (% of women age 15-49)",
+      "subject": "Women owning a house",
+      "at": "2026-12-02"
+    },
+    "SG.OWN.HSJT.FE.ZS": {
+      "name": "Women who own a house jointly (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.OWN.HSNO.FE.ZS": {
+      "name": "Women who do not own a house (% of women age 15-49)",
+      "subject": "Women without a house",
+      "at": "2026-12-02"
+    },
+    "SG.OWN.LDAJ.FE.ZS": {
+      "name": "Women who own land both alone and jointly (% of women age 15-49)",
+      "subject": "Women owning land",
+      "at": "2026-12-02"
+    },
+    "SG.OWN.LDNO.FE.ZS": {
+      "name": "Women who do not own land (% of women age 15-49)",
+      "subject": "Women without land",
+      "at": "2026-12-02"
+    },
+    "SG.RSX.BRTH.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband if she has recently given birth (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.RSX.NORS.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband for none of the reasons (%)",
+      "subject": "Women who can't refuse",
+      "at": "2026-12-02"
+    },
+    "SG.RSX.REAS.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband for all of the reasons (%)",
+      "subject": "Women who can refuse",
+      "at": "2026-12-02"
+    },
+    "SG.RSX.SXOT.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband if she knows he has sex with other women (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.RSX.TIRD.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband if she is tired or not in the mood (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.RSX.TMDS.ZS": {
+      "name": "Women who believe a wife is justified refusing sex with her husband if she knows he has sexually transmitted disease (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.1549.ZS": {
+      "name": "Proportion of women subjected to physical and/or sexual violence in the last 12 months (% of ever-partnered women ages 15-49)",
+      "subject": "Women facing partner violence",
+      "at": "2026-12-02"
+    },
+    "SG.VAW.AFSX.ZS": {
+      "name": "Proportion of women who have ever experienced any form of sexual violence (% of women ages 15-49)",
+      "subject": "Women facing sexual violence",
       "at": "2026-12-02"
     }
   },

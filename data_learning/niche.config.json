@@ -41871,6 +41871,244 @@
     "note": "Add a clear payoff that offers a solution or actionable takeaway rather than just restating the problem.",
     "fp": "feeb183f93d75bc5"
    }
+  },
+  {
+   "slug": "america-is-flying-less-while-the-world-flies-more",
+   "title": "America Is Flying Less While The World Flies More",
+   "hook": "While the world's flights keep climbing, the United States is pulling back.",
+   "closing": "A market this big can stall, which means ticket prices, airline jobs and your travel options may shift.",
+   "hashtags": [
+    "flights",
+    "aviation",
+    "airlines",
+    "travel",
+    "dataexplained"
+   ],
+   "question": "Are you flying less than you used to?",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "is_air_dprt_trend",
+     "params": {
+      "file": "is_air_dprt_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · AIRLINE FLIGHT DEP",
+     "topic": "Airline flight departures: worldwide",
+     "say": "Worldwide, airlines flew 34,764,894 departures in 2023, more than double the 1993 figure. The sky keeps filling up.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _jet(cr, x, y, s, ang, tail, a=1.0, gear=True, trail=0.0):\n    L = 560.0 * s\n    hh = 34.0 * s\n    cr.save()\n    cr.translate(x, y)\n    cr.rotate(ang)\n    if trail > 0:\n        cr.set_source_rgba(*_c((246, 240, 236), 0.55 * trail * a))\n        cr.set_line_width(max(2.0, 10 * s))\n        cr.move_to(-0.46 * L, -hh * 0.2)\n        cr.line_to(-0.46 * L - 900 * s, -hh * 0.2 + 30 * s)\n        cr.stroke()\n    # far wing and far tailplane, behind the body\n    cr.move_to(-0.02 * L, -hh * 0.2)\n    cr.line_to(-0.22 * L, -hh * 1.9)\n    cr.line_to(-0.14 * L, -hh * 1.9)\n    cr.line_to(0.10 * L, -hh * 0.2)\n    cr.close_path()\n    solid(cr, (150, 156, 166), a=a)\n    cr.move_to(-0.40 * L, -hh * 0.4)\n    cr.line_to(-0.50 * L, -hh * 1.3)\n    cr.line_to(-0.45 * L, -hh * 1.3)\n    cr.line_to(-0.33 * L, -hh * 0.4)\n    cr.close_path()\n    solid(cr, (150, 156, 166), a=a)\n    # the fuselage\n    cr.move_to(-0.5 * L, -hh * 0.6)\n    cr.line_to(0.38 * L, -hh)\n    cr.curve_to(0.47 * L, -hh, 0.5 * L, -hh * 0.2, 0.5 * L, hh * 0.1)\n    cr.curve_to(0.5 * L, hh * 0.7, 0.45 * L, hh, 0.38 * L, hh)\n    cr.line_to(-0.3 * L, hh)\n    cr.line_to(-0.5 * L, -hh * 0.1)\n    cr.close_path()\n    solid(cr, (232, 234, 238), a=a)\n    # the fin, in the airline's colour\n    cr.move_to(-0.36 * L, -hh * 0.8)\n    cr.line_to(-0.48 * L, -hh * 3.6)\n    cr.line_to(-0.40 * L, -hh * 3.6)\n    cr.line_to(-0.22 * L, -hh * 0.9)\n    cr.close_path()\n    solid(cr, tail, a=a)\n    # livery stripe and panel seams\n    cr.rectangle(-0.30 * L, hh * 0.18, 0.66 * L, hh * 0.2)\n    cr.set_source_rgba(*_c(tail, 0.85 * a))\n    cr.fill()\n    if s > 0.3:\n        seams(cr, -0.3 * L, -hh * 0.8, 0.36 * L, hh * 0.9, (232, 234, 238), n=5, axis=\"v\", a=0.25 * a)\n    # cabin windows, cockpit, doors\n    for i in range(20):\n        wx = -0.27 * L + i * 0.029 * L\n        cr.arc(wx, -hh * 0.3, max(1.0, 3.6 * s), 0, 2 * math.pi)\n        cr.set_source_rgba(*_c((38, 50, 66), a))\n        cr.fill()\n    cr.move_to(0.42 * L, -hh * 0.55)\n    cr.line_to(0.47 * L, -hh * 0.45)\n    cr.line_to(0.47 * L, -hh * 0.2)\n    cr.line_to(0.42 * L, -hh * 0.2)\n    cr.close_path()\n    cr.set_source_rgba(*_c((30, 40, 56), a))\n    cr.fill()\n    for dx in (0.33 * L, -0.24 * L):\n        cr.rectangle(dx, -hh * 0.65, 0.025 * L, hh * 1.2)\n        cr.set_source_rgba(*_c((150, 154, 162), 0.8 * a))\n        cr.set_line_width(max(1.0, 2 * s))\n        cr.stroke()\n    # near wing and its engine\n    cr.move_to(-0.05 * L, hh * 0.3)\n    cr.line_to(-0.28 * L, hh * 2.4)\n    cr.line_to(-0.18 * L, hh * 2.4)\n    cr.line_to(0.12 * L, hh * 0.4)\n    cr.close_path()\n    solid(cr, (196, 200, 208), finish=\"metal\", a=a)\n    cr.save()\n    cr.translate(0.02 * L, hh * 1.25)\n    cr.scale(1, 0.55)\n    cr.arc(0, 0, 0.075 * L, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, (176, 182, 192), finish=\"metal\", a=a)\n    cr.save()\n    cr.translate(0.095 * L, hh * 1.25)\n    cr.scale(0.5, 1)\n    cr.arc(0, 0, 0.04 * L, 0, 2 * math.pi)\n    cr.restore()\n    cr.set_source_rgba(*_c((34, 36, 42), a))\n    cr.fill()\n    # landing gear\n    if gear:\n        cr.set_source_rgba(*_c((60, 62, 68), a))\n        cr.set_line_width(max(1.5, 6 * s))\n        for gx in (0.34 * L, -0.08 * L):\n            cr.move_to(gx, hh * 0.8)\n            cr.line_to(gx, hh + 36 * s)\n        cr.stroke()\n        for gx in (0.34 * L, -0.08 * L, -0.04 * L):\n            disc(cr, gx, hh + 36 * s, 14 * s, (34, 34, 38), a=a)\n    cr.restore()\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: an airliner towed out to take off\n    SUBSTANCE: departing airliners\n    CAUSE: Data tows each jet out by its tow bar and it takes off, filling the sky with flights\n    An airport at dusk. One jet at a time, Data hauls it from the gate by\n    its tow bar with his own hands; he lets go, it rolls down the runway and\n    climbs out to join the planes already in the sky. 1993's sky has six\n    jets (grey fins); each decade's departures add jets in the accent until\n    2023's sky holds more than twice as many. Lands by 0.62 and holds;\n    Data goes on towing the next jet out.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    sub = rows[max(0, len(rows) - 4):]\n    if len(sub) < 2:\n        sub = sub * 2\n    (l0, v0), (lL, vL) = sub[0], sub[-1]\n    v0 = v0 or 1.0\n    n = len(sub) - 1\n    a0, a1 = 0.08, 0.62\n    span = (a1 - a0) / n\n    G = 1440\n    X0, X1 = 200.0, 380.0\n    L = 560.0\n    BASE_N = 6.0\n\n    def count(v):\n        return BASE_N * v / v0\n\n    phase = \"pre\" if u < a0 else (\"step\" if u < a1 else \"post\")\n    k, f, g = 0, 0.0, 0.0\n    if phase == \"step\":\n        k = int(clamp((u - a0) / span, 0, n - 0.001))\n        f = clamp((u - a0 - k * span) / span)\n    elif phase == \"post\":\n        g = seg(u, a1, 1.0)\n\n    # sky count\n    if phase == \"pre\":\n        cnt = count(v0)\n    elif phase == \"step\":\n        cnt = count(sub[k][1]) + (count(sub[k + 1][1]) - count(sub[k][1])) * ease(seg(f, 0.6, 1.0))\n    else:\n        cnt = count(vL)\n\n    # ---- the setting: an airport at dusk ----\n    gy = landscape(cr, t, \"town\", horizon=1170, time=\"dusk\", seed=\"airliner\", skyline=True)\n    # control tower\n    contact_shadow(cr, 540, 1182, 80, a=0.3)\n    cylinder(cr, 520, 1180, 40, 300, (206, 204, 198))\n    box(cr, 496, 884, 88, 46, (70, 92, 116), finish=\"metal\")\n    trim(cr, 496, 838, 584, 884, (210, 210, 206), w=4)\n    glow(cr, 540, 860, 60, (255, 220, 160), 0.4)\n    # terminal\n    cast_shadow(cr, 620, 1060, 1182, length=200, a=0.25)\n    b = building(cr, 620, 1060, 1182, 170, (190, 186, 178), roof=\"flat\", boards=False)\n    for i in range(9):\n        wx = b[\"x0\"] + 14 + i * 48\n        cr.rectangle(wx, b[\"top\"] + 34, 40, 80)\n        cr.set_source_rgba(*_c((236, 196, 130)))\n        cr.fill()\n        trim(cr, wx, b[\"top\"] + 34, wx + 40, b[\"top\"] + 114, (120, 122, 128), w=4)\n    seams(cr, b[\"x0\"], b[\"top\"], b[\"x1\"], b[\"base\"], (190, 186, 178), n=4, axis=\"h\", a=0.3)\n    haze(cr, 600, 1190, (226, 170, 140), a=0.4)\n    # apron and runway\n    vgrad(cr, [(0, (92, 94, 100)), (1, (118, 118, 122))], 1180, H)\n    cr.move_to(0, 1196)\n    cr.line_to(W, 1186)\n    cr.line_to(W, 1262)\n    cr.line_to(0, 1286)\n    cr.close_path()\n    solid(cr, (62, 64, 70), edge=False, rim=False)\n    for i in range(9):\n        x = 20 + i * 130\n        cr.rectangle(x, 1236 - i * 1.2, 70, 6)\n        cr.set_source_rgba(*_c((236, 232, 220)))\n        cr.fill()\n    for i in range(18):\n        x = 10 + i * 62\n        glow(cr, x, 1194 - i * 0.5, 10, (255, 214, 140), 0.7)\n        glow(cr, x, 1284 - i * 1.3, 12, (255, 214, 140), 0.7)\n    # apron marking: the yellow lead-in line\n    cr.set_source_rgba(*_c((226, 186, 60)))\n    cr.set_line_width(8)\n    cr.move_to(0, G + 30)\n    cr.line_to(W, G + 30)\n    cr.stroke()\n\n    # ---- the sky: 1993's jets, then every new decade's ----\n    slots = []\n    for i in range(int(math.ceil(count(vL))) + 1):\n        sx = 110 + ((i * 0.6180339) % 1.0) * 820\n        sy = 730 + ((i * 0.4142136) % 1.0) * 360\n        ss = 0.15 + 0.12 * ((i * 0.29) % 1.0)\n        sa = -0.06 - 0.06 * ((i * 0.53) % 1.0)\n        slots.append((sx, sy, ss, sa))\n    for i, (sx, sy, ss, sa) in enumerate(slots):\n        ap = clamp(cnt - i)\n        if ap <= 0:\n            continue\n        e = ease(ap)\n        px = 1150 + (sx + 20 * t - 1150) * e\n        py = 1120 + (sy - 1120) * e\n        tail = (96, 104, 120) if i < BASE_N else P[\"accent2\"]\n        _jet(cr, px, py, ss, sa, tail, a=clamp(ap * 3), gear=False, trail=e)\n\n    # ---- the jet on the ground and Data's tow bar ----\n    def handle_x(px):\n        return px + 0.34 * L + 170\n\n    towed_px = None\n    attached = True\n    bar_hx = handle_x(X0)\n    incoming = None\n    takeoff = None\n    towing = False\n    if phase == \"pre\":\n        towed_px = X0\n    elif phase == \"step\":\n        if f < 0.45:\n            tw = ease(seg(f, 0.05, 0.42))\n            towed_px = X0 + (X1 - X0) * tw\n            bar_hx = handle_x(towed_px)\n            towing = 0.05 < f < 0.42\n        else:\n            attached = False\n            takeoff = seg(f, 0.45, 1.0)\n            w = ease(seg(f, 0.55, 0.92))\n            bar_hx = handle_x(X1) + (handle_x(X0) - handle_x(X1)) * w\n        if f >= 0.4:\n            incoming = X0 - 760 * (1 - ease(seg(f, 0.4, 0.8)))\n    else:\n        tw = ease(seg(g, 0.1, 0.8))\n        towed_px = X0 + (X1 - X0) * tw\n        bar_hx = handle_x(towed_px)\n        towing = 0.1 < g < 0.8\n\n    # the jet rolling out and climbing away\n    if takeoff is not None and takeoff < 1.0:\n        q = takeoff\n        s_ = 1.0 - 0.45 * ease(min(1.0, q * 1.6))\n        xr = X1 + 860 * q ** 1.7\n        gy_ = G - 200 * ease(seg(q, 0, 0.5))\n        lift = 560 * seg(q, 0.45, 1.0) ** 2\n        ang = -0.22 * ease(seg(q, 0.4, 0.7))\n        contact_shadow(cr, xr, gy_ + 4, 0.8 * L * s_, a=0.35 * (1 - seg(q, 0.45, 0.7)))\n        _jet(cr, xr, gy_ - 84 * s_ - lift, s_, ang, P[\"accent2\"], gear=q < 0.8)\n\n    if incoming is not None:\n        contact_shadow(cr, incoming, G + 4, 0.8 * L, a=0.4)\n        _jet(cr, incoming, G - 84, 1.0, 0.0, P[\"accent2\"])\n    if towed_px is not None:\n        cast_shadow(cr, towed_px - 0.4 * L, towed_px + 0.4 * L, G, length=180, a=0.2)\n        contact_shadow(cr, towed_px, G + 4, 0.8 * L, a=0.4)\n        _jet(cr, towed_px, G - 84, 1.0, 0.0, P[\"accent2\"] if phase != \"pre\" else (96, 104, 120))\n\n    # the tow bar: from the nose gear (or the ground) to its T handle\n    hx = bar_hx\n    rear = (hx - 170, G - 22) if attached else (hx - 170, G - 6)\n    cr.set_source_rgba(*_c((214, 176, 40)))\n    cr.set_line_width(10)\n    cr.move_to(*rear)\n    cr.line_to(hx, G - 24)\n    cr.line_to(hx + 8, G - 150)\n    cr.stroke()\n    cr.set_line_width(9)\n    cr.move_to(hx - 10, G - 150)\n    cr.line_to(hx + 26, G - 150)\n    cr.stroke()\n    disc(cr, hx, G - 22, 9, (60, 60, 64), finish=\"metal\")\n    disc(cr, rear[0], rear[1], 8, (60, 60, 64), finish=\"metal\")\n    hands = [(hx - 2, G - 150), (hx + 18, G - 150)]\n\n    # right by the camera: a baggage cart of mixed suitcases\n    contact_shadow(cr, 880, 1800, 360, a=0.4)\n    box(cr, 700, 1790, 340, 30, (70, 74, 82), depth=40, finish=\"metal\")\n    bags = [(712, 70, 90, (150, 52, 46)), (790, 90, 120, (46, 70, 110)),\n            (888, 60, 80, (60, 62, 66)), (956, 70, 104, (176, 132, 70))]\n    for bx, bw, bh, col in bags:\n        box(cr, bx, 1760, bw, bh, col, depth=16)\n        trim(cr, bx + bw * 0.35, 1760 - bh - 10, bx + bw * 0.65, 1760 - bh, (40, 40, 44), w=3)\n    for wx in (730, 1010):\n        disc(cr, wx, 1808, 16, (30, 30, 34))\n    foreground(cr, \"town\")\n    vignette(cr, a=0.28)\n\n    # ---- Data ----\n    sx = stand_at(hands, G, 300, hx + 60)\n    if sx is None:\n        sx = hx + 70\n    if phase == \"pre\":\n        host(\"point\", sx, G, 300)\n    else:\n        host(\"grip\", sx, G, 300, hands=hands,\n             lower=\"brace\" if towing else \"follow\",\n             expr=\"strain\" if towing else \"happy\")\n\n    # ---- readout ----\n    done = phase == \"post\"\n    if done:\n        fit_readout(cr, f\"{vL / 1e6:.1f}M flights\", f\"airline departures worldwide · {lL}\",\n                    80, 520, size=130)\n        ratio = vL / v0\n        al = ease(seg(u, a1, a1 + 0.05))\n        text(cr, f\"{ratio:.1f}x\", W - 80, 680, 90, look.INK, face=\"display\",\n             anchor=\"right\", alpha=al)\n        text(cr, f\"the {l0} sky\", W - 80, 724, 34, look.INK, anchor=\"right\", alpha=al)\n    else:\n        fit_readout(cr, f\"{v0 / 1e6:.1f}M flights\", f\"airline departures worldwide · {l0}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
+    },
+    {
+     "source": "offline",
+     "key": "is_air_dprt_rank",
+     "params": {
+      "file": "is_air_dprt_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · AIRLINE FLIGHT DEP",
+     "topic": "Airline flight: top five",
+     "say": "The United States still leads the world with 9,267,193 departures, nearly double China. But leading isn't the same as growing.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _jet(cr, x, y, s, tail, a=1.0, shadow=True):\n    L = 130.0 * s\n    fh = 20.0 * s\n    if shadow:\n        contact_shadow(cr, x + L * 0.5, y, L * 0.95, a=0.32 * a)\n    cr.move_to(x + 0.44 * L, y - 1.0 * fh)\n    cr.line_to(x + 0.60 * L, y - 1.9 * fh)\n    cr.line_to(x + 0.68 * L, y - 1.9 * fh)\n    cr.line_to(x + 0.60 * L, y - 1.0 * fh)\n    cr.close_path()\n    solid(cr, (150, 154, 162), a=a, rim=False)\n    cr.move_to(x + 0.86 * L, y - 1.6 * fh)\n    cr.line_to(x + 0.95 * L, y - 2.1 * fh)\n    cr.line_to(x + 0.99 * L, y - 2.1 * fh)\n    cr.line_to(x + 0.96 * L, y - 1.6 * fh)\n    cr.close_path()\n    solid(cr, (150, 154, 162), a=a, rim=False)\n    cr.set_source_rgba(*_c((40, 40, 46), a))\n    cr.set_line_width(max(1.5, 2.2 * s))\n    for gx in (0.16, 0.5, 0.56):\n        cr.move_to(x + gx * L, y - 0.6 * fh)\n        cr.line_to(x + gx * L, y - 0.12 * fh)\n    cr.stroke()\n    for gx in (0.16, 0.5, 0.56):\n        disc(cr, x + gx * L, y - 0.12 * fh, max(1.5, 0.16 * fh), (34, 34, 38), a=a)\n    cr.move_to(x + 0.12 * L, y - 1.6 * fh)\n    cr.line_to(x + 0.86 * L, y - 1.6 * fh)\n    cr.line_to(x + 1.0 * L, y - 1.78 * fh)\n    cr.line_to(x + 1.0 * L, y - 1.35 * fh)\n    cr.line_to(x + 0.9 * L, y - 0.6 * fh)\n    cr.line_to(x + 0.12 * L, y - 0.6 * fh)\n    cr.curve_to(x - 0.02 * L, y - 0.6 * fh, x - 0.02 * L, y - 1.6 * fh, x + 0.12 * L, y - 1.6 * fh)\n    cr.close_path()\n    solid(cr, (232, 234, 238), a=a)\n    cr.rectangle(x + 0.1 * L, y - 0.98 * fh, 0.78 * L, 0.14 * fh)\n    cr.set_source_rgba(*_c(tail, 0.9 * a))\n    cr.fill()\n    for w in range(9):\n        cr.rectangle(x + (0.2 + w * 0.068) * L, y - 1.38 * fh, 0.026 * L, 0.22 * fh)\n        cr.set_source_rgba(*_c((46, 58, 72), a))\n        cr.fill()\n    cr.move_to(x + 0.04 * L, y - 1.22 * fh)\n    cr.line_to(x + 0.1 * L, y - 1.45 * fh)\n    cr.line_to(x + 0.13 * L, y - 1.45 * fh)\n    cr.line_to(x + 0.12 * L, y - 1.22 * fh)\n    cr.close_path()\n    cr.set_source_rgba(*_c((30, 40, 52), a))\n    cr.fill()\n    cr.rectangle(x + 0.15 * L, y - 1.5 * fh, 0.035 * L, 0.7 * fh)\n    edge(cr, (120, 124, 132), width=max(1.0, 1.4 * s), a=0.8 * a)\n    cr.move_to(x + 0.78 * L, y - 1.6 * fh)\n    cr.line_to(x + 0.92 * L, y - 3.7 * fh)\n    cr.line_to(x + 1.0 * L, y - 3.7 * fh)\n    cr.line_to(x + 0.98 * L, y - 1.7 * fh)\n    cr.close_path()\n    solid(cr, tail, a=a)\n    cr.move_to(x + 0.40 * L, y - 0.95 * fh)\n    cr.line_to(x + 0.58 * L, y - 0.95 * fh)\n    cr.line_to(x + 0.74 * L, y + 0.25 * fh)\n    cr.line_to(x + 0.66 * L, y + 0.25 * fh)\n    cr.close_path()\n    solid(cr, (196, 200, 208), a=a)\n    cr.rectangle(x + 0.44 * L, y - 0.62 * fh, 0.13 * L, 0.42 * fh)\n    solid(cr, (176, 180, 188), finish=\"metal\", a=a)\n    disc(cr, x + 0.445 * L, y - 0.41 * fh, 0.2 * fh, (60, 62, 70), finish=\"metal\", a=a)\n\n\ndef _flight(cr, x, gy, s, tail, climb, ang):\n    L = 130.0 * s\n    cr.save()\n    cr.translate(x + 0.53 * L, gy)\n    cr.rotate(ang)\n    _jet(cr, -0.53 * L, 0, s, tail, shadow=climb < 0.03)\n    cr.restore()\n\n\ndef _runway(cr, y0, y1, lights_n, t, piano=True):\n    cr.rectangle(0, y0, W, y1 - y0)\n    solid(cr, (58, 60, 66), rim=False, edge=False)\n    seams(cr, 0, y0, W, y1, (58, 60, 66), n=9, axis=\"v\", a=0.3)\n    mid = (y0 + y1) / 2\n    for i in range(12):\n        cr.rectangle(20 + i * 92, mid - 2, 52, 5)\n        cr.set_source_rgba(*_c((236, 234, 226), 0.85))\n        cr.fill()\n    if piano:\n        for i in range(6):\n            cr.rectangle(930 + (i % 2) * 6, y0 + 8 + i * (y1 - y0 - 16) / 6.0, 120,\n                         (y1 - y0 - 16) / 6.0 - 5)\n            cr.set_source_rgba(*_c((236, 234, 226), 0.8))\n            cr.fill()\n    for i in range(lights_n):\n        lx = 30 + i * (1020.0 / max(1, lights_n - 1))\n        for ly in (y0, y1):\n            glow(cr, lx, ly, 16, (255, 214, 150), 0.6)\n            disc(cr, lx, ly, 4, (255, 236, 196), finish=\"glass\")\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: airliners taking off from runways\n    SUBSTANCE: the departing jet airliners\n    CAUSE: Data pulls the wheel chocks from each US jet so it rolls out and takes off\n    Night at a big airport, two runways. The near runway is the United\n    States, the far one is China. Data pulls the chocks out from under\n    the nose wheel of each US jet in turn. The jet rolls, runs and climbs\n    away over the field, and the next one taxis in. Far off, China's jets\n    leave at the true ratio, one for every 1.9 of America's, so the near\n    runway is visibly about twice as busy. The scale is the other runway.\n    The US total lands at 0.24 and the ratio at 0.46, then holds. The\n    world keeps flying and he keeps pulling chocks. Every word is drawn\n    after him and away from him.\"\"\"\n    rows = sorted([(str(l), float(v)) for l, v in pts], key=lambda r: -r[1])\n    (lu, vu) = rows[0]\n    (lc, vc) = rows[1] if len(rows) > 1 else rows[0]\n    ratio = vu / (vc or 1.0)\n\n    a0 = 0.12\n    D_us = 0.16\n    Pu = D_us / 0.75\n    D_cn = D_us * ratio\n    Pc = D_cn / 0.75\n\n    # the airport at night\n    landscape(cr, t, \"field\", horizon=1040, time=\"night\", seed=\"runway departures\",\n              skyline=True)\n    tb = building(cr, 60, 420, 1110, 110, (150, 156, 168), roof=\"flat\", boards=False)\n    for i in range(9):\n        cr.rectangle(tb[\"x0\"] + 14 + i * 38, tb[\"top\"] + 22, 26, 30)\n        cr.set_source_rgba(*_c((255, 214, 150), 0.85))\n        cr.fill()\n    trim(cr, tb[\"x0\"], tb[\"top\"], tb[\"x1\"], tb[\"top\"] + 14, (150, 156, 168), w=5)\n    hg = building(cr, 640, 980, 1110, 130, (120, 128, 138), roof=\"gambrel\", boards=True)\n    cr.rectangle(hg[\"x0\"] + 40, hg[\"base\"] - 100, hg[\"x1\"] - hg[\"x0\"] - 80, 100)\n    solid(cr, (40, 42, 48), rim=False)\n    haze(cr, 880, 1120, (60, 66, 92), a=0.4)\n\n    # far runway: China\n    GYc, xs_c, sc = 1196, 470, 1.7\n    _runway(cr, 1150, 1206, 14, t, piano=False)\n    for i in range(8):\n        st = -0.25 * Pc + i * D_cn\n        p = (u - st) / Pc\n        if p < 0 or p >= 1.0:\n            continue\n        if p < 0.55:\n            x = W + 40 + (xs_c - (W + 40)) * ease(seg(p, 0, 0.3))\n            _flight(cr, x, GYc, sc, (150, 152, 158), 0.0, 0.0)\n        else:\n            q = seg(p, 0.55, 1.0)\n            x = xs_c - 1300 * q * q\n            climb = clamp((q - 0.4) / 0.6)\n            _flight(cr, x, GYc - 420 * climb ** 1.4, sc, (150, 152, 158), climb,\n                    0.2 * clamp(climb * 3))\n\n    # near runway: the United States\n    GY, xs, s = 1430, 420, 3.0\n    L = 130.0 * s\n    _runway(cr, 1318, 1456, 14, t)\n    jets = []\n    for i in range(12):\n        st = a0 - 0.3 * Pu + i * D_us\n        p = (u - st) / Pu\n        if p >= 1.0 or (p < 0 and i > 0):\n            continue\n        jets.append((i, p))\n    for i, p in jets:\n        if p < 0.55:\n            tx = 1.0 if i == 0 else ease(seg(p, 0, 0.3))\n            x = W + 40 + (xs - (W + 40)) * tx\n            _flight(cr, x, GY, s, P[\"accent2\"], 0.0, 0.0)\n        else:\n            q = seg(p, 0.55, 1.0)\n            x = xs - 1700 * q * q\n            climb = clamp((q - 0.4) / 0.6)\n            _flight(cr, x, GY - 640 * climb ** 1.4, s, P[\"accent2\"], climb,\n                    0.22 * clamp(climb * 3))\n\n    # which jet's chocks he is on, and how far he has pulled them\n    j = 0\n    for i in range(12):\n        if a0 - 0.3 * Pu + i * D_us <= u:\n            j = i\n    pj = (u - (a0 - 0.3 * Pu + j * D_us)) / Pu\n    if u < a0 or (j == 0 and pj < 0.3):\n        pull = 0.0\n    elif pj < 0.3:\n        pull = 1.0 - ease(seg(pj, 0, 0.3))\n    else:\n        pull = ease(seg(pj, 0.3, 0.55))\n\n    gear_x = xs + 0.16 * L\n    ck = gear_x - 20 - 170 * pull\n    hx, hy = ck - 110, 1338.0\n    # the chock pair and its pull rope\n    contact_shadow(cr, ck, GY + 2, 40, a=0.4)\n    box(cr, ck - 22, GY + 2, 18, 16, (232, 188, 52), depth=8)\n    box(cr, ck + 4, GY + 2, 18, 16, (232, 188, 52), depth=8)\n    cr.set_source_rgba(*_c((210, 200, 180)))\n    cr.set_line_width(5)\n    cr.move_to(ck, GY - 6)\n    cr.curve_to(ck - 40, GY - 20 + 30 * (1 - pull), hx + 30, hy + 20, hx, hy)\n    cr.stroke()\n    cr.rectangle(hx - 18, hy - 5, 36, 10)\n    solid(cr, (60, 62, 68), finish=\"metal\")\n    hands = [(hx - 12, hy), (hx + 12, hy)]\n\n    # right by the camera: grass, a lit taxiway sign\n    vgrad(cr, [(0, (34, 46, 40)), (1, (20, 28, 24))], 1456, H)\n    contact_shadow(cr, 890, 1742, 240, a=0.45)\n    for lx in (800, 980):\n        cr.rectangle(lx - 5, 1700, 10, 42)\n        solid(cr, (70, 72, 78), finish=\"metal\")\n    box(cr, 770, 1700, 240, 84, (34, 34, 38), depth=26)\n    cr.rectangle(784, 1628, 106, 60)\n    solid(cr, (236, 196, 60), rim=False)\n    cr.move_to(800, 1658)\n    cr.line_to(840, 1638)\n    cr.line_to(840, 1650)\n    cr.line_to(872, 1650)\n    cr.line_to(872, 1666)\n    cr.line_to(840, 1666)\n    cr.line_to(840, 1678)\n    cr.close_path()\n    cr.set_source_rgba(*_c((24, 24, 28)))\n    cr.fill()\n    trim(cr, 784, 1628, 890, 1688, (34, 34, 38), w=4)\n    foreground(cr, \"field\", y0=1580)\n    vignette(cr, a=0.3)\n\n    # Data: walks in, then pulls the chocks jet after jet\n    gx = stand_at(hands, 1500, 300, hx - 70)\n    if gx is None:\n        gx = hx - 70\n    if u < a0:\n        x0 = gx + 420\n        host(\"point\", x0 + (gx - x0) * ease(seg(u, 0.0, a0)), 1500, 300)\n    else:\n        host(\"grip\", gx, 1500, 300, hands=hands, lower=\"follow\",\n             expr=\"strain\" if pull < 0.95 else \"happy\")\n\n    # words last, and clear of him\n    text(cr, lu, W - 40, 1500, 34, look.INK, face=\"bold\", anchor=\"right\")\n    text(cr, lc, W - 40, 1240, 28, look.INK, face=\"bold\", anchor=\"right\")\n    if u < 0.24:\n        fit_readout(cr, \"Departures\", \"airline flights, the world's top five\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n    else:\n        fit_readout(cr, f\"{int(round(vu)):,}\", f\"airline departures · {lu}\",\n                    80, 520, size=130)\n        text(cr, f\"{ratio:.1f}x {lc}\", W - 80, 690, 74, look.INK, face=\"display\",\n             anchor=\"right\", alpha=ease(seg(u, 0.42, 0.46)))\n"
+    },
+    {
+     "source": "offline",
+     "key": "is_air_dprt_trend_usa",
+     "params": {
+      "file": "is_air_dprt_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · AIRLINE FLIGHT DEP",
+     "topic": "Airline flight: United States",
+     "say": "A decade ago America logged 9,745,498 departures. Today it's fewer, while the rest of the world keeps adding flights."
+    }
+   ],
+   "brief": {
+    "belief": "People assume that the number of airline flights keeps soaring everywhere, especially in the United States, as the world gets more connected.",
+    "surprise": "U.S. flight departures have actually dropped in the last decade while global departures keep climbing.",
+    "stakes": "Fewer flights affect airline jobs, ticket prices, tourism revenue, and the carbon footprint of travel, shaping how families and businesses move around the world.",
+    "visual_proof": "A single split‑screen line chart: left side shows world departures rising steadily; right side shows U.S. departures peaking and then sliding down, all without any captions.",
+    "promise": "Why are U.S. flight numbers falling even though the global aviation market is booming?",
+    "payoff": "Viewers realize that the U.S. aviation market is reaching saturation and shifting toward efficiency, alternative travel modes, and changing consumer habits.",
+    "hook": "While the world’s flights keep climbing, the United States is pulling back.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I thought I’d be boarding more flights every year, but the U.S. is actually flying less."
+     },
+     {
+      "angle": "reversal",
+      "line": "Everyone expects nonstop growth, yet U.S. departures have turned a corner downwards."
+     },
+     {
+      "angle": "scale",
+      "line": "While the world’s flights keep climbing, the United States is pulling back."
+     },
+     {
+      "angle": "mystery",
+      "line": "What’s causing the biggest airline market to shrink while others surge?"
+     },
+     {
+      "angle": "consequence",
+      "line": "Fewer U.S. flights mean ripple effects for jobs, prices, and the environment."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 1)",
+   "editorial": {
+    "fp": "5eeffca23601",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T11:37:31Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 10,
+     "hook": 14,
+     "arc": 12,
+     "factual": 13,
+     "visual_proof": 10,
+     "payoff": 8,
+     "voice": 4
+    },
+    "total": 71,
+    "fatal": [],
+    "weakest": "arc",
+    "note": "Add a clearer narrative arc that shows why the U.S. decline matters, rather than just listing stats, to make each beat feel like a story progression.",
+    "fp": "c0b33b4e0d32e5a5"
+   }
+  },
+  {
+   "slug": "tiny-places-are-out-polluting-america-s-growth",
+   "title": "Tiny Places Are Out-Polluting America's Growth",
+   "hook": "The fastest-growing nitrous oxide polluters are tiny places, not America.",
+   "closing": "A huge percentage can hide a tiny total, but it shows where climate policy needs to look.",
+   "hashtags": [
+    "nitrousoxide",
+    "climate",
+    "dataexplained",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "en_ghg_n2o_zg_ar5_trend",
+     "params": {
+      "file": "en_ghg_n2o_zg_ar5_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · NITROUS OXIDE EMIS",
+     "topic": "Nitrous oxide emissions: worldwide",
+     "say": "Worldwide, nitrous oxide pollution is up 34.0 percent since 1990. That's about a third more, and it keeps climbing."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_n2o_zg_ar5_rank",
+     "params": {
+      "file": "en_ghg_n2o_zg_ar5_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · NITROUS OXIDE EMIS",
+     "topic": "Nitrous oxide: top five",
+     "say": "Turks and Caicos Islands is up 4500 percent since 1990. It started tiny, so even small amounts look enormous."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_n2o_zg_ar5_trend_usa",
+     "params": {
+      "file": "en_ghg_n2o_zg_ar5_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · NITROUS OXIDE EMIS",
+     "topic": "Nitrous oxide: United States",
+     "say": "America peaked at 8.71 percent in 1998. Now it's below its 1990 level, so the big economy is shrinking."
+    }
+   ],
+   "brief": {
+    "belief": "Most people assume global nitrous‑oxide emissions are rising steadily and mainly driven by big economies",
+    "surprise": "Tiny island nations have seen the biggest percentage jumps, dwarfing even the US trend",
+    "stakes": "These spikes affect climate change projections, influence international policy, and can impact vulnerable coastal communities",
+    "visual_proof": "A world map highlighting the five tiny countries in bright red while the US is a muted gray, instantly showing the contrast without numbers",
+    "promise": "Why are the world’s smallest nations showing the wildest nitrous‑oxide growth?",
+    "payoff": "A huge percentage rise doesn’t always mean a huge total amount – it’s often tiny economies with tiny baselines, but the signal matters for climate policy",
+    "hook": "The world’s biggest nitrous‑oxide growth comes from places you can’t see on a globe.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I thought only factories drove nitrous‑oxide spikes, but tiny islands are leading the surge."
+     },
+     {
+      "angle": "reversal",
+      "line": "Big countries aren’t the biggest jumpers; the smallest nations are skyrocketing."
+     },
+     {
+      "angle": "scale",
+      "line": "The world’s biggest nitrous‑oxide growth comes from places you can’t see on a globe."
+     },
+     {
+      "angle": "mystery",
+      "line": "What secret is causing tiny islands to explode in nitrous‑oxide emissions?"
+     },
+     {
+      "angle": "consequence",
+      "line": "These tiny spikes could reshape climate agreements and threaten vulnerable coastlines."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 2)",
+   "editorial": {
+    "fp": "9b9937c843d9",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T11:40:38Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 8,
+     "hook": 12,
+     "arc": 15,
+     "factual": 8,
+     "visual_proof": 8,
+     "payoff": 7,
+     "voice": 3
+    },
+    "total": 61,
+    "fatal": [
+     "invented_fact",
+     "unrenderable_visual"
+    ],
+    "weakest": "factual",
+    "note": "Make the visual data clearer and legible on a phone screen.",
+    "fp": "e6b8531b9a7eca93"
+   }
   }
  ]
 }
