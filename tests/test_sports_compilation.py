@@ -92,18 +92,32 @@ class Pick(unittest.TestCase):
             got = sc.pick(pool, sc.THEMES["funniest"], 5)
         self.assertEqual([c["permalink"] for c in got], ["c"])
 
-    def test_soccer_is_held_to_its_share(self):
+    def test_a_compilation_takes_no_soccer(self):
+        """2026-12-02: the Premier League blocked the first compilation
+        worldwide over one Chelsea v Man City clip."""
         import sports_compilation as sc
-        pool = [{"sub": "soccer" if i < 8 else "nba", "upvotes": 50 - i,
+        pool = [{"sub": "soccer" if i < 3 else "nba", "upvotes": 50 - i,
                  "post_title": f"t{i}", "permalink": f"p{i}"}
-                for i in range(12)]
-        keep = [{"i": i, "score": 10 - (i % 5), "label": f"L{i}"}
-                for i in range(12)]
+                for i in range(6)]
+        keep = [{"i": i, "score": 9, "label": f"L{i}"} for i in range(6)]
         with mock.patch("sports_samples._brain", return_value={"keep": keep}):
-            got = sc.pick(pool, sc.THEMES["funniest"], 12)
-        soccer = [c for c in got if c["sub"] == "soccer"]
-        self.assertLessEqual(len(soccer), max(2, int(12 * sc.SOCCER_SHARE)))
-        self.assertEqual(len([c for c in got if c["sub"] == "nba"]), 4)
+            got = sc.pick(pool, sc.THEMES["funniest"], 6)
+        self.assertEqual({c["sub"] for c in got}, {"nba"})
+
+    def test_a_recut_keeps_the_order_and_drops_soccer(self):
+        import sports_compilation as sc
+        meta = {"clips": [
+            {"rank": 1, "sub": "nba", "permalink": "a", "label": "best",
+             "post_title": "x", "upvotes": 5},
+            {"rank": 3, "sub": "nfl", "permalink": "c", "label": "worst",
+             "post_title": "y", "upvotes": 5},
+            {"rank": 2, "sub": "soccer", "permalink": "b", "label": "mid",
+             "post_title": "z", "upvotes": 5}]}
+        pool = [{"permalink": p, "url": f"u{p}", "media": f"m{p}"}
+                for p in "abc"]
+        got = sc.recut_picks(meta, pool)
+        self.assertEqual([c["label"] for c in got], ["worst", "best"])
+        self.assertEqual(got[0]["media"], "mc")
 
     def test_no_brain_programs_nothing(self):
         import sports_compilation as sc
