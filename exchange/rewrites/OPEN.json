@@ -1,26 +1,16 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-02T12:13:54Z",
+ "updated": "2026-12-02T12:15:31Z",
  "open": [
   {
-   "id": "tiny-places-are-out-polluting-america-s-growth__4306c134",
-   "slug": "tiny-places-are-out-polluting-america-s-growth",
-   "filed": "2026-12-02T12:13:54Z",
-   "why": [
-    "story: fatal: invented_fact, unrenderable_visual — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/tiny-places-are-out-polluting-america-s-growth__4306c134.request.json",
-   "answer_path": "exchange/rewrites/20261202/tiny-places-are-out-polluting-america-s-growth__4306c134.answer.json"
-  },
-  {
-   "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468",
+   "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r1",
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
-   "filed": "2026-12-02T10:19:07Z",
+   "filed": "2026-12-02T12:15:31Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual, missing_payoff — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468.request.json",
-   "answer_path": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468.answer.json"
+   "request": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r1.request.json",
+   "answer_path": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r1.answer.json"
   },
   {
    "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2",
