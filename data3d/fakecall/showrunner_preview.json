@@ -1,42 +1,40 @@
 {
-  "score": 83,
-  "verdict": "block",
+  "score": 96,
+  "verdict": "ship",
   "dimensions": {
     "hook": 4,
     "data_demo": 4,
-    "mascot": 3,
-    "craft": 2,
+    "mascot": 4,
+    "craft": 3,
     "pace": 2,
-    "payoff": 1,
+    "payoff": 2,
     "temporal_craft": 3
   },
-  "auto_fails": [
-    "unreadable: At seg0:start Data's head covers the email, so it reads 'NEW', 'FROM: ', 'SECRE' and his hand clips 'SCAM!'. At payoff@-0.4 the mom head hides the caller label, which reads '?OM'. At hook@0.3 the first 'FAKE' tag is cut off by the face ('FAKE' shows as 'FAK')."
-  ],
+  "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All imagery is the channel's own lit 3D style and on-topic: video-call grid, email, vault and SEND button, face-copying machine (hook@0.3 to payoff@-0.4)."
+      "evidence": "Everything is in the same clay-render style and on topic: the video-call grid at hook@0.3, the laptop email at seg0:start, the vault at seg1:start and the face-copying machine at seg2:start."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data causes the action. At seg1:start/mid/end he presses SEND while the counter climbs from $5M to $25M and the vault empties. At seg2:mid/end he pulls the copied heads off the machine's tray."
+      "evidence": "Data causes each change. He holds up the SCAM? card at seg0:start, presses SEND while the counter climbs from $5M to $25M at seg1:start through seg1:end, pulls the faces off the machine at seg2:mid, and pulls the mask off the 'Mom' caller at payoff@-1.8."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The one number ($25,000,000, seg1:end) is driven by a button, a conveyor of cash and a vault that drains. No beat is a bare number on a plain background."
+      "evidence": "The $25M is shown by a vault emptying onto a conveyor while the counter rises (seg1:start to seg1:end), not by a number on a plain background."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4 samples. Every scene changes between its start, mid and end frames."
+      "evidence": "Measured longest_static_s is 0.0 and every frame pair changes, e.g. the masks at hook@1.5 have become FAKE webcams by hook@2.2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0, and every frame is a full room set (office, vault room, machine room, living room)."
+      "evidence": "dark_fraction is 0.0 and every scene is a furnished room that fills the frame. The only dark area is the open vault at seg1:end, and it is meaningful because it is empty."
     },
     "unreadable": {
-      "present": true,
-      "evidence": "At seg0:start Data's head covers the email, so it reads 'NEW', 'FROM: ', 'SECRE' and his hand clips 'SCAM!'. At payoff@-0.4 the mom head hides the caller label, which reads '?OM'. At hook@0.3 the first 'FAKE' tag is cut off by the face ('FAKE' shows as 'FAK')."
+      "present": false,
+      "evidence": "The captions and signs are readable at phone size. The FAKE label is briefly half-covered by a falling mask at payoff@-1.8 ('KE') but reads fully at payoff@-0.4, and the BOSS tag clipped at hook@1.5 is a mask mid-peel."
     }
   },
   "motion": {
@@ -47,27 +45,27 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.069,
-    "effective_fps": 22.3,
-    "max_dup_run": 6,
+    "duplicate_ratio": 0.059,
+    "effective_fps": 22.6,
+    "max_dup_run": 7,
     "measured": true,
     "frozen_ratio": 0.006,
     "frozen_fps": 23.9,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.42,
-    "max_dup_at_s": 0.83,
+    "held_s": 0.67,
+    "max_dup_at_s": 25.12,
     "duration_s": 28.25
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg0",
     "index": 0,
-    "failure_class": "occlusion_unreadable_prop",
-    "visible_evidence": "seg0:start: Data's head sits in front of the email card, so 'SECRET' reads 'SECRE', the header and sender are cut, and the SCAM! tag is half under his hand. By seg0:end he is only pointing at a laptop of four faces, so the scene is a holding-up-a-sign gag followed by a point.",
-    "root_cause": "The email prop is placed behind and beside Data's head instead of clear of him. The beat's turn (he suspects a scam, but the faces look real) is shown with a held sign and a point, with no action that moves the story.",
-    "repair_goal": "Put the email fully clear of Data at phone-readable size. Have him do the turn with his hands: he stamps or crumples the SCAM email into the bin, then the laptop call rings and the faces come up, and he leans in, convinced. Keep every label unoccluded."
+    "failure_class": "weak_demonstration",
+    "visible_evidence": "seg0:start to seg0:end is Data standing beside a laptop holding a SCAM? card, and then the screen swaps to four smiling faces. He drops the card and grins, and nothing else changes.",
+    "root_cause": "The beat's turn (he suspected a scam, but the call looked real) is shown as a screen swap. Nothing on screen shows the doubt being won over.",
+    "repair_goal": "Have Data actively test the call: lean in, squint, wave at the screen while the faces wave back convincingly, then let him lower or bin the SCAM? card into the trash can already in the shot. His doubt should visibly lose on screen."
   },
   "depictions": [
     {
@@ -75,33 +73,32 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "The email and call laptop are this story's own props, but the email is half hidden and nothing shows the suspicion flipping to trust."
+      "note": "The email, then the video-call laptop, fits the story, but the turn from doubt to trust rests on a card and a screen swap."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 3,
-      "proves_claim": 3,
-      "note": "Data presses SEND and cash rides a conveyor out of a vault that drains empty as the counter climbs to $25M. The transfers are made of money leaving, one after another."
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The vault draining onto a conveyor each time Data presses SEND is strong. A wall counter still carries the $25M figure."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
-      "proves_claim": 2,
-      "note": "An OLD VIDEOS reel machine prints the coworkers' heads, and the 'HEAD OFFICE: WHAT CALL?' sign lands the discovery. It is strong, though the copying is implied more than shown."
+      "proves_claim": 3,
+      "note": "An OLD VIDEOS reel machine printing face masks that Data peels off, with the HEAD OFFICE: WHAT CALL? sign, says 'computer-made from old footage' with no reading needed."
     }
   ],
-  "one_line": "A strong, story-made video: the masks peel off to robots, and Data's SEND button drains the vault to $25M. Occluded labels in seg0 and at the payoff, plus a soft ending, hold it back.",
+  "one_line": "A tight, well-built short in which Data drives every beat. The money vault and the face-copying machine land, and only the opening scam-doubt beat is a weaker screen swap.",
   "problems": [
-    "seg0:start: Data's head and hand cover the email ('SECRE', 'FROM: ', the SCAM! tag clipped), so the setup can't be read on a phone.",
-    "seg0 is a held sign followed by a point. The 'smelled a scam, but the faces looked real' turn is never acted out.",
-    "payoff@-0.4: the mom head covers the caller label ('?OM'), and Data stands still holding a head. The ending is a static tableau, not a 'whoa'.",
-    "hook@0.3: the first 'FAKE' tag is cut off by the face in front of it."
+    "seg0: the 'smelled a scam, but it looked real' turn is a SCAM? card plus a laptop screen swap, with Data mostly standing.",
+    "seg1: the $25M amount is carried by a wall counter rather than by how much the vault holds.",
+    "payoff@-1.8: a falling mask briefly covers the FAKE label."
   ],
   "fixes": [
-    "Re-lay seg0 so the email card sits clear of Data at full size. Have him bin or stamp the SCAM email, then turn to the ringing laptop as the faces appear.",
-    "In the closing, move the mom head so the 'MOM' label shows in full, and give Data an action: he asks the question and the mask slips off to show the robot, or the phone flashes.",
-    "In the hook, make sure each FAKE tag is fully visible the moment it is revealed."
+    "seg0: let Data test the call (squint, wave, the faces wave back) and then bin the SCAM? card in the trash can already in the scene.",
+    "seg1: make the vault's draining level the visible measure, so it is visibly empty at $25M even without the counter.",
+    "Closing: time the mask's fall so the FAKE label is never covered."
   ]
 }
