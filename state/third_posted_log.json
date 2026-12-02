@@ -24185,6 +24185,33 @@
         "end": 29.4
       },
       "director_cut": true
+    },
+    "rejected-abnegateflaccidvampirebuddhabar-1gy5cc6nenftwgma": {
+      "source_url": "https://www.twitch.tv/lilypichu/clip/AbnegateFlaccidVampireBuddhaBar-1gY5cc6NENFtWGma",
+      "streamer": "lilypichu",
+      "title": "Lily let her guard down at the worst moment",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA 6 cutscene, then menu; no clear even)",
+      "ts": "2026-12-02T10:01:28.587516+00:00"
+    },
+    "rejected-esteemedsolidshallotwtruck-gdvzgs-s8ukjye2c": {
+      "source_url": "https://www.twitch.tv/cohhcarnage/clip/EsteemedSolidShallotWTRuck-GDvzgs-S8UKJYe2C",
+      "streamer": "cohhcarnage",
+      "title": "Cohhcarnage: Cohh Watches The Most Florida Man Moment In GTA 6 And Can't Believe It",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 5.4s at 41.1s; frozen video at 41.7s; frozen video at 44.8s; render_qa: freeze: 5.1s of frozen frames (>= 2s) \u2014 stalled render or dead source",
+      "ts": "2026-12-02T10:10:33.348257+00:00"
+    },
+    "rejected-nurturingnastyoilunclenox-lquorqwpuyp08mn3": {
+      "source_url": "https://www.twitch.tv/ironmouse/clip/NurturingNastyOilUncleNox-lQuORqwPuYP08MN3",
+      "streamer": "ironmouse",
+      "title": "Ironmouse Gets Spooked By A Creepy Ghost In GTA 6",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height, with the blurred padding filling the rest. It sho; vision: The car and the ghost are small and far away in the strip. They are hard to read on a phone.; vision: The stream's chat overlay and a tiny facecam are baked into ",
+      "ts": "2026-12-02T10:17:21.885621+00:00"
     }
   }
 }
