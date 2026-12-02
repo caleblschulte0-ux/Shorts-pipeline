@@ -673,3 +673,142 @@ def other_side(person: str, versus: str, *, days: int = 45,
     got.sort(key=lambda c: c["created"])
     return got
 
+
+
+# ---- a year's top video posts (long-form compilations) -------------------
+
+#: Hosts a compilation can download from a runner: Reddit's own video and
+#: streamable (YouTube refuses the runner; see youtube-downloads notes)
+YEAR_HOSTS = ("https://v.redd.it", "https://streamable.com")
+
+
+def _as_videos(posts: list[dict], sub: str) -> list[dict]:
+    """Reddit posts as top_videos' candidates, most upvoted first."""
+    data = {"data": {"children": [{"data": p} for p in posts]}}
+    out, seen = [], set()
+    for ch in data["data"]["children"]:
+        p = ch.get("data") or {}
+        if p.get("over_18") or p.get("removed_by_category"):
+            continue
+        link = video_link(p)
+        if not link or link[0] in seen:
+            continue
+        seen.add(link[0])
+        raw = str(p.get("url_overridden_by_dest") or p.get("url") or "")
+        out.append({"url": link[0], "platform": link[1],
+                    "media": raw if "v.redd.it" in raw.lower() else link[0],
+                    "post_title": str(p.get("title") or "")[:200],
+                    "upvotes": int(p.get("ups") or p.get("score") or 0),
+                    "comments": int(p.get("num_comments") or 0),
+                    "permalink": "https://www.reddit.com"
+                                 + str(p.get("permalink") or ""),
+                    "created": float(p.get("created_utc") or 0),
+                    "sub": sub, "seconds": _seconds(p)})
+    out.sort(key=lambda c: -c["upvotes"])
+    return out
+
+
+def _year_arctic(sub: str, since: int, until: int) -> list[dict] | None:
+    """Every video post in r/`sub` between `since` and `until` from Arctic
+    Shift, a month at a time per host (it lists by time only, so the
+    ranking is ours). None when the first window is refused."""
+    import time as _t
+    posts: list[dict] = []
+    month = 30 * 86400
+    first = True
+    for host in YEAR_HOSTS:
+        for lo in range(since, until, month):
+            hi = min(lo + month, until)
+            cursor = hi
+            for _ in range(5):
+                page = _arctic_get({"subreddit": sub, "url": host,
+                                    "after": lo, "before": cursor,
+                                    "sort": "desc", "limit": 100}, sub)
+                if page is None:
+                    if first:
+                        return None
+                    break
+                first = False
+                posts += page
+                if len(page) < 100:
+                    break
+                cursor = int(min(float(p.get("created_utc") or hi)
+                                 for p in page))
+                _t.sleep(0.5)
+            _t.sleep(0.5)
+    return posts
+
+
+def _year_pullpush(sub: str, since: int, until: int) -> list[dict] | None:
+    """The 100 most upvoted posts of each month in r/`sub` between `since`
+    and `until`, from PullPush (it ranks by score itself; one call a month
+    reaches far deeper than one call for the year). None when the first
+    month is refused."""
+    import time as _t
+    from urllib.error import HTTPError
+    posts: list[dict] = []
+    month = 30 * 86400
+    for lo in range(since, until, month):
+        q = {"subreddit": sub, "size": 100, "after": lo,
+             "before": min(lo + month, until),
+             "sort_type": "score", "sort": "desc"}
+        url = ("https://api.pullpush.io/reddit/search/submission/?"
+               + urllib.parse.urlencode(q))
+        data = None
+        for wait in (0, 10, 30):
+            _t.sleep(wait)
+            try:
+                data = json.loads(_fetch(url, {"User-Agent":
+                                               "shorts-pipeline/1.0"})
+                                  .decode("utf-8", "replace"))
+                break
+            except HTTPError as e:
+                print(f"::warning::[hot_clips] r/{sub} PullPush month "
+                      f"failed ({_err(e)})", flush=True)
+                if e.code != 429:
+                    break
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[hot_clips] r/{sub} PullPush month "
+                      f"failed ({_err(e)})", flush=True)
+                break
+        page = data.get("data") if isinstance(data, dict) else None
+        if not isinstance(page, list):
+            if not posts and lo == since:
+                return None
+            continue
+        posts += [p for p in page if isinstance(p, dict)]
+        _t.sleep(1.0)
+    return posts
+
+
+def year_top(sub: str, since: int, until: int | None = None) -> list[dict]:
+    """The most upvoted video posts in r/`sub` since `since` (unix time),
+    most upvoted first, in top_videos' shape: the pool a long-form
+    compilation ("Funniest Sports Moments of 2026", operator 2026-12-02)
+    is programmed from. PullPush ranks by score itself (measured from a
+    runner 2026-12-02: it answered the year, Reddit 403/404/429'd); Arctic
+    Shift is paged a month at a time and ranked here; Reddit's own search
+    feed is the last word. [] when none answer."""
+    import time as _t
+    until = int(until or _t.time())
+    for name, fn in (("pullpush", _year_pullpush), ("arctic", _year_arctic)):
+        try:
+            posts = fn(sub, since, until)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::[hot_clips] {name} year crashed "
+                  f"({type(e).__name__}: {e})", flush=True)
+            posts = None
+        vids = _as_videos(posts or [], sub)
+        if vids:
+            print(f"[hot_clips] r/{sub} year answered by {name} "
+                  f"({len(posts or [])} posts, {len(vids)} videos)",
+                  flush=True)
+            return vids
+    t = "year" if until - since > 200 * 86400 else "month"
+    feed = _rss(f"/r/{sub}/search.json?q=site%3Av.redd.it&restrict_sr=1"
+                f"&sort=top&t={t}&limit=100", sub) or {}
+    vids = _as_videos([c.get("data") or {} for c in (feed.get("data") or {})
+                       .get("children") or []], sub)
+    if vids:
+        print(f"[hot_clips] r/{sub} year answered by rss search", flush=True)
+    return vids
