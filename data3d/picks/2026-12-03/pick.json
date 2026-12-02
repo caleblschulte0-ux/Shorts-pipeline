@@ -1,0 +1,127 @@
+{
+ "ok": true,
+ "pick": "skydiver_on_the_tail",
+ "order": [
+  "skydiver_on_the_tail",
+  "gold_bar_courier",
+  "power_bank_burned_a_plane",
+  "ship_in_the_garden",
+  "sinkhole_not_covered",
+  "atm_jackpot"
+ ],
+ "ranking": [
+  {
+   "id": "skydiver_on_the_tail",
+   "stop": 9,
+   "send": 8,
+   "pictures": 9,
+   "so_what": false,
+   "message_to_friend": "this guy cut himself off a plane's tail with a pocket knife 3 miles up wtf",
+   "why": "A man hanging off a plane's tail is a picture you have to see, and every one of the five pictures moves the story forward to a payoff.",
+   "score": 17,
+   "one_gag": false
+  },
+  {
+   "id": "gold_bar_courier",
+   "stop": 8,
+   "send": 9,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "send this to your grandma rn, seriously",
+   "why": "There's a villain to hate and a real threat to your own family, so it's the easiest one here to forward.",
+   "score": 17,
+   "one_gag": false
+  },
+  {
+   "id": "power_bank_burned_a_plane",
+   "stop": 8,
+   "send": 8,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "check your bag, a power bank burned this whole plane down",
+   "why": "It ends on the charger in your own bag, which makes it personal, and the burned-out plane shell is a strong picture.",
+   "score": 16,
+   "one_gag": false
+  },
+  {
+   "id": "ship_in_the_garden",
+   "stop": 8,
+   "send": 7,
+   "pictures": 8,
+   "so_what": false,
+   "message_to_friend": "imagine opening your curtains to THIS",
+   "why": "The picture is absurd enough to stop anyone, and the guy sleeping through it while the officer falls asleep at the wheel gives it a human angle.",
+   "score": 15,
+   "one_gag": false
+  },
+  {
+   "id": "sinkhole_not_covered",
+   "stop": 7,
+   "send": 7,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "insurance companies are actual criminals, look at this",
+   "why": "You get angry at the insurer, and the hole creeping toward the house keeps you watching, though the middle pictures sag into paperwork.",
+   "score": 14,
+   "one_gag": false
+  },
+  {
+   "id": "atm_jackpot",
+   "stop": 7,
+   "send": 5,
+   "pictures": 6,
+   "so_what": false,
+   "message_to_friend": "ATMs just spit out all their cash if you have the right key??",
+   "why": "The cash fountain is satisfying to watch, but it's not your money, and the ending is a map of numbers.",
+   "score": 12,
+   "one_gag": false
+  },
+  {
+   "id": "nine_days_in_the_tunnel",
+   "stop": 6,
+   "send": 4,
+   "pictures": 7,
+   "so_what": false,
+   "message_to_friend": "",
+   "why": "It's a solid survival story, but buried-and-rescued is a familiar format with no twist.",
+   "score": 10,
+   "one_gag": false
+  },
+  {
+   "id": "miner_fourteen_days",
+   "stop": 4,
+   "send": 2,
+   "pictures": 4,
+   "so_what": false,
+   "message_to_friend": "",
+   "why": "It's a weaker copy of the tunnel rescue, and the calendar and pumps are filler pictures.",
+   "score": 6,
+   "one_gag": true
+  },
+  {
+   "id": "lobster_truck_impostors",
+   "stop": 5,
+   "send": 4,
+   "pictures": 6,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "It's a clever heist, but the victims are a warehouse and some lobsters, and a screen with an email on it is a weak opening picture.",
+   "score": 9,
+   "one_gag": false
+  },
+  {
+   "id": "tequila_double_truck",
+   "stop": 5,
+   "send": 4,
+   "pictures": 5,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "It's the same fake-trucker idea as the lobster video, only more confusing, and it leans on maps and laptops.",
+   "score": 9,
+   "one_gag": true
+  }
+ ],
+ "note": "The batch has two pairs that repeat each other (the two flooded-tunnel rescues and the two fake-trucker heists), so only one of each should run.",
+ "why_not": "",
+ "date": "2026-12-03"
+}
