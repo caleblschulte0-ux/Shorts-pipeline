@@ -1,0 +1,445 @@
+{
+  "20260902": {
+    "01_graph-pickleball-vs-tennis.json": {
+      "format": "graph_race",
+      "slug": "graph-pickleball-vs-tennis",
+      "title": "The Fastest Sport In America Is Catching Tennis",
+      "hook": "Pickleball Is Catching Tennis",
+      "y_label": "US participants (millions)",
+      "duration": 13,
+      "source": "Sports & Fitness Industry Association (SFIA) annual topline participation reports and USTA participation reports, US participants aged 6+: Tennis approximately 17.7M (2019), 21.6M (2020), 22.5M (2021), 23.6M (2022), 23.8M (2023) and 27.3M (2025); Pickleball approximately 3.3M (2019), 4.2M (2020), 4.8M (2021), 8.9M (2022), 13.6M (2023) and 24.3M (2025), per SFIA's annual State of Pickleball report. Separately, monthly-active-player trackers (Pickleheads/PPA Tour) reported pickleball's monthly participant count passing tennis's for the first time in July 2023, though SFIA's annual survey total for tennis remained higher through 2025.",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Tennis",
+          "color": "#f1c40f",
+          "values": [
+            17.7,
+            21.6,
+            22.5,
+            23.6,
+            23.8,
+            27.3
+          ]
+        },
+        {
+          "name": "Pickleball",
+          "color": "#ff6b35",
+          "values": [
+            3.3,
+            4.2,
+            4.8,
+            8.9,
+            13.6,
+            24.3
+          ]
+        }
+      ],
+      "hashtags": [
+        "pickleball",
+        "tennis",
+        "sports",
+        "fastestgrowingsport",
+        "sportsdata",
+        "fitness",
+        "racquetsports",
+        "usasports",
+        "dataviz",
+        "trending",
+        "shorts",
+        "viral"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "02_graph-tsmc-vs-intel.json": {
+      "format": "graph_race",
+      "slug": "graph-tsmc-vs-intel",
+      "title": "The Chipmaker That Quietly Passed Intel",
+      "hook": "Intel Used To Be Twice As Big",
+      "y_label": "Annual revenue ($ billions)",
+      "duration": 13,
+      "source": "Company annual reports and SEC filings (Intel Form 10-K; TSMC investor relations), approximate net revenue in USD: Intel roughly $43.6B (2010), $55.4B (2015), $77.9B (2020), $54.2B (2023), $53.1B (2024) and $52.9B (2025); TSMC roughly $13.3B (2010), $26.6B (2015), $45.5B (2020), $69.3B (2023), $88.3B (2024) and $121.4B (2025), per TSMC's own reporting and MacroTrends/Statista compilations. TSMC's revenue overtook Intel's around 2022-2023 and has since pulled far ahead on AI-chip demand.",
+      "years": [
+        2010,
+        2015,
+        2020,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Intel",
+          "color": "#0068b5",
+          "icon": "Intel",
+          "values": [
+            43.6,
+            55.4,
+            77.9,
+            54.2,
+            53.1,
+            52.9
+          ]
+        },
+        {
+          "name": "TSMC",
+          "color": "#e4002b",
+          "icon": "TSMC",
+          "values": [
+            13.3,
+            26.6,
+            45.5,
+            69.3,
+            88.3,
+            121.4
+          ]
+        }
+      ],
+      "hashtags": [
+        "tsmc",
+        "intel",
+        "semiconductors",
+        "chips",
+        "ai",
+        "technews",
+        "siliconvalley",
+        "manufacturing",
+        "techbusiness",
+        "dataviz",
+        "shorts",
+        "trending",
+        "business"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_graph-suez-vs-panama-canal.json": {
+      "format": "graph_race",
+      "slug": "graph-suez-vs-panama-canal",
+      "title": "Ships Picked A New Favorite Canal",
+      "hook": "One Canal Lost Its Crown",
+      "y_label": "Annual ship transits",
+      "duration": 13,
+      "source": "Suez Canal Authority and Panama Canal Authority annual transit statistics, as reported by Statista, Reuters and Seatrade Maritime. Suez Canal transits approximately 18,830 (2020), 20,694 (2021), 24,820 (2022), 26,434 (2023, an all-time record), 13,213 (2024) and 12,758 (2025), after Houthi attacks on shipping in the Red Sea forced most carriers to reroute around Africa. Panama Canal transits (fiscal years) approximately 13,369 (2020), 13,342 (2021), 14,200 (2022), 12,638 (2023), 11,240 (2024, cut sharply by a Gatun Lake drought) and 13,404 (2025, after the drought eased) per Panama Canal Authority annual reports. In 2025 Panama moved more ships than Suez for the first time in years.",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Suez Canal",
+          "color": "#3498db",
+          "values": [
+            18830,
+            20694,
+            24820,
+            26434,
+            13213,
+            12758
+          ]
+        },
+        {
+          "name": "Panama Canal",
+          "color": "#e67e22",
+          "values": [
+            13369,
+            13342,
+            14200,
+            12638,
+            11240,
+            13404
+          ]
+        }
+      ],
+      "hashtags": [
+        "suezcanal",
+        "panamacanal",
+        "shipping",
+        "globaltrade",
+        "redsea",
+        "supplychain",
+        "maritime",
+        "logistics",
+        "geopolitics",
+        "dataviz",
+        "trending",
+        "shorts",
+        "news"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_graph-amazon-robots-vs-employees.json": {
+      "format": "graph_race",
+      "slug": "graph-amazon-robots-vs-employees",
+      "title": "Amazon's Robot Army Is Closing In",
+      "hook": "The Robots Are Catching Up Fast",
+      "y_label": "Count",
+      "duration": 13,
+      "source": "Amazon company disclosures and public filings, as reported by MIT Technology Review, The Wall Street Journal and Reuters. Warehouse/fulfillment robots deployed approximately 100,000 (2017), 200,000 (2019), 350,000 (2021), 520,000 (2022), 750,000 (2023) and over 1,000,000 (mid-2025, a company-announced milestone). Total Amazon employees worldwide approximately 566,000 (2017), 798,000 (2019), 1,608,000 (2021, the pandemic-hiring peak), 1,541,000 (2022), 1,525,000 (2023) and approximately 1,560,000 (2025), per Amazon's own headcount disclosures compiled by multiple trackers. The robot fleet is growing far faster than the human one.",
+      "years": [
+        2017,
+        2019,
+        2021,
+        2022,
+        2023,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Amazon employees",
+          "color": "#146eb4",
+          "values": [
+            566000,
+            798000,
+            1608000,
+            1541000,
+            1525000,
+            1560000
+          ]
+        },
+        {
+          "name": "Amazon robots",
+          "color": "#ff9900",
+          "values": [
+            100000,
+            200000,
+            350000,
+            520000,
+            750000,
+            1000000
+          ]
+        }
+      ],
+      "hashtags": [
+        "amazon",
+        "robots",
+        "automation",
+        "ai",
+        "warehouserobots",
+        "futureofwork",
+        "jobs",
+        "tech",
+        "technews",
+        "dataviz",
+        "trending",
+        "shorts",
+        "business"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "05_carpet-that-was-never-there.json": {
+      "subreddit": "ProRevenge",
+      "slug": "carpet-that-was-never-there",
+      "title": "He Billed Me For Carpet That Was Never There",
+      "script": "My landlord tried to keep our whole security deposit for water-damaged carpet in a unit that had hardwood floors under every square foot the entire two years we lived there. I know because I photographed every room, every wall, every floor plank, timestamped, the day we moved in \u2014 a habit from a bad first apartment. When the itemized deduction list showed six hundred dollars for carpet replacement, I emailed him the move-in photos and a link to our state's tenant law: bad-faith withholding pays triple damages. He tried backpedaling, calling it a clerical mix-up with another unit. Too late \u2014 I'd already filed in small claims with the timestamps and the lease. The judge read the carpet line item out loud, looked at the hardwood photos, and asked him directly where exactly this carpet went. He had no answer. Thirty days later a check arrived for eighteen hundred dollars, three times the deposit, with a one-line note: no explanation required.",
+      "shots": [
+        {
+          "phrase": "tried to keep our whole security deposit",
+          "query": "security deposit paperwork",
+          "image_url": "https://pixabay.com/get/g30cb1198125a5b4f913436db51b0db12da4d3b9a94fc399247337e957dc5f40d428bd3df9e507270d166e4f832e5d9ed78f9b15249a10b35c1727b251a66a725_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "hardwood floors under every square foot",
+          "query": "hardwood floor apartment",
+          "image_url": "https://pixabay.com/get/g41dc43ad21ef07c13de2531a97086bc435106a7f76e9fe5ba2079a18ecc0ed0061667bd7dd3174a13af3049be6372212c019994e3253fcbdbcb67b90ccff73b8_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "photographed every room, every wall, every floor plank",
+          "query": "person photographing empty apartment",
+          "image_url": "https://images.pexels.com/photos/7414962/pexels-photo-7414962.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "six hundred dollars for carpet replacement",
+          "query": "itemized deduction invoice",
+          "image_url": "https://pixabay.com/get/gf6d32a478f31c75719c7fb23da898a6e07a0e94826daab78d9a3a24a9c879acc590b389331959cda7588b9255b6d32d9ddb6be0ef7df50db8b08b1aa8b6d819a_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "bad-faith withholding pays triple damages",
+          "query": "tenant law document",
+          "image_url": "https://pixabay.com/get/gb78627bfc975edf26d6cb01b4e053d5641a667047f89ef2005bbae1fb7a5a3e7c2efce58df52b729382c6f8381d5465ff10652db9af13c12e637be93ba940481_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "filed in small claims with the timestamps and the lease",
+          "query": "small claims court filing",
+          "pin_query": "Small Claims Court",
+          "pin_context": "court legal system justice building",
+          "news_query": "Small Claims Court",
+          "news_angle": "Small Claims Court where a tenant successfully sued their landlord for illegally withholding a security deposit.",
+          "image_url": "https://pixabay.com/get/g05ae0ae4205f7651bd64e7a823062f7ae74505a24c381b0849c7888070f5ff7adfdcf5af86a8533d7508128737aed6e37001e1631c8a7ef4ec1d9494faada08c_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "judge read the carpet line item out loud",
+          "query": "courtroom judge bench",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Sketch_of_an_overview_of_the_courtroom_that_includes_the_judges_bench_and_the_defense_table._24.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "a check arrived for eighteen hundred dollars",
+          "query": "mailed check envelope",
+          "image_url": "https://pixabay.com/get/g10fe527e91a2f4dace0992617f2e1566a506734223d0528ae8314f6cffec8a9ee4ac4c9ce24d4bce733a815afa511952c75a4977628ad76284d7e3f5b747097b_1280.jpg",
+          "media_origin": "self_fill"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "tried to keep our whole security deposit",
+          "text": "DEPOSIT THEFT",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "hardwood floors under every square foot",
+          "text": "NO CARPET EVER",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "bad-faith withholding pays triple damages",
+          "text": "TRIPLE DAMAGES",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "He had no answer",
+          "text": "CAUGHT",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "a check arrived for eighteen hundred dollars",
+          "text": "$1,800 CHECK",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "prorevenge",
+        "landlord",
+        "tenant",
+        "securitydeposit",
+        "reddit",
+        "storytime",
+        "rentersrights",
+        "karma",
+        "smallclaimscourt",
+        "apartment",
+        "shorts",
+        "fyp"
+      ],
+      "music_vibe": "dry landlord tension into courtroom payoff",
+      "bottom_theme": "auto"
+    },
+    "06_kiosk-remembered-her.json": {
+      "subreddit": "entitledparents",
+      "slug": "kiosk-remembered-her",
+      "title": "The Kiosk Remembered Her From Last Time",
+      "script": "A mom at the trampoline park shoved three families out of the safety-waiver line so her son could jump first, announcing they come here every week like that skipped the rules. I was the front-desk teenager stuck holding the line, and the park's insurance is clear: every child completes the harness check, no exceptions, no regulars, no excuses. She argued for ten straight minutes while her son bounced on a trampoline he wasn't cleared for yet. Then the new check-in kiosk, installed after her last two visits ended in a banned account, flagged her photo ID under a completely different kid's name \u2014 the front desk had upgraded to facial recognition that spring, specifically because of repeat troublemakers. Security walked over before I said a single word. She tried explaining it was a sibling's account, loudly, to a line of people she had personally cut. The manager didn't blink \u2014 banned families don't get sibling accounts. She left empty-handed, past everyone she'd shoved.",
+      "shots": [
+        {
+          "phrase": "shoved three families out of the safety-waiver line",
+          "query": "crowded waiting line",
+          "image_url": "https://pixabay.com/get/g04661c13e244b651d740d2f5b0b62ed9a1afa160ad336c1e3321f7cb73c3da632be8b956eace541d2e5c5819901b126621f7bc4b16779d37d00fe9375eb79fb2_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "every child completes the harness check, no exceptions",
+          "query": "trampoline park safety harness",
+          "image_url": "https://pixabay.com/get/gd4196db8b4e1a6cdab1d5325b329fe71cb6af8e2b689b7e28c7fc403831a21606223e7e4068e96aaf8fef88a5568a37d76090ec542be460ab8f7230707d674ac_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "bounced on a trampoline he wasn't cleared for yet",
+          "query": "kid jumping trampoline park",
+          "image_url": "https://pixabay.com/get/g341142489fa95f7c3ca725391d7ca4a26f171df7047b4e33948e23e0d9649438d6aeb4f499d8da0bc85daab69cb6a07c30449e0964d97da5c91e38569c056ec0_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "the new check-in kiosk",
+          "query": "self check-in kiosk screen",
+          "image_url": "https://pixabay.com/get/g12227352db0dad339f806106505c5c6f1dcab48bc7c9c830c9b122cf3466625b57226c7a6aac9a846db38f84d19bf0bdb012440d762e02286d2346fd25b2c125_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "flagged her photo ID under a completely different kid's name",
+          "query": "id badge scanner alert"
+        },
+        {
+          "phrase": "facial recognition that spring",
+          "query": "facial recognition camera",
+          "image_url": "https://pixabay.com/get/ga37c31facd4c3868e4cf3e34512cf1f381674860bcab57ca7680bb756895abc9873a56d3073ddc531369121b32280fee59677bfcb5d6f7361c0cf9016477ce5b_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "Security walked over before I said a single word",
+          "query": "security guard walking",
+          "image_url": "https://live.staticflickr.com/3070/2504049318_457aeffd9e.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "banned families don't get sibling accounts",
+          "query": "manager talking front desk",
+          "image_url": "https://pixabay.com/get/g4c2b99bae2f53573c0b066db2bc051c16744cb4500d35d96069c92daa0d593ab77ceefa13fd094b30d10533e2f970e5287371d1e137c7693639f134dd6a53aaa_1280.jpg",
+          "media_origin": "self_fill"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "shoved three families out of the safety-waiver line",
+          "text": "LINE CUTTER",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "no exceptions, no regulars, no excuses",
+          "text": "NO EXCEPTIONS",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "flagged her photo ID under a completely different kid's name",
+          "text": "BUSTED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "Security walked over",
+          "text": "SECURITY",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "banned families don't get sibling accounts",
+          "text": "STILL BANNED",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "entitledparents",
+        "trampolinepark",
+        "karma",
+        "reddit",
+        "storytime",
+        "banned",
+        "facialrecognition",
+        "parenting",
+        "viral",
+        "shorts",
+        "fyp",
+        "funny"
+      ],
+      "music_vibe": "playground tension into busted payoff",
+      "bottom_theme": "auto"
+    }
+  }
+}
