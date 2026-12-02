@@ -1,0 +1,39 @@
+{
+ "slug": "fakecall",
+ "lines": [
+  "A man joined a video call with his boss and his coworkers, and every single person on it was fake.",
+  "He got an email asking for a secret payment and smelled a scam, but the faces and voices on the call looked real.",
+  "So he wired out twenty five million dollars of his company's money, one transfer after another.",
+  "But every face was made by a computer from old videos, and he only found out when he asked head office.",
+  "So a face and a voice on a screen no longer prove who is calling. What would you ask to know it is really them?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.330958
+  ],
+  [
+   5.330958,
+   11.140540999999999
+  ],
+  [
+   11.140540999999999,
+   15.749416
+  ],
+  [
+   15.749416,
+   20.988083
+  ],
+  [
+   20.988083,
+   27.511291
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
