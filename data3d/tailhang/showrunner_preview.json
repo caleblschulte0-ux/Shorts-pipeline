@@ -1,0 +1,115 @@
+{
+  "score": 70,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All imagery is rendered 3D in one consistent style (plane, chute, jumpers, knife, stopwatch), and every piece belongs to the story; no stock or AI photo appears in hook@0.3 through payoff@-0.4."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data hangs under the snagged canopy in hook@0.3 and cuts the coloured lines with the hook knife in seg2:start to seg2:end. He is only a bystander on the tiled floor in seg0:mid and seg1:mid, which is not most of the video."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a lone number. 'Fifty seconds' is a stopwatch sweeping beside the lines being cut (seg2:start to seg2:end), and 'thirteen jumpers' are drawn as figures leaping out (seg1:mid)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Every beat has motion: the canopy flaps in seg0, jumpers leap in seg1, the stopwatch sweeps and lines drop away in seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Frames are full bleed with sky, the plane and a ground plane. seg2:end has a lot of empty sky above Data, but it is lit sky with clouds, not dead black."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook text and karaoke captions are bold white on dark outline and readable. Stopwatch numerals in seg2:mid are clear, and the 'HOOK KNIFE NOT REQUIRED' sign in payoff@-1.8 reads at phone size."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 88
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.008,
+    "effective_fps": 23.8,
+    "max_dup_run": 3,
+    "measured": true,
+    "frozen_ratio": 0.003,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 3,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.0,
+    "max_dup_at_s": 21.58,
+    "duration_s": 29.46
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "incoherent_staging",
+    "visible_evidence": "In seg0:start Data stands on a checkered tile floor in front of an open plane door while a red line runs to an octagon ring on the wing. In seg0:mid a loose orange canopy floats beside him. Nothing shows the reserve handle catching and the chute wrapping the tail. He looks like he is standing on the ground at 15,000 ft, talking to camera.",
+    "root_cause": "The beat was staged as Data beside a static plane on the scene's ground plane instead of in the air. The cause-and-effect (handle snags on the wing, canopy deploys, wraps the tail) is not animated as one readable chain, and Data is a narrator, not the jumper it happens to.",
+    "repair_goal": "Stage it in the air with no floor visible. Data exits the door, and his reserve handle visibly hooks on the wing strut and rips out. The canopy blooms behind him and wraps the tail in one continuous arc, ending with Data jerked to a hang under the tail. That way the hook's picture is BUILT by this beat."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "The plane, the red handle line and a floating canopy are made of the subject, but the snag-and-wrap chain is not shown. Data stands on a tiled floor, which reads as a set, not the sky."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Real jumpers leap past the canopy wrapped on the tail, which sells 'thirteen jumpers leapt past'. The pitch-up is not visible, the foreground jumpers are motion-blurred blobs, and Data stands on the ground watching."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Eleven tagged suspension lines are cut one by one with a hook knife as a stopwatch sweeps toward 50. The subject's own physics carries both numbers."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "Data on the airfield holding the knife beside a 'HOOK KNIFE NOT REQUIRED' sign. The safe landing is never shown, and the sign does the work a picture should."
+    }
+  ],
+  "one_line": "Strong knife-and-stopwatch beat and a clear hook, but seg0 and seg1 put Data on a floor at 15,000 ft as a bystander, and the payoff is a signpost instead of the landing.",
+  "problems": [
+    "seg0: Data stands on a checkered tile floor in front of the plane door. The reserve handle snagging and the canopy wrapping the tail are not shown as one chain, and the canopy just floats in seg0:mid.",
+    "seg1: Data watches from the ground while blurry jumper figures cross the foreground (seg1:end). The 'plane pitched up and slowed' is not visible.",
+    "The hook and seg0/seg1 show a tiled ground plane under a plane said to be three miles up, which breaks the altitude premise.",
+    "closing: the safe landing is never shown. The payoff is a static sign reading 'HOOK KNIFE NOT REQUIRED' with Data holding the knife, so the release and fall that resolve the story are missing.",
+    "seg2:end: Data drifts in open sky with the plane gone, but the moment he falls free is not marked as the 'whoa'."
+  ],
+  "fixes": [
+    "Restage seg0 in the air: Data exits, the handle catches on the wing strut, the canopy blooms and wraps the tail, and Data ends hanging. Hide the floor.",
+    "seg1: tilt the plane nose-up visibly, show Data hanging under the tail as jumpers stream past him, and keep the jumpers sharp enough to count.",
+    "Remove or replace the tiled ground plane in every airborne scene with clouds and haze below.",
+    "closing: show the last line parting, Data dropping clear, his main canopy opening and a landing on the airfield. Then bring the sign in as a beat after he lands.",
+    "Let the payoff in seg2:end land harder: the last line snaps, the stopwatch freezes at 50, and Data drops away from the plane."
+  ]
+}

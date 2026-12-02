@@ -1,0 +1,39 @@
+{
+ "slug": "tailhang",
+ "lines": [
+  "A skydiver's parachute snagged on the plane's tail nearly three miles up and left the jumper hanging underneath.",
+  "But nobody pulled it: the spare chute's handle caught on the wing on the way out, and it wrapped around the tail.",
+  "So the plane pitched up and slowed, and thirteen other jumpers leapt out past the one left hanging.",
+  "But the skydiver was carrying a small hook knife, and cut through eleven lines with it in fifty seconds.",
+  "So the skydiver fell free and landed safely, and that knife is not even required gear. Would you jump without one?"
+ ],
+ "windows": [
+  [
+   0.0,
+   6.0937920000000005
+  ],
+  [
+   6.0937920000000005,
+   11.642042
+  ],
+  [
+   11.642042,
+   16.781084
+  ],
+  [
+   16.781084,
+   22.034167
+  ],
+  [
+   22.034167,
+   28.729584
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
