@@ -136,7 +136,7 @@ def cash(name, loc=(0, 0, 0), s=1.0, parent=None):
     return _put(root, loc, parent=parent)
 
 
-def phone(name, who, s=1.0, masked=True):
+def phone(name, who, s=1.0, masked=True, name_top=False):
     """a phone with a video call on it: a dark slab, a lit screen, the caller's head on it, the name, a green and a
     red button. Faces local -Y; origin at its centre. Returns dict(root, mask, dummy)"""
     root = _E(name); w, h = 0.2 * s, 0.38 * s
@@ -146,7 +146,7 @@ def phone(name, who, s=1.0, masked=True):
     d = dummy(name + " dummy", who, r * 0.78); _put(d, hp, 0.0, (1, 0.34, 1), parent=root)
     m = face_mask(name + " face", who, r) if masked else None
     if m: _put(m, hp, 0.0, (1, 0.34, 1), parent=root)
-    pl, _ = _board(name + " name", [who[0]], w=w * 0.7, h=0.06 * s, sizes=[0.042 * s], th=0.006 * s); _put(pl, (0, -0.05 * s, -h * 0.22), parent=root)
+    pl, _ = _board(name + " name", [who[0]], w=w * 0.7, h=0.06 * s, sizes=[0.042 * s], th=0.006 * s); _put(pl, (0.05 * s, -0.03 * s, h * 0.5 + 0.04 * s) if name_top else (0, -0.05 * s, -h * 0.22), parent=root)
     for sx, col in ((-1, "#2FA84F"), (1, "#D0201A")): K.cyl(f"{name} button {col}", (sx * w * 0.24, -0.008 * s, -h * 0.36), 0.026 * s, 0.008 * s, _mat(f"call button {col}", col, rough=0.4, emit=0.6), rot=(RAD(90), 0, 0), parent=root, v=20)
     return dict(root=root, mask=m, dummy=d, head=Vector(hp), r=r)
 
@@ -170,14 +170,13 @@ def shot1():
     t_off = 0.2; masks = []
     for k, who in enumerate(PEOPLE):
         m = face_mask(f"face {who[0]}", who, 0.14); p0 = W(sc["heads"][k]); _put(m, tuple(p0), yaw, SC); m.rotation_mode = 'XYZ'; masks.append(m)
-        tp = 0.0 if k == 0 else t_off + 0.03 * k + 0.02
-        if k == 0: [setattr(x, "hide_render", True) for x in _tree(sc["real"][k])]
-        else: s.appear(sc["real"][k], tp, show=False); s.appear(sc["fake"][k], tp)
+        tp = t_off + 0.03 * k + 0.09
+        s.appear(sc["real"][k], tp, show=False); s.appear(sc["fake"][k], tp)
     catch = s.hand_point("R", (0.4, 0.95, -0.85), 0.0)
     for k, m in enumerate(masks):
         p0 = m.location.copy(); td = t_off + 0.03 * k
         if k == 0:                                         # the boss's face comes off the screen and he catches it
-            slip = p0 + Vector((0.05, 0, -0.12)) + (s.C - p0).normalized() * 0.06
+            slip = p0 + Vector((0.03, 0, -0.03)) + (s.C - p0).normalized() * 0.05
             s.move(m, [(0.0, tuple(slip), (-12, 22, yaw)), (td, tuple(slip + Vector((0, 0, -0.03))), (-14, 26, yaw)), (td + 0.07, tuple(p0 + (s.C - p0).normalized() * 0.3 + Vector((0, 0, -0.08))), (-25, 0, yaw)), (td + 0.2, tuple(catch + Vector((0, 0, 0.1))), (0, 0, yaw + 8))], ease=False)
             for f in range(1, s.NF + 1):                    # off the screen it is the size of a face in his hand
                 u = D._ease(((f - 1) / D.FPS - s.T(td + 0.05)) / max(1e-6, s.T(0.15))); m.scale = (SC * (1 - 0.42 * u),) * 3; m.keyframe_insert("scale", frame=f)
@@ -193,47 +192,57 @@ def shot1():
 
 
 def shot2():
-    """his desk by day: he holds the printed email, SECRET PAYMENT with a red SCAM? on it; then the laptop beside
-    him lights up with four familiar faces, and he drops the email in the bin and gives the call a thumbs up"""
+    """his desk by day: the email is open on a big laptop, SECRET PAYMENT from the boss, and he slaps a red SCAM?
+    tag on it; then the call rings in on the same screen, four familiar faces, and he pulls his tag off, drops it
+    in the bin and gives the call a thumbs up"""
     s = D.Shot(globals(), "email_desk")
     s.room(floor="laminate_floor_02", tint="#E9E2D0", w=(-2.0, 2.6), d=(-3.6, 2.2), h=1.8, window=(0.6, 2.2), sky="day", sun_az=-140, lamp=160.0, floor_tile=1.3)
-    s.hero(u=0.38, height=0.42, face_v=0.56, cam_h=0.6)
-    hp = s.hand_point("R", (0.3, 0.9, -0.6), 0.0); top = hp.z - 0.02
-    wood = FX.ph_mat("wood_floor", scale=0.6, name="desk wood"); dx, dy = hp.x + 0.24, hp.y + 0.2
-    K.box("desk top", (dx, dy, top - 0.02), (0.8, 0.56, 0.04), wood, bev=0.008)
+    s.hero(u=0.22, height=0.42, face_v=0.56, cam_h=0.6)
+    hp = s.hand_point("R", (0.3, 0.9, -0.6), 0.0); top = hp.z - 0.06; LS = 1.25
+    lx, ly = hp.x + 0.27, hp.y + 0.3
+    wood = FX.ph_mat("wood_floor", scale=0.6, name="desk wood")
+    K.box("desk top", (lx + 0.03, ly - 0.02, top - 0.02), (0.86, 0.62, 0.04), wood, bev=0.008)
     for sx in (-1, 1):
-        for sy in (-1, 1): K.box("desk leg", (dx + sx * 0.36, dy + sy * 0.24, (top - 0.04) / 2), (0.04, 0.04, top - 0.04), DARK(), bev=0.004)
-    s.model("potted_plant_02", at=(dx + 1.0, dy + 0.9, 0)); s.model("wooden_bookshelf_worn", at=(-1.0, 2.0, 0), yaw=0)
-    # the laptop: dark until the call comes in
-    lp = _E("laptop"); al = STEEL()
+        for sy in (-1, 1): K.box("desk leg", (lx + 0.03 + sx * 0.39, ly - 0.02 + sy * 0.27, (top - 0.04) / 2), (0.04, 0.04, top - 0.04), DARK(), bev=0.004)
+    s.model("potted_plant_02", at=(lx + 1.0, ly + 0.9, 0)); s.model("wooden_bookshelf_worn", at=(-1.0, 2.0, 0), yaw=0)
+    lp = _E("laptop"); al = STEEL(); wh = _mat("mail white", "#FFFFFF", rough=0.5, emit=0.5)
     K.box("laptop base", (0, 0, 0.012), (0.5, 0.34, 0.024), al, bev=0.006, parent=lp); K.box("laptop keys", (0, -0.03, 0.026), (0.42, 0.2, 0.004), DARK(), bev=0.0, parent=lp)
-    lid = _E("laptop lid"); K.box("laptop lid back", (0, 0.012, 0.19), (0.5, 0.016, 0.38), al, bev=0.006, parent=lid); K.box("laptop screen off", (0, 0.002, 0.19), (0.46, 0.006, 0.34), _mat("screen black", "#0B0D11", rough=0.2), bev=0.0, parent=lid)
+    lid = _E("laptop lid"); K.box("laptop lid back", (0, 0.012, 0.19), (0.5, 0.016, 0.38), al, bev=0.006, parent=lid)
+    # the email on the screen
+    em = _E("email"); em.parent = lid
+    K.box("email page", (0, -0.002, 0.19), (0.46, 0.006, 0.34), _mat("email page", "#F4F2EA", rough=0.5, emit=0.55), bev=0.0, parent=em)
+    K.box("email header", (0, -0.006, 0.33), (0.46, 0.004, 0.06), _mat("mail blue", "#2463C4", rough=0.5, emit=0.6), bev=0.0, parent=em)
+    K.box("email envelope", (-0.185, -0.01, 0.33), (0.05, 0.004, 0.034), wh, bev=0.002, parent=em)
+    K.text("email header words", "NEW EMAIL", (0.03, -0.01, 0.315), 0.036, (RAD(90), 0, 0), wh, extrude=0.002, parent=em)
+    ink = _mat("board ink #0C0C0C", "#0C0C0C", rough=0.6)
+    for wd, z, sz in (("FROM: THE BOSS", 0.27, 0.026), ("SECRET", 0.215, 0.054), ("PAYMENT", 0.148, 0.054)): K.text("email " + wd, wd, (0, -0.007, z), sz, (RAD(90), 0, 0), ink, extrude=0.002, parent=em)
+    # the call that comes in over it
     on = _E("laptop call"); on.parent = lid
-    K.box("laptop screen on", (0, -0.002, 0.19), (0.46, 0.006, 0.34), _mat("laptop call glow", "#27364E", rough=0.4, emit=0.6), bev=0.0, parent=on)
-    faces = []
+    K.box("laptop screen on", (0, -0.004, 0.19), (0.46, 0.006, 0.34), _mat("laptop call glow", "#27364E", rough=0.4, emit=0.6), bev=0.0, parent=on)
     for k, who in enumerate(PEOPLE):
         x = -0.115 + 0.23 * (k % 2); z = 0.275 - 0.165 * (k // 2)
-        K.box(f"laptop tile {k}", (x, -0.006, z), (0.215, 0.004, 0.15), _mat(f"tile {('#5E86B8', '#C99A5A', '#6FA58A', '#9A86C2')[k]}", ("#5E86B8", "#C99A5A", "#6FA58A", "#9A86C2")[k], rough=0.6, emit=0.9), bev=0.0, parent=on)
-        f = face_mask(f"laptop face {who[0]}", who, 0.05); _put(f, (x, -0.026, z + 0.005), 0.0, (1, 0.4, 1), parent=on); faces.append(f)
-    _put(lid, (0, 0.16, 0.02), parent=lp); lid.rotation_euler = (RAD(-14), 0, 0)
-    lyaw = _to_lens(s, (dx - 0.05, dy, top)); _put(lp, (dx - 0.07, dy - 0.02, top), lyaw, 1.0)
-    t_call = 0.44
-    s.appear(on, t_call); s.glow(Vector((dx - 0.1, dy - 0.5, top + 0.35)), power=14.0, col=(0.75, 0.86, 1.0), keys=[(0.0, 0.0), (t_call, 0.0), (t_call + 0.03, 1.0), (1.0, 1.0)], r=0.3, name="laptop light")
-    # the email in his other hand, and the bin it goes in
-    em, _ = _board("email", ["FROM: THE BOSS", "SECRET", "PAYMENT", " "], w=0.3, h=0.26, sizes=[0.022, 0.044, 0.044, 0.05], th=0.008)
-    K.box("email header", (0, -0.005, 0.155), (0.3, 0.008, 0.05), _mat("mail blue", "#2463C4", rough=0.5), bev=0.004, parent=em); K.text("email header words", "NEW EMAIL", (0.02, -0.011, 0.143), 0.028, (RAD(90), 0, 0), _mat("mail white", "#FFFFFF", rough=0.5), extrude=0.002, parent=em)
-    K.box("email envelope", (-0.115, -0.011, 0.155), (0.04, 0.004, 0.028), _mat("mail white", "#FFFFFF", rough=0.5), bev=0.002, parent=em)
-    st, _ = _board("scam stamp", ["SCAM?"], w=0.18, h=0.066, sizes=[0.044], col="#F6F4EC", ink="#C8140E", th=0.006); _put(st, (0.04, -0.008, -0.092), parent=em); st.rotation_euler = (0, RAD(-12), 0)
-    em.rotation_mode = 'XYZ'; eyaw = _to_lens(s, s.hand_point("L", (0.6, 0.5, -0.45), 0.0)); em.rotation_euler = (0, 0, RAD(eyaw))
-    binp = s.hand_point("L", (0.5, 0.75, -1.0), 0.0); bx, by = binp.x - 0.02, binp.y + 0.3
-    bn = _E("waste bin"); K.cyl("bin wall", (0, 0, 0.12), 0.11, 0.24, _mat("bin grey", "#5B626B", rough=0.5, metal=0.4), parent=bn, v=24); K.cyl("bin dark", (0, 0, 0.236), 0.1, 0.012, _mat("bin inside", "#101214", rough=0.9), parent=bn, v=24, bev=0.0); _put(bn, (bx, by, 0))
-    t_drop = 0.62
-    s.handle(em, [(0.0, (0.6, 0.5, -0.45)), (0.3, (0.62, 0.5, -0.38)), (t_drop, (0.45, 0.8, -0.45))], side="L", back=0.3, under=0.14)
-    a = s.hand_point("L", (0.45, 0.8, -0.45), 0.0) + Vector((0, 0, 0.14))
-    s.fall(em, tuple(a), (bx, by, 0.2), t_drop + 0.01, t_drop + 0.1, spin=(60, 30, 20))
-    s.appear(em, t_drop + 0.1, show=False)
-    s.act([(0.02, "look", em), (0.08, "worried"), (0.26, "wry"), (t_call + 0.03, "look", lid), (t_call + 0.1, "surprised"), (t_drop + 0.02, "happy"), (0.76, "thumbs_up"), (0.9, "look", "lens")])
-    s.happens("at a sunny office desk he frowns at a printed email that reads FROM: THE BOSS, SECRET PAYMENT with a red SCAM? stamped on it; the laptop beside him lights up with a video call of four smiling coworkers, and he drops the email in the waste bin and gives the call a thumbs up", _meshes(em) + _meshes(on)[:8] + _meshes(bn), 0.0, 0.9, moves=_meshes(em) + _meshes(on))
+        K.box(f"laptop tile {k}", (x, -0.008, z), (0.215, 0.004, 0.15), _mat(f"tile {('#5E86B8', '#C99A5A', '#6FA58A', '#9A86C2')[k]}", ("#5E86B8", "#C99A5A", "#6FA58A", "#9A86C2")[k], rough=0.6, emit=0.9), bev=0.0, parent=on)
+        f = face_mask(f"laptop face {who[0]}", who, 0.05); _put(f, (x, -0.028, z + 0.005), 0.0, (1, 0.4, 1), parent=on)
+    _put(lid, (0, 0.16, 0.02), parent=lp); lid.rotation_euler = (RAD(-10), 0, 0)
+    lyaw = _to_lens(s, (lx, ly, top + 0.3)); _put(lp, (lx, ly - 0.2, top), lyaw, LS)
+    bpy.context.view_layer.update()
+    t_slap, t_call, t_peel, t_drop = 0.16, 0.46, 0.6, 0.72
+    s.appear(em, t_call, show=False); s.appear(on, t_call)
+    s.flash(lid.matrix_world @ Vector((0, -0.3, 0.2)), t_call, power=30.0, col=(0.7, 0.85, 1.0), dur=0.4, r=0.3, name="call light"); s.shake(t_call, amp=0.006, dur=0.2)
+    # his tag: in his hand, onto the email, off again, into the bin
+    st, _ = _board("scam tag", ["SCAM?"], w=0.3, h=0.11, sizes=[0.075], col="#F6F4EC", ink="#C8140E", th=0.01)
+    K.box("scam tag edge", (0, 0.002, 0), (0.33, 0.008, 0.14), RED(), bev=0.004, parent=st)
+    st.rotation_mode = 'XYZ'; st.rotation_euler = (RAD(-10), RAD(-8), RAD(lyaw))
+    on_scr = lid.matrix_world @ Vector((-0.07, -0.03, 0.058)); hold = (0.6, 0.6, -0.35)
+    binp = Vector((hp.x + 0.06, hp.y - 0.14, 0))
+    bn = _E("waste bin"); K.cyl("bin wall", (0, 0, 0.12), 0.11, 0.24, _mat("bin grey", "#5B626B", rough=0.5, metal=0.4), parent=bn, v=24); K.cyl("bin dark", (0, 0, 0.236), 0.1, 0.012, _mat("bin inside", "#101214", rough=0.9), parent=bn, v=24, bev=0.0); _put(bn, tuple(binp), 0.0, 0.8)
+    s.handle(st, [(0.0, hold), (t_slap - 0.07, (0.3, 0.7, -0.2)), (t_slap, on_scr), (t_peel, on_scr), (t_peel + 0.07, hold), (t_drop, (0.9, 0.3, -0.6))], side="R", back=0.3, under=0.0)
+    a_ = s.hand_point("R", (0.9, 0.3, -0.6), 0.0)
+    s.fall(st, tuple(a_), (binp.x, binp.y, 0.16), t_drop + 0.01, t_drop + 0.12, spin=(70, 20, 30))
+    s.appear(st, t_drop + 0.13, show=False)
+    s.flash(on_scr + Vector((0, -0.2, 0)), t_slap, power=20.0, col=(1.0, 0.3, 0.2), dur=0.25, r=0.15, name="slap light")
+    s.act([(0.02, "look", lid), (0.06, "worried"), (t_slap + 0.06, "wry"), (0.34, "look", "lens"), (t_call + 0.02, "look", lid), (t_call + 0.07, "surprised"), (t_peel + 0.04, "happy"), (t_drop + 0.02, "look", bn), (0.86, "thumbs_up"), (0.92, "look", "lens")])
+    s.happens("at a sunny office desk a big laptop shows an email that reads NEW EMAIL, FROM: THE BOSS, SECRET PAYMENT, and he slaps a red SCAM? tag onto it; then a video call of four smiling coworkers rings in on the same screen, and he pulls his SCAM? tag off, drops it in the waste bin and gives the call a thumbs up", _meshes(st) + _meshes(em)[:6] + _meshes(on)[:8] + _meshes(bn), 0.0, 0.95, moves=_meshes(st) + _meshes(on))
     return s.done()
 
 
@@ -349,22 +358,26 @@ def shot5():
     s.hero(u=0.3, height=0.42, face_v=0.56, cam_h=0.6)
     s.model("sofa_02", at=(0.1, 1.45, 0), yaw=0); s.model("potted_plant_01", at=(1.75, 1.6, 0))
     on = (0.3, 0.95, 0.05); P = s.hand_point("R", on, 0.0) + Vector((0.07, 0.0, 0.0)); SZ = 1.7
-    ph = phone("mom phone", MOM, SZ, masked=False); yb = _to_lens(s, P)
+    ph = phone("mom phone", MOM, SZ, masked=False, name_top=True); yb = _to_lens(s, P)
     root_p = P - Matrix.Rotation(RAD(yb), 3, 'Z') @ ph["head"]; _put(ph["root"], tuple(root_p), yb)
     top = root_p.z - 0.38 * SZ / 2
     K.cyl("side table top", (root_p.x, root_p.y + 0.06, top - 0.015), 0.3, 0.03, FX.ph_mat("wood_floor", scale=0.5, name="table wood"), v=40); K.cyl("side table leg", (root_p.x, root_p.y + 0.06, (top - 0.03) / 2), 0.03, top - 0.03, DARK(), v=16); K.cyl("side table foot", (root_p.x, root_p.y + 0.06, 0.012), 0.18, 0.024, DARK(), v=32)
     K.box("phone prop", (root_p.x, root_p.y + 0.07, top + 0.2), (0.12, 0.05, 0.4), DARK(), bev=0.006)
     m = face_mask("mom face", MOM, ph["r"]); m.rotation_mode = 'XYZ'; _put(m, tuple(P), yb, (1, 0.34, 1))
     t_pull = 0.36
-    s.handle(m, [(0.0, Vector(P)), (t_pull, Vector(P)), (t_pull + 0.16, (0.75, 0.25, -0.75)), (1.0, (0.75, 0.25, -0.7))], side="R", back=None, under=0.0)
+    t_toss = 0.74; away = (0.8, 0.1, -1.0)
+    s.handle(m, [(0.0, Vector(P)), (t_pull, Vector(P)), (t_pull + 0.16, away), (t_toss, away)], side="R", back=0.3, under=0.0)
+    a_ = s.hand_point("R", away, 0.0); s.fall(m, tuple(a_), (a_.x + 0.3, a_.y + 0.05, 0.1), t_toss + 0.01, t_toss + 0.12, spin=(-70, 20, 40), bounce=0.04)
+    fk, _ = _board("mom fake", ["FAKE"], w=0.3, h=0.11, sizes=[0.075], col="#F6F4EC", ink="#C8140E", th=0.01)
+    fp = Vector(P) + Vector((0, 0, -0.2)) + (s.C - Vector(P)).normalized() * 0.06; _put(fk, tuple(fp), yb); s.appear(fk, t_pull + 0.2); s.shake(t_pull + 0.2, amp=0.008, dur=0.25)
     for f in range(1, s.NF + 1):                              # off the glass it is a whole face again, not a picture
         u = D._ease(((f - 1) / D.FPS - s.T(t_pull)) / max(1e-6, s.T(0.14))); m.scale = (1, 0.34 + 0.66 * u, 1); m.keyframe_insert("scale", frame=f)
     s.glow(Vector((P.x - 0.1, P.y - 0.5, P.z + 0.1)), power=10.0, col=(0.8, 0.88, 1.0), r=0.3, name="phone light")
     s.flash(Vector((P.x, P.y - 0.3, P.z)), t_pull + 0.08, power=24.0, col=(1.0, 0.3, 0.25), dur=0.4, r=0.2)
     cd, _ = _board("ask card", ["ASK WHAT ONLY", "SHE WOULD KNOW"], w=0.62, h=0.22, sizes=[0.06, 0.06], th=0.012)
     cp = s.air(0.62, 0.84, (P - s.C).length); _put(cd, tuple(cp), _to_lens(s, cp)); s.appear(cd, 0.66)
-    s.act([(0.02, "look", ph["root"]), (0.07, "happy"), (0.2, "wave"), (t_pull + 0.1, "look", ph["dummy"]), (t_pull + 0.16, "alarmed"), (0.62, "look", m), (0.72, "look", cd), (0.8, "worried"), (0.9, "look", "lens")])
-    s.happens("in a warm living room a big phone on the table shows MOM calling, a grey-haired woman in glasses; he takes hold of her face and it comes away in his hand like a mask, a grey machine head with a red lens is under it on the screen, and a card appears reading ASK WHAT ONLY SHE WOULD KNOW", _meshes(m)[:6] + _meshes(ph["root"])[:8] + _meshes(cd), 0.0, 0.9, moves=_meshes(m))
+    s.act([(0.02, "look", ph["root"]), (0.07, "happy"), (0.2, "wave"), (t_pull + 0.1, "look", ph["dummy"]), (t_pull + 0.16, "alarmed"), (0.6, "look", m), (0.7, "look", cd), (t_toss + 0.04, "determined"), (0.9, "look", "lens")])
+    s.happens("in a warm living room a big phone on the table shows MOM calling, a grey-haired woman in glasses; he takes hold of her face and it comes away in his hand like a mask, a grey machine head with a red lens is under it on the screen, a red FAKE tag comes up on the phone, he throws the face down, and a card appears reading ASK WHAT ONLY SHE WOULD KNOW", _meshes(m)[:6] + _meshes(ph["root"])[:8] + _meshes(cd) + _meshes(fk), 0.0, 0.95, moves=_meshes(m))
     return s.done()
 
 
