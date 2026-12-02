@@ -1,0 +1,89 @@
+{
+ "slug": "power-plants-keep-getting-dirtier-except-america-s",
+ "brief": {
+  "belief": "People think all major economies are steadily increasing their power‑plant carbon output.",
+  "surprise": "China now emits far more from power plants than the rest of the world combined, while U.S. emissions have actually dropped.",
+  "stakes": "More emissions mean faster climate change, affecting economies, health, and future generations; the shift in leaders shows where policy and technology can make a difference.",
+  "visual_proof": "A single side‑by‑side bar chart showing 2024 power‑plant CO2e: World total, China alone, and United States, with China’s bar taller than the combined rest.",
+  "promise": "Which country is now the biggest polluter from power plants, and what does the U.S. trend tell us?",
+  "payoff": "Viewers realize the emissions race has been hijacked by China and that the U.S. is actually pulling back, highlighting where climate action can be most impactful.",
+  "hook": "Imagine one nation out‑producing the rest of the world’s power‑plant emissions.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I grew up thinking every big country was polluting more every year."
+   },
+   {
+    "angle": "reversal",
+    "line": "What if the biggest polluter isn’t the U.S. anymore?"
+   },
+   {
+    "angle": "scale",
+    "line": "Imagine one nation out‑producing the rest of the world’s power‑plant emissions."
+   },
+   {
+    "angle": "mystery",
+    "line": "The data hides a surprising turn in America’s carbon story."
+   },
+   {
+    "angle": "consequence",
+    "line": "These shifts could decide how fast our climate crisis worsens."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 10,
+   "hook": 12,
+   "arc": 8,
+   "factual": 12,
+   "visual_proof": 8,
+   "payoff": 7,
+   "voice": 4
+  },
+  "total": 61,
+  "fatal": [],
+  "weakest": "arc",
+  "note": "Add a stronger narrative arc that links the facts into a clear story rather than a list of statistics, e.g., show why China's rise matters and how the US turnaround is a hopeful contrast.",
+  "fp": "964c498da4342e99"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Power plants are cooking the planet, and one country is running away with it.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Power plants worldwide now put out 15,486 megatonnes of carbon a year, nearly four times what they did in 1972.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Power plant carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.PI.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "China alone makes 6,578 megatonnes, more than the next four countries put together.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Power plant carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.PI.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "That is because China started at just 140.2 megatonnes in 1972, and has since grown about forty-seven times over.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Power plant carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.PI.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "But America turned the other way. Its power plants are down to 1,488 megatonnes, over a third below their peak.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Power plant carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.PI.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Power plants decide how fast the planet heats up, and America proves they can get cleaner.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

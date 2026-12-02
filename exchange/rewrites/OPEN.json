@@ -1,7 +1,27 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-01T12:54:12Z",
+ "updated": "2026-12-02T10:19:08Z",
  "open": [
+  {
+   "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468",
+   "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
+   "filed": "2026-12-02T10:19:07Z",
+   "why": [
+    "story: fatal: invented_fact, unrenderable_visual, missing_payoff — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468.request.json",
+   "answer_path": "exchange/rewrites/20261202/brazil-s-forest-loss-is-heating-the-planet-again__81a4d468.answer.json"
+  },
+  {
+   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2",
+   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+   "filed": "2026-12-02T10:19:07Z",
+   "why": [
+    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261202/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2.request.json",
+   "answer_path": "exchange/rewrites/20261202/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2.answer.json"
+  },
   {
    "id": "ocean-is-changing-color__5f09368f",
    "slug": "ocean-is-changing-color",

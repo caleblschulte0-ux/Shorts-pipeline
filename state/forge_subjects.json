@@ -25,6 +25,11 @@
       "subject": "Natural gas electricity",
       "at": "2026-12-02"
     },
+    "EG.ELC.RNWX.KH": {
+      "name": "Electricity production from renewable sources, excluding hydroelectric (kWh)",
+      "subject": "Renewable electricity output",
+      "at": "2026-12-02"
+    },
     "EG.ELC.RNWX.ZS": {
       "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)",
       "subject": "Wind and solar electricity",
@@ -188,6 +193,186 @@
     "EN.GHG.N2O.AG.MT.CE.AR5": {
       "name": "Nitrous oxide (N2O) emissions from Agriculture (Mt CO2e)",
       "subject": "Farming nitrous oxide",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.BU.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Building (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.FE.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Fugitive Emissions (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.IC.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Industrial Combustion (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.IP.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Industrial Processes (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions (total) excluding LULUCF (Mt CO2e)",
+      "subject": "Nitrous oxide emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.PI.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Power Industry (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.TR.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Transport (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.WA.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Waste (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.ZG.AR5": {
+      "name": "Nitrous oxide (N2O) emissions (total) excluding LULUCF (% change from 1990)",
+      "subject": "Nitrous oxide emissions growth",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.TOT.ZG.AR5": {
+      "name": "Total greenhouse gas emissions excluding LULUCF (% change from 1990)",
+      "subject": "Greenhouse gas emissions growth",
+      "at": "2026-12-02"
+    },
+    "ER.H2O.FWST.ZS": {
+      "name": "Level of water stress: freshwater withdrawal as a proportion of available freshwater resources",
+      "subject": "Freshwater withdrawal pressure",
+      "at": "2026-12-02"
+    },
+    "ER.H2O.INTR.PC": {
+      "name": "Renewable internal freshwater resources per capita (cubic meters)",
+      "subject": "Freshwater per person",
+      "at": "2026-12-02"
+    },
+    "IS.AIR.DPRT": {
+      "name": "Air transport, registered carrier departures worldwide",
+      "subject": "Airline flight departures",
+      "at": "2026-12-02"
+    },
+    "SE.LPV.PRIM": {
+      "name": "Learning poverty: Share of Children at the End-of-Primary age below minimum reading proficiency adjusted by Out-of-School Children (%)",
+      "subject": "Children who cannot read",
+      "at": "2026-12-02"
+    },
+    "SE.LPV.PRIM.BMP": {
+      "name": "Pupils below minimum reading proficiency at end of primary (%). Low GAML threshold",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.LPV.PRIM.LD": {
+      "name": "Pupils below minimum reading proficiency at end of primary (%). Low GAML threshold",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.LPV.PRIM.SD": {
+      "name": "Primary school age children out-of-school (%)",
+      "subject": "Children out of school",
+      "at": "2026-12-02"
+    },
+    "SE.PRM.GINT.ZS": {
+      "name": "Gross intake ratio in first grade of primary education, total (% of relevant age group)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.PRM.NINT.ZS": {
+      "name": "Net intake rate in grade 1 (% of official school-age population)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.PRM.PRIV.ZS": {
+      "name": "School enrollment, primary, private (% of total primary)",
+      "subject": "Private primary school enrollment",
+      "at": "2026-12-02"
+    },
+    "SE.SEC.ENRL.VO.ZS": {
+      "name": "Share of all students in secondary education enrolled in vocational programmes (%)",
+      "subject": "Students in vocational programmes",
+      "at": "2026-12-02"
+    },
+    "SE.SEC.PRIV.ZS": {
+      "name": "School enrollment, secondary, private (% of total secondary)",
+      "subject": "Private secondary school enrollment",
+      "at": "2026-12-02"
+    },
+    "SE.SEC.TCAQ.LO.ZS": {
+      "name": "Trained teachers in lower secondary education (% of total teachers)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.SEC.TCAQ.UP.ZS": {
+      "name": "Trained teachers in upper secondary education (% of total teachers)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.XPD.CPRM.ZS": {
+      "name": "Current education expenditure, primary (% of total expenditure in primary public institutions)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.XPD.CSEC.ZS": {
+      "name": "Current education expenditure, secondary (% of total expenditure in secondary public institutions)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.XPD.CTER.ZS": {
+      "name": "Current education expenditure, tertiary (% of total expenditure in tertiary public institutions)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SE.XPD.CTOT.ZS": {
+      "name": "Current education expenditure, total (% of total expenditure in public institutions)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.COK.LPGN.ZS": {
+      "name": "Main cooking fuel: LPG/natural gas/biogas (% of households)",
+      "subject": "Homes cooking with gas",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.ALLD.FN.ZS": {
+      "name": "Women participating in the three decisions (own health care, major household purchases, and visiting family) (% of women age 15-49)",
+      "subject": "Women making household decisions",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.DPCH.FN.ZS": {
+      "name": "Women participating in making daily purchase decisions (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.FOOD.FN.ZS": {
+      "name": "Women participating in decision of what food to cook daily (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.FN.ZS": {
+      "name": "Women participating in own health care decisions (% of women age 15-49)",
+      "subject": "Women deciding own healthcare",
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.HB.ZS": {
+      "name": "Decision maker about a woman's own health care: mainly husband (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.OT.ZS": {
+      "name": "Decision maker about a woman's own health care: other (% of women age 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.DMK.HLTH.SE.ZS": {
+      "name": "Decision maker about a woman's own health care: someone else (% of women age 15-49)",
+      "subject": null,
       "at": "2026-12-02"
     }
   },

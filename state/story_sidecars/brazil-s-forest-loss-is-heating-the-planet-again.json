@@ -1,0 +1,87 @@
+{
+ "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
+ "brief": {
+  "belief": "Most people assume global deforestation emissions are steadily falling and that Brazil isn’t a major culprit today",
+  "surprise": "Global deforestation emissions have bounced around and Brazil now tops the list, out‑emitting every other nation",
+  "stakes": "Those emissions drive climate change, affecting agriculture, health, property values and future generations",
+  "visual_proof": "A world map where Brazil glows brightest, dwarfing all other countries in deforestation CO₂e",
+  "promise": "Why is Brazil now the world’s biggest source of deforestation‑related carbon?",
+  "payoff": "You’ll see that Brazil’s forest loss is a hidden climate driver and why it matters for everyone’s future",
+  "hook": "One country is releasing more forest‑carbon than the rest of the world combined",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I grew up hearing the Amazon was safe, but it’s now the biggest carbon polluter"
+   },
+   {
+    "angle": "reversal",
+    "line": "We thought deforestation was a problem of the past, yet it’s surging now"
+   },
+   {
+    "angle": "scale",
+    "line": "One country is releasing more forest‑carbon than the rest of the world combined"
+   },
+   {
+    "angle": "mystery",
+    "line": "What hidden factor turned Brazil into the top deforestation emitter?"
+   },
+   {
+    "angle": "consequence",
+    "line": "If Brazil’s forests keep disappearing, our climate and economies will pay the price"
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 10,
+   "hook": 16,
+   "arc": 12,
+   "factual": 12,
+   "visual_proof": 8,
+   "payoff": 5,
+   "voice": 4
+  },
+  "total": 67,
+  "fatal": [
+   "invented_fact",
+   "unrenderable_visual",
+   "missing_payoff"
+  ],
+  "weakest": "payoff",
+  "note": "Add a clear payoff that offers a solution or actionable takeaway rather than just restating the problem.",
+  "fp": "feeb183f93d75bc5"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Brazil's forest loss is heating your planet, and it's getting worse again.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Forest clearing still pumps out 3878 megatonnes a year, barely less than in 1990. Decades of promises, almost no progress.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Deforestation carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.LU.DF.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "One country leads the pack: Brazil, at 1025 megatonnes, nearly double the next worst, Congo. That's the gap nobody talks about.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Deforestation carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.LU.DF.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "Brazil once cut its clearing down to 555.4 megatonnes. Now it has nearly doubled, and that's carbon your kids inherit.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Deforestation carbon emissions | https://data.worldbank.org/indicator/EN.GHG.CO2.LU.DF.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Cutting down forests releases carbon that warms everyone's future, and Brazil's loss is growing again.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

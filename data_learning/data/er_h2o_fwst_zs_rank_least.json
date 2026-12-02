@@ -1,0 +1,38 @@
+{
+  "key": "er_h2o_fwst_zs_rank_least",
+  "title": "Freshwater withdrawal pressure",
+  "unit": "",
+  "geography": "Bottom 5 countries",
+  "time_coverage": "2022",
+  "insight_type": "rank",
+  "source": {
+    "name": "Freshwater withdrawal pressure",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Congo, Rep.",
+      "value": 0.03
+    },
+    {
+      "label": "Papua New Guinea",
+      "value": 0.13
+    },
+    {
+      "label": "Equatorial Guinea",
+      "value": 0.18
+    },
+    {
+      "label": "Bolivia",
+      "value": 0.2
+    },
+    {
+      "label": "Congo, Dem. Rep.",
+      "value": 0.23
+    }
+  ]
+}

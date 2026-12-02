@@ -1,0 +1,91 @@
+{
+ "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+ "brief": {
+  "belief": "People assume that wealthier, oil‑rich nations use little water because they’re desert and that the United States, with its huge population, must be the biggest water guzzler.",
+  "surprise": "The data shows tiny Gulf states like Kuwait have the highest freshwater withdrawal pressure in the world, while the U.S. sits near the bottom of the ranking.",
+  "stakes": "Understanding where water is being stretched thin helps investors spot risk, guides policy on water‑intensive industries, and warns families about future scarcity that could affect food prices, health, and regional stability.",
+  "visual_proof": "A world map with countries colored by withdrawal pressure, highlighting Kuwait and its neighbors in deep red and the United States in pale blue, instantly showing the stark contrast.",
+  "promise": "Why do some of the richest desert nations pull water at rates far higher than the United States?",
+  "payoff": "Viewers will realize that water scarcity is driven by intensity of use, not just total consumption, and that even tiny, wealthy countries can be the most water‑stressed.",
+  "hook": "The United States isn’t the water‑hog you’d expect; tiny Gulf states are.",
+  "angle": "reversal",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought my desert‑rich friends barely used water—turns out they’re the world’s biggest sippers."
+   },
+   {
+    "angle": "reversal",
+    "line": "The United States isn’t the water‑hog you’d expect; tiny Gulf states are."
+   },
+   {
+    "angle": "scale",
+    "line": "A single small country pulls more water per capita than the whole of America."
+   },
+   {
+    "angle": "mystery",
+    "line": "What secret drives desert nations to drink water like it’s soda?"
+   },
+   {
+    "angle": "consequence",
+    "line": "When rich oil lands run dry, the whole world feels the ripple."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 8,
+   "hook": 16,
+   "arc": 12,
+   "factual": 5,
+   "visual_proof": 8,
+   "payoff": 6,
+   "voice": 4
+  },
+  "total": 59,
+  "fatal": [
+   "invented_fact"
+  ],
+  "weakest": "factual",
+  "note": "Provide verifiable sources for the withdrawal figures and clarify the metric (e.g., cubic meters per capita) to avoid invented facts.",
+  "fp": "1e3e065a1c8ac3f0"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Kuwait is draining its water faster than any country on Earth.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Kuwait's water pressure hits 3850, more than double the next country. Tiny desert nations are taking far more than nature gives back.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Freshwater withdrawal pressure | https://data.worldbank.org/indicator/ER.H2O.FWST.ZS | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Kuwait began 1993 at 1535. By 2022 it had more than doubled, so the squeeze keeps tightening.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Freshwater withdrawal pressure | https://data.worldbank.org/indicator/ER.H2O.FWST.ZS | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "Now home. The United States sits at just 28.2, a sliver of Kuwait's level, and a bit lower than in 1980.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Freshwater withdrawal pressure | https://data.worldbank.org/indicator/ER.H2O.FWST.ZS | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "At the very bottom, Congo sits at 0.03, barely touching its water. The gap between countries is enormous.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Freshwater withdrawal pressure | https://data.worldbank.org/indicator/ER.H2O.FWST.ZS | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Big populations aren't the problem. Tiny desert nations run short first, and that can push up food prices.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

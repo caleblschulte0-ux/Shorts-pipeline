@@ -1,0 +1,48 @@
+{
+  "key": "er_h2o_fwst_zs_trend_kwt",
+  "title": "Freshwater withdrawal pressure",
+  "unit": "",
+  "geography": "Kuwait",
+  "time_coverage": "1993-2022",
+  "insight_type": "trend",
+  "source": {
+    "name": "Freshwater withdrawal pressure",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1993",
+      "value": 1535,
+      "period": "1993"
+    },
+    {
+      "label": "1999",
+      "value": 1784,
+      "period": "1999"
+    },
+    {
+      "label": "2005",
+      "value": 2381,
+      "period": "2005"
+    },
+    {
+      "label": "2010",
+      "value": 2890,
+      "period": "2010"
+    },
+    {
+      "label": "2016",
+      "value": 3575,
+      "period": "2016"
+    },
+    {
+      "label": "2022",
+      "value": 3850,
+      "period": "2022"
+    }
+  ]
+}

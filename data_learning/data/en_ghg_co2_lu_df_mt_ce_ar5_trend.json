@@ -1,0 +1,48 @@
+{
+  "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend",
+  "title": "Deforestation carbon emissions",
+  "unit": "Mt CO2e",
+  "geography": "World",
+  "time_coverage": "1990-2023",
+  "insight_type": "trend",
+  "source": {
+    "name": "Deforestation carbon emissions",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.LU.DF.MT.CE.AR5",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1990",
+      "value": 4244,
+      "period": "1990"
+    },
+    {
+      "label": "1997",
+      "value": 4189,
+      "period": "1997"
+    },
+    {
+      "label": "2003",
+      "value": 5078,
+      "period": "2003"
+    },
+    {
+      "label": "2010",
+      "value": 3358,
+      "period": "2010"
+    },
+    {
+      "label": "2016",
+      "value": 3851,
+      "period": "2016"
+    },
+    {
+      "label": "2023",
+      "value": 3878,
+      "period": "2023"
+    }
+  ]
+}

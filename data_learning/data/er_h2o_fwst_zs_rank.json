@@ -1,0 +1,38 @@
+{
+  "key": "er_h2o_fwst_zs_rank",
+  "title": "Freshwater withdrawal pressure",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2022",
+  "insight_type": "rank",
+  "source": {
+    "name": "Freshwater withdrawal pressure",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Kuwait",
+      "value": 3850
+    },
+    {
+      "label": "United Arab Emirates",
+      "value": 1510
+    },
+    {
+      "label": "Saudi Arabia",
+      "value": 974.2
+    },
+    {
+      "label": "Libya",
+      "value": 817.1
+    },
+    {
+      "label": "Qatar",
+      "value": 431.0
+    }
+  ]
+}

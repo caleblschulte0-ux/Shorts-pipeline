@@ -1,0 +1,38 @@
+{
+  "key": "en_ghg_co2_pi_mt_ce_ar5_rank",
+  "title": "Power plant carbon emissions",
+  "unit": "Mt CO2e",
+  "geography": "Top 5 countries",
+  "time_coverage": "2024",
+  "insight_type": "rank",
+  "source": {
+    "name": "Power plant carbon emissions",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PI.MT.CE.AR5",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "China",
+      "value": 6578
+    },
+    {
+      "label": "India",
+      "value": 1507
+    },
+    {
+      "label": "United States",
+      "value": 1488
+    },
+    {
+      "label": "Russian Federation",
+      "value": 852.3
+    },
+    {
+      "label": "Japan",
+      "value": 432.4
+    }
+  ]
+}

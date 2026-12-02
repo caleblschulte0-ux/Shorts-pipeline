@@ -1,0 +1,48 @@
+{
+  "key": "er_h2o_fwst_zs_trend_usa",
+  "title": "Freshwater withdrawal pressure",
+  "unit": "",
+  "geography": "United States",
+  "time_coverage": "1980-2022",
+  "insight_type": "trend",
+  "source": {
+    "name": "Freshwater withdrawal pressure",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/ER.H2O.FWST.ZS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1980",
+      "value": 32.8,
+      "period": "1980"
+    },
+    {
+      "label": "1988",
+      "value": 30.1,
+      "period": "1988"
+    },
+    {
+      "label": "1997",
+      "value": 29.9,
+      "period": "1997"
+    },
+    {
+      "label": "2005",
+      "value": 30.3,
+      "period": "2005"
+    },
+    {
+      "label": "2014",
+      "value": 27.8,
+      "period": "2014"
+    },
+    {
+      "label": "2022",
+      "value": 28.2,
+      "period": "2022"
+    }
+  ]
+}

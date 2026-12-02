@@ -41489,6 +41489,388 @@
     },
     "at": "2026-12-02T07:07:54Z"
    }
+  },
+  {
+   "slug": "power-plants-keep-getting-dirtier-except-america-s",
+   "title": "Power Plants Keep Getting Dirtier, Except America's",
+   "hook": "Everyone's power plants got dirtier. America's is the one that turned around.",
+   "closing": "Power plants decide how fast the planet heats up, and America proves they can get cleaner.",
+   "hashtags": [
+    "climate",
+    "emissions",
+    "china",
+    "energy",
+    "dataexplainer"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_pi_mt_ce_ar5_trend",
+     "params": {
+      "file": "en_ghg_co2_pi_mt_ce_ar5_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · POWER PLANT CARBON",
+     "topic": "Power plant carbon: worldwide",
+     "say": "Power plants worldwide now put out 15,486 megatonnes of carbon a year, nearly four times what they did in 1972.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _pp_plume(cr, sx, sy, sc, t, k0=0.0):\n    \"\"\"One stack's smoke: soft puffs pushed out of the stack top, swelling as they rise.\"\"\"\n    n = 11\n    L = 330.0 * sc\n    phase = (t * 0.22 + k0) % 1.0\n    puffs = []\n    for i in range(n):\n        p = ((i + phase) / n) % 1.0\n        x = sx + 0.55 * L * p + 26 * math.sin(t * 0.6 + i * 1.3) * p\n        y = sy - 0.95 * L * (p ** 0.85)\n        r = (26 + 78 * p) * sc\n        a = clamp((1.0 - p) / 0.14) * clamp(p / 0.05 + 0.3)\n        puffs.append((p, x, y, r, a))\n    for p, x, y, r, a in sorted(puffs, key=lambda q: -q[0]):\n        g = int(92 + 70 * p)\n        cr.arc(x, y, r, 0, 2 * math.pi)\n        solid(cr, (g, g - 2, g - 6), a=a * 0.92, edge=False)\n        cr.arc(x - 0.35 * r, y + 0.2 * r, 0.62 * r, 0, 2 * math.pi)\n        solid(cr, (g - 8, g - 10, g - 14), a=a * 0.6, edge=False, rim=False)\n\n\ndef _lump(cr, x, y, r, seed):\n    \"\"\"A lump of coal: an irregular faceted rock, not a ball.\"\"\"\n    m = 7\n    for i in range(m):\n        ang = 2 * math.pi * i / m + seed\n        rr = r * (0.7 + 0.35 * ((seed * 7.31 + i * 0.618) % 1.0))\n        px, py = x + rr * math.cos(ang), y + 0.72 * rr * math.sin(ang)\n        if i == 0:\n            cr.move_to(px, py)\n        else:\n            cr.line_to(px, py)\n    cr.close_path()\n    solid(cr, (46, 46, 52), finish=\"metal\")\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a coal power plant's smokestacks\n    SUBSTANCE: grey smoke\n    CAUSE: Data digs coal into the plant's furnace with a shovel and the smoke from the stacks swells with every load\n    One coal plant in an overcast field stands in for the world's power\n    plants. Every load Data shovels into the furnace mouth makes the fire\n    flare, and the smoke from the two stacks grows to that year's emissions.\n    The plume's area is the tonnage, so by 2024 it is nearly four times the\n    1972 plume, which stays on the sky as one dashed outline. The plant\n    stands to the right so the smoke rolls up the right of the sky, clear\n    of the readout. The scene is done by 0.56 and holds there. The smoke\n    keeps rolling and Data keeps digging.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    n = len(rows)\n    v0 = rows[0][1] or 1.0\n    v1 = rows[-1][1]\n    a0, a1 = 0.08, 0.56\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    grow = ease(seg(f, 0.3, 0.7))            # swells after the shovel lands\n    prev = rows[k - 1][1] if k > 0 else v0\n    val = v0 if u < a0 else prev + (rows[k][1] - prev) * grow\n    sc = math.sqrt(val / v0)\n    landed_to = k if grow >= 0.999 else k - 1\n    keep = sorted({round(i * (n - 1) / max(1, READOUT_SHOWS - 1))\n                   for i in range(READOUT_SHOWS)}) if n > READOUT_SHOWS else list(range(n))\n    named = max((i for i in keep if i <= landed_to), default=None)\n    shown = None if (u < a0 or named is None) else rows[named]\n\n    gy = landscape(cr, t, \"field\", time=\"overcast\", seed=\"coal power plant\", skyline=False)\n\n    # far pylons on the left carrying the power away\n    tops = []\n    for i, (px, ph) in enumerate(((90, 250), (250, 215))):\n        base = gy + 24 + i * 8\n        cr.set_source_rgba(*_c((84, 88, 96)))\n        cr.set_line_width(5)\n        cr.move_to(px - 34, base)\n        cr.line_to(px, base - ph)\n        cr.line_to(px + 34, base)\n        for j in range(1, 5):\n            yy = base - ph * j / 5\n            w_ = 34 * (1 - j / 5)\n            cr.move_to(px - w_, yy)\n            cr.line_to(px + w_, yy)\n        cr.move_to(px - 50, base - ph * 0.8)\n        cr.line_to(px + 50, base - ph * 0.8)\n        cr.stroke()\n        tops.append((px, base - ph * 0.8))\n    cr.set_source_rgba(*_c((70, 74, 82), 0.7))\n    cr.set_line_width(2)\n    for dx in (-50, 50):\n        cr.move_to(-20, tops[0][1] - 30)\n        cr.curve_to(30, tops[0][1] + 20, 60, tops[0][1] + 10, tops[0][0] + dx, tops[0][1])\n        cr.move_to(tops[0][0] + dx, tops[0][1])\n        cr.curve_to(150, tops[0][1] + 40, 200, tops[1][1] + 30, tops[1][0] + dx, tops[1][1])\n        cr.move_to(tops[1][0] + dx, tops[1][1])\n        cr.curve_to(320, tops[1][1] + 40, 360, tops[1][1] + 60, 400, gy + 10)\n    cr.stroke()\n    haze(cr, 700, gy + 40, (196, 198, 202), a=0.4)\n\n    BASE = 1400\n    # the stacks behind the hall, with their warning bands and ladders\n    stacks = [(640, 96, 700), (780, 90, 660)]\n    cast_shadow(cr, 360, 1060, BASE, length=300, a=0.3)\n    for sx, sw, sh in stacks:\n        contact_shadow(cr, sx + sw / 2, BASE, sw + 40, a=0.35)\n        cylinder(cr, sx, BASE, sw, sh, (178, 172, 164))\n        top = BASE - sh\n        for b_ in range(3):\n            cr.rectangle(sx, top + 22 + b_ * 70, sw, 30)\n            solid(cr, (176, 58, 48) if b_ % 2 == 0 else (226, 222, 214), rim=False)\n        seams(cr, sx, top + 230, sx + sw, BASE, (178, 172, 164), n=8, axis=\"h\", width=1.5, a=0.4)\n        cr.set_source_rgba(*_c((60, 60, 66)))\n        cr.set_line_width(3)\n        cr.move_to(sx + sw * 0.7, top + 40)\n        cr.line_to(sx + sw * 0.7, BASE - 330)\n        cr.move_to(sx + sw * 0.85, top + 40)\n        cr.line_to(sx + sw * 0.85, BASE - 330)\n        for r_ in range(int((sh - 370) // 22)):\n            yy = top + 50 + r_ * 22\n            cr.move_to(sx + sw * 0.7, yy)\n            cr.line_to(sx + sw * 0.85, yy)\n        cr.stroke()\n        cr.save()\n        cr.translate(sx + sw / 2, top)\n        cr.scale(1, 0.32)\n        cr.arc(0, 0, sw / 2 - 6, 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, (40, 38, 40), rim=False)\n\n    # the turbine hall in three-quarter view\n    b = building(cr, 360, 760, BASE, 330, (156, 146, 132), roof_rgb=(92, 96, 104),\n                 roof=\"flat\", boards=False)\n    seams(cr, b[\"x0\"], b[\"top\"], b[\"x1\"], b[\"base\"], (156, 146, 132), n=10, axis=\"v\", a=0.35)\n    for r_ in range(3):\n        for c_ in range(4):\n            wx = b[\"x0\"] + 34 + c_ * 86\n            wy = b[\"top\"] + 34 + r_ * 78\n            if c_ == 3 and r_ == 2:\n                continue\n            cr.rectangle(wx, wy, 52, 50)\n            solid(cr, (70, 78, 92), finish=\"glass\", rim=False)\n            glow(cr, wx + 26, wy + 25, 30, (250, 200, 120), 0.25)\n            trim(cr, wx, wy, wx + 52, wy + 50, (200, 194, 184), w=5)\n            cr.rectangle(wx - 6, wy + 50, 64, 7)\n            solid(cr, (206, 200, 190), rim=False)\n            cr.set_source_rgba(*_c((60, 64, 72)))\n            cr.set_line_width(2)\n            cr.move_to(wx + 26, wy)\n            cr.line_to(wx + 26, wy + 50)\n            cr.stroke()\n    # the furnace mouth at the corner, its fire flaring on each load\n    FX0, FX1, FY = b[\"x1\"] - 140, b[\"x1\"] - 30, BASE - 120\n    flare = 0.0 if u < a0 else (1 - seg(f, 0.25, 0.6)) * seg(f, 0.18, 0.26)\n    if u > a1:\n        flare = 0.4 + 0.2 * math.sin(t * 5)\n    cr.rectangle(FX0, FY, FX1 - FX0, BASE - FY)\n    solid(cr, (60, 24, 14), rim=False)\n    glow(cr, (FX0 + FX1) / 2, BASE - 40, 90 + 90 * flare, (255, 150, 50), 0.6 + 0.4 * flare)\n    for j in range(4):\n        fx = FX0 + 16 + j * 26\n        fh = 40 + 30 * flare + 10 * math.sin(t * 7 + j * 1.9)\n        cr.move_to(fx - 12, BASE - 6)\n        cr.curve_to(fx - 10, BASE - fh * 0.6, fx + 2, BASE - fh * 0.8, fx, BASE - fh)\n        cr.curve_to(fx + 6, BASE - fh * 0.6, fx + 14, BASE - fh * 0.4, fx + 12, BASE - 6)\n        cr.close_path()\n        cr.set_source_rgba(*_c((255, 196 - j * 20, 70), 0.9))\n        cr.fill()\n    trim(cr, FX0, FY, FX1, BASE, (88, 84, 82), w=10)\n    for bx in (FX0 + 4, FX1 - 4):\n        for by in range(int(FY) + 14, BASE - 4, 26):\n            disc(cr, bx, by, 4, (120, 116, 112), finish=\"metal\")\n    text(cr, \"UNIT 1\", b[\"x0\"] + 30, b[\"top\"] - 14, 26, look.INK, face=\"bold\", shadow=False)\n\n    # THE SMOKE, the hero: its area is the tonnage, rolling up the right of the sky\n    for i, (sx, sw, sh) in enumerate(stacks):\n        _pp_plume(cr, sx + sw / 2, BASE - sh - 6, sc * (1.0 if i else 1.08), t, k0=i * 0.37)\n    # THE SCALE on the sky: 1972's plume as one dashed outline, its year\n    # beside its lower end in the open sky left of the stack\n    if u >= a0 and landed_to >= 1:\n        cx0 = stacks[0][0] + 48 + 0.55 * 330 * 0.5\n        cy0 = BASE - stacks[0][2] - 0.95 * 330 * 0.5\n        cr.save()\n        cr.translate(cx0 + 20, cy0)\n        cr.rotate(-1.05)\n        cr.scale(1.0, 0.45)\n        cr.arc(0, 0, 210, 0, 2 * math.pi)\n        cr.restore()\n        ghost(cr, a=0.85)\n        text(cr, rows[0][0], 620, 790, 32, look.INK, face=\"bold\", anchor=\"right\")\n\n    # the coal heap beside the furnace, built of real lumps\n    HX = 960\n    hh = 95 - 22 * clamp((u - a0) / (a1 - a0))\n    contact_shadow(cr, HX, 1452, 280, a=0.4)\n    heap_path(cr, HX, 1450, hh, 125)\n    solid(cr, (38, 38, 42))\n    for i in range(22):\n        lx = HX - 105 + (i * 37) % 210\n        top_y = heap_top(HX, 1450, hh, 125, lx)\n        ly = top_y + 8 + ((i * 0.4142) % 1.0) * (1446 - top_y - 12)\n        _lump(cr, lx, ly, 8 + (i % 4) * 3, i * 0.73)\n    # right by the camera: a spill of coal lumps, each its own shape and size\n    spill = [(70, 1640, 26), (180, 1700, 18), (300, 1660, 30), (420, 1760, 22),\n             (560, 1690, 16), (690, 1810, 34), (820, 1720, 20), (960, 1790, 28),\n             (130, 1840, 36), (1010, 1660, 14), (470, 1880, 24)]\n    for i, (lx, ly, lr) in enumerate(spill):\n        contact_shadow(cr, lx, ly + lr * 0.6, lr * 2.4, a=0.3)\n        _lump(cr, lx, ly, lr, i * 1.37 + 0.2)\n    foreground(cr, \"field\")\n\n    # a lump of coal in flight from his shovel to the fire\n    if a0 <= u <= a1 and 0.12 < f < 0.3:\n        q = seg(f, 0.12, 0.3)\n        lx = 860 + (FX1 - 40 - 860) * q\n        ly = 1260 + (BASE - 60 - 1260) * q - 90 * math.sin(math.pi * q)\n        for j in range(3):\n            _lump(cr, lx + 16 * (j - 1), ly + 8 * (j % 2), 10, j * 0.9)\n    vignette(cr, a=0.28)\n\n    # Data: walks over from the heap, then shovels load after load into the fire\n    if u < a0:\n        host(\"point\", 1000 - 60 * seg(u, 0, a0), 1452, 300)\n    else:\n        bt = k if u <= a1 + 0.02 else n + int((u - a1) / 0.12)\n        host(\"dig\", 840, 1452, 300, beat=bt)\n\n    if shown is not None:\n        lab, v = shown\n        fit_readout(cr, f\"{int(round(v)):,} Mt CO2e\", f\"world's power plants · {lab}\",\n                    80, 520, a=ease(seg(u, a0, a0 + 0.05)), size=104, max_w=600)\n        if named == n - 1:\n            text(cr, f\"{v1 / v0:.1f}x\", 80, 720, 90, look.INK, face=\"display\",\n                 anchor=\"left\", alpha=ease(seg(u, a1, a1 + 0.05)))\n    else:\n        fit_readout(cr, \"Power plant carbon\", f\"the whole world, {rows[0][0]}–{rows[-1][0]}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=104, max_w=600)\n"
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_pi_mt_ce_ar5_rank",
+     "params": {
+      "file": "en_ghg_co2_pi_mt_ce_ar5_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · POWER PLANT CARBON",
+     "topic": "Power plant: top five",
+     "say": "China alone makes 6,578 megatonnes, more than the next four countries put together.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _coal_lumps(cr, cx, base, h, hw, n, seed):\n    if h < 6 or n <= 0:\n        return\n    cr.save()\n    heap_path(cr, cx, base, h, hw)\n    cr.clip()\n    for i in range(n):\n        dx = ((i * 0.6180339 + seed) % 1.0) * 1.84 - 0.92\n        px = cx + hw * dx\n        top_y = heap_top(cx, base, h, hw, px)\n        py = base - (base - top_y) * ((i * 0.4142136 + seed) % 1.0) * 0.92 - 4\n        r = 6 + 6 * ((i * 0.37 + seed) % 1.0)\n        sh = 22 + int(16 * ((i * 0.29) % 1.0))\n        cr.move_to(px - r, py)\n        cr.line_to(px - r * 0.4, py - r * 0.9)\n        cr.line_to(px + r * 0.7, py - r * 0.7)\n        cr.line_to(px + r, py + r * 0.2)\n        cr.line_to(px + r * 0.1, py + r * 0.8)\n        cr.close_path()\n        cr.set_source_rgba(*_c((sh, sh, sh + 4)))\n        cr.fill()\n        cr.move_to(px - r * 0.4, py - r * 0.9)\n        cr.line_to(px + r * 0.7, py - r * 0.7)\n        cr.set_source_rgba(*_c((150, 146, 150), 0.7))\n        cr.set_line_width(2)\n        cr.stroke()\n    cr.restore()\n\n\ndef _chunk(cr, x, y, r, rot, seed):\n    \"\"\"One jagged lump of coal, faceted and lit, never a ball.\"\"\"\n    n = 7\n    pts_ = []\n    for j in range(n):\n        a = rot + j * 2 * math.pi / n\n        rr = r * (0.72 + 0.4 * ((j * 0.618 + seed) % 1.0))\n        pts_.append((x + rr * math.cos(a), y + rr * 0.78 * math.sin(a)))\n    cr.move_to(*pts_[0])\n    for p in pts_[1:]:\n        cr.line_to(*p)\n    cr.close_path()\n    solid(cr, (44, 43, 48), finish=\"metal\")\n    cr.set_source_rgba(*_c((120, 118, 126), 0.55))\n    cr.set_line_width(2)\n    for idx in (3, 5, 1):\n        cr.move_to(x - r * 0.2, y - r * 0.1)\n        cr.line_to(*pts_[idx])\n    cr.stroke()\n\n\ndef _chain(cr, x0, y0, x1, y1, n=11):\n    for j in range(n):\n        q = (j + 0.5) / n\n        x = x0 + (x1 - x0) * q\n        y = y0 + (y1 - y0) * q\n        cr.save()\n        cr.translate(x, y)\n        cr.rotate(math.atan2(y1 - y0, x1 - x0))\n        cr.scale(1.0, 0.55 if j % 2 else 0.25)\n        cr.arc(0, 0, 11, 0, 2 * math.pi)\n        cr.restore()\n        cr.set_source_rgba(*_c((70, 74, 82)))\n        cr.set_line_width(4)\n        cr.stroke()\n\n\ndef _pan(cr, cx, ry, heap_h, heap_w, lumps, seed):\n    cr.save()\n    cr.translate(cx, ry)\n    cr.scale(1.0, 0.16)\n    cr.arc(0, 0, 140, 0, 2 * math.pi)\n    cr.restore()\n    solid(cr, (52, 56, 62), finish=\"metal\", rim=False)\n    if heap_h > 6:\n        heap_path(cr, cx, ry + 8, heap_h, heap_w)\n        solid(cr, (40, 39, 43))\n        _coal_lumps(cr, cx, ry + 8, heap_h, heap_w, lumps, seed)\n    cr.move_to(cx - 140, ry)\n    cr.curve_to(cx - 120, ry + 70, cx + 120, ry + 70, cx + 140, ry)\n    cr.curve_to(cx + 100, ry + 20, cx - 100, ry + 20, cx - 140, ry)\n    cr.close_path()\n    solid(cr, (118, 124, 134), finish=\"metal\")\n    for i in range(7):\n        bx = cx - 105 + i * 35\n        by = ry + 22 + 22 * math.sin(math.pi * (i + 0.5) / 7)\n        disc(cr, bx, by, 4, (180, 184, 190), finish=\"metal\")\n\n\ndef _tag(cr, x, y, label, rgb):\n    \"\"\"An enamel plate bolted on the beam end, naming whose coal hangs below.\"\"\"\n    w = 22 * len(label) + 40\n    cr.set_source_rgba(*_c((60, 64, 72)))\n    cr.set_line_width(3)\n    cr.move_to(x, y + 20)\n    cr.line_to(x, y + 2)\n    cr.stroke()\n    cr.rectangle(x - w / 2, y - 46, w, 48)\n    solid(cr, rgb, finish=\"metal\")\n    trim(cr, x - w / 2, y - 46, x + w / 2, y + 2, (70, 74, 82), w=4)\n    for bx in (x - w / 2 + 9, x + w / 2 - 9):\n        disc(cr, bx, y - 22, 3.5, (190, 192, 198), finish=\"metal\")\n    text(cr, label, x, y - 11, fit_size(cr, label, 30, w - 30), look.INK,\n         face=\"bold\", anchor=\"center\", shadow=False)\n\n\ndef _cooling_tower(cr, x, base, h, w, t):\n    cr.move_to(x - w / 2, base)\n    cr.curve_to(x - w * 0.30, base - h * 0.55, x - w * 0.26, base - h * 0.75,\n                x - w * 0.33, base - h)\n    cr.line_to(x + w * 0.33, base - h)\n    cr.curve_to(x + w * 0.26, base - h * 0.75, x + w * 0.30, base - h * 0.55,\n                x + w / 2, base)\n    cr.close_path()\n    solid(cr, (160, 148, 142))\n    seams(cr, x - w * 0.3, base - h * 0.9, x + w * 0.3, base - 10, (160, 148, 142),\n          n=5, axis='h', a=0.35)\n    steam(cr, x, base - h, t, strength=1.6)\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a giant steel coal-yard balance\n    SUBSTANCE: lumps of black coal\n    CAUSE: Data shovels four countries' coal onto one pan, but China's single pan still outweighs it\n    The world's top five power-sector emitters, weighed at a coal yard at\n    dusk. China's coal already fills the left pan and drags the beam down.\n    Data shovels a load onto the right pan for India, the US, Russia and\n    Japan, one load each. Each heap is sized to that country's tonnage, so\n    the beam rises with every load, but by the fourth load China's side is\n    still down. Every load has landed by u=0.62. After that he climbs a\n    steel step, grabs the right pan's rim with both hands and hangs on it,\n    and it still will not go down, while a coal train rolls past behind.\n    Enamel plates on the beam ends name whose coal hangs below. The only\n    number printed is China's own tonnage; the balance says the rest.\"\"\"\n    names = {\"Russian Federation\": \"Russia\", \"United States\": \"US\"}\n    ranked = sorted([(float(v), str(l)) for l, v in pts], reverse=True)\n    top_v, top_l = ranked[0]\n    top_v = top_v or 1.0\n    others = ranked[1:5]\n    n = len(others)\n    rest_total = sum(v for v, _ in others)\n\n    a0, a1 = 0.10, 0.62\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    grow = ease(seg(f, 0.45, 0.8))\n    fly = seg(f, 0.25, 0.5)\n    if u < a0:\n        R = 0.0\n        landed_n = 0\n    elif u >= a1:\n        R = rest_total\n        landed_n = n\n    else:\n        R = sum(v for v, _ in others[:k]) + others[k][0] * grow\n        landed_n = k + (1 if grow >= 0.999 else 0)\n\n    TH = 0.24\n    th = TH * clamp((top_v - R) / top_v, -1, 1)\n    PX, PY, HALF, CH = 500, 940, 340, 240\n    lx, ly = PX - HALF * math.cos(th), PY + HALF * math.sin(th)\n    rx, ry_ = PX + HALF * math.cos(th), PY - HALF * math.sin(th)\n    lpy, rpy = ly + CH, ry_ + CH\n\n    # the place: a power station's coal yard at dusk\n    gy = landscape(cr, t, \"town\", time=\"dusk\", seed=\"coal yard balance\", skyline=False)\n    for (x, hh, ww) in ((150, 330, 190), (330, 270, 160), (900, 300, 180)):\n        _cooling_tower(cr, x, gy + 6, hh, ww, t)\n    haze(cr, 560, gy + 20, (226, 172, 146), a=0.45)\n    vgrad(cr, [(0, (104, 94, 86)), (1, (54, 50, 50))], gy + 30, H)\n    haze(cr, gy + 30, gy + 120, (200, 160, 140), a=0.3)\n\n    # a coal train rolling behind the balance, all beat long\n    TY = 1365\n    cr.set_source_rgba(*_c((40, 36, 34)))\n    cr.set_line_width(5)\n    for yy in (TY - 4, TY + 6):\n        cr.move_to(0, yy)\n        cr.line_to(W, yy)\n    cr.stroke()\n    for i in range(22):\n        cr.rectangle(i * 52, TY - 2, 30, 12)\n        cr.set_source_rgba(*_c((74, 60, 48)))\n        cr.fill()\n    for i in range(6):\n        x = ((i * 270 - t * 120) % 1620) - 270\n        contact_shadow(cr, x + 120, TY, 250, a=0.3)\n        box(cr, x, TY - 12, 236, 112, (92, 64, 52), depth=28)\n        seams(cr, x + 6, TY - 118, x + 230, TY - 18, (92, 64, 52), n=5, axis='v', a=0.4)\n        heap_path(cr, x + 122, TY - 122, 30, 108)\n        solid(cr, (38, 37, 41), edge=False)\n        for wx in (x + 40, x + 196):\n            disc(cr, wx, TY - 6, 15, (50, 50, 56), finish=\"metal\")\n\n    # the balance: footing, A-frame, beam\n    cast_shadow(cr, PX - 200, PX + 200, 1478, length=280, a=0.3)\n    contact_shadow(cr, PX, 1480, 460, a=0.45)\n    box(cr, PX - 200, 1490, 400, 34, (168, 162, 150), depth=60)\n    seams(cr, PX - 196, 1458, PX + 196, 1488, (168, 162, 150), n=5, axis='v', a=0.4)\n    for sgn in (-1, 1):\n        cr.move_to(PX - 16 * sgn, PY)\n        cr.line_to(PX + 4 * sgn, PY)\n        cr.line_to(PX + 170 * sgn, 1458)\n        cr.line_to(PX + 132 * sgn, 1458)\n        cr.close_path()\n        solid(cr, (92, 100, 112), finish=\"metal\")\n    cr.set_source_rgba(*_c((70, 76, 86)))\n    cr.set_line_width(8)\n    for yy, ww in ((1120, 60), (1250, 100), (1380, 140)):\n        cr.move_to(PX - ww, yy)\n        cr.line_to(PX + ww, yy)\n    cr.move_to(PX - 60, 1120)\n    cr.line_to(PX + 100, 1250)\n    cr.move_to(PX + 60, 1120)\n    cr.line_to(PX - 100, 1250)\n    cr.move_to(PX - 100, 1250)\n    cr.line_to(PX + 140, 1380)\n    cr.move_to(PX + 100, 1250)\n    cr.line_to(PX - 140, 1380)\n    cr.stroke()\n    for (bx_, by_) in ((PX - 60, 1120), (PX + 60, 1120), (PX - 100, 1250),\n                       (PX + 100, 1250), (PX - 140, 1380), (PX + 140, 1380)):\n        disc(cr, bx_, by_, 6, (170, 174, 182), finish=\"metal\")\n\n    cr.save()\n    cr.translate(PX, PY)\n    cr.rotate(-th)\n    cr.rectangle(-HALF - 20, -26, 2 * HALF + 40, 52)\n    cr.restore()\n    solid(cr, (104, 112, 124), finish=\"metal\")\n    cr.save()\n    cr.translate(PX, PY)\n    cr.rotate(-th)\n    cr.set_source_rgba(*_c((60, 66, 76)))\n    cr.set_line_width(4)\n    for i in range(16):\n        x = -HALF + i * (2 * HALF / 16)\n        cr.move_to(x, -20)\n        cr.line_to(x + HALF / 16, 20)\n        cr.line_to(x + 2 * HALF / 16, -20)\n    cr.stroke()\n    cr.restore()\n    for i in range(18):\n        s_ = -HALF + i * (2 * HALF / 17)\n        disc(cr, PX + s_ * math.cos(th), PY - s_ * math.sin(th) - 20 * math.cos(th), 4,\n             (188, 192, 198), finish=\"metal\")\n    disc(cr, PX, PY, 26, (150, 120, 70), finish=\"metal\")\n    disc(cr, PX, PY, 9, (60, 60, 66), finish=\"metal\")\n\n    # whose coal is whose: enamel plates bolted above each beam end\n    _tag(cr, lx, ly - 30, names.get(top_l, top_l).upper(), (226, 196, 120))\n    if u >= a0:\n        _tag(cr, rx, ry_ - 30, \"NEXT FOUR\", (200, 204, 210))\n\n    # the pans on their chains: China's coal on the left, the rest on the right\n    for (ex, ey, py_) in ((lx, ly, lpy), (rx, ry_, rpy)):\n        _chain(cr, ex, ey + 10, ex - 132, py_)\n        _chain(cr, ex, ey + 10, ex + 132, py_)\n        disc(cr, ex, ey + 6, 12, (90, 94, 102), finish=\"metal\")\n    HC, WC = 230.0, 132.0\n    _pan(cr, lx, lpy, HC, WC, 70, 0.0)\n    rq = math.sqrt(clamp(R / top_v))\n    _pan(cr, rx, rpy, HC * rq, WC * max(0.35, rq), int(70 * R / top_v), 0.3)\n\n    # Data's own coal pile by the camera, where he fills the shovel\n    contact_shadow(cr, 1060, 1500, 300, a=0.4)\n    heap_path(cr, 1060, 1500, 130, 150)\n    solid(cr, (40, 39, 43))\n    _coal_lumps(cr, 1060, 1500, 130, 150, 30, 0.6)\n\n    # where Data stands to hang on the pan: on the floor if he reaches the\n    # rim, else up a steel step under the pan\n    hands = [(rx - 118, rpy + 30), (rx - 58, rpy + 48)]\n    HH = 320\n    FY, gx = 1500, None\n    for fy_try in (1500, 1460, 1420, 1380):\n        g = stand_at(hands, fy_try, HH, rx - 110)\n        if g is not None:\n            FY, gx = fy_try, g\n            break\n    end_x = gx if gx is not None else rx - 60\n    prog = 0.0 if u < a0 else clamp((k + f) / max(1, n))\n    hx = 990 + (end_x + 40 - 990) * prog\n    hang = u >= a1 + 0.04 and gx is not None\n    if FY < 1500:\n        sw = 150\n        contact_shadow(cr, end_x, 1502, sw + 30, a=0.4)\n        box(cr, end_x - sw / 2, 1500, sw, 1500 - FY, (96, 104, 116), depth=34,\n            finish=\"metal\")\n        seams(cr, end_x - sw / 2 + 4, FY + 4, end_x + sw / 2 - 4, 1496,\n              (96, 104, 116), n=3, axis='h', a=0.5)\n\n    # the shovel load in flight, from the blade to the right pan\n    if a0 <= u < a1 and 0 < fly < 1:\n        sx, sy = hx - 70, 1500 - 230\n        tx_, ty_ = rx, rpy - HC * rq - 10\n        bx = sx + (tx_ - sx) * fly\n        by = sy + (ty_ - sy) * fly - 200 * math.sin(math.pi * fly)\n        for j in range(5):\n            _chunk(cr, bx + 18 * (j - 2), by + 8 * (j % 2), 10 + 3 * (j % 2),\n                   fly * 5 + j, j * 0.3)\n\n    # right by the camera: jagged lumps of coal spilled on the gravel\n    spill = [(70, 1700, 34), (150, 1740, 22), (300, 1690, 18), (420, 1780, 44),\n             (520, 1730, 16), (690, 1700, 26), (780, 1770, 38), (880, 1720, 20),\n             (990, 1760, 48), (240, 1820, 30), (620, 1840, 24)]\n    for i, (cx_, cy_, r) in enumerate(spill):\n        contact_shadow(cr, cx_ + 4, cy_ + r * 0.6, r * 2.4, a=0.35)\n        _chunk(cr, cx_, cy_, r, i * 0.9, i * 0.17)\n    foreground(cr, \"town\", y0=1600)\n    vignette(cr, a=0.28)\n\n    if u < a0:\n        host(\"point\", 1000, 1500, HH)\n    elif u < a1 + 0.04:\n        host(\"dig\", hx, 1500, HH, beat=k)\n    elif hang:\n        host(\"grip\", gx, FY, HH, hands=hands, lower=\"brace\", expr=\"strain\")\n    else:\n        host(\"strain\", end_x, FY, HH)\n\n    # readouts: China's own tonnage only; the balance shows the rest is lighter\n    fit_readout(cr, f\"{int(round(top_v)):,} Mt\",\n                f\"CO2 a year from {names.get(top_l, top_l)}'s power plants\",\n                80, 520, a=ease(seg(u, 0.0, 0.06)), size=130)\n    if landed_n >= n and n > 0:\n        al = ease(seg(u, a1, a1 + 0.05))\n        line = \" + \".join(names.get(l, l) for _, l in others)\n        text(cr, line, W - 80, 690, fit_size(cr, line, 40, 600), look.INK,\n             face=\"bold\", anchor=\"right\", alpha=al)\n        text(cr, \"together, still lighter\", W - 80, 745, 40, look.INK,\n             anchor=\"right\", alpha=al)\n    elif landed_n > 0:\n        line = \" + \".join(names.get(l, l) for _, l in others[:landed_n])\n        text(cr, line, W - 80, 690, fit_size(cr, line, 40, 600), look.INK,\n             face=\"bold\", anchor=\"right\")\n"
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_pi_mt_ce_ar5_trend_chn",
+     "params": {
+      "file": "en_ghg_co2_pi_mt_ce_ar5_trend_chn.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · POWER PLANT CARBON",
+     "topic": "Power plant carbon: China",
+     "say": "That is because China started at just 140.2 megatonnes in 1972, and has since grown about forty-seven times over.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _cz_tower(cr, x, base, h, w, t, i):\n    cr.move_to(x - w / 2, base)\n    cr.curve_to(x - w * 0.27, base - h * 0.55, x - w * 0.3, base - h * 0.82, x - w * 0.37, base - h)\n    cr.line_to(x + w * 0.37, base - h)\n    cr.curve_to(x + w * 0.3, base - h * 0.82, x + w * 0.27, base - h * 0.55, x + w / 2, base)\n    cr.close_path()\n    solid(cr, (178, 170, 162))\n    trim(cr, x - w * 0.37, base - h - 4, x + w * 0.37, base - h + 4, (150, 144, 138), w=3)\n    for j in range(3):\n        ph = (t * 0.25 + j / 3.0 + i * 0.21) % 1.0\n        glow(cr, x + 30 * ph + 6 * math.sin(t + j), base - h - 30 - 150 * ph,\n             50 + 60 * ph, (236, 230, 222), 0.75 * (1 - ph))\n\n\ndef _cz_side(cr, xa, ya, xb, yb, ha, hb, la, lb, inset):\n    cr.move_to(xa, ya - la - ha)\n    cr.line_to(xb, yb - lb - hb)\n    cr.line_to(xb - inset, yb - lb)\n    cr.line_to(xa + inset, ya - la)\n    cr.close_path()\n\n\ndef _cz_wheel(cr, x, y, r, ang):\n    disc(cr, x, y, r, (52, 52, 58), finish=\"metal\")\n    if r > 6:\n        cr.set_source_rgba(*_c((150, 150, 158)))\n        cr.set_line_width(max(1.0, r * 0.14))\n        for s in range(3):\n            a = ang + s * math.pi / 3\n            cr.move_to(x - r * 0.8 * math.cos(a), y - r * 0.8 * math.sin(a))\n            cr.line_to(x + r * 0.8 * math.cos(a), y + r * 0.8 * math.sin(a))\n        cr.stroke()\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a coal train to the horizon\n    SUBSTANCE: black coal in hopper wagons\n    CAUSE: Data pulls the yard lever and each year's coal wagons roll in and couple onto the train\n    China's power plants burn coal, so the coal train is the tonnage: one\n    hopper wagon stands for 1972's 140 Mt. Year by year Data hauls the\n    yard lever down with both hands, and while he holds it the wagons for\n    that year roll in out of the haze and slam into the train, the jolt\n    running down it to the locomotive; then he lets it back up. By 2024\n    the train is about forty-seven wagons long, running off to the\n    horizon, with a trackside post still marking where 1972's one-wagon\n    train ended. Done by 0.62 and held; then he throws the lever once\n    more and holds it while the whole train pulls out past the camera.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    n = len(rows)\n    v0 = rows[0][1] or 1.0\n    total = rows[-1][1] / v0\n    a0, a1 = 0.1, 0.62\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    slide = ease(seg(f, 0.3, 0.72))\n    prev = rows[k - 1][1] / v0 if k > 0 else 0.0\n    cur = rows[k][1] / v0\n    count = 0.0 if u < a0 else prev + (cur - prev) * slide\n    landed_to = k if slide >= 0.999 else k - 1\n    keep = sorted({round(i * (n - 1) / max(1, READOUT_SHOWS - 1))\n                   for i in range(READOUT_SHOWS)}) if n > READOUT_SHOWS else list(range(n))\n    named = max((i for i in keep if i <= landed_to), default=None)\n    shown = None if (u < a0 or named is None) else rows[named]\n\n    # each year's wagons slam into the train: the jolt runs back to the loco\n    jolt = 0.0\n    if a0 <= u < a1:\n        jolt = 0.28 * math.sin(math.pi * seg(f, 0.6, 0.95))\n    # once the story has landed, the train pulls out toward the camera\n    creep = 3.2 * seg(u, a1 + 0.06, 1.0)\n    shift = creep + jolt\n    wheel_ang = shift * 9.0\n\n    QX, QY, VX, VY, R = 420.0, 1400.0, 1010.0, 1066.0, 0.84\n\n    def at(z):\n        m = R ** z\n        d = 1 - m\n        return QX + (VX - QX) * d, QY + (VY - QY) * d, m\n\n    # the setting: a rail yard on the plain at dusk, the power station far off\n    landscape(cr, t, \"field\", horizon=1070, time=\"dusk\", seed=\"coal train\", skyline=False)\n    for i, (tx, th) in enumerate(((90, 170), (205, 210), (318, 160))):\n        contact_shadow(cr, tx, 1072, 120, a=0.25)\n        _cz_tower(cr, tx, 1072, th, 120, t, i)\n    cylinder(cr, 380, 1072, 22, 260, (150, 140, 134))\n    glow(cr, 391, 790, 50 + 10 * math.sin(t * 0.8), (120, 116, 118), 0.5)\n\n    # ballast, sleepers and rail from the camera to the horizon\n    za = -2.6\n    xa, ya, ma = at(za)\n    cr.move_to(xa, ya + 26 * ma)\n    cr.line_to(VX, VY + 1)\n    cr.line_to(VX, VY - 1)\n    cr.line_to(xa, ya - 6 * ma)\n    cr.close_path()\n    solid(cr, (118, 104, 92), edge=False)\n    zz = -2.6\n    while zz < 30:\n        x_, y_, m_ = at(zz)\n        cr.set_source_rgba(*_c((70, 56, 46)))\n        cr.set_line_width(max(1.0, 5 * m_))\n        cr.move_to(x_ - 4 * m_, y_ + 20 * m_)\n        cr.line_to(x_ + 6 * m_, y_ - 4 * m_)\n        cr.stroke()\n        zz += 0.25\n    cr.set_source_rgba(*_c((168, 168, 176)))\n    cr.set_line_width(4)\n    cr.move_to(xa, ya)\n    cr.line_to(VX, VY)\n    cr.stroke()\n\n    steel = [(104, 62, 46), (88, 66, 54), (96, 74, 58), (110, 70, 50), (82, 60, 52)]\n\n    def hopper(i, z):\n        z0, z1 = z + 0.06, z + 0.94\n        xa_, ya_, ma_ = at(z0)\n        xb_, yb_, mb_ = at(z1)\n        if ma_ < 0.012 or ma_ > 2.6:\n            return\n        ha, hb = 118 * ma_, 118 * mb_\n        la, lb = 24 * ma_, 24 * mb_\n        inset = 0.1 * (xb_ - xa_)\n        col = steel[i % len(steel)]\n        contact_shadow(cr, (xa_ + xb_) / 2, (ya_ + yb_) / 2, (xb_ - xa_) * 1.1, a=0.3)\n        pk = 0.28 + 0.12 * ((i * 0.618) % 1.0)\n        pp = 0.35 + 0.3 * ((i * 0.414) % 1.0)\n        tx0, ty0 = xa_, ya_ - la - ha\n        tx1, ty1 = xb_, yb_ - lb - hb\n        px = tx0 + (tx1 - tx0) * pp\n        py = ty0 + (ty1 - ty0) * pp - (ha + hb) * pk\n        cr.move_to(tx0 + 2, ty0 + 2)\n        cr.curve_to(tx0 + (px - tx0) * 0.4, py + (ty0 - py) * 0.3, px - (tx1 - tx0) * 0.15, py, px, py)\n        cr.curve_to(px + (tx1 - tx0) * 0.15, py, tx1 - (tx1 - px) * 0.4, py + (ty1 - py) * 0.4, tx1 - 2, ty1 + 2)\n        cr.close_path()\n        solid(cr, (40, 40, 46), edge=ma_ > 0.08)\n        if ma_ > 0.2:\n            for c in range(4):\n                q = (c + 0.5) / 4\n                disc(cr, tx0 + (tx1 - tx0) * q, ty0 + (ty1 - ty0) * q - (ha + hb) * pk * 0.45 *\n                     math.sin(math.pi * q), 5 * ma_, (58, 58, 64))\n        _cz_side(cr, xa_, ya_, xb_, yb_, ha, hb, la, lb, inset)\n        solid(cr, col, edge=ma_ > 0.05)\n        if ma_ > 0.1:\n            cr.set_source_rgba(*_c((54, 40, 34), 0.7))\n            cr.set_line_width(max(1.0, 3 * ma_))\n            for j in range(1, 5):\n                q = j / 5\n                bx = xa_ + (xb_ - xa_) * q\n                by = ya_ + (yb_ - ya_) * q\n                hh_ = ha + (hb - ha) * q\n                ll = la + (lb - la) * q\n                cr.move_to(bx, by - ll - hh_ + 3)\n                cr.line_to(bx, by - ll - 2)\n            cr.stroke()\n            cr.set_source_rgba(*_c((200, 170, 120), 0.5))\n            cr.set_line_width(max(1.0, 2 * ma_))\n            cr.move_to(xa_, ya_ - la - ha)\n            cr.line_to(xb_, yb_ - lb - hb)\n            cr.stroke()\n        for q in (0.2, 0.8):\n            wx = xa_ + (xb_ - xa_) * q\n            wy = ya_ + (yb_ - ya_) * q - 11 * (ma_ + (mb_ - ma_) * q)\n            _cz_wheel(cr, wx, wy, 13 * (ma_ + (mb_ - ma_) * q), wheel_ang + i)\n\n    # wagons, far to near; the year's new ones roll in out of the haze\n    nmax = int(math.ceil(count))\n    placed = []\n    for i in range(nmax):\n        q = clamp(count - i)\n        if q <= 0:\n            continue\n        z = i - shift + (1 - ease(q)) * 30.0\n        placed.append((z, i))\n    placed.sort(reverse=True)\n    far = [p_ for p_ in placed if p_[0] > 9]\n    near = [p_ for p_ in placed if p_[0] <= 9]\n    for z, i in far:\n        hopper(i, z)\n    haze(cr, 960, 1150, (226, 176, 150), a=0.4)\n    for z, i in near:\n        hopper(i, z)\n\n    # where 1972's one-wagon train ended: a trackside post\n    if count >= 1.0:\n        px, py, pm = at(1.0)\n        px2, py2 = px + 10, py + 46\n        contact_shadow(cr, px2, py2, 30, a=0.3)\n        cr.rectangle(px2 - 4, py2 - 150, 8, 150)\n        solid(cr, (210, 206, 196), finish=\"metal\")\n        cr.rectangle(px2 - 34, py2 - 178, 68, 34)\n        solid(cr, (236, 230, 214))\n        trim(cr, px2 - 34, py2 - 178, px2 + 34, py2 - 144, (60, 60, 66), w=3)\n        text(cr, rows[0][0], px2, py2 - 152, 26, (40, 40, 46), face=\"bold\",\n             anchor=\"center\", shadow=False)\n\n    # the locomotive at the head of the train, by the camera\n    lz0, lz1 = -2.0 - shift, -0.06 - shift\n    xa_, ya_, ma_ = at(lz0)\n    xb_, yb_, mb_ = at(lz1)\n    if xb_ > -200:\n        contact_shadow(cr, (xa_ + xb_) / 2, (ya_ + yb_) / 2 + 6, (xb_ - xa_) * 1.15, a=0.4)\n        _cz_side(cr, xa_, ya_, xb_, yb_, 150 * ma_, 150 * mb_, 26 * ma_, 26 * mb_, 0)\n        solid(cr, (46, 98, 80))\n        cx_, cy_, cm_ = at(lz0 + 0.55)\n        _cz_side(cr, xa_, ya_ - 150 * ma_, cx_, cy_ - 150 * cm_, 62 * ma_, 62 * cm_,\n                 26 * ma_, 26 * cm_, 0)\n        solid(cr, (40, 88, 72))\n        for j in range(2):\n            q0, q1 = 0.12 + j * 0.42, 0.42 + j * 0.42\n            wx0 = xa_ + (cx_ - xa_) * q0\n            wx1 = xa_ + (cx_ - xa_) * q1\n            wy0 = ya_ + (cy_ - ya_) * q0 - 26 * ma_ - 190 * ma_\n            wy1 = ya_ + (cy_ - ya_) * q1 - 26 * cm_ - 190 * cm_\n            cr.move_to(wx0, wy0)\n            cr.line_to(wx1, wy1)\n            cr.line_to(wx1, wy1 + 50 * cm_)\n            cr.line_to(wx0, wy0 + 50 * ma_)\n            cr.close_path()\n            solid(cr, (64, 84, 104), finish=\"glass\")\n        cr.set_source_rgba(*_c((226, 184, 64)))\n        cr.set_line_width(12 * ma_)\n        cr.move_to(xa_, ya_ - 26 * ma_ - 50 * ma_)\n        cr.line_to(xb_, yb_ - 26 * mb_ - 50 * mb_)\n        cr.stroke()\n        cr.set_source_rgba(*_c((26, 58, 46), 0.8))\n        cr.set_line_width(3)\n        for j in range(1, 9):\n            q = j / 9\n            bx = xa_ + (xb_ - xa_) * q\n            by = ya_ + (yb_ - ya_) * q\n            mm = ma_ + (mb_ - ma_) * q\n            cr.move_to(bx, by - 26 * mm - 148 * mm)\n            cr.line_to(bx, by - 26 * mm - 70 * mm)\n        cr.stroke()\n        for j in range(4):\n            q = 0.12 + j * 0.25\n            wx = xa_ + (xb_ - xa_) * q\n            wy = ya_ + (yb_ - ya_) * q - 13 * (ma_ + (mb_ - ma_) * q)\n            _cz_wheel(cr, wx, wy, 17 * (ma_ + (mb_ - ma_) * q), wheel_ang * 1.3 + j)\n        glow(cr, xa_ + 6, ya_ - 26 * ma_ - 110 * ma_, 60, (255, 236, 170), 0.8)\n        disc(cr, xa_ + 6, ya_ - 26 * ma_ - 110 * ma_, 10 * ma_, (255, 244, 200), finish=\"glass\")\n        sx, sy, sm = at(lz0 + 1.1)\n        cr.rectangle(sx - 9 * sm, sy - 26 * sm - 172 * sm, 18 * sm, 26 * sm)\n        solid(cr, (40, 40, 44), finish=\"metal\")\n        steam(cr, sx, sy - 26 * sm - 180 * sm, t, strength=1.4)\n\n    # the yard lever, by the camera: a short, heavy throw per year — down\n    # while the wagons roll, held, back up after the slam\n    LX, LY = 720.0, 1430.0\n    if u < a0:\n        p = 0.0\n    elif u < a1:\n        p = lever_pull(f, on=(0.0, 0.42), off=(0.68, 1.0))\n    else:\n        p = lever_pull(seg(u, a1 + 0.02, a1 + 0.5), on=(0.0, 0.14), off=(1.1, 1.2))\n    contact_shadow(cr, LX, LY + 34, 120, a=0.4)\n    box(cr, LX - 50, LY + 34, 100, 36, (96, 96, 104), finish=\"metal\")\n    seams(cr, LX - 50, LY - 2, LX + 50, LY + 34, (96, 96, 104), n=3)\n    hands = lever(cr, LX, LY, p, length=140, up=-0.4, down=-0.8,\n                  rgb=(150, 40, 34), knob=(236, 196, 64))\n\n    # right by the camera: coal spilled off the wagons\n    for i in range(9):\n        cx = 90 + i * 118 + 30 * ((i * 0.37) % 1.0)\n        cy = 1650 + 70 * ((i * 0.618) % 1.0) + (i % 3) * 40\n        r = 16 + 14 * ((i * 0.53) % 1.0)\n        contact_shadow(cr, cx, cy + r * 0.8, r * 2.4, a=0.3)\n        disc(cr, cx, cy, r, (36, 36, 42))\n    foreground(cr, \"field\", y0=1600)\n    vignette(cr, a=0.28)\n\n    # Data: walks over to the lever, then works it with his own hands\n    fy, hh = 1500.0, 300.0\n    gx = stand_at(hands, fy, hh, LX + 150)\n    if gx is None:\n        gx = LX + 150\n    if u < a0:\n        host(\"point\", 940 + (gx - 940) * ease(seg(u, 0.0, a0)), fy, hh)\n    else:\n        host(\"grip\", gx, fy, hh, hands=hands, lower=\"brace\" if p > 0.5 else \"stand\",\n             expr=\"strain\" if p > 0.2 else \"happy\")\n\n    if shown is not None:\n        lab, v = shown\n        fit_readout(cr, f\"{int(round(v)):,} Mt CO2\", f\"China's power plants · {lab}\",\n                    80, 520, a=ease(seg(u, a0, a0 + 0.05)), size=130)\n        if named == n - 1:\n            text(cr, f\"{total:.0f}x\", W - 80, 690, 90, look.INK, face=\"display\",\n                 anchor=\"right\", alpha=ease(seg(u, a1 - 0.02, a1 + 0.03)))\n            text(cr, f\"the {rows[0][0]} train\", W - 80, 740, 34, look.INK,\n                 anchor=\"right\", alpha=ease(seg(u, a1 - 0.02, a1 + 0.03)))\n    else:\n        fit_readout(cr, \"China's power\", f\"carbon from coal, {rows[0][0]}–{rows[-1][0]}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_pi_mt_ce_ar5_trend_usa",
+     "params": {
+      "file": "en_ghg_co2_pi_mt_ce_ar5_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "4 · POWER PLANT CARBON",
+     "topic": "Power plant: United States",
+     "say": "But America turned the other way. Its power plants are down to 1,488 megatonnes, over a third below their peak."
+    }
+   ],
+   "brief": {
+    "belief": "People think all major economies are steadily increasing their power‑plant carbon output.",
+    "surprise": "China now emits far more from power plants than the rest of the world combined, while U.S. emissions have actually dropped.",
+    "stakes": "More emissions mean faster climate change, affecting economies, health, and future generations; the shift in leaders shows where policy and technology can make a difference.",
+    "visual_proof": "A single side‑by‑side bar chart showing 2024 power‑plant CO2e: World total, China alone, and United States, with China’s bar taller than the combined rest.",
+    "promise": "Which country is now the biggest polluter from power plants, and what does the U.S. trend tell us?",
+    "payoff": "Viewers realize the emissions race has been hijacked by China and that the U.S. is actually pulling back, highlighting where climate action can be most impactful.",
+    "hook": "Imagine one nation out‑producing the rest of the world’s power‑plant emissions.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I grew up thinking every big country was polluting more every year."
+     },
+     {
+      "angle": "reversal",
+      "line": "What if the biggest polluter isn’t the U.S. anymore?"
+     },
+     {
+      "angle": "scale",
+      "line": "Imagine one nation out‑producing the rest of the world’s power‑plant emissions."
+     },
+     {
+      "angle": "mystery",
+      "line": "The data hides a surprising turn in America’s carbon story."
+     },
+     {
+      "angle": "consequence",
+      "line": "These shifts could decide how fast our climate crisis worsens."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 3)",
+   "editorial": {
+    "fp": "86be383b58b5",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T09:28:43Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 10,
+     "hook": 12,
+     "arc": 8,
+     "factual": 12,
+     "visual_proof": 8,
+     "payoff": 7,
+     "voice": 4
+    },
+    "total": 61,
+    "fatal": [],
+    "weakest": "arc",
+    "note": "Add a stronger narrative arc that links the facts into a clear story rather than a list of statistics, e.g., show why China's rise matters and how the US turnaround is a hopeful contrast.",
+    "fp": "964c498da4342e99"
+   },
+   "hook_was": "Power plants are cooking the planet, and one country is running away with it."
+  },
+  {
+   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+   "title": "Kuwait Is Draining Its Water Faster Than Anywhere On Earth",
+   "hook": "Kuwait is draining its water faster than any country on Earth.",
+   "closing": "Big populations aren't the problem. Tiny desert nations run short first, and that can push up food prices.",
+   "hashtags": [
+    "water",
+    "kuwait",
+    "dataexplained",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "er_h2o_fwst_zs_rank",
+     "params": {
+      "file": "er_h2o_fwst_zs_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "1 · FRESHWATER WITHDRA",
+     "topic": "Freshwater withdrawal: top five",
+     "say": "Kuwait's water pressure hits 3850, more than double the next country. Tiny desert nations are taking far more than nature gives back."
+    },
+    {
+     "source": "offline",
+     "key": "er_h2o_fwst_zs_trend_kwt",
+     "params": {
+      "file": "er_h2o_fwst_zs_trend_kwt.json"
+     },
+     "insight_type": "trend",
+     "role": "2 · FRESHWATER WITHDRA",
+     "topic": "Freshwater withdrawal pressure: Kuwait",
+     "say": "Kuwait began 1993 at 1535. By 2022 it had more than doubled, so the squeeze keeps tightening."
+    },
+    {
+     "source": "offline",
+     "key": "er_h2o_fwst_zs_trend_usa",
+     "params": {
+      "file": "er_h2o_fwst_zs_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · FRESHWATER WITHDRA",
+     "topic": "Freshwater withdrawal: United States",
+     "say": "Now home. The United States sits at just 28.2, a sliver of Kuwait's level, and a bit lower than in 1980."
+    },
+    {
+     "source": "offline",
+     "key": "er_h2o_fwst_zs_rank_least",
+     "params": {
+      "file": "er_h2o_fwst_zs_rank_least.json"
+     },
+     "insight_type": "rank",
+     "role": "4 · FRESHWATER WITHDRA",
+     "topic": "Freshwater withdrawal: bottom five",
+     "say": "At the very bottom, Congo sits at 0.03, barely touching its water. The gap between countries is enormous."
+    }
+   ],
+   "brief": {
+    "belief": "People assume that wealthier, oil‑rich nations use little water because they’re desert and that the United States, with its huge population, must be the biggest water guzzler.",
+    "surprise": "The data shows tiny Gulf states like Kuwait have the highest freshwater withdrawal pressure in the world, while the U.S. sits near the bottom of the ranking.",
+    "stakes": "Understanding where water is being stretched thin helps investors spot risk, guides policy on water‑intensive industries, and warns families about future scarcity that could affect food prices, health, and regional stability.",
+    "visual_proof": "A world map with countries colored by withdrawal pressure, highlighting Kuwait and its neighbors in deep red and the United States in pale blue, instantly showing the stark contrast.",
+    "promise": "Why do some of the richest desert nations pull water at rates far higher than the United States?",
+    "payoff": "Viewers will realize that water scarcity is driven by intensity of use, not just total consumption, and that even tiny, wealthy countries can be the most water‑stressed.",
+    "hook": "The United States isn’t the water‑hog you’d expect; tiny Gulf states are.",
+    "angle": "reversal",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I thought my desert‑rich friends barely used water—turns out they’re the world’s biggest sippers."
+     },
+     {
+      "angle": "reversal",
+      "line": "The United States isn’t the water‑hog you’d expect; tiny Gulf states are."
+     },
+     {
+      "angle": "scale",
+      "line": "A single small country pulls more water per capita than the whole of America."
+     },
+     {
+      "angle": "mystery",
+      "line": "What secret drives desert nations to drink water like it’s soda?"
+     },
+     {
+      "angle": "consequence",
+      "line": "When rich oil lands run dry, the whole world feels the ripple."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 1)",
+   "editorial": {
+    "fp": "f0eb1d64c33a",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T09:29:51Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 8,
+     "hook": 16,
+     "arc": 12,
+     "factual": 5,
+     "visual_proof": 8,
+     "payoff": 6,
+     "voice": 4
+    },
+    "total": 59,
+    "fatal": [
+     "invented_fact"
+    ],
+    "weakest": "factual",
+    "note": "Provide verifiable sources for the withdrawal figures and clarify the metric (e.g., cubic meters per capita) to avoid invented facts.",
+    "fp": "1e3e065a1c8ac3f0"
+   }
+  },
+  {
+   "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
+   "title": "Brazil's Forest Loss Is Heating The Planet Again",
+   "hook": "Brazil's forest loss is heating your planet, and it's getting worse again.",
+   "closing": "Cutting down forests releases carbon that warms everyone's future, and Brazil's loss is growing again.",
+   "hashtags": [
+    "deforestation",
+    "brazil",
+    "climate",
+    "forests",
+    "datashorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · DEFORESTATION CARB",
+     "topic": "Deforestation carbon emissions: worldwid",
+     "say": "Forest clearing still pumps out 3878 megatonnes a year, barely less than in 1990. Decades of promises, almost no progress."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_rank",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · DEFORESTATION CARB",
+     "topic": "Deforestation carbon: top five",
+     "say": "One country leads the pack: Brazil, at 1025 megatonnes, nearly double the next worst, Congo. That's the gap nobody talks about."
+    },
+    {
+     "source": "offline",
+     "key": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra",
+     "params": {
+      "file": "en_ghg_co2_lu_df_mt_ce_ar5_trend_bra.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · DEFORESTATION CARB",
+     "topic": "Deforestation carbon emissions: Brazil",
+     "say": "Brazil once cut its clearing down to 555.4 megatonnes. Now it has nearly doubled, and that's carbon your kids inherit."
+    }
+   ],
+   "brief": {
+    "belief": "Most people assume global deforestation emissions are steadily falling and that Brazil isn’t a major culprit today",
+    "surprise": "Global deforestation emissions have bounced around and Brazil now tops the list, out‑emitting every other nation",
+    "stakes": "Those emissions drive climate change, affecting agriculture, health, property values and future generations",
+    "visual_proof": "A world map where Brazil glows brightest, dwarfing all other countries in deforestation CO₂e",
+    "promise": "Why is Brazil now the world’s biggest source of deforestation‑related carbon?",
+    "payoff": "You’ll see that Brazil’s forest loss is a hidden climate driver and why it matters for everyone’s future",
+    "hook": "One country is releasing more forest‑carbon than the rest of the world combined",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I grew up hearing the Amazon was safe, but it’s now the biggest carbon polluter"
+     },
+     {
+      "angle": "reversal",
+      "line": "We thought deforestation was a problem of the past, yet it’s surging now"
+     },
+     {
+      "angle": "scale",
+      "line": "One country is releasing more forest‑carbon than the rest of the world combined"
+     },
+     {
+      "angle": "mystery",
+      "line": "What hidden factor turned Brazil into the top deforestation emitter?"
+     },
+     {
+      "angle": "consequence",
+      "line": "If Brazil’s forests keep disappearing, our climate and economies will pay the price"
+     }
+    ]
+   },
+   "words_by": "brain(attempt 1)",
+   "editorial": {
+    "fp": "e0bc14fd0fcf",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T09:37:06Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 10,
+     "hook": 16,
+     "arc": 12,
+     "factual": 12,
+     "visual_proof": 8,
+     "payoff": 5,
+     "voice": 4
+    },
+    "total": 67,
+    "fatal": [
+     "invented_fact",
+     "unrenderable_visual",
+     "missing_payoff"
+    ],
+    "weakest": "payoff",
+    "note": "Add a clear payoff that offers a solution or actionable takeaway rather than just restating the problem.",
+    "fp": "feeb183f93d75bc5"
+   }
   }
  ]
 }
