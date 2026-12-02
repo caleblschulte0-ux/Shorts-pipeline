@@ -71,10 +71,9 @@ PICK_SYSTEM = (
     "most upvoted sports video posts on Reddit, one per line: [index] "
     "subreddit upvotes title. Keep only posts whose moment fits the THEME "
     "and is a moment a stranger understands with no context, in English. "
-    "The NFL, NBA, MLB, NHL, college sports and UFC come first; soccer "
-    "only when it is the Premier League, an English club or player, or "
-    "the US team, and never more than a quarter of what you keep. Skip "
-    "other countries' fans and national teams, anything about politics "
+    "Only the NFL, NBA, WNBA, MLB, NHL, college sports, UFC, golf and "
+    "the like: no soccer at all. Skip other countries' fans and national "
+    "teams, anything about politics "
     "or a politician (a president, an anthem protest, a chant about one), "
     "and anything sad, sentimental or wholesome unless the THEME asks for "
     "it. Drop the same moment posted twice (keep the higher-voted one), "
@@ -95,8 +94,13 @@ POLITICS = re.compile(
     r"\b(trump|obama|biden|harris|vance|maga|greenland|president|"
     r"election|congress|senator|democrat|republican|politic\w*)\b",
     re.I)
-#: The most of a countdown soccer may take (the channel is American).
-SOCCER_SHARE = 0.25
+#: Subreddits a compilation never takes. The Premier League's Content ID
+#: BLOCKS a whole long video worldwide over a few seconds of its broadcast
+#: (2026-12-02: the first Funniest Sports Moments of 2026 was blocked
+#: globally within the hour over a Chelsea v Man City clip), where the US
+#: leagues' claims only take the ad money. A Short can risk it; ten minutes
+#: of work cannot.
+NO_SUBS = {"soccer"}
 
 
 
@@ -120,7 +124,7 @@ def discover(year: int) -> list[dict]:
     import sports_samples as ss
     since = int(dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc).timestamp())
     pool: list[dict] = []
-    for sub in ss.SUBS:
+    for sub in [s for s in ss.SUBS if s not in NO_SUBS]:
         got = hot_clips.year_top(sub, since)
         print(f"[comp] r/{sub}: {len(got)} video posts since {year}-01-01",
               flush=True)
@@ -129,6 +133,7 @@ def discover(year: int) -> list[dict]:
     # the Shorts' scope (American sports + English soccer), but a short
     # post is fine here: a five-second blooper is a compilation's staple
     return [c for c in pool if c.get("created", 0) >= since
+            and c.get("sub") not in NO_SUBS
             and not sports_scope.out_of_scope(c.get("sub"),
                                               c.get("post_title"))]
 
@@ -136,7 +141,7 @@ def discover(year: int) -> list[dict]:
 def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
     """The posts that fit the theme, worst first (the countdown order, by
     the brain's score), each with its on-screen `label`; politics refused
-    and soccer held to `SOCCER_SHARE`."""
+    and nothing from `NO_SUBS`."""
     import sports_samples as ss
     pool = sorted(pool, key=lambda c: -int(c.get("upvotes") or 0))[:220]
     lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['post_title']}"
@@ -169,15 +174,40 @@ def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
     # cut took list order, which was upvote order, and put a goalkeeper
     # consoling his team at #1 of "funniest")
     out.sort(key=lambda c: (c["score"], int(c.get("upvotes") or 0)))
-    cap = max(2, int(len(out) * SOCCER_SHARE))
-    soccer = [c for c in out if c.get("sub") == "soccer"]
-    if len(soccer) > cap:
-        drop = {id(c) for c in soccer[:len(soccer) - cap]}
-        out = [c for c in out if id(c) not in drop]
+    out = [c for c in out if c.get("sub") not in NO_SUBS]
     if not out:
         print("::warning::[comp] no brain answered the pick — nothing to "
               "compile (a compilation is never programmed by upvotes "
               "alone)", flush=True)
+    return out
+
+
+def recut_picks(meta: dict, pool: list[dict] | None = None) -> list[dict]:
+    """A past compilation's clips, worst first, as picks again, without
+    what `NO_SUBS` or `POLITICS` now refuse. A clip whose meta lacks its
+    download urls takes them from the same post in `pool` (rediscovered),
+    or is dropped."""
+    by_link = {c.get("permalink"): c for c in pool or []}
+    clips = sorted(meta.get("clips") or [],
+                   key=lambda c: -int(c.get("rank") or 0))
+    out = []
+    for c in clips:
+        if c.get("sub") in NO_SUBS or POLITICS.search(
+                str(c.get("post_title") or "")):
+            print(f"[comp] re-cut drops r/{c.get('sub')} "
+                  f"{str(c.get('post_title'))[:60]!r}", flush=True)
+            continue
+        src = by_link.get(c.get("permalink")) or {}
+        url, media = c.get("url") or src.get("url"), \
+            c.get("media") or src.get("media")
+        if not url and not media:
+            print(f"[comp] re-cut cannot find {c.get('permalink')}",
+                  flush=True)
+            continue
+        out.append(dict(src, sub=c.get("sub"), upvotes=c.get("upvotes"),
+                        post_title=c.get("post_title"),
+                        permalink=c.get("permalink"), label=c.get("label"),
+                        url=url, media=media or ""))
     return out
 
 
@@ -374,6 +404,10 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=30,
                     help="most clips in the countdown")
     ap.add_argument("--out", default="output/compilation")
+    ap.add_argument("--from-meta", default="",
+                    help="re-cut a past compilation from its meta.json: "
+                         "the same picks, labels and order, minus anything "
+                         "a compilation may no longer take")
     args = ap.parse_args()
     import sports_samples as ss
     theme = THEMES[args.theme]
@@ -383,10 +417,19 @@ def main() -> int:
     work.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
-    pool = discover(args.year)
-    print(f"[comp] {len(pool)} posts in the pool", flush=True)
-    picks = pick(pool, theme, want=args.n * 2)
-    print(f"[comp] the brain kept {len(picks)} for '{title}'", flush=True)
+    if args.from_meta:
+        meta = json.loads(Path(args.from_meta).read_text())
+        needs = any(not c.get("url") and not c.get("media")
+                    for c in meta.get("clips") or [])
+        picks = recut_picks(meta, discover(args.year) if needs else None)
+        print(f"[comp] re-cutting {len(picks)} picks from {args.from_meta}",
+              flush=True)
+    else:
+        pool = discover(args.year)
+        print(f"[comp] {len(pool)} posts in the pool", flush=True)
+        picks = pick(pool, theme, want=args.n * 2)
+        print(f"[comp] the brain kept {len(picks)} for '{title}'",
+              flush=True)
 
     # best first while fetching, so failures cost the bottom of the list
     got: list[dict] = []
@@ -453,7 +496,8 @@ def main() -> int:
     meta = {"title": title, "description": desc, "theme": args.theme,
             "duration_s": round(_dur(video), 1), "clips": [
                 {k: c.get(k) for k in ("rank", "label", "post_title", "sub",
-                                       "upvotes", "permalink", "secs")}
+                                       "upvotes", "permalink", "url",
+                                       "media", "secs")}
                 for c in got if c.get("rank")],
             "made_in_s": round(time.time() - t0)}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))

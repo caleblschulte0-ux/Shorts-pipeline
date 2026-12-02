@@ -21,6 +21,10 @@ on:
         description: 'Most clips in the countdown'
         required: false
         default: '30'
+      from_run:
+        description: 'Re-cut a past compilation run (its picks and order, minus what is now refused); blank = pick fresh'
+        required: false
+        default: ''
 
 permissions:
   contents: write          # the review copy goes to preview-renders
@@ -57,9 +61,17 @@ jobs:
           THEME: ${{ inputs.theme }}
           YEAR: ${{ inputs.year }}
           N: ${{ inputs.n }}
+          FROM_RUN: ${{ inputs.from_run }}
         run: |
           ARGS="--theme ${THEME:-funniest} --n ${N:-30} --out output/compilation"
           [ -n "$YEAR" ] && ARGS="$ARGS --year $YEAR"
+          if [ -n "$FROM_RUN" ]; then
+            git fetch -q --depth 1 origin preview-renders
+            dir=$(git ls-tree -d --name-only FETCH_HEAD compilations/ | grep -- "-${FROM_RUN}\$" | head -1)
+            [ -n "$dir" ] || { echo "::error::no review copy for run $FROM_RUN"; exit 1; }
+            git show "FETCH_HEAD:$dir/meta.json" > "$RUNNER_TEMP/from_meta.json"
+            ARGS="$ARGS --from-meta $RUNNER_TEMP/from_meta.json"
+          fi
           python scripts/sports_compilation.py $ARGS
       - name: Keep the video for review
         if: always()
