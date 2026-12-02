@@ -1,0 +1,48 @@
+{
+  "key": "vc_idp_nwds_trend",
+  "title": "Disaster displacement cases",
+  "unit": "number of cases",
+  "geography": "World",
+  "time_coverage": "2008-2023",
+  "insight_type": "trend",
+  "source": {
+    "name": "Disaster displacement cases",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/VC.IDP.NWDS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "2008",
+      "value": 38240123,
+      "period": "2008"
+    },
+    {
+      "label": "2011",
+      "value": 15023796,
+      "period": "2011"
+    },
+    {
+      "label": "2014",
+      "value": 19119870,
+      "period": "2014"
+    },
+    {
+      "label": "2017",
+      "value": 18673256,
+      "period": "2017"
+    },
+    {
+      "label": "2020",
+      "value": 30984299,
+      "period": "2020"
+    },
+    {
+      "label": "2023",
+      "value": 26393278,
+      "period": "2023"
+    }
+  ]
+}

@@ -42673,6 +42673,135 @@
     "note": "Add a more compelling narrative thread between beats—e.g., show how Sudan's surge directly drives the global total—to turn a list of stats into a story.",
     "fp": "95178f79c1b4a10f"
    }
+  },
+  {
+   "slug": "disaster-displacement-is-falling-not-climbing",
+   "title": "Disaster Displacement Is Falling, Not Climbing",
+   "hook": "Disaster displacement isn't everywhere. Five countries carry most of it.",
+   "closing": "So aid aimed at a few hotspots can reach more people than aid spread thin.",
+   "hashtags": [
+    "disasters",
+    "climate",
+    "displacement",
+    "datastory",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "vc_idp_nwds_trend",
+     "params": {
+      "file": "vc_idp_nwds_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · DISASTER DISPLACEM",
+     "topic": "Disaster displacement cases: worldwide",
+     "say": "In 2023, disasters caused 26,393,278 displacement cases. That's below 2020, so the world total isn't climbing, it's slipping.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _camp_tent(cr, cx, base, s, rgb, t, i, ropes=True):\n    x0, x1, xm = cx - 120 * s, cx + 20 * s, cx - 50 * s\n    eh, rh = base - 70 * s, base - 150 * s\n    dx, dy = 120 * s, -55 * s\n    sh = tuple(int(c * 0.7) for c in rgb)\n    lt = tuple(min(255, int(c * 1.05)) for c in rgb)\n    ink = (52, 48, 46)\n    blue = (48, 112, 184)\n    if ropes:\n        guys = [((x0, eh), (x0 - 46 * s, base + 8 * s)),\n                ((xm, rh), (x0 - 84 * s, base - 4 * s)),\n                ((x1 + dx, eh + dy), (x1 + dx + 52 * s, base + dy + 8 * s)),\n                ((xm + dx, rh + dy), (x1 + dx + 78 * s, base + dy - 4 * s))]\n        cr.set_source_rgba(*_c((74, 66, 58), 0.85))\n        cr.set_line_width(max(1.5, 2.4 * s))\n        for (ax, ay), (bx, by) in guys:\n            cr.move_to(ax, ay)\n            cr.line_to(bx, by)\n        cr.stroke()\n        for _, (bx, by) in guys:\n            disc(cr, bx, by, max(2.5, 4 * s), (120, 116, 110), finish=\"metal\")\n    # side wall, going back into the picture\n    cr.move_to(x1, base)\n    cr.line_to(x1, eh)\n    cr.line_to(x1 + dx, eh + dy)\n    cr.line_to(x1 + dx, base + dy)\n    cr.close_path()\n    solid(cr, sh)\n    cr.set_source_rgba(*_c(tuple(int(c * 0.55) for c in rgb), 0.6))\n    cr.set_line_width(2)\n    for j in range(1, 4):\n        a = j / 4.0\n        cr.move_to(x1 + dx * a, eh + dy * a)\n        cr.line_to(x1 + dx * a, base + dy * a)\n    cr.stroke()\n    # the roof, its canvas panels sewn ridge to eave\n    cr.move_to(xm, rh)\n    cr.line_to(xm + dx, rh + dy)\n    cr.line_to(x1 + dx, eh + dy)\n    cr.line_to(x1, eh)\n    cr.close_path()\n    solid(cr, rgb)\n    cr.set_source_rgba(*_c(sh, 0.7))\n    cr.set_line_width(2)\n    for j in range(1, 5):\n        a = j / 5.0\n        cr.move_to(xm + dx * a, rh + dy * a)\n        cr.line_to(x1 + dx * a, eh + dy * a)\n    cr.stroke()\n    # the relief-blue band along the eave\n    q = 0.18\n    cr.move_to(x1, eh)\n    cr.line_to(x1 + dx, eh + dy)\n    cr.line_to(x1 + dx + (xm - x1) * q, eh + dy + (rh - eh) * q)\n    cr.line_to(x1 + (xm - x1) * q, eh + (rh - eh) * q)\n    cr.close_path()\n    solid(cr, blue, rim=False)\n    # the front gable with its door\n    cr.move_to(x0, base)\n    cr.line_to(x0, eh)\n    cr.line_to(xm, rh)\n    cr.line_to(x1, eh)\n    cr.line_to(x1, base)\n    cr.close_path()\n    solid(cr, lt)\n    dw = 34 * s\n    cr.move_to(xm - dw, base)\n    cr.line_to(xm, base - 112 * s)\n    cr.line_to(xm + dw, base)\n    cr.close_path()\n    solid(cr, (44, 38, 36), rim=False)\n    sway = 6 * s * math.sin(t * 2.1 + i)\n    cr.move_to(xm, base - 112 * s)\n    cr.line_to(xm + dw, base)\n    cr.line_to(xm + dw + 14 * s + sway, base - 4 * s)\n    cr.close_path()\n    solid(cr, sh)\n    cr.set_source_rgba(*_c(ink, 0.7))\n    cr.set_line_width(2)\n    cr.move_to(xm, base - 112 * s)\n    cr.line_to(xm, base)\n    cr.stroke()\n    # the emblem patch and a stencilled number\n    cr.rectangle(x0 + 12 * s, eh + 14 * s, 28 * s, 20 * s)\n    solid(cr, blue, rim=False)\n    cr.rectangle(x0 + 20 * s, eh + 20 * s, 12 * s, 8 * s)\n    cr.set_source_rgba(*_c((236, 240, 244)))\n    cr.fill()\n    cr.rectangle(x1 - 30 * s, eh + 30 * s, 18 * s, 5 * s)\n    cr.set_source_rgba(*_c(ink, 0.6))\n    cr.fill()\n    # the ridge pole poking through front and back\n    cr.set_source_rgba(*_c(ink))\n    cr.set_line_width(max(2.0, 4 * s))\n    cr.move_to(xm, rh)\n    cr.line_to(xm, rh - 16 * s)\n    cr.move_to(xm + dx, rh + dy)\n    cr.line_to(xm + dx, rh + dy - 16 * s)\n    cr.stroke()\n    disc(cr, xm, rh - 16 * s, max(2.0, 3.5 * s), (150, 146, 140), finish=\"metal\")\n\n\ndef _footprint(cr, cx, base, s):\n    \"\"\"The bare earth a struck tent leaves: trodden brown ground, the\n    drainage trench dug round it, the pulled pegs lying at its corners and\n    the tent's two poles laid down on it — plainly where a tent stood.\"\"\"\n    x0, x1 = cx - 120 * s, cx + 20 * s\n    dx, dy = 120 * s, -55 * s\n    quad = [(x0 - 10 * s, base + 6 * s), (x1 + 10 * s, base + 6 * s),\n            (x1 + dx + 10 * s, base + dy - 4 * s), (x0 + dx - 10 * s, base + dy - 4 * s)]\n    cr.move_to(*quad[0])\n    for p_ in quad[1:]:\n        cr.line_to(*p_)\n    cr.close_path()\n    solid(cr, (122, 98, 70), edge=False, rim=False)\n    # boot-trodden dirt, the marks of people who lived there\n    cr.set_source_rgba(*_c((96, 76, 54), 0.7))\n    cr.set_line_width(3)\n    for j in range(1, 7):\n        a = j / 7.0\n        cr.move_to(x0 + (x1 - x0) * a, base)\n        cr.line_to(x0 + (x1 - x0) * a + dx * 0.9, base + dy * 0.9)\n    cr.stroke()\n    # the trench round it, dark wet earth\n    cr.move_to(*quad[0])\n    for p_ in quad[1:]:\n        cr.line_to(*p_)\n    cr.close_path()\n    cr.set_source_rgba(*_c((62, 46, 32), 0.95))\n    cr.set_line_width(7 * s)\n    cr.stroke()\n    # the pulled pegs, metal, lying by their holes\n    for (px, py) in quad:\n        disc(cr, px, py, 5 * s, (40, 30, 22))\n        cr.save()\n        cr.translate(px + 10 * s, py + 4 * s)\n        cr.rotate(0.5)\n        cr.rectangle(-12 * s, -2 * s, 24 * s, 4 * s)\n        cr.restore()\n        solid(cr, (150, 150, 156), finish=\"metal\", rim=False)\n    # the two poles laid down on the bare ground\n    for k_, oy in enumerate((-10 * s, 10 * s)):\n        cr.save()\n        cr.translate(cx - 50 * s + dx * 0.5, base + dy * 0.5 + oy)\n        cr.rotate(-0.42)\n        cr.rectangle(-80 * s, -3 * s, 160 * s, 6 * s)\n        cr.restore()\n        solid(cr, (70, 64, 60), finish=\"metal\", rim=False)\n\n\ndef _rolled(cr, mx, my, w, rgb):\n    if w < 6:\n        return\n    r = min(24.0, w / 2.0)\n    cr.new_path()\n    cr.arc(mx - w / 2 + r, my, r, math.pi / 2, 3 * math.pi / 2)\n    cr.arc(mx + w / 2 - r, my, r, -math.pi / 2, math.pi / 2)\n    cr.close_path()\n    solid(cr, rgb)\n    for fx in (-0.28, 0.22):\n        cr.rectangle(mx + w * fx, my - r, 10, 2 * r)\n        solid(cr, (48, 112, 184), rim=False)\n    cr.set_source_rgba(*_c(tuple(int(c * 0.6) for c in rgb), 0.8))\n    cr.set_line_width(2)\n    cr.arc(mx - w / 2 + r, my, r * 0.5, 0, 2 * math.pi)\n    cr.stroke()\n\n\ndef _walker(cr, x, foot, s, t, i, rgb, load, skin, hair):\n    \"\"\"A person walking home: trousers, coat, arms, a head with hair, and\n    what they carry.\"\"\"\n    ph = t * 6.0 + i * 1.7\n    sw = math.sin(ph) * 12 * s\n    fy = foot - abs(math.cos(ph)) * 3 * s\n    contact_shadow(cr, x, foot, 54 * s, a=0.32)\n    trou = (58, 56, 62) if i % 2 else (86, 74, 60)\n    cr.set_line_cap(cairo.LINE_CAP_ROUND)\n    for d in (1, -1):\n        cr.set_source_rgba(*_c(trou))\n        cr.set_line_width(13 * s)\n        cr.move_to(x + d * 4 * s, fy - 58 * s)\n        cr.line_to(x + d * sw, foot - 6 * s)\n        cr.stroke()\n        disc(cr, x + d * sw + 4 * s, foot - 4 * s, 6 * s, (40, 34, 30))\n    cr.move_to(x - 17 * s, fy - 52 * s)\n    cr.line_to(x - 19 * s, fy - 110 * s)\n    cr.curve_to(x - 10 * s, fy - 118 * s, x + 10 * s, fy - 118 * s, x + 19 * s, fy - 110 * s)\n    cr.line_to(x + 17 * s, fy - 52 * s)\n    cr.close_path()\n    solid(cr, rgb)\n    cr.set_source_rgba(*_c(tuple(int(c * 0.6) for c in rgb), 0.8))\n    cr.set_line_width(2)\n    cr.move_to(x + 2 * s, fy - 112 * s)\n    cr.line_to(x + 2 * s, fy - 54 * s)\n    cr.stroke()\n    cr.set_source_rgba(*_c(tuple(int(c * 0.75) for c in rgb)))\n    cr.set_line_width(8 * s)\n    cr.move_to(x, fy - 104 * s)\n    cr.line_to(x - sw * 0.8, fy - 66 * s)\n    cr.stroke()\n    disc(cr, x - sw * 0.8, fy - 64 * s, 5 * s, skin)\n    disc(cr, x + 2 * s, fy - 130 * s, 13 * s, skin)\n    cr.arc(x + 2 * s, fy - 132 * s, 13.5 * s, math.pi * 1.05, math.pi * 1.95)\n    cr.close_path()\n    solid(cr, hair, rim=False)\n    if load == 1:\n        cr.save()\n        cr.translate(x + 2 * s, fy - 150 * s)\n        cr.scale(1.0, 0.55)\n        cr.arc(0, 0, 22 * s, 0, 2 * math.pi)\n        cr.restore()\n        solid(cr, (196, 72, 58))\n        cr.set_source_rgba(*_c((120, 40, 34)))\n        cr.set_line_width(2)\n        cr.move_to(x - 18 * s, fy - 150 * s)\n        cr.line_to(x + 22 * s, fy - 150 * s)\n        cr.stroke()\n    elif load == 2:\n        disc(cr, x - 22 * s, fy - 96 * s, 17 * s, (150, 140, 104))\n        cr.set_source_rgba(*_c((90, 80, 60)))\n        cr.set_line_width(3 * s)\n        cr.move_to(x - 10 * s, fy - 112 * s)\n        cr.line_to(x + 12 * s, fy - 60 * s)\n        cr.stroke()\n    elif load == 3:\n        box(cr, x + 12 * s, fy - 40 * s, 20 * s, 26 * s, (222, 180, 52), depth=6 * s)\n\n\ndef _jerrycan(cr, x, y, s, rgb):\n    contact_shadow(cr, x + 30 * s, y, 80 * s, a=0.35)\n    box(cr, x, y, 56 * s, 76 * s, rgb, depth=22 * s)\n    trim(cr, x + 6 * s, y - 66 * s, x + 50 * s, y - 10 * s, tuple(int(c * 0.85) for c in rgb), w=4 * s)\n    cr.set_source_rgba(*_c((60, 52, 40)))\n    cr.set_line_width(5 * s)\n    cr.move_to(x + 14 * s, y - 76 * s)\n    cr.line_to(x + 14 * s, y - 92 * s)\n    cr.line_to(x + 40 * s, y - 92 * s)\n    cr.line_to(x + 40 * s, y - 76 * s)\n    cr.stroke()\n    disc(cr, x + 48 * s, y - 82 * s, 6 * s, (60, 60, 64), finish=\"metal\")\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a refugee tent camp\n    SUBSTANCE: relief tents and families\n    CAUSE: Data takes down each emptied tent by hand and rolls up its canvas, and its family walks home\n    One relief camp holds 2020's disaster displacement cases, a tent for\n    each equal slice of them. Tent by tent Data takes the emptied tents\n    down with his own hands and rolls the canvas up, and the family that\n    lived in it walks out of the door and home up the road, until the camp\n    holds 2023's count. The struck tents are the big ones right in front,\n    so their going opens a wide gap in the camp. THE SCALE is in the\n    ground: the bare trenched earth, pulled pegs and laid-down poles where\n    each struck tent stood. Done by 0.62 and held; the families keep\n    walking, Data carries the last roll away. The lift is kept low (chest\n    height) so both hands stay in his reach.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    if len(rows) >= 2:\n        (l0, v0), (l1, v1) = rows[-2], rows[-1]\n    else:\n        (l0, v0) = (l1, v1) = rows[-1]\n    v0 = v0 or 1.0\n    a0, a1 = 0.06, 0.62\n\n    BACK = [(70 + i * 150 + (i % 2) * 24, 1085 + (i % 3) * 6, 0.5 + 0.04 * (i % 3),\n             [(226, 222, 210), (200, 210, 220), (214, 198, 166)][i % 3]) for i in range(7)]\n    MID = [(150, 1222, 0.84, (210, 204, 190)), (450, 1232, 0.8, (226, 224, 216)),\n           (760, 1226, 0.88, (196, 208, 220)), (1050, 1236, 0.82, (220, 204, 172))]\n    FRONT = [(250, 1452, 1.55, (234, 230, 220)), (600, 1460, 1.5, (206, 214, 222)),\n             (950, 1450, 1.55, (222, 206, 174))]\n    N = len(BACK) + len(MID) + len(FRONT)\n    R = int(clamp(round(N * (1.0 - v1 / v0)), 1, 2))\n    span = (a1 - a0) / R\n    pre = u < a0\n    k = int(clamp((u - a0) / span, 0, R - 0.001))\n    f = 0.0 if pre else clamp((u - a0 - k * span) / span)\n    FOOT, HH = 1495.0, 300.0\n    LIFT = 60.0\n\n    def f_of(j):\n        if pre or j > k:\n            return 0.0\n        return 1.0 if j < k else f\n\n    def pose(j, fj):\n        cx, base, s, _ = FRONT[j]\n        yh = base - 118 * s\n        L = LIFT * ease(seg(fj, 0.3, 0.55))\n        fold = ease(seg(fj, 0.55, 0.75))\n        p1 = (cx - 78 * s, yh - L)\n        p2 = (cx - 22 * s, yh - L)\n        mx, my = (p1[0] + p2[0]) / 2, yh - L\n        if j == R - 1:\n            sd = 0.0\n            rx = mx + 200 * ease(seg(u, a1 + 0.04, 0.96))\n            ry = my\n        else:\n            sd = ease(seg(fj, 0.75, 0.92))\n            rx = mx + (cx + 30 * s - mx) * sd\n            ry = my + (base - 72 - my) * sd\n        e1 = (rx - 60, ry)\n        e2 = (rx + 60, ry)\n        h1 = (p1[0] + (e1[0] - p1[0]) * fold, p1[1] + (e1[1] - p1[1]) * fold)\n        h2 = (p2[0] + (e2[0] - p2[0]) * fold, p2[1] + (e2[1] - p2[1]) * fold)\n        return L, fold, sd, (mx, my), (rx, ry), [h1, h2]\n\n    def reach(hands, near):\n        for dy in range(0, 260, 8):\n            hs = [(hx_, hy_ + dy) for hx_, hy_ in hands]\n            x = stand_at(hs, FOOT, HH, near)\n            if x is not None:\n                return x, hs\n        return near, hands\n\n    # the setting: dawn over the fields, home on the far rise\n    gy = landscape(cr, t, \"field\", horizon=1040, time=\"dawn\", seed=\"refugee tent camp\",\n                   skyline=False)\n    for i in range(5):\n        hx = 740 + i * 66\n        hb = gy + 6 + (i % 2) * 4\n        box(cr, hx, hb, 50, 38, [(206, 184, 150), (190, 170, 140), (214, 196, 166)][i % 3],\n            depth=14)\n        cr.move_to(hx - 4, hb - 38)\n        cr.line_to(hx + 25, hb - 62)\n        cr.line_to(hx + 54, hb - 38)\n        cr.close_path()\n        solid(cr, (150, 70, 56))\n        cr.rectangle(hx + 18, hb - 26, 12, 12)\n        cr.set_source_rgba(*_c((250, 214, 150)))\n        cr.fill()\n    haze(cr, 700, gy + 30, (226, 206, 186), a=0.45)\n\n    # the camp's trodden ground and the road out\n    cr.move_to(0, gy + 18)\n    cr.curve_to(300, gy + 8, 700, gy + 26, W, gy + 12)\n    cr.line_to(W, H)\n    cr.line_to(0, H)\n    cr.close_path()\n    solid(cr, (164, 142, 106), edge=False, rim=False)\n    cr.move_to(0, 1478)\n    cr.curve_to(400, 1470, 800, 1462, W, 1440)\n    cr.line_to(W, 1540)\n    cr.curve_to(700, 1556, 300, 1560, 0, 1566)\n    cr.close_path()\n    solid(cr, (190, 168, 128), edge=False, rim=False)\n    cr.set_source_rgba(*_c((140, 120, 90), 0.6))\n    cr.set_line_width(4)\n    for oy in (20, 62):\n        cr.move_to(0, 1478 + oy)\n        cr.curve_to(400, 1470 + oy, 800, 1462 + oy * 0.9, W, 1440 + oy * 0.8)\n    cr.stroke()\n\n    for i, (cx, base, s, rgb) in enumerate(BACK):\n        contact_shadow(cr, cx, base, 200 * s, a=0.25)\n        _camp_tent(cr, cx, base, s, rgb, t, i)\n    haze(cr, gy, 1110, (226, 206, 186), a=0.2)\n    # the camp flag, on its pole between the rows\n    cylinder(cr, 612, 1160, 10, 300, (120, 118, 116), finish=\"metal\")\n    cr.move_to(622, 870)\n    for j in range(9):\n        q = j / 8.0\n        cr.line_to(622 + 130 * q, 870 + 10 * math.sin(t * 3 + q * 4) * q)\n    for j in range(8, -1, -1):\n        q = j / 8.0\n        cr.line_to(622 + 130 * q, 950 + 10 * math.sin(t * 3 + q * 4) * q)\n    cr.close_path()\n    solid(cr, (48, 112, 184))\n    for i, (cx, base, s, rgb) in enumerate(MID):\n        cast_shadow(cr, cx - 120 * s, cx + 140 * s, base, length=160, a=0.18)\n        contact_shadow(cr, cx, base, 260 * s, a=0.3)\n        _camp_tent(cr, cx, base, s, rgb, t, i + 10)\n\n    # the front row: the struck tents come down by hand and roll up\n    for j, (cx, base, s, rgb) in enumerate(FRONT):\n        fj = f_of(j) if j < R else 0.0\n        if fj <= 0.3:\n            cast_shadow(cr, cx - 120 * s, cx + 140 * s, base, length=220, a=0.22)\n            contact_shadow(cr, cx, base, 280 * s, a=0.35)\n            _camp_tent(cr, cx, base, s, rgb, t, j + 20)\n            continue\n        L, fold, sd, (mx, my), (rx, ry), _ = pose(j, fj)\n        _footprint(cr, cx, base, s)\n        if fold < 1:\n            cr.save()\n            cr.translate(mx, my)\n            cr.scale(1 - 0.9 * fold, 1 - 0.8 * fold)\n            cr.translate(-mx, -my)\n            cr.translate(0, -L)\n            _camp_tent(cr, cx, base, s, rgb, t, j + 20, ropes=False)\n            cr.restore()\n        if fold > 0.4:\n            if sd > 0.9:\n                contact_shadow(cr, rx, ry + 24, 160, a=0.3)\n            _rolled(cr, rx, ry, 150 * ease(seg(fold, 0.4, 1.0)), rgb)\n\n    # the families walking home out of the struck tents' doors\n    looks = [((170, 60, 52), 1, 1.25, (150, 104, 78), (40, 30, 26)),\n             ((60, 92, 130), 2, 1.15, (112, 76, 56), (24, 20, 20)),\n             ((214, 150, 60), 3, 0.82, (176, 128, 96), (70, 46, 30))]\n    for j in range(R):\n        ur = a0 + (j + 0.55) * span\n        if u < ur:\n            continue\n        cx, base, s, _ = FRONT[j]\n        for m, (rgb, load, ws, skin, hair) in enumerate(looks):\n            x = cx - 30 - m * 66 + 900 * (u - ur)\n            if x > W + 60:\n                continue\n            _walker(cr, x, 1514 + 8 * (m % 2), ws, t, j * 3 + m, rgb, load, skin, hair)\n\n    # right by the camera: the water cans the camp ran on\n    _jerrycan(cr, 70, 1720, 1.4, (222, 180, 52))\n    _jerrycan(cr, 170, 1760, 1.2, (60, 120, 170))\n    _jerrycan(cr, 880, 1790, 1.5, (214, 170, 48))\n    foreground(cr, \"field\", y0=1600)\n    vignette(cr, a=0.28)\n\n    # Data: walks to a tent, lifts it, rolls it, sets it down; carries the last\n    if pre:\n        host(\"point\", 120, FOOT, HH)\n    else:\n        L, fold, sd, _, _, hands = pose(k, f)\n        tgt0, _ = reach(pose(k, 0.3)[5], FRONT[k][0] - 50)\n        if k == 0:\n            prev = 120.0\n        else:\n            prev, _ = reach(pose(k - 1, 1.0)[5], FRONT[k - 1][0])\n        if f < 0.28:\n            host(\"point\", prev + (tgt0 - prev) * ease(seg(f, 0.0, 0.28)), FOOT, HH)\n        else:\n            x, hs = reach(hands, tgt0)\n            if k == R - 1 and u >= a1:\n                low = \"follow\"\n            elif sd > 0.4:\n                low = \"crouch\"\n            else:\n                low = \"brace\"\n            host(\"grip\", x, FOOT, HH, hands=hs, lower=low,\n                 expr=\"happy\" if u >= a1 else \"strain\")\n\n    if u >= a1:\n        fit_readout(cr, f\"{v1 / 1e6:.1f}M\", f\"disaster displacement cases · {l1}\",\n                    80, 520, size=130)\n        pct = (v1 - v0) / v0 * 100.0\n        text(cr, f\"{pct:.0f}% vs {l0}\", 80, 720, 72, look.INK, face=\"display\",\n             anchor=\"left\", alpha=ease(seg(u, a1, a1 + 0.05)))\n    else:\n        fit_readout(cr, f\"{v0 / 1e6:.1f}M\", f\"disaster displacement cases · {l0}\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n"
+    },
+    {
+     "source": "offline",
+     "key": "vc_idp_nwds_rank",
+     "params": {
+      "file": "vc_idp_nwds_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · DISASTER DISPLACEM",
+     "topic": "Disaster displacement: top five",
+     "say": "Under that falling total, China alone had 4,702,000 cases, with Turkiye close behind. The top five make up most of it."
+    },
+    {
+     "source": "offline",
+     "key": "vc_idp_nwds_trend_chn",
+     "params": {
+      "file": "vc_idp_nwds_trend_chn.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · DISASTER DISPLACEM",
+     "topic": "Disaster displacement cases: China",
+     "say": "China was far worse before: 18,660,000 cases in 2008, about four times today. It cooled, yet it still leads."
+    },
+    {
+     "source": "offline",
+     "key": "vc_idp_nwds_trend_usa",
+     "params": {
+      "file": "vc_idp_nwds_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "4 · DISASTER DISPLACEM",
+     "topic": "Disaster displacement: United States",
+     "say": "By contrast, the United States dropped to 202,000 cases in 2023, a sliver of what it saw in 2020. Not every country is sinking."
+    }
+   ],
+   "brief": {
+    "belief": "People assume disaster‑related displacement is constantly climbing worldwide.",
+    "surprise": "The total number of displaced people actually fell after 2020, and the biggest spikes are in a few countries, not everywhere.",
+    "stakes": "These shifts affect humanitarian funding, emergency planning, and the safety of millions of families caught in crises.",
+    "visual_proof": "A world map heat‑map highlighting China, Turkey, Philippines, Somalia and Bangladesh with bold numbers, while the rest of the globe is dimmed.",
+    "promise": "Why does disaster displacement spike in a handful of nations while the global total drops?",
+    "payoff": "Viewers will realize that a few hotspots drive most of the crisis, so targeted aid can be far more effective than spreading resources thinly.",
+    "hook": "The majority of displaced people come from just five countries.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "Ever wonder why your neighbor’s news feels so dire?"
+     },
+     {
+      "angle": "reversal",
+      "line": "What if the world’s biggest disaster displacement problem is actually shrinking?"
+     },
+     {
+      "angle": "scale",
+      "line": "The majority of displaced people come from just five countries."
+     },
+     {
+      "angle": "mystery",
+      "line": "Why do some nations see massive jumps while the global total steadies?"
+     },
+     {
+      "angle": "consequence",
+      "line": "How these displacement spikes could reshape global aid and security."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 1)",
+   "editorial": {
+    "fp": "7774935bb746",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T17:36:41Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 10,
+     "hook": 12,
+     "arc": 15,
+     "factual": 12,
+     "visual_proof": 10,
+     "payoff": 7,
+     "voice": 4
+    },
+    "total": 70,
+    "fatal": [],
+    "weakest": "hook",
+    "note": "Strengthen the opening hook to make the contrast more dramatic and immediately tie it to why viewers should care about disaster displacement.",
+    "fp": "4582f4cf9c67796c"
+   }
   }
  ]
 }

@@ -132,6 +132,7 @@
   "SP.URB.TOTL.IN.ZS",
   "ST.INT.RCPT.XP.ZS",
   "VC.BTL.DETH",
+  "VC.IDP.NWDS",
   "VC.IHR.PSRC.P5"
  ],
  "unusable": [
@@ -276,6 +277,7 @@
   "SL.TLF.0714.WK.ZS",
   "SL.TLF.0714.ZS",
   "SL.TLF.PART.ZS",
+  "SL.UEM.NEET.ZS",
   "SL.UEM.TOTL.NE.ZS",
   "SL.WAG.0714.ZS",
   "SN.ITK.MSFI.ZS",
@@ -360,8 +362,7 @@
   "ST.INT.TVLX.CD": 2,
   "ST.INT.XPND.CD": 2,
   "ST.INT.XPND.MP.ZS": 2,
-  "VC.IDP.NWCV": 2,
-  "VC.IDP.NWDS": 1
+  "VC.IDP.NWCV": 2
  },
  "updated": "2026-12-02"
 }

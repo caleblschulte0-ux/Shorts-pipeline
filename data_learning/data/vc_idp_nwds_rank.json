@@ -1,0 +1,38 @@
+{
+  "key": "vc_idp_nwds_rank",
+  "title": "Disaster displacement cases",
+  "unit": "number of cases",
+  "geography": "Top 5 countries",
+  "time_coverage": "2023",
+  "insight_type": "rank",
+  "source": {
+    "name": "Disaster displacement cases",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/VC.IDP.NWDS",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "China",
+      "value": 4702000
+    },
+    {
+      "label": "Turkiye",
+      "value": 4053000
+    },
+    {
+      "label": "Philippines",
+      "value": 2594000
+    },
+    {
+      "label": "Somalia, Fed. Rep.",
+      "value": 2043000
+    },
+    {
+      "label": "Bangladesh",
+      "value": 1791000
+    }
+  ]
+}

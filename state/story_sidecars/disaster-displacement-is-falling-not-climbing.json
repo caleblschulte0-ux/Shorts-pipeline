@@ -1,0 +1,89 @@
+{
+ "slug": "disaster-displacement-is-falling-not-climbing",
+ "brief": {
+  "belief": "People assume disaster‑related displacement is constantly climbing worldwide.",
+  "surprise": "The total number of displaced people actually fell after 2020, and the biggest spikes are in a few countries, not everywhere.",
+  "stakes": "These shifts affect humanitarian funding, emergency planning, and the safety of millions of families caught in crises.",
+  "visual_proof": "A world map heat‑map highlighting China, Turkey, Philippines, Somalia and Bangladesh with bold numbers, while the rest of the globe is dimmed.",
+  "promise": "Why does disaster displacement spike in a handful of nations while the global total drops?",
+  "payoff": "Viewers will realize that a few hotspots drive most of the crisis, so targeted aid can be far more effective than spreading resources thinly.",
+  "hook": "The majority of displaced people come from just five countries.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "Ever wonder why your neighbor’s news feels so dire?"
+   },
+   {
+    "angle": "reversal",
+    "line": "What if the world’s biggest disaster displacement problem is actually shrinking?"
+   },
+   {
+    "angle": "scale",
+    "line": "The majority of displaced people come from just five countries."
+   },
+   {
+    "angle": "mystery",
+    "line": "Why do some nations see massive jumps while the global total steadies?"
+   },
+   {
+    "angle": "consequence",
+    "line": "How these displacement spikes could reshape global aid and security."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 10,
+   "hook": 12,
+   "arc": 15,
+   "factual": 12,
+   "visual_proof": 10,
+   "payoff": 7,
+   "voice": 4
+  },
+  "total": 70,
+  "fatal": [],
+  "weakest": "hook",
+  "note": "Strengthen the opening hook to make the contrast more dramatic and immediately tie it to why viewers should care about disaster displacement.",
+  "fp": "4582f4cf9c67796c"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Disaster displacement isn't everywhere. Five countries carry most of it.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "In 2023, disasters caused 26,393,278 displacement cases. That's below 2020, so the world total isn't climbing, it's slipping.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Disaster displacement cases | https://data.worldbank.org/indicator/VC.IDP.NWDS | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Under that falling total, China alone had 4,702,000 cases, with Turkiye close behind. The top five make up most of it.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Disaster displacement cases | https://data.worldbank.org/indicator/VC.IDP.NWDS | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "China was far worse before: 18,660,000 cases in 2008, about four times today. It cooled, yet it still leads.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Disaster displacement cases | https://data.worldbank.org/indicator/VC.IDP.NWDS | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "By contrast, the United States dropped to 202,000 cases in 2023, a sliver of what it saw in 2020. Not every country is sinking.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Disaster displacement cases | https://data.worldbank.org/indicator/VC.IDP.NWDS | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "So aid aimed at a few hotspots can reach more people than aid spread thin.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}
