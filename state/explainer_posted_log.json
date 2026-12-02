@@ -6054,6 +6054,14 @@
       "state": "posted",
       "style_arm": "3d",
       "duration_s": 28.3
+    },
+    "skydiver-stuck-on-plane-tail-3d": {
+      "claimed_at": "2026-12-02T19:23:37.417532+00:00",
+      "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -7852,6 +7860,15 @@
       "style_arm": "3d",
       "slug": "fake-video-call-25-million-3d",
       "at": "2026-12-02T12:51:35.083833+00:00"
+    },
+    {
+      "claimed_at": "2026-12-02T19:23:37.417532+00:00",
+      "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "skydiver-stuck-on-plane-tail-3d"
     }
   ]
 }
