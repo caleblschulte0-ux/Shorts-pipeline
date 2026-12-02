@@ -24223,13 +24223,41 @@
       "ts": "2026-12-02T12:33:40.939598+00:00"
     },
     "clip-20261202-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/qoqsik/clip/FunnyCovertPidgeonPeanutButterJellyTime-AKWQDt6_qsKNN6_4",
-      "story_key": null,
-      "streamer": "qoqsik",
+      "url": "https://youtube.com/shorts/KmoiwfCNFW0",
       "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This",
       "kind": "twitch_clip",
-      "ts": "2026-12-02T12:41:28.412859+00:00",
+      "ts": "2026-12-02T12:41:44.712422+00:00",
+      "uploaded_at": "2026-12-02T12:41:44.712436+00:00",
+      "publish_at": "2026-12-02T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261202-qoqsik-takes-a-hard-fall-and-can-t-breathe-after-bfb6d0bd",
+        "tiktok": "queued for 2026-12-02T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/qoqsik/clip/FunnyCovertPidgeonPeanutButterJellyTime-AKWQDt6_qsKNN6_4",
+      "streamer": "qoqsik",
+      "series": "fail",
+      "hook": "Qoqsik falls and gets the wind knocked out \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3815,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 58.5
+      },
+      "director_cut": true
+    },
+    "clip-20261202-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel Wrecks His Car And Refuses To Pay 6K For Repairs",
+      "kind": "twitch_clip",
+      "ts": "2026-12-02T12:45:59.506750+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
