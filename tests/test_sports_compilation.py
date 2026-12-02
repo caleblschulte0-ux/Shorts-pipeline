@@ -68,6 +68,43 @@ class Pick(unittest.TestCase):
         # sorted by upvotes, so index 0 is the 40-vote post
         self.assertEqual([c["label"] for c in got], ["A"])
 
+    def test_the_countdown_is_the_brains_score_not_its_list_order(self):
+        import sports_compilation as sc
+        pool = [{"sub": "nfl", "upvotes": 100 - i, "post_title": f"t{i}",
+                 "permalink": f"p{i}"} for i in range(4)]
+        keep = [{"i": 0, "score": 3, "label": "meh"},
+                {"i": 1, "score": 9, "label": "best"},
+                {"i": 2, "score": 6, "label": "mid"}]
+        with mock.patch("sports_samples._brain", return_value={"keep": keep}):
+            got = sc.pick(pool, sc.THEMES["funniest"], 5)
+        self.assertEqual([c["label"] for c in got], ["meh", "mid", "best"])
+
+    def test_politics_is_refused_whatever_the_brain_says(self):
+        import sports_compilation as sc
+        pool = [{"sub": "soccer", "upvotes": 9, "permalink": "a",
+                 "post_title": "Australian fans chant about Trump"},
+                {"sub": "nfl", "upvotes": 8, "permalink": "b",
+                 "post_title": "'Leave Greenland Alone!' heckler at anthem"},
+                {"sub": "hockey", "upvotes": 7, "permalink": "c",
+                 "post_title": "Fan falls on the ice chasing a puck"}]
+        keep = [{"i": i, "score": 5, "label": f"L{i}"} for i in range(3)]
+        with mock.patch("sports_samples._brain", return_value={"keep": keep}):
+            got = sc.pick(pool, sc.THEMES["funniest"], 5)
+        self.assertEqual([c["permalink"] for c in got], ["c"])
+
+    def test_soccer_is_held_to_its_share(self):
+        import sports_compilation as sc
+        pool = [{"sub": "soccer" if i < 8 else "nba", "upvotes": 50 - i,
+                 "post_title": f"t{i}", "permalink": f"p{i}"}
+                for i in range(12)]
+        keep = [{"i": i, "score": 10 - (i % 5), "label": f"L{i}"}
+                for i in range(12)]
+        with mock.patch("sports_samples._brain", return_value={"keep": keep}):
+            got = sc.pick(pool, sc.THEMES["funniest"], 12)
+        soccer = [c for c in got if c["sub"] == "soccer"]
+        self.assertLessEqual(len(soccer), max(2, int(12 * sc.SOCCER_SHARE)))
+        self.assertEqual(len([c for c in got if c["sub"] == "nba"]), 4)
+
     def test_no_brain_programs_nothing(self):
         import sports_compilation as sc
         with mock.patch("sports_samples._brain", return_value=None):
