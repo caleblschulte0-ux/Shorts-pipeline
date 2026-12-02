@@ -1,0 +1,38 @@
+{
+  "key": "sn_itk_defc_rank",
+  "title": "Undernourished people",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2023",
+  "insight_type": "rank",
+  "source": {
+    "name": "Undernourished people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "India",
+      "value": 172100000
+    },
+    {
+      "label": "Nigeria",
+      "value": 45400000
+    },
+    {
+      "label": "Pakistan",
+      "value": 40900000
+    },
+    {
+      "label": "Congo, Dem. Rep.",
+      "value": 40700000
+    },
+    {
+      "label": "China",
+      "value": 38500000
+    }
+  ]
+}

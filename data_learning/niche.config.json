@@ -42294,6 +42294,251 @@
     "note": "Clarify the time reference in the first beat (\"more than double 2000\") to avoid confusion and strengthen factual credibility.",
     "fp": "14d62dc66841e7b1"
    }
+  },
+  {
+   "slug": "america-isn-t-even-top-five-for-refugees",
+   "title": "America Isn't Even Top Five For Refugees",
+   "hook": "America likes to think it leads on refugees. It isn't even top five.",
+   "closing": "The burden falls on a few countries, and that decides where aid goes next.",
+   "hashtags": [
+    "refugees",
+    "germany",
+    "dataexplained",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "sm_pop_rhcr_ea_trend",
+     "params": {
+      "file": "sm_pop_rhcr_ea_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · REFUGEES HOSTED",
+     "topic": "Refugees hosted: worldwide",
+     "say": "The world now hosts 28,461,306 refugees, about double a decade ago. Someone is taking them in, and it is not who you think.",
+     "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _rf_yr(label):\n    try:\n        return int(str(label)[:4])\n    except ValueError:\n        return 0\n\n\ndef _rf_road(d):\n    \"\"\"A desert road from right by the camera (d=0) back to the far pass (d=1):\n    its centre, its half-width and the scale of a person standing on it.\"\"\"\n    q = (1.0 - d) ** 2\n    x = 760 - 520 * q + 30 * math.sin(d * 5.0)\n    y = 1005 + 895 * q\n    w = 30 + 380 * q\n    sc = 0.1 + 1.5 * q\n    return x, y, w, sc\n\n\ndef _rf_person(cr, x, y, s, t, i, rgb, bundle, child):\n    h = 190 * s * (0.62 if child else 1.0)\n    if h < 6:\n        return\n    contact_shadow(cr, x, y, 0.42 * h, a=0.3)\n    ph = t * 4.0 + i * 1.7\n    sw = math.sin(ph) * 0.3\n    skin = [(150, 104, 74), (112, 76, 52), (176, 130, 96), (128, 90, 64)][i % 4]\n    trousers = [(52, 48, 56), (70, 62, 50), (44, 54, 70), (88, 80, 70)][(i * 3) % 4]\n    dark = tuple(int(c * 0.62) for c in rgb)\n    cr.set_line_cap(cairo.LINE_CAP_ROUND)\n    # the back arm, in shade\n    cr.set_source_rgba(*_c(dark))\n    cr.set_line_width(max(1.2, 0.06 * h))\n    cr.move_to(x - 0.1 * h, y - 0.8 * h)\n    cr.line_to(x - 0.12 * h + sw * 0.18 * h, y - 0.5 * h)\n    cr.stroke()\n    # legs with shoes\n    cr.set_line_width(max(1.5, 0.08 * h))\n    for sg in (1, -1):\n        fx = x + sg * sw * 0.45 * h\n        cr.set_source_rgba(*_c(trousers))\n        cr.move_to(x + sg * 0.04 * h, y - 0.46 * h)\n        cr.line_to(fx, y - 0.04 * h)\n        cr.stroke()\n        if h > 30:\n            cr.save()\n            cr.translate(fx + 0.03 * h, y - 0.025 * h)\n            cr.scale(1.0, 0.55)\n            cr.arc(0, 0, 0.05 * h, 0, 2 * math.pi)\n            cr.restore()\n            solid(cr, (40, 34, 30), rim=False)\n    # the coat\n    cr.move_to(x - 0.12 * h, y - 0.86 * h)\n    cr.line_to(x + 0.12 * h, y - 0.86 * h)\n    cr.line_to(x + 0.17 * h, y - 0.4 * h)\n    cr.line_to(x - 0.17 * h, y - 0.4 * h)\n    cr.close_path()\n    solid(cr, rgb)\n    if h > 40:\n        seams(cr, x - 0.15 * h, y - 0.52 * h, x + 0.15 * h, y - 0.42 * h, rgb, n=1, axis=\"h\")\n        cr.set_source_rgba(*_c(dark, 0.8))\n        cr.set_line_width(max(1.0, 0.012 * h))\n        cr.move_to(x + 0.01 * h, y - 0.84 * h)\n        cr.line_to(x + 0.02 * h, y - 0.44 * h)\n        cr.stroke()\n    # the front arm and hand\n    cr.set_source_rgba(*_c(tuple(int(c * 0.82) for c in rgb)))\n    cr.set_line_width(max(1.2, 0.06 * h))\n    hx_, hy_ = x + 0.14 * h - sw * 0.2 * h, y - 0.5 * h\n    cr.move_to(x + 0.1 * h, y - 0.8 * h)\n    cr.line_to(hx_, hy_)\n    cr.stroke()\n    if h > 30:\n        disc(cr, hx_, hy_, 0.03 * h, skin)\n    # head, neck, hair or headscarf\n    disc(cr, x + 0.02 * h, y - 0.96 * h, 0.085 * h, skin)\n    if i % 4 == 1:\n        cr.arc(x + 0.02 * h, y - 0.97 * h, 0.098 * h, math.pi * 0.9, 2.1 * math.pi)\n        cr.close_path()\n        solid(cr, [(170, 60, 70), (60, 110, 130), (200, 170, 90)][i % 3], rim=False)\n    elif h > 20:\n        cr.arc(x + 0.02 * h, y - 0.98 * h, 0.088 * h, math.pi * 1.05, 1.95 * math.pi)\n        cr.close_path()\n        solid(cr, [(34, 28, 26), (60, 44, 34), (90, 84, 80)][i % 3], rim=False)\n    if bundle and not child:\n        box(cr, x - 0.31 * h, y - 0.5 * h, 0.2 * h, 0.3 * h,\n            [(176, 64, 52), (90, 120, 150), (200, 160, 80), (110, 130, 90)][i % 4])\n        cr.set_source_rgba(*_c((70, 50, 36)))\n        cr.set_line_width(max(1.0, 0.022 * h))\n        cr.move_to(x - 0.2 * h, y - 0.8 * h)\n        cr.line_to(x - 0.08 * h, y - 0.62 * h)\n        cr.stroke()\n\n\ndef _rf_arm(cr, px, py, L, Lc, th):\n    \"\"\"A border boom: red-and-white arm on a pivot, a counterweight on the short end.\"\"\"\n    c, s = math.cos(th), math.sin(th)\n    dx, dy = -c, -s\n    nx, ny = s * 10, -c * 10\n    step = 54.0\n    r = -Lc\n    j = 0\n    while r < L:\n        r2 = min(L, r + step)\n        x0, y0 = px + dx * r, py + dy * r\n        x1, y1 = px + dx * r2, py + dy * r2\n        cr.move_to(x0 + nx, y0 + ny)\n        cr.line_to(x1 + nx, y1 + ny)\n        cr.line_to(x1 - nx, y1 - ny)\n        cr.line_to(x0 - nx, y0 - ny)\n        cr.close_path()\n        solid(cr, (196, 52, 44) if j % 2 == 0 else (238, 234, 226))\n        r = r2\n        j += 1\n    wx, wy = px - dx * (Lc + 8), py - dy * (Lc + 8)\n    disc(cr, wx, wy, 22, (58, 60, 66), finish=\"metal\")\n    disc(cr, px, py, 13, (80, 82, 90), finish=\"metal\")\n    for rr in (Lc * 0.6, Lc * 0.85):\n        disc(cr, px - dx * rr, py - dy * rr, 4, (60, 60, 66), finish=\"metal\")\n\n\ndef _rf_fence(cr, x0, y0, x1, y1, h0, h1):\n    \"\"\"The border fence: steel posts, wire strands and a coil of razor wire on top.\"\"\"\n    n = max(2, int(abs(x1 - x0) / 62))\n    tops = []\n    for j in range(n + 1):\n        f = j / n\n        x = x0 + (x1 - x0) * f\n        y = y0 + (y1 - y0) * f\n        hh = h0 + (h1 - h0) * f\n        contact_shadow(cr, x, y, 22, a=0.3)\n        cr.rectangle(x - 4, y - hh, 8, hh)\n        solid(cr, (118, 120, 126), finish=\"metal\")\n        trim(cr, x - 6, y - hh - 4, x + 6, y - hh + 4, (118, 120, 126), w=3)\n        tops.append((x, y, hh))\n    cr.set_line_width(2)\n    for k_ in range(5):\n        fr_ = 0.15 + 0.17 * k_\n        cr.set_source_rgba(*_c((80, 82, 90), 0.85))\n        cr.move_to(tops[0][0], tops[0][1] - tops[0][2] * fr_)\n        for x, y, hh in tops[1:]:\n            cr.line_to(x, y - hh * fr_)\n        cr.stroke()\n    cr.set_source_rgba(*_c((90, 92, 100), 0.35))\n    cr.set_line_width(1.2)\n    for (xa, ya, ha), (xb, yb, hb) in zip(tops, tops[1:]):\n        for m in range(4):\n            g = m / 4.0\n            cr.move_to(xa + (xb - xa) * g, ya - 6)\n            cr.line_to(xa + (xb - xa) * (g + 0.25), ya - ha * 0.95)\n            cr.move_to(xa + (xb - xa) * (g + 0.25), ya - 6)\n            cr.line_to(xa + (xb - xa) * g, ya - ha * 0.95)\n    cr.stroke()\n    cr.set_source_rgba(*_c((70, 72, 80), 0.9))\n    cr.set_line_width(2)\n    for (xa, ya, ha), (xb, yb, hb) in zip(tops, tops[1:]):\n        for m in range(5):\n            g = (m + 0.5) / 5.0\n            cx = xa + (xb - xa) * g\n            cy = ya + (yb - ya) * g - (ha + (hb - ha) * g) - 9\n            cr.new_sub_path()\n            cr.arc(cx, cy, 9, 0, 2 * math.pi)\n    cr.stroke()\n\n\ndef _rf_scrub(cr, x, y, s, i):\n    contact_shadow(cr, x, y, 70 * s, a=0.3)\n    cols = [(118, 122, 74), (96, 104, 62), (134, 128, 82)]\n    for j in range(5):\n        ox = (j - 2) * 13 * s + ((i * 7 + j * 5) % 5 - 2) * 2 * s\n        oy = -12 * s - ((j * 3 + i) % 3) * 7 * s\n        disc(cr, x + ox, y + oy, (12 + (j % 2) * 5) * s, cols[(i + j) % 3])\n    cr.set_source_rgba(*_c((92, 70, 48)))\n    cr.set_line_width(max(1.0, 2 * s))\n    cr.move_to(x - 6 * s, y)\n    cr.line_to(x, y - 12 * s)\n    cr.move_to(x + 6 * s, y)\n    cr.line_to(x, y - 12 * s)\n    cr.stroke()\n\n\ndef _rf_rock(cr, x, y, s, i):\n    contact_shadow(cr, x, y, 60 * s, a=0.3)\n    cr.move_to(x - 30 * s, y)\n    cr.curve_to(x - 28 * s, y - 22 * s, x - 6 * s, y - (30 + 6 * (i % 3)) * s, x + 12 * s, y - 24 * s)\n    cr.curve_to(x + 30 * s, y - 16 * s, x + 32 * s, y - 4 * s, x + 28 * s, y)\n    cr.close_path()\n    solid(cr, [(160, 128, 96), (140, 112, 88), (176, 146, 110)][i % 3])\n\n\ndef _rf_press(x):\n    \"\"\"One press of the counterweight over x in 0..1: down and back, a single arc.\"\"\"\n    x = clamp(x)\n    return math.sin(math.pi * x) if 0.0 < x < 1.0 else 0.0\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a column of refugees at a border gate\n    SUBSTANCE: families walking through\n    CAUSE: Data presses down the counterweight, lifting the border boom so the column of families streams through\n    A desert road runs from the far pass through a fenced border post and on\n    past the camera. Data walks to the boom, puts both hands on its\n    counterweight and presses it down; the barrier lifts and the families\n    walk through. Each year he leans on it again — the boom swings higher —\n    and the column on the road reaches further back toward the pass\n    (shorter in the year it fell). The LENGTH of the column is the number of\n    refugees, done by 0.64 and held while he keeps heaving the boom up and\n    people keep walking through. A real road sign stands where the column\n    ended a decade before, so the line is plainly about twice as long. The\n    readout holds the first year's count from frame one until a landed year\n    replaces it.\"\"\"\n    rows = by_time([(str(l), float(v)) for l, v in pts])\n    n = len(rows)\n    top = max(v for _, v in rows) or 1.0\n    fr = [v / top for _, v in rows]\n    a0, a1 = 0.2, 0.64\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, n - 0.001))\n    f = clamp((u - a0 - k * span) / span)\n    grow = ease(seg(f, 0.1, 0.8))\n    prev = fr[k - 1] if k > 0 else 0.0\n    cnt = 0.0 if u < a0 else prev + (fr[k] - prev) * grow\n\n    last_y = _rf_yr(rows[-1][0])\n    ri = min(range(n - 1), key=lambda i: abs(_rf_yr(rows[i][0]) - (last_y - 10))) if n > 1 else 0\n\n    DG = 0.295\n    gx, gy, gw, gs = _rf_road(DG)\n    tail = DG + (0.97 - DG) * cnt\n\n    landscape(cr, t, \"desert\", horizon=1000, time=\"dusk\", seed=\"refugee border crossing\",\n              skyline=False)\n    ridge(cr, 1010, 70, seed=3.0)\n    solid(cr, (190, 150, 112), edge=False)\n    haze(cr, 880, 1060, (236, 196, 160), a=0.45)\n\n    for i, (sx, sy, ss) in enumerate(((90, 1090, 0.55), (230, 1150, 0.75), (60, 1250, 1.0),\n                                      (980, 1100, 0.6), (420, 1060, 0.45), (1040, 1250, 0.9),\n                                      (170, 1330, 1.15))):\n        _rf_scrub(cr, sx, sy, ss, i)\n    for i, (rx, ry, rs) in enumerate(((310, 1100, 0.6), (130, 1190, 0.8), (900, 1180, 0.7),\n                                      (255, 1290, 1.0))):\n        _rf_rock(cr, rx, ry, rs, i)\n\n    # the road, from the far pass to the camera\n    left, right = [], []\n    for i in range(41):\n        d = i / 40.0\n        x, y, w, _ = _rf_road(d)\n        left.append((x - w, y))\n        right.append((x + w, y))\n    cr.move_to(*left[0])\n    for p_ in left[1:]:\n        cr.line_to(*p_)\n    for p_ in reversed(right):\n        cr.line_to(*p_)\n    cr.close_path()\n    solid(cr, (176, 146, 112), edge=False)\n    cr.set_source_rgba(*_c((120, 96, 70), 0.5))\n    cr.set_line_width(3)\n    for side in (left, right):\n        cr.move_to(*side[0])\n        for p_ in side[1:]:\n            cr.line_to(*p_)\n        cr.stroke()\n    cr.set_source_rgba(*_c((150, 120, 90), 0.6))\n    cr.set_line_width(4)\n    for off in (-0.35, 0.35):\n        for i in range(40):\n            x, y, w, _ = _rf_road(i / 40.0)\n            if i == 0:\n                cr.move_to(x + off * w, y)\n            else:\n                cr.line_to(x + off * w, y)\n        cr.stroke()\n\n    # the border post: a guard booth with the host country's flag\n    pvx, pvy = gx + gw + 20, 1262\n    contact_shadow(cr, 935, 1332, 210, a=0.35)\n    cast_shadow(cr, 840, 1030, 1330, length=180, a=0.25)\n    b = building(cr, 840, 1030, 1330, 170, (214, 200, 170), roof=\"flat\")\n    trim(cr, 870, b[\"top\"] + 30, 990, b[\"top\"] + 100, (232, 226, 210), w=7)\n    cr.rectangle(870, b[\"top\"] + 30, 120, 70)\n    solid(cr, (70, 96, 120), finish=\"glass\", rim=False)\n    cr.set_source_rgba(*_c((200, 190, 160), 0.9))\n    cr.set_line_width(3)\n    cr.move_to(930, b[\"top\"] + 30)\n    cr.line_to(930, b[\"top\"] + 100)\n    cr.stroke()\n    seams(cr, 840, b[\"top\"] + 110, 1030, 1330, (214, 200, 170), n=7, axis=\"v\")\n    cr.rectangle(840, b[\"top\"] - 12, 190, 12)\n    solid(cr, (190, 56, 46), rim=False)\n    fpx, fpy = 1000, b[\"top\"] - 12\n    cr.rectangle(fpx - 3, fpy - 170, 6, 170)\n    solid(cr, (180, 182, 188), finish=\"metal\")\n    flag = []\n    for i in range(9):\n        q = i / 8.0\n        flag.append((fpx + 3 - 70 * q, fpy - 166 + 10 * q * math.sin(t * 3.0 + q * 5)))\n    cr.move_to(*flag[0])\n    for p_ in flag[1:]:\n        cr.line_to(*p_)\n    for x_, y_ in reversed(flag):\n        cr.line_to(x_, y_ + 46)\n    cr.close_path()\n    solid(cr, (46, 92, 160))\n    cr.move_to(flag[0][0], flag[0][1] + 18)\n    for x_, y_ in flag[1:]:\n        cr.line_to(x_, y_ + 18)\n    for x_, y_ in reversed(flag):\n        cr.line_to(x_, y_ + 28)\n    cr.close_path()\n    solid(cr, (238, 234, 226), rim=False, edge=False)\n\n    # the column of families on the road, far first — walking at a pace a\n    # viewer sees, the near ones big and striding past the camera\n    people = []\n    M = 58\n    cols = [(70, 80, 110), (150, 60, 50), (90, 100, 70), (120, 90, 140), (60, 60, 64),\n            (180, 140, 70), (60, 110, 120), (140, 110, 90)]\n    for i in range(M):\n        d = 1.0 - ((i / M + t * 0.055 + 0.13 * math.sin(i * 2.3) / M) % 1.0)\n        if d > tail or d < 0.02:\n            continue\n        if d < 0.22 and i % 3 == 0:\n            continue\n        x, y, w, sc = _rf_road(d)\n        lat = (((i * 0.37) % 1.0) - 0.5) * 1.1 * w\n        people.append((d, x + lat, y + ((i * 13) % 7), sc * (0.86 + 0.24 * ((i * 0.53) % 1.0)), i))\n    people.sort(key=lambda p_: -p_[0])\n\n    def draw_people(cond):\n        for d, x, y, sc, i in people:\n            if cond(d):\n                _rf_person(cr, x, y, sc, t, i, cols[i % len(cols)], i % 3 != 2, i % 5 == 0)\n\n    sign_on = u >= a0 and (k > ri or u > a1)\n    if sign_on:\n        sd = DG + (0.97 - DG) * fr[ri]\n        sx, sy, sw_, ssc = _rf_road(sd)\n        px_ = sx - sw_ - 30 * ssc - 10\n        sa = ease(seg(u, a0 + (ri + 1) * span, a0 + (ri + 1) * span + 0.04)) if u <= a1 else 1.0\n        draw_people(lambda d: d > sd)\n        contact_shadow(cr, px_, sy, 40, a=0.3 * sa)\n        cr.rectangle(px_ - 4, sy - 120, 8, 120)\n        solid(cr, (120, 122, 128), finish=\"metal\", a=sa)\n        cr.rectangle(px_ - 58, sy - 168, 116, 54)\n        solid(cr, (40, 110, 70), a=sa)\n        trim(cr, px_ - 58, sy - 168, px_ + 58, sy - 114, (230, 230, 220), w=4)\n        for bx_ in (px_ - 50, px_ + 50):\n            disc(cr, bx_, sy - 160, 2.5, (200, 200, 196), finish=\"metal\", a=sa)\n        text(cr, rows[ri][0], px_, sy - 128, 32, (244, 244, 236), face=\"bold\",\n             anchor=\"center\", alpha=sa, shadow=False)\n        draw_people(lambda d: DG < d <= sd)\n    else:\n        draw_people(lambda d: d > DG)\n\n    tx_, ty_ = gx - gw - 4, 1450\n    _rf_fence(cr, -10, 1478, tx_ - 10, ty_, 150, 138)\n\n    # the boom: Data presses its counterweight down and it lifts; each year\n    # he heaves on it again (a single press, the arm swinging higher and\n    # settling), and after the column lands he keeps working it\n    lift = ease(seg(u, 0.14, 0.22))\n    if u < a0:\n        press = 0.0\n    elif u <= a1:\n        press = _rf_press(seg(f, 0.0, 0.3))\n    else:\n        q = (u - a1) / 0.12\n        press = _rf_press(seg(q - int(q), 0.0, 0.55))\n    th = 0.92 * lift + 0.22 * press\n    L = pvx - (gx - gw) + 20\n    Lc = 130\n    contact_shadow(cr, pvx, 1454, 70, a=0.4)\n    box(cr, pvx - 15, 1454, 30, 1454 - pvy + 14, (222, 222, 226), finish=\"metal\")\n    trim(cr, pvx - 18, 1380, pvx + 18, 1396, (196, 52, 44), w=4)\n    contact_shadow(cr, tx_, ty_, 40, a=0.4)\n    box(cr, tx_ - 8, ty_, 16, 150, (222, 222, 226), finish=\"metal\")\n    cr.rectangle(tx_ - 14, ty_ - 160, 28, 14)\n    solid(cr, (196, 52, 44), rim=False)\n    _rf_arm(cr, pvx, pvy, L, Lc, th)\n\n    draw_people(lambda d: d <= DG)\n\n    # right by the camera: a dropped suitcase and a water jerrycan\n    contact_shadow(cr, 935, 1830, 150, a=0.4)\n    box(cr, 870, 1830, 130, 90, (110, 70, 50))\n    trim(cr, 880, 1760, 990, 1825, (110, 70, 50), w=5)\n    seams(cr, 870, 1745, 1000, 1830, (110, 70, 50), n=2, axis=\"v\")\n    cr.rectangle(915, 1755, 40, 10)\n    solid(cr, (50, 40, 34), rim=False)\n    contact_shadow(cr, 1010, 1870, 80, a=0.4)\n    box(cr, 975, 1870, 60, 84, (226, 178, 44))\n    seams(cr, 975, 1790, 1035, 1870, (226, 178, 44), n=2, axis=\"h\")\n    disc(cr, 1022, 1782, 8, (70, 70, 76))\n    foreground(cr, \"desert\")\n    vignette(cr, a=0.28)\n\n    # Data: walks over to the boom, then grips the counterweight end and\n    # heaves it down — his hands ride the arm on every press\n    c, s = math.cos(th), math.sin(th)\n    hands = [(pvx + c * 88, pvy + s * 88), (pvx + c * 118, pvy + s * 118)]\n    FY, HH = 1462, 310\n    sx0 = stand_at(hands, FY, HH, 960)\n    if sx0 is None:\n        sx0 = 960\n    if u < 0.14:\n        wx = 400 + (sx0 - 400) * ease(seg(u, 0.0, 0.13))\n        host(\"point\", wx, FY, HH)\n    else:\n        host(\"grip\", sx0, FY, HH, hands=hands, lower=\"brace\", expr=\"strain\")\n\n    shown = landed(rows, k, f) if u >= a0 else None\n    if not (isinstance(shown, (tuple, list)) and len(shown) == 2):\n        shown = rows[0]\n    lab, v = shown\n    fit_readout(cr, f\"{v / 1e6:.1f}M refugees\", f\"hosted worldwide · {lab}\",\n                80, 520, a=ease(seg(u, 0.0, 0.05)), size=130)\n    if u > a1 and rows[ri][1] > 0:\n        ratio = rows[-1][1] / rows[ri][1]\n        al = ease(seg(u, a1, a1 + 0.05))\n        text(cr, f\"{ratio:.1f}x\", W - 80, 720, 96, look.INK, face=\"display\",\n             anchor=\"right\", alpha=al)\n        text(cr, f\"the line in {rows[ri][0]}\", W - 80, 770, 36, look.INK,\n             anchor=\"right\", alpha=al)\n"
+    },
+    {
+     "source": "offline",
+     "key": "sm_pop_rhcr_ea_rank",
+     "params": {
+      "file": "sm_pop_rhcr_ea_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · REFUGEES HOSTED",
+     "topic": "Refugees hosted: top five",
+     "say": "Germany leads, hosting 2,655,191 refugees, with Turkiye right behind. Uganda, Chad and Bangladesh complete the top five, and America is nowhere."
+    },
+    {
+     "source": "offline",
+     "key": "sm_pop_rhcr_ea_trend_deu",
+     "params": {
+      "file": "sm_pop_rhcr_ea_trend_deu.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · REFUGEES HOSTED",
+     "topic": "Refugees hosted: Germany",
+     "say": "Germany hosted just 216,956 refugees a decade ago. Now it holds many times that, and that is why it tops the list."
+    },
+    {
+     "source": "offline",
+     "key": "sm_pop_rhcr_ea_trend_usa",
+     "params": {
+      "file": "sm_pop_rhcr_ea_trend_usa.json"
+     },
+     "insight_type": "trend",
+     "role": "4 · REFUGEES HOSTED",
+     "topic": "Refugees hosted: United States",
+     "say": "The United States hosts 457,647 refugees, fewer than it did decades ago. Germany carries far more."
+    }
+   ],
+   "brief": {
+    "belief": "Most viewers think the United States is the biggest host of refugees and that global refugee numbers have been steadily climbing.",
+    "surprise": "The data shows the world total actually fell after 2004, then surged by 2025, and the United States is far behind the top host nations.",
+    "stakes": "Understanding where refugees are concentrated affects how governments allocate aid, how NGOs plan assistance, and how citizens perceive migration impacts on jobs, housing, and social services.",
+    "visual_proof": "A world map highlighting the five top host countries in bold colors, with Germany’s bar dramatically taller than the U.S. bar, instantly showing the true ranking without numbers.",
+    "promise": "Which country now hosts the most refugees and why does the U.S. fall far behind?",
+    "payoff": "Viewers will realize that Germany—not the United States—is the leading refugee host and that global trends are far more volatile than they assume.",
+    "hook": "The top refugee host dwarfs the U.S. in numbers.",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I grew up hearing America was the refuge capital—it's not any more."
+     },
+     {
+      "angle": "reversal",
+      "line": "What if the biggest refugee shelter isn’t in the U.S. at all?"
+     },
+     {
+      "angle": "scale",
+      "line": "The top refugee host dwarfs the U.S. in numbers."
+     },
+     {
+      "angle": "mystery",
+      "line": "Why did global refugee totals dip and then explode by 2025?"
+     },
+     {
+      "angle": "consequence",
+      "line": "Misreading host rankings can misguide policy and aid."
+     }
+    ]
+   },
+   "words_by": "brain(attempt 2)",
+   "editorial": {
+    "fp": "4c09e3043a6a",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T14:06:45Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 8,
+     "hook": 15,
+     "arc": 10,
+     "factual": 12,
+     "visual_proof": 10,
+     "payoff": 8,
+     "voice": 4
+    },
+    "total": 67,
+    "fatal": [],
+    "weakest": "arc",
+    "note": "Add a stronger narrative arc—show a clear shift in perspective or a surprising contrast between countries—to keep viewers engaged rather than just listing facts.",
+    "fp": "78f8c10916909118"
+   }
+  },
+  {
+   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+   "title": "Hunger Was Falling Worldwide, Then It Turned Back Up",
+   "hook": "World hunger is climbing again, and one country holds a quarter of the hungry.",
+   "closing": "So when India's hunger moves, the world's moves with it, and that decides whether hunger ever ends.",
+   "hashtags": [
+    "hunger",
+    "india",
+    "worldhunger",
+    "datastory",
+    "shorts"
+   ],
+   "question": "",
+   "segments": [
+    {
+     "source": "offline",
+     "key": "sn_itk_defc_trend",
+     "params": {
+      "file": "sn_itk_defc_trend.json"
+     },
+     "insight_type": "trend",
+     "role": "1 · UNDERNOURISHED PEO",
+     "topic": "Undernourished people: worldwide",
+     "say": "The world's hungry were shrinking for years, then it turned around. By 2023 it was back up to 685,600,000 people."
+    },
+    {
+     "source": "offline",
+     "key": "sn_itk_defc_rank",
+     "params": {
+      "file": "sn_itk_defc_rank.json"
+     },
+     "insight_type": "rank",
+     "role": "2 · UNDERNOURISHED PEO",
+     "topic": "Undernourished people: top five",
+     "say": "India has 172,100,000 hungry people, nearly four times the next country, Nigeria. Nobody else is close."
+    },
+    {
+     "source": "offline",
+     "key": "sn_itk_defc_trend_ind",
+     "params": {
+      "file": "sn_itk_defc_trend_ind.json"
+     },
+     "insight_type": "trend",
+     "role": "3 · UNDERNOURISHED PEO",
+     "topic": "Undernourished people: India",
+     "say": "India cut its hungry from 243,900,000 in 2005, but progress stalled, and lately the count is creeping back up."
+    }
+   ],
+   "brief": {
+    "belief": "Most people think global hunger has been steadily falling and is no longer a major crisis",
+    "surprise": "Global undernourishment actually rose sharply after 2014, and a single country now accounts for nearly a third of all hungry people",
+    "stakes": "More hungry people means higher healthcare costs, reduced productivity, strained social services, and a destabilizing effect on families and economies worldwide",
+    "visual_proof": "A world map where every country is a gray silhouette except India, which is filled with a bright, oversized red silhouette that dwarfs all others",
+    "promise": "Why are we seeing more hungry people again and why is one country responsible for such a huge share?",
+    "payoff": "Viewers will realize that global hunger is not a solved problem, that recent trends are worsening, and that tackling it requires focused action on the biggest contributors",
+    "hook": "Imagine a single nation feeding almost a third of the world’s starving people",
+    "angle": "scale",
+    "hooks": [
+     {
+      "angle": "personal",
+      "line": "I grew up hearing we’d solved world hunger—now it’s back on the rise"
+     },
+     {
+      "angle": "reversal",
+      "line": "What if the biggest hunger crisis isn’t in Africa but right next door in Asia?"
+     },
+     {
+      "angle": "scale",
+      "line": "Imagine a single nation feeding almost a third of the world’s starving people"
+     },
+     {
+      "angle": "mystery",
+      "line": "Why did global hunger numbers suddenly jump up after years of decline?"
+     },
+     {
+      "angle": "consequence",
+      "line": "More hungry mouths mean bigger economic and health crises for everyone"
+     }
+    ]
+   },
+   "words_by": "brain(attempt 3)",
+   "editorial": {
+    "fp": "11cf0d94dfe2",
+    "judged": "editorial/v1",
+    "ok": true,
+    "reasons": [],
+    "brain": {
+     "premise": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm-pass"
+     },
+     "thesis": {
+      "ok": true,
+      "reasons": [],
+      "judge": "llm"
+     }
+    },
+    "at": "2026-12-02T14:14:09Z"
+   },
+   "scorecard": {
+    "scores": {
+     "premise": 12,
+     "hook": 18,
+     "arc": 14,
+     "factual": 13,
+     "visual_proof": 11,
+     "payoff": 8,
+     "voice": 4
+    },
+    "total": 80,
+    "fatal": [],
+    "weakest": "arc",
+    "note": "Add a clearer narrative shift between beats—show why the stall in India matters beyond raw numbers—to make the arc feel less like a list of facts.",
+    "fp": "47fff36785f4ac7d"
+   }
   }
  ]
 }

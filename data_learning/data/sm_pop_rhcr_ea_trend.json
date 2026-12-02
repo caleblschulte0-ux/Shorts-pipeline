@@ -1,0 +1,48 @@
+{
+  "key": "sm_pop_rhcr_ea_trend",
+  "title": "Refugees hosted",
+  "unit": "",
+  "geography": "World",
+  "time_coverage": "1972-2025",
+  "insight_type": "trend",
+  "source": {
+    "name": "Refugees hosted",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SM.POP.RHCR.EA",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1972",
+      "value": 2527130,
+      "period": "1972"
+    },
+    {
+      "label": "1983",
+      "value": 10519704,
+      "period": "1983"
+    },
+    {
+      "label": "1993",
+      "value": 16325288,
+      "period": "1993"
+    },
+    {
+      "label": "2004",
+      "value": 9572719,
+      "period": "2004"
+    },
+    {
+      "label": "2014",
+      "value": 14384289,
+      "period": "2014"
+    },
+    {
+      "label": "2025",
+      "value": 28461306,
+      "period": "2025"
+    }
+  ]
+}

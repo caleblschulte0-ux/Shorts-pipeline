@@ -1,0 +1,38 @@
+{
+  "key": "sm_pop_rhcr_ea_rank",
+  "title": "Refugees hosted",
+  "unit": "",
+  "geography": "Top 5 countries",
+  "time_coverage": "2025",
+  "insight_type": "rank",
+  "source": {
+    "name": "Refugees hosted",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SM.POP.RHCR.EA",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Germany",
+      "value": 2655191
+    },
+    {
+      "label": "Turkiye",
+      "value": 2390414
+    },
+    {
+      "label": "Uganda",
+      "value": 1936719
+    },
+    {
+      "label": "Chad",
+      "value": 1502263
+    },
+    {
+      "label": "Bangladesh",
+      "value": 1178038
+    }
+  ]
+}

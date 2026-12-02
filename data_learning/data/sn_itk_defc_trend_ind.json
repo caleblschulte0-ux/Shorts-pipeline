@@ -1,0 +1,48 @@
+{
+  "key": "sn_itk_defc_trend_ind",
+  "title": "Undernourished people",
+  "unit": "",
+  "geography": "India",
+  "time_coverage": "2001-2023",
+  "insight_type": "trend",
+  "source": {
+    "name": "Undernourished people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "2001",
+      "value": 194900000,
+      "period": "2001"
+    },
+    {
+      "label": "2005",
+      "value": 243900000,
+      "period": "2005"
+    },
+    {
+      "label": "2010",
+      "value": 181200000,
+      "period": "2010"
+    },
+    {
+      "label": "2014",
+      "value": 165000000,
+      "period": "2014"
+    },
+    {
+      "label": "2019",
+      "value": 164500000,
+      "period": "2019"
+    },
+    {
+      "label": "2023",
+      "value": 172100000,
+      "period": "2023"
+    }
+  ]
+}

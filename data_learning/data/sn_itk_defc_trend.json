@@ -1,0 +1,48 @@
+{
+  "key": "sn_itk_defc_trend",
+  "title": "Undernourished people",
+  "unit": "",
+  "geography": "World",
+  "time_coverage": "2001-2023",
+  "insight_type": "trend",
+  "source": {
+    "name": "Undernourished people",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/SN.ITK.DEFC",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "2001",
+      "value": 803000000,
+      "period": "2001"
+    },
+    {
+      "label": "2005",
+      "value": 780400000,
+      "period": "2005"
+    },
+    {
+      "label": "2010",
+      "value": 609200000,
+      "period": "2010"
+    },
+    {
+      "label": "2014",
+      "value": 567900000,
+      "period": "2014"
+    },
+    {
+      "label": "2019",
+      "value": 606400000,
+      "period": "2019"
+    },
+    {
+      "label": "2023",
+      "value": 685600000,
+      "period": "2023"
+    }
+  ]
+}
