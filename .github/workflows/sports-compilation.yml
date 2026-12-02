@@ -1,0 +1,74 @@
+name: Sports compilation (Baller Bro long-form)
+
+# A long-form, 16:9 countdown compilation ("Funniest Sports Moments of
+# 2026") built from the year's most upvoted sports video posts
+# (scripts/sports_compilation.py; operator, 2026-12-02). Manual only, and
+# it UPLOADS NOTHING: the finished video, thumbnail and description are a
+# workflow artifact for the operator to watch first.
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: 'funniest, wildest or biggest_hits'
+        required: true
+        default: 'funniest'
+      year:
+        description: 'Year (blank = this year)'
+        required: false
+        default: ''
+      n:
+        description: 'Most clips in the countdown'
+        required: false
+        default: '30'
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      - name: Install system deps
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list 2>/dev/null || true
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+      - name: Install python deps
+        run: |
+          pip install -q -r requirements.txt
+          pip install -q pillow numpy yt-dlp curl_cffi openai-whisper
+      - name: Install Claude CLI (the brain that programs the countdown)
+        run: npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+      - name: Make the compilation (uploads nothing)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          THIRD_ASR: groq
+          THEME: ${{ inputs.theme }}
+          YEAR: ${{ inputs.year }}
+          N: ${{ inputs.n }}
+        run: |
+          ARGS="--theme ${THEME:-funniest} --n ${N:-30} --out output/compilation"
+          [ -n "$YEAR" ] && ARGS="$ARGS --year $YEAR"
+          python scripts/sports_compilation.py $ARGS
+      - name: Keep the video for review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: compilation-${{ github.run_id }}
+          path: |
+            output/compilation/video.mp4
+            output/compilation/thumb.jpg
+            output/compilation/meta.json
+          retention-days: 14
+          if-no-files-found: ignore

@@ -1,0 +1,365 @@
+"""Long-form sports compilations for Baller Bro ("Funniest Sports Moments
+of 2026", "Biggest Hits", "Wildest Moments"), 16:9, as a countdown.
+
+Operator, 2026-12-02: *"more like some of the video compilations you see on
+the internet right now of sports, where it's, like, funniest sports moments
+of 2026 ... biggest hits, or like wildest moments ... not necessarily
+Baller Bro's best post from the last week."*
+
+The year's most upvoted sports video posts on Reddit (the same subs and
+scope as the Shorts, `hot_clips.year_top`) are the pool; a brain keeps the
+ones that fit the THEME and ranks them; each is downloaded with the
+Shorts' own fetch, refused for no sound or not English, and laid full
+frame at 1920x1080 under a countdown number and a one-line title of OUR
+words (the countdown and the words are what make it ours, not a
+re-upload). The video, a thumbnail and the description with chapters
+and credits land in --out. Uploading is a separate, deliberate step.
+
+    python scripts/sports_compilation.py --theme funniest --out output/comp
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+W, H, FPS = 1920, 1080, 30
+FONT = ROOT / "assets" / "fonts" / "Anton-Regular.ttf"
+LABEL_S = 4.0          # the countdown title stays this long on each clip
+MAX_CLIP_S = 75.0      # a longer post is a whole segment, not a moment
+MIN_CLIP_S = 4.0
+TARGET_MIN = 8.5       # minutes: long enough for mid-roll ads, no padding
+
+THEMES = {
+    "funniest": {
+        "title": "Funniest Sports Moments of {year}",
+        "thumb": "FUNNIEST\nMOMENTS {year}",
+        "fit": ("it makes a stranger LAUGH: bloopers, mascots, fans doing "
+                "something ridiculous, mic'd-up lines, trash talk that lands, "
+                "pranks, refs and coaches losing it in a funny way, "
+                "awkward interviews, animals on the field. NOT injuries, "
+                "NOT fights where someone is hurt, NOT plain great plays."),
+    },
+    "wildest": {
+        "title": "Wildest Sports Moments of {year}",
+        "thumb": "WILDEST\nMOMENTS {year}",
+        "fit": ("a stranger says 'no way': unbelievable plays, chaos, brawls "
+                "with no one badly hurt, fans storming, impossible finishes."),
+    },
+    "biggest_hits": {
+        "title": "Biggest Hits of {year}",
+        "thumb": "BIGGEST\nHITS {year}",
+        "fit": ("a huge, clean, legal collision a crowd reacts to: football "
+                "tackles, hockey checks, a body slam in a game. NOT a player "
+                "lying motionless, NOT a head injury, NOT a cheap shot."),
+    },
+}
+
+PICK_SYSTEM = (
+    "You program a long-form sports compilation for a YouTube channel. "
+    "You are given the year's most upvoted sports video posts on Reddit, "
+    "one per line: [index] subreddit upvotes title. Keep only posts whose "
+    "moment fits the THEME and is a moment a stranger understands with no "
+    "context, in English, from American sports or English soccer. Drop "
+    "the same moment posted twice (keep the higher-voted one), anything "
+    "the title says is a press conference with no moment in it, and "
+    "highlight packages or full games. Rank what you keep: the last one "
+    "in your list is the best (#1 of the countdown). For each, write a "
+    "LABEL: what happens, 3-7 words, plain and punchy, no emoji, no "
+    "hashtags, never invented beyond the title (it goes on screen). "
+    'Answer JSON only: {"keep": [{"i": <index>, "label": "..."}]}')
+
+
+def _run(cmd: list[str], timeout: int = 900) -> None:
+    subprocess.run(cmd, check=True, timeout=timeout)
+
+
+def _dur(path: Path) -> float:
+    try:
+        return float(subprocess.check_output(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(path)], text=True, timeout=60).strip())
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+# ---- the pool ----------------------------------------------------------------
+
+def discover(year: int) -> list[dict]:
+    from funnel import hot_clips
+    import sports_samples as ss
+    since = int(dt.datetime(year, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    pool: list[dict] = []
+    for sub in ss.SUBS:
+        got = hot_clips.year_top(sub, since)
+        print(f"[comp] r/{sub}: {len(got)} video posts since {year}-01-01",
+              flush=True)
+        pool += got[:60]
+    from shared import sports_scope
+    # the Shorts' scope (American sports + English soccer), but a short
+    # post is fine here: a five-second blooper is a compilation's staple
+    return [c for c in pool if c.get("created", 0) >= since
+            and not sports_scope.out_of_scope(c.get("sub"),
+                                              c.get("post_title"))]
+
+
+def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
+    """The posts that fit the theme, worst first (the countdown order),
+    each with its on-screen `label`."""
+    import sports_samples as ss
+    pool = sorted(pool, key=lambda c: -int(c.get("upvotes") or 0))[:220]
+    lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['post_title']}"
+             for i, c in enumerate(pool)]
+    user = (f"THEME: {theme['fit']}\n\nKeep about {want} (more is fine, "
+            f"they may fail to download).\n\n" + "\n".join(lines))
+    got = ss._brain(user, PICK_SYSTEM) or {}
+    keep = got.get("keep") if isinstance(got, dict) else None
+    out = []
+    seen = set()
+    for k in keep or []:
+        try:
+            c = pool[int(k["i"])]
+        except (KeyError, ValueError, TypeError, IndexError):
+            continue
+        label = re.sub(r"\s+", " ", str(k.get("label") or "")).strip()
+        if c["permalink"] in seen or not label:
+            continue
+        seen.add(c["permalink"])
+        out.append(dict(c, label=label[:60]))
+    if not out:
+        print("::warning::[comp] no brain answered the pick — nothing to "
+              "compile (a compilation is never programmed by upvotes "
+              "alone)", flush=True)
+    return out
+
+
+# ---- the edit ----------------------------------------------------------------
+
+def _font(size: int):
+    from PIL import ImageFont
+    return ImageFont.truetype(str(FONT), size)
+
+
+def _text(draw, xy, text, size, fill=(255, 255, 255), anchor="la",
+          stroke=8):
+    draw.text(xy, text, font=_font(size), fill=fill, anchor=anchor,
+              stroke_width=stroke, stroke_fill=(0, 0, 0))
+
+
+def label_png(rank: int, label: str, out: Path, headline: str = "") -> Path:
+    """The countdown plate for one clip: the number big at the left of the
+    lower third, our line beside it; `headline` (the video's title) across
+    the top on the first clip only."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # a soft dark band so white type reads on any footage
+    band = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(band)
+    for y in range(260):
+        bd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * y / 260)))
+    im.alpha_composite(band, (0, H - 260))
+    _text(d, (70, H - 60), f"#{rank}", 190, fill=(255, 214, 0),
+          anchor="ls", stroke=10)
+    x = 70 + d.textlength(f"#{rank}", font=_font(190)) + 40
+    size = 92
+    while size > 50 and x + d.textlength(label.upper(), font=_font(size)) \
+            > W - 70:
+        size -= 4
+    _text(d, (x, H - 82), label.upper(), size, anchor="ls")
+    if headline:
+        _text(d, (W // 2, 120), headline.upper(), 96, anchor="mm",
+              stroke=10)
+    im.save(out)
+    return out
+
+
+def corner_png(rank: int, out: Path) -> Path:
+    """The small number that stays on after the plate goes."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    _text(ImageDraw.Draw(im), (60, 70), f"#{rank}", 90,
+          fill=(255, 214, 0), anchor="lt", stroke=7)
+    im.save(out)
+    return out
+
+
+def segment(src: Path, rank: int, label: str, out: Path, work: Path,
+            headline: str = "") -> Path | None:
+    """One clip at 1920x1080/30: the whole picture over a blur of itself,
+    the plate for LABEL_S, the corner number after, sound at -16 LUFS."""
+    dur = min(_dur(src), MAX_CLIP_S)
+    if dur < MIN_CLIP_S:
+        return None
+    plate = label_png(rank, label, work / f"plate{rank}.png", headline)
+    corner = corner_png(rank, work / f"corner{rank}.png")
+    vf = (f"[0:v]fps={FPS},split=2[b][f];"
+          f"[b]scale={W}:{H}:force_original_aspect_ratio=increase,"
+          f"crop={W}:{H},gblur=sigma=30,eq=brightness=-0.08[bg];"
+          f"[f]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
+          f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0];"
+          f"[v0][1:v]overlay=0:0:enable='lt(t,{LABEL_S})'[v1];"
+          f"[v1][2:v]overlay=0:0:enable='gte(t,{LABEL_S})',"
+          f"format=yuv420p[v]")
+    has_audio = bool(subprocess.run(
+        ["ffprobe", "-v", "quiet", "-select_streams", "a", "-show_entries",
+         "stream=index", "-of", "csv=p=0", str(src)],
+        capture_output=True, text=True).stdout.strip())
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src),
+           "-loop", "1", "-i", str(plate), "-loop", "1", "-i", str(corner)]
+    if not has_audio:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+    amap = "0:a" if has_audio else "3:a"
+    cmd += ["-filter_complex", vf
+            + f";[{amap}]loudnorm=I=-16:TP=-1.5:LRA=11,"
+              "aresample=48000,aformat=channel_layouts=stereo[a]",
+            "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+            str(out)]
+    try:
+        _run(cmd)
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::[comp] #{rank} would not render ({e})", flush=True)
+        return None
+    return out
+
+
+def concat(parts: list[Path], out: Path, work: Path) -> Path:
+    lst = work / "parts.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    _run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0",
+          "-i", str(lst), "-c", "copy", "-movflags", "+faststart",
+          str(out)], timeout=1800)
+    return out
+
+
+def thumbnail(src: Path, text: str, out: Path) -> Path:
+    """1280x720: a frame from #1 with the theme in big type."""
+    from PIL import Image, ImageDraw, ImageEnhance
+    fr = out.with_suffix(".frame.png")
+    at = max(0.5, _dur(src) * 0.45)
+    _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.2f}", "-i", str(src),
+          "-frames:v", "1", "-vf", "scale=1280:720", str(fr)])
+    im = Image.open(fr).convert("RGB")
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.35)) \
+        .enhance(1.15)
+    d = ImageDraw.Draw(im)
+    lines = text.split("\n")
+    y = 60
+    for i, ln in enumerate(lines):
+        size = 150 if i == 0 else 120
+        _text(d, (60, y), ln, size, fill=(255, 214, 0) if i == 0
+              else (255, 255, 255), anchor="lt", stroke=12)
+        y += size + 10
+    im.save(out, quality=92)
+    return out
+
+
+def _stamp(s: float) -> str:
+    s = int(s)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+# ---- the run -----------------------------------------------------------------
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--theme", default="funniest", choices=sorted(THEMES))
+    ap.add_argument("--year", type=int, default=dt.date.today().year)
+    ap.add_argument("--n", type=int, default=30,
+                    help="most clips in the countdown")
+    ap.add_argument("--out", default="output/compilation")
+    a = ap.parse_args()
+    import sports_samples as ss
+    theme = THEMES[a.theme]
+    title = theme["title"].format(year=a.year)
+    out = ROOT / a.out
+    work = out / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+
+    pool = discover(a.year)
+    print(f"[comp] {len(pool)} posts in the pool", flush=True)
+    picks = pick(pool, theme, want=a.n * 2)
+    print(f"[comp] the brain kept {len(picks)} for '{title}'", flush=True)
+
+    # best first while fetching, so failures cost the bottom of the list
+    got: list[dict] = []
+    total = 0.0
+    for c in reversed(picks):
+        if len(got) >= a.n or total >= TARGET_MIN * 60 * 1.15:
+            break
+        info = ss.fetch(c, work)
+        if not info:
+            print(f"[comp] SKIP {c['post_title'][:60]!r}: download failed",
+                  flush=True)
+            continue
+        why = ss.unfit(info)
+        if not why:
+            try:
+                why = ss.not_english(info)
+            except Exception:  # noqa: BLE001
+                why = ""
+        secs = _dur(Path(info["path"]))
+        if not why and secs > MAX_CLIP_S * 1.6:
+            why = f"too long for one moment ({secs:.0f}s)"
+        if not why and secs < MIN_CLIP_S:
+            why = f"too short ({secs:.1f}s)"
+        if why:
+            print(f"[comp] SKIP {c['post_title'][:60]!r}: {why}", flush=True)
+            continue
+        got.append(dict(c, path=info["path"], secs=min(secs, MAX_CLIP_S)))
+        total += min(secs, MAX_CLIP_S)
+    if len(got) < 8:
+        print(f"::error::[comp] only {len(got)} clips survived; a countdown "
+              "needs at least 8", flush=True)
+        return 1
+
+    # countdown: the last fetched is the weakest; #1 is the brain's best
+    got.reverse()
+    n = len(got)
+    parts, chapters, at = [], [], 0.0
+    for k, c in enumerate(got):
+        rank = n - k
+        seg = segment(Path(c["path"]), rank, c["label"],
+                      work / f"seg{k:02d}.mp4", work,
+                      headline=title if k == 0 else "")
+        if not seg:
+            continue
+        parts.append(seg)
+        chapters.append(f"{_stamp(at)} #{rank} {c['label']}")
+        c["rank"] = rank
+        at += _dur(seg)
+    video = concat(parts, out / "video.mp4", work)
+    thumb = thumbnail(Path(got[-1]["path"]),
+                      theme["thumb"].format(year=a.year), out / "thumb.jpg")
+    credits = "\n".join(f"#{c['rank']}: r/{c['sub']} {c['permalink']}"
+                        for c in reversed(got) if c.get("rank"))
+    desc = (f"{title}, counted down from #{n} to #1.\n\n"
+            + "\n".join(chapters)
+            + "\n\nClips as posted on Reddit (credit to the original "
+              "uploaders):\n" + credits)
+    meta = {"title": title, "description": desc, "theme": a.theme,
+            "duration_s": round(_dur(video), 1), "clips": [
+                {k: c.get(k) for k in ("rank", "label", "post_title", "sub",
+                                       "upvotes", "permalink", "secs")}
+                for c in got if c.get("rank")],
+            "made_in_s": round(time.time() - t0)}
+    (out / "meta.json").write_text(json.dumps(meta, indent=2))
+    print(f"[comp] DONE {title}: {n} clips, {meta['duration_s'] / 60:.1f} "
+          f"min -> {video}", flush=True)
+    return 0 if thumb else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
