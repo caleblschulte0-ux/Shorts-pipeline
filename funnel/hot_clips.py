@@ -90,9 +90,9 @@ _PERIOD_S = {"hour": 3600, "day": 86400, "week": 7 * 86400,
              "month": 30 * 86400, "year": 365 * 86400}
 
 
-def _fetch(url: str, headers: dict) -> bytes:
+def _fetch(url: str, headers: dict, timeout: float = TIMEOUT) -> bytes:
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
@@ -680,6 +680,11 @@ def other_side(person: str, versus: str, *, days: int = 45,
 #: Hosts a compilation can download from a runner: Reddit's own video and
 #: streamable (YouTube refuses the runner; see youtube-downloads notes)
 YEAR_HOSTS = ("https://v.redd.it", "https://streamable.com")
+YEAR_TIMEOUT = 90
+#: Arctic Shift answers a heavy query with 422 "slow down" and then 429:
+#: each page is asked again after these waits (2026-12-02: r/nba, r/MMA,
+#: r/soccer came back empty from a run that never waited)
+ARCTIC_WAITS = (0, 8, 25, 60)
 
 
 def _as_videos(posts: list[dict], sub: str) -> list[dict]:
@@ -721,9 +726,14 @@ def _year_arctic(sub: str, since: int, until: int) -> list[dict] | None:
             hi = min(lo + month, until)
             cursor = hi
             for _ in range(5):
-                page = _arctic_get({"subreddit": sub, "url": host,
-                                    "after": lo, "before": cursor,
-                                    "sort": "desc", "limit": 100}, sub)
+                page = None
+                for wait in ARCTIC_WAITS:
+                    _t.sleep(wait)
+                    page = _arctic_get({"subreddit": sub, "url": host,
+                                        "after": lo, "before": cursor,
+                                        "sort": "desc", "limit": 100}, sub)
+                    if page is not None:
+                        break
                 if page is None:
                     if first:
                         return None
@@ -734,8 +744,8 @@ def _year_arctic(sub: str, since: int, until: int) -> list[dict] | None:
                     break
                 cursor = int(min(float(p.get("created_utc") or hi)
                                  for p in page))
-                _t.sleep(0.5)
-            _t.sleep(0.5)
+                _t.sleep(2.0)
+            _t.sleep(2.0)
     return posts
 
 
@@ -755,22 +765,25 @@ def _year_pullpush(sub: str, since: int, until: int) -> list[dict] | None:
         url = ("https://api.pullpush.io/reddit/search/submission/?"
                + urllib.parse.urlencode(q))
         data = None
+        # a month ranked by score is a heavy query: PullPush took longer
+        # than the Shorts' 15s on every sub (2026-12-02), so it is given
+        # YEAR_TIMEOUT and asked again after a timeout or a 429
         for wait in (0, 10, 30):
             _t.sleep(wait)
             try:
                 data = json.loads(_fetch(url, {"User-Agent":
-                                               "shorts-pipeline/1.0"})
+                                               "shorts-pipeline/1.0"},
+                                         timeout=YEAR_TIMEOUT)
                                   .decode("utf-8", "replace"))
                 break
             except HTTPError as e:
                 print(f"::warning::[hot_clips] r/{sub} PullPush month "
                       f"failed ({_err(e)})", flush=True)
-                if e.code != 429:
+                if e.code not in (429, 500, 502, 503, 504):
                     break
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::[hot_clips] r/{sub} PullPush month "
                       f"failed ({_err(e)})", flush=True)
-                break
         page = data.get("data") if isinstance(data, dict) else None
         if not isinstance(page, list):
             if not posts and lo == since:

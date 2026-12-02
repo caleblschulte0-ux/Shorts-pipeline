@@ -82,6 +82,31 @@ class Pick(unittest.TestCase):
             self.assertTrue(t["fit"], name)
 
 
+class Moment(unittest.TestCase):
+    def _run(self, dur, words, brain):
+        import sports_compilation as sc
+        with mock.patch.object(sc, "_dur", return_value=dur), \
+                mock.patch("third_capture.clip_edit.transcribe_words",
+                           return_value=words), \
+                mock.patch("sports_samples._brain", return_value=brain):
+            return sc.moment({"post_title": "t"}, Path("x.mp4"),
+                             sc.THEMES["funniest"])
+
+    def test_a_short_post_plays_whole(self):
+        self.assertEqual(self._run(20.0, [], None), (0.0, 20.0))
+
+    def test_a_long_post_is_cut_to_the_brains_window(self):
+        words = [{"w": f"w{i}.", "s": i} for i in range(40)]
+        self.assertEqual(self._run(90.0, words, {"start": 31, "end": 52}),
+                         (31.0, 52.0))
+
+    def test_a_window_out_of_bounds_falls_back(self):
+        import sports_compilation as sc
+        words = [{"w": f"w{i}.", "s": i} for i in range(40)]
+        self.assertEqual(self._run(90.0, words, {"start": 10, "end": 12}),
+                         (0.0, sc.MAX_CLIP_S))
+
+
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
 class Render(unittest.TestCase):
     def test_a_vertical_clip_becomes_a_1080p_segment_with_sound(self):
