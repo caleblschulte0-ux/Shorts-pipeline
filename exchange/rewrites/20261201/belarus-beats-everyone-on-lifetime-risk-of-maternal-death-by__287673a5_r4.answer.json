@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r4",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-02T12:18:00Z",
+  "title": "Belarus Leads Maternal Death Risk While Tuberculosis Infant Mortality And Tobacco Fall",
+  "hook": "Belarus tops maternal death risk while three broader health measures decline.",
+  "closing": "One country ranking and three falling risks show why no single health number tells everything.",
+  "question": "Which health measure surprised you?",
+  "segments": [
+    {
+      "topic": "Incidence of tuberculosis",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand people. Fewer families now face this old killer."
+    },
+    {
+      "topic": "Infant mortality rate",
+      "say": "Infant mortality fell to 27.7 per thousand births. Far more babies now live to grow up."
+    },
+    {
+      "topic": "Maternal death risk",
+      "say": "Belarus leads at one in 96,213 for lifetime maternal death risk. That ranking stands apart from the broader trends."
+    },
+    {
+      "topic": "Current tobacco use",
+      "say": "Current tobacco use fell to 20.3 percent of adults. Another major health risk moved downward."
+    }
+  ]
+}
