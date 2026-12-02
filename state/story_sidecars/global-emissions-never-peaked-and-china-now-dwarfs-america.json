@@ -1,0 +1,93 @@
+{
+ "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+ "brief": {
+  "belief": "People think global greenhouse‑gas emissions are finally going down as countries clean up.",
+  "surprise": "World emissions keep climbing and China now emits more than three times the US.",
+  "stakes": "Higher emissions lock in hotter climate, threatening health, economies, food security and future generations.",
+  "visual_proof": "A side‑by‑side silhouette chart: a rising global emissions line versus a shrinking US bar, with China’s bar towering over all others.",
+  "promise": "Are we actually reducing the planet’s carbon output, or just shifting it?",
+  "payoff": "Viewers realize total emissions are still soaring, driven by rapid growth in a few countries, so personal or national cuts alone won’t solve climate change.",
+  "hook": "The world’s carbon output is booming, and one country now dwarfs the US.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought we were finally cutting the planet’s carbon bill—but the numbers tell a different story."
+   },
+   {
+    "angle": "reversal",
+    "line": "We celebrate cleaner energy, yet global emissions are still on the rise."
+   },
+   {
+    "angle": "scale",
+    "line": "The world’s carbon output is booming, and one country now dwarfs the US."
+   },
+   {
+    "angle": "mystery",
+    "line": "Why does the planet keep heating up when many nations claim they’re greener?"
+   },
+   {
+    "angle": "consequence",
+    "line": "Our climate’s future hinges on a hidden surge in emissions you haven’t heard about."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 10,
+   "hook": 15,
+   "arc": 10,
+   "factual": 12,
+   "visual_proof": 8,
+   "payoff": 3,
+   "voice": 2
+  },
+  "total": 60,
+  "fatal": [
+   "invented_fact",
+   "missing_payoff",
+   "confusing"
+  ],
+  "weakest": "payoff",
+  "note": "Create a clearer narrative arc and a payoff that directly resolves the opening claim about China dwarfing the US.",
+  "fp": "23051131c3fa5311"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "The world's carbon output is booming, and one country now dwarfs the US.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "World emissions hit 53206 in 2024, more than double the 1972 level, and the line is still climbing.",
+   "eyes": "substance: grey smoke; cause: Data shovels coal into the furnace and the smoke from the stacks swells with every shovelful",
+   "evidence": "World Bank | Greenhouse gas emissions | https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "China alone puts out 15536, more than two and a half times what the United States does.",
+   "eyes": "substance: coal in hopper cars; cause: Data drives China's coal train in, throttle down, until it stands far longer than America's",
+   "evidence": "World Bank | Greenhouse gas emissions | https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "China's emissions grew more than eightfold, to 15536. That climb is why it now leads the world.",
+   "eyes": "substance: the burning flare flame; cause: Data turns the gas valve's handwheel at the stack's foot and the flare roars higher with every turn",
+   "evidence": "World Bank | Greenhouse gas emissions | https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "The U S sits at 5913, barely changed since 1972, so the growth came from somewhere else.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Greenhouse gas emissions | https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5 | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Cleaner countries can't fix it while the world's total keeps rising, and that heat lands on you.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 {
  "id": "ocean-is-changing-color__5f09368f",
  "slug": "ocean-is-changing-color",
- "settled": "2026-12-02T12:21:06Z",
- "decision": "applied",
- "words_by": "chatgpt-rewrite"
+ "settled": "2026-12-02T12:31:15Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg2 ('Ocean changed area') does not continue the story of the headline ('Fifty-Six Percent Of Ocean Surface Changed Color') — brain: Provides a separate metric (area) rather than a direct consequence of the previous prediction vs actual percent, breakin"
+ ]
 }

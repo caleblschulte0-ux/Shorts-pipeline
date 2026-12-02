@@ -1,0 +1,238 @@
+{
+ "schema": "shorts-rewrite-request/v1",
+ "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693",
+ "filed": "2026-12-02T12:37:02Z",
+ "status": "open",
+ "channel": "explainer",
+ "slug": "power-plants-keep-getting-dirtier-except-america-s",
+ "current": {
+  "title": "Power Plants Keep Getting Dirtier, Except America's",
+  "hook": "Everyone's power plants got dirtier. America's is the one that turned around.",
+  "closing": "Power plants decide how fast the planet heats up, and America proves they can get cleaner.",
+  "question": "",
+  "segments": [
+   {
+    "topic": "Power plant carbon: worldwide",
+    "say": "Power plants worldwide now put out 15,486 megatonnes of carbon a year, nearly four times what they did in 1972."
+   },
+   {
+    "topic": "Power plant: top five",
+    "say": "China alone makes 6,578 megatonnes, more than the next four countries put together."
+   },
+   {
+    "topic": "Power plant carbon: China",
+    "say": "That is because China started at just 140.2 megatonnes in 1972, and has since grown about forty-seven times over."
+   },
+   {
+    "topic": "Power plant: United States",
+    "say": "But America turned the other way. Its power plants are down to 1,488 megatonnes, over a third below their peak."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "index": 0,
+   "topic": "Power plant carbon: worldwide",
+   "say": "Power plants worldwide now put out 15,486 megatonnes of carbon a year, nearly four times what they did in 1972.",
+   "role": "1 · POWER PLANT CARBON",
+   "data": {
+    "file": "en_ghg_co2_pi_mt_ce_ar5_trend.json",
+    "unit": "Mt CO2e",
+    "title": "Power plant carbon emissions",
+    "points": [
+     {
+      "label": "1972",
+      "value": 4189,
+      "period": "1972"
+     },
+     {
+      "label": "1982",
+      "value": 5815,
+      "period": "1982"
+     },
+     {
+      "label": "1993",
+      "value": 7939,
+      "period": "1993"
+     },
+     {
+      "label": "2003",
+      "value": 10278,
+      "period": "2003"
+     },
+     {
+      "label": "2014",
+      "value": 13726,
+      "period": "2014"
+     },
+     {
+      "label": "2024",
+      "value": 15486,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 1,
+   "topic": "Power plant: top five",
+   "say": "China alone makes 6,578 megatonnes, more than the next four countries put together.",
+   "role": "2 · POWER PLANT CARBON",
+   "data": {
+    "file": "en_ghg_co2_pi_mt_ce_ar5_rank.json",
+    "unit": "Mt CO2e",
+    "title": "Power plant carbon emissions",
+    "points": [
+     {
+      "label": "China",
+      "value": 6578
+     },
+     {
+      "label": "India",
+      "value": 1507
+     },
+     {
+      "label": "United States",
+      "value": 1488
+     },
+     {
+      "label": "Russian Federation",
+      "value": 852.3
+     },
+     {
+      "label": "Japan",
+      "value": 432.4
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 2,
+   "topic": "Power plant carbon: China",
+   "say": "That is because China started at just 140.2 megatonnes in 1972, and has since grown about forty-seven times over.",
+   "role": "3 · POWER PLANT CARBON",
+   "data": {
+    "file": "en_ghg_co2_pi_mt_ce_ar5_trend_chn.json",
+    "unit": "Mt CO2e",
+    "title": "Power plant carbon emissions",
+    "points": [
+     {
+      "label": "1972",
+      "value": 140.2,
+      "period": "1972"
+     },
+     {
+      "label": "1982",
+      "value": 319.3,
+      "period": "1982"
+     },
+     {
+      "label": "1993",
+      "value": 890.5,
+      "period": "1993"
+     },
+     {
+      "label": "2003",
+      "value": 1996,
+      "period": "2003"
+     },
+     {
+      "label": "2014",
+      "value": 4390,
+      "period": "2014"
+     },
+     {
+      "label": "2024",
+      "value": 6578,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 3,
+   "topic": "Power plant: United States",
+   "say": "But America turned the other way. Its power plants are down to 1,488 megatonnes, over a third below their peak.",
+   "role": "4 · POWER PLANT CARBON",
+   "data": {
+    "file": "en_ghg_co2_pi_mt_ce_ar5_trend_usa.json",
+    "unit": "Mt CO2e",
+    "title": "Power plant carbon emissions",
+    "points": [
+     {
+      "label": "1972",
+      "value": 1248,
+      "period": "1972"
+     },
+     {
+      "label": "1982",
+      "value": 1506,
+      "period": "1982"
+     },
+     {
+      "label": "1993",
+      "value": 2079,
+      "period": "1993"
+     },
+     {
+      "label": "2003",
+      "value": 2423,
+      "period": "2003"
+     },
+     {
+      "label": "2014",
+      "value": 2126,
+      "period": "2014"
+     },
+     {
+      "label": "2024",
+      "value": 1488,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  }
+ ],
+ "held_for": [
+  "thesis: seg3 ('Power plant: United States') does not continue the story of the headline (\"Power Plants Keep Getting Dirtier, Except America's\") — brain: Introduces US decline without a causal link to the previous beat about China's growth; it's just another fact, not a con"
+ ],
+ "reasons": [
+  "thesis: seg3 ('Power plant: United States') does not continue the story of the headline (\"Power Plants Keep Getting Dirtier, Except America's\") — brain: Introduces US decline without a causal link to the previous beat about China's growth; it's just another fact, not a con"
+ ],
+ "judge": null,
+ "prior_rejection": [],
+ "rules": [
+  "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
+  "TITLE must be a PREMISE, not a searchable noun phrase: more than five words, or a number, or a question mark, or a tension word. 'Oldest Written Languages' is the failure; 'Why 3 of the 5 Oldest Scripts Are Still Unreadable' is the shape.",
+  "The beats are ONE STORY in order: each one helps prove the headline AND follows from the beat before it (it happens because of it, or turns against it) — never 'and another fact'. A judge reads every beat for that; with no judge answering, each TOPIC (a 2-4 word on-screen label) must share a real word with the TITLE, so name the topics for what they are about.",
+  "Every NUMBER you say in a segment's SAY must be one that segment's data can show: a listed value, a difference between two of them, a percent change, a share of the total, or the same value in a bigger unit. A number from nowhere is refused — a guard derives every spoken quantity from the listed points.",
+  "Keep every number that is already correct. Do not add a country, company or person the data does not name.",
+  "PACE: each SAY is at most two short spoken sentences and 24 words: the beat's number, then what it MEANS (why it is surprising, what it caused, why the viewer should care), nothing else; the HOOK at most 14 words, the CLOSING at most 18 words and it says why this matters to the viewer, the QUESTION at most 8. A beat is on screen about 8 seconds; a longer line is refused. Each SAY says its beat's headline number out loud.",
+  "Each beat is part of a STORY, not a readout, simple enough for a distracted viewer: at most ONE number a beat, said with what it means (a change in words: 'it nearly doubled'). Name no group a viewer would not know ('the experts', not 'the OECD'); the WHO, NASA and the White House are fine.",
+  "TOPIC labels are printed on the video: at most 4 words, no clause.",
+  "The HOOK is clickbait, never a scam: the most surprising TRUE fact in the story, 5-14 words, said the way a person tells a friend. It makes sense heard once. 'You' only when it is the viewer's own money, body or kids. No formula tags ('...and nobody told you', '...shocking everyone'), no quiz ('Which animal...', 'Did you know...'), no hedge (might, may), no vague size ('astonishing'). Exaggerate nothing."
+ ],
+ "answer_path": "exchange/rewrites/20261202/power-plants-keep-getting-dirtier-except-america-s__544f8693.answer.json",
+ "answer_schema": {
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "<copied from the request>",
+  "slug": "<copied>",
+  "by": "chatgpt",
+  "written_at": "<ISO-8601 UTC>",
+  "title": "<the premise>",
+  "hook": "<one line that stops the thumb: the threat or twist, no number>",
+  "closing": "<lands the point>",
+  "question": "<an engagement question, optional>",
+  "segments": [
+   {
+    "topic": "<2-4 words>",
+    "say": "<the line>"
+   }
+  ]
+ },
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+}

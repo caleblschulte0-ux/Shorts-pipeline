@@ -34,19 +34,21 @@
  },
  "scorecard": {
   "scores": {
-   "premise": 10,
-   "hook": 14,
-   "arc": 12,
-   "factual": 13,
-   "visual_proof": 10,
+   "premise": 12,
+   "hook": 16,
+   "arc": 15,
+   "factual": 5,
+   "visual_proof": 8,
    "payoff": 8,
    "voice": 4
   },
-  "total": 71,
-  "fatal": [],
-  "weakest": "arc",
-  "note": "Add a clearer narrative arc that shows why the U.S. decline matters, rather than just listing stats, to make each beat feel like a story progression.",
-  "fp": "c0b33b4e0d32e5a5"
+  "total": 68,
+  "fatal": [
+   "invented_fact"
+  ],
+  "weakest": "factual",
+  "note": "Correct the departure numbers to realistic values; the current figures are far off actual worldwide flight statistics.",
+  "fp": "fcaee0850ff87604"
  },
  "storyboard": [
   {
@@ -58,13 +60,13 @@
   {
    "window": "beat 0",
    "ears": "Worldwide, airlines flew 34,764,894 departures in 2023, more than double the 1993 figure. The sky keeps filling up.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: departing airliners; cause: Data tows each jet out by its tow bar and it takes off, filling the sky with flights",
    "evidence": "World Bank | Airline flight departures | https://data.worldbank.org/indicator/IS.AIR.DPRT | 2026-12-02"
   },
   {
    "window": "beat 1",
    "ears": "The United States still leads the world with 9,267,193 departures, nearly double China. But leading isn't the same as growing.",
-   "eyes": "a data picture (rank)",
+   "eyes": "substance: the departing jet airliners; cause: Data pulls the wheel chocks from each US jet so it rolls out and takes off",
    "evidence": "World Bank | Airline flight departures | https://data.worldbank.org/indicator/IS.AIR.DPRT | 2026-12-02"
   },
   {

@@ -1,0 +1,92 @@
+{
+ "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+ "brief": {
+  "belief": "Most people think the biggest carbon emitters are the big industrial nations and that their emissions have been steadily rising.",
+  "surprise": "The data shows that tiny jurisdictions like Greenland have seen astronomical percentage jumps—over 50,000% since 1990—far outpacing even the United States, whose growth is now negative.",
+  "stakes": "These runaway spikes mean that even small regions can become climate hotspots, driving global warming, affecting sea‑level rise, weather extremes, and ultimately costing economies, health, and safety worldwide.",
+  "visual_proof": "A side‑by‑side bar graphic: one bar huge for Greenland’s 2024 % change, next bar tiny negative for the United States, with the world average line in the middle.",
+  "promise": "Which country’s carbon emissions have exploded the most since 1990?",
+  "payoff": "Viewers will realize that the biggest carbon spikes can come from the least expected places, reshaping how we track and fight climate change.",
+  "hook": "Imagine a tiny island’s emissions growing thousands of times faster than a superpower’s.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I thought my carbon footprint was small—until I saw where the biggest jumps are."
+   },
+   {
+    "angle": "reversal",
+    "line": "The world’s biggest emission surge isn’t from China or the US, but from a place you’ve never heard of."
+   },
+   {
+    "angle": "scale",
+    "line": "Imagine a tiny island’s emissions growing thousands of times faster than a superpower’s."
+   },
+   {
+    "angle": "mystery",
+    "line": "What hidden hotspot is secretly blowing up carbon emissions worldwide?"
+   },
+   {
+    "angle": "consequence",
+    "line": "These runaway emissions could reshape climate policy faster than any treaty."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 5,
+   "hook": 8,
+   "arc": 7,
+   "factual": 2,
+   "visual_proof": 6,
+   "payoff": 4,
+   "voice": 3
+  },
+  "total": 35,
+  "fatal": [
+   "invented_fact",
+   "false_comparison"
+  ],
+  "weakest": "factual",
+  "note": "The claim that Greenland's emissions jumped by over 50,000% is unrealistic and unsupported; provide a credible, verifiable statistic or remove the exaggerated figure.",
+  "fp": "d939ac317712c28b"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "Greenland's carbon emissions exploded, and it's not the superpower you blamed.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "Worldwide, carbon emissions are up 74 percent since 1990. The planet pumps out far more than it did a generation ago.",
+   "eyes": "substance: grey smoke; cause: Data shovels coal into the furnace and the smoke plume swells with every shovelful",
+   "evidence": "World Bank | Carbon emissions growth | https://data.worldbank.org/indicator/EN.GHG.CO2.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Greenland tops the list, up 53,909 percent. That's hundreds of times its 1990 level, from a tiny starting base.",
+   "eyes": "substance: amber diesel fuel; cause: Data climbs the tank and pours buckets of diesel through its hatch, filling it",
+   "evidence": "World Bank | Carbon emissions growth | https://data.worldbank.org/indicator/EN.GHG.CO2.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "Greenland's jump came almost overnight, hitting 54,800 percent by 2004. It has barely come down since.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Carbon emissions growth | https://data.worldbank.org/indicator/EN.GHG.CO2.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "Meanwhile the United States, the giant everyone blames, is down 7.05 percent since 1990. Its emissions are now shrinking.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Carbon emissions growth | https://data.worldbank.org/indicator/EN.GHG.CO2.ZG.AR5 | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "Small places can swing the climate story, so we have to watch them too.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

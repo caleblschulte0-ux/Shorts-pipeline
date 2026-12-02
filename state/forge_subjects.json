@@ -564,6 +564,141 @@
       "name": "Proportion of women who have ever experienced any form of sexual violence (% of women ages 15-49)",
       "subject": "Women facing sexual violence",
       "at": "2026-12-02"
+    },
+    "SG.VAW.BURN.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife when she burns the food (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.GOES.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife when she goes out without telling him (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPCB.NV.ZS": {
+      "name": "Women whose husband or partner has never demonstrated controlling behaviors (% of ever-married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPCB.ZS": {
+      "name": "Women whose husband or partner has ever demonstrated controlling behaviors (% of ever-married women ages 15-49)",
+      "subject": "Women with controlling partners",
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPEV.LY.ZS": {
+      "name": "Women who have experienced emotional violence committed by their husband/partner in the 12 months (% of ever-married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPPV.LY.ZS": {
+      "name": "Women who have experienced physical violence committed by their husband/partner in the 12 months (% of ever-married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPSV.LY.ZS": {
+      "name": "Women who have experienced sexual violence committed by their husband/partner in the 12 months (% of ever-married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPVE.ZS": {
+      "name": "Proportion of women who have ever experienced intimate partner violence (% of ever-married women ages 15-49)",
+      "subject": "Women facing partner violence",
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NEGL.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife when she neglects the children (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.1549.LT.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in their lifetime (modeled estimate, % of women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.1549.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in the last 12 months (modeled estimate, % of women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.15PL.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in the last 12 months (modeled estimate, % of women ages 15+)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.2024.LT.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in their lifetime (modeled estimate, % of women ages 20-24)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.NPSV.2024.ME.ZS": {
+      "name": "Proportion of women subjected to sexual violence by persons other than an intimate partner in the last 12 months (modeled estimate, % of women ages 20-24)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.REAS.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife (any of five reasons) (%)",
+      "subject": "Women accepting wife beating",
+      "at": "2026-12-02"
+    },
+    "SG.VAW.REFU.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife when she refuses sex with him (%)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.ANM.ALLW.ZS": {
+      "name": "Prevalence of anemia among women of reproductive age (% of women ages 15-49)",
+      "subject": "Anemia in women",
+      "at": "2026-12-02"
+    },
+    "SH.ANM.NPRG.ZS": {
+      "name": "Prevalence of anemia among non-pregnant women (% of women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.DTH.COMM.ZS": {
+      "name": "Cause of death, by communicable diseases and maternal, prenatal and nutrition conditions (% of total)",
+      "subject": "Deaths from infectious disease",
+      "at": "2026-12-02"
+    },
+    "SH.FPL.KNMD.AL.FE.ZS": {
+      "name": "Knowledge of any modern method of contraception (% of all women ages 15-49)",
+      "subject": "Women knowing modern contraception",
+      "at": "2026-12-02"
+    },
+    "SH.FPL.KNMD.FE.ZS": {
+      "name": "Knowledge of any modern method of contraception (% of married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.FPL.KNOW.AL.FE.ZS": {
+      "name": "Knowledge of any method of contraception (% of all women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.FPL.KNOW.FE.ZS": {
+      "name": "Knowledge of any method of contraception (% of married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.FPL.SATI.ZS": {
+      "name": "Demand for family planning satisfied by any methods (% of married women with demand for family planning)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.FPL.SATM.ZS": {
+      "name": "Demand for family planning satisfied by modern methods (% of married women with demand for family planning)",
+      "subject": "Family planning demand met",
+      "at": "2026-12-02"
+    },
+    "SH.HIV.PMTC.ZS": {
+      "name": "Antiretroviral therapy coverage for PMTCT (% of pregnant women living with HIV)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SH.IMM.MEA2": {
+      "name": "Immunization, measles second dose (% of children by the nationally recommended age)",
+      "subject": "Second measles vaccine",
+      "at": "2026-12-02"
     }
   },
   "updated": "2026-12-02"
