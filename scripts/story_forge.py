@@ -877,8 +877,11 @@ def _brain_words(dss: list[dict], reject_note: str | None = None,
     sysmsg = (
         "You write YouTube Shorts data explainers. HARD RULE: every number you "
         "write must appear VERBATIM in the data given to you — you may never "
-        "invent, round differently, or extrapolate a number. Your job is the "
-        "WORDS.\n"
+        "invent, round differently, or extrapolate a number. Say it in the "
+        "UNIT the data gives, never converted to another: 54,077 Mt CO2e is "
+        "'fifty-four thousand megatonnes', not '54 billion tonnes' — the "
+        "picture shows the data's own figure, and a converted one cannot be "
+        "on screen when it is spoken. Your job is the WORDS.\n"
         "The TITLE must be a CONCRETE premise: it names the subject plainly "
         "and reverses a specific expectation the viewer already holds -- a "
         "surprise, a threat, a contradiction or a scale they can picture. "
