@@ -1,0 +1,38 @@
+{
+  "key": "en_ghg_co2_zg_ar5_rank",
+  "title": "Carbon emissions growth",
+  "unit": "% change from 1990",
+  "geography": "Top 5 countries",
+  "time_coverage": "2024",
+  "insight_type": "rank",
+  "source": {
+    "name": "Carbon emissions growth",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.GHG.CO2.ZG.AR5",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "Greenland",
+      "value": 53909
+    },
+    {
+      "label": "Lao PDR",
+      "value": 10085
+    },
+    {
+      "label": "Equatorial Guinea",
+      "value": 6689
+    },
+    {
+      "label": "Cambodia",
+      "value": 4423
+    },
+    {
+      "label": "Turks and Caicos Islands",
+      "value": 4392
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "key": "en_ghg_all_mt_ce_ar5_trend_chn",
+  "title": "Greenhouse gas emissions",
+  "unit": "Mt CO2e",
+  "geography": "China",
+  "time_coverage": "1972-2024",
+  "insight_type": "trend",
+  "source": {
+    "name": "Greenhouse gas emissions",
+    "publisher": "World Bank",
+    "url": "https://data.worldbank.org/indicator/EN.GHG.ALL.MT.CE.AR5",
+    "officiality": "official",
+    "access_date": "2026-12-02"
+  },
+  "notes": "Fetched live from World Bank on 2026-12-02. Values are the publisher's, unmodified.",
+  "points": [
+    {
+      "label": "1972",
+      "value": 1825,
+      "period": "1972"
+    },
+    {
+      "label": "1982",
+      "value": 2663,
+      "period": "1982"
+    },
+    {
+      "label": "1993",
+      "value": 4172,
+      "period": "1993"
+    },
+    {
+      "label": "2003",
+      "value": 6293,
+      "period": "2003"
+    },
+    {
+      "label": "2014",
+      "value": 13095,
+      "period": "2014"
+    },
+    {
+      "label": "2024",
+      "value": 15536,
+      "period": "2024"
+    }
+  ]
+}

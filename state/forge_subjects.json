@@ -1,0 +1,195 @@
+{
+  "names": {
+    "AG.LND.EL5M.ZS": {
+      "name": "Land area where elevation is below 5 meters (% of total land area)",
+      "subject": "Land below 5 metres",
+      "at": "2026-12-02"
+    },
+    "EG.CFT.ACCS.ZS": {
+      "name": "Access to clean fuels and technologies for cooking (% of population)",
+      "subject": "Clean cooking access",
+      "at": "2026-12-02"
+    },
+    "EG.ELC.FOSL.ZS": {
+      "name": "Electricity production from oil, gas and coal sources (% of total)",
+      "subject": "Fossil fuel electricity",
+      "at": "2026-12-02"
+    },
+    "EG.ELC.LOSS.ZS": {
+      "name": "Electric power transmission and distribution losses (% of output)",
+      "subject": "Power lost in transmission",
+      "at": "2026-12-02"
+    },
+    "EG.ELC.NGAS.ZS": {
+      "name": "Electricity production from natural gas sources (% of total)",
+      "subject": "Natural gas electricity",
+      "at": "2026-12-02"
+    },
+    "EG.ELC.RNWX.ZS": {
+      "name": "Electricity production from renewable sources, excluding hydroelectric (% of total)",
+      "subject": "Wind and solar electricity",
+      "at": "2026-12-02"
+    },
+    "EN.ATM.PM25.MC.M3": {
+      "name": "PM2.5 air pollution, mean annual exposure (micrograms per cubic meter)",
+      "subject": "Air pollution exposure",
+      "at": "2026-12-02"
+    },
+    "EN.ATM.PM25.MC.T1.ZS": {
+      "name": "PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-1 value (% of total)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.ATM.PM25.MC.T2.ZS": {
+      "name": "PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-2 value (% of total)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.ATM.PM25.MC.T3.ZS": {
+      "name": "PM2.5 pollution, population exposed to levels exceeding WHO Interim Target-3 value (% of total)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.ALL.LU.MT.CE.AR5": {
+      "name": "Total greenhouse gas emissions including LULUCF (Mt CO2e)",
+      "subject": "Total greenhouse gas emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.ALL.MT.CE.AR5": {
+      "name": "Total greenhouse gas emissions excluding LULUCF (Mt CO2e)",
+      "subject": "Greenhouse gas emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.ALL.PC.CE.AR5": {
+      "name": "Total greenhouse gas emissions excluding LULUCF per capita (t CO2e/capita)",
+      "subject": "Emissions per person",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.BU.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Building (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.FE.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Fugitive Emissions (Energy) (Mt CO2e)",
+      "subject": "Methane leaks from energy",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.IC.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Industrial Combustion (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.IP.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Industrial Processes (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions (total) excluding LULUCF (Mt CO2e)",
+      "subject": "Methane emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.PI.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Power Industry (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.TR.MT.CE.AR5": {
+      "name": "Methane (CH4) emissions from Transport (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CH4.ZG.AR5": {
+      "name": "Methane (CH4) emissions (total) excluding LULUCF (% change from 1990)",
+      "subject": "Methane emissions growth",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.AG.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Agriculture (Mt CO2e)",
+      "subject": "Farming carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.BU.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Building (Energy) (Mt CO2e)",
+      "subject": "Building carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.FE.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Fugitive Emissions (Energy) (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.IC.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Industrial Combustion (Energy) (Mt CO2e)",
+      "subject": "Factory carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.IP.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Industrial Processes (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.LU.DF.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) net fluxes from LULUCF - Deforestation (Mt CO2e)",
+      "subject": "Deforestation carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.LU.FL.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) net fluxes from LULUCF - Forest Land (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.LU.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) net fluxes from LULUCF - Total excluding non-tropical fires (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.LU.OL.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) net fluxes from LULUCF - Other Land (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.LU.OS.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) net fluxes from LULUCF - Organic Soil (Mt CO2e)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions (total) excluding LULUCF (Mt CO2e)",
+      "subject": "Carbon dioxide emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.PC.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions excluding LULUCF per capita (t CO2e/capita)",
+      "subject": "Carbon emissions per person",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.PI.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Power Industry (Energy) (Mt CO2e)",
+      "subject": "Power plant carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.TR.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Transport (Energy) (Mt CO2e)",
+      "subject": "Transport carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.WA.MT.CE.AR5": {
+      "name": "Carbon dioxide (CO2) emissions from Waste (Mt CO2e)",
+      "subject": "Waste carbon emissions",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.CO2.ZG.AR5": {
+      "name": "Carbon dioxide (CO2) emissions (total) excluding LULUCF (% change from 1990)",
+      "subject": "Carbon emissions growth",
+      "at": "2026-12-02"
+    },
+    "EN.GHG.N2O.AG.MT.CE.AR5": {
+      "name": "Nitrous oxide (N2O) emissions from Agriculture (Mt CO2e)",
+      "subject": "Farming nitrous oxide",
+      "at": "2026-12-02"
+    }
+  },
+  "updated": "2026-12-02"
+}
