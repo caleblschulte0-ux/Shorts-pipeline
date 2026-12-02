@@ -50,7 +50,13 @@ CATALOGUE = [
 
 
 def _topics():
-    with mock.patch.object(sf, "wb_indicators", lambda: CATALOGUE):
+    # the filter alone: no brain is asked to name a mouthful and the live
+    # state/forge_subjects.json is not read (once the brain had named
+    # "seats held by women in national parliaments" there, this test
+    # failed on every PR for a reason no PR touched)
+    with mock.patch.object(sf, "wb_indicators", lambda: CATALOGUE), \
+            mock.patch.object(sf, "SUBJECTS", REPO / "no" / "such.json"), \
+            mock.patch.object(sf, "subject_names", lambda specs: {}):
         pool = sf.candidates(set())
     return {s["id"]: (theme, s["topic"]) for theme, lst in pool.items() for s in lst}
 

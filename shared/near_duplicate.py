@@ -181,13 +181,9 @@ def describe(pkg_or_title) -> str:
     return "\n".join(bits)
 
 
-def brain_duplicate_of(candidate, titles, log=print) -> str | None:
-    """The posted title the brain says tells the same story, or None (also
-    None when no backend answers — logged, never silent)."""
+def _brain_answer(candidate, titles, log=print) -> str | None:
+    """The brain's raw answer, or None when no backend answered (logged)."""
     if os.environ.get("SUBJECT_BRAIN", "on").lower() in ("0", "off", "false"):
-        return None
-    titles = [t for t in dict.fromkeys(titles) if (t or "").strip()]
-    if not titles:
         return None
     try:
         from shared.script_generator import _call_llm
@@ -196,11 +192,31 @@ def brain_duplicate_of(candidate, titles, log=print) -> str | None:
                 + "\n\nThe posted title that tells the same story, copied "
                   "exactly, or NONE:")
         raw = (_call_llm(_BRAIN_SYSTEM, user) or "").strip()
-    except Exception as exc:  # noqa: BLE001 — fail OPEN, say so
+    except Exception as exc:  # noqa: BLE001 — the caller decides open/closed
         log(f"[near-duplicate] no brain for the subject check "
             f"({type(exc).__name__}: {str(exc)[:80]}) — words only")
         return None
-    ans = raw.strip().strip('"').strip("'").strip()
+    return raw.strip().strip('"').strip("'").strip() or None
+
+
+def brain_says_different(candidate, titles, log=print) -> bool:
+    """True only when a brain ANSWERED that `candidate` is a different story
+    from every one of `titles`. No brain is not a yes — a caller that needs
+    a brain's word to let something through stays closed without one."""
+    titles = [t for t in dict.fromkeys(titles) if (t or "").strip()]
+    if not titles:
+        return True
+    ans = _brain_answer(candidate, titles, log=log)
+    return bool(ans) and ans.upper().startswith("NONE")
+
+
+def brain_duplicate_of(candidate, titles, log=print) -> str | None:
+    """The posted title the brain says tells the same story, or None (also
+    None when no backend answers — logged, never silent)."""
+    titles = [t for t in dict.fromkeys(titles) if (t or "").strip()]
+    if not titles:
+        return None
+    ans = _brain_answer(candidate, titles, log=log)
     if not ans or ans.upper().startswith("NONE"):
         return None
     fold = {t.casefold(): t for t in titles}
@@ -241,11 +257,16 @@ def window_days(channel: str = "trending") -> int:
 
 
 def posted_corpus(days: int | None = None, channels=DATA_CHANNELS,
-                  root: Path | None = None, now=None) -> list[dict]:
+                  root: Path | None = None, now=None,
+                  claims: bool = False) -> list[dict]:
     """[{title, topic, channel, at, url}] for every upload on the data
     channels inside the window, oldest first. Unreadable logs are skipped —
     this is the guard's memory, not its gate; a corrupt ledger fails the
-    channel's own loader closed before anything reaches here."""
+    channel's own loader closed before anything reaches here.
+
+    `claims` adds the trending log's open upload CLAIMS (`uploads` still
+    "uploading": pushed to main before the API call, possibly live) — a
+    story another run is uploading right now is a repeat too."""
     root = Path(root or ROOT)
     days = window_days() if days is None else days
     now = now or datetime.now(timezone.utc)
@@ -274,6 +295,16 @@ def posted_corpus(days: int | None = None, channels=DATA_CHANNELS,
                 out.append({"title": title, "topic": (e.get("topic") or "").strip(),
                             "channel": ch, "at": at,
                             "url": e.get("video_url") or e.get("url") or ""})
+        if claims and isinstance(log, dict):
+            for u in log.get("uploads") or []:
+                if not isinstance(u, dict) or u.get("state") != "uploading":
+                    continue
+                at = str(u.get("claimed_at") or "")
+                title = (u.get("title") or "").strip()
+                if title and at[:10] >= since:
+                    out.append({"title": title,
+                                "topic": (u.get("topic") or "").strip(),
+                                "channel": ch, "at": at, "url": "(claimed)"})
     out.sort(key=lambda r: r["at"])
     return out
 
@@ -285,6 +316,26 @@ def corpus_titles(corpus) -> list[str]:
             if t and t not in seen:
                 seen.append(t)
     return seen
+
+
+# ----------------------------------------------------------- people
+def _fold(text: str) -> list[str]:
+    """Lower-case words with the accents taken off ("Dončić" -> "doncic")."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(text or ""))
+    t = "".join(ch for ch in t if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).split()
+
+
+def person_in(name: str, text: str) -> bool:
+    """`name` (a person: "Luka Dončić", "Josh Hokit") is named in `text` —
+    every word of the name, as whole words, accents folded. A title or a
+    permalink slug both work."""
+    want = [w for w in _fold(name) if len(w) > 1]
+    if not want:
+        return False
+    have = set(_fold(text))
+    return all(w in have for w in want)
 
 
 # ----------------------------------------------------------- the verdict

@@ -1,0 +1,89 @@
+{
+ "slug": "america-isn-t-even-top-five-for-refugees",
+ "brief": {
+  "belief": "Most viewers think the United States is the biggest host of refugees and that global refugee numbers have been steadily climbing.",
+  "surprise": "The data shows the world total actually fell after 2004, then surged by 2025, and the United States is far behind the top host nations.",
+  "stakes": "Understanding where refugees are concentrated affects how governments allocate aid, how NGOs plan assistance, and how citizens perceive migration impacts on jobs, housing, and social services.",
+  "visual_proof": "A world map highlighting the five top host countries in bold colors, with Germany’s bar dramatically taller than the U.S. bar, instantly showing the true ranking without numbers.",
+  "promise": "Which country now hosts the most refugees and why does the U.S. fall far behind?",
+  "payoff": "Viewers will realize that Germany—not the United States—is the leading refugee host and that global trends are far more volatile than they assume.",
+  "hook": "The top refugee host dwarfs the U.S. in numbers.",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I grew up hearing America was the refuge capital—it's not any more."
+   },
+   {
+    "angle": "reversal",
+    "line": "What if the biggest refugee shelter isn’t in the U.S. at all?"
+   },
+   {
+    "angle": "scale",
+    "line": "The top refugee host dwarfs the U.S. in numbers."
+   },
+   {
+    "angle": "mystery",
+    "line": "Why did global refugee totals dip and then explode by 2025?"
+   },
+   {
+    "angle": "consequence",
+    "line": "Misreading host rankings can misguide policy and aid."
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 8,
+   "hook": 15,
+   "arc": 10,
+   "factual": 12,
+   "visual_proof": 10,
+   "payoff": 8,
+   "voice": 4
+  },
+  "total": 67,
+  "fatal": [],
+  "weakest": "arc",
+  "note": "Add a stronger narrative arc—show a clear shift in perspective or a surprising contrast between countries—to keep viewers engaged rather than just listing facts.",
+  "fp": "78f8c10916909118"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "America likes to think it leads on refugees. It isn't even top five.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "The world now hosts 28,461,306 refugees, about double a decade ago. Someone is taking them in, and it is not who you think.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Refugees hosted | https://data.worldbank.org/indicator/SM.POP.RHCR.EA | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "Germany leads, hosting 2,655,191 refugees, with Turkiye right behind. Uganda, Chad and Bangladesh complete the top five, and America is nowhere.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Refugees hosted | https://data.worldbank.org/indicator/SM.POP.RHCR.EA | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "Germany hosted just 216,956 refugees a decade ago. Now it holds many times that, and that is why it tops the list.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Refugees hosted | https://data.worldbank.org/indicator/SM.POP.RHCR.EA | 2026-12-02"
+  },
+  {
+   "window": "beat 3",
+   "ears": "The United States hosts 457,647 refugees, fewer than it did decades ago. Germany carries far more.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Refugees hosted | https://data.worldbank.org/indicator/SM.POP.RHCR.EA | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "The burden falls on a few countries, and that decides where aid goes next.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}

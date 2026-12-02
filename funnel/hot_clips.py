@@ -758,6 +758,7 @@ def _year_pullpush(sub: str, since: int, until: int) -> list[dict] | None:
     from urllib.error import HTTPError
     posts: list[dict] = []
     month = 30 * 86400
+    missed = 0
     for lo in range(since, until, month):
         q = {"subreddit": sub, "size": 100, "after": lo,
              "before": min(lo + month, until),
@@ -788,7 +789,17 @@ def _year_pullpush(sub: str, since: int, until: int) -> list[dict] | None:
         if not isinstance(page, list):
             if not posts and lo == since:
                 return None
+            # three months refused in a row is a rate limit, not a gap:
+            # asking on cost r/CollegeBasketball eight minutes of 429s
+            # (2026-12-02) for nothing
+            missed += 1
+            if missed >= 3:
+                print(f"::warning::[hot_clips] r/{sub} PullPush is rate "
+                      f"limiting; keeping {len(posts)} posts", flush=True)
+                break
             continue
+        missed = 0
+        _t.sleep(2)
         posts += [p for p in page if isinstance(p, dict)]
         _t.sleep(1.0)
     return posts

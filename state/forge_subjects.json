@@ -565,6 +565,11 @@
       "subject": "Women facing sexual violence",
       "at": "2026-12-02"
     },
+    "SG.VAW.ARGU.ZS": {
+      "name": "Women who believe a husband is justified in beating his wife when she argues with him (%)",
+      "subject": "Women who accept beatings",
+      "at": "2026-12-02"
+    },
     "SG.VAW.BURN.ZS": {
       "name": "Women who believe a husband is justified in beating his wife when she burns the food (%)",
       "subject": null,
@@ -608,6 +613,11 @@
     "SG.VAW.IPPV.LY.ZS": {
       "name": "Women who have experienced physical violence committed by their husband/partner in the 12 months (% of ever-married women ages 15-49)",
       "subject": null,
+      "at": "2026-12-02"
+    },
+    "SG.VAW.IPSV.LT.ZS": {
+      "name": "Women who have ever experienced  sexual violence committed by their husband/partner  (% of ever-married women ages 15-49)",
+      "subject": "Partner sexual violence",
       "at": "2026-12-02"
     },
     "SG.VAW.IPSV.LY.ZS": {
@@ -735,6 +745,11 @@
       "subject": null,
       "at": "2026-12-02"
     },
+    "SH.MMR.RISK.ZS": {
+      "name": "Lifetime risk of maternal death (%)",
+      "subject": "Lifetime maternal death risk",
+      "at": "2026-12-02"
+    },
     "SH.PRG.ANEM": {
       "name": "Prevalence of anemia among pregnant women (%)",
       "subject": "Anemic pregnant women",
@@ -820,9 +835,19 @@
       "subject": null,
       "at": "2026-12-02"
     },
+    "SH.UHC.NOPR.ZS": {
+      "name": "Proportion of population pushed below the 60% median consumption poverty line by out-of-pocket health expenditure (%)",
+      "subject": "Poverty from health bills",
+      "at": "2026-12-02"
+    },
     "SH.UHC.OOPC.10.ZS": {
       "name": "Proportion of population spending more than 10% of household consumption or income on out-of-pocket health care expenditure (%)",
       "subject": "Families overspending on healthcare",
+      "at": "2026-12-02"
+    },
+    "SH.UHC.OOPC.25.ZS": {
+      "name": "Proportion of population spending more than 25% of household consumption or income on out-of-pocket health care expenditure (%)",
+      "subject": "Crushing health spending",
       "at": "2026-12-02"
     },
     "SH.UHC.TOTR.ZS": {
@@ -848,6 +873,151 @@
     "SL.EMP.INSV.FE.ZS": {
       "name": "Share of women in wage employment in the nonagricultural sector (% of total nonagricultural employment)",
       "subject": "Women in office jobs",
+      "at": "2026-12-02"
+    },
+    "SL.FAM.0714.ZS": {
+      "name": "Children in employment, unpaid family workers (% of children in employment, ages 7-14)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.TLF.0714.SW.ZS": {
+      "name": "Children in employment, study and work (% of children in employment, ages 7-14)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.TLF.ADVN.ZS": {
+      "name": "Labor force with advanced education (% of total working-age population with advanced education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.TLF.BASC.ZS": {
+      "name": "Labor force with basic education (% of total working-age population with basic education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.TLF.INTM.ZS": {
+      "name": "Labor force with intermediate education (% of total working-age population with intermediate education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.UEM.ADVN.ZS": {
+      "name": "Unemployment with advanced education (% of total labor force with advanced education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.UEM.BASC.ZS": {
+      "name": "Unemployment with basic education (% of total labor force with basic education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.UEM.INTM.ZS": {
+      "name": "Unemployment with intermediate education (% of total labor force with intermediate education)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SL.UEM.TOTL.NE.ZS": {
+      "name": "Unemployment, total (% of total labor force) (national estimate)",
+      "subject": "Unemployment rate",
+      "at": "2026-12-02"
+    },
+    "SM.POP.ASYS.EA": {
+      "name": "Asylum-seekers by country or territory of asylum",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SM.POP.ASYS.EO": {
+      "name": "Asylum-seekers by country or territory of origin",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SM.POP.IDPC": {
+      "name": "Internally displaced people (IDP) by country or territory of asylum / origin",
+      "subject": "Internally displaced people",
+      "at": "2026-12-02"
+    },
+    "SM.POP.OPIP.EA": {
+      "name": "Other people in need of international protection by country or territory of asylum",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SM.POP.RHCR.EA": {
+      "name": "Refugees under the mandate of the UNHCR by country or territory of asylum",
+      "subject": "Refugees hosted",
+      "at": "2026-12-02"
+    },
+    "SM.POP.RHCR.EO": {
+      "name": "Refugees under the mandate of the UNHCR by country or territory of origin",
+      "subject": "Refugees fleeing home",
+      "at": "2026-12-02"
+    },
+    "SM.POP.RRWA.EA": {
+      "name": "Refugees under the mandate of the UNRWA by country or territory of asylum",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SM.POP.RRWA.EO": {
+      "name": "Refugees under the mandate of the UNRWA by country or territory of origin",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "SN.ITK.DEFC": {
+      "name": "Number of people who are undernourished",
+      "subject": "Undernourished people",
+      "at": "2026-12-02"
+    },
+    "SN.ITK.MSFI.ZS": {
+      "name": "Prevalence of moderate or severe food insecurity in the population (%)",
+      "subject": "Food insecurity",
+      "at": "2026-12-02"
+    },
+    "SN.ITK.SVFI.ZS": {
+      "name": "Prevalence of severe food insecurity in the population (%)",
+      "subject": "Severe food insecurity",
+      "at": "2026-12-02"
+    },
+    "SP.DYN.CONM.AL.ZS": {
+      "name": "Contraceptive prevalence, any modern method (% of all women ages 15-49)",
+      "subject": "Women using contraception",
+      "at": "2026-12-02"
+    },
+    "SP.DYN.CONM.ZS": {
+      "name": "Contraceptive prevalence, any modern method (% of married women ages 15-49)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "ST.INT.ARVL": {
+      "name": "International tourism, number of arrivals",
+      "subject": "Tourist arrivals",
+      "at": "2026-12-02"
+    },
+    "ST.INT.DPRT": {
+      "name": "International tourism, number of departures",
+      "subject": "Tourist departures",
+      "at": "2026-12-02"
+    },
+    "ST.INT.TRNR.CD": {
+      "name": "International tourism, receipts for passenger transport items (current US$)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "ST.INT.TRNX.CD": {
+      "name": "International tourism, expenditures for passenger transport items (current US$)",
+      "subject": null,
+      "at": "2026-12-02"
+    },
+    "ST.INT.TVLR.CD": {
+      "name": "International tourism, receipts for travel items (current US$)",
+      "subject": "Tourism earnings",
+      "at": "2026-12-02"
+    },
+    "ST.INT.TVLX.CD": {
+      "name": "International tourism, expenditures for travel items (current US$)",
+      "subject": "Tourism spending abroad",
+      "at": "2026-12-02"
+    },
+    "VC.IDP.NWCV": {
+      "name": "Internally displaced persons, new displacement associated with conflict and violence (number of cases)",
+      "subject": "New conflict displacement",
       "at": "2026-12-02"
     }
   },

@@ -1,0 +1,83 @@
+{
+ "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+ "brief": {
+  "belief": "Most people think global hunger has been steadily falling and is no longer a major crisis",
+  "surprise": "Global undernourishment actually rose sharply after 2014, and a single country now accounts for nearly a third of all hungry people",
+  "stakes": "More hungry people means higher healthcare costs, reduced productivity, strained social services, and a destabilizing effect on families and economies worldwide",
+  "visual_proof": "A world map where every country is a gray silhouette except India, which is filled with a bright, oversized red silhouette that dwarfs all others",
+  "promise": "Why are we seeing more hungry people again and why is one country responsible for such a huge share?",
+  "payoff": "Viewers will realize that global hunger is not a solved problem, that recent trends are worsening, and that tackling it requires focused action on the biggest contributors",
+  "hook": "Imagine a single nation feeding almost a third of the world’s starving people",
+  "angle": "scale",
+  "hooks": [
+   {
+    "angle": "personal",
+    "line": "I grew up hearing we’d solved world hunger—now it’s back on the rise"
+   },
+   {
+    "angle": "reversal",
+    "line": "What if the biggest hunger crisis isn’t in Africa but right next door in Asia?"
+   },
+   {
+    "angle": "scale",
+    "line": "Imagine a single nation feeding almost a third of the world’s starving people"
+   },
+   {
+    "angle": "mystery",
+    "line": "Why did global hunger numbers suddenly jump up after years of decline?"
+   },
+   {
+    "angle": "consequence",
+    "line": "More hungry mouths mean bigger economic and health crises for everyone"
+   }
+  ]
+ },
+ "scorecard": {
+  "scores": {
+   "premise": 12,
+   "hook": 18,
+   "arc": 14,
+   "factual": 13,
+   "visual_proof": 11,
+   "payoff": 8,
+   "voice": 4
+  },
+  "total": 80,
+  "fatal": [],
+  "weakest": "arc",
+  "note": "Add a clearer narrative shift between beats—show why the stall in India matters beyond raw numbers—to make the arc feel less like a list of facts.",
+  "fp": "47fff36785f4ac7d"
+ },
+ "storyboard": [
+  {
+   "window": "hook",
+   "ears": "World hunger is climbing again, and one country holds a quarter of the hungry.",
+   "eyes": "the first beat's finished picture",
+   "evidence": "no number in the hook (hook_doctrine)"
+  },
+  {
+   "window": "beat 0",
+   "ears": "The world's hungry were shrinking for years, then it turned around. By 2023 it was back up to 685,600,000 people.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Undernourished people | https://data.worldbank.org/indicator/SN.ITK.DEFC | 2026-12-02"
+  },
+  {
+   "window": "beat 1",
+   "ears": "India has 172,100,000 hungry people, nearly four times the next country, Nigeria. Nobody else is close.",
+   "eyes": "a data picture (rank)",
+   "evidence": "World Bank | Undernourished people | https://data.worldbank.org/indicator/SN.ITK.DEFC | 2026-12-02"
+  },
+  {
+   "window": "beat 2",
+   "ears": "India cut its hungry from 243,900,000 in 2005, but progress stalled, and lately the count is creeping back up.",
+   "eyes": "a data picture (trend)",
+   "evidence": "World Bank | Undernourished people | https://data.worldbank.org/indicator/SN.ITK.DEFC | 2026-12-02"
+  },
+  {
+   "window": "closing",
+   "ears": "So when India's hunger moves, the world's moves with it, and that decides whether hunger ever ends.",
+   "eyes": "the last beat's finished picture",
+   "evidence": "restates no new number"
+  }
+ ]
+}
