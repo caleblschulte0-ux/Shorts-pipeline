@@ -1,9 +1,10 @@
 {
-  "deliver": false,
-  "why": "79 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "83 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Redraw seg0 as one wide shot of the wing and tail: the handle snags on the wing edge, the reserve canopy streams back and wraps around the tail, Data dangles. Land on the hook's wrapped-tail state.",
-    "In seg1, tilt the plane nose-up with a slowing cue (prop blur slowing, streamlines thinning) while the jumpers pour out past Data.",
-    "In the closing, open on Data dropping free as the last line parts, his main canopy blossoming, then a touchdown on the airfield before the sign. Let the release be the 'whoa'."
+    "seg0: animate the harness handle hooking the wing edge, the reserve spilling out and the canopy wrapping the tail",
+    "seg1: give the exiting jumpers varied jumpsuits and a visible stream of them so the count reads",
+    "seg2: replace the tiled ground plane with a deep cloud layer or a distant landscape so the altitude reads",
+    "hook: shorten the on-screen hook line or move it so the snagged chute and the hanging Data carry the first second"
   ]
 }

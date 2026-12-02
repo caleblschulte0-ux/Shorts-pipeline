@@ -1,40 +1,40 @@
 {
-  "score": 79,
+  "score": 83,
   "verdict": "ship",
   "dimensions": {
-    "hook": 4,
-    "data_demo": 3,
+    "hook": 3,
+    "data_demo": 4,
     "mascot": 3,
     "craft": 2,
     "pace": 2,
-    "payoff": 1,
+    "payoff": 2,
     "temporal_craft": 3
   },
   "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is one consistent 3D world (plane, tiger-stripe canopy, jumpers, airfield). Nothing is an off-topic stock or AI image (hook@0.3 to payoff@-0.4)."
+      "evidence": "All frames are one consistent 3D render style (plane, chute, Data, sky); no stock or AI photos (hook@0.3 through payoff@-0.4)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data is the hanging jumper in hook@1.5. He holds the hook knife and cuts lines against a stopwatch in seg2:start and seg2:mid, and holds the knife at the end in payoff@-1.8. He is the subject throughout, not a bystander."
+      "evidence": "Data is the skydiver: he hangs from the snagged chute in hook@0.8, exits the door in seg0:start, hangs below the tail in seg1:end and cuts the lines with the hook knife in seg2:mid."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The numbers are acted out, not just shown. The eleven lines are cut on screen (seg2:start has many lines, seg2:mid fewer), and the fifty seconds is a stopwatch sweeping beside him."
+      "evidence": "The numbers are acted out: lines snap as the stopwatch sweeps (seg2:start to seg2:mid), and the jumpers leap past (seg1:mid)."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The longest static stretch is 0.0s and the longest held run is 4 frames. Every sampled frame changes: jumpers fly past in seg1:mid and seg1:end, and the needle and lines move in seg2."
+      "evidence": "Measured longest_static_s is 0.0. The chute wraps across seg0, jumpers stream past across seg1 and the stopwatch hand moves across seg2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Frames are full-bleed sky, plane and cloud deck. seg2:end has a lot of open sky, but it reads as Data falling free, and no frame is dark (dark_fraction is 0)."
+      "evidence": "dark_fraction is 0.0. Sky, plane and cloud floor fill every frame, and the payoff frames have a full airfield (payoff@-1.8)."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are large white text with a black outline and read clearly. The stopwatch numerals in seg2:start and the 'HOOK KNIFE NOT REQUIRED' sign in payoff@-1.8 are readable at phone size."
+      "evidence": "The captions are big white text with a black outline. The stopwatch numbers in seg2:start and the 'HOOK KNIFE NOT REQUIRED' sign in payoff@-1.8 are small but can be read. The tiny yellow line tags in seg2:start are decoration, not text."
     }
   },
   "motion": {
@@ -45,8 +45,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.008,
-    "effective_fps": 23.8,
+    "duplicate_ratio": 0.021,
+    "effective_fps": 23.5,
     "max_dup_run": 4,
     "measured": true,
     "frozen_ratio": 0.003,
@@ -55,51 +55,52 @@
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
     "held_s": 0.0,
-    "max_dup_at_s": 21.58,
+    "max_dup_at_s": 6.25,
     "duration_s": 29.46
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg0",
     "index": 0,
-    "failure_class": "incoherent_causal_staging",
-    "visible_evidence": "seg0:start shows a red ring handle snagged on a wing edge in front of a doorway. seg0:mid shows a loose orange canopy floating beside Data on a cloud field with no plane context. seg0:end shows the canopy draped over Data's head from a tight angle. A viewer cannot follow handle catches on wing, then chute deploys, then wraps the tail.",
-    "root_cause": "The beat is split into three separate close-up shots with different framings. None shows the plane, the wing and the tail together, so the cause-and-effect chain the narration describes never appears in one readable picture.",
-    "repair_goal": "Redraw seg0 as one wide three-quarter shot of the plane's wing and tail. Data exits the door, his reserve handle snags on the wing edge and pulls, and the reserve canopy streams back and visibly wraps the tail while he dangles. Hold the wrapped-tail state (the same picture the hook ends on) by the 0.72 land point."
+    "failure_class": "unclear_cause",
+    "visible_evidence": "In seg0:start Data stands in the door while a thin red stick points at a small red ring on the wing. By seg0:mid the chute is already bunched on the tail. You never see the handle catch or the reserve pull itself out.",
+    "root_cause": "The scene jumps from 'handle near wing' to 'chute on tail'. The snag happens off-camera, so the beat's 'nobody pulled it' twist is never shown.",
+    "repair_goal": "Show the snag as it happens. Data steps out, the reserve handle on his harness hooks the wing edge and visibly yanks free, the spare chute spills out and streams back, and it wraps around the tail while he looks back in alarm. Let the handle-catch moment land by about 60% of the beat."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "Made of the subject (handle, wing, reserve canopy), but the shots are disjointed. The 'caught on wing, wrapped around tail' chain is never shown in one picture."
+      "proves_claim": 2,
+      "note": "The chute wrapping the real tail is made of the subject, but the handle-on-wing snag reads as a red pointer, not a catch."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 3,
+      "bespoke": 2,
       "proves_claim": 2,
-      "note": "Colourful jumpers streaming out past Data, who hangs under the tail, show 'thirteen leapt past the one left hanging'. The plane pitching up and slowing isn't really visible."
+      "note": "Jumpers leaping past the hanging Data is the story itself. They are faceless generic figures and the count of thirteen isn't readable."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "Data cuts colour-coded lines with a hook knife while a stopwatch sweeps. The line count visibly drops, so eleven lines in fifty seconds is understood without reading."
+      "note": "Colored lines snap one by one as the stopwatch sweeps toward fifty, with the knife in Data's hand: the number is carried by the act."
     }
   ],
-  "one_line": "A strong, story-made-of-the-subject video with a gripping hook and a great knife-and-stopwatch beat, but seg0's choppy close-ups lose the snag-on-wing cause, and the payoff never shows the fall and landing.",
+  "one_line": "A coherent, story-driven 3D short in which Data plays the stuck skydiver; the line-cutting stopwatch beat is excellent, but the snag in seg0 happens off-screen.",
   "problems": [
-    "seg0: three unrelated close-up framings (handle on wing edge, floating canopy, canopy over Data's head) never show the handle catching on the wing and the reserve wrapping the tail in one readable shot.",
-    "seg1: the narration says the plane 'pitched up and slowed', but the picture only shows jumpers leaving. There is no visible attitude change or slowdown.",
-    "payoff: the closing cuts straight to Data standing on the airfield beside a sign. The 'fell free and landed safely' moment (canopy opening, touchdown) is skipped, so the release lands flat.",
-    "The closing sign 'HOOK KNIFE NOT REQUIRED' is static signage doing the payoff's work instead of a shown moment."
+    "seg0: the cause (reserve handle catching on the wing) isn't shown; the chute is simply on the tail by seg0:mid",
+    "seg1: the other jumpers are faceless clones and the 'thirteen' is not felt",
+    "seg2: the cloud floor below looks like a checkered tile floor, which undercuts the 15,000-foot height",
+    "hook: the six-line caption covers the top third and competes with the strong hanging image"
   ],
   "fixes": [
-    "Redraw seg0 as one wide shot of the wing and tail: the handle snags on the wing edge, the reserve canopy streams back and wraps around the tail, Data dangles. Land on the hook's wrapped-tail state.",
-    "In seg1, tilt the plane nose-up with a slowing cue (prop blur slowing, streamlines thinning) while the jumpers pour out past Data.",
-    "In the closing, open on Data dropping free as the last line parts, his main canopy blossoming, then a touchdown on the airfield before the sign. Let the release be the 'whoa'."
+    "seg0: animate the harness handle hooking the wing edge, the reserve spilling out and the canopy wrapping the tail",
+    "seg1: give the exiting jumpers varied jumpsuits and a visible stream of them so the count reads",
+    "seg2: replace the tiled ground plane with a deep cloud layer or a distant landscape so the altitude reads",
+    "hook: shorten the on-screen hook line or move it so the snagged chute and the hanging Data carry the first second"
   ]
 }
