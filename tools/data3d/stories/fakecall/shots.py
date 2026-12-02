@@ -99,7 +99,7 @@ def dummy(name, who, r=0.1, parent=None):
     return root
 
 
-def call_screen(name, people, tw=0.6, th=0.5, r=0.115):
+def call_screen(name, people, tw=0.6, th=0.5, r=0.14):
     """a wall screen with a video call on it: a dark frame, one lit tile a person (a dummy in each: the faces are
     separate, see face_mask), a name plate under each and a red FAKE plate behind it, a bar of call buttons.
     Faces local -Y; origin at the screen's centre. Returns dict(root, heads=[local points], real=[plates], fake=[plates])"""
@@ -113,7 +113,7 @@ def call_screen(name, people, tw=0.6, th=0.5, r=0.115):
         c, rw = k % cols, k // cols
         x = -W / 2 + gap + tw / 2 + c * (tw + gap); z = H / 2 - gap - th / 2 - rw * (th + gap)
         K.box(f"{name} tile {k}", (x, -0.012, z), (tw, 0.012, th), _mat(f"tile {tints[k]}", tints[k], rough=0.6, emit=0.9), bev=0.0, parent=root)
-        hz = z + th * 0.12
+        hz = z + th * 0.16
         d = dummy(f"{name} dummy {who[0]}", who, r * 0.8); _put(d, (x, -0.02 - r * 0.9, hz), parent=root)
         heads.append(Vector((x, -0.02 - r * 0.9, hz)))
         pr, _ = _board(f"{name} plate {who[0]}", [who[0]], w=tw * 0.5, h=0.085, sizes=[0.055], th=0.012); _put(pr, (x - tw * 0.2, -0.24, z - th / 2 + 0.06), parent=root); real.append(pr)
@@ -148,7 +148,7 @@ def phone(name, who, s=1.0, masked=True):
     if m: _put(m, hp, 0.0, (1, 0.34, 1), parent=root)
     pl, _ = _board(name + " name", [who[0]], w=w * 0.7, h=0.06 * s, sizes=[0.042 * s], th=0.006 * s); _put(pl, (0, -0.05 * s, -h * 0.22), parent=root)
     for sx, col in ((-1, "#2FA84F"), (1, "#D0201A")): K.cyl(f"{name} button {col}", (sx * w * 0.24, -0.008 * s, -h * 0.36), 0.026 * s, 0.008 * s, _mat(f"call button {col}", col, rough=0.4, emit=0.6), rot=(RAD(90), 0, 0), parent=root, v=20)
-    return dict(root=root, mask=m, dummy=d)
+    return dict(root=root, mask=m, dummy=d, head=Vector(hp), r=r)
 
 
 # ------------------------------------------------------------------------------------------------------------ the beats
@@ -167,22 +167,27 @@ def shot1():
     K.box("screen stand", (c.x, c.y + 0.1, (c.z - sc["H"] / 2) / 2), (0.12, 0.08, c.z - sc["H"] / 2), DARK(), bev=0.01)
     K.box("screen foot", (c.x, c.y + 0.06, 0.02), (0.7, 0.4, 0.04), DARK(), bev=0.01)
     s.glow(W((0, -0.9, 0.1)), power=90.0, col=(0.72, 0.84, 1.0), r=0.5, name="screen light")
-    t_off = 0.34; masks = []
+    t_off = 0.2; masks = []
     for k, who in enumerate(PEOPLE):
-        m = face_mask(f"face {who[0]}", who, 0.115); p0 = W(sc["heads"][k]); _put(m, tuple(p0), yaw, SC); m.rotation_mode = 'XYZ'; masks.append(m)
-        s.appear(sc["real"][k], t_off + 0.03 * k + 0.02, show=False); s.appear(sc["fake"][k], t_off + 0.03 * k + 0.02)
+        m = face_mask(f"face {who[0]}", who, 0.14); p0 = W(sc["heads"][k]); _put(m, tuple(p0), yaw, SC); m.rotation_mode = 'XYZ'; masks.append(m)
+        tp = 0.0 if k == 0 else t_off + 0.03 * k + 0.02
+        if k == 0: [setattr(x, "hide_render", True) for x in _tree(sc["real"][k])]
+        else: s.appear(sc["real"][k], tp, show=False); s.appear(sc["fake"][k], tp)
     catch = s.hand_point("R", (0.4, 0.95, -0.85), 0.0)
     for k, m in enumerate(masks):
         p0 = m.location.copy(); td = t_off + 0.03 * k
         if k == 0:                                         # the boss's face comes off the screen and he catches it
-            s.move(m, [(0.0, tuple(p0), (0, 0, yaw)), (td, tuple(p0), (0, 0, yaw)), (td + 0.07, tuple(p0 + (s.C - p0).normalized() * 0.3 + Vector((0, 0, -0.08))), (-25, 0, yaw)), (td + 0.2, tuple(catch + Vector((0, 0, 0.1))), (0, 0, yaw + 8))], ease=False)
+            slip = p0 + Vector((0.05, 0, -0.12)) + (s.C - p0).normalized() * 0.06
+            s.move(m, [(0.0, tuple(slip), (-12, 22, yaw)), (td, tuple(slip + Vector((0, 0, -0.03))), (-14, 26, yaw)), (td + 0.07, tuple(p0 + (s.C - p0).normalized() * 0.3 + Vector((0, 0, -0.08))), (-25, 0, yaw)), (td + 0.2, tuple(catch + Vector((0, 0, 0.1))), (0, 0, yaw + 8))], ease=False)
+            for f in range(1, s.NF + 1):                    # off the screen it is the size of a face in his hand
+                u = D._ease(((f - 1) / D.FPS - s.T(td + 0.05)) / max(1e-6, s.T(0.15))); m.scale = (SC * (1 - 0.42 * u),) * 3; m.keyframe_insert("scale", frame=f)
             s.handle(m, [(td + 0.21, (0.4, 0.95, -0.85)), (0.8, (0.45, 0.95, -0.75)), (1.0, (0.45, 0.95, -0.78))], side="R", back=None, under=0.1)
         else:
             end = p0 + (s.C - p0).normalized() * (0.35 + 0.1 * k); end.z = 0.1
             s.move(m, [(0.0, tuple(p0), (0, 0, yaw)), (td, tuple(p0), (0, 0, yaw))], ease=False)
             s.fall(m, tuple(p0), tuple(end), td, td + 0.16, spin=(-52, 0, 25 * (k - 2)), bounce=0.04)
     s.flash(W((0, -0.5, 0.0)), t_off, power=120.0, col=(1.0, 0.3, 0.25), dur=0.5, r=0.4); s.shake(t_off + 0.04, amp=0.012, dur=0.3)
-    s.act([(0.02, "look", sc["root"]), (0.06, "wave"), (0.2, "happy"), (t_off + 0.05, "alarmed"), (0.6, "look", masks[0]), (0.74, "look", "lens"), (0.82, "worried"), (0.92, "look", sc["root"])])
+    s.act([(0.02, "look", sc["root"]), (0.05, "surprised"), (t_off + 0.05, "alarmed"), (0.5, "look", masks[0]), (0.62, "worried"), (0.74, "look", "lens"), (0.84, "look", sc["root"]), (0.93, "look", "lens")])
     s.happens("in a dark office a wall screen shows a video call with four smiling coworkers named BOSS, AMY, RAJ and TOM; all four faces drop off like masks at once, a bare grey machine head with a red lens is under each, every name plate turns to a red FAKE, and he catches the boss's face in his hand", masks + _meshes(sc["root"])[:8], 0.0, 0.9, moves=masks)
     return s.done()
 
@@ -215,14 +220,16 @@ def shot2():
     t_call = 0.44
     s.appear(on, t_call); s.glow(Vector((dx - 0.1, dy - 0.5, top + 0.35)), power=14.0, col=(0.75, 0.86, 1.0), keys=[(0.0, 0.0), (t_call, 0.0), (t_call + 0.03, 1.0), (1.0, 1.0)], r=0.3, name="laptop light")
     # the email in his other hand, and the bin it goes in
-    em, _ = _board("email", ["FROM: THE BOSS", "SECRET", "PAYMENT"], w=0.3, h=0.23, sizes=[0.023, 0.046, 0.046], th=0.008)
-    st, _ = _board("scam stamp", ["SCAM?"], w=0.18, h=0.066, sizes=[0.044], col="#F6F4EC", ink="#C8140E", th=0.006); _put(st, (0.06, -0.008, -0.078), parent=em); st.rotation_euler = (0, RAD(-12), 0)
+    em, _ = _board("email", ["FROM: THE BOSS", "SECRET", "PAYMENT", " "], w=0.3, h=0.26, sizes=[0.022, 0.044, 0.044, 0.05], th=0.008)
+    K.box("email header", (0, -0.005, 0.155), (0.3, 0.008, 0.05), _mat("mail blue", "#2463C4", rough=0.5), bev=0.004, parent=em); K.text("email header words", "NEW EMAIL", (0.02, -0.011, 0.143), 0.028, (RAD(90), 0, 0), _mat("mail white", "#FFFFFF", rough=0.5), extrude=0.002, parent=em)
+    K.box("email envelope", (-0.115, -0.011, 0.155), (0.04, 0.004, 0.028), _mat("mail white", "#FFFFFF", rough=0.5), bev=0.002, parent=em)
+    st, _ = _board("scam stamp", ["SCAM?"], w=0.18, h=0.066, sizes=[0.044], col="#F6F4EC", ink="#C8140E", th=0.006); _put(st, (0.04, -0.008, -0.092), parent=em); st.rotation_euler = (0, RAD(-12), 0)
     em.rotation_mode = 'XYZ'; eyaw = _to_lens(s, s.hand_point("L", (0.6, 0.5, -0.45), 0.0)); em.rotation_euler = (0, 0, RAD(eyaw))
     binp = s.hand_point("L", (0.5, 0.75, -1.0), 0.0); bx, by = binp.x - 0.02, binp.y + 0.3
     bn = _E("waste bin"); K.cyl("bin wall", (0, 0, 0.12), 0.11, 0.24, _mat("bin grey", "#5B626B", rough=0.5, metal=0.4), parent=bn, v=24); K.cyl("bin dark", (0, 0, 0.236), 0.1, 0.012, _mat("bin inside", "#101214", rough=0.9), parent=bn, v=24, bev=0.0); _put(bn, (bx, by, 0))
     t_drop = 0.62
-    s.handle(em, [(0.0, (0.6, 0.5, -0.45)), (0.3, (0.62, 0.5, -0.38)), (t_drop, (0.45, 0.8, -0.45))], side="L", back=0.3, under=0.13)
-    a = s.hand_point("L", (0.45, 0.8, -0.45), 0.0) + Vector((0, 0, 0.13))
+    s.handle(em, [(0.0, (0.6, 0.5, -0.45)), (0.3, (0.62, 0.5, -0.38)), (t_drop, (0.45, 0.8, -0.45))], side="L", back=0.3, under=0.14)
+    a = s.hand_point("L", (0.45, 0.8, -0.45), 0.0) + Vector((0, 0, 0.14))
     s.fall(em, tuple(a), (bx, by, 0.2), t_drop + 0.01, t_drop + 0.1, spin=(60, 30, 20))
     s.appear(em, t_drop + 0.1, show=False)
     s.act([(0.02, "look", em), (0.08, "worried"), (0.26, "wry"), (t_call + 0.03, "look", lid), (t_call + 0.1, "surprised"), (t_drop + 0.02, "happy"), (0.76, "thumbs_up"), (0.9, "look", "lens")])
@@ -245,8 +252,7 @@ def shot3():
     for k in range(5): a = RAD(72 * k); K.capsule("vault wheel spoke", (0, -0.11, 0), (0.3 * math.cos(a), -0.11, 0.3 * math.sin(a)), 0.02, gold, parent=dr, seg=8)
     _put(dr, (vx - vr - 0.42, 1.55, vz), 62)
     rnd = random.Random(2)
-    for i in range(4):
-        for j in range(4 - (i % 2)): cash(f"vault stack {i}{j}", (vx - 0.3 + i * 0.2 + rnd.uniform(-0.01, 0.01), 1.8, vz - 0.02 + j * 0.075), 0.95)
+    stacks = [[cash(f"vault stack {i}{j}", (vx - 0.36 + i * 0.18 + rnd.uniform(-0.01, 0.01), 1.8, vz - 0.08 + j * 0.075), 0.85) for j in range(5)] for i in range(5)]
     # the belt out of it, toward the lens and away past him
     bz = 0.36; A = Vector((vx - 0.05, 1.8, bz)); B = Vector((0.62, -0.7, bz)); L_ = (B - A).length; byaw = math.degrees(math.atan2(-(B - A).x, (B - A).y))
     bl = _E("belt root"); K.box("belt", (0, 0, 0), (0.34, L_, 0.05), _mat("belt rubber", "#22252A", rough=0.8), bev=0.01, parent=bl)
@@ -255,7 +261,10 @@ def shot3():
         for sx in (-1, 1): K.box("belt leg", (sx * 0.14, -L_ / 2 + 0.15 + k * (L_ - 0.3) / 4, -bz / 2), (0.04, 0.04, bz), st, bev=0.004, parent=bl)
     _put(bl, tuple((A + B) / 2), byaw)
     x0 = A; x1 = B
-    bd, _ = _board("sent board", ["SENT", "$25,000,000"], w=1.15, h=0.36, sizes=[0.08, 0.14], th=0.03); _put(bd, (1.02, 1.9, 1.64))
+    bds = []
+    for k, amt in enumerate(("$0", "$5,000,000", "$10,000,000", "$15,000,000", "$20,000,000", "$25,000,000")):
+        b_, _ = _board(f"sent board {k}", ["COMPANY MONEY SENT", amt], w=1.15, h=0.38, sizes=[0.06, 0.15], th=0.03); _put(b_, (1.02, 1.9, 1.64)); bds.append(b_)
+    bd = bds[-1]
     # the button at his hand
     hp = s.hand_point("R", (0.3, 0.9, -0.55), 0.0); px, py = hp.x + 0.02, hp.y + 0.02; pz = hp.z - 0.05
     K.box("console post", (px, py, pz / 2), (0.14, 0.14, pz), dk, bev=0.01); K.box("console head", (px, py, pz), (0.3, 0.24, 0.06), _mat("hazard yellow", "#E8B91A", rough=0.5), bev=0.012)
@@ -266,12 +275,14 @@ def shot3():
     s.handle(btn, keys + [(1.0, Vector((px, py, pz + 0.075)))], side="R", back=None, under=0.0)
     bricks = []
     for i, t in enumerate(presses):
-        for j in range(3):
-            b = cash(f"brick {i}{j}", tuple(x0), 1.5); b.rotation_euler = (0, 0, RAD(byaw + 90 + rnd.uniform(-12, 12))); t0 = t + 0.02 + j * 0.04; t1 = min(0.995, t0 + 0.3); up = Vector((0, 0, 0.08)); jit = Vector((rnd.uniform(-0.05, 0.05), 0, 0))
+        s.appear(bds[i], t + 0.02, show=False); s.appear(bds[i + 1], t + 0.02)
+        for b_ in stacks[4 - i]: s.appear(b_, t + 0.02, show=False)
+        for j in range(4):
+            b = cash(f"brick {i}{j}", tuple(x0), 1.8); b.rotation_euler = (0, 0, RAD(byaw + 90 + rnd.uniform(-12, 12))); t0 = t + 0.02 + j * 0.03; t1 = min(0.995, t0 + 0.3); up = Vector((0, 0, 0.08)); jit = Vector((rnd.uniform(-0.05, 0.05), 0, 0))
             s.appear(b, t0); s.move(b, [(t0, tuple(x0 + up + jit), None), (t1, tuple(x1 + up + jit), None)], ease=False); s.appear(b, t1, show=False); bricks.append(b)
         s.flash(Vector((px, py - 0.1, pz + 0.2)), t, power=18.0, col=(1.0, 0.3, 0.2), dur=0.2, r=0.1, name=f"press light {i}")
     s.act([(0.02, "look", btn), (0.08, "determined"), (0.24, "look", bricks[1]), (0.4, "happy"), (0.52, "look", btn), (0.66, "look", bricks[10]), (0.8, "look", "lens"), (0.86, "happy"), (0.94, "look", bd)])
-    s.happens("in a bank vault room he presses a big red SEND button again and again; with every press bricks of banknotes ride a conveyor belt out of the open round vault and away through a hatch in the wall, under a board that reads SENT $25,000,000", _meshes(btn) + bricks[:10] + _meshes(bd), 0.1, 0.95, moves=_meshes(btn) + bricks)
+    s.happens("in a bank vault room he presses a big red SEND button again and again; with every press bricks of banknotes ride a conveyor belt out of the open round vault and away through a hatch in the wall, under a board whose count climbs with every press to COMPANY MONEY SENT $25,000,000, until the vault is bare", _meshes(btn) + bricks[:10] + _meshes(bd) + _meshes(bds[2]), 0.1, 0.95, moves=_meshes(btn) + bricks)
     return s.done()
 
 
@@ -279,16 +290,19 @@ def shot4():
     """the scammers' den: a machine fed by reels marked OLD VIDEOS pushes finished faces out of a slot; he lifts the
     boss's face off the tray and holds it up, more faces hang on the wall, and a phone card reads HEAD OFFICE: WHAT CALL?"""
     s = D.Shot(globals(), "mask_machine_den")
-    s.room(floor="concrete_floor_worn_001", wall="painted_plaster_wall", tint="#2A3A36", w=(-2.0, 2.4), d=(-3.6, 1.9), h=1.8, window=None, sky="night", sun_az=-150, lamp=42.0, trim="#18211F", floor_tile=1.2)
+    s.room(floor="concrete_floor_worn_001", wall="painted_plaster_wall", tint="#4C6A62", w=(-2.0, 2.4), d=(-3.6, 1.9), h=1.8, window=None, sky="night", sun_az=-150, lamp=120.0, trim="#18211F", floor_tile=1.2)
     s.hero(u=0.28, height=0.42, face_v=0.56, cam_h=0.6)
     dk = DARK(); st = STEEL(); gn = _mat("machine green", "#2F6B58", rough=0.45); cream = _mat("machine cream", "#D9D2BE", rough=0.5)
     hp = s.hand_point("R", (0.3, 0.9, -0.5), 0.0); tz = hp.z - 0.03
     mx, my = hp.x + 0.36, hp.y + 0.3; mw, md, mh = 0.62, 0.5, 1.02
-    K.box("machine body", (mx, my, mh / 2), (mw, md, mh), gn, bev=0.03); K.box("machine panel", (mx, my - md / 2 - 0.004, mh * 0.72), (mw * 0.86, 0.012, mh * 0.34), cream, bev=0.006)
+    K.box("machine body", (mx, my, mh / 2), (mw, md, mh), gn, bev=0.03); K.box("machine monitor", (mx - 0.03, my - md / 2 - 0.006, mh * 0.8), (mw * 0.8, 0.02, mh * 0.27), dk, bev=0.006); K.box("machine screen", (mx - 0.03, my - md / 2 - 0.018, mh * 0.8), (mw * 0.74, 0.006, mh * 0.23), _mat("computer screen", "#1F4E8C", rough=0.4, emit=1.2), bev=0.0)
+    sf = face_mask("screen face", PEOPLE[0], 0.075); _put(sf, (mx - 0.16, my - md / 2 - 0.045, mh * 0.8), _to_lens(s, (mx, my - 1, mh)) * 0.0, (1, 0.3, 1))
+    K.text("screen words", "COPYING", (mx + 0.08, my - md / 2 - 0.023, mh * 0.83), 0.04, (RAD(90), 0, 0), _mat("mail white", "#FFFFFF", rough=0.5, emit=1.0), extrude=0.002); K.text("screen words 2", "BOSS", (mx + 0.08, my - md / 2 - 0.023, mh * 0.765), 0.055, (RAD(90), 0, 0), _mat("mail white", "#FFFFFF", rough=0.5, emit=1.0), extrude=0.002)
+    K.box("machine keyboard", (mx - 0.03, my - md / 2 - 0.05, tz + 0.235), (0.4, 0.1, 0.02), dk, bev=0.004).rotation_euler = (RAD(25), 0, 0)
     K.box("machine slot", (mx - 0.04, my - md / 2 - 0.006, tz + 0.1), (0.36, 0.014, 0.2), _mat("vault dark", "#14171B", rough=0.8), bev=0.0)
     K.box("machine tray", (mx - 0.2, my - md / 2 - 0.2, tz - 0.015), (0.56, 0.4, 0.03), st, bev=0.006)
-    for k, col in enumerate(("#3BE06A", "#F2C52E", "#FF4A3A")): K.sph(f"machine lamp {k}", (mx - 0.18 + k * 0.1, my - md / 2 - 0.015, mh * 0.84), 0.025, _mat(f"lamp {col}", col, rough=0.3, emit=5.0), seg=12, ring=8)
-    lb, _ = _board("old videos label", ["OLD VIDEOS"], w=0.46, h=0.1, sizes=[0.06], th=0.008); _put(lb, (mx - 0.06, my - md / 2 - 0.016, mh * 0.64))
+    for k, col in enumerate(("#3BE06A", "#F2C52E", "#FF4A3A")): K.sph(f"machine lamp {k}", (mx - 0.2 + k * 0.07, my - md / 2 - 0.012, mh * 0.965), 0.018, _mat(f"lamp {col}", col, rough=0.3, emit=5.0), seg=12, ring=8)
+    lb, _ = _board("old videos label", ["OLD VIDEOS"], w=0.46, h=0.1, sizes=[0.06], th=0.008); _put(lb, (mx - 0.045, my - md / 2 + 0.02, mh + 0.05))
     reels = []
     for k, x in enumerate((mx - 0.2, mx + 0.09)):                    # two film reels turning on top
         rl = _E(f"reel {k}"); K.cyl(f"reel {k} disc", (0, 0, 0), 0.14, 0.03, st, rot=(RAD(90), 0, 0), parent=rl, v=32); K.cyl(f"reel {k} film", (0, 0, 0), 0.1, 0.05, _mat("film brown", "#3A2A1E", rough=0.4), rot=(RAD(90), 0, 0), parent=rl, v=32)
@@ -297,14 +311,14 @@ def shot4():
         for f in range(1, s.NF + 1): rl.rotation_euler = (0, (f - 1) / D.FPS * 2.4 * (1 if k == 0 else -1), 0); rl.keyframe_insert("rotation_euler", frame=f)
         K.box(f"reel {k} arm", (x, my - md / 2 + 0.1, mh + 0.08), (0.03, 0.03, 0.18), dk, bev=0.004)
     K.box("film strip", (mx - 0.055, my - md / 2 + 0.06, mh + 0.29), (0.3, 0.05, 0.006), _mat("film brown", "#3A2A1E", rough=0.4), bev=0.0)
-    s.glow(Vector((mx - 0.3, my - 0.9, tz + 0.5)), power=22.0, col=(0.6, 1.0, 0.75), r=0.4, name="machine glow")
+    s.glow(Vector((mx - 0.3, my - 0.9, tz + 0.5)), power=45.0, col=(0.8, 1.0, 0.88), r=0.4, name="machine glow")
     # the faces it makes: the boss's first, at his hand; two more follow it out of the slot
     yawm = _to_lens(s, (mx - 0.2, my - 0.4, tz))
     boss = face_mask("printed face BOSS", PEOPLE[0], 0.1); boss.rotation_mode = 'XYZ'
     slot = Vector((mx - 0.04, my - md / 2 + 0.1, tz + 0.1)); rest0 = Vector((hp.x + 0.02, hp.y, tz + 0.1))
     t_out, t_lift = 0.12, 0.34
     s.move(boss, [(0.0, tuple(slot), (0, 0, yawm)), (t_out, tuple(slot), (0, 0, yawm)), (t_out + 0.14, tuple(rest0), (0, 0, yawm))], ease=True)
-    s.handle(boss, [(t_lift - 0.06, tuple(rest0) if False else (0.3, 0.9, -0.5)), (t_lift + 0.12, (0.6, 0.6, 0.0)), (1.0, (0.62, 0.6, 0.04))], side="R", back=None, under=0.13)
+    s.handle(boss, [(t_lift - 0.06, tuple(rest0) if False else (0.3, 0.9, -0.5)), (t_lift + 0.12, (0.5, 0.85, -0.3)), (1.0, (0.52, 0.85, -0.26))], side="R", back=None, under=0.13)
     more = []
     for k, who in enumerate(PEOPLE[1:3]):
         m = face_mask(f"printed face {who[0]}", who, 0.1); m.rotation_mode = 'XYZ'; t0 = 0.46 + 0.2 * k; end = Vector((mx - 0.08 - 0.2 * (1 - k), my - md / 2 - 0.22, tz + 0.1))
@@ -317,34 +331,40 @@ def shot4():
     ph = _E("desk phone"); K.box("phone base", (0, 0, 0.03), (0.2, 0.16, 0.06), RED(), bev=0.02, parent=ph); K.capsule("phone handset", (-0.1, 0, 0.085), (0.1, 0, 0.085), 0.03, RED(), parent=ph, seg=12)
     K.box("phone shelf", (0, 0.02, -0.012), (0.34, 0.24, 0.024), st, bev=0.004, parent=ph); _put(ph, (mx + 0.05, my - 0.1, mh + 0.0), yawm)
     t_ring = 0.6
-    sp, _ = _board("head office card", ["HEAD OFFICE:", "WHAT CALL?"], w=0.52, h=0.24, sizes=[0.045, 0.075], th=0.012)
-    for sx in (-1, 1): K.capsule("card rod", (sx * 0.2, 0, 0.12), (sx * 0.2, 0, 1.2), 0.008, st, parent=sp, seg=8)
-    cpos = s.air(0.6, 0.83, (Vector((mx, my - md / 2, mh)) - s.C).length - 0.35); _put(sp, tuple(cpos), _to_lens(s, cpos)); s.appear(sp, t_ring + 0.04)
+    sp, _ = _board("head office card", ["HEAD OFFICE:", "WHAT CALL?"], w=0.48, h=0.22, sizes=[0.042, 0.07], th=0.012)
+    for sx in (-1, 1): K.capsule("card rod", (sx * 0.18, 0, 0.11), (sx * 0.2, 0, 1.2), 0.008, st, parent=sp, seg=8)
+    cpos = s.air(0.36, 0.85, (Vector((mx, my - md / 2, mh)) - s.C).length - 0.35); _put(sp, tuple(cpos), _to_lens(s, cpos)); s.appear(sp, t_ring + 0.04)
     s.flash(Vector((mx + 0.05, my - 0.4, mh + 0.2)), t_ring, power=30.0, col=(1.0, 0.4, 0.3), dur=0.4, r=0.2); s.shake(t_ring, amp=0.006, dur=0.25)
     s.act([(0.02, "look", reels[0]), (0.08, "worried"), (t_out + 0.1, "look", boss), (t_lift + 0.16, "surprised"), (0.52, "look", more[0]), (t_ring + 0.06, "look", sp), (t_ring + 0.12, "alarmed"), (0.84, "look", boss), (0.92, "look", "lens")])
-    s.happens("in a dark den a green machine fed by two turning film reels and marked OLD VIDEOS pushes finished human faces out of a slot like masks; he lifts the boss's face off the tray and holds it up, more faces slide out and others hang named on the wall, and a card over a red phone reads HEAD OFFICE: WHAT CALL?", _meshes(boss) + sum((_meshes(m)[:3] for m in more), []) + _meshes(sp) + _meshes(reels[0]), 0.1, 0.95, moves=_meshes(boss) + sum((_meshes(m) for m in more), []))
+    s.happens("in a dark den a green machine fed by two turning film reels marked OLD VIDEOS, its screen reading COPYING BOSS, pushes finished human faces out of a slot like masks; he lifts the boss's face off the tray and holds it up, more faces slide out and others hang named on the wall, and a card over a red phone reads HEAD OFFICE: WHAT CALL?", _meshes(boss) + sum((_meshes(m)[:3] for m in more), []) + _meshes(sp) + _meshes(reels[0]), 0.1, 0.95, moves=_meshes(boss) + sum((_meshes(m) for m in more), []))
     return s.done()
 
 
 def shot5():
-    """a living room in the evening: mom is calling on the phone in his hand, and on a second, bigger phone on the
-    table beside him too; on that one her face slides off a grey machine head, and he looks from one to the other"""
+    """a living room in the evening: MOM is calling on a big phone on the table at his hand; he takes her face by the
+    edge and it comes away like a mask, a grey machine head under it; a card says what to do about it"""
+    from mathutils import Matrix
     s = D.Shot(globals(), "evening_sofa")
     s.room(floor="wood_floor", tint="#D9B58C", w=(-2.2, 2.4), d=(-3.6, 2.1), h=1.8, window=(-1.6, -0.3), sky="sunset", sun_az=150, lamp=120.0, floor_tile=1.2)
-    s.hero(u=0.4, height=0.42, face_v=0.56, cam_h=0.6)
+    s.hero(u=0.3, height=0.42, face_v=0.56, cam_h=0.6)
     s.model("sofa_02", at=(0.1, 1.45, 0), yaw=0); s.model("potted_plant_01", at=(1.75, 1.6, 0))
-    hp = s.hand_point("R", (0.3, 0.9, -0.5), 0.0); top = hp.z - 0.04; tx, ty = hp.x + 0.27, hp.y + 0.16
-    K.cyl("side table top", (tx, ty, top - 0.015), 0.27, 0.03, FX.ph_mat("wood_floor", scale=0.5, name="table wood"), v=40); K.cyl("side table leg", (tx, ty, (top - 0.03) / 2), 0.03, top - 0.03, DARK(), v=16); K.cyl("side table foot", (tx, ty, 0.012), 0.16, 0.024, DARK(), v=32)
-    big = phone("table phone", MOM, 1.35); yb = _to_lens(s, (tx, ty, top + 0.3)); _put(big["root"], (tx + 0.02, ty, top + 0.3), yb); big["root"].rotation_euler = (RAD(-10), 0, RAD(yb))
-    K.box("phone prop", (tx + 0.02, ty + 0.1, top + 0.14), (0.1, 0.03, 0.28), DARK(), bev=0.006).rotation_euler = (RAD(20), 0, RAD(yb))
-    small = phone("hand phone", MOM, 0.85); small["root"].rotation_mode = 'XYZ'; ys = _to_lens(s, s.hand_point("L", (0.5, 0.75, -0.2), 0.0)); small["root"].rotation_euler = (0, 0, RAD(ys))
-    s.handle(small["root"], [(0.0, (0.5, 0.75, -0.2)), (0.3, (0.55, 0.75, -0.1)), (0.7, (0.5, 0.8, -0.18)), (1.0, (0.52, 0.75, -0.12))], side="L", back=None, under=0.16)
-    t_slip = 0.5; m = big["mask"]; p0 = m.location.copy(); m.rotation_mode = 'XYZ'
-    s.move(m, [(0.0, tuple(p0), (0, 0, 0)), (t_slip, tuple(p0), (0, 0, 0)), (t_slip + 0.12, (p0.x + 0.05, p0.y - 0.02, p0.z - 0.13), (0, 24, 0)), (t_slip + 0.2, (p0.x + 0.07, p0.y - 0.02, p0.z - 0.17), (0, 32, 0)), (1.0, (p0.x + 0.07, p0.y - 0.02, p0.z - 0.17), (0, 32, 0))])
-    s.glow(Vector((tx - 0.1, ty - 0.5, top + 0.4)), power=10.0, col=(0.8, 0.88, 1.0), r=0.3, name="phone light")
-    s.flash(Vector((tx, ty - 0.3, top + 0.4)), t_slip + 0.1, power=22.0, col=(1.0, 0.3, 0.25), dur=0.4, r=0.2)
-    s.act([(0.02, "look", small["root"]), (0.08, "happy"), (0.26, "look", big["root"]), (0.36, "surprised"), (t_slip + 0.14, "alarmed"), (0.74, "look", small["root"]), (0.82, "worried"), (0.92, "look", "lens")])
-    s.happens("in a warm living room he holds a phone with MOM calling, her grey-haired face on it, and a second bigger phone on the table beside him shows MOM calling too; on that one her face slides off like a mask and a grey machine head with a red lens is under it, and he looks from one phone to the other", _meshes(small["root"])[:8] + _meshes(big["root"])[:8] + _meshes(m)[:4], 0.0, 0.9, moves=_meshes(small["root"]) + _meshes(m))
+    on = (0.3, 0.95, 0.05); P = s.hand_point("R", on, 0.0) + Vector((0.07, 0.0, 0.0)); SZ = 1.7
+    ph = phone("mom phone", MOM, SZ, masked=False); yb = _to_lens(s, P)
+    root_p = P - Matrix.Rotation(RAD(yb), 3, 'Z') @ ph["head"]; _put(ph["root"], tuple(root_p), yb)
+    top = root_p.z - 0.38 * SZ / 2
+    K.cyl("side table top", (root_p.x, root_p.y + 0.06, top - 0.015), 0.3, 0.03, FX.ph_mat("wood_floor", scale=0.5, name="table wood"), v=40); K.cyl("side table leg", (root_p.x, root_p.y + 0.06, (top - 0.03) / 2), 0.03, top - 0.03, DARK(), v=16); K.cyl("side table foot", (root_p.x, root_p.y + 0.06, 0.012), 0.18, 0.024, DARK(), v=32)
+    K.box("phone prop", (root_p.x, root_p.y + 0.07, top + 0.2), (0.12, 0.05, 0.4), DARK(), bev=0.006)
+    m = face_mask("mom face", MOM, ph["r"]); m.rotation_mode = 'XYZ'; _put(m, tuple(P), yb, (1, 0.34, 1))
+    t_pull = 0.36
+    s.handle(m, [(0.0, Vector(P)), (t_pull, Vector(P)), (t_pull + 0.16, (0.75, 0.25, -0.75)), (1.0, (0.75, 0.25, -0.7))], side="R", back=None, under=0.0)
+    for f in range(1, s.NF + 1):                              # off the glass it is a whole face again, not a picture
+        u = D._ease(((f - 1) / D.FPS - s.T(t_pull)) / max(1e-6, s.T(0.14))); m.scale = (1, 0.34 + 0.66 * u, 1); m.keyframe_insert("scale", frame=f)
+    s.glow(Vector((P.x - 0.1, P.y - 0.5, P.z + 0.1)), power=10.0, col=(0.8, 0.88, 1.0), r=0.3, name="phone light")
+    s.flash(Vector((P.x, P.y - 0.3, P.z)), t_pull + 0.08, power=24.0, col=(1.0, 0.3, 0.25), dur=0.4, r=0.2)
+    cd, _ = _board("ask card", ["ASK WHAT ONLY", "SHE WOULD KNOW"], w=0.62, h=0.22, sizes=[0.06, 0.06], th=0.012)
+    cp = s.air(0.62, 0.84, (P - s.C).length); _put(cd, tuple(cp), _to_lens(s, cp)); s.appear(cd, 0.66)
+    s.act([(0.02, "look", ph["root"]), (0.07, "happy"), (0.2, "wave"), (t_pull + 0.1, "look", ph["dummy"]), (t_pull + 0.16, "alarmed"), (0.62, "look", m), (0.72, "look", cd), (0.8, "worried"), (0.9, "look", "lens")])
+    s.happens("in a warm living room a big phone on the table shows MOM calling, a grey-haired woman in glasses; he takes hold of her face and it comes away in his hand like a mask, a grey machine head with a red lens is under it on the screen, and a card appears reading ASK WHAT ONLY SHE WOULD KNOW", _meshes(m)[:6] + _meshes(ph["root"])[:8] + _meshes(cd), 0.0, 0.9, moves=_meshes(m))
     return s.done()
 
 
