@@ -24212,6 +24212,25 @@
       "rejected_by": "qa",
       "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height, with the blurred padding filling the rest. It sho; vision: The car and the ghost are small and far away in the strip. They are hard to read on a phone.; vision: The stream's chat overlay and a tiny facecam are baked into ",
       "ts": "2026-12-02T10:17:21.885621+00:00"
+    },
+    "rejected-cogentsleepyhyenamrdestructoid-ioy0hzhnrcauvrwg": {
+      "source_url": "https://www.twitch.tv/clintstevens/clip/CogentSleepyHyenaMrDestructoid-ioy0hzhNRCAUvrwg",
+      "streamer": "clintstevens",
+      "title": "warren buffet",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Mario Kart footage, talk with no event)",
+      "ts": "2026-12-02T12:33:40.939598+00:00"
+    },
+    "clip-20261202-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/qoqsik/clip/FunnyCovertPidgeonPeanutButterJellyTime-AKWQDt6_qsKNN6_4",
+      "story_key": null,
+      "streamer": "qoqsik",
+      "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This",
+      "kind": "twitch_clip",
+      "ts": "2026-12-02T12:41:28.412859+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
