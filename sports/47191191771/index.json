@@ -1,0 +1,153 @@
+[
+ {
+  "sub": "reddit",
+  "who": "All those guys are better than me: Shaquille O'Neal names five centers he ranks above himself",
+  "why": "named by the operator",
+  "post_title": "All those guys are better than me: Shaquille O'Neal names five centers he ranks above himself",
+  "upvotes": 0,
+  "url": "https://streamable.com/5a6ijy",
+  "permalink": "https://streamable.com/5a6ijy",
+  "meta": {
+   "title": "Shaquille O'Neal Names The Five Centers He Ranks Above All those guys are better than me: Shaqu",
+   "hook": "Shaq says he's not the greatest big man \ud83e\udd14",
+   "caption": "Shaquille O'Neal runs down the five centers he says were better than him, then says who he thinks was the most dominant.",
+   "cta": "Is Shaq right to put those five above himself? \ud83d\udc47",
+   "hashtags": [
+    "shaquilleoneal",
+    "shaq",
+    "nba",
+    "bigmen",
+    "goat",
+    "basketball",
+    "sports"
+   ],
+   "series": "win",
+   "edit": {
+    "mood": "",
+    "mood_at": 0.0,
+    "complete": true,
+    "moves": [
+     {
+      "move": "whoa",
+      "at": 39.0
+     }
+    ],
+    "broll": [
+     {
+      "who": "Bill Russell",
+      "look": "Bill Russell Celtics playing defense and rebounding",
+      "at": 0.89,
+      "said": "Bill Russell"
+     },
+     {
+      "who": "Wilt Chamberlain Lakers 76ers",
+      "look": "Wilt Chamberlain playing",
+      "at": 22.2,
+      "said": "Will Chamberlain"
+     },
+     {
+      "who": "Wilt Chamberlain Lakers 76ers",
+      "look": "Wilt Chamberlain dunk 76ers",
+      "at": 27.3,
+      "said": "Will Chamberlain was the most dominant big man"
+     }
+    ],
+    "cut": {
+     "start": 0.0,
+     "end": 41.6
+    },
+    "spliced": {
+     "setup": [
+      13.46,
+      19.02
+     ],
+     "spans": [
+      [
+       13.31,
+       19.17
+      ],
+      [
+       60.46,
+       96.2
+      ]
+     ]
+    },
+    "music": false
+   }
+  },
+  "hook": "Shaq says he's not the greatest big man \ud83e\udd14",
+  "ledger": {
+   "moves": [
+    "whoa@39.0"
+   ],
+   "mood": null,
+   "shot_plan": {
+    "layout": "cameras",
+    "reason": "3 camera shot(s), each framed by a look at it",
+    "shots": [
+     {
+      "mode": "camera",
+      "t0": 0.0,
+      "t1": 22.2,
+      "reason": "the framer: Shaq's whole face and head, centred in columns 3-5",
+      "crop": [
+       404,
+       720,
+       372,
+       0
+      ]
+     },
+     {
+      "mode": "camera",
+      "t0": 22.2,
+      "t1": 25.2,
+      "reason": "the framer: Shaq's face in columns 3-5 and the Wilt Chamberlain '100' photo in columns 7-9 are too far apart to crop (whole frame)",
+      "crop": null
+     },
+     {
+      "mode": "camera",
+      "t0": 25.2,
+      "t1": 41.6,
+      "reason": "the framer: Shaq's whole face and head, looking down, in columns 3-5",
+      "crop": [
+       404,
+       720,
+       372,
+       0
+      ]
+     }
+    ],
+    "subtitle_spans": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_subjects": 1,
+    "face_bands": [
+     [
+      0.017,
+      0.622
+     ],
+     [
+      0.028,
+      0.617
+     ]
+    ]
+   },
+   "outro": null,
+   "cut_in": [
+    "Bill Russell@2.91",
+    "Wilt Chamberlain Lakers 76ers@22.17"
+   ],
+   "cut_in_s": 4.5,
+   "shown": [],
+   "music": [],
+   "own_captions": false,
+   "talking": true
+  },
+  "songs": [],
+  "file": "01_all-those-guys-are-better-than-me-shaqui.mp4"
+ }
+]
