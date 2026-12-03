@@ -24612,13 +24612,41 @@
       "ts": "2026-12-03T12:46:50.882877+00:00"
     },
     "clip-20261203-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ohnepixel/clip/BreakableWimpyStarlingFutureMan-8I8IqOwAd2RtZEY2",
-      "story_key": null,
-      "streamer": "ohnepixel",
+      "url": "https://youtube.com/shorts/G0pXVKJ3sIo",
       "title": "Ohnepixel Hears Chat Say They Really Don't Give A Shit After This",
       "kind": "twitch_clip",
-      "ts": "2026-12-03T12:59:26.193723+00:00",
+      "ts": "2026-12-03T12:59:38.130050+00:00",
+      "uploaded_at": "2026-12-03T12:59:38.130066+00:00",
+      "publish_at": "2026-12-03T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-ohnepixel-hears-chat-say-they-really-don-t-give--80c0277f",
+        "tiktok": "queued for 2026-12-03T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/BreakableWimpyStarlingFutureMan-8I8IqOwAd2RtZEY2",
+      "streamer": "ohnepixel",
+      "series": "chaos",
+      "hook": "Ohnepixel gets a warm welcome \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 26234,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 20.3
+      },
+      "director_cut": true
+    },
+    "clip-20261203-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jcbackfire/clip/FunAliveClipzNerfRedBlaster-X2gF5H2VaXiEMRdP",
+      "story_key": null,
+      "streamer": "jcbackfire",
+      "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-03T13:02:00.433180+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
