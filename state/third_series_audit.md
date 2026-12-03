@@ -2,15 +2,15 @@
 
 | series | n | median VPH |
 |---|---|---|
-| chaos | 55 | 0.02 |
-| wholesome | 11 | 0.06 |
-| drama | 10 | 0.015 |
-| extended | 10 | 0.0 |
-| fail | 9 | 0.05 |
+| chaos | 57 | 0.01 |
+| wholesome | 12 | 0.06 |
+| drama | 11 | 0.01 |
+| fail | 10 | 0.025 |
+| extended | 10 | 0.005 |
 | win | 8 | 0.05 |
-| rage | 4 | 0.035 |
-| argument | 4 | 0.01 |
-| clutch | 1 | 0.09 |
+| argument | 5 | 0.02 |
+| rage | 4 | 0.025 |
+| clutch | 1 | 0.08 |
 | beef | 1 | 0.01 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
