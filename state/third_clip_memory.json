@@ -623,6 +623,15 @@
    "d": "2026-11-30",
    "said": "20 of each connection is tariff monthly, just think about it. Look, let's say, tariff pric"
   },
+  "daintyendearingfiddleheadschocolaterain-dantbycgd0dwitb-": {
+   "ch": "ohnepixel",
+   "d": "2026-12-02",
+   "said": "Oh my god we made it! That ain't even a car no more. I'm not paying 6k. I'm just gonna dri",
+   "saw": "Ohnepixel shows a badly crashed blue supercar in a game garage, declines a $6K repair prompt, then drives the wrecked car out onto the stree",
+   "who": [
+    "ohnepixel (streamer,"
+   ]
+  },
   "darkshortporpoisewow-6smw6kjkznhm8j2o": {
    "ch": "caseoh_",
    "d": "2026-11-12",
@@ -1341,6 +1350,10 @@
     "a player or companio"
    ]
   },
+  "manlyshortbatargieb8-dj5csesqmt1h68vv": {
+   "ch": "erobb221",
+   "d": "2026-12-03"
+  },
   "mildsmoggyanteaterkappa-3wp2e55pb1nr6keb": {
    "ch": "ishowspeed",
    "d": "2026-12-01",
@@ -1358,7 +1371,13 @@
   "muddythankfulhamburgerwoop-32i2qiowzgpsvcd8": {
    "ch": "ohnepixel",
    "d": "2026-11-30",
-   "said": "Don't let go of that fucking What? No! Don't do it. Don't do it, Joseph. Gotcha. Oh no. Ni"
+   "said": "don't do it don't do it don't do it Nice. Keep it for me. Don't lose attention.",
+   "saw": "The streamer plays a vault heist and holds a prompt to secure the vault's failsafe while two characters work at the vault door. Chat can be ",
+   "who": [
+    "ohnepixel (streamer,",
+    "two game characters ",
+    "a bearded man in a v"
+   ]
   },
   "mushydistinctgalagobigbrother-thrv9vn0yrvqrkzn": {
    "ch": "stableronaldo",
@@ -2090,6 +2109,11 @@
    "d": "2026-10-30",
    "said": "That is cool. your left. Oh my god. Yo, what is on? already killed two of my teammates. Oh"
   },
+  "tenderramshacklesandpiperpmstwin-pnra3zottsqudfqj": {
+   "ch": "bratishkinoff",
+   "d": "2026-12-03",
+   "said": "F1ght!"
+  },
   "tenderspikysparrowpastathat-9dx229vfizuvhcyf": {
    "ch": "hello_kiko",
    "d": "2026-10-24",
@@ -2334,7 +2358,11 @@
   "wilddeliciousstarvotenay-wqeczyprb53pbxmg": {
    "ch": "ohnepixel",
    "d": "2026-12-01",
-   "said": "toothbrush maybe please no man guys what would have chill. I didn't even think of that. I"
+   "said": "toothbrush maybe please no man guys what would have chill. I didn't even think of that. I",
+   "saw": "ohnePixel plays a dark sci-fi browser game where he types a prompt ('Pet shampoo'), then reacts with his hands over his face while Twitch ch",
+   "who": [
+    "ohnePixel (streamer,"
+   ]
   },
   "wisebusystaplenononocat--xyneyymrlr4koey": {
    "ch": "ohnepixel",
@@ -3680,6 +3708,74 @@
    ]
   },
   {
+   "d": "2026-12-03",
+   "edl": {
+    "beats": [
+     {
+      "context_overlay": "",
+      "effects": [],
+      "end": 120.0,
+      "framing": "wide",
+      "link": "start",
+      "purpose": "A heist countdown starts and he chooses to be greedy and ignore the wanted stars.",
+      "role": "setup",
+      "source_id": "https://www.twitch.tv/ohnepixel/clip/MuddyThankfulHamburgerWOOP-32I2qIowZGpSVcd8",
+      "start": 102.5,
+      "transition": "hard_cut"
+     },
+     {
+      "context_overlay": "Two days later",
+      "effects": [],
+      "end": 52.5,
+      "framing": "wide",
+      "link": "so",
+      "purpose": "Two days later he has wrecked a Bugatti and refuses to pay 6K for repairs.",
+      "role": "escalation",
+      "source_id": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
+      "start": 41.0,
+      "transition": "hard_cut"
+     },
+     {
+      "context_overlay": "",
+      "effects": [],
+      "end": 146.0,
+      "framing": "tight",
+      "link": "so",
+      "purpose": "Hiding in a lawyer's office, he is told his survival odds are 2 or less and answers 'That explains a lot'.",
+      "role": "payoff",
+      "source_id": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
+      "start": 100.4,
+      "transition": "hard_cut"
+     }
+    ],
+    "central_question": "Does ohnepixel's greed catch up with him in GTA 6?",
+    "ending": {
+     "duration": 1.0,
+     "type": "reaction_hold"
+    },
+    "ending_emotion": "amused",
+    "hook_overlay": "Ohnepixel's GTA 6 chaos",
+    "is_story": true,
+    "narration": [
+     {
+      "essential_because": "A stranger needs to know who this is and what he is playing; streamer=ohnepixel, game=Grand Theft Auto VI.",
+      "over_beat": 0,
+      "text": "Ohnepixel's GTA 6 playthrough, stream by stream."
+     }
+    ],
+    "premise": "Across two GTA 6 streams, ohnepixel goes from greedily grabbing heist loot to wrecking a Bugatti he refuses to repair, and ends up hiding in a lawyer's office.",
+    "structure": "chronological",
+    "structure_reason": "The heist greed comes first, then the wrecked Bugatti and the lawyer's office two days later, building to the deadpan 'That explains a lot'.",
+    "target_duration": 55,
+    "title": "Ohnepixel's GTA 6 chaos: heist loot, a wrecked Bugatti, a lawyer's office"
+   },
+   "score": 74,
+   "sources": [
+    "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
+    "https://www.twitch.tv/ohnepixel/clip/MuddyThankfulHamburgerWOOP-32I2qIowZGpSVcd8"
+   ]
+  },
+  {
    "d": "2026-11-12",
    "edl": {
     "beats": [
@@ -3892,14 +3988,6 @@
   }
  ],
  "stories_tried": [
-  {
-   "d": "2026-11-02",
-   "members": [
-    "thirstytriangularorangepanicvis-omlzvyeiz_foiqbt"
-   ],
-   "premise": "kaicenat@momentthirstytriangularorangepanicvis-omlzvyeiz_foiqbt",
-   "why": "director judged: not a story \u2014 The provided sources only contain routine greetings and introductory remarks without a clear meaningful change, conflict, or payo"
-  },
   {
    "d": "2026-11-02",
    "members": [
@@ -4432,17 +4520,6 @@
    "d": "2026-12-02",
    "edit": 5,
    "members": [
-    "peacefulclevercardraccattack-ucc04g0td9xvgou1",
-    "polishedhypertoothkeyboardcat-lyxt3_2oqjyu0qwe",
-    "relatedcomfortablebillpartytime-iwoetc82rsbb_jvo"
-   ],
-   "premise": "ohnepixel keeps insisting he's done with a suggestive mobile game, then goes right back to playing it.",
-   "why": "rendered 21s, outside the 25-90s story band"
-  },
-  {
-   "d": "2026-12-02",
-   "edit": 5,
-   "members": [
     "credulousdoubtfulchipmunkbirb-fzoltr17doeftgm0",
     "triumphantbashfuljaguarmau5-yypdgfnomq2b5mdr",
     "yt:hmsabxtprd8",
@@ -4481,6 +4558,29 @@
    ],
    "premise": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
    "why": "its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
+  },
+  {
+   "d": "2026-12-03",
+   "edit": 5,
+   "members": [
+    "peacefulclevercardraccattack-ucc04g0td9xvgou1",
+    "polishedhypertoothkeyboardcat-lyxt3_2oqjyu0qwe",
+    "relatedcomfortablebillpartytime-iwoetc82rsbb_jvo"
+   ],
+   "premise": "ohnepixel keeps insisting he's done with a suggestive mobile game, then goes right back to playing it.",
+   "why": "rendered 21s, outside the 25-90s story band"
+  },
+  {
+   "d": "2026-12-03",
+   "edit": 5,
+   "members": [
+    "daintyendearingfiddleheadschocolaterain-dantbycgd0dwitb-",
+    "muddythankfulhamburgerwoop-32i2qiowzgpsvcd8",
+    "wilddeliciousstarvotenay-wqeczyprb53pbxmg"
+   ],
+   "premise": "Across GTA 6 streams, ohnepixel goes from greedily grabbing heist loot to wrecking a Bugatti he refuses to repair, and e",
+   "retries_left": 2,
+   "why": "rendered; critic scored 74 after 2 revision(s) \u2014 @27s pacing: The lawyer-office scene runs about 45s and is mostly NPC dialogue a stranger has to read or listen"
   }
  ]
 }

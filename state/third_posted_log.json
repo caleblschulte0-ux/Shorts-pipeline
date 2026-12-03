@@ -24493,13 +24493,50 @@
       "ts": "2026-12-03T12:01:11.228223+00:00"
     },
     "clip-20261203-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/rubius/clip/TriumphantFlaccidToothSSSsss-Ug4FPNPz8F3kUmSC",
-      "story_key": null,
-      "streamer": "rubius",
+      "url": "https://youtube.com/shorts/-8i9ykhhBWE",
       "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
       "kind": "twitch_clip",
-      "ts": "2026-12-03T12:07:48.145479+00:00",
+      "ts": "2026-12-03T12:07:55.679542+00:00",
+      "uploaded_at": "2026-12-03T12:07:55.679557+00:00",
+      "publish_at": "2026-12-03T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-rubius-reacts-as-niko-bellic-begs-for-one-more-c-e98590ce",
+        "tiktok": "queued for 2026-12-03T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/rubius/clip/TriumphantFlaccidToothSSSsss-Ug4FPNPz8F3kUmSC",
+      "streamer": "rubius",
+      "series": "chaos",
+      "hook": "Rubius watches Niko Bellic beg \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 4949,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 44.1
+      },
+      "director_cut": true
+    },
+    "rejected-manlyshortbatargieb8-dj5csesqmt1h68vv": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/ManlyShortBatArgieB8-dj5CSesQmt1h68vV",
+      "streamer": "erobb221",
+      "title": "cheeked",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Unclear event, inside joke, messy layout)",
+      "ts": "2026-12-03T12:32:49.697310+00:00"
+    },
+    "clip-20261203-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/bratishkinoff/clip/TenderRamshackleSandpiperPMSTwin-pNRa3ZoTtSqUDFQJ",
+      "story_key": null,
+      "streamer": "bratishkinoff",
+      "title": "Bratishkinoff GTA 6 Leap of Faith Has Chat Screaming",
+      "kind": "twitch_clip",
+      "ts": "2026-12-03T12:36:58.137558+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
