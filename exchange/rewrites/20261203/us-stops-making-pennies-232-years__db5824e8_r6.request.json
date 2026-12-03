@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "us-stops-making-pennies-232-years__db5824e8_r6",
- "filed": "2026-12-03T12:24:08Z",
+ "filed": "2026-12-03T12:27:25Z",
  "status": "open",
  "channel": "explainer",
  "slug": "us-stops-making-pennies-232-years",
@@ -111,8 +111,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Penny Production Run') does not continue the story of the headline (\"Penny Loss Exposes The Nickel's Bigger Cost Problem\") — brain: Beat 1 about the penny's historical run doesn't support the claim that the penny loss reveals a larger nickel cost probl",
-  "still held by the gate: thesis: seg2 ('Nickel Production Cost') does not continue the story of the headline (\"Penny Loss Exposes The Nickel's Bigger Cost Problem\") — brain: Beat 2 jumps to nickel costs without a logical link from Beat 1, breaking the required sequential flow"
+  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, surprising hook that viewers can picture; it merely states a generic link between penny loss and nickel cost without a clear stakes or twist."
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
