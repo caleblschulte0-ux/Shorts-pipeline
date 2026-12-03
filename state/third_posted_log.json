@@ -24456,13 +24456,50 @@
       "ts": "2026-12-03T11:47:38.368526+00:00"
     },
     "clip-20261203-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tminnzy/clip/VibrantNimbleWaterYee-aH3xBYrZGykbjCwi",
-      "story_key": null,
-      "streamer": "tminnzy",
+      "url": "https://youtube.com/shorts/5s046eQAupM",
       "title": "Tminnzy Hits The Bench Press And Won't Stop Yelling \"Squeeze\" \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-03T11:52:11.295405+00:00",
+      "ts": "2026-12-03T11:52:22.958848+00:00",
+      "uploaded_at": "2026-12-03T11:52:22.958863+00:00",
+      "publish_at": "2026-12-03T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-tminnzy-hits-the-bench-press-and-won-t-stop-yell-b59ccbf4",
+        "tiktok": "queued for 2026-12-03T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tminnzy/clip/VibrantNimbleWaterYee-aH3xBYrZGykbjCwi",
+      "streamer": "tminnzy",
+      "series": "chaos",
+      "hook": "tminnzy's bench press gets loud \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 75322,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 31.7
+      },
+      "director_cut": true
+    },
+    "rejected-pricklymoralclipzbirb-zwurl3hj8zky7cyq": {
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/PricklyMoralClipzBIRB-ZWURL3Hj8zKY7cyQ",
+      "streamer": "moistcr1tikal",
+      "title": "Moistcr1Tikal Has A Valid Crashout After Donatello Steals His Girls",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about 1/3 of the 9:16 canvas, with the rest blurred padding. This is well short ; vision: The streamer's facecam is a tiny inset in the corner and unreadable on a phone.; vision: The scene is very dark and the action is small. The main figure is the ba",
+      "ts": "2026-12-03T12:01:11.228223+00:00"
+    },
+    "clip-20261203-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/rubius/clip/TriumphantFlaccidToothSSSsss-Ug4FPNPz8F3kUmSC",
+      "story_key": null,
+      "streamer": "rubius",
+      "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
+      "kind": "twitch_clip",
+      "ts": "2026-12-03T12:07:48.145479+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
