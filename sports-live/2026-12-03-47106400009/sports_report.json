@@ -1,0 +1,585 @@
+{
+ "date": "2026-12-03",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Devin Booker",
+   "why": "A household-name star candidly explains why the Jalen Green trade failed, naming teammates.",
+   "post_title": "Devin Booker on the Jalen Green Trade: \"Me, him, Dillon, and Miles, we have enough of a sample size so far to see that it just wasn't working\"",
+   "upvotes": 782,
+   "url": "https://streamable.com/ck0unx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ybmixy/devin_booker_on_the_jalen_green_trade_me_him",
+   "title": "Devin Booker Explains Why It Just Wasn't Working With Jalen Green",
+   "hook": "Booker on why Jalen Green didn't work",
+   "ledger": {
+    "moves": [
+     "zoom@15.13"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 16.15,
+       "reason": "the framer: Devin Booker, the speaker, in a beanie at the mic. His whole face and hat sit in columns 4-6.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.304,
+      0.304,
+      0.304,
+      0.304,
+      0.304
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.196,
+       0.89
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nfl",
+   "who": "Todd Monken",
+   "why": "An NFL head coach snaps at a reporter who keeps cutting him off and demands to finish his answer.",
+   "post_title": "[Highlight] Browns head coach Todd Monken after a reporter repeatedly tries cutting him off: \u201cF**k me, let me finish.\u201d",
+   "upvotes": 5565,
+   "url": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a",
+   "title": "Todd Monken Snaps At Reporter: 'Let Me Finish' After Deshaun's Injury",
+   "hook": "Monken snaps at a reporter \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@16.23"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 33.9,
+       "reason": "the framer: The man in the Browns cap at the podium is speaking. His face spans columns 3.5 to 5, and his torso and the Browns jersey text are centered around column 4.5.",
+       "crop": [
+        404,
+        720,
+        368,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.653,
+      0.202,
+      0.104,
+      0.104,
+      0.435
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Live trash talk between two stars, with Luka cursing at Zion about the officiating.",
+   "post_title": "Luka to Zion: \"Shut the fk up, I ain't get one call.\"",
+   "upvotes": 591,
+   "url": "https://streamable.com/usio5q",
+   "topic": "https://www.reddit.com/r/nba/comments/1ybmvdu/luka_to_zion_shut_the_fk_up_i_aint_get_one_call",
+   "title": "Luka Doncic Fires Back At Zion: \"I Ain't Get One Call\"",
+   "hook": "Luka snaps at Zion mid-game \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@15.6"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      744,
+      992,
+      120,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real Luka/Zion moment, but it is buried under the source's garbled burned-in captions, our line collides with a TV stat bar and a banner, and the crop sits on Zion's back while Luka talks."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real Luka/Zion moment, but it is buried under the source's garbled burned-in captions, our line collides with a TV stat bar and a banner, and the crop sits on Zion's back while Luka talks.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real Luka/Zion moment, but it is buried under the source's garbled burned-in captions, our line collides with a TV stat bar and a banner, and the crop sits on Zion's back while Luka talks."
+  },
+  {
+   "sub": "CFB",
+   "who": "Cody Campbell",
+   "why": "A mega-booster sits in on the head coach's postgame press conference and the exchange gets awkward.",
+   "post_title": "[Inglis] Full exchange between Texas Tech mega-booster Cody Campbell and head coach Joey McGuire as he sat in on the postgame press conference following a win over TCU.",
+   "upvotes": 600,
+   "url": "https://x.com/keithinglisdt/status/2126184111710630221?a=1D-9EAWkRmiZ8VCGu-o&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y6uera/inglis_full_exchange_between_texas_tech",
+   "title": "Cody Campbell: Joey McGuire Starts Crying Over His Texas Tech Players After This Win",
+   "hook": "Joey McGuire can't stop crying after the win \ud83d\ude2d",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 38.37,
+       "reason": "the framer: Coach in a red and white cap speaking at the mic: face in columns 4-5, shoulders and torso across 3-6",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "baseball",
+   "who": "Scott Boras",
+   "why": "The most powerful agent in baseball gives a quotable turkey-and-barometer rant on private equity in sports.",
+   "post_title": "Scott Boras was asked about the change in sports teams as they\u2019ve gone from businesses to financial investments: \u201cOur baseball turkey has now a barometer and the barometer has been private equity sayi",
+   "upvotes": 2441,
+   "url": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports",
+   "title": "Scott Boras Says Private Equity Doesn't Care About Winning Anymore",
+   "hook": "Boras on what private equity wants from baseball",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "baseball",
+   "who": "White Sox fan",
+   "why": "A radio caller goes on an unhinged seven-minute rant about his team's state.",
+   "post_title": "Early into the 2023 season, a White Sox radio caller goes on an incredible 7-minute rant about the state of the franchise",
+   "upvotes": 451,
+   "url": "https://www.reddit.com/r/baseball/comments/1ya98cw/early_into_the_2023_season_a_white_sox_radio/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ya98cw/early_into_the_2023_season_a_white_sox_radio",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nba",
+   "who": "Joey Chestnut",
+   "why": "The eating champ puts away 35 beignets in 3 minutes while wearing a Pelicans jersey.",
+   "post_title": "[Highlight] Joey Chestnut downs 35 Beignets in 3 minutes in a Pelicans Jersey.",
+   "upvotes": 485,
+   "url": "https://streamable.com/nf97cu",
+   "topic": "https://www.reddit.com/r/nba/comments/1ybl3sk/highlight_joey_chestnut_downs_35_beignets_in_3",
+   "title": "Joey Chestnut Goes Crazy Downing 35 Beignets in 3 Minutes",
+   "hook": "Joey Chestnut in a Pelicans jersey \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@7.95",
+     "zoom@30.45",
+     "hype@22.35(silent)",
+     "line2@4.65"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The eating footage is real and fast, but the cut ends on the other two contestants with Joey cropped out, never shows the 35 or a result, and stacks our line on the broadcast's timer and captions."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Real moment with a strong hook, but our caption sits on the broadcast timer and the ending crops Joey out without ever showing the 35-beignet payoff."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Real moment with a strong hook, but our caption sits on the broadcast timer and the ending crops Joey out without ever showing the 35-beignet payoff.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Real moment with a strong hook, but our caption sits on the broadcast timer and the ending crops Joey out without ever showing the 35-beignet payoff."
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Paul Mills",
+   "why": "A coach explains shot quality with a girlfriend-ranking joke that gets laughs.",
+   "post_title": "Wichita State coach Paul Mills on shot quality: \u201cWe talk about hunting nines and sevens. There\u2019s no such thing as a 10. I try to tell our guys that as they\u2019re looking for girlfriends, there\u2019s no such ",
+   "upvotes": 187,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1yaigwv/wichita_state_coach_paul_mills_on_shot_quality_we/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yaigwv/wichita_state_coach_paul_mills_on_shot_quality_we",
+   "title": "Paul Mills Says There's No Such Thing As A 10 In Basketball Or Dating",
+   "hook": "Paul Mills on hunting nines \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@9.35"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 18.97,
+       "reason": "the framer: The man speaking at the press table: his face is in columns 4-5 and his torso and hands run from 3 to 6.",
+       "crop": [
+        540,
+        720,
+        360,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Wichita State Shockers@14.67"
+    ],
+    "cut_in_s": 2.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 74
+   },
+   "video_url": "https://youtube.com/shorts/gwvi49bNwUM",
+   "ok": true,
+   "publish_at": "2026-12-03T21:00:00Z",
+   "seconds": 473,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261203-paul-mills-says-there-s-no-such-thing-as-a-10-in-0a7f4bea",
+    "tiktok": "queued for 2026-12-03T21:00:00Z"
+   }
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "A fighter openly pushes back on how Dana White talked about his performance against Makhachev.",
+   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
+   "upvotes": 898,
+   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
+   "title": "Ian Garry Asks Why Dana White Would Trash His Own Fighter After Islam",
+   "hook": "Ian Garry questions Dana's take on his fight",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.907
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Dana White@11.76"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nba",
+   "who": "Kobe Bryant",
+   "why": "Kobe and D'Angelo Russell react to the same Larry Nance Jr. dunk in completely different ways.",
+   "post_title": "That time D'Angelo and Kobe had differing reactions to a Larry Nance Jr. dunk",
+   "upvotes": 79,
+   "url": "https://streamable.com/s221zr",
+   "topic": "https://www.reddit.com/r/nba/comments/1yblm6a/that_time_dangelo_and_kobe_had_differing",
+   "skipped": "too short: the post runs 10.6s (< 15s)"
+  },
+  {
+   "sub": "hockey",
+   "who": "Boston Bruins fans",
+   "why": "Two fans fight over a loose puck while kids nearby cry.",
+   "post_title": "A couple Boston fans fight over a loose puck resulting in multiple children in tears",
+   "upvotes": 1804,
+   "url": "https://www.reddit.com/r/hockey/comments/1y71jf6/a_couple_boston_fans_fight_over_a_loose_puck/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1y71jf6/a_couple_boston_fans_fight_over_a_loose_puck",
+   "title": "Bruins Boston Bruins fans Fight Over A Loose Puck And Leave Kids In Tears",
+   "hook": "Dads fight over a puck, kids cry \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "zoom@16.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.47,
+       "reason": "the framer: Dad bent over in the Bruins jersey grabbing for the puck, with the laughing boy at his side in cols 4-5",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.47,
+       "t1": 9.6,
+       "reason": "the framer: Dad in the USA jersey and dad in the Bruins jersey arguing face to face, both faces in cols 2-5",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.6,
+       "t1": 20.77,
+       "reason": "the framer: Crying kid in the cap with a man beside him (cols 1-3), and the dad in the Bruins jersey with his back turned (cols 3-4)",
+       "crop": [
+        540,
+        720,
+        114,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.049,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "skipped": "author: the title names 'Bruins', which the post never does"
+  },
+  {
+   "sub": "MMA",
+   "who": "Israel Adesanya",
+   "why": "Adesanya talks proudly and bluntly about his skinny, wired look.",
+   "post_title": "Israel Adesanya on bringing the \u201cSkinny\u201d physique back \u201cI\u2019m looking in the mirror more because I like how skinny and f*****g wired I look. I stand on one leg not even flexing and my leg looks like coi",
+   "upvotes": 530,
+   "url": "https://x.com/full_send_mma/status/2127451007198372022?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y9expd/israel_adesanya_on_bringing_the_skinny_physique",
+   "title": "Israel Adesanya Says His Leg Looks Like 'Coiled Steel' Now",
+   "hook": "Adesanya on loving the skinny look \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@11.67",
+     "whoa@16.57"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.442
+      ],
+      [
+       0.508,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Shredded game bred pit bull@20.19"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The right person is correctly framed saying a fun quote, but it's a 32s static podcast split-screen that buries its punchline and never shows the physique it's about."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK:",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK:"
+  }
+ ],
+ "already_today": 2,
+ "pool": 124,
+ "already_posted": 13,
+ "refused_before": 12,
+ "shipped": 1
+}
