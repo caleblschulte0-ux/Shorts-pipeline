@@ -41,7 +41,8 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          an=$(ls main/state/analytics/2*.json 2>/dev/null | tail -1)
+          an=main/state/analytics_explainer/latest.json           # the 3D shorts' own channel (state/analytics/ is Baller Bro's, and stopped 11-20)
+          export DATA3D_POSTED_LOG=main/state/explainer_posted_log.json
           python3 branch/tools/data3d/daily/pick.py rank branch/tools/data3d/daily/picks/${{ steps.c.outputs.date }}.json branch/tools/data3d/daily/used.json out $an
       - name: Push to preview-renders/data3d/picks/<date>
         if: always() && steps.c.outputs.date != ''

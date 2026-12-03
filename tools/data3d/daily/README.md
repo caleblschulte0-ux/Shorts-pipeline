@@ -20,6 +20,15 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 
 ## The run, in order (about three hours, most of it the render)
 
+0. **The scoreboard first, every run (operator, 2026-12-03: *"we need to be sure we're frequently checking the
+   analytics ... on every video we post every day ... it's very clear what types of videos get views and what types
+   don't"*).** `git fetch origin main`, then `python tools/data3d/daily/scoreboard.py <(git show
+   origin/main:state/analytics_explainer/latest.json) <(git show origin/main:state/explainer_posted_log.json) --write`
+   and commit `daily/scoreboard.json`. Read every row: each 3D short posted, its views at its age, how many of the
+   people shown it chose to watch, HIT / STALLED / FLOP against the 3D median. Before writing a batch, name in the
+   batch's `note` which posted short each candidate is most like and how that one did; a candidate most like a FLOP
+   is not written. The stranger in step 1 is shown the same scoreboard (`pick.evidence`). A short that flops gets one
+   line in project memory (`data-3d-scoreboard`) saying what it was and the likely reason, so no later run repeats it.
 1. **Topic: a batch, and a stranger picks (`daily/pick.py`, 2026-11-30).** The operator, of a short the judge passed
    at 91: *"What's picking these topics? ... at the end of the day, it's still a video about tumbleweeds."* The run
    that thinks of a topic never chooses it. Search the web for what happened THIS year or the last two, and write

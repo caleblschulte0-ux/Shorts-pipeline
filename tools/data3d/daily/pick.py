@@ -73,10 +73,16 @@ def evidence(path):
     except Exception:
         return ""
     vs = [v for v in (vs.values() if isinstance(vs, dict) else vs) if not v.get("streamer") and v.get("format") != "sports_moment" and (v.get("age_hours") or 0) >= 48 and v.get("title")]
-    if len(vs) < 12: return ""
+    own = ""
+    try:                                                    # this channel's OWN 3D shorts first (operator 2026-12-03: "check the analytics ... on every video we post")
+        import scoreboard
+        own = scoreboard.lesson(scoreboard.build(path, os.environ.get("DATA3D_POSTED_LOG") or Path(__file__).resolve().parents[3] / "state" / "explainer_posted_log.json"))
+    except Exception:
+        own = ""
+    if len(vs) < 12: return own
     vs.sort(key=lambda v: v.get("views") or 0, reverse=True)
     top = "\n".join(f"  {v.get('views')} views: {v['title']}" for v in vs[:8]); low = "\n".join(f"  {v.get('views')} views: {v['title']}" for v in vs[-6:])
-    return f"\nFor calibration only, here is what real viewers of one such channel watched most and least (titles, views):\nMOST\n{top}\nLEAST\n{low}\n"
+    return own + f"\nFor calibration only, here is what real viewers of one such channel watched most and least (titles, views):\nMOST\n{top}\nLEAST\n{low}\n"
 
 
 def _json(text):
