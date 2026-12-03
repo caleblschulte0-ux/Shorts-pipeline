@@ -115,12 +115,28 @@ def own_source(src, n):
     return rx.sub(lambda m: m.group(0) if m.group(1) in keep else "", src)
 
 
+# script.json fields only the ASSEMBLY reads (story/assemble.py: the on-screen hook and the cold open). A change to
+# one re-assembles the video; it must not re-render eighty jobs of identical frames (2026-12-03: adding `hook_text`
+# to two stories did exactly that).
+ASSEMBLY_ONLY = ("hook_text", "cold_open", "cold_open_s")
+
+
+def _pixels(p):
+    """a data file's bytes as far as the frames can see them"""
+    b = p.read_bytes()
+    if p.name != "script.json": return b
+    try: d = json.loads(b)
+    except ValueError: return b
+    if not any(k in d for k in ASSEMBLY_ONLY): return b                 # keys of stories without them stay as they were
+    return json.dumps({k: v for k, v in d.items() if k not in ASSEMBLY_ONLY}, indent=1, ensure_ascii=False).encode()
+
+
 def shot_key(story, n, windows, spp, pct, assets="", env=""):
     """the hash of everything shot n's frames are made from (see the module docstring)"""
     sd = STORIES / story
     src = (sd / "shots.py").read_text()
     code = [(str(p.relative_to(D3)), _sha(p.read_bytes())) for p in render_modules(src)]
-    data = [(str(p.relative_to(D3)), _sha(p.read_bytes())) for p in sorted(D3.rglob("*"))
+    data = [(str(p.relative_to(D3)), _sha(_pixels(p))) for p in sorted(D3.rglob("*"))
             if p.is_file() and p.suffix not in (".py", ".pyc", ".md", ".sh") and "__pycache__" not in p.parts
             and (STORIES not in p.parents or (p.parent == sd and p.name not in RECORDS))]
     return _sha(json.dumps({"v": VERSION, "story": story, "shot": n, "code": code, "data": data,
@@ -215,9 +231,11 @@ def main(argv):
     keys = {n: shot_key(story, n, windows, spp, pct, e.get("ASSETS_SHA", ""), e.get("RENDER_ENV", ""))
             for n in range(1, len(windows) + 1)}
     repo, run = e.get("GITHUB_REPOSITORY", ""), e.get("GITHUB_RUN_ID", "")
-    reshoot = {int(x) for x in e.get("RESHOOT", "").split()}
+    # `reshoot=none` with reuse_run: every shot from that run (a re-assembly: the on-screen hook, the cold open)
+    none = e.get("RESHOOT", "").strip().lower() == "none"
+    reshoot = set() if none else {int(x) for x in e.get("RESHOOT", "").split()}
     reuse, why = {}, "render every shot"
-    if e.get("REUSE_RUN") and reshoot:                       # a session's word, as before: every other shot from that run
+    if e.get("REUSE_RUN") and (reshoot or none):                       # a session's word, as before: every other shot from that run
         reuse = {n: (e["REUSE_RUN"], MANUAL) for n in keys if n not in reshoot}
         why = f"reuse_run={e['REUSE_RUN']} reshoot={sorted(reshoot)}"
     elif e.get("FRESH") in ("1", "true", "yes"):
