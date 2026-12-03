@@ -246,7 +246,8 @@ def shot3():
     hose = _mat("hose green", "#2E8B3A", rough=0.5)
     for k in range(6): K.capsule(f"hose {k}", (-0.3 - 0.4 * k, 0.4 + 0.12 * math.sin(k), 0.015), (-0.7 - 0.4 * k, 0.4 + 0.12 * math.sin(k + 1), 0.015), 0.015, hose, seg=8)
     spray = s.debris(hp + Vector((0.1, 0.2, 0.0)), 18, 0.02, _mat("hose water", "#CFE8F2", rough=0.1, emit=0.3), speed=1.2, size=(0.006, 0.012), seed=9, up=0.6, spread=0.3)
-    s.act([(0.02, "look", (0.0, 0.7, 0.0)), (0.05, "happy"), (t_in + 0.05, "look", sh["hull"]), (t_in + 0.12, "surprised"), (t_stop - 0.08, "alarmed"), (t_stop, "step", (0.05, -0.18)), (0.68, "whoa"), (0.84, "look", "lens"), (0.9, "face", "alarmed")])
+    s.act([(0.02, "look", (0.0, 0.7, 0.0)), (0.05, "happy"), (t_in + 0.05, "look", sh["hull"]), (t_in + 0.12, "surprised"), (t_stop - 0.08, "alarmed"), (t_stop, "step", (0.12, -0.5)), (0.68, "whoa"), (0.84, "look", "lens"), (0.9, "face", "alarmed")])
+    s.shake(t_stop, amp=0.02, dur=0.4)
     s.happens("on a lawn by the fjord at dawn he is watering a flower bed with a garden hose when a huge red cargo ship's bow comes up out of the water and ploughs up the lawn, throwing turf and soil, and stops right beside him; he drops the hose and staggers back", [sh["hull"]] + _meshes(r)[:6] + _meshes(nz), 0.05, 0.95, moves=[sh["hull"]] + _meshes(r) + _meshes(nz))
     return s.done()
 
@@ -266,7 +267,7 @@ def shot4():
     for k in range(9):
         for j in range(3): K.sph("rivet", (WA - 0.1 + 0.16 * k, wy + 0.49, wz0 + 0.12 + 0.28 * j), 0.016, rv, seg=8, ring=6)
     K.box("plate seam", (0.7, wy + 0.49, (wz0 + wz1) / 2), (3.0, 0.01, 0.02), rv, bev=0.0)
-    K.text("ship letters", "SALTEN", (0.72, wy + 0.48, wz0 + 0.2), 0.3, (RAD(90), 0, 0), _mat("ship letters white", "#F2F2EE", rough=0.4), extrude=0.02)
+    # polish 1 (57): the window cropped the name to "SA"; the window is all red steel and rivets, no letters
     s.glow(Vector((0.7, wy - 0.4, 1.0)), power=25.0, col=(1.0, 0.45, 0.35), r=0.6, name="red window light")
     # one curtain across the window; its near edge is at his hand, and he draws it to him
     cm = _mat("curtain blue", "#2F4F7A", rough=0.9); cw = WB - WA + 0.15; ch = wz1 - wz0 + 0.35
@@ -315,8 +316,14 @@ def shot4():
             ph = (((f - 1) / D.FPS) / 1.6 + k / 3) % 1.0
             z.location = (bxc + 0.12 + 0.18 * ph, head_y - 0.05, mz + 0.25 + 0.45 * ph); z.keyframe_insert("location", frame=f)
             z.scale = (min(1.0, 4 * ph) * (1 - ph) * 1.6,) * 3; z.keyframe_insert("scale", frame=f)
-    s.act([(0.02, "look", bell), (t_bell + 0.02, "surprised"), (0.2, "look", head), (0.24, "worried"), (0.3, "look", cur), (t_pull + 0.2, "look", (0.8, wy, 1.0)), (t_pull + 0.24, "alarmed"), (0.64, "look", head), (0.7, "shrug"), (0.84, "look", "lens"), (0.9, "face", "wry")])
-    s.happens("in a pale blue bedroom at dawn a man sleeps in his bed under the covers, snoring, as the doorbell on the wall rattles and rings; he pulls the blue curtain open and the whole window is filled by a wall of red ship's steel with rivets and the big white letters SALTEN, close enough to touch, and the man in the bed sleeps right through it", [head, lump] + zs + _meshes(cur) + [o for o in bpy.data.objects if o.name.startswith("ship letters")] + _meshes(bell), 0.05, 0.95, moves=_meshes(cur) + _meshes(bell) + zs)
+    s.act([(0.02, "look", bell), (t_bell + 0.02, "surprised"), (0.2, "look", head), (0.24, "worried"), (0.3, "look", cur), (t_pull + 0.2, "look", (0.8, wy, 1.0)), (t_pull + 0.24, "alarmed"), (0.62, "look", head), (0.66, "determined"), (0.84, "look", "lens"), (0.9, "face", "alarmed")])
+    # he SHAKES the sleeper by the shoulder, and the man sleeps on (judge: Data beside the bed, waking nobody)
+    sh_pt = Vector(((head_x + x1) / 2 - 0.1, byc - 0.05, mz + 0.15))
+    s.data.reach("L", lambda t: sh_pt + Vector((0.03 * math.sin(t * 40), 0, 0.02 * math.sin(t * 40))), s.T(0.64), s.T(0.94), back=0.3)
+    for f in range(1, s.NF + 1):
+        tt = (f - 1) / D.FPS; on = s.T(0.68) <= tt <= s.T(0.94)
+        lump.location = Vector(((head_x + x1) / 2 + 0.05, byc, mz + 0.02)) + Vector((0.025 * math.sin(tt * 40) if on else 0.0, 0, 0)); lump.keyframe_insert("location", frame=f)
+    s.happens("in a pale blue bedroom at dawn a man sleeps in his bed under the covers, snoring, as the doorbell on the wall rattles and rings; he pulls the blue curtain open and the whole window is filled by a wall of red ship's steel with rivets close enough to touch; he shakes the man by the shoulder and the man in the bed sleeps right through it", [head, lump] + zs + _meshes(cur) + [o for o in bpy.data.objects if o.name.startswith("ship letters")] + _meshes(bell), 0.05, 0.95, moves=_meshes(cur) + _meshes(bell) + zs)
     return s.done()
 
 
@@ -341,7 +348,7 @@ def shot5():
     # the ship aground beyond, broadside: it slides back into the water as the cable pulls
     sh = ship("ship", seed=7); r = sh["root"]; r.rotation_mode = 'XYZ'
     stem = s.at(0.36, 24.0); yaw = place_ship(s, sh, (stem.x, stem.y, 0), turn=12.0, z=-0.6)
-    aft = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0)); p_aground = Vector(r.location); back = aft * 14.0
+    aft = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0)); p_aground = Vector(r.location); back = aft * 5.0
     lc = stem - aft * 5.0 + Vector((0, 3.0, 0))
     K.box("near shore lawn", (lc.x, lc.y, -0.1), (16, 12, 0.5), FX.ph_mat("grass_medium_01", scale=2.0, name="lawn grass"), bev=0.0).rotation_euler = (0, 0, RAD(yaw))
     hp_ = stem - aft * 6.5 + Vector((0, 4.0, 0)); house(s, (hp_.x, hp_.y, 0.15), yaw, seed=11, wall="#E3D9C2")
@@ -349,7 +356,7 @@ def shot5():
     keys = [(0.0, p_aground, -4.0), (t_haul, p_aground, -4.0)]
     for k in range(1, 9):
         u = k / 8; tt = t_haul + (0.95 - t_haul) * u; ue = u * u * (3 - 2 * u)
-        p = p_aground + back * ue; p.z = -0.6 - 1.0 * ue; keys.append((tt, p, -4.0 * (1 - ue)))
+        p = p_aground + back * ue; p.z = -0.6 - 0.3 * ue; keys.append((tt, p, -4.0 * (1 - ue)))
     s.move(r, [(t, tuple(p), (0, pt, yaw)) for t, p, pt in keys], ease=False)
     for k in range(3): FX.dust_puff(base=tuple(stem + aft * (2.0 + 3.0 * k) + Vector((0, -5.0, -0.2))), w=3.0, h=1.6, t0=s.T(t_free) + 0.2 * k, dur=2.2, col=(0.9, 0.93, 0.96), dens=3.0, seed=float(k), name=f"spray {k}")
     # the cable: from the drum to the ship, a sagging line that pulls straight
