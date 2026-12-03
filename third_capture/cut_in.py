@@ -129,6 +129,13 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                                 context=it.get("said") or "",
                                 avoid=[{"url": o["url"], "from_s": o["from_s"]}
                                        for o in out])
+        if not hit and it["look"] != find_footage.PLAY_LOOK:
+            # any play of theirs is enough (find_footage.PLAY_LOOK)
+            hit = find_footage.any_play(
+                it["who"], secs=it["secs"], work=work, title=title,
+                context=it.get("said") or "",
+                avoid=[{"url": o["url"], "from_s": o["from_s"]}
+                       for o in out])
         if not hit:
             # NAMED AND NEVER SHOWN (operator, 2026-12-03, of Shaq naming
             # five centers: "he starts talking about other players and we

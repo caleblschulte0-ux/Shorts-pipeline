@@ -31,6 +31,8 @@ class NoFootageMeansTheirPicture(unittest.TestCase):
         item = {"who": "Patrick Ewing", "look": "Patrick Ewing dunk",
                 "at": 6.0, "secs": 4.0}
         with mock.patch("funnel.find_footage.find", return_value=None), \
+                mock.patch("funnel.find_footage.any_play",
+                           return_value=None), \
                 mock.patch("funnel.find_image.find",
                            return_value={"path": pic, "url": "u"}):
             got = cut_in.ready([item], work)
@@ -41,8 +43,59 @@ class NoFootageMeansTheirPicture(unittest.TestCase):
     def test_no_checked_picture_is_no_cut_in(self):
         item = {"who": "Patrick Ewing", "look": "x", "at": 6.0, "secs": 4.0}
         with mock.patch("funnel.find_footage.find", return_value=None), \
+                mock.patch("funnel.find_footage.any_play",
+                           return_value=None), \
                 mock.patch("funnel.find_image.find", return_value=None):
             self.assertEqual(cut_in.ready([item], Path("/tmp")), [])
+
+
+class AnyPlayOfTheirsIsEnough(unittest.TestCase):
+    """Operator, 2026-12-03: "any video of the mentioned players playing
+    is all that's needed"."""
+
+    def test_the_exact_play_missing_falls_back_to_any_play(self):
+        item = {"who": "David Robinson San Antonio Spurs",
+                "look": "David Robinson spin move dunk", "at": 6.0,
+                "secs": 4.0}
+        hit = {"path": "/tmp/x.mp4", "url": "u", "from_s": 3.0,
+               "secs": 3.0}
+        with mock.patch("funnel.find_footage.find", return_value=None), \
+                mock.patch("funnel.find_footage.any_play",
+                           return_value=hit) as ap, \
+                mock.patch("third_capture.shot_plan.fill_crop",
+                           return_value=None), \
+                mock.patch("funnel.find_image.find") as pic:
+            got = cut_in.ready([item], Path("/tmp"))
+        self.assertEqual(len(got), 1)
+        self.assertEqual(ap.call_args[0][0], item["who"])
+        pic.assert_not_called()
+
+    def test_any_play_searches_their_name_and_judges_only_the_game(self):
+        from funnel import find_footage as ff
+        self.assertEqual(ff.surname("David Robinson San Antonio Spurs"),
+                         "Robinson")
+        self.assertEqual(ff.surname("Patrick Ewing"), "Ewing")
+        with mock.patch.object(ff, "find", return_value=None) as f:
+            ff.any_play("Patrick Ewing New York Knicks", work="/tmp")
+        args, kw = f.call_args
+        self.assertEqual(args[1], ff.PLAY_LOOK)
+        self.assertNotIn("Ewing", ff.PLAY_LOOK)
+        self.assertEqual(kw["titled_with"], ["Ewing"])
+
+    def test_a_reel_not_titled_with_them_is_never_downloaded(self):
+        from funnel import find_footage as ff
+        reels = [{"url": "a", "title": "Hakeem Olajuwon highlights"},
+                 {"url": "b", "title": "Top 10 Knicks dunks"}]
+        with mock.patch("funnel.hot_clips.youtube", return_value=reels), \
+                mock.patch.object(ff, "_downloads",
+                                  return_value=iter(())) as dl:
+            ff.find("Patrick Ewing", ff.PLAY_LOOK, titled_with=["Ewing"],
+                    work="/tmp")
+        self.assertEqual(dl.call_args[0][0], [])
+
+    def test_the_question_asks_for_any_footage_of_a_named_player(self):
+        import sports_samples as ss
+        self.assertIn("only NAMED", ss.BROLL_SYSTEM)
 
 
 class AListIsShownWhole(unittest.TestCase):
