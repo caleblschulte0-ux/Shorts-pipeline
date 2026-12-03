@@ -98,7 +98,7 @@ So, held by `daily/opening.py check` in the ship run:
 - **The first spoken line is at most 14 words**, the most extreme true thing first ("A cargo ship sailed into a
   sleeping man's garden").
 - **The video opens COLD** (`story/assemble.py`): its first 1.3 s is the most violent moment of the whole video (the
-  frames with the most motion after shot 1, or `cold_open_s` in script.json), then shot 1 picks up. So make sure the
+  frames with the most motion inside the climax shot the author names as `cold_open_shot` in script.json, required), then shot 1 picks up. So make sure the
   video HAS a violent moment: the event happening big and close, not a sign about it.
 - **Shot 1 is the event, not Data presenting it.** The thing the story is about fills the frame and is moving in the
   first second; Data is in it (hit by it, gripping it, running from it), off-centre, never standing square to the lens

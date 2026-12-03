@@ -216,12 +216,14 @@ def shot3():
     FX.water(area=(-80, 80, 7.5, 200), z=-0.12, col="#2B3E48", wave=0.3)
     K.box("shore bank", (0, 7.6, -0.08), (60, 0.5, 0.2), FX.ph_mat("coast_sand_rocks_02", scale=1.0, name="shore stones"), bev=0.0)
     s.hero(u=0.34, height=0.3, face_v=0.34, cam_h=0.36)
-    house(s, (-4.2, 3.4, 0), 10, seed=9, wall="#C9A24E")
+    hq = s.at(0.1, 7.2); house(s, (hq.x - 0.6, hq.y, 0), 10, seed=9, wall="#C9A24E")     # the house in the shot: "a stone's throw"
     for k, x in enumerate((-1.6, -0.9, -0.2)):
         K.sph(f"flower bed {k}", (x, 0.7, 0.05), 0.25, _mat("flower bed green", "#3E6A2E", rough=0.9), scale=(1.4, 0.8, 0.4), seg=14, ring=8)
         for j in range(5): K.sph(f"flower {k}{j}", (x - 0.2 + 0.1 * j, 0.62, 0.15), 0.035, _mat(f"flower {('#E04A6A', '#F2C230', '#F2F2F0')[j % 3]}", ("#E04A6A", "#F2C230", "#F2F2F0")[j % 3], rough=0.6), seg=8, ring=6)
     sh = ship("ship", seed=3, containers=True); r = sh["root"]
-    yaw = place_ship(s, sh, (0.6, 6.0, 0), turn=80.0, z=-0.4); d = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0))
+    yaw = place_ship(s, sh, (0.6, 6.0, 0), turn=80.0, z=-0.4)
+    for o in _tree(r):                                       # bow-on, the name on the far side of the bow reads mirrored
+        if o.name.startswith("ship name"): o.hide_render = True; d = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0))
     stop = Vector(r.location); start = stop + d * 9.0
     t_in, t_stop = 0.12, 0.5
     keys = [(0.0, start, 0), (t_in, start, 0)]
@@ -255,7 +257,7 @@ def shot4():
     s = D.Shot(globals(), "bedroom_red_window")
     WA, WB = 0.1, 1.3
     s.room(floor="wood_floor_deck", wall="white_plaster_02", tint="#C8D6E2", w=(-2.0, 2.4), d=(-3.6, 0.32), h=1.75, window=(WA, WB), sky="dawn", sun_az=-150, lamp=90.0, trim="#F2F0EA", floor_tile=1.2)
-    s.hero(u=0.3, height=0.42, face_v=0.54, cam_h=0.6, yaw=40)
+    s.hero(u=0.66, height=0.27, face_v=0.5, cam_h=1.0, yaw=20)
     wz0, wz1 = 0.42 * 1.75, 0.86 * 1.75; wy = 0.32
     hp = s.hand_point("R", (0.45, 0.9, 0.2), 0.0)
     steel = FX.ph_mat("rusty_painted_metal", scale=0.12, tint="#B8261C", name="hull red paint", paint=True)
@@ -285,9 +287,33 @@ def shot4():
         tt = (f - 1) / D.FPS; ring = s.T(t_bell) <= tt <= s.T(t_bell + 0.22)
         bell.location = bpos + Vector((0.008 * math.sin(tt * 110) if ring else 0.0, 0, 0)); bell.keyframe_insert("location", frame=f)
     for k in range(3): s.flash(bpos + Vector((0, -0.1, 0)), t_bell + 0.07 * k, power=6.0, col=(1.0, 0.95, 0.8), dur=0.1, r=0.06, name=f"bell ring {k}")
-    s.model("painted_wooden_nightstand", at=(-1.3, 0.05, 0), yaw=0)
-    s.act([(0.02, "look", bell), (t_bell + 0.02, "surprised"), (0.26, "look", cur), (t_pull + 0.2, "look", (0.8, wy, 1.0)), (t_pull + 0.24, "alarmed"), (0.7, "whoa"), (0.84, "look", "lens"), (0.9, "face", "surprised")])
-    s.happens("in a pale blue bedroom at dawn the doorbell on the wall rattles and rings; he pulls the blue curtain open and the whole window is filled by a wall of red ship's steel with rivets and the big white letters SALTEN, close enough to touch", _meshes(cur) + [o for o in bpy.data.objects if o.name.startswith("ship letters")] + _meshes(bell), 0.05, 0.95, moves=_meshes(cur) + _meshes(bell))
+    # THE SLEEPER (judge 2026-12-03, 57: "no sleeper, no bed ... nothing shows he slept through it"): the man is in
+    # his bed beside Data, asleep under the covers, and he goes on snoring through the bell and the red window
+    bed = s.model("GothicBed_01", at=(-0.72, wy - 0.3, 0), yaw=90, name="his bed")       # along the wall, side-on to the lens
+    bpy.context.view_layer.update()
+    bb = [o.matrix_world @ Vector(c) for o in _tree(bed) if o.type == 'MESH' for c in o.bound_box]
+    x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0, y1 = min(v.y for v in bb), max(v.y for v in bb); top = max(v.z for v in bb)
+    mz = top * 0.42; byc = (y0 + y1) / 2; blen = x1 - x0; bw = y1 - y0
+    head_x = x0 + 0.17 * blen; bxc = head_x; head_y = byc
+    skin = _mat("sleeper skin", "#C99A78", rough=0.6); sheet = _mat("blanket", "#C7D3E6", rough=0.9)
+    K.sph("pillow", (head_x - 0.02, byc, mz + 0.04), 1.0, _mat("pillow white", "#F3F1EA", rough=0.8), scale=(0.09, 0.2 * bw, 0.045), seg=16, ring=10)
+    head = K.sph("sleeper head", (head_x + 0.02, byc - 0.02, mz + 0.12), 0.075, skin, seg=20, ring=12)
+    K.sph("sleeper hair", (head_x - 0.01, byc - 0.0, mz + 0.14), 0.07, _mat("hair grey", "#6E6A66", rough=0.8), scale=(0.8, 1.05, 0.8), seg=16, ring=10)
+    K.sph("sleeper nose", (head_x + 0.05, byc - 0.08, mz + 0.14), 0.018, skin, seg=10, ring=8)
+    for sx in (-1, 1): K.box("shut eye", (head_x + 0.03 + sx * 0.022, byc - 0.085, mz + 0.16), (0.026, 0.004, 0.005), _mat("eye line", "#2A1F1A"), bev=0.0)
+    lump = K.sph("sleeper under blanket", ((head_x + x1) / 2 + 0.05, byc, mz + 0.05), 1.0, sheet, seg=24, ring=12)
+    L2 = (x1 - head_x) * 0.46
+    for f in range(1, s.NF + 1):
+        tt = (f - 1) / D.FPS; lump.scale = (L2, 0.42 * bw, 0.085 + 0.012 * math.sin(tt * 2.4)); lump.keyframe_insert("scale", frame=f)
+    zm = _mat("snore z", "#FFFFFF", rough=0.4, emit=1.2); zs = []
+    for k in range(3):
+        z = K.text(f"snore z {k}", "Z", (0, 0, 0), 0.09 + 0.03 * k, (RAD(90), 0, RAD(_to_lens(s, (bxc, head_y, mz)))), zm, extrude=0.01); zs.append(z)
+        for f in range(1, s.NF + 1):
+            ph = (((f - 1) / D.FPS) / 1.6 + k / 3) % 1.0
+            z.location = (bxc + 0.12 + 0.18 * ph, head_y - 0.05, mz + 0.25 + 0.45 * ph); z.keyframe_insert("location", frame=f)
+            z.scale = (min(1.0, 4 * ph) * (1 - ph) * 1.6,) * 3; z.keyframe_insert("scale", frame=f)
+    s.act([(0.02, "look", bell), (t_bell + 0.02, "surprised"), (0.2, "look", head), (0.24, "worried"), (0.3, "look", cur), (t_pull + 0.2, "look", (0.8, wy, 1.0)), (t_pull + 0.24, "alarmed"), (0.64, "look", head), (0.7, "shrug"), (0.84, "look", "lens"), (0.9, "face", "wry")])
+    s.happens("in a pale blue bedroom at dawn a man sleeps in his bed under the covers, snoring, as the doorbell on the wall rattles and rings; he pulls the blue curtain open and the whole window is filled by a wall of red ship's steel with rivets and the big white letters SALTEN, close enough to touch, and the man in the bed sleeps right through it", [head, lump] + zs + _meshes(cur) + [o for o in bpy.data.objects if o.name.startswith("ship letters")] + _meshes(bell), 0.05, 0.95, moves=_meshes(cur) + _meshes(bell) + zs)
     return s.done()
 
 
@@ -312,7 +338,7 @@ def shot5():
     # the ship aground beyond, broadside: it slides back into the water as the cable pulls
     sh = ship("ship", seed=7); r = sh["root"]; r.rotation_mode = 'XYZ'
     stem = s.at(0.36, 24.0); yaw = place_ship(s, sh, (stem.x, stem.y, 0), turn=12.0, z=-0.6)
-    aft = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0)); p_aground = Vector(r.location); back = aft * 8.0
+    aft = Vector((math.cos(RAD(yaw)), math.sin(RAD(yaw)), 0)); p_aground = Vector(r.location); back = aft * 14.0
     lc = stem - aft * 5.0 + Vector((0, 3.0, 0))
     K.box("near shore lawn", (lc.x, lc.y, -0.1), (16, 12, 0.5), FX.ph_mat("grass_medium_01", scale=2.0, name="lawn grass"), bev=0.0).rotation_euler = (0, 0, RAD(yaw))
     hp_ = stem - aft * 6.5 + Vector((0, 4.0, 0)); house(s, (hp_.x, hp_.y, 0.15), yaw, seed=11, wall="#E3D9C2")
@@ -336,14 +362,21 @@ def shot5():
             p, q = pts[k], pts[k + 1]; d = q - p
             sg.location = p; sg.rotation_mode = 'QUATERNION'; sg.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()); sg.scale = (1, 1, d.length)
             sg.keyframe_insert("location", frame=f); sg.keyframe_insert("rotation_quaternion", frame=f); sg.keyframe_insert("scale", frame=f)
-    crank = _E("winch crank"); K.capsule("crank arm", (0, 0, 0), (0, 0, 0.12), 0.012, STEEL(), parent=crank, seg=8); K.capsule("crank grip", (0, 0, 0.12), (0, -0.06, 0.12), 0.018, _mat("grip red", "#B81E18", rough=0.4), parent=crank, seg=8)
+    crank = _E("winch crank"); K.capsule("crank arm", (0, 0, 0), (0, 0, 0.15), 0.016, STEEL(), parent=crank, seg=8); K.capsule("crank grip", (0, 0, 0.15), (0, -0.08, 0.15), 0.024, _mat("grip red", "#B81E18", rough=0.4), parent=crank, seg=8)
     c0 = Vector((wx - 0.2, wy - 0.05, 0.33)); keys_h = []
-    for k in range(9):
-        t = 0.06 + 0.1 * k; ang = RAD(-120 * k)
-        keys_h.append((t, c0 + Vector((0, 0.1 * math.sin(ang), 0.1 * math.cos(ang)))))
-    crank.location = keys_h[0][1]
-    s.handle(crank, keys_h, side="R", back=0.4, under=0.0)
-    s.act([(0.02, "look", r), (0.06, "determined"), (0.2, "look", crank), (0.34, "look", r), (t_free + 0.04, "surprised"), (0.64, "happy"), (0.8, "thumbs_up"), (0.92, "look", "lens")])
+    for k in range(15):                                      # a big crank, turned hard and fast: the work is his
+        t = 0.04 + 0.06 * k; ang = RAD(-110 * k)
+        keys_h.append((t, c0 + Vector((0, 0.15 * math.sin(ang), 0.15 * math.cos(ang)))))
+    # the crank turns on its hub and HIS HAND rides the grip (an empty at the grip carried by s.handle), so the hand is
+    # on the handle at every frame instead of the handle riding his palm off its hub
+    crank.location = c0; crank.rotation_mode = 'XYZ'
+    for k, (t, _) in enumerate(keys_h):
+        crank.rotation_euler = (RAD(110 * k), 0, 0); crank.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
+    for fc in (crank.animation_data.action.fcurves if crank.animation_data and crank.animation_data.action else []):
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    grip = _E("crank grip point"); grip.location = keys_h[0][1]
+    s.handle(grip, keys_h, side="R", back=0.4, under=0.0)
+    s.act([(0.02, "look", crank), (0.04, "determined"), (0.3, "look", r), (t_free + 0.04, "surprised"), (0.6, "look", crank), (0.7, "happy"), (0.92, "look", "lens")])
     s.happens("on an orange tug's deck out on the fjord he cranks the winch; the towing cable to the big red cargo ship aground on the far lawn snaps taut, and the ship slides back off the lawn into the water with a white spray, leaving the wooden house standing", [sh["hull"]] + _meshes(r)[:6] + segs[:6] + _meshes(crank), 0.05, 0.95, moves=[sh["hull"]] + _meshes(r) + _meshes(crank) + segs)
     return s.done()
 

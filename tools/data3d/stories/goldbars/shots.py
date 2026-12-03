@@ -287,27 +287,31 @@ def shot4():
     sg, _ = _board("store sign", ["SUPERMARKET"], w=5.0, h=0.9, sizes=[0.62], col="#F4F2EC", ink="#B3201E", th=0.1); _put(sg, (0.5, 13.6, 4.3), 0.0)
     for k, x in enumerate((-6.5, -2.8, 4.2, 8.6)): s.model("island_tree_01", at=(x, 11.6, 0), scale=0.55, yaw=50 * k)
     s.glow(Vector((0, 12.5, 1.5)), power=300.0, col=(1.0, 0.85, 0.6), r=2.0, name="store glow")
-    s.hero(u=0.3, height=0.38, face_v=0.5, cam_h=0.5)
-    car0 = s.at(0.62, 3.2); car = FX.car(name="courier car", loc=(car0.x, car0.y, 0), yaw=math.pi - 0.12, kind="suv", col="#101112", lights=True, seed=2, dirt=0.1, power=250.0, brake=True)
+    s.hero(u=0.2, height=0.34, face_v=0.5, cam_h=0.5)
+    # the judge, 2026-12-03 (61): "the gold leaving is never shown". The car stands side-on behind him with HIS box of
+    # gold propped in its open back window, shining, then drives out of the frame with it; he runs after it.
+    car0 = s.at(0.66, 3.8); car = FX.car(name="courier car", loc=(car0.x, car0.y, 0), yaw=math.pi / 2, kind="suv", col="#101112", lights=True, seed=2, dirt=0.1, power=250.0, brake=True)
     cr = car["root"]; cr.rotation_mode = 'XYZ'; p0 = Vector(cr.location); y0 = cr.rotation_euler.z
-    t_go = 0.16; end = Vector((p0.x + 3.0, p0.y + 6.0, 0))
+    t_go = 0.3; end = Vector((p0.x + 7.5, p0.y + 0.4, 0))
     keys = [(0.0, p0, y0), (t_go, p0, y0)]
     for k in range(1, 9):
-        u = k / 8; tt = t_go + (0.98 - t_go) * u; ue = u * u * (1.4 - 0.4 * u)
-        p = p0.lerp(end, ue); p.x += 0.3 * math.sin(math.pi * u); keys.append((tt, p, y0 + 0.12 * math.sin(math.pi * u)))
+        u = k / 8; tt = t_go + (0.86 - t_go) * u; ue = u * u
+        keys.append((tt, p0.lerp(end, ue), y0))
     s.move(cr, [(t, tuple(p), (0, 0, math.degrees(y))) for t, p, y in keys], ease=False)
-    rear = p0 + Vector((-0.2, -1.4, 0.0))
+    bx = shoebox("gold in the car", 1.7, bars=12, lid=False, low=True); box = bx["root"]; box.rotation_mode = 'XYZ'
+    W, H = car["W"], car["H"]; local = Vector((-W / 2 - 0.03, 0.3, 0.64 * H))      # the camera-side back window
+    bpy.context.view_layer.update()
+    for f in range(1, s.NF + 1):
+        s.sc.frame_set(f); bpy.context.view_layer.update()
+        M = cr.matrix_world; box.location = M @ local; box.keyframe_insert("location", frame=f)
+        box.rotation_euler = (RAD(55), 0, cr.rotation_euler.z - RAD(90)); box.keyframe_insert("rotation_euler", frame=f)
+    s.sc.frame_set(1)
+    s.flash(cr.matrix_world @ local, 0.05, power=50.0, col=(1.0, 0.82, 0.35), dur=0.3, r=0.2, name="gold shine")
+    rear = p0 + Vector((-1.4, 0.0, 0.0))
     s.debris(rear + Vector((0, 0, 0.05)), 20, t_go + 0.02, _mat("grit", "#5A5652", rough=0.9), speed=1.6, size=(0.01, 0.03), seed=4, up=0.5)
     s.shake(t_go, amp=0.012, dur=0.3)
-    lid = _E("box lid"); c = CARD(); K.box("box lid top", (0, 0, 0), (0.26, 0.16, 0.008), c, bev=0.002, parent=lid)
-    for sx in (-1, 1): K.box("box lid rim", (sx * 0.128, 0, -0.016), (0.008, 0.16, 0.032), c, bev=0.002, parent=lid)
-    lid.rotation_mode = 'XYZ'; lid.rotation_euler = (RAD(20), 0, RAD(_to_lens(s, (0, 0, 0))))
-    t_drop = 0.8
-    s.handle(lid, [(0.0, "low"), (0.3, "out"), (0.42, (0.3, 0.95, 0.5)), (0.6, (0.3, 0.95, 0.5)), (0.7, "out"), (t_drop, "low")], side="R", back=0.3, under=0.0)
-    hp = s.hand_point("R", "low", t_drop)
-    s.fall(lid, tuple(hp), (hp.x + 0.12, hp.y - 0.1, 0.01), t_drop + 0.01, t_drop + 0.1, spin=(30, 10, 40), bounce=0.03)
-    s.act([(0.02, "look", cr), (0.06, "worried"), (t_go + 0.03, "look", cr), (t_go + 0.06, "alarmed"), (0.52, "look", cr), (0.62, "angry"), (t_drop + 0.02, "look", "lens"), (0.86, "sad")])
-    s.happens("in a parking lot at dusk the black car he handed the gold to pulls away with a screech and a cloud of tyre smoke; he runs a few steps after it waving the empty shoebox lid, its red tail lights shrink across the lot, and he drops the lid", _meshes(cr)[:10] + _meshes(lid), 0.1, 0.95, moves=_meshes(cr) + _meshes(lid))
+    s.act([(0.02, "look", box), (0.06, "worried"), (t_go + 0.03, "look", box), (t_go + 0.05, "alarmed"), (0.42, "step", (0.18, 0.05)), (0.48, "whoa"), (0.62, "step", (0.12, 0.03)), (0.74, "look", "lens"), (0.8, "sad")])
+    s.happens("in a parking lot at dusk the black car stands side-on behind him with his open box of shining gold bars propped in its back window; it pulls away with a spray of grit and drives out of the frame with the gold, and he runs a few steps after it, reaching, then stops", _meshes(cr)[:10] + _meshes(box)[:10], 0.0, 0.95, moves=_meshes(cr) + _meshes(box))
     return s.done()
 
 
@@ -323,9 +327,9 @@ def shot5():
     K.box("cork board", (bcx, by + 0.02, bz0 + bh / 2), (bw, 0.03, bh), cork, bev=0.004)
     K.box("cork frame", (bcx, by + 0.04, bz0 + bh / 2), (bw + 0.08, 0.02, bh + 0.08), FX.ph_mat("wood_floor", scale=0.5, name="frame wood"), bev=0.004)
     for x in (bcx - bw / 2 + 0.1, bcx + bw / 2 - 0.1): K.box("board leg", (x, by + 0.06, bz0 / 2), (0.05, 0.05, bz0), DARK(), bev=0.004)
-    top, _ = _board("loss board", ["COURIER SCAMS", "$186,000,000 LOST"], w=0.82, h=0.2, sizes=[0.04, 0.068], th=0.02)
-    dd = s.see(Vector((bcx, by, bz0 + bh)))[2]; tp_ = s.air(0.64, 0.82, dd - 0.6); _put(top, tuple(tp_), _to_lens(s, tp_))
-    fbi, _ = _board("fbi plate", ["FBI"], w=0.2, h=0.09, sizes=[0.065], col="#1C2E66", ink="#F2D35A", th=0.02); fp_ = s.air(0.12, 0.86, dd - 0.6); _put(fbi, tuple(fp_), _to_lens(s, fp_))
+    top, _ = _board("loss board", ["COURIER SCAMS", "$186,000,000 LOST"], w=0.66, h=0.17, sizes=[0.032, 0.054], th=0.02)
+    dd = s.see(Vector((bcx, by, bz0 + bh)))[2]; tp_ = s.air(0.55, 0.83, dd - 0.6); _put(top, tuple(tp_), _to_lens(s, tp_))
+    fbi, _ = _board("fbi plate", ["FBI"], w=0.2, h=0.09, sizes=[0.065], col="#1C2E66", ink="#F2D35A", th=0.02); fp_ = s.air(0.17, 0.86, dd - 0.6); _put(fbi, tuple(fp_), _to_lens(s, fp_))
     rnd = random.Random(7); wh = _mat("photo white", "#F4F2EC", rough=0.5); pin = _mat("pin red", "#C8140E", rough=0.3)
     scenes = (("#2E3B2A", "#101112"), ("#3B3226", "#101112"), ("#2A3240", "#1A1A1A"), ("#403025", "#14161A"))
     def photo(name, k):

@@ -131,6 +131,12 @@ src = sorted(frames.glob("f*.png"))
 if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and len(win) > 1:
     import numpy as np
     cn = int(round(COLD_S * FPS)); lo = int(win[1][0] * FPS); hi = n - cn - FPS
+    # `cold_open_shot`: the author names the climax shot and the most violent stretch INSIDE it opens the video. The
+    # whole-video maximum alone picked a curtain in a bedroom and a gold shop's sign on the first two stories (judge
+    # 2026-12-03: "the first second is Data in an empty room").
+    cs = SCRIPT.get("cold_open_shot")
+    if cs and 1 <= int(cs) <= len(win):
+        lo = max(lo, int(win[int(cs) - 1][0] * FPS)); hi = min(hi, int(win[int(cs) - 1][1] * FPS) - cn)
     if hi > lo:
         if SCRIPT.get("cold_open_s") is not None:
             best = max(lo, min(hi, int(float(SCRIPT["cold_open_s"]) * FPS)))

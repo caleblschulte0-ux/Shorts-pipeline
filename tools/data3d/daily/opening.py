@@ -21,7 +21,7 @@ So the opening is held here, in code:
     only SPOKEN (and captioned below, like every other line).
   - The spoken first line is at most HOOK_SAY_WORDS: the most extreme true thing, said in about three seconds.
   - assemble.py opens COLD: the first COLD_S of the video is the video's most violent moment (the window of frames
-    with the most motion, from any shot after the first), under the hook text, then shot 1 begins. The viewer's first
+    with the most motion inside the shot named by `cold_open_shot`), under the hook text, then shot 1 begins. The viewer's first
     second is the climax, not a mascot presenting it.
 
   opening.py check <script.json>       the floor a daily story's opening meets (the ship run calls it)
@@ -47,6 +47,9 @@ def problems(script):
     ht = words(script.get("hook_text"))
     if not ht: out.append(f"{slug}: no `hook_text`, the words on screen at frame one (at most {HOOK_WORDS})")
     elif len(ht) > HOOK_WORDS: out.append(f"{slug}: `hook_text` is {len(ht)} words; at most {HOOK_WORDS} are read in the first second")
+    cs = script.get("cold_open_shot")
+    if not isinstance(cs, int) or not 2 <= cs <= len(script.get("lines") or []):
+        out.append(f"{slug}: no `cold_open_shot`, the shot (2 to {len(script.get('lines') or [])}) whose most violent second-and-a-bit opens the video")
     say = words((script.get("lines") or [""])[0])
     if len(say) > HOOK_SAY_WORDS and str(script["pick"].get("date", "")) >= SAY_SINCE:
         out.append(f"{slug}: the first line is {len(say)} spoken words; at most {HOOK_SAY_WORDS}, the most extreme true thing first")

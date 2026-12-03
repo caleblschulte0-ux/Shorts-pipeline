@@ -118,7 +118,7 @@ def own_source(src, n):
 # script.json fields only the ASSEMBLY reads (story/assemble.py: the on-screen hook and the cold open). A change to
 # one re-assembles the video; it must not re-render eighty jobs of identical frames (2026-12-03: adding `hook_text`
 # to two stories did exactly that).
-ASSEMBLY_ONLY = ("hook_text", "cold_open", "cold_open_s")
+ASSEMBLY_ONLY = ("hook_text", "cold_open", "cold_open_s", "cold_open_shot")
 
 
 def _pixels(p):
