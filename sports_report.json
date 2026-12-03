@@ -1,8 +1,362 @@
 {
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "format": "sports_moment",
  "want": 5,
  "dry_run": false,
- "slots": [],
- "already_today": 5
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Darko Rajakovic",
+   "why": "A coach walks out of his own postgame presser ripping the officiating with free-throw numbers.",
+   "post_title": "Coach Darko walks out mid-postgame presser ripping tonight's officiating:  \"It was not a fair game...It\u2019s very hard to play a game 5 versus 8. When Scottie takes 32 shots and gets 3 FTs and we got 14 ",
+   "upvotes": 6165,
+   "url": "https://streamable.com/b2g86n",
+   "topic": "https://www.reddit.com/r/nba/comments/1yap0vk/coach_darko_walks_out_midpostgame_presser_ripping",
+   "title": "Darko Rajakovic: Coach Darko Storms Out Of Presser Calling The Officiating 'Complete BS'",
+   "hook": "Darko walks out ripping the refs \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "whoa@29.1"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.139,
+      0.878,
+      0.878,
+      0.879,
+      0.476
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Adam Friedland",
+   "why": "Podcast hosts say why LeBron wasn't at Kobe's funeral, a candid line about household-name stars.",
+   "post_title": "Adam Friedland & Pablo Torre on why LeBron wasn't at Kobe's funeral: \"Because Vanessa Bryant didn't want him there\"",
+   "upvotes": 4671,
+   "url": "https://streamable.com/xvyrde",
+   "topic": "https://www.reddit.com/r/nba/comments/1y6gpk7/adam_friedland_pablo_torre_on_why_lebron_wasnt_at",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Luka tells his side of the scuffle with a fan over a wristband.",
+   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
+   "upvotes": 2970,
+   "url": "https://streamable.com/serk22",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
+   "skipped": "same person: Luka Doncic was already in 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw) and no brain said this is clearly a different story"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "A close-up angle of Luka's confrontation with a fan, shown at the speed it happened.",
+   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
+   "upvotes": 4160,
+   "url": "https://streamable.com/yhxe1h",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
+   "skipped": "same person: Luka Doncic was already in 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw) and no brain said this is clearly a different story"
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins watches the Raiders game holding the pound cake the Falcons gave him.",
+   "post_title": "[Highlight] Kirk Cousins Watching the Raiders With His Pound Cake the Falcons Gave Him",
+   "upvotes": 4523,
+   "url": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "MMA",
+   "who": "Israel Adesanya",
+   "why": "Adesanya reacts to his coach telling him to retire: 'fuck off'.",
+   "post_title": "Israel Adesanya on Eugene Bareman telling him to retire: \"The fuck? Retire? It hurt man. He even said it to my face. 'Call it a career.' I was like 'fuck off.' I wasn't considering it not for one seco",
+   "upvotes": 936,
+   "url": "https://x.com/TruthfulUfcFan/status/2127908173403291900",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yajvv5/israel_adesanya_on_eugene_bareman_telling_him_to",
+   "title": "Israel Adesanya Says He Never Considered Retiring, Then Told Eugene Bareman 'I'm Done'",
+   "hook": "Adesanya on being told to retire \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@15.67",
+     "line2@15.67"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.54,
+       "reason": "the framer: Man in the black jacket with gold chain pattern, seen from behind, in the middle of the frame; the man at the right edge is only partly in shot",
+       "crop": [
+        808,
+        1078,
+        748,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.54,
+       "t1": 5.8,
+       "reason": "the framer: Adesanya's face in the backwards cap, from the cap to the ear, speaking to camera",
+       "crop": [
+        808,
+        1078,
+        556,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.8,
+       "t1": 7.17,
+       "reason": "the framer: Blurry motion shot; the bright headlights and the blue-lit area are the only content",
+       "crop": [
+        808,
+        1078,
+        748,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.17,
+       "t1": 16.31,
+       "reason": "the framer: Dark van passing a white truck; the van body and the blue light streaks are the subject",
+       "crop": [
+        808,
+        1078,
+        556,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.31,
+       "t1": 19.52,
+       "reason": "the framer: Adesanya's face and earring, speaking to camera",
+       "crop": [
+        808,
+        1078,
+        556,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.52,
+       "t1": 20.35,
+       "reason": "the framer: Unity MMA gym building; the sign text on the left and the logo on the right are too far apart to crop (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 74
+   },
+   "video_url": "https://youtube.com/shorts/pagxGMEInxc",
+   "ok": true,
+   "publish_at": "2026-12-03T15:00:00Z",
+   "seconds": 133,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261203-israel-adesanya-says-he-never-considered-retirin-85f47c7c",
+    "tiktok": "queued for 2026-12-03T15:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Corbin Carroll",
+   "why": "Carroll apologizes to fans and gets candid about the owners' lockout tactics.",
+   "post_title": "Corbin Carroll apologies to fans about the MLB lockout. Carroll gets candid about the owners attempts to negotiate with the players prior to the deadline.",
+   "upvotes": 1367,
+   "url": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "baseball",
+   "who": "Paul Skenes",
+   "why": "Skenes says the players are holding out for the game and for the 11-year-olds who'll play it.",
+   "post_title": "Paul Skenes speaks on the lockout: Says he\u2019s made a lot of money and that the players are doing it for the game, for themselves, and for the 11-year-olds that are going to be lucky enough to play this",
+   "upvotes": 697,
+   "url": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a",
+   "title": "Paul Skenes Says The Lockout Fight Is For The 11-Year-Olds Who Will Play Next",
+   "hook": "Skenes on why players are fighting the lockout",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "hockey",
+   "who": "Alex Ovechkin",
+   "why": "Ovechkin gives the game puck to the assistant coach who stepped in for his first win as head coach.",
+   "post_title": "Alex Ovechkin gives game puck to asst. coach Scott Allen for his first win as head coach. Allen filled in on short notice for a sick Spencer Carbery",
+   "upvotes": 960,
+   "url": "https://www.reddit.com/r/hockey/comments/1yawng8/alex_ovechkin_gives_game_puck_to_asst_coach_scott/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yawng8/alex_ovechkin_gives_game_puck_to_asst_coach_scott",
+   "title": "Alex Ovechkin Hands Game Puck To Scott Allen After His First Win As Head Coach",
+   "hook": "Ovechkin gives Scott Allen the game puck \ud83c\udfd2",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      90,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "CFB",
+   "who": "Kirk Ferentz",
+   "why": "Ferentz says only a bus will stop him from coaching Iowa in 2027, at 71.",
+   "post_title": "[Leistikow] Kirk Ferentz says unless he gets hit by a bus, he'll coach the Hawkeyes again in 2027. Feeling great at age 71.",
+   "upvotes": 928,
+   "url": "https://x.com/ChadLeistikow/status/2128220093590979029?a=h2uL0bkmxfZYEsWvHzw&s=20",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ybab6k/leistikow_kirk_ferentz_says_unless_he_gets_hit_by",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "Garry pushes back on how Dana White talked about his fight with Makhachev.",
+   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
+   "upvotes": 898,
+   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
+   "title": "Ian Garry Calls Out Dana White After Islam Makhachev Fight",
+   "hook": "Ian Garry questions how Dana spoke about him",
+   "ledger": {
+    "moves": [
+     "whoa@27.76"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.908
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "soccer",
+   "who": "Carlos Tevez",
+   "why": "Tevez says Ferguson made a huge mistake breaking up the Ronaldo and Rooney United team.",
+   "post_title": "Tevez: \u201cThe best team I ever played in was that Manchester United side with Cristiano and Rooney. Alex (Ferguson) made a huge mistake by breaking that team up. We could have challenged Barcelona and R",
+   "upvotes": 1373,
+   "url": "https://www.reddit.com/r/soccer/comments/1yawlop/tevez_the_best_team_i_ever_played_in_was_that/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yawlop/tevez_the_best_team_i_ever_played_in_was_that",
+   "skipped": "not English (English p=0.02, 53% English words)"
+  }
+ ],
+ "already_today": 0,
+ "pool": 131,
+ "already_posted": 12,
+ "refused_before": 9,
+ "shipped": 1
 }
