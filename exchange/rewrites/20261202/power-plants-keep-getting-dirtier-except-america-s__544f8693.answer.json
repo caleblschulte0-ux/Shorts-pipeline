@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "power-plants-keep-getting-dirtier-except-america-s__544f8693",
+  "slug": "power-plants-keep-getting-dirtier-except-america-s",
+  "by": "chatgpt",
+  "written_at": "2026-12-03T12:19:16.898Z",
+  "title": "Power Plant Emissions Rose Globally While America Reversed",
+  "hook": "World power emissions climbed, but America's path turned downward.",
+  "closing": "Power plant emissions can reverse nationally even while the global total keeps climbing.",
+  "question": "Can other countries repeat America's reversal?",
+  "segments": [
+    {
+      "topic": "Power Emissions World",
+      "say": "World power plant emissions reached 15,486 megatonnes. The global series rose across every listed period."
+    },
+    {
+      "topic": "Power Emissions Leaders",
+      "say": "China's power plant emissions hit 6,578 megatonnes. That makes China the biggest listed source."
+    },
+    {
+      "topic": "Power Emissions China",
+      "say": "China reached 6,578 megatonnes. Its rise helps explain the world's upward path."
+    },
+    {
+      "topic": "Power Emissions America",
+      "say": "America fell to 1,488 megatonnes. That reversal proves the global climb is not universal."
+    }
+  ]
+}
