@@ -1,0 +1,108 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "unreadable: In payoff@-1.8 and payoff@-0.4 the frame edge cuts off the right of the sign ('$186,000,000 LOS'), so the headline number's sign is clipped. In hook@0.3 the title 'SCAMMERS WANT GRANDMA'S GOLD' is printed on top of the shop's 'GOLD BOUGHT & SOLD' sign."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every scene is the channel's own 3D set (gold shop, sidewalk handoff, phone room, supermarket lot, FBI board) and each one matches its line; no stock photos or cutouts."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data acts in the first beats: he lifts the receiver at seg0:mid and carries the drawer of bars at seg1:mid. In seg2:start-end and payoff@-1.8/-0.4 he only stands holding a tray, so he goes passive late, but not for most of the video."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The only number (payoff@-1.8) is a sign over a corkboard of pinned case photos. It is close to a sign-as-stat, but it is not a number alone on a blob."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest static stretch is 0.0s, and the car moves in seg2 between start, mid and end."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a lit, full-bleed set and dark_fraction is 0.0. The sky above the supermarket in seg2 is plain but not a void."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "In payoff@-1.8 and payoff@-0.4 the frame edge cuts off the right of the sign ('$186,000,000 LOS'), so the headline number's sign is clipped. In hook@0.3 the title 'SCAMMERS WANT GRANDMA'S GOLD' is printed on top of the shop's 'GOLD BOUGHT & SOLD' sign."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 87
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.107,
+    "effective_fps": 21.4,
+    "max_dup_run": 8,
+    "measured": true,
+    "frozen_ratio": 0.009,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.29,
+    "max_dup_at_s": 1.58,
+    "duration_s": 28.92
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "passive_mascot_no_payoff_action",
+    "visible_evidence": "seg2:start through seg2:end: Data stands in a supermarket lot holding an empty tray while a dark SUV drives off behind him. No gold is shown being handed over or leaving, and he does not move between frames.",
+    "root_cause": "The beat's turn is 'the courier is a stranger and pulls away with the gold'. The scene puts that action on a background car with no gold in it, and Data just watches with an empty tray, so the loss is never shown.",
+    "repair_goal": "Make Data the cause: he hands the gold-filled drawer through the open window of the courier's car (gold visibly in it), the car pulls away with the gold, and he is left holding the empty tray as the taillights shrink. The loss should read without words."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Phone plus TV flipping to ACCOUNT HACKED. Data answers the call, which tells the setup clearly."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Data carries a drawer of gold bars in a gold shop. It reads as cash turned into gold, though one bar floats mid-air at seg1:start."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "The car drives off but no gold is visibly in it, and Data is a bystander with an empty tray."
+    }
+  ],
+  "one_line": "A clear scam story in solid 3D sets, but the turn (the courier leaving with the gold) is never shown, the payoff is a sign with its edge cropped, and the hook title is laid over the shop sign.",
+  "problems": [
+    "seg2: the gold leaving is never shown, and Data is a passive bystander with an empty tray while a car drives off in the background.",
+    "Payoff: the $186M figure is a sign with its right edge cut off by the frame ('LOS'), and Data just stands there, so there is no demonstration of the size of the loss.",
+    "Hook: the headline text sits on top of the 'GOLD BOUGHT & SOLD' sign, so two texts collide.",
+    "seg1:start: a gold bar floats in mid-air above the counter."
+  ],
+  "fixes": [
+    "seg2: Data hands the gold into the courier's open car window, the car pulls away with it, and the empty tray stays in his hands as the car leaves frame.",
+    "Payoff: pull the camera back or shrink the sign so '$186,000,000 LOST' fits inside the frame. Show the scale on the board itself (photos filling the board as the number counts), and give Data an action such as pinning the last photo.",
+    "Hook: move the title off the shop sign, or have the camera frame the gold so the sign is not behind the text.",
+    "seg1: ground the floating bar in the drawer or on the counter."
+  ]
+}

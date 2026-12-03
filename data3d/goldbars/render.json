@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 863,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 867,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 28.9,
+ "bytes": 15238968,
+ "last_word_s": 27.993,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Scammers are talking grandparents into turning their life savings into gold bars, and handing them to a total stranger.",
+  "But it starts with a phone call: a fake federal agent says the bank account was hacked and the money is not safe.",
+  "So the victim empties the account into gold bars, because the agent promises a courier will keep them protected.",
+  "But the courier is just a stranger in a car, and once it pulls away, nobody ever calls back.",
+  "So the gold is gone for good: the FBI counted more than one hundred eighty six million dollars lost. Would your grandparents know?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.5215000000000005
+  ],
+  [
+   5.5215000000000005,
+   10.611458
+  ],
+  [
+   10.611458,
+   16.060666
+  ],
+  [
+   16.060666,
+   20.615083000000002
+  ],
+  [
+   20.615083000000002,
+   28.141791
+  ]
+ ]
+}
