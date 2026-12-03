@@ -5,30 +5,157 @@
  "dry_run": false,
  "slots": [
   {
-   "sub": "nba",
-   "who": "Darko Rajakovic",
-   "why": "A coach walks out of his own postgame presser ripping the officiating with free-throw numbers.",
-   "post_title": "Coach Darko walks out mid-postgame presser ripping tonight's officiating:  \"It was not a fair game...It\u2019s very hard to play a game 5 versus 8. When Scottie takes 32 shots and gets 3 FTs and we got 14 ",
-   "upvotes": 6165,
-   "url": "https://streamable.com/b2g86n",
-   "topic": "https://www.reddit.com/r/nba/comments/1yap0vk/coach_darko_walks_out_midpostgame_presser_ripping",
-   "title": "Darko Rajakovic: Coach Darko Storms Out Of Presser Calling The Officiating 'Complete BS'",
-   "hook": "Darko walks out ripping the refs \ud83d\ude24",
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Young spends a solid minute praising Baker Mayfield and refuses to throw him under the bus over the field conditions.",
+   "post_title": "[Highlight] Bryce Young asked about the field conditions after Baker Mayfields interview: Young praises Mayfield as a quarterback for a solid minute straight while refusing to throw him under the bus",
+   "upvotes": 2083,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybetet/highlight_bryce_young_asked_about_the_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybetet/highlight_bryce_young_asked_about_the_field",
+   "title": "Bryce Young Refuses To Throw Baker Mayfield Under The Bus After The Field Comments",
+   "hook": "Bryce won't criticize Baker \ud83e\udd1d",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 51.53,
+       "reason": "the framer: Bryce's face and head (columns 4-5) with his Panthers hoodie and shoulders, framed by the nearby mic, with nothing but backdrop on either side",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.098,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.037,
+       0.635
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nfl",
+   "who": "Baker Mayfield",
+   "why": "Mayfield explains in his own words why the field hurt him more than Bryce Young.",
+   "post_title": "[Highlight] Baker Mayfield explains why MNF field conditions affected him more than Bryce Young: \u201cComparing... throwing motions and how you deliver the ball, there\u2019s a difference. I\u2019m extremely violen",
+   "upvotes": 1480,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field",
+   "title": "Baker Mayfield Says He's 'Extremely Violent' On His Lower Half, So That MNF Field Hit Him Harde",
+   "hook": "Baker says the MNF field hit him harder",
    "ledger": {
     "moves": [
-     "whoa@29.1"
+     "zoom@14.59"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "wide",
-     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
-     "shots": [],
+     "layout": "face_content",
+     "reason": "face on the left beside what it is showing \u2014 that on top, the face below",
+     "shots": [
+      {
+       "mode": "face_content",
+       "reason": "face on the left beside what it is showing \u2014 that on top, the face below"
+      }
+     ],
      "subtitle_spans": [
-      0.139,
-      0.878,
-      0.878,
-      0.879,
-      0.476
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.5,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Bryce Young Carolina Panthers@13.55"
+    ],
+    "cut_in_s": 7.29,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real Baker presser clip, but the hook line is printed over the TV scorebug during the B-roll, half the frame is a blurred logo, and the game footage never shows the field problem he is describing."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A press-conference talking head with half the frame wasted on a blurred logo wall. He talks about how the field affected his throws, but the clip never shows the field or a throw.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A press-conference talking head with half the frame wasted on a blurred logo wall. He talks about how the field affected his throws, but the clip never shows the field or a throw."
+  },
+  {
+   "sub": "nba",
+   "who": "Shaquille O'Neal",
+   "why": "Shaq names the five centers he ranks above himself, which makes viewers want to see who they are.",
+   "post_title": "\u201cAll those guys are better than me\u201d \u2013 Shaquille O\u2019Neal names five centers he ranks above himself",
+   "upvotes": 3337,
+   "url": "https://streamable.com/5a6ijy",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb8wzc/all_those_guys_are_better_than_me_shaquille_oneal",
+   "title": "Shaquille O'Neal Says These Centers Were Better Than Him",
+   "hook": "Shaq reads his list of better centers",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "crop": [
+      540,
+      720,
+      358,
+      0
      ]
     },
     "outro": null,
@@ -39,134 +166,66 @@
     "own_captions": true,
     "talking": true
    },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "repairs": [
+    {
+     "score": 78,
+     "reason": "showrunner BLOCK: A strong twist: Shaq ranks five centers above himself, then calls himself the most dominant ever. But the countdown of five is thinly shown, and our line sits on the 'M.D.' graphic at the end."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 70
+   },
+   "video_url": "https://youtube.com/shorts/jsqUXcNfn7U",
+   "ok": true,
+   "publish_at": "2026-12-03T18:00:00Z",
+   "seconds": 1577,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261203-shaquille-o-neal-says-these-centers-were-better--ba727328",
+    "tiktok": "queued for 2026-12-03T18:00:00Z"
+   }
   },
   {
    "sub": "nba",
-   "who": "Adam Friedland",
-   "why": "Podcast hosts say why LeBron wasn't at Kobe's funeral, a candid line about household-name stars.",
-   "post_title": "Adam Friedland & Pablo Torre on why LeBron wasn't at Kobe's funeral: \"Because Vanessa Bryant didn't want him there\"",
-   "upvotes": 4671,
-   "url": "https://streamable.com/xvyrde",
-   "topic": "https://www.reddit.com/r/nba/comments/1y6gpk7/adam_friedland_pablo_torre_on_why_lebron_wasnt_at",
-   "skipped": "author: no setup or no payoff in the clip"
+   "who": "Jalen Brunson",
+   "why": "Brunson deadpans \"I cannot confirm nor deny\" when asked about the Knicks skipping the White House.",
+   "post_title": "Jalen Brunson when asked about the Knicks skipping the White House visit: \"I cannot confirm nor deny.\"",
+   "upvotes": 2830,
+   "url": "https://streamable.com/c366qb",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb2as5/jalen_brunson_when_asked_about_the_knicks",
+   "skipped": "too short: the post runs 10.3s (< 15s)"
   },
   {
    "sub": "nba",
-   "who": "Luka Doncic",
-   "why": "Luka tells his side of the scuffle with a fan over a wristband.",
-   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
-   "upvotes": 2970,
-   "url": "https://streamable.com/serk22",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
-   "skipped": "same person: Luka Doncic was already in 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw) and no brain said this is clearly a different story"
-  },
-  {
-   "sub": "nba",
-   "who": "Luka Doncic",
-   "why": "A close-up angle of Luka's confrontation with a fan, shown at the speed it happened.",
-   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
-   "upvotes": 4160,
-   "url": "https://streamable.com/yhxe1h",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
-   "skipped": "same person: Luka Doncic was already in 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw) and no brain said this is clearly a different story"
-  },
-  {
-   "sub": "nfl",
-   "who": "Kirk Cousins",
-   "why": "Cousins watches the Raiders game holding the pound cake the Falcons gave him.",
-   "post_title": "[Highlight] Kirk Cousins Watching the Raiders With His Pound Cake the Falcons Gave Him",
-   "upvotes": 4523,
-   "url": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1y8xqz6/highlight_kirk_cousins_watching_the_raiders_with",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "MMA",
-   "who": "Israel Adesanya",
-   "why": "Adesanya reacts to his coach telling him to retire: 'fuck off'.",
-   "post_title": "Israel Adesanya on Eugene Bareman telling him to retire: \"The fuck? Retire? It hurt man. He even said it to my face. 'Call it a career.' I was like 'fuck off.' I wasn't considering it not for one seco",
-   "upvotes": 936,
-   "url": "https://x.com/TruthfulUfcFan/status/2127908173403291900",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yajvv5/israel_adesanya_on_eugene_bareman_telling_him_to",
-   "title": "Israel Adesanya Says He Never Considered Retiring, Then Told Eugene Bareman 'I'm Done'",
-   "hook": "Adesanya on being told to retire \ud83d\ude33",
+   "who": "LeBron James",
+   "why": "LeBron speaks candidly and warmly about Warren Buffett and what he taught him.",
+   "post_title": "LeBron James pays tribute to Warren Buffett. \u201cOne of the best men that I\u2019ve ever met in that field. \u2026 He definitely put me in the right position as far as to be able to create something that can last ",
+   "upvotes": 3095,
+   "url": "https://streamable.com/ida0d6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one",
+   "title": "LeBron James Pays Tribute To Warren Buffett: 'A Sad Day For Sure' \ud83e\udd40",
+   "hook": "LeBron remembers Warren Buffett \ud83e\udd40",
    "ledger": {
     "moves": [
-     "zoom@15.67",
-     "line2@15.67"
+     "sad@2.53(silent)"
     ],
-    "mood": null,
+    "mood": "sad",
     "shot_plan": {
      "layout": "cameras",
-     "reason": "6 camera shot(s), each framed by a look at it",
+     "reason": "1 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 4.54,
-       "reason": "the framer: Man in the black jacket with gold chain pattern, seen from behind, in the middle of the frame; the man at the right edge is only partly in shot",
+       "t1": 39.73,
+       "reason": "the framer: LeBron's whole face in the beanie and hoodie, speaking to camera; the locker to the left is just backdrop",
        "crop": [
-        808,
-        1078,
-        748,
+        404,
+        720,
+        630,
         0
        ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.54,
-       "t1": 5.8,
-       "reason": "the framer: Adesanya's face in the backwards cap, from the cap to the ear, speaking to camera",
-       "crop": [
-        808,
-        1078,
-        556,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.8,
-       "t1": 7.17,
-       "reason": "the framer: Blurry motion shot; the bright headlights and the blue-lit area are the only content",
-       "crop": [
-        808,
-        1078,
-        748,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 7.17,
-       "t1": 16.31,
-       "reason": "the framer: Dark van passing a white truck; the van body and the blue light streaks are the subject",
-       "crop": [
-        808,
-        1078,
-        556,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 16.31,
-       "t1": 19.52,
-       "reason": "the framer: Adesanya's face and earring, speaking to camera",
-       "crop": [
-        808,
-        1078,
-        556,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 19.52,
-       "t1": 20.35,
-       "reason": "the framer: Unity MMA gym building; the sign text on the left and the logo on the right are too far apart to crop (whole frame)",
-       "crop": null
       }
      ],
      "subtitle_spans": [
@@ -177,7 +236,173 @@
       0.0
      ],
      "n_subjects": 0,
-     "face_bands": []
+     "face_bands": [
+      [
+       0.175,
+       0.909
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Warren Buffett@12.31"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nba",
+   "who": "Jusuf Nurkic",
+   "why": "The Warriors announcers can't believe Nurkic does the night-night celebration after only four wins.",
+   "post_title": "[Highlight] The Warriors announcers didn't like Jusuf Nurkic doing a 'night night'",
+   "upvotes": 4563,
+   "url": "https://streamable.com/i0f6wa",
+   "topic": "https://www.reddit.com/r/nba/comments/1yaqbog/highlight_the_warriors_announcers_didnt_like",
+   "title": "Jusuf Nurkic Does 'Night Night' On Steph Curry's Warriors And Announcers Call It Petty",
+   "hook": "Nurkic goes night night on Steph's Warriors \ud83d\ude34",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "9 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.33,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.33,
+       "t1": 3.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.97,
+       "t1": 6.57,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.57,
+       "t1": 8.33,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        152,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.33,
+       "t1": 8.93,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        762,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.93,
+       "t1": 9.98,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.98,
+       "t1": 18.33,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 18.33,
+       "t1": 23.15,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 23.15,
+       "t1": 25.72,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        86,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.125,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.407,
+       0.759
+      ],
+      [
+       0.006,
+       0.395
+      ],
+      [
+       0.0,
+       0.869
+      ]
+     ]
     },
     "outro": null,
     "cut_in": [],
@@ -188,38 +413,21 @@
     "talking": false
    },
    "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 74
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Nurkic's 'night night' on the Warriors, but the clip never shows it. It is a repost edit with blurred bands and its own captions, and it ends on 6 seconds of a random fan staring.",
+    "score": 53
    },
-   "video_url": "https://youtube.com/shorts/pagxGMEInxc",
-   "ok": true,
-   "publish_at": "2026-12-03T15:00:00Z",
-   "seconds": 133,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261203-israel-adesanya-says-he-never-considered-retirin-85f47c7c",
-    "tiktok": "queued for 2026-12-03T15:00:00Z"
-   }
-  },
-  {
-   "sub": "baseball",
-   "who": "Corbin Carroll",
-   "why": "Carroll apologizes to fans and gets candid about the owners' lockout tactics.",
-   "post_title": "Corbin Carroll apologies to fans about the MLB lockout. Carroll gets candid about the owners attempts to negotiate with the players prior to the deadline.",
-   "upvotes": 1367,
-   "url": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb",
-   "skipped": "download failed"
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Nurkic's 'night night' on the Warriors, but the clip never shows it. It is a repost edit with blurred bands and its own captions, and it ends on 6 seconds of a random fan staring."
   },
   {
    "sub": "baseball",
    "who": "Paul Skenes",
-   "why": "Skenes says the players are holding out for the game and for the 11-year-olds who'll play it.",
+   "why": "Skenes says he has made plenty of money and the players are fighting the lockout for the next generation of kids.",
    "post_title": "Paul Skenes speaks on the lockout: Says he\u2019s made a lot of money and that the players are doing it for the game, for themselves, and for the 11-year-olds that are going to be lucky enough to play this",
    "upvotes": 697,
    "url": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a/",
    "topic": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a",
-   "title": "Paul Skenes Says The Lockout Fight Is For The 11-Year-Olds Who Will Play Next",
+   "title": "Paul Skenes Says The Lockout Is About The 11-Year-Olds Who'll Play Someday",
    "hook": "Skenes on why players are fighting the lockout",
    "ledger": {
     "moves": [],
@@ -241,34 +449,53 @@
    "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
   },
   {
-   "sub": "hockey",
-   "who": "Alex Ovechkin",
-   "why": "Ovechkin gives the game puck to the assistant coach who stepped in for his first win as head coach.",
-   "post_title": "Alex Ovechkin gives game puck to asst. coach Scott Allen for his first win as head coach. Allen filled in on short notice for a sick Spencer Carbery",
-   "upvotes": 960,
-   "url": "https://www.reddit.com/r/hockey/comments/1yawng8/alex_ovechkin_gives_game_puck_to_asst_coach_scott/",
-   "topic": "https://www.reddit.com/r/hockey/comments/1yawng8/alex_ovechkin_gives_game_puck_to_asst_coach_scott",
-   "title": "Alex Ovechkin Hands Game Puck To Scott Allen After His First Win As Head Coach",
-   "hook": "Ovechkin gives Scott Allen the game puck \ud83c\udfd2",
+   "sub": "CollegeBasketball",
+   "who": "Jordan Frison",
+   "why": "A walk-in at the free throw line turns into a confrontation that Frison clearly takes exception to.",
+   "post_title": "Broadcast footage of the moment where Alex Wilkins walked into Jordan Frison at the line, and Frison took exception",
+   "upvotes": 1357,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1y9txck/broadcast_footage_of_the_moment_where_alex/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1y9txck/broadcast_footage_of_the_moment_where_alex",
+   "title": "Jordan Frison Takes Exception When Alex Wilkins Walks Right Into Him",
+   "hook": "Wilkins walks into Frison at the line \ud83d\ude33",
    "ledger": {
-    "moves": [],
+    "moves": [
+     "zoom@11.5"
+    ],
     "mood": null,
     "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 12.4,
+       "reason": "the framer: Wichita State #5 and #3 reacting, both faces whole in the middle columns",
+       "crop": [
+        404,
+        718,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.4,
+       "t1": 17.2,
+       "reason": "the framer: The free-throw line lineup runs wide: ref with ball, #5, #22, #20, #4, #8 and #19 spread across columns 2-6, so it's shown uncropped (whole frame)",
+       "crop": null
       }
      ],
+     "subtitle_spans": [
+      0.447,
+      0.541,
+      0.118,
+      0.531,
+      0.54
+     ],
      "n_subjects": 0,
-     "crop": [
-      540,
-      720,
-      90,
-      0
-     ]
+     "face_bands": []
     },
     "outro": null,
     "cut_in": [],
@@ -276,60 +503,152 @@
     "shown": [],
     "music": [],
     "own_captions": true,
-    "talking": true
+    "talking": false
    },
    "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "CFB",
-   "who": "Kirk Ferentz",
-   "why": "Ferentz says only a bus will stop him from coaching Iowa in 2027, at 71.",
-   "post_title": "[Leistikow] Kirk Ferentz says unless he gets hit by a bus, he'll coach the Hawkeyes again in 2027. Feeling great at age 71.",
-   "upvotes": 928,
-   "url": "https://x.com/ChadLeistikow/status/2128220093590979029?a=h2uL0bkmxfZYEsWvHzw&s=20",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ybab6k/leistikow_kirk_ferentz_says_unless_he_gets_hit_by",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "MMA",
-   "who": "Ian Garry",
-   "why": "Garry pushes back on how Dana White talked about his fight with Makhachev.",
-   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
-   "upvotes": 898,
-   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
-   "title": "Ian Garry Calls Out Dana White After Islam Makhachev Fight",
-   "hook": "Ian Garry questions how Dana spoke about him",
+   "sub": "hockey",
+   "who": "Ryan Strome",
+   "why": "Strome trades his stick to a fan for a watercolor painting.",
+   "post_title": "Ryan Strome trades a stick for a fan's watercolor painting",
+   "upvotes": 2081,
+   "url": "https://www.reddit.com/r/hockey/comments/1yb31t5/ryan_strome_trades_a_stick_for_a_fans_watercolor/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yb31t5/ryan_strome_trades_a_stick_for_a_fans_watercolor",
+   "title": "Ryan Strome Trades A Stick For A Fan's Handmade Painting Of His Brothers",
+   "hook": "Fan brings Ryan Strome a painting \ud83c\udfa8",
    "ledger": {
-    "moves": [
-     "whoa@27.76"
-    ],
+    "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "layout": "cameras",
+     "reason": "9 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
      "shots": [
       {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.07,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        794,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.07,
+       "t1": 3.2,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.2,
+       "t1": 5.17,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.17,
+       "t1": 9.57,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        876,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.57,
+       "t1": 13.4,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.4,
+       "t1": 17.67,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.67,
+       "t1": 22.37,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.37,
+       "t1": 30.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.97,
+       "t1": 35.9,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
       0.0,
       0.0,
-      0.0,
+      0.112,
       0.0,
       0.0
      ],
-     "n_subjects": 2,
+     "n_subjects": 0,
      "face_bands": [
       [
-       0.0,
-       0.321
+       0.087,
+       0.553
       ],
       [
-       0.5,
-       0.908
+       0.009,
+       0.465
       ]
      ]
     },
@@ -339,24 +658,19 @@
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": true
+    "talking": false
    },
-   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
-  },
-  {
-   "sub": "soccer",
-   "who": "Carlos Tevez",
-   "why": "Tevez says Ferguson made a huge mistake breaking up the Ronaldo and Rooney United team.",
-   "post_title": "Tevez: \u201cThe best team I ever played in was that Manchester United side with Cristiano and Rooney. Alex (Ferguson) made a huge mistake by breaking that team up. We could have challenged Barcelona and R",
-   "upvotes": 1373,
-   "url": "https://www.reddit.com/r/soccer/comments/1yawlop/tevez_the_best_team_i_ever_played_in_was_that/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yawlop/tevez_the_best_team_i_ever_played_in_was_that",
-   "skipped": "not English (English p=0.02, 53% English words)"
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This repost opens on the wrong player (#86) and never clearly shows the painting, so the wholesome trade it promises never lands.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This repost opens on the wrong player (#86) and never clearly shows the painting, so the wholesome trade it promises never lands."
   }
  ],
- "already_today": 0,
- "pool": 131,
- "already_posted": 12,
- "refused_before": 9,
+ "already_today": 1,
+ "pool": 122,
+ "already_posted": 6,
+ "refused_before": 4,
  "shipped": 1
 }
