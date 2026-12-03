@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r5",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-03T12:19:16.898Z",
+  "title": "School Reaches Younger Children And More College Students",
+  "hook": "School expanded below primary and above secondary at the same time.",
+  "closing": "Longer education pipelines shape the skills people carry into work and adulthood.",
+  "question": "Which school stage changed most?",
+  "segments": [
+    {
+      "topic": "Primary School Growth",
+      "say": "Primary school now enrolls 780,852,608 pupils. Its global base is far wider than in the first period."
+    },
+    {
+      "topic": "Secondary School India",
+      "say": "India has 133,156,038 secondary pupils. That makes it the biggest listed secondary system."
+    },
+    {
+      "topic": "College School Growth",
+      "say": "Tertiary school enrollment reached 43.6 percent. College-level study became far more common across the series."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent. Reading and writing now reach nearly all listed youth."
+    },
+    {
+      "topic": "Preprimary School Growth",
+      "say": "Preprimary school enrollment reached 60.9 percent. School now starts earlier for a much larger share."
+    }
+  ]
+}
