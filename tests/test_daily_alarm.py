@@ -31,6 +31,23 @@ class AlarmCase(unittest.TestCase):
     """Redirect the repo paths the alarm reads into a scratch tree."""
 
     def setUp(self):
+        # These are about the ALARM's mechanism, so they run with the
+        # explainer's daily format ON whatever today's ruling is (it was
+        # switched off on 2026-12-03, "No more 2D videos"; what the alarm
+        # does about an off format is tests/test_no_more_2d_videos.py).
+        import copy
+        from unittest import mock
+        real = reg.load
+
+        def _on(*a, **k):           # a registry that will not load still raises
+            live = copy.deepcopy(real(*a, **k))
+            ex = live["channels"]["explainer"]
+            ex["formats"]["data_story"].update(state="active", target=4)
+            ex["target_count"] = 4
+            return live
+        p = mock.patch.object(reg, "load", _on)
+        p.start()
+        self.addCleanup(p.stop)
         self.tmp = Path(tempfile.mkdtemp(prefix="alarm-"))
         self._root = alarm.ROOT
         alarm.ROOT = self.tmp

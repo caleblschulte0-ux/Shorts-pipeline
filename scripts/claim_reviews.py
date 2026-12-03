@@ -423,6 +423,16 @@ def main() -> int:
     reqs = rm.open_requests(args.reviews_dir)
     if args.channel != "all":
         reqs = [r for r in reqs if r.get("channel") == args.channel]
+    # A held render of a format the registry has switched OFF is not
+    # claimed: it stays open, unposted, until the format is back on.
+    from shared import channel_registry as _reg_off
+    _off = _reg_off.format_off("explainer", "data_story") \
+        if args.publish else None
+    if _off:
+        _n = len(reqs)
+        reqs = [r for r in reqs if r.get("channel") != "explainer"]
+        print(f"[claim] OFF: {_off} ({_n - len(reqs)} explainer request(s) "
+              f"left open)", flush=True)
     print(f"[claim] {len(reqs)} open request(s)", flush=True)
     settled = 0
     with tempfile.TemporaryDirectory() as td:

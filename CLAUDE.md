@@ -558,6 +558,19 @@ and the takeover went on asking for a retired format with everything green.
   on 2026-08-06 — long-form was three days from uploading a video the
   2026-08-05 ruling had switched off everywhere except that one file.
 
+- **A format that is off is asked about, not assumed** (operator,
+  2026-12-03: *"No more 2D videos"*). The explainer's `data_story` is
+  `disabled`, target 0; the channel stays enabled because the 3D Data
+  shorts post to it, one at a time, on the operator's word
+  (`data3d_upload.yml`, not a registered daily format).
+  `channel_registry.format_off(channel, format)` is the one question:
+  `post_stories` and the mailbox claim ask it before an upload, and
+  `explainer.yml` and `story_forge.yml` ask it in a gate job before the
+  real job starts, so the crons, the config push and the clock's dispatch
+  all stop there. Bringing 2D back is the registry alone: state `active`,
+  `target` and `target_count` restored in one change.
+  `tests/test_no_more_2d_videos.py`.
+
 Trending (Baller Bro) is a SPORTS MOMENTS channel since 2026-10-11
 (operator: *"we'll switch it to sports moments"*): `sports_moment`, made
 by CAPTURE — `scripts/run_sports.py` (`sports.yml`) takes the week's most

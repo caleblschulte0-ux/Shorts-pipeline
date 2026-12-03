@@ -50,7 +50,7 @@ descending authority:
 <!-- BEGIN GENERATED SLATE — regenerate with `python -m shared.channel_registry --markdown` -->
 | Channel | Per day | Active formats | Retired | ChatGPT does |
 |---|---|---|---|---|
-| `explainer` | 4 | 4x `data_story` | — | editorial_review, takeover_authoring, production_supervisor |
+| `explainer` | 0 | — | `data_story` | editorial_review, takeover_authoring, production_supervisor |
 | `third` | 6 | 6x `clip` | — | production_supervisor |
 | `trending` | 5 | 5x `sports_moment` | `graph_race`, `reddit_story`, `text_card` | production_supervisor |
 

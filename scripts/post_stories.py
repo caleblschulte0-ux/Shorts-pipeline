@@ -720,6 +720,16 @@ def main() -> int:
               f"handle={me['handle']!r} id={me['id']}")
         return 0
 
+    # THE FORMAT IS OFF (registry): nothing is authored, rendered or posted.
+    # Above the rewrite claim on purpose - an off format changes no config.
+    # A dry run uploads nothing and stays available for looking at a render.
+    if not args.dry_run:
+        from shared import channel_registry as _reg_off
+        _off = _reg_off.format_off("explainer", "data_story")
+        if _off:
+            print(f"[post_stories] OFF: {_off}", flush=True)
+            return 0
+
     # THE RE-AUTHOR LOOP, inbound: apply any ChatGPT rewrites that landed
     # since the last run BEFORE reading the config (shared/rewrite_mailbox:
     # validated by code, gated by the same rules this run applies). A held

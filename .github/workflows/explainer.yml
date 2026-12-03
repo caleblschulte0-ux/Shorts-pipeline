@@ -139,6 +139,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       new_count: ${{ steps.count.outputs.new_count }}
+      format_on: ${{ steps.format.outputs.format_on }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -162,15 +163,36 @@ jobs:
           PY
           echo "::notice::un-posted explainer stories: $(grep new_count "$GITHUB_OUTPUT" | tail -1)"
 
+      # IS THE FORMAT ON? The registry answers, nothing else does. Every way
+      # this workflow starts (the crons, the config push, the clock's
+      # dispatch, a hand) comes through here, so a format the operator
+      # switched off cannot spend five hours of runner and brain making
+      # videos nobody will post (2026-12-03: "No more 2D videos").
+      - name: Is the explainer's data_story format on?
+        id: format
+        run: |
+          OFF=$(python3 -c "from shared import channel_registry as r; print(r.format_off('explainer', 'data_story') or '')")
+          if [ -n "$OFF" ]; then
+            echo "format_on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::OFF: $OFF"
+          else
+            echo "format_on=true" >> "$GITHUB_OUTPUT"
+          fi
+
   explainer:
     needs: plan
     # Manual dispatch always runs. The daily CRON always runs too — even with an
     # empty queue — because the author step refills it before posting (that's how
     # the channel keeps inventing new topics instead of going dry).
+    # ...but only while the registry has the format ON. `verify` (reads the
+    # token's channel) and `unpublish` (takes a video down) post nothing and
+    # stay available by hand.
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'schedule' ||
-      github.event_name == 'push'
+      (github.event_name == 'workflow_dispatch' ||
+       github.event_name == 'schedule' ||
+       github.event_name == 'push') &&
+      (needs.plan.outputs.format_on == 'true' ||
+       inputs.mode == 'verify' || inputs.mode == 'unpublish')
     runs-on: ubuntu-latest
     # Raised from 60: each video now renders a 3D opener+closer, so a batch
     # needs more headroom. Paired with post_stories --max-per-run so a run
