@@ -1,0 +1,493 @@
+{
+ "date": "2026-12-03",
+ "format": "sports_moment",
+ "want": 5,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Asked to pile on Baker Mayfield, Young praises him for a full minute and won't throw him under the bus.",
+   "post_title": "[Highlight] Bryce Young asked about the field conditions after Baker Mayfields interview: Young praises Mayfield as a quarterback for a solid minute straight while refusing to throw him under the bus",
+   "upvotes": 2678,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybetet/highlight_bryce_young_asked_about_the_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybetet/highlight_bryce_young_asked_about_the_field",
+   "title": "Bryce Young Won't Throw Baker Mayfield Under The Bus Over The Field",
+   "hook": "Bryce Young refuses to rip Baker \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@19.19"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 40.67,
+       "reason": "the framer: Bryce Young's face (columns 4-5) and Panthers hoodie torso, with the microphones, kept whole in the middle of the frame",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.04,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Baker Mayfield@19.95"
+    ],
+    "cut_in_s": 6.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 70
+   },
+   "video_url": "https://youtube.com/shorts/LVRvKE10vUA",
+   "ok": true,
+   "publish_at": "2026-12-04T00:00:00Z",
+   "seconds": 390,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261203-bryce-young-won-t-throw-baker-mayfield-under-the-cc0177e9",
+    "tiktok": "queued for 2026-12-04T00:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Baker Mayfield",
+   "why": "Mayfield spells out why the MNF field hurt him more than Bryce Young, with a blunt line about throwing motions.",
+   "post_title": "[Highlight] Baker Mayfield explains why MNF field conditions affected him more than Bryce Young: \u201cComparing... throwing motions and how you deliver the ball, there\u2019s a difference. I\u2019m extremely violen",
+   "upvotes": 1480,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field",
+   "title": "Baker Mayfield Fires Back On The Bryce Young Field Comparison",
+   "hook": "Baker answers the Bryce Young field question",
+   "ledger": {
+    "moves": [
+     "zoom@14.69",
+     "line2@14.69"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "face_content",
+     "reason": "face on the left beside what it is showing \u2014 that on top, the face below",
+     "shots": [
+      {
+       "mode": "face_content",
+       "reason": "face on the left beside what it is showing \u2014 that on top, the face below"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.5,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Bryce Young@2.53",
+     "Baker Mayfield@12.33"
+    ],
+    "cut_in_s": 14.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: A real Baker presser that lands its quote, but our line collides with the TV scorebug on the game cutaways and the comparison is never shown."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real Baker presser, but half the frame is a blurred logo and his 'violent throwing motion' point is never shown or captioned, so it doesn't land."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The promised moment, Baker's field answer, is buried under unrelated game B-roll and a split screen that wastes half the frame on a blurred logo, so a stranger never learns what happened on the MNF field.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The promised moment, Baker's field answer, is buried under unrelated game B-roll and a split screen that wastes half the frame on a blurred logo, so a stranger never learns what happened on the MNF field."
+  },
+  {
+   "sub": "nba",
+   "who": "DeMarcus Cousins",
+   "why": "Boogie rants about the cheap brown bag lunches and random massages his team handed out.",
+   "post_title": "Boogie: \"After practice, we getting brown bag lunches & a pass to Massage Envy. We didn't have a massage therapist... They don't know your injuries, your issues \u2014 just a random-ass massage. You get a ",
+   "upvotes": 2554,
+   "url": "https://streamable.com/7kl6z6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yaazok/boogie_after_practice_we_getting_brown_bag",
+   "title": "DeMarcus Cousins Rips The Brown Bag Lunch And Massage Envy Life He Got After Kentucky",
+   "hook": "Boogie on his rookie perks \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "zoom@23.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Massage Envy@2.7"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Jusuf Nurkic",
+   "why": "The Warriors broadcaster loses it on air when Nurkic does the 'night night' celebration.",
+   "post_title": "[Lowlight] Warriors broadcaster immediately breaking down as Nurkic hits the \"night night\" celerbration: \u201cAre you allowed to do a night-night with 4 wins\u201d",
+   "upvotes": 2753,
+   "url": "https://streamable.com/56d5z9",
+   "topic": "https://www.reddit.com/r/nba/comments/1yavy81/lowlight_warriors_broadcaster_immediately",
+   "title": "Jusuf Nurkic Hits The Night Night On Steph Curry's Warriors And Their Broadcast Cannot Believe ",
+   "hook": "Nurkic hits the night night on the Warriors \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@12.51"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "11 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.15,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.15,
+       "t1": 4.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.97,
+       "t1": 8.53,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.53,
+       "t1": 9.17,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.17,
+       "t1": 11.77,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.77,
+       "t1": 13.53,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        148,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.53,
+       "t1": 14.13,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        758,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.13,
+       "t1": 15.18,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.18,
+       "t1": 23.53,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 23.53,
+       "t1": 28.35,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.35,
+       "t1": 30.92,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        84,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.125,
+      0.0,
+      0.052,
+      0.03,
+      0.123
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.405,
+       0.766
+      ],
+      [
+       0.011,
+       0.394
+      ],
+      [
+       0.0,
+       0.873
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A re-upload of another channel's edit that never clearly shows Nurkic's night-night or the broadcaster's reaction. It ends on an unrelated fan, so a stranger cannot tell what happened.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A re-upload of another channel's edit that never clearly shows Nurkic's night-night or the broadcaster's reaction. It ends on an unrelated fan, so a stranger cannot tell what happened."
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron pays a heartfelt tribute to Warren Buffett and says what the man did for his business future.",
+   "post_title": "LeBron James pays tribute to Warren Buffett. \u201cOne of the best men that I\u2019ve ever met in that field. \u2026 He definitely put me in the right position as far as to be able to create something that can last ",
+   "upvotes": 3296,
+   "url": "https://streamable.com/ida0d6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one",
+   "title": "LeBron James Pays Tribute To Warren Buffett: \"A Sad Day\" \ud83e\udd40",
+   "hook": "LeBron pays tribute to Warren Buffett \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.5,
+       "reason": "the framer: LeBron's whole face and beanie span columns 5-7, with his hoodie shoulders below. Columns 0-4 are only the empty locker.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.128,
+       0.945
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [
+     "Warren Buffett@8.94"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nba",
+   "who": "Malika Andrews",
+   "why": "Andrews confirms her husband was with her at Luka Don\u010di\u0107's estate for the private interview, which is juicy drama.",
+   "post_title": "Malika Andrews confirms that Dave McMenamin, her husband, was indeed with her at Luka Don\u010di\u0107\u2019s estate while being given her granted private interview:",
+   "upvotes": 2364,
+   "url": "https://streamable.com/vfnoss",
+   "topic": "https://www.reddit.com/r/nba/comments/1yag7b8/malika_andrews_confirms_that_dave_mcmenamin_her",
+   "skipped": "same person: Malika Andrews was already in 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw) and no brain said this is clearly a different story"
+  },
+  {
+   "sub": "hockey",
+   "who": "Rick Tocchet",
+   "why": "A Flyers fan questions Tocchet on young players' ice time and his answer gets booed.",
+   "post_title": "A Flyers fan asks Tocchet why he isn't giving the young players more ice time, and his response is met with boos.",
+   "upvotes": 1252,
+   "url": "https://www.reddit.com/r/hockey/comments/1ybhbfx/a_flyers_fan_asks_tocchet_why_he_isnt_giving_the/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1ybhbfx/a_flyers_fan_asks_tocchet_why_he_isnt_giving_the",
+   "title": "Rick Tocchet Gets Asked To Prove His Team Likes Each Other",
+   "hook": "Fan asks Tocchet to prove it \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 34.7,
+       "reason": "the framer: Five panelists sit side by side on stage from column 4 to column 9. That is wider than a tall crop, so the shot is shown uncropped. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The title promises a fan confronting Tocchet and getting booed, but the fan and the boos never appear, the crop cuts Tocchet's face off for the back half, and the captions overlap into gibberish."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real, interesting moment, shot as distant shaky phone footage letterboxed into a thin band. Tocchet and the fan are specks, and the hook opens on a blurry wide shot of the stage.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real, interesting moment, shot as distant shaky phone footage letterboxed into a thin band. Tocchet and the fan are specks, and the hook opens on a blurry wide shot of the stage."
+  }
+ ],
+ "already_today": 3,
+ "pool": 118,
+ "already_posted": 8,
+ "refused_before": 5,
+ "shipped": 1
+}
