@@ -90,6 +90,10 @@ def snap(items: list[dict], words: list[dict],
     return out
 
 
+def _norm_who(who) -> str:
+    return re.sub(r"[^a-z0-9]+", "", str(who or "").lower())
+
+
 def plan(items, dur: float, offset: float = 0.0) -> list[dict]:
     """The cut-ins this cut can carry, on the cut's clock, each with the
     `secs` there is ROOM for (to the next cut-in or the end of the cut,
@@ -103,6 +107,12 @@ def plan(items, dur: float, offset: float = 0.0) -> list[dict]:
         if at < 1.0 or at + MIN_MOMENT > dur - 0.8:
             print(f"[cut-in] {r['who']!r} @{r['at']}: outside the cut "
                   "— not cut in", flush=True)
+            continue
+        if any(_norm_who(k["who"]) == _norm_who(r["who"]) for k in keep):
+            # ONE CUT-IN A PERSON (2026-12-03: Wilt was cut in twice, four
+            # seconds apart, the same play from two re-uploads)
+            print(f"[cut-in] {r['who']!r} @{r['at']}: already cut in — "
+                  "not again", flush=True)
             continue
         if any(abs(at - k["at"]) < GAP for k in keep):
             print(f"[cut-in] {r['who']!r} @{r['at']}: too close to the "
