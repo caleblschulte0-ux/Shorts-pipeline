@@ -814,6 +814,13 @@ def _dur(path: Path) -> float:
 # is the START: the payoff and its reaction are at the end.
 FRONT_MAX_S = 25.0
 CLIP_MAX_S = 40.0
+# ...unless the clip IS a list or a story that only makes sense whole
+# (operator, 2026-12-03, of Shaq naming his five centers: the 52-second
+# list was refused for running past CLIP_MAX_S, the author's window kept
+# only the last two names, and the clip opened on "One would be Bill
+# Russell" and jumped to the fifth). The brain says so (`whole`); a clip
+# with no montage after it may then run to WHOLE_MAX_S.
+WHOLE_MAX_S = 55.0
 # a sentence start this far past the cap is still taken; one later than
 # that would cut most of the clip away (a cheer with no words for 17s left
 # Gaudreau's kids 8 seconds), so the cut starts at the cap instead
@@ -877,7 +884,12 @@ Pick the FIRST and LAST sentence to keep:
 - Everything between them is kept, and it must run at most CAP seconds
   (last end - first start). Prefer a shorter, complete thought to a
   longer one with a loose end.
-Return ONLY JSON: {"first": <int>, "last": <int>, "why": "<one line>"}"""
+- A LIST ("my top five", "three reasons") or a story is kept WHOLE: never
+  start partway through it, never skip its middle. When it only fits in
+  more than CAP seconds, set "whole": true and it may run to WHOLE
+  seconds; never cut a list down to its last items.
+Return ONLY JSON: {"first": <int>, "last": <int>, "whole": <bool>,
+"why": "<one line>"}"""
 
 
 def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
@@ -888,24 +900,38 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
     if len(sents) < 2:
         return edit
     cap = FRONT_MAX_S if edit.get("outro") else CLIP_MAX_S
+    big = cap if edit.get("outro") else WHOLE_MAX_S
     o = edit.get("outro") or {}
     after = (f"a montage of {o.get('shows') or o.get('who')}" if o
              else "nothing (the clip is the whole video)")
     cut = edit.get("cut") or {}
     user = (f"TITLE: {c.get('post_title')}\nAFTER THE CLIP: {after}\n"
-            f"CAP: {cap:.0f} seconds\nTHE AUTHOR'S WINDOW: "
+            f"CAP: {cap:.0f} seconds\nWHOLE: {big:.0f} seconds\n"
+            f"THE AUTHOR'S WINDOW: "
             f"{float(cut.get('start') or 0):.1f}-"
             f"{float(cut.get('end') or dur):.1f}s\n\n"
             + "\n".join(f"[{i}] [{x['s']:.1f}-{x['e']:.1f}] {x['text']}"
                         for i, x in enumerate(sents)))
-    got = _brain(user, THOUGHT_SYSTEM) or {}
-    try:
-        a, b = int(got["first"]), int(got["last"])
-    except (KeyError, TypeError, ValueError):
-        return edit
-    if not (0 <= a <= b < len(sents)) or \
-            sents[b]["e"] - sents[a]["s"] > cap + 1.0:
+    got, a, b = {}, -1, -1
+    for _ in range(2):
+        # an answer past its cap is sent back once with its own length,
+        # instead of silently keeping the author's window
+        got = _brain(user, THOUGHT_SYSTEM) or {}
+        try:
+            a, b = int(got["first"]), int(got["last"])
+        except (KeyError, TypeError, ValueError):
+            return edit
+        limit = big if got.get("whole") is True else cap
+        if 0 <= a <= b < len(sents) and \
+                sents[b]["e"] - sents[a]["s"] <= limit + 1.0:
+            break
         print(f"[cut] whole thought refused: {got}", flush=True)
+        if not (0 <= a <= b < len(sents)):
+            return edit
+        user += (f"\n\nYOUR ANSWER [{a}]-[{b}] RUNS "
+                 f"{sents[b]['e'] - sents[a]['s']:.0f}s, over "
+                 f"{limit:.0f}s. Answer again within the limit.")
+    else:
         return edit
     lo = max(0.0, sents[a]["s"] - 0.25)
     if a:

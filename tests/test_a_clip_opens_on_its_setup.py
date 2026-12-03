@@ -142,6 +142,23 @@ class TheRunUsesIt(unittest.TestCase):
                         body.index("broll(c, words"))
 
 
+class AShortStaysUnderAMinute(unittest.TestCase):
+    def test_a_setup_that_would_run_past_a_minute_is_skipped(self):
+        words = _words(SHAQ)
+        called = []
+        ask = lambda u, s: {"setup": [0, 0], "closer": None, "why": "x"}
+        orig = ss.render
+        ss.render = lambda *a, **k: called.append(1) or None
+        try:
+            out = ss.splice("t", Path("raw.mp4"), words, 120.0,
+                            {"cut": {"start": 9.5, "end": 9.5 + ss.TOTAL_MAX_S}},
+                            Path(tempfile.mkdtemp()), ask, _sentences)
+        finally:
+            ss.render = orig
+        self.assertEqual(called, [])
+        self.assertEqual(out[0], Path("raw.mp4"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

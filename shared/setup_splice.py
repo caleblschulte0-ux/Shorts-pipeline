@@ -26,6 +26,7 @@ from pathlib import Path
 
 PIECE_MAX_S = 7.0       # a setup or a closer is a line or two, not a scene
 PAD_S = 0.15
+TOTAL_MAX_S = 59.0      # a Short with its setup and closer stays under a minute
 
 SYSTEM = """You make sports clips for strangers scrolling Shorts. You get
 the post's title, the numbered sentences [i] [start-end] of the WHOLE
@@ -46,7 +47,11 @@ fixes it, name it:
   seconds.
 - closer: sentences after the window that land it, played LAST, at most
   7 seconds.
-Never a sentence inside the window. Never one that changes what the clip
+A setup FRAMES what follows; it never starts a list or a story whose
+middle the window skips ("here's my list. One would be Bill Russell"
+in front of the fifth name is worse than no setup: end the setup before
+the first item, or answer null). Never a sentence inside the window.
+Never one that changes what the clip
 says or puts words in a different context. A good clip that is a bit hard
 to explain is still a good clip: answer null and it plays as it is.
 Return ONLY JSON: {"setup": [first, last] or null, "closer": [first,
@@ -241,6 +246,10 @@ def splice(title: str, raw: Path, words: list[dict], dur: float,
                   flush=True)
         return raw, words, dur, edit
     spans = pieces(p, lo, hi, dur)
+    if sum(e - s for s, e in spans) > TOTAL_MAX_S:
+        print(f"[setup] skipped: the cut with its setup would run past "
+              f"{TOTAL_MAX_S:.0f}s", flush=True)
+        return raw, words, dur, edit
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     out = render(raw, spans, work / f"{Path(raw).stem}_spliced.mp4")
