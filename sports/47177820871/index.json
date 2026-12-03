@@ -1,0 +1,122 @@
+[
+ {
+  "sub": "youtube",
+  "who": "Shaquille",
+  "why": "named by the operator",
+  "post_title": "Shaq isn't basketball's best center of all time? \ud83e\udd14 #shorts",
+  "upvotes": 0,
+  "url": "https://www.youtube.com/watch?v=pybG5k_Nzpg",
+  "permalink": "https://www.youtube.com/watch?v=pybG5k_Nzpg",
+  "meta": {
+   "title": "Shaquille: Shaq Loses It When Told He's Only The Fifth Best Center Ever",
+   "hook": "Shaq told he's only the fifth best center \ud83d\ude33",
+   "caption": "Shaq can't believe he's being ranked fifth among centers and demands to know who's ahead of him.",
+   "cta": "Where does Shaq actually rank among centers? \ud83d\udc47",
+   "hashtags": [
+    "shaquilleoneal",
+    "shaq",
+    "nba",
+    "centers",
+    "gotat",
+    "basketball",
+    "sports"
+   ],
+   "series": "argument",
+   "edit": {
+    "mood": "",
+    "mood_at": 0.0,
+    "complete": true,
+    "moves": [
+     {
+      "move": "zoom",
+      "at": 8.2
+     }
+    ],
+    "broll": [
+     {
+      "who": "Wilt Chamberlain",
+      "look": "Wilt Chamberlain scoring 100 points game highlights",
+      "at": 26.5,
+      "said": "Chamberlain"
+     },
+     {
+      "who": "Kareem Abdul-Jabbar",
+      "look": "Kareem Abdul-Jabbar skyhook Lakers playing",
+      "at": 16.6,
+      "said": "Kareem"
+     },
+     {
+      "who": "Wilt Chamberlain",
+      "look": "Wilt Chamberlain 100 point game Warriors",
+      "at": 22.2,
+      "said": "Will"
+     },
+     {
+      "who": "Shaquille O'Neal",
+      "look": "Shaquille O'Neal dunk Lakers dominant",
+      "at": 35.0,
+      "said": "most dominant player"
+     }
+    ],
+    "cut": {
+     "start": 2.93,
+     "end": 38.84
+    },
+    "show": [
+     {
+      "thing": "Wilt's 100-point game",
+      "kind": "thing",
+      "at": 28.48,
+      "look": "Wilt Chamberlain 100 points scoreboard 1962 photo",
+      "about": "Wilt Chamberlain"
+     }
+    ],
+    "music": false
+   }
+  },
+  "hook": "Shaq told he's only the fifth best center \ud83d\ude33",
+  "ledger": {
+   "moves": [
+    "zoom@5.27"
+   ],
+   "mood": null,
+   "shot_plan": {
+    "layout": "two_shot",
+    "reason": "two conversation faces fit one deliberate wide crop",
+    "shots": [
+     {
+      "mode": "two_shot",
+      "reason": "two conversation faces fit one deliberate wide crop"
+     }
+    ],
+    "n_subjects": 3,
+    "face_bands": [
+     [
+      0.491,
+      0.856
+     ],
+     [
+      0.021,
+      0.506
+     ]
+    ]
+   },
+   "outro": null,
+   "cut_in": [
+    "Kareem Abdul-Jabbar@15.21",
+    "Wilt Chamberlain@19.43",
+    "Wilt Chamberlain@23.23",
+    "Shaquille O'Neal@31.53"
+   ],
+   "cut_in_s": 10.0,
+   "shown": [
+    "Wilt's 100-point game@25.55"
+   ],
+   "music": [],
+   "own_captions": true,
+   "talking": true
+  },
+  "songs": [],
+  "file": "01_shaquille.mp4"
+ }
+]
