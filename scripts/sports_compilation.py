@@ -226,7 +226,9 @@ def recut_picks(meta: dict, pool: list[dict] | None = None) -> list[dict]:
             continue
         out.append(dict(src, sub=c.get("sub"), upvotes=c.get("upvotes"),
                         post_title=c.get("post_title"),
-                        permalink=c.get("permalink"), label=c.get("label"),
+                        permalink=c.get("permalink"),
+                        label=_YEAR_PAD.sub("", str(c.get("label") or ""))
+                        .strip(" ,-"),
                         url=url, media=media or ""))
     return out
 
