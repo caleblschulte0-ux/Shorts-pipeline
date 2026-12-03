@@ -226,12 +226,12 @@ def shot2():
     s.data.reach("R", lambda t: door.matrix_world @ Vector((0.2, -0.03, -0.3)), s.T(0.04), s.T(t_open + 0.07), back=0.3)
     pk = backpack("backpack in the bin", "#2E6B4A"); _put(pk, (hp.x + 0.18, by - 0.2, bz0 + 0.01), 10.0, 0.9)
     pb = power_bank("power bank", glow=True); pb.rotation_mode = 'XYZ'; pb.rotation_euler = (RAD(-10), 0, RAD(_to_lens(s, (hp.x, by, bz0))))
-    pbl = Vector((hp.x + 0.12, by - 0.33, bz0 + 0.16)); pb.location = pbl
+    pbl = Vector((hp.x + 0.24, by - 0.33, bz0 + 0.16)); pb.location = pbl             # the judge, polish 1: his head sat over the bin; the bank is out past his hand
     for f in range(1, s.NF + 1):                             # it swells: a lithium cell going into runaway
         tt = (f - 1) / D.FPS; u = max(0.0, min(1.0, (tt - s.T(0.28)) / max(1e-6, s.T(0.8) - s.T(0.28))))
         k_ = 2.4; pb.scale = (k_ * (1.0 + 0.5 * u), k_ * (1.0 + 2.2 * u), k_ * (1.0 + 0.2 * u)); pb.keyframe_insert("scale", frame=f)
         pb.location = pbl + Vector((0.004 * math.sin(tt * 90) * u, 0, 0)); pb.keyframe_insert("location", frame=f)
-    s.kit("smoke_column", base=tuple(pbl + Vector((0, 0, 0.12))), w=0.22, h=0.6, lean=(0.3, 0.0), dens=6.0, seed=7.0, col=(0.5, 0.5, 0.52), keys=[(0.0, 0.0), (s.T(0.3), 0.0), (s.T(0.45), 0.7), (s.T(1.0), 1.0)])
+    s.kit("smoke_column", base=tuple(pbl + Vector((0, 0, 0.1))), w=0.4, h=0.9, lean=(0.5, 0.0), dens=14.0, seed=7.0, col=(0.16, 0.16, 0.17), keys=[(0.0, 0.0), (s.T(0.24), 0.0), (s.T(0.4), 0.8), (s.T(1.0), 1.0)])     # dark smoke on a white cabin: grey on white did not read (polish 1)
     s.glow(pbl + Vector((0.05, -0.18, 0.1)), power=7.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.0), (0.3, 0.0), (0.6, 0.6), (0.85, 1.0), (1.0, 1.0)], r=0.06, name="cell glow")
     s.act([(0.02, "look", door), (0.05, "happy"), (t_open + 0.06, "look", pb), (0.36, "face", "surprised"), (0.5, "whoa"), (0.56, "alarmed"), (0.64, "step", (-0.08, -0.14)), (0.82, "look", "lens"), (0.88, "worried")])
     s.happens("in a bright airliner cabin while people board, he lifts an overhead bin door; on the lip of the bin, on a green backpack, a black phone battery pack swells up fat, glows orange along its seam and puffs grey smoke, and he snatches his hand back", _meshes(pb) + _meshes(pk)[:3] + _meshes(door), 0.2, 0.95, moves=_meshes(pb) + _meshes(door))
@@ -241,7 +241,7 @@ def shot2():
 def shot3():
     """the apron at night: the airliner side-on with its door open and a yellow slide down from it, orange fire and
     smoke over its tail; passengers come down the slide one after another and he pulls each one up off the bottom"""
-    s = D.Shot(globals(), "night_apron_slide"); s.sky("dusk", sun_az=40)
+    s = D.Shot(globals(), "night_apron_slide"); s.sky("night", sun_az=40)          # the judge, polish 1: "dusk" read as daylight
     K.box("apron", (0, 6, -0.02), (80, 60, 0.04), FX.ph_mat("concrete_floor_02", scale=2.0, tint="#7C7F84", name="apron concrete"), bev=0.0)
     ln = _mat("apron line yellow", "#E0B22A", rough=0.6)
     for k in range(-6, 7): K.box("apron line", (k * 2.2, 1.6, 0.002), (1.2, 0.08, 0.004), ln, bev=0.0)
@@ -264,19 +264,22 @@ def shot3():
     for x, y in ((-3.0, -2.5), (3.5, -2.0)): s.glow(Vector((x, y, 3.0)), power=900.0, col=(0.95, 0.97, 1.0), r=0.5, name="apron flood light")
     rnd = random.Random(5); shirts = ("#E0B030", "#3A7BD5", "#C8372D", "#7A3B8F")
     people = []
-    for k in range(4):
-        pr = person(f"passenger {k}", shirts[k], skin=("#C99A7A", "#8A5A3C", "#E3B594", "#B07A55")[k], hair=("#2A1C14", "#111111", "#6B4A2A", "#B58A3C")[k]); pr.rotation_mode = 'XYZ'
-        t0 = 0.06 + 0.2 * k; t1 = t0 + 0.1; t2 = t1 + 0.08
+    shirts = ("#E0B030", "#3A7BD5", "#C8372D", "#7A3B8F", "#2E8B57", "#E07A30", "#5C6B7A", "#D04A80")
+    skins = ("#C99A7A", "#8A5A3C", "#E3B594", "#B07A55"); hairs = ("#2A1C14", "#111111", "#6B4A2A", "#B58A3C")
+    for k in range(8):                                        # the judge, polish 1: two idle figures by an empty slide; now a stream, one every beat
+        pr = person(f"passenger {k}", shirts[k], skin=skins[k % 4], hair=hairs[(k + 1) % 4]); pr.rotation_mode = 'XYZ'
+        t0 = 0.02 + 0.105 * k; t1 = t0 + 0.09; t2 = t1 + 0.06
         side = 1 if k % 2 else -1
         off = foot + Vector((0.55 * side + 0.25, -0.15, 0))
-        s.move(pr, [(0.0, tuple(top), (-70, 0, 180)), (t0, tuple(top), (-70, 0, 180)), (t1, tuple(foot + Vector((0, 0, 0.05))), (-70, 0, 180)), (t2, tuple(foot + Vector((0.25, -0.15, 0))), (0, 0, 180 - 30 * side)), (1.0, tuple(off + Vector((0.6 * side, -0.6, 0))), (0, 0, 180 - 60 * side))], ease=False)
+        run = foot + Vector((-1.4 - 0.5 * k, 1.3 + 0.12 * (k % 2), 0))     # off the slide and away under the wing, a line that grows: the headcount
+        s.move(pr, [(0.0, tuple(top), (-70, 0, 180)), (t0, tuple(top), (-70, 0, 180)), (t1, tuple(foot + Vector((0, 0, 0.05))), (-70, 0, 180)), (t2, tuple(foot + Vector((0.25, -0.15, 0))), (0, 0, 180 - 30 * side)), (min(1.0, t2 + 0.22), tuple(run), (0, 0, 90)), (1.0, tuple(run), (0, 0, 180))], ease=False)
         s.appear(pr, t0 - 0.01); people.append((pr, t1))
-    for k, (pr, t1) in enumerate(people[:3]):                 # he takes each one by the hand at the bottom
+    for k, (pr, t1) in enumerate(people[:8]):                 # he takes each one by the hand at the bottom
         hand = (pr.matrix_world @ Vector((0.19, 0, 0.5)))
         def at_hand(t, pr=pr): bpy.context.view_layer.update(); return pr.matrix_world @ Vector((0.19, 0, 0.5))
-        s.data.reach("R", at_hand, s.T(t1 - 0.02), s.T(t1 + 0.07), back=0.2)
-    s.act([(0.02, "look", sl), (0.04, "determined"), (0.2, "look", people[0][0]), (0.4, "look", people[1][0]), (0.6, "look", people[2][0]), (0.8, "look", tail), (0.86, "worried")])
-    s.happens("on a dark airport apron, an airliner stands side-on with its door open and a yellow escape slide down from it while fire and black smoke pour off its tail; passengers come down the slide one after another and he takes each one by the hand at the bottom and pulls them clear", _meshes(sl) + [p for p, _ in people] + fr["objects"], 0.05, 0.95, moves=sum((_meshes(p)[:3] for p, _ in people), []))
+        s.data.reach("R", at_hand, s.T(t1 - 0.01), s.T(t1 + 0.06), back=0.03)
+    s.act([(0.02, "look", sl), (0.04, "determined"), (0.3, "look", people[2][0]), (0.55, "look", people[4][0]), (0.8, "look", people[6][0]), (0.9, "look", "lens"), (0.92, "worried")])
+    s.happens("on a dark airport apron, an airliner stands side-on with its door open and a yellow escape slide down from it while fire and black smoke pour off its tail; eight passengers come down the slide one after another and he takes each one by the hand at the bottom and pulls them clear", _meshes(sl) + [p for p, _ in people] + fr["objects"], 0.05, 0.95, moves=sum((_meshes(p)[:3] for p, _ in people), []))
     return s.done()
 
 
@@ -287,15 +290,26 @@ def shot4():
     K.box("apron", (0, 8, -0.02), (90, 70, 0.04), FX.ph_mat("asphalt_02", scale=2.4, name="apron asphalt"), bev=0.0)
     s.hero(u=0.3, height=0.3, face_v=0.45, cam_h=0.6)
     hp = s.hand_point("R", "out", 0.0)
-    al = airliner("burned airliner", burned=1.0, door=False); r = al["root"]
+    al = airliner("burned airliner", burned=0.0, door=False); r = al["root"]     # the judge, polish 1: the livery went white to black; it is the same white jet, burning
+    fus = al["parts"][0]                                     # the char creeps from the tail to the nose: a black skin over the white, grown along it
+    creep = _E("char creep", parent=r, loc=(-LEN / 2 - 0.05, 0, 0))
+    char = fus.copy(); char.data = fus.data.copy(); char.name = "char skin"; bpy.context.collection.objects.link(char)
+    char.data.materials.clear(); char.data.materials.append(_mat("char black", "#141110", rough=0.95))
+    char.parent = creep; char.location = (LEN / 2 + 0.05, 0, 0); char.scale = (1.0, 1.02, 1.02)
+    for f in range(1, s.NF + 1):
+        u = max(0.0, min(1.0, ((f - 1) / D.FPS - s.T(0.04)) / max(1e-6, s.T(0.78) - s.T(0.04))))
+        creep.scale = (0.04 + 0.96 * u, 1.0, 1.0); creep.keyframe_insert("scale", frame=f)
     holes = []; hm = _mat("hole black", "#050505", rough=1.0); ember = _mat("hole ember", "#FF6A1A", rough=0.6, emit=6.0)
     for k in range(9):                                       # built on the plane at the origin, THEN the plane is stood in place
         x = -LEN / 2 + 2.0 + k * 1.1
         o = K.sph("roof hole", (x, 0.0, R * 0.93), 1.0, hm, scale=(0.42, 0.5, 0.2), parent=r, seg=16, ring=8); holes.append(o)
         K.sph("hole rim", (x, 0.0, R * 0.9), 1.0, ember, scale=(0.46, 0.54, 0.16), parent=r, seg=16, ring=8)
-        s.appear(o, 0.05 + 0.05 * k)
+        s.appear(o, 0.06 + 0.075 * k)                           # tail first, as the char reaches it
     _put(r, (4.0, 11.0, al["gear_h"]), 200.0)
     bpy.context.view_layer.update()
+    for k in range(0, 9, 2):                                 # a fire opens in each hole as it burns through, the roof alight along its length
+        tk = 0.06 + 0.075 * k; fp = r.matrix_world @ Vector((-LEN / 2 + 2.0 + k * 1.1, 0, R + 0.05))
+        s.kit("fire", base=tuple(fp), w=1.1, h=1.0, smoke=4.0, lean=(0.3, 0.1), seed=30.0 + k, power=900.0, keys=[(0.0, 0.0), (s.T(tk), 0.0), (s.T(tk + 0.06), 1.0), (s.T(1.0), 0.8)])
     last = r.matrix_world @ Vector((LEN / 2 - 2.5, 0, R + 0.1))
     fr = s.kit("fire", base=tuple(last), w=1.6, h=1.2, smoke=6.0, lean=(0.3, 0.1), seed=11.0, power=1200.0, keys=[(0.0, 1.0), (s.T(0.35), 1.0), (s.T(0.7), 0.3), (s.T(0.95), 0.0)])
     s.kit("smoke_column", base=tuple(r.matrix_world @ Vector((0, 0, R + 0.4))), w=3.0, h=10.0, lean=(0.4, 0.1), dens=1.6, seed=8.0, col=(0.2, 0.19, 0.18))
@@ -305,9 +319,11 @@ def shot4():
     for k in range(7): K.capsule("fire hose", (hp.x - 0.1 - 0.35 * k, hp.y + 0.1 - 0.25 * k, 0.03), (hp.x - 0.45 - 0.35 * k, hp.y - 0.15 - 0.25 * k, 0.03), 0.035, hose, seg=8)
     gun.rotation_mode = 'XYZ'; gun.rotation_euler = (RAD(20), 0, RAD(_to_lens(s, last) + 180))
     s.handle(gun, [(0.0, "out"), (1.0, "out")], side="R", back=None, under=0.0)
-    foam = _mat("foam white", "#F4F6F8", rough=0.5, emit=0.3)
-    for k in range(5):
-        s.debris(hp + Vector((0.1, 0.2, 0.05)), 40, 0.12 + 0.12 * k, foam, speed=4.5, size=(0.015, 0.04), seed=20 + k, spread=0.15, up=1.4, ground_z=0.0)
+    water = _mat("hose water", "#CFE6F5", rough=0.15, emit=0.6)    # the judge, polish 1: white flakes read as confetti; a solid arc of water does not
+    a0 = hp + (last - hp).normalized() * 0.3 + Vector((0, 0, 0.05)); NS = 24; prev = a0
+    for k in range(1, NS + 1):
+        u = k / NS; q = a0.lerp(last, u) + Vector((0, 0, 0.9 * 4 * u * (1 - u)))
+        c = K.capsule("water jet", tuple(prev), tuple(q), 0.04 + 0.12 * u, water, seg=8); s.appear(c, 0.08 + 0.004 * k); prev = q
     s.act([(0.02, "look", last), (0.04, "determined"), (0.4, "face", "determined"), (0.7, "look", r), (0.74, "sad"), (0.86, "look", "lens"), (0.9, "face", "sad")])
     s.happens("on an airport apron at dawn the burned shell of an airliner smokes, its roof holed black along its whole length and the last flames on it; he braces a red fire hose and aims its nozzle, and arcs of white foam fly onto the plane", holes + _meshes(r)[:3] + _meshes(gun), 0.05, 0.95, moves=_meshes(gun) + holes)
     return s.done()
@@ -333,13 +349,18 @@ def shot5():
     pk = backpack("his backpack", "#B23A2E"); _put(pk, (hp.x + 0.27, hp.y + 0.3, hp.z + 0.01), _to_lens(s, hp) + 20, 1.0)
     sign, _ = _board("rule sign", ["NO POWER BANKS", "IN OVERHEAD BINS"], w=0.9, h=0.24, sizes=[0.075, 0.06], col="#FFD23A", ink="#141414", th=0.02)
     sp = s.air(0.56, 0.8, (s.see(Vector((hp.x + 0.6, hp.y + 0.6, 1.3)))[2])); _put(sign, tuple(sp), _to_lens(s, sp))
-    pb = power_bank("his power bank", glow=True); pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, 0, RAD(_to_lens(s, hp))); pb.scale = (2.2,) * 3
+    pb = power_bank("his power bank", glow=True); pb.rotation_mode = 'XYZ'; pb.rotation_euler = (0, 0, RAD(_to_lens(s, hp))); pb.scale = (1.7,) * 3
     pb.location = (hp.x + 0.27, hp.y + 0.3, hp.z + 0.12)
-    t_take = 0.28
-    s.handle(pb, [(0.0, (hp.x + 0.27, hp.y + 0.3, hp.z + 0.12)), (t_take, (hp.x + 0.27, hp.y + 0.3, hp.z + 0.12)), (0.48, "show"), (1.0, "show")], side="R", back=None, under=0.0)
-    s.glow(Vector((hp.x + 0.15, hp.y - 0.15, hp.z + 0.35)), power=14.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.0), (0.5, 0.0), (0.7, 1.0), (1.0, 1.0)], r=0.05, name="hot in his hand")
-    s.act([(0.02, "look", pk), (0.05, "face", "wry"), (t_take - 0.04, "look", pb), (0.5, "look", pb), (0.6, "surprised"), (0.72, "look", "lens"), (0.78, "worried")])
-    s.happens("at an airport security lane under a yellow sign reading NO POWER BANKS IN OVERHEAD BINS, he pulls a black power bank out of his red backpack in a grey tray and holds it up; a thin orange glow runs along its seam", _meshes(pb) + _meshes(sign)[:3] + _meshes(pk)[:2], 0.3, 0.95, moves=_meshes(pb))
+    bin_c = Vector((hp.x + 0.44, hp.y + 0.22, hp.z))           # the judge, polish 1: he held it over his own face; now he drops it in a bin under the sign
+    rb = _mat("surrender bin red", "#C2271F", rough=0.45)
+    for (dx, dy, sx, sy) in ((0, -0.1, 0.22, 0.012), (0, 0.1, 0.22, 0.012), (-0.11, 0, 0.012, 0.2), (0.11, 0, 0.012, 0.2)): K.box("surrender bin wall", (bin_c.x + dx, bin_c.y + dy, bin_c.z + 0.08), (sx, sy, 0.16), rb, bev=0.004)
+    K.box("surrender bin floor", (bin_c.x, bin_c.y, bin_c.z + 0.005), (0.22, 0.2, 0.01), rb, bev=0.003)
+    t_take = 0.24
+    V = Vector                                               # a world point is a Vector: a tuple is read as shares of his arm (that is why the bank never left his face)
+    s.handle(pb, [(0.0, V((hp.x + 0.27, hp.y + 0.3, hp.z + 0.12))), (t_take, V((hp.x + 0.27, hp.y + 0.3, hp.z + 0.12))), (0.44, "out"), (0.58, "out"), (0.72, bin_c + V((0, 0, 0.22))), (0.8, bin_c + V((0, 0, 0.06)))], side="R", back=0.3, under=0.0)
+    s.glow(Vector((hp.x + 0.15, hp.y - 0.15, hp.z + 0.3)), power=14.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.0), (0.4, 0.0), (0.55, 1.0), (0.7, 0.0), (1.0, 0.0)], r=0.05, name="hot in his hand")
+    s.act([(0.02, "look", pk), (0.05, "face", "wry"), (t_take - 0.04, "look", pb), (0.46, "look", pb), (0.5, "surprised"), (0.62, "look", bin_c), (0.82, "look", "lens"), (0.86, "worried")])
+    s.happens("at an airport security lane under a yellow sign reading NO POWER BANKS IN OVERHEAD BINS, he pulls a black power bank out of his red backpack in a grey tray, sees a thin orange glow run along its seam, and drops it into a red bin on the belt", _meshes(pb) + _meshes(sign)[:3] + _meshes(pk)[:2], 0.3, 0.95, moves=_meshes(pb))
     return s.done()
 
 
