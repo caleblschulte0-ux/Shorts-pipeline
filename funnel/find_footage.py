@@ -343,13 +343,42 @@ def _wide_first(got, who: str):
     yield from tall
 
 
+#: ANY PLAY OF THEIRS (operator, 2026-12-03, of Shaq naming five centers
+#: and none shown: "any video of the mentioned players playing is all
+#: that's needed"). A named player's cut-in asked for "Patrick Ewing Knicks
+#: dunk" and "David Robinson spin move", and the judge, unable to tell a
+#: face at broadcast distance or find that exact play, refused every reel.
+#: When a person is only NAMED, the reel's TITLE says whose plays they are
+#: and the frames only have to be the game.
+PLAY_LOOK = ("a play in a real game, start to finish (any play: whose it "
+             "is, the video's title already says)")
+
+
+def surname(who: str) -> str:
+    """The word a highlight reel of `who` is titled with: the last word of
+    their name (the first two words of `who`, which may go on with a
+    team), or a team's own last word."""
+    ws = [w for w in re.findall(r"[A-Za-z][A-Za-z.'-]+", str(who or ""))]
+    name = ws[:2] if len(ws) >= 2 else ws
+    return name[-1] if name else ""
+
+
+def any_play(who: str, **kw) -> dict | None:
+    """`find` for ANY game footage of `who`: reels titled with their name,
+    frames judged only on being the game."""
+    return find(who, PLAY_LOOK, titled_with=[surname(who)], **kw)
+
+
 def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
          work: Path | str = ".", title: str = "",
-         avoid: list[dict] | None = None, context: str = "") -> dict | None:
+         avoid: list[dict] | None = None, context: str = "",
+         titled_with: list[str] | None = None) -> dict | None:
     """A CHECKED cut of footage showing `look` (who it is of: `who`):
     {"path", "url", "title", "from_s"}, or None. Never raises. `avoid`
     are cuts this video already shows ({"url", "from_s"}): never the same
-    shot twice (Skattebo's two cut-ins, 2026-10-28, were one play)."""
+    shot twice (Skattebo's two cut-ins, 2026-10-28, were one play).
+    `titled_with`: only reels whose title has every one of these words,
+    searched by name alone (`any_play`)."""
     who = str(who or "").strip()
     look = str(look or "").strip() or who
     if not who:
@@ -359,9 +388,13 @@ def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
     try:
         from funnel import hot_clips
         seen, cands = set(), []
-        for q in queries(who, look):
+        qs = ([f"{who} highlights", f"{who} best plays"] if titled_with
+              else queries(who, look))
+        for q in qs:
             for v in hot_clips.youtube(q, days=365 * YEARS, n=CANDIDATES,
                                        max_s=MAX_S):
+                if titled_with and not titled(v.get("title"), titled_with):
+                    continue
                 if v["url"] not in seen and not is_talk(v.get("title")):
                     seen.add(v["url"])
                     cands.append(v)
