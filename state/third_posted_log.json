@@ -24411,13 +24411,58 @@
       "banger": 0.4
     },
     "clip-20261203-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-325a03dba4f337e9",
-      "streamer": "marlon",
+      "url": "https://youtube.com/shorts/eFh6Z8pcNPI",
       "title": "Marlon makes junior pay for eating junk food",
       "kind": "story",
-      "ts": "2026-12-03T11:46:22.231618+00:00",
+      "ts": "2026-12-03T11:46:34.705795+00:00",
+      "uploaded_at": "2026-12-03T11:46:34.705810+00:00",
+      "publish_at": "2026-12-03T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-marlon-makes-junior-pay-for-eating-junk-food-c8a0e09a",
+        "tiktok": "queued for 2026-12-03T17:00:00Z"
+      },
+      "story_key": "story-325a03dba4f337e9",
+      "member_keys": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "streamer": "marlon",
+      "who": [
+        "marlon"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 45.5,
+      "narrative_score": 0,
+      "narrative_summary": "Marlon rants at his junior for eating junk food after five months of training, then makes him pay for it with an extra lap and 100 push-ups.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-richinspiringnightingaleanele-gby2mwvn8fps_vdn": {
+      "source_url": "https://www.twitch.tv/detention/clip/RichInspiringNightingaleANELE-GbY2mWvN8FpS_vdN",
+      "streamer": "detention",
+      "title": "tyler1 big dono",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (champ select, donation alert, no visible)",
+      "ts": "2026-12-03T11:47:38.368526+00:00"
+    },
+    "clip-20261203-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tminnzy/clip/VibrantNimbleWaterYee-aH3xBYrZGykbjCwi",
+      "story_key": null,
+      "streamer": "tminnzy",
+      "title": "Tminnzy Hits The Bench Press And Won't Stop Yelling \"Squeeze\" \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-03T11:52:11.295405+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
