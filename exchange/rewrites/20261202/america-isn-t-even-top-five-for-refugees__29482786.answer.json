@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-isn-t-even-top-five-for-refugees__29482786",
+  "slug": "america-isn-t-even-top-five-for-refugees",
+  "by": "chatgpt",
+  "written_at": "2026-12-03T12:19:16.898Z",
+  "title": "Germany Hosts The Most Refugees, Not America",
+  "hook": "America is not even among the five biggest refugee hosts.",
+  "closing": "The ranking shows which countries carry the largest refugee-hosting load.",
+  "question": "Did you expect Germany to lead?",
+  "segments": [
+    {
+      "topic": "Refugees Worldwide",
+      "say": "The world hosts 28,461,306 refugees. That total reveals the scale countries must absorb."
+    },
+    {
+      "topic": "Refugees Germany",
+      "say": "Germany hosts 2,655,191 refugees. That puts it first among the listed countries."
+    },
+    {
+      "topic": "Refugees Germany Rise",
+      "say": "Germany rose to 2,655,191 refugees. Its climb explains why it now leads."
+    },
+    {
+      "topic": "Refugees America",
+      "say": "The United States hosts 457,647 refugees. That leaves America outside the listed top five."
+    }
+  ]
+}
