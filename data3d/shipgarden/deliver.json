@@ -1,11 +1,11 @@
 {
   "deliver": false,
-  "why": "57 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "57 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Open on the finished shot: the bow resting on the lawn beside a small house, from frame one",
-    "seg2: Data asleep in bed with the bow in the window, the doorbell rings, he wakes and pulls back the curtain to find the ship",
-    "seg1: frame the house in the shot as the bow climbs the lawn and stops metres from it",
-    "Closing: Data cranks the winch and the cable pulls the ship back into the water",
-    "Remove or un-mirror the hull text and drop the half-hidden wall sign"
+    "seg2: show the hull filling the bedroom window beside the sleeper, and make Data the neighbour ringing and pounding the doorbell in one arc",
+    "seg2: remove or fully frame the cropped red signage",
+    "seg1: have Data react causally, e.g. bracing against the shed or being shoved back by the bow wave, or cut him and let the ship plow a furrow up the lawn to the house",
+    "Closing: Data cranks the winch and the hull visibly slides back into the water while the cable pulls taut",
+    "Give the hull container stacks and a bridge, and put the house in the same shot for scale"
   ]
 }

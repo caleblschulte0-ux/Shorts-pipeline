@@ -2,42 +2,42 @@
   "score": 57,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
+    "hook": 3,
     "data_demo": 2,
-    "mascot": 2,
+    "mascot": 1,
     "craft": 2,
     "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: seg2:start-end Data just stands in an empty room gesturing beside a curtain. No sleeper, no doorbell, no bit. payoff@-1.8/-0.4 he stands next to the winch and never pulls it; seg1 he stands on the lawn while the ship approaches behind him.",
-    "unreadable: hook@0.3 and seg2:mid/end: the wall sign behind the window reads 'S..TEN' because the blue curtain covers it. seg1:start-end: the hull lettering on the left bow is mirrored ('N\u018eTZ\u018eN') and can't be read."
+    "decorative_mascot: Apart from seg0, where Data acts as the dozing officer, he stands beside the action: he sprinkles seed while the ship arrives (seg1:start-end), gestures by the bed without waking anyone or ringing a doorbell (seg2:start-end), and grins next to an idle winch while the ship sits off-frame (payoff@-1.8/-0.4).",
+    "unreadable: In seg2:start/mid/end, red signage in the bedroom window is cut by the window frame and curtain to just \"SA\", so a viewer cannot read what it says."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All scenes are consistent 3D renders on topic (bridge, red cargo ship, lawn, quay); hook@0.3 room is odd but not stock/AI junk."
+      "evidence": "All imagery is rendered 3D scene art on topic (ship hull, shed, bridge, bedroom, quay); no stock/AI photos (hook@1.5, seg1:mid)."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "seg2:start-end Data just stands in an empty room gesturing beside a curtain. No sleeper, no doorbell, no bit. payoff@-1.8/-0.4 he stands next to the winch and never pulls it; seg1 he stands on the lawn while the ship approaches behind him."
+      "evidence": "Apart from seg0, where Data acts as the dozing officer, he stands beside the action: he sprinkles seed while the ship arrives (seg1:start-end), gestures by the bed without waking anyone or ringing a doorbell (seg2:start-end), and grins next to an idle winch while the ship sits off-frame (payoff@-1.8/-0.4)."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background; this story has no stat cards."
+      "evidence": "No number cards; every beat is a staged scene (seg0:mid bridge, seg2:mid bedroom)."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s 0.0, though the seg2 room shots (16.4-19.0s) are nearly the same framing as the hook room with only Data's arm changing."
+      "evidence": "Measured longest_static_s 0.0 and max_frozen_run 4; seg1 ship advances and seg0 alarm light changes. seg2 is nearly identical across start/mid/end, but the Zs and Data's arm still move."
     },
     "empty_void": {
       "present": false,
-      "evidence": "No dark voids (dark_fraction 0.0). The seg2 room is sparse, but the wall, window and floor fill the frame."
+      "evidence": "dark_fraction 0.0; every frame uses the full composition. The payoff sky is large but it is sky, not black void (payoff@-0.4)."
     },
     "unreadable": {
       "present": true,
-      "evidence": "hook@0.3 and seg2:mid/end: the wall sign behind the window reads 'S..TEN' because the blue curtain covers it. seg1:start-end: the hull lettering on the left bow is mirrored ('N\u018eTZ\u018eN') and can't be read."
+      "evidence": "In seg2:start/mid/end, red signage in the bedroom window is cut by the window frame and curtain to just \"SA\", so a viewer cannot read what it says."
     }
   },
   "motion": {
@@ -48,8 +48,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.164,
-    "effective_fps": 20.1,
+    "duplicate_ratio": 0.156,
+    "effective_fps": 20.3,
     "max_dup_run": 30,
     "measured": true,
     "frozen_ratio": 0.02,
@@ -66,9 +66,9 @@
     "id": "seg2",
     "index": 2,
     "failure_class": "decorative_mascot",
-    "visible_evidence": "seg2:start/mid/end: Data stands in a bare room with a blue curtain and a half-hidden sign, gesturing. No sleeping man, no bed, no ship outside the window, no neighbour or doorbell.",
-    "root_cause": "The beat reused the generic hook room set instead of staging the story moment, so nothing on screen shows the contrast between the sleeper and the ship on the lawn.",
-    "repair_goal": "Stage the bedroom: Data asleep in bed, snoring, with the giant red bow filling the window behind him. Then a doorbell rings and he jolts awake, pulls the curtain open and freezes at the ship. He drives the reveal with his own hands on the curtain."
+    "visible_evidence": "seg2:start, mid and end are almost the same shot: a man asleep in bed, Data standing at the bedside gesturing, and a cropped red \"SA\" sign in the window. The giant ship outside barely reads, and no neighbour or doorbell ever appears.",
+    "root_cause": "The scene shows the 'he kept sleeping' state but no event happens in it. Data narrates beside the bed instead of causing the turn, and the ship, which is the whole absurd contrast, is reduced to an unreadable red sliver behind a curtain.",
+    "repair_goal": "Frame the bedroom window so the ship's huge hull fills it and clearly towers over the sleeping man, with no cropped lettering. Make Data the panicked neighbour who rings the doorbell and pounds the door in one wind-up, strike and hold arc while the man keeps snoring, so the payoff of the beat is visible and Data causes it."
   },
   "depictions": [
     {
@@ -76,43 +76,37 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "The dozing officer at a dark bridge with the collision alarm going dark sells 'nobody was steering', but Data only nods off."
+      "note": "The dark bridge with a COLLISION ALARM lamp that goes dark and Data dozing at the helm acts out 'nobody steering, alarms dead', but the green screens are generic blobs."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "The red bow pushes toward the lawn with a bow wave, which reads as 'ship sailing up onto the lawn'. The house isn't shown, so 'a stone's throw' is lost."
+      "note": "The red hull grows and looms over the shed with a spray wake, which sells 'up onto the lawn'. The hull is a featureless slab and stays in the water behind the shed instead of plowing the grass."
     },
     {
       "id": "seg2",
-      "kind": "machine",
-      "bespoke": 0,
-      "proves_claim": 0,
-      "note": "A generic room set with Data talking. Nothing shows sleeping or the doorbell."
-    },
-    {
-      "id": "closing",
       "kind": "bespoke",
       "bespoke": 1,
       "proves_claim": 1,
-      "note": "A quay with a winch and the ship in the water, but nobody is dragging anything. Data doesn't pull the winch."
+      "note": "A generic bedroom with a sleeper and Zs. The ship is only a cropped red sliver in the window and the doorbell/neighbour never appears."
     }
   ],
-  "one_line": "The ship-on-the-lawn premise is strong, but the opening seconds and the punchline beat take place in a bare room where nothing shows the man sleeping through it, so the story's 'whoa' is never shown.",
+  "one_line": "A strong absurd premise with a looming ship hook, but Data mostly stands beside the story instead of driving it, and the final beat and closing never show the doorbell, the house-next-to-ship contrast, or the salvage.",
   "problems": [
-    "hook@0.3-0.8: the first second is Data in an empty room; the ship only appears at 1.5s",
-    "seg2: the payoff beat (he slept through it, the neighbour rang the doorbell) is told over a generic room with no sleeper, bed or doorbell",
-    "The ship is never seen in the garden next to the house, so 'a stone's throw from the house' isn't shown",
-    "Closing: Data stands beside the winch and never operates it; the salvage drag isn't shown",
-    "Mirrored hull lettering in seg1 and a curtain-covered wall sign in the hook and seg2 can't be read"
+    "seg2: Data stands at the bedside gesturing; no neighbour, no doorbell, and the beat's payoff is never shown",
+    "seg2: red window lettering is cropped to \"SA\" by the window frame and curtain",
+    "seg1: Data sprinkles seed while the ship arrives, so he is a bystander and not tied to the ship's motion",
+    "payoff: Data grins beside a winch he never operates, and the ship is a cropped sliver at the right edge, so the salvage drag is not shown",
+    "The ship hull is a flat red wedge with no cargo-ship detail (containers, bridge, name), so 'as long as a city block' has no scale reference on the lawn",
+    "The hook text 'A SHIP CRASHED INTO HIS GARDEN' sits over the hull and repeats the spoken line"
   ],
   "fixes": [
-    "Open on the finished shot: the bow resting on the lawn beside a small house, from frame one",
-    "seg2: Data asleep in bed with the bow in the window, the doorbell rings, he wakes and pulls back the curtain to find the ship",
-    "seg1: frame the house in the shot as the bow climbs the lawn and stops metres from it",
-    "Closing: Data cranks the winch and the cable pulls the ship back into the water",
-    "Remove or un-mirror the hull text and drop the half-hidden wall sign"
+    "seg2: show the hull filling the bedroom window beside the sleeper, and make Data the neighbour ringing and pounding the doorbell in one arc",
+    "seg2: remove or fully frame the cropped red signage",
+    "seg1: have Data react causally, e.g. bracing against the shed or being shoved back by the bow wave, or cut him and let the ship plow a furrow up the lawn to the house",
+    "Closing: Data cranks the winch and the hull visibly slides back into the water while the cable pulls taut",
+    "Give the hull container stacks and a bridge, and put the house in the same shot for scale"
   ]
 }
