@@ -75,7 +75,7 @@ def pit(s, hc, r, depth=2.6, lip=0.12, seed=0):
     soil = _mat("raw soil", SOIL, rough=0.95); void = _mat("void black", "#020202", rough=1.0)
     n = 40; vs = []; faces = []
     rr = [r * (1.0 + 0.08 * math.sin(3 * k * 2 * math.pi / n + seed) + 0.04 * rnd.uniform(-1, 1)) for k in range(n)]
-    for ring, (z, grow) in enumerate(((0.012, lip), (0.0, 0.0), (-0.12, -0.01), (-depth, -0.04))       # polish 1: the hook read as a shallow brown bowl; the soil is a band, black below it):
+    for ring, (z, grow) in enumerate(((0.012, lip), (0.0, 0.0), (-0.12, -0.01), (-depth, -0.04))):       # polish 1: the hook read as a shallow brown bowl; the soil is a band, black below it
         for k in range(n):
             a = 2 * math.pi * k / n; q = rr[k] + grow
             vs.append((cx + q * math.cos(a), cy + q * math.sin(a), z))
@@ -119,6 +119,9 @@ def shot1():
     s.model("garden_hose_wall_mounted_01", at=(-1.4, 6.6, 0), yaw=10, scale=1.0)
     for k in range(7): s.model("shrub_0%d" % (1 + k % 3), at=(-4.0 + 1.3 * k, 9.6 + 0.3 * (k % 2), 0), yaw=50 * k, scale=1.1)
     s.model("planter_box_01", at=(1.6, 2.6, 0), yaw=-20, scale=1.0)
+    s.model("wooden_picnic_table", at=(-2.1, 3.6, 0), yaw=25, scale=1.0)          # polish 1: the higher lens saw an open lawn (EMPTY 23%); a lived-in yard
+    s.model("rock_moss_set_02", at=(0.4, 1.5, 0), yaw=40, scale=0.6)
+    for k, (x, y) in enumerate(((-0.4, 5.0), (2.6, 4.2), (-3.2, 6.0))): s.model("shrub_0%d" % (1 + k), at=(x, y, 0), yaw=70 * k, scale=0.9)
     plank = FX.ph_mat("weathered_planks", scale=0.6, name="board planks")
     b2 = K.box("board", (hc[0] + 0.02, hc[1] - 0.15, 0.03), (1.0, 0.2, 0.03), plank, bev=0.006); b2.rotation_mode = 'XYZ'
     t_go = 0.3
@@ -298,6 +301,11 @@ def shot5():
     s.model("metal_trash_can", at=(hc[0] - 1.0, hc[1] + 1.2, 0), yaw=-15, scale=0.8)
     s.model("wooden_crate_01", at=(hc[0] - 0.3, hc[1] + 1.3, 0), yaw=35, scale=0.7)
     s.model("cardboard_box_01", at=(hc[0] - 0.9, hc[1] + 0.2, 0), yaw=10, scale=0.8)
+    s.model("rusted_wheel_rim_01", at=(hc[0] + 0.9, hc[1] + 1.6, 0), yaw=60, scale=0.9)      # polish 1: a bare dirt field (EMPTY 26%); a back lot full of junk
+    s.model("cement_bag", at=(hc[0] + 1.6, hc[1] + 2.4, 0), yaw=-30, scale=1.0)
+    s.model("barrel_03", at=(hc[0] - 1.8, hc[1] + 2.6, 0), yaw=10, scale=0.9)
+    s.model("wooden_picnic_table", at=(hc[0] + 2.4, hc[1] + 3.6, 0), yaw=-15, scale=1.0)
+    for k, (x, y) in enumerate(((-2.8, 4.4), (0.6, 4.8), (3.4, 5.2))): s.model("shrub_0%d" % (1 + k), at=(hc[0] + x, hc[1] + y, 0), yaw=60 * k, scale=0.9)
     over = Vector((hc[0] - 0.05, hc[1] - 0.05, hp.z))
     box = _E("cardboard box"); K.box("box body", (0, 0, 0), (0.16, 0.14, 0.13), _mat("cardboard", "#A87B4F", rough=0.85), bev=0.008, parent=box)
     K.box("box tape", (0, 0, 0.066), (0.165, 0.03, 0.002), _mat("box tape", "#C9A46A", rough=0.4), bev=0.0, parent=box); box.rotation_mode = 'XYZ'
