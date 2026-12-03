@@ -121,6 +121,17 @@ def policy(reg=None) -> dict:
     return dict(DEFAULT, **(got or {}))
 
 
+#: A performance is not a sports moment (operator, 2026-12-03, of a
+#: Canadian anthem sung at a Leafs game: "just the girl singing the
+#: national anthem, like that one sucked"; it sat at 124 views at 12
+#: hours when the channel's posts that land have ~1,000 by then).
+PERFORMANCE = re.compile(
+    r"\b(anthems?|halftime show|half-time show|concert|serenades?)\b",
+    re.I)
+#  (a star singing as part of the game is still a moment: Jameis Winston
+#  singing "Who Let The Dogs Out" at the line drew ~1,000 views)
+
+
 def out_of_scope(sub: str, title: str, reg=None) -> str:
     """Why a post is not Baller Bro's kind of sport, or ''."""
     pol = policy(reg)
@@ -128,6 +139,9 @@ def out_of_scope(sub: str, title: str, reg=None) -> str:
     t = str(title or "")
     if s not in {x.lower() for x in pol["sources"]}:
         return f"r/{sub} is not one of the channel's sources"
+    perf = PERFORMANCE.search(t)
+    if perf:
+        return f"a performance, not a sports moment: {perf.group(1).lower()}"
     hit = _FOREIGN.search(t)
     if hit:
         return f"not an American sport: {hit.group(1).lower()}"
