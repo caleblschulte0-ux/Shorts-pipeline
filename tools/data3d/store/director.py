@@ -400,14 +400,52 @@ class Shot:
         a, b, c = self.HAND_AT[where] if isinstance(where, str) else where
         return sh + (fw * a + rt * b + Vector((0, 0, c))) * L * 0.92
 
-    def handle(self, o, keys, side="R", back=0.45, under=None):
+    CARRY_W = 0.16          # wider than this across the lens, a thing he carries is held in both hands
+
+    def _carry(self, o, ps, keys, back, hw, gz, rt):
+        """both hands on it, one on each side at its middle height; it sits between them"""
+        d = self.data
+        def mid(t, w):
+            if isinstance(w, (str, tuple)):
+                return (self.hand_point("L", w, t) + self.hand_point("R", w, t)) / 2 - Vector((0, 0, gz))
+            return Vector(w)
+        pts = [(t, mid(t, w)) for t, w in keys]
+        self.move(o, [(t, p, None) for t, p in pts])
+        t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
+        for sd, sg in (("L", -1), ("R", 1)):
+            def fn(t, o=o, sg=sg):
+                self.sc.frame_set(_F(t)); bpy.context.view_layer.update()
+                return o.matrix_world.translation + Vector((0, 0, gz)) + rt * (sg * hw)
+            d.reach(sd, fn, t0, t1, back=back)
+            self._held = getattr(self, "_held", []) + [(sd, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
+
+    def handle(self, o, keys, side="R", back=0.45, under=None, both=None):
         """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a hand_point name ("chest", "show", "up",
         "out", "low"), a tuple (forward, out, up) of shares of his arm, or a world point as a Vector (where the thing
         rests: a table top, a crate). The
         thing rides his palm from the first key to the last, then his arm falls back (back=None: he keeps holding it).
         A thing he picks up or sets down has to be within his reach: on something at hand height, never on the floor.
-        Call it BEFORE s.act(); declare the event with s.happens(..., moves=[o]) and the cause check finds his hand on it."""
+        Call it BEFORE s.act(); declare the event with s.happens(..., moves=[o]) and the cause check finds his hand on it.
+        both: he carries it in BOTH hands, one on each side of it, the way a person carries a box, a tray or a drawer.
+        By default anything wider than CARRY_W across the lens is carried that way (operator, 2026-12-03, of the gold
+        bars short, where a drawer of gold rode in front of his belly on one hidden hand: "look at how data interacts
+        with any prop"). A one-handed palm under a wide thing reads as the thing floating."""
         d = self.data; ps = self.parts(o) or [o]
+        if both is None or both:
+            self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
+            import compose as _c
+            cs = [Vector(c) for c in _c.corners(ps)]
+            rt = Vector((self.rt.x, self.rt.y, 0)).normalized()
+            if cs:
+                ws = [c.dot(rt) for c in cs]; zs = [c.z for c in cs]
+                hw = (max(ws) - min(ws)) / 2; gz = (max(zs) + min(zs)) / 2 - o.matrix_world.translation.z
+                if both is None: both = 2 * hw > self.CARRY_W
+            else:
+                both = False
+        if both:
+            return self._carry(o, ps, keys, back, hw, gz, rt)
         if under is None:                                        # his palm sits under the thing: half its height below its origin
             self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
             import compose as _c

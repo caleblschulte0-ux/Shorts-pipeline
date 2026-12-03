@@ -106,6 +106,21 @@ So, held by `daily/opening.py check` in the ship run:
 - **Pick for the first frame** (`daily/pick.py`): the stranger is asked whether one frame of the video, sound off,
   would stop their thumb.
 
+## Props live in the world (operator, 2026-12-03)
+
+Of the gold bars short: *"look at how data interacts with any prop or how the gold moves and exist in the world."* A
+drawer of gold rode in front of his belly on one hidden palm, bars flew one by one off a counter with nobody touching
+them, and a tray of gold sat on a car door. So:
+
+- **A thing he carries is in his hands.** `s.handle` now carries anything wider than `CARRY_W` across the lens in BOTH
+  hands, one on each side at its middle height (`both=` forces it either way). A one-handed palm under a wide thing
+  reads as the thing floating.
+- **Nothing moves by itself.** A prop moves only because a hand carries or pushes it, a machine visibly drives it, or it
+  falls (`s.fall`). Never `s.move` a loose prop through the air on its own: bars that slide "into the box" need a
+  hand (his or another person's) or a chute that is in the picture.
+- **Everything rests on something.** A prop that is not in a hand sits ON a surface you can see (a table top, the
+  ground, a seat), never on the edge of a car door or in the air beside him.
+
 ## One gag once, and the judge reads high (operator, 2026-12-02)
 
 Of the fake video call short, which the judge scored 96: *"it's definitely not a 96, but it's probably like a 80
