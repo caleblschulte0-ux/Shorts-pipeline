@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 806,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 810,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 27.01,
+ "bytes": 12525569,
+ "last_word_s": 26.11,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A cargo ship as long as a city block ran aground in a man's garden, and he slept right through it.",
+  "But nobody was steering: the officer on watch fell asleep alone on the bridge, and none of the collision alarms worked.",
+  "So the ship sailed straight out of the fjord and up onto the lawn, just a stone's throw from the house.",
+  "But the man inside kept on sleeping, and only found out when a panicked neighbour rang his doorbell.",
+  "So salvage crews dragged the ship back into the water, and the officer was charged. Could you sleep through that?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.737792
+  ],
+  [
+   4.737792,
+   10.484708999999999
+  ],
+  [
+   10.484708999999999,
+   15.318126
+  ],
+  [
+   15.318126,
+   19.648626
+  ],
+  [
+   19.648626,
+   26.245418
+  ]
+ ]
+}

@@ -1,0 +1,118 @@
+{
+  "score": 57,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg2:start-end Data just stands in an empty room gesturing beside a curtain. No sleeper, no doorbell, no bit. payoff@-1.8/-0.4 he stands next to the winch and never pulls it; seg1 he stands on the lawn while the ship approaches behind him.",
+    "unreadable: hook@0.3 and seg2:mid/end: the wall sign behind the window reads 'S..TEN' because the blue curtain covers it. seg1:start-end: the hull lettering on the left bow is mirrored ('N\u018eTZ\u018eN') and can't be read."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All scenes are consistent 3D renders on topic (bridge, red cargo ship, lawn, quay); hook@0.3 room is odd but not stock/AI junk."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg2:start-end Data just stands in an empty room gesturing beside a curtain. No sleeper, no doorbell, no bit. payoff@-1.8/-0.4 he stands next to the winch and never pulls it; seg1 he stands on the lawn while the ship approaches behind him."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background; this story has no stat cards."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s 0.0, though the seg2 room shots (16.4-19.0s) are nearly the same framing as the hook room with only Data's arm changing."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "No dark voids (dark_fraction 0.0). The seg2 room is sparse, but the wall, window and floor fill the frame."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "hook@0.3 and seg2:mid/end: the wall sign behind the window reads 'S..TEN' because the blue curtain covers it. seg1:start-end: the hull lettering on the left bow is mirrored ('N\u018eTZ\u018eN') and can't be read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 81
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.164,
+    "effective_fps": 20.1,
+    "max_dup_run": 30,
+    "measured": true,
+    "frozen_ratio": 0.02,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 2.5,
+    "max_dup_at_s": 9.12,
+    "duration_s": 27.0
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg2:start/mid/end: Data stands in a bare room with a blue curtain and a half-hidden sign, gesturing. No sleeping man, no bed, no ship outside the window, no neighbour or doorbell.",
+    "root_cause": "The beat reused the generic hook room set instead of staging the story moment, so nothing on screen shows the contrast between the sleeper and the ship on the lawn.",
+    "repair_goal": "Stage the bedroom: Data asleep in bed, snoring, with the giant red bow filling the window behind him. Then a doorbell rings and he jolts awake, pulls the curtain open and freezes at the ship. He drives the reveal with his own hands on the curtain."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The dozing officer at a dark bridge with the collision alarm going dark sells 'nobody was steering', but Data only nods off."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The red bow pushes toward the lawn with a bow wave, which reads as 'ship sailing up onto the lawn'. The house isn't shown, so 'a stone's throw' is lost."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 0,
+      "proves_claim": 0,
+      "note": "A generic room set with Data talking. Nothing shows sleeping or the doorbell."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A quay with a winch and the ship in the water, but nobody is dragging anything. Data doesn't pull the winch."
+    }
+  ],
+  "one_line": "The ship-on-the-lawn premise is strong, but the opening seconds and the punchline beat take place in a bare room where nothing shows the man sleeping through it, so the story's 'whoa' is never shown.",
+  "problems": [
+    "hook@0.3-0.8: the first second is Data in an empty room; the ship only appears at 1.5s",
+    "seg2: the payoff beat (he slept through it, the neighbour rang the doorbell) is told over a generic room with no sleeper, bed or doorbell",
+    "The ship is never seen in the garden next to the house, so 'a stone's throw from the house' isn't shown",
+    "Closing: Data stands beside the winch and never operates it; the salvage drag isn't shown",
+    "Mirrored hull lettering in seg1 and a curtain-covered wall sign in the hook and seg2 can't be read"
+  ],
+  "fixes": [
+    "Open on the finished shot: the bow resting on the lawn beside a small house, from frame one",
+    "seg2: Data asleep in bed with the bow in the window, the doorbell rings, he wakes and pulls back the curtain to find the ship",
+    "seg1: frame the house in the shot as the bow climbs the lawn and stops metres from it",
+    "Closing: Data cranks the winch and the cable pulls the ship back into the water",
+    "Remove or un-mirror the hull text and drop the half-hidden wall sign"
+  ]
+}
