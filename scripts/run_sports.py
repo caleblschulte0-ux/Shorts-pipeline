@@ -521,7 +521,8 @@ def main() -> int:
                 {"score": v.get("score"), "reason": gate.get("reason")})
             try:
                 again = ss.make(c, info, mp4, notes=repair_notes(v, meta),
-                                line_top=line_top, no_words=no_words)
+                                line_top=line_top, no_words=no_words,
+                                carry=ss.worked(made))
             except Exception as e:  # noqa: BLE001
                 print(f"[sports] repair failed: {e}", flush=True)
                 break

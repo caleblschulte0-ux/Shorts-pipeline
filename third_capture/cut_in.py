@@ -18,8 +18,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-MAX_CUTS = 3
-GAP = 4.0               # seconds between two cut-ins
+MAX_CUTS = 5           # Shaq named five centers (2026-12-03); three were cut
+GAP = 3.0               # seconds between two cut-ins
+STILL_S = 2.2           # a picture of who they name, when no footage checks
 
 
 def _num(v, default: float = 0.0) -> float:
@@ -36,7 +37,7 @@ def _text(v, n: int) -> str:
 def parse(raw, clip_dur: float = 0.0) -> list[dict]:
     """The author's `broll` list, validated (the renderer re-plans it)."""
     out = []
-    for r in (raw or [])[:4] if isinstance(raw, list) else []:
+    for r in (raw or [])[:MAX_CUTS + 2] if isinstance(raw, list) else []:
         if not isinstance(r, dict):
             continue
         who, at = _text(r.get("who"), 80), _num(r.get("at"), -1.0)
@@ -128,8 +129,15 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                                 context=it.get("said") or "",
                                 avoid=[{"url": o["url"], "from_s": o["from_s"]}
                                        for o in out])
+        if not hit:
+            # NAMED AND NEVER SHOWN (operator, 2026-12-03, of Shaq naming
+            # five centers: "he starts talking about other players and we
+            # just don't show anything" — the footage for Ewing, Robinson
+            # and Shaq himself never checked, and a judge asked for "a
+            # photo or clip of each center"): their checked picture.
+            hit = still(it, work)
         print(f"[cut-in] {it['who']!r} @{it['at']}: "
-              f"{'cut in' if hit else 'no checked footage — not cut in'}",
+              f"{('cut in' + (' (picture)' if hit.get('still') else '')) if hit else 'no checked footage or picture — not cut in'}",
               flush=True)
         if hit:
             from third_capture.shot_plan import fill_crop
@@ -138,6 +146,42 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                         "from_s": hit.get("from_s"),
                         "secs": min(it["secs"], hit.get("secs") or it["secs"])})
     return out
+
+
+def still(it: dict, work: Path) -> dict | None:
+    """A checked picture of `who` (the shared finder,
+    `funnel/find_image.py`), as a STILL_S clip the overlay lays like
+    footage. None when no picture checks: a wrong face is worse than
+    none."""
+    import subprocess
+    from funnel import find_image
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    try:
+        pic = find_image.find(it["who"], f"{it['who']} photo",
+                              work=work, about=it["who"])
+    except Exception as e:  # noqa: BLE001
+        print(f"[cut-in] {it['who']!r}: picture search failed ({e})",
+              flush=True)
+        return None
+    if not pic or not pic.get("path"):
+        return None
+    secs = round(min(STILL_S, float(it.get("secs") or STILL_S)), 2)
+    tag = re.sub(r"[^a-z0-9]+", "_", it["who"].lower())[:30] or "x"
+    out = work / f"still_{tag}_{int(float(it['at']) * 100)}.mp4"
+    try:
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate",
+             "30", "-t", f"{secs:.2f}", "-i", str(pic["path"]), "-vf",
+             "scale='min(1280,iw)':-2,pad=ceil(iw/2)*2:ceil(ih/2)*2,"
+             "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+             "-an", str(out)], check=True, timeout=120)
+    except Exception as e:  # noqa: BLE001
+        print(f"[cut-in] {it['who']!r}: picture would not render ({e})",
+              flush=True)
+        return None
+    return {"path": str(out), "url": pic.get("url") or "", "from_s": 0.0,
+            "secs": secs, "still": True}
 
 
 def overlay(cur: str, n: int, item: dict, w: int, h: int, out: str) -> str:

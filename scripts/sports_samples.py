@@ -203,7 +203,9 @@ BROLL_SYSTEM = (
     "describe is not a play, exactly that thing (\"Jimmy Butler sideline "
     "coach outfit Heat\"); never a press conference or interview; at = the second it is said, from the "
     "time-stamped transcript; said = the word or two of the transcript "
-    "that name it there. 0-3, at least 4s apart. THIS IS THE DEFAULT, "
+    "that name it there. 0-5, at least 3s apart; when they run through "
+    "a LIST of people (the five centers better than them, their top "
+    "three), every one of them gets one, on their name. THIS IS THE DEFAULT, "
     "NOT THE EXCEPTION (the operator, 2026-11-14: \"it's a cut-in. "
     "They're talking about something, it shows that something\"): "
     "whenever they name a player, a team, a game, a play, a moment or "
@@ -272,13 +274,24 @@ def talking(raw: Path, edit: dict, dur: float, work: Path) -> bool:
 
 def broll(c: dict, words: list[dict], dur: float, edit: dict,
           raw: Path | None = None, work: Path | None = None,
-          notes: str = "") -> dict:
+          notes: str = "", carry: dict | None = None) -> dict:
     """SHOW WHAT THE CLIP TALKS ABOUT. The author is asked for `broll`
     among a dozen other things and, on the 10-28 batch, gave none on any
     clip: Skattebo talked about the fines and the plays never appeared.
     A clip of someone talking, with no cut-in, gets one question of its
     own."""
     lo, hi = _window(edit, dur)
+    # A REPAIR KEEPS WHAT WORKED (2026-12-03: Shaq's second cut had Wilt
+    # cut in; the judge asked for MORE centers, the repair re-asked from
+    # nothing, and the posted cut showed none of them)
+    for key, name in (("broll", "who"), ("show", "thing")):
+        had = [r for r in (carry or {}).get(key) or []
+               if isinstance(r, dict) and r.get(name)]
+        if had:
+            mine = [r for r in edit.get(key) or [] if isinstance(r, dict)]
+            names = {str(r.get(name)).lower() for r in mine}
+            edit[key] = mine + [r for r in had
+                                if str(r.get(name)).lower() not in names]
     for key in ("broll", "show"):
         # the author's own picks too: one outside the cut is a cut-in the
         # render drops without a word
@@ -334,16 +347,34 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
           f"; pictures: {', '.join(s.get('look', s['thing']) for s in shows) or 'none'}",
           flush=True)
     if got:
-        # the author's own first, then any the question adds, 4s apart
+        # the author's own first, then any the question adds, GAP apart
         keep = list(edit.get("broll") or [])
         for g in got:
-            if len(keep) < 3 and all(abs(float(g["at"]) - float(k["at"])) >= 4
+            if len(keep) < cut_in.MAX_CUTS and all(
+                    abs(float(g["at"]) - float(k["at"])) >= cut_in.GAP
                                      for k in keep if _isnum(k.get("at"))):
                 keep.append(g)
         edit["broll"] = keep
     if shows and not edit.get("show"):
         edit["show"] = shows
     return edit
+
+
+def worked(made: dict) -> dict:
+    """The cut-ins and pictures a made cut actually showed (its ledger),
+    as the author asked for them, for a repair to keep."""
+    edit = ((made or {}).get("meta") or {}).get("edit") or {}
+    led = (made or {}).get("ledger") or {}
+    out = {}
+    for key, lkey, name in (("broll", "cut_in", "who"),
+                            ("show", "shown", "thing")):
+        shown = {str(x).rsplit("@", 1)[0].lower() for x in led.get(lkey)
+                 or []}
+        got = [r for r in edit.get(key) or [] if isinstance(r, dict)
+               and str(r.get(name) or "").lower() in shown]
+        if got:
+            out[key] = got
+    return out
 
 
 def _window(edit: dict, dur: float) -> tuple[float, float]:
@@ -945,7 +976,7 @@ def end_card(raw: Path, edit: dict, work: Path) -> dict:
 
 def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
          line_top: bool = False, used_songs: list | None = None,
-         no_words: bool = False) -> dict:
+         no_words: bool = False, carry: dict | None = None) -> dict:
     """Author and cut one post. `notes` is a refused cut's verdict for the
     author to repair from; `line_top` puts our line at the top because
     the judge saw it over the footage's own graphic."""
@@ -972,7 +1003,8 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
         trim_front(meta["edit"], words, dur)
         whole_thought(c, meta["edit"], words, dur)
         broll(c, words, dur, meta["edit"], raw,
-              out_mp4.parent / "work" / out_mp4.stem, notes=notes)
+              out_mp4.parent / "work" / out_mp4.stem, notes=notes,
+              carry=carry)
         talk = meta["edit"].pop("_talking", None)
         end_card(raw, meta["edit"], out_mp4.parent / "work" / out_mp4.stem)
         hold_length(meta["edit"], words, dur)
