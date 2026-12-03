@@ -76,6 +76,7 @@ def classify(titles: list[str], ask, path: Path = KINDS_FILE,
     `batch` new ones (`ask(user, system)`), written back. A title no brain
     answered stays unknown, and is asked again next run."""
     known = load(path)
+    before = dict(known)
     new = [t for t in dict.fromkeys(norm(t) for t in titles if t)
            if t not in known]
     for i in range(0, len(new), batch):
@@ -89,6 +90,8 @@ def classify(titles: list[str], ask, path: Path = KINDS_FILE,
             k = str(got.get(str(j)) or got.get(j) or "").strip()
             if k in KINDS:
                 known[t] = k
+    if known == before:
+        return known          # nothing learned: the file is left alone
     try:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         Path(path).write_text(json.dumps(dict(sorted(known.items())),
