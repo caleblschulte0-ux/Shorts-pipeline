@@ -1,12 +1,12 @@
 {
-  "score": 74,
+  "score": 70,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
     "mascot": 3,
     "craft": 2,
-    "pace": 2,
+    "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is a consistent 3D scene that fits the story: a yard, the hole, a mower, a tape measure, an insurance desk (hook@0.3 to payoff@-0.4)."
+      "evidence": "Every shot is a consistent 3D scene that fits the story: a yard and house, a mower, a cross-section of the shaft, the insurance desk, and a NOT CITY PROPERTY sign (hook@0.3 through payoff@-0.4)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data pushes the mower (seg0), lowers the tape measure into the shaft (seg1:start to end), stamps DENIED (seg2:mid to end) and holds a tire to throw in (payoff@-1.8)."
+      "evidence": "Data mows into the hole in seg0, lowers the tape himself in seg1, stamps DENIED on the policy in seg2:mid/end, and holds a tire to dump in the hole in payoff@-1.8."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The 25-foot number is shown as a tape measure running down a cutaway shaft with no bottom in sight (seg1:mid), not as a number on a card."
+      "evidence": "The only number, 25 feet, is shown as a tape running down a cut-away shaft with no bottom in sight (seg1:mid). No beat is a bare number card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Each segment changes action, though seg0 start, mid and end barely differ."
+      "evidence": "Measured longest_static_s is 0.0. seg0:start/mid/end are nearly the same picture (Data pushing a mower that barely moves), but the motion is small, not frozen."
     },
     "empty_void": {
       "present": false,
-      "evidence": "The frames are filled with a yard, a house, an office and a soil cutaway. The deep cutaway in seg1 is the subject itself, not dead space."
+      "evidence": "dark_fraction is 0.0. The dark shaft in seg1 is the subject, not wasted space, and every frame is filled with set dressing."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are bold white with a black outline. NOT CITY PROPERTY and DENIED are legible at phone size (seg2:end, payoff@-1.8)."
+      "evidence": "The captions are large white text with an outline. The SINKHOLE INSURANCE header is briefly covered by Data's arm at seg2:mid, but DENIED reads cleanly at seg2:end. In hook@0.3 the title and the caption repeat the same words but both can be read."
     }
   },
   "motion": {
@@ -45,27 +45,27 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.132,
-    "effective_fps": 20.8,
-    "max_dup_run": 10,
+    "duplicate_ratio": 0.116,
+    "effective_fps": 21.2,
+    "max_dup_run": 12,
     "measured": true,
-    "frozen_ratio": 0.009,
-    "frozen_fps": 23.8,
+    "frozen_ratio": 0.018,
+    "frozen_fps": 23.6,
     "max_frozen_run": 4,
-    "judder_ratio": 0.0,
-    "judder_fps": 24.0,
-    "held_s": 0.79,
-    "max_dup_at_s": 21.0,
+    "judder_ratio": 0.005,
+    "judder_fps": 23.9,
+    "held_s": 0.46,
+    "max_dup_at_s": 20.21,
     "duration_s": 23.12
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg0",
     "index": 0,
-    "failure_class": "action_not_shown",
-    "visible_evidence": "seg0:start, mid and end are almost the same frame: Data stands behind the mower and the hole sits ahead of the front wheel. The wheel never drops into the hole while the line says 'went clunk', and the hole looks much bigger than a softball.",
-    "root_cause": "The scene reuses the hook's mower setup and never animates the narrated event (the wheel dropping into a softball-sized hole). Nothing in the frame gives the hole a scale.",
-    "repair_goal": "Make the hole visibly softball-sized, for example with a softball beside it as a yardstick. Have the mower's front wheel drop into it with a jolt while Data lurches forward, so the 'clunk' lands on screen before the hole is revealed as bottomless."
+    "failure_class": "static_repeat_low_change",
+    "visible_evidence": "seg0:start, mid and end are almost the same mower shot that opened the hook (hook@0.3). The softball-sized hole is a small dark smudge under the mower deck next to the ball, and the wheel never visibly goes clunk into it.",
+    "root_cause": "The beat reuses the hook's opening set and plays one continuous mowing loop. Nothing changes over the 4.5 seconds, so the 'it started tiny' turn never shows up on screen.",
+    "repair_goal": "Show the clunk: the mower's front wheel drops into the small hole and the mower tips while Data lurches forward, then move to a low close-up of the softball sitting beside a hole the same size. That makes 'tiny' read clearly and sets up seg1, the bottomless shaft. Use a different camera from the hook's opening."
   },
   "depictions": [
     {
@@ -73,35 +73,35 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "Real yard, mower and hole, but the wheel never drops and the hole does not read as softball-sized."
+      "note": "A mower and a softball next to the hole is the right idea, but the hole is too small and hidden to read, and there is no clunk."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "A soil cutaway with the tape running down a shaft that has no visible bottom shows 'never touched the bottom' with no label needed."
+      "note": "The cross-section of a tape running down a shaft with no bottom shows 'never touched the bottom' without needing a label."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Data stamps DENIED on the sinkhole insurance form. Clear, but a generic paperwork gag."
+      "note": "Data stamping DENIED on a sinkhole policy is a clear bit, but nothing shows the hole being away from the house, which is the reason for the denial."
     }
   ],
-  "one_line": "Strong 3D storytelling with a great tape-measure cutaway, but the mower 'clunk' never happens on screen and the closing just stands by the hole.",
+  "one_line": "The tape-down-the-shaft cross-section and the DENIED stamp are strong, but seg0 repeats the hook's mower shot with almost no change, and the softball-sized hole is barely visible.",
   "problems": [
-    "seg0: the mower wheel never drops into the hole, and the three frames are nearly identical",
-    "seg0: the hole looks far bigger than a softball, which undercuts 'it started tiny'",
-    "The hook's hole (hook@1.5) is a large crater while seg0's is small, so the hole's size jumps around",
-    "Payoff: Data ends up standing and gesturing at the hole. The junk-throwing never lands as a visible action and the frame does not resolve.",
-    "The hook never shows the hole as bottomless; it reads as a hole in a lawn"
+    "seg0 reuses the hook's opening mower set, and its three frames are nearly identical. The clunk the narration describes never happens on screen.",
+    "The hook's frame 1 is the calm mowing shot, not the bottomless hole. The shock (the dark pit) only appears at hook@1.5, and its rim is a flat jagged brown cutout that looks like a lid.",
+    "seg2 never shows why the claim was denied (the hole doesn't touch the house). It is only said.",
+    "The closing ends with Data standing still and blank-faced at payoff@-0.4, which is a weak landing for 'What would you do?'",
+    "In hook@0.3 the title and the karaoke caption repeat the same words, 'A BOTTOMLESS HOLE', in two places."
   ],
   "fixes": [
-    "seg0: animate the wheel dropping into a softball-sized hole, with a softball beside it for scale",
-    "Keep one consistent hole across the hook, seg0 and the closing, growing from tiny to deep only where the story says so",
-    "Hook: open on the camera looking down into a black, endless shaft so 'bottomless' reads in the first second",
-    "Closing: Data tosses the tire into the hole and it falls out of sight with no sound of landing, as a visual punchline before 'What would you do?'"
+    "Rebuild seg0 with the wheel dropping into the hole, the mower tipping, and a close-up of the softball next to the hole, using a camera that differs from the hook.",
+    "Open the hook on the finished deep pit, framed so it reads as bottomless, and give its rim real depth and shading instead of a flat cutout.",
+    "In seg2, add a quick pull-back or map-style shot with a gap between the hole and the house, so the denial reason can be seen.",
+    "Finish the closing on the tire dropping into the hole and disappearing, then Data turning to camera on the question."
   ]
 }
