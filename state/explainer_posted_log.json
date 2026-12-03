@@ -6065,11 +6065,30 @@
       "duration_s": 29.5
     },
     "one-country-drove-the-world-s-recent-displacement-surge": {
-      "claimed_at": "2026-12-03T13:31:45.070815+00:00",
+      "url": "https://youtube.com/shorts/mXxA0DR0gOk",
       "title": "One Country Drove The World's Recent Displacement Surge",
+      "at": "2026-12-03T13:31:56.415542+00:00",
       "publish_at": "2026-12-03T13:47:00Z",
-      "url": null,
-      "state": "uploading"
+      "state": "posted",
+      "experiment_arm": "other_topic",
+      "actual_structure": "other_topic",
+      "style_arm": "illustrated",
+      "tts": "gemini",
+      "illustrated_beats": 4,
+      "fallback_beats": 0,
+      "beat_s_max": 9.14,
+      "beat_s": [
+        4.16,
+        7.66,
+        9.14,
+        8.94,
+        7.54,
+        3.93
+      ],
+      "n_beats": 4,
+      "story_structure": "auto+auto+auto+auto",
+      "narrative_score": 70,
+      "duration_s": 41.9
     }
   },
   "uploads": [
@@ -7883,9 +7902,10 @@
       "claimed_at": "2026-12-03T13:31:45.070815+00:00",
       "title": "One Country Drove The World's Recent Displacement Surge",
       "publish_at": "2026-12-03T13:47:00Z",
-      "url": null,
-      "state": "uploading",
-      "slug": "one-country-drove-the-world-s-recent-displacement-surge"
+      "url": "https://youtube.com/shorts/mXxA0DR0gOk",
+      "state": "posted",
+      "slug": "one-country-drove-the-world-s-recent-displacement-surge",
+      "at": "2026-12-03T13:31:56.415542+00:00"
     }
   ]
 }
