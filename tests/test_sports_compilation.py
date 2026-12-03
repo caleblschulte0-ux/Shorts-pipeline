@@ -157,6 +157,10 @@ class Moment(unittest.TestCase):
         self.assertEqual(self._run(90.0, words, {"start": 10, "end": 12}),
                          (0.0, sc.MAX_CLIP_S))
 
+    def test_a_wordless_post_is_a_short_gag(self):
+        import sports_compilation as sc
+        self.assertEqual(self._run(53.0, [], None), (0.0, sc.SILENT_MAX_S))
+
     def test_a_long_window_keeps_its_payoff_end(self):
         import sports_compilation as sc
         words = [{"w": f"w{i}.", "s": i} for i in range(40)]

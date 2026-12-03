@@ -41,6 +41,10 @@ LABEL_S = 4.0          # the countdown title stays this long on each clip
 #: Barkley talking head for 45 more. A moment is a moment.
 MAX_CLIP_S = 25.0
 TRIM_OVER = 20.0       # a longer post is cut down to its moment
+#: A clip with nothing said is a visual gag: it gets this long, not
+#: MAX_CLIP_S (the re-cut still opened on 25 seconds of a far-off,
+#: wordless kids' hockey scrum).
+SILENT_MAX_S = 14.0
 MIN_CLIP_S = 4.0
 TARGET_MIN = 8.5       # minutes: long enough for mid-roll ads, no padding
 #: A pick the brain scores under this is filler, not a countdown entry
@@ -312,9 +316,10 @@ def moment(c: dict, path: Path, theme: dict,
     dur = _dur(path)
     if dur <= TRIM_OVER:
         return 0.0, dur
-    fallback = (0.0, min(dur, MAX_CLIP_S))
     if words is None:
         words = words_of(path)
+    fallback = (0.0, min(dur, MAX_CLIP_S if len(words) >= 12
+                         else SILENT_MAX_S))
     if len(words) < 12:
         return fallback
     lines, cur, t = [], [], None
@@ -611,7 +616,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--theme", default="funniest", choices=sorted(THEMES))
     ap.add_argument("--year", type=int, default=dt.date.today().year)
-    ap.add_argument("--n", type=int, default=30,
+    ap.add_argument("--n", type=int, default=45,
                     help="most clips in the countdown")
     ap.add_argument("--out", default="output/compilation")
     ap.add_argument("--from-meta", default="",
