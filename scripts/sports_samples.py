@@ -104,6 +104,19 @@ anywhere when the people in it speak English. Skip cricket, rugby, sumo,
 Formula 1 and every other sport from another country, and any clip where
 the people talk in another language. Code refuses these too.
 
+WHAT OUR VIEWERS WATCH (the channel's own numbers, 2026-12-03): rank
+first a household-name NFL, NBA or MLB figure saying something candid or
+spicy about another named star, on TV or a podcast (Tony Gonzalez
+calling out Aaron Rodgers, Juszczyk on what Emmanwori said about his
+wife, Barkley on Shaq): those are the videos that broke out. The same
+talk from a niche player, a fighter or a hockey player rarely travels.
+Next: a funny or quirky personality moment, and a live confrontation or
+trash talk with a star. Skip a CEREMONY WITH NO LINE SAID: an anthem or
+anyone singing, a jersey reveal, a first time in a new uniform, a warm
+welcome, a standing ovation, a minute's applause, fans celebrating; those
+sat at a few hundred views. Take one only when a household-name star
+speaks or reacts on camera in it.
+
 Skip: a plain highlight of a play with no human moment in it (a goal,
 a dunk, a catch on its own), anything a viewer needs the game's context
 to get, serious injuries, deaths, politics, gambling picks, and
@@ -417,11 +430,10 @@ def _sub_of(log_path: Path) -> dict[str, str]:
 LEAGUE_MIN_N = 3
 
 
-def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
-    """Median views per subreddit, best first (operator, 2026-12-02: "we
-    need to be taking into account what the analytics is telling us" --
-    that day r/hockey posts had a median of 212 views against ~1,100 for
-    the NFL, NBA and MLB, and the picker was never told)."""
+def league_medians(judged: list[dict], subs: dict[str, str]
+                   ) -> list[tuple[float, int, str]]:
+    """(median views, posts, subreddit) per subreddit with LEAGUE_MIN_N
+    judged posts, best first."""
     import statistics
     by: dict[str, list[int]] = {}
     for v in judged:
@@ -431,21 +443,53 @@ def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
     rows = [(statistics.median(x), len(x), s) for s, x in by.items()
             if len(x) >= LEAGUE_MIN_N]
     rows.sort(reverse=True)
+    return rows
+
+
+def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
+    """Median views per subreddit, best first (operator, 2026-12-02: "we
+    need to be taking into account what the analytics is telling us" --
+    that day r/hockey posts had a median of 212 views against ~1,100 for
+    the NFL, NBA and MLB, and the picker was never told)."""
     return [f"  r/{s}: median {int(m)} views over {n} posts"
-            for m, n, s in rows]
+            for m, n, s in league_medians(judged, subs)]
+
+
+#: A subreddit whose median is under this share of the best one's gets
+#: WEAK_PER_SUB picks a run, not PER_SUB. Telling the brain was not
+#: enough: after 12-02's lean, r/hockey (median 156 at a day old against
+#: ~1,030 for the NFL, NBA and MLB) still took slots, and the anthem that
+#: flopped on 12-02 was one of them.
+WEAK_SHARE = 0.4
+WEAK_PER_SUB = 1
+
+
+def _judged(path: Path = ANALYTICS) -> list[dict]:
+    try:
+        vids = json.loads(path.read_text()).get("videos") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    return [v for v in vids if v.get("format") == "sports_moment"
+            and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
+            and v.get("title")]
+
+
+def sub_caps(path: Path = ANALYTICS,
+             log_path: Path = POSTED_LOG) -> dict[str, int]:
+    """Picks a run per subreddit, from our own numbers: WEAK_PER_SUB for
+    one far below the best, PER_SUB otherwise (absent = PER_SUB)."""
+    rows = league_medians(_judged(path), _sub_of(log_path))
+    if len(rows) < 2:
+        return {}
+    best = rows[0][0]
+    return {s: WEAK_PER_SUB for m, n, s in rows if m < WEAK_SHARE * best}
 
 
 def track_record(path: Path = ANALYTICS,
                  log_path: Path = POSTED_LOG) -> str:
     """Our best and worst sports moments by views, and how each league
     does, for the picker, or ''."""
-    try:
-        vids = json.loads(path.read_text()).get("videos") or []
-    except (OSError, ValueError, AttributeError):
-        return ""
-    judged = [v for v in vids if v.get("format") == "sports_moment"
-              and float(v.get("age_hours") or 0) >= JUDGE_AGE_H
-              and v.get("title")]
+    judged = _judged(path)
     ours = sorted(judged, key=lambda v: str(v.get("published_at") or ""))
     ours = ours[-RECENT_N:]
     if len(ours) < 2 * SHOW_N:
@@ -516,12 +560,13 @@ def pick(pool: list[dict], n: int) -> list[dict]:
     got = _brain(f"N = {n}\n\n" + "\n".join(lines),
                  PICK_SYSTEM + track_record()) or {}
     out, per = [], {}
+    caps = sub_caps()
     for p in got.get("picks") or []:
         try:
             c = dict(pool[int(p["i"])])
         except (KeyError, ValueError, IndexError, TypeError):
             continue
-        if per.get(c["sub"], 0) >= PER_SUB or \
+        if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
                 any(o["url"] == c["url"] for o in out):
             continue
         per[c["sub"]] = per.get(c["sub"], 0) + 1
