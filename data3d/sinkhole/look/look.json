@@ -1,0 +1,225 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A teal cartoon scientist stands on a lawn beside a round dark pit in the ground. Wooden planks lie across the pit, with a red barn, a white picket fence and a large empty navy sky behind him.",
+   "props": [
+    {
+     "name": "bottomless hole",
+     "visible": true,
+     "reads_as": "shallow dark pit covered by a wooden deck or well lid",
+     "size_reads": false
+    },
+    {
+     "name": "retiree's yard",
+     "visible": true,
+     "reads_as": "grass lawn with a barn and a picket fence",
+     "size_reads": null
+    },
+    {
+     "name": "sinkhole insurance (refusal)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, looking to the side with his mouth open",
+   "problems": [
+    "The hole is half covered by plank boards and reads as a well lid or a deck. The board structure also changes between still 1 and still 2.",
+    "Nothing makes the hole look bottomless. The visible inside is shallow, with no darkness falling away and no depth cue.",
+    "The insurance refusal, the second half of the line, is not in the picture.",
+    "About 55% of the frame is empty sky, and the hole sits low and small at the bottom right.",
+    "He only stands next to the hole, and nothing happens across the four stills.",
+    "It would not stop a scrolling thumb: the picture is a man beside a covered pit on a calm lawn.",
+    "bottomless hole: its size does not read",
+    "sinkhole insurance (refusal): not visible"
+   ],
+   "fix": "Shoot from above, looking straight down into a wide hole whose walls fall into pure black, filling the lower 60% of the frame. Put Data on the rim at the top (below the 28% line), leaning over with a flashlight beam that fades to nothing. Pin a torn 'CLAIM DENIED' letter on a stake at the edge of the hole, readable and not covered by his body.",
+   "line": "A bottomless hole opened in a retiree's yard, and his sinkhole insurance won't pay."
+  },
+  {
+   "shot": 2,
+   "sees": "From behind and to the side, Data pushes a red lawnmower across a lawn in front of a grey house. The pose is identical in all four stills.",
+   "props": [
+    {
+     "name": "mower",
+     "visible": true,
+     "reads_as": "red push lawnmower",
+     "size_reads": null
+    },
+    {
+     "name": "mower wheel dropping into hole",
+     "visible": false,
+     "reads_as": "absent; the wheels stay flat on the grass",
+     "size_reads": false
+    },
+    {
+     "name": "softball-sized hole",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": false
+    }
+   ],
+   "he_does": "pushes the mower forward slightly, the same pose in every still",
+   "problems": [
+    "There is no hole anywhere in the frame.",
+    "The wheel never drops 'clunk'. The mower sits level in all four stills.",
+    "Nothing shows the softball size. There is no ball and no small hole to compare to the wheel.",
+    "Data's face is turned away, so we get no reaction to the clunk.",
+    "The four stills are almost the same, so the shot is static.",
+    "The top half of the frame is empty sky.",
+    "mower wheel dropping into hole: not visible",
+    "mower wheel dropping into hole: its size does not read",
+    "softball-sized hole: not visible",
+    "softball-sized hole: its size does not read"
+   ],
+   "fix": "Go low and close at grass level, with the front mower wheel filling the lower third. In still 2 the wheel tips down into a small dark hole and the mower lurches. In still 3 Data stops with a startled face toward camera. In still 4 he kneels and sets a white softball beside the hole, and it fits exactly.",
+   "line": "But it started tiny: his mower's wheel went clunk into a hole about the size of a softball."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands beside a dark pit at dusk and holds a yellow tape measure. A yellow strip goes down into the pit and stays the same length.",
+   "props": [
+    {
+     "name": "tape measure",
+     "visible": true,
+     "reads_as": "yellow tape measure case with a rigid yellow stick",
+     "size_reads": null
+    },
+    {
+     "name": "25 feet of tape",
+     "visible": true,
+     "reads_as": "a yellow pole about Data's height, going a short way into the pit",
+     "size_reads": false
+    },
+    {
+     "name": "hole (bottom never reached)",
+     "visible": true,
+     "reads_as": "shallow-looking dark pit",
+     "size_reads": false
+    }
+   ],
+   "he_does": "holds the tape case at chest height while the tape hangs into the hole, then gasps",
+   "problems": [
+    "The tape does not get longer across the stills, so the lowering is not shown.",
+    "25 feet does not read. The visible tape is about Data's height, and the length that matters is hidden in the black.",
+    "'Never touched the bottom' has no picture: no cross-section, no slack tape, no tape running out.",
+    "Two shots show the same picture of Data standing on the left beside the dark pit on the right.",
+    "25 feet of tape: its size does not read",
+    "hole (bottom never reached): its size does not read"
+   ],
+   "fix": "Use a cutaway cross-section of the ground. Data kneels at the rim on top and feeds out the tape hand over hand, the reel visibly emptying. The tape drops through layered soil past a '25 FT' end tag and dangles in black void with no bottom in sight. Show his shocked face at the top as the reel spins empty.",
+   "line": "So he lowered a twenty five foot tape measure into it, and it never touched the bottom."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands at a desk in an office and reads a paper titled 'SINKHOLE INSURANCE'. A red block in his hand partly covers a red 'DENIED' stamp.",
+   "props": [
+    {
+     "name": "sinkhole insurance policy/letter",
+     "visible": true,
+     "reads_as": "white document with a heading",
+     "size_reads": null
+    },
+    {
+     "name": "denial ('said no')",
+     "visible": true,
+     "reads_as": "red 'ENIED' text partly hidden",
+     "size_reads": null
+    },
+    {
+     "name": "hole not touching the house",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": false
+    },
+    {
+     "name": "rubber stamp",
+     "visible": true,
+     "reads_as": "red-and-brown book or box",
+     "size_reads": null
+    }
+   ],
+   "he_does": "leans over the paper, then holds a red stamp-like block over it",
+   "problems": [
+    "Data's head cuts into 'SINKHOLE', which reads 'NKHOLE' in still 1. Later stills crop it to 'INKHOLE' and 'URANCE'.",
+    "The red block and his hand cover the 'D' of DENIED, and red-on-red makes the word harder to read.",
+    "The stamp reads as a red book, not a rubber stamp.",
+    "The reason, that the hole doesn't touch the house, is never shown. The house and the hole are not in this shot.",
+    "Data does the stamping himself, so he seems to be the insurer who said no.",
+    "Reading a paper at a desk is a dull event.",
+    "hole not touching the house: not visible",
+    "hole not touching the house: its size does not read"
+   ],
+   "fix": "Put a large letter in the center at the top of frame with nothing covering it, readable as 'SINKHOLE CLAIM'. A faceless suited hand slams a 'DENIED' stamp in black on white. Beside the letter, a diagram on the desk shows the house and the hole with a red gap between them, and a finger taps the gap. Data stands right of the desk with his arms thrown up.",
+   "line": "But even with sinkhole insurance, the company said no, because the hole doesn't touch his house."
+  },
+  {
+   "shot": 5,
+   "sees": "In a dirt yard in front of a blue house, Data holds a box at his mouth, a box tumbles into the pit, and he then holds a black disc at his face and shrugs with an open hand.",
+   "props": [
+    {
+     "name": "junk being thrown",
+     "visible": true,
+     "reads_as": "cardboard box, then a black tire or disc",
+     "size_reads": null
+    },
+    {
+     "name": "hole",
+     "visible": true,
+     "reads_as": "dark pit with a rock inside",
+     "size_reads": null
+    },
+    {
+     "name": "city / not their land",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "tosses a box into the hole, holds up a black disc, then shrugs",
+   "problems": [
+    "In still 1 the box is held at his mouth and reads as him eating it.",
+    "In still 3 the black disc is held at his face and reads as drinking from it or covering his mouth.",
+    "The city's refusal is not shown: no sign, no official, no property line.",
+    "The junk is small and few, so 'throwing junk in it' reads as a single box.",
+    "A rock visible inside the hole suggests it has a bottom, which works against 'bottomless'.",
+    "This is the third shot built on Data standing left of the dark pit.",
+    "city / not their land: not visible"
+   ],
+   "fix": "Put a city sign or a stake with 'NOT CITY PROPERTY' tape at the hole's edge in the foreground. Data stands right of the hole and swings a whole couch, then a microwave and a tire, into it, keeping each item well clear of his face. Each one vanishes into pure black with no rock or bottom showing. Finish with Data facing camera, shrugging over the swallowing hole.",
+   "line": "And the city says it's not their land either, so he's throwing junk in it. What would you do?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Data standing on the left beside a dark round pit on a lawn with a house behind, in nearly the same composition",
+   "shots": [
+    1,
+    3,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "Data pushes a mower in the same pose for all four stills, the hole never appears and the clunk never happens."
+  },
+  {
+   "shot": 4,
+   "why": "Data reads a paper at a desk, and the denial is half hidden."
+  },
+  {
+   "shot": 1,
+   "why": "A calm lawn and a covered pit with nothing happening make a weak hook."
+  }
+ ],
+ "repeat_fix": "Shot 1: an overhead shot straight down into the black void, with Data tiny at the rim. Shot 3: a cutaway cross-section with the tape dangling in the void. Shot 5: a wide side angle with the city sign in the foreground and big junk (couch, fridge) disappearing.",
+ "one_line": "The hole never looks bottomless, the mower clunk and the denial reason are never shown, and three shots reuse the same 'Data beside a pit' picture, so this needs a stronger hook, a cross-section depth reveal and a varied payoff.",
+ "rev": "1",
+ "sha": "6c654839a28d8dc178deeb09fdd170cfead8376d"
+}
