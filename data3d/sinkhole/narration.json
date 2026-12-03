@@ -1,0 +1,39 @@
+{
+ "slug": "sinkhole",
+ "lines": [
+  "A bottomless hole opened in a retiree's yard, and his sinkhole insurance won't pay.",
+  "But it started tiny: his mower's wheel went clunk into a hole about the size of a softball.",
+  "So he lowered a twenty five foot tape measure into it, and it never touched the bottom.",
+  "But even with sinkhole insurance, the company said no, because the hole doesn't touch his house.",
+  "And the city says it's not their land either, so he's throwing junk in it. What would you do?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.783542
+  ],
+  [
+   4.783542,
+   9.291333999999999
+  ],
+  [
+   9.291333999999999,
+   13.290208999999999
+  ],
+  [
+   13.290208999999999,
+   17.442084
+  ],
+  [
+   17.442084,
+   22.378251000000002
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
