@@ -160,6 +160,9 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      # the account runs 20 jobs at once; three stories a day render side by side, and a story whose 80 frame jobs
+      # take all 20 leaves another story's one-job assemble queued for hours (2026-12-03: 1h50m). Keep 6 free.
+      max-parallel: 14
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
