@@ -42513,23 +42513,22 @@
    },
    "words_by": "brain(attempt 3)",
    "editorial": {
-    "fp": "11cf0d94dfe2",
+    "fp": "82aeaeae01d9",
     "judged": "editorial/v1",
-    "ok": true,
-    "reasons": [],
+    "ok": false,
+    "reasons": [
+     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
+    ],
     "brain": {
      "premise": {
-      "ok": true,
-      "reasons": [],
-      "judge": "llm-pass"
-     },
-     "thesis": {
-      "ok": true,
-      "reasons": [],
+      "ok": false,
+      "reasons": [
+       "brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
+      ],
       "judge": "llm"
      }
     },
-    "at": "2026-12-02T14:14:09Z"
+    "at": "2026-12-03T12:07:51Z"
    },
    "scorecard": {
     "scores": {
@@ -42683,7 +42682,7 @@
   {
    "slug": "disaster-displacement-is-falling-not-climbing",
    "title": "Disaster Displacement Is Falling, Not Climbing",
-   "hook": "Disaster displacement isn't everywhere. Five countries carry most of it.",
+   "hook": "Disasters are chasing fewer people from home, but China still takes the worst of it.",
    "closing": "So aid aimed at a few hotspots can reach more people than aid spread thin.",
    "hashtags": [
     "disasters",
@@ -42807,7 +42806,8 @@
     "weakest": "hook",
     "note": "Make the opening hook more punchy and specific to grab scrolling viewers instantly.",
     "fp": "41a40b1fb00c629d"
-   }
+   },
+   "hook_was": "Disaster displacement isn't everywhere. Five countries carry most of it."
   }
  ]
 }
