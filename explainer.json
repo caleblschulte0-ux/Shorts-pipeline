@@ -1,0 +1,1474 @@
+{
+ "channel": "explainer",
+ "run_id": "47161890461",
+ "run_started": "2026-12-03T17:49:08+00:00",
+ "current": {},
+ "done": [
+  {
+   "slug": "helium-supply-squeeze",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:10+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "measles-ninety-five-rule",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:14+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "divorce-rate-quiet-decline",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:18+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "plastic-in-your-body",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:21+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "volcano-country-ranking",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:24+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "back-to-sleep-campaign-cut-sids",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:27+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "index-funds-own-corporate-america",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:49:31+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "usps-mail-volume-collapse",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:34+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "flu-season-2024-25-worst-in-years",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:37+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "cruise-ship-outbreaks-climbing",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:41+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "autism-diagnosis-rate-rise",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:44+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "robotic-surgery-doubled",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:48+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "nuclear-reactors-under-construction",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:52+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "womens-college-hoops-out-rates-men",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:49:56+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "great-barrier-reef-bleaching-accelerating",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:49:59+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "volcanoes-erupting-right-now",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:02+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "south-korea-robot-density-record",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:05+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "fifty-otters-survived-climate-fight",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:50:09+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "india-beats-everyone-on-general-pupils-secondary-education-b",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:12+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:15+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "pakistan-has-more-teachers-than-america",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:18+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:50:22+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "power-plants-keep-getting-dirtier-except-america-s",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:25+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "america-is-flying-less-while-the-world-flies-more",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:50:28+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "game-industry-layoffs-record",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:32+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "blood-supply-three-percent",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:35+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "library-digital-shift",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:38+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "english-internet-share-decline",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:41+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "tattoo-mainstream-shift",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:44+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "drug-resistant-infections-2050",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:50:48+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "vinyl-beats-cd-sales-again",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:51+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "right-whale-breeding-females",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:50:54+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "frog-fungus-mass-extinction",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:50:58+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "cohabitation-overtakes-marriage",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:01+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "ocean-is-changing-color",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:51:04+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "hadza-gut-bacteria-vs-americans",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:08+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "runway-near-misses-climbing",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:51:11+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "feet-are-getting-bigger",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:15+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "normal-body-temperature-has-shifted",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:18+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "us-stops-making-pennies-232-years",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:22+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:51:25+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:51:28+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "chatgpt-fastest-adoption-ever",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:32+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "blood-type-rarity",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:35+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "cavendish-banana-monoculture",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:38+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "astronaut-bone-loss",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:42+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "gps-einstein-fix",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:45+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "muscle-loss-after-30",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:48+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "saffron-red-gold-myth",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:51+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "ants-outnumber-humans",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:55+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "chip-transistor-shrink-limit",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:51:58+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "frog-freezes-and-revives",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:01+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "betelgeuse-great-dimming",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:04+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "chess-online-boom",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:08+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "eclipse-recurrence-rarity",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:11+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "gulf-dead-zone-growth",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:14+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "moon-drifting-away",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:18+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "seabed-mining-rush",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:22+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "clear-air-turbulence-increase",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:25+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "lego-minifigs-outnumber-humans",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:29+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "human-domesticated-14-animals",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:32+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "map-distortion-true-size",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:36+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "north-american-bird-collapse",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:39+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "us-height-ranking-fall",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:42+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "black-holes-in-galaxy",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:46+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "fireflies-losing-their-glow",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:50+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "metric-system-holdouts",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:53+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "lab-grown-diamond-price-collapse",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:56+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "daylight-saving-time-in-decline",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:52:59+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "self-storage-outnumbers-starbucks",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:02+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "ocean-floor-vs-mars-mapped",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:06+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "cargo-ship-size-growth",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:09+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "ceo-executive-pay-gap",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:12+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "cursive-handwriting-comeback",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:16+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "oceanic-shark-collapse",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:19+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "dating-app-user-exodus",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:22+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "ukraine-beats-everyone-on-battle-related-deaths-by-6-7x",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:26+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "girls-are-still-missing-from-the-world-s-high-schools",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:29+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:32+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:53:36+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "tiny-places-are-out-polluting-america-s-growth",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:53:39+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "america-isn-t-even-top-five-for-refugees",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:53:43+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:46+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "disaster-displacement-is-falling-not-climbing",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:53:49+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+   "outcome": "not_current",
+   "at": "2026-12-03T17:53:52+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "outcome": "not_current",
+   "at": "2026-12-03T17:53:56+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+   "outcome": "not_current",
+   "at": "2026-12-03T17:53:59+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "secondary-school-enrollment-is-2-0x-higher-than-in-1972",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:54:02+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:54:06+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "united-states-beats-everyone-on-military-expenditure-by-5-0x",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:54:09+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+   "outcome": "not_current",
+   "at": "2026-12-03T17:54:32+00:00",
+   "phases": {
+    "prep": 0.4
+   }
+  },
+  {
+   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+   "outcome": "story_hold",
+   "at": "2026-12-03T17:54:35+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  },
+  {
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "outcome": "editorial_hold",
+   "at": "2026-12-03T17:54:39+00:00",
+   "phases": {
+    "prep": 0.0
+   }
+  }
+ ],
+ "history": [
+  {
+   "slug": "pitch-drop-slowest-experiment",
+   "outcome": "showrunner_block",
+   "at": "2026-10-28T20:13:39+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 37.6,
+    "review": 10.5
+   }
+  },
+  {
+   "slug": "lottery-odds-vs-real-life",
+   "outcome": "posted",
+   "at": "2026-10-29T01:26:16+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 31.8,
+    "review": 49.1,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/x6_nr3aa6rg"
+  },
+  {
+   "slug": "cryonics-client-count",
+   "outcome": "posted",
+   "at": "2026-10-29T11:21:21+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 25.9,
+    "review": 10.9,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/23IQUFS7r2w"
+  },
+  {
+   "slug": "escooter-er-visits-surge",
+   "outcome": "posted",
+   "at": "2026-10-29T12:21:22+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 29.8,
+    "review": 12.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/wIMAu0-5PBM"
+  },
+  {
+   "slug": "jury-trial-collapse",
+   "outcome": "posted",
+   "at": "2026-10-29T13:48:32+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 35.1,
+    "review": 38.2,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/qERI9Ut_q-U"
+  },
+  {
+   "slug": "humpback-whale-recovery",
+   "outcome": "posted",
+   "at": "2026-10-30T10:50:06+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 24.0,
+    "review": 15.8,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/DFeIumLWvZo"
+  },
+  {
+   "slug": "pitch-drop-slowest-experiment",
+   "outcome": "posted",
+   "at": "2026-10-30T14:11:17+00:00",
+   "phases": {
+    "prep": 0.3,
+    "render": 13.5,
+    "review": 1.2,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/CpenBcYEUHU"
+  },
+  {
+   "slug": "airline-pilot-shortage",
+   "outcome": "posted",
+   "at": "2026-10-30T14:31:43+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 19.2,
+    "review": 0.9,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/Ps_nqBfSQM0"
+  },
+  {
+   "slug": "private-moon-landings-fail-rate",
+   "outcome": "posted",
+   "at": "2026-10-30T16:26:52+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 30.2,
+    "review": 62.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/7EtBqv7NFxk"
+  },
+  {
+   "slug": "dog-breed-popularity-flip",
+   "outcome": "posted",
+   "at": "2026-10-31T10:33:10+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 21.9,
+    "review": 13.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/dcIS_Tdjubw"
+  },
+  {
+   "slug": "ai-datacenter-water",
+   "outcome": "posted",
+   "at": "2026-10-31T14:13:07+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.6,
+    "review": 36.5,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/GW7GhgqkE0g"
+  },
+  {
+   "slug": "earthquake-detection-illusion",
+   "outcome": "posted",
+   "at": "2026-10-31T18:39:37+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 24.0,
+    "review": 37.7,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/fsLtGGS0kkc"
+  },
+  {
+   "slug": "tonga-volcano-water-vapor-record",
+   "outcome": "posted",
+   "at": "2026-10-31T20:07:11+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 30.5,
+    "review": 41.9,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/c2bYgCTcpYQ"
+  },
+  {
+   "slug": "peanut-allergy-guideline-flip",
+   "outcome": "posted",
+   "at": "2026-11-01T18:12:13+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 30.3,
+    "review": 40.6,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/YfhcpGsV-AE"
+  },
+  {
+   "slug": "wisdom-albatross-74",
+   "outcome": "posted",
+   "at": "2026-11-01T19:00:09+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 31.8,
+    "review": 15.6,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/lub3jNFPjjQ"
+  },
+  {
+   "slug": "deepfake-video-explosion",
+   "outcome": "showrunner_block",
+   "at": "2026-11-01T19:24:31+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.7,
+    "review": 0.3
+   }
+  },
+  {
+   "slug": "deepfake-video-explosion",
+   "outcome": "showrunner_block",
+   "at": "2026-11-01T19:54:52+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 7.1,
+    "review": 0.3
+   }
+  },
+  {
+   "slug": "global-remittances-record-2023",
+   "outcome": "posted",
+   "at": "2026-11-04T16:00:50+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 29.8,
+    "review": 10.5,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/w44EpNL82jw"
+  },
+  {
+   "slug": "national-parks-record-then-shutdown",
+   "outcome": "posted",
+   "at": "2026-11-04T22:02:19+00:00",
+   "phases": {
+    "prep": 0.4,
+    "render": 27.8,
+    "review": 52.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/Uv3zn46tS_I"
+  },
+  {
+   "slug": "craft-brewery-boom-and-bust",
+   "outcome": "posted",
+   "at": "2026-11-05T02:19:04+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 26.4,
+    "review": 15.2,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/kBBM9Ecm_oA"
+  },
+  {
+   "slug": "union-membership-record-low",
+   "outcome": "posted",
+   "at": "2026-11-05T14:56:14+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 26.7,
+    "review": 11.3,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/al92dEroprQ"
+  },
+  {
+   "slug": "billion-dollar-disasters-record-2023",
+   "outcome": "posted",
+   "at": "2026-11-05T17:43:42+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 27.6,
+    "review": 17.0,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/DT1CmvMAkl8"
+  },
+  {
+   "slug": "government-internet-shutdowns-record",
+   "outcome": "posted",
+   "at": "2026-11-05T19:18:21+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 28.4,
+    "review": 52.1,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/dKek6PWoiBk"
+  },
+  {
+   "slug": "homeschool-surge",
+   "outcome": "posted",
+   "at": "2026-11-06T11:34:30+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 18.8,
+    "review": 56.5,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/pxq9pSNwgSQ"
+  },
+  {
+   "slug": "coldest-place-in-the-universe-is-human-made",
+   "outcome": "showrunner_block",
+   "at": "2026-11-06T16:17:23+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 22.2,
+    "review": 12.2
+   }
+  },
+  {
+   "slug": "tsa-digital-id-states-growth",
+   "outcome": "posted",
+   "at": "2026-11-06T16:57:58+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 28.9,
+    "review": 10.6,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/7Zd2kuA7guE"
+  },
+  {
+   "slug": "measles-comeback-since-2000",
+   "outcome": "posted",
+   "at": "2026-11-06T17:32:04+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.8,
+    "review": 9.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/yOGL4YgUQZQ"
+  },
+  {
+   "slug": "antarctica-tourist-boom",
+   "outcome": "posted",
+   "at": "2026-11-06T18:34:10+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.2,
+    "review": 8.2,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/PDGU3Lj5kwM"
+  },
+  {
+   "slug": "pedestrian-deaths-outlier",
+   "outcome": "showrunner_block",
+   "at": "2026-11-07T12:49:53+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 4.9,
+    "review": 0.2
+   }
+  },
+  {
+   "slug": "california-condor-comeback",
+   "outcome": "showrunner_block",
+   "at": "2026-11-07T13:20:57+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 6.6,
+    "review": 0.3
+   }
+  },
+  {
+   "slug": "pedestrian-deaths-outlier",
+   "outcome": "showrunner_block",
+   "at": "2026-11-07T13:26:31+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 5.1,
+    "review": 0.2
+   }
+  },
+  {
+   "slug": "coldest-place-in-the-universe-is-human-made",
+   "outcome": "posted",
+   "at": "2026-11-11T18:17:27+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 24.8,
+    "review": 9.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/OZKuGNCayx0"
+  },
+  {
+   "slug": "pentagon-ufo-reports-surge",
+   "outcome": "posted",
+   "at": "2026-11-11T19:35:08+00:00",
+   "phases": {
+    "prep": 1.2,
+    "render": 23.4,
+    "review": 52.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/C7a3MljvEt0"
+  },
+  {
+   "slug": "elephant-poaching-decline",
+   "outcome": "posted",
+   "at": "2026-11-11T21:11:29+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 32.5,
+    "review": 0.7,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/Uiwodr1ny6s"
+  },
+  {
+   "slug": "local-news-deserts-expanding",
+   "outcome": "posted",
+   "at": "2026-11-12T01:45:32+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 30.1,
+    "review": 12.7,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/vPm8tP_5TGk"
+  },
+  {
+   "slug": "bat-fungus-collapse",
+   "outcome": "posted",
+   "at": "2026-11-12T16:52:04+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 22.9,
+    "review": 46.7,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/IAuOFT6ehTA"
+  },
+  {
+   "slug": "maternal-mortality-pandemic-reversal",
+   "outcome": "posted",
+   "at": "2026-11-12T18:11:25+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 30.0,
+    "review": 13.6,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/-ozB-RuISIk"
+  },
+  {
+   "slug": "earth-rotation-speeding-up",
+   "outcome": "posted",
+   "at": "2026-11-13T10:36:35+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 17.4,
+    "review": 15.4,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/Ta8h1eDYfVk"
+  },
+  {
+   "slug": "naep-math-pandemic-drop",
+   "outcome": "posted",
+   "at": "2026-11-13T12:01:58+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 22.6,
+    "review": 62.3,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/6JUVBZsSPNo"
+  },
+  {
+   "slug": "drone-commercial-overtake",
+   "outcome": "posted",
+   "at": "2026-11-13T12:53:46+00:00",
+   "phases": {
+    "prep": 0.8,
+    "render": 23.6,
+    "review": 27.1,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/aYA4XPhpzP0"
+  },
+  {
+   "slug": "a-language-dies-every-2-weeks",
+   "outcome": "posted",
+   "at": "2026-11-13T14:02:18+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 25.8,
+    "review": 0.8,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/WDo2qnrAaig"
+  },
+  {
+   "slug": "activity-inequality-steps",
+   "outcome": "posted",
+   "at": "2026-11-14T10:35:55+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.2,
+    "review": 46.5,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/H5b6Yz5XRIU"
+  },
+  {
+   "slug": "podcasts-passed-radio-spoken-word",
+   "outcome": "posted",
+   "at": "2026-11-14T11:20:29+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 24.4,
+    "review": 19.5,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/FIgEvWehv-s"
+  },
+  {
+   "slug": "antarctic-sea-ice-record-low",
+   "outcome": "posted",
+   "at": "2026-11-14T12:07:54+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.0,
+    "review": 10.1,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/s8J1skRbyJg"
+  },
+  {
+   "slug": "unclaimed-money-states-hold",
+   "outcome": "posted",
+   "at": "2026-11-14T15:05:48+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 6.9,
+    "review": 31.5,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/Edm7ErtqcBA"
+  },
+  {
+   "slug": "highest-point-illusion",
+   "outcome": "posted",
+   "at": "2026-11-15T10:04:12+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 30.4,
+    "review": 8.2,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/q6FSDzVJyqg"
+  },
+  {
+   "slug": "genome-sequencing-cost-collapse",
+   "outcome": "posted",
+   "at": "2026-11-15T11:25:56+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 26.1,
+    "review": 15.7,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/Psa8RYza9QI"
+  },
+  {
+   "slug": "neutron-star-manhattan-size",
+   "outcome": "posted",
+   "at": "2026-11-15T12:02:46+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 23.4,
+    "review": 13.0,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/N0yIPJUOcEE"
+  },
+  {
+   "slug": "mangrove-forest-loss",
+   "outcome": "posted",
+   "at": "2026-11-16T13:56:32+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 9.1,
+    "review": 0.7,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/SLfmmI0R0jg"
+  },
+  {
+   "slug": "left-brain-right-brain-myth",
+   "outcome": "posted",
+   "at": "2026-11-16T14:36:45+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 6.0,
+    "review": 0.6,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/uYSjuGe84TQ"
+  },
+  {
+   "slug": "third-interstellar-visitor",
+   "outcome": "posted",
+   "at": "2026-11-18T01:59:40+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 10.9,
+    "review": 34.4,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/uG-TY6xwxtQ"
+  },
+  {
+   "slug": "religious-nones-rise",
+   "outcome": "posted",
+   "at": "2026-11-18T03:25:27+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 28.0,
+    "review": 57.3,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/qNTEHw27owI"
+  },
+  {
+   "slug": "lake-mead-water-crisis",
+   "outcome": "posted",
+   "at": "2026-11-18T14:57:45+00:00",
+   "phases": {
+    "prep": 0.2,
+    "render": 23.3,
+    "review": 40.6,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/-7GEFCp1P38"
+  },
+  {
+   "slug": "richest-americans-live-14-years-longer",
+   "outcome": "posted",
+   "at": "2026-11-20T10:05:54+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 27.3,
+    "review": 11.6,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/GnwunMUQkUI"
+  },
+  {
+   "slug": "sperm-counts-cut-in-half",
+   "outcome": "posted",
+   "at": "2026-11-22T13:31:23+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 32.4,
+    "review": 12.4,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/pLFmowCcarw"
+  },
+  {
+   "slug": "freshwater-accessible",
+   "outcome": "posted",
+   "at": "2026-11-22T15:35:01+00:00",
+   "phases": {
+    "prep": 2.8,
+    "render": 31.4,
+    "review": 66.1,
+    "upload": 0.2
+   },
+   "url": "https://youtube.com/shorts/UQ3DDG2fLsk"
+  },
+  {
+   "slug": "people-over-65-outnumber-kids-under-5",
+   "outcome": "posted",
+   "at": "2026-11-25T12:24:47+00:00",
+   "phases": {
+    "prep": 1.9,
+    "render": 25.5,
+    "review": 38.1,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/e8bZbjiBnrg"
+  },
+  {
+   "slug": "landline-death-robocall-boom",
+   "outcome": "posted",
+   "at": "2026-11-25T15:00:26+00:00",
+   "phases": {
+    "prep": 1.7,
+    "render": 24.8,
+    "review": 16.6,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/9451M-IZojo"
+  },
+  {
+   "slug": "insect-planet",
+   "outcome": "posted",
+   "at": "2026-11-26T16:32:09+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 32.9,
+    "review": 69.6,
+    "upload": 0.4
+   },
+   "url": "https://youtube.com/shorts/iTdiB-c8HaA"
+  },
+  {
+   "slug": "one-country-drove-the-world-s-recent-displacement-surge",
+   "outcome": "posted",
+   "at": "2026-12-03T13:32:00+00:00",
+   "phases": {
+    "prep": 0.1,
+    "render": 31.1,
+    "review": 12.2,
+    "upload": 0.3
+   },
+   "url": "https://youtube.com/shorts/mXxA0DR0gOk"
+  }
+ ],
+ "updated": "2026-12-03T17:54:40+00:00",
+ "eta": {
+  "this_story_min": null,
+  "next_post_min": 45,
+  "typical_min": {
+   "prep": 0.1,
+   "render": 24.8,
+   "review": 14.5,
+   "upload": 0.3
+  },
+  "post_rate": 0.88,
+  "full_story_min": 40
+ },
+ "ended": "2026-12-03T17:54:40+00:00"
+}
