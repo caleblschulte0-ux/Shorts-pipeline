@@ -633,6 +633,15 @@ def found(query: str, who: str, n: int) -> list[dict]:
     length), shaped like a Reddit pick, so one moment the operator names
     ("when Russ is talking about KD") can be cut as a sample."""
     from funnel import hot_clips
+    if re.match(r"https?://", query.strip()):
+        # ONE SOURCE BY ITS ADDRESS: re-cutting a post that went out (a
+        # search finds the same talk from another show)
+        u = query.strip()
+        return [{"sub": "youtube" if "youtu" in u else "reddit",
+                 "credit": "the original uploader", "who": who or u,
+                 "why": "named by the operator",
+                 "post_title": who or u, "upvotes": 0, "url": u,
+                 "media": u, "permalink": u}]
     # Reddit's own video posts first: v.redd.it serves them when YouTube
     # and the free converters refuse the runner (2026-10-21)
     reddit = [{"sub": r["sub"] or "reddit", "credit": f"r/{r['sub']}",
