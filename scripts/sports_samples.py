@@ -376,6 +376,16 @@ def worked(made: dict) -> dict:
                  or []}
         got = [r for r in edit.get(key) or [] if isinstance(r, dict)
                and str(r.get(name) or "").lower() in shown]
+        spans = (edit.get("spliced") or {}).get("spans")
+        if spans:
+            # back on the source's clock: the repair splices afresh
+            from shared import setup_splice
+            back = []
+            for r in got:
+                t = setup_splice.unmap(float(r.get("at") or 0), spans)
+                if t is not None:
+                    back.append(dict(r, at=round(t, 2)))
+            got = back
         if got:
             out[key] = got
     return out
@@ -1006,6 +1016,18 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
     if meta and isinstance(meta.get("edit"), dict):
         trim_front(meta["edit"], words, dur)
         whole_thought(c, meta["edit"], words, dur)
+        # THE SETUP IN FRONT, THE PAYOFF BEHIND (shared/setup_splice.py)
+        from shared import setup_splice
+        raw, words, dur, meta["edit"] = setup_splice.splice(
+            c.get("post_title") or "", raw, words, dur, meta["edit"],
+            out_mp4.parent / "work" / out_mp4.stem, _brain, sentences)
+        spans = (meta["edit"].get("spliced") or {}).get("spans")
+        if carry and spans:
+            # what worked last round is on the source's clock
+            carry = {k: [dict(r, at=round(t, 2)) for r in v
+                         if (t := setup_splice.remap(float(r.get("at") or 0),
+                                                     spans)) is not None]
+                     for k, v in carry.items()}
         broll(c, words, dur, meta["edit"], raw,
               out_mp4.parent / "work" / out_mp4.stem, notes=notes,
               carry=carry)
