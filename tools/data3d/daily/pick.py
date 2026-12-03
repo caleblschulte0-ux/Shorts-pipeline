@@ -27,6 +27,7 @@ SINCE = "2026-12-01"                                       # stories delivered b
 PROMPT = """You are a stranger scrolling short videos on your phone, thumb moving. You follow no science or "fun fact" channels and you owe nobody your attention. Below are {n} videos you could be shown next. For each you get the line it opens on, what happens in it, and the one picture you would see.
 
 Judge each as that stranger, honestly and harshly. Most videos get scrolled past. A video that is only "huh, neat" is scrolled past. Ask of each one:
+- FIRST FRAME: with the sound off, is there one picture in it so extreme that its first frame alone would stop your thumb (a jet upside down, a wall of lava at a door, a ship on a lawn)? A video whose best picture is a person explaining something is scrolled past.
 - STOP: would you stop scrolling for it within two seconds? Is there a threat to someone like you, your own money, somebody to be angry at, or something so extreme you have to see it?
 - SEND: would you send it to a friend, and what would you type with it? If you cannot think of the message, you would not send it.
 - PICTURES: read its five pictures in order. Are they five different things happening, each worth watching, or one idea shown again and again (the same reveal, the same thing counted, a person looking at a screen)? Score 0-10; a video that shows one gag five times gets 3 or less, because by the third time you have swiped.

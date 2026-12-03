@@ -84,6 +84,28 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
    thread, nothing before it. Add the slug, its places and its gags to `daily/used.json`.
 
+## The first second (operator, 2026-12-02: "everyone swipes away")
+
+Measured on the channel's own analytics (`python tools/data3d/daily/opening.py report <analytics_explainer/latest.json>
+<explainer_posted_log.json>`): every 3D short stalled at the feed's first test batch, about 1,000 views, because more
+than half of the people it was shown to swiped in the first second (engaged share 0.36-0.47). Those who stayed
+watched to the end. The first frames of all seven recent 3D shorts were the same picture: Data standing in the middle
+facing the lens, holding a small prop, under 25-30 words of text, the event small or behind him, nothing moving.
+So, held by `daily/opening.py check` in the ship run:
+
+- **`hook_text`**: at most six words on screen at frame one, big ("A SHIP CRASHED INTO HIS GARDEN"). The full first
+  line is only spoken, and captioned below like every other line.
+- **The first spoken line is at most 14 words**, the most extreme true thing first ("A cargo ship sailed into a
+  sleeping man's garden").
+- **The video opens COLD** (`story/assemble.py`): its first 1.3 s is the most violent moment of the whole video (the
+  frames with the most motion after shot 1, or `cold_open_s` in script.json), then shot 1 picks up. So make sure the
+  video HAS a violent moment: the event happening big and close, not a sign about it.
+- **Shot 1 is the event, not Data presenting it.** The thing the story is about fills the frame and is moving in the
+  first second; Data is in it (hit by it, gripping it, running from it), off-centre, never standing square to the lens
+  holding a token of it.
+- **Pick for the first frame** (`daily/pick.py`): the stranger is asked whether one frame of the video, sound off,
+  would stop their thumb.
+
 ## One gag once, and the judge reads high (operator, 2026-12-02)
 
 Of the fake video call short, which the judge scored 96: *"it's definitely not a 96, but it's probably like a 80

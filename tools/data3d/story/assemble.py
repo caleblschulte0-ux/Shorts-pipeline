@@ -67,9 +67,17 @@ HOOK_TOP = 270                     # px from the top to the hook's first line
 CAP_BOTTOM = 560                   # px from the bottom to the caption's baseline: the caption ends at y ~1360
 ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "", "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+       f"Style: Title,DejaVu Sans,112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,9,3,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Hook,DejaVu Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,8,{SAFE_L},{SAFE_R},{HOOK_TOP},1",
        f"Style: Cap,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,2,2,{SAFE_L},{SAFE_R},{CAP_BOTTOM},1",
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+# THE OPENING (operator 2026-12-02, "everyone swipes away"; daily/opening.py). A story with `hook_text` puts THOSE
+# words on screen from frame one, big, for the hook line's whole window, and the first line is captioned below like
+# every other line. A story without it (made before the rule) keeps the old way: the whole line, the said word lit.
+SCRIPT = json.load(open(os.environ["STORY_SCRIPT"])) if os.environ.get("STORY_SCRIPT") and Path(os.environ["STORY_SCRIPT"]).exists() else {}
+HOOK_TEXT = str(SCRIPT.get("hook_text") or "").strip()
+if HOOK_TEXT:
+    ass.append(f"Dialogue: 1,{ts(0)},{ts(win[0][1])},Title,,0,0,0,,{HOOK_TEXT.upper()}")
 # the hook: the whole line on screen from frame one, the said word lit (hook_karaoke)
 # ACCURATE TIMING (2026-11-12 brief: "accurate, readable captions"): each line's words are spread over where the
 # voice is actually SPEAKING inside its window (silencedetect on the take), weighted by syllables, not by characters
@@ -97,13 +105,14 @@ def syl(w):
 
 
 h0, h1 = spoken(*win[0]); hw = lines[0].split(); speak = (h1 - h0)
+if HOOK_TEXT: hw = []                                     # captioned below with the rest
 acc = 0; tot = sum(syl(w) for w in hw)
 for i, w in enumerate(hw):
     a = h0 + speak * acc / tot; acc += syl(w); b = h0 + speak * acc / tot if i < len(hw) - 1 else win[0][1]
     txt = " ".join(("{\\c&H00D7FF&}" + x + "{\\c&HFFFFFF&}") if j == i else x for j, x in enumerate(hw))
     ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Hook,,0,0,0,,{txt}")
 # every other line: chunks of up to three words, timed by their length
-for (a0, a1), line in list(zip(win, lines))[1:]:
+for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
     ws = line.split(); chunks = [ws[i:i + 3] for i in range(0, len(ws), 3)]
     s0, s1 = spoken(a0, a1); speak = s1 - s0; tot = sum(syl(w) for c in chunks for w in c); acc = 0
     for c in chunks:
@@ -112,6 +121,32 @@ for (a0, a1), line in list(zip(win, lines))[1:]:
 (work / "caps.ass").write_text("\n".join(ass) + "\n")
 # atadenoise: a temporal average that follows motion, the last guard against frame-to-frame grain ("the Dr. Katz
 # effect", caaleb 2026-11-11); the shots carry their own camera moves, so there is no global zoom over the cuts
+# THE COLD OPEN (daily/opening.py): a viewer decides in the first second, and every 3D short spent that second on Data
+# standing still in front of a small prop. The first COLD_S of the video is instead the video's most violent moment:
+# the window of frames with the most motion, taken from any shot after the first (or `cold_open_s`, seconds into the
+# finished video, when the author names it), then shot 1 picks up where the cold open ends. Only for a story with
+# `hook_text`; `"cold_open": false` turns it off.
+COLD_S = 1.3
+src = sorted(frames.glob("f*.png"))
+if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and len(win) > 1:
+    import numpy as np
+    cn = int(round(COLD_S * FPS)); lo = int(win[1][0] * FPS); hi = n - cn - FPS
+    if hi > lo:
+        if SCRIPT.get("cold_open_s") is not None:
+            best = max(lo, min(hi, int(float(SCRIPT["cold_open_s"]) * FPS)))
+        else:
+            def small(f): return np.asarray(Image.open(f).convert("L").resize((90, 160)), dtype=np.float32)
+            prev, motion = None, []
+            for f in src:
+                cur = small(f); motion.append(0.0 if prev is None else float(np.abs(cur - prev).mean())); prev = cur
+            cum = np.concatenate([[0.0], np.cumsum(motion)])
+            best = max(range(lo, hi), key=lambda i: cum[i + cn] - cum[i])
+        seq = work / "seq"; seq.mkdir(exist_ok=True)
+        for old_f in seq.glob("f*.png"): old_f.unlink()
+        for i, f in enumerate(src):
+            (seq / f"f{i:05d}.png").symlink_to((src[best + i] if i < cn else f).resolve())
+        print(f"COLD OPEN: frames {best}-{best + cn} ({best / FPS:.2f}s) open the video")
+        frames = seq
 hold = max(0.0, total - n / FPS)
 vf = (f"atadenoise=0a=0.04:0b=0.08:1a=0.04:1b=0.08:2a=0.04:2b=0.08:s=7,scale=1080:1920:flags=lanczos,"
       f"curves=all='0/0 0.25/0.235 0.8/0.81 1/1',eq=saturation=0.96,unsharp=5:5:0.4,ass={work / 'caps.ass'},format=yuv420p"

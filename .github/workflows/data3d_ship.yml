@@ -49,6 +49,7 @@ jobs:
           story=$(sed -n 's/^story=//p' $cfg); story=$(printf %s "$story" | tr -cd 'a-z0-9_')
           test -f tools/data3d/stories/$story/script.json || { echo "::error::no story folder tools/data3d/stories/$story"; exit 1; }
           python3 tools/data3d/daily/pick.py check tools/data3d/stories/$story/script.json tools/data3d/daily/used.json || { echo "::error::$story has no topic pick: push .github/triggers/data3d_pick first (tools/data3d/daily/README.md step 1)"; exit 1; }
+          python3 tools/data3d/daily/opening.py check tools/data3d/stories/$story/script.json || { echo "::error::$story's opening: a short hook_text on screen and a short first line (tools/data3d/daily/opening.py)"; exit 1; }
           python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): judge it with data3d_board.yml / data3d_render.yml first"; exit 1; }
           echo "story=$story" >> $GITHUB_OUTPUT
           echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
@@ -261,7 +262,8 @@ jobs:
           # assemble.py globs the frames, so a missing one would silently shorten the video: every frame or nothing
           want=$(python3 -c "import json,sys;sys.path.insert(0,'branch/tools/data3d');import clock;print(clock.total(json.load(open('art/narration/narration.json'))['windows']))")
           [ "$(ls frames/f*.png | wc -l)" = "$want" ] || { echo "::error::$(ls frames/f*.png | wc -l) frames, the video has $want"; exit 1; }
-          python3 branch/tools/data3d/story/assemble.py frames art/narration main out/data3d_short.mp4
+          STORY_SCRIPT=branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json \
+            python3 branch/tools/data3d/story/assemble.py frames art/narration main out/data3d_short.mp4
           python3 branch/tools/data3d/store/sheet.py frames out/data3d_short_2fps.jpg 8 15
           echo '{"panel": 0, "note": "shipped at the deadline (tools/data3d/daily/ship.py): no panel gated this render"}' > out/proof_verdict.json
           cp branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/judge_rounds.md out/ 2>/dev/null || true   # every judge round so far, shot by shot (store/rounds.py)
