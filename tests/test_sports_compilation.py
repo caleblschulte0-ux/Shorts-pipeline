@@ -268,3 +268,61 @@ class Render(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OnePlayOnce(unittest.TestCase):
+    """2026-12-03's Wildest cut showed Jo Adell's robberies at #10 and #8,
+    LeBron's steal-and-three at #22 and #5, and the Knicks' comeback at #1
+    with its own winning tip at #15."""
+
+    DAY = 86400
+
+    def _c(self, title, t, score=5, link=""):
+        return {"post_title": title, "created": t, "score": score,
+                "upvotes": 100, "permalink": link or f"/r/x/comments/{title}"}
+
+    def test_the_same_play_is_shown_once(self):
+        import sports_compilation as sc
+        picks = [
+            self._c("[Highlight] Jo Adell robs THREE home runs in a 1-0 win",
+                    1000, 6),
+            self._c("[Highlight] Jo Adell robs his third home run of the "
+                    "night??", 1200, 8),
+            self._c("[NBA] Slow-motion sequence of LeBron James stealing "
+                    "the ball", 5 * self.DAY, 4),
+            self._c("[Highlight] LeBron gets the steal and hits a 3 to tie "
+                    "the game", 5 * self.DAY - 3000, 9),
+            self._c("[Highlight] OG Anunoby tips the ball in to give the "
+                    "Knicks the lead", 9 * self.DAY, 6),
+            self._c("[Highlight] Knicks complete 29-point comeback",
+                    9 * self.DAY + 60, 10),
+        ]
+        kept = [c["post_title"] for c in sc.one_per_event(picks)]
+        self.assertEqual(len(kept), 3, kept)
+        self.assertIn("[Highlight] Jo Adell robs his third home run of the "
+                      "night??", kept)
+        self.assertIn("[Highlight] Knicks complete 29-point comeback", kept)
+        self.assertTrue(any("LeBron gets" in k for k in kept))
+
+    def test_two_plays_by_one_star_on_different_days_both_stay(self):
+        import sports_compilation as sc
+        picks = [self._c("[Highlight] Wemby ties the game from WAY deep", 0),
+                 self._c("[Highlight] Wemby with a half-court buzzer beater",
+                         9 * self.DAY)]
+        self.assertEqual(len(sc.one_per_event(picks)), 2)
+
+    def test_without_a_date_the_post_ids_say_how_close(self):
+        import sports_compilation as sc
+        a = self._c("Jo Adell robs his third", 0,
+                    link="https://www.reddit.com/r/baseball/comments/1sctpq2/a")
+        b = self._c("Jo Adell robs THREE", 0,
+                    link="https://www.reddit.com/r/baseball/comments/1sctzya/b")
+        c = self._c("Jo Adell robs again", 0,
+                    link="https://www.reddit.com/r/baseball/comments/1u2ntpu/c")
+        self.assertTrue(sc.same_event(a, b))
+        self.assertFalse(sc.same_event(a, c))
+
+    def test_the_workflow_does_not_cap_the_length(self):
+        wf = (ROOT / ".github/workflows/sports-compilation.yml").read_text()
+        self.assertNotIn("${N:-", wf)
+        self.assertNotRegex(wf, r"n:\n(?:.*\n){2}\s*default: '\d+'")
