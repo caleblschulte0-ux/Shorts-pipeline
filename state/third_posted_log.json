@@ -24530,14 +24530,86 @@
       "ts": "2026-12-03T12:32:49.697310+00:00"
     },
     "clip-20261203-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/bratishkinoff/clip/TenderRamshackleSandpiperPMSTwin-pNRa3ZoTtSqUDFQJ",
-      "story_key": null,
-      "streamer": "bratishkinoff",
+      "url": "https://youtube.com/shorts/zIVp_yWf_Bk",
       "title": "Bratishkinoff GTA 6 Leap of Faith Has Chat Screaming",
       "kind": "twitch_clip",
-      "ts": "2026-12-03T12:36:58.137558+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-03T12:37:11.004031+00:00",
+      "uploaded_at": "2026-12-03T12:37:11.004046+00:00",
+      "publish_at": "2026-12-03T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-bratishkinoff-gta-6-leap-of-faith-has-chat-screa-3f51473e",
+        "tiktok": "queued for 2026-12-03T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/bratishkinoff/clip/TenderRamshackleSandpiperPMSTwin-pNRa3ZoTtSqUDFQJ",
+      "streamer": "bratishkinoff",
+      "series": "chaos",
+      "hook": "Bratishkinoff does the GTA 6 leap of faith",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3739,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 29.47
+      },
+      "director_cut": true
+    },
+    "rejected-abstemiouskitschypeachbabyrage-3puqgmtwabnkyykd": {
+      "source_url": "https://www.twitch.tv/clintstevens/clip/AbstemiousKitschyPeachBabyRage-3PUQGMTwAbNkyYkD",
+      "streamer": "clintstevens",
+      "title": "Clint's opinion on LoL",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Static opinion rant, little visible even)",
+      "ts": "2026-12-03T12:37:48.599919+00:00"
+    },
+    "rejected-comfortablearborealbananamorecowbell-hoy5o_ivz_uapozx": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ComfortableArborealBananaMoreCowbell-hoy5o_IVZ_uaPoZx",
+      "streamer": "ohnepixel",
+      "title": "nickeh30",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Chat-reading talk, no clear event)",
+      "ts": "2026-12-03T12:38:43.021472+00:00"
+    },
+    "rejected-inquisitivefuriouschamoispetezarolltie-gytspu5i6v83eebi": {
+      "source_url": "https://www.twitch.tv/sashagrey/clip/InquisitiveFuriousChamoisPeteZarollTie-GYTSpU5I6V83EEbI",
+      "streamer": "sashagrey",
+      "title": "Where Sasha learn to type?",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Q&A talk, no visible event)",
+      "ts": "2026-12-03T12:39:15.668032+00:00"
+    },
+    "rejected-distinctapatheticpineapplesmoocherz-ynbuhf2wwjxkslds": {
+      "source_url": "https://www.twitch.tv/ironmouse/clip/DistinctApatheticPineappleSmoocherZ-YnbuHf2WWjXkSlDs",
+      "streamer": "ironmouse",
+      "title": "Ironmouse Calls The Police After Getting Punched By A Stylist",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.0s at 13.1s; vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas rather than roughly three quarters. The rendere; vision: The subjects are small and far away in many frames (about 25s, 31s and 34s). The people are tiny, hard to read on a phon; vision: Pa",
+      "ts": "2026-12-03T12:44:59.576948+00:00"
+    },
+    "rejected-sneakyhyperbaconpmstwin-a9eccy5_e18gah0j": {
+      "source_url": "https://www.twitch.tv/bratishkinoff/clip/SneakyHyperBaconPMSTwin-A9ecCY5_e18GAh0J",
+      "streamer": "bratishkinoff",
+      "title": "\u041f\u0440\u043e \u0440\u0435\u043b\u0438\u0437 \u043d\u0430 \u041f\u041a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Driving in GTA, Russian talk, no event)",
+      "ts": "2026-12-03T12:45:51.031532+00:00"
+    },
+    "rejected-headstrongsmilingchickpeadancingbanana-avyburkx1mjfoyya": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/HeadstrongSmilingChickpeaDancingBanana-AVYBurKX1mjFOYyA",
+      "streamer": "ohnepixel",
+      "title": "viewer unboxing kid baby pregnant",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Chat scrolling, streamer talking, no cle)",
+      "ts": "2026-12-03T12:46:50.882877+00:00"
     }
   }
 }
