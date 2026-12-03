@@ -18,9 +18,9 @@ on:
         required: false
         default: ''
       n:
-        description: 'Most clips in the countdown'
+        description: 'Most clips in the countdown (blank = enough for 8+ minutes)'
         required: false
-        default: '30'
+        default: ''
       from_run:
         description: 'Re-cut a past compilation run (its picks and order, minus what is now refused); blank = pick fresh'
         required: false
@@ -63,7 +63,8 @@ jobs:
           N: ${{ inputs.n }}
           FROM_RUN: ${{ inputs.from_run }}
         run: |
-          ARGS="--theme ${THEME:-funniest} --n ${N:-30} --out output/compilation"
+          ARGS="--theme ${THEME:-funniest} --out output/compilation"
+          [ -n "$N" ] && ARGS="$ARGS --n $N"
           [ -n "$YEAR" ] && ARGS="$ARGS --year $YEAR"
           if [ -n "$FROM_RUN" ]; then
             git fetch -q --depth 1 origin preview-renders

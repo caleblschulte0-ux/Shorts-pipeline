@@ -91,7 +91,8 @@ PICK_SYSTEM = (
     "teams, anything about politics "
     "or a politician (a president, an anthem protest, a chant about one), "
     "and anything sad, sentimental or wholesome unless the THEME asks for "
-    "it. Drop the same moment posted twice (keep the higher-voted one), "
+    "it. Drop the same moment posted twice — another angle, a slow-mo, "
+    "the same game's winning play — (keep the higher-voted one), "
     "a press conference with no moment in it, and highlight packages or "
     "full games. SCORE each one you keep from 1 to 10 for how hard a "
     "stranger reacts to it on THIS theme (10 = the moment everyone sends "
@@ -158,6 +159,68 @@ def discover(year: int) -> list[dict]:
                                               c.get("post_title"))]
 
 
+#: Two posts of ONE play (2026-12-03's Wildest cut had Jo Adell's three
+#: robberies at #10 and #8, LeBron's steal-and-three at #22 and #5, and
+#: the Knicks' comeback at #1 with its own winning tip at #15): a name in
+#: common, posted inside `SAME_EVENT_S` of each other.
+SAME_EVENT_S = 36 * 3600
+_NAME = re.compile(r"\b[A-Z][a-z]*[A-Z]?[a-z]{2,}\w*")
+_NOT_NAMES = {
+    "highlight", "highlights", "the", "this", "that", "with", "after",
+    "when", "what", "from", "into", "game", "games", "team", "goalie",
+    "fight", "slow", "motion", "sequence", "nasty", "time", "wins", "win",
+    "scores", "first", "last", "final", "finals", "night", "world",
+    "fans", "fan", "kid", "kids", "young", "woman", "man", "guy", "his",
+    "her", "they", "their", "watch", "insane", "crazy", "best", "how",
+    "stadium", "series", "classic", "cup", "bowl", "super", "olympic",
+    "olympics", "league", "baseball", "football", "basketball", "hockey",
+    "college", "state", "university", "coach", "reporter", "interview",
+}
+
+
+def _names(title: str) -> set[str]:
+    return {w.lower() for w in _NAME.findall(title or "")
+            if w.lower() not in _NOT_NAMES}
+
+
+def _post_id(c: dict) -> int:
+    try:
+        return int(str(c.get("permalink") or "").split("/comments/")[1]
+                   .split("/")[0], 36)
+    except (IndexError, ValueError):
+        return 0
+
+
+def same_event(a: dict, b: dict) -> bool:
+    """One play posted twice: a player or team named in both titles, and
+    the posts close in time (their `created`, or — with none — reddit's
+    ids, which count up ~1.6M posts a day)."""
+    if not _names(a.get("post_title")) & _names(b.get("post_title")):
+        return False
+    ta, tb = float(a.get("created") or 0), float(b.get("created") or 0)
+    if ta and tb:
+        return abs(ta - tb) <= SAME_EVENT_S
+    ia, ib = _post_id(a), _post_id(b)
+    return bool(ia and ib) and abs(ia - ib) <= 2_400_000
+
+
+def one_per_event(picks: list[dict]) -> list[dict]:
+    """`picks` (worst first) with each play once: the better-scored post
+    of a pair stays, then the more upvoted."""
+    best = sorted(picks, key=lambda c: (-float(c.get("score") or 0),
+                                        -int(c.get("upvotes") or 0)))
+    keep: list[dict] = []
+    for c in best:
+        twin = next((k for k in keep if same_event(c, k)), None)
+        if twin:
+            print(f"[comp] same play as {twin['post_title'][:40]!r}: "
+                  f"{c['post_title'][:50]!r}", flush=True)
+            continue
+        keep.append(c)
+    ids = {id(c) for c in keep}
+    return [c for c in picks if id(c) in ids]
+
+
 def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
     """The posts that fit the theme, worst first (the countdown order, by
     the brain's score), each with its on-screen `label`; politics refused
@@ -198,7 +261,7 @@ def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
     # cut took list order, which was upvote order, and put a goalkeeper
     # consoling his team at #1 of "funniest")
     out.sort(key=lambda c: (c["score"], int(c.get("upvotes") or 0)))
-    out = [c for c in out if c.get("sub") not in NO_SUBS]
+    out = one_per_event([c for c in out if c.get("sub") not in NO_SUBS])
     if not out:
         print("::warning::[comp] no brain answered the pick — nothing to "
               "compile (a compilation is never programmed by upvotes "
@@ -233,8 +296,8 @@ def recut_picks(meta: dict, pool: list[dict] | None = None) -> list[dict]:
                         permalink=c.get("permalink"),
                         label=_YEAR_PAD.sub("", str(c.get("label") or ""))
                         .strip(" ,-"),
-                        url=url, media=media or ""))
-    return out
+                        url=url, media=media or "", score=len(out)))
+    return one_per_event(out)
 
 
 # ---- the edit ----------------------------------------------------------------
