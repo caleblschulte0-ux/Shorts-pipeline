@@ -24640,14 +24640,32 @@
       "director_cut": true
     },
     "clip-20261203-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jcbackfire/clip/FunAliveClipzNerfRedBlaster-X2gF5H2VaXiEMRdP",
-      "story_key": null,
-      "streamer": "jcbackfire",
+      "url": "https://youtube.com/shorts/wisRZf2i4h0",
       "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
       "kind": "twitch_clip",
-      "ts": "2026-12-03T13:02:00.433180+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-03T13:02:07.590126+00:00",
+      "uploaded_at": "2026-12-03T13:02:07.590140+00:00",
+      "publish_at": "2026-12-04T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261203-jcbackfire-reacts-with-oh-okay-after-this-happen-1b9bba9b",
+        "tiktok": "queued for 2026-12-04T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jcbackfire/clip/FunAliveClipzNerfRedBlaster-X2gF5H2VaXiEMRdP",
+      "streamer": "jcbackfire",
+      "series": "chaos",
+      "hook": "jcbackfire says oh okay",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1798,
+      "banger": 0.68,
+      "cut": {
+        "start": 0.0,
+        "end": 15.3
+      },
+      "director_cut": true
     }
   }
 }
