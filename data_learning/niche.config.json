@@ -42282,19 +42282,22 @@
    },
    "scorecard": {
     "scores": {
-     "premise": 12,
-     "hook": 16,
-     "arc": 17,
+     "premise": 10,
+     "hook": 18,
+     "arc": 15,
      "factual": 13,
-     "visual_proof": 12,
+     "visual_proof": 10,
      "payoff": 8,
      "voice": 4
     },
-    "total": 82,
-    "fatal": [],
-    "weakest": "hook",
-    "note": "Make the hook more concrete by specifying the coffee price reference, so viewers instantly grasp the contrast between $1 and a typical coffee cost.",
-    "fp": "5a34b6a514f2c2e2"
+    "total": 78,
+    "fatal": [
+     "unrenderable_visual",
+     "confusing"
+    ],
+    "weakest": "premise",
+    "note": "Simplify the visual concepts to clear, easily recognizable charts or icons rather than abstract 'Data' characters moving objects.",
+    "fp": "60f8a32b0521a86f"
    }
   },
   {
@@ -42431,7 +42434,7 @@
   {
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
    "title": "Hunger Was Falling Worldwide, Then It Turned Back Up",
-   "hook": "World hunger is climbing again, and one country holds a quarter of the hungry.",
+   "hook": "The world was beating hunger. Now the hungry are coming back.",
    "closing": "So when India's hunger moves, the world's moves with it, and that decides whether hunger ever ends.",
    "hashtags": [
     "hunger",
@@ -42543,7 +42546,8 @@
     "weakest": "arc",
     "note": "Add a clearer narrative shift between beats—show why the stall in India matters beyond raw numbers—to make the arc feel less like a list of facts.",
     "fp": "47fff36785f4ac7d"
-   }
+   },
+   "hook_was": "World hunger is climbing again, and one country holds a quarter of the hungry."
   },
   {
    "slug": "one-country-drove-the-world-s-recent-displacement-surge",
@@ -42661,19 +42665,19 @@
    },
    "scorecard": {
     "scores": {
-     "premise": 8,
-     "hook": 16,
-     "arc": 10,
-     "factual": 13,
+     "premise": 10,
+     "hook": 12,
+     "arc": 14,
+     "factual": 12,
      "visual_proof": 10,
-     "payoff": 8,
-     "voice": 3
+     "payoff": 6,
+     "voice": 4
     },
     "total": 68,
     "fatal": [],
-    "weakest": "arc",
-    "note": "Add a more compelling narrative thread between beats—e.g., show how Sudan's surge directly drives the global total—to turn a list of stats into a story.",
-    "fp": "95178f79c1b4a10f"
+    "weakest": "hook",
+    "note": "Simplify the visual metaphors (e.g., the data‑hammer and data‑paddle images) so they remain clear and readable on a small phone screen.",
+    "fp": "34f83920c46708e0"
    }
   },
   {
@@ -42792,17 +42796,17 @@
     "scores": {
      "premise": 10,
      "hook": 12,
-     "arc": 15,
-     "factual": 12,
+     "arc": 14,
+     "factual": 13,
      "visual_proof": 10,
-     "payoff": 7,
+     "payoff": 8,
      "voice": 4
     },
-    "total": 70,
+    "total": 71,
     "fatal": [],
     "weakest": "hook",
-    "note": "Strengthen the opening hook to make the contrast more dramatic and immediately tie it to why viewers should care about disaster displacement.",
-    "fp": "4582f4cf9c67796c"
+    "note": "Make the opening hook more punchy and specific to grab scrolling viewers instantly.",
+    "fp": "41a40b1fb00c629d"
    }
   }
  ]

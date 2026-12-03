@@ -36,17 +36,17 @@
   "scores": {
    "premise": 10,
    "hook": 12,
-   "arc": 15,
-   "factual": 12,
+   "arc": 14,
+   "factual": 13,
    "visual_proof": 10,
-   "payoff": 7,
+   "payoff": 8,
    "voice": 4
   },
-  "total": 70,
+  "total": 71,
   "fatal": [],
   "weakest": "hook",
-  "note": "Strengthen the opening hook to make the contrast more dramatic and immediately tie it to why viewers should care about disaster displacement.",
-  "fp": "4582f4cf9c67796c"
+  "note": "Make the opening hook more punchy and specific to grab scrolling viewers instantly.",
+  "fp": "41a40b1fb00c629d"
  },
  "storyboard": [
   {
@@ -58,7 +58,7 @@
   {
    "window": "beat 0",
    "ears": "In 2023, disasters caused 26,393,278 displacement cases. That's below 2020, so the world total isn't climbing, it's slipping.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: relief tents and families; cause: Data takes down each emptied tent by hand and rolls up its canvas, and its family walks home",
    "evidence": "World Bank | Disaster displacement cases | https://data.worldbank.org/indicator/VC.IDP.NWDS | 2026-12-02"
   },
   {

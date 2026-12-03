@@ -1,0 +1,276 @@
+{
+ "schema": "shorts-rewrite-request/v1",
+ "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12",
+ "filed": "2026-12-03T10:30:46Z",
+ "status": "open",
+ "channel": "explainer",
+ "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+ "current": {
+  "title": "Rich Countries Spend Thousands On Private Healthcare, Some Spend A Dollar",
+  "hook": "Rich countries spend thousands on private healthcare. Some nations spend less than a coffee.",
+  "closing": "Where you're born decides what care money can buy, and for some it buys almost nothing.",
+  "question": "",
+  "segments": [
+   {
+    "topic": "Private health spending: worldwide",
+    "say": "Worldwide, private health spending per person hit 510.2 dollars in 2023, more than double 2000. The world is spending more, but not evenly."
+   },
+   {
+    "topic": "Private health: top five",
+    "say": "Switzerland tops the list at 7,885 dollars a person, over fifteen times the world average. Even the runner-up, America, is close behind."
+   },
+   {
+    "topic": "Private health spending: Switzerland",
+    "say": "It started at 2,536 dollars in 2000 and more than tripled. Swiss families kept paying more, and the bill never came down."
+   },
+   {
+    "topic": "Private health: United States",
+    "say": "America's story is similar: spending more than doubled, reaching 6,204 dollars a person. Private health bills keep growing even in the richest places."
+   },
+   {
+    "topic": "Private health: bottom five",
+    "say": "Now flip it. Tuvalu spends just 1.06 dollars a person on private health. A Swiss resident's share is thousands of times bigger."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "index": 0,
+   "topic": "Private health spending: worldwide",
+   "say": "Worldwide, private health spending per person hit 510.2 dollars in 2023, more than double 2000. The world is spending more, but not evenly.",
+   "role": "1 · PRIVATE HEALTH SPE",
+   "data": {
+    "file": "sh_xpd_pvtd_pc_cd_trend.json",
+    "unit": "current US$",
+    "title": "Private health spending",
+    "points": [
+     {
+      "label": "2000",
+      "value": 201.9,
+      "period": "2000"
+     },
+     {
+      "label": "2005",
+      "value": 281.4,
+      "period": "2005"
+     },
+     {
+      "label": "2009",
+      "value": 339.8,
+      "period": "2009"
+     },
+     {
+      "label": "2014",
+      "value": 395.4,
+      "period": "2014"
+     },
+     {
+      "label": "2018",
+      "value": 420.3,
+      "period": "2018"
+     },
+     {
+      "label": "2023",
+      "value": 510.2,
+      "period": "2023"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 1,
+   "topic": "Private health: top five",
+   "say": "Switzerland tops the list at 7,885 dollars a person, over fifteen times the world average. Even the runner-up, America, is close behind.",
+   "role": "2 · PRIVATE HEALTH SPE",
+   "data": {
+    "file": "sh_xpd_pvtd_pc_cd_rank.json",
+    "unit": "current US$",
+    "title": "Private health spending",
+    "points": [
+     {
+      "label": "Switzerland",
+      "value": 7885
+     },
+     {
+      "label": "United States",
+      "value": 6204
+     },
+     {
+      "label": "Liechtenstein",
+      "value": 3558
+     },
+     {
+      "label": "Netherlands",
+      "value": 2015
+     },
+     {
+      "label": "Canada",
+      "value": 1901
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 2,
+   "topic": "Private health spending: Switzerland",
+   "say": "It started at 2,536 dollars in 2000 and more than tripled. Swiss families kept paying more, and the bill never came down.",
+   "role": "3 · PRIVATE HEALTH SPE",
+   "data": {
+    "file": "sh_xpd_pvtd_pc_cd_trend_che.json",
+    "unit": "current US$",
+    "title": "Private health spending",
+    "points": [
+     {
+      "label": "2000",
+      "value": 2536,
+      "period": "2000"
+     },
+     {
+      "label": "2005",
+      "value": 3903,
+      "period": "2005"
+     },
+     {
+      "label": "2009",
+      "value": 4928,
+      "period": "2009"
+     },
+     {
+      "label": "2014",
+      "value": 6285,
+      "period": "2014"
+     },
+     {
+      "label": "2018",
+      "value": 6343,
+      "period": "2018"
+     },
+     {
+      "label": "2023",
+      "value": 7885,
+      "period": "2023"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 3,
+   "topic": "Private health: United States",
+   "say": "America's story is similar: spending more than doubled, reaching 6,204 dollars a person. Private health bills keep growing even in the richest places.",
+   "role": "4 · PRIVATE HEALTH SPE",
+   "data": {
+    "file": "sh_xpd_pvtd_pc_cd_trend_usa.json",
+    "unit": "current US$",
+    "title": "Private health spending",
+    "points": [
+     {
+      "label": "2000",
+      "value": 2530,
+      "period": "2000"
+     },
+     {
+      "label": "2005",
+      "value": 3505,
+      "period": "2005"
+     },
+     {
+      "label": "2009",
+      "value": 3915,
+      "period": "2009"
+     },
+     {
+      "label": "2014",
+      "value": 4329,
+      "period": "2014"
+     },
+     {
+      "label": "2018",
+      "value": 4927,
+      "period": "2018"
+     },
+     {
+      "label": "2023",
+      "value": 6204,
+      "period": "2023"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 4,
+   "topic": "Private health: bottom five",
+   "say": "Now flip it. Tuvalu spends just 1.06 dollars a person on private health. A Swiss resident's share is thousands of times bigger.",
+   "role": "5 · PRIVATE HEALTH SPE",
+   "data": {
+    "file": "sh_xpd_pvtd_pc_cd_rank_least.json",
+    "unit": "current US$",
+    "title": "Private health spending",
+    "points": [
+     {
+      "label": "Tuvalu",
+      "value": 1.06
+     },
+     {
+      "label": "Solomon Islands",
+      "value": 3.58
+     },
+     {
+      "label": "Madagascar",
+      "value": 5.76
+     },
+     {
+      "label": "Somalia, Fed. Rep.",
+      "value": 7.03
+     },
+     {
+      "label": "Papua New Guinea",
+      "value": 7.28
+     }
+    ],
+    "n_points": 5
+   }
+  }
+ ],
+ "held_for": [
+  "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
+ ],
+ "reasons": [
+  "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
+ ],
+ "judge": null,
+ "prior_rejection": [],
+ "rules": [
+  "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
+  "TITLE must be a PREMISE, not a searchable noun phrase: more than five words, or a number, or a question mark, or a tension word. 'Oldest Written Languages' is the failure; 'Why 3 of the 5 Oldest Scripts Are Still Unreadable' is the shape.",
+  "The beats are ONE STORY in order: each one helps prove the headline AND follows from the beat before it (it happens because of it, or turns against it) — never 'and another fact'. A judge reads every beat for that; with no judge answering, each TOPIC (a 2-4 word on-screen label) must share a real word with the TITLE, so name the topics for what they are about.",
+  "Every NUMBER you say in a segment's SAY must be one that segment's data can show: a listed value, a difference between two of them, a percent change, a share of the total, or the same value in a bigger unit. A number from nowhere is refused — a guard derives every spoken quantity from the listed points.",
+  "Keep every number that is already correct. Do not add a country, company or person the data does not name.",
+  "PACE: each SAY is at most two short spoken sentences and 24 words: the beat's number, then what it MEANS (why it is surprising, what it caused, why the viewer should care), nothing else; the HOOK at most 14 words, the CLOSING at most 18 words and it says why this matters to the viewer, the QUESTION at most 8. A beat is on screen about 8 seconds; a longer line is refused. Each SAY says its beat's headline number out loud.",
+  "Each beat is part of a STORY, not a readout, simple enough for a distracted viewer: at most ONE number a beat, said with what it means (a change in words: 'it nearly doubled'). Name no group a viewer would not know ('the experts', not 'the OECD'); the WHO, NASA and the White House are fine.",
+  "TOPIC labels are printed on the video: at most 4 words, no clause.",
+  "The HOOK is clickbait, never a scam: the most surprising TRUE fact in the story, 5-14 words, said the way a person tells a friend. It makes sense heard once. 'You' only when it is the viewer's own money, body or kids. No formula tags ('...and nobody told you', '...shocking everyone'), no quiz ('Which animal...', 'Did you know...'), no hedge (might, may), no vague size ('astonishing'). Exaggerate nothing."
+ ],
+ "answer_path": "exchange/rewrites/20261203/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12.answer.json",
+ "answer_schema": {
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "<copied from the request>",
+  "slug": "<copied>",
+  "by": "chatgpt",
+  "written_at": "<ISO-8601 UTC>",
+  "title": "<the premise>",
+  "hook": "<one line that stops the thumb: the threat or twist, no number>",
+  "closing": "<lands the point>",
+  "question": "<an engagement question, optional>",
+  "segments": [
+   {
+    "topic": "<2-4 words>",
+    "say": "<the line>"
+   }
+  ]
+ },
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+}

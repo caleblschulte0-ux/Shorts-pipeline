@@ -34,19 +34,19 @@
  },
  "scorecard": {
   "scores": {
-   "premise": 8,
-   "hook": 16,
-   "arc": 10,
-   "factual": 13,
+   "premise": 10,
+   "hook": 12,
+   "arc": 14,
+   "factual": 12,
    "visual_proof": 10,
-   "payoff": 8,
-   "voice": 3
+   "payoff": 6,
+   "voice": 4
   },
   "total": 68,
   "fatal": [],
-  "weakest": "arc",
-  "note": "Add a more compelling narrative thread between beats—e.g., show how Sudan's surge directly drives the global total—to turn a list of stats into a story.",
-  "fp": "95178f79c1b4a10f"
+  "weakest": "hook",
+  "note": "Simplify the visual metaphors (e.g., the data‑hammer and data‑paddle images) so they remain clear and readable on a small phone screen.",
+  "fp": "34f83920c46708e0"
  },
  "storyboard": [
   {
@@ -58,19 +58,19 @@
   {
    "window": "beat 0",
    "ears": "Worldwide, displaced people nearly tripled since 2009, to 68,595,080. And the climb still hasn't slowed.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: refugee tents; cause: Data hammers in the stakes and each new tent goes up as the camp spreads past its old fence",
    "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
   },
   {
    "window": "beat 1",
    "ears": "That surge has one clear face: Sudan, with 9,117,000 people displaced, more than any other country, ahead of Colombia and Syria.",
-   "eyes": "a data picture (rank)",
+   "eyes": "substance: people carrying their belongings; cause: Data pushes a family's handcart at the head of the column, past Syria's flag, past Colombia's, to Sudan's",
    "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
   },
   {
    "window": "beat 2",
    "ears": "In 2022, Sudan had 3,553,000 displaced. Three years later that more than doubled, which is most of the world's rise since 2022.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: displaced families crowding aboard; cause: Data paddles the ferry as more families climb aboard and it sinks lower with every load",
    "evidence": "World Bank | Internally displaced people | https://data.worldbank.org/indicator/SM.POP.IDPC | 2026-12-02"
   },
   {

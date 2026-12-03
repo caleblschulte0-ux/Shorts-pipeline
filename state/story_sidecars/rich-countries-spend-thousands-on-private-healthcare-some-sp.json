@@ -34,19 +34,22 @@
  },
  "scorecard": {
   "scores": {
-   "premise": 12,
-   "hook": 16,
-   "arc": 17,
+   "premise": 10,
+   "hook": 18,
+   "arc": 15,
    "factual": 13,
-   "visual_proof": 12,
+   "visual_proof": 10,
    "payoff": 8,
    "voice": 4
   },
-  "total": 82,
-  "fatal": [],
-  "weakest": "hook",
-  "note": "Make the hook more concrete by specifying the coffee price reference, so viewers instantly grasp the contrast between $1 and a typical coffee cost.",
-  "fp": "5a34b6a514f2c2e2"
+  "total": 78,
+  "fatal": [
+   "unrenderable_visual",
+   "confusing"
+  ],
+  "weakest": "premise",
+  "note": "Simplify the visual concepts to clear, easily recognizable charts or icons rather than abstract 'Data' characters moving objects.",
+  "fp": "60f8a32b0521a86f"
  },
  "storyboard": [
   {
@@ -64,7 +67,7 @@
   {
    "window": "beat 1",
    "ears": "Switzerland tops the list at 7,885 dollars a person, over fifteen times the world average. Even the runner-up, America, is close behind.",
-   "eyes": "a data picture (rank)",
+   "eyes": "substance: the rolling hospital bed; cause: Data grips the bed's push bar and shoves it up the road toward the private clinic, one push per country",
    "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
   },
   {
@@ -76,7 +79,7 @@
   {
    "window": "beat 3",
    "ears": "America's story is similar: spending more than doubled, reaching 6,204 dollars a person. Private health bills keep growing even in the richest places.",
-   "eyes": "a data picture (trend)",
+   "eyes": "substance: bundles of dollar bills; cause: Data loads more bundles of cash into the wheelbarrow each year and wheels it to the hospital doors",
    "evidence": "World Bank | Private health spending | https://data.worldbank.org/indicator/SH.XPD.PVTD.PC.CD | 2026-12-02"
   },
   {
