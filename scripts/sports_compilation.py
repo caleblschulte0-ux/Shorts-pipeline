@@ -35,10 +35,21 @@ sys.path.insert(0, str(ROOT / "scripts"))
 W, H, FPS = 1920, 1080, 30
 FONT = ROOT / "assets" / "fonts" / "Anton-Regular.ttf"
 LABEL_S = 4.0          # the countdown title stays this long on each clip
-MAX_CLIP_S = 45.0      # the most of one post a countdown plays
-TRIM_OVER = 30.0       # a longer post is cut down to its moment
+#: The most of one post a countdown plays. Operator, 2026-12-03, of the
+#: first compilation ("a lot of things we could have done better"): it
+#: OPENED on 45 seconds of a far-off kids' hockey scrum and held a static
+#: Barkley talking head for 45 more. A moment is a moment.
+MAX_CLIP_S = 25.0
+TRIM_OVER = 20.0       # a longer post is cut down to its moment
 MIN_CLIP_S = 4.0
 TARGET_MIN = 8.5       # minutes: long enough for mid-roll ads, no padding
+#: A pick the brain scores under this is filler, not a countdown entry
+#: (the first cut carried a duck in a jersey and a dog on a couch).
+MIN_SCORE = 5.0
+#: The cold open: the payoff seconds of the top three, before #N, so the
+#: first ten seconds are the best of the video, not the weakest.
+TEASE_N, TEASE_S = 3, 3.6
+END_S = 5.0            # the closing card (and YouTube's end screen)
 
 THEMES = {
     "funniest": {
@@ -92,8 +103,13 @@ PICK_SYSTEM = (
 #: "Leave Greenland alone" heckler).
 POLITICS = re.compile(
     r"\b(trump|obama|biden|harris|vance|maga|greenland|president|"
-    r"election|congress|senator|democrat|republican|politic\w*)\b",
+    r"election|congress|senator|democrat|republican|politic\w*|"
+    r"mayor|governor|mamdani|newsom|desantis|pelosi|schumer|"
+    r"white house|campaign)\b",
     re.I)
+#: A label never pads itself with the year: "Girlfriend cheers up Red Sox
+#: fan in 2026" (the whole video is 2026).
+_YEAR_PAD = re.compile(r"\s*\b(in|of|from)\s+20\d\d\b|\s*\b20\d\d\b", re.I)
 #: Subreddits a compilation never takes. The Premier League's Content ID
 #: BLOCKS a whole long video worldwide over a few seconds of its broadcast
 #: (2026-12-02: the first Funniest Sports Moments of 2026 was blocked
@@ -157,7 +173,8 @@ def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
             c = pool[int(k["i"])]
         except (KeyError, ValueError, TypeError, IndexError):
             continue
-        label = re.sub(r"\s+", " ", str(k.get("label") or "")).strip()
+        label = re.sub(r"\s+", " ", _YEAR_PAD.sub(
+            "", str(k.get("label") or ""))).strip(" ,-")
         if c["permalink"] in seen or not label:
             continue
         if POLITICS.search(str(c.get("post_title") or "") + " " + label):
@@ -167,7 +184,10 @@ def pick(pool: list[dict], theme: dict, want: int) -> list[dict]:
         try:
             score = float(k.get("score"))
         except (TypeError, ValueError):
-            score = 0.0
+            score = None      # unscored: kept, ranked last
+        if score is not None and score < MIN_SCORE:
+            continue
+        score = 0.0 if score is None else score
         seen.add(c["permalink"])
         out.append(dict(c, label=label[:60], score=score))
     # the countdown is the brain's SCORE, never its list order (the first
@@ -268,24 +288,31 @@ MOMENT_SYSTEM = (
     "with timestamps. Give the window that holds the moment the title "
     "promises, with just enough lead-in to follow it, and that ends right "
     "after the payoff (the laugh, the hit, the reaction), never mid-"
-    "sentence. 8 to 30 seconds. "
+    "sentence. 6 to 22 seconds: cut every second a stranger would skip. "
     'Answer JSON only: {"start": <seconds>, "end": <seconds>}')
 
 
-def moment(c: dict, path: Path, theme: dict) -> tuple[float, float]:
+def words_of(path: Path) -> list[dict]:
+    """What is said in a clip, word by word (cached by clip_edit)."""
+    from third_capture import clip_edit
+    try:
+        return clip_edit.transcribe_words(path) or []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def moment(c: dict, path: Path, theme: dict,
+           words: list[dict] | None = None) -> tuple[float, float]:
     """Where in a long post its moment is (start, end). A short post is
     played whole; a long one is cut to the window a brain reads off the
     transcript; with no brain or no speech, its first MAX_CLIP_S."""
     import sports_samples as ss
-    from third_capture import clip_edit
     dur = _dur(path)
     if dur <= TRIM_OVER:
         return 0.0, dur
     fallback = (0.0, min(dur, MAX_CLIP_S))
-    try:
-        words = clip_edit.transcribe_words(path)
-    except Exception:  # noqa: BLE001
-        words = []
+    if words is None:
+        words = words_of(path)
     if len(words) < 12:
         return fallback
     lines, cur, t = [], [], None
@@ -306,30 +333,146 @@ def moment(c: dict, path: Path, theme: dict) -> tuple[float, float]:
     except (KeyError, TypeError, ValueError):
         return fallback
     a, b = max(0.0, a), min(dur, b)
-    if b - a < 6 or b - a > MAX_CLIP_S:
+    if b - a < 6:
         return fallback
-    return a, b
+    # too long: keep the END, which is where the brain put the payoff
+    return max(a, b - MAX_CLIP_S), b
+
+
+def bars(src: Path, start: float = 0.0, secs: float = 6.0) -> str:
+    """The ffmpeg crop that cuts a repost's black bars, or "". Half the
+    first compilation was a phone strip with black above and below the
+    actual picture inside it, then pillarboxed again: the footage filled a
+    sixth of the frame."""
+    try:
+        err = subprocess.run(
+            ["ffmpeg", "-v", "info", "-ss", f"{start + 0.5:.2f}", "-i",
+             str(src), "-t", f"{secs:.1f}", "-vf",
+             "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"],
+            capture_output=True, text=True, timeout=120).stderr
+    except Exception:  # noqa: BLE001
+        return ""
+    got = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", err)
+    if not got:
+        return ""
+    w, h, x, y = map(int, got[-1])
+    try:
+        sw, sh = map(int, subprocess.check_output(
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=width,height", "-of", "csv=p=0",
+             str(src)], text=True, timeout=60).strip().split(",")[:2])
+    except Exception:  # noqa: BLE001
+        return ""
+    # only a real bar (>6% gone), and never down to a sliver
+    if w * h >= 0.94 * sw * sh or w < 0.4 * sw or h < 0.3 * sh:
+        return ""
+    return f"crop={w}:{h}:{x}:{y},"
+
+
+def _ass_time(t: float) -> str:
+    t = max(0.0, t)
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def captions_ass(words: list[dict], start: float, end: float,
+                 out: Path) -> Path | None:
+    """What is said, on screen, a few words at a time. Most of a funny
+    countdown is somebody SAYING something (a coach's answer, a kid
+    ripping his team), and the first cut played all of it uncaptioned to
+    viewers who watch with the sound low."""
+    ws = [w for w in words
+          if start <= float(w.get("s", -1)) < end and str(w.get("w")).strip()]
+    if len(ws) < 3:
+        return None
+    groups, cur = [], []
+    for w in ws:
+        if cur and (len(cur) >= 5 or float(w["s"]) - float(
+                cur[-1].get("e", cur[-1]["s"])) > 0.9):
+            groups.append(cur)
+            cur = []
+        cur.append(w)
+        if str(w["w"]).rstrip().endswith((".", "?", "!")):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    lines = []
+    for i, g in enumerate(groups):
+        a = float(g[0]["s"]) - start
+        b = float(g[-1].get("e", g[-1]["s"])) - start + 0.25
+        if i + 1 < len(groups):
+            b = min(b, float(groups[i + 1][0]["s"]) - start)
+        text = " ".join(str(w["w"]).strip() for w in g).upper()
+        text = re.sub(r"[{}\\]", "", text)
+        lines.append(f"Dialogue: 0,{_ass_time(a)},{_ass_time(max(b, a + 0.4))},"
+                     f"Cap,,0,0,0,,{text}")
+    out.write_text(
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n"
+        "WrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, "
+        "PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, "
+        "Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
+        "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, "
+        "MarginV, Encoding\nStyle: Cap,Anton,130,&H00FFFFFF,&H00FFFFFF,"
+        "&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,6,2,2,160,160,290,1"
+        "\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, "
+        "MarginR, MarginV, Effect, Text\n" + "\n".join(lines) + "\n")
+    return out
+
+
+def tease_png(out: Path) -> Path:
+    """The cold open's tag: COMING UP, top left."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    _text(ImageDraw.Draw(im), (60, 60), "COMING UP", 96,
+          fill=(255, 214, 0), anchor="lt", stroke=8)
+    im.save(out)
+    return out
 
 
 def segment(src: Path, rank: int, label: str, out: Path, work: Path,
             headline: str = "", start: float = 0.0,
-            end: float | None = None) -> Path | None:
-    """One clip at 1920x1080/30: the whole picture over a blur of itself,
-    the plate for LABEL_S, the corner number after, sound at -16 LUFS."""
+            end: float | None = None, words: list[dict] | None = None,
+            tease: bool = False) -> Path | None:
+    """One clip at 1920x1080/30: the picture (its black bars cut) over a
+    blur of itself, a white flash in, the plate for LABEL_S, the corner
+    number after, what is said captioned unless the clip already shows
+    it, sound at -16 LUFS. `tease`: a cold-open flash with COMING UP and
+    no number or captions."""
     end = _dur(src) if end is None else end
     dur = min(end - start, MAX_CLIP_S)
-    if dur < MIN_CLIP_S:
+    if dur < (1.5 if tease else MIN_CLIP_S):
         return None
-    plate = label_png(rank, label, work / f"plate{rank}.png", headline)
-    corner = corner_png(rank, work / f"corner{rank}.png")
-    vf = (f"[0:v]fps={FPS},split=2[b][f];"
+    crop = bars(src, start, min(dur, 6.0))
+    if tease:
+        plate = tease_png(work / f"tease{rank}.png")
+        corner = plate
+        show = f"lt(t,{dur + 1})"
+    else:
+        plate = label_png(rank, label, work / f"plate{rank}.png", headline)
+        corner = corner_png(rank, work / f"corner{rank}.png")
+        show = f"lt(t,{LABEL_S})"
+    subs = ""
+    if words and not tease:
+        ass = captions_ass(words, start, start + dur, work / f"cap{rank}.ass")
+        own = False
+        if ass:
+            try:
+                from third_capture import clip_edit
+                own = clip_edit.own_captions(src, [
+                    w for w in words if start <= float(w.get("s", -1))
+                    < start + dur])
+            except Exception:  # noqa: BLE001
+                own = False
+        if ass and not own:
+            subs = (f",subtitles='{ass}':fontsdir='{FONT.parent}'")
+    vf = (f"[0:v]{crop}fps={FPS},split=2[b][f];"
           f"[b]scale={W}:{H}:force_original_aspect_ratio=increase,"
           f"crop={W}:{H},gblur=sigma=30,eq=brightness=-0.08[bg];"
           f"[f]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];"
-          f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1[v0];"
-          f"[v0][1:v]overlay=0:0:enable='lt(t,{LABEL_S})'[v1];"
-          f"[v1][2:v]overlay=0:0:enable='gte(t,{LABEL_S})',"
-          f"format=yuv420p[v]")
+          f"[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1{subs}[v0];"
+          f"[v0][1:v]overlay=0:0:enable='{show}'[v1];"
+          f"[v1][2:v]overlay=0:0:enable='not({show})',"
+          f"fade=t=in:st=0:d=0.18:color=white,format=yuv420p[v]")
     has_audio = bool(subprocess.run(
         ["ffprobe", "-v", "quiet", "-select_streams", "a", "-show_entries",
          "stream=index", "-of", "csv=p=0", str(src)],
@@ -342,7 +485,9 @@ def segment(src: Path, rank: int, label: str, out: Path, work: Path,
     amap = "0:a" if has_audio else "3:a"
     cmd += ["-filter_complex", vf
             + f";[{amap}]loudnorm=I=-16:TP=-1.5:LRA=11,"
-              "aresample=48000,aformat=channel_layouts=stereo[a]",
+              "aresample=48000,aformat=channel_layouts=stereo,"
+              f"afade=t=in:d=0.06,afade=t=out:st={max(0.0, dur - 0.12):.2f}"
+              ":d=0.12[a]",
             "-map", "[v]", "-map", "[a]", "-t", f"{dur:.2f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
@@ -352,6 +497,51 @@ def segment(src: Path, rank: int, label: str, out: Path, work: Path,
     except Exception as e:  # noqa: BLE001
         print(f"::warning::[comp] #{rank} would not render ({e})", flush=True)
         return None
+    return out
+
+
+def end_card(src: Path, at: float, out: Path, work: Path) -> Path | None:
+    """The close: a held, darkened frame of #1 under a question that asks
+    for the comment, with room for YouTube's end screen. The first cut
+    simply stopped on #1."""
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    _text(d, (W // 2, 360), "WHICH ONE WAS YOUR #1?", 130,
+          fill=(255, 214, 0), anchor="mm", stroke=10)
+    _text(d, (W // 2, 520), "TELL US IN THE COMMENTS", 80, anchor="mm",
+          stroke=8)
+    card = work / "endcard.png"
+    im.save(card)
+    try:
+        _run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0.0, at):.2f}",
+              "-i", str(src), "-loop", "1", "-i", str(card), "-f", "lavfi",
+              "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex",
+              f"[0:v]trim=end_frame=1,loop=loop=-1:size=1,fps={FPS},"
+              f"scale={W}:{H}:force_original_aspect_ratio=increase,"
+              f"crop={W}:{H},gblur=sigma=18,eq=brightness=-0.25,setsar=1[bg];"
+              f"[bg][1:v]overlay=0:0,fade=t=in:st=0:d=0.3,format=yuv420p[v]",
+              "-map", "[v]", "-map", "2:a", "-t", f"{END_S:.2f}",
+              "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+              "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+              str(out)])
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::[comp] end card would not render ({e})",
+              flush=True)
+        return None
+    return out
+
+
+def teasers(got: list[dict]) -> list[dict]:
+    """The cold open: TEASE_S of each of the top TEASE_N, ending just
+    before its payoff lands (the end of its window), #3 then #2 then #1
+    held back to a glimpse. `got` is worst first."""
+    out = []
+    for c in got[::-1][:TEASE_N][::-1]:
+        b = float(c["end"]) - 0.6
+        a = max(float(c["start"]), b - TEASE_S)
+        if b - a >= 1.5:
+            out.append(dict(c, start=a, end=b))
     return out
 
 
@@ -388,6 +578,24 @@ def thumbnail(src: Path, text: str, out: Path, at: float | None = None) -> Path:
         y += size + 10
     im.save(out, quality=92)
     return out
+
+
+def chapter_lines(marks: list[tuple[float, str]], total: float) -> list[str]:
+    """YouTube chapters from (start, title): a chapter under 10 seconds
+    turns EVERY chapter off, and a countdown has five-second bloopers (the
+    first cut's #18 ran six seconds, so it had no chapters at all). A
+    short entry shares a line with the one after it."""
+    out: list[tuple[float, str]] = []
+    for i, (t, name) in enumerate(marks):
+        nxt = marks[i + 1][0] if i + 1 < len(marks) else total
+        if out and (t - out[-1][0] < 10):
+            out[-1] = (out[-1][0], out[-1][1] + " / " + name)
+        else:
+            out.append((t, name))
+        if i + 1 == len(marks) and nxt - out[-1][0] < 10 and len(out) > 1:
+            last = out.pop()
+            out[-1] = (out[-1][0], out[-1][1] + " / " + last[1])
+    return [f"{_stamp(t)} {name}" for t, name in out]
 
 
 def _stamp(s: float) -> str:
@@ -456,10 +664,12 @@ def main() -> int:
         if why:
             print(f"[comp] SKIP {c['post_title'][:60]!r}: {why}", flush=True)
             continue
-        a, b = moment(c, Path(info["path"]), theme)
+        words = words_of(Path(info["path"]))
+        a, b = moment(c, Path(info["path"]), theme, words)
         print(f"[comp] KEEP {c['post_title'][:60]!r}: {a:.1f}-{b:.1f}s "
               f"of {secs:.0f}s", flush=True)
-        got.append(dict(c, path=info["path"], start=a, end=b, secs=b - a))
+        got.append(dict(c, path=info["path"], start=a, end=b, secs=b - a,
+                        words=words))
         total += b - a
     if len(got) < 8:
         print(f"::error::[comp] only {len(got)} clips survived; a countdown "
@@ -470,27 +680,39 @@ def main() -> int:
     got.reverse()
     n = len(got)
     parts, chapters, at = [], [], 0.0
+    for k, c in enumerate(teasers(got)):
+        seg = segment(Path(c["path"]), 900 + k, "", work / f"tease{k}.mp4",
+                      work, start=c["start"], end=c["end"], tease=True)
+        if seg:
+            parts.append(seg)
+            at += _dur(seg)
+    if parts:
+        chapters.append((0.0, "Coming up"))
     for k, c in enumerate(got):
         rank = n - k
         seg = segment(Path(c["path"]), rank, c["label"],
                       work / f"seg{k:02d}.mp4", work,
                       headline=title if k == 0 else "",
-                      start=c["start"], end=c["end"])
+                      start=c["start"], end=c["end"], words=c.get("words"))
         if not seg:
             continue
         parts.append(seg)
-        chapters.append(f"{_stamp(at)} #{rank} {c['label']}")
+        chapters.append((at, f"#{rank} {c['label']}"))
         c["rank"] = rank
         at += _dur(seg)
-    video = concat(parts, out / "video.mp4", work)
     best = got[-1]
+    card = end_card(Path(best["path"]), float(best["end"]) - 0.3,
+                    work / "end.mp4", work)
+    if card:
+        parts.append(card)
+    video = concat(parts, out / "video.mp4", work)
     thumb = thumbnail(Path(best["path"]), theme["thumb"].format(year=args.year),
                       out / "thumb.jpg",
                       at=best["start"] + 0.55 * (best["end"] - best["start"]))
     credits = "\n".join(f"#{c['rank']}: r/{c['sub']} {c['permalink']}"
                         for c in reversed(got) if c.get("rank"))
     desc = (f"{title}, counted down from #{n} to #1.\n\n"
-            + "\n".join(chapters)
+            + "\n".join(chapter_lines(chapters, at))
             + "\n\nClips as posted on Reddit (credit to the original "
               "uploaders):\n" + credits)
     meta = {"title": title, "description": desc, "theme": args.theme,

@@ -72,7 +72,7 @@ class Pick(unittest.TestCase):
         import sports_compilation as sc
         pool = [{"sub": "nfl", "upvotes": 100 - i, "post_title": f"t{i}",
                  "permalink": f"p{i}"} for i in range(4)]
-        keep = [{"i": 0, "score": 3, "label": "meh"},
+        keep = [{"i": 0, "score": 5, "label": "meh"},
                 {"i": 1, "score": 9, "label": "best"},
                 {"i": 2, "score": 6, "label": "mid"}]
         with mock.patch("sports_samples._brain", return_value={"keep": keep}):
@@ -157,6 +157,65 @@ class Moment(unittest.TestCase):
         self.assertEqual(self._run(90.0, words, {"start": 10, "end": 12}),
                          (0.0, sc.MAX_CLIP_S))
 
+    def test_a_long_window_keeps_its_payoff_end(self):
+        import sports_compilation as sc
+        words = [{"w": f"w{i}.", "s": i} for i in range(40)]
+        a, b = self._run(90.0, words, {"start": 10, "end": 70})
+        self.assertEqual(b, 70.0)
+        self.assertEqual(b - a, sc.MAX_CLIP_S)
+
+
+class BetterCut(unittest.TestCase):
+    """Operator, 2026-12-03, of the first compilation: "a lot of things we
+    could have done better". It opened on 45s of a far-off kids' hockey
+    scrum, held talking heads uncaptioned, played reposts as a sliver
+    inside black bars, had no hook and simply stopped."""
+
+    def test_no_moment_runs_long(self):
+        import sports_compilation as sc
+        self.assertLessEqual(sc.MAX_CLIP_S, 25)
+
+    def test_filler_is_dropped_and_labels_do_not_pad_the_year(self):
+        import sports_compilation as sc
+        pool = [{"sub": "nfl", "upvotes": 9 - i, "post_title": f"t{i}",
+                 "permalink": f"p{i}"} for i in range(3)]
+        keep = [{"i": 0, "score": 8, "label": "Girlfriend cheers up fan in 2026"},
+                {"i": 1, "score": 2, "label": "Duck in a jersey"},
+                {"i": 2, "score": 6, "label": "Mayor blames star for prices"}]
+        with mock.patch("sports_samples._brain", return_value={"keep": keep}):
+            got = sc.pick(pool, sc.THEMES["funniest"], 5)
+        self.assertEqual([c["label"] for c in got],
+                         ["Girlfriend cheers up fan"])
+
+    def test_the_cold_open_is_the_top_three_before_their_payoff(self):
+        import sports_compilation as sc
+        got = [{"label": f"c{i}", "start": 0.0, "end": 20.0} for i in range(6)]
+        t = sc.teasers(got)
+        self.assertEqual([c["label"] for c in t], ["c3", "c4", "c5"])
+        for c in t:
+            self.assertLess(c["end"], 20.0)
+            self.assertAlmostEqual(c["end"] - c["start"], sc.TEASE_S)
+
+    def test_short_chapters_share_a_line(self):
+        import sports_compilation as sc
+        marks = [(0, "Coming up"), (11, "#3 a"), (30, "#2 b"),
+                 (36, "#1 c")]
+        lines = sc.chapter_lines(marks, 60)
+        self.assertEqual(lines, ["0:00 Coming up", "0:11 #3 a",
+                                 "0:30 #2 b / #1 c"])
+
+    def test_captions_group_what_is_said(self):
+        import tempfile
+        import sports_compilation as sc
+        words = [{"w": w, "s": 10 + i * 0.3, "e": 10.25 + i * 0.3}
+                 for i, w in enumerate("he said what. no way man".split())]
+        with tempfile.TemporaryDirectory() as td:
+            ass = sc.captions_ass(words, 9.0, 20.0, Path(td) / "c.ass")
+            text = ass.read_text()
+        self.assertIn("HE SAID WHAT.", text)
+        self.assertIn("NO WAY MAN", text)
+        self.assertIn("0:00:01.00", text)   # shifted to the cut
+
 
 @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
 class Render(unittest.TestCase):
@@ -179,6 +238,28 @@ class Render(unittest.TestCase):
             v = [s for s in streams if s["codec_type"] == "video"][0]
             self.assertEqual((v["width"], v["height"]), (1920, 1080))
             self.assertTrue(any(s["codec_type"] == "audio" for s in streams))
+
+    def test_black_bars_are_cut_and_captions_burn(self):
+        import tempfile
+        import sports_compilation as sc
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            src = d / "bars.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi",
+                            "-i", "testsrc=s=640x360:r=30:d=6",
+                            "-vf", "pad=640:1136:0:388:black",
+                            "-c:v", "libx264", str(src)], check=True)
+            crop = sc.bars(src)
+            self.assertRegex(crop, r"^crop=\d+:36\d:\d+:38\d,$")
+            words = [{"w": "hello", "s": 1.0, "e": 1.4},
+                     {"w": "there", "s": 1.5, "e": 1.9},
+                     {"w": "friend", "s": 2.0, "e": 2.5}]
+            seg = sc.segment(src, 2, "A thing", d / "s.mp4", d, words=words)
+            self.assertIsNotNone(seg)
+            t = sc.segment(src, 901, "", d / "t.mp4", d, start=1, end=4.6,
+                           tease=True)
+            self.assertIsNotNone(t)
+            self.assertTrue(sc.end_card(src, 3.0, d / "e.mp4", d))
 
 
 if __name__ == "__main__":
