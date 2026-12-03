@@ -1,42 +1,40 @@
 {
-  "score": 70,
+  "score": 66,
   "verdict": "block",
   "dimensions": {
     "hook": 3,
     "data_demo": 2,
     "mascot": 3,
     "craft": 2,
-    "pace": 2,
+    "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [
-    "unreadable: At hook@0.3 and hook@0.8 the title word 'GOLD' sits on top of the 'SUPERMARKET' sign, so it reads 'SUPER' then GOLD, text over text. At payoff@-1.8 the 'COURIER SCAMS' card covers the 'FBI' sign down to 'FB'."
-  ],
+  "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are consistent 3D scenes on the subject: phone and 'ACCOUNT HACKED' TV (seg0:mid), gold dealer counter (seg1:mid), parking lot courier car (seg2:start), FBI case board (payoff@-1.8). There are no stock photos or garbled cutouts."
+      "evidence": "Every frame is consistent 3D set work on the subject: gold in a car (hook@0.3), a phone with an ACCOUNT HACKED screen (seg0:mid), a gold-dealer counter (seg1:mid), an FBI evidence board (payoff@-1.8)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data hands the gold to the courier (hook@1.5), takes the call (seg0:mid) and fills a drawer with gold bars (seg1:start to seg1:mid). He mostly watches in seg2, but the other scenes give him real bits."
+      "evidence": "Data answers the phone (seg0:mid) and carries the drawer of gold bars (seg1:mid). In seg2 (seg2:mid, seg2:end) he only stands in the lot and watches the car leave, but that is one scene, not most of the video."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The $186,000,000 at payoff@-1.8 is a header over a wall of pinned victim polaroids, not a number alone on a blob. Still, the board does not show the size of the number."
+      "evidence": "The only number, $186,000,000 LOST (payoff@-1.8), is a sign over a wall of pinned victim photos, not a number on a blank background. It is a weak demonstration but not a bare card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4. Every segment has motion: walking, the phone lift, gold going into the drawer, the car pulling away (seg2:mid)."
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4 samples. Each segment changes set or action (seg0:start to seg0:mid, seg1:start to seg1:mid)."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full-bleed lit set with dark_fraction 0.0. The pale sky over the lot in seg2:mid/end is the weakest use of space, but it is not a dead void."
+      "evidence": "dark_fraction is 0.0 and every set fills the frame. In seg2:end the empty parking lot holds the middle, but it is lit and furnished, not a void."
     },
     "unreadable": {
-      "present": true,
-      "evidence": "At hook@0.3 and hook@0.8 the title word 'GOLD' sits on top of the 'SUPERMARKET' sign, so it reads 'SUPER' then GOLD, text over text. At payoff@-1.8 the 'COURIER SCAMS' card covers the 'FBI' sign down to 'FB'."
+      "present": false,
+      "evidence": "The hook title (hook@0.3), the captions, ACCOUNT HACKED (seg0:mid), GOLD BOUGHT & SOLD (seg1:start) and $186,000,000 LOST (payoff@-1.8) are all high-contrast and fully inside the frame."
     }
   },
   "motion": {
@@ -47,11 +45,11 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.134,
-    "effective_fps": 20.8,
+    "duplicate_ratio": 0.137,
+    "effective_fps": 20.7,
     "max_dup_run": 8,
     "measured": true,
-    "frozen_ratio": 0.007,
+    "frozen_ratio": 0.009,
     "frozen_fps": 23.8,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
@@ -64,10 +62,10 @@
   "weakest_scene": {
     "id": "seg2",
     "index": 2,
-    "failure_class": "passive_mascot_reused_set",
-    "visible_evidence": "seg2:start reuses the hook's exact parking-lot shot with the gold tray glued to the car's side. By seg2:mid/end Data just stands with his back turned while an SUV drifts off-frame right, and the gold is never seen leaving.",
-    "root_cause": "The beat's turn ('once it pulls away, nobody ever calls back') is staged as an ambient car exit. There is no visible loss, and the set repeats the opening, so the betrayal does not read as new.",
-    "repair_goal": "Make the betrayal the picture. The car speeds off with the gold visible through the rear window. Data runs after it, then stops and holds up the silent phone, which shows 'no calls' or an unanswered ring. Use a fresh angle (e.g., low behind Data watching the taillights shrink) so it is not the hook's shot again."
+    "failure_class": "story_not_shown",
+    "visible_evidence": "seg2:start is the hook's opening shot again: same lot, same black SUV, same tray of gold, Data in the same pose. In seg2:mid and seg2:end Data stands with his back turned while an SUV drives off. The narration says 'the courier is just a stranger in a car', but no courier ever appears and the gold is never seen being handed over or leaving.",
+    "root_cause": "The scene reuses the hook's set and does not draw the beat's own action. Nobody receives the gold, the stranger is never shown, and Data is a bystander instead of causing the loss.",
+    "repair_goal": "Show the handoff and the getaway in their own shot. Data, as the victim, hands the tray of gold bars through the window to a faceless stranger in the car. The car pulls away with the gold visibly inside, and Data is left holding an empty tray as the tail-lights shrink. Do not reuse the hook's frame."
   },
   "depictions": [
     {
@@ -75,42 +73,41 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "An old landline, with the TV flipping to a red 'ACCOUNT HACKED' screen as Data answers. The story is clear, though the TV text carries the idea."
+      "note": "Data takes the call on an old phone and the wall screen turns red with ACCOUNT HACKED. The fake-agent call is clear, but the set is generic."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "At a 'GOLD BOUGHT & SOLD' counter, an empty drawer fills with bars: savings turned into gold. A bar floats oddly in mid-air at the right edge."
+      "note": "At a gold dealer's counter Data's drawer fills with bars, which shows savings becoming gold. No account balance drains, so 'empties the account' is not shown."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 1,
       "proves_claim": 1,
-      "note": "A car leaving a parking lot. The gold isn't seen leaving, and the shot repeats the hook's set."
+      "note": "A reused lot with an SUV driving off and Data watching. No stranger, no handoff, and the gold's loss is not shown."
     },
     {
       "id": "closing",
-      "kind": "bespoke",
-      "bespoke": 1,
+      "kind": "machine",
+      "bespoke": 2,
       "proves_claim": 1,
-      "note": "A case board of polaroids under a printed $186M header. The board shows there are many cases, but nothing shows the size of the dollar figure."
+      "note": "A sign over an FBI wall of pinned victim photos. The wall gives some sense of many victims, but $186M is only written on the sign, never shown at its size."
     }
   ],
-  "one_line": "The 3D sets are clean and the scam reads as a story, but the getaway beat is passive and reuses the hook's shot, and the $186M payoff is only a printed sign.",
+  "one_line": "A clear scam story in good 3D sets, but the turn (the courier driving off with the gold) is never shown, and the $186M payoff is just a sign.",
   "problems": [
-    "The hook title 'SCAMMERS WANT GRANDMA'S GOLD' overlaps the SUPERMARKET sign, so GOLD sits on 'SUPER' (hook@0.3, hook@0.8).",
-    "seg2 reuses the hook's parking-lot shot, and Data only stands with his back turned while the car drifts off. The loss is not shown.",
-    "The payoff's $186,000,000 is printed text on a card. The polaroid board does not show the amount, and the card hides the FBI sign ('FB').",
-    "A gold bar hangs in mid-air at the right edge of the counter (seg1:start to seg1:mid) with no visible cause.",
-    "There is no viewer-facing payoff 'whoa': the closing is Data frowning beside a sign."
+    "seg2 reuses the hook's parking-lot shot and never shows the stranger, the handoff or the gold leaving, so the story's turn is only narrated.",
+    "The closing's $186,000,000 is printed on a sign. Nothing shows how big that loss is, so the payoff is a label rather than a 'whoa'.",
+    "In seg2:mid and seg2:end Data just stands with his back to the camera while a car drives off. He is not the cause of anything there.",
+    "The hook opens on Data standing in a lot beside a tray of gold sitting in a car door, which is hard to read in a second. The handoff only appears at hook@1.5."
   ],
   "fixes": [
-    "Move the hook title onto clear sky or lower the sign, so no title letters sit over background text.",
-    "Restage seg2 from a new angle: the car speeds off with the gold visible inside, Data chases it, then holds up a silent phone.",
-    "Show the $186M physically, e.g. a gold mountain or a stream of gold bars disappearing into many cars, with Data pushing or loading it. Keep the FBI card off the FBI sign.",
-    "Have Data carry or place the floating bar into the drawer so it has a cause, or remove it."
+    "Redraw seg2: Data hands the tray of gold through a car window to a faceless stranger, the car pulls away with the gold visible inside, and Data is left with an empty tray.",
+    "Show the closing's size: a stack of gold bars or a fleet of courier cars growing to $186M, with the wall of victim photos as the backdrop and the number arriving in time to read.",
+    "Open the hook on the handoff itself (the hook@1.5 frame) so the first second shows grandparent, gold and stranger.",
+    "Never reuse the hook's set as a later beat. Each beat gets its own shot."
   ]
 }

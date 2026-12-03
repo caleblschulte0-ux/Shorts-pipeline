@@ -1,10 +1,10 @@
 {
-  "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "66 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Move the hook title onto clear sky or lower the sign, so no title letters sit over background text.",
-    "Restage seg2 from a new angle: the car speeds off with the gold visible inside, Data chases it, then holds up a silent phone.",
-    "Show the $186M physically, e.g. a gold mountain or a stream of gold bars disappearing into many cars, with Data pushing or loading it. Keep the FBI card off the FBI sign.",
-    "Have Data carry or place the floating bar into the drawer so it has a cause, or remove it."
+    "Redraw seg2: Data hands the tray of gold through a car window to a faceless stranger, the car pulls away with the gold visible inside, and Data is left with an empty tray.",
+    "Show the closing's size: a stack of gold bars or a fleet of courier cars growing to $186M, with the wall of victim photos as the backdrop and the number arriving in time to read.",
+    "Open the hook on the handoff itself (the hook@1.5 frame) so the first second shows grandparent, gold and stranger.",
+    "Never reuse the hook's set as a later beat. Each beat gets its own shot."
   ]
 }
