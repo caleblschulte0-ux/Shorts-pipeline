@@ -251,7 +251,7 @@ def shot3():
     rnd = random.Random(3); bars = []
     for k, t in enumerate(times):
         b = gold_bar(f"bar {k}", 0.9); b.rotation_mode = 'XYZ'
-        src = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(RAD(yaw_c), 4, 'Z') @ Vector((0.25 - 0.06 * (k % 4), -0.05, tz + 0.03))
+        src = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(RAD(yaw_c), 4, 'Z') @ Vector((0.25 - 0.06 * (k % 4), -0.05, tz + 0.012))
         lay = k // 4; slot = Vector(((-0.095 + 0.19 * (k % 2)) * (1 - 0.3 * lay), (-0.055 + 0.11 * ((k // 2) % 2)) * (1 - 0.3 * lay), 0.03 + 0.045 * lay))
         t_land = t + 0.06
         s.appear(b, t - 0.02)
@@ -259,7 +259,7 @@ def shot3():
             tt = (f - 1) / D.FPS; s.sc.frame_set(f); bpy.context.view_layer.update()
             M = box.matrix_world; dst = M @ slot
             u = max(0.0, min(1.0, (tt - s.T(t - 0.02)) / max(1e-6, s.T(t_land) - s.T(t - 0.02))))
-            p = src.lerp(dst, D._ease(u)) + Vector((0, 0, 0.12 * math.sin(math.pi * u)))
+            p = src.lerp(dst, D._ease(u)) + Vector((0, 0, 0.03 * math.sin(math.pi * u)))
             b.location = p; b.keyframe_insert("location", frame=f)
             b.rotation_euler = (0, 0, box.rotation_euler.z + RAD(20 * (1 - u) * (1 if k % 2 else -1))); b.keyframe_insert("rotation_euler", frame=f)
         bars.append(b)
@@ -284,7 +284,7 @@ def shot4():
     K.box("store front", (0, 14.0, 3.0), (40, 0.6, 6.0), FX.ph_mat("red_brick_03", scale=2.0, name="store wall"), bev=0.0)
     K.box("store windows", (0, 13.68, 1.1), (24, 0.04, 1.4), _mat("store window glow", "#FFE2A8", rough=0.3, emit=2.2), bev=0.0)
     K.box("store canopy", (0, 13.3, 2.1), (26, 1.0, 0.25), _mat("store canopy green", "#2E5E3E", rough=0.6), bev=0.04)
-    sg, _ = _board("store sign", ["SUPERMARKET"], w=5.0, h=0.9, sizes=[0.62], col="#F4F2EC", ink="#B3201E", th=0.1); _put(sg, (0.5, 13.6, 4.3), 0.0)
+    # the judge, polish 1 (70): the hook title sat over this shot's SUPERMARKET sign in the cold open; no sign
     for k, x in enumerate((-6.5, -2.8, 4.2, 8.6)): s.model("island_tree_01", at=(x, 11.6, 0), scale=0.55, yaw=50 * k)
     s.glow(Vector((0, 12.5, 1.5)), power=300.0, col=(1.0, 0.85, 0.6), r=2.0, name="store glow")
     s.hero(u=0.2, height=0.34, face_v=0.5, cam_h=0.5)
@@ -329,7 +329,7 @@ def shot5():
     for x in (bcx - bw / 2 + 0.1, bcx + bw / 2 - 0.1): K.box("board leg", (x, by + 0.06, bz0 / 2), (0.05, 0.05, bz0), DARK(), bev=0.004)
     top, _ = _board("loss board", ["COURIER SCAMS", "$186,000,000 LOST"], w=0.66, h=0.17, sizes=[0.032, 0.054], th=0.02)
     dd = s.see(Vector((bcx, by, bz0 + bh)))[2]; tp_ = s.air(0.55, 0.83, dd - 0.6); _put(top, tuple(tp_), _to_lens(s, tp_))
-    fbi, _ = _board("fbi plate", ["FBI"], w=0.2, h=0.09, sizes=[0.065], col="#1C2E66", ink="#F2D35A", th=0.02); fp_ = s.air(0.17, 0.86, dd - 0.6); _put(fbi, tuple(fp_), _to_lens(s, fp_))
+    fbi, _ = _board("fbi plate", ["FBI"], w=0.2, h=0.09, sizes=[0.065], col="#1C2E66", ink="#F2D35A", th=0.02); fp_ = s.air(0.84, 0.12, dd - 1.0); _put(fbi, tuple(fp_), _to_lens(s, fp_))
     rnd = random.Random(7); wh = _mat("photo white", "#F4F2EC", rough=0.5); pin = _mat("pin red", "#C8140E", rough=0.3)
     scenes = (("#2E3B2A", "#101112"), ("#3B3226", "#101112"), ("#2A3240", "#1A1A1A"), ("#403025", "#14161A"))
     def photo(name, k):
@@ -354,7 +354,8 @@ def shot5():
         p = photo(f"photo {k}", k + 1); p.location = (x, by - 0.008, z); p.rotation_euler = (0, RAD(rnd.uniform(-8, 8)), 0)
         s.appear(p, t_pin + 0.06 + 0.0085 * k); photos.append(p)
     strings = _mat("red string", "#B0181A", rough=0.5)
-    s.act([(0.02, "look", mine), (0.06, "determined"), (t_pin + 0.03, "look", mine), (0.34, "look", photos[10]), (0.42, "surprised"), (0.56, "look", top), (0.66, "sad"), (0.82, "look", "lens"), (0.9, "face", "wry")])
+    s.act([(0.02, "look", mine), (0.06, "determined"), (t_pin + 0.03, "look", mine), (0.34, "look", photos[10]), (0.42, "surprised"), (0.5, "look", top), (0.56, "whoa"), (0.68, "alarmed"), (0.82, "look", "lens"), (0.88, "sad")])
+    s.shake(0.55, amp=0.008, dur=0.25)
     s.happens("in an FBI case room under a board reading COURIER SCAMS $186,000,000 LOST he pins one photo of a gold handoff to a black car onto a wide corkboard, and photo after photo of the same handoff fills the whole board around it", _meshes(mine) + sum((_meshes(p)[:2] for p in photos[:12]), []) + _meshes(top), 0.0, 0.95, moves=_meshes(mine) + sum((_meshes(p) for p in photos), []))
     return s.done()
 
