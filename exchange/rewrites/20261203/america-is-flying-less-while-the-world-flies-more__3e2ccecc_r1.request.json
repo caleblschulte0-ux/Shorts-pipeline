@@ -1,0 +1,193 @@
+{
+ "schema": "shorts-rewrite-request/v1",
+ "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1",
+ "filed": "2026-12-03T12:24:05Z",
+ "status": "open",
+ "channel": "explainer",
+ "slug": "america-is-flying-less-while-the-world-flies-more",
+ "current": {
+  "title": "America Is Flying Less While The World Flies More",
+  "hook": "While the world's flights keep climbing, the United States is pulling back.",
+  "closing": "A market this big can stall, which means ticket prices, airline jobs and your travel options may shift.",
+  "question": "Are you flying less than you used to?",
+  "segments": [
+   {
+    "topic": "Airline flight departures: worldwide",
+    "say": "Worldwide, airlines flew 34,764,894 departures in 2023, more than double the 1993 figure. The sky keeps filling up."
+   },
+   {
+    "topic": "Airline flight: top five",
+    "say": "The United States still leads the world with 9,267,193 departures, nearly double China. But leading isn't the same as growing."
+   },
+   {
+    "topic": "Airline flight: United States",
+    "say": "A decade ago America logged 9,745,498 departures. Today it's fewer, while the rest of the world keeps adding flights."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "index": 0,
+   "topic": "Airline flight departures: worldwide",
+   "say": "Worldwide, airlines flew 34,764,894 departures in 2023, more than double the 1993 figure. The sky keeps filling up.",
+   "role": "1 · AIRLINE FLIGHT DEP",
+   "data": {
+    "file": "is_air_dprt_trend.json",
+    "unit": "",
+    "title": "Airline flight departures",
+    "points": [
+     {
+      "label": "1973",
+      "value": 9764900,
+      "period": "1973"
+     },
+     {
+      "label": "1983",
+      "value": 10758700,
+      "period": "1983"
+     },
+     {
+      "label": "1993",
+      "value": 15986200,
+      "period": "1993"
+     },
+     {
+      "label": "2003",
+      "value": 21282617,
+      "period": "2003"
+     },
+     {
+      "label": "2013",
+      "value": 32160519,
+      "period": "2013"
+     },
+     {
+      "label": "2023",
+      "value": 34764894,
+      "period": "2023"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 1,
+   "topic": "Airline flight: top five",
+   "say": "The United States still leads the world with 9,267,193 departures, nearly double China. But leading isn't the same as growing.",
+   "role": "2 · AIRLINE FLIGHT DEP",
+   "data": {
+    "file": "is_air_dprt_rank.json",
+    "unit": "",
+    "title": "Airline flight departures",
+    "points": [
+     {
+      "label": "United States",
+      "value": 9267193
+     },
+     {
+      "label": "China",
+      "value": 4909131
+     },
+     {
+      "label": "India",
+      "value": 1234696
+     },
+     {
+      "label": "Ireland",
+      "value": 1108607
+     },
+     {
+      "label": "Canada",
+      "value": 1078620
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 2,
+   "topic": "Airline flight: United States",
+   "say": "A decade ago America logged 9,745,498 departures. Today it's fewer, while the rest of the world keeps adding flights.",
+   "role": "3 · AIRLINE FLIGHT DEP",
+   "data": {
+    "file": "is_air_dprt_trend_usa.json",
+    "unit": "",
+    "title": "Airline flight departures",
+    "points": [
+     {
+      "label": "1972",
+      "value": 4985200,
+      "period": "1972"
+     },
+     {
+      "label": "1982",
+      "value": 4572100,
+      "period": "1982"
+     },
+     {
+      "label": "1992",
+      "value": 6578100,
+      "period": "1992"
+     },
+     {
+      "label": "2003",
+      "value": 7789108,
+      "period": "2003"
+     },
+     {
+      "label": "2013",
+      "value": 9745498,
+      "period": "2013"
+     },
+     {
+      "label": "2023",
+      "value": 9267193,
+      "period": "2023"
+     }
+    ],
+    "n_points": 6
+   }
+  }
+ ],
+ "held_for": [
+  "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+ ],
+ "reasons": [
+  "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+ ],
+ "judge": null,
+ "prior_rejection": [
+  "segment 1: new named entity not in the data: Leaders",
+  "hook: new named entity not in the data: America's"
+ ],
+ "rules": [
+  "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
+  "TITLE must be a PREMISE, not a searchable noun phrase: more than five words, or a number, or a question mark, or a tension word. 'Oldest Written Languages' is the failure; 'Why 3 of the 5 Oldest Scripts Are Still Unreadable' is the shape.",
+  "The beats are ONE STORY in order: each one helps prove the headline AND follows from the beat before it (it happens because of it, or turns against it) — never 'and another fact'. A judge reads every beat for that; with no judge answering, each TOPIC (a 2-4 word on-screen label) must share a real word with the TITLE, so name the topics for what they are about.",
+  "Every NUMBER you say in a segment's SAY must be one that segment's data can show: a listed value, a difference between two of them, a percent change, a share of the total, or the same value in a bigger unit. A number from nowhere is refused — a guard derives every spoken quantity from the listed points.",
+  "Keep every number that is already correct. Do not add a country, company or person the data does not name.",
+  "PACE: each SAY is at most two short spoken sentences and 24 words: the beat's number, then what it MEANS (why it is surprising, what it caused, why the viewer should care), nothing else; the HOOK at most 14 words, the CLOSING at most 18 words and it says why this matters to the viewer, the QUESTION at most 8. A beat is on screen about 8 seconds; a longer line is refused. Each SAY says its beat's headline number out loud.",
+  "Each beat is part of a STORY, not a readout, simple enough for a distracted viewer: at most ONE number a beat, said with what it means (a change in words: 'it nearly doubled'). Name no group a viewer would not know ('the experts', not 'the OECD'); the WHO, NASA and the White House are fine.",
+  "TOPIC labels are printed on the video: at most 4 words, no clause.",
+  "The HOOK is clickbait, never a scam: the most surprising TRUE fact in the story, 5-14 words, said the way a person tells a friend. It makes sense heard once. 'You' only when it is the viewer's own money, body or kids. No formula tags ('...and nobody told you', '...shocking everyone'), no quiz ('Which animal...', 'Did you know...'), no hedge (might, may), no vague size ('astonishing'). Exaggerate nothing."
+ ],
+ "answer_path": "exchange/rewrites/20261203/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1.answer.json",
+ "answer_schema": {
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "<copied from the request>",
+  "slug": "<copied>",
+  "by": "chatgpt",
+  "written_at": "<ISO-8601 UTC>",
+  "title": "<the premise>",
+  "hook": "<one line that stops the thumb: the threat or twist, no number>",
+  "closing": "<lands the point>",
+  "question": "<an engagement question, optional>",
+  "segments": [
+   {
+    "topic": "<2-4 words>",
+    "say": "<the line>"
+   }
+  ]
+ },
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+}

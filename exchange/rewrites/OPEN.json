@@ -1,11 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-03T12:21:44Z",
+ "updated": "2026-12-03T12:24:08Z",
  "open": [
   {
    "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r1",
    "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
-   "filed": "2026-12-03T12:21:44Z",
+   "filed": "2026-12-03T12:24:08Z",
    "why": [
     "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
    ],
@@ -13,97 +13,97 @@
    "answer_path": "exchange/rewrites/20261203/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r1.answer.json"
   },
   {
-   "id": "america-isn-t-even-top-five-for-refugees__29482786",
-   "slug": "america-isn-t-even-top-five-for-refugees",
-   "filed": "2026-12-02T16:34:47Z",
-   "why": [
-    "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/america-isn-t-even-top-five-for-refugees__29482786.request.json",
-   "answer_path": "exchange/rewrites/20261202/america-isn-t-even-top-five-for-refugees__29482786.answer.json"
-  },
-  {
-   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc",
-   "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-02T12:37:03Z",
-   "why": [
-    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/america-is-flying-less-while-the-world-flies-more__3e2ccecc.request.json",
-   "answer_path": "exchange/rewrites/20261202/america-is-flying-less-while-the-world-flies-more__3e2ccecc.answer.json"
-  },
-  {
-   "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1",
-   "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
-   "filed": "2026-12-02T12:37:03Z",
-   "why": [
-    "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1.request.json",
-   "answer_path": "exchange/rewrites/20261202/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1.answer.json"
-  },
-  {
-   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d",
-   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-02T12:37:02Z",
-   "why": [
-    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d.request.json",
-   "answer_path": "exchange/rewrites/20261202/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d.answer.json"
-  },
-  {
-   "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693",
-   "slug": "power-plants-keep-getting-dirtier-except-america-s",
-   "filed": "2026-12-02T12:37:02Z",
-   "why": [
-    "thesis: seg3 ('Power plant: United States') does not continue the story of the headline (\"Power Plants Keep Getting Dirtier, Except America's\") — brain: Introduces US decline without a causal link to the previous beat about China's growth; it's just another fact, not a con"
-   ],
-   "request": "exchange/rewrites/20261202/power-plants-keep-getting-dirtier-except-america-s__544f8693.request.json",
-   "answer_path": "exchange/rewrites/20261202/power-plants-keep-getting-dirtier-except-america-s__544f8693.answer.json"
-  },
-  {
-   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r1",
-   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
-   "filed": "2026-12-02T12:31:22Z",
-   "why": [
-    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r1.request.json",
-   "answer_path": "exchange/rewrites/20261202/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r1.answer.json"
-  },
-  {
-   "id": "us-stops-making-pennies-232-years__db5824e8_r5",
+   "id": "us-stops-making-pennies-232-years__db5824e8_r6",
    "slug": "us-stops-making-pennies-232-years",
-   "filed": "2026-12-02T12:31:21Z",
+   "filed": "2026-12-03T12:24:08Z",
    "why": [
     "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
     "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
    ],
-   "request": "exchange/rewrites/20261202/us-stops-making-pennies-232-years__db5824e8_r5.request.json",
-   "answer_path": "exchange/rewrites/20261202/us-stops-making-pennies-232-years__db5824e8_r5.answer.json"
+   "request": "exchange/rewrites/20261203/us-stops-making-pennies-232-years__db5824e8_r6.request.json",
+   "answer_path": "exchange/rewrites/20261203/us-stops-making-pennies-232-years__db5824e8_r6.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r5",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-02T12:31:19Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261202/school-is-not-as-evenly-spread-as-you-think__785e1c40_r5.request.json",
-   "answer_path": "exchange/rewrites/20261202/school-is-not-as-evenly-spread-as-you-think__785e1c40_r5.answer.json"
-  },
-  {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r5",
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-02T12:31:18Z",
+   "filed": "2026-12-03T12:24:06Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261202/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r5.request.json",
-   "answer_path": "exchange/rewrites/20261202/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r5.answer.json"
+   "request": "exchange/rewrites/20261203/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6.request.json",
+   "answer_path": "exchange/rewrites/20261203/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6.answer.json"
+  },
+  {
+   "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r1",
+   "slug": "power-plants-keep-getting-dirtier-except-america-s",
+   "filed": "2026-12-03T12:24:06Z",
+   "why": [
+    "thesis: seg3 ('Power plant: United States') does not continue the story of the headline (\"Power Plants Keep Getting Dirtier, Except America's\") — brain: Introduces US decline without a causal link to the previous beat about China's growth; it's just another fact, not a con"
+   ],
+   "request": "exchange/rewrites/20261203/power-plants-keep-getting-dirtier-except-america-s__544f8693_r1.request.json",
+   "answer_path": "exchange/rewrites/20261203/power-plants-keep-getting-dirtier-except-america-s__544f8693_r1.answer.json"
+  },
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r6",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-03T12:24:06Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261203/school-is-not-as-evenly-spread-as-you-think__785e1c40_r6.request.json",
+   "answer_path": "exchange/rewrites/20261203/school-is-not-as-evenly-spread-as-you-think__785e1c40_r6.answer.json"
+  },
+  {
+   "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1",
+   "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+   "filed": "2026-12-03T12:24:06Z",
+   "why": [
+    "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261203/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1.request.json",
+   "answer_path": "exchange/rewrites/20261203/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1.answer.json"
+  },
+  {
+   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1",
+   "slug": "america-is-flying-less-while-the-world-flies-more",
+   "filed": "2026-12-03T12:24:05Z",
+   "why": [
+    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261203/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1.request.json",
+   "answer_path": "exchange/rewrites/20261203/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1.answer.json"
+  },
+  {
+   "id": "america-isn-t-even-top-five-for-refugees__29482786_r1",
+   "slug": "america-isn-t-even-top-five-for-refugees",
+   "filed": "2026-12-03T12:24:05Z",
+   "why": [
+    "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261203/america-isn-t-even-top-five-for-refugees__29482786_r1.request.json",
+   "answer_path": "exchange/rewrites/20261203/america-isn-t-even-top-five-for-refugees__29482786_r1.answer.json"
+  },
+  {
+   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1",
+   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+   "filed": "2026-12-03T12:24:05Z",
+   "why": [
+    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261203/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1.request.json",
+   "answer_path": "exchange/rewrites/20261203/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1.answer.json"
+  },
+  {
+   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2",
+   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+   "filed": "2026-12-03T12:24:05Z",
+   "why": [
+    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261203/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2.request.json",
+   "answer_path": "exchange/rewrites/20261203/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2.answer.json"
   },
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r6",
