@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-03T12:19:16.898Z",
+  "title": "China's Emissions Now Tower Over America's",
+  "hook": "China's greenhouse gas total now sits far above America's.",
+  "closing": "The global total keeps rising when the biggest national paths move in opposite directions.",
+  "question": "Which emissions path surprised you more?",
+  "segments": [
+    {
+      "topic": "Emissions Worldwide",
+      "say": "World emissions reached 53,206 megatonnes. The total is more than twice the first listed value."
+    },
+    {
+      "topic": "Emissions Leaders",
+      "say": "China emits 15,536 megatonnes. It ranks first among the listed countries."
+    },
+    {
+      "topic": "Emissions China",
+      "say": "China reached 15,536 megatonnes. Its long climb explains the top ranking."
+    },
+    {
+      "topic": "Emissions America",
+      "say": "The United States emitted 5,913 megatonnes. Its level nearly matches the first listed period."
+    }
+  ]
+}
