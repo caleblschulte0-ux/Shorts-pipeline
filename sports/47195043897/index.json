@@ -1,0 +1,131 @@
+[
+ {
+  "sub": "reddit",
+  "who": "Shaquille O'Neal",
+  "why": "named by the operator",
+  "post_title": "Shaquille O'Neal",
+  "upvotes": 0,
+  "url": "https://streamable.com/5a6ijy",
+  "permalink": "https://streamable.com/5a6ijy",
+  "meta": {
+   "title": "Shaquille O'Neal Admits He's Not The GOAT, Then Names The One Title He Claims",
+   "hook": "Shaq says he's not the GOAT",
+   "caption": "Shaq goes through his all-time big man list and says what title he's happy with.",
+   "cta": "Is Shaq the most dominant big man ever, or is Wilt? \ud83d\udc47",
+   "hashtags": [
+    "shaquilleoneal",
+    "shaq",
+    "nba",
+    "lakers",
+    "bigmen",
+    "goat",
+    "sports"
+   ],
+   "series": "win",
+   "edit": {
+    "mood": "",
+    "mood_at": 0.0,
+    "complete": true,
+    "moves": [
+     {
+      "move": "zoom",
+      "at": 93.6
+     }
+    ],
+    "broll": [
+     {
+      "who": "Wilt Chamberlain",
+      "look": "Wilt Chamberlain scoring in NBA games",
+      "at": 76.0,
+      "said": "Chamberlain"
+     },
+     {
+      "who": "Shaquille O'Neal",
+      "look": "Shaquille O'Neal Lakers dunk dominant playing",
+      "at": 86.1,
+      "said": "right behind him"
+     }
+    ],
+    "cut": {
+     "start": 60.51,
+     "end": 98.51
+    },
+    "music": false
+   }
+  },
+  "hook": "Shaq says he's not the GOAT",
+  "ledger": {
+   "moves": [
+    "zoom@33.09"
+   ],
+   "mood": null,
+   "shot_plan": {
+    "layout": "cameras",
+    "reason": "3 camera shot(s), each framed by a look at it",
+    "shots": [
+     {
+      "mode": "camera",
+      "t0": 0.0,
+      "t1": 16.27,
+      "reason": "the framer: Shaq's face and upper body, centered in columns 3-4 and spilling into 5.",
+      "crop": [
+       404,
+       720,
+       372,
+       0
+      ]
+     },
+     {
+      "mode": "camera",
+      "t0": 16.27,
+      "t1": 19.27,
+      "reason": "the framer: Shaq speaks in columns 3-4 while a Wilt Chamberlain '100' photo fills columns 7-9, so the two sit too far apart to crop. (whole frame)",
+      "crop": null
+     },
+     {
+      "mode": "camera",
+      "t0": 19.27,
+      "t1": 38.0,
+      "reason": "the framer: Shaq's face and upper body, centered in columns 3-4 and spilling into 5.",
+      "crop": [
+       404,
+       720,
+       372,
+       0
+      ]
+     }
+    ],
+    "subtitle_spans": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "n_subjects": 1,
+    "face_bands": [
+     [
+      0.024,
+      0.63
+     ],
+     [
+      0.025,
+      0.617
+     ]
+    ]
+   },
+   "outro": null,
+   "cut_in": [
+    "Wilt Chamberlain@16.48",
+    "Shaquille O'Neal@25.4"
+   ],
+   "cut_in_s": 5.5,
+   "shown": [],
+   "music": [],
+   "own_captions": false,
+   "talking": true
+  },
+  "songs": [],
+  "file": "01_shaquille-o-neal.mp4"
+ }
+]
