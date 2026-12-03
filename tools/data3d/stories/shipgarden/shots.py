@@ -257,7 +257,7 @@ def shot4():
     s = D.Shot(globals(), "bedroom_red_window")
     WA, WB = 0.1, 1.3
     s.room(floor="wood_floor_deck", wall="white_plaster_02", tint="#C8D6E2", w=(-2.0, 2.4), d=(-3.6, 0.32), h=1.75, window=(WA, WB), sky="dawn", sun_az=-150, lamp=90.0, trim="#F2F0EA", floor_tile=1.2)
-    s.hero(u=0.66, height=0.27, face_v=0.5, cam_h=1.0, yaw=20)
+    s.hero(u=0.72, height=0.21, face_v=0.5, cam_h=1.0, yaw=20)
     wz0, wz1 = 0.42 * 1.75, 0.86 * 1.75; wy = 0.32
     hp = s.hand_point("R", (0.45, 0.9, 0.2), 0.0)
     steel = FX.ph_mat("rusty_painted_metal", scale=0.12, tint="#B8261C", name="hull red paint", paint=True)
@@ -289,22 +289,25 @@ def shot4():
     for k in range(3): s.flash(bpos + Vector((0, -0.1, 0)), t_bell + 0.07 * k, power=6.0, col=(1.0, 0.95, 0.8), dur=0.1, r=0.06, name=f"bell ring {k}")
     # THE SLEEPER (judge 2026-12-03, 57: "no sleeper, no bed ... nothing shows he slept through it"): the man is in
     # his bed beside Data, asleep under the covers, and he goes on snoring through the bell and the red window
-    bed = s.model("GothicBed_01", at=(-0.72, wy - 0.3, 0), yaw=90, name="his bed")       # along the wall, side-on to the lens
+    bed = s.model("GothicBed_01", at=(-0.6, wy - 0.3, 0), yaw=90, name="his bed")       # along the wall, side-on to the lens
     bpy.context.view_layer.update()
     bb = [o.matrix_world @ Vector(c) for o in _tree(bed) if o.type == 'MESH' for c in o.bound_box]
     x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0, y1 = min(v.y for v in bb), max(v.y for v in bb); top = max(v.z for v in bb)
-    mz = top * 0.42; byc = (y0 + y1) / 2; blen = x1 - x0; bw = y1 - y0
+    byc = (y0 + y1) / 2; blen = x1 - x0; bw = y1 - y0
+    dg = bpy.context.evaluated_depsgraph_get()                 # the mattress top, found by dropping a ray onto it
+    hit, loc, *_ = bpy.context.scene.ray_cast(dg, Vector(((x0 + x1) / 2, byc, top - 0.01)), Vector((0, 0, -1)))
+    mz = loc.z if hit and loc.z < top * 0.7 else top * 0.3
     head_x = x0 + 0.17 * blen; bxc = head_x; head_y = byc
     skin = _mat("sleeper skin", "#C99A78", rough=0.6); sheet = _mat("blanket", "#C7D3E6", rough=0.9)
-    K.sph("pillow", (head_x - 0.02, byc, mz + 0.04), 1.0, _mat("pillow white", "#F3F1EA", rough=0.8), scale=(0.09, 0.2 * bw, 0.045), seg=16, ring=10)
-    head = K.sph("sleeper head", (head_x + 0.02, byc - 0.02, mz + 0.12), 0.075, skin, seg=20, ring=12)
-    K.sph("sleeper hair", (head_x - 0.01, byc - 0.0, mz + 0.14), 0.07, _mat("hair grey", "#6E6A66", rough=0.8), scale=(0.8, 1.05, 0.8), seg=16, ring=10)
-    K.sph("sleeper nose", (head_x + 0.05, byc - 0.08, mz + 0.14), 0.018, skin, seg=10, ring=8)
-    for sx in (-1, 1): K.box("shut eye", (head_x + 0.03 + sx * 0.022, byc - 0.085, mz + 0.16), (0.026, 0.004, 0.005), _mat("eye line", "#2A1F1A"), bev=0.0)
-    lump = K.sph("sleeper under blanket", ((head_x + x1) / 2 + 0.05, byc, mz + 0.05), 1.0, sheet, seg=24, ring=12)
+    K.sph("pillow", (head_x - 0.02, byc, mz + 0.02), 1.0, _mat("pillow white", "#F3F1EA", rough=0.8), scale=(0.09, 0.2 * bw, 0.045), seg=16, ring=10)
+    head = K.sph("sleeper head", (head_x + 0.02, byc - 0.02, mz + 0.09), 0.075, skin, seg=20, ring=12)
+    K.sph("sleeper hair", (head_x - 0.01, byc - 0.0, mz + 0.11), 0.07, _mat("hair grey", "#6E6A66", rough=0.8), scale=(0.8, 1.05, 0.8), seg=16, ring=10)
+    K.sph("sleeper nose", (head_x + 0.05, byc - 0.08, mz + 0.11), 0.018, skin, seg=10, ring=8)
+    for sx in (-1, 1): K.box("shut eye", (head_x + 0.03 + sx * 0.022, byc - 0.085, mz + 0.13), (0.026, 0.004, 0.005), _mat("eye line", "#2A1F1A"), bev=0.0)
+    lump = K.sph("sleeper under blanket", ((head_x + x1) / 2 + 0.05, byc, mz + 0.02), 1.0, sheet, seg=24, ring=12)
     L2 = (x1 - head_x) * 0.46
     for f in range(1, s.NF + 1):
-        tt = (f - 1) / D.FPS; lump.scale = (L2, 0.42 * bw, 0.085 + 0.012 * math.sin(tt * 2.4)); lump.keyframe_insert("scale", frame=f)
+        tt = (f - 1) / D.FPS; lump.scale = (L2, 0.3 * bw, 0.11 + 0.012 * math.sin(tt * 2.4)); lump.keyframe_insert("scale", frame=f)
     zm = _mat("snore z", "#FFFFFF", rough=0.4, emit=1.2); zs = []
     for k in range(3):
         z = K.text(f"snore z {k}", "Z", (0, 0, 0), 0.09 + 0.03 * k, (RAD(90), 0, RAD(_to_lens(s, (bxc, head_y, mz)))), zm, extrude=0.01); zs.append(z)
@@ -370,10 +373,11 @@ def shot5():
     # the crank turns on its hub and HIS HAND rides the grip (an empty at the grip carried by s.handle), so the hand is
     # on the handle at every frame instead of the handle riding his palm off its hub
     crank.location = c0; crank.rotation_mode = 'XYZ'
-    for k, (t, _) in enumerate(keys_h):
-        crank.rotation_euler = (RAD(110 * k), 0, 0); crank.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    for fc in (crank.animation_data.action.fcurves if crank.animation_data and crank.animation_data.action else []):
-        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    kt = [s.T(t) for t, _ in keys_h]
+    for f in range(1, s.NF + 1):                            # a steady turn between the keys: keyed every frame
+        tt = (f - 1) / D.FPS; k = max(0, min(len(kt) - 2, sum(1 for x in kt if x <= tt) - 1))
+        u = max(0.0, min(1.0, (tt - kt[k]) / max(1e-6, kt[k + 1] - kt[k])))
+        crank.rotation_euler = (RAD(110 * (k + u)), 0, 0); crank.keyframe_insert("rotation_euler", frame=f)
     grip = _E("crank grip point"); grip.location = keys_h[0][1]
     s.handle(grip, keys_h, side="R", back=0.4, under=0.0)
     s.act([(0.02, "look", crank), (0.04, "determined"), (0.3, "look", r), (t_free + 0.04, "surprised"), (0.6, "look", crank), (0.7, "happy"), (0.92, "look", "lens")])
