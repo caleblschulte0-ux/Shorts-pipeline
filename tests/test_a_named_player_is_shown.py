@@ -107,6 +107,16 @@ class AListIsShownWhole(unittest.TestCase):
                         create=True):
             self.assertEqual(len(cut_in.plan(items, dur=40.0)), 5)
 
+    def test_one_cut_in_a_person(self):
+        items = [{"who": "Wilt Chamberlain", "at": 5.0},
+                 {"who": "Wilt Chamberlain", "at": 12.0},
+                 {"who": "Kareem", "at": 18.0}]
+        with mock.patch("funnel.find_footage.MIN_MOMENT", 1.0,
+                        create=True):
+            got = cut_in.plan(items, dur=40.0)
+        self.assertEqual([g["who"] for g in got],
+                         ["Wilt Chamberlain", "Kareem"])
+
     def test_the_question_asks_for_every_name(self):
         import sports_samples as ss
         self.assertIn("LIST of people", ss.BROLL_SYSTEM)
