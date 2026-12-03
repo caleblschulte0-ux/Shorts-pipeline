@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-03T12:19:16.898Z",
+  "title": "World Flights Grew While America Pulled Back",
+  "hook": "The world added flights while America's total slipped.",
+  "closing": "Global growth can hide a shrinking domestic flight count and reshape your travel choices.",
+  "question": "Are you flying less now?",
+  "segments": [
+    {
+      "topic": "Flights Worldwide",
+      "say": "Worldwide airlines logged 34,764,894 departures. The global sky carries more flights than earlier periods."
+    },
+    {
+      "topic": "Flights Leaders",
+      "say": "The United States leads with 9,267,193 departures. Its scale still does not erase its decline."
+    },
+    {
+      "topic": "Flights America",
+      "say": "America logged 9,267,193 departures. That is below its earlier high."
+    }
+  ]
+}
