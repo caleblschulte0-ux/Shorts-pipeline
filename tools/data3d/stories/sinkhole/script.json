@@ -1,0 +1,107 @@
+{
+ "slug": "sinkhole",
+ "pipeline": "daily",
+ "title": "A Bottomless Hole Opened in His Yard and Sinkhole Insurance Won't Pay",
+ "hook_text": "His yard has a bottomless hole",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-03 (the 13:18 UTC start of the three-a-day schedule). Gregg Vickrey's yard on Breslin Avenue, Smyrna, Tennessee (WSMV, 16 June 2026). Topic from the stranger's pick (daily/picks/2026-12-03.pick.json, fifth in order). Built places only. Data is the homeowner mowing, measuring and filling the hole, and the adjuster who stamps the claim.",
+ "pick": {
+  "date": "2026-12-03",
+  "id": "sinkhole_not_covered",
+  "why": "You get angry at the insurer, and the hole creeping toward the house keeps you watching, though the middle pictures sag into paperwork.",
+  "why_not_first": "the first four in the stranger's order (skydiver_on_the_tail, gold_bar_courier, power_bank_burned_a_plane, ship_in_the_garden) were made today as tailhang, goldbars, powerbank and shipgarden; the source does not say the hole is creeping toward the house, so the lines keep to what it says (a hole that keeps growing, no bottom, insurance and city both refuse)"
+ },
+ "lines": [
+  "A bottomless hole opened in a retiree's yard, and his sinkhole insurance won't pay.",
+  "But it started tiny: his mower's wheel went clunk into a hole about the size of a softball.",
+  "So he lowered a twenty five foot tape measure into it, and it never touched the bottom.",
+  "But even with sinkhole insurance, the company said no, because the hole doesn't touch his house.",
+  "And the city says it's not their land either, so he's throwing junk in it. What would you do?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "the couple is retired, in Smyrna, Tennessee, with a sinkhole in the yard that keeps growing",
+   "says": "We're retired on a fixed income.",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  },
+  {
+   "claim": "it began when his mower's back wheel dropped into a softball-size hole",
+   "says": "I was on my riding lawn mower and the back wheel kind of went clunk. I had a hole about the size of a softball or a little bit bigger.",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  },
+  {
+   "claim": "a 25-foot tape measure did not reach the bottom",
+   "says": "He covered it with boards. A 25-foot tape measure did not reach the bottom; 'I looked down in there as best I could and it didn't have a bottom.'",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  },
+  {
+   "claim": "the insurer said it is not covered even with sinkhole insurance because it does not affect the house",
+   "says": "the company said the sinkhole is not covered even with sinkhole insurance because it does not affect the house",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  },
+  {
+   "claim": "the city said it is not on city property",
+   "says": "The city said it is not on their property so it is not their problem either.",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  },
+  {
+   "claim": "he plans to throw junk in to fill it",
+   "says": "Start throwing junk in there and try to fill it up I guess because I don't have any other options.",
+   "url": "https://www.wsmv.com/2026/06/16/smyrna-couple-left-without-help-sinkhole-grows-yard/",
+   "publisher": "WSMV 4 (Nashville)",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "afternoon_backyard_hole",
+  "morning_front_lawn_mower",
+  "dusk_side_yard_tape",
+  "insurance_office_stamp",
+  "overcast_back_lot_junk"
+ ],
+ "sets_why": "the hole as it is now, then how it began, the measuring, the refusal and the filling: a back lawn by a red house, a sunny front lawn, a side yard at dusk under string lights, an insurer's green office, a grey back lot",
+ "world": {
+  "logline": "A retired man's lawn opens into a hole with no bottom, and the insurer he paid for sinkhole cover and the city both say it is not their problem.",
+  "hero": "Data plays the retired homeowner, and the adjuster at the desk.",
+  "place": "a house on Breslin Avenue in Smyrna, Tennessee"
+ },
+ "draft_windows": [
+  [
+   0,
+   6.0
+  ],
+  [
+   6.0,
+   12.8
+  ],
+  [
+   12.8,
+   19.0
+  ],
+  [
+   19.0,
+   25.6
+  ],
+  [
+   25.6,
+   33.0
+  ]
+ ]
+}
