@@ -84,5 +84,45 @@ class TheClipEndsBeforeANewStory(unittest.TestCase):
         self.assertIn("whole_thought(c, meta[\"edit\"], words, dur)", src)
 
 
+class AListIsKeptWhole(unittest.TestCase):
+    """Operator, 2026-12-03, of Shaq's five centers: the list was cut to
+    its last two names, opened on "One would be Bill Russell" and jumped
+    to the fifth."""
+    LONG = _words(["word " * 30 + "end."] * 3)   # three ~15s sentences
+
+    def test_a_whole_list_may_run_past_the_cap(self):
+        edit = {"cut": {"start": 30.0, "end": 45.0}}
+        with mock.patch.object(ss, "_brain", return_value={
+                "first": 0, "last": 2, "whole": True}):
+            ss.whole_thought(C, edit, self.LONG, 200.0)
+        self.assertEqual(edit["cut"]["start"], 0.0)
+        self.assertGreater(edit["cut"]["end"] - edit["cut"]["start"],
+                           ss.CLIP_MAX_S)
+        self.assertLessEqual(edit["cut"]["end"] - edit["cut"]["start"],
+                             ss.WHOLE_MAX_S + 1.6)
+
+    def test_never_before_a_montage(self):
+        edit = {"cut": {"start": 30.0, "end": 45.0}, "outro": {"who": "x"}}
+        with mock.patch.object(ss, "_brain", return_value={
+                "first": 0, "last": 2, "whole": True}):
+            ss.whole_thought(C, edit, self.LONG, 200.0)
+        self.assertEqual(edit["cut"], {"start": 30.0, "end": 45.0})
+
+    def test_an_answer_over_the_cap_is_asked_again(self):
+        edit = {"cut": {"start": 30.0, "end": 45.0}}
+        answers = iter([{"first": 0, "last": 2}, {"first": 1, "last": 2}])
+        with mock.patch.object(ss, "_brain",
+                               side_effect=lambda u, s: next(answers)) as b:
+            ss.whole_thought(C, edit, self.LONG, 200.0)
+        self.assertEqual(b.call_count, 2)
+        self.assertIn("Answer again", b.call_args[0][0])
+        self.assertGreater(edit["cut"]["start"], 10.0)
+
+    def test_the_rule_is_in_the_prompts(self):
+        from shared import setup_splice
+        self.assertIn("never skip its middle", ss.THOUGHT_SYSTEM)
+        self.assertIn("never starts a list", setup_splice.SYSTEM)
+
+
 if __name__ == "__main__":
     unittest.main()
