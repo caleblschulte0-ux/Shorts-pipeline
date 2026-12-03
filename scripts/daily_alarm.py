@@ -448,8 +448,9 @@ def check(date: str, now=None) -> dict:
     # forge; the sports channel's is Reddit. Each writes its own record,
     # and from 2026-09-07 (forge) and 2026-11-18 (Reddit) nothing read
     # them — the morning alarm said `no_posts_*` and pointed at a key.
-    forge_out = _forge_silence(date) if reg.is_enabled("explainer", registry) \
-        else None
+    forge_out = _forge_silence(date) \
+        if reg.is_enabled("explainer", registry) \
+        and not reg.format_off("explainer", "data_story", registry) else None
     if forge_out:
         alarm("forge_silent", "critical",
               f"the explainer's story forge has KEPT NO STORY since "

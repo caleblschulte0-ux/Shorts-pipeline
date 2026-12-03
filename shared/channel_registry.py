@@ -411,6 +411,23 @@ def classify(pkg, cid: str = "trending", reg=None) -> str | None:
     return None
 
 
+def format_off(cid: str, fid: str, reg=None) -> str | None:
+    """Why this format may not be made or posted today, or None when it is
+    active. The ONE question every path that makes, prepares or uploads a
+    format asks before it spends a brain call or an upload (operator,
+    2026-12-03: "No more 2D videos" - the explainer's `data_story` was
+    switched off here while four scripts and two crons went on making it).
+    A registry that cannot be read is a reason too: fail closed."""
+    try:
+        state = format_spec(cid, fid, reg).get("state")
+    except Exception as e:                               # noqa: BLE001
+        return f"{cid}.{fid}: the registry could not be read ({e})"
+    if state == "active":
+        return None
+    return (f"{cid}.{fid} is {state} in config/channel_registry.json - "
+            f"nothing makes, prepares or posts it")
+
+
 def is_authorable(cid: str, fid: str | None, reg=None) -> bool:
     """May anything author this format today? Retired and disabled are no."""
     if not fid:

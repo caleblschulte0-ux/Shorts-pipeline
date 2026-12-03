@@ -44,7 +44,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The registry decides whether there is anything to forge FOR. A format
+  # the operator switched off gets no stories written and no scenes drawn
+  # (2026-12-03: "No more 2D videos" - this cron went on spending the brain
+  # twice a day on a queue nothing would ever post).
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      format_on: ${{ steps.format.outputs.format_on }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Is the explainer's data_story format on?
+        id: format
+        run: |
+          OFF=$(python3 -c "from shared import channel_registry as r; print(r.format_off('explainer', 'data_story') or '')")
+          if [ -n "$OFF" ]; then
+            echo "format_on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::OFF: $OFF"
+          else
+            echo "format_on=true" >> "$GITHUB_OUTPUT"
+          fi
+
   forge:
+    needs: gate
+    if: needs.gate.outputs.format_on == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 200
     steps:
