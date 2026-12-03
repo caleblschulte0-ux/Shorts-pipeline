@@ -1,0 +1,83 @@
+[
+ {
+  "sub": "youtube",
+  "who": "Shaquille O'Neal",
+  "why": "named by the operator",
+  "post_title": "Patrick Ewing Reveals the HARDEST Center to Play Against \ud83d\ude33 Shaq, Hakeem or Robinson? \ud83d\udd25",
+  "upvotes": 0,
+  "url": "https://www.youtube.com/watch?v=A3UcQqKd7og",
+  "permalink": "https://www.youtube.com/watch?v=A3UcQqKd7og",
+  "meta": {
+   "title": "Shaquille O'Neal: Patrick Ewing Reveals Which Center Was The HARDEST To Play Against",
+   "hook": "Ewing picks the toughest center he faced",
+   "caption": "Patrick Ewing says Hakeem Olajuwon was the hardest center he ever had to guard, ahead of Shaq and David Robinson.",
+   "cta": "Hakeem, Shaq or Robinson: who was toughest? \ud83d\udc47",
+   "hashtags": [
+    "patrickewing",
+    "shaq",
+    "hakeemolajuwon",
+    "davidrobinson",
+    "nba",
+    "basketball",
+    "sports"
+   ],
+   "series": "argument",
+   "edit": {
+    "mood": "",
+    "mood_at": 0.0,
+    "complete": true,
+    "moves": [
+     {
+      "move": "zoom",
+      "at": 20.6
+     }
+    ],
+    "broll": [
+     {
+      "who": "Hakeem Olajuwon",
+      "look": "Hakeem Olajuwon dream shake post moves highlights",
+      "at": 47.9,
+      "said": "dream shake"
+     },
+     {
+      "who": "Shaquille O'Neal Orlando Magic",
+      "look": "Shaq Orlando Magic dunk highlights",
+      "at": 27.9,
+      "said": "Shaq"
+     }
+    ],
+    "cut": {
+     "start": 19.95,
+     "end": 53.55
+    },
+    "card_at": 53.6,
+    "music": false
+   }
+  },
+  "hook": "Ewing picks the toughest center he faced",
+  "ledger": {
+   "moves": [
+    "zoom@0.65"
+   ],
+   "mood": null,
+   "shot_plan": {
+    "layout": "wide",
+    "reason": "no persistent subject \u2014 show the whole frame",
+    "shots": [],
+    "n_subjects": 0
+   },
+   "outro": null,
+   "cut_in": [
+    "Shaquille O'Neal Orlando Magic@8.83",
+    "Hakeem Olajuwon@29.31"
+   ],
+   "cut_in_s": 5.5,
+   "shown": [],
+   "music": [],
+   "own_captions": false,
+   "talking": false
+  },
+  "songs": [],
+  "file": "01_shaquille-o-neal.mp4"
+ }
+]
