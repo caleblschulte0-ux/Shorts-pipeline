@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT))
 from funnel import hot_clips, reddit_video  # noqa: E402
 from third_capture import author, clip_edit  # noqa: E402
 
-from shared import sports_scope  # noqa: E402
+from shared import sports_flops, sports_scope  # noqa: E402
 
 #: The subreddits read: the registry's scope (operator, 2026-11-11: American
 #: sports plus soccer). shared/sports_scope holds the rest of that rule.
@@ -126,7 +126,8 @@ league broadcasts get claimed; take a broadcast only when the human
 moment is the whole point.
 
 Return STRICT JSON:
-{"picks": [{"i": int, "who": str, "why": str, "story": str}, ...]}
+{"picks": [{"i": int, "who": str, "why": str, "story": str, "kind": str}, ...]}
+`kind` is one of: KIND_LIST.
 `who` is the main person's name as fans search it (the athlete, coach
 or team when no one person carries it), from the post title only.
 `why` is one short sentence: what a stranger sees that makes them stay.
@@ -144,6 +145,7 @@ up exchange, a podcast bit, a fan's whole encounter. A post that is only
 the five seconds of the play itself is too short; skip it.
 
 Best first. At most N picks, at most 4 from one subreddit."""
+PICK_SYSTEM = PICK_SYSTEM.replace("KIND_LIST", ", ".join(sports_flops.KINDS))
 
 SPORTS_BRIEF = (
     "This is a SPORTS clip for the Baller Bro channel, not a Twitch clip. "
@@ -527,7 +529,24 @@ def sub_caps(path: Path = ANALYTICS,
     if len(rows) < 2:
         return {}
     best = rows[0][0]
-    return {s: WEAK_PER_SUB for m, n, s in rows if m < WEAK_SHARE * best}
+    caps = {s: WEAK_PER_SUB for m, n, s in rows if m < WEAK_SHARE * best}
+    # a league that keeps flopping is not picked at all (operator,
+    # 2026-12-03, of hockey: "no one really gives a fuck")
+    caps.update({s: 0 for s in sports_flops.dropped_subs(rows)})
+    return caps
+
+
+def dropped(path: Path = ANALYTICS, log_path: Path = POSTED_LOG,
+            ask=None) -> tuple[dict[str, str], dict[str, str]]:
+    """({kind: why}, {subreddit: why}) this channel's own numbers say to
+    stop making (shared/sports_flops): every judged post is filed under a
+    kind, once, and a kind or a league that keeps flopping is dropped."""
+    judged = _judged(path)
+    kinds = sports_flops.classify([v["title"] for v in judged],
+                                  ask or _brain) if judged else {}
+    return (sports_flops.dropped_kinds(judged, kinds),
+            sports_flops.dropped_subs(
+                league_medians(judged, _sub_of(log_path))))
 
 
 def track_record(path: Path = ANALYTICS,
@@ -602,8 +621,14 @@ def pick(pool: list[dict], n: int) -> list[dict]:
     pool = in_scope(pool)
     lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['platform']} "
              f"{c['post_title']}" for i, c in enumerate(pool)]
-    got = _brain(f"N = {n}\n\n" + "\n".join(lines),
-                 PICK_SYSTEM + track_record()) or {}
+    no_kinds, no_subs = dropped()
+    for k, why in no_kinds.items():
+        print(f"[sports] dropped kind {k}: {why}", flush=True)
+    for s_, why in no_subs.items():
+        print(f"[sports] dropped r/{s_}: {why}", flush=True)
+    system = (PICK_SYSTEM + sports_flops.brief(no_kinds, no_subs)
+              + track_record())
+    got = _brain(f"N = {n}\n\n" + "\n".join(lines), system) or {}
     out, per = [], {}
     caps = sub_caps()
     for p in got.get("picks") or []:
@@ -614,6 +639,12 @@ def pick(pool: list[dict], n: int) -> list[dict]:
         if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
                 any(o["url"] == c["url"] for o in out):
             continue
+        kind = str(p.get("kind") or "").strip()
+        if kind in no_kinds:
+            print(f"[sports] refused {c['post_title'][:60]!r}: a {kind}, "
+                  f"and those keep flopping ({no_kinds[kind]})", flush=True)
+            continue
+        c["kind"] = kind
         per[c["sub"]] = per.get(c["sub"], 0) + 1
         c["who"] = str(p.get("who") or "").strip() or who_in(c)
         c["why"] = str(p.get("why") or "").strip()
@@ -622,7 +653,7 @@ def pick(pool: list[dict], n: int) -> list[dict]:
     if not out:
         # no brain answered: the most upvoted, spread across subs
         for c in sorted(pool, key=lambda c: -c["upvotes"]):
-            if per.get(c["sub"], 0) < 1:
+            if per.get(c["sub"], 0) < min(1, caps.get(c["sub"], 1)):
                 per[c["sub"]] = 1
                 out.append({**c, "who": who_in(c), "why": "most upvoted"})
     return out[: n * 2]         # spares for downloads that fail
