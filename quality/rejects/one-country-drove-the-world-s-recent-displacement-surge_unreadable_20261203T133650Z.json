@@ -1,0 +1,16 @@
+{
+ "slug": "one-country-drove-the-world-s-recent-displacement-surge",
+ "ts": "20261203T133650Z",
+ "failure_class": "unreadable",
+ "evidence": "unreadable: seg2:start and seg2:end: the pole cuts off the 'Colombia' sign ('Colombi'). seg4:start: the caption 'counts just 11' is grey on sand and nearly disappears on a phone.",
+ "weakest_scene": {
+  "id": "seg4",
+  "index": 4,
+  "failure_class": "decorative_mascot",
+  "visible_evidence": "seg4:start to seg4:end: Data stands at the left edge of the Comoros hut with a hand on his head while 11 small figures walk under the roof by themselves. The same frozen pose carries on under the closing (seg5). The contrast with Sudan's 9.1M is never shown.",
+  "root_cause": "The scene shows a small count arriving but gives Data no causal act. It also never puts Sudan's scale beside Comoros's 11, so 'dwarfs it' is claimed but not demonstrated.",
+  "repair_goal": "Make Data the cause: he leads or ushers the 11 people into the one shelter, or builds the shelter with a hammer. Behind it, put Sudan's crowd (from seg2/seg3) as a vast ghosted mass on the horizon so the 11 visibly shrink against 9.1M. Fix the low-contrast caption."
+ },
+ "scene_plan": {},
+ "scenes": []
+}
