@@ -6516,7 +6516,7 @@
       "published_versions": [
         "story-87ed5e968f0926b1"
       ],
-      "last_updated": "2026-12-02"
+      "last_updated": "2026-12-03"
     },
     "forsen-alright-forsen-2026w45": {
       "event_id": "forsen-alright-forsen-2026w45",
@@ -6629,6 +6629,30 @@
         "story-81acea5ab7d4e12a"
       ],
       "last_updated": "2026-12-02"
+    },
+    "marlon-five-junior-2026w45": {
+      "event_id": "marlon-five-junior-2026w45",
+      "people": [
+        "marlon"
+      ],
+      "actions": [
+        "five",
+        "junior",
+        "marlon",
+        "person"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-03",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "published_versions": [
+        "story-325a03dba4f337e9"
+      ],
+      "last_updated": "2026-12-03"
     }
   }
 }
