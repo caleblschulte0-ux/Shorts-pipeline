@@ -52,9 +52,9 @@ descending authority:
 |---|---|---|---|---|
 | `explainer` | 0 | — | `data_story` | editorial_review, takeover_authoring, production_supervisor |
 | `third` | 6 | 6x `clip` | — | production_supervisor |
-| `trending` | 5 | 5x `sports_moment` | `graph_race`, `reddit_story`, `text_card` | production_supervisor |
+| `trending` | 6 | 6x `sports_moment` | `graph_race`, `reddit_story`, `text_card` | production_supervisor |
 
-<!-- generated from config/channel_registry.json rev 9 — do not edit by hand; run `python -m shared.channel_registry --markdown` -->
+<!-- generated from config/channel_registry.json rev 11 — do not edit by hand; run `python -m shared.channel_registry --markdown` -->
 <!-- END GENERATED SLATE -->
 
 That table is generated from the registry. It is a CONVENIENCE, not the

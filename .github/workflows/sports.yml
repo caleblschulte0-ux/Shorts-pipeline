@@ -34,6 +34,11 @@ on:
         default: ''
   schedule:
     - cron: '0 12 * * *'    # 07:00 Central summer / 06:00 winter
+    # The afternoon top-up (operator, 2026-12-03: "I thought the goal here
+    # was 6 videos a day. Why am I only seeing 3"): when the showrunner
+    # holds the morning's picks, a fresh pool fills the evening slots.
+    # run_sports tops up only what today is still missing.
+    - cron: '0 19 * * *'    # 14:00 Central summer / 13:00 winter
 
 permissions:
   contents: write          # posted log, verdict ledger, ChatGPT review mailbox
