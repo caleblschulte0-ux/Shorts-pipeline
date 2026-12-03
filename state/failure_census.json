@@ -1,81 +1,106 @@
 {
  "n_verdicts": 20,
  "classes": {
-  "junk_imagery": {
-   "count": 6,
-   "stories": {
-    "sports_kirk_cousins_raiders_with": 1,
-    "sports_kirk_herbstreit_mpares_aaron": 1,
-    "sports_jazz_chisholm_jr___uniform_for": 2,
-    "sports_todd_monken_nken_after_a": 1,
-    "sports_mike_mccarthy_nt_more_time": 1
-   },
-   "timestamps": [
-    "2026-12-01T01:26:59+00:00",
-    "2026-12-01T11:50:40+00:00",
-    "2026-12-01T11:59:37+00:00",
-    "2026-12-01T12:01:37+00:00",
-    "2026-12-02T10:28:50+00:00",
-    "2026-12-02T10:57:25+00:00"
-   ],
-   "examples": [
-    "junk_imagery: mid3-payoff@-0.4: the back half is a Browns kickoff that has nothing to do with Kirk Cousins watching at home or the pound cake. The whole clip is also a repost of someone else's edit, i",
-    "junk_imagery: The line promises Herbstreit's comparison, but Herbstreit never appears in any frame. hook@0.3\u20132.2 and mid1 show unrelated Broncos game footage (a #13 receiver standing). mid3 is a coach",
-    "junk_imagery: hook@0.3 and hook@1.5: the crop sits left of Jazz, so his face is cut off at the top-left edge and the frame is mostly jersey and backdrop, with a suit on the right. He is not centred un"
-   ],
-   "recurred_after_fix": false
-  },
   "other": {
-   "count": 5,
+   "count": 9,
    "stories": {
-    "sports_blake_davidson_emsons_blake": 1,
-    "sports_todd_monken_nken_after_a": 2,
-    "sports_kirk_herbstreit_mpares_aaron": 1,
-    "sports_caleb_williams_lcome_to_the": 1
+    "one-country-drove-the-world-s-recent-displacement-surge": 1,
+    "sports_baker_mayfield_hy_mnf_field": 2,
+    "sports_shaquille_o_neal_quille_oneal": 1,
+    "sports_luka_doncic_get_one_call": 1,
+    "sports_joey_chestnut_eignets_in_3": 2,
+    "sports_jusuf_nurkic__immediately": 1,
+    "sports_rick_tocchet_t_giving_the": 1
    },
    "timestamps": [
-    "2026-12-01T01:34:33+00:00",
-    "2026-12-01T11:41:17+00:00",
-    "2026-12-01T11:45:44+00:00",
-    "2026-12-02T10:28:50+00:00",
-    "2026-12-02T11:06:27+00:00"
+    "2026-12-03T13:20:26+00:00",
+    "2026-12-03T12:55:00+00:00",
+    "2026-12-03T13:18:19+00:00",
+    "2026-12-03T14:47:42+00:00",
+    "2026-12-03T15:10:15+00:00",
+    "2026-12-03T15:12:35+00:00",
+    "2026-12-03T16:26:31+00:00",
+    "2026-12-03T16:47:45+00:00",
+    "2026-12-03T17:03:48+00:00"
    ],
    "examples": [
-    "unreadable: hook@0.3, hook@1.5, mid1, mid2, mid5, payoff@-0.4: our line 'goes wrong fast' is printed on top of the ESPN scorebug (19 / 1st 8:29 / 26), so both texts collide. At payoff@-0.4 the scorebu",
-    "unreadable: In mid5 and payoff@-1.8 our line 'reporter cutting him off' is printed straight over the broadcast scorebug (RAIDERS 16 / 4TH / CLE 13), so the text and the TV graphic fight each other",
-    "unreadable: Our hook line sits on top of the TV scorebug ('8-2 4TH 11:16 14') in hook@0.3, hook@1.5, mid0, mid5 and payoff@-0.4. The word captions also sit on the field's '1st & 10' graphic (hook@0.3,"
+    "unreadable: seg2:start and seg2:end: the pole cuts off the 'Colombia' sign ('Colombi'). seg4:start: the caption 'counts just 11' is grey on sand and nearly disappears on a phone.",
+    "unreadable: In mid0 and mid1 our line 'Baker defends his MNF field complaint' is printed straight over the TV scorebug, so 'MNF field complaint' collides with the '17 ... 14' score graphic and the Pan",
+    "unreadable: mid5 and payoff@-0.4: our white hook line is printed over the footage's own large white 'M.D.' graphic. Where the letters overlap ('Shaq says', 'better than him') the contrast drops and th"
    ],
    "recurred_after_fix": false
   },
-  "dead_air": {
-   "count": 2,
+  "junk_imagery": {
+   "count": 8,
    "stories": {
-    "sports_luka_doncic_uka_incident": 1,
-    "sports_kirk_herbstreit_mpares_aaron": 1
+    "sports_jusuf_nurkic_s_didnt_like": 1,
+    "sports_ryan_strome_s_watercolor": 1,
+    "sports_luka_doncic_get_one_call": 1,
+    "sports_joey_chestnut_eignets_in_3": 2,
+    "sports_baker_mayfield_hy_mnf_field": 1,
+    "sports_jusuf_nurkic__immediately": 1,
+    "sports_rick_tocchet_t_giving_the": 1
    },
    "timestamps": [
-    "2026-12-01T01:29:14+00:00",
-    "2026-12-01T11:50:40+00:00"
+    "2026-12-03T13:40:52+00:00",
+    "2026-12-03T13:55:33+00:00",
+    "2026-12-03T14:47:42+00:00",
+    "2026-12-03T15:10:15+00:00",
+    "2026-12-03T15:12:35+00:00",
+    "2026-12-03T16:40:35+00:00",
+    "2026-12-03T16:47:45+00:00",
+    "2026-12-03T17:03:48+00:00"
    ],
    "examples": [
-    "dead_air: hook@0.3-mid1: about 5 seconds of players slowly walking off an emptying court before anything happens. The motion facts show no frozen frames, but nothing meaningful happens.",
-    "dead_air: The measured max_dup_run is 76 samples (held 4.88s at about 36.5s). mid5, payoff@-1.8 and payoff@-0.4 are the same static wide pre-snap shot."
+    "junk_imagery: No sampled frame shows Nurkic doing the 'night night' the line promises. hook@0.3 is Peterson #22 driving, hook@0.8 is crowd and a Waymo ad, hook@2.2 and mid0 are a loose ball over the s",
+    "junk_imagery: hook@0.3\u2013hook@2.2 show the bench player wearing #86 under the line 'Fan brings Ryan Strome a painting'. Strome is #22 (mid2, mid4), so the opening puts his name on the wrong man. mid0 is",
+    "junk_imagery: mid3-mid5: the frame sits on Zion's back and Williamson jersey while Luka, who is speaking, is mostly hidden behind him (only the top of his head shows in mid4). The speaker is cut away "
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 2,
+   "count": 5,
    "stories": {
-    "sports_kirk_herbstreit_mpares_aaron": 1,
-    "sports_mike_mccarthy_nt_more_time": 1
+    "sports_baker_mayfield_hy_mnf_field": 4,
+    "sports_rick_tocchet_t_giving_the": 1
    },
    "timestamps": [
-    "2026-12-01T11:50:40+00:00",
-    "2026-12-02T10:57:25+00:00"
+    "2026-12-03T12:55:00+00:00",
+    "2026-12-03T13:02:17+00:00",
+    "2026-12-03T16:35:05+00:00",
+    "2026-12-03T16:40:35+00:00",
+    "2026-12-03T17:07:35+00:00"
    ],
    "examples": [
-    "empty_void: mid4 through payoff@-0.4 put a small letterboxed wide shot in the middle of the frame, with more than 60% of the frame filled by blurred, dark duplicate background.",
-    "empty_void: In hook@0.3, mid2, mid4 and payoff@-0.4, about 85% of the frame is a dark blurred fill above and below a thin letterboxed strip roughly 45px tall that holds the actual footage."
+    "empty_void: In hook@0.3, mid2, mid3, mid4, mid5 and payoff@-0.4 the whole lower half of the frame is a blurred, zoomed-in Bucs logo backdrop that carries only text. Half the screen is filler with no c",
+    "empty_void: In hook@0.3, mid0-mid3 and payoff@-0.4 the whole bottom half is a blurred close-up of the Bucs logo wall with only a caption on it. Half the frame is wasted on the main shot, about 15 of 2",
+    "empty_void: hook@0.3, mid2, mid3, mid4, mid5 and payoff@-0.4: the whole bottom half is a blurred, blown-up Bucs logo backdrop with nothing happening in it. Half the frame is wasted for about 17 of the"
+   ],
+   "recurred_after_fix": false
+  },
+  "decorative_mascot": {
+   "count": 1,
+   "stories": {
+    "one-country-drove-the-world-s-recent-displacement-surge": 1
+   },
+   "timestamps": [
+    "2026-12-03T13:20:26+00:00"
+   ],
+   "examples": [
+    "decorative_mascot: seg4:start, seg4:mid, seg4:end and seg5: Data stands beside the hut with a hand on his head while people walk in on their own. In seg0/hook he only waves beside the bus. He is not t"
+   ],
+   "recurred_after_fix": false
+  },
+  "dead_air": {
+   "count": 1,
+   "stories": {
+    "sports_jusuf_nurkic_s_didnt_like": 1
+   },
+   "timestamps": [
+    "2026-12-03T13:40:52+00:00"
+   ],
+   "examples": [
+    "dead_air: From mid4 (19.5s) through payoff@-0.4 (25.3s) it is the same close-up of a fan staring blankly for about 6s, with no action and no celebration."
    ],
    "recurred_after_fix": false
   }
@@ -87,18 +112,18 @@
    "max": 3
   },
   "data_demo": {
-   "median": 3,
+   "median": 2,
    "min": 1,
-   "max": 4
+   "max": 3
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 2,
    "max": 4
   },
   "craft": {
-   "median": 2,
-   "min": 0,
+   "median": 1,
+   "min": 1,
    "max": 2
   },
   "pace": {
@@ -118,25 +143,25 @@
   }
  },
  "scores": [
-  49,
-  49,
   70,
-  79,
+  66,
   57,
+  78,
+  70,
+  53,
+  53,
+  66,
   62,
-  49,
+  66,
   74,
-  70,
-  79,
-  79,
-  70,
-  65,
-  57,
-  79,
-  70,
-  45,
+  66,
   57,
   70,
-  83
+  70,
+  66,
+  49,
+  49,
+  62,
+  57
  ]
 }
