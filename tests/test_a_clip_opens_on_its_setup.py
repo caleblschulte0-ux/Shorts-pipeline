@@ -144,3 +144,12 @@ class TheRunUsesIt(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ASampleCanBeCutFromItsAddress(unittest.TestCase):
+    def test_a_url_is_the_one_source(self):
+        import sports_samples
+        got = sports_samples.found("https://streamable.com/5a6ijy",
+                                   "Shaq names five centers", 3)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["media"], "https://streamable.com/5a6ijy")
