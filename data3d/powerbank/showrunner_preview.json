@@ -1,0 +1,116 @@
+{
+  "score": 65,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: In seg1:start, seg1:mid and seg1:end Data stands still by the plane, watching, while two passengers stand nearby. In seg0:start to seg0:end he only gestures beside the glowing bin. His only real act is the hose in seg2."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All scenes are in-house 3D renders on topic: plane, overhead bin, power bank, check-in belt (hook@0.3, seg0:mid, payoff@-1.8). No stock or AI photos."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "In seg1:start, seg1:mid and seg1:end Data stands still by the plane, watching, while two passengers stand nearby. In seg0:start to seg0:end he only gestures beside the glowing bin. His only real act is the hose in seg2."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. Every beat is a staged scene (seg0:mid bin, seg1:mid plane and slide, seg2:mid burning plane)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest static stretch is 0.0s. Smoke, flakes and the mascot move in every segment (seg2:start to seg2:end)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Frames are filled: cabin wall and carpet in seg0:mid, tarmac and plane in seg2:mid. Dark fraction is 0.0."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are white with a black outline and readable at phone size (seg1:mid 'THE EMERGENCY SLIDES'). They sit over Data's coat but are not cut off or covered. The payoff sign 'NO POWER BANKS IN OVERHEAD BINS' is legible."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 72
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.038,
+    "effective_fps": 23.1,
+    "max_dup_run": 5,
+    "measured": true,
+    "frozen_ratio": 0.005,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 3,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.17,
+    "max_dup_at_s": 10.42,
+    "duration_s": 23.88
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "claim_not_shown",
+    "visible_evidence": "seg1:start to seg1:end: the line is 176 people sliding out into the dark and every one getting out. On screen are an empty yellow slide, two figures standing to the right, and Data standing and watching in daylight. Nobody slides, the crowd is never shown, and it is not dark.",
+    "root_cause": "The scene reuses the hook's plane-and-slide set with a couple of idle figures. Neither the number (176, all safe) nor the action (evacuating down slides) is drawn, and Data has no job in it.",
+    "repair_goal": "Show an evacuation at night: a stream of small passenger figures sliding down the lit slide one after another while a headcount on the tarmac fills to 176 with nobody missing. Make Data the cause, e.g. he holds the slide or waves each passenger down, so his hands are on the moving part."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A real overhead bin with a glowing power bank, but there is no visible smoke, and Data's head partly covers the bin at seg0:start."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Same plane and slide as the hook with two idle figures. 176 people sliding out is never shown."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Data hoses a burning jet, which is real agency. But the fire stays at one spot, no holes burn along the roof, and the plane looks intact rather than a total loss. The livery also changes from white to black."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The ban sign above a bag belt, with Data holding up the power bank, reads clearly as the rule change."
+    }
+  ],
+  "one_line": "The cast and sets are strong, but the beats do not draw what the narration says: no smoke, no 176 people sliding out, and no plane burning to a total loss.",
+  "problems": [
+    "seg0: the line says the power bank started smoking, but it only glows pink with no smoke, and Data's head overlaps the bin at the start.",
+    "seg1: '176 people slid out into the dark' is shown as two standing figures by an empty slide in daylight, and Data just watches.",
+    "seg2: the 'total loss' never shows; the jet stays mostly intact, with fire at one point and white flakes that read as confetti or snow rather than foam or debris.",
+    "Continuity: the plane is white with a teal tail in the hook and seg1, then black in seg2.",
+    "Payoff: at payoff@-0.4 Data holds the power bank up in front of his own face, so the question lands on a half-hidden mascot."
+  ],
+  "fixes": [
+    "seg0: add a curl of smoke rising from the power bank and spreading under the bin lid, and keep Data off to the side so the bin reads clearly.",
+    "seg1: draw a night evacuation with a stream of passengers on the slide and a tally on the tarmac filling to 176, with Data working the slide.",
+    "seg2: burn holes progressively along the roofline and end on a charred hull. Keep the same plane livery and make the hose spray read as water or foam.",
+    "Closing: have Data drop the power bank into a tray or bin under the sign instead of holding it over his face."
+  ]
+}

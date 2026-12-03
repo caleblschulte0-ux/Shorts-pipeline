@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 713,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 716,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 23.88,
+ "bytes": 13170582,
+ "last_word_s": 22.98,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "One phone charger in an overhead bin burned a whole passenger plane.",
+  "But nobody saw it coming: a power bank in a bag overhead started smoking before takeoff.",
+  "So all one hundred seventy six people slid down the emergency slides into the dark, and every one got out.",
+  "But the fire kept going, burning holes along the roof until the whole plane was a total loss.",
+  "So South Korea banned power banks from overhead bins. Is one in your bag right now?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.5895420000000002
+  ],
+  [
+   3.5895420000000002,
+   8.364625
+  ],
+  [
+   8.364625,
+   13.535667
+  ],
+  [
+   13.535667,
+   18.388834
+  ],
+  [
+   18.388834,
+   23.118667
+  ]
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "powerbank",
+ "lines": [
+  "One phone charger in an overhead bin burned a whole passenger plane.",
+  "But nobody saw it coming: a power bank in a bag overhead started smoking before takeoff.",
+  "So all one hundred seventy six people slid down the emergency slides into the dark, and every one got out.",
+  "But the fire kept going, burning holes along the roof until the whole plane was a total loss.",
+  "So South Korea banned power banks from overhead bins. Is one in your bag right now?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.5895420000000002
+  ],
+  [
+   3.5895420000000002,
+   8.364625
+  ],
+  [
+   8.364625,
+   13.535667
+  ],
+  [
+   13.535667,
+   18.388834
+  ],
+  [
+   18.388834,
+   23.118667
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
