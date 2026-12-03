@@ -248,8 +248,41 @@ class Shot:
         return [x for x in [o] + list(o.children_recursive) if x.type in ('MESH', 'FONT', 'CURVE')]
 
     # ------------------------------------------------------------------------------------------------ what the world does
-    def move(self, o, keys, ease=True):
-        """keys: [(t, location, rotation_euler_degrees or None)]; keyed every frame between them (eased)"""
+    def _float_props(self):
+        """every object whose location is keyed to travel, that no hand holds, that does not fall (s.fall, s.debris), and
+        that no s.move(by=...) gave a cause: a prop moving by itself"""
+        caused = set(self.grips) | getattr(self, "_caused", set())
+        arm = self.data.arm if self.data is not None else None
+        cand = [o for o in bpy.data.objects if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name not in caused
+                and o.animation_data and o.animation_data.action and o != arm and o.parent != arm and not o.name.startswith("debris")
+                and not any(w in o.name.lower() for w in ("dust", "smoke", "fire", "steam", "flash", "glow", "puff"))]
+        def ancestors(o):
+            while o.parent is not None: o = o.parent; yield o
+        names = {o.name for o in cand}
+        cand = [o for o in cand if not any(a.name in caused or a.name in names or a == arm for a in ancestors(o))]   # a part rides its parent: the parent answers for it
+        if not cand: return []
+        first = {}; far = {}
+        for f in range(1, self.NF + 1, 3):                      # sampled the way the render sees it (Blender 5's layered actions have no flat fcurves)
+            self.sc.frame_set(f)
+            for o in cand:
+                p = o.matrix_world.translation.copy()
+                if o.name not in first: first[o.name] = p
+                far[o.name] = max(far.get(o.name, 0.0), (p - first[o.name]).length)
+        self.sc.frame_set(1)
+        out = [(n, tr) for n, tr in far.items() if tr > 0.08]
+        return out
+
+    MOVERS = ("hand", "self", "machine", "hinge", "wind", "water", "slide")
+
+    def move(self, o, keys, ease=True, by=None):
+        """keys: [(t, location, rotation_euler_degrees or None)]; keyed every frame between them (eased).
+        by: WHAT moves it, one of MOVERS: "hand" (a hand in the picture carries or pushes it), "self" (a person, an
+        animal or a vehicle moving itself), "machine" (a machine in the picture drives it), "hinge" (a door or lid on
+        its hinge), "wind", "water", "slide" (it slides down something it rests on). A loose prop moved with no `by`
+        is reported at done() as FLOAT (operator, 2026-12-03, of gold bars flying one by one off a counter into a box
+        with nobody touching them: "how the gold moves and exist in the world")."""
+        if by is not None and by not in self.MOVERS: raise ValueError(f"move(by={by!r}): one of {self.MOVERS}")
+        if by is not None: self._caused = getattr(self, "_caused", set()) | {o.name}
         ks = [(self.T(t), Vector(loc), None if rot is None else Vector([math.radians(a) for a in rot])) for t, loc, rot in keys]
         r0 = Vector(o.rotation_euler)
         for (ta, la, ra), (tb, lb, rb) in zip(ks, ks[1:]):
@@ -265,7 +298,7 @@ class Shot:
         """o falls from `start` to `end` between t0 and t1 under gravity's curve (it speeds up; it does not ease in to
         land), turning by `spin` degrees on the way; bounce: how high it hops once after it lands (metres)"""
         t0, t1 = self.T(t0), self.T(t1); a, b = Vector(start), Vector(end); r0 = Vector(o.rotation_euler)
-        sp = Vector([math.radians(x) for x in spin])
+        sp = Vector([math.radians(x) for x in spin]); self._caused = getattr(self, "_caused", set()) | {o.name}
         o.location = a; o.keyframe_insert("location", frame=1)
         for f in range(_F(t0), _F(t1) + 1):
             u = max(0.0, min(1.0, ((f - 1) / FPS - t0) / max(1e-6, t1 - t0)))
@@ -321,6 +354,7 @@ class Shot:
         t = self.T(t); rnd = random.Random(seed); out = []; g = 9.81 * U
         for k in range(n):
             s = rnd.uniform(*size); o = FX.block(f"debris {self._n} {k}", tuple(p), s, mat, rnd, squash=rnd.uniform(0.25, 0.8))
+            self._caused = getattr(self, "_caused", set()) | {o.name}
             a = rnd.uniform(0, 2 * math.pi); v = Vector((math.cos(a) * spread, math.sin(a) * spread, rnd.uniform(0.3, 1.0) * up)) * speed * rnd.uniform(0.4, 1.0)
             spin = Vector((rnd.uniform(-9, 9), rnd.uniform(-9, 9), rnd.uniform(-9, 9))); r0 = Vector((rnd.uniform(0, 6), rnd.uniform(0, 6), rnd.uniform(0, 6)))
             p0 = Vector(p); rest_t = None; rest_p = None
@@ -402,7 +436,7 @@ class Shot:
 
     CARRY_W = 0.16          # wider than this across the lens, a thing he carries is held in both hands
 
-    def _carry(self, o, ps, keys, back, hw, gz, rt):
+    def _carry(self, o, ps, keys, back, hw, gz, rt, weight=0.0):
         """both hands on it, one on each side at its middle height; it sits between them"""
         d = self.data
         def mid(t, w):
@@ -410,7 +444,12 @@ class Shot:
                 return (self.hand_point("L", w, t) + self.hand_point("R", w, t)) / 2 - Vector((0, 0, gz))
             return Vector(w)
         pts = [(t, mid(t, w)) for t, w in keys]
-        self.move(o, [(t, p, None) for t, p in pts])
+        if weight:                                         # heavy: it settles lower in his hands once lifted, with a dip as the weight comes on
+            pts = [pts[0]] + [(t, p - Vector((0, 0, 0.035 * weight))) for t, p in pts[1:]]
+            if len(pts) > 1:
+                ta, pa = pts[0]; tb, pb = pts[1]; tm = ta + 0.35 * (tb - ta)
+                pts.insert(1, (tm, pa.lerp(pb, 0.35) - Vector((0, 0, 0.03 * weight))))
+        self.move(o, [(t, p, None) for t, p in pts], by="hand")
         t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
         for sd, sg in (("L", -1), ("R", 1)):
             def fn(t, o=o, sg=sg):
@@ -421,7 +460,7 @@ class Shot:
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
 
-    def handle(self, o, keys, side="R", back=0.45, under=None, both=None):
+    def handle(self, o, keys, side="R", back=0.45, under=None, both=None, weight=0.0):
         """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a hand_point name ("chest", "show", "up",
         "out", "low"), a tuple (forward, out, up) of shares of his arm, or a world point as a Vector (where the thing
         rests: a table top, a crate). The
@@ -431,7 +470,9 @@ class Shot:
         both: he carries it in BOTH hands, one on each side of it, the way a person carries a box, a tray or a drawer.
         By default anything wider than CARRY_W across the lens is carried that way (operator, 2026-12-03, of the gold
         bars short, where a drawer of gold rode in front of his belly on one hidden hand: "look at how data interacts
-        with any prop"). A one-handed palm under a wide thing reads as the thing floating."""
+        with any prop"). A one-handed palm under a wide thing reads as the thing floating.
+        weight (0..1): how heavy it is; a heavy load dips as it comes on and rides lower in his hands (gold, a battery,
+        a sack of soil), so it is not carried like an empty box."""
         d = self.data; ps = self.parts(o) or [o]
         if both is None or both:
             self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
@@ -445,7 +486,7 @@ class Shot:
             else:
                 both = False
         if both:
-            return self._carry(o, ps, keys, back, hw, gz, rt)
+            return self._carry(o, ps, keys, back, hw, gz, rt, weight)
         if under is None:                                        # his palm sits under the thing: half its height below its origin
             self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
             import compose as _c
@@ -453,7 +494,7 @@ class Shot:
             under = max(0.0, o.matrix_world.translation.z - min(zs))
         off = Vector((0, 0, under))
         pts = [(t, self.hand_point(side, w, t) + off if isinstance(w, (str, tuple)) else Vector(w)) for t, w in keys]
-        self.move(o, [(t, p, None) for t, p in pts])
+        self.move(o, [(t, p, None) for t, p in pts], by="hand")
         t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
         def fn(t, o=o, off=off):
             self.sc.frame_set(_F(t)); bpy.context.view_layer.update(); return o.matrix_world.translation - off
@@ -527,5 +568,7 @@ class Shot:
                         off += Vector((amp * math.sin(2 * math.pi * 13 * (x - t)), 0, amp * 0.8 * math.sin(2 * math.pi * 17 * (x - t) + 1.0))) * k
                 self.cam.location = base + off; self.cam.keyframe_insert("location", frame=f)
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        fl = self._float_props()
+        print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
         return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,
                     boxes=[], conseq=self.conseq, no_blur=False)

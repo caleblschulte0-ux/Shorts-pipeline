@@ -272,7 +272,7 @@ def shot3():
         side = 1 if k % 2 else -1
         off = foot + Vector((0.55 * side + 0.25, -0.15, 0))
         run = foot + Vector((-1.4 - 0.5 * k, 1.3 + 0.12 * (k % 2), 0))     # off the slide and away under the wing, a line that grows: the headcount
-        s.move(pr, [(0.0, tuple(top), (-70, 0, 180)), (t0, tuple(top), (-70, 0, 180)), (t1, tuple(foot + Vector((0, 0, 0.05))), (-70, 0, 180)), (t2, tuple(foot + Vector((0.25, -0.15, 0))), (0, 0, 180 - 30 * side)), (min(1.0, t2 + 0.22), tuple(run), (0, 0, 90)), (1.0, tuple(run), (0, 0, 180))], ease=False)
+        s.move(pr, [(0.0, tuple(top), (-70, 0, 180)), (t0, tuple(top), (-70, 0, 180)), (t1, tuple(foot + Vector((0, 0, 0.05))), (-70, 0, 180)), (t2, tuple(foot + Vector((0.25, -0.15, 0))), (0, 0, 180 - 30 * side)), (min(1.0, t2 + 0.22), tuple(run), (0, 0, 90)), (1.0, tuple(run), (0, 0, 180))], ease=False, by="self")
         s.appear(pr, t0 - 0.01); people.append((pr, t1))
     for k, (pr, t1) in enumerate(people[:8]):                 # he takes each one by the hand at the bottom
         hand = (pr.matrix_world @ Vector((0.19, 0, 0.5)))

@@ -122,7 +122,7 @@ def shot1():
     plank = FX.ph_mat("weathered_planks", scale=0.6, name="board planks")
     b2 = K.box("board", (hc[0] + 0.02, hc[1] - 0.15, 0.03), (1.0, 0.2, 0.03), plank, bev=0.006); b2.rotation_mode = 'XYZ'
     t_go = 0.3
-    s.move(b2, [(0.0, tuple(b2.location), (0, 0, 0)), (t_go, tuple(b2.location), (0, 0, 0)), (t_go + 0.06, (hc[0] + 0.1, hc[1] - 0.1, -0.1), (0, -35, 8)), (t_go + 0.18, (hc[0] + 0.05, hc[1], -2.4), (0, -80, 15)), (1.0, (hc[0] + 0.05, hc[1], -2.4), (0, -85, 15))], ease=False)
+    s.move(b2, [(0.0, tuple(b2.location), (0, 0, 0)), (t_go, tuple(b2.location), (0, 0, 0)), (t_go + 0.06, (hc[0] + 0.1, hc[1] - 0.1, -0.1), (0, -35, 8)), (t_go + 0.18, (hc[0] + 0.05, hc[1], -2.4), (0, -80, 15)), (1.0, (hc[0] + 0.05, hc[1], -2.4), (0, -85, 15))], ease=False, by="slide")
     soil = _mat("rim soil", SOIL, rough=0.95); turf = FX.ph_mat("leafy_grass", scale=0.5, tint="#B9D98E", name="rim turf")
     rnd = random.Random(4); lumps = []
     for k in range(7):
