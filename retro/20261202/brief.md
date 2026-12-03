@@ -1,6 +1,6 @@
 # Retro — 20261202
 
-generated 2026-12-02T23:31:11Z · 7 video(s) posted today
+generated 2026-12-03T00:40:03Z · 7 video(s) posted today
 
 ## trending
 
@@ -50,9 +50,9 @@ _nothing published today_
 ## Running experiments
 
 - `20260924-third-story-arm-slot-beats-mature-clip-baseline-on` — Third story-arm slot beats mature clip baseline on views-per-hour
-    - 69.76d, 2 samples, needs 28d / 25 samples · 2/25 samples — not enough videos have run under this change
+    - 69.81d, 2 samples, needs 28d / 25 samples · 2/25 samples — not enough videos have run under this change
 - `20260925-superlative-science-family-explainer-topics-beat-t` — Superlative/science-family explainer topics beat the broad mix on average-view-percentage
-    - 68.76d, 1 samples, needs 28d / 25 samples · 1/25 samples — not enough videos have run under this change
+    - 68.81d, 1 samples, needs 28d / 25 samples · 1/25 samples — not enough videos have run under this change
 
 ## Bespoke pictures vs performance
 
@@ -78,6 +78,6 @@ _views-per-hour percentile vs same-age explainer videos, by style arm, videos >=
 
 ## Repo
 
-- HEAD 9ca4f3c, 50 commit(s) since 2026-12-01
+- HEAD ee1d4e5, 50 commit(s) since 2026-12-02
 
 Write proposals per `retro/README.md`. Nothing you write is applied automatically.
