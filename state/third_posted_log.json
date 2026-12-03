@@ -24610,6 +24610,16 @@
       "rejected_by": "content gate",
       "rejected_why": "0.22 < 0.35 (Chat scrolling, streamer talking, no cle)",
       "ts": "2026-12-03T12:46:50.882877+00:00"
+    },
+    "clip-20261203-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/BreakableWimpyStarlingFutureMan-8I8IqOwAd2RtZEY2",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel Hears Chat Say They Really Don't Give A Shit After This",
+      "kind": "twitch_clip",
+      "ts": "2026-12-03T12:59:26.193723+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
