@@ -162,7 +162,7 @@ def shot2():
     clippings spraying; its front wheel drops into a hole no bigger than a softball with a clunk, the mower lurches
     nose-down and he is jerked forward on the handle"""
     s = D.Shot(globals(), "morning_front_lawn_mower"); s.sky("noon", sun_az=-140)
-    s.hero(u=0.22, height=0.27, face_v=0.55, cam_h=0.8, yaw=60)
+    s.hero(u=0.16, height=0.33, face_v=0.5, cam_h=0.35, yaw=60)          # polish 2: "the mower barely moves" from far off; a low lens close to the wheel, unlike the hook's high one
     d = s.data
     pR = s.hand_point("R", (0.75, 0.15, -0.2), 0.0); pL = s.hand_point("L", (0.75, 0.15, -0.2), 0.0)
     bar = (pR + pL) / 2; fw = Vector(d.forward()); fw = Vector((fw.x, fw.y, 0)).normalized(); yaw = math.degrees(math.atan2(fw.y, fw.x))
@@ -171,12 +171,12 @@ def shot2():
     base = bar + fw * 0.5 * sc; base.z = 0.0
     m.location = base; m.rotation_euler = (0, 0, RAD(yaw)); m.scale = (sc,) * 3
     bpy.context.view_layer.update()
-    front = m.matrix_world @ Vector((0.17 + 0.08, -0.21, 0.0)); hc = (front.x, front.y); r = 0.05     # polish 1: the wheel rolled 0.08 and the hole sat 0.16 ahead, so it never dropped in; the hole now sits where the wheel arrives, softball-sized     # the look, rev 1: no hole in frame; it sits a wheel's width ahead and the mower rolls onto it
+    front = m.matrix_world @ Vector((0.17 + 0.2, -0.21, 0.0)); hc = (front.x, front.y); r = 0.05     # polish 1: the wheel rolled 0.08 and the hole sat 0.16 ahead, so it never dropped in; the hole now sits where the wheel arrives, softball-sized     # the look, rev 1: no hole in frame; it sits a wheel's width ahead and the mower rolls onto it
     FX.ground("lawn", area=(-14, 14, -4, 30), zfn=lambda x, y: -2.0 if (x - hc[0]) ** 2 + (y - hc[1]) ** 2 < (r + 0.03) ** 2 else 0.02 * FX.fbm(x * 0.35, y * 0.35, 3), step=0.05)
     pit(s, hc, r, lip=0.04, seed=2)
     ball = _E("softball"); K.sph("softball leather", (0, 0, 0.045), 0.045, _mat("softball white", "#F1EEE2", rough=0.55), parent=ball, seg=20, ring=14)
     for k in (-1, 1): K.cyl("softball seam", (0, 0.0, 0.045), 0.0455, 0.006, _mat("seam red", "#B52020", rough=0.6), rot=(RAD(90), RAD(25 * k), 0), parent=ball, v=24, bev=0.0)
-    ball.location = (hc[0] + 0.12, hc[1] - 0.1, 0.0)      # a softball beside the hole: the size it was (polish 1)
+    ball.location = (hc[0] - 0.06, hc[1] - 0.15, 0.0)      # a softball beside the hole, on the lens side of it: the size it was (polish 1, moved into frame polish 2)
     house(s, (1.6, 7.0, 0), -14, seed=8, wall="#EDEBE4")
     for k in range(9): s.model("shrub_0%d" % (1 + k % 3), at=(-3.6 + 0.9 * k, 5.2 + 0.2 * (k % 2), 0), yaw=40 * k, scale=1.0)
     t_drop = 0.42
@@ -184,12 +184,13 @@ def shot2():
     for f in range(1, s.NF + 1):                              # it hums, then the wheel drops and it pitches nose-down about the rear axle
         tt = (f - 1) / D.FPS; u = max(0.0, min(1.0, (tt - s.T(t_drop)) / 0.18))
         bump = 1.0 - (1 - u) ** 3 if u < 1 else 1.0
-        roll = max(0.0, min(1.0, tt / max(1e-6, s.T(t_drop)))) * 0.08 * sc
-        e = Euler((RAD(10 * bump), RAD(14 * bump + 0.6 * math.sin(tt * 70) * (1 - bump)), RAD(yaw)), 'XYZ')
+        roll = max(0.0, min(1.0, (tt - (s.T(t_drop) - 1.0)) / 1.0)) * 0.2 * sc      # polish 2: it rolls a visible distance in the last second before the drop, as he walks it (his step below)
+        e = Euler((RAD(14 * bump), RAD(22 * bump + 0.6 * math.sin(tt * 70) * (1 - bump)), RAD(yaw)), 'XYZ')
         rear = Vector((-0.17, 0.0, 0.0)) * sc                 # it pivots on the REAR axle: the front wheel drops into the hole, the handle barely moves in his hands
         pivot = base + fw * roll + Euler((0, 0, RAD(yaw)), 'XYZ').to_matrix() @ rear
         m.rotation_euler = e; m.location = pivot - e.to_matrix() @ rear + Vector((0, 0, 0.003 * math.sin(tt * 90) * (1 - bump)))
         m.keyframe_insert("rotation_euler", frame=f); m.keyframe_insert("location", frame=f)
+    s._caused = getattr(s, "_caused", set()) | {m.name}       # he pushes it: his hands are on the bar every frame
     for side, off in (("R", -0.12), ("L", 0.12)):
         def at_bar(t, off=off):
             bpy.context.view_layer.update(); s.sc.frame_set(int(t * D.FPS) + 1); bpy.context.view_layer.update(); return m.matrix_world @ Vector((-0.5, off, 0.5))
@@ -199,7 +200,8 @@ def shot2():
     for k in range(4): s.debris(side_out, 18, 0.02 + 0.09 * k, grass, speed=1.6, size=(0.01, 0.025), seed=40 + k, spread=0.5, up=0.8)
     s.dust(Vector((hc[0], hc[1], 0.03)), t_drop + 0.02, w=0.35, h=0.3, dur=1.2, col=(0.4, 0.3, 0.2), dens=1.6)
     s.shake(t_drop + 0.01, amp=0.012, dur=0.3)
-    s.act([(0.02, "look", m), (0.04, "happy"), (t_drop + 0.01, "whoa"), (t_drop + 0.04, "surprised"), (0.56, "look", Vector((hc[0], hc[1], 0))), (0.6, "worried"), (0.72, "look", "lens"), (0.76, "face", "alarmed")])
+    t_step = t_drop - 1.0 / (s.NF / D.FPS); stp = fw * 0.2 * sc
+    s.act([(t_step, "step", (stp.x, stp.y)), (0.02, "look", m), (0.04, "happy"), (t_drop + 0.01, "whoa"), (t_drop + 0.04, "surprised"), (0.56, "look", Vector((hc[0], hc[1], 0))), (0.6, "worried"), (0.72, "look", "lens"), (0.76, "face", "alarmed")])
     s.happens("on a sunny front lawn he pushes a red lawn mower, grass clippings spraying out of its side; its front wheel drops into a small round hole in the lawn with a jolt, the mower pitches nose-down and his hands are jerked forward on the handle", _meshes(m), 0.0, 0.95, moves=_meshes(m))
     return s.done()
 
@@ -318,15 +320,15 @@ def shot5():
     bm = K.torus("tyre ring", (0, 0, 0), 0.075, 0.035, rub, parent=ty) if hasattr(K, "torus") else K.cyl("tyre ring", (0, 0, 0), 0.1, 0.06, rub, rot=(RAD(90), 0, 0), parent=ty, v=24)
     K.cyl("tyre hub", (0, 0, 0), 0.045, 0.065, _mat("rim steel", "#7A7F86", rough=0.4, metal=1.0), rot=(RAD(90), 0, 0), parent=ty, v=16)
     ty.rotation_mode = 'XYZ'
-    t_grab, t_let2 = 0.42, 0.7
+    t_grab, t_let2 = 0.38, 0.6
     s.handle(ty, [(t_grab, "low"), (t_let2 - 0.08, (0.35, 0.8, -0.6)), (t_let2, (0.35, 0.85, -0.6))], side="R", back=0.25, under=None)      # the look, rev 1: held at "out" it sat at his mouth
     s.appear(ty, t_grab - 0.02)
     s.sc.frame_set(int(s.T(t_let2) * D.FPS) + 1); bpy.context.view_layer.update(); p1 = ty.matrix_world.translation.copy()
-    s.fall(ty, tuple(p1), (hc[0] + 0.02, hc[1], -2.5), t_let2 + 0.01, t_let2 + 0.2, spin=(200, 40, 90)); s.appear(ty, t_let2 + 0.22, show=False)     # polish 1: dropped straight down the middle, gone into the dark
+    s.fall(ty, tuple(p1), (hc[0] + 0.02, hc[1], -2.5), t_let2 + 0.01, t_let2 + 0.26, spin=(200, 40, 90)); s.appear(ty, t_let2 + 0.28, show=False)     # polish 1: dropped straight down the middle, gone into the dark
     sign, _ = _board("city sign", ["NOT CITY", "PROPERTY"], w=0.5, h=0.26, sizes=[0.08, 0.08], col="#F2F0E6", ink="#1D2B4A", th=0.02)     # the city's answer, on a stake in the lawn
     K.box("sign stake", (-0.45, 0.75, 0.25), (0.04, 0.04, 0.5), _mat("stake wood", "#8A6A48", rough=0.8), bev=0.005)
     _put(sign, (-0.45, 0.73, 0.62), _to_lens(s, (-0.45, 0.75, 0)))
-    s.act([(0.02, "look", box), (0.05, "determined"), (t_let - 0.04, "look", Vector((hc[0], hc[1], -0.3))), (t_let + 0.06, "surprised"), (t_grab - 0.02, "look", ty), (t_let2 + 0.04, "look", Vector((hc[0], hc[1], -0.3))), (t_let2 + 0.12, "face", "worried"), (0.9, "look", "lens"), (0.92, "wry")])
+    s.act([(0.02, "look", box), (0.05, "determined"), (t_let - 0.04, "look", Vector((hc[0], hc[1], -0.3))), (t_let + 0.06, "surprised"), (t_grab - 0.02, "look", ty), (t_let2 + 0.04, "look", Vector((hc[0], hc[1], -0.3))), (t_let2 + 0.12, "face", "worried"), (0.86, "look", "lens"), (0.88, "wry")])
     s.happens("on a grey back lot beside a pile of junk, he carries a cardboard box over a round black hole in the ground and lets go; the box drops away into the dark and is gone; then he carries a small tyre over and drops it in after the box, under a sign on a stake reading NOT CITY PROPERTY", _meshes(box) + _meshes(ty), 0.05, 0.95, moves=_meshes(box) + _meshes(ty))
     return s.done()
 
