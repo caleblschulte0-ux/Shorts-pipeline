@@ -43,7 +43,7 @@ jobs:
         run: |
           sudo rm -f /etc/apt/sources.list.d/microsoft*.list 2>/dev/null || true
           sudo apt-get update -qq || true
-          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core tesseract-ocr
       - name: Install python deps
         run: |
           pip install -q -r requirements.txt
