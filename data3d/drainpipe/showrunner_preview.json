@@ -1,40 +1,40 @@
 {
-  "score": 79,
+  "score": 78,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
-    "data_demo": 4,
+    "data_demo": 3,
     "mascot": 3,
     "craft": 2,
     "pace": 2,
-    "payoff": 1,
+    "payoff": 2,
     "temporal_craft": 3
   },
   "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is rendered 3D scenery that fits the story: the pipe under the train tracks (hook@0.3), the cross-section under the street (seg1:mid) and the railroad crossing (seg2:start). There are no stock or AI cutouts."
+      "evidence": "Every frame is consistent 3D set work on the subject: the train over the culvert (hook@0.3), the 18 IN pipe mouth (hook@1.5), the street cross-section (seg1:mid) and the rescue yard with a winch (payoff@-0.4). Nothing is stock or AI-pasted."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data does a real job in most scenes. In seg0:start to seg0:end he aims a flashlight whose beam stretches 20 ft down the pipe to the man. In seg2:start he presses the button that stops the train. Only seg1 (seg1:start to seg1:end) has him standing on the street talking."
+      "evidence": "Across the video Data drives the action: his flashlight beam finds the man's feet 20 ft in (seg0:mid to seg0:end), he presses the crossing button that stops the train (seg2:start to seg2:mid), and he cranks the winch that pulls the man out (payoff@-1.8 to payoff@-0.4). The exception is seg1, where he only stands on the sidewalk and gestures."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The 20 FT figure is drawn as a dimension line over the actual pipe (seg0:mid), and the 18 IN sign hangs beside the pipe mouth (hook@1.5). Neither is a number on a plain background."
+      "evidence": "The numbers sit on the subject. 20 FT is a span drawn over the culvert (seg0:start) and 18 IN is a sign beside the pipe mouth (hook@1.5). Neither is a number on a blank card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The longest measured static stretch is 0.0s. seg2:mid to seg2:end changes very little (Data stands next to the stopped train), but the hold lasts well under 4s."
+      "evidence": "Measured longest_static_s is 0.0 and the longest frozen run is 5 frames. The beam grows across seg0 and the train pulls in across seg2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Each frame is filled with set dressing: train, poles, buildings, the underground cross-section. The measured dark fraction is 0."
+      "evidence": "dark_fraction is 0.0 and every frame is a full set. The underground band in seg1:mid is dark, but it holds the trapped man, so it is used space."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The captions are bold white with an outline. '3 DAYS STUCK IN A PIPE', '20 FT' (seg0:mid) and '18 IN' (hook@1.5) are all readable at phone size. The caption over the flashlight beam (seg0:end) still reads."
+      "evidence": "Captions, 20 FT, 18 IN and HELP! all read clearly at phone size (seg0:start, hook@1.5, seg1:mid). The only clipped text is a background 'ENTRY' sign cut by the left edge in payoff@-1.8, which is set dressing and carries no information."
     }
   },
   "motion": {
@@ -45,8 +45,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.186,
-    "effective_fps": 19.5,
+    "duplicate_ratio": 0.194,
+    "effective_fps": 19.3,
     "max_dup_run": 10,
     "measured": true,
     "frozen_ratio": 0.034,
@@ -62,45 +62,45 @@
   "weakest_scene": {
     "id": "seg1",
     "index": 1,
-    "failure_class": "passive_mascot",
-    "visible_evidence": "From seg1:start to seg1:end Data stands on the sidewalk above the drain grate and gestures. The trapped man and the 'HELP!' text change on their own, and Data has no part in the cries being heard.",
-    "root_cause": "The beat is about someone HEARING the screams, but nobody listens in the scene. Data is parked above the cross-section as a narrator, not as the cause of what happens.",
-    "repair_goal": "Have Data kneel at the grate with a hand cupped to his ear (or press his ear to the grate) as 'HELP!' rises from the pipe, then jump up and wave someone over. That makes him the one who hears, which sets up seg2's track shutdown."
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "From seg1:start to seg1:end Data stands on the sidewalk above the grate making a small hand gesture while the trapped man lies below and HELP! text floats up. He causes nothing and reacts to nothing in the scene.",
+    "root_cause": "The beat's verb is 'screaming for help' and no one is given the job of hearing it, so Data was placed beside the scene instead of in it.",
+    "repair_goal": "Make Data the one who hears him. He kneels at the drain grate with a hand cupped to his ear, the HELP! rises through the grate to him, and he looks up and waves for help. That sets up the next beat's 'someone heard him'."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 3,
-      "proves_claim": 3,
-      "note": "Data's flashlight beam travels the whole 20 ft dimension line and lands on the man's feet deep in the pipe, so the distance is felt without reading the label."
+      "proves_claim": 2,
+      "note": "Data's flashlight beam reaches down a culvert under a train and finds the man's feet. The 20 FT span is drawn on the pipe, so the depth reads as distance into the dark."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "A cross-section shows the man pinned in the pipe below the street while 'HELP!' rises through the grate. It reads as trapped, but Data has no part in it."
+      "note": "A street cross-section with the man pinned under the grate and HELP! rising. It reads as trapped, but Data has no part in it."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Data presses a button and the crossing arm stops the train. The shutdown is clear, but the firefighters going to work are never shown."
+      "note": "Data hits a crossing button and the train stops at the barrier. Clear cause and effect, but it shows a generic control box, not the firefighters' work."
     }
   ],
-  "one_line": "This is a strong 3D story short with a great flashlight-in-the-pipe reveal. Data stands idle in seg1, and the payoff is a clock prop beside the rescued man instead of the moment he is pulled out.",
+  "one_line": "A real story told in real sets, and Data drives three of four scenes (flashlight, track shutdown, winch), but in seg1 he just stands on the sidewalk while the man screams under the grate.",
   "problems": [
-    "seg1: Data stands on the street and talks. He does nothing to hear the cries or raise the alarm.",
-    "payoff: the closing shows the man already lying on the floor next to a clock prop. The extraction ('pulled him out the way he went in') is never shown happening.",
-    "seg2: the narration says firefighters went to work, but none appear. Data is static beside the stopped train from seg2:mid to seg2:end.",
-    "The firefighter figure in the payoff is a crude block figure compared with the rest of the art."
+    "seg1: Data stands idle on the sidewalk gesturing while the trapped man and the HELP! text do all the work.",
+    "hook: the opening shot's subject, the man in the pipe, shows only as a sliver of hands and feet at the right edge (hook@0.3). The shock is not on screen in the first second.",
+    "hook@1.5: a second hook set with Data holding a ruler beside the 18 IN sign is a static measurement gag that cuts away from the stronger train shot.",
+    "seg2: firefighters are named in the narration but never shown at work; Data presses a box button instead."
   ],
   "fixes": [
-    "seg1: make Data the listener. He kneels at the grate with an ear to it, then jumps up and signals for help.",
-    "payoff: show the pull. Data and a firefighter haul the man feet-first out of the pipe mouth by a rope, and the clock hand sweeps to show two hours.",
-    "seg2: after the train stops, cut to or reveal firefighters at the pipe mouth so the line 'went to work' is shown, not just said.",
-    "Give the firefighter figure the same level of build detail as Data and the sets."
+    "seg1: put Data at the grate, kneeling with a hand cupped to his ear, so he is the one who hears the scream.",
+    "hook: frame the man inside the pipe clearly, for example by cutting into the pipe in cross-section, so the trapped body reads in frame one.",
+    "hook@1.5: have Data measure the pipe mouth against his own shoulders, showing why 18 inches traps a man, instead of holding a ruler in the air.",
+    "seg2: after the train stops, show the firefighters arriving or digging, with Data handing them the tool."
   ]
 }

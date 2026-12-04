@@ -1,10 +1,10 @@
 {
-  "deliver": false,
-  "why": "79 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "78 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "seg1: make Data the listener. He kneels at the grate with an ear to it, then jumps up and signals for help.",
-    "payoff: show the pull. Data and a firefighter haul the man feet-first out of the pipe mouth by a rope, and the clock hand sweeps to show two hours.",
-    "seg2: after the train stops, cut to or reveal firefighters at the pipe mouth so the line 'went to work' is shown, not just said.",
-    "Give the firefighter figure the same level of build detail as Data and the sets."
+    "seg1: put Data at the grate, kneeling with a hand cupped to his ear, so he is the one who hears the scream.",
+    "hook: frame the man inside the pipe clearly, for example by cutting into the pipe in cross-section, so the trapped body reads in frame one.",
+    "hook@1.5: have Data measure the pipe mouth against his own shoulders, showing why 18 inches traps a man, instead of holding a ruler in the air.",
+    "seg2: after the train stops, show the firefighters arriving or digging, with Data handing them the tool."
   ]
 }
