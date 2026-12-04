@@ -1,0 +1,358 @@
+"""a man stuck three days in an 18-inch drain pipe (Riverside, California, 31 October 2026): a daily-pipeline short
+staged with store/director.py. Five beats, five BUILT places, one locked lens each, five different events: at dusk a
+pair of white sneakers kicks out of a culvert in a canal wall and he grabs the ankles and hauls, and they are yanked
+back in; at noon the embankment is cut open and the beam of his torch runs twenty feet down the dark pipe to the man
+lying in it; on a sunny corner he heaves a storm grate up and cries for help ring out of the hole; at a night rail
+crossing he swings a red lantern and a locomotive brakes to a stop in a spray of sparks; under floodlights he and the
+fire crew haul on a strap and the man slides out of the pipe feet first."""
+import math, random
+import bpy
+from mathutils import Vector
+import director as D
+import scene_kit as K, fx_kit as FX
+import fx_vehicles as V
+
+RAD = math.radians
+
+
+def _mat(name, hexc, rough=0.5, metal=0.0, emit=0.0): return K.mat(name, hexc, rough=rough, metal=metal, emit=emit)
+
+
+def _E(name, parent=None, loc=(0, 0, 0)):
+    o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location = loc
+    if parent is not None: o.parent = parent
+    return o
+
+
+def _tree(o): return [o] + list(o.children_recursive)
+def _meshes(o): return [x for x in _tree(o) if x.type in ('MESH', 'FONT')]
+
+
+def _put(root, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+    root.location = loc; root.rotation_mode = 'XYZ'; root.rotation_euler = (0, 0, RAD(yaw)); root.scale = (scale,) * 3
+    bpy.context.view_layer.update(); return root
+
+
+def _to_lens(s, p):
+    d = s.C - Vector(p); return math.degrees(math.atan2(d.x, -d.y))
+
+
+# ---------------------------------------------------------------------------------------------------------- the props
+ART = ["#F2C230", "#2F6FD1", "#D63A2E", "#6B3FA0", "#1F9E6E", "#F07A1F"]
+
+JEANS, SHOE, SOLE = "#34465E", "#F2F2EE", "#C8C2B4"
+
+
+def person(name, shirt, skin="#C99A7A", hair="#2A1C14"):
+    """a passenger, standing, arms by the sides; the origin is at the feet"""
+    root = _E(name)
+    sh = _mat(f"shirt {shirt}", shirt, rough=0.8); sk = _mat(f"skin {skin}", skin, rough=0.6); hr = _mat(f"hair {hair}", hair, rough=0.7); tr = _mat("trousers", "#2B2F3A", rough=0.8)
+    for sx in (-1, 1): K.cyl(name + " leg", (sx * 0.07, 0, 0.24), 0.055, 0.48, tr, parent=root, v=12)
+    K.box(name + " body", (0, 0, 0.7), (0.3, 0.17, 0.46), sh, bev=0.06, parent=root)
+    K.sph(name + " head", (0, 0, 1.06), 0.11, sk, parent=root, seg=20, ring=12)
+    K.sph(name + " hair", (0, 0.02, 1.11), 0.11, hr, scale=(1.02, 1.0, 0.75), parent=root, seg=20, ring=12)
+    for sx in (-1, 1):
+        K.cyl(name + " arm", (sx * 0.19, 0, 0.7), 0.04, 0.44, sh, parent=root, v=12)
+        K.sph(name + " hand", (sx * 0.19, 0, 0.46), 0.045, sk, parent=root, seg=12, ring=8)
+    return root
+
+
+
+
+def legs(name, length=0.62, sep=0.13):
+    """the man's legs and white sneakers lying along +X (hips at the origin, feet at -length), soles up (he went in
+    face down). Returns (root, [left, right]): each leg an empty at its hip that can kick."""
+    root = _E(name); jm = _mat("jeans", JEANS, rough=0.85); sm = _mat("sneaker white", SHOE, rough=0.5); so = _mat("sneaker sole", "#4E3E30", rough=0.8)
+    lace = _mat("sneaker lace", "#2A3550", rough=0.6); out = []
+    for sy in (-1, 1):
+        hip = _E(f"{name} hip", parent=root, loc=(0, sy * sep / 2, 0)); hip.rotation_mode = 'XYZ'
+        K.cyl(name + " thigh", (-length * 0.25, 0, 0), 0.055, length * 0.5, jm, rot=(0, RAD(90), 0), v=14, parent=hip)
+        K.cyl(name + " shin", (-length * 0.72, 0, 0), 0.047, length * 0.46, jm, rot=(0, RAD(90), 0), v=14, parent=hip)
+        K.box(name + " shoe", (-length - 0.035, 0, -0.015), (0.06, 0.09, 0.16), sm, bev=0.025, parent=hip).rotation_euler = (0, 0, 0)
+        K.box(name + " sole", (-length - 0.068, 0, -0.015), (0.018, 0.095, 0.165), so, bev=0.006, parent=hip)
+        K.box(name + " laces", (-length - 0.01, 0, 0.03), (0.02, 0.05, 0.08), lace, bev=0.004, parent=hip)
+        K.sph(name + " toe", (-length - 0.035, 0, -0.09), 0.045, sm, scale=(0.75, 1.0, 0.7), parent=hip, seg=14, ring=8)
+        for sy2 in (-1, 1): K.box(name + " flash", (-length - 0.035, sy2 * 0.046, -0.02), (0.03, 0.004, 0.09), _mat("sneaker red", "#D0302A", rough=0.5), bev=0.0, parent=hip)
+        out.append(hip)
+    return root, out
+
+
+def half_pipe(name, x0, x1, ay, az, r, th, m, front=False):
+    """the BACK half of a concrete pipe along X (its axis at y=ay, z=az): what a cutaway shows of it. front=True: the
+    whole round shell"""
+    n = 24; a0, a1 = (0.0, math.pi) if not front else (0.0, 2 * math.pi)
+    ring = lambda rr, x: [(x, ay + rr * math.sin(a0 + (a1 - a0) * i / n), az + rr * math.cos(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    v = ring(r, x0) + ring(r, x1) + ring(r + th, x0) + ring(r + th, x1); N = n + 1; f = []
+    for i in range(n):
+        f.append((i, i + 1, N + i + 1, N + i))                        # inside
+        f.append((2 * N + i, 3 * N + i, 3 * N + i + 1, 2 * N + i + 1))  # outside
+        f.append((i, 2 * N + i, 2 * N + i + 1, i + 1))                  # the near rim
+        f.append((N + i, N + i + 1, 3 * N + i + 1, 3 * N + i))          # the far rim
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m)
+    for p in me.polygons: p.use_smooth = True
+    return o
+
+
+def concrete(name="canal concrete", tint="#A8A49A", scale=1.4):
+    return FX.ph_mat("concrete_wall_008", scale=scale, tint=tint, name=name)
+
+
+def rails(x0, x1, y, z, name="track"):
+    """a railway on the top of a bank: dark sleepers and two steel rails along X at height z"""
+    wood = _mat("sleeper wood", "#3E3329", rough=0.9); st = _mat("rail steel", "#6E6A66", rough=0.35, metal=1.0)
+    K.box(name + " ballast", ((x0 + x1) / 2, y, z + 0.03), (x1 - x0, 0.9, 0.06), FX.ph_mat("gravel_floor_02", scale=0.6, tint="#8A8276", name="ballast"), bev=0.0)
+    n = int((x1 - x0) / 0.3)
+    for i in range(n): K.box(name + " sleeper", (x0 + 0.15 + 0.3 * i, y, z + 0.075), (0.12, 0.7, 0.03), wood, bev=0.004)
+    for sy in (-0.22, 0.22): K.box(name + " rail", ((x0 + x1) / 2, y + sy, z + 0.105), (x1 - x0, 0.035, 0.035), st, bev=0.004)
+
+
+def locomotive(name="locomotive"):
+    """a freight locomotive at the shorts' scale, nose to -X: a long hood, a cab, a yellow nose stripe, a headlight
+    and ditch lights, bogies of wheels. Returns dict(root, head)."""
+    root = _E(name); body = V.body_metal("#1F3A5F", weather=0.4, seed=5); dk = V.dark_mat(); yl = _mat("loco stripe", "#F0B81E", rough=0.5)
+    L, W, H = 4.2, 0.95, 1.25
+    K.box(name + " frame", (0, 0, 0.32), (L, W + 0.06, 0.14), dk, bev=0.02, parent=root)
+    K.box(name + " hood", (0.4, 0, 0.84), (L - 1.4, W - 0.25, 0.9), body, bev=0.05, parent=root)
+    K.box(name + " cab", (-L / 2 + 0.55, 0, 0.98), (0.9, W, 1.18), body, bev=0.05, parent=root)
+    K.box(name + " nose", (-L / 2 + 0.06, 0, 0.62), (0.22, W - 0.1, 0.46), body, bev=0.04, parent=root)
+    K.box(name + " stripe", (-L / 2 - 0.05, 0, 0.5), (0.02, W - 0.05, 0.08), yl, bev=0.0, parent=root)
+    for sy in (-1, 1): K.box(name + " cab window", (-L / 2 + 0.11, sy * 0.22, 1.28), (0.02, 0.32, 0.26), V.glass_mat(), bev=0.01, parent=root)
+    head = K.cyl(name + " headlight", (-L / 2 + 0.09, 0, 1.45), 0.07, 0.03, _mat("loco headlight", "#FFF4D6", rough=0.2, emit=30.0), rot=(0, RAD(90), 0), v=16, parent=root)
+    for sy in (-1, 1): K.cyl(name + " ditch light", (-L / 2 - 0.04, sy * 0.36, 0.42), 0.04, 0.03, _mat("loco ditch light", "#FFF4D6", rough=0.2, emit=20.0), rot=(0, RAD(90), 0), v=12, parent=root)
+    for bx in (-L / 2 + 0.8, L / 2 - 0.8):
+        K.box(name + " bogie", (bx, 0, 0.17), (1.1, W - 0.1, 0.12), dk, bev=0.02, parent=root)
+        for wx in (-0.35, 0.0, 0.35):
+            for sy in (-1, 1): V.wheel(f"{name} wheel", (bx + wx, sy * 0.3, 0.12), 0.12, 0.06, root, side=sy, steel=True)
+    for k in range(5): K.box(name + " grille", (0.6 + 0.35 * k, -(W - 0.25) / 2 - 0.004, 1.0), (0.2, 0.01, 0.3), dk, bev=0.0, parent=root)
+    return dict(root=root, L=L, head=head)
+
+
+# ---------------------------------------------------------------------------------------------------------- the shots
+def shot1():
+    """dusk in a concrete canal: a round culvert opens in the canal wall at his chest and a pair of white sneakers
+    sticks out of it, kicking. He grips both ankles and hauls; the legs give a few inches, then are yanked back in and
+    he staggers"""
+    s = D.Shot(globals(), "dusk_canal_culvert_mouth"); s.sky("dusk", sun_az=-150)
+    s.hero(u=0.26, height=0.32, face_v=0.56, cam_h=1.0, yaw=68)
+    FX.ground("gravel", area=(-14, 14, -6, 30), tint="#7A746A")
+    K.box("canal floor", (0.5, 1.0, 0.004), (8.0, 6.0, 0.008), concrete("canal floor", "#8C877D", 1.8), bev=0.0)
+    hl = s.hand_point("L", "show", 0.0); hr = s.hand_point("R", "show", 0.0)
+    ank = (hl + hr) / 2; az = max(0.36, ank.z)
+    L = 0.42; wx = ank.x + L + 0.06                       # the canal wall along the right of the frame, its face toward him
+    K.box("canal wall", (wx + 0.5, ank.y + 1.0, 0.9), (1.0, 8.0, 1.8), concrete(), bev=0.0)
+    K.box("wall cap", (wx + 0.5, ank.y + 1.0, 1.82), (1.1, 8.0, 0.06), concrete("cap concrete", "#BDB8AC", 0.8), bev=0.01)
+    for k in range(6): K.box("wall seam", (wx - 0.003, ank.y - 1.5 + 1.0 * k, 0.9), (0.01, 0.012, 1.8), _mat("seam", "#6E6A62", rough=0.9), bev=0.0)
+    pm = concrete("pipe concrete", "#9C978C", 0.6)
+    half_pipe("culvert", wx - 0.1, wx + 0.9, ank.y, az, 0.21, 0.07, pm, front=True)
+    K.cyl("culvert dark", (wx + 0.5, ank.y, az), 0.205, 0.02, _mat("pipe dark", "#050505", rough=1.0), rot=(0, RAD(90), 0), v=24)
+    K.box("apron", (wx - 0.3, ank.y, 0.02), (0.6, 0.8, 0.04), concrete("apron", "#9A958A", 0.6), bev=0.01)
+    K.box("stain", (wx - 0.006, ank.y, az / 2), (0.01, 0.32, az), _mat("water stain", "#4A4740", rough=0.9), bev=0.0)
+    K.box("canal trickle", (ank.x - 0.2, ank.y + 0.4, 0.012), (2.0, 0.5, 0.006), _mat("trickle water", "#2E3A38", rough=0.05), bev=0.0)
+    K.box("far wall", (ank.x, ank.y + 2.6, 0.9), (8.0, 0.4, 1.8), concrete("far wall", "#A39E93", 1.6), bev=0.0)
+    rails(ank.x - 4.0, ank.x + 4.0, ank.y + 2.9, 1.8)
+    s.model("old_tyre", at=(ank.x - 0.5, ank.y + 1.4, 0), yaw=30, scale=0.9)
+    s.model("metal_trash_can", at=(wx - 0.35, ank.y + 1.1, 0), yaw=0, scale=0.8)
+    s.model("street_lamp_01", at=(ank.x + 0.4, ank.y + 2.8, 1.8), yaw=200, scale=1.0)
+    s.glow(Vector((wx - 0.5, ank.y - 0.4, 1.4)), power=120.0, col=(1.0, 0.72, 0.42), r=0.3, name="lamp pool")
+    lg, (lL, lR) = legs("the man's legs", length=L)
+    lg.rotation_mode = 'XYZ'; lg.location = (wx + 0.02, ank.y, az - 0.03); bpy.context.view_layer.update()
+    for k, hip in enumerate((lL, lR)):                    # they kick, hard, until he grabs them
+        for f in range(1, s.NF + 1, 2):
+            tt = (f - 1) / D.FPS; on = tt < s.T(0.2) or tt > s.T(0.62)
+            w = math.sin(tt * 13 + 1.7 * k) if on else 0.0
+            hip.rotation_euler = (0, RAD(-9 * w), RAD(5 * w)); hip.keyframe_insert("rotation_euler", frame=f)
+    t_grab, t_haul, t_snap = 0.2, 0.42, 0.56
+    base = Vector(lg.location)
+    s.move(lg, [(0.0, tuple(base), (0, 0, 0)), (t_haul - 0.08, tuple(base), (0, 0, 0)), (t_haul, tuple(base + Vector((-0.12, 0, 0))), (0, 0, 0)), (t_snap - 0.03, tuple(base + Vector((-0.14, 0, 0))), (0, 0, 0)), (t_snap, tuple(base + Vector((0.04, 0, 0))), (0, 0, 0)), (1.0, tuple(base + Vector((0.04, 0, 0))), (0, 0, 0))], ease=False, by="hand")
+    shoe = lambda hip: (lambda t: hip.matrix_world @ Vector((-L - 0.02, 0, 0.0)))
+    s.data.reach("L", shoe(lL), s.T(t_grab), s.T(t_snap), lead=0.35, back=0.4)
+    s.data.reach("R", shoe(lR), s.T(t_grab), s.T(t_snap), lead=0.35, back=0.4)
+    s.shake(t_snap, amp=0.02, dur=0.25)
+    s.dust(Vector((wx - 0.15, ank.y, az - 0.15)), t_snap, w=0.6, h=0.5, dur=1.2)
+    s.act([(0.02, "look", lg), (0.05, "alarmed"), (t_grab, "determined"), (t_snap + 0.02, "step", (-0.28, -0.1)), (t_snap + 0.04, "whoa"), (0.82, "look", "lens"), (0.86, "face", "worried")])
+    s.happens("at dusk in a concrete canal, a pair of white sneakers sticks out of a round drain pipe in the canal wall, kicking; he grabs both ankles and hauls, the legs slide out a little, then are yanked back into the pipe and he staggers back", _meshes(lg), 0.02, 0.95, moves=_meshes(lg))
+    return s.done()
+
+
+def shot2():
+    """noon, the railway embankment cut open like a diagram you can stand in: the dark concrete pipe runs through the
+    earth under the tracks; at its mouth he switches on a torch and points it in, and the beam runs twenty feet down
+    the pipe until it lands on the man lying wedged in it"""
+    s = D.Shot(globals(), "cutaway_embankment_noon"); s.sky("noon", sun_az=-40)
+    s.hero(u=0.2, height=0.27, face_v=0.52, cam_h=0.95, yaw=70)
+    FX.ground("sparse" if False else "grass", area=(-14, 14, -6, 30))
+    hp = s.hand_point("R", "show", 0.0); az = hp.z
+    x0 = hp.x + 0.25; x1 = x0 + 4.0; ay = hp.y + 0.45; r = 0.21
+    earth = FX.ph_mat("brown_mud", scale=0.8, tint="#B08A64", name="cut earth")
+    top = az + 0.75
+    K.box("earth below", ((x0 + x1) / 2, ay + 1.0, (az - r - 0.07) / 2), (x1 - x0, 2.0, az - r - 0.07), earth, bev=0.0)
+    K.box("earth above", ((x0 + x1) / 2, ay + 1.0, (az + r + 0.07 + top) / 2), (x1 - x0, 2.0, top - az - r - 0.07), earth, bev=0.0)
+    K.box("earth behind", ((x0 + x1) / 2, ay + 1.15, az), (x1 - x0, 1.7, 2 * r + 0.15), earth, bev=0.0)
+    K.box("grass lip", ((x0 + x1) / 2, ay + 1.0, top + 0.02), (x1 - x0, 2.0, 0.04), FX.ph_mat("sparse_grass", scale=0.8, name="bank grass"), bev=0.0)
+    for k in range(7): K.box("cut root", (x0 + 0.4 + 0.55 * k, ay - 0.005, top - 0.12 - 0.05 * (k % 3)), (0.02, 0.01, 0.14), _mat("root", "#4A3524", rough=0.9), bev=0.0).rotation_euler = (0, RAD(25 * ((k % 3) - 1)), 0)
+    pm = _mat("pipe concrete dark", "#4A463F", rough=0.95)
+    half_pipe("drain pipe", x0, x1, ay, az, r, 0.07, pm)
+    K.box("pipe dark floor", ((x0 + x1) / 2, ay + 0.12, az - r + 0.01), (x1 - x0, 0.2, 0.01), _mat("pipe silt", "#2C2620", rough=1.0), bev=0.0)
+    rails(x0 - 0.2, x1 + 0.4, ay + 1.0, top + 0.02)
+    # the man, 20 feet in: lying face down along the pipe, head first, his white sneakers toward the mouth
+    man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'; man.rotation_euler = (0, RAD(90), 0); man.scale = (0.8,) * 3      # head first, away from the mouth: his shoes are what the torch finds
+    deep = x0 + 0.5
+    man.location = (deep, ay + 0.02, az - 0.02)
+    for k in range(3):                                     # the feet-marks of how far he crawled, on the pipe floor
+        K.box("mark", (x0 + 0.6 + 0.6 * k, ay + 0.1, az - r + 0.02), (0.1, 0.04, 0.004), _mat("scuff", "#5A5048", rough=1.0), bev=0.0)
+    tor = _E("torch"); tm = _mat("torch yellow", "#E8B820", rough=0.45)
+    K.cyl("torch body", (0.06, 0, 0), 0.022, 0.16, tm, rot=(0, RAD(90), 0), v=16, parent=tor)
+    K.cyl("torch lens", (0.145, 0, 0), 0.03, 0.02, _mat("torch lens", "#FFF6D8", rough=0.2, emit=12.0), rot=(0, RAD(90), 0), v=16, parent=tor)
+    at = Vector((x0 - 0.12, ay, az))
+    s.handle(tor, [(0.0, "low"), (0.1, "chest"), (0.2, at), (1.0, at)], side="R", back=None, under=None)
+    t_on = 0.24
+    keys = [(0.0, 0.0), (t_on - 0.005, 0.0), (t_on, 1.0), (1.0, 1.0)]
+    s.glow(Vector((x0 + 0.1, ay, az)), power=4.0, col=(1.0, 0.95, 0.8), r=0.15, keys=keys, name="torch beam near")
+    beam = s.glow(Vector((x0 + 0.3, ay, az)), power=10.0, col=(1.0, 0.95, 0.8), r=0.12, keys=keys, name="torch beam spot")
+    try:
+        bo = bpy.data.objects.get("torch beam spot") or (beam if hasattr(beam, "location") else None)
+        if bo is not None:
+            for t, x in ((t_on, x0 + 0.3), (0.62, deep - 0.08), (1.0, deep - 0.08)):
+                bo.location = (x, ay, az); bo.keyframe_insert("location", frame=int(s.T(t) * D.FPS) + 1)
+    except Exception as e:
+        print("beam move:", e)
+    sign = _E("depth sign"); K.box("sign post", (0, 0, 0.3), (0.03, 0.03, 0.6), _mat("post wood", "#6A5038", rough=0.8), bev=0.003, parent=sign)
+    K.box("sign board", (0, -0.02, 0.62), (0.34, 0.02, 0.16), _mat("sign white", "#F4F1E8", rough=0.6), bev=0.006, parent=sign)
+    K.text("sign words", "20 FT", (0, -0.035, 0.62), 0.09, (RAD(90), 0, 0), _mat("sign ink", "#1A1A1A", rough=0.6), extrude=0.001, parent=sign)
+    _put(sign, (deep + 0.1, ay - 0.05, top + 0.02))
+    s.act([(0.02, "look", at), (0.05, "determined"), (t_on + 0.05, "look", man), (0.5, "surprised"), (0.6, "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
+    s.happens("a railway embankment cut open in cross-section: a dark concrete drain pipe runs through the earth under the tracks; at its mouth he points a yellow torch into it, and the light runs twenty feet down the pipe to a man lying wedged inside it, face down, under a sign reading 20 FT", _meshes(tor) + _meshes(man), 0.1, 0.95, moves=_meshes(tor))
+    return s.done()
+
+
+def shot3():
+    """a sunny street corner by the tracks: a heavy storm drain grate in the gutter; he gets his fingers under it and
+    heaves it up, and rings of a cry for help pulse up out of the hole; he drops the grate and grabs his phone"""
+    s = D.Shot(globals(), "sunny_corner_storm_grate"); s.sky("afternoon", sun_az=-70)
+    s.hero(u=0.35, height=0.42, face_v=0.56, cam_h=1.3, yaw=30)
+    FX.ground("gravel", area=(-14, 14, -6, 30), tint="#9A9488")
+    K.box("road", (0.0, 2.0, 0.005), (16.0, 2.2, 0.01), FX.ph_mat("worn_asphalt", scale=1.6, tint="#5E6064", name="street asphalt"), bev=0.0)
+    hp = s.hand_point("R", "low", 0.0)
+    K.box("sidewalk", (0.0, -0.1, 0.04), (16.0, 1.8, 0.08), FX.ph_mat("concrete_floor_worn_001", scale=1.2, tint="#CFC9BD", name="sidewalk slab"), bev=0.005)
+    K.box("curb", (0.0, 0.82, 0.05), (16.0, 0.14, 0.1), concrete("curb", "#D8D3C8", 0.5), bev=0.01)
+    for k in range(9): K.box("slab joint", (-4.0 + k, -0.1, 0.081), (0.01, 1.8, 0.002), _mat("joint", "#8E897F", rough=0.9), bev=0.0)
+    g = Vector((hp.x + 0.15, hp.y + 0.05, 0.08))
+    K.box("drain hole", (g.x, g.y, 0.079), (0.42, 0.3, 0.004), _mat("drain black", "#040404", rough=1.0), bev=0.0)
+    grate = _E("storm grate"); im = _mat("cast iron", "#2E2C2A", rough=0.55, metal=0.8)
+    K.box("grate frame", (0, 0, 0.012), (0.44, 0.32, 0.024), im, bev=0.006, parent=grate)
+    for i in range(7): K.box("grate bar", (-0.18 + 0.06 * i, 0, 0.026), (0.022, 0.3, 0.008), im, bev=0.002, parent=grate)
+    _put(grate, tuple(g))
+    s.model("fire_hydrant", at=(hp.x - 0.8, hp.y - 0.2, 0.08), yaw=20, scale=0.9)
+    s.model("street_lamp_01", at=(hp.x + 1.6, hp.y + 0.3, 0.08), yaw=200, scale=1.0)
+    s.model("modular_electricity_poles", at=(hp.x - 2.0, hp.y + 4.5, 0), yaw=0, scale=1.0)
+    rails(-6.0, 6.0, hp.y + 3.6, 0.0)
+    fence = _mat("fence wire", "#9AA0A4", rough=0.4, metal=0.8)
+    for k in range(13): K.box("fence post", (-6.0 + k, hp.y + 2.9, 0.5), (0.03, 0.03, 1.0), fence, bev=0.003)
+    K.box("fence mesh", (0.0, hp.y + 2.9, 0.5), (12.0, 0.01, 0.95), _mat("fence mesh", "#A8AEB2", rough=0.5, metal=0.6), bev=0.0)
+    t_lift, t_drop = 0.16, 0.6
+    s.handle(grate, [(0.0, g), (t_lift - 0.06, g), (t_lift + 0.12, "chest"), (t_drop, "chest"), (t_drop + 0.08, g + Vector((-0.45, -0.05, 0))), (1.0, g + Vector((-0.45, -0.05, 0)))], side="R", back=None, under=None, both=True, weight=0.6)
+    rm = _mat("cry ring", "#FFE7A8", rough=0.4, emit=3.0)
+    for k in range(5):                                 # the cry for help: rings that pulse up out of the open hole
+        t0 = t_lift + 0.12 + 0.08 * k
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.12, minor_radius=0.008, major_segments=36, minor_segments=8, location=(g.x, g.y, 0.12))
+        ring = bpy.context.active_object; ring.name = f"cry ring {k}"; ring.data.materials.append(rm)
+        s.appear(ring, t0); s.appear(ring, t0 + 0.14, show=False)
+        for t, z, sc in ((t0, 0.12, 0.6), (t0 + 0.14, 0.45, 2.0)):
+            ring.location = (g.x, g.y, z); ring.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
+            ring.keyframe_insert("location", frame=f); ring.keyframe_insert("scale", frame=f)
+    ph = _E("phone"); K.box("phone body", (0, 0, 0), (0.06, 0.012, 0.11), _mat("phone black", "#111214", rough=0.3), bev=0.008, parent=ph)
+    K.box("phone screen", (0, -0.007, 0), (0.052, 0.002, 0.096), _mat("phone screen", "#7FC2FF", rough=0.2, emit=2.5), bev=0.0, parent=ph)
+    s.handle(ph, [(0.0, "low"), (t_drop + 0.08, "low"), (t_drop + 0.2, "show"), (1.0, "show")], side="L", back=None, under=None)
+    s.appear(ph, t_drop + 0.06)
+    s.act([(0.02, "look", grate), (0.05, "face", "wry"), (t_lift + 0.1, "look", Vector((g.x, g.y, 0.6))), (t_lift + 0.14, "alarmed"), (0.4, "whoa"), (t_drop + 0.2, "look", ph), (t_drop + 0.24, "determined"), (0.88, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("on a sunny street corner by the train tracks he heaves a heavy iron storm drain grate up off the gutter, and glowing rings of a cry for help pulse up out of the dark hole; he puts the grate down and lifts his phone to call for help", _meshes(grate) + _meshes(ph), 0.1, 0.95, moves=_meshes(grate))
+    return s.done()
+
+
+def shot4():
+    """night at a rail crossing: red lights flashing, a freight locomotive bearing down with its headlight blazing; he
+    swings a red lantern over the tracks and the train brakes, sparks spraying from its wheels, and stops short"""
+    s = D.Shot(globals(), "night_rail_crossing"); s.sky("night", sun_az=40)
+    s.hero(u=0.3, height=0.36, face_v=0.55, cam_h=0.9, yaw=40)
+    FX.ground("gravel", area=(-20, 20, -6, 30), tint="#6A645C")
+    hp = s.hand_point("R", "up", 0.0)
+    ty = hp.y + 1.1
+    rails(-12.0, 12.0, ty, 0.0)
+    for sx in (-1.4, 1.4):
+        K.box("crossing post", (sx + 0.2, ty - 0.7, 0.75), (0.06, 0.06, 1.5), _mat("post white", "#E9E7E0", rough=0.5), bev=0.005)
+        K.box("crossbuck", (sx + 0.2, ty - 0.72, 1.4), (0.5, 0.02, 0.08), _mat("crossbuck white", "#F2F0EA", rough=0.5), bev=0.004).rotation_euler = (0, RAD(35), 0)
+        K.box("crossbuck", (sx + 0.2, ty - 0.72, 1.4), (0.5, 0.02, 0.08), _mat("crossbuck white", "#F2F0EA", rough=0.5), bev=0.004).rotation_euler = (0, RAD(-35), 0)
+        for k, dx in enumerate((-0.1, 0.1)):
+            K.cyl("crossing lamp", (sx + 0.2 + dx, ty - 0.76, 1.15), 0.045, 0.03, _mat("crossing red", "#FF2A1A", rough=0.3, emit=6.0), rot=(RAD(90), 0, 0), v=16)
+            keys = [(i / 12.0, 1.0 if (i + k) % 2 == 0 else 0.0) for i in range(13)]
+            s.glow(Vector((sx + 0.2 + dx, ty - 0.9, 1.15)), power=6.0, col=(1.0, 0.12, 0.06), r=0.08, keys=keys, name=f"crossing flash {sx} {k}")
+    s.model("street_lamp_01", at=(hp.x - 1.2, ty - 1.4, 0), yaw=30, scale=1.0)
+    s.model("modular_electricity_poles", at=(hp.x + 2.5, ty + 1.6, 0), yaw=0, scale=1.0)
+    lo = locomotive("the freight train"); r = lo["root"]
+    stop_x = hp.x + 0.4 + lo["L"] / 2
+    s.move(r, [(0.0, (stop_x + 7.0, ty, 0.0), (0, 0, 0)), (0.18, (stop_x + 3.0, ty, 0.0), (0, 0, 0)), (0.55, (stop_x + 0.1, ty, 0.0), (0, 0, 0)), (0.6, (stop_x, ty, 0.0), (0, 0, 0)), (1.0, (stop_x, ty, 0.0), (0, 0, 0))], ease=False, by="machine")
+    hl = s.glow(Vector((0, 0, 0)), power=400.0, col=(1.0, 0.95, 0.8), r=0.25, name="loco beam")
+    bo = bpy.data.objects.get("loco beam")
+    if bo is not None: bo.parent = r; bo.location = (-lo["L"] / 2 - 0.4, 0, 1.45)
+    sp = _mat("spark", "#FFC46A", rough=0.3, emit=40.0)
+    for k, bx in enumerate((-lo["L"] / 2 + 0.8, lo["L"] / 2 - 0.8)):
+        FX.embers(origin=(stop_x + bx, ty - 0.35, 0.1), n=60, speed=2.4, cone=0.9, size=(0.004, 0.01), t0=s.T(0.2), t1=s.T(0.58), seed=k, splats=0, period=0.4)
+    s.glow(Vector((stop_x, ty - 0.4, 0.15)), power=80.0, col=(1.0, 0.6, 0.2), r=0.3, keys=[(0.0, 0.0), (0.2, 0.0), (0.22, 1.0), (0.56, 1.0), (0.6, 0.0), (1.0, 0.0)], name="brake glow")
+    lan = _E("red lantern"); K.cyl("lantern body", (0, 0, 0), 0.05, 0.11, _mat("lantern red glass", "#FF2010", rough=0.3, emit=8.0), v=16, parent=lan)
+    K.cyl("lantern cap", (0, 0, 0.065), 0.055, 0.02, _mat("lantern black", "#1A1A1A", rough=0.5), v=16, parent=lan)
+    K.box("lantern bail", (0, 0, 0.1), (0.08, 0.01, 0.01), _mat("lantern black", "#1A1A1A", rough=0.5), bev=0.002, parent=lan)
+    s.glow(Vector((0, 0, 0)), power=20.0, col=(1.0, 0.1, 0.05), r=0.1, name="lantern glow")
+    lgo = bpy.data.objects.get("lantern glow")
+    if lgo is not None: lgo.parent = lan; lgo.location = (0, 0, 0)
+    up = s.hand_point("R", (0.1, 0.7, 0.75), 0.0); out = s.hand_point("R", (0.45, 0.85, 0.1), 0.0)
+    s.glow(Vector((hp.x - 0.6, hp.y - 1.6, 1.6)), power=160.0, col=(0.75, 0.82, 1.0), r=0.6, name="moon fill")
+    keys = [(0.0, out), (0.06, up)]
+    for i in range(6): keys.append((0.14 + 0.07 * i, out if i % 2 == 0 else up))
+    keys += [(0.6, up), (0.7, out), (1.0, out)]
+    s.handle(lan, keys, side="R", back=None, under=None)
+    s.shake(0.55, amp=0.02, dur=0.3)
+    s.act([(0.02, "look", r), (0.04, "alarmed"), (0.12, "determined"), (0.6, "look", r), (0.64, "face", "pleased"), (0.86, "look", "lens"), (0.9, "face", "determined")])
+    s.happens("at a rail crossing at night with red lights flashing, a freight locomotive with its headlight blazing bears down; he swings a red lantern over his head and the train brakes hard, sparks spraying from its wheels, and stops right beside him", _meshes(r) + _meshes(lan), 0.0, 0.95, moves=_meshes(r) + _meshes(lan))
+    return s.done()
+
+
+def shot5():
+    """floodlit canal at night: the culvert opens in the canal wall at frame left, an orange strap runs out of it to his
+    hands; he and a firefighter haul together and the man slides out of the pipe feet first onto the concrete"""
+    s = D.Shot(globals(), "floodlit_canal_rescue"); s.sky("night", sun_az=-30)
+    s.hero(u=0.72, height=0.26, face_v=0.55, cam_h=1.05, yaw=-62)
+    FX.ground("gravel", area=(-14, 14, -6, 30), tint="#6E685E")
+    hp = s.hand_point("R", "show", 0.0)
+    K.box("canal floor", (0.0, 1.0, 0.004), (8.0, 6.0, 0.008), concrete("canal floor", "#7E796F", 1.8), bev=0.0)
+    wx = hp.x - 1.15; py = hp.y + 0.15; az = 0.24
+    K.box("canal wall", (wx - 0.5, py + 0.5, 0.8), (1.0, 7.0, 1.6), concrete("wall concrete", "#9E998E", 1.6), bev=0.0)
+    K.box("far wall", (0.0, py + 2.6, 0.8), (8.0, 0.4, 1.6), concrete("far wall concrete", "#8E897E", 1.6), bev=0.0)
+    pm = concrete("pipe concrete", "#9C978C", 0.6)
+    half_pipe("culvert", wx - 0.9, wx + 0.08, py, az, 0.21, 0.07, pm, front=True)
+    K.cyl("culvert dark", (wx - 0.6, py, az), 0.205, 0.02, _mat("pipe dark", "#050505", rough=1.0), rot=(0, RAD(90), 0), v=24)
+    s.model("flood_lights", at=(wx + 0.4, py + 1.6, 0), yaw=200, scale=1.0)
+    s.glow(Vector((wx + 0.6, py + 0.9, 1.7)), power=500.0, col=(1.0, 0.97, 0.9), r=0.5, name="flood pool")
+    s.glow(Vector((hp.x + 0.2, hp.y - 1.4, 1.4)), power=120.0, col=(0.8, 0.85, 1.0), r=0.6, name="fill")
+    V.truck("fire engine", loc=(hp.x + 0.6, py + 3.6, 0), yaw=0, col="#B5121B", body_col="#B5121B", lights=True)
+    man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'
+    strap = K.box("rescue strap", (0, 0, -0.32), (0.035, 0.012, 0.64), _mat("strap orange", "#FF7A1A", rough=0.7), bev=0.0, parent=man)
+    rot = (0, -90, 0)                                   # lying along X, head into the pipe, feet toward him
+    inside = Vector((wx - 0.12, py, 0.14)); outp = Vector((hp.x - 0.38, py, 0.12))
+    man.scale = (0.78,) * 3
+    s.move(man, [(0.0, tuple(inside), rot), (0.16, tuple(inside), rot), (0.66, tuple(outp), rot), (1.0, tuple(outp), rot)], ease=True, by="hand")
+    end = lambda t, dy: man.matrix_world @ Vector((0, dy, -0.62))
+    ff = person("firefighter", "#C9A23A", skin="#D3A383")
+    K.sph("firefighter helmet", (0, 0, 1.14), 0.125, _mat("helmet yellow", "#F2C21B", rough=0.4), scale=(1.1, 1.2, 0.7), parent=ff, seg=20, ring=10)
+    K.box("firefighter stripe", (0, -0.088, 0.62), (0.31, 0.01, 0.05), _mat("reflective stripe", "#E6E8E0", rough=0.3, emit=0.6), bev=0.0, parent=ff)
+    f0 = (hp.x - 0.75, py + 0.5, 0)
+    s.move(ff, [(0.0, f0, (0, 0, -100)), (0.16, f0, (0, 0, -100)), (0.66, (f0[0] + 0.3, f0[1], 0), (0, 0, -100)), (1.0, (f0[0] + 0.3, f0[1], 0), (0, 0, -100))], ease=True, by="self")
+    ff.scale = (0.72,) * 3
+    s.data.reach("R", lambda t: end(t, -0.04), s.T(0.1), s.T(0.68), lead=0.35, back=0.4)
+    s.data.reach("L", lambda t: end(t, 0.04) + Vector((-0.08, 0, 0)), s.T(0.1), s.T(0.68), lead=0.35, back=0.4)
+    s.act([(0.02, "look", man), (0.05, "determined"), (0.16, "step", (0.32, 0.0), 0.55), (0.7, "happy"), (0.86, "look", "lens"), (0.9, "face", "pleased")])
+    s.happens("at night under floodlights in a concrete canal, he and a firefighter in a yellow helmet haul on an orange strap and a man slides out of a round drain pipe feet first onto the concrete, a red fire engine behind them", _meshes(man), 0.1, 0.95, moves=_meshes(man))
+    return s.done()
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
