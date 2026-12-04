@@ -125,8 +125,23 @@ NO_SUBS = {"soccer"}
 
 
 
+#: What ffmpeg last said when a render was refused (`-v error` prints only
+#: the errors), for a caller that can only see a None.
+LAST_ERROR = ""
+
+
 def _run(cmd: list[str], timeout: int = 900) -> None:
-    subprocess.run(cmd, check=True, timeout=timeout)
+    """ffmpeg, or a RuntimeError that carries what ffmpeg SAID. A bare
+    CalledProcessError names the exit code and nothing else — which is all
+    the 2026-12-04 auto-merge run left behind when the tease segment would
+    not render on the ubuntu-26.04 runner (ffmpeg 8) and rendered fine on
+    the one before it."""
+    global LAST_ERROR
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if p.returncode != 0:
+        LAST_ERROR = (p.stderr or "").strip()[-1500:]
+        raise RuntimeError(
+            f"ffmpeg exit {p.returncode}: {LAST_ERROR or 'no stderr'}")
 
 
 def _dur(path: Path) -> float:

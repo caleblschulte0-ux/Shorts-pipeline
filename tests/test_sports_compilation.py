@@ -259,11 +259,11 @@ class Render(unittest.TestCase):
                      {"w": "there", "s": 1.5, "e": 1.9},
                      {"w": "friend", "s": 2.0, "e": 2.5}]
             seg = sc.segment(src, 2, "A thing", d / "s.mp4", d, words=words)
-            self.assertIsNotNone(seg)
+            self.assertIsNotNone(seg, sc.LAST_ERROR)
             t = sc.segment(src, 901, "", d / "t.mp4", d, start=1, end=4.6,
                            tease=True)
-            self.assertIsNotNone(t)
-            self.assertTrue(sc.end_card(src, 3.0, d / "e.mp4", d))
+            self.assertIsNotNone(t, sc.LAST_ERROR)   # ffmpeg's words, not a None
+            self.assertTrue(sc.end_card(src, 3.0, d / "e.mp4", d), sc.LAST_ERROR)
 
 
 if __name__ == "__main__":
