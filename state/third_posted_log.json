@@ -24842,14 +24842,32 @@
       "ts": "2026-12-04T12:33:29.055906+00:00"
     },
     "clip-20261204-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/punkcafe/clip/BetterSpunkyHornetArgieB8-S8p2EbI7yy7E3FqQ",
-      "story_key": null,
-      "streamer": "punkcafe",
+      "url": "https://youtube.com/shorts/5Cz_lY28OK0",
       "title": "Streamer Punkcafe Gets Wrecked Walking Around A Typical Day In The US",
       "kind": "twitch_clip",
-      "ts": "2026-12-04T12:37:41.108059+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-04T12:37:51.119347+00:00",
+      "uploaded_at": "2026-12-04T12:37:51.119359+00:00",
+      "publish_at": "2026-12-05T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261204-streamer-punkcafe-gets-wrecked-walking-around-a--4685eec8",
+        "tiktok": "queued for 2026-12-05T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/punkcafe/clip/BetterSpunkyHornetArgieB8-S8p2EbI7yy7E3FqQ",
+      "streamer": "punkcafe",
+      "series": "chaos",
+      "hook": "Punkcafe's typical day in the US \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2041,
+      "banger": 0.5,
+      "cut": {
+        "start": 2.5,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }
