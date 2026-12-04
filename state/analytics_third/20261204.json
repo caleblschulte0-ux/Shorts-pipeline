@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-04T17:15:21.878722+00:00",
+  "fetched_at": "2026-12-04T19:49:37.231114+00:00",
   "videos": [
     {
       "video_id": "-8i9ykhhBWE",
@@ -28,14 +28,14 @@
       "scene_changes_before_5s": null,
       "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
       "published_at": "2026-12-03T20:00:10Z",
-      "age_hours": 21.3,
-      "views": 116,
-      "engaged_views": 116,
+      "age_hours": 23.8,
+      "views": 148,
+      "engaged_views": 148,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 5.46
+      "views_per_hour": 6.21
     },
     {
       "video_id": "CQpMuXedtow",
@@ -64,14 +64,14 @@
       "scene_changes_before_5s": null,
       "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
       "published_at": "2026-11-20T03:30:13Z",
-      "age_hours": 349.8,
-      "views": 727,
+      "age_hours": 352.3,
+      "views": 729,
       "engaged_views": 273,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.08,
+      "views_per_hour": 2.07,
       "average_view_percentage": 51.0,
       "average_view_duration_s": 15.0,
       "estimated_minutes_watched": 77.0,
@@ -608,14 +608,14 @@
       "scene_changes_before_5s": null,
       "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
       "published_at": "2026-12-04T00:30:35Z",
-      "age_hours": 16.7,
+      "age_hours": 19.3,
       "views": 20,
       "engaged_views": 20,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 1.19
+      "views_per_hour": 1.04
     },
     {
       "video_id": "9cOXRHGTNgo",
@@ -644,55 +644,19 @@
       "scene_changes_before_5s": null,
       "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
       "published_at": "2026-12-01T03:30:35Z",
-      "age_hours": 85.7,
+      "age_hours": 88.3,
       "views": 52,
       "engaged_views": 12,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.61,
+      "views_per_hour": 0.59,
       "average_view_percentage": 69.1,
       "average_view_duration_s": 18.0,
       "estimated_minutes_watched": 4.0,
       "shares": 0,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "KmoiwfCNFW0",
-      "url": "https://youtube.com/shorts/KmoiwfCNFW0",
-      "catalog_id": "clip-20261202-1",
-      "streamer": "qoqsik",
-      "series": "fail",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "Qoqsik falls and gets the wind knocked out \ud83d\ude2d",
-      "source_views": 3815,
-      "banger": 0.62,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This",
-      "published_at": "2026-12-02T17:00:29Z",
-      "age_hours": 48.2,
-      "views": 27,
-      "engaged_views": 27,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.56
     },
     {
       "video_id": "ZdFCO0O78jk",
@@ -721,14 +685,14 @@
       "scene_changes_before_5s": null,
       "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
       "published_at": "2026-11-30T00:30:17Z",
-      "age_hours": 112.8,
-      "views": 54,
+      "age_hours": 115.3,
+      "views": 67,
       "engaged_views": 17,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.48,
+      "views_per_hour": 0.58,
       "average_view_percentage": 15.6,
       "average_view_duration_s": 7.0,
       "estimated_minutes_watched": 2.0,
@@ -1014,6 +978,42 @@
       "early_retention": 0.471
     },
     {
+      "video_id": "KmoiwfCNFW0",
+      "url": "https://youtube.com/shorts/KmoiwfCNFW0",
+      "catalog_id": "clip-20261202-1",
+      "streamer": "qoqsik",
+      "series": "fail",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "clip",
+      "hook": "Qoqsik falls and gets the wind knocked out \ud83d\ude2d",
+      "source_views": 3815,
+      "banger": 0.62,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This",
+      "published_at": "2026-12-02T17:00:29Z",
+      "age_hours": 50.8,
+      "views": 27,
+      "engaged_views": 27,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.53
+    },
+    {
       "video_id": "jfCQ4MRbpXE",
       "url": "https://youtube.com/shorts/jfCQ4MRbpXE",
       "catalog_id": "clip-20261112-1",
@@ -1040,7 +1040,7 @@
       "scene_changes_before_5s": null,
       "title": "Loltyler1 Gets Muted By Allstars And Can't Believe It",
       "published_at": "2026-11-12T23:00:28Z",
-      "age_hours": 522.2,
+      "age_hours": 524.8,
       "views": 215,
       "engaged_views": 90,
       "likes": 0,
@@ -1584,7 +1584,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Screams Ahhh As Crowd Goes Wild",
       "published_at": "2026-11-16T17:00:26Z",
-      "age_hours": 432.2,
+      "age_hours": 434.8,
       "views": 133,
       "engaged_views": 56,
       "likes": 0,
@@ -2128,7 +2128,7 @@
       "scene_changes_before_5s": null,
       "title": "Kyedae Can't Believe He Said She Was Toxic To Him 3 Years Ago",
       "published_at": "2026-11-18T21:30:35Z",
-      "age_hours": 379.7,
+      "age_hours": 382.3,
       "views": 113,
       "engaged_views": 50,
       "likes": 0,
@@ -2672,7 +2672,7 @@
       "scene_changes_before_5s": null,
       "title": "Deepins02 And Jynxzi Moment Has Chat Losing It \ud83d\ude02",
       "published_at": "2026-11-06T20:00:31Z",
-      "age_hours": 669.2,
+      "age_hours": 671.8,
       "views": 155,
       "engaged_views": 104,
       "likes": 1,
@@ -3216,7 +3216,7 @@
       "scene_changes_before_5s": null,
       "title": "Pokimane Tears Up Talking About Her Cat That's Gone",
       "published_at": "2026-11-15T23:00:38Z",
-      "age_hours": 450.2,
+      "age_hours": 452.8,
       "views": 103,
       "engaged_views": 42,
       "likes": 1,
@@ -3760,7 +3760,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Plays GTA 6 For The First Time And Crashes Out",
       "published_at": "2026-11-24T00:30:06Z",
-      "age_hours": 256.8,
+      "age_hours": 259.3,
       "views": 51,
       "engaged_views": 18,
       "likes": 0,
@@ -3801,7 +3801,7 @@
       "scene_changes_before_5s": null,
       "title": "Caedrel Is SPEECHLESS After T1's Unbelievable 5v4 Throw \ud83d\ude33",
       "published_at": "2026-11-10T20:00:19Z",
-      "age_hours": 573.3,
+      "age_hours": 575.8,
       "views": 110,
       "engaged_views": 36,
       "likes": 1,
@@ -4345,7 +4345,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Screams \"I'm In A Car\" During The MISSILE Moment",
       "published_at": "2026-11-05T17:00:01Z",
-      "age_hours": 696.3,
+      "age_hours": 698.8,
       "views": 125,
       "engaged_views": 47,
       "likes": 0,
@@ -4889,7 +4889,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Reveals He's The Voice Actor Behind Mandy In GTA 6",
       "published_at": "2026-11-27T20:00:05Z",
-      "age_hours": 165.3,
+      "age_hours": 167.8,
       "views": 30,
       "engaged_views": 8,
       "likes": 0,
@@ -4931,7 +4931,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Shows Obama He Speaks Indonesian \ud83d\ude33",
       "published_at": "2026-11-17T17:00:41Z",
-      "age_hours": 408.2,
+      "age_hours": 410.8,
       "views": 68,
       "engaged_views": 23,
       "likes": 2,
@@ -5475,14 +5475,14 @@
       "scene_changes_before_5s": null,
       "title": "Hachubby Meets A Friendly Japanese Man Who Invites Her To Breakfast",
       "published_at": "2026-12-01T17:00:13Z",
-      "age_hours": 72.3,
+      "age_hours": 74.8,
       "views": 12,
       "engaged_views": 3,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.17,
+      "views_per_hour": 0.16,
       "average_view_percentage": 40.7,
       "average_view_duration_s": 24.0,
       "estimated_minutes_watched": 1.0,
@@ -5517,7 +5517,7 @@
       "scene_changes_before_5s": null,
       "title": "Niftski Hits 454.2 After Saying He's Not Even Nervous",
       "published_at": "2026-11-07T03:30:15Z",
-      "age_hours": 661.8,
+      "age_hours": 664.3,
       "views": 77,
       "engaged_views": 40,
       "likes": 0,
@@ -6061,7 +6061,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Can't Believe This 13 Years Moment \ud83d\ude2d",
       "published_at": "2026-11-28T00:30:25Z",
-      "age_hours": 160.7,
+      "age_hours": 163.3,
       "views": 20,
       "engaged_views": 6,
       "likes": 0,
@@ -6075,550 +6075,6 @@
       "shares": 0,
       "subscribers_gained": 0,
       "retention_insufficient_data": true
-    },
-    {
-      "video_id": "mA3ZIvAizlw",
-      "url": "https://youtube.com/shorts/mA3ZIvAizlw",
-      "catalog_id": "clip-20261113-1",
-      "streamer": "qtcinderella",
-      "series": "win",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "Speed wins Streamer of the Year \ud83e\udd79",
-      "source_views": 28371,
-      "banger": 0.62,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Qtcinderella Cries As Speed Wins 2026 Streamer Of The Year",
-      "published_at": "2026-11-13T17:00:36Z",
-      "age_hours": 504.2,
-      "views": 53,
-      "engaged_views": 25,
-      "likes": 1,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 0.11,
-      "average_view_percentage": 35.7,
-      "average_view_duration_s": 17.0,
-      "estimated_minutes_watched": 8.0,
-      "shares": 0,
-      "subscribers_gained": 0,
-      "retention_curve": [
-        [
-          0.01,
-          1.12,
-          0.545
-        ],
-        [
-          0.02,
-          1.12,
-          0.505
-        ],
-        [
-          0.03,
-          1.08,
-          0.467
-        ],
-        [
-          0.04,
-          0.96,
-          0.432
-        ],
-        [
-          0.05,
-          0.92,
-          0.404
-        ],
-        [
-          0.06,
-          0.84,
-          0.38
-        ],
-        [
-          0.07,
-          0.8,
-          0.357
-        ],
-        [
-          0.08,
-          0.8,
-          0.333
-        ],
-        [
-          0.09,
-          0.8,
-          0.307
-        ],
-        [
-          0.1,
-          0.76,
-          0.279
-        ],
-        [
-          0.11,
-          0.76,
-          0.25
-        ],
-        [
-          0.12,
-          0.6,
-          0.224
-        ],
-        [
-          0.13,
-          0.56,
-          0.2
-        ],
-        [
-          0.14,
-          0.52,
-          0.181
-        ],
-        [
-          0.15,
-          0.52,
-          0.168
-        ],
-        [
-          0.16,
-          0.48,
-          0.161
-        ],
-        [
-          0.17,
-          0.48,
-          0.16
-        ],
-        [
-          0.18,
-          0.48,
-          0.163
-        ],
-        [
-          0.19,
-          0.52,
-          0.17
-        ],
-        [
-          0.2,
-          0.56,
-          0.18
-        ],
-        [
-          0.21,
-          0.6,
-          0.191
-        ],
-        [
-          0.22,
-          0.56,
-          0.203
-        ],
-        [
-          0.23,
-          0.56,
-          0.213
-        ],
-        [
-          0.24,
-          0.52,
-          0.223
-        ],
-        [
-          0.25,
-          0.52,
-          0.232
-        ],
-        [
-          0.26,
-          0.52,
-          0.238
-        ],
-        [
-          0.27,
-          0.48,
-          0.244
-        ],
-        [
-          0.28,
-          0.48,
-          0.248
-        ],
-        [
-          0.29,
-          0.48,
-          0.251
-        ],
-        [
-          0.3,
-          0.52,
-          0.252
-        ],
-        [
-          0.31,
-          0.52,
-          0.252
-        ],
-        [
-          0.32,
-          0.48,
-          0.25
-        ],
-        [
-          0.33,
-          0.48,
-          0.246
-        ],
-        [
-          0.34,
-          0.48,
-          0.239
-        ],
-        [
-          0.35,
-          0.44,
-          0.23
-        ],
-        [
-          0.36,
-          0.52,
-          0.218
-        ],
-        [
-          0.37,
-          0.52,
-          0.204
-        ],
-        [
-          0.38,
-          0.52,
-          0.19
-        ],
-        [
-          0.39,
-          0.4,
-          0.175
-        ],
-        [
-          0.4,
-          0.36,
-          0.162
-        ],
-        [
-          0.41,
-          0.36,
-          0.151
-        ],
-        [
-          0.42,
-          0.36,
-          0.141
-        ],
-        [
-          0.43,
-          0.36,
-          0.133
-        ],
-        [
-          0.44,
-          0.36,
-          0.127
-        ],
-        [
-          0.45,
-          0.32,
-          0.121
-        ],
-        [
-          0.46,
-          0.32,
-          0.115
-        ],
-        [
-          0.47,
-          0.32,
-          0.111
-        ],
-        [
-          0.48,
-          0.32,
-          0.107
-        ],
-        [
-          0.49,
-          0.28,
-          0.105
-        ],
-        [
-          0.5,
-          0.28,
-          0.103
-        ],
-        [
-          0.51,
-          0.28,
-          0.101
-        ],
-        [
-          0.52,
-          0.32,
-          0.101
-        ],
-        [
-          0.53,
-          0.32,
-          0.1
-        ],
-        [
-          0.54,
-          0.32,
-          0.1
-        ],
-        [
-          0.55,
-          0.4,
-          0.1
-        ],
-        [
-          0.56,
-          0.4,
-          0.101
-        ],
-        [
-          0.57,
-          0.4,
-          0.101
-        ],
-        [
-          0.58,
-          0.32,
-          0.102
-        ],
-        [
-          0.59,
-          0.28,
-          0.103
-        ],
-        [
-          0.6,
-          0.2,
-          0.104
-        ],
-        [
-          0.61,
-          0.2,
-          0.105
-        ],
-        [
-          0.62,
-          0.12,
-          0.105
-        ],
-        [
-          0.63,
-          0.12,
-          0.104
-        ],
-        [
-          0.64,
-          0.12,
-          0.102
-        ],
-        [
-          0.65,
-          0.16,
-          0.1
-        ],
-        [
-          0.66,
-          0.16,
-          0.1
-        ],
-        [
-          0.67,
-          0.2,
-          0.102
-        ],
-        [
-          0.68,
-          0.24,
-          0.106
-        ],
-        [
-          0.69,
-          0.28,
-          0.113
-        ],
-        [
-          0.7,
-          0.24,
-          0.124
-        ],
-        [
-          0.71,
-          0.24,
-          0.137
-        ],
-        [
-          0.72,
-          0.16,
-          0.153
-        ],
-        [
-          0.73,
-          0.12,
-          0.171
-        ],
-        [
-          0.74,
-          0.12,
-          0.19
-        ],
-        [
-          0.75,
-          0.16,
-          0.21
-        ],
-        [
-          0.76,
-          0.16,
-          0.228
-        ],
-        [
-          0.77,
-          0.2,
-          0.244
-        ],
-        [
-          0.78,
-          0.24,
-          0.258
-        ],
-        [
-          0.79,
-          0.2,
-          0.271
-        ],
-        [
-          0.8,
-          0.16,
-          0.282
-        ],
-        [
-          0.81,
-          0.12,
-          0.293
-        ],
-        [
-          0.82,
-          0.2,
-          0.302
-        ],
-        [
-          0.83,
-          0.24,
-          0.309
-        ],
-        [
-          0.84,
-          0.24,
-          0.315
-        ],
-        [
-          0.85,
-          0.28,
-          0.319
-        ],
-        [
-          0.86,
-          0.28,
-          0.322
-        ],
-        [
-          0.87,
-          0.28,
-          0.323
-        ],
-        [
-          0.88,
-          0.24,
-          0.325
-        ],
-        [
-          0.89,
-          0.12,
-          0.327
-        ],
-        [
-          0.9,
-          0.12,
-          0.331
-        ],
-        [
-          0.91,
-          0.16,
-          0.337
-        ],
-        [
-          0.92,
-          0.16,
-          0.347
-        ],
-        [
-          0.93,
-          0.16,
-          0.361
-        ],
-        [
-          0.94,
-          0.2,
-          0.382
-        ],
-        [
-          0.95,
-          0.2,
-          0.41
-        ],
-        [
-          0.96,
-          0.2,
-          0.444
-        ],
-        [
-          0.97,
-          0.24,
-          0.481
-        ],
-        [
-          0.98,
-          0.24,
-          0.517
-        ],
-        [
-          0.99,
-          0.08,
-          0.549
-        ],
-        [
-          1.0,
-          0.12,
-          0.575
-        ]
-      ],
-      "early_retention": 0.536
     },
     {
       "video_id": "qGHPbzC02Mw",
@@ -6647,8 +6103,8 @@
       "scene_changes_before_5s": null,
       "title": "Streamers React As Theregulationpod Watches A Polar Bear Scare Go Wrong",
       "published_at": "2026-11-26T20:00:12Z",
-      "age_hours": 189.3,
-      "views": 20,
+      "age_hours": 191.8,
+      "views": 21,
       "engaged_views": 5,
       "likes": 0,
       "comments": 0,
@@ -6689,8 +6145,8 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Gets Punched And Doesn't Even Survive Six Seconds",
       "published_at": "2026-11-05T18:30:18Z",
-      "age_hours": 694.8,
-      "views": 67,
+      "age_hours": 697.3,
+      "views": 68,
       "engaged_views": 27,
       "likes": 2,
       "comments": 0,
@@ -7233,7 +6689,7 @@
       "scene_changes_before_5s": null,
       "title": "Pikabooirl Hits His Nuts After His Headset Cord Spooks Him",
       "published_at": "2026-11-12T05:00:10Z",
-      "age_hours": 540.3,
+      "age_hours": 542.8,
       "views": 55,
       "engaged_views": 26,
       "likes": 0,
@@ -7751,6 +7207,550 @@
       "early_retention": 0.944
     },
     {
+      "video_id": "mA3ZIvAizlw",
+      "url": "https://youtube.com/shorts/mA3ZIvAizlw",
+      "catalog_id": "clip-20261113-1",
+      "streamer": "qtcinderella",
+      "series": "win",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "clip",
+      "hook": "Speed wins Streamer of the Year \ud83e\udd79",
+      "source_views": 28371,
+      "banger": 0.62,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Qtcinderella Cries As Speed Wins 2026 Streamer Of The Year",
+      "published_at": "2026-11-13T17:00:36Z",
+      "age_hours": 506.8,
+      "views": 53,
+      "engaged_views": 25,
+      "likes": 1,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 0.1,
+      "average_view_percentage": 35.7,
+      "average_view_duration_s": 17.0,
+      "estimated_minutes_watched": 8.0,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "retention_curve": [
+        [
+          0.01,
+          1.12,
+          0.545
+        ],
+        [
+          0.02,
+          1.12,
+          0.505
+        ],
+        [
+          0.03,
+          1.08,
+          0.467
+        ],
+        [
+          0.04,
+          0.96,
+          0.432
+        ],
+        [
+          0.05,
+          0.92,
+          0.404
+        ],
+        [
+          0.06,
+          0.84,
+          0.38
+        ],
+        [
+          0.07,
+          0.8,
+          0.357
+        ],
+        [
+          0.08,
+          0.8,
+          0.333
+        ],
+        [
+          0.09,
+          0.8,
+          0.307
+        ],
+        [
+          0.1,
+          0.76,
+          0.279
+        ],
+        [
+          0.11,
+          0.76,
+          0.25
+        ],
+        [
+          0.12,
+          0.6,
+          0.224
+        ],
+        [
+          0.13,
+          0.56,
+          0.2
+        ],
+        [
+          0.14,
+          0.52,
+          0.181
+        ],
+        [
+          0.15,
+          0.52,
+          0.168
+        ],
+        [
+          0.16,
+          0.48,
+          0.161
+        ],
+        [
+          0.17,
+          0.48,
+          0.16
+        ],
+        [
+          0.18,
+          0.48,
+          0.163
+        ],
+        [
+          0.19,
+          0.52,
+          0.17
+        ],
+        [
+          0.2,
+          0.56,
+          0.18
+        ],
+        [
+          0.21,
+          0.6,
+          0.191
+        ],
+        [
+          0.22,
+          0.56,
+          0.203
+        ],
+        [
+          0.23,
+          0.56,
+          0.213
+        ],
+        [
+          0.24,
+          0.52,
+          0.223
+        ],
+        [
+          0.25,
+          0.52,
+          0.232
+        ],
+        [
+          0.26,
+          0.52,
+          0.238
+        ],
+        [
+          0.27,
+          0.48,
+          0.244
+        ],
+        [
+          0.28,
+          0.48,
+          0.248
+        ],
+        [
+          0.29,
+          0.48,
+          0.251
+        ],
+        [
+          0.3,
+          0.52,
+          0.252
+        ],
+        [
+          0.31,
+          0.52,
+          0.252
+        ],
+        [
+          0.32,
+          0.48,
+          0.25
+        ],
+        [
+          0.33,
+          0.48,
+          0.246
+        ],
+        [
+          0.34,
+          0.48,
+          0.239
+        ],
+        [
+          0.35,
+          0.44,
+          0.23
+        ],
+        [
+          0.36,
+          0.52,
+          0.218
+        ],
+        [
+          0.37,
+          0.52,
+          0.204
+        ],
+        [
+          0.38,
+          0.52,
+          0.19
+        ],
+        [
+          0.39,
+          0.4,
+          0.175
+        ],
+        [
+          0.4,
+          0.36,
+          0.162
+        ],
+        [
+          0.41,
+          0.36,
+          0.151
+        ],
+        [
+          0.42,
+          0.36,
+          0.141
+        ],
+        [
+          0.43,
+          0.36,
+          0.133
+        ],
+        [
+          0.44,
+          0.36,
+          0.127
+        ],
+        [
+          0.45,
+          0.32,
+          0.121
+        ],
+        [
+          0.46,
+          0.32,
+          0.115
+        ],
+        [
+          0.47,
+          0.32,
+          0.111
+        ],
+        [
+          0.48,
+          0.32,
+          0.107
+        ],
+        [
+          0.49,
+          0.28,
+          0.105
+        ],
+        [
+          0.5,
+          0.28,
+          0.103
+        ],
+        [
+          0.51,
+          0.28,
+          0.101
+        ],
+        [
+          0.52,
+          0.32,
+          0.101
+        ],
+        [
+          0.53,
+          0.32,
+          0.1
+        ],
+        [
+          0.54,
+          0.32,
+          0.1
+        ],
+        [
+          0.55,
+          0.4,
+          0.1
+        ],
+        [
+          0.56,
+          0.4,
+          0.101
+        ],
+        [
+          0.57,
+          0.4,
+          0.101
+        ],
+        [
+          0.58,
+          0.32,
+          0.102
+        ],
+        [
+          0.59,
+          0.28,
+          0.103
+        ],
+        [
+          0.6,
+          0.2,
+          0.104
+        ],
+        [
+          0.61,
+          0.2,
+          0.105
+        ],
+        [
+          0.62,
+          0.12,
+          0.105
+        ],
+        [
+          0.63,
+          0.12,
+          0.104
+        ],
+        [
+          0.64,
+          0.12,
+          0.102
+        ],
+        [
+          0.65,
+          0.16,
+          0.1
+        ],
+        [
+          0.66,
+          0.16,
+          0.1
+        ],
+        [
+          0.67,
+          0.2,
+          0.102
+        ],
+        [
+          0.68,
+          0.24,
+          0.106
+        ],
+        [
+          0.69,
+          0.28,
+          0.113
+        ],
+        [
+          0.7,
+          0.24,
+          0.124
+        ],
+        [
+          0.71,
+          0.24,
+          0.137
+        ],
+        [
+          0.72,
+          0.16,
+          0.153
+        ],
+        [
+          0.73,
+          0.12,
+          0.171
+        ],
+        [
+          0.74,
+          0.12,
+          0.19
+        ],
+        [
+          0.75,
+          0.16,
+          0.21
+        ],
+        [
+          0.76,
+          0.16,
+          0.228
+        ],
+        [
+          0.77,
+          0.2,
+          0.244
+        ],
+        [
+          0.78,
+          0.24,
+          0.258
+        ],
+        [
+          0.79,
+          0.2,
+          0.271
+        ],
+        [
+          0.8,
+          0.16,
+          0.282
+        ],
+        [
+          0.81,
+          0.12,
+          0.293
+        ],
+        [
+          0.82,
+          0.2,
+          0.302
+        ],
+        [
+          0.83,
+          0.24,
+          0.309
+        ],
+        [
+          0.84,
+          0.24,
+          0.315
+        ],
+        [
+          0.85,
+          0.28,
+          0.319
+        ],
+        [
+          0.86,
+          0.28,
+          0.322
+        ],
+        [
+          0.87,
+          0.28,
+          0.323
+        ],
+        [
+          0.88,
+          0.24,
+          0.325
+        ],
+        [
+          0.89,
+          0.12,
+          0.327
+        ],
+        [
+          0.9,
+          0.12,
+          0.331
+        ],
+        [
+          0.91,
+          0.16,
+          0.337
+        ],
+        [
+          0.92,
+          0.16,
+          0.347
+        ],
+        [
+          0.93,
+          0.16,
+          0.361
+        ],
+        [
+          0.94,
+          0.2,
+          0.382
+        ],
+        [
+          0.95,
+          0.2,
+          0.41
+        ],
+        [
+          0.96,
+          0.2,
+          0.444
+        ],
+        [
+          0.97,
+          0.24,
+          0.481
+        ],
+        [
+          0.98,
+          0.24,
+          0.517
+        ],
+        [
+          0.99,
+          0.08,
+          0.549
+        ],
+        [
+          1.0,
+          0.12,
+          0.575
+        ]
+      ],
+      "early_retention": 0.536
+    },
+    {
       "video_id": "P1xRj1EFIMY",
       "url": "https://youtube.com/shorts/P1xRj1EFIMY",
       "catalog_id": "clip-20261115-1",
@@ -7777,7 +7777,7 @@
       "scene_changes_before_5s": null,
       "title": "Caedrel Can't Believe Ruler's Insane Q Combo Takes Down Viper",
       "published_at": "2026-11-15T17:00:08Z",
-      "age_hours": 456.3,
+      "age_hours": 458.8,
       "views": 45,
       "engaged_views": 12,
       "likes": 0,
@@ -7819,7 +7819,7 @@
       "scene_changes_before_5s": null,
       "title": "Silky Hilariously Chants Jibba Jibba At Chibu Airlines Until Everyone Loses It",
       "published_at": "2026-11-16T00:30:29Z",
-      "age_hours": 448.7,
+      "age_hours": 451.3,
       "views": 45,
       "engaged_views": 17,
       "likes": 1,
@@ -7861,7 +7861,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Crashout After Calling Himself Brain Dead Mid-Game",
       "published_at": "2026-11-16T03:30:08Z",
-      "age_hours": 445.8,
+      "age_hours": 448.3,
       "views": 44,
       "engaged_views": 21,
       "likes": 0,
@@ -7903,7 +7903,7 @@
       "scene_changes_before_5s": null,
       "title": "Deadblossomjesse Jumps Up And Down Screaming \"I'm Dumping\" And Gets Weird",
       "published_at": "2026-11-12T06:30:02Z",
-      "age_hours": 538.8,
+      "age_hours": 541.3,
       "views": 48,
       "engaged_views": 30,
       "likes": 1,
@@ -7945,7 +7945,7 @@
       "scene_changes_before_5s": null,
       "title": "Cooksux Gets Told He's Mr. King After Chat Won't Stop Memeing Him",
       "published_at": "2026-11-14T23:00:33Z",
-      "age_hours": 474.2,
+      "age_hours": 476.8,
       "views": 44,
       "engaged_views": 25,
       "likes": 0,
@@ -7987,7 +7987,7 @@
       "scene_changes_before_5s": null,
       "title": "Stableronaldo Reacts To Wubby And Poob And It Gets Loud",
       "published_at": "2026-11-16T02:00:27Z",
-      "age_hours": 447.2,
+      "age_hours": 449.8,
       "views": 42,
       "engaged_views": 14,
       "likes": 0,
@@ -8029,7 +8029,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel \"60-Second Break\" Goes Wrong When Chat Yells Don't Let Go",
       "published_at": "2026-12-01T00:30:25Z",
-      "age_hours": 88.7,
+      "age_hours": 91.3,
       "views": 8,
       "engaged_views": 3,
       "likes": 0,
@@ -8071,7 +8071,7 @@
       "scene_changes_before_5s": null,
       "title": "Jinnytty Stalker Showed Up At Her Birthday Stream \ud83d\ude33",
       "published_at": "2026-11-07T17:00:11Z",
-      "age_hours": 648.3,
+      "age_hours": 650.8,
       "views": 52,
       "engaged_views": 24,
       "likes": 1,
@@ -8112,7 +8112,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Clutch Goes Through Walls And Chat Can't Believe It",
       "published_at": "2026-11-14T21:30:35Z",
-      "age_hours": 475.7,
+      "age_hours": 478.3,
       "views": 37,
       "engaged_views": 14,
       "likes": 0,
@@ -8154,7 +8154,7 @@
       "scene_changes_before_5s": null,
       "title": "Geezgiselle Gets Hit Hard In Wild Streamer Fight Moment",
       "published_at": "2026-11-12T21:30:18Z",
-      "age_hours": 523.8,
+      "age_hours": 526.3,
       "views": 36,
       "engaged_views": 10,
       "likes": 0,
@@ -8196,7 +8196,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Calls Out GTA 6 For Making You Kill 300 Men But Not One Woman",
       "published_at": "2026-11-29T17:00:08Z",
-      "age_hours": 120.3,
+      "age_hours": 122.8,
       "views": 9,
       "engaged_views": 3,
       "likes": 0,
@@ -8238,7 +8238,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Says 'Never Mind' Then The Game Flips His Controls",
       "published_at": "2026-12-03T00:30:26Z",
-      "age_hours": 40.7,
+      "age_hours": 43.3,
       "views": 3,
       "engaged_views": 3,
       "likes": 0,
@@ -8274,7 +8274,7 @@
       "scene_changes_before_5s": null,
       "title": "Burn Goes Off In L.A And The Whole Crowd Loses It",
       "published_at": "2026-11-13T09:30:30Z",
-      "age_hours": 511.7,
+      "age_hours": 514.3,
       "views": 32,
       "engaged_views": 12,
       "likes": 0,
@@ -8316,7 +8316,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Gets Emotional After This Kid Asks To Be Friends",
       "published_at": "2026-11-15T21:30:19Z",
-      "age_hours": 451.8,
+      "age_hours": 454.3,
       "views": 26,
       "engaged_views": 10,
       "likes": 0,
@@ -8358,7 +8358,7 @@
       "scene_changes_before_5s": null,
       "title": "Joe Joe_Bartolozzi Can't Believe What Just Happened On Stream",
       "published_at": "2026-11-04T23:00:11Z",
-      "age_hours": 714.3,
+      "age_hours": 716.8,
       "views": 35,
       "engaged_views": 16,
       "likes": 0,
@@ -8400,7 +8400,7 @@
       "scene_changes_before_5s": null,
       "title": "Rayasianboy Dances With Girl Group \u5e7b\u85cd\u5c0f\u718a And Can't Stop Running",
       "published_at": "2026-11-06T00:30:00Z",
-      "age_hours": 688.8,
+      "age_hours": 691.3,
       "views": 35,
       "engaged_views": 18,
       "likes": 1,
@@ -8442,7 +8442,7 @@
       "scene_changes_before_5s": null,
       "title": "Jokerdtv Achieves World\u2011First 60 WoW Run",
       "published_at": "2026-11-10T18:30:28Z",
-      "age_hours": 574.7,
+      "age_hours": 577.3,
       "views": 26,
       "engaged_views": 9,
       "likes": 0,
@@ -8484,7 +8484,7 @@
       "scene_changes_before_5s": null,
       "title": "Avoidingthepuddle Plays Epona's Song And The Whole Moment Takes Over",
       "published_at": "2026-11-11T21:30:32Z",
-      "age_hours": 547.7,
+      "age_hours": 550.3,
       "views": 30,
       "engaged_views": 12,
       "likes": 0,
@@ -8526,7 +8526,7 @@
       "scene_changes_before_5s": null,
       "title": "Ironmouse Finds Her Original Design And It's Not What You Expect",
       "published_at": "2026-11-13T06:30:00Z",
-      "age_hours": 514.8,
+      "age_hours": 517.3,
       "views": 27,
       "engaged_views": 7,
       "likes": 0,
@@ -8568,7 +8568,7 @@
       "scene_changes_before_5s": null,
       "title": "Qtcinderella: Critical Role Wins Best Roleplay Streamer At The Streamer Awards",
       "published_at": "2026-11-14T02:00:08Z",
-      "age_hours": 495.3,
+      "age_hours": 497.8,
       "views": 23,
       "engaged_views": 14,
       "likes": 0,
@@ -8610,7 +8610,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat's crew can't agree on his tattoo",
       "published_at": "2026-11-28T17:00:20Z",
-      "age_hours": 144.3,
+      "age_hours": 146.8,
       "views": 7,
       "engaged_views": 3,
       "likes": 0,
@@ -8652,7 +8652,7 @@
       "scene_changes_before_5s": null,
       "title": "Velvet_7 Is Terrified As An Earthquake Hits Mid-Stream",
       "published_at": "2026-12-01T08:00:20Z",
-      "age_hours": 81.3,
+      "age_hours": 83.8,
       "views": 4,
       "engaged_views": 4,
       "likes": 0,
@@ -8688,7 +8688,7 @@
       "scene_changes_before_5s": null,
       "title": "Jinnytty Has To Feed The Capybara And Chat Can't Handle It",
       "published_at": "2026-11-12T00:30:19Z",
-      "age_hours": 544.8,
+      "age_hours": 547.3,
       "views": 23,
       "engaged_views": 6,
       "likes": 0,
@@ -8730,7 +8730,7 @@
       "scene_changes_before_5s": null,
       "title": "Silky Loses It And Chat Can't Stop Laughing After This",
       "published_at": "2026-11-14T03:30:33Z",
-      "age_hours": 493.7,
+      "age_hours": 496.3,
       "views": 19,
       "engaged_views": 11,
       "likes": 0,
@@ -8772,7 +8772,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Crashes Out After He Can't Build The Bridge",
       "published_at": "2026-11-18T17:00:01Z",
-      "age_hours": 384.3,
+      "age_hours": 386.8,
       "views": 15,
       "engaged_views": 8,
       "likes": 0,
@@ -8814,7 +8814,7 @@
       "scene_changes_before_5s": null,
       "title": "Woolieversus Can't Believe What Happened To Him After This QA Bug",
       "published_at": "2026-11-23T02:00:09Z",
-      "age_hours": 279.3,
+      "age_hours": 281.8,
       "views": 10,
       "engaged_views": 3,
       "likes": 0,
@@ -8856,7 +8856,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Yells 'My Hip Is Broken' After This Goes Wrong",
       "published_at": "2026-11-23T21:30:28Z",
-      "age_hours": 259.7,
+      "age_hours": 262.3,
       "views": 10,
       "engaged_views": 3,
       "likes": 0,
@@ -8898,7 +8898,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Checks On Nickeh30 And Finds Lucia Down There",
       "published_at": "2026-11-24T20:00:39Z",
-      "age_hours": 237.2,
+      "age_hours": 239.8,
       "views": 9,
       "engaged_views": 5,
       "likes": 0,
@@ -8940,7 +8940,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat Shuts Down Rakai After He Invites Him To A Halloween Party",
       "published_at": "2026-11-05T02:00:22Z",
-      "age_hours": 711.2,
+      "age_hours": 713.8,
       "views": 22,
       "engaged_views": 11,
       "likes": 0,
@@ -8982,7 +8982,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Warns Chat Not To Snitch After Hearing About A Homicide Report",
       "published_at": "2026-11-22T03:30:15Z",
-      "age_hours": 301.8,
+      "age_hours": 304.3,
       "views": 9,
       "engaged_views": 1,
       "likes": 0,
@@ -9024,7 +9024,7 @@
       "scene_changes_before_5s": null,
       "title": "Divvity Dyes His Tongue Blue With Food Coloring But It Won't Stay",
       "published_at": "2026-11-06T23:00:10Z",
-      "age_hours": 666.3,
+      "age_hours": 668.8,
       "views": 14,
       "engaged_views": 5,
       "likes": 0,
@@ -9066,7 +9066,7 @@
       "scene_changes_before_5s": null,
       "title": "Sodapoppin checks on Mitch Jones and can't believe it",
       "published_at": "2026-11-11T20:00:35Z",
-      "age_hours": 549.2,
+      "age_hours": 551.8,
       "views": 12,
       "engaged_views": 8,
       "likes": 0,
@@ -9108,7 +9108,7 @@
       "scene_changes_before_5s": null,
       "title": "Silent Hill 2's Laura trolled Tminnzy at the door",
       "published_at": "2026-11-13T02:00:16Z",
-      "age_hours": 519.3,
+      "age_hours": 521.8,
       "views": 12,
       "engaged_views": 7,
       "likes": 0,
@@ -9119,48 +9119,6 @@
       "average_view_percentage": 47.2,
       "average_view_duration_s": 26.0,
       "estimated_minutes_watched": 3.0,
-      "shares": 0,
-      "subscribers_gained": 0,
-      "retention_insufficient_data": true
-    },
-    {
-      "video_id": "7SGEf5Dym6w",
-      "url": "https://youtube.com/shorts/7SGEf5Dym6w",
-      "catalog_id": "clip-20261120-3",
-      "streamer": "ohnepixel",
-      "series": "drama",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "ohnePixel says GTA 6 is too easy",
-      "source_views": 19595,
-      "banger": 0.62,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Ohnepixel Says GTA 6 Is So Easy a 10 Year Old Won't Fail A Mission",
-      "published_at": "2026-11-20T20:00:22Z",
-      "age_hours": 333.2,
-      "views": 5,
-      "engaged_views": 2,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.02,
-      "average_view_percentage": 106.0,
-      "average_view_duration_s": 23.0,
-      "estimated_minutes_watched": 1.0,
       "shares": 0,
       "subscribers_gained": 0,
       "retention_insufficient_data": true
@@ -9192,7 +9150,7 @@
       "scene_changes_before_5s": null,
       "title": "Avoidingthepuddle Rants About The Internet Ruining How People Have Fun",
       "published_at": "2026-11-21T23:00:14Z",
-      "age_hours": 306.3,
+      "age_hours": 308.8,
       "views": 6,
       "engaged_views": 2,
       "likes": 0,
@@ -9234,7 +9192,7 @@
       "scene_changes_before_5s": null,
       "title": "Rubius Gets Told He Needs a Shower And Can't Believe It \ud83d\ude2d",
       "published_at": "2026-11-24T02:00:04Z",
-      "age_hours": 255.3,
+      "age_hours": 257.8,
       "views": 4,
       "engaged_views": 1,
       "likes": 0,
@@ -9276,7 +9234,7 @@
       "scene_changes_before_5s": null,
       "title": "Cohhcarnage: Cohh Finds A UFO Easter Egg In GTA 6 And Realizes Something",
       "published_at": "2026-11-25T17:00:06Z",
-      "age_hours": 216.3,
+      "age_hours": 218.8,
       "views": 4,
       "engaged_views": 1,
       "likes": 0,
@@ -9318,7 +9276,7 @@
       "scene_changes_before_5s": null,
       "title": "Cdawg Gets Dragged Over Takahiko City And Says W Earth",
       "published_at": "2026-11-26T23:00:33Z",
-      "age_hours": 186.2,
+      "age_hours": 188.8,
       "views": 4,
       "engaged_views": 2,
       "likes": 0,
@@ -9360,7 +9318,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat's werewolf act had people thinking he smacked CB",
       "published_at": "2026-11-27T18:30:35Z",
-      "age_hours": 166.7,
+      "age_hours": 169.3,
       "views": 3,
       "engaged_views": 1,
       "likes": 0,
@@ -9402,7 +9360,7 @@
       "scene_changes_before_5s": null,
       "title": "Shroud Asks If He Just Stole This For No Reason",
       "published_at": "2026-11-27T23:00:15Z",
-      "age_hours": 162.3,
+      "age_hours": 164.8,
       "views": 3,
       "engaged_views": 1,
       "likes": 0,
@@ -9444,7 +9402,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Gets Stuck In Gridlock After Being Given The Fastest Car In The Game",
       "published_at": "2026-12-02T03:30:02Z",
-      "age_hours": 61.8,
+      "age_hours": 64.3,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -9486,7 +9444,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Gets Threatened And Tells Him To 'Take Your Ass On'",
       "published_at": "2026-12-02T05:00:22Z",
-      "age_hours": 60.2,
+      "age_hours": 62.8,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -9522,7 +9480,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Wrecks His Car And Refuses To Pay 6K For Repairs",
       "published_at": "2026-12-02T18:30:17Z",
-      "age_hours": 46.8,
+      "age_hours": 49.3,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -9530,48 +9488,6 @@
       "is_public": true,
       "usable_for_retention": false,
       "views_per_hour": 0.02
-    },
-    {
-      "video_id": "laZnDe3WSXk",
-      "url": "https://youtube.com/shorts/laZnDe3WSXk",
-      "catalog_id": "clip-20261104-2",
-      "streamer": "caseoh_",
-      "series": "chaos",
-      "format": null,
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": "clip",
-      "actual_structure": "clip",
-      "hook": "CaseOh finds out he's the master \ud83d\ude33",
-      "source_views": 4083,
-      "banger": 0.55,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Caseoh Realizes He's The Farm Master",
-      "published_at": "2026-11-04T18:30:03Z",
-      "age_hours": 718.8,
-      "views": 5,
-      "engaged_views": 2,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.01,
-      "average_view_percentage": 47.0,
-      "average_view_duration_s": 12.0,
-      "estimated_minutes_watched": 0.0,
-      "shares": 0,
-      "subscribers_gained": 0,
-      "retention_insufficient_data": true
     },
     {
       "video_id": "ro12xo7_qIE",
@@ -9600,7 +9516,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Shuts Down Man Who Touched Miles: \"I've Run New York\"",
       "published_at": "2026-11-05T23:00:23Z",
-      "age_hours": 690.2,
+      "age_hours": 692.8,
       "views": 6,
       "engaged_views": 4,
       "likes": 1,
@@ -9642,7 +9558,7 @@
       "scene_changes_before_5s": null,
       "title": "Yugi Gets Hit With THE PURSE And Can't Stop Saying He's Awesome",
       "published_at": "2026-11-06T03:30:23Z",
-      "age_hours": 685.7,
+      "age_hours": 688.3,
       "views": 5,
       "engaged_views": 3,
       "likes": 0,
@@ -9684,7 +9600,7 @@
       "scene_changes_before_5s": null,
       "title": "Maya Explains Why Wolf Dogs Like Roxy Can Never Be Real Pets",
       "published_at": "2026-11-07T02:00:09Z",
-      "age_hours": 663.3,
+      "age_hours": 665.8,
       "views": 4,
       "engaged_views": 4,
       "likes": 0,
@@ -9726,7 +9642,7 @@
       "scene_changes_before_5s": null,
       "title": "Stableronaldo Shouts WE DID IT After Epic Win",
       "published_at": "2026-11-08T18:30:30Z",
-      "age_hours": 622.7,
+      "age_hours": 625.3,
       "views": 4,
       "engaged_views": 2,
       "likes": 0,
@@ -9768,7 +9684,7 @@
       "scene_changes_before_5s": null,
       "title": "Emilycc Can't Believe Her Beautiful Computer Actually Worked After This",
       "published_at": "2026-11-12T08:00:37Z",
-      "age_hours": 537.2,
+      "age_hours": 539.8,
       "views": 8,
       "engaged_views": 2,
       "likes": 0,
@@ -9810,7 +9726,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Wins Gamer Of The Year And Loses It On Stage \ud83d\udd25",
       "published_at": "2026-11-14T00:30:02Z",
-      "age_hours": 496.8,
+      "age_hours": 499.3,
       "views": 5,
       "engaged_views": 2,
       "likes": 0,
@@ -9852,7 +9768,7 @@
       "scene_changes_before_5s": null,
       "title": "Murdercrumpet: Twitch CEO Dan Clancy's Message At Jimmy And Floopy's Wedding Is Unreal",
       "published_at": "2026-11-14T18:30:34Z",
-      "age_hours": 478.7,
+      "age_hours": 481.3,
       "views": 5,
       "engaged_views": 1,
       "likes": 0,
@@ -9894,7 +9810,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat Loses It After Hitting 6 Stars In GTA 6 As Lucia",
       "published_at": "2026-11-18T18:30:23Z",
-      "age_hours": 382.7,
+      "age_hours": 385.3,
       "views": 2,
       "engaged_views": 1,
       "likes": 0,
@@ -9936,7 +9852,7 @@
       "scene_changes_before_5s": null,
       "title": "Dinah Can't Stop Saying What The F*** After Seeing This",
       "published_at": "2026-11-19T18:30:22Z",
-      "age_hours": 358.7,
+      "age_hours": 361.3,
       "views": 5,
       "engaged_views": 3,
       "likes": 0,
@@ -9978,7 +9894,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Gets A Surprise Visit From Mandy After She Fixed His Sink",
       "published_at": "2026-11-19T21:30:16Z",
-      "age_hours": 355.8,
+      "age_hours": 358.3,
       "views": 3,
       "engaged_views": 2,
       "likes": 0,
@@ -10020,7 +9936,7 @@
       "scene_changes_before_5s": null,
       "title": "Lirik Finds An Easter Egg And Can't Believe What He Sees",
       "published_at": "2026-11-20T00:30:20Z",
-      "age_hours": 352.8,
+      "age_hours": 355.3,
       "views": 3,
       "engaged_views": 2,
       "likes": 0,
@@ -10030,6 +9946,48 @@
       "views_per_hour": 0.01,
       "average_view_percentage": 79.0,
       "average_view_duration_s": 37.0,
+      "estimated_minutes_watched": 1.0,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "retention_insufficient_data": true
+    },
+    {
+      "video_id": "7SGEf5Dym6w",
+      "url": "https://youtube.com/shorts/7SGEf5Dym6w",
+      "catalog_id": "clip-20261120-3",
+      "streamer": "ohnepixel",
+      "series": "drama",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "clip",
+      "hook": "ohnePixel says GTA 6 is too easy",
+      "source_views": 19595,
+      "banger": 0.62,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Ohnepixel Says GTA 6 Is So Easy a 10 Year Old Won't Fail A Mission",
+      "published_at": "2026-11-20T20:00:22Z",
+      "age_hours": 335.8,
+      "views": 5,
+      "engaged_views": 2,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.01,
+      "average_view_percentage": 106.0,
+      "average_view_duration_s": 23.0,
       "estimated_minutes_watched": 1.0,
       "shares": 0,
       "subscribers_gained": 0,
@@ -10062,7 +10020,7 @@
       "scene_changes_before_5s": null,
       "title": "Illojuan Thinks He Just Closed The Process And Realizes What He Did",
       "published_at": "2026-11-20T23:00:34Z",
-      "age_hours": 330.2,
+      "age_hours": 332.8,
       "views": 2,
       "engaged_views": 0,
       "likes": 0,
@@ -10104,7 +10062,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Hands Over The Wheel And Chat Swears She's On Drugs \ud83d\ude2d",
       "published_at": "2026-11-21T17:00:08Z",
-      "age_hours": 312.3,
+      "age_hours": 314.8,
       "views": 4,
       "engaged_views": 2,
       "likes": 0,
@@ -10146,7 +10104,7 @@
       "scene_changes_before_5s": null,
       "title": "Illojuan Tells Chat 'Toma Gato' And Won't Stop Pointing At The Mouth",
       "published_at": "2026-11-22T20:00:19Z",
-      "age_hours": 285.3,
+      "age_hours": 287.8,
       "views": 3,
       "engaged_views": 1,
       "likes": 0,
@@ -10188,7 +10146,7 @@
       "scene_changes_before_5s": null,
       "title": "Jasontheween Panics And Screams No After This Goes Horribly Wrong",
       "published_at": "2026-11-23T00:30:01Z",
-      "age_hours": 280.8,
+      "age_hours": 283.3,
       "views": 3,
       "engaged_views": 0,
       "likes": 0,
@@ -10230,7 +10188,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Screams NOOOOO After This Moment",
       "published_at": "2026-11-23T03:30:05Z",
-      "age_hours": 277.8,
+      "age_hours": 280.3,
       "views": 2,
       "engaged_views": 0,
       "likes": 0,
@@ -10272,7 +10230,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Tells Jason \"Get Away\" After Almost Catching A Body This Early",
       "published_at": "2026-11-24T21:30:32Z",
-      "age_hours": 235.7,
+      "age_hours": 238.3,
       "views": 3,
       "engaged_views": 0,
       "likes": 0,
@@ -10314,7 +10272,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel GTA 6 bedroom scene gets interrupted",
       "published_at": "2026-11-26T17:00:25Z",
-      "age_hours": 192.2,
+      "age_hours": 194.8,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -10350,7 +10308,7 @@
       "scene_changes_before_5s": null,
       "title": "Frametamer666 Loses It Screaming KALISIA After Finding A Game Bug",
       "published_at": "2026-11-27T02:00:07Z",
-      "age_hours": 183.3,
+      "age_hours": 185.8,
       "views": 2,
       "engaged_views": 0,
       "likes": 0,
@@ -10392,7 +10350,7 @@
       "scene_changes_before_5s": null,
       "title": "Lacy Asks Him To Restart The Whole GTA Marathon And He Actually Agrees",
       "published_at": "2026-11-29T00:30:37Z",
-      "age_hours": 136.7,
+      "age_hours": 139.3,
       "views": 2,
       "engaged_views": 1,
       "likes": 0,
@@ -10434,7 +10392,7 @@
       "scene_changes_before_5s": null,
       "title": "Anjelica_Asa Asa Asks How Much This Flying Car Weighs",
       "published_at": "2026-12-01T18:30:25Z",
-      "age_hours": 70.7,
+      "age_hours": 73.3,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -10470,7 +10428,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat Can't Believe Who Walks In As A Sexy Nun",
       "published_at": "2026-11-04T20:00:37Z",
-      "age_hours": 717.2,
+      "age_hours": 719.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -10506,7 +10464,7 @@
       "scene_changes_before_5s": null,
       "title": "Jasontheween Snaps At Another Driver After This, No License",
       "published_at": "2026-11-04T21:30:05Z",
-      "age_hours": 715.8,
+      "age_hours": 718.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -10542,7 +10500,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed Breaks Down Saying 'Nobody Ever Asks Me What I Want'",
       "published_at": "2026-11-05T00:30:15Z",
-      "age_hours": 712.8,
+      "age_hours": 715.3,
       "views": 3,
       "engaged_views": 2,
       "likes": 0,
@@ -10584,7 +10542,7 @@
       "scene_changes_before_5s": null,
       "title": "Lacy Reacts As A Fan Says She's His Favorite Streamer And Promises To Meet Her",
       "published_at": "2026-11-06T02:00:03Z",
-      "age_hours": 687.3,
+      "age_hours": 689.8,
       "views": 2,
       "engaged_views": 1,
       "likes": 0,
@@ -10626,7 +10584,7 @@
       "scene_changes_before_5s": null,
       "title": "Jakenbakelive: Jake Gets Beer Thrown On Him And Chat Swears It Smells Like Something Else",
       "published_at": "2026-11-06T17:00:30Z",
-      "age_hours": 672.2,
+      "age_hours": 674.8,
       "views": 3,
       "engaged_views": 2,
       "likes": 0,
@@ -10668,7 +10626,7 @@
       "scene_changes_before_5s": null,
       "title": "Emjayplayss goes full spooky costume for papi queso homage",
       "published_at": "2026-11-07T00:30:21Z",
-      "age_hours": 664.8,
+      "age_hours": 667.3,
       "views": 3,
       "engaged_views": 2,
       "likes": 0,
@@ -10710,7 +10668,7 @@
       "scene_changes_before_5s": null,
       "title": "Jakenbakelive Spots a Transformer and Gets Shocked",
       "published_at": "2026-11-08T17:00:02Z",
-      "age_hours": 624.3,
+      "age_hours": 626.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -10746,7 +10704,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc vs the NoPixel cops",
       "published_at": "2026-11-10T17:00:34Z",
-      "age_hours": 576.2,
+      "age_hours": 578.8,
       "views": 2,
       "engaged_views": 0,
       "likes": 0,
@@ -10788,7 +10746,7 @@
       "scene_changes_before_5s": null,
       "title": "Edwardkso Got Tricked Into Saying THIS On Stream",
       "published_at": "2026-11-13T21:30:38Z",
-      "age_hours": 499.7,
+      "age_hours": 502.3,
       "views": 2,
       "engaged_views": 0,
       "likes": 0,
@@ -10830,7 +10788,7 @@
       "scene_changes_before_5s": null,
       "title": "Mokrivskyi: Birthday stream gets weird: 'this is a joke, we recorded this'",
       "published_at": "2026-11-13T23:00:17Z",
-      "age_hours": 498.3,
+      "age_hours": 500.8,
       "views": 2,
       "engaged_views": 2,
       "likes": 0,
@@ -10872,7 +10830,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat Can't Believe What Happened In This Taxi",
       "published_at": "2026-11-16T20:00:32Z",
-      "age_hours": 429.2,
+      "age_hours": 431.8,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -10914,7 +10872,7 @@
       "scene_changes_before_5s": null,
       "title": "Gotta love him",
       "published_at": "2026-11-16T23:00:34Z",
-      "age_hours": 426.2,
+      "age_hours": 428.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -10950,7 +10908,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat's Crazy Reaction to GTA VI Has Everyone Talking",
       "published_at": "2026-11-18T20:00:11Z",
-      "age_hours": 381.3,
+      "age_hours": 383.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -10986,7 +10944,7 @@
       "scene_changes_before_5s": null,
       "title": "Brattygbaby: She wore the wrong shoes to get a burger",
       "published_at": "2026-11-18T23:00:02Z",
-      "age_hours": 378.3,
+      "age_hours": 380.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11022,7 +10980,7 @@
       "scene_changes_before_5s": null,
       "title": "Jynxzi Elden Ring boss grind ends with a four-hour win",
       "published_at": "2026-11-19T00:30:37Z",
-      "age_hours": 376.7,
+      "age_hours": 379.3,
       "views": 1,
       "engaged_views": 0,
       "likes": 0,
@@ -11064,7 +11022,7 @@
       "scene_changes_before_5s": null,
       "title": "Lacy Can't Stop Gushing Over Lucia After She Walks In",
       "published_at": "2026-11-20T06:30:21Z",
-      "age_hours": 346.8,
+      "age_hours": 349.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11100,7 +11058,7 @@
       "scene_changes_before_5s": null,
       "title": "Lacy Calls Over An Innocent Dog And Then This Happens",
       "published_at": "2026-11-20T17:00:35Z",
-      "age_hours": 336.2,
+      "age_hours": 338.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11136,7 +11094,7 @@
       "scene_changes_before_5s": null,
       "title": "Buster Anar and Lera could be added in a couple of years",
       "published_at": "2026-11-20T18:30:07Z",
-      "age_hours": 334.8,
+      "age_hours": 337.3,
       "views": 1,
       "engaged_views": 0,
       "likes": 0,
@@ -11178,7 +11136,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat's New Girlfriend Confronts Him About Her Ex And It Goes Off The Rails",
       "published_at": "2026-11-20T21:30:31Z",
-      "age_hours": 331.7,
+      "age_hours": 334.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11214,7 +11172,7 @@
       "scene_changes_before_5s": null,
       "title": "Ishowspeed GTA 6 Clip Has Chat Going Wild",
       "published_at": "2026-11-22T00:30:07Z",
-      "age_hours": 304.8,
+      "age_hours": 307.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11250,7 +11208,7 @@
       "scene_changes_before_5s": null,
       "title": "Kaicenat: Kai Cenat's first night in GTA 6 goes wrong fast",
       "published_at": "2026-11-22T05:00:28Z",
-      "age_hours": 300.2,
+      "age_hours": 302.8,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -11292,7 +11250,7 @@
       "scene_changes_before_5s": null,
       "title": "Uhn Asks 'Can I Clip This...?' And Chat Loses It",
       "published_at": "2026-11-22T17:00:11Z",
-      "age_hours": 288.3,
+      "age_hours": 290.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11328,7 +11286,7 @@
       "scene_changes_before_5s": null,
       "title": "Zoreee Hits The Craziest Gas Station Glitch And Can't Believe It",
       "published_at": "2026-11-22T23:00:02Z",
-      "age_hours": 282.3,
+      "age_hours": 284.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11364,7 +11322,7 @@
       "scene_changes_before_5s": null,
       "title": "Tminnzy Can't Talk About Qixso's Party After Signing An NDA \ud83e\udd10",
       "published_at": "2026-11-23T18:30:08Z",
-      "age_hours": 262.8,
+      "age_hours": 265.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11400,7 +11358,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Explains Why GTA 6 Locking Players Into a Relationship Is a Huge Mistake",
       "published_at": "2026-11-23T20:00:26Z",
-      "age_hours": 261.2,
+      "age_hours": 263.8,
       "views": 1,
       "engaged_views": 0,
       "likes": 0,
@@ -11442,7 +11400,7 @@
       "scene_changes_before_5s": null,
       "title": "Stableronaldo Asks \"Is This Even Allowed?\" After What Just Happened",
       "published_at": "2026-11-23T23:00:04Z",
-      "age_hours": 258.3,
+      "age_hours": 260.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11478,7 +11436,7 @@
       "scene_changes_before_5s": null,
       "title": "Lirik Gets Roasted By A Perfectly Timed NPC And Can't Believe It",
       "published_at": "2026-11-24T17:00:35Z",
-      "age_hours": 240.2,
+      "age_hours": 242.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11514,7 +11472,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Gets Hit With 'Nice Scooter' And Chat Can't Stop Screaming",
       "published_at": "2026-11-24T23:00:09Z",
-      "age_hours": 234.3,
+      "age_hours": 236.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11550,7 +11508,7 @@
       "scene_changes_before_5s": null,
       "title": "Timthetatman Panics His Entire YouTube Channel Might Get Banned Over This GTA Room",
       "published_at": "2026-11-25T00:30:17Z",
-      "age_hours": 232.8,
+      "age_hours": 235.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11586,7 +11544,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Finishes GTA 6 After 62 Hours And Gives It A Final Rating",
       "published_at": "2026-11-25T02:00:02Z",
-      "age_hours": 231.3,
+      "age_hours": 233.8,
       "views": 1,
       "engaged_views": 0,
       "likes": 0,
@@ -11628,7 +11586,7 @@
       "scene_changes_before_5s": null,
       "title": "Avoidingthepuddle Mandy Reaction Gets Real: \"We Were Supposed To Get Married\"",
       "published_at": "2026-11-25T18:30:11Z",
-      "age_hours": 214.8,
+      "age_hours": 217.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11664,7 +11622,7 @@
       "scene_changes_before_5s": null,
       "title": "Rubius Shows Off Lucia From GTA 6 In 60 FPS And Chat Can't Handle It \ud83e\udd75",
       "published_at": "2026-11-25T20:00:21Z",
-      "age_hours": 213.3,
+      "age_hours": 215.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11700,7 +11658,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Yells \"Get In The Car\" And Takes A Shortcut In This Wild Run",
       "published_at": "2026-11-25T21:30:22Z",
-      "age_hours": 211.7,
+      "age_hours": 214.3,
       "views": 1,
       "engaged_views": 1,
       "likes": 0,
@@ -11742,7 +11700,7 @@
       "scene_changes_before_5s": null,
       "title": "Marlon Clip Shows Lucia Is Actually Too Strong After This Drink Moment",
       "published_at": "2026-11-26T21:30:08Z",
-      "age_hours": 187.8,
+      "age_hours": 190.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11778,7 +11736,7 @@
       "scene_changes_before_5s": null,
       "title": "Tminnzy Steals Their Lambo Back And Tells Them To Buy Another One \ud83d\ude02",
       "published_at": "2026-11-27T00:30:39Z",
-      "age_hours": 184.7,
+      "age_hours": 187.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11814,7 +11772,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Can't Believe The Physics In This Game, Then Jay Walks In",
       "published_at": "2026-11-27T21:30:02Z",
-      "age_hours": 163.8,
+      "age_hours": 166.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11850,7 +11808,7 @@
       "scene_changes_before_5s": null,
       "title": "Banksatkin: Banks Atkin Reacts To Crazy GTA 6 Car Glitch Someone Clipped",
       "published_at": "2026-11-28T02:00:34Z",
-      "age_hours": 159.2,
+      "age_hours": 161.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11886,7 +11844,7 @@
       "scene_changes_before_5s": null,
       "title": "Xqc Gets Asked To Take A Picture And Then This Happens",
       "published_at": "2026-11-28T20:00:09Z",
-      "age_hours": 141.3,
+      "age_hours": 143.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11922,7 +11880,7 @@
       "scene_changes_before_5s": null,
       "title": "Bronxmamii Loses It After Her Game Goes Horribly Wrong \ud83d\udc80",
       "published_at": "2026-11-29T02:00:24Z",
-      "age_hours": 135.2,
+      "age_hours": 137.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -11958,7 +11916,7 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Can't Believe What Just Happened After Lucia Tripped",
       "published_at": "2026-11-29T05:00:37Z",
-      "age_hours": 132.2,
+      "age_hours": 134.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12000,7 +11958,7 @@
       "scene_changes_before_5s": null,
       "title": "Lacy Dances And Sings Her Heart Out On Stream And Chat Can't Look Away \ud83d\ude33",
       "published_at": "2026-11-29T06:30:10Z",
-      "age_hours": 130.8,
+      "age_hours": 133.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12036,7 +11994,7 @@
       "scene_changes_before_5s": null,
       "title": "Moistcr1Tikal Gets Handsy While Playing Pool Boy And Charlie Can't Stop",
       "published_at": "2026-11-29T18:30:38Z",
-      "age_hours": 118.7,
+      "age_hours": 121.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12072,7 +12030,7 @@
       "scene_changes_before_5s": null,
       "title": "Tminnzy Loses Control Of His Car In GTA 6 And Tries To Slide Cancel",
       "published_at": "2026-11-29T20:00:23Z",
-      "age_hours": 117.2,
+      "age_hours": 119.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12108,7 +12066,7 @@
       "scene_changes_before_5s": null,
       "title": "Cinna Gets Set Up On Stream And Can't Believe It After This",
       "published_at": "2026-11-29T21:30:28Z",
-      "age_hours": 115.7,
+      "age_hours": 118.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12144,7 +12102,7 @@
       "scene_changes_before_5s": null,
       "title": "Caseoh Tries To Help His Wife But The Game Won't Let Him",
       "published_at": "2026-11-29T23:00:24Z",
-      "age_hours": 114.2,
+      "age_hours": 116.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12180,7 +12138,7 @@
       "scene_changes_before_5s": null,
       "title": "Kyedae Gets Confronted About His Ex-Girlfriend In Prison And Loses It",
       "published_at": "2026-11-30T20:00:15Z",
-      "age_hours": 93.3,
+      "age_hours": 95.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12216,7 +12174,7 @@
       "scene_changes_before_5s": null,
       "title": "Hasanabi Parachute Gets WASTED And He Can't Believe It",
       "published_at": "2026-12-01T05:00:12Z",
-      "age_hours": 84.3,
+      "age_hours": 86.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12252,7 +12210,7 @@
       "scene_changes_before_5s": null,
       "title": "Banksatkin: Banks Atkin Loses It Over The GTA 6 Cop Car After 13 Years Of Waiting",
       "published_at": "2026-12-01T06:30:02Z",
-      "age_hours": 82.8,
+      "age_hours": 85.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12288,7 +12246,7 @@
       "scene_changes_before_5s": null,
       "title": "Baupenner Can't Believe What Just Happened With The Tire \ud83d\ude02",
       "published_at": "2026-12-02T00:30:04Z",
-      "age_hours": 64.8,
+      "age_hours": 67.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12324,7 +12282,7 @@
       "scene_changes_before_5s": null,
       "title": "Joe_Bartolozzi Gets Run Over And Can't Believe How Terrible This City Is",
       "published_at": "2026-12-02T02:00:25Z",
-      "age_hours": 63.2,
+      "age_hours": 65.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12360,7 +12318,7 @@
       "scene_changes_before_5s": null,
       "title": "Sypherpk Sees Bigfoot Then Loses Control Of His Car And Gets Eaten By An Alligator",
       "published_at": "2026-12-02T21:30:14Z",
-      "age_hours": 43.8,
+      "age_hours": 46.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12396,7 +12354,7 @@
       "scene_changes_before_5s": null,
       "title": "\u304b\u3057\u308f\u306d\u3053 Nails A Spin You Won't Believe Was Real",
       "published_at": "2026-12-03T02:00:12Z",
-      "age_hours": 39.3,
+      "age_hours": 41.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12432,7 +12390,7 @@
       "scene_changes_before_5s": null,
       "title": "Marlon makes junior pay for eating junk food",
       "published_at": "2026-12-03T17:00:12Z",
-      "age_hours": 24.3,
+      "age_hours": 26.8,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12468,7 +12426,7 @@
       "scene_changes_before_5s": null,
       "title": "Tminnzy Hits The Bench Press And Won't Stop Yelling \"Squeeze\" \ud83d\ude2d",
       "published_at": "2026-12-03T18:30:32Z",
-      "age_hours": 22.7,
+      "age_hours": 25.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12504,7 +12462,7 @@
       "scene_changes_before_5s": null,
       "title": "Bratishkinoff GTA 6 Leap of Faith Has Chat Screaming",
       "published_at": "2026-12-03T21:30:05Z",
-      "age_hours": 19.8,
+      "age_hours": 22.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12540,7 +12498,43 @@
       "scene_changes_before_5s": null,
       "title": "Ohnepixel Hears Chat Say They Really Don't Give A Shit After This",
       "published_at": "2026-12-03T23:00:09Z",
-      "age_hours": 18.3,
+      "age_hours": 20.8,
+      "views": 0,
+      "engaged_views": 0,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.0
+    },
+    {
+      "video_id": "QD-PHDHCPnw",
+      "url": "https://youtube.com/shorts/QD-PHDHCPnw",
+      "catalog_id": "clip-20261204-2",
+      "streamer": "dragonboba_vt",
+      "series": "chaos",
+      "format": null,
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": "clip",
+      "actual_structure": "simple_fallback",
+      "hook": "Dragonboba finds the flip flop girl \ud83d\ude02",
+      "source_views": 36731,
+      "banger": 0.4,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Dragonboba_Vt Flip Flop Girl Clip Has Him Cracking Up In A Wild Car Moment",
+      "published_at": "2026-12-04T18:30:02Z",
+      "age_hours": 1.3,
       "views": 0,
       "engaged_views": 0,
       "likes": 0,
@@ -12551,14 +12545,6 @@
     }
   ],
   "pending_videos": [
-    {
-      "video_id": "QD-PHDHCPnw",
-      "url": "https://youtube.com/shorts/QD-PHDHCPnw",
-      "streamer": "dragonboba_vt",
-      "privacy_status": "private",
-      "scheduled_publish_at": "2026-12-04T18:30:00Z",
-      "experiment_arm": "clip"
-    },
     {
       "video_id": "siCNiPQzduQ",
       "url": "https://youtube.com/shorts/siCNiPQzduQ",
@@ -12590,85 +12576,93 @@
       "privacy_status": "private",
       "scheduled_publish_at": "2026-12-05T00:30:00Z",
       "experiment_arm": "clip"
+    },
+    {
+      "video_id": "lUG3-L91zPA",
+      "url": "https://youtube.com/shorts/lUG3-L91zPA",
+      "streamer": "yuggie_tv",
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-05T02:00:00Z",
+      "experiment_arm": "clip"
     }
   ],
   "summary": {
     "total_videos": 144,
-    "total_views": 3350,
-    "avg_views_per_video": 23.3,
+    "total_views": 3394,
+    "avg_views_per_video": 23.6,
     "median_views_per_hour": 0.01,
     "top_5_by_vph": [
       {
         "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-        "views_per_hour": 5.46,
-        "views": 116,
-        "age_hours": 21.3,
+        "views_per_hour": 6.21,
+        "views": 148,
+        "age_hours": 23.8,
         "url": "https://youtube.com/shorts/-8i9ykhhBWE"
       },
       {
         "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-        "views_per_hour": 2.08,
-        "views": 727,
-        "age_hours": 349.8,
+        "views_per_hour": 2.07,
+        "views": 729,
+        "age_hours": 352.3,
         "url": "https://youtube.com/shorts/CQpMuXedtow"
       },
       {
         "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-        "views_per_hour": 1.19,
+        "views_per_hour": 1.04,
         "views": 20,
-        "age_hours": 16.7,
+        "age_hours": 19.3,
         "url": "https://youtube.com/shorts/wisRZf2i4h0"
       },
       {
         "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
-        "views_per_hour": 0.61,
+        "views_per_hour": 0.59,
         "views": 52,
-        "age_hours": 85.7,
+        "age_hours": 88.3,
         "url": "https://youtube.com/shorts/9cOXRHGTNgo"
       },
       {
-        "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This",
-        "views_per_hour": 0.56,
-        "views": 27,
-        "age_hours": 48.2,
-        "url": "https://youtube.com/shorts/KmoiwfCNFW0"
+        "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
+        "views_per_hour": 0.58,
+        "views": 67,
+        "age_hours": 115.3,
+        "url": "https://youtube.com/shorts/ZdFCO0O78jk"
       }
     ],
     "bottom_5_by_vph": [
       {
+        "title": "Dragonboba_Vt Flip Flop Girl Clip Has Him Cracking Up In A Wild Car Moment",
+        "views_per_hour": 0.0,
+        "views": 0,
+        "age_hours": 1.3,
+        "url": "https://youtube.com/shorts/QD-PHDHCPnw"
+      },
+      {
         "title": "Ohnepixel Hears Chat Say They Really Don't Give A Shit After This",
         "views_per_hour": 0.0,
         "views": 0,
-        "age_hours": 18.3,
+        "age_hours": 20.8,
         "url": "https://youtube.com/shorts/G0pXVKJ3sIo"
       },
       {
         "title": "Bratishkinoff GTA 6 Leap of Faith Has Chat Screaming",
         "views_per_hour": 0.0,
         "views": 0,
-        "age_hours": 19.8,
+        "age_hours": 22.3,
         "url": "https://youtube.com/shorts/zIVp_yWf_Bk"
       },
       {
         "title": "Tminnzy Hits The Bench Press And Won't Stop Yelling \"Squeeze\" \ud83d\ude2d",
         "views_per_hour": 0.0,
         "views": 0,
-        "age_hours": 22.7,
+        "age_hours": 25.3,
         "url": "https://youtube.com/shorts/5s046eQAupM"
       },
       {
         "title": "Marlon makes junior pay for eating junk food",
         "views_per_hour": 0.0,
         "views": 0,
-        "age_hours": 24.3,
+        "age_hours": 26.8,
         "url": "https://youtube.com/shorts/eFh6Z8pcNPI"
-      },
-      {
-        "title": "\u304b\u3057\u308f\u306d\u3053 Nails A Spin You Won't Believe Was Real",
-        "views_per_hour": 0.0,
-        "views": 0,
-        "age_hours": 39.3,
-        "url": "https://youtube.com/shorts/2IaoSTNY5OA"
       }
     ],
     "opening": {
@@ -12698,7 +12692,7 @@
         "title": "Jynxzi Gets Punched And Doesn't Even Survive Six Seconds",
         "average_view_percentage": 93.7,
         "average_view_duration_s": 16.0,
-        "views": 67,
+        "views": 68,
         "url": "https://youtube.com/shorts/kjya12mov0A"
       },
       {
@@ -12721,7 +12715,7 @@
         "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
         "average_view_percentage": 15.6,
         "average_view_duration_s": 7.0,
-        "views": 54,
+        "views": 67,
         "url": "https://youtube.com/shorts/ZdFCO0O78jk"
       },
       {
@@ -12749,7 +12743,7 @@
         "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
         "average_view_percentage": 51.0,
         "average_view_duration_s": 15.0,
-        "views": 727,
+        "views": 729,
         "url": "https://youtube.com/shorts/CQpMuXedtow"
       }
     ],
@@ -12758,10 +12752,10 @@
         "n": 0
       },
       "clip": {
-        "n": 120,
+        "n": 119,
         "n_mature_24h": 116,
         "median_vph": 0.01,
-        "avg_views": 25.6,
+        "avg_views": 25.9,
         "enough_data": true
       },
       "story": {
@@ -12772,10 +12766,10 @@
         "enough_data": false
       },
       "simple_fallback": {
-        "n": 10,
+        "n": 11,
         "n_mature_24h": 9,
         "median_vph": 0.01,
-        "avg_views": 23.2,
+        "avg_views": 24.0,
         "enough_data": false
       },
       "note": "compare only when each arm's n_mature_24h >= 25"
