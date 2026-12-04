@@ -24796,13 +24796,59 @@
       "director_cut": true
     },
     "clip-20261204-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/aryssa614/clip/ClumsyAmusedBurritoKappaClaus--aSGGrU-NWuGkC65",
-      "story_key": null,
-      "streamer": "aryssa614",
+      "url": "https://youtube.com/shorts/yE1A9U_f0FI",
       "title": "Aryssa614: Aryssa Gets Furious After Being Nice Backfires: 'Give Me My Money'",
       "kind": "twitch_clip",
-      "ts": "2026-12-04T12:31:27.225284+00:00",
+      "ts": "2026-12-04T12:31:36.520487+00:00",
+      "uploaded_at": "2026-12-04T12:31:36.520502+00:00",
+      "publish_at": "2026-12-04T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261204-aryssa614-aryssa-gets-furious-after-being-nice-b-70125092",
+        "tiktok": "queued for 2026-12-04T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/aryssa614/clip/ClumsyAmusedBurritoKappaClaus--aSGGrU-NWuGkC65",
+      "streamer": "aryssa614",
+      "series": "argument",
+      "hook": "Being nice cost her real money \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 8391,
+      "banger": 0.45,
+      "cut": {
+        "start": 5.5,
+        "end": 26.18
+      },
+      "director_cut": true
+    },
+    "rejected-betterheadstrongtoothraccattack-ir4_1lrfyixqakb-": {
+      "source_url": "https://www.twitch.tv/bratishkinoff/clip/BetterHeadstrongToothRaccAttack-IR4_1LRFYixQAKB-",
+      "streamer": "bratishkinoff",
+      "title": "\u0432\u043e\u0442 \u0442\u043e\u0442 \u0440\u044b\u043a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Dark game, nothing visible happens, Russ)",
+      "ts": "2026-12-04T12:32:15.452365+00:00"
+    },
+    "rejected-resourcefulfrailredpandauwot-ckdpxtkbo011lule": {
+      "source_url": "https://www.twitch.tv/banda_chosuke/clip/ResourcefulFrailRedpandaUWot-CKDPxTKBo011luLE",
+      "streamer": "\u756a\u7530\u9577\u52a9",
+      "title": "SHOW TIME\u3068\u3044\u3053\u3046\u304b",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (GTA6 inventory menu, no visible event)",
+      "ts": "2026-12-04T12:33:29.055906+00:00"
+    },
+    "clip-20261204-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/punkcafe/clip/BetterSpunkyHornetArgieB8-S8p2EbI7yy7E3FqQ",
+      "story_key": null,
+      "streamer": "punkcafe",
+      "title": "Streamer Punkcafe Gets Wrecked Walking Around A Typical Day In The US",
+      "kind": "twitch_clip",
+      "ts": "2026-12-04T12:37:41.108059+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
