@@ -359,7 +359,28 @@ def shot4():
     lidm = _mat("tub lid", "#E8E2D2", rough=0.4)
     shelf = _mat("lab shelf", "#C4C8CC", rough=0.3, metal=1.0)
     sy = 1.2
-    s.model("wooden_bookshelf_worn", at=(-1.2, 1.4, 0), yaw=180, scale=1.0)
+    # polish 1 (judge: "shows one spider and two tubs ... the 3,000 count is never shown"): the count IS the set. Tall
+    # steel racks along the back wall fill, shelf after shelf, with capped tubs, each a spider in it, while he works;
+    # by the end of the beat the racks are full to the ceiling and read as thousands
+    rack = _mat("rack steel", "#9AA1A8", rough=0.35, metal=1.0); fur = _mat("tarantula fur", FUR, rough=0.95)
+    shelves = (0.12, 0.42, 0.72, 1.02, 1.32, 1.62); racks = ((-2.25, -0.95), (-0.85, 0.45))
+    slots = []
+    for ri, (x0, x1) in enumerate(racks):
+        for x in (x0, x1):
+            K.box("rack upright", (x, 1.28, 0.86), (0.03, 0.03, 1.72), rack, bev=0.004); K.box("rack upright", (x, 1.5, 0.86), (0.03, 0.03, 1.72), rack, bev=0.004)
+        for z in shelves:
+            K.box("rack shelf", ((x0 + x1) / 2, 1.39, z - 0.01), (x1 - x0, 0.26, 0.02), rack, bev=0.004)
+            n = int((x1 - x0 - 0.06) / 0.085)
+            for i in range(n):
+                for row in (1.32, 1.44): slots.append((x0 + 0.06 + i * 0.085, row, z))
+    rnd = random.Random(41)
+    slots.sort(key=lambda q: (-q[2], q[1], q[0]))           # the top shelves fill first, back row then front, left to right: a wave that comes down to him
+    for k, (x, y, z) in enumerate(slots):
+        g = _E(f"stocked tub {k}")
+        K.cyl("rack tub", (0, 0, 0.04), 0.034, 0.08, clear, v=12, bev=0.002, parent=g)
+        K.cyl("rack tub lid", (0, 0, 0.082), 0.036, 0.008, lidm, v=12, bev=0.0, parent=g)
+        K.sph("rack tub spider", (0, 0, 0.012), 0.017, fur, scale=(1.2, 1.2, 0.6), seg=8, ring=5, parent=g)
+        g.location = (x + rnd.uniform(-0.006, 0.006), y, z); s.appear(g, 0.06 + 0.74 * k / len(slots))
     s.model("desk_lamp_arm_01", at=(hp.x - 0.75, hp.y + 0.28, top), yaw=160, scale=0.8)
     for i in range(4):                      # three tubs already done, lids on, each with its spider
         x = hp.x - 0.58 + 0.1 * i; y = hp.y - 0.08
@@ -380,8 +401,8 @@ def shot4():
     walk(s, legs, t0, t1 + 0.14, rate=6.0)
     behind = lambda p: Vector((p.x + 0.07, p.y - 0.01, p.z + 0.03))
     s.handle(stick, [(0.0, "chest"), (t0 - 0.06, behind(start)), (t0, behind(start)), (t1, behind(edge)), (t1 + 0.1, behind(edge) + Vector((0, 0, 0.03))), (0.85, "chest")], side="R", back=0.3, under=None)
-    s.act([(0.02, "look", sp), (0.05, "determined"), (t1 + 0.16, "look", Vector((hp.x - 0.45, hp.y - 0.08, top))), (t1 + 0.2, "face", "wry"), (0.86, "look", "lens"), (0.9, "face", "worried")])
-    s.happens("in a lab, beside a row of lidded clear tubs each holding a tarantula, he uses a thin wooden stick to brush one more tarantula across the bench and into an empty clear tub", _meshes(sp) + _meshes(stick), 0.15, 0.95, moves=_meshes(sp))
+    s.act([(0.02, "look", sp), (0.05, "determined"), (t1 + 0.16, "look", Vector((-1.0, 1.3, 1.3))), (t1 + 0.2, "surprised"), (0.86, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("in a lab, tall steel racks behind him fill shelf after shelf with lidded clear tubs, a tarantula in each, until they reach the ceiling, while at the bench he uses a thin wooden stick to brush one more tarantula into an empty clear tub", _meshes(sp) + _meshes(stick), 0.15, 0.95, moves=_meshes(sp))
     return s.done()
 
 
@@ -410,6 +431,13 @@ def shot5():
     for i in range(6): K.box("cage side bar", (cc.x - cw / 2, cc.y - cd / 2 + cd * (i + 0.5) / 6, ch / 2), (0.006, 0.006, ch), wire, bev=0.0)
     for k in range(3):
         c, _, _ = suitcase(f"seized case {k}", seed=k); c.location = (cc.x - 0.15 + 0.15 * k, cc.y + 0.02, 0.0); c.rotation_euler = (0, 0, RAD(8 * (k - 1)))
+    tape = _mat("evidence tape", "#F2C81B", rough=0.5)
+    for k in range(3):                       # polish 1 (judge: "nothing shows the detention"): each case is sealed in evidence tape
+        x = cc.x - 0.15 + 0.15 * k
+        for z in (0.11, 0.22): K.box("evidence tape band", (x, cc.y + 0.02, z), (0.206, 0.116, 0.022), tape, bev=0.002)
+    # the sting (polish 1, judge: "the ending trails off"): a striped sock left on the cage roof; as he turns away it
+    # bulges and one last tarantula crawls out of it, toward him, on "would you check your socks?"
+    last_sock = sock("left sock", seed=77, rolled=False); last_sock.scale = (1.6,) * 3; last_sock.location = (cc.x + 0.08, cc.y - 0.02, ch + 0.006); last_sock.rotation_euler = (0, 0, RAD(-70))
     tag = _E("evidence tag"); K.box("evidence tag card", (0, 0, 0), (0.05, 0.004, 0.03), _mat("tag yellow", "#E8C21E", rough=0.6), bev=0.002, parent=tag)
     tag.location = (cc.x - 0.15, cc.y - 0.05, 0.33); tag.parent = None
     hinge = _E("cage door hinge"); hinge.rotation_mode = 'XYZ'      # made at the origin: a child made after its parent moved keeps its world place (rev 1-2 drew the door at his feet)
@@ -421,8 +449,21 @@ def shot5():
     edge = lambda t: hinge.matrix_world @ Vector((cw - 0.02, 0, ch * 0.6))
     s.data.reach("L", edge, s.T(0.2), s.T(t_shut + 0.04), lead=0.4, back=0.45)
     s.shake(t_shut, amp=0.006, dur=0.2)
-    s.act([(0.02, "look", hinge), (0.05, "determined"), (t_shut + 0.06, "look", r), (t_shut + 0.1, "face", "wry"), (0.86, "look", "lens"), (0.9, "wry")])
-    s.happens("at an airport gate at night, behind a glass wall a white airliner rolls away into the dark with its lights on; in front of the glass he swings a wire cage door shut on three black suitcases", _meshes(hinge) + _meshes(r)[:4], 0.2, 0.95, moves=_meshes(hinge))
+    t_out = 0.62; bpy.context.view_layer.update()
+    lsp, llegs = tarantula("last tarantula", span=0.17, seed=88); lsp.rotation_mode = 'XYZ'
+    a = last_sock.matrix_world @ Vector((0.05, 0.06, 0.004)); b = Vector((cc.x - 0.12, cc.y - cd / 2 + 0.03, ch + 0.012))
+    yw = math.degrees(math.atan2(-(b - a).x, (b - a).y))
+    s.appear(lsp, t_out)
+    s.move(lsp, [(t_out, tuple(a), (0, 0, yw)), (t_out + 0.22, tuple(b), (0, 0, yw)), (1.0, tuple(b), (0, 0, yw))], ease=False, by="self")
+    walk(s, llegs, t_out, t_out + 0.22, rate=8.0)
+    base = last_sock.location.copy()
+    for f in range(1, s.NF + 1, 2):          # the sock heaves before the spider comes out of it (it moves by itself)
+        tt = (f - 1) / D.FPS; on = s.T(t_out - 0.12) <= tt <= s.T(t_out + 0.04)
+        w = math.sin(tt * 10) if on else 0.0
+        last_sock.scale = (1.0 + 0.08 * abs(w), 1.0, 1.0 + 0.5 * abs(w)); last_sock.location = base + Vector((0, 0, 0.003 * abs(w)))
+        last_sock.keyframe_insert("scale", frame=f); last_sock.keyframe_insert("location", frame=f)
+    s.act([(0.02, "look", hinge), (0.05, "determined"), (t_shut + 0.06, "look", r), (t_shut + 0.1, "face", "wry"), (t_out - 0.06, "look", last_sock), (t_out + 0.04, "surprised"), (t_out + 0.12, "alarmed"), (0.86, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("at an airport gate at night, behind a glass wall a white airliner rolls away into the dark with its lights on; in front of the glass he swings a wire cage door shut on three black suitcases sealed in yellow evidence tape; then a striped sock on the cage roof bulges and one more tarantula crawls out of it toward him", _meshes(hinge) + _meshes(lsp) + _meshes(last_sock), 0.2, 0.95, moves=_meshes(hinge) + _meshes(lsp))
     return s.done()
 
 

@@ -43,6 +43,8 @@ LENS = 24.0
 TANV = 18.0 / LENS                 # half the frame's height at 1 m (scene_kit.camera: a 36 mm vertical sensor)
 TANH = TANV * 9.0 / 16.0           # half its width
 U = K.U
+TITLE_V = 0.70                     # the hook title's lower edge, from the bottom of the frame (see Shot._under_title)
+HEAD_TOP = 2.5                     # the top of his head (his brow and glasses clear, the ears may cross) above his face, in face-to-head-bone-tip lengths: measured on the tarantulas stills 2026-12-04
 ENV_H = 1.5 * U                    # a plate is shot from about 1.5 m: this lens height makes him a grown man in it
 EMOTES = ("happy", "surprised", "alarmed", "sad", "worried", "determined", "wry", "angry")
 GESTURES = ("shrug", "whoa", "wave", "thumbs_up")
@@ -190,7 +192,33 @@ class Shot:
         C.z = max(0.12, C.z)
         self.cam = K.camera(tuple(C), tuple(L), lens=LENS, fstop=11.0)
         self._basis()
+        fv = face_v
+        for _ in range(4):                  # the title would sit on his face: the same shot, his face lower, measured again
+            clear = self._under_title(d, fv)
+            if clear >= fv - 0.005: break
+            fv = clear
+            C, L = compose.frame_data(d, c0, l0, LENS, face_at=(u, fv), height=height, t=0.0, fps=FPS)
+            C.z = max(0.12, C.z)
+            self.cam.location = tuple(C); self.cam.rotation_euler = (L - C).to_track_quat('-Z', 'Y').to_euler(); self.cam.data.dof.focus_distance = (L - C).length
+            self._basis()
+        if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
         return d
+
+    def _under_title(self, d, face_v):
+        """THE TITLE IS NOT ON HIS FACE (judge 2026-12-04 on the tarantulas: "the hook title sits on top of Data's face
+        and glasses"). A story with `hook_text` lays it big at the top of the frame (story/assemble.py, HOOK_TOP 270 px,
+        two lines of 112 pt: down to about TITLE_V of the frame) over shot 1 and the cold-open shot. In those shots his
+        crown must be under it; returns the face_v that puts it there (face_v itself when it already is)."""
+        G = self.G; scr = G.get("SCRIPT") or {}
+        if not str(scr.get("hook_text") or "").strip(): return face_v
+        if G.get("SHOT") not in (1, scr.get("cold_open_shot")): return face_v
+        from bpy_extras.object_utils import world_to_camera_view as w2c
+        bpy.context.view_layer.update()
+        face, crown, _ = compose.data_points(d)
+        sc = bpy.context.scene
+        mv = w2c(sc, self.cam, Vector(face)).y
+        cv = mv + HEAD_TOP * (w2c(sc, self.cam, Vector(crown)).y - mv)       # the head bone stops well inside his big head
+        return face_v if cv <= TITLE_V else max(0.3, face_v - (cv - TITLE_V))
 
     def _basis(self):
         bpy.context.view_layer.update(); M = self.cam.matrix_world
