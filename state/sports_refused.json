@@ -539,6 +539,14 @@
   "n": 1,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/soccer/comments/1yc65tk/sandro_tonali_hugs_the_linesman_after_he_awards": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ycrhe8/simeone_to_lamine_after_grimaldo_fouls_him_yamal": {
+  "n": 2,
+  "why": "not English (English p=0.01, 22% English words)"
+ },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
   "why": "too short: the post runs 12.9s (< 15s)"
