@@ -1,0 +1,362 @@
+{
+ "date": "2026-12-04",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Kirk Herbstreit",
+   "why": "A household-name analyst compares Rodgers and McCarthy to his own divorced parents, and it's candid and funny.",
+   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
+   "upvotes": 7594,
+   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
+   "title": "Kirk Herbstreit Says Rodgers And McCarthy Remind Him Of His Parents' Divorce",
+   "hook": "Herbstreit: Rodgers and McCarthy remind me of my parents \ud83d\udc94",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.3,
+       "reason": "the framer: The play at the line of scrimmage: the Broncos' offensive line and backs bunched in columns 3-5, with the ball carrier to the left.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.3,
+       "t1": 28.13,
+       "reason": "the framer: Three Steelers players in black, one at column 5 and two close together at columns 6-7; the Broncos player at far left is a separate subject.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.13,
+       "t1": 29.33,
+       "reason": "the framer: Steelers defenders around #94 at column 4 and the group at columns 5-6; the players are spread across the whole frame, so this crop is a compromise.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.023,
+      0.0,
+      0.032,
+      0.0,
+      0.023
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Aaron Rodgers Mike McCarthy@4.24",
+     "Aaron Rodgers Mike McCarthy Packers@22.75"
+    ],
+    "cut_in_s": 10.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The divorce line is a great quote, but the picture is random game action that never shows Kirk, Rodgers or McCarthy, and at 22s our hook line is printed over the TV scoreboard."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows unrelated Steelers game footage, and none of the three people is ever on screen.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows unrelated Steelers game footage, and none of the three people is ever on screen."
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Don\u010di\u0107",
+   "why": "Luka tells his side of the scuffle with a fan in his own words.",
+   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
+   "upvotes": 2970,
+   "url": "https://streamable.com/serk22",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
+   "skipped": "same story (brain): repeats 'Luka Doncic Throws An Item At A Fan And Her Husband Fires Back' (2026-11-28, https://youtube.com/shorts/RtqSYBjiXKI)"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Don\u010di\u0107",
+   "why": "An unedited in-person angle shows how fast the fan altercation happened.",
+   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
+   "upvotes": 4160,
+   "url": "https://streamable.com/yhxe1h",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
+   "skipped": "same story (brain): repeats 'Luka Doncic Confronts Fan Who Threw the Ball at the Ref' (2026-11-10, https://youtube.com/shorts/7y_0H1zG6Bc)"
+  },
+  {
+   "sub": "nba",
+   "who": "Victor Wembanyama",
+   "why": "Wemby gives heartfelt praise to a young teammate in his own words.",
+   "post_title": "Victor Wembanyama with some beautiful words for Steph Castle: \u201cHe is so trustworthy, it\u2019s great to have somebody like this. I\u2019m so glad I\u2019m going to get to spend a lot of time with him throughout my c",
+   "upvotes": 2504,
+   "url": "https://streamable.com/d2zgcs",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7nklt/victor_wembanyama_with_some_beautiful_words_for",
+   "title": "Victor Wembanyama Gets Emotional Over Stephon Castle: \"I Hope We Spend Our Careers Together\"",
+   "hook": "Wemby on Castle: day one \ud83e\udd79",
+   "ledger": {
+    "moves": [
+     "zoom@16.43"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 21.9,
+       "reason": "the framer: Wemby at the podium: face and head in columns 4-6, with the hand at his chin and his torso beneath.",
+       "crop": [
+        394,
+        702,
+        506,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.068,
+       0.626
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Victor Wembanyama Stephon Castle Spurs@1.99"
+    ],
+    "cut_in_s": 8.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 82
+   },
+   "video_url": "https://youtube.com/shorts/vhQE6P9ccek",
+   "ok": true,
+   "publish_at": "2026-12-04T02:30:00Z",
+   "seconds": 428,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-victor-wembanyama-gets-emotional-over-stephon-ca-ceb55f8e",
+    "tiktok": "queued for 2026-12-04T02:30:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Lillard calls his shot on Wembanyama in the huddle, then hits the step-back three over him.",
+   "post_title": "[Highlight] Damian Lillard tells his teammates he wants to ISO Victor Wembanyama, and then hits a step back 3 over him in the 4th quarter (with a replay). Multi-broadcast - EN1|EN2|EN3|ES|PT",
+   "upvotes": 1800,
+   "url": "https://streamable.com/jnhecl",
+   "topic": "https://www.reddit.com/r/nba/comments/1y6gr4b/highlight_damian_lillard_tells_his_teammates_he",
+   "title": "Damian Lillard Goes Right At Wembanyama And Hits The Step Back Over Him",
+   "hook": "Dame goes right at Wemby \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@3.13",
+     "hype@3.13(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.87,
+       "reason": "the framer: Dame (red, 0) drives into Wembanyama (white, 5) at the basket, with the ball at the rim",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.87,
+       "t1": 10.03,
+       "reason": "the framer: Dame (red, 0) and a Portland teammate celebrate under the Trail Blazers trophy graphic after the score",
+       "crop": [
+        404,
+        720,
+        118,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.03,
+       "t1": 21.43,
+       "reason": "the framer: Dame (red, 0) with the ball facing Wembanyama (white, 1) and the Spurs defenders at the top of the key",
+       "crop": [
+        404,
+        720,
+        566,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.042,
+      0.0,
+      0.375,
+      0.375,
+      0.243
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/ckR6AoJv9Es",
+   "ok": true,
+   "publish_at": "2026-12-04T14:00:00Z",
+   "seconds": 222,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-damian-lillard-goes-right-at-wembanyama-and-hits-025f3615",
+    "tiktok": "queued for 2026-12-04T14:00:00Z"
+   }
+  },
+  {
+   "sub": "soccer",
+   "who": "Luke Shaw",
+   "why": "A United defender gives a blunt, passionate demand for fight from the team.",
+   "post_title": "Luke Shaw: \"The minimum we have to do is fight. If the football is not good, if we are not playing well, everyone has to give everything. It's what this club deserves, it's what the fans deserve. I ca",
+   "upvotes": 1883,
+   "url": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "A UFC fighter pushes back on Dana White's criticism of his Makhachev fight.",
+   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
+   "upvotes": 898,
+   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
+   "title": "Ian Garry Fires Back At Dana White: Why Trash Your Own Fighters?",
+   "hook": "Ian Garry fires back at Dana White \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "whoa@22.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.89
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Ian Garry Islam Makhachev@2.56",
+     "Dana White UFC@32.68"
+    ],
+    "cut_in_s": 5.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A conference stock photo of strangers is cut into an Ian Garry interview, and Dana's comments are never actually shown \u2014 only a frozen smiling still."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: Garry's rebuttal is real and well framed, but Dana's criticism is never shown and half the screen is a frozen photo of him for 37 seconds, so a stranger hears one side of an argument they never saw start."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Garry's response is real and on topic, but half the frame is a frozen Dana still and the clip never shows what Dana said, so the 'fires back' has nothing to fire back at.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Garry's response is real and on topic, but half the frame is a frozen Dana still and the clip never shows what Dana said, so the 'fires back' has nothing to fire back at."
+  }
+ ],
+ "already_today": 0,
+ "pool": 121,
+ "already_posted": 8,
+ "refused_before": 15,
+ "shipped": 2
+}
