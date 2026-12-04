@@ -15,6 +15,8 @@ from mathutils.bvhtree import BVHTree
 DEPTH = 0.012          # metres: a graze is not a clip; this is deep enough to see on a phone
 DEPTH_SELF = 0.02      # a hand resting on his own coat dents its soft flare a little; a sunk hand is deeper
 GRACE = 2              # frames
+FX = ("dust", "ember", "debris", "smoke", "spark", "splash", "beam", "glow", "mist", "haze", "fog", "rain", "snow", "flame",
+      "steam", "puff", "spray", "light cone", "shaft")   # effects, not things: nothing solid to pass through
 HANDS = ("Mitten", "Thumb", "Forearm")
 GRIPPED = ("sack", "lever", "handle", "grip", "page", "cart")   # the things a shot hands him to hold
 OWN = ("Coat", "Head", "Neck", "Thigh", "Shin")
@@ -96,6 +98,7 @@ def check(data, nf, step=3, name="shot", grips=()):
         # the set: anything near him he must not pass through
         for s in bpy.data.objects:
             if s.type != 'MESH' or s in parts or s.hide_render or s.name.startswith(SKIP) or s.parent == data.arm: continue
+            if any(w in s.name.lower() for w in FX): continue          # dust, sparks, a beam: an effect has no body to pass through
             bb = [s.matrix_world @ Vector(c) for c in s.bound_box]
             if any(min(c[i] for c in bb) > hi[i] or max(c[i] for c in bb) < lo[i] for i in range(3)): continue
             held = any(s.name.startswith(g) or (s.parent and s.parent.name.startswith(g)) for g in grips + GRIPPED)
@@ -117,5 +120,76 @@ def check(data, nf, step=3, name="shot", grips=()):
     for r, fr in sorted(bad.items()):
         fr = sorted(fr)
         print(f"CLIPPING {name}: {r} on {len(fr)} frames (deepest {worst[r] * 100:.1f} cm), frames {fr[:6]}{'...' if len(fr) > 6 else ''}"
+              f" -> {'FAIL' if r in fails else 'within grace'}", flush=True)
+    return not fails
+
+
+PROP_DEPTH = 0.015     # metres: a prop resting on another grazes it; one passing THROUGH sinks deeper than this
+PROP_GRACE = 1         # sampled frames: one sampled frame is a contact, two is a thing going through a thing
+
+
+def _root(o):
+    while o.parent is not None: o = o.parent
+    return o
+
+
+def props(data, nf, step=4, name="shot", allow=()):
+    """PROPS (caaleb, 2026-12-04: "those props were constantly going through each other"): the check above only
+    watches HIM. This one watches every thing that MOVES in the shot (a truck, a door, a held torch, a strap, a man
+    being pulled out of a pipe) and refuses one whose solid body sinks into another solid thing, or another into it,
+    on more than PROP_GRACE sampled frames. Parts of one assembly (a car and its wheels, a sock and the spider in it)
+    share a root and never count against each other; `allow` names pairs a story puts together on purpose, as
+    substrings ("man:pipe")."""
+    sc = bpy.context.scene
+    mine = set(_data_parts(data)) | {data.arm}
+    cand = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o not in mine and o.parent != data.arm
+            and not o.name.startswith(SKIP) and not any(w in o.name.lower() for w in FX)]
+    samples = sorted({1, nf} | set(range(1, nf + 1, max(1, nf // 8))))
+    pose = {}
+    for f in samples:
+        sc.frame_set(f); bpy.context.view_layer.update()
+        for o in cand: pose.setdefault(o, []).append(o.matrix_world.copy())
+    moving = [o for o in cand if any(max(abs(a - b) for ra, rb in zip(m, pose[o][0]) for a, b in zip(ra, rb)) > 1e-4 for m in pose[o][1:])]
+    pairs = [tuple(p.split(":")) for p in allow]
+    bad, worst = {}, {}
+    for f in range(1, nf + 1, step):
+        sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        cache = {}
+
+        def mesh(o):
+            if o not in cache:
+                ws = _world_mesh(o, dg); cache[o] = (ws, _solid(o, ws) if ws[1] else False, None)
+            return cache[o]
+
+        def tree(o):
+            ws, solid, tr = mesh(o)
+            if tr is None and solid: tr = BVHTree.FromPolygons(*ws, all_triangles=False); cache[o] = (ws, solid, tr)
+            return tr
+
+        def box(o):
+            bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+            return [min(c[i] for c in bb) for i in range(3)], [max(c[i] for c in bb) for i in range(3)]
+
+        for m in moving:
+            mlo, mhi = box(m); rm = _root(m)
+            for s in cand:
+                if s is m or _root(s) is rm: continue
+                if s in moving and s.name < m.name: continue          # each moving pair once
+                slo, shi = box(s)
+                if any(slo[i] > mhi[i] or shi[i] < mlo[i] for i in range(3)): continue
+                if any((a in m.name and b in s.name) or (a in s.name and b in m.name) for a, b in pairs): continue
+                hits = []
+                st = tree(s)
+                if st is not None: hits.append((m, s, _inside(mesh(m)[0][0][::3], st, PROP_DEPTH)))
+                mt = tree(m)
+                if mt is not None: hits.append((s, m, _inside(mesh(s)[0][0][::3], mt, PROP_DEPTH)))
+                for a, b, (k, dd) in hits:
+                    if k >= 3:                                  # three points deep inside, not one stray vertex at a seam
+                        key = f"{a.name} into {b.name}"; bad.setdefault(key, set()).add(f); worst[key] = max(worst.get(key, 0), dd)
+    fails = {r for r, fr in bad.items() if len(fr) > PROP_GRACE}
+    if not bad: print(f"PROPS {name}: {len(moving)} moving things, none passes through anything -> OK", flush=True)
+    for r, fr in sorted(bad.items()):
+        fr = sorted(fr)
+        print(f"PROPS {name}: {r} on {len(fr)} frames (deepest {worst[r] * 100:.1f} cm), frames {fr[:6]}{'...' if len(fr) > 6 else ''}"
               f" -> {'FAIL' if r in fails else 'within grace'}", flush=True)
     return not fails

@@ -333,6 +333,18 @@ QUICK = DAILY and bool(os.environ.get("QUICK"))   # a daily shot's look-see: bui
 # The other shards have identical scene geometry and timings.
 skip_advisory = os.environ.get("STAGING") == "on" and os.environ.get("MEASURE_STAGING") == "0"
 FAST = []; _bind = False; _nb = ""
+if os.environ.get("PHYS"):   # THE PHYSICAL GATE (caaleb 2026-12-04: "props were constantly going through each other and data was
+    # freaking [like] the exorcist"): the ship path renders with every measured check REPORTING, so nothing stopped either.
+    # This builds the shot, measures only the body checks plus PROPS, STRICT, and exits: daily/physical.py runs it on every
+    # shot before a ship push, and data3d_ship.yml's `physical` job runs it before a frame renders.
+    import anatomy, clipping, twitch, steady
+    _ph = {"ANATOMY": anatomy.check(data, NF, name=f"shot {SHOT}"),
+           "CLIPPING": clipping.check(data, NF, name=f"shot {SHOT}", grips=S.get("grips", ())),
+           "PROPS": clipping.props(data, NF, name=f"shot {SHOT}", allow=S.get("touch", ())),
+           "TWITCH": twitch.check(data, NF, name=f"shot {SHOT}"),
+           "STEADY": steady.check(data, NF, name=f"shot {SHOT}")}
+    print(f"PHYSICAL shot {SHOT}: " + " ".join(f"{k}={'OK' if v else 'FAIL'}" for k, v in _ph.items()), flush=True)
+    sys.exit(0 if all(_ph.values()) else 3)
 import staging, compose
 if not QUICK and not skip_advisory:
     import staging    # the filmmaker's check: his face to the lens, big enough to read, MEASURED before a frame renders

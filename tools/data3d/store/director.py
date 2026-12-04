@@ -599,4 +599,5 @@ class Shot:
         fl = self._float_props()
         print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
         return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,
-                    boxes=[], conseq=self.conseq, no_blur=False)
+                    boxes=[], conseq=self.conseq, no_blur=False,
+                    touch=tuple(getattr(self, "touch", ())))      # pairs a story puts INTO each other on purpose (clipping.props)

@@ -59,6 +59,17 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 4. **Shots.** `stories/<slug>/shots.py` with `store/director.py`. The grammar that passes (280 verdicts audited
    2026-11-27): HE does the thing (s.handle) or it happens to him; one locked lens; three props at most; the event beside him, big.
    Look at each: `STORY=<slug> SHOT=n QUICK=1 KEYS=4 python -I store/shots.py /tmp/out 6 30` (four stills, 20 s).
+   **Then MEASURE each: `STORY=<slug> SHOT=n PHYS=1 python -I store/shots.py /tmp/out 6 30` (about 4 minutes; exit 0
+   is a pass).** caaleb, 2026-12-04, of the day's shorts: *"props were constantly going through each other and data was
+   freaking [like] the exorcist"*. The ship workflow used to render with every measured check reporting and nothing
+   stopping, so the checks named all of it in the log and the video went out anyway. Now `data3d_ship.yml`'s
+   `physical` job runs exactly this, STRICT, before a frame renders: CLIPPING (him through anything), PROPS (a moving
+   thing through any solid thing; `s.touch = ("a:b",)` names a pair a story puts INTO each other on purpose, like a
+   man inside a pipe in a wall), ANATOMY, TWITCH (whip, FLUID, REACH) and STEADY. What it fails on, and the fix that
+   works: a hand job beyond his reach (REACH: bring the thing to him, a world point within ~0.8 of his arm, never 45 cm
+   behind his hand line); anything on the floor (he cannot bend: raise it to hand height); an emote word as a body
+   act mid-shot ("alarmed" swings his arms: use ("face", "alarmed")); a thing he holds at "chest" (sinks into his coat:
+   use "show"); a prop that rotates into the wall it is hinged on (swing it away from the wall).
    The showrunner held the first daily short (spacejunk, 44) mainly as `decorative_mascot`: Data stood beside the
    event. In every beat HE does the thing or it happens TO him (he catches it, carries it, dodges it), and every prop
    is the story's own, never set dressing. The second (built world, 57) was held for the same thing, because the

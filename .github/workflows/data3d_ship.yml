@@ -6,7 +6,9 @@ name: Data 3D short - SHIP at the deadline (render the best take in full, assemb
 #
 #   - it runs only for a story ship.py says may ship: every shot has passed the panel once or has been judged
 #     ship.CAP (3) times, or the story was born in the daily pipeline ("pipeline": "daily"), which bounds its own looks;
-#   - it renders every shot at the code as it stands, with the measured checks REPORTING (STAGING=on, CLIPPING=report):
+#   - first, the `physical` job measures every shot STRICT for clipping, props through props, anatomy, twitch and
+#     steady (2026-12-04); one failing shot stops the run before a frame renders;
+#   - it renders every shot at the code as it stands, with the other measured checks REPORTING (STAGING=on, CLIPPING=report):
 #     what they find is in the log, and they stop nothing. Only a shot that does not build stops the run;
 #   - the assembled short is uploaded as a CI artifact before review, then delivered to preview-renders under
 #     data3d/<story>/. A bounded preview review is attached when available. Posting is
@@ -152,9 +154,49 @@ jobs:
           PYVALIDATE
           python tools/data3d/store/render_plan.py plan
 
+  physical:
+    # THE PHYSICAL GATE (caaleb 2026-12-04: "props were constantly going through each other and data was freaking [like]
+    # the exorcist"). The frames below render with the measured checks REPORTING; these five never report, they STOP:
+    # anything of him or of a moving prop passing through anything (CLIPPING, PROPS), a joint no body bends (ANATOMY),
+    # a whip, a wing or a hand short of its job (TWITCH: FLUID, REACH), a head that whips or a face that flickers (STEADY).
+    # One shot that fails stops the render: no frame is spent on a take with those in it (shots.py PHYS=1, exit 3).
+    needs: [cfg, narrate]
+    if: ${{ !cancelled() && needs.cfg.result == 'success' && (needs.narrate.result == 'success' || needs.narrate.result == 'skipped') }}
+    name: physical s${{ matrix.shot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.cfg.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Deps
+        run: |
+          timeout 240 sudo apt-get install -y -q --no-download libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 \
+            || timeout 300 sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 || true
+          pip install -q bpy==5.0.0 numpy==1.26.4 pillow
+          sha=$(git ls-remote --exit-code origin refs/heads/data3d-assets | cut -f1)
+          git fetch -q --depth 1 origin "$sha" && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache
+      - name: Measure the shot, strict
+        env:
+          LOOK: NYC
+          PHYS: '1'
+          STORY: ${{ needs.cfg.outputs.story }}
+          SHOT: ${{ matrix.shot }}
+        run: |
+          cd tools/data3d/store
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" python -I shots.py "$RUNNER_TEMP/phys" 6 30 2>&1 | grep -E "^(PHYSICAL|ANATOMY|CLIPPING|PROPS|TWITCH shot [0-9]+:|FLUID|REACH|STEADY|FLOAT|Traceback|[A-Za-z]*Error)" ; rc=${PIPESTATUS[0]}
+          [ "$rc" = 0 ] || { echo "::error::shot ${{ matrix.shot }} fails the physical gate (exit $rc): fix the shot, never the gate"; exit 1; }
+
   frames:
-    needs: [cfg, plan]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: [cfg, plan, physical]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.physical.result == 'success' }}
     name: frames s${{ matrix.shot }} ${{ matrix.part }}/${{ matrix.parts }}${{ matrix.reuse_run != '' && ' (copied)' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
