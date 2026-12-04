@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 616,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 620,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 20.667,
+ "bytes": 16148846,
+ "last_word_s": 19.751,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A man got stuck in an eighteen inch drain pipe for three days.",
+  "Police think he crawled in from a canal beside the train tracks, twenty feet into the dark.",
+  "But he couldn't free himself, so he lay in there screaming for help.",
+  "So when someone heard him, police shut down the train tracks while firefighters went to work.",
+  "After two hours, they pulled him out the way he went in. Would you have crawled in?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.386167
+  ],
+  [
+   5.386167,
+   9.273917
+  ],
+  [
+   9.273917,
+   12.587209000000001
+  ],
+  [
+   12.587209000000001,
+   16.144459
+  ],
+  [
+   16.144459,
+   19.887167
+  ]
+ ]
+}

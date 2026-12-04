@@ -1,0 +1,111 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg1:start/seg1:end: Data just stands by a blank wall next to a hydrant while 'HELP!' text floats beside his head. There is no pipe, no trapped man and no action, so the screaming beat has no setup->action->payoff.",
+    "unreadable: seg0:start/seg0:end: a sign in the top-right corner is cut off by the frame edge and shows only '20'. In seg1:end the second 'HELP!' overlaps Data's head in pale yellow on teal and is hard to read on a phone."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is a consistent in-house 3D set (rail crossing, culvert with an 18 IN sign, wall, rescue scene). No stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg1:start/seg1:end: Data just stands by a blank wall next to a hydrant while 'HELP!' text floats beside his head. There is no pipe, no trapped man and no action, so the screaming beat has no setup->action->payoff."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a bare number on a background. The '18 IN' sign in hook@1.5 sits on a modeled culvert."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Motion runs through every segment (the flashlight beam grows from seg0:start to seg0:end, and the crossing arm and train move in seg2)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Measured dark_fraction is 0.0, and the frames are filled with set dressing. seg1 is sparse but not a void."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "seg0:start/seg0:end: a sign in the top-right corner is cut off by the frame edge and shows only '20'. In seg1:end the second 'HELP!' overlaps Data's head in pale yellow on teal and is hard to read on a phone."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 62
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.141,
+    "effective_fps": 20.6,
+    "max_dup_run": 9,
+    "measured": true,
+    "frozen_ratio": 0.022,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.42,
+    "max_dup_at_s": 1.54,
+    "duration_s": 20.67
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg1:start-end: Data stands beside a plain wall, hydrant and fence. There is no pipe and no man, and two floating 'HELP!' words, one overlapping his head, carry the whole beat.",
+    "root_cause": "The scene dropped the story's subject (a man wedged in an 18-inch pipe) and fell back on a generic Data-plus-text-callout set, so nothing shows the trap or why he can't get free.",
+    "repair_goal": "Redraw seg1 as a cutaway of the 18-inch pipe underground with the man wedged inside, arms pinned and no room to turn. Have Data at the pipe mouth straining to pull on his ankles, then getting nothing, while sound lines travel up the pipe and fade before they reach the surface. Keep any text off Data and inside the frame."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Data shines a flashlight into a culvert under the tracks and the beam lengthens. It is a real invented form, but the pipe is empty and the twenty feet is never measured out."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Generic wall set with floating HELP! text. There is no pipe and no trapped man, so it could be any story."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Data presses the crossing button, the arm drops and the train is held. It reads as 'tracks shut down', but it reuses the hook's set."
+    }
+  ],
+  "one_line": "The story's central image, a man wedged in an 18-inch pipe, never appears until the rescue, and the screaming beat is Data standing by a wall with floating text.",
+  "problems": [
+    "seg1 has no pipe and no trapped man; Data stands still beside a wall while 'HELP!' text floats next to him, and one 'HELP!' overlaps his head.",
+    "The hook opens on a rail-crossing button press instead of the shocking image of a man stuck in a narrow pipe, and the first frame doesn't read as 'stuck in a pipe'.",
+    "seg2 reuses the hook's crossing set, so the video repeats its opening scene.",
+    "seg0's culvert is empty; 'twenty feet into the dark' is never shown as a distance.",
+    "A sign in the top-right corner of seg0 is cut off by the frame edge ('20')."
+  ],
+  "fixes": [
+    "Redraw seg1 as a pipe cutaway: the man wedged inside, Data at the mouth failing to pull him out, and the HELP cries fading before they reach the surface.",
+    "Open the hook on the finished picture of the man jammed in the 18-inch pipe, with the 18 IN gauge on the pipe and a day counter beside it.",
+    "In seg0, show twenty feet as a distance: the flashlight beam reaches the man's boots far down the pipe, with a length marker along it.",
+    "Give seg2 its own shot (the train stopped above the culvert, firefighters cutting in) instead of reusing the hook set.",
+    "Keep all signs inside the frame and all text off the mascot."
+  ]
+}
