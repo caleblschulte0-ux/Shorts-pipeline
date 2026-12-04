@@ -160,6 +160,26 @@ def rollup_door(name, w, h, col="#8E9AA4", seed=0):
     return root, sl
 
 
+def person(name, shirt, skin="#C99A7A", hair="#2A1C14"):
+    """a passenger, standing, arms by the sides; the origin is at the feet"""
+    root = _E(name)
+    sh = _mat(f"shirt {shirt}", shirt, rough=0.8); sk = _mat(f"skin {skin}", skin, rough=0.6); hr = _mat(f"hair {hair}", hair, rough=0.7); tr = _mat("trousers", "#2B2F3A", rough=0.8)
+    for sx in (-1, 1): K.cyl(name + " leg", (sx * 0.07, 0, 0.24), 0.055, 0.48, tr, parent=root, v=12)
+    K.box(name + " body", (0, 0, 0.7), (0.3, 0.17, 0.46), sh, bev=0.06, parent=root)
+    K.sph(name + " head", (0, 0, 1.06), 0.11, sk, parent=root, seg=20, ring=12)
+    K.sph(name + " hair", (0, 0.02, 1.11), 0.11, hr, scale=(1.02, 1.0, 0.75), parent=root, seg=20, ring=12)
+    for sx in (-1, 1):
+        K.cyl(name + " arm", (sx * 0.19, 0, 0.7), 0.04, 0.44, sh, parent=root, v=12)
+        K.sph(name + " hand", (sx * 0.19, 0, 0.46), 0.045, sk, parent=root, seg=12, ring=8)
+    return root
+
+
+def mask(root, name, z=1.06):
+    """a black knit ski mask over a person's head, eye slot and all"""
+    K.sph(name + " mask", (0, 0, z + 0.01), 0.118, _mat("ski mask black", "#121214", rough=0.95), scale=(1.0, 1.0, 1.08), parent=root, seg=20, ring=12)
+    K.box(name + " eye slot", (0, -0.112, z + 0.02), (0.13, 0.02, 0.035), _mat("skin slot", "#C99A7A", rough=0.6), bev=0.008, parent=root)
+
+
 # ---------------------------------------------------------------------------------------------------------- the shots
 def shot1():
     """the stockroom before dawn, grey steel shelves of sealed card boxes down both sides, a roll-up steel door in the
@@ -185,6 +205,7 @@ def shot1():
     sh_l, bx_l = shelving("left shelves", (-1.15, y1 - 0.3, 0), yaw=0, w=2.4, d=0.45, h=1.6, fill=[0.9, 0.8, 0.9, 0.7], seed=1)
     sh_r, bx_r = shelving("right shelves", (2.35, y1 - 1.3, 0), yaw=-90, w=1.6, d=0.45, h=1.6, fill=[0.8, 0.9, 0.6, 0.9], seed=2)
     sh_m, bx_m = shelving("near shelves", (-1.6, 0.6, 0), yaw=90, w=1.6, d=0.45, h=1.6, fill=[0.9, 0.9, 0.8, 0.9], seed=3)
+    sh_f, bx_f = shelving("front shelves", (-0.95, 0.35, 0), yaw=90, w=1.2, d=0.45, h=1.6, fill=[0.9, 1.0, 0.9, 1.0], seed=5)
     s.model("cardboard_box_01", at=(-0.9, 1.2, 0), yaw=20, scale=0.9); s.model("cardboard_box_01", at=(-0.75, 1.3, 0.32), yaw=-10, scale=0.8)
     s.model("wooden_crate_01", at=(-1.2, -0.6, 0), yaw=35, scale=0.8); s.model("plastic_broom", at=(2.5, 1.5, 0), yaw=-30, scale=1.0)
     K.box("floor line", (0.9, 0.5, 0.002), (0.06, 3.5, 0.004), _mat("floor paint yellow", "#E0B21C", rough=0.6), bev=0.0)
@@ -210,7 +231,7 @@ def shot1():
     rnd = random.Random(9)
     for row in bx_l[1:]:                                       # the jolt shakes the boxes nearest the door off the back shelves
         for b in row[-4:]:
-            bpy.context.view_layer.update(); p = b.matrix_world.translation.copy()
+            bpy.context.view_layer.update(); mw = b.matrix_world.copy(); b.parent = None; b.matrix_world = mw; p = mw.translation.copy()
             t0 = t_hit + 0.03 + rnd.uniform(0, 0.08)
             s.fall(b, tuple(p), (p.x + rnd.uniform(-0.3, 0.3), p.y - 0.4 - rnd.uniform(0, 0.5), 0.0), t0, t0 + 0.12, spin=(rnd.uniform(-160, 160), rnd.uniform(-90, 90), rnd.uniform(-90, 90)), bounce=0.04)
     s.act([(0.0, "look", r), (0.02, "worried"), (t_hit - 0.02, "alarmed"), (t_hit + 0.01, "whoa"), (t_hit + 0.02, "step", (-0.12, -0.25)), (0.5, "look", r), (0.62, "face", "alarmed"), (0.8, "look", "lens"), (0.84, "face", "surprised")])
@@ -235,7 +256,7 @@ def shot2():
     s.model("metal_trash_can", at=(-1.4, 5.2, 0), yaw=20, scale=0.9)
     s.model("exterior_aircon_unit", at=(2.6, 5.5, 0), yaw=180, scale=1.0)
     hp = s.hand_point("R", "out", 0.0)
-    tr = pickup("getaway pickup", seed=7, load=1); r = tr["root"]
+    tr = pickup("getaway pickup", seed=7, load=2); r = tr["root"]
     _put(r, (hp.x + 0.62, 1.75, 0), yaw=180)                    # tail toward the lens, its near bed wall just past his right hand
     lp = s.hand_point("R", (0.25, 0.75, -0.95), 0.0)
     stk = _E("doorway stack"); K.box("stack pallet", (0, 0, 0.06), (0.5, 0.4, 0.12), FX.ph_mat("weathered_planks", scale=0.4, name="pallet wood"), bev=0.01, parent=stk)
@@ -251,8 +272,13 @@ def shot2():
         dest = r.matrix_world @ Vector((0.3 - 0.28 * (k % 2), 1.25 - 0.32 * k, 0.62))
         _put(tb, tuple(top), yaw=0)
         if k: s.appear(tb, t0 - 0.03)
-        s.handle(tb, [(t0, top), (t0 + 0.08, "chest"), (t0 + 0.15, (0.3, 0.7, 0.2)), (t1, dest)], back=0.25, weight=0.5)
+        s.handle(tb, [(t0, top), (t0 + 0.08, (0.5, 0.2, -0.45)), (t0 + 0.15, (0.35, 0.7, 0.0)), (t1, dest)], back=0.25, weight=0.5)
         loads.append(tb)
+    bpy.context.view_layer.update()
+    th = person("second thief", "#1E2126", skin="#C99A7A"); mask(th, "second thief")
+    tp = r.matrix_world @ Vector((tr["W"] / 2 + 0.35, 0.2, 0.0)); _put(th, (tp.x + 0.25, tp.y + 0.4, 0), yaw=_to_lens(s, tp) + 70, scale=0.82)
+    tt = tote("thief tub", col="#4B4F55", seed=33); tt.parent = th; tt.location = (0.0, -0.2, 0.5); tt.rotation_euler = (0, 0, 0)
+    s.move(th, [(0.0, (tp.x + 0.25, tp.y + 1.2, 0), (0, 0, _to_lens(s, tp) + 160)), (0.5, (tp.x + 0.25, tp.y + 0.1, 0), (0, 0, _to_lens(s, tp) + 160)), (1.0, (tp.x + 0.25, tp.y - 0.3, 0), (0, 0, _to_lens(s, tp) + 160))], by="self")
     s.act([(0.0, "look", loads[0]), (0.03, "determined"), (0.2, "look", bed), (0.36, "look", loads[1]), (0.5, "look", bed), (0.66, "look", loads[2]), (0.8, "look", bed), (0.9, "look", "lens"), (0.92, "face", "wry")])
     s.happens("in a dawn alley behind a brick shop, a black pickup is backed up with sealed card boxes already in its bed; he lifts a plastic tub full of card boxes off a crate, carries it and swings it over the side into the bed, then a second and a third, until the bed is heaped", [r] + loads, 0.03, 0.95, moves=loads)
     return s.done()
@@ -275,7 +301,13 @@ def shot3():
         K.box(n, loc, size, wall, bev=0.0)
     K.box("dark inside", ((da + db) / 2, wy + 0.4, dh / 2), (db - da, 0.05, dh), _mat("stockroom dark", "#14161A", rough=0.9), bev=0.0)
     for x in (da, db): K.box("guide", (x, wy - 0.02, dh / 2), (0.05, 0.06, dh), _mat("guide steel", "#5C6268", rough=0.4, metal=0.8), bev=0.006)
-    door, slats = rollup_door("bent door", db - da - 0.04, dh, col="#9AA6AE", seed=8)
+    door, slats = rollup_door("bent door", db - da - 0.04, dh, col="#E8E2D2", seed=8)
+    cal = _E("wall calendar"); K.box("calendar page", (0, 0, 0), (0.42, 0.01, 0.34), _mat("calendar paper", "#F7F5EE", rough=0.7), bev=0.004, parent=cal)
+    K.box("calendar band", (0, -0.006, 0.12), (0.42, 0.004, 0.1), _mat("calendar red band", "#C8322A", rough=0.6), bev=0.0, parent=cal)
+    K.text("calendar month", "AUGUST", (0, -0.01, 0.12), 0.07, (RAD(90), 0, 0), _mat("calendar white ink", "#FFFFFF", rough=0.6), extrude=0.001, parent=cal)
+    for i in range(4):
+        for j in range(5): K.box("calendar day", (-0.16 + 0.08 * j, -0.006, 0.02 - 0.055 * i), (0.06, 0.003, 0.04), _mat("day grey", "#D4D0C6", rough=0.7), bev=0.0, parent=cal)
+    _put(cal, (da - 0.45, wy - 0.01, 1.05))
     hl = ((da + db) / 2, wy - 0.05, 0.0); hinge = _E("door foot", loc=hl)
     door.parent = hinge; door.location = (0, 0, 0)
     for k, o in enumerate(slats):                                # the August dent: the lower slats bowed out toward him
@@ -321,17 +353,21 @@ def shot4():
     stand = _E("magnifier")
     steel = _mat("arm steel", "#2A2D31", rough=0.35, metal=0.9)
     held = s.hand_point("R", (0.75, -0.12, 0.0), 0.3)
-    lens_c = held + (s.C - held).normalized() * 0.2 + Vector((0.0, 0.0, -0.03))
+    lens_c = held + (s.C - held).normalized() * 0.16 + Vector((0.0, 0.0, -0.09))
     base = Vector((dx - 0.5, dy + 0.2, dz))
     K.box("mag clamp", tuple(base + Vector((0, 0, 0.03))), (0.06, 0.08, 0.06), steel, bev=0.008, parent=stand)
     elbow = base + Vector((0.1, -0.05, 0.42))
     K.capsule("mag rod 1", tuple(base + Vector((0, 0, 0.06))), tuple(elbow), 0.012, steel, parent=stand)
     K.capsule("mag rod 2", tuple(elbow), tuple(lens_c + Vector((-0.12, 0.02, 0.06))), 0.012, steel, parent=stand)
     yaw = _to_lens(s, lens_c)
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.155, minor_radius=0.014, major_segments=48, minor_segments=12, location=tuple(lens_c), rotation=(RAD(90), 0, RAD(yaw)))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.12, minor_radius=0.014, major_segments=48, minor_segments=12, location=tuple(lens_c), rotation=(RAD(90), 0, RAD(yaw)))
     ring = bpy.context.active_object; ring.name = "mag ring"; ring.data.materials.append(_mat("ring black", "#141414", rough=0.4))
     for pg in ring.data.polygons: pg.use_smooth = True
-    gl = K.cyl("mag glass", tuple(lens_c), 0.15, 0.012, wrap_mat(), rot=(RAD(90), 0, RAD(yaw)), v=48, bev=0.0, parent=stand)
+    gl = K.cyl("mag glass", tuple(lens_c), 0.115, 0.012, wrap_mat(), rot=(RAD(90), 0, RAD(yaw)), v=48, bev=0.0, parent=stand)
+    note = _E("loss note"); K.box("note paper", (0, 0, 0), (0.34, 0.24, 0.003), _mat("note paper", "#F4F0E2", rough=0.7), bev=0.0, parent=note)
+    K.text("note sum", "-$50,000", (0, 0.0, 0.003), 0.07, (0, 0, 0), _mat("note ink", "#B01818", rough=0.6), extrude=0.001, parent=note)
+    _put(note, (dx + 0.05, dy - 0.12, dz + 0.002), yaw=_to_lens(s, (dx, dy, dz)) - 180 + 180)
+    note.rotation_euler = (RAD(-60), 0, RAD(_to_lens(s, (dx, dy, dz))))
     box = card_box("checked box", "#F2C230", s=1.2, seed=77)
     bpy.context.view_layer.update()
     s.handle(box, [(0.0, Vector((dx - 0.05, dy - 0.05, dz))), (0.12, "chest"), (0.24, (0.75, -0.12, 0.0)), (0.86, (0.75, -0.12, 0.0)), (1.0, (0.75, -0.12, 0.0))], back=None)
@@ -358,8 +394,12 @@ def shot5():
     wy = pc.y + 1.6
     wall = FX.ph_mat("red_brick_03", scale=1.0, tint="#8A6458", name="night brick")
     K.box("shop wall", (0.5, wy + 0.1, 1.4), (9.0, 0.2, 2.8), wall, bev=0.0)
-    door, _ = rollup_door("patched door", 1.6, 1.3, col="#7D8890", seed=13); _put(door, (pc.x + 0.2, wy - 0.02, 0))
-    K.box("patch plate", (pc.x + 0.5, wy - 0.06, 0.45), (0.7, 0.02, 0.5), FX.ph_mat("rust_coarse_01", scale=0.3, name="patch steel"), bev=0.005)
+    ply = FX.ph_mat("weathered_planks", scale=0.5, tint="#C9A57A", name="plywood boards")
+    for k in range(4): K.box("board over door", (pc.x + 0.2, wy - 0.03, 0.17 + 0.33 * k), (1.7, 0.03, 0.3), ply, bev=0.004)
+    K.box("cross board", (pc.x + 0.2, wy - 0.06, 0.65), (1.9, 0.03, 0.18), ply, bev=0.004).rotation_euler = (0, RAD(32), 0)
+    gd = person("night guard", "#2E3B52"); K.box("guard vest", (0, -0.002, 0.72), (0.31, 0.18, 0.3), _mat("hi vis", "#D8F02A", rough=0.6, emit=0.2), bev=0.05, parent=gd)
+    _put(gd, (pc.x + 1.5, wy - 0.9, 0), yaw=_to_lens(s, (pc.x + 1.5, wy - 0.9, 0)) - 30, scale=0.85)
+    s.glow(Vector((pc.x + 1.3, wy - 1.1, 0.4)), power=25.0, col=(1.0, 0.95, 0.8), r=0.05, name="guard torch")
     yl = FX.ph_mat("rusty_painted_metal", scale=0.4, tint="#F2C21B", name="post yellow", paint=True)
     posts = []
     for k, x in enumerate((-0.9, -0.3, 0.3, 0.9)):
@@ -369,12 +409,12 @@ def shot5():
         for z in (0.55, 0.65): K.cyl("post band", (p.x, p.y, z), 0.072, 0.04, _mat("post black band", "#151515", rough=0.5), v=24, bev=0.0)
     s.model("flood_lights", at=(pc.x - 1.8, wy - 0.3, 0), yaw=160, scale=1.0)
     s.glow(Vector((pc.x - 0.6, pc.y - 0.6, 1.8)), power=160.0, col=(1.0, 0.97, 0.9), r=0.3, name="flood")
-    s.model("plastic_monobloc_chair_01", at=(pc.x + 1.6, wy - 0.8, 0), yaw=200, scale=1.0)
+    s.model("plastic_monobloc_chair_01", at=(pc.x + 2.2, wy - 0.7, 0), yaw=200, scale=1.0)
     hh = _E("hammer in his hand"); hm = _E("sledgehammer"); hm.rotation_mode = 'XYZ'
     wood = FX.ph_mat("wood_floor", scale=0.2, tint="#A07A50", name="hammer handle wood")
     K.capsule("hammer handle", (0, 0, -0.08), (0, 0, 0.42), 0.018, wood, parent=hm, seg=12)
     K.box("hammer head", (0, 0, 0.46), (0.2, 0.085, 0.085), _mat("hammer steel", "#3C3F44", rough=0.35, metal=0.9), bev=0.012, parent=hm)
-    hits = [0.3, 0.5, 0.7]; up_, dn_ = (0.2, 0.55, 0.8), (0.3, 0.85, 0.05)
+    hits = [0.3, 0.5, 0.7]; up_, dn_ = (0.2, 0.55, 1.0), (0.3, 0.85, 0.4)
     rk = [(0.0, (0, 0, 0), (0, 10, 0))]; hk = [(0.0, (0.5, 0.6, -0.3))]
     for t in hits:
         rk += [(t - 0.1, (0, 0, 0), (0, -35, 0)), (t, (0, 0, 0), (0, 95, 0)), (t + 0.05, (0, 0, 0), (0, 95, 0))]
@@ -391,7 +431,7 @@ def shot5():
     for z in (L0 * 0.65, L0 * 0.78): K.cyl("new post band", (0, 0, z), 0.072, 0.04, _mat("post black band", "#151515", rough=0.5), v=24, bev=0.0, parent=post)
     post.location = (pc.x, pc.y, 0.0)
     for k in range(6): K.box("dug soil", (pc.x + 0.13 * math.cos(k), pc.y + 0.13 * math.sin(k), 0.015), (0.06, 0.05, 0.03), _mat("dug dirt", "#4A3A2C", rough=0.95), bev=0.01)
-    sink = [0.0, 0.07, 0.14, 0.21]
+    sink = [0.0, 0.05, 0.1, 0.15]
     s.move(post, [(0.0, (pc.x, pc.y, 0.0), None)] + sum(([(t - 0.005, (pc.x, pc.y, -sink[i]), None), (t + 0.02, (pc.x, pc.y, -sink[i + 1]), None)] for i, t in enumerate(hits)), []) + [(1.0, (pc.x, pc.y, -sink[3]), None)], ease=False, by="hand")
     cap = Vector((pc.x, pc.y, top0 + 0.03))
     for i, t in enumerate(hits):
