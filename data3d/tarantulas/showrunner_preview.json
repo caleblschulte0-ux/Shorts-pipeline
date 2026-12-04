@@ -1,12 +1,12 @@
 {
-  "score": 61,
-  "verdict": "block",
+  "score": 70,
+  "verdict": "ship",
   "dimensions": {
-    "hook": 2,
+    "hook": 3,
     "data_demo": 2,
     "mascot": 3,
     "craft": 2,
-    "pace": 1,
+    "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is the same 3D set: airport check table, suitcases, striped socks, tubs and a cage (hook@0.3, seg0:mid, seg2:mid, payoff@-1.8). Nothing is off-topic."
+      "evidence": "All frames are consistent 3D renders on topic: socks, a tarantula, suitcases, tubs, a cage and cash (hook@0.8, seg1:end, payoff@-1.8)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data does real things: he hauls a suitcase off the table (seg0:end) and brushes a tarantula into a tub with a stick (seg2:start, seg2:mid). He only reacts in seg1 and in the payoff."
+      "evidence": "Data does each bit himself. He pulls a tarantula out of a striped sock (hook@1.5-2.2), lifts a suitcase off the belt (seg0:end), holds a spider (seg1:end) and brushes a spider into a tub with a stick (seg2:start-mid)."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a plain background. The hook title sits over a full scene (hook@0.3)."
+      "evidence": "No beat is a number on a plain background. The only big number is the '3,000 TARANTULAS IN HIS SOCKS' title over the live scene in the hook."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest static stretch is 0.0s. Things keep moving, though seg1:start to seg1:end is nearly the same shot of Data talking behind a monitor."
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4 samples. seg0 start to end is mostly Data standing by the suitcases, but he does move one of them."
     },
     "empty_void": {
       "present": false,
-      "evidence": "The frame is filled with set dressing in every shot (seg0:mid airport hall, seg2:mid shelves of tubs). Dark fraction is 0.0."
+      "evidence": "Every frame uses full-bleed set dressing: a shelved storeroom, an airport security belt, a lab bench with tubs, and an airport window with a plane. dark_fraction is 0.0."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The hook title and captions are white text with a heavy black outline, readable on a phone. In hook@0.3 the caption 'AIRPORT GUARDS IN' sits across Data's glasses frame but still reads."
+      "evidence": "All captions are bold white with a black outline. The hook title sits over Data's head at hook@0.3 but still reads, and 'OF SOCKS PACKED' at seg1:mid is clear."
     }
   },
   "motion": {
@@ -45,63 +45,63 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.033,
-    "effective_fps": 23.2,
+    "duplicate_ratio": 0.023,
+    "effective_fps": 23.5,
     "max_dup_run": 6,
     "measured": true,
-    "frozen_ratio": 0.014,
-    "frozen_fps": 23.7,
+    "frozen_ratio": 0.007,
+    "frozen_fps": 23.8,
     "max_frozen_run": 4,
-    "judder_ratio": 0.004,
-    "judder_fps": 23.9,
-    "held_s": 0.38,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.21,
     "max_dup_at_s": 7.17,
     "duration_s": 23.71
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "claim_not_shown",
-    "visible_evidence": "seg1:start, seg1:mid and seg1:end are the hook's set again: Data talks behind a monitor over a tray of striped socks. The narration says 'some of the socks were moving', but no sock moves or wriggles across the three frames. Only one tiny orange spider is visible among the socks (seg1:start).",
-    "root_cause": "The beat reuses the hook's set with Data reacting. The surprise in the line (socks that move) was never animated, so the picture shows nothing the caption doesn't already say.",
-    "repair_goal": "Make the socks the action. Data unrolls a sock in his own hands, a few socks in the tray twitch and bulge, and hairy legs poke out of one he is holding. Show a different angle from the hook so the beat doesn't repeat it."
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "number_not_demonstrated",
+    "visible_evidence": "The narration says 'counted more than three thousand', but seg2:start-mid shows ONE spider and ONE tub lid being brushed. At seg2:end the spider is gone and Data stands idle with an empty lid. The shelves of tubs behind him are small, blurred background.",
+    "root_cause": "The scene acts out one unit of the process and never scales up to the headline quantity. The video's only number is never made physical, so the payoff beat lands on an idle pose.",
+    "repair_goal": "Make the count the hero. As Data brushes spiders into tubs, the tubs stack and multiply across the bench and up the shelves, and the camera pulls back to reveal a wall of thousands of filled tubs around him by seg2:end. Show one readout, 3,000, that lands by the end of the beat."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 2,
-      "note": "Airport inspection table. Data pulls one of three suitcases aside, which matches the line, but nothing in the picture says 'tip'."
+      "proves_claim": 1,
+      "note": "An airport security belt with three suitcases pulled aside. It is on story, but the picture is mostly Data standing at the belt."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "Tray of socks reused from the hook. No sock moves, so 'some were moving' is never shown."
+      "note": "A storeroom with striped socks and a spider in Data's hand. The 'dozens of socks' are never shown, and the camera is so close that Data's head covers the frame at mid."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 3,
-      "proves_claim": 2,
-      "note": "Data brushes a tarantula into a tub, with shelves of tubs behind him. The scale of 3,000 is only hinted by the background shelves and never builds."
+      "bespoke": 2,
+      "proves_claim": 0,
+      "note": "Brushing one spider into a tub is the right verb, but the scene never gets near 3,000. The scale is absent."
     }
   ],
-  "one_line": "A charming 3D airport-bust story with real mascot acts, but the two biggest moments are never shown: the spider crawling out of the sock in the hook, and socks that move in seg1. The ending is flat and doesn't land 3,000 spiders or \u20ac1.5M.",
+  "one_line": "The hook (a tarantula crawling out of a sock) is strong and Data acts out every beat, but the 3,000-spider haul is never shown, so the video's payoff is never seen.",
   "problems": [
-    "Hook: the line promises a tarantula crawling out of an unrolled sock, but hook@0.3 to hook@2.2 show Data in close-up beside a sock tray. All you see is a small orange blur at the bottom of hook@1.5.",
-    "seg1 reuses the hook's set and angle, and no sock moves even though 'some of the socks were moving' is the beat.",
-    "seg2 never builds the count of 'more than three thousand'. We see one spider into one tub, and seg2:end has no spider at all.",
-    "Payoff (payoff@-1.8 and payoff@-0.4): Data stands by a cage holding one spider, in two near-identical frames. Nothing shows \u20ac1.5 million or the travellers being detained, so the ending fizzles.",
-    "Hook (hook@1.5) is an extreme close-up of Data's face that crops his head and glasses at the frame edge."
+    "seg2: 'more than three thousand' is shown as a single spider and a single tub, and the scene ends on an idle Data beside an empty lid.",
+    "seg1:mid: the camera is so close that Data's bowed head fills the upper half of the frame and hides the socks the narration describes.",
+    "seg1: 'dozens of socks packed tight' is shown as a few socks on a tray. There is no packed suitcase and no moving sock.",
+    "Payoff: 'a million and a half euros' is shown as two small cash stacks cut off at the frame's edge, and one spider in the cage undersells the haul.",
+    "seg0: Data mostly stands beside the belt. The 'tip' beat has no visible cause."
   ],
   "fixes": [
-    "Open on the shock: Data unrolls a sock in frame 1 and a large tarantula climbs out onto his hand.",
-    "seg1: animate the socks writhing and bulging in the tray, from a new angle, with Data reaching in.",
-    "seg2: as Data works, fill the background shelves with filled tubs, with a running wall of tubs climbing toward 3,000.",
-    "Closing: give the value a physical form (for example, euro bundles stacking beside the wall of tubs). Have Data do one last act, like snapping his sock drawer shut, under 'Would you check your socks?'"
+    "seg2: pull back as tubs multiply across the bench and shelves to a visible wall of thousands, with a single 3,000 readout that lands by the end of the beat.",
+    "seg1: frame the open suitcase crammed with rows of socks, a few of them twitching, and keep Data's head out of the upper frame.",
+    "Payoff: show a huge pile of cash or a full pallet beside a cage crowded with spiders, framed whole, not cropped.",
+    "seg0: give Data a reason to act, such as a scanner beep or a tip note, then have him haul the three cases off the belt."
   ]
 }

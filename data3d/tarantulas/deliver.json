@@ -1,10 +1,10 @@
 {
-  "deliver": false,
-  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "70 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Open on the shock: Data unrolls a sock in frame 1 and a large tarantula climbs out onto his hand.",
-    "seg1: animate the socks writhing and bulging in the tray, from a new angle, with Data reaching in.",
-    "seg2: as Data works, fill the background shelves with filled tubs, with a running wall of tubs climbing toward 3,000.",
-    "Closing: give the value a physical form (for example, euro bundles stacking beside the wall of tubs). Have Data do one last act, like snapping his sock drawer shut, under 'Would you check your socks?'"
+    "seg2: pull back as tubs multiply across the bench and shelves to a visible wall of thousands, with a single 3,000 readout that lands by the end of the beat.",
+    "seg1: frame the open suitcase crammed with rows of socks, a few of them twitching, and keep Data's head out of the upper frame.",
+    "Payoff: show a huge pile of cash or a full pallet beside a cage crowded with spiders, framed whole, not cropped.",
+    "seg0: give Data a reason to act, such as a scanner beep or a tip note, then have him haul the three cases off the belt."
   ]
 }
