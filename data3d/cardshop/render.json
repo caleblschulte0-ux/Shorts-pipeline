@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 786,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 789,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 26.309,
+ "bytes": 16718152,
+ "last_word_s": 25.409,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Thieves rammed a pickup through a card shop's back door to steal Pokemon cards.",
+  "So two masked men ran in with tubs and filled the whole truck bed in about two minutes.",
+  "But it wasn't the first time. Back in August, burglars bashed their way into this same shop.",
+  "And the boxes were sealed, with no serial numbers, so fifty thousand dollars of cards are almost impossible to trace.",
+  "So now guards watch the shop seven nights a week, behind new steel posts. Would that stop them?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.092708
+  ],
+  [
+   4.092708,
+   8.8375
+  ],
+  [
+   8.8375,
+   13.967625000000002
+  ],
+  [
+   13.967625000000002,
+   20.186667
+  ],
+  [
+   20.186667,
+   25.551709
+  ]
+ ]
+}
