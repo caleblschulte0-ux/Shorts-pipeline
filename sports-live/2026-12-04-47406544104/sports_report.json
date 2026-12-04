@@ -1,0 +1,464 @@
+{
+ "date": "2026-12-04",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "A legendary broadcaster airs out Justin Tucker's history live, and the moment is the whole point.",
+   "post_title": "[Highlight] Al Michaels airs out Tucker's history during the broadcast",
+   "upvotes": 15748,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history",
+   "title": "Al Michaels Lays Out The Facts On Justin Tucker Live On Air",
+   "hook": "Al Michaels lays out Tucker's history live",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.33,
+       "reason": "the framer: Justin Tucker in the right panel: helmeted face and shoulders fill columns 7-9, the subject of the title \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        38,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.384,
+      0.379,
+      0.379,
+      0.384,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.094,
+       0.561
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Al Michaels on Justin Tucker, but the footage shows Harrison Butker for 25 seconds in a boxed restream frame, then cuts off mid-sentence.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Al Michaels on Justin Tucker, but the footage shows Harrison Butker for 25 seconds in a boxed restream frame, then cuts off mid-sentence."
+  },
+  {
+   "sub": "nba",
+   "who": "Rob Dillingham",
+   "why": "A former lottery pick gets punched in a G-League scuffle and the other player is ejected right away.",
+   "post_title": "[Highlight] Former lottery pick and now Westchester Knicks PG Rob Dillingham punched by Capital City GoGo big man Felix Okpara",
+   "upvotes": 2544,
+   "url": "https://streamable.com/2e2qwg",
+   "topic": "https://www.reddit.com/r/nba/comments/1y783cx/highlight_former_lottery_pick_and_now_westchester",
+   "title": "Rob Dillingham Gets Punched By Felix Okpara And Knicks Staff Rush In",
+   "hook": "Rob Dillingham gets punched mid-game \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.64,
+       "reason": "the framer: Scuffle near the bench: players and security grouped across columns 5-8, with a player in orange at 0-1 walking away (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 3.64,
+       "t1": 11.82,
+       "reason": "the framer: Close-up of the #00 Knicks player and the headband player facing him, with the punch happening between them in columns 4-7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.82,
+       "t1": 16.76,
+       "reason": "the framer: Player #55 in white standing at 5-6 with a teammate beside him at 4, and bench staff at 7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.76,
+       "t1": 18.09,
+       "reason": "the framer: Players #55, #5 and another in purple jerseys held back by a staffer, in columns 3-6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 18.09,
+       "t1": 21.67,
+       "reason": "the framer: Wide empty court with a security guard standing at columns 3-4 and a second guard at 5",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.241,
+      0.049,
+      0.058
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises a punch mid-game, but the clip only shows a far-off aftermath and commentary from someone else's edit. The punch never lands on screen.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises a punch mid-game, but the clip only shows a far-off aftermath and commentary from someone else's edit. The punch never lands on screen."
+  },
+  {
+   "sub": "nba",
+   "who": "JJ Redick",
+   "why": "The Lakers coach says one game decides whether the team is contenders or fake, which is a candid answer about media overreaction.",
+   "post_title": "Redick on media overreactions to games: \"Friday [after the Spurs game] we're either going to be contenders or we're going to be a fake team. If we win that game and then we lose to Memphis and Houston",
+   "upvotes": 1585,
+   "url": "https://streamable.com/hzdeel",
+   "topic": "https://www.reddit.com/r/nba/comments/1y753eu/redick_on_media_overreactions_to_games_friday",
+   "title": "JJ Redick Says One Win Makes Them Contenders, Two Losses Make Them a Fake Team",
+   "hook": "Redick: contenders or a fake team \ud83d\ude02",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 28.2,
+       "reason": "the framer: Redick, the speaker, with his face in columns 4-6 under the cap and his gesturing hand at column 6-7.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.464,
+      0.074,
+      0.033,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.027,
+       0.682
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "San Antonio Spurs@1.22",
+     "Memphis Grizzlies@15.31"
+    ],
+    "cut_in_s": 11.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Clean, well-cropped Redick presser, but the line on screen is a flat label rather than a hook, and the clip ends mid-thought ('MANAGE THE') before his point lands."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 74
+   },
+   "video_url": "https://youtube.com/shorts/F1HwSpqYGUg",
+   "ok": true,
+   "publish_at": "2026-12-04T21:30:00Z",
+   "seconds": 586,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-jj-redick-says-one-win-makes-them-contenders-two-0fe279ab",
+    "tiktok": "queued for 2026-12-04T21:30:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Scott Boras",
+   "why": "Boras's blunt line on teams going from businesses to private equity investments shows a household-name agent speaking candidly.",
+   "post_title": "Scott Boras was asked about the change in sports teams as they\u2019ve gone from businesses to financial investments: \u201cOur baseball turkey has now a barometer and the barometer has been private equity sayi",
+   "upvotes": 2441,
+   "url": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports",
+   "title": "Scott Boras Says Private Equity Doesn't Talk Championships Anymore, Only Returns",
+   "hook": "Boras on what owners really want now",
+   "ledger": {
+    "moves": [
+     "zoom@8.55"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "baseball",
+   "who": "Carson Seymour",
+   "why": "A Blue Jays pitcher goes off on the owners over the lockout in a candid TikTok.",
+   "post_title": "Jays pitcher Carson Seymour on TikTok: \"The lockout is essentially the owners, the billionaire class of Americans that hate workers and want to suppress wages and hurt everybody except for their portf",
+   "upvotes": 1384,
+   "url": "https://www.tiktok.com/@sydneyalexisseymour/video/7714935058309680398",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ycqtp9/jays_pitcher_carson_seymour_on_tiktok_the_lockout",
+   "title": "Carson Seymour Explains The Lockout And Says Owners Want To Divide The Players",
+   "hook": "Carson Seymour explains the lockout on TikTok",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "baseball",
+   "who": "Carson Seymour",
+   "why": "A pitcher's raw reaction to being traded right before the lockout began.",
+   "post_title": "Carson Seymour\u2019s reaction to getting traded to Toronto like two seconds before the lockout began.",
+   "upvotes": 952,
+   "url": "https://www.reddit.com/r/baseball/comments/1ycfwl3/carson_seymours_reaction_to_getting_traded_to/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ycfwl3/carson_seymours_reaction_to_getting_traded_to",
+   "title": "Carson Seymour Gets Traded To Toronto Right Before The Lockout Hits",
+   "hook": "Carson Seymour gets traded right before the lockout",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": "showrunner BLOCK: The moment itself is fun and clear (a shirtless player celebrating the Toronto trade with his dog), but it's a raw TikTok screen recording with the full app UI burned in."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment itself is fun and clear (a shirtless player celebrating the Toronto trade with his dog), but it's a raw TikTok screen recording with the full app UI burned in.",
+    "score": 74
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment itself is fun and clear (a shirtless player celebrating the Toronto trade with his dog), but it's a raw TikTok screen recording with the full app UI burned in."
+  },
+  {
+   "sub": "soccer",
+   "who": "Sandro Tonali",
+   "why": "Tonali hugs the linesman after being awarded a free kick, a quirky personality moment.",
+   "post_title": "Sandro Tonali hugs the linesman after he awards him a free kick",
+   "upvotes": 3090,
+   "url": "https://www.reddit.com/r/soccer/comments/1yc65tk/sandro_tonali_hugs_the_linesman_after_he_awards/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yc65tk/sandro_tonali_hugs_the_linesman_after_he_awards",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "soccer",
+   "who": "Diego Simeone",
+   "why": "Simeone is caught telling Yamal he is too fast to stop, which is a mic'd-up line.",
+   "post_title": "Simeone to Lamine after Grimaldo fouls him: \u201cYamal, you\u2019re so fast! You\u2019re too fast for them to stop you, so they have to foul you.\u201d",
+   "upvotes": 631,
+   "url": "https://www.reddit.com/r/soccer/comments/1ycrhe8/simeone_to_lamine_after_grimaldo_fouls_him_yamal/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ycrhe8/simeone_to_lamine_after_grimaldo_fouls_him_yamal",
+   "skipped": "not English (English p=0.01, 22% English words)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Hansi Flick",
+   "why": "Flick is asked about GTA 6 and gives a funny, relatable answer about his grandson.",
+   "post_title": "Hansi Flick when asked about GTA 6: \"C'mon Im 61 years old... My grandson is better than me. I dont use this.\"",
+   "upvotes": 178,
+   "url": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61",
+   "title": "Hansi Flick Admits He Can't Play GTA 6 And Says His Grandson Is Better",
+   "hook": "Flick on GTA 6: \"My grandson is better than me\" \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@14.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "GTA 6 Rockstar@1.08"
+    ],
+    "cut_in_s": 6.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The moment is real and Flick's laugh lands, but our hook line is printed over the source's GTA VI logo and its burned-in captions, so the bottom half is a cluttered stack of text."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment is real and Flick's laugh lands, but our hook line is printed over the source's GTA VI logo and its burned-in captions, so the bottom half is a cluttered stack of text.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is real and Flick's laugh lands, but our hook line is printed over the source's GTA VI logo and its burned-in captions, so the bottom half is a cluttered stack of text."
+  },
+  {
+   "sub": "baseball",
+   "who": "Bruce Meyer",
+   "why": "The MLBPA chief says the owners think this generation of players is weak, which is a spicy line about the lockout.",
+   "post_title": "Bruce Meyer \"This is a choice the owners have made because they think this generation of players is weak. They think this generation of players will sell each other out. They think this generation of ",
+   "upvotes": 1273,
+   "url": "https://www.reddit.com/r/baseball/comments/1yb2djk/bruce_meyer_this_is_a_choice_the_owners_have_made/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yb2djk/bruce_meyer_this_is_a_choice_the_owners_have_made",
+   "title": "Bruce Meyer Says Owners Think This Generation Is Weak \u2014 'Not These Guys'",
+   "hook": "Bruce Meyer fires back at the owners",
+   "ledger": {
+    "moves": [
+     "whoa@23.57"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.081,
+      0.081,
+      0.081,
+      0.046,
+      0.0
+     ],
+     "n_subjects": 5,
+     "face_bands": [
+      [
+       0.007,
+       0.176
+      ],
+      [
+       0.559,
+       0.763
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  }
+ ],
+ "already_today": 4,
+ "pool": 108,
+ "already_posted": 4,
+ "refused_before": 4,
+ "shipped": 1
+}
