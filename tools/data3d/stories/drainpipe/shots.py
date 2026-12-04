@@ -156,7 +156,6 @@ def shot1():
     K.box("size band", (wx - 0.008, ank.y, az + 0.42), (0.01, 0.42, 0.13), band, bev=0.0)
     K.text("size stencil", "18 IN", (wx - 0.016, ank.y, az + 0.42), 0.09, (RAD(90), 0, RAD(-90)), ink, extrude=0.001)
     for k in range(3): K.box("day tally", (wx - 0.008, ank.y - 0.42 + 0.045 * k, az + 0.3), (0.01, 0.014, 0.16), _mat("tally scratch", "#F2EEE4", rough=0.6), bev=0.0)
-    K.box("day tally cross", (wx - 0.01, ank.y - 0.375, az + 0.3), (0.01, 0.15, 0.014), _mat("tally scratch", "#F2EEE4", rough=0.6), bev=0.0).rotation_euler = (RAD(30), 0, 0)
     K.box("canal trickle", (ank.x - 0.2, ank.y + 0.4, 0.012), (2.0, 0.5, 0.006), _mat("trickle water", "#2E3A38", rough=0.05), bev=0.0)
     K.box("far wall", (ank.x, ank.y + 2.6, 0.9), (8.0, 0.4, 1.8), concrete("far wall", "#A39E93", 1.6), bev=0.0)
     rails(ank.x - 4.0, ank.x + 4.0, ank.y + 2.9, 1.8)
@@ -189,7 +188,7 @@ def shot2():
     earth under the tracks; at its mouth he switches on a torch and points it in, and the beam runs twenty feet down
     the pipe until it lands on the man lying wedged in it"""
     s = D.Shot(globals(), "cutaway_embankment_noon"); s.sky("noon", sun_az=-40)
-    s.hero(u=0.2, height=0.27, face_v=0.52, cam_h=0.95, yaw=70)
+    s.hero(u=0.2, height=0.27, face_v=0.52, cam_h=0.7, yaw=70)
     FX.ground("sparse" if False else "grass", area=(-14, 14, -6, 30))
     hp = s.hand_point("R", "show", 0.0); az = hp.z
     x0 = hp.x + 0.25; x1 = x0 + 4.0; ay = hp.y + 0.45; r = 0.21
@@ -208,8 +207,18 @@ def shot2():
     K.box("canal water", (x0 - 0.7, ay + 0.05, az - r + 0.01), (1.1, 0.5, 0.02), _mat("canal water", "#2E4A44", rough=0.05), bev=0.0)
     # the man, 20 feet in: lying face down along the pipe, head first, his white sneakers toward the mouth
     man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'; man.rotation_euler = (0, RAD(90), 0); man.scale = (0.8,) * 3      # head first, away from the mouth: his shoes are what the torch finds
-    deep = x0 + 0.5
+    deep = x0 + 0.85                                      # the look, rev 2: "lying right at the mouth, not deep in the dark"
     man.location = (deep, ay + 0.02, az - 0.02)
+    rk = _mat("ballast stone", "#8A847A", rough=0.95)        # the EMPTY check: the dirt in front was a third of the frame
+    for k in range(26):
+        rx = hp.x - 0.6 + 0.19 * (k % 13) + 0.05 * (k % 3); ry = hp.y - 0.55 - 0.32 * (k // 13) - 0.07 * (k % 4)
+        K.sph("bank stone", (rx, ry, 0.01), 0.014 + 0.006 * (k % 3), rk, scale=(1.3, 1.0, 0.6), seg=10, ring=6)
+    for k in range(5): K.box("dry reed", (hp.x - 0.4 + 0.3 * k, hp.y - 0.9 - 0.1 * (k % 2), 0.12), (0.012, 0.012, 0.24 + 0.05 * (k % 3)), _mat("reed", "#B49A5A", rough=0.9), bev=0.0).rotation_euler = (RAD(10 * (k % 3 - 1)), RAD(8 * (k % 2)), 0)
+    lo2 = locomotive("train above"); lo2["root"].location = (x0 + 2.2, ay + 0.45, top + 0.02)      # the EMPTY check: the sky above the cut was bare; the train sits on the tracks over him
+    s.model("modular_electricity_poles", at=(x0 + 0.6, ay + 1.4, top), yaw=0, scale=1.0)
+    s.model("modular_electricity_poles", at=(x0 + 3.8, ay + 1.4, top), yaw=0, scale=1.0)
+    s.model("old_tyre", at=(hp.x + 0.75, hp.y - 0.7, 0), yaw=30, scale=0.6)
+    s.model("wooden_crate_01", at=(hp.x - 0.55, hp.y - 0.75, 0), yaw=15, scale=0.5)
     for k in range(3):                                     # the feet-marks of how far he crawled, on the pipe floor
         K.box("mark", (x0 + 0.6 + 0.6 * k, ay + 0.1, az - r + 0.02), (0.1, 0.04, 0.004), _mat("scuff", "#5A5048", rough=1.0), bev=0.0)
     tor = _E("torch"); tm = _mat("torch yellow", "#E8B820", rough=0.45)
@@ -284,7 +293,9 @@ def shot3():
         for t, z, sc in ((t0, 0.15, 0.6), (t0 + 0.22, 0.75, 1.8)):
             w.location = (g.x + 0.05 * (k % 2), g.y, z); w.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
             w.keyframe_insert("location", frame=f); w.keyframe_insert("scale", frame=f)
-    s.act([(0.02, "look", grate), (0.05, "face", "wry"), (t_lift + 0.1, "look", Vector((g.x, g.y, 0.6))), (t_lift + 0.14, "alarmed"), (0.4, "whoa"), (t_drop + 0.12, "look", "lens"), (t_drop + 0.14, "wave"), (0.9, "face", "worried")])
+    s.act([(0.02, "look", grate), (0.05, "face", "wry"), (t_lift + 0.1, "look", Vector((g.x, g.y, 0.6))), (t_lift + 0.14, "face", "worried"), (t_drop + 0.2, "look", Vector((g.x, g.y, 0.1))), (0.9, "face", "worried")])      # the look, rev 2: his open mouth beside HELP! read as HIM screaming
+    ear = lambda t: s.hand_point("L", (0.05, 0.1, 0.9), t)
+    s.data.reach("L", ear, s.T(t_drop + 0.12), s.T(1.0), lead=0.25, back=0.3)          # hand cupped to his ear, leaning to the hole
     s.happens("on a sunny street corner by the train tracks he heaves a heavy iron storm drain grate up off the gutter, and the words HELP! rise out of the dark hole, a cry from the pipe below; he sets the grate down and waves for help", _meshes(grate), 0.1, 0.95, moves=_meshes(grate))
     return s.done()
 
@@ -336,6 +347,10 @@ def shot4():
     for k, (dx, col) in enumerate(((-0.12, (1.0, 0.1, 0.08)), (0.12, (0.1, 0.3, 1.0)))):
         K.box("light bar", (pr.location.x + dx, pr.location.y, 0.92), (0.2, 0.1, 0.05), _mat("bar red" if k == 0 else "bar blue", "#FF2020" if k == 0 else "#2050FF", rough=0.3, emit=10.0), bev=0.01)
         s.glow(Vector((pr.location.x + dx, pr.location.y - 0.3, 1.1)), power=60.0, col=col, r=0.15, keys=[(i / 16.0, 1.0 if (i + k) % 2 == 0 else 0.0) for i in range(17)], name=f"police flash {k}")
+    cop = person("police officer", "#1E2A44", skin="#C9946C"); cop.scale = (0.72,) * 3      # the look, rev 2: "no police"
+    K.box("police badge", (0.06, -0.1, 0.8), (0.04, 0.01, 0.05), _mat("badge gold", "#E2B84A", rough=0.3, metal=0.9), bev=0.002, parent=cop)
+    K.box("police vest", (0, -0.005, 0.68), (0.3, 0.2, 0.05), _mat("hi vis", "#D8F23A", rough=0.5, emit=0.6), bev=0.0, parent=cop)
+    cop.rotation_mode = 'XYZ'; cp = Vector((gp.x - 0.1, ty - 0.75, 0)); cop.location = tuple(cp); cop.rotation_euler = (0, 0, RAD(_to_lens(s, cp) + 180))
     s.glow(Vector((hp.x - 0.5, hp.y - 1.5, 1.5)), power=380.0, col=(0.8, 0.86, 1.0), r=0.8, name="moon fill")      # the look: his face was dark against the headlight
     s.shake(0.55, amp=0.02, dur=0.3)
     s.act([(0.02, "look", r), (0.04, "alarmed"), (0.12, "determined"), (0.6, "look", r), (0.64, "face", "worried"), (0.86, "look", "lens"), (0.9, "face", "determined")])
@@ -360,6 +375,22 @@ def shot5():
     pm = concrete("pipe concrete", "#9C978C", 0.6)
     cv = half_pipe("culvert", 0.0, 1.0, 0.0, 0.0, 0.21, 0.07, pm, front=True); cv.rotation_euler = (0, 0, RAD(90)); cv.location = (mx, Y - 0.08, az)
     K.cyl("culvert dark", (mx, Y + 0.6, az), 0.205, 0.02, _mat("pipe dark", "#050505", rough=1.0), rot=(RAD(90), 0, 0), v=24)
+    for k in range(-4, 5):                                 # the look, rev 2: the wall was 39% bare: panel joints, weep holes, a ladder, graffiti-grey patches
+        K.box("wall joint", (mx + 0.9 * k + 0.45, Y - 0.004, 0.8), (0.012, 0.01, 1.6), _mat("wall joint", "#77736A", rough=0.9), bev=0.0)
+        if k % 2: K.cyl("weep hole", (mx + 0.9 * k, Y - 0.004, 1.15), 0.035, 0.01, _mat("weep dark", "#1A1816", rough=1.0), rot=(RAD(90), 0, 0), v=12)
+        K.box("damp streak", (mx + 0.9 * k + 0.2, Y - 0.005, 0.75 + 0.1 * (k % 3)), (0.1 + 0.05 * (k % 2), 0.01, 0.6), _mat("damp", "#7F7A6E", rough=1.0), bev=0.0)
+    lm = _mat("ladder steel", "#B8BBBE", rough=0.35, metal=0.9)
+    for sx in (-0.18, 0.18): K.box("ladder rail", (mx + 1.6 + sx, Y - 0.06, 0.8), (0.03, 0.03, 1.6), lm, bev=0.004)
+    for k in range(6): K.box("ladder rung", (mx + 1.6, Y - 0.06, 0.15 + 0.27 * k), (0.36, 0.02, 0.02), lm, bev=0.003)
+    K.box("canal sign", (mx - 1.2, Y - 0.01, 1.2), (0.5, 0.01, 0.3), _mat("sign yellow", "#E8C21E", rough=0.5), bev=0.004)
+    K.text("canal sign text", "NO ENTRY", (mx - 1.2, Y - 0.02, 1.17), 0.07, (RAD(90), 0, 0), _mat("sign ink", "#141414", rough=0.6))
+    for k in range(4):                                     # the EMPTY check: the canal floor read bare: puddles, a hose, cones of kit
+        K.cyl("puddle", (end.x - 0.6 + 0.5 * k, end.y - 0.3 + 0.2 * (k % 2), 0.009), 0.18 + 0.06 * (k % 2), 0.002, _mat("puddle", "#6A665E", rough=0.15), v=24).scale = (1.4, 0.8, 1.0)
+    hm2 = _mat("fire hose", "#E8D9B0", rough=0.7)
+    for k in range(10): K.cyl("hose", (mx - 1.6 + 0.3 * k, Y - 0.9 - 0.15 * ((k % 4) - 1.5) ** 2 * 0.3, 0.03), 0.03, 0.32, hm2, rot=(0, RAD(90), RAD(12 * ((k % 3) - 1))), v=12)
+    s.model("metal_trash_can", at=(mx + 2.2, Y - 0.3, 0), yaw=10, scale=0.8)
+    s.model("wooden_crate_01", at=(mx - 1.0, Y - 0.35, 0), yaw=25, scale=0.5)
+    s.model("cardboard_box_01", at=(mx + 1.4, Y - 0.9, 0), yaw=-20, scale=0.6)
     K.box("stain", (mx, Y - 0.006, az / 2), (0.32, 0.01, az), _mat("water stain", "#4A4740", rough=0.9), bev=0.0)
     s.model("flood_lights", at=(mx + 1.0, Y - 0.5, 0), yaw=200, scale=1.0)
     s.glow(Vector((mx + 0.5, Y - 1.0, 1.5)), power=420.0, col=(1.0, 0.97, 0.9), r=0.5, name="flood pool")
@@ -371,7 +402,7 @@ def shot5():
     man.scale = (0.78,) * 3
     rot = (-90, 0, 0)                                    # lying along +Y: head into the pipe, feet toward the lens
     inside = Vector((mx, Y + 0.25, 0.14)); outp = Vector((end.x, end.y, 0.12))
-    s.move(man, [(0.0, tuple(inside), rot), (0.12, tuple(inside), rot), (0.7, tuple(outp), rot), (0.78, tuple(outp), rot), (0.86, tuple(outp), (-78, 0, 0)), (1.0, tuple(outp), (-78, 0, 0))], ease=True, by="hand")
+    s.move(man, [(0.0, tuple(inside), rot), (0.12, tuple(inside), rot), (0.7, tuple(outp), rot), (0.78, tuple(outp), rot), (0.88, tuple(outp), (-68, 0, 0)), (1.0, tuple(outp), (-68, 0, 0))], ease=True, by="hand")      # the look, rev 2: he ends free, sitting up
     tip = lambda t, dx: man.matrix_world @ Vector((dx, 0, -0.55))
     s.data.reach("R", lambda t: tip(t, -0.03), s.T(0.08), s.T(0.72), lead=0.35, back=0.4)
     s.data.reach("L", lambda t: tip(t, 0.03) + Vector((0.07, 0, 0)), s.T(0.08), s.T(0.72), lead=0.35, back=0.4)
@@ -383,7 +414,7 @@ def shot5():
         for sx in (-1, 1): K.box(f"firefighter {k} cuff", (sx * 0.19, 0, 0.5), (0.09, 0.09, 0.03), _mat("reflective stripe", "#DDE37A", rough=0.3, emit=0.8), bev=0.0, parent=ff)
         ff.scale = (0.72,) * 3
         a = (mx + dx, Y - 0.35, 0); b = (end.x + dx * 0.9, end.y + 0.55, 0)
-        s.move(ff, [(0.0, a, (0, 0, 180 + 10 * (1 if dx < 0 else -1))), (0.12, a, (0, 0, 180)), (0.7, b, (0, 0, 180)), (1.0, b, (0, 0, 180))], ease=True, by="self")
+        s.move(ff, [(0.0, a, (0, 0, 180 + 10 * (1 if dx < 0 else -1))), (0.12, a, (-18, 0, 180)), (0.7, b, (-18, 0, 180)), (0.76, b, (0, 0, 180)), (1.0, b, (0, 0, 180))], ease=True, by="self")      # the look, rev 2: leaning back, hauling
     s.act([(0.02, "look", man), (0.05, "determined"), (0.12, "step", (0.05, -0.3), 0.6), (0.8, "look", man), (0.84, "happy"), (0.92, "look", "lens"), (0.94, "face", "pleased")])
     s.happens("at night under floodlights on a concrete canal bank below the train tracks, a man comes out of a round drain pipe at the foot of the wall feet first, knees, body and head, as he hauls on an orange strap at the man's ankles and two firefighters in yellow helmets walk him out; the man lifts his head", _meshes(man), 0.1, 0.95, moves=_meshes(man))
     return s.done()
