@@ -1,10 +1,11 @@
 {
-  "deliver": false,
-  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "65 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Redraw seg0 so the power bank visibly swells and smokes in an open overhead bin, with Data opening the bin and recoiling.",
-    "Make Data an agent: have him pull the bin open in seg0, wave passengers down the slide in seg1 and aim the red hose at the roof fire in seg2 instead of holding a phone.",
-    "seg1: show a stream of many passengers sliding down the slide one after another, with a crowd building on the tarmac, so 176 reads as a lot.",
-    "Give the power-bank prop a recognisable form (cable, charge LEDs, branded shell) and reuse it in the closing scanner tray."
+    "seg1: Data helps passengers down the slide while a crowd on the tarmac grows to 176 and the cabin windows go dark/empty.",
+    "seg2: Data hauls a fire hose that the fire outruns, instead of holding a barrier post.",
+    "Put the power bank inside an open bag in the bin, with smoke leaking out of the bag.",
+    "Closing: Data pulls a power bank out of a bag on the conveyor and moves it to a tray under the ban sign.",
+    "Make the slide smaller and in three-quarter view so the burning plane reads in the hook."
   ]
 }

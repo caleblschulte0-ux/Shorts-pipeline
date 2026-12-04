@@ -1,9 +1,9 @@
 {
-  "score": 61,
+  "score": 65,
   "verdict": "block",
   "dimensions": {
     "hook": 3,
-    "data_demo": 2,
+    "data_demo": 3,
     "mascot": 1,
     "craft": 2,
     "pace": 2,
@@ -11,32 +11,32 @@
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: Data stands to one side and points or holds a phone in every beat (seg0:mid gestures at the bin, seg1:end points at the passengers, seg2:mid stands with a phone beside a hose). He never causes the smoke, the evacuation or the fire, so nothing he does sets up, acts on or pays off the story."
+    "decorative_mascot: Data stands in the same left-foreground spot and only gestures or touches his chin while the passengers (seg1:mid, seg1:end) and the fire (seg2:start to seg2:end) move without him. In seg2 he rests a hand on a rope-barrier post and does nothing with it, and in seg0 he only points at the smoking bank."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All imagery is the consistent 3D set: plane, cabin, overhead bin, terminal belt (hook@0.3 through payoff@-0.4); nothing off-topic or garbled."
+      "evidence": "Every picture is on topic: a burning airliner with its slide (hook@0.3, seg1), a cabin aisle (hook@1.5), a power bank under a bin (seg0), a charring fuselage (seg2), a bag-check counter (payoff)."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "Data stands to one side and points or holds a phone in every beat (seg0:mid gestures at the bin, seg1:end points at the passengers, seg2:mid stands with a phone beside a hose). He never causes the smoke, the evacuation or the fire, so nothing he does sets up, acts on or pays off the story."
+      "evidence": "Data stands in the same left-foreground spot and only gestures or touches his chin while the passengers (seg1:mid, seg1:end) and the fire (seg2:start to seg2:end) move without him. In seg2 he rests a hand on a rope-barrier post and does nothing with it, and in seg0 he only points at the smoking bank."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background. The 176 evacuees are shown as figures by the plane (seg1:end), but only about five are visible."
+      "evidence": "No beat is a number on a background. The 176 is spoken over the evacuation scene (seg1:start)."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Flames, smoke and walking passengers keep moving in every segment."
+      "evidence": "Measured longest_static_s is 0.0. Smoke grows across seg0 and the roof chars from white to black across seg2:start to seg2:end."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full set. The tarmac in the lower half of seg2:start is plain, but the plane and smoke fill the top half."
+      "evidence": "dark_fraction is 0.0, and every frame is a filled 3D set (tarmac, cabin, terminal counter)."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are white with a black outline and readable at phone size. 'HUNDRED SEVENTY SIX' at seg1:start sits over Data's body but still reads. The 'NO POWER BANKS IN OVERHEAD BINS' sign at payoff@-1.8 is legible."
+      "evidence": "The title (hook@0.3), the captions (seg0 to seg2) and the sign 'NO POWER BANKS IN OVERHEAD BINS' (payoff@-1.8) are all high-contrast and fully inside the frame. Captions sit over Data's coat but stay legible."
     }
   },
   "motion": {
@@ -47,8 +47,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.03,
-    "effective_fps": 23.3,
+    "duplicate_ratio": 0.024,
+    "effective_fps": 23.4,
     "max_dup_run": 4,
     "measured": true,
     "frozen_ratio": 0.003,
@@ -62,55 +62,56 @@
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg0",
+    "id": "seg1",
     "index": 1,
-    "failure_class": "claim_not_shown",
-    "visible_evidence": "From seg0:start to seg0:end a flat salmon-pink rectangle hangs under an open bin with no smoke, glow or flicker. Data stands beside it and gestures while the narration says it 'started smoking before takeoff'.",
-    "root_cause": "The inciting event (a power bank catching fire in the overhead bin) is never animated. The prop is a static flat-coloured box that does not read as a power bank, and Data presents it instead of finding it.",
-    "repair_goal": "Make the power bank read clearly as a battery pack with a cable and a charge-indicator bulge, poking out of a carry-on in the bin. Animate it swelling, then a curl of smoke that grows into a thick plume rolling along the bin lid by the beat's end. Have Data reach up to open the bin and recoil as the smoke pours out, so his action reveals the danger."
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg1:start to seg1:end: four or five blocky passengers drift near the slide while Data stands in the foreground with a hand on his chin, then points. Nothing shows 176 people, or that every one of them got out.",
+    "root_cause": "The beat's claim (all 176 evacuated, none lost) has no picture that adds up, and Data watches instead of causing the evacuation. The huge flat yellow slide also blocks the plane.",
+    "repair_goal": "Have Data at the bottom of the slide catching and waving out a steady stream of passengers, with a tally of figures on the tarmac that fills to a crowd of 176 and visibly ends with an empty cabin. Use a smaller slide in three-quarter view, angled so the fuselage stays readable."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "machine",
-      "bespoke": 1,
-      "proves_claim": 0,
-      "note": "A static pink box under a bin lid. No smoke, so nothing shows it caught fire."
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A power bank under an overhead bin with a smoke plume growing. On-subject, but the bank reads like a wall-mounted device rather than something inside a bag."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "Figures walk away from the burning plane by a yellow slide. About five people stand in for 176, and nobody is seen sliding."
+      "note": "Passengers by the slide, but only a handful. Neither the 176 nor 'everyone got out' is shown."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "Fire bursts along the roofline and the fuselage blackens from white to charred over the beat. 'Total loss' is clear without reading the caption."
+      "note": "Fires burn along the roof and the fuselage chars from nose to tail until it is black. This is the strongest picture: total loss shown without words."
     },
     {
       "id": "closing",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "A terminal scanner belt under a 'No power banks in overhead bins' sign. The power bank is a small pink block that is hard to read as one."
+      "note": "A bag-check conveyor under a ban sign. Clear, but static and no power bank is visible in the bag."
     }
   ],
-  "one_line": "The fuselage burning out in seg2 lands, but the inciting power-bank fire never appears on screen, and Data is a bystander who points at things in every beat.",
+  "one_line": "The story and the roof-charring beat are strong, but Data only watches and gestures, and the evacuation beat never shows that all 176 got out.",
   "problems": [
-    "seg0: the narration says the power bank started smoking, but the frames show a static pink rectangle with no smoke, glow or swelling.",
-    "Data performs no act that causes or drives any beat; he stands and points or holds a phone in seg0, seg1 and seg2.",
-    "seg1: '176 people' is shown as about five figures standing near the plane, and none are seen going down the slide.",
-    "The hook's yellow slide reads as a flat board, and the plane is already on fire, which gives away seg2's escalation.",
-    "The power-bank prop (pink box) does not read as a battery pack at phone size in seg0 or the closing."
+    "Data is a bystander in seg1 and seg2: hand on chin, a pointing gesture, a hand resting on a barrier post. He causes nothing.",
+    "seg1 shows about five passengers for a beat about 176 people all surviving.",
+    "The giant flat yellow slide in hook@0.3 and seg1 dominates the frame and hides the plane and the fire.",
+    "In seg0 the power bank hangs under the bin like a fixture. No bag is visible.",
+    "The closing has no action: Data gestures at a conveyor and the ending lands on a sad face."
   ],
   "fixes": [
-    "Redraw seg0 so the power bank visibly swells and smokes in an open overhead bin, with Data opening the bin and recoiling.",
-    "Make Data an agent: have him pull the bin open in seg0, wave passengers down the slide in seg1 and aim the red hose at the roof fire in seg2 instead of holding a phone.",
-    "seg1: show a stream of many passengers sliding down the slide one after another, with a crowd building on the tarmac, so 176 reads as a lot.",
-    "Give the power-bank prop a recognisable form (cable, charge LEDs, branded shell) and reuse it in the closing scanner tray."
+    "seg1: Data helps passengers down the slide while a crowd on the tarmac grows to 176 and the cabin windows go dark/empty.",
+    "seg2: Data hauls a fire hose that the fire outruns, instead of holding a barrier post.",
+    "Put the power bank inside an open bag in the bin, with smoke leaking out of the bag.",
+    "Closing: Data pulls a power bank out of a bag on the conveyor and moves it to a tray under the ban sign.",
+    "Make the slide smaller and in three-quarter view so the burning plane reads in the hook."
   ]
 }
