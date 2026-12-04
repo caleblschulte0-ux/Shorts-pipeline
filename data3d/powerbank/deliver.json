@@ -1,10 +1,10 @@
 {
   "deliver": false,
-  "why": "65 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "seg0: add a curl of smoke rising from the power bank and spreading under the bin lid, and keep Data off to the side so the bin reads clearly.",
-    "seg1: draw a night evacuation with a stream of passengers on the slide and a tally on the tarmac filling to 176, with Data working the slide.",
-    "seg2: burn holes progressively along the roofline and end on a charred hull. Keep the same plane livery and make the hose spray read as water or foam.",
-    "Closing: have Data drop the power bank into a tray or bin under the sign instead of holding it over his face."
+    "Redraw seg0 so the power bank visibly swells and smokes in an open overhead bin, with Data opening the bin and recoiling.",
+    "Make Data an agent: have him pull the bin open in seg0, wave passengers down the slide in seg1 and aim the red hose at the roof fire in seg2 instead of holding a phone.",
+    "seg1: show a stream of many passengers sliding down the slide one after another, with a crowd building on the tarmac, so 176 reads as a lot.",
+    "Give the power-bank prop a recognisable form (cable, charge LEDs, branded shell) and reuse it in the closing scanner tray."
   ]
 }
