@@ -342,7 +342,10 @@ def shot3():
     s.model("barrel_03", at=(db + 0.8, wy - 0.5, 0), yaw=30, scale=0.9)
     s.model("wooden_crate_01", at=(hp.x - 0.7, hp.y - 0.35, 0), yaw=20, scale=0.7)          # polish 1: the bare lot in front (EMPTY 29%)
     s.model("cardboard_box_01", at=(hp.x + 0.15, hp.y - 0.75, 0), yaw=-30, scale=0.7)
-    K.cyl("oil stain", (hp.x - 0.2, hp.y - 0.5, 0.011), 0.25, 0.003, _mat("oil stain", "#3A3631", rough=0.6), v=24, bev=0.0)
+    for k in range(3): K.cyl("wall pipe", (db + 0.35 + 0.12 * k, wy - 0.03, 1.4), 0.025, 2.8, _mat("pipe grey", "#7A7E80", rough=0.4, metal=0.7), v=12)      # polish 2: EMPTY 25% on the brick
+    K.box("deliveries sign", (db + 1.0, wy - 0.01, 1.55), (0.6, 0.01, 0.2), _mat("sign blue", "#2A4C8C", rough=0.5), bev=0.004)
+    K.text("deliveries text", "DELIVERIES", (db + 1.0, wy - 0.02, 1.52), 0.07, (RAD(90), 0, 0), _mat("sign white ink", "#FFFFFF", rough=0.6))
+    s.model("metal_trash_can", at=(da - 1.4, wy - 0.35, 0), yaw=10, scale=0.8)
     s.model("cardboard_box_01", at=(da - 0.9, wy - 0.4, 0), yaw=-15, scale=0.8)
     s.model("concrete_road_barrier", at=(db + 1.8, wy - 1.4, 0), yaw=80, scale=0.9)
     t_grab, t_go, t_down = 0.12, 0.38, 0.52
@@ -352,8 +355,8 @@ def shot3():
     # polish 1 (judge: "Data only walks past the shutter ... make him the cause: he swings a pry bar into the shutter and
     # it buckles on the strike"): a red crowbar, one wind-up, one strike that dents the slats, then he levers it out
     cb = _E("crowbar"); steelr = _mat("crowbar red", "#B3201A", rough=0.4, metal=0.6)
-    K.capsule("crowbar shaft", (0, -0.28, 0), (0, 0.3, 0), 0.012, steelr, parent=cb)
-    K.capsule("crowbar claw", (0, 0.3, 0), (0, 0.36, -0.05), 0.011, steelr, parent=cb)
+    K.capsule("crowbar shaft", (0, -0.3, 0), (0, 0.4, 0), 0.026, steelr, parent=cb)      # polish 2: the 12 mm bar read as a pin
+    K.capsule("crowbar claw", (0, 0.4, 0), (0, 0.5, -0.09), 0.024, steelr, parent=cb)
     t_strike = 0.2
     up = gp + Vector((-0.25, -0.35, 0.55)); hit = gp + Vector((0.0, -0.02, 0.18))
     s.handle(cb, [(0.0, "chest"), (0.08, "chest"), (t_strike - 0.06, up), (t_strike, hit), (t_strike + 0.04, hit), (t_grab + 0.14, gp), (t_go, gp + Vector((0, -0.12, 0.3))), (t_down + 0.06, "chest"), (1.0, "chest")], side="R", back=0.3, under=None)
@@ -364,7 +367,7 @@ def shot3():
         o.location.y = y0 - dent
     s.shake(t_strike, amp=0.02, dur=0.2)
     hinge.rotation_mode = 'XYZ'
-    s.move(hinge, [(0.0, hl, (0, 0, 0)), (t_grab + 0.12, hl, (0, 0, 0)), (t_go, hl, (14, 0, 2)), (t_down, hl, (90, 0, 4)), (t_down + 0.03, hl, (86, 0, 4)), (t_down + 0.06, hl, (90, 0, 4)), (1.0, hl, (90, 0, 4))], ease=False, by="hand")
+    s.move(hinge, [(0.0, hl, (0, 0, 0)), (t_grab + 0.12, hl, (0, 0, 0)), (t_go, hl, (14, 0, 2)), (t_down, hl, (58, 0, 9)), (t_down + 0.03, hl, (52, 0, 9)), (t_down + 0.06, hl, (56, 0, 9)), (1.0, hl, (56, 0, 9))], ease=False, by="hand")
     s.dust(Vector(((da + db) / 2, wy - 0.7, 0.05)), t_down, w=1.8, h=0.6, dur=1.6, col=(0.7, 0.64, 0.55), dens=1.5)
     s.debris(Vector(((da + db) / 2, wy - 0.6, 0.05)), 14, t_down, FX.ph_mat("gravel_floor_02", scale=0.3, name="lot grit"), speed=1.4, size=(0.01, 0.03), seed=12, spread=0.8, up=0.5)
     s.shake(t_down, amp=0.035, dur=0.45)
