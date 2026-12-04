@@ -1,106 +1,93 @@
 {
  "n_verdicts": 20,
  "classes": {
-  "other": {
+  "junk_imagery": {
    "count": 9,
    "stories": {
-    "one-country-drove-the-world-s-recent-displacement-surge": 1,
-    "sports_baker_mayfield_hy_mnf_field": 2,
-    "sports_shaquille_o_neal_quille_oneal": 1,
-    "sports_luka_doncic_get_one_call": 1,
-    "sports_joey_chestnut_eignets_in_3": 2,
-    "sports_jusuf_nurkic__immediately": 1,
-    "sports_rick_tocchet_t_giving_the": 1
+    "sports_baker_mayfield_hy_mnf_field": 4,
+    "sports_al_michaels_kers_history": 2,
+    "sports_joey_mcguire_n_texas_tech": 1,
+    "sports_carson_seymour_ng_traded_to": 1,
+    "sports_jalen_brunson_yama_and_the": 1
    },
    "timestamps": [
-    "2026-12-03T13:20:26+00:00",
-    "2026-12-03T12:55:00+00:00",
-    "2026-12-03T13:18:19+00:00",
-    "2026-12-03T14:47:42+00:00",
-    "2026-12-03T15:10:15+00:00",
-    "2026-12-03T15:12:35+00:00",
-    "2026-12-03T16:26:31+00:00",
-    "2026-12-03T16:47:45+00:00",
-    "2026-12-03T17:03:48+00:00"
+    "2026-12-04T12:45:03+00:00",
+    "2026-12-04T12:52:34+00:00",
+    "2026-12-04T12:55:25+00:00",
+    "2026-12-04T13:22:50+00:00",
+    "2026-12-04T19:33:31+00:00",
+    "2026-12-04T19:51:53+00:00",
+    "2026-12-04T20:22:01+00:00",
+    "2026-12-04T20:28:10+00:00",
+    "2026-12-04T20:38:14+00:00"
    ],
    "examples": [
-    "unreadable: seg2:start and seg2:end: the pole cuts off the 'Colombia' sign ('Colombi'). seg4:start: the caption 'counts just 11' is grey on sand and nearly disappears on a phone.",
-    "unreadable: In mid0 and mid1 our line 'Baker defends his MNF field complaint' is printed straight over the TV scorebug, so 'MNF field complaint' collides with the '17 ... 14' score graphic and the Pan",
-    "unreadable: mid5 and payoff@-0.4: our white hook line is printed over the footage's own large white 'M.D.' graphic. Where the letters overlap ('Shaq says', 'better than him') the contrast drops and th"
+    "junk_imagery: mid2-mid5 (t=9.4-19.6s) cut to a Bucs at Saints game in the Superdome (Saints end zone, 'Caesars Superdome' signage, Saints scoreboard), not the MNF field vs Carolina. The B-roll never s",
+    "junk_imagery: hook@0.3, mid2, payoff@-0.4: the press-conference split puts Baker in the top half and fills the bottom half with the empty orange backdrop and a blurred Bucs logo. Half the frame is bac",
+    "junk_imagery: hook@0.3 through mid4: the footage shows Harrison Butker with a 'HARRISON BUTKER' TV chyron while our line says 'Tucker's history'. A stranger sees one kicker named on screen and hears a"
    ],
    "recurred_after_fix": false
   },
-  "junk_imagery": {
+  "other": {
    "count": 8,
    "stories": {
-    "sports_jusuf_nurkic_s_didnt_like": 1,
-    "sports_ryan_strome_s_watercolor": 1,
-    "sports_luka_doncic_get_one_call": 1,
-    "sports_joey_chestnut_eignets_in_3": 2,
-    "sports_baker_mayfield_hy_mnf_field": 1,
-    "sports_jusuf_nurkic__immediately": 1,
-    "sports_rick_tocchet_t_giving_the": 1
+    "sports_baker_mayfield_hy_mnf_field": 4,
+    "sports_joey_mcguire_n_texas_tech": 1,
+    "sports_al_michaels_kers_history": 1,
+    "sports_hansi_flick_6_cmon_im_61": 1,
+    "sports_jalen_brunson_yama_and_the": 1
    },
    "timestamps": [
-    "2026-12-03T13:40:52+00:00",
-    "2026-12-03T13:55:33+00:00",
-    "2026-12-03T14:47:42+00:00",
-    "2026-12-03T15:10:15+00:00",
-    "2026-12-03T15:12:35+00:00",
-    "2026-12-03T16:40:35+00:00",
-    "2026-12-03T16:47:45+00:00",
-    "2026-12-03T17:03:48+00:00"
+    "2026-12-04T12:45:03+00:00",
+    "2026-12-04T12:48:49+00:00",
+    "2026-12-04T13:31:48+00:00",
+    "2026-12-04T19:33:31+00:00",
+    "2026-12-04T19:55:33+00:00",
+    "2026-12-04T20:22:01+00:00",
+    "2026-12-04T20:28:10+00:00",
+    "2026-12-04T20:32:58+00:00"
    ],
    "examples": [
-    "junk_imagery: No sampled frame shows Nurkic doing the 'night night' the line promises. hook@0.3 is Peterson #22 driving, hook@0.8 is crowd and a Waymo ad, hook@2.2 and mid0 are a loose ball over the s",
-    "junk_imagery: hook@0.3\u2013hook@2.2 show the bench player wearing #86 under the line 'Fan brings Ryan Strome a painting'. Strome is #22 (mid2, mid4), so the opening puts his name on the wrong man. mid0 is",
-    "junk_imagery: mid3-mid5: the frame sits on Zion's back and Williamson jersey while Luka, who is speaking, is mostly hidden behind him (only the top of his head shows in mid4). The speaker is cut away "
+    "unreadable: In mid2 (t=9.36), mid3 (t=12.78), mid5 (t=19.64) and payoff@-1.8, our line 'Baker answers the Bryce Young field question' is printed right on top of the broadcast's own TV scoreboard (team",
+    "unreadable: In mid3, mid4 and mid5, our line 'Baker answers the Bryce Young field question' is printed right over the broadcast scorebug, so the white text clashes with its team logos and score digits",
+    "unreadable: mid1, mid2 and mid3: our line 'McGuire says he cried as his seniors walked out' is printed right over the broadcast scorebug (Red Raiders/Wildcats bar, '4TH 4:28', 'SAM HOUSTON ... TEXAS T"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 5,
+   "count": 7,
    "stories": {
-    "sports_baker_mayfield_hy_mnf_field": 4,
-    "sports_rick_tocchet_t_giving_the": 1
+    "sports_baker_mayfield_hy_mnf_field": 3,
+    "sports_al_michaels_kers_history": 2,
+    "sports_rob_dillingham__westchester": 1,
+    "sports_jalen_brunson_yama_and_the": 1
    },
    "timestamps": [
-    "2026-12-03T12:55:00+00:00",
-    "2026-12-03T13:02:17+00:00",
-    "2026-12-03T16:35:05+00:00",
-    "2026-12-03T16:40:35+00:00",
-    "2026-12-03T17:07:35+00:00"
+    "2026-12-04T12:52:34+00:00",
+    "2026-12-04T12:55:25+00:00",
+    "2026-12-04T19:33:31+00:00",
+    "2026-12-04T19:36:38+00:00",
+    "2026-12-04T20:22:01+00:00",
+    "2026-12-04T20:28:10+00:00",
+    "2026-12-04T20:38:14+00:00"
    ],
    "examples": [
-    "empty_void: In hook@0.3, mid2, mid3, mid4, mid5 and payoff@-0.4 the whole lower half of the frame is a blurred, zoomed-in Bucs logo backdrop that carries only text. Half the screen is filler with no c",
-    "empty_void: In hook@0.3, mid0-mid3 and payoff@-0.4 the whole bottom half is a blurred close-up of the Bucs logo wall with only a caption on it. Half the frame is wasted on the main shot, about 15 of 2",
-    "empty_void: hook@0.3, mid2, mid3, mid4, mid5 and payoff@-0.4: the whole bottom half is a blurred, blown-up Bucs logo backdrop with nothing happening in it. Half the frame is wasted for about 17 of the"
-   ],
-   "recurred_after_fix": false
-  },
-  "decorative_mascot": {
-   "count": 1,
-   "stories": {
-    "one-country-drove-the-world-s-recent-displacement-surge": 1
-   },
-   "timestamps": [
-    "2026-12-03T13:20:26+00:00"
-   ],
-   "examples": [
-    "decorative_mascot: seg4:start, seg4:mid, seg4:end and seg5: Data stands beside the hut with a hand on his head while people walk in on their own. In seg0/hook he only waves beside the bus. He is not t"
+    "empty_void: hook@0.3, hook@1.5, mid2, payoff@-0.4: the bottom ~50% of the frame is a flat orange backdrop with a blurred logo, and only a word caption floats in it. The b-roll frames (mid0, mid1) also",
+    "empty_void: hook@0.3 to mid4: the footage sits in a letterboxed panel with about 80px of dark blue-line filler above and below it, so roughly 20% of the frame is wasted.",
+    "empty_void: hook@0.3 through mid4: the footage sits in a box with about 80px of dark patterned bars above and below it and a cut-off second panel at the right, so roughly a quarter of the frame is was"
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
    "count": 1,
    "stories": {
-    "sports_jusuf_nurkic_s_didnt_like": 1
+    "sports_rob_dillingham__westchester": 1
    },
    "timestamps": [
-    "2026-12-03T13:40:52+00:00"
+    "2026-12-04T19:36:38+00:00"
    ],
    "examples": [
-    "dead_air: From mid4 (19.5s) through payoff@-0.4 (25.3s) it is the same close-up of a fan staring blankly for about 6s, with no action and no celebration."
+    "dead_air: mid4 (16.2s) to payoff@-0.4 (21.3s) is one wide shot of security standing on an empty court, and the same caption 'UGLY AND UNNECESSARY.' stays up for about 5s with nothing happening."
    ],
    "recurred_after_fix": false
   }
@@ -118,7 +105,7 @@
   },
   "mascot": {
    "median": 4,
-   "min": 2,
+   "min": 4,
    "max": 4
   },
   "craft": {
@@ -143,25 +130,25 @@
   }
  },
  "scores": [
-  70,
   66,
-  57,
-  78,
-  70,
-  53,
-  53,
   66,
   62,
+  62,
+  61,
+  57,
+  66,
+  70,
+  61,
+  53,
+  49,
   66,
   74,
+  74,
   66,
-  57,
-  70,
-  70,
-  66,
-  49,
   49,
   62,
-  57
+  66,
+  57,
+  70
  ]
 }
