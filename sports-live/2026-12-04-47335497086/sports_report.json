@@ -1,0 +1,313 @@
+{
+ "date": "2026-12-04",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Luka Don\u010di\u0107",
+   "why": "Luka tells his side of the altercation with a Spurs fan in his own words.",
+   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
+   "upvotes": 2970,
+   "url": "https://streamable.com/serk22",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
+   "skipped": "same story (brain): repeats 'Luka Doncic Gets Shoved By A Fan After Spurs vs. Lakers, See What Led To It' (2026-12-01, https://youtube.com/shorts/7o-d2vWT3zg)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Baker Mayfield",
+   "why": "Mayfield candidly explains why the field hurt him more than Bryce Young, comparing their throwing motions.",
+   "post_title": "[Highlight] Baker Mayfield explains why MNF field conditions affected him more than Bryce Young: \u201cComparing... throwing motions and how you deliver the ball, there\u2019s a difference. I\u2019m extremely violen",
+   "upvotes": 1741,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field",
+   "title": "Baker Mayfield Explains Why The MNF Field Hit Him Harder Than Bryce Young",
+   "hook": "Baker says he's extremely violent on the lower half \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "whoa@14.51"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "face_content",
+     "reason": "face on the left beside what it is showing \u2014 that on top, the face below",
+     "shots": [
+      {
+       "mode": "face_content",
+       "reason": "face on the left beside what it is showing \u2014 that on top, the face below"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.5,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Bryce Young@2.43",
+     "Baker Mayfield Buccaneers@11.83"
+    ],
+    "cut_in_s": 13.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real Baker presser answer, but the B-roll is a different game (at the Saints), and our line is printed over the broadcast scoreboard for half the video."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The real Baker presser is framed cleanly, but our line runs over the TV scorebug and the B-roll never shows the MNF field he is explaining."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Half of every press-conference frame is empty orange backdrop, and the b-roll is generic Bucs plays that never show Baker's throwing motion or the field he's talking about.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Half of every press-conference frame is empty orange backdrop, and the b-roll is generic Bucs plays that never show Baker's throwing motion or the field he's talking about."
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "A legendary broadcaster airs out Justin Tucker's history live during the game.",
+   "post_title": "[Highlight] Al Michaels airs out Tucker's history during the broadcast",
+   "upvotes": 6850,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history",
+   "title": "Al Michaels Lays Out Justin Tucker's Suspension Facts On Air",
+   "hook": "Al Michaels airs Tucker's history live",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.33,
+       "reason": "the framer: Justin Tucker in his helmet fills columns 7-9; the title is about him, so Butker and Reid on the left are cropped out. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        38,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.384,
+      0.379,
+      0.379,
+      0.384,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.094,
+       0.561
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The line is about Tucker but the footage shows Butker with his name in the chyron, letterboxed, and it ends on a random kickoff, so a stranger cannot tell what the moment is."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line is about Tucker but the footage shows Butker with his name in the chyron, letterboxed, and it ends on a random kickoff, so a stranger cannot tell what the moment is.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line is about Tucker but the footage shows Butker with his name in the chyron, letterboxed, and it ends on a random kickoff, so a stranger cannot tell what the moment is."
+  },
+  {
+   "sub": "MMA",
+   "who": "Artem Lobov",
+   "why": "Lobov makes a shocking claim about what Conor McGregor did to his family after the lawsuit.",
+   "post_title": "Artem Lobov claims Conor McGregor sent people to burn his parents\u2019 car and threaten them after he sued him over Proper No. Twelve whiskey:",
+   "upvotes": 1004,
+   "url": "https://x.com/Home_of_Fight/status/2126868459837399428/video/1?a=WzgLkPxQApmbpT5X7hE&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y8ftsi/artem_lobov_claims_conor_mcgregor_sent_people_to",
+   "skipped": "not English (English p=0.00, 56% English words)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Israel Adesanya",
+   "why": "Adesanya jokes about his wired skinny look and how his legs look like coil.",
+   "post_title": "Israel Adesanya on bringing the \u201cSkinny\u201d physique back \u201cI\u2019m looking in the mirror more because I like how skinny and f*****g wired I look. I stand on one leg not even flexing and my leg looks like coi",
+   "upvotes": 530,
+   "url": "https://x.com/full_send_mma/status/2127451007198372022?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y9expd/israel_adesanya_on_bringing_the_skinny_physique",
+   "title": "Israel Adesanya Says His Skinny Body Looks Like Coiled Steel",
+   "hook": "Adesanya on why he likes being skinny",
+   "ledger": {
+    "moves": [
+     "whoa@18.13"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.444
+      ],
+      [
+       0.507,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK: The moment is real and Adesanya's 'coiled steel' line lands mid-clip, but the hook opens on the interviewer's filler and the clip ends without a clear button."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A podcast call grid that keeps describing his 'coiled steel' physique but never shows it: talking heads, edge slivers of other tiles, and our line laid over the host's face.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A podcast call grid that keeps describing his 'coiled steel' physique but never shows it: talking heads, edge slivers of other tiles, and our line laid over the host's face."
+  },
+  {
+   "sub": "MMA",
+   "who": "Justin Gaethe",
+   "why": "A fighter gives a blunt take on who Topuria should fight and the business behind it.",
+   "post_title": "Justin Gaethe says Ilia Topuria \"has no chance\", Arman Tsarukyan is the most deserving, but Alexander Volkanovski is the best matchup for him \u2014 \"If I was getting paid the same, then the right business",
+   "upvotes": 621,
+   "url": "https://streamable.com/ymrybp",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y8lx7d/justin_gaethe_says_ilia_topuria_has_no_chance",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "CFB",
+   "who": "Joey McGuire",
+   "why": "A mega-booster sits in on the postgame press conference and the full exchange with the coach plays out.",
+   "post_title": "[Inglis] Full exchange between Texas Tech mega-booster Cody Campbell and head coach Joey McGuire as he sat in on the postgame press conference following a win over TCU.",
+   "upvotes": 600,
+   "url": "https://x.com/keithinglisdt/status/2126184111710630221?a=1D-9EAWkRmiZ8VCGu-o&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1y6uera/inglis_full_exchange_between_texas_tech",
+   "title": "Joey McGuire Opens Up On The Love In His Texas Tech Locker Room",
+   "hook": "McGuire on what holds his team together",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 38.37,
+       "reason": "the framer: Coach McGuire, wearing a cap and a dark hoodie, is speaking at the microphone. His face is in columns 4-5 and his body is in 3-6.",
+       "crop": [
+        608,
+        1080,
+        560,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.061,
+       0.542
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Texas Tech Red Raiders seniors@3.85",
+     "Joey McGuire Texas Tech@27.25"
+    ],
+    "cut_in_s": 14.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A repost of someone else's edit with Bandicam-watermarked, unrelated b-roll spliced in. The promised breakdown and the Cody Campbell exchange are never actually shown."
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: An honest emotional presser moment, but our line is printed over the TV scorebug during the game b-roll, and the clip never shows the crying or the walkout it promises."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A clean, readable presser cut of the right coach, but the hook is a quiet talking head and it ends on 'thank you' instead of a moment that lands.",
+    "score": 61
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A clean, readable presser cut of the right coach, but the hook is a quiet talking head and it ends on 'thank you' instead of a moment that lands."
+  }
+ ],
+ "already_today": 4,
+ "pool": 113,
+ "already_posted": 8,
+ "refused_before": 13,
+ "shipped": 0
+}
