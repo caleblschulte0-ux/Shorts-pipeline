@@ -447,7 +447,7 @@ def shot5():
         co = bpy.context.active_object; co.name = "traffic cone"; co.data.materials.append(cm_)
     K.box("tool bag", (end.x + 0.55, end.y - 0.95, 0.07), (0.34, 0.18, 0.14), _mat("tool bag red", "#9A1C18", rough=0.7), bev=0.03)
     for k in range(6): K.cyl("rope coil", (end.x - 0.6, end.y - 0.9, 0.012 + 0.018 * k), 0.13 - 0.004 * k, 0.016, _mat("rope", "#C9A44A", rough=0.9), v=24)
-    s.model("wooden_crate_01", at=(mx - 1.0, Y - 0.35, 0), yaw=25, scale=0.5)
+    s.model("wooden_crate_01", at=(mx - 1.9, Y - 0.3, 0), yaw=25, scale=0.5)
     s.model("cardboard_box_01", at=(mx + 1.4, Y - 0.9, 0), yaw=-20, scale=0.6)
     K.box("stain", (mx, Y - 0.006, az / 2), (0.32, 0.01, az), _mat("water stain", "#4A4740", rough=0.9), bev=0.0)
     s.model("street_lamp_01", at=(mx + 2.2, Y - 0.15, 0), yaw=200, scale=1.0)      # PROPS: the flood light cable lay across the firefighter's path
@@ -481,7 +481,7 @@ def shot5():
         for f in range(1, s.NF + 1, 3):
             u_ = min(1.0, max(0.0, ((f - 1) / D.FPS / s.T(1.0) - 0.1) / 0.6))
             pv.rotation_euler = (0, RAD(360 * turns * u_), 0); pv.keyframe_insert("rotation_euler", frame=f)
-    for k, dx in enumerate((-0.42, 0.42)):               # the look, rev 1: firefighters read as men in yellow shirts: helmets, coats, stripes
+    for k, dx in enumerate((-0.45, -1.0)):               # the look, rev 1: firefighters read as men in yellow shirts: helmets, coats, stripes
         ff = person(f"firefighter {k}", "#2E2A22", skin="#D3A383")
         K.sph(f"firefighter {k} helmet", (0, 0, 1.14), 0.125, _mat("helmet yellow", "#F2C21B", rough=0.4), scale=(1.1, 1.25, 0.7), parent=ff, seg=20, ring=10)
         K.box(f"firefighter {k} brim", (0, 0.03, 1.08), (0.28, 0.32, 0.02), _mat("helmet yellow", "#F2C21B", rough=0.4), bev=0.008, parent=ff)
