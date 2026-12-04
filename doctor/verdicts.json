@@ -1,6 +1,6 @@
 {
   "schema": "shorts-doctor-verdicts/v1",
-  "updated": "20261203",
+  "updated": "20261204",
   "verdicts": {
     "a5318d0404da": {
       "verdict": "done",
@@ -570,14 +570,19 @@
       ]
     },
     "f6aa3e1f1c66": {
-      "verdict": "in_progress",
-      "date": "20260925",
-      "because": "Built: post_stories.py reserves one explainer slot/day for the next unposted superlative-titled story ahead of plain queue order (_reserve_superlative_slot), tags every posted-log entry with experiment_arm/actual_structure=superlative_topic|other_topic, and the 28-day/25-sample experiment is registered in retro/state/experiments.json (id 20260925-superlative-*, baseline 29.1% AVP, guardrail explainer.narrative_score median 61). No cadence or quality-bar change. Marking in_progress until the readout closes it.",
+      "verdict": "not_doing",
+      "date": "20261204",
+      "because": "Triage 2026-12-04. The experiment ran 70 days against a 28-day / 25-sample design and never reached a readout: retro/state/experiments.json shows samples_seen 1, and the explainer posted log carries 2 superlative_topic entries against 149 other_topic - the reserved slot rarely had a superlative story waiting, because the queue was held for word reasons and the forge kept no story from 09-07 to 11-21. On 2026-12-03 the operator retired the illustrated 2D format outright ('No more 2D videos', #810: data_story disabled, target 0), so the treatment arm cannot accrue another sample. Closed with NO result, not a negative one: the 50.1% vs 29.1% median AVP gap in the original observation was never tested. _reserve_superlative_slot and the arm tag stay in post_stories.py; if 2D returns the experiment can be re-registered - re-file with new_evidence_since naming the registry change.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260818",
           "because": "Verified the numbers independently against state/analytics_explainer/latest.json: n=34 superlative-titled videos median 50.1% AVP vs n=97 others median 29.1% AVP, matches the report exactly. Real signal worth acting on, but a formal 28-day cohort experiment with age-banded comparison is a bigger build than one triage session -- queuing for a dedicated build pass rather than rushing a shallow version."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20260925",
+          "because": "Built: post_stories.py reserves one explainer slot/day for the next unposted superlative-titled story ahead of plain queue order (_reserve_superlative_slot), tags every posted-log entry with experiment_arm/actual_structure=superlative_topic|other_topic, and the 28-day/25-sample experiment is registered in retro/state/experiments.json (id 20260925-superlative-*, baseline 29.1% AVP, guardrail explainer.narrative_score median 61). No cadence or quality-bar change. Marking in_progress until the readout closes it."
         }
       ]
     },
@@ -685,9 +690,9 @@
       "commit": "268f49b"
     },
     "aaeb12de3ebd": {
-      "verdict": "in_progress",
-      "date": "20261203",
-      "because": "Triage 2026-12-03, picked up. The forge is writing again (#790/#791: 1-2 one-indicator stories a run on 12-02) and the illustrated arm still posted 0 (last illustrated upload 11-26; the 3D arm alone posted 3/1/2 on 11-30..12-02). Cause measured in the 12-02 run logs: explainer.yml's posting step, on a blank-slug run, narrowed the slate to state/forge_last.json \u2014 ONLY the story the forge had just written \u2014 so five of the seven runs (every clock dispatch, mode=schedule) drew one beat of their own fresh story in the ~20-minute scene clock, kept it 'for the next render', and the next run never looked at it again; only the two cron runs (mode=auto, no --slugs) continued a drawing. Six stories sit one scene in and three at 3 of 4 (power-plants, one-country-drove, global-emissions), held not_current every run. Built on claude/doctor-20261203: the step passes no --slugs on a blank run, so post_stories orders the whole un-posted queue drawn-first (its own rule since 10-11) and finishes what the last run started before opening a fresh story; tests/test_the_run_finishes_what_it_started.py reads the step's CODE (comments stripped) and fails on the old workflow. No gate moved. Still open, next slices: (a) the forge's self-check runs pre_render_verdict + narration + hook floor but not the \u00a711 BLIND scorecard, so 14 fresh forge stories were kept and then held story_hold (invented_fact / unrenderable_visual / missing_payoff) at the posting run \u2014 the forge should score before it banks; (b) a story held not_current with no new scene for several runs in a row should rotate behind the rest like a showrunner block, so one undrawable beat cannot own every run's clock; (c) retire the ~73 editorial-held anthologies from the queue. Operator: the ChatGPT doctor has filed nothing since 09-08 (doctor_reviewer_silent) and Reddit refuses the sports reads (sports_source_dead: set REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET). Closes when the illustrated arm posts 4/4 for a run of days.",
+      "verdict": "not_doing",
+      "date": "20261204",
+      "because": "Triage 2026-12-04. Superseded by the operator's ruling of 2026-12-03, 'No more 2D videos' (#810): config/channel_registry.json now has the explainer's data_story at state disabled, target 0, target_count 0, and channel_registry.format_off stops post_stories, the mailbox claim, explainer.yml and story_forge.yml before any upload (tests/test_no_more_2d_videos.py). The finding's objective - restore the illustrated arm to 4/4 a day and then read the topic test - is no longer channel policy, so it cannot close on its own terms and CLAUDE.md wins. What it asked for in instrumentation is built and in production: state/explainer_runs.json records every run's posted and held slugs by reason; daily_alarm raises no_posts_/short_slate_ naming the dead brain, credential_dead_/credential_limited_ with the secret to replace, forge_silent and sports_source_dead with the exact fix; explainer_health fails a run red on a story held 6+ runs. The supply chain was rebuilt on the way (six World Bank databases, one indicator is one story judged by the publish gate before it is banked, the brain names the subject, a failed fetch is not a dry well, a refused backend is benched). The 3D Data shorts post to this channel one at a time on the operator's word (data3d_upload.yml), not on a cadence, so there is no 4/4 left to restore. PR #808 (a blank-slug run finishes the half-drawn story before opening a fresh one; its gates passed on re-run, the auto-merge token refused the workflow-file change) is carried in this PR for the day 2D returns. If 2D comes back (registry: data_story active, target restored in one change) re-file with new_evidence_since naming that registry change and the first week's posting counts.",
       "history": [
         {
           "verdict": "doing",
@@ -793,6 +798,11 @@
           "verdict": "in_progress",
           "date": "20261202",
           "because": "Triage 2026-12-02, live proof. With #790 and #791 merged, forge run 46828919943 on main: the brain named 24 of 40 catalogue mouthfuls ('Land below 5 metres', 'Clean cooking access', 'Methane leaks from energy'), refused 14; 'themes available: nature(1), energy(10), climate(11), food(2)' where the previous run had energy(2); FORGED 2 one-indicator stories, the first the forge has kept since 11-29 (the-biggest-carbon-jump-isn-t-from-a-superpower, global-emissions-never-peaked-and-china-now-dwarfs-america), both with the brain's gate verdict on them. Of the drafts the publish gate refused, eight died three times on the same reason \u2014 the writer said a Mt CO2e figure as 'N billion tonnes', a converted number the picture cannot show (beats: 1,000,000x away) \u2014 so the writer's HARD RULE now says the number in the data's own unit (this PR). Still open: retire the ~82 held anthologies from the queue; closes when the illustrated arm posts 4/4 for a run of days."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261203",
+          "because": "Triage 2026-12-03, picked up. The forge is writing again (#790/#791: 1-2 one-indicator stories a run on 12-02) and the illustrated arm still posted 0 (last illustrated upload 11-26; the 3D arm alone posted 3/1/2 on 11-30..12-02). Cause measured in the 12-02 run logs: explainer.yml's posting step, on a blank-slug run, narrowed the slate to state/forge_last.json \u2014 ONLY the story the forge had just written \u2014 so five of the seven runs (every clock dispatch, mode=schedule) drew one beat of their own fresh story in the ~20-minute scene clock, kept it 'for the next render', and the next run never looked at it again; only the two cron runs (mode=auto, no --slugs) continued a drawing. Six stories sit one scene in and three at 3 of 4 (power-plants, one-country-drove, global-emissions), held not_current every run. Built on claude/doctor-20261203: the step passes no --slugs on a blank run, so post_stories orders the whole un-posted queue drawn-first (its own rule since 10-11) and finishes what the last run started before opening a fresh story; tests/test_the_run_finishes_what_it_started.py reads the step's CODE (comments stripped) and fails on the old workflow. No gate moved. Still open, next slices: (a) the forge's self-check runs pre_render_verdict + narration + hook floor but not the \u00a711 BLIND scorecard, so 14 fresh forge stories were kept and then held story_hold (invented_fact / unrenderable_visual / missing_payoff) at the posting run \u2014 the forge should score before it banks; (b) a story held not_current with no new scene for several runs in a row should rotate behind the rest like a showrunner block, so one undrawable beat cannot own every run's clock; (c) retire the ~73 editorial-held anthologies from the queue. Operator: the ChatGPT doctor has filed nothing since 09-08 (doctor_reviewer_silent) and Reddit refuses the sports reads (sports_source_dead: set REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET). Closes when the illustrated arm posts 4/4 for a run of days."
         }
       ]
     },

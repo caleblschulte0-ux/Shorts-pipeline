@@ -46,10 +46,13 @@
       "min_days": 28,
       "min_samples": 25,
       "started_at": "2026-09-25T05:17:36Z",
-      "status": "running",
+      "status": "abandoned",
       "samples_seen": 1,
       "proposal_file": "doctor:f6aa3e1f1c66",
-      "readout": null
+      "readout": {
+        "at": "2026-12-04T05:19:36Z",
+        "verdict": "Retired with the format: the operator switched the illustrated 2D explainer off on 2026-12-03 ('No more 2D videos', #810; data_story disabled, target 0). 70 days in, 2 superlative_topic posts against 149 other_topic, 1 of 25 samples counted - the treatment arm cannot accrue another. No result, not a negative one. Doctor f6aa3e1f1c66 ruled not_doing the same day."
+      }
     }
   ]
 }
