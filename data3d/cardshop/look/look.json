@@ -1,0 +1,257 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands in a dim garage-like room in front of a closed grey roller door. From the second still on, a black pickup is parked behind him with grey slabs on the floor near its wheels, and he talks to camera.",
+   "props": [
+    {
+     "name": "pickup truck",
+     "visible": true,
+     "reads_as": "rear of a black pickup truck",
+     "size_reads": null
+    },
+    {
+     "name": "card shop back door",
+     "visible": true,
+     "reads_as": "grey roller shutter, intact in still 1 and hidden behind the truck after that",
+     "size_reads": null
+    },
+    {
+     "name": "Pokemon cards",
+     "visible": false,
+     "reads_as": "only a few tiny red/blue boxes on a far shelf at the left edge",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, mouth open",
+   "problems": [
+    "The ramming is never shown: the truck simply appears, already parked, between still 1 and still 2.",
+    "Still 1 is an empty, dim room with a closed door and a small character, which would not stop a scrolling thumb.",
+    "The Pokemon cards, the thing being stolen, are missing; only tiny boxes sit at the left frame edge.",
+    "The door does not read as smashed. The grey slabs on the floor read as loose planks, not a broken door.",
+    "It does not read as a card shop: no counter, no displays, no cards. It looks like an empty garage.",
+    "Data only stands beside the truck after the fact.",
+    "Pokemon cards: not visible"
+   ],
+   "fix": "Open on a card-shop interior: a glass display case full of bright card packs and binders fills the lower half. In the first second the pickup's tailgate bursts backward through the back door at frame right, bent shutter slats and card packs flying. Data, at left with his face below the 28% line, ducks and throws his arms up as packs rain onto him.",
+   "line": "Thieves rammed a pickup through a card shop's back door to steal Pokemon cards."
+  },
+  {
+   "shot": 2,
+   "sees": "Outside by a brick wall, Data hunches over a grey box at the tailgate of a black pickup, lifts it toward the bed, then stands empty-handed beside a brown crate.",
+   "props": [
+    {
+     "name": "two masked men",
+     "visible": false,
+     "reads_as": "absent; only Data is present",
+     "size_reads": null
+    },
+    {
+     "name": "tubs",
+     "visible": true,
+     "reads_as": "flat grey/blue box with a lid",
+     "size_reads": null
+    },
+    {
+     "name": "truck bed (filled)",
+     "visible": true,
+     "reads_as": "black pickup bed with a couple of flat grey shapes peeking over the edge",
+     "size_reads": false
+    },
+    {
+     "name": "two minutes",
+     "visible": false,
+     "reads_as": "nothing shows time",
+     "size_reads": false
+    }
+   ],
+   "he_does": "carries one box from a crate toward the truck",
+   "problems": [
+    "There are no masked men; Data alone stands in for two thieves and is unmasked.",
+    "The tubs read as flat lidded boxes, not plastic tubs, and they have no visible cards inside.",
+    "The 'whole truck bed' filling is not visible: the bed shows only one or two flat shapes and never visibly fills.",
+    "Nothing shows 'about two minutes' (no clock or timer).",
+    "In stills 1\u20133 his face is buried behind the box, so his expression is lost and it nearly reads as him sniffing the box.",
+    "One slow lift across four stills reads as moving house, not a frantic heist.",
+    "two masked men: not visible",
+    "truck bed (filled): its size does not read",
+    "two minutes: not visible",
+    "two minutes: its size does not read"
+   ],
+   "fix": "Use a high three-quarter view down into the truck bed so the bed fills the lower half. Two figures in black ski masks (or Data in a ski mask, twice) fling clear tubs stuffed with colourful card packs into the bed. The bed visibly goes from empty to heaped across the four stills, and a big stopwatch at top right sweeps from 0:00 to 2:00.",
+   "line": "So two masked men ran in with tubs and filled the whole truck bed in about two minutes."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands talking in front of a brick wall beside a grey roller shutter. In the second half the shutter has vanished, leaving a black opening with grey slabs on the ground.",
+   "props": [
+    {
+     "name": "same shop",
+     "visible": true,
+     "reads_as": "brick wall with a grey roller shutter",
+     "size_reads": null
+    },
+    {
+     "name": "burglars",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "bashing / broken entry",
+     "visible": true,
+     "reads_as": "black empty doorway with a few grey slabs on the ground",
+     "size_reads": null
+    },
+    {
+     "name": "August (time marker)",
+     "visible": false,
+     "reads_as": "nothing marks a past date",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, gestures at the opening",
+   "problems": [
+    "The bashing is not shown: the shutter disappears between stills 2 and 3 instead of being smashed in.",
+    "No burglars appear.",
+    "Nothing says 'back in August' or 'earlier'; it reads as the same night, not a flashback.",
+    "It repeats shot 1's reveal: a grey door, then grey slabs on the floor.",
+    "The black doorway is a large empty dark area, and the lower third is empty ground.",
+    "Data only stands beside the event.",
+    "burglars: not visible",
+    "August (time marker): not visible"
+   ],
+   "fix": "Make it a clearly marked flashback: sepia tint and a torn calendar page reading 'AUGUST' in large dark letters on white, flapping at top right. Two masked silhouettes swing a sledgehammer and crowbar at the shutter, and it buckles inward with a dent growing across the stills. Data peeks from behind a dumpster in the foreground, wincing at each hit.",
+   "line": "But it wasn't the first time. Back in August, burglars bashed their way into this same shop."
+  },
+  {
+   "shot": 4,
+   "sees": "Data holds a big magnifying glass in front of himself and peers at a yellow box, with a stack of five coloured boxes on a table behind him.",
+   "props": [
+    {
+     "name": "sealed boxes",
+     "visible": true,
+     "reads_as": "plain coloured boxes or binders with a round sticker",
+     "size_reads": null
+    },
+    {
+     "name": "no serial numbers",
+     "visible": false,
+     "reads_as": "nothing shows a missing serial; the box face shows only a sticker and two lines",
+     "size_reads": null
+    },
+    {
+     "name": "fifty thousand dollars",
+     "visible": false,
+     "reads_as": "no money, tag or number",
+     "size_reads": false
+    },
+    {
+     "name": "magnifying glass (searching/tracing)",
+     "visible": true,
+     "reads_as": "large magnifying glass",
+     "size_reads": null
+    }
+   ],
+   "he_does": "inspects a yellow box through a magnifying glass",
+   "problems": [
+    "The magnifier covers Data's face and the box in every still, so neither reads clearly.",
+    "The boxes do not read as sealed Pokemon card boxes: no shrink-wrap shine, no card art. They look like file boxes.",
+    "There is no 'no serial number' beat: no blank spot, empty barcode or question mark where a number should be.",
+    "The $50,000 amount is never shown.",
+    "Nothing exciting happens; he just looks.",
+    "no serial numbers: not visible",
+    "fifty thousand dollars: not visible",
+    "fifty thousand dollars: its size does not read"
+   ],
+   "fix": "Data stands to the side, with the shrink-wrapped, glossy, card-art boxes in a big stack in the centre. He turns a box over to its back, and through the lens the label area is blank, then a big red '?' pops up. A price tag reading '$50,000' in black on white dangles from the stack, clear of the frame edges, while the stack dissolves into a cloud of identical boxes so you can't tell which one is which.",
+   "line": "And the boxes were sealed, with no serial numbers, so fifty thousand dollars of cards are almost impossible to trace."
+  },
+  {
+   "shot": 5,
+   "sees": "In a dark alley beside a roller shutter and tall yellow bollards, Data swings a sledgehammer and pounds a short yellow post flat into the ground.",
+   "props": [
+    {
+     "name": "steel posts",
+     "visible": true,
+     "reads_as": "yellow-and-black bollards",
+     "size_reads": null
+    },
+    {
+     "name": "guards",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "seven nights a week",
+     "visible": false,
+     "reads_as": "nothing shows nights or a schedule",
+     "size_reads": false
+    },
+    {
+     "name": "shop",
+     "visible": true,
+     "reads_as": "roller shutter on a brick wall, same as shot 3",
+     "size_reads": null
+    }
+   ],
+   "he_does": "hammers a short bollard flat into the ground",
+   "problems": [
+    "The picture contradicts the line: Data easily smashes a post flat, which says the posts do NOT stop anyone, while the line poses the question.",
+    "No guards are shown.",
+    "'Seven nights a week' is not shown.",
+    "The last shot does not show the answer to 'would that stop them?'; nothing tests the posts against a truck.",
+    "The flattened post is tiny and in the lower corner, and the frame is dark with lots of empty ground.",
+    "The roller shutter is the third time this same door is the backdrop.",
+    "guards: not visible",
+    "seven nights a week: not visible",
+    "seven nights a week: its size does not read"
+   ],
+   "fix": "Put the shop front in full view, lit, with a row of tall steel bollards across the door and a uniformed guard with a flashlight at each end. Seven moon icons (or a 'MON\u2013SUN' strip) fill in across the top. In the last stills the pickup's tailgate rolls up and thuds to a stop against the posts while Data, at front left, gives a thumbs-up and then shrugs at camera.",
+   "line": "So now guards watch the shop seven nights a week, behind new steel posts. Would that stop them?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "The same grey roller shutter or back door is the backdrop or subject again: shot 1 (garage), shot 3 (alley), shot 5 (alley behind the bollards).",
+   "shots": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Door-gone-with-grey-slabs-on-the-floor reveal used for the break-in twice.",
+   "shots": [
+    1,
+    3
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "An empty dim room, then a parked truck appears; no crash, so the hook has no impact."
+  },
+  {
+   "shot": 2,
+   "why": "One slow lift of a single grey box by one unmasked figure; no urgency, no thieves, no pile."
+  },
+  {
+   "shot": 3,
+   "why": "Data stands talking while the door silently disappears; no one bashes anything."
+  },
+  {
+   "shot": 4,
+   "why": "Data just peers through a magnifier at a plain box; nothing happens."
+  }
+ ],
+ "repeat_fix": "Shot 1 should show the pickup crashing backward through the shutter from inside a bright card shop. Shot 3 should drop the shutter and show the August break-in as a sepia flashback of a hammer smashing the glass front display case under a big 'AUGUST' calendar page. Shot 5 should face the shop from a new angle, a lit storefront with guards and bollards, and end with the truck bumping harmlessly into the posts.",
+ "one_line": "None of the three crimes is ever shown happening (no ram, no masked men, no bashing), and no Pokemon cards appear anywhere. Data mostly stands beside props that read as a garage, plain file boxes and yellow bollards. The final shot even shows the posts being smashed, the opposite of the question it asks.",
+ "rev": "1796362598",
+ "sha": "58a108cddcf20e0a652433d8d3ef4ca9ae4925f6"
+}
