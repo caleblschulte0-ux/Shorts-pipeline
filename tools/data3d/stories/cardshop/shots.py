@@ -214,7 +214,7 @@ def shot1():
     out = FX.ph_mat("asphalt_02", scale=1.4, tint="#55585C", name="yard asphalt")
     K.box("yard", ((da + db) / 2, y1 + 4.0, -0.04), (8.0, 8.0, 0.08), out, bev=0.0)
     tr = pickup("pickup", seed=4); r = tr["root"]
-    t_hit = 0.16
+    t_hit = 0.07                     # polish 1 (judge: "open on the pickup bursting through"): the ram lands in the first half-second
     ty0 = y1 + 0.2 + 3.6; ty1 = y1 - 1.05                       # its tail ends a metre inside the room
     s.move(r, [(0.0, ((da + db) / 2, ty0, 0), (0, 0, 180)), (t_hit, ((da + db) / 2, y1 + 1.75, 0), (0, 0, 180)), (t_hit + 0.08, ((da + db) / 2, ty1, 0), (0, 0, 181.5)), (1.0, ((da + db) / 2, ty1 + 0.05, 0), (0, 0, 181.5))], ease=False, by="self")
     for k, o in enumerate(slats):                               # the slats burst in: buckled, flung forward off the bumper, down on the floor
