@@ -242,20 +242,21 @@ def shot1():
     s.model("wooden_bookshelf_worn", at=(1.3, 1.5, 0), yaw=180, scale=1.0)
     sk = sock("the sock", seed=7)                       # the one he lifts
     p_rest = Vector((hp.x - 0.06, hp.y + 0.06, top))
-    t_up, t_drop = 0.12, 0.34
-    s.handle(sk, [(0.0, p_rest), (0.06, p_rest), (t_up, "chest"), (t_drop - 0.08, "show"), (t_drop - 0.04, "show"), (t_drop, "show"), (0.5, "show"), (0.62, "chest")], side="L", back=0.35, under=None)
-    sp, legs = tarantula("tarantula", span=0.15, seed=1)
-    s.sc.frame_set(int(s.T(t_drop) * D.FPS) + 1); bpy.context.view_layer.update(); p0 = sk.matrix_world.translation.copy()
-    land = Vector((p0.x, min(p0.y - 0.04, tc[1] + 0.12), top))
-    yaw = _to_lens(s, land)
-    sp.rotation_mode = 'XYZ'
-    s.appear(sp, t_drop)
-    s.fall(sp, tuple(p0 + Vector((0, 0, -0.03))), tuple(land), t_drop, t_drop + 0.05, spin=(0, 0, 0))
-    goal = land + (Vector((s.C.x, s.C.y, top)) - land).normalized() * 0.16
-    s.move(sp, [(t_drop + 0.05, tuple(land), (0, 0, yaw)), (t_drop + 0.1, tuple(land), (0, 0, yaw)), (0.8, tuple(goal), (0, 0, yaw)), (1.0, tuple(goal), (0, 0, yaw))], ease=False, by="self")
-    walk(s, legs, t_drop + 0.1, 0.8)
-    s.act([(0.02, "look", sk), (0.05, "face", "wry"), (t_drop - 0.02, "look", Vector(land)), (t_drop + 0.04, "alarmed"), (t_drop + 0.08, "whoa"), (0.7, "look", "lens"), (0.74, "face", "alarmed")])
-    s.happens("at a steel customs table he lifts a striped sock out of an open black suitcase and shakes it; a big hairy brown tarantula with orange knees drops out onto the table and walks straight toward the camera as he jerks back", _meshes(sk) + _meshes(sp), 0.05, 0.95, moves=_meshes(sk) + _meshes(sp))
+    t_up, t_drop = 0.06, 0.18          # polish 2 (judge: "open on the shock"): the spider is out by the first second
+    s.handle(sk, [(0.0, p_rest), (0.02, p_rest), (t_up, "chest"), (t_drop - 0.08, "show"), (t_drop - 0.04, "show"), (t_drop, "show"), (0.5, "show"), (1.0, "show")], side="L", back=0.35, under=None)
+    # polish 2 (judge: "Data unrolls a sock in frame 1 and a large tarantula climbs out onto his hand"; the fall of rev 1
+    # landed below the frame): the spider is IN the sock he holds up; it pushes out of the open end onto his mitten
+    sp, legs = tarantula("tarantula", span=0.15, seed=1); sp.parent = sk; sp.location = (0.0, 0, 0.018); sp.rotation_euler = (0, 0, RAD(-90)); sp.rotation_mode = 'XYZ'
+    s.move(sp, [(0.0, (0.0, 0, 0.018), (0, 0, -90)), (t_drop, (0.0, 0, 0.018), (0, 0, -90)), (t_drop + 0.16, (0.06, 0, 0.03), (0, 0, -90)), (0.5, (0.07, -0.03, 0.03), (0, 0, -130)), (0.8, (0.07, -0.03, 0.03), (0, 0, -130)), (1.0, (0.07, -0.03, 0.03), (0, 0, -130))], ease=True, by="self")
+    walk(s, legs, t_drop - 0.04, 0.5, rate=8.0)
+    hb = sk.scale.copy()
+    for f in range(1, s.NF + 1, 2):        # the sock heaves in his hand before it comes out
+        tt = (f - 1) / D.FPS; on = tt <= s.T(t_drop + 0.1)
+        w = math.sin(tt * 12) if on else 0.0
+        sk.scale = (hb.x * (1 + 0.1 * w), hb.y * (1 + 0.25 * abs(w)), hb.z * (1 + 0.25 * abs(w))); sk.keyframe_insert("scale", frame=f)
+    land = sk.location
+    s.act([(0.02, "look", sk), (0.05, "face", "wry"), (t_drop - 0.02, "look", sp), (t_drop + 0.04, "alarmed"), (t_drop + 0.08, "whoa"), (0.7, "look", "lens"), (0.74, "face", "alarmed")])
+    s.happens("at a steel customs table he holds up a striped sock from an open black suitcase; it heaves and a big hairy brown tarantula with orange knees crawls out of its open end onto his hand as he jerks back", _meshes(sk) + _meshes(sp), 0.05, 0.95, moves=_meshes(sk) + _meshes(sp))
     return s.done()
 
 
@@ -307,7 +308,7 @@ def shot3():
     socks squirm and bulge, and three tarantulas climb out over the rim as he leans in and recoils"""
     s = D.Shot(globals(), "inspection_room_socks")
     s.room(floor="brick_floor", wall="white_plaster_02", tint="#B9D2C6", w=(-2.2, 2.6), d=(-3.6, 1.8), h=1.9, window=(0.8, 2.2), sky="overcast", sun_az=-60, lamp=240.0, trim="#4D6B60", floor_tile=1.0)
-    s.hero(u=0.3, height=0.44, face_v=0.68, cam_h=1.85)           # the look, rev 1: the case sat far behind on the table, small; it is in front of him now, the lens looking down into it
+    s.hero(u=0.68, height=0.46, face_v=0.62, cam_h=1.3, yaw=-28)           # polish 2 (judge: "the hook's set again"): a low side angle, not the hook's; the look, rev 1: the case sat far behind on the table, small; it is in front of him now, the lens looking down into it
     hp = s.hand_point("R", "low", 0.0); top = hp.z - 0.07
     tc = (hp.x + 0.12, hp.y - 0.26)
     steel_table(s, tc, top, w=0.9, d=0.48)
@@ -318,25 +319,49 @@ def shot3():
         sk.location = (-0.1 + 0.05 * (k % 5), -0.065 + 0.065 * (k // 5), inz); sk.rotation_euler = (0, 0, RAD(90)); socks.append(sk)
     s.model("magnifying_glass_01", at=(tc[0] - 0.3, tc[1] - 0.12, top), yaw=30, scale=0.7)
     s.model("metal_trash_can", at=(tc[0] + 0.7, tc[1] + 0.5, 0), yaw=0, scale=0.8)
+    s.model("wooden_bookshelf_worn", at=(-0.6, 1.5, 0), yaw=180, scale=1.0)        # polish 2: the new angle saw a bare wall (EMPTY 49%)
+    s.model("wooden_bookshelf_worn", at=(0.5, 1.5, 0), yaw=180, scale=1.0)
+    cork = _mat("cork board", "#9C7A52", rough=0.9); paper = _mat("notice paper", "#F1EFE8", rough=0.8)
+    for bx in (-0.05, 1.05):                # notice boards and seizure photos on the wall above the shelves
+        K.box("notice board", (bx, 1.78, 1.55), (0.7, 0.02, 0.4), cork, bev=0.006)
+        for i in range(3):
+            for j in range(2): K.box("notice sheet", (bx - 0.22 + 0.22 * i, 1.765, 1.45 + 0.2 * j), (0.14, 0.006, 0.17 - 0.03 * ((i + j) % 2)), paper, bev=0.001)
+    K.cyl("wall clock", (-1.0, 1.78, 1.55), 0.13, 0.03, _mat("clock face", "#F4F2EA", rough=0.4), rot=(RAD(90), 0, 0), v=24, bev=0.006)
+    K.cyl("wall clock rim", (-1.0, 1.785, 1.55), 0.145, 0.025, _mat("clock rim", "#2C2F33", rough=0.4), rot=(RAD(90), 0, 0), v=24, bev=0.004)
+    for k in range(5):
+        c5, _, _ = suitcase(f"queued case {k}", seed=40 + k); c5.location = (-1.4 + 0.3 * k, 1.1, 0.0); c5.rotation_euler = (0, 0, RAD(6 * (k - 2)))
     rnd = random.Random(3)
     for k, sk in enumerate(socks):              # the socks squirm: something alive is inside each (they move by themselves)
         ph = rnd.uniform(0, 6.28); amp = 0.0 if k % 3 == 2 else 1.0; base = sk.location.copy()
         for f in range(1, s.NF + 1, 2):
-            tt = (f - 1) / D.FPS; on = 1.0 if tt >= s.T(0.08) else 0.0
-            w = on * amp * math.sin(tt * 9 + ph) * 1.6
-            sk.rotation_euler = (RAD(7 * w), RAD(5 * math.sin(tt * 7 + ph) * on * amp), RAD(90 + 6 * w)); sk.location = base + Vector((0, 0, 0.004 * abs(w)))
-            sk.scale = (1.0 + 0.06 * w, 1.0 - 0.04 * w, 1.0 + 0.08 * abs(w)); sk.keyframe_insert("rotation_euler", frame=f); sk.keyframe_insert("location", frame=f); sk.keyframe_insert("scale", frame=f)
+            tt = (f - 1) / D.FPS; on = 1.0 if tt >= s.T(0.02) else 0.0
+            w = on * amp * math.sin(tt * 11 + ph) * 1.6          # polish 2 (judge: "no sock moves"): a heave you see at phone size
+            sk.rotation_euler = (RAD(22 * w), RAD(14 * math.sin(tt * 8 + ph) * on * amp), RAD(90 + 18 * w)); sk.location = base + Vector((0, 0, 0.014 * abs(w)))
+            sk.scale = (1.0 + 0.18 * w, 1.0 - 0.1 * w, 1.0 + 0.35 * abs(w)); sk.keyframe_insert("rotation_euler", frame=f); sk.keyframe_insert("location", frame=f); sk.keyframe_insert("scale", frame=f)
     s.sc.frame_set(1); bpy.context.view_layer.update()
     rim = case.matrix_world @ Vector((0, -0.1, 0.065)); spiders = []
-    for k, (dx, t0) in enumerate(((-0.08, 0.22), (0.03, 0.36), (0.1, 0.5))):
-        sp, legs = tarantula(f"climbing tarantula {k}", span=0.12, seed=20 + k); sp.rotation_mode = 'XYZ'; spiders.append(sp)
+    for k, (dx, t0) in enumerate(((-0.08, 0.1), (0.03, 0.2), (0.1, 0.3))):
+        sp, legs = tarantula(f"climbing tarantula {k}", span=0.16, seed=20 + k); sp.rotation_mode = 'XYZ'; spiders.append(sp)
         a = case.matrix_world @ Vector((dx, -0.02, 0.07)); b = case.matrix_world @ Vector((dx, -0.1, 0.075)); c = Vector((b.x + 0.02 * k, max(b.y - 0.1, tc[1] - 0.21), top))
         yaw = _to_lens(s, c)
         s.appear(sp, t0)
         s.move(sp, [(t0, tuple(a), (0, 0, yaw)), (t0 + 0.12, tuple(b), (-25, 0, yaw)), (t0 + 0.2, (c.x, b.y - 0.04, top + 0.01), (-40, 0, yaw)), (t0 + 0.4, tuple(c), (0, 0, yaw)), (1.0, tuple(c), (0, 0, yaw))], ease=False, by="self")
         walk(s, legs, t0, t0 + 0.4, rate=8.0)
-    s.act([(0.02, "look", case), (0.05, "face", "wry"), (0.2, "surprised"), (0.4, "look", spiders[1]), (0.5, "alarmed"), (0.56, "whoa"), (0.82, "look", "lens"), (0.86, "face", "worried")])
-    s.happens("a black suitcase lies open on a steel table packed with rolled striped socks; the socks wriggle and bulge by themselves, and three hairy tarantulas climb out over the rim onto the table as he jerks back", [m for sk in socks for m in _meshes(sk)] + [m for sp in spiders for m in _meshes(sp)], 0.08, 0.95, moves=[m for sp in spiders for m in _meshes(sp)])
+    # polish 2 (judge: "Data reaching in ... hairy legs poke out of one he is holding"): he pulls one sock out of the
+    # case himself and holds it up; it heaves in his hand and a tarantula's legs push out of its open end
+    held = sock("held sock", seed=55); held.rotation_mode = 'XYZ'
+    hs, hlegs = tarantula("sock tarantula", span=0.11, seed=60); hs.parent = held; hs.location = (0.03, 0, 0.012); hs.rotation_euler = (0, 0, RAD(-90)); hs.rotation_mode = 'XYZ'
+    p_in = case.matrix_world @ Vector((0.02, 0.0, 0.08))
+    s.handle(held, [(0.0, p_in), (0.34, p_in), (0.46, "chest"), (0.58, "show"), (1.0, "show")], side="R", back=None, under=None)
+    s.move(hs, [(0.0, (0.0, 0, 0.012), (0, 0, -90)), (0.6, (0.0, 0, 0.012), (0, 0, -90)), (0.78, (0.045, 0, 0.012), (0, 0, -90)), (1.0, (0.045, 0, 0.012), (0, 0, -90))], ease=True, by="self")
+    walk(s, hlegs, 0.6, 0.95, rate=9.0)
+    hb = held.scale.copy()
+    for f in range(1, s.NF + 1, 2):
+        tt = (f - 1) / D.FPS; on = s.T(0.5) <= tt
+        w = math.sin(tt * 12) if on else 0.0
+        held.scale = (hb.x * (1 + 0.1 * w), hb.y * (1 + 0.25 * abs(w)), hb.z * (1 + 0.25 * abs(w))); held.keyframe_insert("scale", frame=f)
+    s.act([(0.02, "look", case), (0.05, "face", "wry"), (0.12, "surprised"), (0.3, "look", held), (0.36, "determined"), (0.6, "look", held), (0.64, "alarmed"), (0.7, "whoa"), (0.84, "look", "lens"), (0.88, "face", "worried")])
+    s.happens("a black suitcase lies open on a steel table packed with rolled striped socks; the socks wriggle and bulge by themselves, three hairy tarantulas climb out over the rim onto the table, and he pulls one sock out and holds it up as hairy legs push out of its end", [m for sk in socks for m in _meshes(sk)] + [m for sp in spiders for m in _meshes(sp)] + _meshes(held), 0.05, 0.95, moves=[m for sp in spiders for m in _meshes(sp)] + _meshes(held))
     return s.done()
 
 
@@ -449,6 +474,22 @@ def shot5():
     edge = lambda t: hinge.matrix_world @ Vector((cw - 0.02, 0, ch * 0.6))
     s.data.reach("L", edge, s.T(0.2), s.T(t_shut + 0.04), lead=0.4, back=0.45)
     s.shake(t_shut, amp=0.006, dur=0.2)
+    # polish 2 (judge: "give the value a physical form"): on "a million and a half euros" bundles of green hundred-euro
+    # notes stack up on the evidence trolley beside the cage, banded in white, one after another
+    note = _mat("euro note green", "#7FA27E", rough=0.7); band = _mat("note band", "#F2EFE6", rough=0.6)
+    hq = s.hand_point("R", "low", 0.0); sx0, sy0 = hq.x + 0.1, hq.y - 0.2      # in front of him, toward the lens (rev 1 of this hid it behind him)
+    K.box("money cart top", (sx0 + 0.07, sy0, 0.17), (0.3, 0.22, 0.02), _mat("cart steel", "#8E949A", rough=0.35, metal=1.0), bev=0.004)
+    for qx in (-1, 1):
+        for qy in (-1, 1): K.box("money cart leg", (sx0 + 0.07 + qx * 0.13, sy0 + qy * 0.09, 0.08), (0.015, 0.015, 0.16), _mat("cart steel", "#8E949A", rough=0.35, metal=1.0), bev=0.002)
+    n = 0
+    for lvl in range(5):
+        for i in range(2):
+            for j in range(2):
+                g = _E(f"euro bundle {n}")
+                K.box("bundle notes", (0, 0, 0.016), (0.12, 0.065, 0.032), note, bev=0.003, parent=g)
+                K.box("bundle band", (0, 0, 0.016), (0.022, 0.067, 0.034), band, bev=0.002, parent=g)
+                g.location = (sx0 + i * 0.13, sy0 - 0.04 + j * 0.08, 0.18 + 0.033 * lvl); g.rotation_euler = (0, 0, RAD(random.Random(n).uniform(-4, 4)))
+                s.appear(g, 0.06 + 0.3 * n / 20); n += 1
     t_out = 0.62; bpy.context.view_layer.update()
     lsp, llegs = tarantula("last tarantula", span=0.17, seed=88); lsp.rotation_mode = 'XYZ'
     a = last_sock.matrix_world @ Vector((0.05, 0.06, 0.004)); b = Vector((cc.x - 0.12, cc.y - cd / 2 + 0.03, ch + 0.012))
