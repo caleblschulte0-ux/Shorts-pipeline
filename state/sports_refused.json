@@ -140,7 +140,7 @@
   "why": "not English (English p=0.25, 25% English words)"
  },
  "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/hockey/comments/1xse0o6/celebrini_showing_off_his_soccer_moves": {
@@ -275,6 +275,10 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
  "https://www.reddit.com/r/nba/comments/1y7ojxb/highlight_lukas_eventual_wristband_victim": {
   "n": 2,
   "why": "too short: the post runs 3.2s (< 15s)"
@@ -282,6 +286,10 @@
  "https://www.reddit.com/r/nba/comments/1y7qxhw/highlight_lebrons_interaction_with_a_pacers_fan": {
   "n": 2,
   "why": "too short: the post runs 14.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1y835le/highlight_julius_randle_telekinetically_blocks": {
+  "n": 2,
+  "why": "too short: the post runs 9.3s (< 15s)"
  },
  "https://www.reddit.com/r/nba/comments/1y8pwy2/rudy_gobert_when_asked_how_far_along_he_is_in_gta": {
   "n": 2,
@@ -411,6 +419,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1ybfy9c/highlight_fernando_mendoza_makes_a_cantina": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
  "https://www.reddit.com/r/soccer/comments/1xujafu/alternate_angles_of_arda_g\u00fclers_stunning_freekick": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -491,9 +503,17 @@
   "n": 2,
   "why": "not English (English p=0.15, 54% English words)"
  },
+ "https://www.reddit.com/r/soccer/comments/1y6xqco/jos\u00e9_mourinho_was_asked_about_sundays_elections": {
+  "n": 2,
+  "why": "not English (English p=0.02, 47% English words)"
+ },
  "https://www.reddit.com/r/soccer/comments/1y7bu0q/fantastic_scenes_in_columbus_ohio_as_crew_fans": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/soccer/comments/1y7rhjb/dele_alli_on_people_labeling_him_a_flop": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/soccer/comments/1y9a31l/u17_world_cup_croatian_goalkeepers_reaction_after": {
   "n": 2,

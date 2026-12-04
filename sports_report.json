@@ -6,142 +6,69 @@
  "slots": [
   {
    "sub": "nfl",
-   "who": "Kirk Herbstreit",
-   "why": "A household-name analyst compares Rodgers and McCarthy to his own divorced parents, and it's candid and funny.",
-   "post_title": "[HIghlight] Kirk Herbstreit directly compares Aaron Rodgers and Mike McCarthy to his own divorced parents",
-   "upvotes": 7594,
-   "url": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1y75y3f/highlight_kirk_herbstreit_directly_compares_aaron",
-   "title": "Kirk Herbstreit Says Rodgers And McCarthy Remind Him Of His Parents' Divorce",
-   "hook": "Herbstreit: Rodgers and McCarthy remind me of my parents \ud83d\udc94",
+   "who": "Parker Washington",
+   "why": "A player reveals his sister, the Bears' personnel coordinator, has been trash talking him all week, a funny personality moment.",
+   "post_title": "[Highlight] Parker Washington says his sister, Ashton, who is the Bears' Player Personnel Coordinator, has been talking trash to him all week.",
+   "upvotes": 1445,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybtg8x/highlight_parker_washington_says_his_sister/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybtg8x/highlight_parker_washington_says_his_sister",
+   "title": "Parker Washington Says His Bears Exec Sister Trash Talks Him All Week",
+   "hook": "Parker's sister talks trash all week \ud83d\ude02",
    "ledger": {
     "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 5.3,
-       "reason": "the framer: The play at the line of scrimmage: the Broncos' offensive line and backs bunched in columns 3-5, with the ball carrier to the left.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.3,
-       "t1": 28.13,
-       "reason": "the framer: Three Steelers players in black, one at column 5 and two close together at columns 6-7; the Broncos player at far left is a separate subject.",
-       "crop": [
-        404,
-        720,
-        630,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 28.13,
-       "t1": 29.33,
-       "reason": "the framer: Steelers defenders around #94 at column 4 and the group at columns 5-6; the players are spread across the whole frame, so this crop is a compromise.",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.023,
-      0.0,
-      0.032,
-      0.0,
-      0.023
-     ],
-     "n_subjects": 0,
-     "face_bands": []
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [
-     "Aaron Rodgers Mike McCarthy@4.24",
-     "Aaron Rodgers Mike McCarthy Packers@22.75"
+     "Parker Washington Jaguars@11.33"
     ],
-    "cut_in_s": 10.5,
+    "cut_in_s": 3.18,
     "shown": [],
     "music": [],
-    "own_captions": true,
-    "talking": false
+    "own_captions": false,
+    "talking": true
    },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The divorce line is a great quote, but the picture is random game action that never shows Kirk, Rodgers or McCarthy, and at 22s our hook line is printed over the TV scoreboard."
-    }
-   ],
    "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows unrelated Steelers game footage, and none of the three people is ever on screen.",
-    "score": 49
+    "blocked": false,
+    "reason": "",
+    "score": 79
    },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Herbstreit comparing Rodgers and McCarthy to his parents, but the clip only shows unrelated Steelers game footage, and none of the three people is ever on screen."
+   "video_url": "https://youtube.com/shorts/DGzFzdaGtl8",
+   "ok": true,
+   "publish_at": "2026-12-04T16:30:00Z",
+   "seconds": 221,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-parker-washington-says-his-bears-exec-sister-tra-8b18703e",
+    "tiktok": "queued for 2026-12-04T16:30:00Z"
+   }
   },
   {
-   "sub": "nba",
-   "who": "Luka Don\u010di\u0107",
-   "why": "Luka tells his side of the scuffle with a fan in his own words.",
-   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
-   "upvotes": 2970,
-   "url": "https://streamable.com/serk22",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
-   "skipped": "same story (brain): repeats 'Luka Doncic Throws An Item At A Fan And Her Husband Fires Back' (2026-11-28, https://youtube.com/shorts/RtqSYBjiXKI)"
-  },
-  {
-   "sub": "nba",
-   "who": "Luka Don\u010di\u0107",
-   "why": "An unedited in-person angle shows how fast the fan altercation happened.",
-   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
-   "upvotes": 4160,
-   "url": "https://streamable.com/yhxe1h",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
-   "skipped": "same story (brain): repeats 'Luka Doncic Confronts Fan Who Threw the Ball at the Ref' (2026-11-10, https://youtube.com/shorts/7y_0H1zG6Bc)"
-  },
-  {
-   "sub": "nba",
-   "who": "Victor Wembanyama",
-   "why": "Wemby gives heartfelt praise to a young teammate in his own words.",
-   "post_title": "Victor Wembanyama with some beautiful words for Steph Castle: \u201cHe is so trustworthy, it\u2019s great to have somebody like this. I\u2019m so glad I\u2019m going to get to spend a lot of time with him throughout my c",
-   "upvotes": 2504,
-   "url": "https://streamable.com/d2zgcs",
-   "topic": "https://www.reddit.com/r/nba/comments/1y7nklt/victor_wembanyama_with_some_beautiful_words_for",
-   "title": "Victor Wembanyama Gets Emotional Over Stephon Castle: \"I Hope We Spend Our Careers Together\"",
-   "hook": "Wemby on Castle: day one \ud83e\udd79",
+   "sub": "nfl",
+   "who": "Baker Mayfield",
+   "why": "Mayfield candidly compares himself to Bryce Young on MNF field conditions, a household-name QB being spicy about another named star.",
+   "post_title": "[Highlight] Baker Mayfield explains why MNF field conditions affected him more than Bryce Young: \u201cComparing... throwing motions and how you deliver the ball, there\u2019s a difference. I\u2019m extremely violen",
+   "upvotes": 1741,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field",
+   "title": "Baker Mayfield Says He's 'Extremely Violent' On His Lower Half, Not Like Bryce Young",
+   "hook": "Baker explains why MNF field hurt him \ud83c\udfc8",
    "ledger": {
     "moves": [
-     "zoom@16.43"
+     "zoom@14.59"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
+     "layout": "face_content",
+     "reason": "face on the left beside what it is showing \u2014 that on top, the face below",
      "shots": [
       {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 21.9,
-       "reason": "the framer: Wemby at the podium: face and head in columns 4-6, with the hand at his chin and his torso beneath.",
-       "crop": [
-        394,
-        702,
-        506,
-        0
-       ]
+       "mode": "face_content",
+       "reason": "face on the left beside what it is showing \u2014 that on top, the face below"
       }
      ],
      "subtitle_spans": [
@@ -151,19 +78,76 @@
       0.0,
       0.0
      ],
-     "n_subjects": 0,
+     "n_subjects": 1,
      "face_bands": [
       [
-       0.068,
-       0.626
+       0.5,
+       1.0
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "Victor Wembanyama Stephon Castle Spurs@1.99"
+     "Bryce Young Panthers@2.19",
+     "Baker Mayfield Buccaneers@12.33"
     ],
-    "cut_in_s": 8.0,
+    "cut_in_s": 16.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: An explanatory press-conference soundbite with no reaction or moment: the hook is a neutral talking head, the B-roll is generic snaps that never show the field or his footwork, and our line sits on the TV scorebug.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: An explanatory press-conference soundbite with no reaction or moment: the hook is a neutral talking head, the B-roll is generic snaps that never show the field or his footwork, and our line sits on the TV scorebug."
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Luka tells his side of the scuffle with a Spurs fan, a live confrontation involving a star.",
+   "post_title": "Luka Don\u010di\u0107 on altercation with Spurs fan: \"I just threw my wristband like I do almost every game, and then I heard she didn't want it, so I went back to grab it and he just pushed me, and then I gave",
+   "upvotes": 2970,
+   "url": "https://streamable.com/serk22",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7euv8/luka_don\u010di\u0107_on_altercation_with_spurs_fan_i_just",
+   "skipped": "same story (brain): repeats 'Luka Doncic Gets Shoved By A Fan After Spurs vs. Lakers, See What Led To It' (2026-12-01, https://youtube.com/shorts/7o-d2vWT3zg)"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Unedited in-person angle of the Luka incident with a fan shows how fast things happened.",
+   "post_title": "Unedited and In-Person angle of the Luka incident tonight. Gives a different insight on seeing the speed of which things occurred.",
+   "upvotes": 4160,
+   "url": "https://streamable.com/yhxe1h",
+   "topic": "https://www.reddit.com/r/nba/comments/1y7fkz0/unedited_and_inperson_angle_of_the_luka_incident",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "baseball",
+   "who": "Paul Skenes",
+   "why": "A star pitcher speaks candidly on the lockout and why players are fighting for the next generation.",
+   "post_title": "Paul Skenes speaks on the lockout: Says he\u2019s made a lot of money and that the players are doing it for the game, for themselves, and for the 11-year-olds that are going to be lucky enough to play this",
+   "upvotes": 1033,
+   "url": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ybhoz1/paul_skenes_speaks_on_the_lockout_says_hes_made_a",
+   "title": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
+   "hook": "Skenes on why players are fighting \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Little League@32.54"
+    ],
+    "cut_in_s": 5.14,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -172,83 +156,112 @@
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 82
+    "score": 74
    },
-   "video_url": "https://youtube.com/shorts/vhQE6P9ccek",
+   "video_url": "https://youtube.com/shorts/O0W1NutleO4",
    "ok": true,
-   "publish_at": "2026-12-04T02:30:00Z",
-   "seconds": 428,
+   "publish_at": "2026-12-04T19:00:00Z",
+   "seconds": 541,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-victor-wembanyama-gets-emotional-over-stephon-ca-ceb55f8e",
-    "tiktok": "queued for 2026-12-04T02:30:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-paul-skenes-says-mlb-players-are-fighting-the-lo-530e8e79",
+    "tiktok": "queued for 2026-12-04T19:00:00Z"
    }
   },
   {
-   "sub": "nba",
-   "who": "Damian Lillard",
-   "why": "Lillard calls his shot on Wembanyama in the huddle, then hits the step-back three over him.",
-   "post_title": "[Highlight] Damian Lillard tells his teammates he wants to ISO Victor Wembanyama, and then hits a step back 3 over him in the 4th quarter (with a replay). Multi-broadcast - EN1|EN2|EN3|ES|PT",
-   "upvotes": 1800,
-   "url": "https://streamable.com/jnhecl",
-   "topic": "https://www.reddit.com/r/nba/comments/1y6gr4b/highlight_damian_lillard_tells_his_teammates_he",
-   "title": "Damian Lillard Goes Right At Wembanyama And Hits The Step Back Over Him",
-   "hook": "Dame goes right at Wemby \ud83d\ude33",
+   "sub": "baseball",
+   "who": "Corbin Carroll",
+   "why": "Carroll gets candid with fans about the lockout and what the owners did before the deadline.",
+   "post_title": "Corbin Carroll apologies to fans about the MLB lockout. Carroll gets candid about the owners attempts to negotiate with the players prior to the deadline.",
+   "upvotes": 1411,
+   "url": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yb9ux7/corbin_carroll_apologies_to_fans_about_the_mlb",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "baseball",
+   "who": "Scott Boras",
+   "why": "Boras delivers a colorful take on teams turning from businesses into private equity investments.",
+   "post_title": "Scott Boras was asked about the change in sports teams as they\u2019ve gone from businesses to financial investments: \u201cOur baseball turkey has now a barometer and the barometer has been private equity sayi",
+   "upvotes": 2441,
+   "url": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yaitzt/scott_boras_was_asked_about_the_change_in_sports",
+   "title": "Scott Boras Says Private Equity Doesn't Talk About Championships Anymore",
+   "hook": "Boras on private equity in sports",
    "ledger": {
     "moves": [
-     "whoa@3.13",
-     "hype@3.13(silent)"
+     "zoom@8.55"
     ],
-    "mood": "hype",
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nfl",
+   "who": "Fernando Mendoza",
+   "why": "The Heisman-level QB tries his hand at making a Taco Bell taco, a quirky personality moment.",
+   "post_title": "[Highlight] Fernando Mendoza makes a Cantina Chicken Soft Taco at Taco Bell",
+   "upvotes": 1932,
+   "url": "https://www.reddit.com/r/nfl/comments/1ybfy9c/highlight_fernando_mendoza_makes_a_cantina/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ybfy9c/highlight_fernando_mendoza_makes_a_cantina",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "Al Michaels airs out Justin Tucker's history live on the broadcast, then Tucker misses.",
+   "post_title": "[Highlight] Al Michaels airs out Tucker's history during the broadcast",
+   "upvotes": 6850,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history",
+   "title": "Al Michaels Lays Out Justin Tucker's Suspension On Live TV",
+   "hook": "Al Michaels airs out Tucker's history",
+   "ledger": {
+    "moves": [],
+    "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
+     "reason": "1 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 4.87,
-       "reason": "the framer: Dame (red, 0) drives into Wembanyama (white, 5) at the basket, with the ball at the rim",
+       "t1": 29.33,
+       "reason": "the framer: Justin Tucker in his red Chiefs helmet, face whole in columns 7-9; the other panels show Butker and Reid. \u2014 overruled: every face in the shot fits a tall crop on them",
        "crop": [
         404,
         720,
-        630,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.87,
-       "t1": 10.03,
-       "reason": "the framer: Dame (red, 0) and a Portland teammate celebrate under the Trail Blazers trophy graphic after the score",
-       "crop": [
-        404,
-        720,
-        118,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 10.03,
-       "t1": 21.43,
-       "reason": "the framer: Dame (red, 0) with the ball facing Wembanyama (white, 1) and the Spurs defenders at the top of the key",
-       "crop": [
-        404,
-        720,
-        566,
+        38,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.042,
-      0.0,
-      0.375,
-      0.375,
-      0.243
+      0.384,
+      0.379,
+      0.379,
+      0.384,
+      0.0
      ],
      "n_subjects": 0,
-     "face_bands": []
+     "face_bands": [
+      [
+       0.094,
+       0.561
+      ]
+     ]
     },
     "outro": null,
     "cut_in": [],
@@ -259,42 +272,66 @@
     "talking": false
    },
    "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
+    "blocked": true,
+    "reason": "showrunner BLOCK: Our line says Tucker but the footage shows and names Harrison Butker, and the clip ends mid-sentence on 'but there are' with no payoff.",
+    "score": 49
    },
-   "video_url": "https://youtube.com/shorts/ckR6AoJv9Es",
-   "ok": true,
-   "publish_at": "2026-12-04T14:00:00Z",
-   "seconds": 222,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-damian-lillard-goes-right-at-wembanyama-and-hits-025f3615",
-    "tiktok": "queued for 2026-12-04T14:00:00Z"
-   }
+   "skipped": "showrunner_block: showrunner BLOCK: Our line says Tucker but the footage shows and names Harrison Butker, and the clip ends mid-sentence on 'but there are' with no payoff."
   },
   {
    "sub": "soccer",
-   "who": "Luke Shaw",
-   "why": "A United defender gives a blunt, passionate demand for fight from the team.",
-   "post_title": "Luke Shaw: \"The minimum we have to do is fight. If the football is not good, if we are not playing well, everyone has to give everything. It's what this club deserves, it's what the fans deserve. I ca",
-   "upvotes": 1883,
-   "url": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if",
-   "skipped": "download failed"
+   "who": "Jose Mourinho",
+   "why": "Mourinho laughs off a question about players serving at polling stations in the Spanish elections.",
+   "post_title": "Jos\u00e9 Mourinho was asked about Sunday\u2019s elections in Spain, whether Real Madrid would be training and if any players were required to serve at polling stations. He then laughed it off, saying: \u201cBut we ",
+   "upvotes": 1016,
+   "url": "https://www.reddit.com/r/soccer/comments/1y6xqco/jos\u00e9_mourinho_was_asked_about_sundays_elections/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y6xqco/jos\u00e9_mourinho_was_asked_about_sundays_elections",
+   "skipped": "not English (English p=0.02, 47% English words)"
   },
   {
-   "sub": "MMA",
-   "who": "Ian Garry",
-   "why": "A UFC fighter pushes back on Dana White's criticism of his Makhachev fight.",
-   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
-   "upvotes": 898,
-   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
-   "title": "Ian Garry Fires Back At Dana White: Why Trash Your Own Fighters?",
-   "hook": "Ian Garry fires back at Dana White \ud83d\ude24",
+   "sub": "soccer",
+   "who": "Dele Alli",
+   "why": "Dele Alli addresses people calling him a flop, an emotional candid moment.",
+   "post_title": "Dele Alli on people labeling him a flop:",
+   "upvotes": 2052,
+   "url": "https://www.reddit.com/r/soccer/comments/1y7rhjb/dele_alli_on_people_labeling_him_a_flop/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y7rhjb/dele_alli_on_people_labeling_him_a_flop",
+   "title": "Dele Alli Fires Back At People Calling Him A Flop",
+   "hook": "Dele Alli on being called a flop",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Dele Alli@2.49"
+    ],
+    "cut_in_s": 7.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "baseball",
+   "who": "Bruce Meyer",
+   "why": "The MLBPA chief fires back at owners over the lockout with sharp, quotable lines.",
+   "post_title": "MLBPA Executive Director Bruce Meyer on MLB owners and the lockout:\u201cThey\u2019re not doing it for competitive balance. They\u2019re not doing it because of the fans. They\u2019re doing it because they\u2019re trying to l",
+   "upvotes": 3773,
+   "url": "https://www.reddit.com/r/baseball/comments/1yb3lmu/mlbpa_executive_director_bruce_meyer_on_mlb/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yb3lmu/mlbpa_executive_director_bruce_meyer_on_mlb",
+   "title": "MLBPA's Bruce Meyer Says Owners Don't Want To Look Stupid In Front Of Other Billionaires",
+   "hook": "Union boss says owners envy other billionaires",
    "ledger": {
     "moves": [
-     "whoa@22.8"
+     "whoa@41.93"
     ],
     "mood": null,
     "shot_plan": {
@@ -309,54 +346,61 @@
      "subtitle_spans": [
       0.0,
       0.0,
-      0.0,
+      0.081,
       0.0,
       0.0
      ],
-     "n_subjects": 2,
+     "n_subjects": 4,
      "face_bands": [
       [
-       0.0,
-       0.321
+       0.007,
+       0.176
       ],
       [
-       0.5,
-       0.89
+       0.557,
+       0.761
       ]
      ]
     },
     "outro": null,
-    "cut_in": [
-     "Ian Garry Islam Makhachev@2.56",
-     "Dana White UFC@32.68"
-    ],
-    "cut_in_s": 5.2,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": false,
+    "own_captions": true,
     "talking": true
    },
    "repairs": [
     {
-     "score": 62,
-     "reason": "showrunner BLOCK: A conference stock photo of strangers is cut into an Ian Garry interview, and Dana's comments are never actually shown \u2014 only a frozen smiling still."
+     "score": 66,
+     "reason": "showrunner BLOCK: A strong, quotable union-boss soundbite, but the edit is a 45-second static press conference shown twice in a split screen, with captions over his face and no punch-ins on the money lines."
     },
     {
      "score": 62,
-     "reason": "showrunner BLOCK: Garry's rebuttal is real and well framed, but Dana's criticism is never shown and half the screen is a frozen photo of him for 37 seconds, so a stranger hears one side of an argument they never saw start."
+     "reason": "showrunner BLOCK: This is a static podium clip in a duplicated stacked frame. The hook is slow and our text covers the speaker's face, though the quote the title promises does get said."
     }
    ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: Garry's response is real and on topic, but half the frame is a frozen Dana still and the clip never shows what Dana said, so the 'fires back' has nothing to fire back at.",
+    "reason": "showrunner BLOCK: The moment is real and correctly framed, but it is 45 seconds of an unchanging two-angle podium shot with no punch-in on the billionaires line, so the hook and payoff are weak.",
     "score": 66
    },
-   "skipped": "showrunner_block: showrunner BLOCK: Garry's response is real and on topic, but half the frame is a frozen Dana still and the clip never shows what Dana said, so the 'fires back' has nothing to fire back at."
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is real and correctly framed, but it is 45 seconds of an unchanging two-angle podium shot with no punch-in on the billionaires line, so the hook and payoff are weak."
+  },
+  {
+   "sub": "nba",
+   "who": "Julius Randle",
+   "why": "Randle appears to telekinetically block a shot, a funny personality moment with a star.",
+   "post_title": "[Highlight] Julius Randle telekinetically blocks Brandon Miller, leading to a travel",
+   "upvotes": 3910,
+   "url": "https://streamable.com/6aimbf",
+   "topic": "https://www.reddit.com/r/nba/comments/1y835le/highlight_julius_randle_telekinetically_blocks",
+   "skipped": "too short: the post runs 9.3s (< 15s)"
   }
  ],
- "already_today": 0,
- "pool": 121,
- "already_posted": 8,
- "refused_before": 15,
+ "already_today": 2,
+ "pool": 124,
+ "already_posted": 9,
+ "refused_before": 11,
  "shipped": 2
 }
