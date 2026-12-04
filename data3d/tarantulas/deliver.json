@@ -1,9 +1,10 @@
 {
   "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Rebuild seg2 so the tubs multiply as Data fills them, ending on a wall of capped tubs that reads as thousands.",
-    "Give the closing a visible payoff: a stack of euro notes or a value tag growing beside the seized suitcases, or the travellers' bags sealed in evidence tape, with Data closing the cage.",
-    "Move the hook title above Data's head, or frame the shot so the title sits clear of his face."
+    "Open on the shock: Data unrolls a sock in frame 1 and a large tarantula climbs out onto his hand.",
+    "seg1: animate the socks writhing and bulging in the tray, from a new angle, with Data reaching in.",
+    "seg2: as Data works, fill the background shelves with filled tubs, with a running wall of tubs climbing toward 3,000.",
+    "Closing: give the value a physical form (for example, euro bundles stacking beside the wall of tubs). Have Data do one last act, like snapping his sock drawer shut, under 'Would you check your socks?'"
   ]
 }
