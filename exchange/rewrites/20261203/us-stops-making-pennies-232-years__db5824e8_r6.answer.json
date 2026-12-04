@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "us-stops-making-pennies-232-years__db5824e8_r6",
+  "slug": "us-stops-making-pennies-232-years",
+  "by": "chatgpt",
+  "written_at": "2026-12-04T12:22:18.040Z",
+  "title": "Penny Loss Ended 232 Years; Nickel Costs Even More",
+  "hook": "The penny's annual loss ended it, exposing an even costlier nickel.",
+  "closing": "If cost ended the penny, the nickel's higher cost demands the next decision.",
+  "question": "Would you eliminate the nickel too?",
+  "segments": [
+    {
+      "topic": "Coin penny loss",
+      "say": "The penny program lost 86 million dollars yearly. That recurring loss made ending production financially meaningful."
+    },
+    {
+      "topic": "Coin penny run",
+      "say": "The penny lasted 232 years. Even that history could not preserve production after the annual loss."
+    },
+    {
+      "topic": "Coin nickel cost",
+      "say": "A nickel costs 13.78 cents to produce. After the penny, the nickel reveals an even larger production gap."
+    }
+  ]
+}
