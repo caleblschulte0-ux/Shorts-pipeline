@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261203",
-  "generated_at": "2026-12-03T23:48:06Z",
+  "generated_at": "2026-12-04T00:52:40Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -35,7 +35,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 70.77,
+          "days": 70.82,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -44,7 +44,7 @@
         {
           "id": "20260925-superlative-science-family-explainer-topics-beat-t",
           "hypothesis": "Superlative/science-family explainer topics beat the broad mix on average-view-percentage",
-          "days": 69.77,
+          "days": 69.82,
           "samples": 1,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1644,10 +1644,13 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "f24f677",
-    "commits_since": "2026-12-02",
+    "head": "232eef0",
+    "commits_since": "2026-12-03",
     "commit_count": 50,
     "commits": [
+      "232eef0 Baller Bro posts six a day, with an afternoon top-up run (#819)",
+      "1ae91e6 claim: mailbox verdicts 2026-12-03T23:51Z [skip ci]",
+      "1c820d1 retro: brief + triage for 20261203 [skip ci]",
       "f24f677 claim: mailbox verdicts 2026-12-03T22:53Z [skip ci]",
       "70bc818 claim: mailbox verdicts 2026-12-03T21:52Z [skip ci]",
       "8f20539 claim: mailbox verdicts 2026-12-03T20:46Z [skip ci]",
@@ -1684,10 +1687,7 @@
       "624bedd explainer: update posted log + analytics [skip ci]",
       "8b3ffde watchdog: chatgpt task verdicts 20261203 [skip ci]",
       "0ca9d1f explainer: update posted log + analytics [skip ci]",
-      "a028408 claim: mailbox verdicts 2026-12-03T13:57Z [skip ci]",
-      "5ef3c1e sports: 2026-12-03 posted log + verdicts [skip ci]",
-      "9d51c75 watchdog: chatgpt task verdicts 20261203 [skip ci]",
-      "9ab4d56 explainer: update posted log + analytics [skip ci]"
+      "a028408 claim: mailbox verdicts 2026-12-03T13:57Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
@@ -2041,7 +2041,7 @@
   },
   "channel_contract": {
     "registry_revision": 11,
-    "registry_sha256": "f1a4ed8bebfa16d7e249471e04fb3dfd637487e637889856e2d2374361342d52",
+    "registry_sha256": "5cbe3c9e2a82c6e65062c34df31a379786a1b4fc781bc64ec36c3a6c9ea9c3a9",
     "channels": {
       "explainer": {
         "target_count": 0,
@@ -2058,9 +2058,9 @@
         "retired": []
       },
       "trending": {
-        "target_count": 5,
+        "target_count": 6,
         "target_mix": {
-          "sports_moment": 5
+          "sports_moment": 6
         },
         "retired": [
           "graph_race",
