@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-04T12:22:18.040Z",
+  "title": "World Hunger Rebounded, And India Carries The Largest Count",
+  "hook": "After years of decline, global hunger is climbing again.",
+  "closing": "Ending hunger depends on reversing this rebound where the largest counts are concentrated.",
+  "question": "Can the decline restart?",
+  "segments": [
+    {
+      "topic": "Undernourished people worldwide",
+      "say": "World undernourishment rebounded to 685,600,000 people. The reversal erased part of the earlier progress."
+    },
+    {
+      "topic": "Undernourished people top five",
+      "say": "India has 172,100,000 undernourished people. That makes one country central to the global rebound."
+    },
+    {
+      "topic": "Undernourished people India",
+      "say": "India has 172,100,000 undernourished people. Its count turned upward after earlier declines."
+    }
+  ]
+}
