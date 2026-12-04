@@ -3,7 +3,7 @@
  "pipeline": "daily",
  "title": "Thieves Rammed a Pickup Into a Card Shop for Pokemon Cards",
  "hook_text": "THEY RAMMED A CARD SHOP",
- "cold_open_shot": 3,
+ "cold_open_shot": 1,
  "voice": "am_fenrir",
  "note": "Daily-pipeline 3D short, 2026-12-04 (the 05:17 UTC start). Northwest Sportscards, Tacoma, Washington, 2 November 2026 (KOMO, Dexerto). Topic from the stranger's ranking of 2026-12-03-2, third in order. Scoreboard: most like the $25M fake call (villain and money, stalled at 1,042, the channel's median), not like the flops (a place with no one at stake, a jet). Built places only. Data is the clerk in the stockroom, a thief loading the truck, and the owner after.",
  "pick": {
@@ -35,7 +35,7 @@
   },
   {
    "claim": "the target was Pokemon cards",
-   "says": "They came in looking for Pok\u00e9mon. They ended up getting a lot of Magic as well.",
+   "says": "They came in looking for Pokémon. They ended up getting a lot of Magic as well.",
    "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
    "publisher": "KOMO News",
    "year": 2026

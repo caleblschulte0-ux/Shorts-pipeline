@@ -256,8 +256,29 @@ def shot2():
     s.model("metal_trash_can", at=(-1.4, 5.2, 0), yaw=20, scale=0.9)
     s.model("exterior_aircon_unit", at=(2.6, 5.5, 0), yaw=180, scale=1.0)
     hp = s.hand_point("R", "out", 0.0)
-    tr = pickup("getaway pickup", seed=7, load=2); r = tr["root"]
+    tr = pickup("getaway pickup", seed=7, load=3); r = tr["root"]
+    for k, b in enumerate(tr["heap"]):                 # polish 1 (judge: "the bed barely changes"): it starts EMPTY and heaps up, box by box
+        s.appear(b, 0.04 + 0.8 * k / len(tr["heap"]))
+    # the two minutes, on the shop wall: a big clock whose red hand sweeps round twice while the bed fills
+    ck = _E("wall clock"); ck.rotation_mode = 'XYZ'
+    K.cyl("clock rim", (0, 0, 0), 0.4, 0.06, _mat("clock rim", "#1C1E22", rough=0.4), rot=(RAD(90), 0, 0), v=40, bev=0.01, parent=ck)
+    K.cyl("clock face", (0, -0.032, 0), 0.36, 0.01, _mat("clock face", "#F6F3EA", rough=0.5, emit=0.3), rot=(RAD(90), 0, 0), v=40, bev=0.0, parent=ck)
+    for i in range(12):
+        a = RAD(30 * i); K.box("clock tick", (0.31 * math.sin(a), -0.04, 0.31 * math.cos(a)), (0.02, 0.006, 0.06), _mat("clock tick", "#1C1E22", rough=0.5), bev=0.0, parent=ck).rotation_euler = (0, -a, 0)
+    hand = _E("clock hand", parent=ck); hand.rotation_mode = 'XYZ'
+    K.box("clock hand bar", (0, -0.045, 0.14), (0.025, 0.006, 0.3), _mat("clock hand red", "#D42A1E", rough=0.4), bev=0.0, parent=hand)
+    K.cyl("clock hub", (0, -0.05, 0), 0.03, 0.01, _mat("clock rim", "#1C1E22", rough=0.4), rot=(RAD(90), 0, 0), v=16, bev=0.0, parent=ck)
+    ck.location = (0.2, 5.86, 2.05)
+    for f in range(1, s.NF + 1, 2):
+        u = (f - 1) / max(1, s.NF - 1); hand.rotation_euler = (0, RAD(720 * min(1.0, u / 0.9)), 0); hand.keyframe_insert("rotation_euler", frame=f)
     _put(r, (hp.x + 0.62, 1.75, 0), yaw=180)                    # tail toward the lens, its near bed wall just past his right hand
+    # polish 1: the alley floor in front read bare (EMPTY 50%): what a smash-and-grab leaves on it
+    for k, (fx, fy, yw) in enumerate(((-0.5, -0.3, 25), (0.55, -0.4, -40), (0.15, -0.55, 70))):
+        b = card_box(f"dropped box {k}", ART[(k + 2) % len(ART)], seed=90 + k); _put(b, (hp.x + fx, hp.y + fy, 0), yaw=yw)
+        if k == 1: b.rotation_euler = (RAD(90), 0, RAD(yw))
+    K.cyl("oil stain", (hp.x + 0.9, hp.y - 0.3, 0.011), 0.3, 0.003, _mat("oil stain", "#24221F", rough=0.6), v=24, bev=0.0)
+    s.model("wooden_crate_01", at=(hp.x - 0.9, hp.y - 0.2, 0), yaw=15, scale=0.8)
+    for k in range(6): K.box("glass shard", (hp.x + 0.3 + 0.12 * math.sin(k * 2.1), hp.y - 0.45 + 0.1 * math.cos(k * 1.7), 0.012), (0.04, 0.03, 0.003), _mat("shard glass", "#BFD4DC", rough=0.05, metal=0.3), bev=0.0).rotation_euler = (0, 0, RAD(37 * k))
     lp = s.hand_point("R", (0.25, 0.75, -0.95), 0.0)
     stk = _E("doorway stack"); K.box("stack pallet", (0, 0, 0.06), (0.5, 0.4, 0.12), FX.ph_mat("weathered_planks", scale=0.4, name="pallet wood"), bev=0.01, parent=stk)
     K.box("stack crate", (0, 0, 0.24), (0.4, 0.32, 0.24), FX.ph_mat("weathered_planks", scale=0.4, tint="#9A8060", name="crate wood"), bev=0.01, parent=stk)
@@ -280,7 +301,7 @@ def shot2():
     tt = tote("thief tub", col="#4B4F55", seed=33); tt.parent = th; tt.location = (0.0, -0.2, 0.5); tt.rotation_euler = (0, 0, 0)
     s.move(th, [(0.0, (tp.x + 0.25, tp.y + 1.2, 0), (0, 0, _to_lens(s, tp) + 160)), (0.5, (tp.x + 0.25, tp.y + 0.1, 0), (0, 0, _to_lens(s, tp) + 160)), (1.0, (tp.x + 0.25, tp.y - 0.3, 0), (0, 0, _to_lens(s, tp) + 160))], by="self")
     s.act([(0.0, "look", loads[0]), (0.03, "determined"), (0.2, "look", bed), (0.36, "look", loads[1]), (0.5, "look", bed), (0.66, "look", loads[2]), (0.8, "look", bed), (0.9, "look", "lens"), (0.92, "face", "wry")])
-    s.happens("in a dawn alley behind a brick shop, a black pickup is backed up with sealed card boxes already in its bed; he lifts a plastic tub full of card boxes off a crate, carries it and swings it over the side into the bed, then a second and a third, until the bed is heaped", [r] + loads, 0.03, 0.95, moves=loads)
+    s.happens("in a dawn alley behind a brick shop, a black pickup is backed up with an empty bed that heaps up with sealed card boxes while a big wall clock's red hand sweeps round twice; he lifts a plastic tub full of card boxes off a crate, carries it and swings it over the side into the bed, then a second and a third, until the bed is heaped", [r] + loads + [m for b in tr['heap'] for m in _meshes(b)], 0.03, 0.95, moves=loads)
     return s.done()
 
 
@@ -302,32 +323,53 @@ def shot3():
     K.box("dark inside", ((da + db) / 2, wy + 0.4, dh / 2), (db - da, 0.05, dh), _mat("stockroom dark", "#14161A", rough=0.9), bev=0.0)
     for x in (da, db): K.box("guide", (x, wy - 0.02, dh / 2), (0.05, 0.06, dh), _mat("guide steel", "#5C6268", rough=0.4, metal=0.8), bev=0.006)
     door, slats = rollup_door("bent door", db - da - 0.04, dh, col="#E8E2D2", seed=8)
-    cal = _E("wall calendar"); K.box("calendar page", (0, 0, 0), (0.42, 0.01, 0.34), _mat("calendar paper", "#F7F5EE", rough=0.7), bev=0.004, parent=cal)
-    K.box("calendar band", (0, -0.006, 0.12), (0.42, 0.004, 0.1), _mat("calendar red band", "#C8322A", rough=0.6), bev=0.0, parent=cal)
-    K.text("calendar month", "AUGUST", (0, -0.01, 0.12), 0.07, (RAD(90), 0, 0), _mat("calendar white ink", "#FFFFFF", rough=0.6), extrude=0.001, parent=cal)
-    for i in range(4):
-        for j in range(5): K.box("calendar day", (-0.16 + 0.08 * j, -0.006, 0.02 - 0.055 * i), (0.06, 0.003, 0.04), _mat("day grey", "#D4D0C6", rough=0.7), bev=0.0, parent=cal)
-    _put(cal, (da - 0.45, wy - 0.01, 1.05))
+    # polish 1 (judge: "a calendar showing two break-in dates", and the old one sat under the title, cut by the edge):
+    # two calendars on the wall beside the door, AUGUST and NOVEMBER, a red X on a day of each
+    for ci, (mon, xi, yi) in enumerate((("AUGUST", 2, 1), ("NOVEMBER", 0, 0))):
+        cal = _E(f"wall calendar {ci}"); K.box("calendar page", (0, 0, 0), (0.42, 0.01, 0.34), _mat("calendar paper", "#F7F5EE", rough=0.7), bev=0.004, parent=cal)
+        K.box("calendar band", (0, -0.006, 0.12), (0.42, 0.004, 0.1), _mat("calendar red band", "#C8322A", rough=0.6), bev=0.0, parent=cal)
+        K.text("calendar month", mon, (0, -0.01, 0.12), 0.06, (RAD(90), 0, 0), _mat("calendar white ink", "#FFFFFF", rough=0.6), extrude=0.001, parent=cal)
+        for i in range(4):
+            for j in range(5): K.box("calendar day", (-0.16 + 0.08 * j, -0.006, 0.02 - 0.055 * i), (0.06, 0.003, 0.04), _mat("day grey", "#D4D0C6", rough=0.7), bev=0.0, parent=cal)
+        for sgn in (-1, 1):
+            K.box("calendar x", (-0.16 + 0.08 * xi, -0.01, 0.02 - 0.055 * yi), (0.075, 0.004, 0.012), _mat("x red", "#D01A10", rough=0.5), bev=0.0, parent=cal).rotation_euler = (0, RAD(45 * sgn), 0)
+        cal.scale = (0.72,) * 3; _put(cal, (da - 0.22, wy - 0.01, 1.12 - 0.28 * ci))      # on the wall left of the door, one above the other
     hl = ((da + db) / 2, wy - 0.05, 0.0); hinge = _E("door foot", loc=hl)
     door.parent = hinge; door.location = (0, 0, 0)
     for k, o in enumerate(slats):                                # the August dent: the lower slats bowed out toward him
         bow = max(0.0, 0.5 - k / len(slats)) * 0.16
         o.location.y -= bow; o.rotation_euler = (RAD(6 * bow / 0.16), 0, RAD(4 * math.sin(k)))
     s.model("barrel_03", at=(db + 0.8, wy - 0.5, 0), yaw=30, scale=0.9)
+    s.model("wooden_crate_01", at=(hp.x - 0.7, hp.y - 0.35, 0), yaw=20, scale=0.7)          # polish 1: the bare lot in front (EMPTY 29%)
+    s.model("cardboard_box_01", at=(hp.x + 0.15, hp.y - 0.75, 0), yaw=-30, scale=0.7)
+    K.cyl("oil stain", (hp.x - 0.2, hp.y - 0.5, 0.011), 0.25, 0.003, _mat("oil stain", "#3A3631", rough=0.6), v=24, bev=0.0)
     s.model("cardboard_box_01", at=(da - 0.9, wy - 0.4, 0), yaw=-15, scale=0.8)
     s.model("concrete_road_barrier", at=(db + 1.8, wy - 1.4, 0), yaw=80, scale=0.9)
     t_grab, t_go, t_down = 0.12, 0.38, 0.52
     bar = slats[0]
     bpy.context.view_layer.update()
     gp = bar.matrix_world.translation + Vector((-(db - da) * 0.3, -0.04, 0.0))
-    s.data.reach("R", lambda t: gp, s.T(t_grab), s.T(t_go), lead=0.06, back=0.04)
+    # polish 1 (judge: "Data only walks past the shutter ... make him the cause: he swings a pry bar into the shutter and
+    # it buckles on the strike"): a red crowbar, one wind-up, one strike that dents the slats, then he levers it out
+    cb = _E("crowbar"); steelr = _mat("crowbar red", "#B3201A", rough=0.4, metal=0.6)
+    K.capsule("crowbar shaft", (0, -0.28, 0), (0, 0.3, 0), 0.012, steelr, parent=cb)
+    K.capsule("crowbar claw", (0, 0.3, 0), (0, 0.36, -0.05), 0.011, steelr, parent=cb)
+    t_strike = 0.2
+    up = gp + Vector((-0.25, -0.35, 0.55)); hit = gp + Vector((0.0, -0.02, 0.18))
+    s.handle(cb, [(0.0, "chest"), (0.08, "chest"), (t_strike - 0.06, up), (t_strike, hit), (t_strike + 0.04, hit), (t_grab + 0.14, gp), (t_go, gp + Vector((0, -0.12, 0.3))), (t_down + 0.06, "chest"), (1.0, "chest")], side="R", back=0.3, under=None)
+    for k, o in enumerate(slats):                                # the strike buckles the slats it lands on
+        y0 = o.location.y; dent = max(0.0, 0.6 - abs(k / len(slats) - 0.35) * 2.0) * 0.07
+        for t, yy in ((t_strike - 0.01, y0), (t_strike + 0.01, y0 - dent)):
+            o.location.y = yy; o.keyframe_insert("location", frame=int(s.T(t) * D.FPS) + 1)
+        o.location.y = y0 - dent
+    s.shake(t_strike, amp=0.02, dur=0.2)
     hinge.rotation_mode = 'XYZ'
-    s.move(hinge, [(0.0, hl, (0, 0, 0)), (t_grab + 0.05, hl, (0, 0, 0)), (t_go, hl, (14, 0, 2)), (t_down, hl, (90, 0, 4)), (t_down + 0.03, hl, (86, 0, 4)), (t_down + 0.06, hl, (90, 0, 4)), (1.0, hl, (90, 0, 4))], ease=False, by="hand")
+    s.move(hinge, [(0.0, hl, (0, 0, 0)), (t_grab + 0.12, hl, (0, 0, 0)), (t_go, hl, (14, 0, 2)), (t_down, hl, (90, 0, 4)), (t_down + 0.03, hl, (86, 0, 4)), (t_down + 0.06, hl, (90, 0, 4)), (1.0, hl, (90, 0, 4))], ease=False, by="hand")
     s.dust(Vector(((da + db) / 2, wy - 0.7, 0.05)), t_down, w=1.8, h=0.6, dur=1.6, col=(0.7, 0.64, 0.55), dens=1.5)
     s.debris(Vector(((da + db) / 2, wy - 0.6, 0.05)), 14, t_down, FX.ph_mat("gravel_floor_02", scale=0.3, name="lot grit"), speed=1.4, size=(0.01, 0.03), seed=12, spread=0.8, up=0.5)
     s.shake(t_down, amp=0.035, dur=0.45)
     s.act([(0.0, "look", bar), (0.04, "determined"), (t_go - 0.06, "face", "worried"), (t_go + 0.02, "step", (-0.25, -0.3)), (t_go + 0.05, "alarmed"), (t_down + 0.02, "whoa"), (0.72, "look", door), (0.8, "look", "lens"), (0.84, "face", "wry")])
-    s.happens("on a sunny back lot of a brick shop, a dented roll-up steel door hangs crooked in its guides; he grips its bottom bar and hauls, and the whole bent door tears out of its track and slams down flat on the concrete toward him in a burst of dust as he jumps back", [door] + slats, t_grab, 0.95, moves=slats)
+    s.happens("on a sunny back lot of a brick shop, a white roll-up steel door; he swings a red crowbar into it and it buckles on the strike, then he levers its bottom bar and the whole bent door tears out of its track and slams down flat on the concrete toward him in a burst of dust as he jumps back", [door] + slats + _meshes(cb), 0.05, 0.95, moves=slats + _meshes(cb))
     return s.done()
 
 
@@ -347,8 +389,10 @@ def shot4():
     s.model("wooden_bookshelf_worn", at=(1.5, 1.1, 0), yaw=180, scale=1.0)
     s.model("wall_clock", at=(0.2, 1.36, 1.35), yaw=180, scale=0.8)
     rnd = random.Random(4)
-    for k in range(5):                                           # the few boxes the thieves left, stacked on the desk's far end
-        b = card_box(f"desk box {k}", ART[k % len(ART)], seed=40 + k); _put(b, (dx + 0.42 - 0.02 * k, dy + 0.12, dz + 0.11 * k), yaw=rnd.uniform(-8, 8))
+    for k in range(18):                                          # polish 1 (judge: "pile the boxes into a visible $50K stack"): three columns rise on the desk's far end
+        col, lv = k % 3, k // 3
+        b = card_box(f"desk box {k}", ART[k % len(ART)], seed=40 + k); _put(b, (dx + 0.32 + 0.13 * (col - 1), dy + 0.14 + 0.04 * (col - 1), dz + 0.11 * lv), yaw=rnd.uniform(-8, 8))
+        if k >= 3: s.appear(b, 0.05 + 0.6 * k / 18)
     # the magnifier on its arm: a clamp, two rods, a ring and the lens, its lens hanging in front of his chest
     stand = _E("magnifier")
     steel = _mat("arm steel", "#2A2D31", rough=0.35, metal=0.9)
@@ -372,12 +416,17 @@ def shot4():
     bpy.context.view_layer.update()
     s.handle(box, [(0.0, Vector((dx - 0.05, dy - 0.05, dz))), (0.12, "chest"), (0.24, (0.75, -0.12, 0.0)), (0.86, (0.75, -0.12, 0.0)), (1.0, (0.75, -0.12, 0.0))], back=None)
     box.rotation_mode = 'XYZ'
+    # polish 1 (judge: "have the magnifier find a blank space where a serial number should be"): a white label on the
+    # box with a printed barcode-less frame and NOTHING in it, the place a number would be
+    lab = _E("blank serial label", parent=box)
+    K.box("serial label", (0.03, -0.13 * 1.2 / 2 - 0.004, 0.075), (0.11, 0.003, 0.05), _mat("label white", "#FFFFFF", rough=0.5), bev=0.0, parent=lab)
+    for zz in (0.054, 0.096): K.box("label rule", (0.03, -0.13 * 1.2 / 2 - 0.006, zz), (0.1, 0.002, 0.003), _mat("label rule", "#9A9A9A", rough=0.5), bev=0.0, parent=lab)
     for f in range(1, s.NF + 1):                                 # he turns it under the glass: front, top, back, the end
         t = (f - 1) / (s.NF - 1)
         u = max(0.0, min(1.0, (t - 0.28) / 0.55))
         box.rotation_euler = (RAD(70 * math.sin(u * math.pi * 2)), RAD(0), RAD(240 * u)); box.keyframe_insert("rotation_euler", frame=f)
     s.act([(0.0, "look", box), (0.04, "face", "neutral"), (0.26, "look", ring), (0.3, "worried"), (0.55, "face", "sad"), (0.74, "look", "lens"), (0.78, "sad"), (0.9, "shrug")])
-    s.happens("in a dark office at night under one desk lamp, he lifts a sealed yellow card box off the desk and holds it behind a big magnifying glass on an arm, turning it side over side to read it; there is no number anywhere on it, and he looks up sad and shrugs", _meshes(box) + [ring, gl], 0.1, 0.95, moves=_meshes(box))
+    s.happens("in a dark office at night under one desk lamp, he lifts a sealed yellow card box off the desk and holds it behind a big magnifying glass on an arm, turning it side over side; the glass finds a white label where a serial number should be and it is blank, while beside him the pile of boxes on the desk grows tall; and he looks up sad and shrugs", _meshes(box) + [ring, gl], 0.1, 0.95, moves=_meshes(box))
     return s.done()
 
 
