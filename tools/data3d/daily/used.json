@@ -1,180 +1,198 @@
 {
-  "why": "every video is new (operator 2026-11-19): a daily short never reuses a topic, a built place or a gag. Add to this when a video is delivered.",
-  "stories": [
-    {
-      "slug": "spacejunk",
-      "date": "2026-11-28",
-      "topic": "a piece of the space station's battery pallet through a Florida family's roof (Naples, 2024)",
-      "places": [
-        "parquet living room, cream walls, hole in the ceiling",
-        "back lawn, cream bungalow and blue two-storey, picnic table",
-        "dusk street, three houses, a road",
-        "blue bedroom, laminate floor, gothic bed",
-        "front of a cream bungalow, road, cement bag and crate"
-      ],
-      "gags": [
-        "a thing punches through the ceiling into the floor",
-        "a pallet drifts across the day sky",
-        "a fireball breaks up at night",
-        "the piece beside a soda can",
-        "the piece drops onto a crate"
-      ]
-    },
-    {
-      "slug": "hailstone",
-      "date": "2026-11-29",
-      "topic": "the Texas record hailstone a storm chaser photographed beside a can and threw away (Vigo Park, 2024; record 2026)",
-      "places": [
-        "evening farm road, red barn across it",
-        "overcast ditch field, white house, road barrier",
-        "sunset gravel shoulder, tan house, hydrant",
-        "sunny meadow, boulder and tree",
-        "green office, wood floor, bookshelf"
-      ],
-      "gags": [
-        "lifts a pineapple-size hailstone to the lens",
-        "hail lands and bounces round him",
-        "the stone beside an energy drink can, one in each hand",
-        "the stone drips, shrinks and is thrown away",
-        "a photo with a ruler put to it"
-      ]
-    },
-    {
-      "slug": "tumbleweeds",
-      "date": "2026-11-30",
-      "topic": "tumbleweeds buried Utah neighborhoods ten feet deep (South Jordan and Eagle Mountain, March 2024)",
-      "places": [
-        "lawn street, three houses buried to the eaves",
-        "evening sand range, red-roof and yellow houses",
-        "grey hallway, red front door",
-        "noon gravel driveway, red car, yellow tipper truck",
-        "sunset mud lot, cream house"
-      ],
-      "gags": [
-        "bursts up out of a drift of tumbleweeds",
-        "the wind takes one from his hand and dozens pile on a house",
-        "opens the front door on a wall of weeds, lantern in hand",
-        "pitchforks weeds off a car into a truck while a LOADS board counts",
-        "shakes seeds out of one and green ones sprout into a wall"
-      ]
-    },
-    {
-      "slug": "planeflip",
-      "date": "2026-11-30",
-      "topic": "Delta jet flipped onto its roof landing in Toronto, all 80 lived, airline offered $30,000 each (February 2025)",
-      "places": [
-        "snowy runway under smoke, wreck and red suitcase",
-        "blue-sky runway edge with a windsock",
-        "upside-down airliner cabin, passengers hanging from the seats",
-        "dusk snowfield beside the burning jet",
-        "airport gate lounge with a payout sign"
-      ],
-      "gags": [
-        "turns a model jet upside down in his hand",
-        "holds a windsock as the jet lands hard and its wing tears off in fire",
-        "unbuckles a hanging passenger who drops and lands",
-        "sprays the fuel fire down with an extinguisher",
-        "holds a boarding pass while bills rain under a $30,000 sign"
-      ]
-    },
-    {
-      "slug": "louvre",
-      "date": "2026-12-01",
-      "topic": "Louvre crown jewel heist: seven minutes, a furniture lift, about $100 million, jewels still missing (October 2025)",
-      "places": [
-        "palace front with a furniture lift truck",
-        "balcony window into a red and gold gallery",
-        "jewel gallery with glass cases",
-        "river quay cobbles with scooters",
-        "evidence room with a cell of suspects"
-      ],
-      "gags": [
-        "holds a stopwatch at 7:00 as the lift basket rises",
-        "cuts the window with a grinder, sparks, panes fall in",
-        "smashes a case with a hammer and fills a sack with jewels",
-        "fumbles a crown onto the cobbles as scooters flee",
-        "opens a jewel box of empty hollows under a STILL MISSING sign"
-      ]
-    },
-    {
-      "slug": "fakecall",
-      "date": "2026-12-02",
-      "topic": "Hong Kong deepfake video call: a finance worker sent about $25 million after a call where every coworker was fake (2024)",
-      "places": [
-        "dark office with a wall call screen",
-        "sunny office desk with a big laptop",
-        "bank vault room with a conveyor",
-        "den with a face-copying machine fed by film reels",
-        "evening living room with a big phone on a side table"
-      ],
-      "gags": [
-        "faces drop off the call like masks, machine heads and FAKE tags under them, he catches one",
-        "slaps a SCAM? tag on an email, then bins it when the call rings in",
-        "presses a SEND button five times as cash rides out of a vault and a counter climbs",
-        "lifts a copied face off a machine tray under a HEAD OFFICE: WHAT CALL? card",
-        "pulls MOM's face off a phone call and throws it down, FAKE tag under it"
-      ]
-    },
-    {
-      "slug": "tailhang",
-      "date": "2026-12-02",
-      "topic": "skydiver's reserve chute snagged a plane's tail at 15,000 ft; he cut free with a hook knife and landed safely (Queensland, 2025)",
-      "places": [
-        "open sky under a small plane, cloud sea far below",
-        "plane door and wing in the air",
-        "wide sky with the plane pitching nose-up",
-        "under the snagged canopy, close on the lines",
-        "airfield landing with other canopies above"
-      ],
-      "gags": [
-        "hangs from a chute wrapped on the tail",
-        "his handle snags the wing flap and the reserve bursts and wraps the tail",
-        "the plane tips nose-up as thirteen jumpers stream past him",
-        "cuts eleven lines with a hook knife as a stopwatch sweeps to fifty",
-        "main canopy bursts open and he lands beside a sign"
-      ]
-    },
-    {
-      "slug": "goldbars",
-      "date": "2026-12-03",
-      "topic": "courier scams: fake federal agents talk older people into buying gold bars and handing them to a stranger in a car (FBI, $186M lost)",
-      "places": [
-        "supermarket parking lot with a car, gold in a tray",
-        "living room with a cream phone and a TV",
-        "gold dealer's counter",
-        "the same parking lot as the car drives off",
-        "FBI office with an evidence board of victim photos"
-      ],
-      "gags": [
-        "a tray of gold bars sits in a car door beside a stranger",
-        "answers a phone as the TV flips to ACCOUNT HACKED",
-        "carries a drawer of gold bars from the dealer's counter",
-        "watches the car pull away",
-        "stands under a $186,000,000 LOST sign on a wall of victim photos"
-      ],
-      "score": 70,
-      "note": "best of three judged takes (61, 70, 66); the 70 is preview-renders 253a5854"
-    },
-    {
-      "slug": "shipgarden",
-      "date": "2026-12-03",
-      "topic": "the NCL Salten cargo ship ran aground in a man's garden on the Trondheim Fjord while he slept (Norway, May 2025)",
-      "places": [
-        "morning lawn under a red ship's bow",
-        "a ship's dark bridge at night",
-        "a fjord shore at dawn with the bow ploughing up",
-        "a bedroom whose window fills with red steel",
-        "a tug's deck with a winch on the water"
-      ],
-      "gags": [
-        "his coffee mug slips as he looks up at the bow",
-        "the officer nods off as the collision alarm fizzles",
-        "the bow shoves him back across the lawn",
-        "he shakes the sleeper as the hull fills the window",
-        "he works a winch to drag the ship off"
-      ],
-      "score": 65,
-      "note": "best of three judged takes (57, 57, 65); preview-renders 59f9414f"
-    }
-  ]
+ "why": "every video is new (operator 2026-11-19): a daily short never reuses a topic, a built place or a gag. Add to this when a video is delivered.",
+ "stories": [
+  {
+   "slug": "spacejunk",
+   "date": "2026-11-28",
+   "topic": "a piece of the space station's battery pallet through a Florida family's roof (Naples, 2024)",
+   "places": [
+    "parquet living room, cream walls, hole in the ceiling",
+    "back lawn, cream bungalow and blue two-storey, picnic table",
+    "dusk street, three houses, a road",
+    "blue bedroom, laminate floor, gothic bed",
+    "front of a cream bungalow, road, cement bag and crate"
+   ],
+   "gags": [
+    "a thing punches through the ceiling into the floor",
+    "a pallet drifts across the day sky",
+    "a fireball breaks up at night",
+    "the piece beside a soda can",
+    "the piece drops onto a crate"
+   ]
+  },
+  {
+   "slug": "hailstone",
+   "date": "2026-11-29",
+   "topic": "the Texas record hailstone a storm chaser photographed beside a can and threw away (Vigo Park, 2024; record 2026)",
+   "places": [
+    "evening farm road, red barn across it",
+    "overcast ditch field, white house, road barrier",
+    "sunset gravel shoulder, tan house, hydrant",
+    "sunny meadow, boulder and tree",
+    "green office, wood floor, bookshelf"
+   ],
+   "gags": [
+    "lifts a pineapple-size hailstone to the lens",
+    "hail lands and bounces round him",
+    "the stone beside an energy drink can, one in each hand",
+    "the stone drips, shrinks and is thrown away",
+    "a photo with a ruler put to it"
+   ]
+  },
+  {
+   "slug": "tumbleweeds",
+   "date": "2026-11-30",
+   "topic": "tumbleweeds buried Utah neighborhoods ten feet deep (South Jordan and Eagle Mountain, March 2024)",
+   "places": [
+    "lawn street, three houses buried to the eaves",
+    "evening sand range, red-roof and yellow houses",
+    "grey hallway, red front door",
+    "noon gravel driveway, red car, yellow tipper truck",
+    "sunset mud lot, cream house"
+   ],
+   "gags": [
+    "bursts up out of a drift of tumbleweeds",
+    "the wind takes one from his hand and dozens pile on a house",
+    "opens the front door on a wall of weeds, lantern in hand",
+    "pitchforks weeds off a car into a truck while a LOADS board counts",
+    "shakes seeds out of one and green ones sprout into a wall"
+   ]
+  },
+  {
+   "slug": "planeflip",
+   "date": "2026-11-30",
+   "topic": "Delta jet flipped onto its roof landing in Toronto, all 80 lived, airline offered $30,000 each (February 2025)",
+   "places": [
+    "snowy runway under smoke, wreck and red suitcase",
+    "blue-sky runway edge with a windsock",
+    "upside-down airliner cabin, passengers hanging from the seats",
+    "dusk snowfield beside the burning jet",
+    "airport gate lounge with a payout sign"
+   ],
+   "gags": [
+    "turns a model jet upside down in his hand",
+    "holds a windsock as the jet lands hard and its wing tears off in fire",
+    "unbuckles a hanging passenger who drops and lands",
+    "sprays the fuel fire down with an extinguisher",
+    "holds a boarding pass while bills rain under a $30,000 sign"
+   ]
+  },
+  {
+   "slug": "louvre",
+   "date": "2026-12-01",
+   "topic": "Louvre crown jewel heist: seven minutes, a furniture lift, about $100 million, jewels still missing (October 2025)",
+   "places": [
+    "palace front with a furniture lift truck",
+    "balcony window into a red and gold gallery",
+    "jewel gallery with glass cases",
+    "river quay cobbles with scooters",
+    "evidence room with a cell of suspects"
+   ],
+   "gags": [
+    "holds a stopwatch at 7:00 as the lift basket rises",
+    "cuts the window with a grinder, sparks, panes fall in",
+    "smashes a case with a hammer and fills a sack with jewels",
+    "fumbles a crown onto the cobbles as scooters flee",
+    "opens a jewel box of empty hollows under a STILL MISSING sign"
+   ]
+  },
+  {
+   "slug": "fakecall",
+   "date": "2026-12-02",
+   "topic": "Hong Kong deepfake video call: a finance worker sent about $25 million after a call where every coworker was fake (2024)",
+   "places": [
+    "dark office with a wall call screen",
+    "sunny office desk with a big laptop",
+    "bank vault room with a conveyor",
+    "den with a face-copying machine fed by film reels",
+    "evening living room with a big phone on a side table"
+   ],
+   "gags": [
+    "faces drop off the call like masks, machine heads and FAKE tags under them, he catches one",
+    "slaps a SCAM? tag on an email, then bins it when the call rings in",
+    "presses a SEND button five times as cash rides out of a vault and a counter climbs",
+    "lifts a copied face off a machine tray under a HEAD OFFICE: WHAT CALL? card",
+    "pulls MOM's face off a phone call and throws it down, FAKE tag under it"
+   ]
+  },
+  {
+   "slug": "tailhang",
+   "date": "2026-12-02",
+   "topic": "skydiver's reserve chute snagged a plane's tail at 15,000 ft; he cut free with a hook knife and landed safely (Queensland, 2025)",
+   "places": [
+    "open sky under a small plane, cloud sea far below",
+    "plane door and wing in the air",
+    "wide sky with the plane pitching nose-up",
+    "under the snagged canopy, close on the lines",
+    "airfield landing with other canopies above"
+   ],
+   "gags": [
+    "hangs from a chute wrapped on the tail",
+    "his handle snags the wing flap and the reserve bursts and wraps the tail",
+    "the plane tips nose-up as thirteen jumpers stream past him",
+    "cuts eleven lines with a hook knife as a stopwatch sweeps to fifty",
+    "main canopy bursts open and he lands beside a sign"
+   ]
+  },
+  {
+   "slug": "goldbars",
+   "date": "2026-12-03",
+   "topic": "courier scams: fake federal agents talk older people into buying gold bars and handing them to a stranger in a car (FBI, $186M lost)",
+   "places": [
+    "supermarket parking lot with a car, gold in a tray",
+    "living room with a cream phone and a TV",
+    "gold dealer's counter",
+    "the same parking lot as the car drives off",
+    "FBI office with an evidence board of victim photos"
+   ],
+   "gags": [
+    "a tray of gold bars sits in a car door beside a stranger",
+    "answers a phone as the TV flips to ACCOUNT HACKED",
+    "carries a drawer of gold bars from the dealer's counter",
+    "watches the car pull away",
+    "stands under a $186,000,000 LOST sign on a wall of victim photos"
+   ],
+   "score": 70,
+   "note": "best of three judged takes (61, 70, 66); the 70 is preview-renders 253a5854"
+  },
+  {
+   "slug": "shipgarden",
+   "date": "2026-12-03",
+   "topic": "the NCL Salten cargo ship ran aground in a man's garden on the Trondheim Fjord while he slept (Norway, May 2025)",
+   "places": [
+    "morning lawn under a red ship's bow",
+    "a ship's dark bridge at night",
+    "a fjord shore at dawn with the bow ploughing up",
+    "a bedroom whose window fills with red steel",
+    "a tug's deck with a winch on the water"
+   ],
+   "gags": [
+    "his coffee mug slips as he looks up at the bow",
+    "the officer nods off as the collision alarm fizzles",
+    "the bow shoves him back across the lawn",
+    "he shakes the sleeper as the hull fills the window",
+    "he works a winch to drag the ship off"
+   ],
+   "score": 65,
+   "note": "best of three judged takes (57, 57, 65); preview-renders 59f9414f"
+  },
+  {
+   "slug": "sinkhole",
+   "date": "2026-12-04",
+   "topic": "a bottomless sinkhole opened in a man's yard while he mowed, and sinkhole insurance denied the claim because it didn't touch the house",
+   "places": [
+    "sunny back lawn with a dark round hole",
+    "lawn in front of a white house, mower",
+    "cut-away shaft below the yard",
+    "insurance office desk",
+    "blue house yard with NOT CITY PROPERTY sign"
+   ],
+   "gags": [
+    "tape measure paid down the shaft never hits bottom",
+    "he slams a DENIED stamp on the claim",
+    "he tosses a tire into the hole"
+   ],
+   "score": 74
+  }
+ ]
 }
