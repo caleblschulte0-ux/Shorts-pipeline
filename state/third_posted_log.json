@@ -24868,6 +24868,24 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-slickexpensivetortoisesobayed-76cymirlvrxda1xc": {
+      "source_url": "https://www.twitch.tv/guildceo/clip/SlickExpensiveTortoiseSoBayed-76cyMIrLvrXDa1xc",
+      "streamer": "guildceo",
+      "title": "Orochi Boss Fight Win, Dragon Quest III HD-2D Remake",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (routine JRPG boss win, little reaction)",
+      "ts": "2026-12-04T12:42:05.368013+00:00"
+    },
+    "rejected-trappedjoyouseyeballhotpokket-nj-nqk8-fa7tsbbe": {
+      "source_url": "https://www.twitch.tv/ludwig/clip/TrappedJoyousEyeballHotPokket-Nj-Nqk8-FA7tSbbE",
+      "streamer": "ludwig",
+      "title": "Ludwig Reacts As Fuslie Gets A Warning: Watch Out",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "frozen video at 20.9s; render_qa: freeze: 3.4s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is only a thin strip, roughly 30-35% of the 9:16 canvas, with large blurred padding above and below. I; vision: Frames at 10-23s show a nearly empty tan smoke or sand sc",
+      "ts": "2026-12-04T12:48:04.098417+00:00"
     }
   }
 }
