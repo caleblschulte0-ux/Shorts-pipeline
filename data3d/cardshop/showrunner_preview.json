@@ -1,43 +1,42 @@
 {
-  "score": 57,
+  "score": 70,
   "verdict": "block",
   "dimensions": {
     "hook": 2,
-    "data_demo": 2,
-    "mascot": 2,
+    "data_demo": 3,
+    "mascot": 3,
     "craft": 2,
-    "pace": 1,
+    "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: seg1:start to seg1:end: Data only walks past the shutter while it shows as already broken (intact at seg1:start, smashed at seg1:mid). He does nothing to make the break-in happen and is just a bystander for the whole beat.",
-    "unreadable: hook@0.3 and hook@0.8: the 'AUGUST' calendar sign sits under the 'RAMMED A' title and is cut by the frame edge ('AUGU'), so the sign can't be read."
+    "unreadable: In seg2:start, mid and end, the rim of the magnifying glass and the caption cover the '-$50,000' tag, so at phone size it reads '-$50 00'. That tag is the beat's key number."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is a consistent 3D set (alley, pickup, card boxes, bollards); nothing is off-topic stock or AI imagery."
+      "evidence": "All frames are the same coherent 3D set (truck, tubs of cards, back door, steel posts). No stock photos or garbled cutouts."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "seg1:start to seg1:end: Data only walks past the shutter while it shows as already broken (intact at seg1:start, smashed at seg1:mid). He does nothing to make the break-in happen and is just a bystander for the whole beat."
+      "present": false,
+      "evidence": "Data loads tubs into the truck bed (seg0:start to seg0:end), pries the back door open with a crowbar (seg1:start to seg1:mid) and hammers a steel post into the ground (payoff@-1.8 to -0.4). He causes the action in each beat."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a plain background. Even the fifty-thousand line (seg2:mid) is over a scene."
+      "evidence": "The $50,000 shows only as a small tag on the desk in seg2. No beat is just a big number on a background."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0, and every segment has visible motion from the mascot or the props."
+      "evidence": "Measured longest_static_s is 0.0 and held_s is 0.92. Each beat has visible change: the bed fills, the door opens, the post drops."
     },
     "empty_void": {
       "present": false,
-      "evidence": "The black doorway in hook@0.8 and seg1:mid takes about a third of the frame, but it is a lit set and not a void."
+      "evidence": "dark_fraction is 0.0. Every frame is a full lit set with brick walls and props. Only the lower third of the hook@1.5 to hook@2.2 garage shot is bare concrete floor."
     },
     "unreadable": {
       "present": true,
-      "evidence": "hook@0.3 and hook@0.8: the 'AUGUST' calendar sign sits under the 'RAMMED A' title and is cut by the frame edge ('AUGU'), so the sign can't be read."
+      "evidence": "In seg2:start, mid and end, the rim of the magnifying glass and the caption cover the '-$50,000' tag, so at phone size it reads '-$50 00'. That tag is the beat's key number."
     }
   },
   "motion": {
@@ -48,64 +47,64 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.052,
-    "effective_fps": 22.7,
-    "max_dup_run": 4,
+    "duplicate_ratio": 0.124,
+    "effective_fps": 21.0,
+    "max_dup_run": 10,
     "measured": true,
-    "frozen_ratio": 0.006,
-    "frozen_fps": 23.8,
-    "max_frozen_run": 3,
-    "judder_ratio": 0.0,
-    "judder_fps": 24.0,
-    "held_s": 0.0,
-    "max_dup_at_s": 2.58,
+    "frozen_ratio": 0.024,
+    "frozen_fps": 23.4,
+    "max_frozen_run": 8,
+    "judder_ratio": 0.003,
+    "judder_fps": 23.9,
+    "held_s": 0.92,
+    "max_dup_at_s": 2.08,
     "duration_s": 26.29
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "decorative_mascot",
-    "visible_evidence": "seg1:start to seg1:end reuses the hook's alley set (August calendar, shutter). The shutter goes from intact to smashed with no one doing it, while Data strolls and talks to camera.",
-    "root_cause": "The beat reuses the hook's set and gives Data a walk-on act, not the cause of the break-in, so 'it wasn't the first time' is never shown happening.",
-    "repair_goal": "Make Data the cause: he swings a pry bar or ram into the shutter and it buckles on the strike. Show the August page and a second, later date on the calendar so the repeat reads at a glance, and frame it differently from the hook so the scene isn't reused."
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "unreadable_payoff_number_and_static_composition",
+    "visible_evidence": "seg2:start/mid/end: Data sits behind a huge foreground magnifying glass and barely moves. The lens rim and the caption cover the '-$50,000' tag, which reads '-$50 00'. The box stack slides in at the right edge and is cropped. Nothing shows that the cards can't be traced, such as missing serial numbers.",
+    "root_cause": "The magnifier was placed in the foreground at camera scale instead of in Data's hand, so it blocks the tag and the caption sits on top of it. The scene states 'impossible to trace' but nothing in it acts that out.",
+    "repair_goal": "Put the magnifier in Data's hand. Have him sweep it over a sealed box and find a blank label with no serial number, then shrug. Keep the $50,000 tag fully on screen and clear of the caption, and keep the box stack inside the frame."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "Data loads card boxes into the pickup bed, which suits the subject, but the bed barely changes so 'filled the whole truck in two minutes' doesn't come across. There is no timer and no visible fill."
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Data loads tubs of cards into the pickup bed and it visibly fills to the top. 'Filled the whole truck bed' is told by the subject itself."
     },
     {
       "id": "seg1",
-      "kind": "machine",
-      "bespoke": 1,
-      "proves_claim": 1,
-      "note": "A calendar beside a broken shutter, reused from the hook. The August page carries the claim, but nothing shows this is the second time."
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Data pries the shop's back door open with a crowbar. It is a clear re-enactment of 'bashed their way in', though nothing shows that it was August or a repeat break-in."
     },
     {
       "id": "seg2",
-      "kind": "machine",
-      "bespoke": 1,
-      "proves_claim": 0,
-      "note": "Data inspects a sealed box with a magnifier next to a stack of boxes. Neither 'no serial numbers' nor 'fifty thousand dollars' is shown visually."
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Magnifier, sealed boxes and a $50,000 tag are the right subject, but the tag is blocked and nothing shows 'untraceable'."
     }
   ],
-  "one_line": "The truck-loading and bollard-hammering beats are real bits, but seg1 is a reused set with Data as a bystander, and the hook shows the aftermath, not the ram.",
+  "one_line": "A strong 3D re-enactment where Data loads the truck, pries the door and hammers the posts, but the hook never shows the ramming and seg2's $50,000 is hidden behind a magnifier.",
   "problems": [
-    "The hook opens on Data walking past an already broken door, then cuts to a parked pickup. The ramming itself is never shown in the first two seconds.",
-    "seg1 reuses the hook's alley set and Data only walks while the shutter breaks by itself.",
-    "seg0: the truck bed's fill level hardly changes from start to end, so the 'two minutes' speed doesn't read.",
-    "seg2: the $50,000 and 'untraceable' claims aren't shown; the magnifier on a plain box proves nothing.",
-    "In the hook frames the title overlaps the 'AUGUST' calendar sign, which is also cut off at the frame edge."
+    "Hook (hook@0.3 to hook@2.2): the line says they rammed a card shop, but the truck is parked and never shown hitting anything, so the opening shock is missing.",
+    "Hook: the shot cuts at about 1.5s from the loading scene to a garage where Data just stands talking, so the opening loses its momentum.",
+    "seg2: the magnifier rim and the caption cover the '-$50,000' tag, so it reads '-$50 00'.",
+    "seg2: Data is nearly static behind the foreground lens, and nothing on screen shows 'no serial numbers, impossible to trace'.",
+    "seg2: the box stack is cropped at the right edge of the frame.",
+    "Payoff: hammering in a post answers 'new steel posts', but the guards and the 'would that stop them?' question get no picture, so the ending is soft."
   ],
   "fixes": [
-    "Open on the pickup bursting through the back door, with Data at the wheel or the door flying in, already finished by frame 1.",
-    "Redraw seg1 with Data forcing the shutter himself and a calendar showing two break-in dates.",
-    "In seg0, show the bed filling from empty to heaped with a visible two-minute clock that Data races against.",
-    "In seg2, have the magnifier find a blank space where a serial number should be, and pile the boxes into a visible $50K stack.",
-    "Move the calendar clear of the title band, or drop it from the hook."
+    "Open on the pickup reversing through the back door, with splinters and cards flying. Show the finished crash from frame one, with Data at the wheel.",
+    "seg2: put the magnifier in Data's hand, scan a sealed box to show a blank space where a serial number would be, and keep the $50,000 tag clear of the lens and the caption.",
+    "Keep the seg2 box stack fully inside the frame.",
+    "Payoff: once the post is in, have the truck from the hook roll up and stop against the posts, so the closing question gets a visual answer."
   ]
 }
