@@ -226,9 +226,31 @@ class TheVerifierRefusesBadScenes(unittest.TestCase):
         self.assertTrue(any("full-bleed" in p for p in probs))
 
 
-@unittest.skipUnless(HAVE_CAIRO, "pycairo not installed")
-class TheAuthorLoop(unittest.TestCase):
+class _OwnClock:
+    """`scene_author` keeps ONE drawing clock for the process (`_DEADLINE`,
+    started by `set_budget` when a video renders). A render test earlier in
+    the suite starts a 1200-second clock and never stops it, so on a slow
+    runner every `author()` here found the budget spent and returned None
+    (auto-merge run 47273147343, 2026-12-04: four failures, the suite 34%
+    slower than the green run before it). A test that asks the author owns
+    its clock: fresh and unlimited on the way in, whatever it found restored
+    on the way out."""
+
     def setUp(self):
+        from data_learning import scene_author as SA
+        self._saved_deadline = SA._DEADLINE
+        SA._DEADLINE = None
+        self.addCleanup(self._restore_clock)
+
+    def _restore_clock(self):
+        from data_learning import scene_author as SA
+        SA._DEADLINE = self._saved_deadline
+
+
+@unittest.skipUnless(HAVE_CAIRO, "pycairo not installed")
+class TheAuthorLoop(_OwnClock, unittest.TestCase):
+    def setUp(self):
+        super().setUp()
         from data_learning import scene_author as SA
         p = mock.patch.object(SA, "ask_glance", return_value=None)
         p.start()
@@ -288,7 +310,7 @@ class TheAuthorLoop(unittest.TestCase):
             asked.assert_not_called()
 
 
-class TheBrainKnowsTheRestOfTheVideo(unittest.TestCase):
+class TheBrainKnowsTheRestOfTheVideo(_OwnClock, unittest.TestCase):
     def test_the_other_scenes_are_in_the_prompt(self):
         from data_learning import scene_author as SA
         cfg = json.loads((ROOT / "data_learning" / "niche.config.json").read_text())
@@ -337,7 +359,7 @@ if __name__ == "__main__":
 
 
 @unittest.skipUnless(HAVE_CAIRO, "pycairo not installed")
-class AViewerHasToRecogniseIt(unittest.TestCase):
+class AViewerHasToRecogniseIt(_OwnClock, unittest.TestCase):
     """Operator, 2026-10-01, on the cremation video: a casket he "couldn't
     tell was a coffin until I watched it more than once", an urn of blue
     "ash" that read as "the water pouring one ... out of place", and a

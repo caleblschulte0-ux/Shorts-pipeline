@@ -37,9 +37,13 @@ class TheRegistryOwnsTheGap(unittest.TestCase):
         for cid in channel_registry.channel_ids():
             self.assertGreater(ps.min_gap(cid), timedelta(0), cid)
 
-    def test_explainer_and_baller_bro_are_three_hours_apart(self):
+    def test_explainer_is_three_hours_apart_and_baller_bro_two_and_a_half(self):
+        # Baller Bro went to six a day on 2026-12-03 (#819: 8:00, 10:30,
+        # 1:00, 3:30, 6:00, 8:30 Central), so its gap is 2.5 hours - still
+        # never three videos in two hours. The registry owns the number; this
+        # test holds that nobody shortens it quietly.
         self.assertEqual(ps.min_gap("explainer"), timedelta(hours=3))
-        self.assertEqual(ps.min_gap("trending"), timedelta(hours=3))
+        self.assertEqual(ps.min_gap("trending"), timedelta(hours=2, minutes=30))
 
     def test_third_keeps_its_ninety_minute_slots(self):
         self.assertEqual(ps.min_gap("third"), timedelta(minutes=90))
