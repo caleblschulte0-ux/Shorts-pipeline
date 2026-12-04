@@ -24695,13 +24695,41 @@
       "ts": "2026-12-04T11:40:19.521576+00:00"
     },
     "clip-20261204-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/ColdTalentedDogAMPTropPunch-Ur10fxQY-mhjU3Wy",
-      "story_key": null,
-      "streamer": "dragonboba_vt",
+      "url": "https://youtube.com/shorts/QD-PHDHCPnw",
       "title": "Dragonboba_Vt Flip Flop Girl Clip Has Him Cracking Up In A Wild Car Moment",
       "kind": "twitch_clip",
-      "ts": "2026-12-04T11:44:20.839197+00:00",
+      "ts": "2026-12-04T11:44:30.177944+00:00",
+      "uploaded_at": "2026-12-04T11:44:30.177958+00:00",
+      "publish_at": "2026-12-04T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261204-dragonboba-vt-flip-flop-girl-clip-has-him-cracki-d497b6cc",
+        "tiktok": "queued for 2026-12-04T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/ColdTalentedDogAMPTropPunch-Ur10fxQY-mhjU3Wy",
+      "streamer": "dragonboba_vt",
+      "series": "chaos",
+      "hook": "Dragonboba finds the flip flop girl \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 36731,
+      "banger": 0.4,
+      "cut": {
+        "start": 19.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "clip-20261204-3": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-460eb19294ed084c",
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat shows off a wall of PS5s, then his sub count drops",
+      "kind": "story",
+      "ts": "2026-12-04T12:24:42.880629+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }

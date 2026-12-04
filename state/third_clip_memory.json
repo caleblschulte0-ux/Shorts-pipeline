@@ -74,10 +74,10 @@
    "ch": "caseoh_",
    "d": "2026-11-07",
    "said": "You're just reading a book. I don't know. Everybody looks normal here. Never mind.",
-   "saw": "CaseOh, playing a first-person horror game on a subway train, comments that a faceless suited figure is just reading a book, then says every",
+   "saw": "The streamer, playing a first-person game on a subway car while holding a gun, passes a faceless suited figure reading a book, says 'You're ",
    "who": [
-    "CaseOh (streamer, fa",
-    "Slender Man-like fac"
+    "caseoh_ (streamer, s",
+    "faceless pale figure"
    ]
   },
   "americansmallramendendiface-apc4bgbszgqaunls": {
@@ -163,7 +163,7 @@
    "ch": "marlon",
    "d": "2026-11-06",
    "said": "training session with Marlin and what planet on and planet are you fucking that up by eati",
-   "saw": "Marlon, thinking with a hand over his mouth, scolds the person behind him for eating something ('Lay's' per chat) and says they are throwing",
+   "saw": "A streamer playfully scolds the person standing behind him for eating chips, saying they are throwing away five months of progress for five ",
    "who": [
     "Marlon (streamer, sh",
     "a second person in a",
@@ -423,6 +423,16 @@
    "d": "2026-10-25",
    "said": "up there? Is that a cute What? No, no, You're a huge slut. What? He pointed!"
   },
+  "caringlachrymosesrirachawow-_qaqepb-zfdvbdih": {
+   "ch": "fps_shaka",
+   "d": "2026-12-02",
+   "said": "but I the second I the about it, but when I sang the second part, I was already struggling",
+   "saw": "The frames show a Japanese-language Twitch chat panel filling most of the screen, with the streamer's small facecam in the top-right corner.",
+   "who": [
+    "fps_shaka (streamer,",
+    "Twitch chat viewers "
+   ]
+  },
   "cautiouspopularpieritzmitz-dwuwhqcyfhpkbz7m": {
    "ch": "\u7c73\u82b9",
    "d": "2026-11-16",
@@ -558,6 +568,16 @@
    "ch": "caseoh_",
    "d": "2026-11-17",
    "said": "Hey! I'm so sorry about this. I didn't know y 'all had this place alarmed up and everythin"
+  },
+  "credulousimpartialclipzripepperonis-fdhshoyhhgzvc1kh": {
+   "ch": "kaicenat",
+   "d": "2026-11-28",
+   "said": "We don't only got PS5's bro. We got PS5's look at this bro. look at this bro look at this",
+   "saw": "Kai Cenat shows off walls of PS5 boxes, GTA 6 copies and PlayStation gift cards, walks away from the camera to the room's far end and back t",
+   "who": [
+    "Kai Cenat (streamer)",
+    "Twitch chat (not hea"
+   ]
   },
   "credulouskawaiitrianglefungineer-zys54vtw1g4omikn": {
    "ch": "lacy",
@@ -3863,22 +3883,6 @@
   {
    "d": "2026-11-02",
    "members": [
-    "thirstytriangularorangepanicvis-omlzvyeiz_foiqbt"
-   ],
-   "premise": "kaicenat@momentthirstytriangularorangepanicvis-omlzvyeiz_foiqbt",
-   "why": "director judged: not a story \u2014 The provided sources only contain routine greetings and introductory remarks without a clear meaningful change, conflict, or payo"
-  },
-  {
-   "d": "2026-11-02",
-   "members": [
-    "helpfulkitschygooseimglitch-fen77bhjrts55b9b"
-   ],
-   "premise": "kennstar@momenthelpfulkitschygooseimglitch-fen77bhjrts55b9b",
-   "why": "every beat is from one source \u2014 a clip, not a story"
-  },
-  {
-   "d": "2026-11-02",
-   "members": [
     "swissvenomouslorisfeelsbadman-k1w94bia6xmeyadf"
    ],
    "premise": "rubius@momentswissvenomouslorisfeelsbadman-k1w94bia6xmeyadf",
@@ -4449,6 +4453,22 @@
    ],
    "premise": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
    "why": "its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
+  },
+  {
+   "d": "2026-12-04",
+   "members": [
+    "entertainingpleasantdinosaurosfrog-4zh5xzip77w2fdyq"
+   ],
+   "premise": "@momententertainingpleasantdinosaurosfrog-4zh5xzip77w2fdyq",
+   "why": "its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+  },
+  {
+   "d": "2026-12-04",
+   "members": [
+    "caringlachrymosesrirachawow-_qaqepb-zfdvbdih"
+   ],
+   "premise": "fpsshaka@momentcaringlachrymosesrirachawow-_qaqepb-zfdvbdih",
+   "why": "director judged: not a story \u2014 The footage doesn't hold a story. All three sources show a Japanese Twitch chat panel with a tiny facecam, and no gameplay or mai"
   }
  ]
 }

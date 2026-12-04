@@ -6653,6 +6653,96 @@
         "story-325a03dba4f337e9"
       ],
       "last_updated": "2026-12-03"
+    },
+    "marlon-about-eating-2026w45": {
+      "event_id": "marlon-about-eating-2026w45",
+      "people": [
+        "marlon"
+      ],
+      "actions": [
+        "about",
+        "eating",
+        "junior",
+        "progress"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-04",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-04"
+    },
+    "caseoh-anomaly-book-2026w45": {
+      "event_id": "caseoh-anomaly-book-2026w45",
+      "people": [
+        "caseoh"
+      ],
+      "actions": [
+        "anomaly",
+        "book",
+        "caseoh",
+        "timing"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-04",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2921768812/5637-5877",
+        "https://www.twitch.tv/caseoh_/clip/AmazonianMildDelicataResidentSleeper-RM42iMFiwJfdTO6g",
+        "vodmine://2921768812/5891-6131"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-04"
+    },
+    "fpsshaka-fill-japanese-2026w49": {
+      "event_id": "fpsshaka-fill-japanese-2026w49",
+      "people": [
+        "fpsshaka"
+      ],
+      "actions": [
+        "fill",
+        "japanese",
+        "panel",
+        "right"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-04",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2946924668/2702-2942",
+        "https://www.twitch.tv/fps_shaka/clip/CaringLachrymoseSrirachaWow-_qAQEpb-ZfDVBDIh",
+        "vodmine://2946924668/2978-3218"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-04"
+    },
+    "kaicenat-away-cenat-2026w48": {
+      "event_id": "kaicenat-away-cenat-2026w48",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "away",
+        "cenat",
+        "playst",
+        "wwww"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-04",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2942754066/244-484",
+        "https://www.twitch.tv/kaicenat/clip/CredulousImpartialClipzRiPepperonis-FdhShoYHhgzvc1Kh",
+        "vodmine://2942754066/525-765"
+      ],
+      "published_versions": [
+        "story-460eb19294ed084c"
+      ],
+      "last_updated": "2026-12-04"
     }
   }
 }
