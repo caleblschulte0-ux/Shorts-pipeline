@@ -416,7 +416,6 @@ jobs:
           # so the queue refills with material that can actually PUBLISH. The
           # LLM writes only the words; every number comes from the source.
           TOPUP="${{ inputs.topup }}"; [ -z "$TOPUP" ] && TOPUP="8"
-          rm -f state/forge_last.json
           # --count, not --top-up. The queue's "un-posted" count included the
           # three benchmark FIXTURES (carbon-climb, population-giants,
           # world-power-mix), which are suite inputs and carry no authored
@@ -673,41 +672,27 @@ jobs:
           SLUGS="$(echo "${{ inputs.slugs }}" | tr ',' ' ' | tr -s ' ')"
           SLUGS="${SLUGS#"${SLUGS%%[![:space:]]*}"}"   # strip leading space
           # Blank slugs => omit --slugs entirely, so post_stories targets EVERY
-          # story in config and dedupes against the posted-log (i.e. posts all
-          # un-posted). No hardcoded slate to fall stale.
-          # Blank slugs: target exactly the stories THIS run forged (they
-          # carry authored element-kit scenes). Without this the run burns its
-          # budget re-rendering older scene-less stories the gate already
-          # rejected, and never reaches the new ones.
-          if [ -z "$SLUGS" ] && [ -f state/forge_last.json ]; then
-            FRESH=$(python3 -c "import json;print(' '.join(json.load(open('state/forge_last.json')).get('slugs',[])))" 2>/dev/null || true)
-            [ -n "$FRESH" ] && SLUGS="$FRESH" && echo "targeting freshly forged: $SLUGS"
-          fi
-          # If the forge added nothing (every fresh indicator used, or a bad
-          # network day), fall back to the REAL queue: un-posted stories minus
-          # the benchmark fixtures, which are suite inputs and not publishable.
-          # Exiting here instead — as this step used to — meant a run could
-          # finish green having posted nothing while a dozen sourced, titled
-          # stories sat waiting.
+          # un-posted story and ORDERS the queue itself: fewest beats still to
+          # draw first, a story the showrunner blocked recently at the back
+          # (post_stories.main). That ordering is where the drawing clock is
+          # spent, and it has to see the WHOLE queue to spend it well.
+          #
+          # This step used to narrow a blank-slug run to the stories the forge
+          # had just written (state/forge_last.json) — from a day when the
+          # forge's output was the only material with a scene and the gate
+          # was holding the rest. Since the forge writes on most runs, that
+          # meant five of the seven runs on 2026-12-02 (every clock dispatch,
+          # mode=schedule) rendered ONLY their own fresh story, drew one beat
+          # of it in the ~20-minute clock, kept it "for the next render" — and
+          # the next run never looked at it again. Six stories sat one scene
+          # in, three sat at 3 of 4, and the illustrated arm posted nothing
+          # from 11-27 on; only the two cron runs (mode=auto, which already
+          # passed no --slugs) ever continued a drawing. A run finishes what
+          # the last one started before it opens a new story: a half-drawn
+          # story is the channel's closest video.
+          # Held by tests/test_the_run_finishes_what_it_started.py.
           if [ -z "$SLUGS" ]; then
-            SLUGS="$(python3 - <<'PY'
-          import json, os
-          FIXTURES = {"carbon-climb", "population-giants", "world-power-mix"}
-          cfg = json.load(open('data_learning/niche.config.json'))
-          posted = set()
-          p = 'state/explainer_posted_log.json'
-          if os.path.exists(p):
-              posted = set(json.load(open(p)).get('posted', {}))
-          out = [s['slug'] for s in cfg.get('stories', [])
-                 if s['slug'] not in posted and s['slug'] not in FIXTURES]
-          print(' '.join(out))
-          PY
-          )"
-            [ -n "$SLUGS" ] && echo "forge added nothing — posting the existing queue: $SLUGS"
-          fi
-          if [ -z "$SLUGS" ]; then
-            echo "::warning::nothing to post: forge added nothing and the queue is empty"
-            exit 0
+            echo "posting the un-posted queue, drawn-first (post_stories orders it)"
           fi
           SLUGFLAG=""; [ -n "$SLUGS" ] && SLUGFLAG="--slugs $SLUGS"
           FORCEFLAG=""; [ "${{ inputs.force }}" = "true" ] && FORCEFLAG="--force"
