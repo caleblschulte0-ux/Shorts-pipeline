@@ -137,16 +137,16 @@ def shot1():
     s.hero(u=0.26, height=0.32, face_v=0.56, cam_h=1.0, yaw=68)
     FX.ground("gravel", area=(-14, 14, -6, 30), tint="#7A746A")
     K.box("canal floor", (0.5, 1.0, 0.004), (8.0, 6.0, 0.008), concrete("canal floor", "#8C877D", 1.8), bev=0.0)
-    hl = s.hand_point("L", (0.75, -0.1, -0.35), 0.0); hr = s.hand_point("R", (0.75, -0.1, -0.35), 0.0)
+    hl = s.hand_point("L", (0.95, -0.05, -0.35), 0.0); hr = s.hand_point("R", (0.95, -0.05, -0.35), 0.0)      # PHYSICAL: the legs slid into his coat from 0.75
     ank = (hl + hr) / 2; az = max(0.24, ank.z)              # the look, rev 1: the legs floated at his waist; the pipe opens at the foot of the wall
-    L = 0.42; wx = ank.x + L + 0.06                       # the canal wall along the right of the frame, its face toward him
+    L = 0.42; wx = ank.x + L + 0.15                       # the canal wall along the right of the frame, its face toward him
     K.box("canal wall", (wx + 0.5, ank.y + 1.0, 0.9), (1.0, 8.0, 1.8), concrete(), bev=0.0)
     K.box("wall cap", (wx + 0.5, ank.y + 1.0, 1.82), (1.1, 8.0, 0.06), concrete("cap concrete", "#BDB8AC", 0.8), bev=0.01)
     for k in range(6): K.box("wall seam", (wx - 0.003, ank.y - 1.5 + 1.0 * k, 0.9), (0.01, 0.012, 1.8), _mat("seam", "#6E6A62", rough=0.9), bev=0.0)
     pm = concrete("pipe concrete", "#9C978C", 0.6)
     half_pipe("culvert", wx - 0.1, wx + 0.9, ank.y, az, 0.21, 0.07, pm, front=True)
     K.cyl("culvert dark", (wx + 0.5, ank.y, az), 0.205, 0.02, _mat("pipe dark", "#050505", rough=1.0), rot=(0, RAD(90), 0), v=24)
-    K.box("apron", (wx - 0.3, ank.y, 0.02), (0.6, 0.8, 0.04), concrete("apron", "#9A958A", 0.6), bev=0.01)
+    K.box("apron", (wx - 0.3, ank.y, 0.006), (0.6, 0.8, 0.012), concrete("apron", "#9A958A", 0.6), bev=0.01)
     K.box("stain", (wx - 0.006, ank.y, az / 2), (0.01, 0.32, az), _mat("water stain", "#4A4740", rough=0.9), bev=0.0)
     for k, ox in enumerate((0.0, 0.18, 0.36)):           # the look, rev 1: "a porthole or a tyre": a pipe has joints, grime and rust streaks
         bpy.ops.mesh.primitive_torus_add(major_radius=0.285, minor_radius=0.018, major_segments=40, minor_segments=8, location=(wx - 0.1 + ox, ank.y, az), rotation=(0, RAD(90), 0))
@@ -156,30 +156,54 @@ def shot1():
     K.box("size band", (wx - 0.008, ank.y, az + 0.42), (0.01, 0.42, 0.13), band, bev=0.0)
     K.text("size stencil", "18 IN", (wx - 0.016, ank.y, az + 0.42), 0.09, (RAD(90), 0, RAD(-90)), ink, extrude=0.001)
     for k in range(3): K.box("day tally", (wx - 0.008, ank.y - 0.42 + 0.045 * k, az + 0.3), (0.01, 0.014, 0.16), _mat("tally scratch", "#F2EEE4", rough=0.6), bev=0.0)
+    for k in range(-3, 4):                                 # EMPTY (33%): the far wall and floor were bare: joints, damp, a ladder, junk
+        K.box("far joint", (ank.x + 0.9 * k, ank.y + 2.39, 0.9), (0.012, 0.01, 1.8), _mat("seam", "#6E6A62", rough=0.9), bev=0.0)
+        K.box("far damp", (ank.x + 0.9 * k + 0.3, ank.y + 2.39, 0.6 + 0.1 * (k % 2)), (0.12, 0.01, 0.9), _mat("damp", "#857F73", rough=1.0), bev=0.0)
+    lm1 = _mat("ladder steel", "#B8BBBE", rough=0.35, metal=0.9)
+    for sx in (-0.18, 0.18): K.box("ladder rail", (ank.x - 1.2 + sx, ank.y + 2.36, 0.9), (0.03, 0.03, 1.8), lm1, bev=0.004)
+    for k in range(7): K.box("ladder rung", (ank.x - 1.2, ank.y + 2.36, 0.15 + 0.26 * k), (0.36, 0.02, 0.02), lm1, bev=0.003)
+    brick = _mat("brick red", "#8E4A36", rough=0.9)
+    for k, (dx, dy) in enumerate(((-0.55, -0.5), (-0.4, -0.75), (0.25, -0.85), (0.45, -0.6), (-0.15, -1.0))):
+        K.box("canal brick", (ank.x + dx, ank.y + dy, 0.03), (0.2, 0.1, 0.06), brick, bev=0.008).rotation_euler = (0, 0, RAD(37 * k))
+    s.model("old_tyre", at=(ank.x - 0.9, ank.y - 0.3, 0), yaw=70, scale=0.7)
+    s.model("metal_trash_can", at=(ank.x - 1.3, ank.y + 0.9, 0), yaw=40, scale=0.8)
+    s.model("cardboard_box_01", at=(ank.x + 0.5, ank.y + 2.0, 0), yaw=-25, scale=0.6)
     K.box("canal trickle", (ank.x - 0.2, ank.y + 0.4, 0.012), (2.0, 0.5, 0.006), _mat("trickle water", "#2E3A38", rough=0.05), bev=0.0)
     K.box("far wall", (ank.x, ank.y + 2.6, 0.9), (8.0, 0.4, 1.8), concrete("far wall", "#A39E93", 1.6), bev=0.0)
     rails(ank.x - 4.0, ank.x + 4.0, ank.y + 2.9, 1.8)
     s.model("old_tyre", at=(ank.x - 0.5, ank.y + 1.4, 0), yaw=30, scale=0.9)
     s.model("metal_trash_can", at=(wx - 0.35, ank.y + 1.1, 0), yaw=0, scale=0.8)
-    s.model("street_lamp_01", at=(ank.x + 0.4, ank.y + 2.8, 1.8), yaw=200, scale=1.0)
     s.glow(Vector((wx - 0.5, ank.y - 0.4, 1.4)), power=120.0, col=(1.0, 0.72, 0.42), r=0.3, name="lamp pool")
     lg, (lL, lR) = legs("the man's legs", length=L)
+    s.touch = ("the man's legs:canal wall", "the man's legs:culvert", "the man's legs:pipe", "the man's legs:apron")      # the legs come OUT of the wall
     lg.rotation_mode = 'XYZ'; lg.location = (wx + 0.02, ank.y, az - 0.03); bpy.context.view_layer.update()
     for k, hip in enumerate((lL, lR)):                    # they kick, hard, until he grabs them
         for f in range(1, s.NF + 1, 2):
             tt = (f - 1) / D.FPS; on = tt < s.T(0.2) or tt > s.T(0.62)
             w = math.sin(tt * 13 + 1.7 * k) if on else 0.0
             hip.rotation_euler = (0, RAD(-9 * w), RAD(5 * w)); hip.keyframe_insert("rotation_euler", frame=f)
-    t_grab, t_haul, t_snap = 0.2, 0.42, 0.56
-    base = Vector(lg.location)
-    s.move(lg, [(0.0, tuple(base), (0, 0, 0)), (t_haul - 0.08, tuple(base), (0, 0, 0)), (t_haul, tuple(base + Vector((-0.12, 0, 0))), (0, 0, 0)), (t_snap - 0.03, tuple(base + Vector((-0.14, 0, 0))), (0, 0, 0)), (t_snap, tuple(base + Vector((0.04, 0, 0))), (0, 0, 0)), (1.0, tuple(base + Vector((0.04, 0, 0))), (0, 0, 0))], ease=False, by="hand")
-    shoe = lambda hip: (lambda t: hip.matrix_world @ Vector((-L - 0.02, 0, 0.0)))
-    s.data.reach("L", shoe(lL), s.T(t_grab), s.T(t_snap), lead=0.35, back=0.4)
-    s.data.reach("R", shoe(lR), s.T(t_grab), s.T(t_snap), lead=0.35, back=0.4)
-    s.shake(t_snap, amp=0.02, dur=0.25)
-    s.dust(Vector((wx - 0.15, ank.y, az - 0.15)), t_snap, w=0.6, h=0.5, dur=1.2)
-    s.act([(0.02, "look", lg), (0.05, "alarmed"), (t_grab, "determined"), (t_snap + 0.02, "step", (-0.06, -0.22)), (t_snap + 0.04, "whoa"), (0.82, "look", "lens"), (0.86, "face", "worried")])
-    s.happens("at dusk in a concrete canal, a pair of white sneakers sticks out of a round drain pipe in the canal wall, kicking; he grabs both ankles and hauls, the legs slide out a little, then are yanked back into the pipe and he staggers back", _meshes(lg), 0.02, 0.95, moves=_meshes(lg))
+    # PHYSICAL (2026-12-04): hauling on the ankles folded his elbows, whipped his forearm and pressed the shoes into his
+    # coat. And the look, rev 2: "we can't see how tight 18 inches is". So he MEASURES it: he holds a tape measure
+    # case and the yellow blade runs out across to the pipe mouth while the legs kick in it
+    case = _E("tape measure"); tmm = _mat("tape case yellow", "#F2C21B", rough=0.45)
+    K.box("tape case", (0, 0, 0), (0.075, 0.035, 0.075), tmm, bev=0.012, parent=case)
+    K.cyl("tape case hub", (0, -0.019, 0), 0.018, 0.004, _mat("tape hub", "#2A2A2A", rough=0.5), rot=(RAD(90), 0, 0), v=16, parent=case)
+    hold = (0.8, 0.3, -0.15)
+    s.handle(case, [(0.0, hold), (1.0, hold)], side="R", back=None, both=False)
+    bpy.context.view_layer.update()
+    c0 = s.hand_point("R", hold, 0.0)
+    tip_x = wx - 0.03                                       # the blade stops at the pipe mouth, never into the wall
+    blade = K.box("tape blade", (0.5, 0, 0), (1.0, 0.038, 0.008), _mat("tape blade", "#FFD21E", rough=0.35, metal=0.3), bev=0.0)
+    blade.location = (c0.x, c0.y, c0.z + 0.02); blade.scale = (0.01, 1, 1)
+    bpy.context.view_layer.update()
+    dvec = Vector((tip_x, ank.y, az + 0.22)) - blade.location
+    blade.rotation_mode = 'XYZ'; blade.rotation_euler = (0, -math.atan2(dvec.z, math.hypot(dvec.x, dvec.y)), math.atan2(dvec.y, dvec.x))
+    for t, sc in ((0.0, 0.01), (0.22, 0.01), (0.42, dvec.length), (1.0, dvec.length)):
+        blade.scale = (sc, 1, 1); blade.keyframe_insert("scale", frame=int(s.T(t) * D.FPS) + 1)
+    s.touch = tuple(s.touch) + ("tape blade:tape case", "tape blade:culvert", "tape blade:pipe")
+    s.grips = tuple(s.grips) + ("tape blade",)
+    s.act([(0.02, "look", lg), (0.05, "face", "alarmed"), (0.2, "look", Vector((tip_x, ank.y, az))), (0.24, "face", "determined"), (0.5, "face", "surprised"), (0.8, "look", "lens"), (0.84, "face", "worried")])
+    s.happens("at dusk in a concrete canal, a pair of white sneakers sticks out of a round drain pipe in the canal wall, kicking; he holds a yellow tape measure and runs its blade out across to the pipe mouth to show how narrow the 18 inch pipe is", _meshes(lg), 0.02, 0.95, moves=_meshes(lg))
     return s.done()
 
 
@@ -190,8 +214,8 @@ def shot2():
     s = D.Shot(globals(), "cutaway_embankment_noon"); s.sky("noon", sun_az=-40)
     s.hero(u=0.2, height=0.27, face_v=0.52, cam_h=0.7, yaw=70)
     FX.ground("sparse" if False else "grass", area=(-14, 14, -6, 30))
-    hp = s.hand_point("R", "show", 0.0); az = hp.z
-    x0 = hp.x + 0.25; x1 = x0 + 4.0; ay = hp.y + 0.45; r = 0.21
+    hp = s.hand_point("R", (0.85, -0.05, 0.0), 0.0); az = hp.z
+    x0 = hp.x + 0.12; x1 = x0 + 4.0; ay = hp.y; r = 0.21      # PHYSICAL: the torch at the pipe mouth is AT his hand, never 12-45 cm past it      # PHYSICAL: at +0.45 the torch target was out of his reach
     earth = FX.ph_mat("brown_mud", scale=0.8, tint="#B08A64", name="cut earth")
     top = az + 0.75
     K.box("earth below", ((x0 + x1) / 2, ay + 1.0, (az - r - 0.07) / 2), (x1 - x0, 2.0, az - r - 0.07), earth, bev=0.0)
@@ -203,8 +227,8 @@ def shot2():
     half_pipe("drain pipe", x0, x1, ay, az, r, 0.07, pm)
     K.box("pipe dark floor", ((x0 + x1) / 2, ay + 0.12, az - r + 0.01), (x1 - x0, 0.2, 0.01), _mat("pipe silt", "#2C2620", rough=1.0), bev=0.0)
     rails(x0 - 0.2, x1 + 0.4, ay + 0.45, top + 0.02)            # the look, rev 1: the tracks and the canal were not in the frame
-    K.box("canal bank", (x0 - 0.7, ay + 0.6, (az - r) / 2), (1.2, 2.0, az - r), concrete("canal bank", "#A8A398", 1.0), bev=0.01)
-    K.box("canal water", (x0 - 0.7, ay + 0.05, az - r + 0.01), (1.1, 0.5, 0.02), _mat("canal water", "#2E4A44", rough=0.05), bev=0.0)
+    K.box("canal bank", (x0 - 0.7, ay + 1.4, (az - r) / 2), (1.2, 2.0, az - r), concrete("canal bank", "#A8A398", 1.0), bev=0.01)
+    K.box("canal water", (x0 - 0.7, ay + 0.7, az - r + 0.01), (1.1, 0.5, 0.02), _mat("canal water", "#2E4A44", rough=0.05), bev=0.0)
     # the man, 20 feet in: lying face down along the pipe, head first, his white sneakers toward the mouth
     man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'; man.rotation_euler = (0, RAD(90), 0); man.scale = (0.8,) * 3      # head first, away from the mouth: his shoes are what the torch finds
     deep = x0 + 0.85                                      # the look, rev 2: "lying right at the mouth, not deep in the dark"
@@ -225,7 +249,7 @@ def shot2():
     K.cyl("torch body", (0.06, 0, 0), 0.022, 0.16, tm, rot=(0, RAD(90), 0), v=16, parent=tor)
     K.cyl("torch lens", (0.145, 0, 0), 0.03, 0.02, _mat("torch lens", "#FFF6D8", rough=0.2, emit=12.0), rot=(0, RAD(90), 0), v=16, parent=tor)
     at = Vector((x0 - 0.12, ay, az))
-    s.handle(tor, [(0.0, "low"), (0.1, "chest"), (0.2, at), (1.0, at)], side="R", back=None, under=None)
+    s.handle(tor, [(0.0, (0.75, 0.2, -0.25)), (0.06, (0.75, 0.2, -0.25)), (0.22, at), (1.0, at)], side="R", back=None, under=None, both=False)
     t_on = 0.24
     keys = [(0.0, 0.0), (t_on - 0.005, 0.0), (t_on, 1.0), (1.0, 1.0)]
     s.glow(Vector((x0 + 0.1, ay, az)), power=4.0, col=(1.0, 0.95, 0.8), r=0.15, keys=keys, name="torch beam near")
@@ -253,7 +277,7 @@ def shot2():
     K.box("sign board", (0, -0.02, 0.62), (0.34, 0.02, 0.16), _mat("sign white", "#F4F1E8", rough=0.6), bev=0.006, parent=sign)
     K.text("sign words", "20 FT", (0, -0.035, 0.62), 0.09, (RAD(90), 0, 0), _mat("sign ink", "#1A1A1A", rough=0.6), extrude=0.001, parent=sign)
     _put(sign, (deep + 0.1, ay - 0.05, top + 0.02))
-    s.act([(0.02, "look", at), (0.05, "determined"), (t_on + 0.05, "look", man), (0.5, "surprised"), (0.6, "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
+    s.act([(0.02, "look", at), (0.05, "face", "determined"), (t_on + 0.05, "look", man), (0.5, "face", "surprised"), (0.6, "face", "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
     s.happens("a railway embankment cut open in cross-section: a dark concrete drain pipe runs through the earth under the tracks; at its mouth he points a yellow torch into it, and the light runs twenty feet down the pipe to a man lying wedged inside it, face down, under a sign reading 20 FT", _meshes(tor) + _meshes(man) + [cone], 0.1, 0.95, moves=_meshes(tor))
     return s.done()
 
@@ -262,41 +286,54 @@ def shot3():
     """a sunny street corner by the tracks: a heavy storm drain grate in the gutter; he gets his fingers under it and
     heaves it up, and rings of a cry for help pulse up out of the hole; he drops the grate and grabs his phone"""
     s = D.Shot(globals(), "sunny_corner_storm_grate"); s.sky("afternoon", sun_az=-70)
-    s.hero(u=0.35, height=0.42, face_v=0.56, cam_h=1.3, yaw=30)
+    s.hero(u=0.68, height=0.3, face_v=0.56, cam_h=1.1, yaw=22)      # wide enough to see the grate and the HELP! beside him, not over him
     FX.ground("gravel", area=(-14, 14, -6, 30), tint="#9A9488")
     K.box("road", (0.0, 2.0, 0.005), (16.0, 2.2, 0.01), FX.ph_mat("worn_asphalt", scale=1.6, tint="#5E6064", name="street asphalt"), bev=0.0)
     hp = s.hand_point("R", "low", 0.0)
-    K.box("sidewalk", (0.0, -0.1, 0.04), (16.0, 1.8, 0.08), FX.ph_mat("concrete_floor_worn_001", scale=1.2, tint="#CFC9BD", name="sidewalk slab"), bev=0.005)
-    K.box("curb", (0.0, 0.82, 0.05), (16.0, 0.14, 0.1), concrete("curb", "#D8D3C8", 0.5), bev=0.01)
-    for k in range(9): K.box("slab joint", (-4.0 + k, -0.1, 0.081), (0.01, 1.8, 0.002), _mat("joint", "#8E897F", rough=0.9), bev=0.0)
-    g = Vector((hp.x + 0.15, hp.y + 0.05, 0.08))
-    K.box("drain hole", (g.x, g.y, 0.079), (0.42, 0.3, 0.004), _mat("drain black", "#040404", rough=1.0), bev=0.0)
+    K.box("sidewalk", (0.0, -0.1, 0.006), (16.0, 1.8, 0.012), FX.ph_mat("concrete_floor_worn_001", scale=1.2, tint="#CFC9BD", name="sidewalk slab"), bev=0.005)
+    K.box("curb", (0.0, 0.82, 0.03), (16.0, 0.14, 0.06), concrete("curb", "#D8D3C8", 0.5), bev=0.01)
+    for k in range(9): K.box("slab joint", (-4.0 + k, -0.1, 0.0125), (0.01, 1.8, 0.002), _mat("joint", "#8E897F", rough=0.9), bev=0.0)
+    # PHYSICAL (2026-12-04): a grate on the ground is a thing on the floor; he cannot reach it without his hands
+    # sinking into his own coat and legs. The drain is a vertical grate in a culvert headwall at hand height beside him:
+    # he swings it open on its hinge with his own hand and HELP! pours out of the dark pipe behind it.
+    pR = s.hand_point("R", "out", 0.0); pL = s.hand_point("L", "out", 0.0)
+    rt = pR - pL; rt.z = 0; rt.normalize()
+    c = s.hand_point("R", (0.85, 0.35, -0.3), 0.0)           # the grate's middle, inside his reach
+    wc = c + rt * 0.23                                        # the headwall: its face 5 cm past the grate's middle
+    yaw = math.atan2(rt.y, rt.x)
+    hw = K.box("headwall", (wc.x, wc.y, 0.55), (0.3, 1.6, 1.1), concrete("headwall", "#B8B2A6", 0.8), bev=0.01); hw.rotation_euler = (0, 0, yaw)
+    hole = K.box("drain mouth", (c.x + rt.x * 0.045, c.y + rt.y * 0.045, c.z), (0.02, 0.42, 0.3), _mat("drain black", "#040404", rough=1.0), bev=0.0); hole.rotation_euler = (0, 0, yaw)
+    g = Vector((c.x, c.y, c.z))
+    hn = Vector((-rt.y, rt.x, 0))                            # along the wall
+    hinge_p = g - Vector((0, 0, 0.16)) + rt * 0.055      # PHYSICAL: a sluice grate that slides UP the headwall: his hand moves along the wall, never into him
     grate = _E("storm grate"); im = _mat("cast iron", "#2E2C2A", rough=0.55, metal=0.8)
-    K.box("grate frame", (0, 0, 0.012), (0.44, 0.32, 0.024), im, bev=0.006, parent=grate)
-    for i in range(7): K.box("grate bar", (-0.18 + 0.06 * i, 0, 0.026), (0.022, 0.3, 0.008), im, bev=0.002, parent=grate)
-    _put(grate, tuple(g))
-    s.model("fire_hydrant", at=(hp.x - 0.8, hp.y - 0.2, 0.08), yaw=20, scale=0.9)
-    s.model("street_lamp_01", at=(hp.x + 1.6, hp.y + 0.3, 0.08), yaw=200, scale=1.0)
+    K.box("grate frame", (0, 0, 0.16), (0.024, 0.44, 0.32), im, bev=0.006, parent=grate)
+    for i in range(7): K.box("grate bar", (-0.014, -0.18 + 0.06 * i, 0.16), (0.008, 0.022, 0.3), im, bev=0.002, parent=grate)
+    grate.location = tuple(hinge_p); grate.rotation_mode = 'XYZ'; grate.rotation_euler = (0, 0, yaw)
+    s.model("fire_hydrant", at=(hp.x - 0.8, hp.y - 0.2, 0.012), yaw=20, scale=0.9)
+    s.model("street_lamp_01", at=(hp.x + 1.6, hp.y + 0.3, 0.012), yaw=200, scale=1.0)
     s.model("modular_electricity_poles", at=(hp.x - 2.0, hp.y + 4.5, 0), yaw=0, scale=1.0)
     rails(-6.0, 6.0, hp.y + 3.6, 0.0)
     fence = _mat("fence wire", "#9AA0A4", rough=0.4, metal=0.8)
     for k in range(13): K.box("fence post", (-6.0 + k, hp.y + 2.9, 0.5), (0.03, 0.03, 1.0), fence, bev=0.003)
     K.box("fence mesh", (0.0, hp.y + 2.9, 0.5), (12.0, 0.01, 0.95), _mat("fence mesh", "#A8AEB2", rough=0.5, metal=0.6), bev=0.0)
-    t_lift, t_drop = 0.16, 0.6
-    s.handle(grate, [(0.0, g), (t_lift - 0.06, g), (t_lift + 0.12, "chest"), (t_drop, "chest"), (t_drop + 0.08, g + Vector((-0.45, -0.05, 0))), (1.0, g + Vector((-0.45, -0.05, 0)))], side="R", back=None, under=None, both=True, weight=0.6)
+    t_lift, t_drop = 0.32, 0.62
+    rot_ = (0, 0, math.degrees(yaw)); up_ = hinge_p + Vector((0, 0, 0.2))
+    s.move(grate, [(0.0, tuple(hinge_p), rot_), (t_lift, tuple(hinge_p), rot_), (t_lift + 0.14, tuple(up_), rot_), (1.0, tuple(up_), rot_)], ease=True, by="hand")
+    s.data.reach("R", lambda t: grate.matrix_world @ Vector((-0.05, 0.0, 0.03)), s.T(t_lift - 0.04), s.T(t_lift + 0.13), lead=1.2, back=1.0)
+    s.grips = tuple(s.grips) + tuple(o.name for o in _meshes(grate))
     hm = _mat("help words", "#FFE14A", rough=0.4, emit=2.5)
-    for k in range(4):                                 # the look, rev 1: "no screaming is shown": HELP! rises out of the open hole
-        t0 = t_lift + 0.1 + 0.1 * k
+    for k in range(4):                                 # the look, rev 1: "no screaming is shown": HELP! pours out of the open pipe
+        t0 = t_lift + 0.12 + 0.1 * k
         w = K.text(f"help {k}", "HELP!", (0, 0, 0), 0.09, (RAD(90), 0, RAD(_to_lens(s, g))), hm, extrude=0.006)
         w.rotation_mode = 'XYZ'
-        s.appear(w, t0); s.appear(w, t0 + 0.22, show=False)
-        for t, z, sc in ((t0, 0.15, 0.6), (t0 + 0.22, 0.75, 1.8)):
-            w.location = (g.x + 0.05 * (k % 2), g.y, z); w.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
+        s.appear(w, t0); s.appear(w, t0 + 0.24, show=False)
+        for t, d_, sc in ((t0, 0.0, 0.6), (t0 + 0.24, 0.55, 1.6)):
+            q = g - rt * d_ + Vector((0, 0, 0.12 * (k % 2) + 0.3 * d_))
+            w.location = tuple(q); w.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
             w.keyframe_insert("location", frame=f); w.keyframe_insert("scale", frame=f)
-    s.act([(0.02, "look", grate), (0.05, "face", "wry"), (t_lift + 0.1, "look", Vector((g.x, g.y, 0.6))), (t_lift + 0.14, "face", "worried"), (t_drop + 0.2, "look", Vector((g.x, g.y, 0.1))), (0.9, "face", "worried")])      # the look, rev 2: his open mouth beside HELP! read as HIM screaming
-    ear = lambda t: s.hand_point("L", (0.05, 0.1, 0.9), t)
-    s.data.reach("L", ear, s.T(t_drop + 0.12), s.T(1.0), lead=0.25, back=0.3)          # hand cupped to his ear, leaning to the hole
-    s.happens("on a sunny street corner by the train tracks he heaves a heavy iron storm drain grate up off the gutter, and the words HELP! rise out of the dark hole, a cry from the pipe below; he sets the grate down and waves for help", _meshes(grate), 0.1, 0.95, moves=_meshes(grate))
+    s.act([(0.02, "look", grate), (0.05, "face", "determined"), (t_lift + 0.12, "look", Vector((g.x, g.y, g.z))), (t_lift + 0.16, "face", "worried"), (t_drop + 0.1, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("on a sunny street corner by the train tracks he heaves the iron grate of a storm drain up the face of its concrete headwall, and the words HELP! pour out of the dark pipe behind it, a cry from the man inside", _meshes(grate), 0.1, 0.95, moves=_meshes(grate))
     return s.done()
 
 
@@ -308,7 +345,10 @@ def shot4():
     FX.ground("gravel", area=(-20, 20, -6, 30), tint="#6A645C")
     hp = s.hand_point("R", "up", 0.0)
     ty = hp.y + 1.1
-    gp = Vector((hp.x + 0.32, ty - 0.62, 0.0))
+    shp = s.hand_point("R", (0.55, 0.85, -0.15), 0.0)      # the gate post at his right front, inside his reach
+    _pR = s.hand_point("R", "out", 0.0); _pL = s.hand_point("L", "out", 0.0); grt = _pR - _pL; grt.z = 0; grt.normalize()
+    gyaw = math.degrees(math.atan2(grt.y, grt.x))                        # the arm reaches away from him, to his right
+    gp = Vector((shp.x + grt.x * 0.55, shp.y + grt.y * 0.55, 0.0))      # the post well clear of him      # PHYSICAL: at ty - 0.62 the gate arm was 63 cm out of his reach
     rails(-12.0, 12.0, ty, 0.0)
     for sx in (-1.4, 1.4):
         K.box("crossing post", (sx + 0.2, ty - 0.7, 0.75), (0.06, 0.06, 1.5), _mat("post white", "#E9E7E0", rough=0.5), bev=0.005)
@@ -332,16 +372,30 @@ def shot4():
     s.glow(Vector((stop_x, ty - 0.4, 0.15)), power=80.0, col=(1.0, 0.6, 0.2), r=0.3, keys=[(0.0, 0.0), (0.2, 0.0), (0.22, 1.0), (0.56, 1.0), (0.6, 0.0), (1.0, 0.0)], name="brake glow")
     # the look, rev 1: "a glowing box at his mouth ... nothing shows the tracks closing": HE swings the crossing gate's
     # striped arm down across the tracks, and the train brakes to a stop at it
-    piv = Vector((gp.x, gp.y, max(0.7, hp.z - 0.05)))
+    piv = Vector((gp.x, gp.y, max(0.6, shp.z - 0.05)))
     K.box("gate post", (gp.x, gp.y, piv.z / 2), (0.08, 0.08, piv.z), _mat("gate post grey", "#9EA2A6", rough=0.4, metal=0.6), bev=0.006)
-    K.box("gate counterweight", (gp.x - 0.12, gp.y, piv.z), (0.16, 0.1, 0.12), _mat("gate weight", "#2A2C2E", rough=0.5), bev=0.01)
     arm = _E("gate arm"); arm.rotation_mode = 'XYZ'
     for k in range(9): K.box("gate arm stripe", (0.08 + 0.22 * k + 0.11, 0, 0), (0.22, 0.05, 0.06), _mat("gate red" if k % 2 == 0 else "gate white", "#D42A1E" if k % 2 == 0 else "#F2F0EA", rough=0.45, emit=0.4 if k % 2 == 0 else 0.0), bev=0.006, parent=arm)
     for k in range(3): K.cyl("gate arm lamp", (0.5 + 0.6 * k, 0, 0.045), 0.02, 0.02, _mat("gate lamp red", "#FF2A1A", rough=0.3, emit=8.0), v=12, parent=arm)
     arm.location = tuple(piv)
-    t_dn = 0.3
-    s.move(arm, [(0.0, tuple(piv), (0, -82, 0)), (0.1, tuple(piv), (0, -82, 0)), (t_dn, tuple(piv), (0, 0, 0)), (t_dn + 0.03, tuple(piv), (0, -4, 0)), (t_dn + 0.06, tuple(piv), (0, 0, 0)), (1.0, tuple(piv), (0, 0, 0))], ease=True, by="hand")
-    s.data.reach("R", lambda t: arm.matrix_world @ Vector((0.3, -0.03, 0.0)), s.T(0.08), s.T(t_dn + 0.08), lead=0.3, back=0.4)
+    t_dn = 0.4
+    s.move(arm, [(0.0, tuple(piv), (0, -55, gyaw)), (0.25, tuple(piv), (0, -55, gyaw)), (t_dn, tuple(piv), (0, 0, gyaw)), (t_dn + 0.03, tuple(piv), (0, -4, gyaw)), (t_dn + 0.06, tuple(piv), (0, 0, gyaw)), (1.0, tuple(piv), (0, 0, gyaw))], ease=True, by="machine")
+    # PHYSICAL (2026-12-04): hauling the arm by hand put his forearm through his own head and the counterweight in his
+    # face. A crossing gate is lowered from its control box: HE slams the big red emergency button and the arm drops
+    bp = s.hand_point("R", (0.8, 0.85, 0.05), 0.0)      # above his hanging hand
+    gfw = s.hand_point("R", (1.0, 0.0, 0.0), 0.0) - s.hand_point("R", (0.0, 0.0, 0.0), 0.0); gfw.z = 0; gfw.normalize()
+    K.box("control box", (bp.x, bp.y, bp.z - 0.1), (0.13, 0.13, 0.14), _mat("control grey", "#8A9096", rough=0.4, metal=0.5), bev=0.01)      # on a pole, clear of his hanging hand
+    K.box("control pole", (bp.x + gfw.x * 0.09, bp.y + gfw.y * 0.09, (bp.z - 0.17) / 2), (0.035, 0.035, bp.z - 0.17), _mat("control pole", "#5C6268", rough=0.4, metal=0.7), bev=0.004)
+    K.box("control box sign", (bp.x, bp.y, bp.z - 0.12), (0.135, 0.135, 0.04), _mat("control yellow", "#E8C21E", rough=0.5), bev=0.004)
+    # the button is on the box's SIDE, facing him: his hand comes up to it from below and never through the box
+    bf = Vector((bp.x, bp.y, bp.z - 0.1)) - grt * 0.065            # the face of the box toward him
+    byaw = math.atan2(grt.y, grt.x)
+    btn = K.cyl("emergency button", (0, 0, 0), 0.045, 0.035, _mat("button red", "#E01A10", rough=0.3, emit=1.5), v=24)
+    btn.rotation_mode = 'XYZ'; btn.rotation_euler = (0, RAD(90), byaw)
+    out0 = bf - grt * 0.0175; in0 = bf - grt * 0.004
+    s.move(btn, [(0.0, tuple(out0), None), (0.24, tuple(out0), None), (0.25, tuple(in0), None), (1.0, tuple(in0), None)], ease=False, by="hand")
+    s.data.reach("R", lambda t: bf - grt * 0.09, s.T(0.2), s.T(0.3), lead=1.2, back=1.0)
+    s.grips = tuple(s.grips) + ("emergency button",)
     pc = V.car("police car", loc=(hp.x - 1.6, ty + 1.3, 0), yaw=200, kind="hatch", col="#F2F2F0", lights=True, power=120.0)
     pr = pc["root"] if isinstance(pc, dict) else pc
     for k, (dx, col) in enumerate(((-0.12, (1.0, 0.1, 0.08)), (0.12, (0.1, 0.3, 1.0)))):
@@ -350,11 +404,11 @@ def shot4():
     cop = person("police officer", "#1E2A44", skin="#C9946C"); cop.scale = (0.72,) * 3      # the look, rev 2: "no police"
     K.box("police badge", (0.06, -0.1, 0.8), (0.04, 0.01, 0.05), _mat("badge gold", "#E2B84A", rough=0.3, metal=0.9), bev=0.002, parent=cop)
     K.box("police vest", (0, -0.005, 0.68), (0.3, 0.2, 0.05), _mat("hi vis", "#D8F23A", rough=0.5, emit=0.6), bev=0.0, parent=cop)
-    cop.rotation_mode = 'XYZ'; cp = Vector((gp.x - 0.1, ty - 0.75, 0)); cop.location = tuple(cp); cop.rotation_euler = (0, 0, RAD(_to_lens(s, cp) + 180))
+    cop.rotation_mode = 'XYZ'; s.touch = ("emergency button:control box",); cp = gp + gfw * 0.7; cop.location = tuple(cp); cop.rotation_euler = (0, 0, RAD(_to_lens(s, cp) + 180))
     s.glow(Vector((hp.x - 0.5, hp.y - 1.5, 1.5)), power=380.0, col=(0.8, 0.86, 1.0), r=0.8, name="moon fill")      # the look: his face was dark against the headlight
     s.shake(0.55, amp=0.02, dur=0.3)
-    s.act([(0.02, "look", r), (0.04, "alarmed"), (0.12, "determined"), (0.6, "look", r), (0.64, "face", "worried"), (0.86, "look", "lens"), (0.9, "face", "determined")])
-    s.happens("at a rail crossing at night with red lights flashing, a freight locomotive with its headlight blazing bears down; he hauls the red-and-white crossing gate arm down across the tracks and the train brakes hard, sparks spraying from its wheels, and stops at the gate; a police car flashes red and blue behind", _meshes(r) + _meshes(arm), 0.0, 0.95, moves=_meshes(r) + _meshes(arm))
+    s.act([(0.02, "look", r), (0.04, "face", "alarmed"), (0.12, "face", "determined"), (0.6, "look", r), (0.64, "face", "worried"), (0.86, "look", "lens"), (0.9, "face", "determined")])
+    s.happens("at a rail crossing at night with red lights flashing, a freight locomotive with its headlight blazing bears down; he slams the big red emergency button on the crossing control box and the red-and-white gate arm drops across the tracks and the train brakes hard, sparks spraying from its wheels, and stops at the gate; a police car flashes red and blue behind", _meshes(r) + _meshes(arm), 0.0, 0.95, moves=_meshes(r) + _meshes(arm))
     return s.done()
 
 
@@ -384,28 +438,49 @@ def shot5():
     for k in range(6): K.box("ladder rung", (mx + 1.6, Y - 0.06, 0.15 + 0.27 * k), (0.36, 0.02, 0.02), lm, bev=0.003)
     K.box("canal sign", (mx - 1.2, Y - 0.01, 1.2), (0.5, 0.01, 0.3), _mat("sign yellow", "#E8C21E", rough=0.5), bev=0.004)
     K.text("canal sign text", "NO ENTRY", (mx - 1.2, Y - 0.02, 1.17), 0.07, (RAD(90), 0, 0), _mat("sign ink", "#141414", rough=0.6))
-    for k in range(4):                                     # the EMPTY check: the canal floor read bare: puddles, a hose, cones of kit
-        K.cyl("puddle", (end.x - 0.6 + 0.5 * k, end.y - 0.3 + 0.2 * (k % 2), 0.009), 0.18 + 0.06 * (k % 2), 0.002, _mat("puddle", "#6A665E", rough=0.15), v=24).scale = (1.4, 0.8, 1.0)
     hm2 = _mat("fire hose", "#E8D9B0", rough=0.7)
     for k in range(10): K.cyl("hose", (mx - 1.6 + 0.3 * k, Y - 0.9 - 0.15 * ((k % 4) - 1.5) ** 2 * 0.3, 0.03), 0.03, 0.32, hm2, rot=(0, RAD(90), RAD(12 * ((k % 3) - 1))), v=12)
     s.model("metal_trash_can", at=(mx + 2.2, Y - 0.3, 0), yaw=10, scale=0.8)
+    cm_ = _mat("cone orange", "#F06A12", rough=0.5)
+    for k, (dx, dy) in enumerate(((0.75, -0.55), (-0.85, -0.45), (1.3, -0.15), (-1.4, -0.1))):    # EMPTY (35%): the bare canal floor
+        bpy.ops.mesh.primitive_cone_add(vertices=20, radius1=0.08, radius2=0.012, depth=0.26, location=(end.x + dx, end.y + dy, 0.13))
+        co = bpy.context.active_object; co.name = "traffic cone"; co.data.materials.append(cm_)
+    K.box("tool bag", (end.x + 0.55, end.y - 0.95, 0.07), (0.34, 0.18, 0.14), _mat("tool bag red", "#9A1C18", rough=0.7), bev=0.03)
+    for k in range(6): K.cyl("rope coil", (end.x - 0.6, end.y - 0.9, 0.012 + 0.018 * k), 0.13 - 0.004 * k, 0.016, _mat("rope", "#C9A44A", rough=0.9), v=24)
     s.model("wooden_crate_01", at=(mx - 1.0, Y - 0.35, 0), yaw=25, scale=0.5)
     s.model("cardboard_box_01", at=(mx + 1.4, Y - 0.9, 0), yaw=-20, scale=0.6)
     K.box("stain", (mx, Y - 0.006, az / 2), (0.32, 0.01, az), _mat("water stain", "#4A4740", rough=0.9), bev=0.0)
-    s.model("flood_lights", at=(mx + 1.0, Y - 0.5, 0), yaw=200, scale=1.0)
+    s.model("street_lamp_01", at=(mx + 2.2, Y - 0.15, 0), yaw=200, scale=1.0)      # PROPS: the flood light cable lay across the firefighter's path
     s.glow(Vector((mx + 0.5, Y - 1.0, 1.5)), power=420.0, col=(1.0, 0.97, 0.9), r=0.5, name="flood pool")
     s.glow(Vector((hp.x + 0.2, hp.y - 1.4, 1.4)), power=90.0, col=(0.8, 0.85, 1.0), r=0.6, name="fill")
     V.truck("fire engine", loc=(mx - 2.4, Y - 0.2, 0), yaw=160, col="#B5121B", body_col="#B5121B", lights=True)
     s.glow(Vector((mx - 1.3, Y - 1.6, 1.2)), power=40.0, col=(1.0, 0.12, 0.08), r=0.15, keys=[(i / 14.0, 1.0 if i % 2 == 0 else 0.2) for i in range(15)], name="engine beacon")
     man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'
+    s.touch = ("the man:canal wall", "the man:culvert", "rescue strap:canal wall", "rescue strap:culvert")      # he is IN the pipe, through the wall
     strap = K.box("rescue strap", (0, 0, -0.3), (0.035, 0.012, 0.6), _mat("strap orange", "#FF7A1A", rough=0.7), bev=0.0, parent=man)
     man.scale = (0.78,) * 3
     rot = (-90, 0, 0)                                    # lying along +Y: head into the pipe, feet toward the lens
     inside = Vector((mx, Y + 0.25, 0.14)); outp = Vector((end.x, end.y, 0.12))
-    s.move(man, [(0.0, tuple(inside), rot), (0.12, tuple(inside), rot), (0.7, tuple(outp), rot), (0.78, tuple(outp), rot), (0.88, tuple(outp), (-68, 0, 0)), (1.0, tuple(outp), (-68, 0, 0))], ease=True, by="hand")      # the look, rev 2: he ends free, sitting up
+    s.move(man, [(0.0, tuple(inside), rot), (0.12, tuple(inside), rot), (0.7, tuple(outp), rot), (0.78, tuple(outp), rot), (0.88, tuple(outp), (-68, 0, 0)), (1.0, tuple(outp), (-68, 0, 0))], ease=True, by="machine")      # the firefighters haul him; Data holds the clock      # the look, rev 2: he ends free, sitting up
     tip = lambda t, dx: man.matrix_world @ Vector((dx, 0, -0.55))
-    s.data.reach("R", lambda t: tip(t, -0.03), s.T(0.08), s.T(0.72), lead=0.35, back=0.4)
-    s.data.reach("L", lambda t: tip(t, 0.03) + Vector((0.07, 0, 0)), s.T(0.08), s.T(0.72), lead=0.35, back=0.4)
+    # PHYSICAL + the look, rev 2 ("Data crowds the frame and does nothing ... two hours is not shown"): the firefighters
+    # haul; HE holds up a big clock in both hands and its hands spin through the two hours it took
+    clk = _E("rescue clock"); face_m = _mat("clock face", "#F4F1E8", rough=0.5); rim_m = _mat("clock rim", "#C8322A", rough=0.4)
+    K.cyl("clock rim", (0, 0, 0), 0.1, 0.03, rim_m, rot=(RAD(90), 0, 0), v=40, parent=clk)
+    K.cyl("clock face", (0, -0.016, 0), 0.088, 0.004, face_m, rot=(RAD(90), 0, 0), v=40, parent=clk)
+    for k in range(12):
+        a_ = RAD(30 * k); K.box("clock tick", (0.074 * math.sin(a_), -0.019, 0.074 * math.cos(a_)), (0.008, 0.003, 0.018), _mat("clock ink", "#1A1A1A", rough=0.6), bev=0.0, parent=clk).rotation_euler = (0, a_, 0)
+    hands = []
+    for nm, ln, w in (("clock minute hand", 0.07, 0.008), ("clock hour hand", 0.045, 0.012)):
+        pv = _E(nm + " pivot", parent=clk); pv.location = (0, -0.022, 0)
+        K.box(nm, (0, -0.03, ln / 2), (w, 0.004, ln), _mat("clock ink", "#1A1A1A", rough=0.6), bev=0.002, parent=pv); hands.append(pv)
+    clk.rotation_mode = 'XYZ'
+    s.handle(clk, [(0.0, (0.7, 0.45, -0.3)), (1.0, (0.7, 0.45, -0.3))], side="R", back=None, both=False)      # ANATOMY: two hands round a small clock sat inside his chest
+    for pv, turns in zip(hands, (2.0, 2.0 / 12)):           # two hours: the minute hand goes round twice
+        pv.rotation_mode = 'XYZ'
+        for f in range(1, s.NF + 1, 3):
+            u_ = min(1.0, max(0.0, ((f - 1) / D.FPS / s.T(1.0) - 0.1) / 0.6))
+            pv.rotation_euler = (0, RAD(360 * turns * u_), 0); pv.keyframe_insert("rotation_euler", frame=f)
     for k, dx in enumerate((-0.42, 0.42)):               # the look, rev 1: firefighters read as men in yellow shirts: helmets, coats, stripes
         ff = person(f"firefighter {k}", "#2E2A22", skin="#D3A383")
         K.sph(f"firefighter {k} helmet", (0, 0, 1.14), 0.125, _mat("helmet yellow", "#F2C21B", rough=0.4), scale=(1.1, 1.25, 0.7), parent=ff, seg=20, ring=10)
@@ -415,7 +490,7 @@ def shot5():
         ff.scale = (0.72,) * 3
         a = (mx + dx, Y - 0.35, 0); b = (end.x + dx * 0.9, end.y + 0.55, 0)
         s.move(ff, [(0.0, a, (0, 0, 180 + 10 * (1 if dx < 0 else -1))), (0.12, a, (-18, 0, 180)), (0.7, b, (-18, 0, 180)), (0.76, b, (0, 0, 180)), (1.0, b, (0, 0, 180))], ease=True, by="self")      # the look, rev 2: leaning back, hauling
-    s.act([(0.02, "look", man), (0.05, "determined"), (0.12, "step", (0.05, -0.3), 0.6), (0.8, "look", man), (0.84, "happy"), (0.92, "look", "lens"), (0.94, "face", "pleased")])
+    s.act([(0.02, "look", man), (0.05, "face", "determined"), (0.8, "look", man), (0.84, "face", "happy"), (0.92, "look", "lens"), (0.94, "face", "pleased")])
     s.happens("at night under floodlights on a concrete canal bank below the train tracks, a man comes out of a round drain pipe at the foot of the wall feet first, knees, body and head, as he hauls on an orange strap at the man's ankles and two firefighters in yellow helmets walk him out; the man lifts his head", _meshes(man), 0.1, 0.95, moves=_meshes(man))
     return s.done()
 
