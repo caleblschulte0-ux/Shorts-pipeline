@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r6",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-04T12:22:18.040Z",
+  "title": "School Starts Earlier And Reaches Tertiary Levels More Often",
+  "hook": "Preprimary and tertiary enrollment expanded while India dominates secondary school.",
+  "closing": "Education now reaches more people earlier and carries more into tertiary study.",
+  "question": "Which education shift matters most?",
+  "segments": [
+    {
+      "topic": "Primary education",
+      "say": "Primary education enrolls 780,852,608 pupils. Its reach is far wider than the first listed period."
+    },
+    {
+      "topic": "Secondary education",
+      "say": "India has 133,156,038 secondary pupils. One country anchors the largest listed secondary system."
+    },
+    {
+      "topic": "Tertiary school enrollment",
+      "say": "Tertiary school enrollment reached 43.6 percent. Advanced study became far more common across the series."
+    },
+    {
+      "topic": "Youth literacy rate",
+      "say": "Youth literacy reached 93.1 percent. Reading now reaches nearly all people in the listed age range."
+    },
+    {
+      "topic": "Preprimary school enrollment",
+      "say": "Preprimary school enrollment reached 60.9 percent. Formal learning now reaches children earlier than before."
+    }
+  ]
+}
