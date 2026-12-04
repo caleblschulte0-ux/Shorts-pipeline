@@ -1,0 +1,128 @@
+{
+ "slug": "cardshop",
+ "pipeline": "daily",
+ "title": "Thieves Rammed a Pickup Into a Card Shop for Pokemon Cards",
+ "hook_text": "THEY RAMMED A CARD SHOP",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-04 (the 05:17 UTC start). Northwest Sportscards, Tacoma, Washington, 2 November 2026 (KOMO, Dexerto). Topic from the stranger's ranking of 2026-12-03-2, third in order. Scoreboard: most like the $25M fake call (villain and money, stalled at 1,042, the channel's median), not like the flops (a place with no one at stake, a jet). Built places only. Data is the clerk in the stockroom, a thief loading the truck, and the owner after.",
+ "pick": {
+  "date": "2026-12-03-2",
+  "id": "truck_rams_card_shop",
+  "why": "A truck smashing through a door gives you a crime, a villain to be angry at and a crowd of Pokemon fans to send it to, and every picture is a different beat.",
+  "why_not_first": "bear_locked_in_car needs a bear and the kit holds no animal (a bear of spheres is the banned toy prop); tarantulas_in_socks was made today as tarantulas"
+ },
+ "lines": [
+  "Thieves rammed a pickup through a card shop's back door to steal Pokemon cards.",
+  "So two masked men ran in with tubs and filled the whole truck bed in about two minutes.",
+  "But it wasn't the first time. Back in August, burglars bashed their way into this same shop.",
+  "And the boxes were sealed, with no serial numbers, so fifty thousand dollars of cards are almost impossible to trace.",
+  "So now guards watch the shop seven nights a week, behind new steel posts. Would that stop them?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "and",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "a black pickup rammed open the shop's rear entrance to steal Pokemon and Magic cards",
+   "says": "...a black Dodge pickup smashing open the rear entrance before two masked thieves run inside with totes...",
+   "url": "https://dexerto.com/pokemon/store-hires-overnight-guards-after-thieves-steal-50000-worth-of-pokemon-cards-3425591",
+   "publisher": "Dexerto",
+   "year": 2026
+  },
+  {
+   "claim": "the target was Pokemon cards",
+   "says": "They came in looking for Pok\u00e9mon. They ended up getting a lot of Magic as well.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "two masked thieves ran in with totes",
+   "says": "...a black Dodge pickup smashing open the rear entrance before two masked thieves run inside with totes...",
+   "url": "https://dexerto.com/pokemon/store-hires-overnight-guards-after-thieves-steal-50000-worth-of-pokemon-cards-3425591",
+   "publisher": "Dexerto",
+   "year": 2026
+  },
+  {
+   "claim": "they filled the whole truck bed",
+   "says": "They filled up the whole bed of their truck.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "in and out in a couple of minutes",
+   "says": "They came in with a lot of force, in and out in just a couple of minutes,",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "burglars also broke in during August",
+   "says": "burglars also bashed their way inside in August and stole thousands of dollars in sports cards.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "the boxes were sealed with no serial numbers",
+   "says": "...were in sealed boxes and lacked serial numbers or any identifying marks.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "about fifty thousand dollars lost",
+   "says": "...a family-owned Tacoma collectibles shop facing roughly $50,000 in losses.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  },
+  {
+   "claim": "overnight guards seven days a week and bollards",
+   "says": "...overnight guards seven days a week and bollards installed around the perimeter of the building to prevent vehicles from ramming through.",
+   "url": "https://komonews.com/news/local/robbery-tacoma-collectibles-pokemon-magic-the-gathering-northwest-sportscards-trading-card-games-tcg",
+   "publisher": "KOMO News",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "stockroom_rollup_door_dawn",
+  "alley_truck_bed_blue_hour",
+  "sunny_back_lot_bent_door",
+  "night_desk_magnifier",
+  "floodlit_lot_steel_posts"
+ ],
+ "sets_why": "the ram from inside, the haul outside, the door the earlier break-in bent, the owner's desk at night, the new posts under floodlights: a grey stockroom with steel shelves, a blue-hour alley, a sunny brick back lot, a lamp-lit office, a night lot",
+ "world": {
+  "logline": "Thieves back a pickup through a card shop's metal doors and fill its bed with sealed Pokemon boxes, the second break-in in months, and the owner can't trace a single box.",
+  "hero": "Data plays the clerk knocked back by the ram, a thief loading the bed, and the owner who checks, fixes and guards.",
+  "place": "Northwest Sportscards, Tacoma, Washington"
+ },
+ "draft_windows": [
+  [
+   0,
+   5.5
+  ],
+  [
+   5.5,
+   12.0
+  ],
+  [
+   12.0,
+   18.5
+  ],
+  [
+   18.5,
+   26.0
+  ],
+  [
+   26.0,
+   33.0
+  ]
+ ]
+}
