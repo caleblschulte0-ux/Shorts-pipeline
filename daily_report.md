@@ -1,10 +1,10 @@
 # Daily Trending Shorts
 
-trending is made by capture — EXACTLY 5: 5 sports_moment. RETIRED — do not author: graph_race, reddit_story, text_card, posted by scripts/run_sports.py (.github/workflows/sports.yml). Nothing for the package renderer to do.
+trending is made by capture — EXACTLY 6: 6 sports_moment. RETIRED — do not author: graph_race, reddit_story, text_card, posted by scripts/run_sports.py (.github/workflows/sports.yml). Nothing for the package renderer to do.
 
 ## Format scoreboard (A/B/C test)
 
 | format | videos | views | views/video | avg vph | avg view % | likes | shares | subs |
 |---|---|---|---|---|---|---|---|---|
 
-matched 0 videos to packages, 110 unmatched (pre-A/B/C uploads)
+matched 0 videos to packages, 112 unmatched (pre-A/B/C uploads)
