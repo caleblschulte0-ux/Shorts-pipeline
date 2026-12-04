@@ -1,0 +1,271 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A teal cartoon scientist stands in a tan concrete alley beside a big round pipe mouth in the wall, with a pair of legs in grey trousers and red-and-white sneakers sticking straight out of it. He grabs the legs, then walks off to the left edge and looks back in shock.",
+   "props": [
+    {
+     "name": "man stuck in pipe",
+     "visible": true,
+     "reads_as": "a pair of cartoon legs in sneakers poking out of a wall hole",
+     "size_reads": null
+    },
+    {
+     "name": "eighteen inch drain pipe",
+     "visible": true,
+     "reads_as": "a thick tan ring or donut set into a wall, more like a porthole than a drain pipe",
+     "size_reads": false
+    },
+    {
+     "name": "three days",
+     "visible": false,
+     "reads_as": "nothing shows time passing",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Grabs the legs for a moment as if to pull, then lets go, backs off to the left edge and gapes",
+   "problems": [
+    "The pipe is a smooth, fat tan torus with no seams, grime, grate or water. It reads as a porthole or a tyre, not a drain pipe.",
+    "The narrow eighteen inches is not shown. Nothing of known size (shoulders, a hand, a ruler) is next to the opening, and the legs fill it so loosely that it looks roomy.",
+    "The legs float stiffly in mid-air at waist height with no body, so they read as a pair of trousers stuck on a peg rather than a trapped person.",
+    "Nothing shows the three days: no day counter, no dirt, no change in light.",
+    "Data is cut in half by the left frame edge in stills 3 and 4, and his face is half out of frame.",
+    "The upper third is empty wall and grey sky, and the hook image is small and set back. It might not stop a thumb in one second.",
+    "eighteen inch drain pipe: its size does not read",
+    "three days: not visible",
+    "three days: its size does not read"
+   ],
+   "fix": "Put the camera low and close on a grimy, ribbed concrete drain mouth at ground level, filling the lower-middle of the frame. Show the man's head and shoulders wedged in it with his arms pinned, and a bright yellow tape measure laid across the opening reading 18 IN in big black type. Put a tally of three scratched marks or a DAY 3 card on the wall beside it. Keep Data on screen at the right in the lower half (his face below 30% down), tugging on the man's sneaker so the legs visibly don't budge across the four stills.",
+   "line": "A man got stuck in an eighteen inch drain pipe for three days."
+  },
+  {
+   "shot": 2,
+   "sees": "On an empty dirt field under a blue sky, Data stands beside a dirt cutaway box showing a man lying flat inside a metal tube. A signpost above reads 20 FT, and Data shines a small flashlight into the tube.",
+   "props": [
+    {
+     "name": "canal",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "train tracks",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "man in pipe",
+     "visible": true,
+     "reads_as": "green-shirted legs and torso lying in a slot, head cut off by the right edge",
+     "size_reads": null
+    },
+    {
+     "name": "twenty feet distance",
+     "visible": true,
+     "reads_as": "a white sign reading 20 FT on a pole",
+     "size_reads": false
+    },
+    {
+     "name": "the dark",
+     "visible": false,
+     "reads_as": "the tube's inside is brightly lit and silver",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Points a small flashlight at the tube and frowns",
+   "problems": [
+    "The canal and the train tracks named in the line are missing. It's a bare dirt field.",
+    "The twenty feet is just a label. You can't see the pipe's length, and the man's head is off the right edge, so you can't tell how deep in he is.",
+    "The pipe interior is evenly lit and shiny, not dark, so the flashlight has nothing to do.",
+    "The crawl in from the canal is never shown happening. All four stills are almost identical.",
+    "The bottom half is empty brown ground and the top quarter is empty sky.",
+    "The cutaway reads as a wooden crate or planter, not a buried drain pipe.",
+    "canal: not visible",
+    "train tracks: not visible",
+    "twenty feet distance: its size does not read",
+    "the dark: not visible"
+   ],
+   "fix": "Use a wide side-on cross-section filling the frame. A green canal bank with water sits at the left edge, a buried round concrete pipe runs right underground, and train rails on gravel run along the surface above it. Animate a small figure crawling from the canal into the pipe across the stills, with the pipe interior going black around him. Run a yellow measuring tape along the pipe to his head, ending in a big 20 FT tag. Put Data kneeling at the canal end shining the flashlight in.",
+   "line": "Police think he crawled in from a canal beside the train tracks, twenty feet into the dark."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands in a rail yard by a fence and lifts a black drain grate up to his chest like a tray. A white ring floats around him, and then he stares worriedly at a glowing phone.",
+   "props": [
+    {
+     "name": "the trapped man",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "screaming for help",
+     "visible": false,
+     "reads_as": "no mouth, no sound lines, no one shouting",
+     "size_reads": null
+    },
+    {
+     "name": "the pipe he can't get out of",
+     "visible": false,
+     "reads_as": "only a flat floor grate, which reads as a doormat or a tray",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Picks up a floor grate and holds it like a tray, then looks at a phone",
+   "problems": [
+    "The man, the one the line is about, is not in any still.",
+    "No screaming is shown: no open mouth, sound waves or HELP text from inside.",
+    "He can't free himself is not shown. There's no struggle and no wedged body.",
+    "The grate is a flat black slab held like a cafeteria tray, which reads as serving food, not a drain.",
+    "The phone does not connect to anything the line says and makes it look like he's texting.",
+    "The floating white ring is unexplained and reads as a glitch.",
+    "In still 1 Data's head fills the frame and hides the scene.",
+    "the trapped man: not visible",
+    "screaming for help: not visible",
+    "the pipe he can't get out of: not visible"
+   ],
+   "fix": "Go inside the pipe. Put a tight, dark tunnel view in the center with the man's face lit from below, mouth wide, and his hands pressing on the pipe walls, which don't budge. Have big jagged HELP! sound waves travel down the pipe toward a small circle of daylight at the far end over the stills. Put Data at the open end in the lower third, cupping his ear toward it.",
+   "line": "But he couldn't free himself, so he lay in there screaming for help."
+  },
+  {
+   "shot": 4,
+   "sees": "At night by a set of rail tracks with telephone poles, Data holds up a glowing pink-red box near his face. A big blue train engine then pulls up behind him and he smiles.",
+   "props": [
+    {
+     "name": "someone hearing him",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "police",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "train tracks being shut down",
+     "visible": true,
+     "reads_as": "tracks, with a blue train arriving rather than being stopped",
+     "size_reads": null
+    },
+    {
+     "name": "firefighters",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "glowing box",
+     "visible": true,
+     "reads_as": "a glowing red drink cup or lantern",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a glowing red box up by his mouth, then grins as a train rolls up",
+   "problems": [
+    "In still 1 the glowing box is held at his mouth, so it reads as him drinking.",
+    "The shutdown is shown backwards: a train arrives behind him and nothing shows the tracks closing (no barrier, red signal or stop sign).",
+    "Police and firefighters are both missing.",
+    "Nobody is shown hearing the man.",
+    "Data smiles during an emergency, which clashes with the line.",
+    "The glowing box has no identifiable shape. It's neither a phone, a radio nor a signal lamp.",
+    "someone hearing him: not visible",
+    "police: not visible",
+    "firefighters: not visible"
+   ],
+   "fix": "Put a red-and-white barrier arm swinging down across the tracks in the foreground and a signal light turning red. Have the blue train screech to a stop with sparks at the barrier by still 3. On the right, put two firefighters in yellow helmets and coats running in with a hydraulic spreader and shovel, and a police car with flashing lights. Have Data in the lower left holding a walkie-talkie at chest height, pointing at the barrier with a serious face.",
+   "line": "So when someone heard him, police shut down the train tracks while firefighters went to work."
+  },
+  {
+   "shot": 5,
+   "sees": "In a grey concrete garage with a red fire truck and work lights, a figure in a yellow cap stands near a pipe mouth on the left edge. A man in green and black then appears lying on the floor next to an orange pole, while Data waves from the right edge and smiles.",
+   "props": [
+    {
+     "name": "the man pulled out",
+     "visible": true,
+     "reads_as": "a green-and-black body lying on the floor, head toward the left edge",
+     "size_reads": null
+    },
+    {
+     "name": "the pipe",
+     "visible": true,
+     "reads_as": "a grey ring mostly cut off by the left frame edge",
+     "size_reads": null
+    },
+    {
+     "name": "firefighters",
+     "visible": true,
+     "reads_as": "a man in a yellow shirt and cap, more like a delivery worker than a firefighter, plus a red fire truck",
+     "size_reads": null
+    },
+    {
+     "name": "two hours",
+     "visible": false,
+     "reads_as": "nothing shows time",
+     "size_reads": false
+    },
+    {
+     "name": "pulled out the way he went in",
+     "visible": false,
+     "reads_as": "the man just appears on the floor between stills 2 and 3",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands at the right edge with arms out, then smiles",
+   "problems": [
+    "The pull-out is not shown happening. The man pops into place between stills, and the yellow figure never touches him.",
+    "The pipe is almost entirely cut off by the left frame edge.",
+    "The rescuer reads as a man in a yellow shirt, not a firefighter: no helmet, coat or gear.",
+    "Two hours is not shown.",
+    "Data is jammed against the right edge, partly cut off, and only reacts.",
+    "The man lies motionless and faceless. It's unclear whether he is alive, so the answer lands flat.",
+    "The setting is an indoor garage, unconnected to the canal and train tracks set up earlier.",
+    "two hours: not visible",
+    "two hours: its size does not read",
+    "pulled out the way he went in: not visible"
+   ],
+   "fix": "Center the pipe mouth at ground level in the lower half by the canal bank and tracks. Have two helmeted firefighters each hold an ankle and pull him out feet-first across the four stills: feet, knees, torso, then his grimy face gasping on the grass. Put a clock or 2 HRS card on the fire truck. Have Data kneel beside him in the lower right, holding up the rescued man's hand to the camera.",
+   "line": "After two hours, they pulled him out the way he went in. Would you have crawled in?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Legs or body lying horizontally inside or sticking out of a pipe, shown as a side view of a man lodged in a tube",
+   "shots": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "what": "Data holding a glowing handheld rectangle (phone or lit box) and staring at it",
+   "shots": [
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "The four stills are nearly identical: a static cutaway on an empty field with Data pointing a flashlight. Nothing moves and the canal and tracks are absent."
+  },
+  {
+   "shot": 3,
+   "why": "Data picks up a floor grate and looks at a phone. There's no man, no screaming and no danger."
+  },
+  {
+   "shot": 4,
+   "why": "Data smiles holding a glowing box while a train rolls up. No responders arrive and nothing shuts down."
+  }
+ ],
+ "repeat_fix": "Shot 1: keep the legs out of the pipe, but make it a gripping close-up with the measured 18 IN opening. Shot 2: switch to an underground cross-section map, with a small figure crawling from the canal under the rails and the pipe going dark, rather than another lying-body slot. Shot 5: show the pull-out itself, with firefighters hauling him feet-first and his face emerging, rather than a body already lying on the floor. Shots 3 and 4: drop the glowing device. Shot 3 becomes an inside-the-pipe close-up of him screaming with HELP sound waves; shot 4 becomes the barrier dropping, the train braking and firefighters charging in.",
+ "one_line": "Shot 1's legs-out-of-a-pipe image is a usable hook, but the rest leaves out the man, the canal, the screaming, the shutdown and the pull-out, and it reuses the same body-in-a-tube image three times while Data mostly stands around holding glowing gadgets.",
+ "rev": "1",
+ "sha": "a6d62a6cfeab06b0223fda0ae01305f7ed86e706"
+}
