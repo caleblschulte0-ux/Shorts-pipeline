@@ -24666,6 +24666,43 @@
         "end": 15.3
       },
       "director_cut": true
+    },
+    "rejected-inquisitiverelievedcucumberbcouch-xhtmhimqn9t2iypq": {
+      "source_url": "https://www.twitch.tv/xqc/clip/InquisitiveRelievedCucumberBCouch-xHtmHIMqn9T2iypq",
+      "streamer": "xqc",
+      "title": "Hasan clip ive clipped 67",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (static reaction, needs context, no event)",
+      "ts": "2026-12-04T11:34:55.828982+00:00"
+    },
+    "rejected-nurturingexpensivecroissanttebowing-t7-sv_jknlrflkl6": {
+      "source_url": "https://www.twitch.tv/xqc/clip/NurturingExpensiveCroissantTebowing-T7-Sv_jkNlRFlKL6",
+      "streamer": "xqc",
+      "title": "Xqc Reacts To Hasan Taking A $10 Million Polymarket Deal",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 4.4s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 30% of the canvas height, not roughly 75%. The rest is blurred padding with an ; vision: The subject is small and lost. xQc is a tiny webcam in the top-left corner of th",
+      "ts": "2026-12-04T11:39:22.957523+00:00"
+    },
+    "rejected-fitawkwardpeafowlgiveplz-qilwnrprdll8ywdq": {
+      "source_url": "https://www.twitch.tv/xqc/clip/FitAwkwardPeafowlGivePLZ-qILWNrPrDLL8Ywdq",
+      "streamer": "xqc",
+      "title": "xqc defends ohne",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Static watch-along, needs context, nothi)",
+      "ts": "2026-12-04T11:40:19.521576+00:00"
+    },
+    "clip-20261204-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/dragonboba_vt/clip/ColdTalentedDogAMPTropPunch-Ur10fxQY-mhjU3Wy",
+      "story_key": null,
+      "streamer": "dragonboba_vt",
+      "title": "Dragonboba_Vt Flip Flop Girl Clip Has Him Cracking Up In A Wild Car Moment",
+      "kind": "twitch_clip",
+      "ts": "2026-12-04T11:44:20.839197+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
