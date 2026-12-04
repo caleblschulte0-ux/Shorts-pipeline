@@ -1,0 +1,108 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261204",
+  "bundle_id": "ac91f439b3f1389e2bcff4c85465d9473ef017c008445263e85f3f7f596d2d74",
+  "contract": {
+    "registry_revision": 11,
+    "required": {
+      "explainer": 0,
+      "third": 6,
+      "trending": 6,
+      "total": 12
+    },
+    "verified_posted": {
+      "explainer": 0,
+      "third": 1,
+      "trending": 4,
+      "total": 5
+    },
+    "pending_shortfall": {
+      "explainer": 0,
+      "third": 5,
+      "trending": 2,
+      "total": 7
+    },
+    "note": "Explainer data_story is retired by the frozen revision-11 contract and was not resurrected."
+  },
+  "verified_urls": {
+    "third": [
+      "https://youtube.com/shorts/QD-PHDHCPnw"
+    ],
+    "trending": [
+      "https://youtube.com/shorts/vhQE6P9ccek",
+      "https://youtube.com/shorts/ckR6AoJv9Es",
+      "https://youtube.com/shorts/DGzFzdaGtl8",
+      "https://youtube.com/shorts/O0W1NutleO4"
+    ],
+    "explainer": []
+  },
+  "exact_failed_step": "Downstream production/upload verification did not reach the frozen daily contract: only 5 accepted YouTube URLs are present for 12 required outputs.",
+  "attempts": [
+    "Read frozen bundle, registry, exchange contract, section 7, all three mailbox indexes, and current output logs from main.",
+    "Committed and read back STARTED, ten rewrite answers, response.json, and DONE.",
+    "Ran the mandatory mailbox round before production and repeated all three mailboxes after Phase B.",
+    "Read back Phase B report; response and DONE were accepted with no envelope, media, or contract-refusal problems.",
+    "Verified accepted URLs directly from state/third_posted_log.json and state/posted_log.json.",
+    "Checked answer claim/apply workflow run 47333655209; it remained in progress at blocker creation and had not produced a claim result."
+  ],
+  "pending_details": {
+    "third": {
+      "explicit_pending": [
+        {
+          "key": "clip-20261204-3",
+          "story_key": "story-460eb19294ed084c",
+          "title": "Kaicenat: Kai Cenat shows off a wall of PS5s, then his sub count drops",
+          "note": "upload started; log remains pending"
+        }
+      ],
+      "absent_required_outputs": 4
+    },
+    "trending": {
+      "absent_required_outputs": 2
+    }
+  },
+  "mailbox": {
+    "rounds": 2,
+    "reviews": {
+      "indexed": 0,
+      "answered_new": 0,
+      "reused": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "indexed": 56,
+      "inspected_per_cap": 20,
+      "answered_new": 0,
+      "reused_existing": 20,
+      "skipped": 36,
+      "skip_reason": "section 7 per-round cap; newest 20 already had answer keys"
+    },
+    "rewrites": {
+      "indexed": 95,
+      "inspected_per_cap": 10,
+      "answered_new": 10,
+      "reused_followup": 10,
+      "skipped": 85,
+      "skip_reason": "section 7 per-round cap"
+    }
+  },
+  "commits": {
+    "started": "724392dd2fdf7be33ca5dd3d7706a74a0fade175",
+    "answers": [
+      "407bafab386820c8d8eb4a084f21d72d3bb2e4df",
+      "49d05dcd31d09851b29a551339e7f16542168a0a",
+      "04a71640d1ba39753de83dab5a46490857cf3994",
+      "708e684cbae1ca0ed1a5d9d610cae28b38bde3dd",
+      "c7ce745d46a1bed6fc71128e7b097ab64cea919c",
+      "37fedc00e52511f4df4bdd7e841c7db3d1722861",
+      "fec9ce279e79ca2c4ae1f10e4018d38d4273488a",
+      "82cd52a23efe78f6563273a7df09dbeabdace939",
+      "8e49a8478895f4303f12549044ded7216b193818",
+      "29fce7cc571b88fd11b892d27fc81ca92855a226"
+    ],
+    "response": "b6600079752499889855a6a7688687c2645f186b",
+    "done": "f11ac5d7fc5a4760838efc0b5a50537f4bb00557",
+    "phase_b": "b28dcd38a2aa5b9bc24e38e499f74de8d032ee6a"
+  },
+  "day_closed": false
+}
