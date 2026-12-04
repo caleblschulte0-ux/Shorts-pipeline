@@ -3,7 +3,7 @@
  "pipeline": "daily",
  "title": "A Man Was Stuck in an 18 Inch Drain Pipe for Three Days",
  "hook_text": "3 DAYS STUCK IN A PIPE",
- "cold_open_shot": 4,
+ "cold_open_shot": 2,
  "voice": "am_fenrir",
  "note": "Daily-pipeline 3D short, 2026-12-04 (the 13:17 UTC start). Riverside, California, rescue on Saturday 31 October 2026 (Los Angeles Times). Topic from the stranger's ranking of 2026-12-03-2, fourth in order: the first (a bear locked in a car) needs an animal the kit lacks, the second and third were made today. Scoreboard: most like the tailhang skydiver (a person stuck somewhere they cannot get out of, a rescue; 878 views at 22 hours, on course for the channel's median), not like the flops (a place with no one at stake, a jet). Built places only. Data is the first one to pull on his shoes, the one who measures how deep he went, the passer-by who hears him, the man who stops the train, and one of the crew who hauls him out.",
  "pick": {
@@ -93,11 +93,11 @@
  "sets": [
   "dusk_canal_culvert_mouth",
   "cutaway_embankment_noon",
-  "sunny_corner_storm_grate",
+  "street_cutaway_afternoon",
   "night_rail_crossing",
   "floodlit_canal_rescue"
  ],
- "sets_why": "the shoes in the pipe mouth at dusk, the earth cut open at noon to show how far in he is, a sunny street corner with a storm grate, a rail crossing at night, the floodlit canal bank with the fire crew: five times of day, five grounds",
+ "sets_why": "the shoes in the pipe mouth at dusk, the earth cut open at noon to show how far in he is, the street cut open below the pavement to show him under it, a rail crossing at night, the floodlit canal bank with the fire crew: five times of day, five grounds",
  "world": {
   "logline": "A man crawls twenty feet into a pipe no wider than his shoulders and cannot get out; three days later someone hears him, the trains are stopped, and firefighters drag him back out the way he came.",
   "hero": "Data pulls first and fails, measures how far in the man is, hears him through a grate, stops the train with a red lantern, and hauls on the strap with the fire crew.",

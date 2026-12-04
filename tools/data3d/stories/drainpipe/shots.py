@@ -57,6 +57,13 @@ def person(name, shirt, skin="#C99A7A", hair="#2A1C14"):
     return root
 
 
+def sneakers(man):
+    """the man's white sneakers (the same shoes as the first beat), on a person() at the feet"""
+    sm = _mat("sneaker white", SHOE, rough=0.5); so = _mat("sneaker sole", "#4E3E30", rough=0.8)
+    for sx in (-1, 1):
+        K.box("the man shoe", (sx * 0.07, -0.04, 0.035), (0.085, 0.17, 0.07), sm, bev=0.02, parent=man)
+        K.box("the man sole", (sx * 0.07, -0.04, 0.004), (0.09, 0.175, 0.012), so, bev=0.004, parent=man)
+        K.box("the man flash", (sx * 0.07 + sx * 0.043, -0.04, 0.035), (0.004, 0.1, 0.03), _mat("sneaker red", "#D0302A", rough=0.5), bev=0.0, parent=man)
 
 
 def legs(name, length=0.62, sep=0.13):
@@ -212,7 +219,7 @@ def shot2():
     earth under the tracks; at its mouth he switches on a torch and points it in, and the beam runs twenty feet down
     the pipe until it lands on the man lying wedged in it"""
     s = D.Shot(globals(), "cutaway_embankment_noon"); s.sky("noon", sun_az=-40)
-    s.hero(u=0.2, height=0.27, face_v=0.52, cam_h=0.7, yaw=70)
+    s.hero(u=0.14, height=0.22, face_v=0.4, cam_h=0.7, yaw=70)      # wide: the whole twenty feet and the man in the frame
     FX.ground("sparse" if False else "grass", area=(-14, 14, -6, 30))
     hp = s.hand_point("R", (0.85, -0.05, 0.0), 0.0); az = hp.z
     x0 = hp.x + 0.12; x1 = x0 + 4.0; ay = hp.y; r = 0.21      # PHYSICAL: the torch at the pipe mouth is AT his hand, never 12-45 cm past it      # PHYSICAL: at +0.45 the torch target was out of his reach
@@ -230,8 +237,9 @@ def shot2():
     K.box("canal bank", (x0 - 0.7, ay + 1.4, (az - r) / 2), (1.2, 2.0, az - r), concrete("canal bank", "#A8A398", 1.0), bev=0.01)
     K.box("canal water", (x0 - 0.7, ay + 0.7, az - r + 0.01), (1.1, 0.5, 0.02), _mat("canal water", "#2E4A44", rough=0.05), bev=0.0)
     # the man, 20 feet in: lying face down along the pipe, head first, his white sneakers toward the mouth
-    man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'; man.rotation_euler = (0, RAD(90), 0); man.scale = (0.8,) * 3      # head first, away from the mouth: his shoes are what the torch finds
-    deep = x0 + 0.85                                      # the look, rev 2: "lying right at the mouth, not deep in the dark"
+    man = person("the man", "#6E7F5A"); man.rotation_mode = 'XYZ'; man.rotation_euler = (0, RAD(90), 0); man.scale = (0.9,) * 3; sneakers(man)      # head first, away from the mouth: his shoes are what the torch finds
+    # the judge, take 1: "we can't see how tight 18 inches is around his body": at 0.9 his shoulders touch the pipe wall
+    deep = x0 + 0.95                                      # the look, rev 2: "lying right at the mouth, not deep in the dark"
     man.location = (deep, ay + 0.02, az - 0.02)
     rk = _mat("ballast stone", "#8A847A", rough=0.95)        # the EMPTY check: the dirt in front was a third of the frame
     for k in range(26):
@@ -257,7 +265,7 @@ def shot2():
     try:
         bo = bpy.data.objects.get("torch beam spot") or (beam if hasattr(beam, "location") else None)
         if bo is not None:
-            for t, x in ((t_on, x0 + 0.3), (0.62, deep - 0.08), (1.0, deep - 0.08)):
+            for t, x in ((t_on, x0 + 0.3), (0.62, deep), (1.0, deep)):
                 bo.location = (x, ay, az); bo.keyframe_insert("location", frame=int(s.T(t) * D.FPS) + 1)
     except Exception as e:
         print("beam move:", e)
@@ -270,70 +278,118 @@ def shot2():
     cone.data.materials.append(cm); cone.rotation_mode = 'XYZ'
     s.appear(cone, t_on)
     a0 = at.x + 0.08
-    for t, x in ((t_on, x0 + 0.1), (0.62, deep - 0.05), (1.0, deep - 0.05)):
+    for t, x in ((t_on, x0 + 0.1), (0.62, deep + 0.02), (1.0, deep + 0.02)):
         ln = x - a0; cone.location = (a0 + ln / 2, ay, az); cone.scale = (1.0, 1.0, max(0.05, ln))
         f = int(s.T(t) * D.FPS) + 1; cone.keyframe_insert("location", frame=f); cone.keyframe_insert("scale", frame=f)
-    sign = _E("depth sign"); K.box("sign post", (0, 0, 0.3), (0.03, 0.03, 0.6), _mat("post wood", "#6A5038", rough=0.8), bev=0.003, parent=sign)
-    K.box("sign board", (0, -0.02, 0.62), (0.34, 0.02, 0.16), _mat("sign white", "#F4F1E8", rough=0.6), bev=0.006, parent=sign)
-    K.text("sign words", "20 FT", (0, -0.035, 0.62), 0.09, (RAD(90), 0, 0), _mat("sign ink", "#1A1A1A", rough=0.6), extrude=0.001, parent=sign)
-    _put(sign, (deep + 0.1, ay - 0.05, top + 0.02))
+    # the judge, take 1 (61): "twenty feet is only a sign on a pole ... the right edge cut it off": the distance is a
+    # dimension line drawn ON the cut earth above the pipe, from the mouth to his shoes, one number on it
+    dim = _mat("dimension white", "#F4F1E8", rough=0.5, emit=0.6); dz = az + r + 0.13
+    K.box("dimension line", ((x0 + deep) / 2, ay - 0.012, dz), (deep - x0, 0.006, 0.012), dim, bev=0.0)
+    for xx in (x0, deep): K.box("dimension tick", (xx, ay - 0.012, dz), (0.012, 0.006, 0.11), dim, bev=0.0)
+    for xx, sg in ((x0, 1), (deep, -1)):
+        K.box("dimension arrow", (xx + sg * 0.035, ay - 0.012, dz + 0.018), (0.07, 0.006, 0.01), dim, bev=0.0).rotation_euler = (0, RAD(-sg * 28), 0)
+        K.box("dimension arrow", (xx + sg * 0.035, ay - 0.012, dz - 0.018), (0.07, 0.006, 0.01), dim, bev=0.0).rotation_euler = (0, RAD(sg * 28), 0)
+    K.text("dimension words", "20 FT", ((x0 + deep) / 2, ay - 0.02, dz + 0.1), 0.11, (RAD(90), 0, 0), _mat("dimension ink", "#FFFFFF", rough=0.5, emit=0.8), extrude=0.002)
     s.act([(0.02, "look", at), (0.05, "face", "determined"), (t_on + 0.05, "look", man), (0.5, "face", "surprised"), (0.6, "face", "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
-    s.happens("a railway embankment cut open in cross-section: a dark concrete drain pipe runs through the earth under the tracks; at its mouth he points a yellow torch into it, and the light runs twenty feet down the pipe to a man lying wedged inside it, face down, under a sign reading 20 FT", _meshes(tor) + _meshes(man) + [cone], 0.1, 0.95, moves=_meshes(tor))
+    s.happens("a railway embankment cut open in cross-section: a dark concrete drain pipe runs through the earth under the tracks; at its mouth he points a yellow torch into it, and the light runs twenty feet down the pipe to a man lying wedged inside it, his shoulders against the pipe wall, under a white dimension line marked 20 FT", _meshes(tor) + _meshes(man) + [cone], 0.1, 0.95, moves=_meshes(tor))
     return s.done()
 
 
 def shot3():
-    """a sunny street corner by the tracks: a heavy storm drain grate in the gutter; he gets his fingers under it and
-    heaves it up, and rings of a cry for help pulse up out of the hole; he drops the grate and grabs his phone"""
-    s = D.Shot(globals(), "sunny_corner_storm_grate"); s.sky("afternoon", sun_az=-70)
-    s.hero(u=0.68, height=0.3, face_v=0.56, cam_h=1.1, yaw=22)      # wide enough to see the grate and the HELP! beside him, not over him
-    FX.ground("gravel", area=(-14, 14, -6, 30), tint="#9A9488")
-    K.box("road", (0.0, 2.0, 0.005), (16.0, 2.2, 0.01), FX.ph_mat("worn_asphalt", scale=1.6, tint="#5E6064", name="street asphalt"), bev=0.0)
-    hp = s.hand_point("R", "low", 0.0)
-    K.box("sidewalk", (0.0, -0.1, 0.006), (16.0, 1.8, 0.012), FX.ph_mat("concrete_floor_worn_001", scale=1.2, tint="#CFC9BD", name="sidewalk slab"), bev=0.005)
-    K.box("curb", (0.0, 0.82, 0.03), (16.0, 0.14, 0.06), concrete("curb", "#D8D3C8", 0.5), bev=0.01)
-    for k in range(9): K.box("slab joint", (-4.0 + k, -0.1, 0.0125), (0.01, 1.8, 0.002), _mat("joint", "#8E897F", rough=0.9), bev=0.0)
-    # PHYSICAL (2026-12-04): a grate on the ground is a thing on the floor; he cannot reach it without his hands
-    # sinking into his own coat and legs. The drain is a vertical grate in a culvert headwall at hand height beside him:
-    # he swings it open on its hinge with his own hand and HELP! pours out of the dark pipe behind it.
-    pR = s.hand_point("R", "out", 0.0); pL = s.hand_point("L", "out", 0.0)
-    rt = pR - pL; rt.z = 0; rt.normalize()
-    c = s.hand_point("R", (0.85, 0.35, -0.3), 0.0)           # the grate's middle, inside his reach
-    wc = c + rt * 0.23                                        # the headwall: its face 5 cm past the grate's middle
-    yaw = math.atan2(rt.y, rt.x)
-    hw = K.box("headwall", (wc.x, wc.y, 0.55), (0.3, 1.6, 1.1), concrete("headwall", "#B8B2A6", 0.8), bev=0.01); hw.rotation_euler = (0, 0, yaw)
-    hole = K.box("drain mouth", (c.x + rt.x * 0.045, c.y + rt.y * 0.045, c.z), (0.02, 0.42, 0.3), _mat("drain black", "#040404", rough=1.0), bev=0.0); hole.rotation_euler = (0, 0, yaw)
-    g = Vector((c.x, c.y, c.z))
-    hn = Vector((-rt.y, rt.x, 0))                            # along the wall
-    hinge_p = g - Vector((0, 0, 0.16)) + rt * 0.055      # PHYSICAL: a sluice grate that slides UP the headwall: his hand moves along the wall, never into him
-    grate = _E("storm grate"); im = _mat("cast iron", "#2E2C2A", rough=0.55, metal=0.8)
-    K.box("grate frame", (0, 0, 0.16), (0.024, 0.44, 0.32), im, bev=0.006, parent=grate)
-    for i in range(7): K.box("grate bar", (-0.014, -0.18 + 0.06 * i, 0.16), (0.008, 0.022, 0.3), im, bev=0.002, parent=grate)
-    grate.location = tuple(hinge_p); grate.rotation_mode = 'XYZ'; grate.rotation_euler = (0, 0, yaw)
-    s.model("fire_hydrant", at=(hp.x - 0.8, hp.y - 0.2, 0.012), yaw=20, scale=0.9)
-    s.model("street_lamp_01", at=(hp.x + 1.6, hp.y + 0.3, 0.012), yaw=200, scale=1.0)
-    s.model("modular_electricity_poles", at=(hp.x - 2.0, hp.y + 4.5, 0), yaw=0, scale=1.0)
-    rails(-6.0, 6.0, hp.y + 3.6, 0.0)
+    """late afternoon, a street by the tracks cut open below the pavement like an ant farm: he stands on the sidewalk
+    beside a storm grate; under the cut, the drain pipe runs beneath the street and the man lies wedged in it, rocking
+    and banging the walls; HELP! rings rise up the drain shaft and out of the grate beside him, and he pulls out his
+    phone and calls it in"""
+    # the judge, take 1 (61): "the man who is screaming is not in the shot at all ... Data is the one with an open
+    # mouth beside the HELP! text ... there is no pipe here". So the man and the pipe ARE the shot, under the street
+    s = D.Shot(globals(), "street_cutaway_afternoon"); s.sky("afternoon", sun_az=-70)
+    s.hero(u=0.3, height=0.24, face_v=0.66, cam_h=0.55, yaw=30)
+    ay = -0.32; az = -0.62; r = 0.21                       # the cut plane just in front of his feet; the pipe under it
+    flat = lambda x, y: 0.0
+    FX.ground("gravel", area=(-14, 14, ay, 30), zfn=flat, tint="#9A9488")
+    earth = FX.ph_mat("brown_mud", scale=0.8, tint="#9C7A58", name="street cut earth")
+    x0, x1 = -4.0, 4.0; bot = -1.8
+    K.box("earth below", (0.0, ay + 1.0, (bot + az - r - 0.07) / 2), (x1 - x0, 2.0, az - r - 0.07 - bot), earth, bev=0.0)
+    K.box("earth above", (0.0, ay + 1.0, (az + r + 0.07 - 0.08) / 2), (x1 - x0, 2.0, -0.08 - (az + r + 0.07)), earth, bev=0.0)
+    K.box("earth behind", (0.0, ay + 1.15, az), (x1 - x0, 1.7, 2 * r + 0.15), earth, bev=0.0)
+    K.box("road base", (0.0, ay + 1.0, -0.04), (x1 - x0, 2.0, 0.08), FX.ph_mat("gravel_floor_02", scale=0.5, tint="#8A8276", name="road base"), bev=0.0)
+    for k in range(9): K.box("cut stone", (-3.6 + 0.9 * k + 0.2 * (k % 2), ay - 0.004, (-0.3, -1.0, -1.3)[k % 3]), (0.06, 0.01, 0.04), _mat("stone", "#6E6458", rough=0.95), bev=0.0)      # PROPS: never in the pipe
+    for k in range(5): K.box("cut root", (-3.0 + 1.4 * k, ay - 0.005, -0.18 - 0.05 * (k % 2)), (0.018, 0.01, 0.16), _mat("root", "#4A3524", rough=0.9), bev=0.0).rotation_euler = (0, RAD(30 * ((k % 3) - 1)), 0)
+    pm = _mat("pipe concrete dark", "#3A3733", rough=0.95)
+    half_pipe("drain pipe", x0, x1, ay, az, r, 0.07, pm)
+    K.box("sidewalk", (0.0, ay + 0.7, 0.006), (16.0, 1.4, 0.012), FX.ph_mat("concrete_floor_worn_001", scale=1.2, tint="#CFC9BD", name="sidewalk slab"), bev=0.004)
+    K.box("curb", (0.0, ay + 1.45, 0.03), (16.0, 0.14, 0.06), concrete("curb", "#D8D3C8", 0.5), bev=0.01)
+    K.box("road", (0.0, ay + 2.7, 0.005), (16.0, 2.4, 0.01), FX.ph_mat("worn_asphalt", scale=1.6, tint="#5E6064", name="street asphalt"), bev=0.0)
+    for k in range(9): K.box("slab joint", (-4.0 + k, ay + 0.7, 0.0125), (0.01, 1.4, 0.002), _mat("joint", "#8E897F", rough=0.9), bev=0.0)
+    # the drain shaft from the pipe up to a grate in the sidewalk at his left-front, frame right of him
+    gx = 0.42; sw = 0.3
+    K.box("drain shaft", (gx, ay - 0.003, (az + r - 0.0) / 2), (sw, 0.006, -(az + r)), _mat("shaft dark", "#0C0B0A", rough=1.0), bev=0.0)
+    for sx in (-1, 1): K.box("shaft wall", (gx + sx * (sw / 2 + 0.02), ay - 0.004, (az + r) / 2), (0.04, 0.01, -(az + r)), concrete("shaft concrete", "#A39E93", 0.6), bev=0.0)
+    im = _mat("cast iron", "#2E2C2A", rough=0.55, metal=0.8)
+    K.box("storm grate", (gx, ay + 0.17, 0.016), (0.34, 0.34, 0.02), im, bev=0.004)
+    for i in range(6): K.box("grate slot", (gx - 0.125 + 0.05 * i, ay + 0.17, 0.027), (0.022, 0.3, 0.004), _mat("slot dark", "#060606", rough=1.0), bev=0.0)
+    # the man, wedged face down in the pipe, head toward frame left; he rocks and bangs the walls
+    man = person("the man", "#6E7F5A"); man.rotation_mode = 'ZYX'; man.scale = (0.9,) * 3; sneakers(man)      # ZYX: the roll turns him about his own length
+    mx = 0.95; ml = (mx, ay + 0.02, az - 0.02)
+    keys = []
+    for k in range(13):
+        t = k / 12.0; roll = (11 if k % 2 else -11) if 0.1 < t < 0.9 else 0
+        keys.append((t, ml, (0, -90, roll)))
+    s.move(man, keys, ease=True, by="self")
+    s.touch = ("the man:drain pipe", "the man:earth behind", "the man:earth above", "the man:earth below")
+    # EMPTY (27%): the cut earth was one bare brown face: the layers under a street, a gas line, cables, stones
+    K.box("asphalt layer", (0.0, ay - 0.002, -0.05), (x1 - x0, 0.006, 0.1), _mat("asphalt cut", "#3A3A3C", rough=0.9), bev=0.0)
+    K.box("gravel layer", (0.0, ay - 0.002, -0.16), (x1 - x0, 0.006, 0.12), FX.ph_mat("gravel_floor_02", scale=0.4, tint="#9A9182", name="gravel layer"), bev=0.0)
+    K.cyl("gas line", (0.0, ay + 0.03, -0.27), 0.035, x1 - x0, _mat("gas line yellow", "#E2B21E", rough=0.5), rot=(0, RAD(90), 0), v=16)
+    for k, zz in enumerate((-0.98, -1.05)): K.cyl("cable duct", (0.0, ay + 0.03, zz), 0.028, x1 - x0, _mat("duct orange", "#D8641E", rough=0.6), rot=(0, RAD(90), 0), v=14)
+    rk = _mat("cut stone", "#7A6E60", rough=0.95)
+    for k in range(40):
+        K.sph("buried stone", (-3.8 + 0.19 * k + 0.07 * (k % 3), ay - 0.01, -0.36 - 0.07 * (k % 2) if k % 3 else -1.2 - 0.12 * (k % 4)), 0.02 + 0.01 * (k % 3), rk, scale=(1.4, 0.6, 1.0), seg=10, ring=6)
+    K.box("pipe silt", (0.0, ay + 0.12, az - r + 0.01), (x1 - x0, 0.2, 0.01), _mat("pipe silt", "#2C2620", rough=1.0), bev=0.0)
+    s.model("fire_hydrant", at=(-0.75, ay + 0.9, 0.012), yaw=20, scale=0.9)
+    s.model("street_lamp_01", at=(1.5, ay + 1.2, 0.012), yaw=200, scale=1.0)
+    s.model("modular_electricity_poles", at=(-2.0, ay + 4.8, 0), yaw=0, scale=1.0)
+    rails(-6.0, 6.0, ay + 4.2, 0.0)
+    # EMPTY (27%, the sky): the low warehouses and shops across the tracks, windows, signs, roof units
+    bm = [("#B9A58A", 3.6), ("#8E6E58", 4.6), ("#C8C2B4", 3.2), ("#7C8690", 5.0), ("#A86C4E", 3.9), ("#D2C6A8", 4.3)]
+    wmat = _mat("window glass", "#2A3442", rough=0.2, metal=0.3); fr = _mat("window frame", "#E8E4DA", rough=0.6)
+    for k, (col, hh) in enumerate(bm):
+        bx = -5.0 + 2.0 * k; by = ay + 7.5 + 0.6 * (k % 2)
+        K.box("far building", (bx, by, hh / 2), (1.9, 1.5, hh), _mat(f"building {col}", col, rough=0.85), bev=0.02)
+        K.box("roof edge", (bx, by - 0.02, hh + 0.04), (1.95, 1.55, 0.08), _mat("roof trim", "#4A4642", rough=0.7), bev=0.01)
+        K.box("roof unit", (bx + 0.4, by + 0.2, hh + 0.2), (0.45, 0.4, 0.3), _mat("roof unit", "#9EA2A6", rough=0.5, metal=0.4), bev=0.02)
+        for row in range(int(hh / 0.75)):
+            for c_ in range(3):
+                K.box("far window", (bx - 0.55 + 0.55 * c_, by - 0.76, 0.6 + 0.75 * row), (0.36, 0.02, 0.42), fr, bev=0.0)
+                K.box("far window glass", (bx - 0.55 + 0.55 * c_, by - 0.775, 0.6 + 0.75 * row), (0.3, 0.02, 0.36), wmat, bev=0.0)
+    for k in range(5):
+        tx = -4.5 + 2.3 * k + 0.4 * (k % 2)
+        K.cyl("tree trunk", (tx, ay + 6.0, 0.6), 0.06, 1.2, _mat("bark", "#5A4432", rough=0.9), v=10)
+        K.sph("tree crown", (tx, ay + 6.0, 1.55), 0.55 + 0.1 * (k % 2), _mat("tree green", "#4E6E3A", rough=0.9), scale=(1.0, 1.0, 1.15), seg=16, ring=10)
     fence = _mat("fence wire", "#9AA0A4", rough=0.4, metal=0.8)
-    for k in range(13): K.box("fence post", (-6.0 + k, hp.y + 2.9, 0.5), (0.03, 0.03, 1.0), fence, bev=0.003)
-    K.box("fence mesh", (0.0, hp.y + 2.9, 0.5), (12.0, 0.01, 0.95), _mat("fence mesh", "#A8AEB2", rough=0.5, metal=0.6), bev=0.0)
-    t_lift, t_drop = 0.32, 0.62
-    rot_ = (0, 0, math.degrees(yaw)); up_ = hinge_p + Vector((0, 0, 0.2))
-    s.move(grate, [(0.0, tuple(hinge_p), rot_), (t_lift, tuple(hinge_p), rot_), (t_lift + 0.14, tuple(up_), rot_), (1.0, tuple(up_), rot_)], ease=True, by="hand")
-    s.data.reach("R", lambda t: grate.matrix_world @ Vector((-0.05, 0.0, 0.03)), s.T(t_lift - 0.04), s.T(t_lift + 0.13), lead=1.2, back=1.0)
-    s.grips = tuple(s.grips) + tuple(o.name for o in _meshes(grate))
+    for k in range(13): K.box("fence post", (-6.0 + k, ay + 3.6, 0.5), (0.03, 0.03, 1.0), fence, bev=0.003)
+    wm = _mat("fence mesh", "#A8AEB2", rough=0.5, metal=0.6)      # EMPTY (27%): a solid grey panel read as a bare wall: chain link
+    for k in range(70):
+        for sg in (-1, 1): K.box("fence wire", (-6.0 + 0.18 * k, ay + 3.6, 0.5), (0.006, 0.006, 1.36), wm, bev=0.0).rotation_euler = (0, RAD(sg * 45), 0)
+    for z in (0.04, 0.98): K.box("fence rail", (0.0, ay + 3.6, z), (12.0, 0.025, 0.025), fence, bev=0.0)
+    # HELP! rises from the man, up the shaft and out of the grate, frame right of him, never over him
     hm = _mat("help words", "#FFE14A", rough=0.4, emit=2.5)
-    for k in range(4):                                 # the look, rev 1: "no screaming is shown": HELP! pours out of the open pipe
-        t0 = t_lift + 0.12 + 0.1 * k
-        w = K.text(f"help {k}", "HELP!", (0, 0, 0), 0.09, (RAD(90), 0, RAD(_to_lens(s, g))), hm, extrude=0.006)
-        w.rotation_mode = 'XYZ'
-        s.appear(w, t0); s.appear(w, t0 + 0.24, show=False)
-        for t, d_, sc in ((t0, 0.0, 0.6), (t0 + 0.24, 0.55, 1.6)):
-            q = g - rt * d_ + Vector((0, 0, 0.12 * (k % 2) + 0.3 * d_))
-            w.location = tuple(q); w.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
+    for k in range(4):
+        t0 = 0.12 + 0.16 * k
+        w = K.text(f"help {k}", "HELP!", (0, 0, 0), 0.08, (RAD(90), 0, RAD(_to_lens(s, (gx, ay, 0.3)))), hm, extrude=0.006)
+        w.rotation_mode = 'XYZ'; s.appear(w, t0); s.appear(w, t0 + 0.3, show=False)
+        s._caused = getattr(s, "_caused", set()) | {w.name}      # FLOAT: a cry is sound rising out of the drain, not a prop
+        for t, q, sc in ((t0, (mx - 0.4, ay - 0.06, az + 0.05), 0.6), (t0 + 0.12, (gx, ay - 0.06, -0.1), 0.9), (t0 + 0.3, (gx + 0.3 + 0.12 * (k % 2), ay + 0.1, 0.18 + 0.06 * k), 1.4)):
+            w.location = q; w.scale = (sc,) * 3; f = int(s.T(t) * D.FPS) + 1
             w.keyframe_insert("location", frame=f); w.keyframe_insert("scale", frame=f)
-    s.act([(0.02, "look", grate), (0.05, "face", "determined"), (t_lift + 0.12, "look", Vector((g.x, g.y, g.z))), (t_lift + 0.16, "face", "worried"), (t_drop + 0.1, "look", "lens"), (0.9, "face", "worried")])
-    s.happens("on a sunny street corner by the train tracks he heaves the iron grate of a storm drain up the face of its concrete headwall, and the words HELP! pour out of the dark pipe behind it, a cry from the man inside", _meshes(grate), 0.1, 0.95, moves=_meshes(grate))
+    # he calls it in: a phone in his hand, its screen lighting up
+    ph = _E("phone"); K.box("phone body", (0, 0, 0), (0.035, 0.012, 0.07), _mat("phone black", "#18191C", rough=0.3, metal=0.4), bev=0.006, parent=ph)
+    scr = K.box("phone screen", (0, -0.0065, 0.0), (0.03, 0.002, 0.062), _mat("phone screen", "#7FD0FF", rough=0.2, emit=0.0), bev=0.0, parent=ph)
+    hold = (0.8, 0.3, -0.15)
+    s.handle(ph, [(0.0, (0.5, 0.2, -0.55)), (0.45, (0.5, 0.2, -0.55)), (0.6, hold), (1.0, hold)], side="R", back=None, under=0.0, both=False)
+    s.glow(s.hand_point("R", hold, 0.0) + Vector((0, -0.05, 0.03)), power=3.0, col=(0.5, 0.8, 1.0), r=0.05, keys=[(0.0, 0.0), (0.6, 0.0), (0.62, 1.0), (1.0, 1.0)], name="phone glow")
+    s.act([(0.02, "look", Vector((gx, ay + 0.17, 0.0))), (0.05, "face", "worried"), (0.3, "look", man), (0.34, "face", "alarmed"), (0.62, "look", ph), (0.66, "face", "determined"), (0.86, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("a street by the train tracks cut open below the sidewalk like an ant farm: under the pavement a drain pipe runs through the earth and a man lies wedged in it, rocking and banging the walls; the words HELP! rise up the drain shaft and out of the storm grate beside him, and he pulls out his phone and calls for help", _meshes(man), 0.1, 0.95, moves=_meshes(man))
     return s.done()
 
 
