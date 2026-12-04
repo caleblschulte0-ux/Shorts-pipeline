@@ -1,10 +1,10 @@
 {
-  "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "74 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Rebuild seg0 with the wheel dropping into the hole, the mower tipping, and a close-up of the softball next to the hole, using a camera that differs from the hook.",
-    "Open the hook on the finished deep pit, framed so it reads as bottomless, and give its rim real depth and shading instead of a flat cutout.",
-    "In seg2, add a quick pull-back or map-style shot with a gap between the hole and the house, so the denial reason can be seen.",
-    "Finish the closing on the tire dropping into the hole and disappearing, then Data turning to camera on the question."
+    "seg0: stage the mower wheel dropping into a softball-sized hole, with a full softball for scale and Data jolting.",
+    "Hook: open on the dark hole read clearly from above, with no slab across it.",
+    "Closing: have Data toss a tire or trash bag into the hole and let it vanish into the dark.",
+    "seg2: cut briefly to the yard with a dashed line from the house to the hole, showing the gap that voids the claim."
   ]
 }
