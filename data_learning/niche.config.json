@@ -39878,10 +39878,10 @@
   },
   {
    "slug": "us-stops-making-pennies-232-years",
-   "title": "Coin Costs Ended The Penny And Put The Nickel On Notice",
-   "hook": "The penny is dead, and the nickel could be next.",
-   "closing": "Ending the penny solves one coin loss while exposing the nickel's larger problem.",
-   "question": "Would you miss the penny?",
+   "title": "Penny Loss Ended 232 Years; Nickel Costs Even More",
+   "hook": "The penny's annual loss ended it, exposing an even costlier nickel.",
+   "closing": "If cost ended the penny, the nickel's higher cost demands the next decision.",
+   "question": "Would you eliminate the nickel too?",
    "caption": "Making a penny costs 3.69 cents for something worth one. After 232 years, the US is finally pulling the plug — and the nickel loses even more. Would you miss it? 👇",
    "hashtags": [
     "penny",
@@ -39899,7 +39899,7 @@
    ],
    "retold": "retell/v4",
    "words_by": "chatgpt-rewrite",
-   "rewritten_at": "2026-11-28T13:03:01Z",
+   "rewritten_at": "2026-12-04T12:27:30Z",
    "hook_was": "It costs more to make than it's worth — so they're done.",
    "scorecard": {
     "scores": {
@@ -39928,8 +39928,8 @@
      },
      "insight_type": "comparison",
      "role": "1 · WHAT STOPPING IS WORTH",
-     "topic": "Coin Penny Loss",
-     "say": "The penny program lost 86 million dollars yearly. Ending production removes the loss that finally broke the coin's case."
+     "topic": "Coin penny loss",
+     "say": "The penny program lost 86 million dollars yearly. That recurring loss made ending production financially meaningful."
     },
     {
      "source": "offline",
@@ -39940,8 +39940,8 @@
      "insight_type": "rank",
      "ascending": false,
      "role": "2 · HOW LONG IT RAN",
-     "topic": "Coin Penny Run",
-     "say": "The penny lasted 232 years. That long history still could not outweigh its recurring cost.",
+     "topic": "Coin penny run",
+     "say": "The penny lasted 232 years. Even that history could not preserve production after the annual loss.",
      "illustrated_scene": "# scene standard: 2026-10-28.1\ndef _pc_ell(cr, x, y, rx, ry):\n    cr.save()\n    cr.translate(x, y)\n    cr.scale(1, max(0.01, ry / rx))\n    cr.arc(0, 0, rx, 0, 2 * math.pi)\n    cr.restore()\n\n\ndef _pc_coin(cr, x, y, r, rgb, reeded=False):\n    \"\"\"One coin lying flat: a thick milled edge, a raised rim, a relief.\"\"\"\n    dark = tuple(int(c * 0.58) for c in rgb)\n    mid = tuple(int(c * 0.8) for c in rgb)\n    th = 7\n    _pc_ell(cr, x, y + th, r, r * 0.36)\n    cr.set_source_rgba(*_c(dark))\n    cr.fill()\n    cr.rectangle(x - r, y, 2 * r, th)\n    cr.set_source_rgba(*_c(mid))\n    cr.fill()\n    if reeded:\n        cr.set_source_rgba(*_c(dark, 0.8))\n        cr.set_line_width(1.2)\n        for q in range(-6, 7):\n            ex = x + r * math.sin(q * 0.22)\n            cr.move_to(ex, y + 1)\n            cr.line_to(ex, y + th + 1)\n        cr.stroke()\n    _pc_ell(cr, x, y, r, r * 0.36)\n    solid(cr, rgb, finish=\"metal\")\n    _pc_ell(cr, x, y, r * 0.8, r * 0.29)\n    edge(cr, dark, width=1.6)\n    _pc_ell(cr, x - r * 0.08, y - r * 0.02, r * 0.28, r * 0.12)\n    cr.set_source_rgba(*_c(dark, 0.45))\n    cr.fill()\n\n\ndef _pc_stack(cr, x, base, n, r, rgb, reeded=False):\n    for i in range(int(n)):\n        _pc_coin(cr, x, base - i * 7, r, rgb, reeded)\n\n\ndef _pc_face(cr, x, y, r, rgb):\n    \"\"\"A coin seen face-on: rim, beaded border, a profile bust in relief.\"\"\"\n    dark = tuple(int(c * 0.55) for c in rgb)\n    disc(cr, x, y, r, rgb, finish=\"metal\")\n    cr.arc(x, y, r * 0.84, 0, 2 * math.pi)\n    edge(cr, dark, width=max(1.5, r * 0.05))\n    for q in range(20):\n        aq = q * math.pi / 10\n        cr.arc(x + r * 0.92 * math.cos(aq), y + r * 0.92 * math.sin(aq),\n               max(1.0, r * 0.03), 0, 2 * math.pi)\n        cr.set_source_rgba(*_c(dark, 0.7))\n        cr.fill()\n    cr.save()\n    cr.translate(x, y)\n    cr.scale(r / 50.0, r / 50.0)\n    cr.move_to(-14, -30)\n    cr.curve_to(6, -36, 18, -22, 16, -8)\n    cr.line_to(22, -2)\n    cr.line_to(16, 2)\n    cr.curve_to(16, 12, 10, 18, 2, 20)\n    cr.line_to(4, 34)\n    cr.line_to(-22, 34)\n    cr.curve_to(-26, 10, -30, -22, -14, -30)\n    cr.close_path()\n    cr.restore()\n    cr.set_source_rgba(*_c(dark, 0.55))\n    cr.fill_preserve()\n    edge(cr, dark, width=1.2)\n\n\ndef _pc_pan(cr, px, py, hx, hy, brass):\n    cr.set_source_rgba(*_c((70, 56, 36)))\n    cr.set_line_width(3)\n    for ex in (px - 118, px, px + 118):\n        cr.move_to(hx, hy)\n        cr.line_to(ex, py)\n    cr.stroke()\n    for ex in (px - 118, px + 118):\n        for j in range(1, 7):\n            q = j / 7.0\n            disc(cr, hx + (ex - hx) * q, hy + (py - hy) * q, 4, brass, finish=\"metal\")\n    cr.move_to(px - 132, py)\n    cr.curve_to(px - 110, py + 64, px + 110, py + 64, px + 132, py)\n    cr.close_path()\n    solid(cr, brass, finish=\"metal\")\n    _pc_ell(cr, px, py, 132, 16)\n    solid(cr, tuple(min(255, int(c * 1.12)) for c in brass), finish=\"metal\")\n    disc(cr, hx, hy, 9, brass, finish=\"metal\")\n\n\ndef scene(cr, t, u, pts, host):\n    \"\"\"HERO: a brass coin balance scale\n    SUBSTANCE: old copper and silver coins\n    CAUSE: Data places each retired coin on the right pan and the beam tips, but the penny side stays down\n    Inside an old coin shop, a tall merchant's balance: the penny's 232\n    years sit as stacks of shiny copper pennies on the left pan, one coin\n    per eight years, a big face-on penny standing behind them. Data walks\n    across and places the half cent (copper), the three-cent piece\n    (silver) and the two-cent piece (bronze) on the other pan, one by one,\n    each at its own lifespan in coins, a face-on coin of each type flying\n    from his hands. The beam tips back with every one, and still the penny\n    side stays down. Done by 0.62 and held; the clock's pendulum keeps\n    swinging. Only the penny's own sourced number is printed; the scale\n    makes the comparison.\"\"\"\n    rows = sorted([(str(l), float(v)) for l, v in pts], key=lambda r: -r[1])\n    lp, vp = rows[0]\n    rest = rows[1:4]\n    n = len(rest)\n    a0, a1 = 0.12, 0.62\n    span = (a1 - a0) / max(1, n)\n    k = int(clamp((u - a0) / span, 0, max(0, n - 0.001))) if n else 0\n    f = clamp((u - a0 - k * span) / span) if n else 1.0\n    started = u >= a0 and n > 0\n    R = 0.0\n    if started:\n        R = sum(rest[j][1] for j in range(k)) + rest[k][1] * ease(seg(f, 0.38, 0.8))\n    ang = 0.28 * (vp - R) / (vp + R) if vp + R > 0 else 0.0\n    on_pan = [started and (j < k or (j == k and f >= 0.4)) for j in range(n)]\n    done = started and k == n - 1 and f >= 0.999\n\n    def cnt(v):\n        return max(1, int(round(v / 8.0)))\n\n    BRASS = (196, 152, 74)\n    PENNY = (196, 112, 58)\n    COINS = [(30, (190, 108, 60), False), (26, (210, 214, 222), True),\n             (30, (168, 120, 70), False)]\n\n    # --- the shop: back wall, window, clock, shelves\n    vgrad(cr, [(0, (52, 40, 34)), (0.6, (112, 86, 64)), (1, (86, 64, 50))], 0, 1420)\n    vgrad(cr, [(0, (250, 196, 136)), (1, (212, 142, 108))], 620, 1040, 60, 400)\n    for i, (bx, bh) in enumerate([(70, 180), (150, 250), (250, 150), (320, 220)]):\n        box(cr, bx, 1040, 80, bh, (150, 104, 96), depth=14)\n        for wy in range(int(1040 - bh + 24), 1020, 46):\n            cr.rectangle(bx + 14, wy, 16, 20)\n            cr.rectangle(bx + 46, wy, 16, 20)\n        cr.set_source_rgba(*_c((250, 214, 150), 0.8))\n        cr.fill()\n    cr.set_source_rgba(*_c((92, 62, 42)))\n    cr.set_line_width(10)\n    cr.move_to(230, 620)\n    cr.line_to(230, 1040)\n    cr.move_to(60, 830)\n    cr.line_to(400, 830)\n    cr.stroke()\n    trim(cr, 60, 620, 400, 1040, (124, 86, 58), w=14)\n    glow(cr, 230, 830, 300, (255, 210, 150), 0.25)\n    for si, sy in enumerate((800, 930, 1060)):\n        box(cr, 640, sy, 400, 14, (110, 74, 48), depth=20)\n        x = 652\n        i = 0\n        while x < 1020:\n            w_ = 22 + (i * 7 + si * 5) % 14\n            h_ = 70 + (i * 13 + si * 11) % 34\n            col = [(120, 40, 36), (40, 66, 96), (60, 90, 60), (140, 110, 60)][(i + si) % 4]\n            box(cr, x, sy - 14, w_, h_, col, depth=6)\n            x += w_ + 4\n            i += 1\n    # the wall clock, pendulum swinging\n    box(cr, 860, 660, 150, 460, (84, 52, 36), depth=24)\n    seams(cr, 860, 200, 1010, 660, (84, 52, 36), n=3, axis=\"v\")\n    disc(cr, 935, 285, 60, (236, 226, 200))\n    for q in range(12):\n        aq = q * math.pi / 6\n        cr.move_to(935 + 46 * math.sin(aq), 285 - 46 * math.cos(aq))\n        cr.line_to(935 + 54 * math.sin(aq), 285 - 54 * math.cos(aq))\n    cr.set_source_rgba(*_c((40, 30, 24)))\n    cr.set_line_width(3)\n    cr.stroke()\n    ma = t * 0.6\n    cr.set_line_width(4)\n    cr.move_to(935, 285)\n    cr.line_to(935 + 40 * math.sin(ma), 285 - 40 * math.cos(ma))\n    cr.move_to(935, 285)\n    cr.line_to(935 + 26 * math.sin(2.1), 285 - 26 * math.cos(2.1))\n    cr.stroke()\n    cr.rectangle(884, 380, 102, 252)\n    cr.set_source_rgba(*_c((26, 18, 14)))\n    cr.fill()\n    cr.save()\n    cr.rectangle(884, 380, 102, 252)\n    cr.clip()\n    th = 0.32 * math.sin(2 * math.pi * t / 1.5)\n    bx_, by_ = 935 + 200 * math.sin(th), 380 + 200 * math.cos(th)\n    cr.set_source_rgba(*_c((170, 130, 64)))\n    cr.set_line_width(4)\n    cr.move_to(935, 380)\n    cr.line_to(bx_, by_)\n    cr.stroke()\n    disc(cr, bx_, by_, 26, BRASS, finish=\"metal\")\n    cr.restore()\n    trim(cr, 884, 380, 986, 632, (130, 92, 60), w=6)\n    cr.rectangle(0, 1090, W, 330)\n    solid(cr, (96, 62, 42), rim=False)\n    seams(cr, 0, 1090, W, 1420, (96, 62, 42), n=12, axis=\"v\")\n    trim(cr, 0, 1082, W, 1094, (126, 88, 58), w=6)\n    haze(cr, 180, 1100, (150, 118, 92), a=0.28)\n    vgrad(cr, [(0, (124, 86, 56)), (1, (66, 44, 30))], 1420, H)\n    seams(cr, 0, 1420, W, H, (110, 76, 50), n=9, axis=\"h\")\n\n    # --- the scale\n    PX, PY, L = 540, 880, 300\n    cast_shadow(cr, 400, 680, 1472, length=260, a=0.25)\n    contact_shadow(cr, 540, 1474, 360, a=0.45)\n    box(cr, 400, 1474, 280, 42, (72, 50, 36), depth=46)\n    trim(cr, 404, 1436, 676, 1470, (100, 70, 48), w=5)\n    cylinder(cr, 520, 1432, 40, 1432 - PY, BRASS, finish=\"metal\")\n    for ry_ in (1000, 1150, 1300):\n        _pc_ell(cr, 540, ry_, 28, 8)\n        solid(cr, BRASS, finish=\"metal\")\n    cr.move_to(450, PY)\n    cr.arc(PX, PY, 90, math.pi, 2 * math.pi)\n    cr.close_path()\n    solid(cr, (236, 226, 200))\n    cr.set_source_rgba(*_c((60, 44, 30)))\n    cr.set_line_width(3)\n    for q in range(-3, 4):\n        aq = q * 0.12\n        cr.move_to(PX + 74 * math.sin(aq), PY - 74 * math.cos(aq))\n        cr.line_to(PX + 86 * math.sin(aq), PY - 86 * math.cos(aq))\n    cr.stroke()\n    cr.save()\n    cr.translate(PX, PY)\n    cr.rotate(-ang)\n    cr.move_to(-5, 0)\n    cr.line_to(0, -80)\n    cr.line_to(5, 0)\n    cr.close_path()\n    solid(cr, (150, 40, 34))\n    cr.rectangle(-L - 10, -11, 2 * L + 20, 22)\n    solid(cr, BRASS, finish=\"metal\")\n    for bxx in range(-L + 30, L, 60):\n        disc(cr, bxx, 0, 4, (150, 112, 52), finish=\"metal\")\n    cr.restore()\n    disc(cr, PX, PY, 24, BRASS, finish=\"metal\")\n    disc(cr, PX, PY - 52, 10, BRASS, finish=\"metal\")\n\n    lx, ly = PX - L * math.cos(ang), PY + L * math.sin(ang)\n    rx, ry = PX + L * math.cos(ang), PY - L * math.sin(ang)\n    lpy, rpy = ly + 300, ry + 300\n    _pc_pan(cr, lx, lpy, lx, ly, BRASS)\n    _pc_pan(cr, rx, rpy, rx, ry, BRASS)\n    # the penny's years in pennies: a big penny face-on behind its stacks\n    _pc_face(cr, lx, lpy - 70, 54, PENNY)\n    pc = cnt(vp)\n    per = [pc // 3 + (1 if i < pc % 3 else 0) for i in range(3)]\n    for i, off in enumerate((-80, 80, 0)):\n        _pc_stack(cr, lx + off, lpy - 2 + (6 if off else 0), per[i], 34, PENNY)\n    text(cr, lp, lx, lpy + 110, 34, look.INK, face=\"bold\", anchor=\"center\")\n    # the retired coins, placed on the other pan\n    offs = (-80, 80, 0)\n    for j in range(n):\n        if on_pan[j]:\n            r_, col, rd = COINS[j % 3]\n            land = ease(seg(f, 0.4, 0.5)) if j == k else 1.0\n            _pc_stack(cr, rx + offs[j], rpy - 2 + (6 if offs[j] else 0) - 30 * (1 - land),\n                      cnt(rest[j][1]), r_, col, rd)\n\n    # Data's spot: from the penny side across to the other pan\n    dx = 420 + (1000 - 420) * ease(seg(u, 0.03, 0.12))\n    fy, hh = 1470, 300\n    if started and f < 0.4 and not on_pan[k]:\n        fl = f / 0.4\n        sx, sy = dx - 50, fy - 0.78 * hh\n        ex, ey = rx + offs[k], rpy - 30\n        cx_ = sx + (ex - sx) * fl\n        cy_ = sy + (ey - sy) * fl - 170 * math.sin(math.pi * fl)\n        r_, col, rd = COINS[k % 3]\n        _pc_face(cr, cx_, cy_, r_ + 8, col)\n\n    # right by the camera: the shop's glass display case of coins, face up\n    cr.rectangle(0, 1610, W, H - 1610)\n    solid(cr, (84, 54, 36))\n    cr.rectangle(36, 1650, W - 72, 230)\n    solid(cr, (110, 30, 36), rim=False)\n    for i in range(11):\n        cx_ = 90 + i * 92 + (i * 23) % 24\n        cy_ = 1715 + (i * 53) % 120\n        rr = 30 + (i * 7) % 14\n        col = [PENNY, (210, 214, 222), (168, 120, 70), (200, 202, 208)][i % 4]\n        _pc_face(cr, cx_, cy_, rr, col)\n    cr.rectangle(36, 1650, W - 72, 230)\n    solid(cr, P[\"glass\"], finish=\"glass\", a=0.22, rim=True)\n    trim(cr, 30, 1644, W - 30, 1886, (128, 90, 60), w=10)\n    vignette(cr, a=0.28)\n\n    if u < a0:\n        host(\"point\", dx, fy, hh)\n    elif u < a1 + 0.04:\n        host(\"place\", dx, fy, hh, beat=k)\n    else:\n        host(\"hold_up\", dx, fy, hh)\n\n    if done:\n        fit_readout(cr, f\"{int(round(vp))} years\",\n                    f\"{lp.lower()} outweighs the other retired coins together\",\n                    80, 520, size=130, max_w=740)\n    else:\n        fit_readout(cr, f\"{int(round(vp))} years\", f\"how long {lp.lower()} lasted\",\n                    80, 520, a=ease(seg(u, 0.0, 0.05)), size=130, max_w=740)\n"
     },
     {
@@ -39952,18 +39952,15 @@
      },
      "insight_type": "comparison",
      "role": "3 · THE COIN THAT'S WORSE",
-     "topic": "Coin Nickel Cost",
-     "say": "A nickel costs 13.78 cents to make. The penny's exit exposes the next coin already losing value."
+     "topic": "Coin nickel cost",
+     "say": "A nickel costs 13.78 cents to produce. After the penny, the nickel reveals an even larger production gap."
     }
    ],
    "editorial": {
-    "fp": "b6c585bd541e",
+    "fp": "bebfd0e50dad",
     "judged": "editorial/v1",
-    "ok": false,
-    "reasons": [
-     "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
-     "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
-    ],
+    "ok": true,
+    "reasons": [],
     "brain": {
      "premise": {
       "ok": true,
@@ -39971,15 +39968,12 @@
       "judge": "llm-pass"
      },
      "thesis": {
-      "ok": false,
-      "reasons": [
-       "seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
-       "seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
-      ],
+      "ok": true,
+      "reasons": [],
       "judge": "llm"
      }
     },
-    "at": "2026-11-29T09:28:02Z"
+    "at": "2026-12-04T12:27:30Z"
    }
   },
   {

@@ -1,109 +1,98 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-04T12:24:36Z",
+ "updated": "2026-12-04T12:27:30Z",
  "open": [
   {
-   "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r1",
-   "slug": "disaster-displacement-is-falling-not-climbing",
-   "filed": "2026-12-04T12:24:36Z",
-   "why": [
-    "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
-   ],
-   "request": "exchange/rewrites/20261204/disaster-displacement-is-falling-not-climbing__09bb49c4_r1.request.json",
-   "answer_path": "exchange/rewrites/20261204/disaster-displacement-is-falling-not-climbing__09bb49c4_r1.answer.json"
-  },
-  {
-   "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6",
-   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-03T12:29:51Z",
-   "why": [
-    "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
-   ],
-   "request": "exchange/rewrites/20261203/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6.request.json",
-   "answer_path": "exchange/rewrites/20261203/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6.answer.json"
-  },
-  {
-   "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r2",
-   "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
-   "filed": "2026-12-03T12:27:26Z",
-   "why": [
-    "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261203/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r2.request.json",
-   "answer_path": "exchange/rewrites/20261203/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r2.answer.json"
-  },
-  {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r6",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-03T12:27:25Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261203/school-is-not-as-evenly-spread-as-you-think__785e1c40_r6.request.json",
-   "answer_path": "exchange/rewrites/20261203/school-is-not-as-evenly-spread-as-you-think__785e1c40_r6.answer.json"
-  },
-  {
-   "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1",
+   "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r2",
    "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
-   "filed": "2026-12-03T12:27:25Z",
+   "filed": "2026-12-04T12:27:29Z",
    "why": [
     "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261203/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1.request.json",
-   "answer_path": "exchange/rewrites/20261203/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r1.answer.json"
+   "request": "exchange/rewrites/20261204/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r2.request.json",
+   "answer_path": "exchange/rewrites/20261204/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r2.answer.json"
   },
   {
-   "id": "us-stops-making-pennies-232-years__db5824e8_r6",
-   "slug": "us-stops-making-pennies-232-years",
-   "filed": "2026-12-03T12:27:25Z",
-   "why": [
-    "thesis: seg1 ('Coin Penny Run') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Adds historical context but doesn’t directly prove the cost‑driven claim and isn’t a logical consequence of beat 0",
-    "thesis: seg2 ('Coin Nickel Cost') does not continue the story of the headline ('Coin Costs Ended The Penny And Put The Nickel On Notice') — brain: Introduces nickel cost without a clear causal link from the previous beat"
-   ],
-   "request": "exchange/rewrites/20261203/us-stops-making-pennies-232-years__db5824e8_r6.request.json",
-   "answer_path": "exchange/rewrites/20261203/us-stops-making-pennies-232-years__db5824e8_r6.answer.json"
-  },
-  {
-   "id": "america-isn-t-even-top-five-for-refugees__29482786_r1",
-   "slug": "america-isn-t-even-top-five-for-refugees",
-   "filed": "2026-12-03T12:27:24Z",
-   "why": [
-    "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261203/america-isn-t-even-top-five-for-refugees__29482786_r1.request.json",
-   "answer_path": "exchange/rewrites/20261203/america-isn-t-even-top-five-for-refugees__29482786_r1.answer.json"
-  },
-  {
-   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1",
-   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-03T12:27:24Z",
-   "why": [
-    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261203/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1.request.json",
-   "answer_path": "exchange/rewrites/20261203/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r1.answer.json"
-  },
-  {
-   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2",
+   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r3",
    "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
-   "filed": "2026-12-03T12:27:24Z",
+   "filed": "2026-12-04T12:27:28Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261203/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2.request.json",
-   "answer_path": "exchange/rewrites/20261203/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r2.answer.json"
+   "request": "exchange/rewrites/20261204/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r3.request.json",
+   "answer_path": "exchange/rewrites/20261204/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r3.answer.json"
   },
   {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6",
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r7",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-03T12:27:24Z",
+   "filed": "2026-12-04T12:27:28Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
     "narration: beat 3 reads off 3 numbers: say one, and what it means"
    ],
-   "request": "exchange/rewrites/20261203/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6.request.json",
-   "answer_path": "exchange/rewrites/20261203/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r6.answer.json"
+   "request": "exchange/rewrites/20261204/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r7.request.json",
+   "answer_path": "exchange/rewrites/20261204/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r7.answer.json"
+  },
+  {
+   "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r3",
+   "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+   "filed": "2026-12-04T12:27:28Z",
+   "why": [
+    "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261204/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r3.request.json",
+   "answer_path": "exchange/rewrites/20261204/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r3.answer.json"
+  },
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r7",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-04T12:27:28Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261204/school-is-not-as-evenly-spread-as-you-think__785e1c40_r7.request.json",
+   "answer_path": "exchange/rewrites/20261204/school-is-not-as-evenly-spread-as-you-think__785e1c40_r7.answer.json"
+  },
+  {
+   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r2",
+   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+   "filed": "2026-12-04T12:27:27Z",
+   "why": [
+    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261204/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r2.request.json",
+   "answer_path": "exchange/rewrites/20261204/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r2.answer.json"
+  },
+  {
+   "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r1",
+   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+   "filed": "2026-12-04T12:27:27Z",
+   "why": [
+    "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
+   ],
+   "request": "exchange/rewrites/20261204/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r1.request.json",
+   "answer_path": "exchange/rewrites/20261204/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r1.answer.json"
+  },
+  {
+   "id": "america-isn-t-even-top-five-for-refugees__29482786_r2",
+   "slug": "america-isn-t-even-top-five-for-refugees",
+   "filed": "2026-12-04T12:27:26Z",
+   "why": [
+    "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261204/america-isn-t-even-top-five-for-refugees__29482786_r2.request.json",
+   "answer_path": "exchange/rewrites/20261204/america-isn-t-even-top-five-for-refugees__29482786_r2.answer.json"
+  },
+  {
+   "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r1",
+   "slug": "disaster-displacement-is-falling-not-climbing",
+   "filed": "2026-12-04T12:27:26Z",
+   "why": [
+    "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
+   ],
+   "request": "exchange/rewrites/20261204/disaster-displacement-is-falling-not-climbing__09bb49c4_r1.request.json",
+   "answer_path": "exchange/rewrites/20261204/disaster-displacement-is-falling-not-climbing__09bb49c4_r1.answer.json"
   },
   {
    "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r1",
