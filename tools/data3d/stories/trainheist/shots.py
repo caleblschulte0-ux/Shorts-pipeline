@@ -224,7 +224,7 @@ def shot1():
     last = heap[-1]
     held = shoe_box("caught box", seed=99); held.rotation_mode = 'XYZ'; held.rotation_euler = (0, 0, math.atan2(sd.y, sd.x))      # its length out along his arm, not across it
     s.appear(last, throws[-1] + 0.1, show=False)
-    s.handle(held, [(throws[-1] + 0.1, catch), (0.85, (0.75, 0.78, -0.26)), (1.0, (0.75, 0.78, -0.26))], side=side, back=None, under=0.0, both=False, lead=0.9)
+    s.handle(held, [(throws[-1] + 0.1, catch), (0.85, (0.75, 0.78, -0.26)), (1.0, (0.75, 0.78, -0.26))], side=side, back=None, under=0.0, both=False, lead=1.3)
     s.appear(held, throws[-1] + 0.1)
     s.model("street_lamp_01", at=tuple(s.at(0.08, d0 + 2.2)), yaw=30, scale=1.1)
     s.glow(s.at(0.35, d0 + 0.2, 1.9), power=280.0, col=(1.0, 0.62, 0.28), r=0.6, name="sodium lamp")
