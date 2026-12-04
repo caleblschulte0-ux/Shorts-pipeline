@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 707,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 711,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 23.705,
+ "bytes": 12352847,
+ "last_word_s": 22.805,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Airport guards in Peru unrolled a dirty sock, and a live tarantula crawled out.",
+  "But it started with a tip, so they pulled three suitcases headed for Germany aside.",
+  "So they opened them, found dozens of socks packed tight, and some of the socks were moving.",
+  "So they brushed every spider into its own plastic tub, and counted more than three thousand.",
+  "They were worth about a million and a half euros, and the travellers were detained. Would you check your socks?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.9380420000000003
+  ],
+  [
+   3.9380420000000003,
+   7.631334000000001
+  ],
+  [
+   7.631334000000001,
+   12.613167
+  ],
+  [
+   12.613167,
+   16.648334
+  ],
+  [
+   16.648334,
+   22.924751
+  ]
+ ]
+}
