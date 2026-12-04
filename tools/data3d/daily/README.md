@@ -70,6 +70,18 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    behind his hand line); anything on the floor (he cannot bend: raise it to hand height); an emote word as a body
    act mid-shot ("alarmed" swings his arms: use ("face", "alarmed")); a thing he holds at "chest" (sinks into his coat:
    use "show"); a prop that rotates into the wall it is hinged on (swing it away from the wall).
+   **Stage to HIS size, measured** (card shop rebuild, same day): his arm is 0.19 m, his coat 0.12 m round, and his
+   head is 0.46 m across and starts AT his shoulders (shoulder 0.48 m, head 0.53-0.88 m). So the only working space is
+   a thin shell: beside him at his side, or low in front (below 0.47 m, or his forearm goes into his chin). A tub,
+   a box over ~0.16 m, anything big HELD in front of him sits in his coat. What works: build
+   the set AROUND him (a desk in FRONT of him, its near edge just off the coat, a button low at his hand; a door at
+   his SIDE, where a tool reaches it; turn the set about his hand, `Matrix.Rotation` + a pivot empty, rather than
+   turning him); give him a TOOL to reach (a crowbar's claw, not his hand, meets the door); a small thing held by its
+   INNER side so it sits out beyond his hand; a big thing moved by a MACHINE he starts (a button and a turntable), or
+   thrown (two objects: the one in his hand hides at the release, its twin flies). A sledge swings in the plane of
+   his arm, out at his side, never overhead. `s.handle(..., both=False)` for anything one hand holds, or the
+   both-hands carry puts it in his belly. Every walk (`step`) jerks his whole body: avoid it; fall the door AWAY.
+   Measure against the REAL narration timing: `NARR=<narration.json>` (from `gh run download <run> -n narration`).
    The showrunner held the first daily short (spacejunk, 44) mainly as `decorative_mascot`: Data stood beside the
    event. In every beat HE does the thing or it happens TO him (he catches it, carries it, dodges it), and every prop
    is the story's own, never set dressing. The second (built world, 57) was held for the same thing, because the

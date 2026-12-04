@@ -488,7 +488,7 @@ class Shot:
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
 
-    def handle(self, o, keys, side="R", back=0.45, under=None, both=None, weight=0.0):
+    def handle(self, o, keys, side="R", back=0.45, under=None, both=None, weight=0.0, lead=0.4):
         """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a hand_point name ("chest", "show", "up",
         "out", "low"), a tuple (forward, out, up) of shares of his arm, or a world point as a Vector (where the thing
         rests: a table top, a crate). The
@@ -500,7 +500,8 @@ class Shot:
         bars short, where a drawer of gold rode in front of his belly on one hidden hand: "look at how data interacts
         with any prop"). A one-handed palm under a wide thing reads as the thing floating.
         weight (0..1): how heavy it is; a heavy load dips as it comes on and rides lower in his hands (gold, a battery,
-        a sack of soil), so it is not carried like an empty box."""
+        a sack of soil), so it is not carried like an empty box.
+        lead: seconds his free hand takes to swing to the first key (more, for a calm first reach that is not a snap)."""
         d = self.data; ps = self.parts(o) or [o]
         if both is None or both:
             self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
@@ -526,7 +527,7 @@ class Shot:
         t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
         def fn(t, o=o, off=off):
             self.sc.frame_set(_F(t)); bpy.context.view_layer.update(); return o.matrix_world.translation - off
-        d.reach(side, fn, t0, t1, back=back)
+        d.reach(side, fn, t0, t1, back=back, lead=lead)
         self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
