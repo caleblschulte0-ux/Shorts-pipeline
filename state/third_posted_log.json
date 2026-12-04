@@ -24886,6 +24886,25 @@
       "rejected_by": "qa",
       "rejected_why": "frozen video at 20.9s; render_qa: freeze: 3.4s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is only a thin strip, roughly 30-35% of the 9:16 canvas, with large blurred padding above and below. I; vision: Frames at 10-23s show a nearly empty tan smoke or sand sc",
       "ts": "2026-12-04T12:48:04.098417+00:00"
+    },
+    "rejected-credulousfaithfuldadpmstwin-2gugnkk0ce-mmkrl": {
+      "source_url": "https://www.twitch.tv/squeex/clip/CredulousFaithfulDadPMSTwin-2guGnkK0CE-mmkrL",
+      "streamer": "squeex",
+      "title": "bald meltdown",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Streamer talking, mod panel, no event)",
+      "ts": "2026-12-04T19:44:09.510177+00:00"
+    },
+    "clip-20261204-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/yuggie_tv/clip/AuspiciousWimpyOysterTBCheesePull-wshQB6yKpEJWGPPp",
+      "story_key": null,
+      "streamer": "yuggie_tv",
+      "title": "Yuggie_Tv Calls Out Chat For Saying He's Selfish After One Disagreement",
+      "kind": "twitch_clip",
+      "ts": "2026-12-04T19:49:17.890835+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
