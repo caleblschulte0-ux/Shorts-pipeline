@@ -24897,14 +24897,32 @@
       "ts": "2026-12-04T19:44:09.510177+00:00"
     },
     "clip-20261204-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/yuggie_tv/clip/AuspiciousWimpyOysterTBCheesePull-wshQB6yKpEJWGPPp",
-      "story_key": null,
-      "streamer": "yuggie_tv",
+      "url": "https://youtube.com/shorts/lUG3-L91zPA",
       "title": "Yuggie_Tv Calls Out Chat For Saying He's Selfish After One Disagreement",
       "kind": "twitch_clip",
-      "ts": "2026-12-04T19:49:17.890835+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-04T19:49:29.005030+00:00",
+      "uploaded_at": "2026-12-04T19:49:29.005045+00:00",
+      "publish_at": "2026-12-05T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261204-yuggie-tv-calls-out-chat-for-saying-he-s-selfish-22769630",
+        "tiktok": "queued for 2026-12-05T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/yuggie_tv/clip/AuspiciousWimpyOysterTBCheesePull-wshQB6yKpEJWGPPp",
+      "streamer": "yuggie_tv",
+      "series": "argument",
+      "hook": "Yuggie called selfish for disagreeing",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 8371,
+      "banger": 0.45,
+      "cut": {
+        "start": 1.4,
+        "end": 35.9
+      },
+      "director_cut": true
     }
   }
 }
