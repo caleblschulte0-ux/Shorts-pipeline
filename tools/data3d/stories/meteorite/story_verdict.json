@@ -1,0 +1,38 @@
+{
+ "retell": "A one-ton space rock exploded over Houston in March 2026, and because the air slowed every piece, the bit that crashed into Sherrie James's bedroom was a golf ball that just bounced off her floor and stopped by the TV.",
+ "twist": "A one-ton rock from space arrives in someone's bedroom as a golf ball. The air slowed it so much that it just bounced off the floor instead of blasting through the house.",
+ "payoff": "Yes. The title asks how a space rock ended up in a bedroom, and line 5 shows exactly that: a golf-ball piece bouncing off Sherrie's floor and stopping by her TV. Line 4 sets up why it was harmless, so the last beat explains the 'how'.",
+ "chain": "It holds together. Line 2 says the speed made the air tear the rock apart. Line 3 follows from that (so it cracked apart). Line 4 turns against it (but the same air braked every piece). Line 5 follows from that (so only a slow golf ball landed). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A night sky over the Houston skyline: one blazing fireball streaks overhead, and below it a suburban house roof has one lit bedroom window.",
+  "Close on the rock as it falls: a wall of glowing, squeezed air in front of it, and its outer layer peeling off in burning flakes and a long trail of light.",
+  "A white flash high above the city as the rock bursts into fragments. Below, the James family's house shakes, with windows rattling and a porch light swinging.",
+  "The glowing fragments fade to dark rocks, their bright trails cut short, and they stop streaking sideways and drop straight down through the clouds like hail.",
+  "Sherrie's bedroom floor with a dented spot. A golf-ball-sized black rock rests by the TV stand, with the faint outline of the boulder it came from shown at full size behind it."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "Sherrie James and the James family",
+  "what": "A one-ton space rock blew up over the city and a piece landed in Sherrie's bedroom",
+  "when": "March 2026",
+  "where": "Houston",
+  "why": "It hit the air so fast that it broke apart, and the same thick air slowed every piece until it was only falling, so what reached the house was a slow golf-ball-sized piece"
+ },
+ "learned": "Our air works as a brake as well as a shield: it shatters a one-ton space rock and slows its pieces to a plain fall, so what reaches the ground can be a golf-ball-sized pebble.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2's 'tore its skin off' is vague. Say 'burned its outside off' so a scrolling viewer gets it instantly.",
+  "Line 4 is the hardest beat to show. The braking has to be seen in the pieces themselves (glow dying, sideways streaks turning into straight drops) or it becomes a diagram.",
+  "The 'one-ton' size in line 5 has to be on screen as an outline of the original rock next to the golf ball, or the size gap is only spoken.",
+  "'Why it matters' to the viewer is thin. The comment question closes the video without saying why anyone should care beyond the curiosity."
+ ],
+ "scores": [
+  70,
+  80,
+  80
+ ],
+ "key": "f1ce38d4a7f1a30a"
+}
