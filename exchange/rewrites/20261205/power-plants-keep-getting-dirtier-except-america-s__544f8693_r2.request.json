@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r2",
- "filed": "2026-12-05T12:20:55Z",
+ "filed": "2026-12-05T12:23:06Z",
  "status": "open",
  "channel": "explainer",
  "slug": "power-plants-keep-getting-dirtier-except-america-s",
@@ -205,7 +205,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes that viewers can picture."
+  "still held by the gate: thesis: seg2 ('China Power Plant') does not continue the story of the headline ('Power Plant Emissions Rose Globally While America Reversed Course') — brain: Repeats China data without adding new proof or causal link, breaking logical progression."
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
