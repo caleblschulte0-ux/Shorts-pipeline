@@ -399,6 +399,37 @@ def scrub_text(s: str) -> str:
     return out
 
 
+#: YouTube caps a title at 100 characters; ours stop at 95 so a crosspost
+#: suffix still fits.
+TITLE_MAX = 95
+
+
+def clamp_title(text, n: int = TITLE_MAX) -> str:
+    """A title no longer than `n`, cut at a WORD, never mid-word, with no
+    whitespace left hanging off the end.
+
+    2026-12-05: `_postprocess` sliced the title at 95 and Baller Bro posted
+    "Devin Booker Explains Why The Jalen Green Trade Happened After Sit
+    Downs With Just The Four Of " — a sentence that stops mid-thought with
+    a trailing space, which is what the posted log then held and what the
+    near-duplicate corpus (which strips) no longer matched. The story
+    author a few hundred lines down already clamped at a word boundary;
+    this is that rule, once, for both."""
+    t = " ".join(str(text or "").split())
+    if len(t) <= n:
+        return t
+    cut = t[:n]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    cut = cut.rstrip(" ,;:-—–")
+    # "...With Just The Four Of" is still a sentence stopped mid-thought:
+    # a cut title does not end on a joining word.
+    words = cut.split(" ")
+    while len(words) > 1 and words[-1].lower() in _SMALL:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:-—–")
+
+
 def safe_title(raw: str, streamer: str = "") -> str:
     """Guarantee a publishable title. Authored titles already pass the gate
     in _postprocess; THIS protects the raw-clip-title fallback path, whose
@@ -738,7 +769,7 @@ def _postprocess(out: dict, streamer: str, context: str,
     except (TypeError, ValueError):
         pass
 
-    return {"title": title[:95], "hook": hook[:80], "caption": caption,
+    return {"title": clamp_title(title), "hook": hook[:80], "caption": caption,
             "cta": cta, "hashtags": tags, "series": series,
             "edit": edit}
 
@@ -1523,9 +1554,7 @@ def order_story(clips: list[dict]) -> dict | None:
         return None           # a story needs at least two distinct beats
     # YouTube titles cap at 100 chars; a run-on showrunner title (live: 114
     # chars from the canary) gets clamped at a word boundary, not mid-word
-    title = str(out.get("title", "")).strip()
-    if len(title) > 95:
-        title = title[:95].rsplit(" ", 1)[0]
+    title = clamp_title(out.get("title", ""))
     return {"is_story": True,
             "title": safe_title(title,
                                 beats[0]["clip"].get("channel", "")),

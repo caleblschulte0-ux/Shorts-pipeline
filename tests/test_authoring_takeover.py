@@ -110,8 +110,12 @@ class TestBrief(unittest.TestCase):
         explainer = json.loads((ROOT / "state/explainer_posted_log.json").read_text())["posted"]
         recent_tr = [e["title"] for e in posted if e.get("posted_at", "") >= "2026-09-20"]
         recent_ex = [e["title"] for e in explainer.values() if e.get("at", "") >= "2026-09-20"]
+        # The corpus strips a title (shared.near_duplicate.posted_corpus),
+        # and the posted log is append-only, so a title a run once logged
+        # with whitespace hanging off it (12-05, "...With Just The Four
+        # Of ") is compared the way the corpus holds it.
         for t in recent_tr[-5:] + recent_ex[-5:]:
-            self.assertIn(t, req["do_not_repeat"], t)
+            self.assertIn(t.strip(), req["do_not_repeat"], t)
         rule = " ".join(req["hard_rules"])
         self.assertIn("NOT A STORY THE FAMILY OF CHANNELS HAS ALREADY TOLD", rule)
         self.assertIn("landline", rule)
