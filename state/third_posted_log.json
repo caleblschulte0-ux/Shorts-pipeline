@@ -24984,13 +24984,50 @@
       "ts": "2026-12-05T12:28:42.592296+00:00"
     },
     "clip-20261205-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jynxzi/clip/JoyousTubularWolverineLitty-p-i72u4nXuwfzkK8",
-      "story_key": null,
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/MYLflqOY1-g",
       "title": "Jynxzi Reacts To Mandy Calling Out Stalking Online \ud83d\ude33",
       "kind": "twitch_clip",
-      "ts": "2026-12-05T12:32:09.220662+00:00",
+      "ts": "2026-12-05T12:32:21.443150+00:00",
+      "uploaded_at": "2026-12-05T12:32:21.443167+00:00",
+      "publish_at": "2026-12-05T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261205-jynxzi-reacts-to-mandy-calling-out-stalking-onli-b6fa8ab2",
+        "tiktok": "queued for 2026-12-05T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jynxzi/clip/JoyousTubularWolverineLitty-p-i72u4nXuwfzkK8",
+      "streamer": "jynxzi",
+      "series": "drama",
+      "hook": "Jynxzi reacts to that Mandy scene \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3169,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 57.0
+      },
+      "director_cut": true
+    },
+    "rejected-altruisticpunchyantbudblast-7yxylblkmsjjp3i5": {
+      "source_url": "https://www.twitch.tv/voodoosh/clip/AltruisticPunchyAntBudBlast-7YXYLblkmsJjp3i5",
+      "streamer": "voodoosh",
+      "title": "\u0447\u0435 \u0441 \u043e\u043d\u043b\u0430\u0439\u043d\u043e\u043c? - \u043e\u0442\u0432\u0435\u0442",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Russian stream, game menu, no clear even)",
+      "ts": "2026-12-05T12:33:28.221879+00:00"
+    },
+    "clip-20261205-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/veesylva/clip/BadSneakyGarageNerfBlueBlaster-Df7AS2BFt2A7Yz8a",
+      "story_key": null,
+      "streamer": "veesylva",
+      "title": "Veesylva Welcomes Him In Then Dares Him To Play That",
+      "kind": "twitch_clip",
+      "ts": "2026-12-05T12:35:09.612767+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
