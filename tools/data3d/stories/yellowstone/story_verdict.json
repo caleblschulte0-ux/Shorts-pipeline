@@ -1,38 +1,37 @@
 {
- "retell": "A Yellowstone hot spring blew up next to a boardwalk full of tourists, and it wasn't a volcano: boiling water got trapped under a mineral lid, flashed to steam and blasted the rock apart. Two years later the same spot blew again.",
- "twist": "No volcano erupted. The blast came from plain water, sealed under a mineral crust until it burst into steam.",
- "payoff": "Yes. The title asks how it exploded, and lines 3-4 answer that with the sealed lid, the pressure, and water flashing to steam. Line 5 shows the explanation finishing the 2024 story ('tore the lid apart'), then turns it against the viewer with a second blast at the same wrecked boardwalk and a direct question. That fits the title's promise.",
- "chain": "It holds together. Line 2 turns against line 1 ('But no volcano'). Line 3 explains the water line 2 introduced. Line 4 follows from line 3 ('So pressure builds'). Line 5 follows from line 4 ('tore the lid apart') and then turns ('But in June 2026'). No line is just 'here is another fact'.",
+ "retell": "A Yellowstone hot spring blew up next to tourists in 2024. It wasn't a volcano. Minerals had sealed boiling water under the rock like a lid on a pot until the pressure burst it, and the cracks sealed back over, so in June 2026 the same spot blew again.",
+ "twist": "No volcano erupted. The blast came from plain water. Then the same spot sealed itself back up and blew again two years later.",
+ "payoff": "Yes. The title asks how it exploded, and lines 3-4 explain it: a mineral lid traps near-boiling water until the lid cracks and the water flashes to steam. Line 5 shows the cycle starting over and ends on a question to the viewer, so the danger is still there.",
+ "chain": "Strong. Line 1 is the event. Line 2 shows the damage, then turns: no volcano, just water. Line 3 explains where that water is and why it is trapped. Line 4 follows from line 3 with 'so', as the pressure breaks the lid. Line 5 turns again: the lid seals back over and it happens again. No line is just another fact.",
  "cut": [],
  "physical": [],
  "pictures": [
-  "Biscuit Basin in July 2024: a crowded wooden boardwalk beside a steaming turquoise pool that erupts in a grey column of mud and rock, with tourists flinching.",
-  "Rocks and mud landing in a long trail past the end of a football field laid beside the basin for scale, tourists running along the boardwalk, and no lava or mountain anywhere, just steam.",
-  "A cutaway through the ground under the pool: near-boiling water in cracks in the rock, capped by a pale crusted mineral layer, like a lid on a pot.",
-  "The same cutaway: the crust bulges and cracks, and a cup-sized pocket of water bursts into a bathtub-sized cloud of steam right beside a real cup and a real bathtub.",
-  "The pool torn open and the boardwalk wrecked, then a fresh grey blast from the same basin next to the broken planks, with a single empty boardwalk stretching toward it."
+  "A wide shot of Biscuit Basin's steaming turquoise pool beside a wooden boardwalk with tourists on it. The pool erupts in a tall column of grey mud and rock right next to them.",
+  "Rocks and mud slam down on the splintering boardwalk while tourists run. Debris lands past a goalpost-marked football field length laid out beyond it. There is no mountain or lava anywhere, just a steaming hole in the ground.",
+  "A cutaway through the ground under the pool: near-boiling water bubbling in rock cracks, capped by a pale crust of minerals sealing the top like a pot lid.",
+  "The same cutaway. The mineral crust bulges and splits, and the water bursts into white steam. Beside it, a single cup of water flashes into steam that fills a full-size bathtub.",
+  "The crater in the present day, with fresh mineral crust re-forming over the cracks. It erupts again beside the broken, roped-off boardwalk, while Data hesitates at the boardwalk's edge."
  ],
  "unshowable": [],
  "context": {
-  "who": "Tourists on a boardwalk at Yellowstone's Biscuit Basin",
-  "what": "A hot spring exploded, throwing rocks and mud farther than a football field, and the basin blew again later",
+  "who": "Tourists at a Yellowstone hot spring",
+  "what": "A hot spring exploded, threw rocks and mud and wrecked the boardwalk, then blew again",
   "when": "July 2024, and again in June 2026",
   "where": "Biscuit Basin, Yellowstone",
-  "why": "Near-boiling water trapped under a mineral seal builds pressure until the seal cracks and the water flashes into steam, which expands enormously"
+  "why": "Minerals seal near-boiling water into rock cracks, pressure builds until the seal breaks, and the water flashes into steam"
  },
- "learned": "Hot water sealed under a mineral crust can explode with no volcano involved, because when it flashes into steam a cup of water swells to about a bathtub's worth.",
- "score": 81,
+ "learned": "Hot springs can explode without any volcano. Minerals seal boiling water in like a lid, and when the lid cracks a cup of that water flashes into a bathtub's worth of steam.",
+ "score": 80,
  "pass": true,
  "problems": [
-  "Before this ships, confirm the June 2026 second Biscuit Basin explosion actually happened. The whole twist in the ending rests on it, and if it is wrong the story is false.",
-  "Line 4's cup-to-bathtub picture is a staged comparison, not something that happens in the real place. It is borderline physical and needs to be drawn as the steam pocket itself swelling inside the cutaway, not as props on a table.",
-  "The 'who' is only a crowd of tourists. One described person (a family on the boardwalk) would give the story more feeling.",
-  "Line 3 is the slowest line, a mechanism with no tension. It has to stay visual (the crust visibly straining) or viewers will scroll away there."
+  "Line 2 crams too much in: the damage, the distance, people running and the turn to 'it was water'. That is a lot for about six seconds, and the twist could get lost.",
+  "Line 5 packs three things together: the reseal, the second blast and the question. The June 2026 repeat is the scariest moment and could use more room.",
+  "The 'who' is only 'tourists'. No named or described person gives the viewer someone to feel for."
  ],
  "scores": [
   80,
-  81,
-  82
+  80,
+  80
  ],
- "key": "e372325abe2b9898"
+ "key": "e3ffc90e7cc0dea4"
 }

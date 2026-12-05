@@ -1,142 +1,142 @@
 {
- "slug": "yellowstone",
- "pipeline": "daily",
- "title": "How a Hot Spring in Yellowstone Exploded",
- "hook_text": "THIS HOT SPRING EXPLODED",
- "cold_open_shot": 2,
- "voice": "am_fenrir",
- "note": "Daily-pipeline 3D short, 2026-12-05 (replacing the cancelled train heist). A GROUNDED explainer (operator 2026-12-04: 'it's to explain stuff to people'; 'some of those maybe should have been hows'): HOW a hot spring explodes, told through the Biscuit Basin blast of July 23, 2024 and its repeat on June 13, 2026 (USGS). Topic from the stranger's ranking of 2026-12-05, third in order. Scoreboard: most like the sinkhole and spacejunk (the ground or the sky turning on ordinary people in an ordinary place, ~1k median), not like the jet flip (a vehicle with no one at stake). Data is the tourist on the boardwalk, the one the mud rains on, the one who lowers the lid of rock over the boiling water, the one who opens the vent that drops the pressure, and the park ranger at the new hole.",
- "pick": {
-  "date": "2026-12-05",
-  "id": "yellowstone_blast",
-  "why": "Tourists standing next to a pool that explodes is an extreme first frame with people in danger, and the clogged-plumbing pressure cooker is easy to understand.",
-  "why_not_first": "bumpier_flights: nine drafts and no true face for it. Delta 56 and SQ321, the two famous drops, both flew into storms, but the finding is about clear-air turbulence, so the story judge rightly called the opening borrowed from a different cause. ebike_battery_fires is a lithium battery fire, the same picture as yesterday's powerbank short."
- },
- "lines": [
-  "In July 2024, a hot spring in Yellowstone's Biscuit Basin exploded right beside a boardwalk full of tourists.",
-  "Rocks and mud flew farther than a football field, and people ran. But no volcano erupted. The blast came from water.",
-  "Under the pool, water near boiling sits in cracks in the rock, and minerals can seal it in like a lid on a pot.",
-  "So pressure builds until the lid cracks, the water flashes into steam, and a cup of it swells into a bathtub of steam.",
-  "That blast tore the lid apart. But in June 2026 the same basin blew again, right beside the wrecked boardwalk. Would you walk it?"
- ],
- "links": [
-  "so",
-  "so",
-  "so",
-  "but"
- ],
- "context": {
-  "who": "tourists",
-  "what": "exploded",
-  "when": "in july 2024",
-  "where": "yellowstone's biscuit basin",
-  "why": "the water flashes into steam"
- },
- "data": {
-  "finding": "the 2024 blast threw water, rock and mud more than 330 feet (100 meters); blasts that size probably happen every decade to a few decades",
-  "source": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena"
- },
- "sources": [
-  {
-   "claim": "an explosion at Biscuit Basin on July 23, 2024",
-   "says": "The hydrothermal explosion at Biscuit Basin on July 23, 2024, was a spectacular event",
-   "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2024
+  "slug": "yellowstone",
+  "pipeline": "daily",
+  "title": "How a Hot Spring in Yellowstone Exploded",
+  "hook_text": "THIS HOT SPRING EXPLODED",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-05 (replacing the cancelled train heist). A GROUNDED explainer (operator 2026-12-04: 'it's to explain stuff to people'; 'some of those maybe should have been hows'): HOW a hot spring explodes, told through the Biscuit Basin blast of July 23, 2024 and its repeat on June 13, 2026 (USGS). Topic from the stranger's ranking of 2026-12-05, third in order. Scoreboard: most like the sinkhole and spacejunk (the ground or the sky turning on ordinary people in an ordinary place, ~1k median), not like the jet flip (a vehicle with no one at stake). Data is the tourist on the boardwalk, the one the mud rains on, the one who lowers the lid of rock over the boiling water, the one who opens the vent that drops the pressure, and the park ranger at the new hole.",
+  "pick": {
+    "date": "2026-12-05",
+    "id": "yellowstone_blast",
+    "why": "Tourists standing next to a pool that explodes is an extreme first frame with people in danger, and the clogged-plumbing pressure cooker is easy to understand.",
+    "why_not_first": "bumpier_flights: nine drafts and no true face for it. Delta 56 and SQ321, the two famous drops, both flew into storms, but the finding is about clear-air turbulence, so the story judge rightly called the opening borrowed from a different cause. ebike_battery_fires is a lithium battery fire, the same picture as yesterday's powerbank short."
   },
-  {
-   "claim": "tourists fled down the boardwalk, no one was hurt, the boardwalk was destroyed",
-   "says": "no injuries were reported as dozens of people fled down the boardwalk before the wooden walkway was destroyed",
-   "url": "https://www.cbsnews.com/news/hydrothermal-explosion-yellowstone-national-park-biscuit-basin",
-   "publisher": "CBS News",
-   "year": 2024
-  },
-  {
-   "claim": "water, rock and mud thrown more than 330 feet",
-   "says": "throwing water, rock, and mud for more than 330 feet (100 meters) around its source: Black Diamond Pool.",
-   "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2024
-  },
-  {
-   "claim": "it was water flashing to steam, not volcanic activity",
-   "says": "It resulted from water suddenly transitioning to steam in the shallow hydrothermal system beneath Black Diamond Pool and was not caused by volcanic activity.",
-   "url": "https://www.usgs.gov/observatories/yvo/news/july-23-2024-hydrothermal-explosion-biscuit-basin",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2024
-  },
-  {
-   "claim": "water near boiling under the ground; minerals seal the system",
-   "says": "fluids with temperatures at or near the boiling point underlie thermal fields ... development of clay minerals that can create caprocks and seal the system",
-   "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-yellowstone-national-park",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2018
-  },
-  {
-   "claim": "a pressure drop flashes the water to steam, which expands and blows the rock apart",
-   "says": "These fluids can rapidly transition to steam if the pressure suddenly drops. ... the transition to steam results in significant expansion and blows apart surrounding rocks and ejects debris.",
-   "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-yellowstone-national-park",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2018
-  },
-  {
-   "claim": "it blew again on June 13, 2026",
-   "says": "Early on the morning of Saturday, June 13, 2026, a small hydrothermal explosion occurred at Biscuit Basin in Yellowstone National Park.",
-   "url": "https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2026
-  },
-  {
-   "claim": "flashing water expands about 1,500 times (a cup of water, about a quarter liter, becomes about a bathtub, roughly 360 liters, of steam)",
-   "says": "The volume of rising, boiling water expands 1,500 times",
-   "url": "https://webarchive.library.unt.edu/eot2008/20090508133940/http://www.nps.gov/yell/naturescience/geysers.htm",
-   "publisher": "National Park Service (Yellowstone, archived)",
-   "year": 2008
-  },
-  {
-   "claim": "Biscuit Basin, with its damaged boardwalk, has been closed since 2024",
-   "says": "Biscuit Basin has been closed since the 2024 event.",
-   "url": "https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin",
-   "publisher": "USGS Yellowstone Volcano Observatory",
-   "year": 2026
-  }
- ],
- "sets": [
-  "morning_boardwalk_blue_pool",
-  "debris_boardwalk_run",
-  "cutaway_under_the_pool",
-  "cutaway_flash_to_steam",
-  "dawn_basin_new_crack"
- ],
- "sets_why": "the blue pool steaming beside the boardwalk in morning sun, the boardwalk under falling mud, a cutaway of the cracked rock below with its mineral lid, the same cutaway as the water flashes and the lid blows, and the basin at dawn two years on with a fresh crack: five grounds",
- "world": {
-  "logline": "A blue hot spring beside a boardwalk full of tourists blows up and throws mud more than 330 feet; under it, near-boiling water sealed under a mineral lid flashes to steam when the pressure drops and blows the lid apart, and in June 2026 it happened again.",
-  "hero": "Data as the tourist and the explainer: he photographs the pool, ducks the falling mud, lowers the lid of rock over the boiling water, opens the vent that drops the pressure, and stands at the new crack two years later.",
-  "place": "Biscuit Basin, Yellowstone National Park, Wyoming",
-  "continuity": {
-   "the blue pool and its boardwalk": "seen whole in the first beat, broken in the second, the same basin in the last"
-  }
- },
- "draft_windows": [
-  [
-   0,
-   5.5
+  "lines": [
+    "In July 2024, a Yellowstone hot spring exploded right beside tourists.",
+    "Rocks and mud smashed the Biscuit Basin boardwalk and flew farther than a football field, and people ran. But no volcano erupted. The blast came from water.",
+    "Under the pool, water near boiling sits in cracks in the rock, and minerals can seal it in like a lid on a pot.",
+    "So pressure builds until the lid cracks, the water flashes into steam, and a cup of it swells into a bathtub of steam.",
+    "Minerals sealed the cracks right back over. In June 2026 the same spot blew again, beside the wrecked boardwalk. Would you walk it?"
   ],
-  [
-   5.5,
-   12.0
+  "links": [
+    "so",
+    "so",
+    "so",
+    "but"
   ],
-  [
-   12.0,
-   18.0
+  "context": {
+    "who": "tourists",
+    "what": "exploded",
+    "when": "in july 2024",
+    "where": "yellowstone",
+    "why": "the water flashes into steam"
+  },
+  "data": {
+    "finding": "the 2024 blast threw water, rock and mud more than 330 feet (100 meters); blasts that size probably happen every decade to a few decades",
+    "source": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena"
+  },
+  "sources": [
+    {
+      "claim": "an explosion at Biscuit Basin on July 23, 2024",
+      "says": "The hydrothermal explosion at Biscuit Basin on July 23, 2024, was a spectacular event",
+      "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2024
+    },
+    {
+      "claim": "tourists fled down the boardwalk, no one was hurt, the boardwalk was destroyed",
+      "says": "no injuries were reported as dozens of people fled down the boardwalk before the wooden walkway was destroyed",
+      "url": "https://www.cbsnews.com/news/hydrothermal-explosion-yellowstone-national-park-biscuit-basin",
+      "publisher": "CBS News",
+      "year": 2024
+    },
+    {
+      "claim": "water, rock and mud thrown more than 330 feet",
+      "says": "throwing water, rock, and mud for more than 330 feet (100 meters) around its source: Black Diamond Pool.",
+      "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-a-worldwide-phenomena",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2024
+    },
+    {
+      "claim": "it was water flashing to steam, not volcanic activity",
+      "says": "It resulted from water suddenly transitioning to steam in the shallow hydrothermal system beneath Black Diamond Pool and was not caused by volcanic activity.",
+      "url": "https://www.usgs.gov/observatories/yvo/news/july-23-2024-hydrothermal-explosion-biscuit-basin",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2024
+    },
+    {
+      "claim": "water near boiling under the ground; minerals seal the system",
+      "says": "fluids with temperatures at or near the boiling point underlie thermal fields ... development of clay minerals that can create caprocks and seal the system",
+      "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-yellowstone-national-park",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2018
+    },
+    {
+      "claim": "a pressure drop flashes the water to steam, which expands and blows the rock apart",
+      "says": "These fluids can rapidly transition to steam if the pressure suddenly drops. ... the transition to steam results in significant expansion and blows apart surrounding rocks and ejects debris.",
+      "url": "https://www.usgs.gov/observatories/yvo/news/hydrothermal-explosions-yellowstone-national-park",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2018
+    },
+    {
+      "claim": "it blew again on June 13, 2026",
+      "says": "Early on the morning of Saturday, June 13, 2026, a small hydrothermal explosion occurred at Biscuit Basin in Yellowstone National Park.",
+      "url": "https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2026
+    },
+    {
+      "claim": "flashing water expands about 1,500 times (a cup of water, about a quarter liter, becomes about a bathtub, roughly 360 liters, of steam)",
+      "says": "The volume of rising, boiling water expands 1,500 times",
+      "url": "https://webarchive.library.unt.edu/eot2008/20090508133940/http://www.nps.gov/yell/naturescience/geysers.htm",
+      "publisher": "National Park Service (Yellowstone, archived)",
+      "year": 2008
+    },
+    {
+      "claim": "Biscuit Basin, with its damaged boardwalk, has been closed since 2024",
+      "says": "Biscuit Basin has been closed since the 2024 event.",
+      "url": "https://www.usgs.gov/observatories/yvo/news/oops-it-did-it-again-another-small-hydrothermal-explosion-biscuit-basin",
+      "publisher": "USGS Yellowstone Volcano Observatory",
+      "year": 2026
+    }
   ],
-  [
-   18.0,
-   24.5
+  "sets": [
+    "morning_boardwalk_blue_pool",
+    "debris_boardwalk_run",
+    "cutaway_under_the_pool",
+    "cutaway_flash_to_steam",
+    "dawn_basin_new_crack"
   ],
-  [
-   24.5,
-   30.0
+  "sets_why": "the blue pool steaming beside the boardwalk in morning sun, the boardwalk under falling mud, a cutaway of the cracked rock below with its mineral lid, the same cutaway as the water flashes and the lid blows, and the basin at dawn two years on with a fresh crack: five grounds",
+  "world": {
+    "logline": "A blue hot spring beside a boardwalk full of tourists blows up and throws mud more than 330 feet; under it, near-boiling water sealed under a mineral lid flashes to steam when the pressure drops and blows the lid apart, and in June 2026 it happened again.",
+    "hero": "Data as the tourist and the explainer: he photographs the pool, ducks the falling mud, lowers the lid of rock over the boiling water, opens the vent that drops the pressure, and stands at the new crack two years later.",
+    "place": "Biscuit Basin, Yellowstone National Park, Wyoming",
+    "continuity": {
+      "the blue pool and its boardwalk": "seen whole in the first beat, broken in the second, the same basin in the last"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      5.5
+    ],
+    [
+      5.5,
+      12.0
+    ],
+    [
+      12.0,
+      18.0
+    ],
+    [
+      18.0,
+      24.5
+    ],
+    [
+      24.5,
+      30.0
+    ]
   ]
- ]
 }
