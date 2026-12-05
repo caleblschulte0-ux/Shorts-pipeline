@@ -1,19 +1,178 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "format": "sports_moment",
  "want": 6,
  "dry_run": false,
  "slots": [
   {
    "sub": "nba",
+   "who": "Josh Hart",
+   "why": "A household-name Knick candidly jokes about Jalen Brunson's life, a spicy personality moment about a named star.",
+   "post_title": "[Highlight] Josh Hart says that Jalen Brunson would have a harder time if they switched lives because he would have to deal with a black wife",
+   "upvotes": 3175,
+   "url": "https://streamable.com/38g0d2",
+   "topic": "https://www.reddit.com/r/nba/comments/1ycrh9v/highlight_josh_hart_says_that_jalen_brunson_would",
+   "title": "Josh Hart Says Jalen Brunson Would Have A Harder Time Living His Life For A Week",
+   "hook": "Hart says Brunson couldn't survive his life \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "zoom@14.99"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.37,
+       "reason": "the framer: Beanie-wearing speaker (Brunson) talking into the mic; his face is in cols 5-6",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.37,
+       "t1": 8.87,
+       "reason": "the framer: Wide shot of all four podcast guests seated far apart across the set \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.87,
+       "t1": 10.87,
+       "reason": "the framer: Hart in a black hoodie speaking, face in cols 3-4 \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.87,
+       "t1": 11.87,
+       "reason": "the framer: Gray-haired man in a gray sweater looking aside, face in cols 5-6",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.87,
+       "t1": 12.9,
+       "reason": "the framer: Man in a white jacket laughing with his hand at his head, face in cols 3-4 \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.9,
+       "t1": 13.63,
+       "reason": "the framer: Gray-haired man in a gray sweater looking aside, face in cols 5-6",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.63,
+       "t1": 31.73,
+       "reason": "the framer: Wide shot of all four guests laughing, spread across the whole set \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.232,
+      0.233,
+      0.523,
+      0.232,
+      0.232
+     ],
+     "n_subjects": 4,
+     "face_bands": [
+      [
+       0.465,
+       0.84
+      ],
+      [
+       0.659,
+       1.0
+      ],
+      [
+       0.655,
+       1.0
+      ],
+      [
+       0.653,
+       1.0
+      ],
+      [
+       0.664,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Josh Hart@6.09",
+     "Jalen Brunson@14.01"
+    ],
+    "cut_in_s": 7.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a reposted split-screen edit whose crop sits on the listener and cuts the speaker off at the edge. Half the frame is a still photo, and a random college game is spliced in."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a reposted split-screen edit whose crop sits on the listener and cuts the speaker off at the edge. Half the frame is a still photo, and a random college game is spliced in.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a reposted split-screen edit whose crop sits on the listener and cuts the speaker off at the edge. Half the frame is a still photo, and a random college game is spliced in."
+  },
+  {
+   "sub": "nba",
    "who": "Jalen Brunson",
-   "why": "A star defends Wembanyama and the Spurs after a big playoff win, so the viewer hears a candid take on another named star.",
+   "why": "Brunson speaks up for Wembanyama and the emotional Spurs after the Thunder series, a star talking about another star.",
    "post_title": "Jalen Brunson defends Victor Wembanyama and the Spurs being emotional after beating the Thunder in the WCF",
    "upvotes": 2613,
    "url": "https://streamable.com/im73ac",
    "topic": "https://www.reddit.com/r/nba/comments/1yc0i1w/jalen_brunson_defends_victor_wembanyama_and_the",
-   "title": "Jalen Brunson Defends Wemby's Tears After The Spurs Beat The Thunder",
-   "hook": "Brunson defends the Spurs being emotional",
+   "title": "Jalen Brunson Defends Wemby And The Spurs After Their Wild Celebration",
+   "hook": "Brunson defends Wemby and the Spurs",
    "ledger": {
     "moves": [],
     "mood": null,
@@ -33,7 +192,7 @@
       0.0,
       0.0
      ],
-     "n_subjects": 2,
+     "n_subjects": 1,
      "face_bands": [
       [
        0.0,
@@ -43,44 +202,115 @@
     },
     "outro": null,
     "cut_in": [
-     "Victor Wembanyama Spurs@7.34",
-     "Victor Wembanyama@24.16"
+     "San Antonio Spurs@6.34"
     ],
-    "cut_in_s": 4.59,
+    "cut_in_s": 1.7,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "too short: the cut runs 8.9s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Devin Booker",
+   "why": "Booker candidly explains why the Jalen Green trade happened, talking about named teammates.",
+   "post_title": "Devin Booker on the Jalen Green Trade: \"Me, him, Dillon, and Miles, we have enough of a sample size so far to see that it just wasn't working\"",
+   "upvotes": 2199,
+   "url": "https://streamable.com/ck0unx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ybmixy/devin_booker_on_the_jalen_green_trade_me_him",
+   "title": "Devin Booker Explains Why The Jalen Green Trade Happened After Sit Downs With Just The Four Of ",
+   "hook": "Booker on why Jalen Green didn't work",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 25.79,
+       "reason": "the framer: Devin Booker's whole face and beanie, centered at columns 4-6, with the microphone below.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.304,
+      0.304,
+      0.304,
+      0.304,
+      0.304
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.174,
+       0.88
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Devin Booker Jalen Green@2.47"
+    ],
+    "cut_in_s": 5.0,
     "shown": [],
     "music": [],
     "own_captions": false,
     "talking": true
    },
    "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Brunson defending the Spurs, but the clip is an unidentified podcast in a tiny letterbox that opens on a co-host's question. The actual emotional moment arrives only in the last 2 seconds, with our line printed over the score bug.",
-    "score": 49
+    "blocked": false,
+    "reason": "",
+    "score": 74
    },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Brunson defending the Spurs, but the clip is an unidentified podcast in a tiny letterbox that opens on a co-host's question. The actual emotional moment arrives only in the last 2 seconds, with our line printed over the score bug."
+   "video_url": "https://youtube.com/shorts/6GrctiEbiJI",
+   "ok": true,
+   "publish_at": "2026-12-05T02:30:00Z",
+   "seconds": 391,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-devin-booker-explains-why-the-jalen-green-trade--bf76d1da",
+    "tiktok": "queued for 2026-12-05T02:30:00Z"
+   }
   },
   {
-   "sub": "nfl",
-   "who": "Baker Mayfield",
-   "why": "Mayfield candidly compares himself to Bryce Young on the MNF field conditions, saying he's \"extremely violent\" with his throwing motion.",
-   "post_title": "[Highlight] Baker Mayfield explains why MNF field conditions affected him more than Bryce Young: \u201cComparing... throwing motions and how you deliver the ball, there\u2019s a difference. I\u2019m extremely violen",
-   "upvotes": 1741,
-   "url": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ybc7gv/highlight_baker_mayfield_explains_why_mnf_field",
-   "title": "Baker Mayfield Explains Why The MNF Field Hit Him Harder Than Bryce",
-   "hook": "Baker answers the Bryce Young field question",
+   "sub": "nba",
+   "who": "Joel Embiid",
+   "why": "Embiid opens up about not wanting to be around basketball for years, then says what changed.",
+   "post_title": "Joel Embiid: \u201cLast couple years I just didnt wanna be around basketball. Didn\u2019t wanna be around the gym \u2026 I'm just happy about coming in every single night being around these guys.\u201d",
+   "upvotes": 3856,
+   "url": "https://streamable.com/p8q96l",
+   "topic": "https://www.reddit.com/r/nba/comments/1ycui1v/joel_embiid_last_couple_years_i_just_didnt_wanna",
+   "title": "Joel Embiid Admits He Didn't Want To Be Around Basketball For Years",
+   "hook": "Embiid didn't want to be around the gym",
    "ledger": {
     "moves": [
-     "whoa@14.99"
+     "zoom@19.15"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "face_content",
-     "reason": "face on the left beside what it is showing \u2014 that on top, the face below",
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "face_content",
-       "reason": "face on the left beside what it is showing \u2014 that on top, the face below"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 41.47,
+       "reason": "the framer: Embiid's face and shoulders, the speaker, fill columns 4-6 (head spans roughly 3.9-6.3).",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
@@ -93,84 +323,16 @@
      "n_subjects": 1,
      "face_bands": [
       [
-       0.5,
-       1.0
+       0.153,
+       0.997
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "Bryce Young@2.53",
-     "Baker Mayfield Buccaneers@7.87"
+     "Joel Embiid@26.81"
     ],
-    "cut_in_s": 12.54,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK:"
-    },
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The presser itself is clear and real, but our line collides with the TV scorebug in the game cuts, and the B-roll never shows the throwing motions or field slips the clip is about."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: A press-conference clip with half of every podium frame wasted on a blurred team-logo backdrop and a hook of a silent face. The quote's point (his violent throwing motion versus Bryce's) is never shown.",
-    "score": 57
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: A press-conference clip with half of every podium frame wasted on a blurred team-logo backdrop and a hook of a silent face. The quote's point (his violent throwing motion versus Bryce's) is never shown."
-  },
-  {
-   "sub": "nba",
-   "who": "Kevin Durant",
-   "why": "Durant spots a Turkish commentator in the press room and says he watches his show even though he doesn't speak the language.",
-   "post_title": "Kevin Durant recognizes Istanbul basketball commentator Kaan Kural during a press conference and tells him he watches his basketball show even though it\u2019s in another language",
-   "upvotes": 16070,
-   "url": "https://streamable.com/lo98l4",
-   "topic": "https://www.reddit.com/r/nba/comments/1yc86oh/kevin_durant_recognizes_istanbul_basketball",
-   "title": "Kevin Durant Spots A Commentator From Istanbul And Says He Watches His Show",
-   "hook": "Kevin Durant recognizes a fan from Istanbul \ud83d\ude4c",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 23.1,
-       "reason": "the framer: Kevin Durant's face and head, speaking at the podium, with the mic below him",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Kevin Durant@8.27"
-    ],
-    "cut_in_s": 2.5,
+    "cut_in_s": 4.0,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -181,19 +343,337 @@
     "reason": "",
     "score": 70
    },
-   "video_url": "https://youtube.com/shorts/eG-H_chRecc",
+   "video_url": "https://youtube.com/shorts/htp-ppxqY9c",
    "ok": true,
-   "publish_at": "2026-12-05T00:00:00Z",
-   "seconds": 221,
+   "publish_at": "2026-12-05T14:00:00Z",
+   "seconds": 327,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261204-kevin-durant-spots-a-commentator-from-istanbul-a-aa743cad",
-    "tiktok": "queued for 2026-12-05T00:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-joel-embiid-admits-he-didn-t-want-to-be-around-b-99b359e9",
+    "tiktok": "queued for 2026-12-05T14:00:00Z"
    }
+  },
+  {
+   "sub": "nfl",
+   "who": "Todd Monken",
+   "why": "The Browns coach snaps at a reporter who keeps cutting him off, a spicy live moment.",
+   "post_title": "[Highlight] Browns head coach Todd Monken after a reporter repeatedly tries cutting him off: \u201cF**k me, let me finish.\u201d",
+   "upvotes": 5565,
+   "url": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a",
+   "title": "Browns' Todd Monken Cuts Off Reporter: \"Let Me Finish\" On Deshaun",
+   "hook": "Monken won't let the reporter cut him off \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@17.23",
+     "line2@16.63"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 33.9,
+       "reason": "the framer: Todd Monken in a Browns cap, face centered in columns 3-5, with his torso below. Columns 0-2 and 6-9 are the backdrop only.",
+       "crop": [
+        404,
+        720,
+        368,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.653,
+      0.202,
+      0.104,
+      0.104,
+      0.435
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Deshaun Watson@3.13"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The clip is clean, correctly cropped presser footage, but the promised snap at the reporter never visibly lands: no reporter, no punch-in, no hit on the line."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: It's the right moment and the right person, but it is shown as a small, static, letterboxed podium shot with no punch-in on the snap, so it plays like ordinary press-conference filler."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The footage is the right person and cleanly cropped, but 34 seconds of a static press-conference head buries the 'let me finish' moment with no zoom, cut or sound hit to make it land.",
+    "score": 61
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The footage is the right person and cleanly cropped, but 34 seconds of a static press-conference head buries the 'let me finish' moment with no zoom, cut or sound hit to make it land."
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "Al Michaels airs out Justin Tucker's history live on the broadcast, a candid line about a named star.",
+   "post_title": "[Highlight] Al Michaels airs out Tucker's history during the broadcast",
+   "upvotes": 15748,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history",
+   "title": "Al Michaels Lays Out Justin Tucker's Full History On Live Broadcast",
+   "hook": "Al Michaels airs out Tucker's past",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.33,
+       "reason": "the framer: Justin Tucker in his helmet is the subject of the title, and his whole face sits in columns 7-9. Butker and Reid are separate panels to the left. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        38,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.384,
+      0.379,
+      0.379,
+      0.384,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.094,
+       0.561
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Justin Tucker@17.13"
+    ],
+    "cut_in_s": 4.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The line promises Tucker, but the screen shows a lower-third reading HARRISON BUTKER for most of the clip, with our text printed over it, and it ends on a silent kickoff."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Tucker, but the screen shows a lower-third reading HARRISON BUTKER for most of the clip, with our text printed over it, and it ends on a silent kickoff.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Tucker, but the screen shows a lower-third reading HARRISON BUTKER for most of the clip, with our text printed over it, and it ends on a silent kickoff."
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "Garry pushes back on how Dana White talked about his fight with Makhachev, a spicy callout of a big name.",
+   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
+   "upvotes": 898,
+   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
+   "title": "Ian Garry Fires Back At Dana White: Why Trash Your Own Fighters?",
+   "hook": "Ian Garry questions Dana's take on his fight \ud83e\udd14",
+   "ledger": {
+    "moves": [
+     "whoa@14.74"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.896
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Islam Makhachev@35.66"
+    ],
+    "cut_in_s": 5.32,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This reposts another clipper's split-screen edit: a frozen Dana photo fills half the frame for 37 seconds, and two caption layers are stacked over Garry's face. It is a restream, not the moment."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This reposts another clipper's split-screen edit: a frozen Dana photo fills half the frame for 37 seconds, and two caption layers are stacked over Garry's face. It is a restream, not the moment.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This reposts another clipper's split-screen edit: a frozen Dana photo fills half the frame for 37 seconds, and two caption layers are stacked over Garry's face. It is a restream, not the moment."
+  },
+  {
+   "sub": "soccer",
+   "who": "Hansi Flick",
+   "why": "A Bayern-famous coach gets asked about GTA 6 and gives a funny answer about his grandson being better at games.",
+   "post_title": "Hansi Flick when asked about GTA 6: \"C'mon Im 61 years old... My grandson is better than me. I dont use this.\"",
+   "upvotes": 314,
+   "url": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61",
+   "title": "Hansi Flick Gets Asked About GTA 6 And Says His Grandson Beats Him",
+   "hook": "Flick asked about GTA 6 in the dressing room \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@15.32"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "GTA 6@1.08"
+    ],
+    "cut_in_s": 10.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK: This is a restreamed repost edit: 8 seconds of GTA gameplay bury Flick's answer, our line sits on top of the source's GTA logo, and it wrongly says 'dressing room'."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a restreamed repost edit: 8 seconds of GTA gameplay bury Flick's answer, our line sits on top of the source's GTA logo, and it wrongly says 'dressing room'.",
+    "score": 61
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a restreamed repost edit: 8 seconds of GTA gameplay bury Flick's answer, our line sits on top of the source's GTA logo, and it wrongly says 'dressing room'."
+  },
+  {
+   "sub": "soccer",
+   "who": "Alex Telles",
+   "why": "A player breaks down in tears after relegation, saying he played six matches on painkillers.",
+   "post_title": "Alex Telles broke down in tears following relegation with Botafogo: \"This is the worst moment of my career. This is the sixth match I\u2019ve played whilst on painkillers. I don\u2019t know what will happen to ",
+   "upvotes": 1391,
+   "url": "https://www.reddit.com/r/soccer/comments/1ycxbq9/alex_telles_broke_down_in_tears_following/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ycxbq9/alex_telles_broke_down_in_tears_following",
+   "skipped": "not English (English p=0.02, 44% English words)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Israel Adesanya",
+   "why": "Adesanya jokes about his skinny, wired physique and how his legs look, a funny personality moment.",
+   "post_title": "Israel Adesanya on bringing the \u201cSkinny\u201d physique back \u201cI\u2019m looking in the mirror more because I like how skinny and f*****g wired I look. I stand on one leg not even flexing and my leg looks like coi",
+   "upvotes": 530,
+   "url": "https://x.com/full_send_mma/status/2127451007198372022?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1y9expd/israel_adesanya_on_bringing_the_skinny_physique",
+   "title": "Israel Adesanya Says He Stands On One Leg And It Looks Like Coiled Steel",
+   "hook": "Adesanya on why he went skinny again",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.443
+      ],
+      [
+       0.507,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "steel bridge cables@12.83"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [
+     "Coiled steel@19.23"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.83s of 32.33s (~2.2s frozen)",
+    "score": 9
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.83s of 32.33s (~2.2s frozen)"
   }
  ],
- "already_today": 5,
- "pool": 122,
+ "already_today": 0,
+ "pool": 121,
  "already_posted": 7,
- "refused_before": 11,
- "shipped": 1
+ "refused_before": 10,
+ "shipped": 2
 }

@@ -99,6 +99,14 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/MMA/comments/1y9expd/israel_adesanya_on_bringing_the_skinny_physique": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This reposts another clipper's split-screen edit: a frozen Dana photo fills half the frame for 37 seconds, and two caption l"
+ },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
   "why": "too short: the post runs 12.1s (< 15s)"
@@ -323,6 +331,10 @@
   "n": 2,
   "why": "too short: the post runs 10.6s (< 15s)"
  },
+ "https://www.reddit.com/r/nba/comments/1ycrh9v/highlight_josh_hart_says_that_jalen_brunson_would": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a reposted split-screen edit whose crop sits on the listener and cuts the speaker off at the edge. Half the frame is"
+ },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
   "why": "too short: the post runs 7.6s (< 15s)"
@@ -423,6 +435,10 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/nfl/comments/1y9g4pp/highlight_browns_head_coach_todd_monken_after_a": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The footage is the right person and cleanly cropped, but 34 seconds of a static press-conference head buries the 'let me fin"
+ },
  "https://www.reddit.com/r/nfl/comments/1y9jb9y/micd_up_deejay_dallas_myles_price_really_spoke": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
@@ -430,6 +446,10 @@
  "https://www.reddit.com/r/nfl/comments/1ybfy9c/highlight_fernando_mendoza_makes_a_cantina": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The line promises Tucker, but the screen shows a lower-third reading HARRISON BUTKER for most of the clip, with our text pri"
  },
  "https://www.reddit.com/r/soccer/comments/1xujafu/alternate_angles_of_arda_g\u00fclers_stunning_freekick": {
   "n": 2,
@@ -543,9 +563,17 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a restreamed repost edit: 8 seconds of GTA gameplay bury Flick's answer, our line sits on top of the source's GTA lo"
+ },
  "https://www.reddit.com/r/soccer/comments/1ycrhe8/simeone_to_lamine_after_grimaldo_fouls_him_yamal": {
   "n": 2,
   "why": "not English (English p=0.01, 22% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ycxbq9/alex_telles_broke_down_in_tears_following": {
+  "n": 2,
+  "why": "not English (English p=0.02, 44% English words)"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
