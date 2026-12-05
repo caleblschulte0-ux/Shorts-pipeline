@@ -181,7 +181,7 @@ def shot2():
     s.hero(u=0.24, height=0.26, face_v=0.46, cam_h=1.1, yaw=30)
     FX.ground("gravel", area=(-16, 16, -6, 40), tint="#B5A890")
     W = 2.6; xc = 0.45 + W / 2; mat = concrete("#D8D3C8", tex="concrete_floor_02")
-    jy = 5.4; L = 1.4
+    jy = 4.2; L = 1.4
     joints = [jy - 2 * L, jy - L, jy, jy + L, jy + 2 * L] + [jy + 2 * L + 1.5 * k for k in range(1, 12)]
     road_slabs("town road", "y", -3.0, 32.0, xc, W, 0.0, [j for j in joints if j > -3.0], mat, skip=(2, 3))
     K.box("centre line", (xc, 14.5, 0.002), (0.05, 35.0, 0.003), _mat("centre paint", "#E8B820", rough=0.6), bev=0.0)
@@ -195,17 +195,18 @@ def shot2():
     xt = xc - W / 4
     car = s.kit("car", name="pickup", kind="pickup", col="#17181B", loc=(xt, 16.0, 0.0), yaw=0.0, lights=False, dirt=0.3)
     root = car["root"]; root.rotation_mode = 'XYZ'
-    ta, tl = 0.3, 0.5
+    ta, tl = 0.26, 0.52
     pickup_flight(s, root, [
-        (0.0, (xt, 16.0, 0.0), (0, 0, 0)), (ta - 0.06, (xt, jy + 2.6, 0.0), (0, 0, 0)), (ta, (xt, jy + 0.9, 0.14), (-10, 0, 0)),
-        (ta + 0.04, (xt, jy - 0.3, 0.4), (-12, 0, 0)), (ta + 0.08, (xt, jy - 1.3, 0.66), (-6, 0, 0)), (ta + 0.12, (xt, jy - 2.2, 0.7), (2, 0, 0)),
-        (tl - 0.03, (xt, jy - 2.8, 0.4), (11, 0, 0)), (tl, (xt, jy - 3.2, 0.02), (9, 0, 0)), (tl + 0.03, (xt, jy - 3.4, 0.05), (-4, 0, 0)),
-        (tl + 0.07, (xt, jy - 3.55, 0.0), (1, 0, 0)), (tl + 0.12, (xt, jy - 3.65, 0.0), (0, 0, 0)), (1.0, (xt, jy - 3.7, 0.0), (0, 0, 0))])
+        (0.0, (xt, 16.0, 0.0), (0, 0, 0)), (ta - 0.06, (xt, jy + 2.8, 0.0), (0, 0, 0)), (ta, (xt, jy + 0.9, 0.14), (-12, 0, 0)),
+        (ta + 0.04, (xt, jy - 0.2, 0.55), (-16, 0, 0)), (ta + 0.09, (xt, jy - 1.0, 0.95), (-10, 0, 0)), (ta + 0.15, (xt, jy - 1.7, 1.05), (0, 0, 0)),
+        (tl - 0.05, (xt, jy - 2.4, 0.6), (12, 0, 0)), (tl, (xt, jy - 2.9, 0.02), (14, 0, 0)), (tl + 0.03, (xt, jy - 3.1, 0.06), (-5, 0, 0)),
+        (tl + 0.07, (xt, jy - 3.25, 0.0), (2, 0, 0)), (tl + 0.12, (xt, jy - 3.35, 0.0), (0, 0, 0)), (1.0, (xt, jy - 3.4, 0.0), (0, 0, 0))])
     s.touch = ("pickup:ramp slab", "pickup:town road slab", "ground:ramp slab")
-    s.dust(Vector((xt, jy - 3.3, 0.05)), tl, w=2.0, h=1.0, dur=1.8, col=(0.74, 0.68, 0.58), dens=3.5)
-    s.dust(Vector((xt, jy - 0.2, 0.3)), ta + 0.02, w=1.2, h=0.7, dur=1.2, col=(0.8, 0.76, 0.68), dens=2.5)
-    chunks(s, Vector((xt, jy, 0.3)), 18, ta + 0.03, seed=7, speed=2.2, size=(0.02, 0.05), up=1.2, spread=0.6)
-    s.shake(tl, amp=0.035, dur=0.5)
+    s.dust(Vector((xt, jy - 2.9, 0.05)), tl, w=2.2, h=1.2, dur=1.8, col=(0.74, 0.68, 0.58), dens=3.5)
+    s.dust(Vector((xt, jy - 0.2, 0.3)), ta + 0.02, w=1.6, h=1.1, dur=1.4, col=(0.8, 0.76, 0.68), dens=3.0)
+    chunks(s, Vector((xt, jy, 0.3)), 30, ta + 0.02, seed=7, speed=3.0, size=(0.03, 0.07), up=1.5, spread=0.8)
+    chunks(s, Vector((xt, jy - 2.9, 0.1)), 16, tl, seed=8, speed=2.4, size=(0.02, 0.05), up=1.2, spread=0.8)
+    s.shake(ta, amp=0.03, dur=0.4); s.shake(tl, amp=0.05, dur=0.6)
     s.kit("house", loc=(xc + W / 2 + 2.4, 12.0, 0.0), yaw=RAD(-80), wall="#A8382C", seed=11)
     s.kit("house", loc=(xc + W / 2 + 2.6, 17.5, 0.0), yaw=RAD(-95), wall="#D9CBB0", seed=12)
     s.kit("house", loc=(-2.6, 14.0, 0.0), yaw=RAD(80), wall="#E8E1D2", seed=13)
@@ -216,8 +217,8 @@ def shot2():
     fl = _E("orange flag")
     K.cyl("flag stick", (0, 0, 0.09), 0.006, 0.22, _mat("flag stick", "#3A2A1C", rough=0.7), parent=fl, v=8)
     K.box("flag cloth", (0.06, 0, 0.16), (0.11, 0.004, 0.08), _mat("flag orange", "#F06A1A", rough=0.7), bev=0.0, parent=fl)
-    s.handle(fl, [(0.0, "show"), (0.14, "show"), (0.28, (0.72, 0.4, -0.1)), (0.42, (0.7, 0.3, -0.2)), (0.56, (0.72, 0.4, -0.1)), (0.74, "show"), (1.0, "show")], side="R", back=None, both=False, lead=0.6)
-    s.act([(0.02, "look", root), (0.05, "face", "worried"), (ta, "face", "alarmed"), (tl + 0.05, "look", root), (tl + 0.08, "face", "surprised"), (0.86, "look", "lens"), (0.9, "face", "worried")])
+    s.handle(fl, [(0.0, "show"), (0.06, (0.72, 0.4, -0.1)), (0.14, (0.7, 0.3, -0.2)), (0.22, (0.72, 0.4, -0.1)), (0.3, (0.7, 0.3, -0.2)), (0.4, "show"), (1.0, "show")], side="R", back=None, both=False, lead=0.6)
+    s.act([(0.02, "look", root), (0.05, "face", "alarmed"), (ta, "face", "alarmed"), (tl + 0.05, "look", root), (tl + 0.08, "face", "surprised"), (0.86, "look", "lens"), (0.9, "face", "worried")])
     s.happens("on a hazy afternoon highway through a small town, a black pickup truck coming toward us hits a two-foot concrete ramp sticking up out of the road, flies through the air and slams down on its front tires, while he waves an orange warning flag from the shoulder", [root], ta, tl + 0.12, moves=[root])
     return s.done()
 
