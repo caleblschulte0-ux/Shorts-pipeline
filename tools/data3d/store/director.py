@@ -532,7 +532,7 @@ class Shot:
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
 
-    def press(self, o, times, side="R", depth=0.025, lift=0.07, dur=0.05, hover=0.02):
+    def press(self, o, times, side="R", depth=0.025, lift=0.07, dur=0.05, hover=0.02, back=0.4, lead=0.4):
         """HE presses a thing that stays where it is built: a button, a plunger, a key, a stamp pad. times: [t] shares
         of the shot. The thing only dips `depth` at each press and springs back; HIS HAND travels: it waits `hover`
         above it, lifts `lift`, comes down onto it, and lifts off again. Never s.handle a fixed thing: it would ride
@@ -557,7 +557,7 @@ class Shot:
         t0, t1 = max(0.0, self.T(times[0]) - D_ * 4), min(self.DUR, self.T(times[-1]) + D_ * 3)
         def fn(t):
             return top + Vector((0, 0, hover * 0 + up(t) - depth * max(0.0, dip(t))))
-        d.reach(side, fn, t0, t1, back=0.4)
+        d.reach(side, fn, t0, t1, lead=lead, back=back)       # back: seconds his hand takes to fall relaxed after the last press
         self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + 0.4)]
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
