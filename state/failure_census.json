@@ -4,90 +4,89 @@
   "junk_imagery": {
    "count": 9,
    "stories": {
-    "sports_baker_mayfield_hy_mnf_field": 4,
-    "sports_al_michaels_kers_history": 2,
-    "sports_joey_mcguire_n_texas_tech": 1,
-    "sports_carson_seymour_ng_traded_to": 1,
-    "sports_jalen_brunson_yama_and_the": 1
+    "sports_josh_hart_runson_would": 3,
+    "sports_al_michaels_kers_history": 1,
+    "sports_ian_garry__white_spoke": 2,
+    "sports_hansi_flick_6_cmon_im_61": 1,
+    "sports_cro_cop_kes_me_happy": 2
    },
    "timestamps": [
-    "2026-12-04T12:45:03+00:00",
-    "2026-12-04T12:52:34+00:00",
-    "2026-12-04T12:55:25+00:00",
-    "2026-12-04T13:22:50+00:00",
-    "2026-12-04T19:33:31+00:00",
-    "2026-12-04T19:51:53+00:00",
-    "2026-12-04T20:22:01+00:00",
-    "2026-12-04T20:28:10+00:00",
-    "2026-12-04T20:38:14+00:00"
+    "2026-12-05T01:45:37+00:00",
+    "2026-12-05T02:16:38+00:00",
+    "2026-12-05T02:23:28+00:00",
+    "2026-12-05T02:28:37+00:00",
+    "2026-12-05T11:45:30+00:00",
+    "2026-12-05T11:49:53+00:00",
+    "2026-12-05T12:11:55+00:00",
+    "2026-12-05T12:27:32+00:00",
+    "2026-12-05T12:30:12+00:00"
    ],
    "examples": [
-    "junk_imagery: mid2-mid5 (t=9.4-19.6s) cut to a Bucs at Saints game in the Superdome (Saints end zone, 'Caesars Superdome' signage, Saints scoreboard), not the MNF field vs Carolina. The B-roll never s",
-    "junk_imagery: hook@0.3, mid2, payoff@-0.4: the press-conference split puts Baker in the top half and fills the bottom half with the empty orange backdrop and a blurred Bucs logo. Half the frame is bac",
-    "junk_imagery: hook@0.3 through mid4: the footage shows Harrison Butker with a 'HARRISON BUTKER' TV chyron while our line says 'Tucker's history'. A stranger sees one kicker named on screen and hears a"
+    "junk_imagery: mid2-payoff@-0.4: the wide shot centres the older host in the middle chair, while the speaker (right chair) is cut off at the frame edge, showing only legs and a shoulder. The footage is",
+    "junk_imagery: hook@0.3 through mid4: the shot is a broadcast lower-third reading 'HARRISON BUTKER' on a Chiefs kicker, while our line says 'Tucker's past'. A stranger sees the wrong name on the person",
+    "junk_imagery: hook@0.3 through payoff@-0.4: this is another clipper's composite reposted. The top half is a frozen still of Dana White that never changes, and Garry plays in a box laid over the Dana b"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 8,
+   "count": 5,
    "stories": {
-    "sports_baker_mayfield_hy_mnf_field": 4,
-    "sports_joey_mcguire_n_texas_tech": 1,
     "sports_al_michaels_kers_history": 1,
+    "sports_ian_garry__white_spoke": 1,
     "sports_hansi_flick_6_cmon_im_61": 1,
-    "sports_jalen_brunson_yama_and_the": 1
+    "sports_josh_hart_runson_would": 1,
+    "sports_cro_cop_kes_me_happy": 1
    },
    "timestamps": [
-    "2026-12-04T12:45:03+00:00",
-    "2026-12-04T12:48:49+00:00",
-    "2026-12-04T13:31:48+00:00",
-    "2026-12-04T19:33:31+00:00",
-    "2026-12-04T19:55:33+00:00",
-    "2026-12-04T20:22:01+00:00",
-    "2026-12-04T20:28:10+00:00",
-    "2026-12-04T20:32:58+00:00"
+    "2026-12-05T02:16:38+00:00",
+    "2026-12-05T02:23:28+00:00",
+    "2026-12-05T02:28:37+00:00",
+    "2026-12-05T11:45:30+00:00",
+    "2026-12-05T12:27:32+00:00"
    ],
    "examples": [
-    "unreadable: In mid2 (t=9.36), mid3 (t=12.78), mid5 (t=19.64) and payoff@-1.8, our line 'Baker answers the Bryce Young field question' is printed right on top of the broadcast's own TV scoreboard (team",
-    "unreadable: In mid3, mid4 and mid5, our line 'Baker answers the Bryce Young field question' is printed right over the broadcast scorebug, so the white text clashes with its team logos and score digits",
-    "unreadable: mid1, mid2 and mid3: our line 'McGuire says he cried as his seniors walked out' is printed right over the broadcast scorebug (Red Raiders/Wildcats bar, '4TH 4:28', 'SAM HOUSTON ... TEXAS T"
+    "unreadable: hook@0.3 through mid4: our line 'Al Michaels airs out Tucker's past' sits straight on top of the broadcast's 'HARRISON BUTKER' lower-third and the KC logo bar, so our text is printed over ",
+    "unreadable: mid1 and mid2: our hook line sits directly under the source's own burned-in word captions ('BUSINESS MINDSET.', 'WHY SPEAK NEGATIVELY'). Two caption layers are stacked across Garry's face,",
+    "unreadable: hook@0.3, hook@0.8, mid4 and payoff@-0.4: our white line 'Flick asked about GTA 6 in the dressing room' is printed directly over the source's own 'Grand Theft Auto VI' logo graphic, so the"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 7,
+   "count": 1,
    "stories": {
-    "sports_baker_mayfield_hy_mnf_field": 3,
-    "sports_al_michaels_kers_history": 2,
-    "sports_rob_dillingham__westchester": 1,
-    "sports_jalen_brunson_yama_and_the": 1
+    "sports_ian_garry__white_spoke": 1
    },
    "timestamps": [
-    "2026-12-04T12:52:34+00:00",
-    "2026-12-04T12:55:25+00:00",
-    "2026-12-04T19:33:31+00:00",
-    "2026-12-04T19:36:38+00:00",
-    "2026-12-04T20:22:01+00:00",
-    "2026-12-04T20:28:10+00:00",
-    "2026-12-04T20:38:14+00:00"
+    "2026-12-05T02:23:28+00:00"
    ],
    "examples": [
-    "empty_void: hook@0.3, hook@1.5, mid2, payoff@-0.4: the bottom ~50% of the frame is a flat orange backdrop with a blurred logo, and only a word caption floats in it. The b-roll frames (mid0, mid1) also",
-    "empty_void: hook@0.3 to mid4: the footage sits in a letterboxed panel with about 80px of dark blue-line filler above and below it, so roughly 20% of the frame is wasted.",
-    "empty_void: hook@0.3 through mid4: the footage sits in a box with about 80px of dark patterned bars above and below it and a cut-off second panel at the right, so roughly a quarter of the frame is was"
+    "empty_void: mid0 to mid4: the whole top half is the same frozen Dana photo for about 37 seconds, so half the frame is wasted space while only the bottom panel moves."
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
    "count": 1,
    "stories": {
-    "sports_rob_dillingham__westchester": 1
+    "sports_hansi_flick_6_cmon_im_61": 1
    },
    "timestamps": [
-    "2026-12-04T19:36:38+00:00"
+    "2026-12-05T02:28:37+00:00"
    ],
    "examples": [
-    "dead_air: mid4 (16.2s) to payoff@-0.4 (21.3s) is one wide shot of security standing on an empty court, and the same caption 'UGLY AND UNNECESSARY.' stays up for about 5s with nothing happening."
+    "dead_air: mid0-mid3: about 8s of a car slowly driving through a parking lot, with nobody speaking on screen and no line of text. Nothing connected to the moment happens."
+   ],
+   "recurred_after_fix": false
+  },
+  "temporal_gate": {
+   "count": 1,
+   "stories": {
+    "sports_israel_adesanya_nny_physique": 1
+   },
+   "timestamps": [
+    "2026-12-05T02:34:27+00:00"
+   ],
+   "examples": [
+    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.83s of 32.33s (~2.2s frozen)"
    ],
    "recurred_after_fix": false
   }
@@ -95,27 +94,27 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 3
   },
   "data_demo": {
    "median": 2,
-   "min": 1,
-   "max": 3
+   "min": 0,
+   "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 0,
    "max": 4
   },
   "craft": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "pace": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -130,25 +129,25 @@
   }
  },
  "scores": [
-  66,
-  66,
-  62,
-  62,
-  61,
-  57,
-  66,
   70,
-  61,
-  53,
-  49,
-  66,
-  74,
-  74,
-  66,
-  49,
   62,
+  74,
+  70,
   66,
-  57,
+  62,
+  61,
+  62,
+  62,
+  61,
+  9,
+  62,
+  53,
+  78,
+  62,
+  83,
+  87,
+  62,
+  74,
   70
  ]
 }
