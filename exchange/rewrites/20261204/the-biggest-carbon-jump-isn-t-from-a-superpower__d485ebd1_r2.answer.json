@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r2",
+  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+  "by": "chatgpt",
+  "written_at": "2026-12-05T12:16:16.563Z",
+  "title": "Carbon Emissions Rose Worldwide While Greenland's Percentage Spiked",
+  "hook": "A tiny baseline can make one carbon jump look enormous.",
+  "closing": "Percentage growth needs its baseline, or tiny emitters can distort what climate numbers mean.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Worldwide Carbon Emissions",
+      "say": "Worldwide carbon emissions are 74 percent above their baseline. The global total keeps moving upward."
+    },
+    {
+      "topic": "Greenland Carbon Emissions",
+      "say": "Greenland shows 53,909 percent growth from its tiny baseline. Percentage change can look enormous when the starting amount is small."
+    },
+    {
+      "topic": "Greenland Carbon Emissions",
+      "say": "Greenland reached 61,982 percent at its peak. The later decline still left its percentage change extremely high."
+    },
+    {
+      "topic": "US Carbon Emissions",
+      "say": "United States carbon emissions are 7.05 percent below baseline. Its direction contrasts with the worldwide rise."
+    }
+  ]
+}
