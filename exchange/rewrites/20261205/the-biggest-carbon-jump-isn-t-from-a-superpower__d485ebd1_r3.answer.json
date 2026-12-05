@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r3",
+  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+  "by": "chatgpt",
+  "written_at": "2026-12-05T12:19:04.950Z",
+  "title": "Greenland Tops Carbon Growth But The Ranking Hides Scale",
+  "hook": "Greenland tops a percentage ranking that cannot show total emissions.",
+  "closing": "Growth rates can mislead without totals, so check both before judging climate impact.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Global Carbon Growth",
+      "say": "Worldwide carbon growth is 74 percent above baseline. That gives the comparison a global reference point."
+    },
+    {
+      "topic": "Greenland Carbon Growth",
+      "say": "Greenland's carbon growth ranks first at 53,909 percent. That measures change from baseline, not total emissions."
+    },
+    {
+      "topic": "Greenland Carbon Growth",
+      "say": "Greenland's carbon growth peaked at 61,982 percent. Its ranking reflects change from its own starting point."
+    },
+    {
+      "topic": "US Carbon Growth",
+      "say": "United States carbon growth is negative 7.05 percent. Its percentage moved opposite Greenland's without comparing their total emissions."
+    }
+  ]
+}
