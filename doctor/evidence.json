@@ -7,6 +7,12 @@
     "ok": false,
     "alarms": [
       {
+        "code": "chatgpt_task_failed_doctor",
+        "severity": "critical",
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261204 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261204.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
         "code": "short_slate_third",
         "severity": "warning",
         "detail": "third: 5/6 posted for 20261204.",
@@ -207,616 +213,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-03T13:28:25+00:00",
-      "slug": "sports_shaquille_o_neal_quille_oneal",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real Shaq moment with a strong premise, but it is 40 seconds of a static talking head and none of the five centers he names ever appear on screen, so the list does not land visually.",
-      "auto_fails": [],
-      "problems": [
-        "The hook (hook@0.3 to 2.2) is a static webcam medium shot with no motion or punch-in to stop the scroll.",
-        "The countdown named in the segment script, Russell to Robinson, is never visualised. mid2 to mid5 are near-identical frames of Shaq talking.",
-        "Blurred letterbox bands at the top and bottom waste the frame, and the top of Shaq's head is cropped by the band (hook@0.3).",
-        "The mid1 b-roll carries another channel's cut-off watermark ('hoop') at the left edge.",
-        "The payoff (payoff@-0.4) ends on the same neutral talking shot, with no beat that lands 'all those guys are better than me'."
-      ],
-      "fixes": [
-        "Open on the most surprising name or his line 'better than me', with a punch-in and a sound hit in the first second.",
-        "Cut in footage or a photo of each center as Shaq names him, for about 1.5 seconds each.",
-        "Reframe to fill the 9:16 frame instead of the blurred letterbox, keeping his full head in shot.",
-        "Crop or replace the b-roll so the other channel's watermark is gone.",
-        "Close on a punch-in at his concluding line so the payoff lands before the end."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 125
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "seg1",
-        "index": 1,
-        "failure_class": "payoff_not_shown",
-        "visible_evidence": "In mid2 through payoff@-0.4 the picture is the same medium shot of Shaq at his desk. No name or face of the centers he ranks (Russell through Robinson) is ever shown, so the list the line promises is only heard.",
-        "root_cause": "A static talking-head source with only one b-roll insert (mid1). The edit adds no punch-ins or name callouts on each center he names, and the top and bottom letterbox blur wastes space.",
-        "repair_goal": "Punch in on Shaq at each name he says and cut in a short clip or photo of each center as he names him. End on a hard punch-in on 'all those guys are better than me' so the payoff lands visually. Reframe to fill the frame instead of the blurred letterbox."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.173,
-        "effective_fps": 19.9,
-        "max_dup_run": 16,
-        "measured": true,
-        "frozen_ratio": 0.015,
-        "frozen_fps": 23.6,
-        "max_frozen_run": 3,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 4.12,
-        "max_dup_at_s": 2.58,
-        "duration_s": 41.58
-      },
-      "fingerprint": "?|-|payoff_not_shown"
-    },
-    {
-      "ts": "2026-12-03T13:40:52+00:00",
-      "slug": "sports_jusuf_nurkic_s_didnt_like",
-      "score": 53,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "The line promises Nurkic's 'night night' on the Warriors, but the clip never shows it. It is a repost edit with blurred bands and its own captions, and it ends on 6 seconds of a random fan staring.",
-      "auto_fails": [
-        "junk_imagery: No sampled frame shows Nurkic doing the 'night night' the line promises. hook@0.3 is Peterson #22 driving, hook@0.8 is crowd and a Waymo ad, hook@2.2 and mid0 are a loose ball over the stands, and mid4 through payoff@-0.4 are a random fan in a blue hoodie staring. The source is also a re-edited repost: a blurred letterbox copy of itself frames every shot, top and bottom (hook@0.3, mid1, mid3), a video inside a video.",
-        "dead_air: From mid4 (19.5s) through payoff@-0.4 (25.3s) it is the same close-up of a fan staring blankly for about 6s, with no action and no celebration."
-      ],
-      "problems": [
-        "The promised moment (Nurkic's night-night gesture) does not appear in any sampled frame.",
-        "The source is a re-uploaded repost: blurred letterbox copies top and bottom and burned-in word captions (hook@0.3, mid3).",
-        "Our line is stacked tight under the source's own captions, so two caption systems compete.",
-        "The last ~6s (mid4 to payoff@-0.4) are one static fan close-up with no context.",
-        "The hook opens on Peterson #22 and a crowd shot, not Nurkic, so a stranger cannot tell what is happening."
-      ],
-      "fixes": [
-        "Use the original broadcast clip of Nurkic's made basket and the night-night gesture, and open on the gesture (flash-forward) within the first second.",
-        "Drop the repost source with its blurred bands and burned-in captions, or crop to the clean inner frame and suppress our extra word captions.",
-        "End on the Warriors announcers' 'petty' line over Nurkic or Steph, not on an unrelated fan.",
-        "Punch in with a sound hit on the gesture so the payoff lands clearly."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.013,
-        "sampled": 77
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "dead_air",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 5,
-        "failure_class": "missing_payoff",
-        "visible_evidence": "mid4, payoff@-1.8 and payoff@-0.4 are all the same blank-faced fan in a blue hoodie. The Nurkic 'night night' gesture never appears in any sampled frame, and mid1 and mid2 sit on Steph on the bench, not on the celebration.",
-        "root_cause": "The source is a TikTok-style repost compilation (blurred bands, its own captions) built around the announcer audio and reaction shots. The clip never shows the actual moment the title and line promise, so the cut ends on filler.",
-        "repair_goal": "Cut from the original broadcast highlight so Nurkic's night-night gesture after the made shot is on screen, punched in, inside the first 3-5s. Keep the announcers' 'petty' call over it, end on the Warriors bench or Steph's reaction, and drop the blurred-band repost and the trailing fan close-up."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.044,
-        "effective_fps": 22.9,
-        "max_dup_run": 6,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.21,
-        "max_dup_at_s": 9.79,
-        "duration_s": 25.75
-      },
-      "fingerprint": "?|dead_air+junk_imagery|missing_payoff"
-    },
-    {
-      "ts": "2026-12-03T13:55:33+00:00",
-      "slug": "sports_ryan_strome_s_watercolor",
-      "score": 53,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "This repost opens on the wrong player (#86) and never clearly shows the painting, so the wholesome trade it promises never lands.",
-      "auto_fails": [
-        "junk_imagery: hook@0.3\u2013hook@2.2 show the bench player wearing #86 under the line 'Fan brings Ryan Strome a painting'. Strome is #22 (mid2, mid4), so the opening puts his name on the wrong man. mid0 is a Flames logo graphic, not the moment."
-      ],
-      "problems": [
-        "The hook names Ryan Strome over footage of #86 (hook@0.3\u20132.2).",
-        "The painting of his brothers is never shown in a readable way (mid1, mid3).",
-        "A Flames logo bumper (mid0) spends airtime on nothing.",
-        "The clip ends on bench close-ups (mid4, mid5, payoff) instead of the painting or a reaction.",
-        "The repost's own voiceover captions sit stacked on our line in every frame.",
-        "Blurred letterbox bars waste the top and bottom of the frame."
-      ],
-      "fixes": [
-        "Start on the fan holding the painting at the glass, then the stick toss.",
-        "Hold a clear shot of the painting so the brothers can be seen.",
-        "Cut the #86 bench shot and the logo bumper.",
-        "End on Strome holding the painting.",
-        "Move our line away from the source captions, or crop them out."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 108
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "wrong_subject_and_unshown_payoff",
-        "visible_evidence": "hook@0.3\u20132.2 show #86 on the bench, not Strome (#22). The painting of his brothers is never shown clearly: there is only a white sheet at mid2 and a blurred edge in his glove at mid3. The clip ends on bench close-ups (payoff@-0.4) instead of the painting.",
-        "root_cause": "The source is another account's narrated edit, with its own burned-in captions, a logo bumper (mid0) and bench B-roll, so the actual trade and the painting take up a small part of the runtime.",
-        "repair_goal": "Open on the warm-up glass: the fan holding up the painting, then Strome tossing the stick over the glass (mid2). Hold on the painting's face long enough to see the brothers, end on Strome with it, and cut the #86 bench shot and the logo bumper."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.007,
-        "effective_fps": 23.8,
-        "max_dup_run": 3,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 12.58,
-        "duration_s": 35.92
-      },
-      "fingerprint": "?|junk_imagery|wrong_subject_and_unshown_payoff"
-    },
-    {
-      "ts": "2026-12-03T14:47:42+00:00",
-      "slug": "sports_luka_doncic_get_one_call",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real Luka/Zion moment, but it is buried under the source's garbled burned-in captions, our line collides with a TV stat bar and a banner, and the crop sits on Zion's back while Luka talks.",
-      "auto_fails": [
-        "junk_imagery: mid3-mid5: the frame sits on Zion's back and Williamson jersey while Luka, who is speaking, is mostly hidden behind him (only the top of his head shows in mid4). The speaker is cut away in favour of the listener.",
-        "unreadable: hook@0.3: our line 'Luka snaps at Zion mid-game' sits on top of the TV stat graphic (LUKA DONCIC PTS/FG/3-PT/REB), with '7/16' showing through. hook@1.5 to mid1: it is printed over the source's own black banner with the MORONGO logo. The source's own garbled captions ('CONVERSATION', 'THIS IS LUCAS', '1140 POINT TRIPLE-DOUBLE') stack directly above it."
-      ],
-      "problems": [
-        "Our caption overlaps the TV stat graphic at hook@0.3 and the source's MORONGO black banner from hook@1.5 to mid1.",
-        "The source's own burned-in captions are mis-transcribed nonsense ('THIS IS LUCAS', '1140 POINT TRIPLE-DOUBLE', 'ILLUSTRIOUS CAREER') and compete with our line.",
-        "mid3-mid5 frame Zion's back while the speaker, Luka, is blocked, so the line the title promises is never seen being said.",
-        "A stranger cannot hear or see the 'I ain't get one call' moment land. The clip ends on the Lakers bench and a referee, not on the line."
-      ],
-      "fixes": [
-        "Pull the clean broadcast clip with no burned-in captions or banner, or crop the source's caption band away.",
-        "Move our line to a clear zone that does not cover the scoreboard graphic or any source text.",
-        "Reframe the confrontation on Luka's face as he speaks, and put a short subtitle of the actual quote on the line he says.",
-        "End on Luka's reaction or Zion's response so the moment pays off."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 50
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 4,
-        "failure_class": "crop_misses_speaker_and_caption_collision",
-        "visible_evidence": "mid4/mid5: the frame is filled with Zion's back (WILLIAMSON 1) while Luka, who says the line, is hidden behind him. Through the hook and mid0-mid1, our line overlaps the TV stat bar and the source's black caption banner. The source's burned-in mis-transcribed captions ('THIS IS LUCAS', '1140 POINT T",
-        "root_cause": "The source is a repost that already has its own burned-in captions, a stat graphic and a banner. Our line was laid over them at a fixed position, and the crop follows the centre of the frame instead of the speaker.",
-        "repair_goal": "Use the clean broadcast source or crop out the source's caption band. Move our line clear of the TV graphics and banner. Track Luka's face during the exchange so the viewer sees him say it, not Zion's back."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.015,
-        "effective_fps": 23.6,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.013,
-        "frozen_fps": 23.7,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.013,
-        "judder_fps": 23.7,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.75,
-        "duration_s": 16.58
-      },
-      "fingerprint": "?|junk_imagery+unreadable|crop_misses_speaker_and_caption_collision"
-    },
-    {
-      "ts": "2026-12-03T15:10:15+00:00",
-      "slug": "sports_joey_chestnut_eignets_in_3",
-      "score": 62,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "The eating footage is real and fast, but the cut ends on the other two contestants with Joey cropped out, never shows the 35 or a result, and stacks our line on the broadcast's timer and captions.",
-      "auto_fails": [
-        "junk_imagery: mid5 and payoff@-0.4: the crop stays on the two other contestants while Joey Chestnut, the subject of the line, is cut off at the right edge (only his cup and arm show in mid4). mid1 shows the man in the red shirt under 'Joey Chestnut takes on 35 beignets'.",
-        "unreadable: hook@0.3 to mid5: our line 'Joey Chestnut takes on 35 beignets' sits on top of the source's own gold timer graphic and just under its burned-in captions ('BRING IT ON', 'FINAL 10.'), so three text layers stack in the bottom third."
-      ],
-      "problems": [
-        "Payoff frames (mid5, payoff@-1.8, payoff@-0.4) crop out Joey Chestnut and show the other contestants instead.",
-        "The video never shows the result or the count of 35 beignets. It ends at 0:00 with no reaction.",
-        "Our caption overlaps the source's gold timer graphic and its burned-in captions in every frame from hook to mid5.",
-        "mid1 puts a different man on screen under a line about Joey.",
-        "The source is already an edited repost with its own captions and blurred bars, so it is a re-edit of someone else's cut."
-      ],
-      "fixes": [
-        "Reframe the closing wide shot to keep Joey in frame, or end on his close-up.",
-        "Extend past the buzzer to the announced total or Joey's reaction, so the payoff lands.",
-        "Move our line out of the source's caption and timer band (e.g. into the upper blurred area), or find a clean source without burned-in graphics.",
-        "Trim the red-shirt contestant shots, or keep them only when Joey is also in frame."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 104
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "crop_misses_subject_and_no_payoff",
-        "visible_evidence": "mid5 and payoff@-1.8/-0.4: the wide shot is cropped to the left two contestants and Joey is off the right edge at 0:00. No beignet count or result is shown, and the video ends on the losers standing still.",
-        "root_cause": "The vertical crop of the wide shot centres on the left table instead of tracking Joey. The cut ends at the buzzer before any result or reaction, and our caption is laid over the source's timer and captions.",
-        "repair_goal": "Reframe the closing wide shot onto Joey at the right table, or cut to his close-up at the buzzer. Extend or choose a cut that shows the result (35 beignets, his reaction or the crowd). Move our line above the source's timer and caption band, or use a source without burned-in graphics."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.02,
-        "effective_fps": 23.5,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 31.92,
-        "duration_s": 34.75
-      },
-      "fingerprint": "?|junk_imagery+unreadable|crop_misses_subject_and_no_payoff"
-    },
-    {
-      "ts": "2026-12-03T15:12:35+00:00",
-      "slug": "sports_joey_chestnut_eignets_in_3",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "Real moment with a strong hook, but our caption sits on the broadcast timer and the ending crops Joey out without ever showing the 35-beignet payoff.",
-      "auto_fails": [
-        "junk_imagery: mid5 and payoff@-0.4: the crop sits on the two other competitors (red shirt and #25), and Joey Chestnut (#26, far right) is cut out of frame at the moment the timer hits 0:00.",
-        "unreadable: hook@0.3 to mid4: our line is printed directly over the broadcast's gold countdown timer ('0:32', '0:24', '0:05'). In mid1 'The final countdown' covers the timer's digits."
-      ],
-      "problems": [
-        "Our caption overlaps the broadcast countdown graphic from hook through mid4.",
-        "The final wide shots (mid5, payoff) crop out Joey Chestnut, the subject.",
-        "The 35-beignet total is never shown or revealed; the payoff doesn't land.",
-        "mid1 cuts to a different competitor with no context."
-      ],
-      "fixes": [
-        "Place our line in clear space above or below the broadcast timer.",
-        "Reframe the closing wide shot on Joey's table (right side).",
-        "End on the count or result reveal (score board, 35) instead of a cut at the 0:00 buzzer."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 109
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 11,
-        "failure_class": "crop_misses_subject_and_no_payoff",
-        "visible_evidence": "payoff@-1.8 / -0.4: a wide shot cropped to the left table. Joey (#26) is cut out at the right edge, the score panel is cut off ('6' in red at the left edge), and the 35-beignet total is never shown.",
-        "root_cause": "The vertical crop stays centred on the left half of a wide arena shot, and the clip ends at the buzzer before the result or count is revealed.",
-        "repair_goal": "Reframe the closing wide shot on Joey (right table), or end on a shot that shows his final count or win. Move our caption above or below the broadcast timer so it never overlaps the source graphic."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.029,
-        "effective_fps": 23.3,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.29,
-        "max_dup_at_s": 33.25,
-        "duration_s": 36.21
-      },
-      "fingerprint": "?|junk_imagery+unreadable|crop_misses_subject_and_no_payoff"
-    },
-    {
-      "ts": "2026-12-03T15:20:26+00:00",
-      "slug": "sports_paul_mills_t_quality_we",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The footage is clean and correct, but 'hunting nines' leaves out the dating joke, so the hook is flat and the payoff only half lands.",
-      "auto_fails": [],
-      "problems": [
-        "The hook line 'Paul Mills on hunting nines' leaves out the dating comparison that makes the clip funny.",
-        "The opening frames (hook@0.3) show him looking down at his notes, with no energy.",
-        "The 'girlfriends / no such thing as a 10' punchline does not appear in any sampled frame. The end shows 'HUNTING NINES,' again at payoff@-1.8, and it is unclear whether the joke lands before the cut.",
-        "Dark letterbox at the top and a blurred band at the bottom waste about 25% of the frame."
-      ],
-      "fixes": [
-        "Rewrite the line to state the joke: 'Coach: there's no such thing as a 10 \u2014 on the court or in dating \ud83d\ude02'.",
-        "Trim the start so the clip opens mid-gesture, or on the 'no such thing as a 10' line.",
-        "Make sure the girlfriend line plays in full, with a punch-in on his laugh as the ending.",
-        "Scale the footage to fill more of the vertical frame."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 57
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook_context",
-        "visible_evidence": "From hook@0.3 to hook@2.2 we see a coach looking down at a press table with the captions 'WE TALK ABOUT' and 'HUNTING NINES AND'. The dating joke that makes this funny is not on screen in any frame sampled before payoff@-1.8, which reads 'HUNTING NINES,' again.",
-        "root_cause": "The on-screen line 'hunting nines' means nothing to a stranger without the girlfriend comparison. The clip starts on him reading notes and gives no reason to stay in the first 2 seconds, and none of the sampled frames show the girlfriend punchline clearly landing.",
-        "repair_goal": "Change the line so it carries the joke, for example 'Coach says there's no such thing as a 10 \u2014 in basketball OR dating \ud83d\ude02'. Open on his grin or gesture rather than the downward look, and make sure the 'girlfriends' line and his laugh are on screen with a punch-in before the end."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.233,
-        "effective_fps": 18.4,
-        "max_dup_run": 20,
-        "measured": true,
-        "frozen_ratio": 0.099,
-        "frozen_fps": 21.6,
-        "max_frozen_run": 10,
-        "judder_ratio": 0.011,
-        "judder_fps": 23.7,
-        "held_s": 2.25,
-        "max_dup_at_s": 11.0,
-        "duration_s": 18.96
-      },
-      "fingerprint": "?|-|weak_hook_context"
-    },
-    {
-      "ts": "2026-12-03T15:57:10+00:00",
-      "slug": "sports_israel_adesanya_nny_physique",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 2
-      },
-      "one_line": "The right person is correctly framed saying a fun quote, but it's a 32s static podcast split-screen that buries its punchline and never shows the physique it's about.",
-      "auto_fails": [],
-      "problems": [
-        "Hook is the interviewer's 'WAS IT VANITY?' question over a static face. The best line ('coiled steel') arrives at ~13s.",
-        "Half the frame is the listener (interviewer webcam) for the whole clip, which halves the space the subject gets.",
-        "The claimed physique is never shown, so the moment is told and never seen.",
-        "No zooms or sound hits on the reaction. The cut has none of the repost-channel energy the format calls for.",
-        "The source's burned-in word captions stack right on top of our hook line and crowd the middle of the frame."
-      ],
-      "fixes": [
-        "Trim to open on 'I stand on one leg... my leg looks like coiled steel' and punch in on Adesanya.",
-        "Crop to Adesanya alone (or give him about two-thirds of the frame) instead of a 50/50 split with the listener.",
-        "Cut in 2\u20133s of his current lean physique if a fight-week or training clip exists.",
-        "Move our line lower or higher so it doesn't stack against the source captions."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 97
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3\u2013hook@2.2 show a static talking head with a frown, the interviewer below, and the source caption 'WAS IT VANITY?'. Nothing visual happens to make a stranger stay, and the physique he is talking about is never shown.",
-        "root_cause": "The cut opens on the interviewer's question instead of Adesanya's quotable punchline ('stand on one leg... my leg looks like coiled steel'). The body he is describing never appears on screen.",
-        "repair_goal": "Open on the 'COILED STEEL' line (around mid2, t\u224813s) with a punch-in on Adesanya. If available, cut in a few seconds of his current lean physique (weigh-in or training footage) so the claim is SHOWN. Our line could be tightened into a quote-hook."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.28,
-        "effective_fps": 17.3,
-        "max_dup_run": 13,
-        "measured": true,
-        "frozen_ratio": 0.112,
-        "frozen_fps": 21.3,
-        "max_frozen_run": 9,
-        "judder_ratio": 0.066,
-        "judder_fps": 22.4,
-        "held_s": 2.79,
-        "max_dup_at_s": 14.0,
-        "duration_s": 32.33
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
-    {
-      "ts": "2026-12-03T16:01:55+00:00",
-      "slug": "sports_israel_adesanya_nny_physique",
-      "score": 57,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 2
-      },
-      "one_line": "",
-      "auto_fails": [],
-      "problems": [],
-      "fixes": [],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 77
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid3",
-        "index": 3,
-        "failure_class": "static_talking_head_bad_crop",
-        "visible_evidence": "From mid0 to payoff@-0.4 the frame is a stacked video-call grab. The top half is Adesanya with a headphone sliver on the right. The bottom half is the host with a sliver of Adesanya's panel on the left edge. Our line sits across the host's mouth. Nothing changes but the faces, and the 'coiled steel'",
-        "root_cause": "The source is a Zoom-style podcast layout. It was cropped as two halves of a grid, not reframed on the speaker, and no move or cut-in was added at the reaction.",
-        "repair_goal": "Reframe the top half cleanly on Adesanya without the neighbouring panel slivers. Give the host's laugh at mid1/mid4 a clean crop or a punch-in with a sound hit. Move our line off the host's mouth into a clear band. If footage of his current physique exists, cut it in for the 'coiled steel' line."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.282,
-        "effective_fps": 17.2,
-        "max_dup_run": 11,
-        "measured": true,
-        "frozen_ratio": 0.136,
-        "frozen_fps": 20.7,
-        "max_frozen_run": 9,
-        "judder_ratio": 0.087,
-        "judder_fps": 21.9,
-        "held_s": 1.46,
-        "max_dup_at_s": 10.17,
-        "duration_s": 25.79
-      },
-      "fingerprint": "?|-|static_talking_head_bad_crop"
-    },
     {
       "ts": "2026-12-03T16:20:10+00:00",
       "slug": "sports_bryce_young_ut_the_field",
@@ -4281,11 +3677,620 @@
         "duration_s": 32.33
       },
       "fingerprint": "?|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-05T11:45:30+00:00",
+      "slug": "sports_josh_hart_runson_would",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "About ten seconds of unrelated college basketball footage is spliced into a Hart/Brunson podcast clip, and the podcast itself is a small wide shot over a static photo, so the moment never lands.",
+      "auto_fails": [
+        "junk_imagery: mid1 (t=10.18s) and mid2 (t=17.86s) cut to unrelated college basketball footage (Boston College game, a player diving on the floor) with nothing to do with Hart or Brunson. The whole video is also a repost layout: the podcast plays in the top half over a still photo of the two couples.",
+        "unreadable: mid1 (t=10.18s): the inserted clip's own caption \"HOW MANY PLAY.. / ..VE FOR THE BA..\" is cut off at both frame edges and can't be read."
+      ],
+      "problems": [
+        "mid1 and mid2: unrelated Boston College basketball footage with a cut-off foreign caption breaks the story.",
+        "The hook frames show the older podcast host holding a football, not Hart or Brunson, so a stranger doesn't know who is talking.",
+        "Repost layout: the top half is video and the bottom half is a static photo of the couples for the whole runtime.",
+        "mid3, mid4, mid5 and the payoff are tiny wide shots with no zoom on whoever is speaking or reacting. The 'Brunson fires back' payoff is not visible."
+      ],
+      "fixes": [
+        "Trim the source to the podcast exchange only and remove the basketball insert.",
+        "Crop to full frame on the speaker: Hart when he delivers the line, Brunson when he responds.",
+        "Drop the static couples photo, or show it for a few seconds only when the wives are mentioned.",
+        "Open on Hart saying the line so the first two seconds carry the joke."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 129
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid1",
+        "index": 1,
+        "failure_class": "junk_imagery",
+        "visible_evidence": "mid1 and mid2 show unrelated college basketball footage with a cropped \"HOW MANY PLAY...\" caption. That is roughly 8 to 18 seconds of the cut with no Hart or Brunson in it.",
+        "root_cause": "The source Reddit video was a repost compilation, either with another clip spliced in or with the cutter's segment window running into unrelated footage. The edit took the whole source without checking each segment against the subject.",
+        "repair_goal": "Cut only the podcast span where Hart answers the swap-lives question and Brunson fires back. Drop the basketball insert entirely, and crop the podcast to full frame on whoever is speaking instead of the top half over a static photo."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.515,
+        "effective_fps": 11.6,
+        "max_dup_run": 55,
+        "measured": true,
+        "frozen_ratio": 0.232,
+        "frozen_fps": 18.4,
+        "max_frozen_run": 34,
+        "judder_ratio": 0.022,
+        "judder_fps": 23.5,
+        "held_s": 19.29,
+        "max_dup_at_s": 36.79,
+        "duration_s": 42.92
+      },
+      "fingerprint": "?|junk_imagery+unreadable|junk_imagery"
+    },
+    {
+      "ts": "2026-12-05T11:49:53+00:00",
+      "slug": "sports_josh_hart_runson_would",
+      "score": 53,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appears, and the joke never lands for a stranger.",
+      "auto_fails": [
+        "junk_imagery: mid0 (t=2.50s) cuts to an unrelated college basketball game (orange vs white jerseys) that is neither Hart nor Brunson. The whole video is also a restream of someone else's edit: a static red-carpet photo fills the bottom half of every frame and the source's own word captions are baked in. In mid2-payoff the wide shot keeps Hart cut off at the right edge, and the face we watch is the guest's."
+      ],
+      "problems": [
+        "mid0: unrelated college basketball footage with neither player in it",
+        "Every frame: the bottom half is a static red-carpet photo carried over from the source edit",
+        "The source's burned-in captions are kept, and our line sits right under them",
+        "mid2-payoff: the wide shot cuts Hart off at the right edge and centres the guest",
+        "Brunson's promised 'fires right back' is never shown; the payoff is unclear"
+      ],
+      "fixes": [
+        "Source the original podcast clip rather than a repost edit",
+        "Crop full frame to the speaker, Hart, when he delivers the line",
+        "Remove the unrelated B-roll and the static photo",
+        "Show Brunson's response or drop the claim from the title and segments",
+        "Place our line clear of any burned-in captions"
+      ],
+      "motion": {
+        "longest_static_s": 0.33,
+        "static_at_s": 5.0,
+        "dark_fraction": 0.0,
+        "sampled": 95
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid0",
+        "index": 4,
+        "failure_class": "wrong_footage_restream",
+        "visible_evidence": "mid0 shows an unrelated college basketball possession. Every frame stacks a static red-carpet photo under the podcast and keeps the source's own captions. Brunson never appears, so his promised 'fires right back' is never shown, and from mid2 to the end the frame centres on the guest while Hart sits",
+        "root_cause": "We captured an already-edited repost (podcast over a still photo, with B-roll and burned-in captions) instead of the original podcast footage, then laid our line over it.",
+        "repair_goal": "Find the original Roommates Show clip and crop it to whoever is speaking, Hart on his line. Drop the unrelated college footage and the static photo, include Brunson's actual response or don't claim it, and place our single line where the source has no captions."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.516,
+        "effective_fps": 11.6,
+        "max_dup_run": 30,
+        "measured": true,
+        "frozen_ratio": 0.239,
+        "frozen_fps": 18.3,
+        "max_frozen_run": 26,
+        "judder_ratio": 0.035,
+        "judder_fps": 23.1,
+        "held_s": 12.04,
+        "max_dup_at_s": 15.0,
+        "duration_s": 31.75
+      },
+      "fingerprint": "?|junk_imagery|wrong_footage_restream"
+    },
+    {
+      "ts": "2026-12-05T11:55:55+00:00",
+      "slug": "sports_jontay_porter_e_first_time",
+      "score": 78,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 2
+      },
+      "one_line": "A strong, well-framed confession clip where the 'so sick... vomit' line lands, but it ends on blurry cropped b-roll instead of the punch.",
+      "auto_fails": [],
+      "problems": [
+        "mid5/payoff@-1.8: the source's 'MARCH 20TH, 20..' title card is cut off at both frame edges by the vertical crop",
+        "The ending b-roll is low-res, grey-scale and shows a player who is not clearly Porter, so it dilutes the payoff",
+        "Our hook line disappears during the b-roll stretch",
+        "The hook's first 2s are a talking head saying 'go back to / they see an', so the reason to stay rests entirely on our line"
+      ],
+      "fixes": [
+        "End the clip on the 'I had stooped' / 'vomit' beat (about 22s)",
+        "Cut the b-roll tail, or letterbox it so the date card reads in full",
+        "Add a punch-in and sound hit on 'VOMIT.' at mid3 to sharpen the reaction moment"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 87
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 10,
+        "failure_class": "weak_payoff_crop",
+        "visible_evidence": "payoff@-1.8 and mid5: blurry grey-scale upscaled game b-roll. The source title 'RCH 20TH, 20' is cut off on both sides, our line disappears, and a headbanded player who is not clearly Porter fills the frame. It then cuts back to Porter smiling at payoff@-0.4.",
+        "root_cause": "The source clip's documentary b-roll tail was kept and center-cropped from a horizontal frame. That cuts off its title card, and the clip ends on filler after the confession has already landed.",
+        "repair_goal": "Trim the cut so it ends on 'I had stooped...' or the 'vomit' line (about mid3 to mid4). Drop the low-res b-roll tail with the cropped date card, or show it full-width with the graphic intact."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.203,
+        "effective_fps": 19.1,
+        "max_dup_run": 12,
+        "measured": true,
+        "frozen_ratio": 0.12,
+        "frozen_fps": 21.1,
+        "max_frozen_run": 8,
+        "judder_ratio": 0.081,
+        "judder_fps": 22.1,
+        "held_s": 1.29,
+        "max_dup_at_s": 4.25,
+        "duration_s": 28.92
+      },
+      "fingerprint": "?|-|weak_payoff_crop"
+    },
+    {
+      "ts": "2026-12-05T12:11:55+00:00",
+      "slug": "sports_ian_garry__white_spoke",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "This is a sloppy recrop of another channel's split-screen: a frozen Dana still on top, stray panel slivers at the edges, and the source's captions stacked on ours. Dana's actual remark is never shown, so the moment doesn't land.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 through payoff@-0.4: this is someone else's split-screen edit cropped wrong. Slivers of other panels show at both edges, a stranger's face is cut at the top right in hook@0.3 and mid2, and a dark panel edge runs down the left of the bottom half. The top half is a frozen still of Dana smiling that never changes across 30 seconds."
+      ],
+      "problems": [
+        "The top half is the same frozen frame of Dana from hook@0.3 to payoff@-0.4, so it's a still photo, not footage.",
+        "Slivers of other panels and a cut-off stranger's face show at the right and left edges (hook@0.3, mid2, mid5): the crop is wrong.",
+        "The source's burned-in word captions sit right above our line, so two caption tracks compete (mid1-mid5).",
+        "The video never shows or quotes what Dana said, so a stranger has no context for Garry's objection.",
+        "The fight clip at mid0 is letterboxed with blurred bars and appears only briefly, with no tie to the claim."
+      ],
+      "fixes": [
+        "Source the original Garry interview and crop full frame on him, with no third-party captions.",
+        "Add the clip of Dana's actual comment first as the setup, then Garry's answer as the payoff.",
+        "Remove the frozen-still composite and the stray edge panels.",
+        "End on Garry's strongest line ('why speak negatively about your own fighters') rather than mid-sentence."
+      ],
+      "motion": {
+        "longest_static_s": 0.67,
+        "static_at_s": 10.0,
+        "dark_fraction": 0.0,
+        "sampled": 104
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "seg0",
+        "index": 0,
+        "failure_class": "restream_bad_crop",
+        "visible_evidence": "mid1-mid5: the top half is the same frozen frame of Dana smiling. Fragments of neighbouring panels show at the right and left edges. A second set of burned-in captions from the source edit stacks on top of our line.",
+        "root_cause": "The capture took a repost channel's split-screen composite instead of the original Garry interview. It was cropped at the wrong width, so stray panel edges show and the frozen Dana photo is kept.",
+        "repair_goal": "Cut from the original Garry interview footage, full frame and centred on him, with no source captions. If Dana is shown, use real footage of him making the comments Garry is answering. Remove the stray panel slivers and keep only our single line."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.343,
+        "effective_fps": 15.8,
+        "max_dup_run": 45,
+        "measured": true,
+        "frozen_ratio": 0.127,
+        "frozen_fps": 21.0,
+        "max_frozen_run": 45,
+        "judder_ratio": 0.013,
+        "judder_fps": 23.7,
+        "held_s": 8.21,
+        "max_dup_at_s": 9.17,
+        "duration_s": 34.58
+      },
+      "fingerprint": "?|junk_imagery|restream_bad_crop"
+    },
+    {
+      "ts": "2026-12-05T12:15:22+00:00",
+      "slug": "sports_manhattan_and_fairfield_anhattan_",
+      "score": 83,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "Real brawl footage hooks hard in the first two seconds, but the clip ends on aftermath and a letterboxed wide shot, without showing the ejections or the dunk that started it.",
+      "auto_fails": [],
+      "problems": [
+        "The dunk attempt named in the title is never shown",
+        "The 'Nine ejections' claim is not shown: no ref call and no players sent off",
+        "The final shot (payoff@-0.4) is letterboxed small into the middle third with blurred bands",
+        "mid2 and mid3 spend about 13s on a downed player, partly blocked by a staff member's legs",
+        "The ESPN scorebug is clipped at the right edge ('5(' in every frame)"
+      ],
+      "fixes": [
+        "Open on the dunk foul if the source has it, so the cause is clear",
+        "End on the ejection moment, shown full frame instead of letterboxed",
+        "Trim the downed-player stretch (mid2-mid3) and cut to the benches clearing or the ref signalling",
+        "Reframe the crop so the scorebug is not cut off at the right edge"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 111
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "seg4",
+        "index": 4,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "mid4 to payoff@-0.4: after the brawl, the clip ends on a player walking off and a small letterboxed wide shot of the Fairfield bench, with the on-screen line 'Nine ejections'. No ejection call, referee signal or players leaving is shown, and the dunk foul that started it never appears.",
+        "root_cause": "The source clip starts mid-scuffle and ends on aftermath, so neither the cause the title promises (the dunk) nor the ejections in the line are on screen. The last shot is shrunk into a letterbox.",
+        "repair_goal": "End on a shot that shows the ejection (a ref signalling, or players being sent to the locker room), shown full frame. If the source has the dunk foul, open on it so the cause lands."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.001,
+        "effective_fps": 24.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 14.5,
+        "duration_s": 36.96
+      },
+      "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-05T12:18:12+00:00",
+      "slug": "sports_mookie_betts_came_back_to",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A clean, clearly sourced moment: Fenway and the Red Sox dugout give Mookie a standing ovation. The emotion lands, but the hook opens quietly.",
+      "auto_fails": [],
+      "problems": [
+        "The hook opens on Betts bent over at the plate, a calm shot, and the biggest shots (the helmet wave, the dugout clapping) come 8 to 14 seconds in.",
+        "A stray transcript word ('THE') floats above the on-screen line in the opening frames.",
+        "The blurred letterbox bars at the top and bottom show this is a re-edit of a landscape source."
+      ],
+      "fixes": [
+        "Open on the helmet-raise shot or a wide shot of the standing crowd, then cut back to the tip of the cap.",
+        "Drop the single-word transcript captions when they are filler ('THE'), or keep only the meaningful 'THANK YOU.'"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 99
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "soft_hook",
+        "visible_evidence": "At hook@0.3 to hook@2.2 Betts is bent over at the plate on the right edge with the crowd behind him. The standing ovation reads, but it is a calm opening and the stray caption word 'THE' sits over his bat.",
+        "root_cause": "The cut opens on the tip of the cap and only reaches the big emotional shots (the dugout clapping, Betts waving his helmet) around 8 to 14 seconds in.",
+        "repair_goal": "Open on the widest shot of the standing crowd, or on Betts raising his helmet (mid3), so the ovation lands in the first second. Then cut to the tip of the cap."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 32.96
+      },
+      "fingerprint": "?|-|soft_hook"
+    },
+    {
+      "ts": "2026-12-05T12:27:32+00:00",
+      "slug": "sports_cro_cop_kes_me_happy",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The emotional quote is real and lands, but the first 2.5s are a podcast set with the speaker cut off on a TV, and the rest is one static webcam head with no zooms or hits.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3-mid0: the opening ~2.5s sits on a podcast set (moai statue, wrestler toy, Money in the Bank case) while Cro Cop is a cut-off sliver on a TV in the top-right corner. The speaker is half out of frame and the crop shows background where he should be.",
+        "unreadable: mid2: our hook line 'Cro Cop answers critics of his comeback at 52' sits on top of the footage's own lower-third name graphic (a 'MIRKO CRO COP' plate and @CROCOP1009), so the two texts collide."
+      ],
+      "problems": [
+        "hook@0.3-mid0: the opening crop shows a moai statue and toys while Cro Cop is a sliver on a TV at the right edge, so a stranger swipes before seeing who is talking.",
+        "mid2: our on-screen line overlaps the source's own name graphic (@CROCOP1009).",
+        "mid1-payoff: about 37s of one unchanging webcam framing with no punch-ins or sound hits on 'disgusting', 'lunatic' or 'my blood, my pain'.",
+        "A blurred duplicate strip fills the bottom ~15% of the frame, which looks cheap.",
+        "Payoff@-0.4 ends mid-list on 'MY PAIN,' and the clip may not reach 'my decision' as a closing beat."
+      ],
+      "fixes": [
+        "Trim the host's question and start on Cro Cop's face, or crop to the TV inset so he is centered from the first frame.",
+        "Move our line up or down so it clears the source's lower-third plate during that stretch.",
+        "Add punch-in zooms with a boom on 'disgusting' / 'lunatic' and on 'my sweat, my blood, my pain, my decision'.",
+        "Fill the frame with the footage (scale up) instead of padding the bottom with a blurred echo strip.",
+        "End the cut on 'my decision' so the payoff lands as the last word."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 121
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "bad_crop_speaker_cut_off",
+        "visible_evidence": "hook@0.3, hook@1.5 and mid0 all frame the studio set: a moai statue in the center, a toy on the shelf, and Cro Cop only as a partial face on a TV screen cut off at the right edge.",
+        "root_cause": "The 9:16 crop is centered on the host's studio set instead of the TV inset that shows the speaker, and the clip starts on the host's question instead of Cro Cop.",
+        "repair_goal": "Start the cut at the first frame where Cro Cop himself fills the frame (around 2.5s, as in mid1), or crop tightly to the TV inset so his face is centered from frame one. Open on his angriest line ('it's really disgusting, like I'm some lunatic') so the first two seconds carry the fury."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.084,
+        "effective_fps": 22.0,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.026,
+        "frozen_fps": 23.4,
+        "max_frozen_run": 3,
+        "judder_ratio": 0.011,
+        "judder_fps": 23.7,
+        "held_s": 0.0,
+        "max_dup_at_s": 1.04,
+        "duration_s": 40.17
+      },
+      "fingerprint": "?|junk_imagery+unreadable|bad_crop_speaker_cut_off"
+    },
+    {
+      "ts": "2026-12-05T12:30:12+00:00",
+      "slug": "sports_cro_cop_kes_me_happy",
+      "score": 74,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "The body is a strong, well-framed Cro Cop rant that lands, but the first 2.5s show an empty studio set with the speaker cropped off the edge of a TV.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3-hook@2.2: the crop sits on an empty studio set (a moai statue, a toy figure, a Money in the Bank case) while the interviewer's question plays. Cro Cop is a sliver of headphones at the right edge of the TV, so the person who matters is out of frame for the whole opening."
+      ],
+      "problems": [
+        "hook@0.3-hook@2.2: the vertical crop sits on studio decor (moai statue, toy, briefcase) while Cro Cop is cut off at the right edge of the wall TV",
+        "The opening seconds are the interviewer's question over an empty set, which gives a scroller no reason to stay",
+        "mid3 caption has a small slash/glitch artifact between 'HEALTHY' and 'JUDGMENT'"
+      ],
+      "fixes": [
+        "Trim the clip to start at Cro Cop's face-cam (about t=2.5s, mid0 framing), or reframe the hook crop onto the TV feed so he is centred",
+        "Open on his strongest line ('it's really disgusting, like I'm some lunatic') so the first two seconds are him reacting",
+        "Fix the caption renderer's artifact in 'HEALTHY JUDGMENT'"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 112
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "crop_misses_subject",
+        "visible_evidence": "hook@0.3-hook@2.2 show an empty podcast studio (moai statue, toy, briefcase), with Cro Cop's video feed cut off at the right edge of a wall TV behind them.",
+        "root_cause": "The clip opens on the host's set during the interviewer's question, and the vertical crop centres on the decor instead of the TV feed showing Cro Cop.",
+        "repair_goal": "Start the cut on Cro Cop's own face-cam (the mid0 framing) or crop tight onto the TV feed so he fills the frame from frame one. Cut or trim the interviewer's 'coming back?' preamble so the first two seconds are Cro Cop talking."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.078,
+        "effective_fps": 22.1,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.029,
+        "frozen_fps": 23.3,
+        "max_frozen_run": 3,
+        "judder_ratio": 0.01,
+        "judder_fps": 23.8,
+        "held_s": 0.0,
+        "max_dup_at_s": 1.04,
+        "duration_s": 37.25
+      },
+      "fingerprint": "?|junk_imagery|crop_misses_subject"
+    },
+    {
+      "ts": "2026-12-05T12:35:44+00:00",
+      "slug": "sports_cro_cop_kes_me_happy",
+      "score": 70,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The crop is clean and the footage is the real man, but it is 41 seconds of one static webcam talking head with no stakes in the line and no editing beats, so a stranger has little reason to stay.",
+      "auto_fails": [],
+      "problems": [
+        "The hook opens on 'I WAS ABSENT' / 'AND,', a mid-sentence fragment with no punch.",
+        "Our on-screen line never says it is about a comeback at 52, so a stranger can't tell what the headlines said.",
+        "One unbroken webcam shot for 41s: no punch-ins, sound hits or second line at the turn.",
+        "The payoff 'my blood, my pain' lands softly at the very end, with no build toward it."
+      ],
+      "fixes": [
+        "Cold-open on 'like I'm some lunatic' or 'it's my decision'.",
+        "Rewrite the line to carry the stakes: '52-year-old Cro Cop fires back at critics of his comeback'.",
+        "Add punch-in moves with boom hits on 'disgusting', 'decision', 'blood' and 'pain', plus a second line at the turn.",
+        "Trim to about 25s around the strongest quotes."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 124
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "weak_hook_static_talking_head",
+        "visible_evidence": "hook@0.3 to hook@2.2 is the same close-up webcam face with the captions 'I WAS ABSENT' and 'AND,'. That fragment doesn't land, and the frames never say it is about a comeback at 52.",
+        "root_cause": "The cut opens mid-thought instead of on his sharpest line, and our on-screen text never says what the headlines claim (that he is too old or not sane to fight at 52).",
+        "repair_goal": "Open on the strongest quote ('like I'm some lunatic' or 'my sweat, my blood'). Make the line state the stakes, for example 'Cro Cop, 52, on critics calling him crazy for fighting again'. Add punch-ins with sound hits on 'disgusting', 'blood' and 'pain'."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.066,
+        "effective_fps": 22.4,
+        "max_dup_run": 5,
+        "measured": true,
+        "frozen_ratio": 0.023,
+        "frozen_fps": 23.4,
+        "max_frozen_run": 5,
+        "judder_ratio": 0.007,
+        "judder_fps": 23.8,
+        "held_s": 0.17,
+        "max_dup_at_s": 5.54,
+        "duration_s": 41.42
+      },
+      "fingerprint": "?|-|weak_hook_static_talking_head"
     }
   ],
   "showrunner_recurrence": {
     "?|-|weak_hook": {
-      "count": 8,
+      "count": 7,
       "days": [
         "2026-12-03",
         "2026-12-04",
@@ -4300,7 +4305,7 @@
       ]
     },
     "?|-|weak_payoff": {
-      "count": 4,
+      "count": 5,
       "days": [
         "2026-12-04",
         "2026-12-05"
@@ -4312,19 +4317,6 @@
         "2026-12-04"
       ]
     },
-    "?|-|payoff_not_shown": {
-      "count": 2,
-      "days": [
-        "2026-12-03",
-        "2026-12-04"
-      ]
-    },
-    "?|junk_imagery+unreadable|crop_misses_subject_and_no_payoff": {
-      "count": 2,
-      "days": [
-        "2026-12-03"
-      ]
-    },
     "?|empty_void+junk_imagery|junk_imagery": {
       "count": 2,
       "days": [
@@ -4332,43 +4324,14 @@
         "2026-12-04"
       ]
     },
-    "?|dead_air+junk_imagery|missing_payoff": {
-      "count": 1,
+    "?|junk_imagery+unreadable|junk_imagery": {
+      "count": 2,
       "days": [
-        "2026-12-03"
-      ]
-    },
-    "?|junk_imagery|wrong_subject_and_unshown_payoff": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
-      ]
-    },
-    "?|junk_imagery+unreadable|crop_misses_speaker_and_caption_collision": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
-      ]
-    },
-    "?|-|weak_hook_context": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
-      ]
-    },
-    "?|-|static_talking_head_bad_crop": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
+        "2026-12-03",
+        "2026-12-05"
       ]
     },
     "?|empty_void|empty_void": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
-      ]
-    },
-    "?|junk_imagery+unreadable|junk_imagery": {
       "count": 1,
       "days": [
         "2026-12-03"
@@ -4494,6 +4457,12 @@
         "2026-12-04"
       ]
     },
+    "?|-|payoff_not_shown": {
+      "count": 1,
+      "days": [
+        "2026-12-04"
+      ]
+    },
     "?|junk_imagery|crop_misses_speaker": {
       "count": 1,
       "days": [
@@ -4535,11 +4504,53 @@
       "days": [
         "2026-12-05"
       ]
+    },
+    "?|junk_imagery|wrong_footage_restream": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|-|weak_payoff_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|junk_imagery|restream_bad_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|-|soft_hook": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|junk_imagery+unreadable|bad_crop_speaker_cut_off": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|junk_imagery|crop_misses_subject": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
+    },
+    "?|-|weak_hook_static_talking_head": {
+      "count": 1,
+      "days": [
+        "2026-12-05"
+      ]
     }
   },
   "recent_commits": [
-    "b2da25d 2026-12-05 doctor: close twelve shipped in_progress findings; reconcile them from main automatically (#822)",
-    "b833a58 2026-12-05 claim: mailbox verdicts 2026-12-05T07:02Z [skip ci]"
+    "a40093d 2026-12-05 claim: mailbox verdicts 2026-12-05T13:48Z [skip ci]",
+    "6a6c91b 2026-12-05 third: analytics [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4554,10 +4565,10 @@
         "2026-12-02": 5,
         "2026-12-03": 4,
         "2026-12-04": 6,
-        "2026-12-05": 2
+        "2026-12-05": 6
       },
-      "total_posted": 628,
-      "attempted": 628,
+      "total_posted": 632,
+      "attempted": 632,
       "rejected_or_pending": 0
     },
     "explainer": {
@@ -4591,11 +4602,12 @@
         "2026-12-02": 7,
         "2026-12-03": 7,
         "2026-12-04": 5,
-        "2026-12-05": 2
+        "2026-12-05": 5,
+        "2026-12-06": 3
       },
-      "total_posted": 657,
-      "attempted": 1714,
-      "rejected_or_pending": 1057
+      "total_posted": 663,
+      "attempted": 1731,
+      "rejected_or_pending": 1068
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4644,28 +4656,28 @@
       "top_by_vph": [
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 6.21,
-          "views": 148
+          "vph": 3.93,
+          "views": 164
         },
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 2.07,
-          "views": 729
+          "vph": 2.0,
+          "views": 739
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 1.04,
-          "views": 20
-        },
-        {
-          "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly ",
-          "vph": 0.59,
-          "views": 52
+          "vph": 0.97,
+          "views": 36
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.58,
-          "views": 67
+          "vph": 0.66,
+          "views": 88
+        },
+        {
+          "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly ",
+          "vph": 0.51,
+          "views": 54
         }
       ],
       "full_data": "state/analytics_third/latest.json"
