@@ -360,3 +360,31 @@ def test_daily_frame_cache_reads_previous_ship_runs_on_the_same_branch(monkeypat
     assert rp.find_reuse("owner/project", "42", {1: KEYS[1]}, workflow="data3d_ship.yml",
                          branch="codex/daily") == {1: ("41", KEYS[1])}
     assert requests[0].endswith("/data3d_ship.yml/runs?per_page=40&branch=codex%2Fdaily")
+
+
+def test_a_shot_missing_one_part_copies_the_rest_and_renders_only_the_lost_part_smaller(monkeypatch):
+    """Yellowstone 2026-12-05: one steam part of 22 outran the job's 300 minutes; the 21 beside it must not be lost"""
+    k = KEYS[3]
+    names = [rp.artifact(3, k, i, 4) for i in (0, 1, 3)] + [rp.artifact(3, KEYS[2], 2, 4)]
+    p, have = rp.partial(names, 3, k)
+    assert p == 4 and sorted(have) == [0, 1, 3] and rp.partial(names, 5, KEYS[5]) is None
+    m = rp.plan(W, KEYS, 80, {}, {3: (111, k, p, have)})
+    total = rp.clock.total(W)
+    assert _frames(m) == list(range(1, total + 1)), "every frame once: no gap, no overlap"
+    mine = [x for x in m if x["shot"] == 3]
+    copied = [x for x in mine if x["reuse_run"]]
+    assert sorted(x["artifact"] for x in copied) == sorted(have.values())
+    assert all(x["pattern"] == x["artifact"] for x in copied), "a copy takes exactly its own part, nothing else"
+    new = [x for x in mine if not x["reuse_run"]]
+    _, _, g0, nf = rp.clock.span(W, 3)
+    assert sorted(f for x in new for f in range(x["a"], x["b"] + 1)) == list(range(g0 + 2 * nf // 4 + 1, g0 + 3 * nf // 4 + 1))
+    assert len(new) == rp.SPLIT and all(x["parts"] == 4 * rp.SPLIT for x in new), "the lost part renders as smaller parts"
+    assert len({x["artifact"] for x in m}) == len(m)
+    assert m[len(m) - len(copied):] == copied, "the copies last"
+
+    def fake_gh(path, jq, pages=False):
+        return ["42", "41"] if "/workflows/" in path else names
+    monkeypatch.setattr(rp, "_gh", fake_gh)
+    got = {}
+    assert rp.find_reuse("o/p", "42", {3: k}, workflow="data3d_ship.yml", parts_out=got) == {}
+    assert got == {3: ("41", k, 4, have)}

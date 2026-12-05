@@ -44,6 +44,7 @@ RECORDS = {"judge_rounds.md", "notes_ledger.json", "preflight.json", "judged.jso
 KEY_LEN = 16
 MIN_FRAMES = 4           # a part shorter than this spends more on building the scene than it saves
 MANUAL = "manual"        # frames taken on a session's word (reuse_run=): never a hex key, so never found by key
+SPLIT = 4                # a part an earlier run lost is rendered again as this many smaller parts (see partial)
 
 
 def _sha(b):
@@ -158,13 +159,34 @@ def holds(names, shot, key):
     return any(p > 0 and have == set(range(p)) for p, have in got.items())
 
 
-def plan(windows, keys, parts=PARTS, reuse=None):
+def partial(names, shot, key):
+    """(parts, {part: artifact}) for the most complete set of this shot's parts these names carry under this key, or
+    None. Yellowstone 2026-12-05 (run 47466334853): one part of 22 of a steam shot ran past the job's 300 minutes and
+    was cancelled, and the 21 parts beside it, 40 hours of runner time, could only be thrown away with it, because a run
+    held a shot only when it held all of it. Now a later run under the same key copies the parts that exist and renders
+    only the lost one, cut SPLIT ways so a part that outran the limit once does not outrun it again."""
+    got = {}
+    for nm in names:
+        m = re.fullmatch(rf"frames-s{shot}-{re.escape(key)}-p(\d+)of(\d+)", nm)
+        if m:
+            got.setdefault(int(m.group(2)), {})[int(m.group(1))] = nm
+    got = {p: have for p, have in got.items() if p > 0 and have}
+    if not got:
+        return None
+    p = max(got, key=lambda q: (len(got[q]) / q, -q))
+    return p, got[p]
+
+
+def plan(windows, keys, parts=PARTS, reuse=None, part_reuse=None):
     """the frames matrix. windows: the narration's; keys {shot: key}; reuse {shot: (run id, key or MANUAL)} for the
-    shots that are copied. Every frame of the video is in exactly one entry. The entries that render come first, one
-    part of each shot in turn (a costly stretch is spread over the queue, not bunched at its end); the copies last"""
+    shots that are copied; part_reuse {shot: (run, key, parts, {part: artifact})} for a shot an earlier run holds only
+    some parts of: those are copied one by one and each missing part is rendered as SPLIT smaller parts. Every frame of
+    the video is in exactly one entry. The entries that render come first, one part of each shot in turn (a costly
+    stretch is spread over the queue, not bunched at its end); the copies last"""
     reuse = reuse or {}
+    part_reuse = {n: v for n, v in (part_reuse or {}).items() if n not in reuse}
     span = {n: clock.span(windows, n) for n in range(1, len(windows) + 1)}
-    todo = [n for n in span if n not in reuse]
+    todo = [n for n in span if n not in reuse and n not in part_reuse]
     cut = {n: 1 for n in todo}
     for _ in range(max(0, parts - len(reuse) - len(todo))):       # each next job goes to the shot whose parts are longest
         open_ = [n for n in todo if (cut[n] + 1) * MIN_FRAMES <= span[n][3]]
@@ -178,7 +200,23 @@ def plan(windows, keys, parts=PARTS, reuse=None):
             a, b = i * nf // p + 1, (i + 1) * nf // p
             out.append({"shot": n, "part": i, "parts": p, "a": g0 + a, "b": g0 + b, "frames": b - a + 1,
                         "artifact": artifact(n, keys[n], i, p), "reuse_run": "", "pattern": ""})
+    copies = []
+    for n in sorted(part_reuse):
+        run, key, p, have = part_reuse[n]; _, _, g0, nf = span[n]
+        q = p * SPLIT                                         # part i of p is exactly parts i*SPLIT.. of q: the cuts nest
+        for i in range(p):
+            a, b = i * nf // p + 1, (i + 1) * nf // p
+            if i in have:
+                copies.append({"shot": n, "part": i, "parts": p, "a": g0 + a, "b": g0 + b, "frames": b - a + 1,
+                               "artifact": have[i], "reuse_run": str(run), "pattern": have[i]})
+                continue
+            for j in range(i * SPLIT, (i + 1) * SPLIT):
+                a, b = j * nf // q + 1, (j + 1) * nf // q
+                if b >= a:
+                    out.append({"shot": n, "part": j, "parts": q, "a": g0 + a, "b": g0 + b, "frames": b - a + 1,
+                                "artifact": artifact(n, keys[n], j, q), "reuse_run": "", "pattern": ""})
     out.sort(key=lambda e: (e["part"] / e["parts"], e["shot"]))
+    out += copies
     for n in sorted(reuse):
         run, key = reuse[n]; _, _, g0, nf = span[n]
         out.append({"shot": n, "part": 0, "parts": 1, "a": g0 + 1, "b": g0 + nf, "frames": nf,
@@ -195,8 +233,10 @@ def _gh(path, jq, pages=False):
     return [l for l in p.stdout.splitlines() if l.strip()]
 
 
-def find_reuse(repo, this_run, keys, workflow="data3d_render.yml", look_back=40, branch=""):
-    """{shot: (run, key)} for each shot an earlier run of this workflow still holds under today's key"""
+def find_reuse(repo, this_run, keys, workflow="data3d_render.yml", look_back=40, branch="", parts_out=None):
+    """{shot: (run, key)} for each shot an earlier run of this workflow still holds under today's key. Given a dict as
+    parts_out, it also gets {shot: (run, key, parts, {part: artifact})} for a shot no run holds whole, from the newest
+    run that holds any of it (`partial`)"""
     from urllib.parse import urlencode
 
     found = {}
@@ -214,6 +254,14 @@ def find_reuse(repo, this_run, keys, workflow="data3d_render.yml", look_back=40,
         for n, k in keys.items():
             if n not in found and holds(names, n, k):
                 found[n] = (run, k)
+            elif n not in found and parts_out is not None and n not in parts_out:
+                got = partial(names, n, k)
+                if got:
+                    parts_out[n] = (run, k) + got
+    if parts_out is not None:
+        for n in list(parts_out):
+            if n in found:
+                del parts_out[n]
     return found
 
 
@@ -234,7 +282,7 @@ def main(argv):
     # `reshoot=none` with reuse_run: every shot from that run (a re-assembly: the on-screen hook, the cold open)
     none = e.get("RESHOOT", "").strip().lower() == "none"
     reshoot = set() if none else {int(x) for x in e.get("RESHOOT", "").split()}
-    reuse, why = {}, "render every shot"
+    reuse, part_reuse, why = {}, {}, "render every shot"
     if e.get("REUSE_RUN") and (reshoot or none):                       # a session's word, as before: every other shot from that run
         reuse = {n: (e["REUSE_RUN"], MANUAL) for n in keys if n not in reshoot}
         why = f"reuse_run={e['REUSE_RUN']} reshoot={sorted(reshoot)}"
@@ -242,20 +290,25 @@ def main(argv):
         why = "fresh=1: nothing reused"
     elif repo:
         try:
+            got = {}
             reuse = {n: r for n, r in find_reuse(repo, run, keys, workflow=e.get("REUSE_WORKFLOW") or "data3d_render.yml",
-                                                   branch=e.get("GITHUB_REF_NAME", "")).items() if n not in reshoot}
+                                                   branch=e.get("GITHUB_REF_NAME", ""), parts_out=got).items() if n not in reshoot}
+            part_reuse = {n: r for n, r in got.items() if n not in reshoot}
             why = f"unchanged shots reused: {sorted(reuse)}" if reuse else "no earlier run holds a shot under today's key"
+            if part_reuse:
+                why += "; parts reused: " + ", ".join(f"shot {n} {len(r[3])}/{r[2]} from run {r[0]}" for n, r in sorted(part_reuse.items()))
         except Exception as ex:                              # no lookup is no reuse: render it
             why = f"no reuse lookup ({ex}): render every shot"
-    m = plan(windows, keys, int(e.get("PARTS") or PARTS), reuse)
+    m = plan(windows, keys, int(e.get("PARTS") or PARTS), reuse, part_reuse)
     for x in m: x.update(spp=spp, pct=pct)
     total = clock.total(windows)
     assert sorted(f for x in m for f in range(x["a"], x["b"] + 1)) == list(range(1, total + 1)), "the plan must tile the video"
     lines = [f"PLAN {story}: {total} frames, {sum(1 for x in m if not x['reuse_run'])} render jobs, {why}"]
     for n in sorted(keys):
         mine = [x for x in m if x["shot"] == n]
-        lines.append(f"  shot {n} key {keys[n]}: " + (f"copied from run {mine[0]['reuse_run']}" if mine[0]["reuse_run"] else
-                     f"{len(mine)} parts of ~{mine[0]['frames']} frames"))
+        new = [x for x in mine if not x["reuse_run"]]
+        lines.append(f"  shot {n} key {keys[n]}: " + (f"copied from run {mine[0]['reuse_run']}" if not new else
+                     f"{len(new)} parts of ~{new[0]['frames']} frames" + (f", {len(mine) - len(new)} parts copied" if len(new) < len(mine) else "")))
     print("\n".join(lines))
     for path, text in ((e.get("GITHUB_OUTPUT"), f"matrix={json.dumps(m, separators=(',', ':'))}\ntotal={total}\n"),
                        (e.get("GITHUB_STEP_SUMMARY"), "```\n" + "\n".join(lines) + "\n```\n")):
