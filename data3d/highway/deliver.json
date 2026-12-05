@@ -1,10 +1,10 @@
 {
   "deliver": false,
-  "why": "52 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "57 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Open on the finished buckle: a concrete tent erupting out of the highway with debris flying, already there from frame one.",
-    "Rebuild seg0 so the truck hits a two-foot heave, flies up and lands on its front tires, with Data planting the warning flag at the heave.",
-    "In seg1, show the expansion gaps clearly (exaggerate their width or give them a contrasting colour) and add a visible heat cue, such as a glowing sun or heat shimmer, as the slabs grow.",
-    "In the closing, show a grit-packed gap swelling into a ramp ahead of the oncoming car while Data sweeps the grit out."
+    "seg0: build the buckled-slab ramp and animate the pickup launching off it and slamming down on its front tires, with Data beside the ramp to show the two-foot height.",
+    "Hook: show the slab bursting upward, full size and in the foreground, from frame one, using the finished picture as the flash-forward.",
+    "seg1: have Data heat the slabs, for example with a lamp he switches on, and show them visibly swelling into wide, clear gaps.",
+    "Closing: show Data sweeping the grit out of a packed gap so the joint visibly opens back up, as the answer to the question."
   ]
 }
