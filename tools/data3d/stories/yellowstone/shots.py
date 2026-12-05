@@ -269,7 +269,7 @@ def shot3():
     s = D.Shot(globals(), "cutaway_under_the_pool"); s.sky("noon", sun_az=-40)
     s.hero(u=0.16, height=0.24, face_v=0.42, cam_h=0.7, yaw=70)
     FX.ground("scree", area=(-14, 14, -6, 30), tint="#B8AC98")
-    PA, PB = (0.66, 0.22, -0.22), (0.72, 0.42, -0.22)
+    PA, PB = (0.62, 0.12, -0.24), (0.74, 0.5, -0.2)
     hp = s.hand_point("R", PA, 0.0); top = hp.z - 0.075
     x0 = hp.x - 0.05; x1 = x0 + 3.6; ay = hp.y + 0.12
     cutaway(s, x0, x1, ay, top, rock_tint="#C4B19A", seed=3)
