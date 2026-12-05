@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261204",
-  "generated_at": "2026-12-04T23:31:09Z",
+  "generated_at": "2026-12-05T00:31:00Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 71.76,
+          "days": 71.8,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1606,10 +1606,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "12a5b3f",
-    "commits_since": "2026-12-03",
+    "head": "c32a039",
+    "commits_since": "2026-12-04",
     "commit_count": 50,
     "commits": [
+      "c32a039 claim: mailbox verdicts 2026-12-04T23:48Z [skip ci]",
+      "1e758f0 retro: brief + triage for 20261204 [skip ci]",
       "12a5b3f claim: mailbox verdicts 2026-12-04T22:41Z [skip ci]",
       "384785a watchdog: chatgpt task verdicts 20261204 [skip ci]",
       "2fdb788 comments: saved viewer comments [skip ci]",
@@ -1647,9 +1649,7 @@
       "b5eea94 third: update posted log + analytics [skip ci]",
       "5ae988c claim: mailbox verdicts 2026-12-04T12:47Z [skip ci]",
       "1cfafdc third: analytics [skip ci]",
-      "fb0d46b third: update posted log + analytics [skip ci]",
-      "b6b22eb third: checkpoint posted log (claim upload slot) [skip ci]",
-      "93e6ca4 deadman: repaired 2026-12-04 [skip ci]"
+      "fb0d46b third: update posted log + analytics [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
@@ -1998,8 +1998,8 @@
       "test_youtube_duplicates.py"
     ],
     "open_ticket_docs": [
-      "MEDIA_ACQUISITION.md",
-      "ENGINE_REGISTRY.md"
+      "ENGINE_REGISTRY.md",
+      "MEDIA_ACQUISITION.md"
     ]
   },
   "channel_contract": {
