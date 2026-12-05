@@ -25094,13 +25094,41 @@
       "ts": "2026-12-05T12:52:20.183871+00:00"
     },
     "clip-20261205-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/TangibleDeterminedStarBCouch-nzjTsWgepBJA6qVH",
-      "story_key": null,
-      "streamer": "joe_bartolozzi",
+      "url": "https://youtube.com/shorts/omjs4cgrzjc",
       "title": "Joe Joe_Bartolozzi Says Let's Leave: \"He's Not Going To Be A Drug King Anyway\"",
       "kind": "twitch_clip",
-      "ts": "2026-12-05T12:55:32.845681+00:00",
+      "ts": "2026-12-05T12:55:44.607627+00:00",
+      "uploaded_at": "2026-12-05T12:55:44.607644+00:00",
+      "publish_at": "2026-12-06T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261205-joe-joe-bartolozzi-says-let-s-leave-he-s-not-goi-66cb2ec2",
+        "tiktok": "queued for 2026-12-06T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/TangibleDeterminedStarBCouch-nzjTsWgepBJA6qVH",
+      "streamer": "joe_bartolozzi",
+      "series": "chaos",
+      "hook": "Joe says let's leave \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 4758,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 15.4
+      },
+      "director_cut": true
+    },
+    "clip-20261205-6": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-76559586d70da0ac",
+      "streamer": "jasontheween",
+      "title": "Jasontheween sees who's presenting at the Streamer Awards",
+      "kind": "story",
+      "ts": "2026-12-05T13:36:20.122359+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }

@@ -6628,7 +6628,7 @@
       "published_versions": [
         "story-81acea5ab7d4e12a"
       ],
-      "last_updated": "2026-12-02"
+      "last_updated": "2026-12-05"
     },
     "marlon-five-junior-2026w45": {
       "event_id": "marlon-five-junior-2026w45",
@@ -6743,6 +6743,96 @@
         "story-460eb19294ed084c"
       ],
       "last_updated": "2026-12-04"
+    },
+    "ishowspeed-aura-backflip-2026w46": {
+      "event_id": "ishowspeed-aura-backflip-2026w46",
+      "people": [
+        "ishowspeed"
+      ],
+      "actions": [
+        "aura",
+        "backflip",
+        "battle",
+        "crowd"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-05",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2916135200/2279-2519",
+        "https://www.twitch.tv/ishowspeed/clip/ObliqueCrepuscularBatteryPartyTime-uWUfKVEHKyXWHZFj",
+        "vodmine://2916135200/2529-2769"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-05"
+    },
+    "egorikshkred-about-answer-2026w48": {
+      "event_id": "egorikshkred-about-answer-2026w48",
+      "people": [
+        "egorikshkred"
+      ],
+      "actions": [
+        "about",
+        "answer",
+        "cake",
+        "guess"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-05",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2944462199/881-1121",
+        "https://www.twitch.tv/egorikshkred/clip/YawningModernCaribouCoolStoryBob-p5x2IKooQZeGyQ71",
+        "vodmine://2944462199/1143-1383"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-05"
+    },
+    "marlon-eating-hill-2026w45": {
+      "event_id": "marlon-eating-hill-2026w45",
+      "people": [
+        "marlon"
+      ],
+      "actions": [
+        "eating",
+        "hill",
+        "marlon",
+        "progress"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-05",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2920836194/3045-3285",
+        "https://www.twitch.tv/marlon/clip/ArtsyYawningCrocodileMoreCowbell-wP7S3G75WltBWDwf",
+        "vodmine://2920836194/3298-3538"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-05"
+    },
+    "jasontheween-award-cool-2026w46": {
+      "event_id": "jasontheween-award-cool-2026w46",
+      "people": [
+        "jasontheween"
+      ],
+      "actions": [
+        "award",
+        "cool",
+        "ignore",
+        "jasontheween"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-05",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2926143637/1318-1558",
+        "https://www.twitch.tv/jasontheween/clip/TenderSparklyParrotSaltBae-SOCI5Y3K__I8Ykle",
+        "vodmine://2926143637/1565-1805"
+      ],
+      "published_versions": [
+        "story-76559586d70da0ac"
+      ],
+      "last_updated": "2026-12-05"
     }
   }
 }

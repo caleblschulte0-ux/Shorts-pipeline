@@ -79,10 +79,10 @@
    "ch": "caseoh_",
    "d": "2026-11-07",
    "said": "You're just reading a book. I don't know. Everybody looks normal here. Never mind.",
-   "saw": "The streamer, playing a first-person game on a subway car while holding a gun, passes a faceless suited figure reading a book, says 'You're ",
+   "saw": "The streamer, playing a first-person game with a pistol drawn, walks through a subway car past a faceless figure in a suit who is sitting an",
    "who": [
-    "caseoh_ (streamer, s",
-    "faceless pale figure"
+    "CaseOh (streamer, fa",
+    "faceless pale manneq"
    ]
   },
   "americansmallramendendiface-apc4bgbszgqaunls": {
@@ -168,11 +168,11 @@
    "ch": "marlon",
    "d": "2026-11-06",
    "said": "training session with Marlin and what planet on and planet are you fucking that up by eati",
-   "saw": "A streamer playfully scolds the person standing behind him for eating chips, saying they are throwing away five months of progress for five ",
+   "saw": "Marlon, seated at his stream setup, scolds the person behind him for eating something because it undoes five months of progress, while that ",
    "who": [
-    "Marlon (streamer, sh",
+    "Marlon (streamer, se",
     "a second person in a",
-    "a Freddy Fazbear ani"
+    "a Freddy Fazbear (Fi"
    ]
   },
   "assiduouscrispywallabyderp-qpp_b8busa7wh7rc": {
@@ -1400,6 +1400,16 @@
    "d": "2026-11-17",
    "said": "It's like science fake about him though. That the way he was talking, once he felt like he"
   },
+  "obliquecrepuscularbatterypartytime-uwufkvehkyxwhzfj": {
+   "ch": "ishowspeed",
+   "d": "2026-11-12",
+   "saw": "IShowSpeed dances in a crosswalk against a Spider-Man-masked dancer while a crowd films, does a flip or backflip move around 5-7s, then reac",
+   "who": [
+    "IShowSpeed",
+    "a dancer in a Spider",
+    "street crowd"
+   ]
+  },
   "obliviousheadstrongvanillathething-pltmohyseaf0mbg2": {
    "ch": "2xrakai",
    "d": "2026-11-08",
@@ -2077,6 +2087,17 @@
    "d": "2026-10-30",
    "said": "That is cool. your left. Oh my god. Yo, what is on? already killed two of my teammates. Oh"
   },
+  "tendersparklyparrotsaltbae-soci5y3k__i8ykle": {
+   "ch": "jasontheween",
+   "d": "2026-11-11",
+   "said": "Best mobile streamer Sakura? Okay, okay. Cool, cool, cool.",
+   "saw": "Jasontheween scrolls through Streamer Awards nominee posts on X while his facecam shows him looking toward the screen, and he says 'Best mob",
+   "who": [
+    "jasontheween (stream",
+    "Sakura / Sakura Shyy",
+    "Crystal Lagunire (St"
+   ]
+  },
   "tentativemotionlessorcacmonbruh-xxvjqmrstwucfdco": {
    "ch": "lacy",
    "d": "2026-11-05",
@@ -2328,6 +2349,16 @@
    "ch": "stableronaldo",
    "d": "2026-11-16",
    "said": "Everyone was telling me that, oh, it's hard to do. Like what? This is real fucking easy, m"
+  },
+  "yawningmoderncariboucoolstorybob-p5x2ikooqzegyq71": {
+   "ch": "egorikshkred",
+   "d": "2026-11-29",
+   "said": "there's a let's it he's not that fast. Okay? Okay. Let's do it. I knew he'd like it. Just",
+   "saw": "The streamer talks and gestures animatedly in Russian about someone being 'not that fast' and about answering correctly or not. A person mov",
+   "who": [
+    "egorikshkred (stream",
+    "a person in the back"
+   ]
   },
   "yawningrelatedwormdogface-exolhtiuvvy4ln-w": {
    "ch": "summit1g",
@@ -3871,22 +3902,6 @@
  ],
  "stories_tried": [
   {
-   "d": "2026-11-02",
-   "members": [
-    "swissvenomouslorisfeelsbadman-k1w94bia6xmeyadf"
-   ],
-   "premise": "rubius@momentswissvenomouslorisfeelsbadman-k1w94bia6xmeyadf",
-   "why": "director judged: not a story \u2014 The provided broadcast moments consist solely of Rubius commenting on game trailers without a clear meaningful change, conflict, "
-  },
-  {
-   "d": "2026-11-02",
-   "members": [
-    "kindnastynoodletakenrg-fgbelr_-mh3d_758"
-   ],
-   "premise": "kopsteep@momentkindnastynoodletakenrg-fgbelr_-mh3d_758",
-   "why": "director judged: not a story \u2014 The provided sources only contain a stream of disjointed statements without a clear meaningful change, escalation, or payoff. Nei"
-  },
-  {
    "d": "2026-11-05",
    "edit": 5,
    "members": [
@@ -4459,6 +4474,23 @@
    ],
    "premise": "fpsshaka@momentcaringlachrymosesrirachawow-_qaqepb-zfdvbdih",
    "why": "director judged: not a story \u2014 The footage doesn't hold a story. All three sources show a Japanese Twitch chat panel with a tiny facecam, and no gameplay or mai"
+  },
+  {
+   "d": "2026-12-05",
+   "edit": 5,
+   "members": [
+    "obliquecrepuscularbatterypartytime-uwufkvehkyxwhzfj"
+   ],
+   "premise": "Spider-Man IShowSpeed says he has to stay hydrated to save the city. Later he gets into a street dance-off and lands a f",
+   "why": "extended clip failed its checks: length 17s outside 18-75s; 7.1s of dead air at 6s"
+  },
+  {
+   "d": "2026-12-05",
+   "members": [
+    "yawningmoderncariboucoolstorybob-p5x2ikooqzegyq71"
+   ],
+   "premise": "egorikshkred@momentyawningmoderncariboucoolstorybob-p5x2ikooqzegyq71",
+   "why": "director judged: not a story \u2014 The clip is a streamer clutching his head and throwing up his hands. The sources never show why. The quiz before it is garbled an"
   }
  ]
 }
