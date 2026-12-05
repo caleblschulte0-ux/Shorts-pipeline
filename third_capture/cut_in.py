@@ -46,7 +46,9 @@ def parse(raw, clip_dur: float = 0.0) -> list[dict]:
                         "at": round(min(at, clip_dur) if clip_dur else at,
                                     2),
                         **({"said": _text(r.get("said"), 60)}
-                           if r.get("said") else {})})
+                           if r.get("said") else {}),
+                        **({"game": False} if r.get("game") is False
+                           else {})})
     return out
 
 
@@ -139,8 +141,14 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                                 context=it.get("said") or "",
                                 avoid=[{"url": o["url"], "from_s": o["from_s"]}
                                        for o in out])
-        if not hit and it["look"] != find_footage.PLAY_LOOK:
-            # any play of theirs is enough (find_footage.PLAY_LOOK)
+        if not hit and it["look"] != find_footage.PLAY_LOOK \
+                and it.get("game") is not False:
+            # any play of theirs is enough (find_footage.PLAY_LOOK) —
+            # only for a PLAY: a show, a stream or a fan they talk about
+            # is that thing or nothing, never a jumper of the speaker
+            # (operator, 2026-12-04, of Durant on Istanbul's commentators:
+            # "why are we showing him playing basketball when he's not
+            # talking about basketball")
             hit = find_footage.any_play(
                 it["who"], secs=it["secs"], work=work, title=title,
                 context=it.get("said") or "",
@@ -199,6 +207,30 @@ def still(it: dict, work: Path) -> dict | None:
         return None
     return {"path": str(out), "url": pic.get("url") or "", "from_s": 0.0,
             "secs": secs, "still": True}
+
+
+def clear_of(words: list[dict], cuts: list[dict]) -> list[dict]:
+    """The spoken words that do not fall inside a cut-in: footage cut in
+    carries its own scorebug and chyron, and our captions printed over it
+    were held by the judge (2026-12-04). Words and cuts share the cut's
+    clock."""
+    spans = [(float(c["at"]), float(c["at"]) + float(c.get("secs") or 0))
+             for c in cuts or []]
+
+    def inside(w):
+        s = float(w.get("s") or 0)
+        e = float(w.get("e") or s)
+        return any(s < b and e > a for a, b in spans)
+    return [w for w in words or [] if not inside(w)]
+
+
+def off_expr(cuts: list[dict]) -> str:
+    """An ffmpeg `enable` suffix that turns our line off while a cut-in
+    is on screen ("" with none): "*not(between(t,a,b))" per cut."""
+    return "".join(
+        f"*not(between(t,{float(c['at']):.2f},"
+        f"{float(c['at']) + float(c.get('secs') or 0):.2f}))"
+        for c in cuts or [])
 
 
 def overlay(cur: str, n: int, item: dict, w: int, h: int, out: str) -> str:

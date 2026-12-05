@@ -117,6 +117,14 @@ welcome, a standing ovation, a minute's applause, fans celebrating; those
 sat at a few hundred views. Take one only when a household-name star
 speaks or reacts on camera in it.
 
+A PRESS CONFERENCE IS NOT A MOMENT BY ITSELF (the judge, 2026-12-04, held
+nine pressers in one day: Baker Mayfield on the turf, a union boss on
+MLB money, a coach on scheduling, each "a static talking head with no
+moment"). Take a podium or postgame answer only when the line itself is
+emotional, funny or spicy about a named star (Wemby on Castle: "I hope we
+spend our careers together"). Skip one that explains tactics, injuries,
+business, rules, the field or the schedule.
+
 Skip: a plain highlight of a play with no human moment in it (a goal,
 a dunk, a catch on its own), anything a viewer needs the game's context
 to get, serious injuries, deaths, politics, gambling picks, and
@@ -192,18 +200,34 @@ SPORTS_BRIEF = (
 
 BROLL_SYSTEM = (
     "You find the cut-ins for a sports clip. Someone is talking; whenever "
-    "they talk about something that happened somewhere else (the play, "
-    "the hit they got fined for, the game, the shot, the player they call "
-    "out, the old teammate, the record), we cut to real game footage of "
-    "it for three seconds while their voice carries on, then back to "
-    "them (the operator, 2026-10-28: \"that skattebo clip show the plays "
-    "he got fined on\"). Their OWN plays count. Return STRICT JSON "
+    "they talk about something that is not on screen, we cut to real "
+    "footage of THAT THING for a few seconds while their voice carries "
+    "on, then back to them. A cut-in shows the viewer WHAT IS BEING "
+    "TALKED ABOUT (the operator, 2026-12-04, of Kevin Durant talking "
+    "about Istanbul commentators and their show, cut in with Durant "
+    "shooting a jumper: \"why are we showing him playing basketball when "
+    "he's not talking about basketball ... these cut-ins are not just "
+    "for clips of basketball ... They're to show the fans what we're "
+    "talking about\"). So it is whatever they name: the play, the hit "
+    "they got fined for, the game, the player they call out, the old "
+    "teammate (the operator, 2026-10-28: \"that skattebo clip show the "
+    "plays he got fined on\"), AND just as much a stream, a TV or YouTube "
+    "show, a podcast, a commentator, a fan, a viral video, a hometown, an "
+    "event, a car, a party. NEVER the speaker's own game highlights "
+    "unless they are talking about that play or that game: a player "
+    "talking about a fan, a show or his family gets that fan, show or "
+    "family, or nothing. Their OWN plays count when they talk about "
+    "them. Return STRICT JSON "
     "{\"broll\": [{\"who\": str, \"look\": str, \"at\": number, "
-    "\"said\": str}]}: who = the players or teams as a search finds "
-    "them; look = the GAME ACTION the footage must show, in search words "
-    "(\"Cam Skattebo lowers helmet run Giants\"), or, when what they "
-    "describe is not a play, exactly that thing (\"Jimmy Butler sideline "
-    "coach outfit Heat\"); never a press conference or interview; at = the second it is said, from the "
+    "\"said\": str, \"game\": bool}]}: who = who or what it is, as a "
+    "search finds them (a player, a team, the show's or channel's name, "
+    "the commentator); look = what the footage must SHOW, in search words "
+    "(\"Cam Skattebo lowers helmet run Giants\", \"Turkish basketball "
+    "commentators Kevin Durant reaction stream\", \"Jimmy Butler sideline "
+    "coach outfit Heat\"); game = true only when it is a play or a player "
+    "in action in a game (only then may any other game footage of them "
+    "stand in for it), false for everything else; never a press "
+    "conference or interview of the speaker; at = the second it is said, from the "
     "time-stamped transcript; said = the word or two of the transcript "
     "that name it there. 0-5, at least 3s apart; when they run through "
     "a LIST of people (the five centers better than them, their top "
@@ -220,6 +244,9 @@ BROLL_SYSTEM = (
     "playing\"); any game footage of them is the cut-in. Name a "
     "particular play only when they describe it. [] only when the words name "
     "nothing at all; never a guess at what they do not name. "
+    "A thing that is itself a VIDEO (a stream, a show, a broadcast, a "
+    "podcast, a viral clip) is a cut-in (broll) of that video, and also "
+    "a \"show\" picture of it, in case no footage of it is found. "
     "ALSO \"show\": the CONCEPT is that anything they mention which a "
     "viewer would need to SEE to get it goes on screen; a play is "
     "footage (broll), anything else is its real picture laid over the "
