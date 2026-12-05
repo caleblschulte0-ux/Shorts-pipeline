@@ -23,6 +23,12 @@ Two parts, both binding on every story not grandfathered below:
            eruptions or count a hundred of anything, so the shot was lost before it was staged. A floor in code
            (showable_problems: a count above COUNTABLE, "N times", a rate, a percentage, a crowd by magnitude) and a
            question to the cold readers: name, per line, the ONE picture that shows it, or the line fails.
+  grounded (operator, 2026-12-04: "did we forget this is supposed to be a data explainer channel ... there's no what,
+           when, where, why, how, who ... men drove their pickup truck into a card shop. Okay, like, are they real men?
+           When did this happen?"). A story picked from GROUNDED_SINCE on carries "context" {who, what, when, where, why}
+           (each the words of the lines that say it: who, what, when and where in the first two lines, why anywhere)
+           and "data" {finding, source} (the measured fact it teaches, its source one of the script's urls), and the cold
+           readers must be able to say all five and what they LEARNED about the world from the lines alone.
 problems(story, script) lists what fails; store/shots.py refuses to build a shot while it is not empty.
 """
 import hashlib, json, os, re, subprocess, sys
@@ -58,11 +64,49 @@ Answer honestly:
   every named thing is recognisably that thing. Say what is in the frame. One entry per line.
 - unshowable: every line (by number) no single frame can show that way: a count too big to count, something that
   happened "nine times", a rate, a share of a total nobody sees, a vague crowd, a fact only the voice can state.
+- context: from the lines ALONE, who it is about (real, named or described people or place), what happened, when,
+  where, and why it happened or why it matters. An empty string for any the lines do not say; do not guess.
+- learned: the one true thing about how the world works a viewer now knows, with its number ("hailstones the size of
+  grapefruit are three times as common as in 2000"). Empty if it is only a tale about some people.
 - score: 0-100 as a story that makes a stranger watch to the end. pass: true only if score >= {bar}, there is a twist,
-  the payoff matches the title, and nothing is in cut, physical or unshowable.
+  the payoff matches the title, nothing is in cut, physical or unshowable, all five of context are said and
+  something is learned.
 Return ONLY JSON: {{"retell": "...", "twist": "...", "payoff": "...", "chain": "...", "cut": [n, ...],
-"physical": [n, ...], "pictures": ["line 1's picture", "..."], "unshowable": [n, ...], "score": n,
+"physical": [n, ...], "pictures": ["line 1's picture", "..."], "unshowable": [n, ...],
+"context": {{"who": "...", "what": "...", "when": "...", "where": "...", "why": "..."}}, "learned": "...", "score": n,
 "pass": true|false, "problems": ["..."]}}"""
+
+
+GROUNDED_SINCE = "2026-12-05"      # a story picked on or after this date is an explainer with its five Ws (pick.py too)
+W5 = ("who", "what", "when", "where", "why")
+OPENING = ("who", "what", "when", "where")       # said in the first two lines: a viewer is never left asking
+
+
+def grounded(script):
+    return str((script.get("pick") or {}).get("date", "")) >= GROUNDED_SINCE
+
+
+def context_problems(script):
+    """the code floor of a grounded story: the five Ws named in the lines and the measured finding with its source"""
+    if not grounded(script):
+        return []
+    lines = [str(l).lower() for l in script.get("lines") or []]
+    ctx = script.get("context") if isinstance(script.get("context"), dict) else {}
+    out = []
+    for k in W5:
+        said = str(ctx.get(k, "")).strip().lower()
+        within = lines[:2] if k in OPENING else lines
+        if not said:
+            out.append(f"context: no {k!r}: give the words of the lines that say {k}")
+        elif not any(said in l for l in within):
+            out.append(f"context: {k} {said!r} is not said in {'the first two lines' if k in OPENING else 'the lines'}")
+    d = script.get("data") if isinstance(script.get("data"), dict) else {}
+    urls = {x.get("url") for x in script.get("sources") or [] if isinstance(x, dict)}
+    if not str(d.get("finding", "")).strip():
+        out.append("data: no `finding`: the measured fact about the world the video teaches, with its number")
+    if d.get("source") not in urls:
+        out.append("data: `source` must be the url of one of the script's sources")
+    return out
 
 
 def held(story):
@@ -175,7 +219,7 @@ def verdict(story):
 def problems(story, script):
     if not held(story):
         return []
-    out = link_problems(script) + showable_problems(script)
+    out = link_problems(script) + showable_problems(script) + context_problems(script)
     v = verdict(story)
     if not v:
         out.append(f"no story verdict: run python tools/data3d/store/story_gate.py judge {story}")
@@ -188,7 +232,7 @@ def problems(story, script):
     return out
 
 
-def parse(text, lines=None):
+def parse(text, lines=None, ground=False):
     """a cold reader's answer, with the pass decided by code. `lines` is how many spoken lines it was asked about: when
     given, it must have named a picture for every one (a verdict written before 2026-11-25 has none; it stands for the
     script it is keyed to, and the next change to a word asks the question)"""
@@ -208,6 +252,13 @@ def parse(text, lines=None):
             v["pass"] = False
             v["problems"] = list(v.get("problems") or []) + [f"no picture named for line {i + 1}: a line with no one frame "
                                                               f"that shows it fails" for i, ok in enumerate(named) if not ok]
+    if ground:
+        ctx = v.get("context") if isinstance(v.get("context"), dict) else {}
+        miss = [k for k in W5 if not str(ctx.get(k, "")).strip()]
+        if miss or not str(v.get("learned") or "").strip():
+            v["pass"] = False
+            v["problems"] = list(v.get("problems") or []) + ([f"a cold reader cannot say {', '.join(miss)} from the lines"] if miss else []) \
+                + ([] if str(v.get("learned") or "").strip() else ["nothing true about the world is learned: a tale about some people, not an explainer"])
     return v
 
 
@@ -218,7 +269,7 @@ def judge(story, runs=3):
     prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS)
     cmd = ["claude", "-p", prompt, "--model", os.environ.get("STORY_GATE_MODEL", "opus"), "--output-format", "text"]
     procs = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(runs)]
-    vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"])) for p in procs) if v]
+    vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script)) for p in procs) if v]
     if not vs:
         raise SystemExit("STORY GATE: no judge answered: nothing written, the gate stays shut")
     vs.sort(key=lambda v: int(v.get("score") or 0))

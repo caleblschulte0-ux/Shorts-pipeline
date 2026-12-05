@@ -18,6 +18,32 @@ was a pass from a panel that tops out near 78 against a bar of 70. A daily short
 
 Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, through the showrunner gate.
 
+## A Data EXPLAINER, grounded, never a crime caper (operator, 2026-12-04)
+
+*"Did we forget this is supposed to be a data explainer channel ... the reason they're so hard to get into is there's
+no what, when, where, why, how, who. Like, men drove their pickup truck into a card shop. Okay, like, are they real
+men? When did this happen? ... there's just no soul, pathos, ethos, information"*, then: *"not everything needs to be
+like the old 2D channel where it's all pure data ... but our stories are getting very ungrounded ... someone crashing a
+pickup truck into a shop to steal cars, that type of shit is just not anywhere close to what this is supposed to be."*
+
+So a topic is a QUESTION about the real world that real data answers, told through one real event as its face:
+not "a crew robbed trains" but "why is hail getting bigger?", with the Texas storm that smashed a town's cars as the
+picture. Every candidate and every script from `GROUNDED_SINCE` (2026-12-05) carries:
+
+- **the question** it answers (why or how), and **the finding**: the measured fact it teaches, with its number and
+  its yardstick (what normal is), from a named publisher (NOAA, USGS, the CDC, a university study, a government
+  agency). One number a beat, said as a size the viewer can see, the rest in words ("it nearly doubled").
+- **who, what, when, where and why.** The first two lines say who (real people, named or plainly described), what
+  happened, when (a month or season and year) and where (a city, state or country). The middle says why it happens or
+  how it works. The close says what it means for the viewer, then the question.
+- **soul**: a real person the viewer can feel for (the farmer, the family, the pilot), not a faceless "someone".
+
+A crime caper (a robbery, a heist, a scam, an arrest, a smash-and-grab) is refused by `pick.py` before the stranger
+sees it, and `villain` is no longer a stake (`you`, it changes the viewer's own life, is). The stranger now scores
+LEARN (do I know something true about the world, with a number, and the five Ws?) and code takes nothing under
+`MIN_LEARN`. `story_gate.py` holds the script to `context` and `data` in code and asks its cold readers to name all
+five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
+
 ## The run, in order (about three hours, most of it the render)
 
 0. **The scoreboard first, every run (operator, 2026-12-03: *"we need to be sure we're frequently checking the
@@ -32,8 +58,9 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
 1. **Topic: a batch, and a stranger picks (`daily/pick.py`, 2026-11-30).** The operator, of a short the judge passed
    at 91: *"What's picking these topics? ... at the end of the day, it's still a video about tumbleweeds."* The run
    that thinks of a topic never chooses it. Search the web for what happened THIS year or the last two, and write
-   at least ten candidates to `daily/picks/<date>.json` (shape in `pick.py`): each a true STORY (someone wants
-   something, a turn, a payoff), each with a `stake` for the viewer (`threat`, `money`, `villain` or `extreme`: a
+   at least ten candidates to `daily/picks/<date>.json` (shape in `pick.py`): each an EXPLAINER (a `question`, the
+   `data` finding with its source, the five Ws in `w5`; see the section above) told as a true STORY (someone wants
+   something, a turn, a payoff), each with a `stake` for the viewer (`threat`, `money`, `extreme` or `you`: a
    curiosity about a plant, an animal or an object has none), the one picture a viewer would describe (`seen`), and a
    source. None already in `daily/used.json`, no history. Push `.github/triggers/data3d_pick` (`date=<date>`, a new
    `rev=`); in about three minutes `preview-renders:data3d/picks/<date>/pick.json` holds a blind brain's ranking,
@@ -46,7 +73,10 @@ Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, t
    lines needs a source with the sentence that says it.
 2. **Script.** `stories/<slug>/script.json`: `pipeline: daily`, `title`, `voice`, five `lines` (about 15-20 spoken
    words each, a hook that names the thing, each line because-of or but the one before, a question to end),
-   `links`, `sources`, `sets` (one place name per line, all different), `draft_windows`. Copy `stories/spacejunk`.
+   `links`, `sources`, `sets` (one place name per line, all different), `draft_windows`, and from 2026-12-05
+   `context` (`who`/`what`/`when`/`where`/`why`, each the words of the lines that say it; the first four in lines 1-2)
+   and `data` (`finding`, `source`: one of the sources' urls). Copy `stories/spacejunk`. Then
+   `python tools/data3d/store/story_gate.py judge <slug>` before any shot.
 3. **Places.** One BUILT place per line, each different from the others and from every place in `daily/used.json`.
    The operator, 2026-11-28, of photographed backgrounds: *"It looks so weird just having random real-life
    backgrounds in there."* `s.place` is retired and raises. Indoors: `s.room(floor=, tint=, window=, hole=)` (scanned

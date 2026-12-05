@@ -13,11 +13,28 @@ candidates.json: {"date": "YYYY-MM-DD", "candidates": [{"id", "hook", "story", "
   when   the year it happened (current: this year or the last two)
   beats  five pictures, one a beat, each a DIFFERENT event a viewer would see (operator, 2026-12-02, of a short that
          showed one reveal five times: "that gag only is good once, maybe twice ... not very exciting or retention worthy")
+
+GROUNDED (operator, 2026-12-04, of a freight-train heist and a pickup driven into a card shop: "did we forget this is
+supposed to be a data explainer channel ... there's no what, when, where, why, how, who ... these stories about someone
+crashing a pickup truck into a shop ... is just not anywhere close to what this is supposed to be"; and "not everything
+needs to be ... all pure data ... but our stories are getting very ungrounded"). From GROUNDED_SINCE a candidate is an
+EXPLAINER with a real event as its face, never a crime caper:
+  question  the why or how about the real world the video answers ("Why are hailstones getting bigger?")
+  data      {"finding", "publisher", "url"}: the measured fact it teaches, with its number, from a named source in `sources`
+  w5        {"who", "what", "when", "where", "why"}: all five, so a viewer is never asking "are these real people? when?"
+A crime story (a robbery, a heist, a scam, an arrest) is refused before any brain is asked, and `villain` is no stake.
 """
 import datetime, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 STAKES = ("threat", "money", "villain", "extreme")        # memory data-3d-topic-pick: a threat, their money, a villain, an extreme
+GROUNDED_SINCE = "2026-12-05"                              # batches from here on are explainers (operator 2026-12-04)
+GROUNDED_STAKES = ("threat", "money", "extreme", "you")    # no villain; "you": it changes the viewer's own everyday life
+W5 = ("who", "what", "when", "where", "why")
+MIN_LEARN = 6                                              # the stranger's 0-10 for "I now know something true about the world"
+CRIME = re.compile(r"\b(rob(s|bed|bery|beries|bing)?|heists?|stole|stolen|steal(s|ing)?|thefts?|thie(f|ves)|burglar\w*|loot\w*|"
+                   r"arrest(s|ed)?|charged with|indicted|convicted|smash-and-grab|scam(s|med|mer|mers)?|fraud\w*|ransom|kidnap\w*|"
+                   r"murder\w*|shoot(ing|er)s?|carjack\w*)\b", re.I)
 MIN_CANDIDATES = 8
 BEATS = 5                                                  # a candidate is pitched as five pictures, not one twist
 BEATS_SINCE = "2026-12-03"                                 # batches written before the rule are not asked for them
@@ -32,12 +49,13 @@ Judge each as that stranger, honestly and harshly. Most videos get scrolled past
 - SEND: would you send it to a friend, and what would you type with it? If you cannot think of the message, you would not send it.
 - PICTURES: read its five pictures in order. Are they five different things happening, each worth watching, or one idea shown again and again (the same reveal, the same thing counted, a person looking at a screen)? Score 0-10; a video that shows one gag five times gets 3 or less, because by the third time you have swiped.
 - SO WHAT: after the first line, could a viewer say "so what"? A curiosity about an object, a plant, an animal or a place with nothing at stake for a person gets a low score however odd it is.
+- LEARN: when it ends, do you know something TRUE about how the world works that you did not know, with a real number you could repeat to a friend, and do you know who, what, when, where and why? Or did you just watch some people do something? Score 0-10; a news story about strangers, a crime caper or a stunt with nothing to understand gets 3 or less, however wild.
 {evidence}
 THE VIDEOS:
 {items}
 
 Return ONLY a JSON object:
-{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
+{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "learn": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
  "none_good_enough": true|false,
  "note": "<one sentence on what the batch lacks, if anything>"}}"""
 
@@ -54,7 +72,10 @@ def problems(doc, used):
         if i in slugs: out.append(f"{i}: already made (daily/used.json)")
         for k in ("hook", "story", "seen"):
             if not str(c.get(k, "")).strip(): out.append(f"{i}: no {k}")
-        if c.get("stake") not in STAKES: out.append(f"{i}: stake must be one of {STAKES}, not {c.get('stake')!r}")
+        grounded = str(doc.get("date", "")) >= GROUNDED_SINCE
+        stakes = GROUNDED_STAKES if grounded else STAKES
+        if c.get("stake") not in stakes: out.append(f"{i}: stake must be one of {stakes}, not {c.get('stake')!r}")
+        if grounded: out += grounded_problems(c)
         if not c.get("sources"): out.append(f"{i}: no source")
         if str(doc.get("date", "")) >= BEATS_SINCE:
             bs = [str(b).strip() for b in c.get("beats") or [] if str(b).strip()]
@@ -63,6 +84,25 @@ def problems(doc, used):
         try:
             if int(c.get("when", 0)) < year - 2: out.append(f"{i}: {c.get('when')} is history; Data tells what is true now")
         except (TypeError, ValueError): out.append(f"{i}: no year in `when`")
+    return out
+
+
+def grounded_problems(c):
+    """an explainer, not a caper: a question about the world, the measured finding, all five Ws, and no crime"""
+    i = c.get("id", "?"); out = []
+    q = str(c.get("question", "")).strip()
+    if not q.endswith("?") or not re.match(r"(why|how|what)\b", q, re.I):
+        out.append(f"{i}: no `question`: the why or how about the real world the video answers, e.g. \"Why are hailstones getting bigger?\"")
+    d = c.get("data") if isinstance(c.get("data"), dict) else {}
+    if not str(d.get("finding", "")).strip() or not re.search(r"\d|\b(half|double|doubled|tripled|twice|times)\b", str(d.get("finding", ""))):
+        out.append(f"{i}: no `data.finding` with its number: the measured fact the video teaches")
+    if not str(d.get("publisher", "")).strip() or d.get("url") not in (c.get("sources") or []):
+        out.append(f"{i}: `data` needs its publisher and a url that is one of the candidate's sources")
+    w = c.get("w5") if isinstance(c.get("w5"), dict) else {}
+    miss = [k for k in W5 if not str(w.get(k, "")).strip()]
+    if miss: out.append(f"{i}: `w5` is missing {', '.join(miss)}: a viewer must never ask who, what, when, where or why")
+    m = CRIME.search(" ".join(str(c.get(k, "")) for k in ("hook", "story", "seen", "question")))
+    if m: out.append(f"{i}: '{m.group(0)}': a crime story is not a Data explainer (operator 2026-12-04)")
     return out
 
 
@@ -92,7 +132,9 @@ def _json(text):
 
 def rank(doc, ev=""):
     cs = doc["candidates"]
-    items = "\n".join(f"[{c['id']}]\n  opens on: {c['hook']}\n  what happens: {c['story']}\n  the picture: {c['seen']}" + "".join(f"\n  picture {k + 1}: {b}" for k, b in enumerate(c.get("beats") or [])) for c in cs)
+    items = "\n".join(f"[{c['id']}]\n  opens on: {c['hook']}\n  what happens: {c['story']}\n  the picture: {c['seen']}"
+                      + (f"\n  it answers: {c['question']}" if c.get("question") else "")
+                      + (f"\n  the fact it teaches: {c['data'].get('finding')} ({c['data'].get('publisher')})" if isinstance(c.get("data"), dict) else "") + "".join(f"\n  picture {k + 1}: {b}" for k, b in enumerate(c.get("beats") or [])) for c in cs)
     if not shutil.which("claude"): raise RuntimeError("claude CLI not installed")
     proc = subprocess.run(["claude", "-p", PROMPT.format(n=len(cs), items=items, evidence=ev), "--model", os.environ.get("SHOWRUNNER_MODEL", "opus"), "--output-format", "text"], capture_output=True, text=True, timeout=420)
     if proc.returncode != 0: raise RuntimeError(f"claude CLI rc={proc.returncode}: {(proc.stderr or proc.stdout)[:200]}")
@@ -107,9 +149,11 @@ def decide(doc, raw):
         r["score"] = int(r.get("stop") or 0) + int(r.get("send") or 0)
         r["one_gag"] = beats.get(r["id"], False) and r.get("pictures") is not None and int(r.get("pictures") or 0) < MIN_PICTURES      # one twist retold: not picked
     rows.sort(key=lambda r: (not r.get("so_what"), r["score"]), reverse=True)
-    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
+    grounded = str(doc.get("date", "")) >= GROUNDED_SINCE
+    for r in rows: r["shallow"] = grounded and int(r.get("learn") or 0) < MIN_LEARN       # nothing true to take away: not picked
+    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and not r["shallow"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
     return {"ok": bool(ok), "pick": ok[0]["id"] if ok else None, "order": [r["id"] for r in ok], "ranking": rows,
-            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', or nothing to send): write a new batch with real stakes"}
+            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', nothing to send, or nothing learned): write a new batch with real stakes"}
 
 
 def check(script, used):

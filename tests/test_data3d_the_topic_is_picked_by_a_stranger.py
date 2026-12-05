@@ -10,7 +10,9 @@ Y = datetime.date.today().year
 
 def cand(i, **kw):
     c = {"id": i, "hook": "h", "story": "s", "seen": "p", "stake": "threat", "when": Y, "sources": ["https://example.org"],
-         "beats": [f"picture {k}" for k in range(pick.BEATS)]}; c.update(kw); return c
+         "beats": [f"picture {k}" for k in range(pick.BEATS)],
+         "question": "Why are hailstones getting bigger?", "data": {"finding": "grapefruit-size hail is 3 times as common", "publisher": "NOAA", "url": "https://example.org"},
+         "w5": {k: k for k in pick.W5}}; c.update(kw); return c
 
 
 def batch(n=10, **kw): return {"date": "2099-01-01", "candidates": [cand(f"c{k}", **kw) for k in range(n)]}
@@ -31,14 +33,14 @@ def test_history_and_repeats_are_refused():
 
 
 def test_code_decides_from_the_strangers_numbers():
-    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol"},
-                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this"},
-                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": ""},
-                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow"},
-                       {"id": "zz", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "x"}]}
+    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol", "learn": 8},
+                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this", "learn": 8},
+                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": "", "learn": 8},
+                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow", "learn": 8},
+                       {"id": "zz", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "x", "learn": 8}]}
     d = pick.decide(batch(10), raw)
     assert d["ok"] and d["pick"] == "c2" and d["order"] == ["c2"]          # "so what", nothing to send, under 7, not a candidate: all out
-    none = pick.decide(batch(10), {"ranking": [{"id": "c1", "stop": 5, "send": 5, "so_what": False, "message_to_friend": "x"}]})
+    none = pick.decide(batch(10), {"ranking": [{"id": "c1", "stop": 5, "send": 5, "so_what": False, "message_to_friend": "x", "learn": 8}]})
     assert not none["ok"] and none["pick"] is None and none["why_not"]
 
 
