@@ -1,0 +1,154 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261205",
+  "bundle_id": "5cac30e335187699e577005115bfc42c3826e10354f988c3214b218a916f3d36",
+  "contract": {
+    "registry_revision": 11,
+    "required": {
+      "explainer": 0,
+      "third": 6,
+      "trending": 6,
+      "total": 12
+    },
+    "verified_posted": {
+      "explainer": 0,
+      "third": 0,
+      "trending": 5,
+      "total": 5
+    },
+    "pending_shortfall": {
+      "explainer": 0,
+      "third": 6,
+      "trending": 1,
+      "total": 7
+    },
+    "note": "Explainer data_story is retired by the frozen revision-11 contract and was not resurrected."
+  },
+  "verified_urls": {
+    "explainer": [],
+    "third": [],
+    "trending": [
+      {
+        "title": "Devin Booker Explains Why The Jalen Green Trade Happened After Sit Downs With Just The Four Of ",
+        "url": "https://youtube.com/shorts/6GrctiEbiJI",
+        "posted_at": "2026-12-05T01:55:03Z",
+        "publish_at": "2026-12-05T02:30:00Z"
+      },
+      {
+        "title": "Joel Embiid Admits He Didn't Want To Be Around Basketball For Years",
+        "url": "https://youtube.com/shorts/htp-ppxqY9c",
+        "posted_at": "2026-12-05T02:00:34Z",
+        "publish_at": "2026-12-05T14:00:00Z"
+      },
+      {
+        "title": "Jontay Porter Describes Throwing Up After Taking Himself Out Of A Game To Win Bets",
+        "url": "https://youtube.com/shorts/O9zupYf09lE",
+        "posted_at": "2026-12-05T11:56:04Z",
+        "publish_at": "2026-12-05T16:30:00Z"
+      },
+      {
+        "title": "Manhattan and Fairfield Brawl Erupts After a Dunk Attempt, 9 Players Thrown Out",
+        "url": "https://youtube.com/shorts/1E9TONtEWYg",
+        "posted_at": "2026-12-05T12:15:31Z",
+        "publish_at": "2026-12-05T19:00:00Z"
+      },
+      {
+        "title": "Mookie Betts Returns To Fenway And The Whole Park Stands For Him",
+        "url": "https://youtube.com/shorts/pGr0trixTHM",
+        "posted_at": "2026-12-05T12:18:21Z",
+        "publish_at": "2026-12-05T21:30:00Z"
+      }
+    ]
+  },
+  "exact_failed_step": "Downstream production/upload verification did not reach the frozen daily contract: Third produced no accepted upload URL, and the full 12-output slate is incomplete.",
+  "attempts": [
+    "Read the frozen bundle, registry, exchange contract, section 7, all three mailbox indexes, and current posted logs from main.",
+    "Committed STARTED before every other repository write.",
+    "Ran all three mailboxes before response/DONE and repeated them after Phase B.",
+    "Authored and read back ten capped rewrite answers in the first round; inspected claim commit 27924de0fa831c48fc7c765d0ffc3d7e0811564c.",
+    "The claim rejected the carbon rewrite and filed r3; authored and read back the supported r3 answer at its exact path.",
+    "Committed and read back response.json, corrected its bundle identity to the validator-reported hash, then committed DONE separately.",
+    "Read Phase B report: no envelope, media, checkpoint, authored-package, or contract-refusal problems.",
+    "Searched Drive for the deterministic 20261205__ image prefix; no files existed and the contract required no ChatGPT images.",
+    "Read state/third_posted_log.json and state/posted_log.json; accepted URLs were counted only from the logs."
+  ],
+  "pending_details": {
+    "third": {
+      "explicit_pending": [
+        {
+          "key": "clip-20261205-3",
+          "title": "Ishowspeed Reacts Loudly As The Crowd Goes Wild",
+          "story_key": null,
+          "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+        }
+      ],
+      "rejected_attempts": [
+        {
+          "key": "rejected-exquisitescarybubbleteabuddhabar-aacg08dc63darzvz",
+          "title": "バグって飛び跳ねる納品予定の車",
+          "reason": "0.15 < 0.35 (No visible bug or event, routine gamepla)"
+        },
+        {
+          "key": "rejected-animatedtriumphantmonkeytwitchrpg-chahsnxina4_wa9d",
+          "title": "Ohnepixel Streamer Gets Set On Fire And Thrown Off In Wild Moment 😳",
+          "reason": "vision: The sharp picture is a thin strip, about 30% of the canvas height. The rest is blurred padding, well short of the roughl; vision: The game subject (the climber on the tower) is tiny and hard to read on a phone. In several frames it is a few pixels ta; vision: The hook promises someone gettin"
+        },
+        {
+          "key": "rejected-obliquespeedymangetoutosfrog-a2uslalzx1trvv0t",
+          "title": "?",
+          "reason": "clip incomplete (no setup / payoff cut off)"
+        }
+      ],
+      "absent_required_outputs": 5
+    },
+    "trending": {
+      "absent_required_outputs": 1
+    }
+  },
+  "mailbox": {
+    "rounds": 2,
+    "reviews": {
+      "indexed_open": 0,
+      "answered_new": 0,
+      "reused": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "indexed_open": 56,
+      "inspected_per_cap": 20,
+      "answered_new": 0,
+      "reused_existing": 20,
+      "skipped": 36,
+      "skip_reason": "section 7 per-round cap"
+    },
+    "rewrites": {
+      "indexed_open_latest": 94,
+      "answered_new": 11,
+      "reused_followup": 9,
+      "skipped_latest": 84,
+      "skip_reason": "section 7 per-round cap"
+    }
+  },
+  "commits": {
+    "started": "baed1dcd9b6a6117dc1deb60ed79de79a4a824e2",
+    "answers": [
+      "78ce0b4618e12b5d6948a4667db3cc405ed26e9e",
+      "b2d0e867aa626d98681cf511552ff133165504aa",
+      "79d44ec2426fa87f6fee56f4a04529631b2d8c44",
+      "84913e94e387f56dc807d1200a7c0f9f89ee1540",
+      "8dd5ce2c16e70dfcb29dce32bd0d81ba3ce97bc1",
+      "c68af5f7a52872e8f97bb04075d0990617c4e375",
+      "d32bcc6918be75f1bd429856e0dfe8405cc8f106",
+      "2b654ad05fa7965066fa036ed8c897acaf7e18ab",
+      "281ef4d71804fc8d08f22aefd59107e7fb68cb49",
+      "35a67cb767d77a15b852f1153c654272431616dc",
+      "77cd98b7cf5e6bff2018100ab68a06b8c8a4e7dd"
+    ],
+    "response_initial": "e2942b2d7fb31d26d8cbd7b539b164fe7663bc79",
+    "response_validated": "f40df247742d5e47e699dc0857e521fbd84a62c3",
+    "done": "fa9108d27086592c003450da4ca66c29e289b16e",
+    "phase_b": "0c4bb8b69b229d2a38aef11c2441b3d49335e0f3",
+    "claim_result": "27924de0fa831c48fc7c765d0ffc3d7e0811564c"
+  },
+  "day_closed": false
+}
