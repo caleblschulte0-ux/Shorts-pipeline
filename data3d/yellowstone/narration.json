@@ -1,0 +1,39 @@
+{
+ "slug": "yellowstone",
+ "lines": [
+  "In July 2024, a Yellowstone hot spring exploded right beside tourists.",
+  "Rocks and mud smashed the Biscuit Basin boardwalk and flew farther than a football field, and people ran. But no volcano erupted. The blast came from water.",
+  "Under the pool, water near boiling sits in cracks in the rock, and minerals can seal it in like a lid on a pot.",
+  "So pressure builds until the lid cracks, the water flashes into steam, and a cup of it swells into a bathtub of steam.",
+  "Minerals sealed the cracks right back over. In June 2026 the same spot blew again, beside the wrecked boardwalk. Would you walk it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.029333
+  ],
+  [
+   4.029333,
+   13.020875
+  ],
+  [
+   13.020875,
+   18.538458
+  ],
+  [
+   18.538458,
+   24.998874999999998
+  ],
+  [
+   24.998874999999998,
+   31.707292
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
