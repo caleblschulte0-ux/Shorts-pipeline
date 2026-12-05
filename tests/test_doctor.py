@@ -406,7 +406,8 @@ class TestThePromptsMatchTheCode(DoctorCase):
         named = set(re.findall(r"scripts/doctor\.py ([a-z-]+)", self.TEXT))
         self.assertTrue(named)
         self.assertEqual(named - {"backlog", "next", "rule", "show",
-                                  "validate", "ingest", "evidence"}, set())
+                                  "validate", "ingest", "evidence",
+                                  "reconcile"}, set())
 
     def test_the_example_report_it_shows_actually_validates(self):
         """If the schema in the prompt is wrong, every report is rejected
@@ -603,3 +604,113 @@ class TestNothingIsEverApplied(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReconcileClosesWhatLanded(DoctorCase):
+    """Triage 2026-12-05: twelve of twelve findings picked up since 09-30
+    were still `in_progress` two months after their PRs merged (#492 #498
+    #501 #508 #511 #513 #523 #531 #547 #568 #589 #598). The contract said
+    "once it is merged: rule done", but the build session is gone before
+    auto-merge, so nobody was left to say it. `reconcile` makes that
+    ruling from the merged commit that names the signature — and ONLY for
+    a finding a session actually ruled `in_progress`."""
+
+    def _log(self, hits):
+        calls = []
+
+        def log(sig, since):
+            calls.append((sig, since))
+            return hits.get(sig, [])
+        log.calls = calls
+        return log
+
+    def test_an_in_progress_finding_whose_commit_landed_is_ruled_done(self):
+        doctor.rule("aaaaaaaaaaaa", "in_progress", because="picked up")
+        log = self._log({"aaaaaaaaaaaa": [
+            {"commit": "e702007c1", "date": "2026-09-30",
+             "subject": "third: tag title_arm (doctor aaaaaaaaaaaa) (#492)"}]})
+        closed = doctor.reconcile(log=log)
+        self.assertEqual([c["signature"] for c in closed], ["aaaaaaaaaaaa"])
+        v = doctor.load_verdicts()["aaaaaaaaaaaa"]
+        self.assertEqual(v["verdict"], "done")
+        self.assertEqual(v["commit"], "e702007c1")
+        self.assertIn("e702007c1", v["because"])
+        self.assertIn("reconcile", v["because"])
+        # the pickup is kept as history, not overwritten
+        self.assertEqual(v["history"][-1]["verdict"], "in_progress")
+        # it asked git for commits since the PICKUP, not since forever
+        self.assertEqual(log.calls, [("aaaaaaaaaaaa", v["history"][-1]["date"])])
+
+    def test_nothing_landed_means_nothing_changes(self):
+        doctor.rule("bbbbbbbbbbbb", "in_progress", because="picked up")
+        self.assertEqual(doctor.reconcile(log=self._log({})), [])
+        self.assertEqual(doctor.ruling_of("bbbbbbbbbbbb"), "in_progress")
+
+    def test_only_an_in_progress_finding_is_ever_touched(self):
+        """A `doing` item a commit happens to mention is NOT closed — no
+        session said it was being built. Same for the settled states."""
+        hit = [{"commit": "abc1234", "date": "2026-12-01",
+                "subject": "mentions cccccccccccc in passing"}]
+        for sig, verdict in (("cccccccccccc", "doing"),
+                             ("dddddddddddd", "not_doing"),
+                             ("eeeeeeeeeeee", "later"),
+                             ("ffffffffffff", "done")):
+            doctor.rule(sig, verdict, because="x")
+        log = self._log({s: hit for s in ("cccccccccccc", "dddddddddddd",
+                                          "eeeeeeeeeeee", "ffffffffffff")})
+        self.assertEqual(doctor.reconcile(log=log), [])
+        self.assertEqual(log.calls, [], "it must not even ask about them")
+        for sig, verdict in (("cccccccccccc", "doing"),
+                             ("dddddddddddd", "not_doing"),
+                             ("eeeeeeeeeeee", "later"),
+                             ("ffffffffffff", "done")):
+            self.assertEqual(doctor.ruling_of(sig), verdict)
+
+    def test_dry_run_reports_without_writing(self):
+        doctor.rule("aaaaaaaaaaaa", "in_progress", because="picked up")
+        log = self._log({"aaaaaaaaaaaa": [
+            {"commit": "abc1234", "date": "2026-12-01", "subject": "s"}]})
+        closed = doctor.reconcile(log=log, dry_run=True)
+        self.assertEqual(len(closed), 1)
+        self.assertEqual(doctor.ruling_of("aaaaaaaaaaaa"), "in_progress")
+
+    def test_oldest_pickup_is_how_far_back_the_workflow_fetches(self):
+        self.assertEqual(doctor.oldest_pickup(), "")
+        doctor.rule("aaaaaaaaaaaa", "in_progress", because="x")
+        doctor.rule("bbbbbbbbbbbb", "done", because="x", commit="abc")
+        v = doctor.load_verdicts()
+        v["aaaaaaaaaaaa"]["date"] = "20261003"
+        v["cccccccccccc"] = {"verdict": "in_progress", "date": "20260930",
+                             "because": "x", "history": []}
+        doctor.save_verdicts(v)
+        self.assertEqual(doctor.oldest_pickup(), "20260930")
+
+    def test_the_real_git_reader_finds_a_landed_pickup(self):
+        """Against this repo's own history: #492 named 0aa9d12e55a8 on
+        2026-09-30, the day it was picked up. Skipped on a clone too
+        shallow to hold that commit (CI's fetch-depth 2)."""
+        rows = doctor._git_log_naming("0aa9d12e55a8", "20260930")
+        if not rows:
+            self.skipTest("history too shallow to hold #492")
+        self.assertEqual(rows[-1]["commit"][:7], "e702007")
+
+    def test_the_workflow_reconciles_before_it_writes_the_pack(self):
+        """The pack's `settled` list is what stops ChatGPT re-filing; it
+        has to already know what landed."""
+        wf = (ROOT / ".github" / "workflows" / "doctor.yml").read_text()
+        self.assertIn("python scripts/doctor.py reconcile", wf)
+        self.assertLess(wf.index("doctor.py reconcile"),
+                        wf.index("Write the evidence pack"))
+        # and it deepens history to the oldest pickup first — a depth-2
+        # checkout holds no merged PR but the push that woke it
+        self.assertIn("reconcile --oldest-pickup", wf)
+        self.assertIn("--shallow-since", wf)
+
+    def test_the_contract_tells_the_session_it_will_not_be_there(self):
+        text = (ROOT / "doctor" / "PROMPTS.md").read_text()
+        sec2 = text[text.index("## 2."):text.index("## 3.")]
+        self.assertIn("doctor.py reconcile", sec2)
+        self.assertIn("NAMES THE SIGNATURE", sec2)
+        self.assertNotIn("once it is merged:\n      python scripts/doctor.py "
+                         "rule <sig> done", sec2,
+                         "the step nobody could run must not be the contract")

@@ -1,6 +1,6 @@
 {
   "schema": "shorts-doctor-verdicts/v1",
-  "updated": "20261204",
+  "updated": "20261205",
   "verdicts": {
     "a5318d0404da": {
       "verdict": "done",
@@ -188,28 +188,40 @@
       ]
     },
     "75af24a46374": {
-      "verdict": "in_progress",
-      "date": "20261007",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #531 (2026-10-07): auto_edit drops the replay's own whoosh cue when an over-cap EDL drops the replay, with a unit test. Picked up 10-07 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260811",
           "because": "Confirmed in third_capture/auto_edit.py build_edl(): the replay branch appends an ('whoosh') cue, but the over-cap cleanup at line 392 only filters cues where cue[1]!='riser', leaving the replay's whoosh cue firing at the old position after its segment is removed. Small, contained, queued for a quick pickup."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261007",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "a4e504e84"
     },
     "9b8b29a78b87": {
-      "verdict": "in_progress",
-      "date": "20261008",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #547 (2026-10-08): daily_alarm surfaces an unreadable production outcome file as a named diagnostic and the test asserts it. Picked up 10-08 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260811",
           "because": "Confirmed: test_a_junk_outcome_file_is_ignored (tests/test_production_outcome.py:196-201) writes malformed JSON and asserts only that the result contains an 'alarms' key, which is true of the normal result shape too \u2014 the test can't detect a regression in malformed-state handling. Small, contained, queued."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261008",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "21fc332df"
     },
     "4c58349192b8": {
       "verdict": "later",
@@ -282,16 +294,22 @@
       ]
     },
     "8dc00d1eadd0": {
-      "verdict": "in_progress",
-      "date": "20261002",
-      "because": "picked up: ledger schema 2 + fingerprint recurrence census",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #501 (2026-10-02): showrunner ledger schema 2 persists the structured diagnosis and failure_fingerprint; doctor.py builds showrunner_recurrence into the evidence pack. Picked up 10-02, never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260813",
           "because": "Confirmed: append_ledger() persists only dimensions/one_line/auto_fails/motion/judge/model/rubric_sha and drops checks, weakest_scene, problems, fixes, temporal and format/package lineage, so the ledger can't detect recurring failure classes across days. Legitimate long-term direction (ledger schema versioning + migration) but too large for a single session; accepted as doing, to be picked up as a dedicated build, not bundled into a smaller fix."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261002",
+          "because": "picked up: ledger schema 2 + fingerprint recurrence census"
         }
-      ]
+      ],
+      "commit": "36041f47f"
     },
     "71d8f01ef635": {
       "verdict": "done",
@@ -347,16 +365,22 @@
       ]
     },
     "ab49431193c5": {
-      "verdict": "in_progress",
-      "date": "20261003",
-      "because": "picked up: first slice, report-only envelope validator in Phase B report",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #508 (2026-10-03): shared.exchange_bundle.response_envelope_problems is called from the Phase B report (envelope_problems). Report-only slice was the accepted scope. Picked up 10-03, never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260814",
           "because": "Verified: response_index() never reads schema/date/status/contract, contract_problems() explicitly tolerates a missing contract by design (pinned by test_a_silent_response_is_tolerated), and ingest_authored.py consumes authored/explainer/curiosity sections with no envelope check. This is a real latent gap (no incident yet -- the Aug 13 bundle correctly declares the envelope) and genuinely spans 5 files needing a new typed validator plus a phased rollout so the live scheduled worker isn't broken by a hard requirement it doesn't yet emit. Agree long_term is the right horizon; queuing as doing so it's on the backlog, but it is not a one-session build -- a smaller first slice (require schema+date only, defer status/contract) would be the way to start it when picked up."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261003",
+          "because": "picked up: first slice, report-only envelope validator in Phase B report"
         }
-      ]
+      ],
+      "commit": "44152f7c3"
     },
     "5ac409690185": {
       "verdict": "done",
@@ -450,16 +474,22 @@
       ]
     },
     "825a41037aae": {
-      "verdict": "in_progress",
-      "date": "20261004",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #511 (2026-10-04): docs/CHATGPT_MEDIA_HANDOFF.md carries the SUPERSEDED banner and points to the live contract (PROMPTS.md 4-6, EXCHANGE_PIPELINE.md). Picked up 10-04, never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260816",
           "because": "Confirmed: docs/CHATGPT_MEDIA_HANDOFF.md still calls itself 'the only file a ChatGPT task needs to read' and hands out a media-dropbox scheduled-task prompt that nothing consumes, with no pointer to the live contract in doctor/PROMPTS.md sections 4-5. Accepting the narrow fix (mark it superseded, point to the live contract) rather than the full lifecycle-metadata proposal, which is more machinery than this one stale doc needs right now."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261004",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "0d0239d44"
     },
     "a833d2f37a5c": {
       "verdict": "done",
@@ -516,16 +546,22 @@
       "commit": "7363095"
     },
     "c8ca85c0ce21": {
-      "verdict": "in_progress",
-      "date": "20261001",
-      "because": "picked up: carry format/topic through fetch_analytics trending rows + format_coverage in summary",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #498 (2026-10-01): fetch_analytics trending rows carry the registered format and the summary surfaces format coverage. Picked up 10-01 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260817",
           "because": "Confirmed: scripts/fetch_analytics.py:296-301 drops format/experiment_arm/hook identity for every trending row, so all 62 live trending analytics rows are format=unknown and build_retro cannot compare graph_race vs reddit_story at any maturity band. Accepted as the long-term direction (versioned attribution record); it's the lowest-ranked open item so it will sit until the acute bugs above are cleared, which is appropriate for its horizon."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261001",
+          "because": "picked up: carry format/topic through fetch_analytics trending rows + format_coverage in summary"
         }
-      ]
+      ],
+      "commit": "a33c23cbd"
     },
     "66364106b455": {
       "verdict": "done",
@@ -599,16 +635,22 @@
       ]
     },
     "66d90578bc9b": {
-      "verdict": "in_progress",
-      "date": "20261005",
-      "because": "picked up: shared/render_seed.py + seeded RNG in all three renderers + audit manifest; attempt via RENDER_ATTEMPT",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #513 (2026-10-05): shared/render_seed.py gives every renderer a deterministic, attributable seed recorded in the audit manifest. Picked up 10-05 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260818",
           "because": "Confirmed: make_reddit_story.py, make_explainer_stacked.py and make_text_card.py all call the global random module directly with no seed plumbed through the build entrypoints or audit sidecar. Agree with the direction as a long-term reproducibility investment; real scope (seeded RNG contract across 3 renderers + audit manifest + cross-renderer tests) is multi-session work, queued at long_term priority."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261005",
+          "because": "picked up: shared/render_seed.py + seeded RNG in all three renderers + audit manifest; attempt via RENDER_ATTEMPT"
         }
-      ]
+      ],
+      "commit": "2fa0630c0"
     },
     "d79703f6f53b": {
       "verdict": "done",
@@ -1144,16 +1186,22 @@
       "revisit_after": "20261107"
     },
     "0aa9d12e55a8": {
-      "verdict": "in_progress",
-      "date": "20260930",
-      "because": "picked up: tag title_arm (search vs control) on ledger + posted entry; search guidance already shipped 09-22",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #492 (2026-09-30): run_third tags title_arm search/control on the ledger and posted entry, held by tests/test_third_search_demand.py. Picked up 09-30, never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260826",
           "because": "Evidence is real and checkable (state/analytics_third/latest.json: YT_SEARCH=2977 vs SHORTS=264, named search terms tied to specific low/high performers) and the proposal is appropriately bounded (title-only, no cadence/selection change, matched control arm). Accepting the direction; the actual 24-clip experiment runs over multiple days of production and is an editorial/authoring change to third_capture/author.py + docs/THIRD_INTERNET_PLAYBOOK.md titling guidance, not a same-session code fix."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20260930",
+          "because": "picked up: tag title_arm (search vs control) on ledger + posted entry; search guidance already shipped 09-22"
         }
-      ]
+      ],
+      "commit": "e702007c1"
     },
     "4754c87f0f7e": {
       "verdict": "done",
@@ -1392,28 +1440,40 @@
       ]
     },
     "f85f65be87b6": {
-      "verdict": "in_progress",
-      "date": "20261009",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #568 (2026-10-09): data_learning/stock_cache.py records are versioned with fetched_at, a 30-day expiry and dead-candidate eviction. Picked up 10-09 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260904",
           "because": "Confirmed at data_learning/stock_cache.py:47-60: save() writes only provider/query/candidates with no fetched_at/expiry/schema version, and wrap() (63-87) reuses any cached nonempty record on live failure regardless of age. Real long-term gap (dead CDN urls/stale licensing can re-enter indefinitely) but the right fix is a versioned cache-record migration plus eviction policy \u2014 a design task, not a quick patch."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261009",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "4cadcb9e3"
     },
     "b507d603aefb": {
-      "verdict": "in_progress",
-      "date": "20261011",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #598 (2026-10-11): every workflow action is pinned to a commit SHA with the release in a comment, and Dependabot proposes updates for github-actions. Picked up 10-11 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260904",
           "because": "Confirmed: daily.yml, retro.yml, doctor.yml and exchange_phase_b.yml all pin actions/checkout and actions/setup-python by mutable major-version tags while running with contents:write. Legitimate supply-chain hardening; queued as a long-term repo-wide pinning + Dependabot/Renovate policy change rather than a one-off edit to avoid an unreviewed partial pin."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261011",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "01be90c40"
     },
     "500b791bc671": {
       "verdict": "done",
@@ -1434,16 +1494,22 @@
       "commit": "3d7b79ca33d35094c5505edd950ec7bd37663f17"
     },
     "e61446f7bc2a": {
-      "verdict": "in_progress",
-      "date": "20261010",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #589 (2026-10-10): generate.py derives the chart note with a bounds-safe search; a one-shot package regression test proves it finishes. Picked up 10-10 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260904",
           "because": "Confirmed at data_learning/qa.py:33-34 (only rejects an empty shots list, no two-shot minimum) and data_learning/generate.py:166 (pkg['shots'][1] read unconditionally after a package is already written and counted ok). A valid one-shot package crashes the whole batch with IndexError. generate.py has no callers outside data_learning/ itself (manual CLI per data_learning/README.md, not wired into any workflow), so this is low-blast-radius but still a real, cheap-to-fix crash. Queued."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261010",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "1b3312bdd"
     },
     "8bbdf9ac8a33": {
       "verdict": "later",
@@ -1584,16 +1650,22 @@
       "revisit_after": "20261009"
     },
     "38fd2900770d": {
-      "verdict": "in_progress",
-      "date": "20261006",
-      "because": "picked up",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #523 (2026-10-06): build_longform scores source readiness, picks the deepest ready story and holds the slot when none qualifies. Picked up 10-06 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260909",
           "because": "Verified: build_longform.py pick_slug() selects the newest unused published explainer slug with no chapter-count/duration/claim-depth check, and the Sept 6 47-second all-still candidate shows clearing the Shorts gate does not imply long-form readiness. Real long_term design gap; queued behind the motion-floor and transaction-safety work it's related to."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261006",
+          "because": "picked up"
         }
-      ]
+      ],
+      "commit": "c3ea72e9b"
     }
   }
 }
