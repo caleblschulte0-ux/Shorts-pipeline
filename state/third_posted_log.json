@@ -24923,6 +24923,43 @@
         "end": 35.9
       },
       "director_cut": true
+    },
+    "rejected-exquisitescarybubbleteabuddhabar-aacg08dc63darzvz": {
+      "source_url": "https://www.twitch.tv/kashi_neko/clip/ExquisiteScaryBubbleteaBuddhaBar-AaCG08dc63daRZvZ",
+      "streamer": "\u304b\u3057\u308f\u306d\u3053",
+      "title": "\u30d0\u30b0\u3063\u3066\u98db\u3073\u8df3\u306d\u308b\u7d0d\u54c1\u4e88\u5b9a\u306e\u8eca",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (No visible bug or event, routine gamepla)",
+      "ts": "2026-12-05T11:35:24.834743+00:00"
+    },
+    "rejected-animatedtriumphantmonkeytwitchrpg-chahsnxina4_wa9d": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/AnimatedTriumphantMonkeyTwitchRPG-ChAhSNxiNA4_wa9D",
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel Streamer Gets Set On Fire And Thrown Off In Wild Moment \ud83d\ude33",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about 30% of the canvas height. The rest is blurred padding, well short of the roughl; vision: The game subject (the climber on the tower) is tiny and hard to read on a phone. In several frames it is a few pixels ta; vision: The hook promises someone gettin",
+      "ts": "2026-12-05T11:41:39.877510+00:00"
+    },
+    "rejected-obliquespeedymangetoutosfrog-a2uslalzx1trvv0t": {
+      "source_url": "https://www.twitch.tv/emiru/clip/ObliqueSpeedyMangetoutOSfrog-a2uSlalZx1trvv0T",
+      "streamer": "emiru",
+      "title": "?",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-05T11:43:08.104431+00:00"
+    },
+    "clip-20261205-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ViscousSuccessfulDeerTF2John-L4PaFZSA7wUkmEfk",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Reacts Loudly As The Crowd Goes Wild",
+      "kind": "twitch_clip",
+      "ts": "2026-12-05T11:45:31.719336+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
