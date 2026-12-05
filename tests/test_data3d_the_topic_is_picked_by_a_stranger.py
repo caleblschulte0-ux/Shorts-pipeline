@@ -62,3 +62,15 @@ def test_it_is_wired_into_the_ship_run_and_the_nightly_readme():
     assert "daily/pick.py check" in (ROOT / ".github/workflows/data3d_ship.yml").read_text()
     assert "pick.py rank" in (ROOT / ".github/workflows/data3d_pick.yml").read_text()
     assert "data3d_pick" in (ROOT / "tools/data3d/daily/README.md").read_text()
+
+
+def test_a_second_batch_the_same_day_keeps_the_first_batchs_picks_valid():
+    """2026-12-05: a second batch was ranked for the third video and written over <date>.pick.json; the yellowstone
+    polish then died in cfg because its pick was in the first batch. The earlier batch is kept as <date>.<name>.pick.json
+    and still counts."""
+    used = {"stories": []}
+    for slug in ("yellowstone", "meteorite"):
+        sc = json.loads((ROOT / "tools/data3d/stories" / slug / "script.json").read_text())
+        assert pick.check(sc, used) == [], slug
+    sc = json.loads((ROOT / "tools/data3d/stories/yellowstone/script.json").read_text()); sc["pick"] = dict(sc["pick"], id="never_ranked")
+    assert pick.check(sc, used)

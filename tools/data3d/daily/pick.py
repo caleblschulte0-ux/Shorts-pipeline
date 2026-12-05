@@ -162,7 +162,11 @@ def check(script, used):
     out = []
     f = Path(__file__).parent / "picks" / f"{p.get('date')}.pick.json"
     if not f.exists(): return [f"{slug}: {f.name} is not in daily/picks/"]
-    d = json.loads(f.read_text()); cid = p.get("id") or slug          # the candidate's id, when the story folder is named differently
+    cid = p.get("id") or slug          # the candidate's id, when the story folder is named differently
+    d = json.loads(f.read_text())
+    for g in sorted(f.parent.glob(f"{p.get('date')}.*.pick.json")):   # a day can rank more than one batch: the earlier ones are kept as <date>.<name>.pick.json
+        e = json.loads(g.read_text())
+        if cid not in d.get("order", []) and cid in e.get("order", []): d, f = e, g
     if cid not in d.get("order", []): out.append(f"{slug}: the stranger did not pass candidate {cid!r} ({f.name}: order {d.get('order')})")
     elif d["order"][0] != cid and not str(p.get("why_not_first", "")).strip(): out.append(f"{slug}: not the first pick ({d['order'][0]}) and no `why_not_first`")
     return out
