@@ -22,7 +22,7 @@ ChatGPT, one in Claude. GitHub does not start either of them; it only writes
 | `evidence.json` | the daily job | runtime truth for ChatGPT to read alongside the code: yesterday's alarm verdict, production outcomes, showrunner ledger, recent commits, **the open backlog and every settled ruling** |
 | `reports/<date>.json` | **ChatGPT** | that day's findings |
 | `backlog.json` | `scripts/doctor.py ingest` | the standing set of live findings |
-| `verdicts.json` | **Claude** | the durable record of every ruling |
+| `verdicts.json` | **Claude** | the durable record of every ruling. `scripts/doctor.py reconcile` (run by `doctor.yml`) adds one kind of entry on Claude's behalf: an `in_progress` finding is ruled `done` once a commit on main names its signature, because the session that opened the PR is gone by the time it auto-merges |
 
 ## ChatGPT: how to do this job
 
@@ -99,7 +99,13 @@ python scripts/doctor.py rule <sig> not_doing   --because "..."
 python scripts/doctor.py rule <sig> later       --because "..."   # parks 30d
 python scripts/doctor.py rule <sig> in_progress --because "..."
 python scripts/doctor.py rule <sig> done        --commit <sha>
+python scripts/doctor.py reconcile [--dry-run]   # doctor.yml runs this: closes
+                                                 # in_progress items whose commit landed
 ```
+
+Name the signature in the PR title when you build a finding. You will not
+be in the session when the PR auto-merges, so `reconcile` makes the `done`
+ruling for you from the merged commit.
 
 Give a real `--because` on every ruling. It is what ChatGPT is shown when it
 tries to re-file, and "no" with a reason teaches; "no" alone just gets

@@ -109,6 +109,24 @@ jobs:
             echo '```'
           } > "$RUNNER_TEMP/comment.md"
 
+      # ---- close what has already landed ----------------------------
+      # A build session rules a finding `in_progress`, opens its PR and
+      # ends; the PR auto-merges after that session is gone, so nobody is
+      # left to run `rule <sig> done`. Triage 2026-12-05 found twelve of
+      # twelve pickups still "in progress" two months after their PRs
+      # merged. The merged commit names the signature — that is the
+      # session's statement that it landed — and reconcile records it.
+      # Bookkeeping on a ruling already made; it reads no finding and
+      # touches no code (tests/test_doctor.py holds that).
+      - name: Reconcile in-progress findings with what main has landed
+        run: |
+          SINCE=$(python scripts/doctor.py reconcile --oldest-pickup)
+          if [ -n "$SINCE" ]; then
+            git fetch --no-tags --shallow-since="$SINCE" origin main \
+              || echo "::warning::could not deepen history to $SINCE; reconcile reads what the checkout has"
+          fi
+          python scripts/doctor.py reconcile
+
       # ---- the daily pack ---------------------------------------------
       - name: Write the evidence pack
         run: |

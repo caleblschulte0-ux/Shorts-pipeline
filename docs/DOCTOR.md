@@ -72,7 +72,7 @@ on what is unacceptable.
 | `not_doing` | "we are not gonna do this" | settled indefinitely |
 | `later` | "this is still a ways out" | parked 30 days by default |
 | `in_progress` | "we're working on this" | a session has it |
-| `done` | shipped | closed, records the commit |
+| `done` | shipped | closed, records the commit. Ruled by the session when it can, otherwise by `doctor.py reconcile` in `doctor.yml` once a commit on main names the signature of an `in_progress` finding: the build session is gone before its PR auto-merges, which left twelve finished items 'in progress' for two months (triage 2026-12-05) |
 
 ```bash
 python scripts/doctor.py backlog --state new      # what needs a decision

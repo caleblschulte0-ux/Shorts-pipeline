@@ -276,10 +276,18 @@ Then:
   * run `python -m unittest discover -s tests` and make it green;
   * mark it in progress before you start:
       python scripts/doctor.py rule <sig> in_progress --because "picked up"
-  * open a PR. The auto-merge gate is the reviewer — it re-runs the full
-    suite, the drift gates and the dry-runs before merging.
-  * once it is merged:
-      python scripts/doctor.py rule <sig> done --commit <sha>
+  * open a PR whose TITLE NAMES THE SIGNATURE ("... (doctor <sig>)").
+    The auto-merge gate is the reviewer — it re-runs the full suite, the
+    drift gates and the dry-runs before merging.
+  * you will not be here when it merges, so do not plan to rule it done.
+    `doctor.yml` runs `python scripts/doctor.py reconcile` on every pass:
+    an `in_progress` finding whose signature a commit on main names since
+    its pickup is ruled done with that commit. (Twelve pickups sat
+    "in progress" for two months after merging before this existed.) If a
+    session does see its PR merge, `rule <sig> done --commit <sha>` is
+    still correct and the reconcile leaves it alone. A PR that lands only
+    a SLICE should say so in the pickup's --because and file the remainder
+    as its own finding — the merged commit closes the signature it names.
 
 If the top item turns out to be too large for one session, rule it
 `later` with a --because explaining what it actually needs, and take the

@@ -449,6 +449,84 @@ def rule(sig: str, verdict: str, *, because: str = "",
     return entry
 
 
+# ---------------------------------------------------------------------------
+# Reconcile — the ruling nobody is left to make.
+# ---------------------------------------------------------------------------
+# A build session rules a finding `in_progress`, opens its PR and ends. The
+# PR auto-merges AFTER that session is gone, so the contract's last line —
+# "once it is merged: rule <sig> done --commit <sha>" — had no one to run
+# it. Triage 2026-12-05 found twelve of twelve pickups since 09-30 still
+# `in_progress`, every one of them merged on main within a day of pickup
+# (#492 #498 #501 #508 #511 #513 #523 #531 #547 #568 #589 #598): a ledger
+# that said "working on it" for two months about finished work, and a
+# `settled` list the reviewer reads that did not know they were settled.
+#
+# The merged commit names the signature — that IS the session's statement
+# that the work landed — so the plumbing records it. This is bookkeeping
+# on a ruling Claude already made, not an apply path: nothing here reads a
+# finding or touches code, and a finding never ruled `in_progress` is never
+# touched.
+
+def _git_log_naming(sig: str, since: str) -> list[dict]:
+    """Commits on the current branch whose message names `sig`, no older
+    than `since` (YYYYMMDD, minus a day for timezone slack). Oldest first."""
+    try:
+        d = datetime.strptime(since, "%Y%m%d") - timedelta(days=1)
+        out = subprocess.run(
+            ["git", "log", "--reverse", "--format=%h%x09%ad%x09%s",
+             "--date=short", f"--since={d:%Y-%m-%d}", f"--grep={sig}",
+             "HEAD"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60)
+    except Exception:                                    # noqa: BLE001
+        return []
+    rows = []
+    for line in (out.stdout or "").splitlines():
+        parts = line.split("\t", 2)
+        if len(parts) == 3:
+            rows.append({"commit": parts[0], "date": parts[1],
+                         "subject": parts[2]})
+    return rows
+
+
+def oldest_pickup(verdicts: dict | None = None) -> str:
+    """The earliest `in_progress` pickup date (YYYYMMDD), or '' when
+    nothing is in progress — how far back the caller needs history."""
+    v = verdicts if verdicts is not None else load_verdicts()
+    dates = [str((e or {}).get("date") or "") for e in v.values()
+             if (e or {}).get("verdict") == "in_progress"]
+    dates = [d for d in dates if re.fullmatch(r"\d{8}", d)]
+    return min(dates) if dates else ""
+
+
+def reconcile(*, log=None, dry_run: bool = False) -> list[dict]:
+    """Close every `in_progress` finding whose fix has landed.
+
+    `log(sig, since) -> [{commit, date, subject}]` is injectable for tests;
+    the default reads git. Returns what was (or would be) closed."""
+    log = log or _git_log_naming
+    verdicts = load_verdicts()
+    closed = []
+    for sig, entry in sorted(verdicts.items()):
+        if (entry or {}).get("verdict") != "in_progress":
+            continue
+        since = str(entry.get("date") or "") or "19700101"
+        landed = log(sig, since)
+        if not landed:
+            continue
+        last = landed[-1]
+        because = (f"Landed on main: {last['commit']} ({last['date']}) "
+                   f"{last['subject']} — the merged commit names this "
+                   f"finding. Picked up {since}; closed by "
+                   f"`doctor.py reconcile`, because the session that opened "
+                   f"the PR is gone by the time it merges.")
+        closed.append({"signature": sig, "commit": last["commit"],
+                       "date": last["date"], "subject": last["subject"],
+                       "picked_up": since})
+        if not dry_run:
+            rule(sig, "done", because=because, commit=last["commit"])
+    return closed
+
+
 #: Ranking for what a session should pick up first.
 _SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 # Strategy sits between the quick wins and the long-term plan: a direction
@@ -723,6 +801,13 @@ def main() -> int:                                       # noqa: C901
     s = sub.add_parser("show", help="one finding in full")
     s.add_argument("signature")
 
+    rc = sub.add_parser("reconcile", help="close in_progress findings whose "
+                        "commit has landed on main (doctor.yml runs this)")
+    rc.add_argument("--dry-run", action="store_true")
+    rc.add_argument("--oldest-pickup", action="store_true",
+                    help="print the earliest in_progress date as YYYY-MM-DD "
+                         "(for `git fetch --shallow-since`) and exit")
+
     args = ap.parse_args()
 
     if args.cmd == "evidence":
@@ -790,6 +875,20 @@ def main() -> int:                                       # noqa: C901
         print(f"{args.signature}: {e['verdict']}"
               + (f" (revisit after {e['revisit_after']})"
                  if e.get("revisit_after") else ""))
+        return 0
+
+    if args.cmd == "reconcile":
+        if args.oldest_pickup:
+            d = oldest_pickup()
+            print(f"{d[:4]}-{d[4:6]}-{d[6:]}" if d else "")
+            return 0
+        closed = reconcile(dry_run=args.dry_run)
+        verb = "would close" if args.dry_run else "done"
+        for c in closed:
+            print(f"{c['signature']}: {verb} — {c['commit']} {c['date']} "
+                  f"{c['subject']}")
+        print(f"{len(closed)} in_progress finding(s) "
+              f"{'would be ' if args.dry_run else ''}closed")
         return 0
 
     if args.cmd == "show":
