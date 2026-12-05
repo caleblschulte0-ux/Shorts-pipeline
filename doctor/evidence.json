@@ -4538,8 +4538,8 @@
     }
   },
   "recent_commits": [
-    "b9dc74d 2026-12-05 claim: mailbox verdicts 2026-12-05T04:37Z [skip ci]",
-    "1b3a76f 2026-12-05 claim: mailbox verdicts 2026-12-05T03:48Z [skip ci]"
+    "b2da25d 2026-12-05 doctor: close twelve shipped in_progress findings; reconcile them from main automatically (#822)",
+    "b833a58 2026-12-05 claim: mailbox verdicts 2026-12-05T07:02Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4736,92 +4736,7 @@
       "note": "Publishing was re-enabled 2026-08-25 (16:9 watch-page + fail-closed gate), reversing the 2026-08-05 hold. Every entry before that date was the retired vertical concatenation of six Shorts and is NOT comparable."
     }
   },
-  "open_backlog": [
-    {
-      "signature": "0aa9d12e55a8",
-      "title": "Test concrete search-intent titles on Third clips",
-      "horizon": "strategy",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "8dc00d1eadd0",
-      "title": "Showrunner memory drops the scene diagnosis needed to detect recurrences",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "ab49431193c5",
-      "title": "The versioned exchange response schema is not enforced",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "825a41037aae",
-      "title": "Superseded task contracts remain publishable as current instructions",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "c8ca85c0ce21",
-      "title": "Trending analytics loses the format identity needed to manage its mix",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "66d90578bc9b",
-      "title": "Renderer randomness is not reproducible or attributable",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "f85f65be87b6",
-      "title": "Provider fallback cache has no freshness contract",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "b507d603aefb",
-      "title": "Workflow dependencies still float on mutable action tags",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "38fd2900770d",
-      "title": "Long-form selection has no depth threshold",
-      "horizon": "long_term",
-      "severity": "medium",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "75af24a46374",
-      "title": "Dropping an overlength replay leaves its whoosh cue behind",
-      "horizon": "small_fix",
-      "severity": "low",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "9b8b29a78b87",
-      "title": "Malformed production-outcome test cannot detect a regression",
-      "horizon": "small_fix",
-      "severity": "low",
-      "ruling": "in_progress"
-    },
-    {
-      "signature": "e61446f7bc2a",
-      "title": "One-shot explainer packages crash after being written",
-      "horizon": "small_fix",
-      "severity": "low",
-      "ruling": "in_progress"
-    }
-  ],
+  "open_backlog": [],
   "settled": [
     {
       "signature": "a5318d0404da",
@@ -4922,6 +4837,20 @@
       "revisit_after": null
     },
     {
+      "signature": "75af24a46374",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #531 (2026-10-07): auto_edit drops the replay's own whoosh cue when an over-cap EDL drops the replay, with a unit test. Picked up 10-07 and never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
+      "signature": "9b8b29a78b87",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #547 (2026-10-08): daily_alarm surfaces an unreadable production outcome file as a named diagnostic and the test asserts it. Picked up 10-08 and never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
       "signature": "4c58349192b8",
       "verdict": "later",
       "date": "20260811",
@@ -4971,6 +4900,13 @@
       "revisit_after": null
     },
     {
+      "signature": "8dc00d1eadd0",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #501 (2026-10-02): showrunner ledger schema 2 persists the structured diagnosis and failure_fingerprint; doctor.py builds showrunner_recurrence into the evidence pack. Picked up 10-02, never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
       "signature": "71d8f01ef635",
       "verdict": "done",
       "date": "20260814",
@@ -4989,6 +4925,13 @@
       "verdict": "done",
       "date": "20260824",
       "because": "Built with one clause refused on the merits. Date proof is enforced: is_done() is True only when the payload's date equals the requested day; {}/blank/wrong-date are False with a printed diagnostic (tests: test_done_marker_is_date_scoped, test_done_marker_blank_date_never_matches). The unparseable/non-object clause is refused: DONE=True selects the STRICTER Phase B branch (checkpoints required), so treating a garbled marker as absent would route the day to the LENIENT no-DONE backstop and downgrade media validation \u2014 a malformed marker now loudly honors as done-but-broken, including the JSON-array case that used to silently fall to False (test_done_marker_unparseable_is_honored).",
+      "revisit_after": null
+    },
+    {
+      "signature": "ab49431193c5",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #508 (2026-10-03): shared.exchange_bundle.response_envelope_problems is called from the Phase B report (envelope_problems). Report-only slice was the accepted scope. Picked up 10-03, never closed; triage 2026-12-05 closes the bookkeeping.",
       "revisit_after": null
     },
     {
@@ -5041,6 +4984,13 @@
       "revisit_after": null
     },
     {
+      "signature": "825a41037aae",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #511 (2026-10-04): docs/CHATGPT_MEDIA_HANDOFF.md carries the SUPERSEDED banner and points to the live contract (PROMPTS.md 4-6, EXCHANGE_PIPELINE.md). Picked up 10-04, never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
       "signature": "a833d2f37a5c",
       "verdict": "done",
       "date": "20260819",
@@ -5059,6 +5009,13 @@
       "verdict": "done",
       "date": "20260819",
       "because": "Merged in PR #291 (7363095) -- adding the commit sha to the earlier done ruling. package_formats() now resolves through shared/channel_registry.classify(); the script also gained the missing sys.path.insert(0, ROOT) that a live CI invocation needs, which a subprocess test (test_the_script_finds_reddit_story_when_run_directly) pins directly.",
+      "revisit_after": null
+    },
+    {
+      "signature": "c8ca85c0ce21",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #498 (2026-10-01): fetch_analytics trending rows carry the registered format and the summary surfaces format coverage. Picked up 10-01 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "revisit_after": null
     },
     {
@@ -5094,6 +5051,13 @@
       "verdict": "done",
       "date": "20260824",
       "because": "Built: parallax and lookmatch each carry a decision_date (2026-09-15) and a named trial with an adopt-or-demote criterion; tests/test_engine_registry_honesty.py now requires lifecycle metadata on every consumerless gated-active engine AND fails the suite the day after any decision date passes \u2014 expiry is deliberately loud, so the waiting room cannot become a residence.",
+      "revisit_after": null
+    },
+    {
+      "signature": "66d90578bc9b",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #513 (2026-10-05): shared/render_seed.py gives every renderer a deterministic, attributable seed recorded in the audit manifest. Picked up 10-05 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "revisit_after": null
     },
     {
@@ -5335,6 +5299,13 @@
       "revisit_after": "20261107"
     },
     {
+      "signature": "0aa9d12e55a8",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #492 (2026-09-30): run_third tags title_arm search/control on the ledger and posted entry, held by tests/test_third_search_demand.py. Picked up 09-30, never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
       "signature": "4754c87f0f7e",
       "verdict": "done",
       "date": "20260910",
@@ -5461,10 +5432,31 @@
       "revisit_after": null
     },
     {
+      "signature": "f85f65be87b6",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #568 (2026-10-09): data_learning/stock_cache.py records are versioned with fetched_at, a 30-day expiry and dead-candidate eviction. Picked up 10-09 and never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
+      "signature": "b507d603aefb",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #598 (2026-10-11): every workflow action is pinned to a commit SHA with the release in a comment, and Dependabot proposes updates for github-actions. Picked up 10-11 and never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
+    },
+    {
       "signature": "500b791bc671",
       "verdict": "done",
       "date": "20261121",
       "because": "PR #623 merged 2026-10-12 as 3d7b79ca3: main_verify.yml runs the full suite (pipefail, exchange dry run, registry acceptance) on pushes to main touching **.py, tests/, workflows or the registry, read-only so it cannot recurse; tests/test_main_pushes_run_the_suite.py holds it. Closed by triage 2026-11-21.",
+      "revisit_after": null
+    },
+    {
+      "signature": "e61446f7bc2a",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #589 (2026-10-10): generate.py derives the chart note with a bounds-safe search; a one-shot package regression test proves it finishes. Picked up 10-10 and never closed; triage 2026-12-05 closes the bookkeeping.",
       "revisit_after": null
     },
     {
@@ -5529,6 +5521,13 @@
       "date": "20260909",
       "because": "The proposal (treat the first 3 gate-clearing 16:9 uploads as a measured launch cohort before expanding) is sound direction and not a lower-bar strategy, but it has nothing to act on yet: post-relaunch long-form has zero gate-clearing uploads (the one candidate was BLOCKED \u2014 see 73ecfd950397/f08a10274ea9, now ruled doing). There is also no live proposal to expand long-form's cadence for this to guard against; it already runs a fixed weekly cron outside the registry. Re-file with new_evidence_since once the motion-floor fix ships and the first 16:9 candidate actually posts \u2014 that is when cohort tracking has something to track.",
       "revisit_after": "20261009"
+    },
+    {
+      "signature": "38fd2900770d",
+      "verdict": "done",
+      "date": "20261205",
+      "because": "Shipped in PR #523 (2026-10-06): build_longform scores source readiness, picks the deepest ready story and holds the slot when none qualifies. Picked up 10-06 and never closed; triage 2026-12-05 closes the bookkeeping.",
+      "revisit_after": null
     }
   ]
 }
