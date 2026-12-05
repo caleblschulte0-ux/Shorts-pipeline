@@ -3,7 +3,7 @@
   "pipeline": "daily",
   "title": "How a Space Rock Ended Up in a Houston Bedroom",
   "hook_text": "A SPACE ROCK EXPLODED OVER HOUSTON",
-  "cold_open_shot": 1,
+  "cold_open_shot": 3,
   "voice": "am_fenrir",
   "note": "Daily-pipeline 3D short, 2026-12-05 (third of the day). A GROUNDED explainer asked as a HOW: how a one-ton rock from space ends up beside a TV in a Houston bedroom. The March 21, 2026 fireball over southeast Texas (NASA via Smithsonian): one ton, three feet wide, broke apart 29 miles above Bammel with the energy of 26 tons of TNT, booms shook houses, and a golf-ball-size suspected piece came through Sherrie James's roof in Cypress Station, bounced off the bedroom floor, hit the ceiling and landed by the TV; no one was hurt. The how is the American Meteor Society's: the air strips the rock's skin away in light, then brakes the pieces to free fall, so they land barely warm. Topic: first in the stranger's ranking of the second batch of 2026-12-05. Not the spacejunk short (a man-made pallet, a hole in a living room floor): here the beats are a daytime fireball over a pool, the bounce round a game room, the air blast in a lab, the breakup seen from a balloon 29 miles up, and a catch at a sandlot.",
   "pick": {
@@ -13,8 +13,8 @@
     "why_not_first": "first in the second batch's order (the first batch's top three were made today or had no true face)."
   },
   "lines": [
-    "In March 2026, a one-ton rock from space blew up over Houston, and a piece landed in Sherrie James's bedroom.",
-    "It had hit our air so fast that the air couldn't get out of its way, and tore its skin off in a blaze of light.",
+    "In March 2026, a one-ton space rock blew up over Houston.",
+    "One piece would land in Sherrie James's bedroom, but first it hit our air so fast the air couldn't get out of its way, and its skin burned off in a blaze of light.",
     "So the rock cracked apart high over the city, with a bang that shook the James family's house.",
     "But that same thick air braked every piece, until they weren't flying anymore, just falling.",
     "So of a one-ton rock, a piece the size of a golf ball bounced off Sherrie's floor and stopped by her TV. Would you keep it?"
@@ -27,7 +27,7 @@
   ],
   "context": {
     "who": "sherrie james",
-    "what": "a one-ton rock from space blew up",
+    "what": "a one-ton space rock blew up",
     "when": "in march 2026",
     "where": "over houston",
     "why": "the air couldn't get out of its way"
