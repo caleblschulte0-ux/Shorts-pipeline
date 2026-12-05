@@ -166,12 +166,12 @@
   },
   {
    "id": "starship_beach_debris",
-   "stake": "anger",
+   "stake": "villain",
    "when": 2026,
    "hook": "A rocket blew up and washed onto a Mexican beach.",
    "story": "On November 13, 2026 a SpaceX Super Heavy booster exploded just above the Gulf during a recovery attempt, and fragments washed up on Bagdad Beach near Matamoros, Mexico, alongside dead turtles and dolphins. Mexican authorities are investigating and say SpaceX will be asked to take responsibility; the cause of the animals' deaths is not confirmed.",
    "seen": "a giant steel rocket stage bursting into flame over the sea and twisted metal lying on a beach",
-   "question": "Who cleans up when a rocket blows up?",
+   "question": "Why did pieces of a rocket wash up on a Mexican beach?",
    "data": {
     "finding": "booster exploded meters above the water on 13 November 2026; debris found on Bagdad Beach",
     "publisher": "IBTimes",
