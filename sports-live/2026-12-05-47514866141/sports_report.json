@@ -1,0 +1,800 @@
+{
+ "date": "2026-12-05",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Josh Hart",
+   "why": "A household-name NBA player says something candid and spicy about Jalen Brunson's life, and viewers wait for the reaction.",
+   "post_title": "[Highlight] Josh Hart says that Jalen Brunson would have a harder time if they switched lives because he would have to deal with a black wife",
+   "upvotes": 4587,
+   "url": "https://streamable.com/38g0d2",
+   "topic": "https://www.reddit.com/r/nba/comments/1ycrh9v/highlight_josh_hart_says_that_jalen_brunson_would",
+   "title": "Josh Hart Tells Jalen Brunson His Life Would Be Harder To Swap Into",
+   "hook": "Hart says Brunson couldn't handle his life \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@16.49"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.37,
+       "reason": "the framer: Speaker in the black beanie, face and mic at cols 5-6, pointing hand at the left edge",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.37,
+       "t1": 8.87,
+       "reason": "the framer: Wide shot of all four podcast guests spread across the set \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.87,
+       "t1": 10.87,
+       "reason": "the framer: Hart, face at cols 3-4, with the mic beside him",
+       "crop": [
+        540,
+        960,
+        216,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.87,
+       "t1": 11.87,
+       "reason": "the framer: Gray-haired man looking off to the side, face at cols 5-6",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.87,
+       "t1": 12.9,
+       "reason": "the framer: Host in the white jacket laughing, face at cols 2-4 \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.9,
+       "t1": 13.63,
+       "reason": "the framer: Gray-haired man reacting, face at cols 5-6",
+       "crop": [
+        540,
+        960,
+        324,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.63,
+       "t1": 31.73,
+       "reason": "the framer: Wide shot of all four guests, with the left-hand host laughing into his hand \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        540,
+        960,
+        416,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.232,
+      0.233,
+      0.523,
+      0.232,
+      0.232
+     ],
+     "n_subjects": 4,
+     "face_bands": [
+      [
+       0.465,
+       0.84
+      ],
+      [
+       0.659,
+       1.0
+      ],
+      [
+       0.655,
+       1.0
+      ],
+      [
+       0.653,
+       1.0
+      ],
+      [
+       0.664,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Josh Hart@6.09"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: About ten seconds of unrelated college basketball footage is spliced into a Hart/Brunson podcast clip, and the podcast itself is a small wide shot over a static photo, so the moment never lands."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appears, and the joke never lands for a stranger.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appears, and the joke never lands for a stranger."
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron's 2008 take on a young Steph Curry, and then Curry and LeBron on the court years later.",
+   "post_title": "\u201cHe has the talent, he\u2019s good. I was impressed.\u201d LeBron James on Steph curry [2008]",
+   "upvotes": 1248,
+   "url": "https://streamable.com/2t8rc2",
+   "topic": "https://www.reddit.com/r/nba/comments/1yc9iqv/he_has_the_talent_hes_good_i_was_impressed_lebron",
+   "title": "LeBron James Sees Steph Curry's Talent Early And Says He Was Impressed",
+   "hook": "LeBron on Steph Curry back in 2008",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Dell Curry@11.64"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Jontay Porter",
+   "why": "He describes the first time he threw up before taking himself out of a game to win bets, and it is an unusually candid confession.",
+   "post_title": "[Highlight] Jontay Porter describes the first time he took himself out of a game to win bets: \u201cI go the bathroom and throw up, not because I have the flu but because i\u2019m so sick to my stomach with wha",
+   "upvotes": 1986,
+   "url": "https://streamable.com/s1w6z5",
+   "topic": "https://www.reddit.com/r/nba/comments/1ycx9pf/highlight_jontay_porter_describes_the_first_time",
+   "title": "Jontay Porter Describes Throwing Up After Taking Himself Out Of A Game To Win Bets",
+   "hook": "Jontay Porter on the moment he knew he'd crossed the line \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "zoom@16.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.21,
+       "reason": "the framer: Jontay Porter's face and head, speaking, in white sweater",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.21,
+       "t1": 4.8,
+       "reason": "the framer: Interviewer's face, listening, in dark jacket",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.8,
+       "t1": 14.39,
+       "reason": "the framer: Jontay Porter's face, talking to camera",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.39,
+       "t1": 16.31,
+       "reason": "the framer: Interviewer's face, close-up reacting",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.31,
+       "t1": 23.32,
+       "reason": "the framer: Jontay Porter's face, speaking",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 23.32,
+       "t1": 25.57,
+       "reason": "the framer: Wide two-shot: interviewer at left (cols 1-4), Jontay's back-of-head at far right (8-9), too far apart to crop \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        126,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.57,
+       "t1": 28.95,
+       "reason": "the framer: Jontay Porter's face, speaking",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.673
+      ],
+      [
+       0.0,
+       0.76
+      ],
+      [
+       0.0,
+       0.816
+      ],
+      [
+       0.0,
+       0.736
+      ],
+      [
+       0.0,
+       0.853
+      ],
+      [
+       0.007,
+       0.448
+      ],
+      [
+       0.0,
+       0.872
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Jontay Porter@24.42"
+    ],
+    "cut_in_s": 3.77,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 78
+   },
+   "video_url": "https://youtube.com/shorts/O9zupYf09lE",
+   "ok": true,
+   "publish_at": "2026-12-05T16:30:00Z",
+   "seconds": 238,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-jontay-porter-describes-throwing-up-after-taking-172621e2",
+    "tiktok": "queued for 2026-12-05T16:30:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "The legendary broadcaster airs out Justin Tucker's history live on TV, and a stranger wants to know what he said.",
+   "post_title": "[Highlight] Al Michaels airs out Tucker's history during the broadcast",
+   "upvotes": 17603,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycfz0l/highlight_al_michaels_airs_out_tuckers_history",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Malik Monk",
+   "why": "He reportedly FaceTimed Russell Westbrook and trashed the team and coaches while teammates stood around him.",
+   "post_title": "Malik Monk apparently called Russell Westbrook in the locker room after a game while on FaceTime and started \"trashing the team and the coaches\" while everyone was around him. Per D-Lo on ESPN Sports ",
+   "upvotes": 1553,
+   "url": "https://streamable.com/e544ij",
+   "topic": "https://www.reddit.com/r/nba/comments/1yc8gbr/malik_monk_apparently_called_russell_westbrook_in",
+   "title": "Malik Monk Reportedly FaceTimes Russell Westbrook And Trashes His Own Team In The Locker Room",
+   "hook": "Monk called Westbrook mid-locker room \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@17.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Russell Westbrook@11.12"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "He publicly pushes back on Dana White's comments about his fight with Makhachev.",
+   "post_title": "Ian Garry didn't agree with how Dana White spoke about his performance against Islam Makhachev: \"I don't understand it from a point-of-view of the business mindset... Why speak negatively about any of",
+   "upvotes": 898,
+   "url": "https://x.com/ChampRDS/status/2127834307049992299?a=CFGoopbuiZuxu69WH7k&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke",
+   "title": "Ian Garry Asks Why Dana White Would Trash His Own Fighter After Islam Fight",
+   "hook": "Garry questions Dana's take on his fight",
+   "ledger": {
+    "moves": [
+     "zoom@7.53"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.898
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Ian Garry Islam Makhachev@2.4",
+     "Dana White@8.85",
+     "Islam Makhachev@28.45"
+    ],
+    "cut_in_s": 6.7,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: This is a sloppy recrop of another channel's split-screen: a frozen Dana still on top, stray panel slivers at the edges, and the source's captions stacked on ours. Dana's actual remark is never shown, so the moment doesn't land."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a sloppy recrop of another channel's split-screen: a frozen Dana still on top, stray panel slivers at the edges, and the source's captions stacked on ours. Dana's actual remark is never shown, so the moment doesn't land.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a sloppy recrop of another channel's split-screen: a frozen Dana still on top, stray panel slivers at the edges, and the source's captions stacked on ours. Dana's actual remark is never shown, so the moment doesn't land."
+  },
+  {
+   "sub": "baseball",
+   "who": "Carson Seymour",
+   "why": "A Blue Jays pitcher talks about the lockout and the billionaire owners in his own words, and the clip is a candid personality moment.",
+   "post_title": "Jays pitcher Carson Seymour on TikTok: \"The lockout is essentially the owners, the billionaire class of Americans that hate workers and want to suppress wages and hurt everybody except for their portf",
+   "upvotes": 2652,
+   "url": "https://www.tiktok.com/@sydneyalexisseymour/video/7714935058309680398",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ycqtp9/jays_pitcher_carson_seymour_on_tiktok_the_lockout",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "baseball",
+   "who": "Carson Seymour",
+   "why": "His reaction to being traded to Toronto just before the lockout began is funny and human.",
+   "post_title": "Carson Seymour\u2019s reaction to getting traded to Toronto like two seconds before the lockout began.",
+   "upvotes": 1054,
+   "url": "https://www.reddit.com/r/baseball/comments/1ycfwl3/carson_seymours_reaction_to_getting_traded_to/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ycfwl3/carson_seymours_reaction_to_getting_traded_to",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Manhattan and Fairfield",
+   "why": "A huge brawl between the two teams ends with 9 ejections.",
+   "post_title": "[Lowlight] Massive brawl between Manhattan and Fairfield leads to 9 ejections",
+   "upvotes": 1302,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1yd6qof/lowlight_massive_brawl_between_manhattan_and/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yd6qof/lowlight_massive_brawl_between_manhattan_and",
+   "title": "Manhattan and Fairfield Brawl Erupts After a Dunk Attempt, 9 Players Thrown Out",
+   "hook": "Manhattan and Fairfield brawl breaks out \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "line2@23.63"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 35.23,
+       "reason": "the framer: Manhattan staffer in green pinning/grappling the player on the floor, plus the second green-shirted man leaning over them; faces and the tangle are in columns 2-5.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 35.23,
+       "t1": 36.97,
+       "reason": "the framer: Fairfield bench scrum: coaches in black at cols 2-3 facing the red-and-white players (#3 at col 4-5), with #44 at col 6; the confrontation is clustered in these columns. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.526,
+      0.527,
+      0.535,
+      0.535,
+      0.439
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/1E9TONtEWYg",
+   "ok": true,
+   "publish_at": "2026-12-05T19:00:00Z",
+   "seconds": 188,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-manhattan-and-fairfield-brawl-erupts-after-a-dun-0412f672",
+    "tiktok": "queued for 2026-12-05T19:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Mookie Betts",
+   "why": "The whole park stands for his return to Fenway, and even the Red Sox dugout applauds.",
+   "post_title": "Throwback to when Mookie Betts first came back to Fenway in August 2023, the whole park stood. Even the Red Sox dugout was clapping.",
+   "upvotes": 794,
+   "url": "https://www.reddit.com/r/baseball/comments/1ycpcgd/throwback_to_when_mookie_betts_first_came_back_to/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ycpcgd/throwback_to_when_mookie_betts_first_came_back_to",
+   "title": "Mookie Betts Returns To Fenway And The Whole Park Stands For Him",
+   "hook": "Mookie's first time back at Fenway",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 12.77,
+       "reason": "the framer: Betts (Dodgers 50) at the plate beside the Red Sox catcher and his face, in columns 3-6",
+       "crop": [
+        352,
+        470,
+        250,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.77,
+       "t1": 15.2,
+       "reason": "the framer: Red Sox manager in the red hoodie clapping, face in columns 4-6, with his hands and torso",
+       "crop": [
+        352,
+        470,
+        250,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.2,
+       "t1": 23.33,
+       "reason": "the framer: Betts holding his helmet and bat overhead, saluting the crowd, in columns 3-6",
+       "crop": [
+        352,
+        470,
+        250,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 23.33,
+       "t1": 26.1,
+       "reason": "the framer: Smiling Red Sox infielder in columns 4-7, face at columns 5-6 and glove at 6-7",
+       "crop": [
+        352,
+        470,
+        336,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.1,
+       "t1": 29.53,
+       "reason": "the framer: Betts in a batting helmet, face and chain in columns 5-8",
+       "crop": [
+        352,
+        470,
+        420,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 29.53,
+       "t1": 31.87,
+       "reason": "the framer: Betts in a Dodgers jersey walking to the plate, columns 4-6",
+       "crop": [
+        264,
+        470,
+        336,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 31.87,
+       "t1": 32.97,
+       "reason": "the framer: Red Sox catcher from behind at the plate, columns 3-6, with the umpire at the left edge excluded",
+       "crop": [
+        352,
+        470,
+        250,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/pGr0trixTHM",
+   "ok": true,
+   "publish_at": "2026-12-05T21:30:00Z",
+   "seconds": 164,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-mookie-betts-returns-to-fenway-and-the-whole-par-28f5adc9",
+    "tiktok": "queued for 2026-12-05T21:30:00Z"
+   }
+  },
+  {
+   "sub": "MMA",
+   "who": "Cro Cop",
+   "why": "He answers the critics of his comeback at 52 with fire.",
+   "post_title": "Cro Cop on returning at 52: \"It makes me happy, that's all. That's the only reason. I read news about this, it's really disgusting, like I'm some lunatic, that I'm not able to make a healthy judgment.",
+   "upvotes": 413,
+   "url": "https://streamable.com/vs9aml",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ybjv9b/cro_cop_on_returning_at_52_it_makes_me_happy",
+   "title": "Cro Cop Calls Out The Headlines About His Comeback At 52",
+   "hook": "Cro Cop is fed up with the headlines",
+   "ledger": {
+    "moves": [
+     "zoom@22.45"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.43,
+       "reason": "the framer: Cro Cop's face and headphones span columns 4-6 (headphones reach the edge of 4 and 7). A blurry hand at the far left is excluded.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.43,
+       "t1": 41.4,
+       "reason": "the framer: Cro Cop's face and headphones are centered in columns 4-6, with the headphone ears just touching the edges of 3 and 7.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.064,
+       0.961
+      ],
+      [
+       0.029,
+       0.924
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The emotional quote is real and lands, but the first 2.5s are a podcast set with the speaker cut off on a TV, and the rest is one static webcam head with no zooms or hits."
+    },
+    {
+     "score": 74,
+     "reason": "showrunner BLOCK: The body is a strong, well-framed Cro Cop rant that lands, but the first 2.5s show an empty studio set with the speaker cropped off the edge of a TV."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 70
+   },
+   "video_url": "https://youtube.com/shorts/GfRGbun6lug",
+   "ok": true,
+   "publish_at": "2026-12-06T00:00:00Z",
+   "seconds": 1046,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261205-cro-cop-calls-out-the-headlines-about-his-comeba-3c82d9ce",
+    "tiktok": "queued for 2026-12-06T00:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 121,
+ "already_posted": 4,
+ "refused_before": 4,
+ "shipped": 4
+}
