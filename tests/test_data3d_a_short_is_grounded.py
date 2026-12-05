@@ -82,3 +82,9 @@ def test_the_cold_readers_must_name_all_five_and_what_they_learned():
     assert not G.parse(bad, lines=1, ground=True)["pass"]
     assert not G.parse(good.replace('"learned": "x"', '"learned": ""'), lines=1, ground=True)["pass"]
     assert G.parse(bad, lines=1)["pass"]                      # a story picked before the rule is judged as it was
+
+
+def test_a_year_before_a_comma_is_a_date_not_a_count():
+    # a grounded line says WHEN, and "In May 2024, a jet..." was read as a count of 2024
+    assert G.showable_problems({"lines": ["In May 2024, a jet over Myanmar dropped 178 feet in under five seconds."]}) == []
+    assert G.numbers("2,500 people")[0][0] == 2500

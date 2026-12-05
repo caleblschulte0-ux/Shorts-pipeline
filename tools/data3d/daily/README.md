@@ -30,7 +30,8 @@ So a topic is a QUESTION about the real world that real data answers, told throu
 not "a crew robbed trains" but "why is hail getting bigger?", with the Texas storm that smashed a town's cars as the
 picture. Every candidate and every script from `GROUNDED_SINCE` (2026-12-05) carries:
 
-- **the question** it answers (why or how), and **the finding**: the measured fact it teaches, with its number and
+- **the question** it answers, a HOW as often as a why (operator, of the first batch: *"some of those maybe should
+  have been hows"*: "How does a highway explode?" beats "Why did a Texas highway explode?"), and **the finding**: the measured fact it teaches, with its number and
   its yardstick (what normal is), from a named publisher (NOAA, USGS, the CDC, a university study, a government
   agency). One number a beat, said as a size the viewer can see, the rest in words ("it nearly doubled").
 - **who, what, when, where and why.** The first two lines say who (real people, named or plainly described), what

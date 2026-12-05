@@ -58,7 +58,7 @@ Answer honestly:
 - cut: every line (by number) that could be cut without the story losing anything (trivia, a tangent).
 - physical: every line (by number) whose fact can NOT be shown as one big physical event in a real place, seen at a
   glance on a phone with the sound off (a storm strike, a dam bursting, seven jars with three going red). A line that
-  can only be a number on a sign, a chart, a lab readout or a prop on a table goes here.
+  can only be a number on a sign, a chart, a lab readout or a prop on a table goes here.{grounded_note}
 - pictures: for EVERY line, in order, the ONE picture that shows it: a single phone frame, sound off, in which every
   number in the line is seen as a count a viewer can count at a glance or as a size beside something familiar, and
   every named thing is recognisably that thing. Say what is in the frame. One entry per line.
@@ -80,6 +80,16 @@ Return ONLY JSON: {{"retell": "...", "twist": "...", "payoff": "...", "chain": "
 GROUNDED_SINCE = "2026-12-05"      # a story picked on or after this date is an explainer with its five Ws (pick.py too)
 W5 = ("who", "what", "when", "where", "why")
 OPENING = ("who", "what", "when", "where")       # said in the first two lines: a viewer is never left asking
+
+
+# the one way a FINDING is physical (operator 2026-12-04: the channel explains with data, "remain grounded in what the
+# original goal was"): the 2D channel's own answer, the earlier size drawn ON the subject, at 200pt, never a chart
+GROUNDED_NOTE = """
+  This short EXPLAINS a measured finding. A line whose number is shown as the story's OWN thing at two sizes in one
+  real place (then beside now: the same storm cloud, the same pile of the real stuff, one twice the other) IS physical;
+  a chart, a sign, a readout, a screen or a number on a card is not. A line that explains HOW something works IS
+  physical when the mechanism is made visible in the real place itself: smoke or dye showing air or water moving, a
+  cutaway through the ground, the thing shaking, swelling or splitting. Arrows, labels, diagrams and timers are not."""
 
 
 def grounded(script):
@@ -134,7 +144,7 @@ _ONES = dict(zip("zero one two three four five six seven eight nine ten eleven t
                  "seventeen eighteen nineteen".split(), range(20)))
 _TENS = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
 _MULT = {"hundred": 100, "thousand": 1000, "million": 10 ** 6, "billion": 10 ** 9, "trillion": 10 ** 12}
-_TOKEN = re.compile(r"\d[\d,]*(?:\.\d+)?|[A-Za-z]+(?:'[a-z]+)?")
+_TOKEN = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?|[A-Za-z]+(?:'[a-z]+)?")   # a comma after a number is punctuation ("In May 2024, ...")
 # a size is seen as a size (a wall three stories tall beside a house), never counted: a number in front of one of these
 MEASURE = re.compile(r"\s*-?\s*(feet|foot|ft|inch(es)?|yards?|met(er|re)s?|kilomet(er|re)s?|miles?|stor(y|ies|eys?)|floors?|"
                      r"degrees?|tons?|tonnes?|pounds?|kilos?|kilograms?|gallons?|lit(er|re)s?|acres?)\b", re.I)
@@ -266,7 +276,8 @@ def judge(story, runs=3):
     """a panel of cold readers; the story passes only if a majority pass it, and the verdict kept is the median one"""
     script = json.loads((STORIES / story / "script.json").read_text())
     lines = "\n".join(f"{i + 1}. {l}" for i, l in enumerate(script["lines"]))
-    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS)
+    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS,
+                           grounded_note=GROUNDED_NOTE if grounded(script) else "")
     cmd = ["claude", "-p", prompt, "--model", os.environ.get("STORY_GATE_MODEL", "opus"), "--output-format", "text"]
     procs = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(runs)]
     vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script)) for p in procs) if v]
