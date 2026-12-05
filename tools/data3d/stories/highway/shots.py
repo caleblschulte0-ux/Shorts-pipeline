@@ -230,8 +230,8 @@ def shot3():
         for y in (y0 + 0.05, y1 - 0.05): K.box("lab bench leg", (x, y, (top - 0.04) / 2), (0.035, 0.035, top - 0.04), dark, bev=0.004)
     sw = K.box("heat switch", (hp.x + 0.07, hp.y, top + 0.035), (0.05, 0.05, 0.07), _mat("switch red", "#C42A1E", rough=0.4), bev=0.008)
     K.box("switch base", (hp.x + 0.07, hp.y, top + 0.002), (0.08, 0.08, 0.006), dark, bev=0.003)
-    tp = 0.3
-    s.press(sw, [tp], side="R", depth=0.01, dur=0.06, lift=0.03, back=1.2, lead=0.9)
+    tp = 0.42
+    s.press(sw, [tp], side="R", depth=0.01, dur=0.06, lift=0.03, back=1.4, lead=1.4)
     mat = concrete("#E4DED4", tex="concrete_floor_02"); Ls = 0.15; gap = 0.06; xm = x0 + 0.42
     ys0 = y0 + 0.08; slabs = []                            # the model road runs AWAY from the lens, so its gaps face it
     for k in range(4):
