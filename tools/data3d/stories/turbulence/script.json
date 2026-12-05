@@ -1,0 +1,142 @@
+{
+ "slug": "turbulence",
+ "pipeline": "daily",
+ "title": "Why Your Flights Are Getting Bumpier",
+ "hook_text": "FLIGHTS ARE GETTING BUMPIER",
+ "cold_open_shot": 1,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-05 (replacing the cancelled train heist). The first GROUNDED explainer (operator 2026-12-04: 'it's to explain stuff to people'): the question is why turbulence is getting worse, the finding is the University of Reading's 55% rise in severe clear-air turbulence over the North Atlantic (Geophysical Research Letters, June 2023), and the face is Delta flight 56 over Wyoming (July 2025), which flew into a thunderstorm its radar showed (CBS, NTSB preliminary report); the turn is that the kind pilots fear most, clear-air turbulence, never shows on radar, and that kind is the one growing. Topic from the stranger's ranking of 2026-12-05, first in order. Scoreboard: most like the tailhang skydiver (a plane, people in danger, a fix you can use; on course for the ~1k median), not like the jet flipped upside down (a vehicle with no one at stake). Data is the passenger the drop lifts, the one who buckles in, the one who lights the smoke that shows the invisible wind, the one who fills the two jars of rough air, and the passenger who clicks his belt shut.",
+ "pick": {
+  "date": "2026-12-05",
+  "id": "bumpier_flights",
+  "why": "It threatens anyone who flies, the first picture of the cart and passengers hitting the ceiling stops the thumb, and you come away with a number you can repeat and a cause you can explain.",
+  "why_not_first": ""
+ },
+ "lines": [
+  "In July 2025, a Delta jet over Wyoming hit turbulence so hard that unbuckled passengers were thrown into the ceiling.",
+  "It landed in Minneapolis to waiting paramedics. But that storm was on radar, and the bumps pilots fear most never show up.",
+  "It's clear-air turbulence: high up, the jet stream's fast wind tumbles over slower air like rapids, and nobody can see it.",
+  "Warming makes those rapids rougher: a flight across the Atlantic now spends half again as long in the roughest air as in 1979.",
+  "So the next big jolt could come out of a clear sky, with no warning on radar. Keep your belt on. Have you ever felt one?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "unbuckled passengers",
+  "what": "hit turbulence so hard",
+  "when": "in july 2025",
+  "where": "over wyoming",
+  "why": "warming makes those rapids rougher"
+ },
+ "data": {
+  "finding": "severe clear-air turbulence over the North Atlantic rose 55% from 1979 to 2020, from 17.7 to 27.4 hours a year at an average point",
+  "source": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows"
+ },
+ "sources": [
+  {
+   "claim": "a Delta flight over Wyoming hit severe turbulence on July 30, 2025",
+   "says": "On July 30, 2025, at 1723 mountain daylight time, Delta Air Lines flight 56, an Airbus A330-941, encountered severe turbulence while in cruise flight at an altitude of 37,000 ft near Creston, Wyoming.",
+   "url": "https://www.flightradar24.com/blog/wp-content/uploads/2025/09/Report_DCA25LA276_200672_9_9_2025-3_42_57-PM.pdf",
+   "publisher": "NTSB preliminary report DCA25LA276",
+   "year": 2025
+  },
+  {
+   "claim": "unbuckled passengers were thrown into the ceiling",
+   "says": "Passengers who weren't buckled aboard a Delta Air Lines flight to Europe were violently thrown into the ceiling and back down to the floor",
+   "url": "https://www.cbsnews.com/news/turbulence-delta-flight-injuries-ntsb-report",
+   "publisher": "CBS News (NTSB preliminary report)",
+   "year": 2025
+  },
+  {
+   "claim": "it diverted to Minneapolis and paramedics met it",
+   "says": "it diverted to Minneapolis, where 24 people were evaluated by paramedics and 18 were taken to hospitals",
+   "url": "https://www.cbsnews.com/news/turbulence-delta-flight-injuries-ntsb-report",
+   "publisher": "CBS News (NTSB preliminary report)",
+   "year": 2025
+  },
+  {
+   "claim": "the storm it hit was on the weather radar map",
+   "says": "the plane flew directly into a bright red section of the map showing the worst of the storm",
+   "url": "https://www.cbsnews.com/news/turbulence-delta-flight-injuries-ntsb-report",
+   "publisher": "CBS News (NTSB preliminary report)",
+   "year": 2025
+  },
+  {
+   "claim": "clear-air turbulence is invisible",
+   "says": "Although satellites cannot detect clear-air turbulence, what they can measure is the three-dimensional shape and structure of the jet streams.",
+   "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+   "publisher": "University of Reading",
+   "year": 2023
+  },
+  {
+   "claim": "severe clear-air turbulence over the North Atlantic rose 55% since 1979",
+   "says": "severe clear-air turbulence increased from 17.7 hours in 1979 to 27.4 hours in 2020, or 55%, for an average point over the North Atlantic",
+   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
+   "publisher": "AGU (Geophysical Research Letters)",
+   "year": 2023
+  },
+  {
+   "claim": "the cause is stronger wind shear in the jet stream from warming",
+   "says": "warmer air from climate change is increasing wind shear in the jet streams",
+   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
+   "publisher": "AGU (Geophysical Research Letters)",
+   "year": 2023
+  },
+  {
+   "claim": "turbulence will keep getting worse",
+   "says": "by 2050, experts predict, pilots may be experiencing at least twice as much severe clear-air turbulence",
+   "url": "https://www.weforum.org/stories/climate-action/turbulence-climate-change/",
+   "publisher": "World Economic Forum",
+   "year": 2024
+  },
+  {
+   "claim": "clear-air turbulence comes from wind shear around the jet stream",
+   "says": "the turbulence generated by wind shear can be calculated",
+   "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+   "publisher": "University of Reading",
+   "year": 2023
+  }
+ ],
+ "sets": [
+  "night_cabin_aisle_drop",
+  "minneapolis_apron_ambulance",
+  "cruise_sky_above_cloud",
+  "atlantic_sky_two_jets",
+  "window_seat_morning"
+ ],
+ "sets_why": "the cabin as it drops, the Minneapolis apron with ambulances at the door, open sky at cruise where the invisible wind is, two jets over the Atlantic shaking along stretches of two lengths, and a sunny window seat for the belt click: five places",
+ "world": {
+  "logline": "A Delta jet over Wyoming flies into a storm on its radar and throws unbuckled passengers into the ceiling; the danger pilots fear more is the turbulence no radar shows, clear-air rapids where the jet stream tumbles over slower air, and warming has made a crossing of the Atlantic spend half again as long in it as in 1979.",
+  "hero": "Data as the passenger: he rides the drop, buckles in after, lights the smoke that shows the invisible wind, fills the two jars of rough air, and clicks his belt shut.",
+  "place": "a Delta jet over Wyoming, and the sky over the North Atlantic",
+  "continuity": {
+   "Data's seatbelt": "unbuckled in the first beat, clicked shut in the last"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   5.5
+  ],
+  [
+   5.5,
+   11.5
+  ],
+  [
+   11.5,
+   17.5
+  ],
+  [
+   17.5,
+   24.5
+  ],
+  [
+   24.5,
+   31.0
+  ]
+ ]
+}

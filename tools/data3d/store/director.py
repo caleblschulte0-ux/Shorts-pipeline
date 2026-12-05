@@ -1,0 +1,604 @@
+"""THE DIRECTOR: a shot of a daily 3D short in twenty lines (2026-11-28).
+
+The operator, 2026-11-28, after the lava short spent 90 hours without a video: "fix whatever is broken and make this
+into a fully autonomous system that produces a new 3d video in a timely manner like at the very least 1 a day."
+
+What was slow was never the render (about two hours on twenty runners). It was that every shot of every short was
+three hundred lines of hand-written Blender: its own ground, its own houses, its own typed coordinates, found wrong
+one forty-minute judge round at a time. The audit of 280 panel verdicts (memory data-3d-audit-world-acts) says which
+shots pass: the WORLD acts, Data reacts, one locked camera, two or three props. This module is that grammar, with the
+place and the props taken from the real world instead of modelled:
+
+  a PLACE   BUILT, never a photograph (operator 2026-11-28: "It looks so weird just having random real-life
+            backgrounds in there"): s.room(...) indoors; s.sky + s.ground + s.kit("house"/"road") outdoors.
+            (retired) s.place("suburban_garden")       one of Poly Haven's ~700 photographed environments: its HDRI lights the
+                                              scene and its plate is what the lens sees, so every beat stands in a
+                                              real, new place and no set is ever built or reused. The ground under him
+                                              is the plate's own ground (he and the props shade it where they stand).
+            s.sky("dusk"); s.ground("grass")  or a built outdoor place from the realism kit (store/fx_kit.py), for
+                                              what no photograph has (a lava field, a burning street)
+  the HERO  s.hero(u=0.3, height=0.42)        Data, three-quarter to the lens, on his side of the frame; the ONE
+                                              locked camera is solved from where he should be on the screen
+  PROPS     s.model("sofa_03", u, depth)      real scanned props (Poly Haven models, 522 of them), placed by where
+                                              they are ON THE SCREEN (u across, depth from the lens), never by typed
+                                              world coordinates; s.kit("fire", ...) for the realism kit's elements
+  the EVENT s.fall / s.move / s.appear / s.dust / s.flash / s.shake / s.debris     what the world DOES
+  ACTING    s.act([(t, "look", thing), (t, "alarmed"), (t, "step", (dx, dy)), (t, "shrug")])     what he does about it
+  s.done()                                    the dict store/shots.py wants
+
+Screen placement: u is 0 (left edge) to 1 (right edge), v is 0 (bottom) to 1 (top), depth is metres from the lens
+along its axis. s.at(u, depth) is the point on the ground there; s.air(u, v, depth) is a point in the air. Sizes are
+Data's world (K.U = 0.56 of ours): a model comes in at that scale, so a sofa is a sofa beside him.
+
+Times are fractions of the beat when under 1.5 (0.3 = 30% in), seconds otherwise; the beat's length is the voice's.
+Nothing here judges anything: it only makes the staging that passes the easy way to write.
+"""
+import math, os, random
+import bpy
+from mathutils import Vector, Euler, Matrix
+import scene_kit as K, fx_kit as FX, compose
+from clock import FPS
+
+LENS = 24.0
+TANV = 18.0 / LENS                 # half the frame's height at 1 m (scene_kit.camera: a 36 mm vertical sensor)
+TANH = TANV * 9.0 / 16.0           # half its width
+U = K.U
+TITLE_V = 0.70                     # the hook title's lower edge, from the bottom of the frame (see Shot._under_title)
+HEAD_TOP = 2.5                     # the top of his head (his brow and glasses clear, the ears may cross) above his face, in face-to-head-bone-tip lengths: measured on the tarantulas stills 2026-12-04
+ENV_H = 1.5 * U                    # a plate is shot from about 1.5 m: this lens height makes him a grown man in it
+EMOTES = ("happy", "surprised", "alarmed", "sad", "worried", "determined", "wry", "angry")
+GESTURES = ("shrug", "whoa", "wave", "thumbs_up")
+
+
+def _F(t):
+    return int(round(t * FPS)) + 1
+
+
+def _ease(u):
+    u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
+
+
+class Shot:
+    def __init__(self, G, place):
+        """G: the harness's globals (a story's shots.py passes globals()); place: this beat's name in script.json 'sets'"""
+        self.G = G; self.DUR = G["DUR"]; self.NF = G["NF"]; self.sc = bpy.context.scene
+        self.name = place; self.data = None; self.cam = None; self.conseq = []; self.grips = (); self._light = None
+        self._env = None; self._shakes = []; self._acts = []; self._n = 0; self.things = {}
+        self.sc.render.resolution_x, self.sc.render.resolution_y = 1080, 1920
+
+    # ------------------------------------------------------------------------------------------------ time
+    def T(self, t):
+        """a time in seconds: a fraction of the beat when under 1.5"""
+        return t * self.DUR if t < 1.5 else float(t)
+
+    # ------------------------------------------------------------------------------------------------ the place
+    def place(self, env, turn=0.0, light=1.5, plate=1.7, floor_shade=1.0):
+        """a REAL place: the environment `env` (fetched by `env <id>` in .github/triggers/data3d_assets). turn (degrees)
+        swings the whole place round him, so the lens looks at the part of it the beat is about. The ground he stands
+        on is the photograph's own ground, darkened where he and the props stand on it."""
+        raise RuntimeError("s.place (a photograph as the visible world) is retired: operator 2026-11-28, 'It looks so weird just having "
+                           "random real-life backgrounds in there.' Build the place: s.room(...) or s.sky(...) + s.ground(...) + s.kit('house', ...)")
+        hdr = FX.ph_path("hdri", f"{env}_2k.hdr")
+        jpg = FX.ph_path("env", f"{env}.jpg")
+        if not os.path.exists(jpg): jpg = FX.ph_path("hdri", f"{env}_4k.hdr") if os.path.exists(FX.ph_path("hdri", f"{env}_4k.hdr")) else hdr
+        w = self.sc.world or bpy.data.worlds.new("World"); self.sc.world = w; w.use_nodes = True; nt = w.node_tree
+        for n in list(nt.nodes): nt.nodes.remove(n)
+        out = nt.nodes.new("ShaderNodeOutputWorld")
+        tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(turn))
+        nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+        e_l = nt.nodes.new("ShaderNodeTexEnvironment"); e_l.image = bpy.data.images.load(hdr, check_existing=True)
+        e_p = nt.nodes.new("ShaderNodeTexEnvironment"); e_p.image = bpy.data.images.load(jpg, check_existing=True)
+        nt.links.new(mp.outputs["Vector"], e_l.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], e_p.inputs["Vector"])
+        b_l = nt.nodes.new("ShaderNodeBackground"); b_l.inputs["Strength"].default_value = light
+        b_p = nt.nodes.new("ShaderNodeBackground"); b_p.inputs["Strength"].default_value = plate
+        nt.links.new(e_l.outputs["Color"], b_l.inputs["Color"]); nt.links.new(e_p.outputs["Color"], b_p.inputs["Color"])
+        lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(b_l.outputs[0], mx.inputs[1]); nt.links.new(b_p.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+        # the ground: the plate itself, seen along the lens's own ray, shaded where things stand on it
+        m = bpy.data.materials.new("plate ground"); m.use_nodes = True; mt = m.node_tree
+        for n in list(mt.nodes): mt.nodes.remove(n)
+        mo = mt.nodes.new("ShaderNodeOutputMaterial"); geo = mt.nodes.new("ShaderNodeNewGeometry")
+        neg = mt.nodes.new("ShaderNodeVectorMath"); neg.operation = 'SCALE'; neg.inputs["Scale"].default_value = -1.0
+        mt.links.new(geo.outputs["Incoming"], neg.inputs[0])
+        gm = mt.nodes.new("ShaderNodeMapping"); gm.inputs["Rotation"].default_value = (0, 0, math.radians(turn)); gm.vector_type = 'POINT'
+        mt.links.new(neg.outputs["Vector"], gm.inputs["Vector"])
+        ge = mt.nodes.new("ShaderNodeTexEnvironment"); ge.image = e_p.image; mt.links.new(gm.outputs["Vector"], ge.inputs["Vector"])
+        ao = mt.nodes.new("ShaderNodeAmbientOcclusion"); ao.inputs["Distance"].default_value = 0.7; ao.samples = 16
+        pw = mt.nodes.new("ShaderNodeMath"); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.6 * floor_shade
+        mt.links.new(ao.outputs["AO"], pw.inputs[0])
+        mul = mt.nodes.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs["Factor"].default_value = 1.0
+        mt.links.new(ge.outputs["Color"], mul.inputs["A"]); mt.links.new(pw.outputs[0], mul.inputs["B"])
+        em = mt.nodes.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = plate; mt.links.new(mul.outputs["Result"], em.inputs["Color"])
+        mt.links.new(em.outputs[0], mo.inputs["Surface"])
+        bpy.ops.mesh.primitive_circle_add(vertices=64, radius=80.0, fill_type='NGON', location=(0, 0, 0))
+        g = bpy.context.active_object; g.name = "plate ground"; g.data.materials.append(m)
+        g.visible_shadow = False
+        ld = bpy.data.lights.new("hero key", 'AREA'); ld.energy = 0.0; ld.size = 0.9           # style.follow_key wants a lamp; the place lights him
+        key = bpy.data.objects.new("hero key", ld); bpy.context.collection.objects.link(key)
+        self._light = lambda: key
+        self._env = dict(env=env, ground=g, turn=turn, world=(b_l, b_p), mat=m)
+        return self._env
+
+    def room(self, floor="wood_floor", wall="beige_wall_001", tint="#F1E9DA", w=(-1.7, 2.9), d=(-3.6, 2.4), h=1.75, window=(0.9, 2.3),
+             sky="day", sun_az=-150, lamp=170.0, trim="#E9E4DA", floor_tile=1.2, hole=None):
+        """a BUILT room round him (he stands at the origin): a real scanned floor, plastered walls with a skirting
+        board and a cornice, a ceiling, a framed window in the back wall (window: its x range) that the sky's own sun
+        comes through, and a ceiling lamp. floor / wall: Poly Haven texture ids; tint: paint over the wall.
+        hole: (x, y, r) a hole through the ceiling that daylight falls through. Nothing in it is a photograph."""
+        x0, x1 = w; y0, y1 = d; th = 0.08
+        FX.sky(sky, sun_az=sun_az)
+        fm = FX.ph_mat(floor, scale=floor_tile, name=f"room floor {floor}")
+        wm = FX.ph_mat(wall, scale=1.4, tint=tint, name=f"room wall {wall} {tint}", paint=bool(tint))
+        cm = K.mat("room ceiling", "#F3F1EC", rough=0.9); tm = K.mat(f"room trim {trim}", trim, rough=0.45)
+        gm = K.mat("room window frame", "#F4F2EC", rough=0.35)
+        B = lambda n, loc, size, m, bev=0.0: K.box("room " + n, loc, size, m, bev=bev)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; W, D_ = x1 - x0, y1 - y0
+        objs = [B("floor", (cx, cy, -th / 2), (W, D_, th), fm)]
+        if hole:                                           # the ceiling in four slabs round the hole
+            hx, hy, hr = hole
+            for n, loc, size in (("ceiling l", ((x0 + hx - hr) / 2, cy, h + th / 2), (hx - hr - x0, D_, th)), ("ceiling r", ((hx + hr + x1) / 2, cy, h + th / 2), (x1 - hx - hr, D_, th)),
+                                 ("ceiling f", (hx, (y0 + hy - hr) / 2, h + th / 2), (2 * hr, hy - hr - y0, th)), ("ceiling b", (hx, (hy + hr + y1) / 2, h + th / 2), (2 * hr, y1 - hy - hr, th))):
+                objs.append(B(n, loc, size, cm))
+        else: objs.append(B("ceiling", (cx, cy, h + th / 2), (W, D_, th), cm))
+        for n, x in (("wall left", x0 - th / 2), ("wall right", x1 + th / 2)): objs.append(B(n, (x, cy, h / 2), (th, D_, h), wm))
+        objs.append(B("wall front", (cx, y0 - th / 2, h / 2), (W, th, h), wm))
+        if window:                                         # the back wall in four pieces round the opening, then its frame
+            a, b = window; s0, s1 = 0.42 * h, 0.86 * h; yb = y1 + th / 2
+            for n, loc, size in (("wall back l", ((x0 + a) / 2, yb, h / 2), (a - x0, th, h)), ("wall back r", ((b + x1) / 2, yb, h / 2), (x1 - b, th, h)),
+                                 ("wall back sill", ((a + b) / 2, yb, s0 / 2), (b - a, th, s0)), ("wall back head", ((a + b) / 2, yb, (s1 + h) / 2), (b - a, th, h - s1))):
+                objs.append(B(n, loc, size, wm))
+            f = 0.035
+            for n, loc, size in (("frame l", (a, y1, (s0 + s1) / 2), (f, th * 1.3, s1 - s0)), ("frame r", (b, y1, (s0 + s1) / 2), (f, th * 1.3, s1 - s0)),
+                                 ("frame t", ((a + b) / 2, y1, s1), (b - a + f, th * 1.3, f)), ("frame b", ((a + b) / 2, y1 - 0.02, s0), (b - a + 0.1, th * 1.9, f)),
+                                 ("frame mid", ((a + b) / 2, y1, (s0 + s1) / 2), (f * 0.7, th * 0.8, s1 - s0)), ("frame bar", ((a + b) / 2, y1, (s0 + s1) / 2), (b - a, th * 0.8, f * 0.7))):
+                objs.append(B(n, loc, size, gm, bev=0.006))
+        else: objs.append(B("wall back", (cx, y1 + th / 2, h / 2), (W, th, h), wm))
+        sk = 0.07
+        for n, loc, size in (("skirting back", (cx, y1 - 0.008, sk / 2), (W, 0.016, sk)), ("skirting left", (x0 + 0.008, cy, sk / 2), (0.016, D_, sk)), ("skirting right", (x1 - 0.008, cy, sk / 2), (0.016, D_, sk)),
+                             ("cornice back", (cx, y1 - 0.02, h - 0.025), (W, 0.04, 0.05)), ("cornice left", (x0 + 0.02, cy, h - 0.025), (0.04, D_, 0.05)), ("cornice right", (x1 - 0.02, cy, h - 0.025), (0.04, D_, 0.05))):
+            objs.append(B(n, loc, size, tm, bev=0.006))
+        ld = bpy.data.lights.new("room lamp", 'AREA'); ld.energy = lamp; ld.size = 2.2; ld.color = (1.0, 0.96, 0.9)
+        lo = bpy.data.objects.new("room lamp", ld); bpy.context.collection.objects.link(lo); lo.location = (cx * 0.6, -0.6, h - 0.04)
+        kd = bpy.data.lights.new("hero key", 'AREA'); kd.energy = 0.0; kd.size = 0.9
+        key = bpy.data.objects.new("hero key", kd); bpy.context.collection.objects.link(key); self._light = lambda: key
+        self._room = dict(w=w, d=d, h=h, objects=objs, lamp=lo)
+        return self._room
+
+    def sky(self, preset="day", sun_az=-45, **kw):
+        """a built outdoor place's sky (the realism kit's real HDRI skies); follow it with s.ground(...)"""
+        s = FX.sky(preset, sun_az=sun_az, **kw)
+        ld = bpy.data.lights.new("hero key", 'AREA'); ld.energy = 0.0; ld.size = 0.9
+        key = bpy.data.objects.new("hero key", ld); bpy.context.collection.objects.link(key)
+        self._light = lambda: key
+        return s
+
+    def ground(self, kind="grass", area=(-12, 12, -6, 40), **kw):
+        return FX.ground(kind, area=area, **kw)
+
+    # ------------------------------------------------------------------------------------------------ the hero and the lens
+    def hero(self, u=0.3, height=0.42, yaw=None, face_v=0.56, cam_h=None, costume=None):
+        """Data at the origin, three-quarter to the lens, his face at (u, face_v) of the frame and `height` of it
+        tall, on a LOCKED 24 mm lens. yaw: degrees he is turned toward frame right (+) or left (-); default: turned
+        a little toward the far side of the frame, where the event is."""
+        d = self.data = self.G["load_data"]()
+        if yaw is None: yaw = 24 if u < 0.5 else -24
+        d.place(0.0, 0.0, yaw); self.yaw = yaw
+        if costume: costume(d)
+        h = ENV_H if cam_h is None else cam_h
+        side = -1 if u < 0.5 else 1                   # the lens stands off to the side he is on, so the far side opens up
+        c0 = Vector((0.35 * side, -2.2, h)); l0 = Vector((0.0, 0.0, 0.55))
+        C, L = compose.frame_data(d, c0, l0, LENS, face_at=(u, face_v), height=height, t=0.0, fps=FPS)
+        C.z = max(0.12, C.z)
+        self.cam = K.camera(tuple(C), tuple(L), lens=LENS, fstop=11.0)
+        self._basis()
+        fv = face_v
+        for _ in range(4):                  # the title would sit on his face: the same shot, his face lower, measured again
+            clear = self._under_title(d, fv)
+            if clear >= fv - 0.005: break
+            fv = clear
+            C, L = compose.frame_data(d, c0, l0, LENS, face_at=(u, fv), height=height, t=0.0, fps=FPS)
+            C.z = max(0.12, C.z)
+            self.cam.location = tuple(C); self.cam.rotation_euler = (L - C).to_track_quat('-Z', 'Y').to_euler(); self.cam.data.dof.focus_distance = (L - C).length
+            self._basis()
+        if fv < face_v: print(f"TITLE shot {self.G.get('SHOT')}: his face moved from {face_v:.2f} to {fv:.2f} of the frame, under the hook title", flush=True)
+        return d
+
+    def _under_title(self, d, face_v):
+        """THE TITLE IS NOT ON HIS FACE (judge 2026-12-04 on the tarantulas: "the hook title sits on top of Data's face
+        and glasses"). A story with `hook_text` lays it big at the top of the frame (story/assemble.py, HOOK_TOP 270 px,
+        two lines of 112 pt: down to about TITLE_V of the frame) over shot 1 and the cold-open shot. In those shots his
+        crown must be under it; returns the face_v that puts it there (face_v itself when it already is)."""
+        G = self.G; scr = G.get("SCRIPT") or {}
+        if not str(scr.get("hook_text") or "").strip(): return face_v
+        if G.get("SHOT") not in (1, scr.get("cold_open_shot")): return face_v
+        from bpy_extras.object_utils import world_to_camera_view as w2c
+        bpy.context.view_layer.update()
+        face, crown, _ = compose.data_points(d)
+        sc = bpy.context.scene
+        mv = w2c(sc, self.cam, Vector(face)).y
+        cv = mv + HEAD_TOP * (w2c(sc, self.cam, Vector(crown)).y - mv)       # the head bone stops well inside his big head
+        return face_v if cv <= TITLE_V else max(0.3, face_v - (cv - TITLE_V))
+
+    def _basis(self):
+        bpy.context.view_layer.update(); M = self.cam.matrix_world
+        self.C = M.translation.copy(); q = M.to_quaternion()
+        self.fw = (q @ Vector((0, 0, -1))).normalized(); self.rt = (q @ Vector((1, 0, 0))).normalized(); self.up = (q @ Vector((0, 1, 0))).normalized()
+
+    def at(self, u, depth, z=0.0):
+        """the point at height z whose picture is at `u` across the frame, `depth` metres from the lens"""
+        fh = Vector((self.fw.x, self.fw.y, 0)).normalized()
+        base = self.C + fh * depth; base.z = z
+        d = (base - self.C).dot(self.fw)
+        return base + self.rt * ((u - 0.5) * 2 * TANH * d)
+
+    def air(self, u, v, depth):
+        """the point in the air at (u, v) of the frame, `depth` metres along the lens's axis"""
+        return self.C + (self.fw + self.rt * ((u - 0.5) * 2 * TANH) + self.up * ((v - 0.5) * 2 * TANV)) * depth
+
+    def spot(self, u, v, z=0.0):
+        """the point of the GROUND (height z) whose picture is at (u, v) of the frame: how a thing is stood in a
+        photographed place. Read (u, v) off the scout sheet (daily/scout.py): a spot on the open floor, in front of the
+        photograph's own walls and furniture (v under about 0.4; the floor ends where the wall starts)"""
+        d = self.fw + self.rt * ((u - 0.5) * 2 * TANH) + self.up * ((v - 0.5) * 2 * TANV)
+        if d.z >= -1e-4: raise SystemExit(f"director: ({u}, {v}) is above the horizon, there is no ground there")
+        return self.C + d * ((z - self.C.z) / d.z)
+
+    def see(self, p):
+        """(u, v, depth) of a world point"""
+        r = Vector(p) - self.C; d = r.dot(self.fw)
+        return (0.5 + r.dot(self.rt) / (2 * TANH * d), 0.5 + r.dot(self.up) / (2 * TANV * d), d)
+
+    # ------------------------------------------------------------------------------------------------ props
+    def model(self, aid, u=0.7, depth=3.0, yaw=0.0, scale=1.0, z=0.0, name=None, at=None, only=None, v=None):
+        """a real scanned prop (Poly Haven model `aid`), standing on the ground at (u, depth). yaw in degrees; scale 1
+        is its real size in Data's world."""
+        p = Vector(at) if at is not None else self.spot(u, v, z) if v is not None else self.at(u, depth, z)
+        self._n += 1
+        o = FX.ph_model(aid, loc=tuple(p), rot=(0, 0, math.radians(yaw)), scale=U * scale, name=name or f"{aid} {self._n}", only=only)
+        self.things[o.name] = o
+        return o
+
+    def kit(self, element, u=None, depth=None, z=0.0, **kw):
+        """an element of the realism kit (fire, smoke_column, steam, dust_puff, house, car, truck, lava_pool, embers
+        ...) at (u, depth): its first argument (base / loc / origin / centre) is put there"""
+        fn = getattr(FX, element)
+        if u is not None:
+            p = self.at(u, depth, z)
+            import inspect
+            first = [a for a in inspect.signature(fn).parameters if a in ("base", "loc", "origin", "centre")]
+            if first: kw[first[0]] = (p.x, p.y) if first[0] == "centre" else tuple(p)
+        return fn(**kw)
+
+    def parts(self, o):
+        o = o["root"] if isinstance(o, dict) and "root" in o else o
+        if isinstance(o, dict): return [x for x in o.get("objects", []) if hasattr(x, "type")]
+        return [x for x in [o] + list(o.children_recursive) if x.type in ('MESH', 'FONT', 'CURVE')]
+
+    # ------------------------------------------------------------------------------------------------ what the world does
+    def _float_props(self):
+        """every object whose location is keyed to travel, that no hand holds, that does not fall (s.fall, s.debris), and
+        that no s.move(by=...) gave a cause: a prop moving by itself"""
+        caused = set(self.grips) | getattr(self, "_caused", set())
+        arm = self.data.arm if self.data is not None else None
+        cand = [o for o in bpy.data.objects if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name not in caused
+                and o.animation_data and o.animation_data.action and o != arm and o.parent != arm and not o.name.startswith("debris")
+                and not any(w in o.name.lower() for w in ("dust", "smoke", "fire", "steam", "flash", "glow", "puff"))]
+        def ancestors(o):
+            while o.parent is not None: o = o.parent; yield o
+        names = {o.name for o in cand}
+        cand = [o for o in cand if not any(a.name in caused or a.name in names or a == arm for a in ancestors(o))]   # a part rides its parent: the parent answers for it
+        if not cand: return []
+        first = {}; far = {}
+        for f in range(1, self.NF + 1, 3):                      # sampled the way the render sees it (Blender 5's layered actions have no flat fcurves)
+            self.sc.frame_set(f)
+            for o in cand:
+                p = o.matrix_world.translation.copy()
+                if o.name not in first: first[o.name] = p
+                far[o.name] = max(far.get(o.name, 0.0), (p - first[o.name]).length)
+        self.sc.frame_set(1)
+        out = [(n, tr) for n, tr in far.items() if tr > 0.08]
+        return out
+
+    MOVERS = ("hand", "self", "machine", "hinge", "wind", "water", "slide")
+
+    def move(self, o, keys, ease=True, by=None):
+        """keys: [(t, location, rotation_euler_degrees or None)]; keyed every frame between them (eased).
+        by: WHAT moves it, one of MOVERS: "hand" (a hand in the picture carries or pushes it), "self" (a person, an
+        animal or a vehicle moving itself), "machine" (a machine in the picture drives it), "hinge" (a door or lid on
+        its hinge), "wind", "water", "slide" (it slides down something it rests on). A loose prop moved with no `by`
+        is reported at done() as FLOAT (operator, 2026-12-03, of gold bars flying one by one off a counter into a box
+        with nobody touching them: "how the gold moves and exist in the world")."""
+        if by is not None and by not in self.MOVERS: raise ValueError(f"move(by={by!r}): one of {self.MOVERS}")
+        if by is not None: self._caused = getattr(self, "_caused", set()) | {o.name}
+        ks = [(self.T(t), Vector(loc), None if rot is None else Vector([math.radians(a) for a in rot])) for t, loc, rot in keys]
+        r0 = Vector(o.rotation_euler)
+        for (ta, la, ra), (tb, lb, rb) in zip(ks, ks[1:]):
+            for f in range(_F(ta), _F(tb) + 1):
+                u = ((f - 1) / FPS - ta) / max(1e-6, tb - ta); e = _ease(u) if ease else max(0.0, min(1.0, u))
+                o.location = la.lerp(lb, e); o.keyframe_insert("location", frame=f)
+                if ra is not None or rb is not None:
+                    a = ra if ra is not None else r0; b = rb if rb is not None else a
+                    o.rotation_euler = Euler(a.lerp(b, e)); o.keyframe_insert("rotation_euler", frame=f)
+        return o
+
+    def fall(self, o, start, end, t0, t1, spin=(0, 0, 0), bounce=0.0):
+        """o falls from `start` to `end` between t0 and t1 under gravity's curve (it speeds up; it does not ease in to
+        land), turning by `spin` degrees on the way; bounce: how high it hops once after it lands (metres)"""
+        t0, t1 = self.T(t0), self.T(t1); a, b = Vector(start), Vector(end); r0 = Vector(o.rotation_euler)
+        sp = Vector([math.radians(x) for x in spin]); self._caused = getattr(self, "_caused", set()) | {o.name}
+        o.location = a; o.keyframe_insert("location", frame=1)
+        for f in range(_F(t0), _F(t1) + 1):
+            u = max(0.0, min(1.0, ((f - 1) / FPS - t0) / max(1e-6, t1 - t0)))
+            o.location = a.lerp(b, u * u); o.keyframe_insert("location", frame=f)
+            o.rotation_euler = Euler(r0 + sp * u); o.keyframe_insert("rotation_euler", frame=f)
+        if bounce:
+            tb = 0.12 + 0.45 * math.sqrt(bounce)
+            for f in range(_F(t1), _F(t1 + tb) + 1):
+                u = ((f - 1) / FPS - t1) / tb; o.location = b + Vector((0, 0, bounce * 4 * u * (1 - u))); o.keyframe_insert("location", frame=f)
+        return t1
+
+    def appear(self, o, t, show=True):
+        """o (and its parts) is in the picture only from t (show=False: only until t)"""
+        f = _F(self.T(t))
+        for x in ([o] + list(o.children_recursive)) if hasattr(o, "children_recursive") else self.parts(o):
+            x.hide_render = show; x.keyframe_insert("hide_render", frame=max(1, f - 1))
+            x.hide_render = not show; x.keyframe_insert("hide_render", frame=f)
+
+    def dust(self, p, t, w=1.0, h=1.2, dur=1.8, col=(0.72, 0.68, 0.62), dens=1.5, seed=0.0):
+        """a puff of dust at p from t (plaster, soil, ash by its colour)"""
+        d = FX.dust_puff(tuple(p), w=w, h=h, t0=self.T(t), dur=dur, col=col, dens=dens, seed=seed)
+        for o in d["objects"]: o.visible_shadow = False; o.visible_diffuse = False      # its box must not shade the photographed ground
+        return d
+
+    def flash(self, p, t, power=400.0, col=(1.0, 0.85, 0.6), dur=0.35, r=0.3, name="flash"):
+        """a burst of light at p at t that dies away over dur (an impact, a spark, a bolt)"""
+        t = self.T(t); ld = bpy.data.lights.new(name, 'POINT'); ld.color = col; ld.shadow_soft_size = r; ld.energy = 0.0
+        o = bpy.data.objects.new(name, ld); o.location = tuple(p); bpy.context.collection.objects.link(o)
+        for f in range(1, self.NF + 1):
+            x = (f - 1) / FPS - t; ld.energy = power * math.exp(-4.0 * x / dur) if x >= 0 else 0.0; ld.keyframe_insert("energy", frame=f)
+        return o
+
+    def glow(self, p, power=30.0, col=(1.0, 0.5, 0.15), keys=None, r=0.25, name="glow"):
+        """a lamp at p (what a glowing thing casts); keys [(t, 0..1)] brings it up and down"""
+        ld = bpy.data.lights.new(name, 'POINT'); ld.color = col; ld.shadow_soft_size = r; ld.energy = power
+        o = bpy.data.objects.new(name, ld); o.location = tuple(p); bpy.context.collection.objects.link(o)
+        if keys:
+            ks = [(self.T(t), v) for t, v in keys]
+            for f in range(1, self.NF + 1):
+                x = (f - 1) / FPS; v = ks[0][1] if x <= ks[0][0] else ks[-1][1]
+                for (ta, va), (tb, vb) in zip(ks, ks[1:]):
+                    if ta <= x <= tb: v = va + (vb - va) * _ease((x - ta) / max(1e-6, tb - ta))
+                ld.energy = power * v; ld.keyframe_insert("energy", frame=f)
+        return o
+
+    def shake(self, t, amp=0.03, dur=0.5):
+        """the lens jolts at t (an impact felt): it is still LOCKED, it only shudders and settles"""
+        self._shakes.append((self.T(t), amp, dur))
+
+    def debris(self, p, n, t, mat, speed=2.2, size=(0.02, 0.07), seed=0, spread=1.0, up=1.0, ground_z=0.0, life=None):
+        """n broken pieces thrown from p at t on real arcs, tumbling, coming to rest on the ground. mat: a material
+        (FX.ph_mat("plastered_wall") for plaster, a roof tile's, a plank's). Returns the pieces."""
+        t = self.T(t); rnd = random.Random(seed); out = []; g = 9.81 * U
+        for k in range(n):
+            s = rnd.uniform(*size); o = FX.block(f"debris {self._n} {k}", tuple(p), s, mat, rnd, squash=rnd.uniform(0.25, 0.8))
+            self._caused = getattr(self, "_caused", set()) | {o.name}
+            a = rnd.uniform(0, 2 * math.pi); v = Vector((math.cos(a) * spread, math.sin(a) * spread, rnd.uniform(0.3, 1.0) * up)) * speed * rnd.uniform(0.4, 1.0)
+            spin = Vector((rnd.uniform(-9, 9), rnd.uniform(-9, 9), rnd.uniform(-9, 9))); r0 = Vector((rnd.uniform(0, 6), rnd.uniform(0, 6), rnd.uniform(0, 6)))
+            p0 = Vector(p); rest_t = None; rest_p = None
+            o.hide_render = True; o.keyframe_insert("hide_render", frame=max(1, _F(t) - 1)); o.hide_render = False; o.keyframe_insert("hide_render", frame=_F(t))
+            for f in range(_F(t), self.NF + 1):
+                x = (f - 1) / FPS - t
+                if rest_t is None:
+                    q = p0 + v * x + Vector((0, 0, -0.5 * g * x * x))
+                    if q.z <= ground_z + s * 0.3 and x > 0.05: rest_t = x; q.z = ground_z + s * 0.3; rest_p = q.copy()
+                else: q = rest_p
+                o.location = q; o.keyframe_insert("location", frame=f)
+                xx = x if rest_t is None else rest_t
+                o.rotation_euler = Euler(r0 + spin * xx); o.keyframe_insert("rotation_euler", frame=f)
+            out.append(o)
+        self._n += 1
+        return out
+
+    # ------------------------------------------------------------------------------------------------ what he does about it
+    def act(self, beats):
+        """his performance, in order: [(t, what, arg)]
+          "look", target      his head and eyes go to a thing, a point, or "lens"
+          an emotion          happy surprised alarmed sad worried determined wry angry: the whole body plays it
+          a gesture           shrug whoa wave thumbs_up
+          "step", (dx, dy)    he walks that far (metres; +x frame right, +y away from the lens) over about a second
+          "walk", point       he walks to a point (s.at(u, depth))
+          "turn", degrees     he turns on the spot to that yaw
+          "face", name        only his face changes (neutral happy pleased surprised worried alarmed sad wry ...)
+          "talk", seconds     he says something"""
+        d = self.data; last_t = 0.0
+        for b in sorted(beats, key=lambda b: self.T(b[0])):
+            t = self.T(b[0]); what = b[1]; arg = b[2] if len(b) > 2 else None; hold = b[3] if len(b) > 3 else None
+            if what == "look":
+                self.sc.frame_set(_F(t)); bpy.context.view_layer.update()       # where the thing IS at that moment
+                p = self.C if isinstance(arg, str) and arg == "lens" else self._point(arg)
+                d.look_at(Vector(p), t, max_yaw=55, max_pitch=45)
+            elif what in EMOTES:
+                h = hold if hold is not None else 0.9          # a hand that is carrying a thing (handle) keeps it: the body plays the emotion
+                d.perform(what, t, hold=h, arms=not self._busy(t - 0.4, t + h + 0.6))
+            elif what in GESTURES:
+                h = hold if hold is not None else 0.7; busy = self._busy(t - 0.4, t + h + 0.6)
+                if len(busy) < 2: d.act(what, t, dur=0.3, hold=h, side=({"L", "R"} - busy).pop() if busy else "R")
+            elif what == "step":
+                p0 = d._obj_loc(t)[0]; tgt = (p0.x + arg[0], p0.y + arg[1]); yaw_keep = d._obj_loc(t)[1]
+                t1 = t + (hold if hold is not None else max(0.7, 1.6 * math.hypot(*arg)))
+                d.walk_to(tgt, t, t1); d.turn_to(math.degrees(yaw_keep), t1, t1 + 0.35)
+            elif what == "walk":
+                p = self._point(arg); t1 = t + (hold if hold is not None else 1.4)
+                d.walk_to((p[0], p[1]), t, t1)
+            elif what == "turn":
+                d.turn_to(arg, t, t + (hold if hold is not None else 0.5))
+            elif what == "face":
+                d.expression(arg, t, t + (hold if hold is not None else 1.5))
+            elif what == "talk":
+                d.talk(t, t + float(arg or 1.2))
+            else:
+                raise SystemExit(f"director: no act {what!r} (look, step, walk, turn, face, talk, {', '.join(EMOTES + GESTURES)})")
+            last_t = max(last_t, t)
+        self._acts = beats
+
+    # HE DOES IT (the showrunner held the first two daily shorts, 44 and 57, as `decorative_mascot`: "Data only reacts
+    # and gestures in every scene ... He never drops, carries or compares the fragment himself". act() had no verb
+    # that puts a hand on a thing, so he could not.)
+    HAND_AT = {"chest": (0.55, -0.3, -0.25), "show": (0.8, -0.15, 0.05), "up": (0.35, 0.1, 0.8), "out": (0.25, 0.75, 0.05),
+               "low": (0.45, 0.1, -0.6)}       # (toward where he faces, out to that side, up) as shares of his arm
+
+    def _busy(self, ta, tb):
+        """which of his hands are carrying something between ta and tb (seconds)"""
+        return {sd for sd, a, b in getattr(self, "_held", []) if a < tb and b > ta}
+
+    def hand_point(self, side, where, t=0.0):
+        """a point his `side` hand can hold a thing at: a name from HAND_AT, or (forward, out, up) shares of his arm"""
+        d = self.data; self.sc.frame_set(_F(self.T(t))); bpy.context.view_layer.update()
+        M = d.arm.matrix_world; sh = M @ d.pb[f"arm.{side}"].head
+        L = (d.pb[f"arm.{side}"].bone.length + d.pb[f"fore.{side}"].bone.length) * M.to_scale().z
+        fw = Vector(d.forward()); fw = Vector((fw[0], fw[1], 0)).normalized()
+        rt = sh - M @ d.pb[f"arm.{'L' if side == 'R' else 'R'}"].head; rt = Vector((rt.x, rt.y, 0)).normalized()   # out to THAT side: from the other shoulder to this one
+        a, b, c = self.HAND_AT[where] if isinstance(where, str) else where
+        return sh + (fw * a + rt * b + Vector((0, 0, c))) * L * 0.92
+
+    CARRY_W = 0.16          # wider than this across the lens, a thing he carries is held in both hands
+
+    def _carry(self, o, ps, keys, back, hw, gz, rt, weight=0.0):
+        """both hands on it, one on each side at its middle height; it sits between them"""
+        d = self.data
+        def mid(t, w):
+            if isinstance(w, (str, tuple)):
+                return (self.hand_point("L", w, t) + self.hand_point("R", w, t)) / 2 - Vector((0, 0, gz))
+            return Vector(w)
+        pts = [(t, mid(t, w)) for t, w in keys]
+        if weight:                                         # heavy: it settles lower in his hands once lifted, with a dip as the weight comes on
+            pts = [pts[0]] + [(t, p - Vector((0, 0, 0.035 * weight))) for t, p in pts[1:]]
+            if len(pts) > 1:
+                ta, pa = pts[0]; tb, pb = pts[1]; tm = ta + 0.35 * (tb - ta)
+                pts.insert(1, (tm, pa.lerp(pb, 0.35) - Vector((0, 0, 0.03 * weight))))
+        self.move(o, [(t, p, None) for t, p in pts], by="hand")
+        t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
+        for sd, sg in (("L", -1), ("R", 1)):
+            def fn(t, o=o, sg=sg):
+                self.sc.frame_set(_F(t)); bpy.context.view_layer.update()
+                return o.matrix_world.translation + Vector((0, 0, gz)) + rt * (sg * hw)
+            d.reach(sd, fn, t0, t1, back=back)
+            self._held = getattr(self, "_held", []) + [(sd, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
+
+    def handle(self, o, keys, side="R", back=0.45, under=None, both=None, weight=0.0, lead=0.4):
+        """HE moves the thing with his own hand. keys: [(t, where)] in order; `where` is a hand_point name ("chest", "show", "up",
+        "out", "low"), a tuple (forward, out, up) of shares of his arm, or a world point as a Vector (where the thing
+        rests: a table top, a crate). The
+        thing rides his palm from the first key to the last, then his arm falls back (back=None: he keeps holding it).
+        A thing he picks up or sets down has to be within his reach: on something at hand height, never on the floor.
+        Call it BEFORE s.act(); declare the event with s.happens(..., moves=[o]) and the cause check finds his hand on it.
+        both: he carries it in BOTH hands, one on each side of it, the way a person carries a box, a tray or a drawer.
+        By default anything wider than CARRY_W across the lens is carried that way (operator, 2026-12-03, of the gold
+        bars short, where a drawer of gold rode in front of his belly on one hidden hand: "look at how data interacts
+        with any prop"). A one-handed palm under a wide thing reads as the thing floating.
+        weight (0..1): how heavy it is; a heavy load dips as it comes on and rides lower in his hands (gold, a battery,
+        a sack of soil), so it is not carried like an empty box.
+        lead: seconds his free hand takes to swing to the first key (more, for a calm first reach that is not a snap)."""
+        d = self.data; ps = self.parts(o) or [o]
+        if both is None or both:
+            self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
+            import compose as _c
+            cs = [Vector(c) for c in _c.corners(ps)]
+            rt = Vector((self.rt.x, self.rt.y, 0)).normalized()
+            if cs:
+                ws = [c.dot(rt) for c in cs]; zs = [c.z for c in cs]
+                hw = (max(ws) - min(ws)) / 2; gz = (max(zs) + min(zs)) / 2 - o.matrix_world.translation.z
+                if both is None: both = 2 * hw > self.CARRY_W
+            else:
+                both = False
+        if both:
+            return self._carry(o, ps, keys, back, hw, gz, rt, weight)
+        if under is None:                                        # his palm sits under the thing: half its height below its origin
+            self.sc.frame_set(_F(self.T(keys[0][0]))); bpy.context.view_layer.update()
+            import compose as _c
+            zs = [c[2] for c in _c.corners(ps)] or [o.matrix_world.translation.z]
+            under = max(0.0, o.matrix_world.translation.z - min(zs))
+        off = Vector((0, 0, under))
+        pts = [(t, self.hand_point(side, w, t) + off if isinstance(w, (str, tuple)) else Vector(w)) for t, w in keys]
+        self.move(o, [(t, p, None) for t, p in pts], by="hand")
+        t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
+        def fn(t, o=o, off=off):
+            self.sc.frame_set(_F(t)); bpy.context.view_layer.update(); return o.matrix_world.translation - off
+        d.reach(side, fn, t0, t1, back=back, lead=lead)
+        self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
+
+    def press(self, o, times, side="R", depth=0.025, lift=0.07, dur=0.05, hover=0.02, back=0.4, lead=0.4):
+        """HE presses a thing that stays where it is built: a button, a plunger, a key, a stamp pad. times: [t] shares
+        of the shot. The thing only dips `depth` at each press and springs back; HIS HAND travels: it waits `hover`
+        above it, lifts `lift`, comes down onto it, and lifts off again. Never s.handle a fixed thing: it would ride
+        his palm (operator, 2026-12-02: "The button sticks to his hand. The button should be seated ... and then his
+        hand moves"). The thing must be within his reach (build it at s.hand_point). Call BEFORE s.act()."""
+        d = self.data; bpy.context.view_layer.update()
+        import compose as _c
+        ps = self.parts(o) or [o]; home = Vector(o.location); zs = [c[2] for c in _c.corners(ps)] or [o.matrix_world.translation.z]
+        top = Vector((o.matrix_world.translation.x, o.matrix_world.translation.y, max(zs)))
+        times = sorted(times); D_ = self.T(dur)
+        def dip(t):                                               # 0 at rest, 1 fully down, seconds
+            for tp in (self.T(x) for x in times):
+                if tp - D_ * 0.35 <= t <= tp + D_: return 1.0 - abs(t - tp) / (D_ * 0.35 if t < tp else D_)
+            return 0.0
+        def up(t):                                                # how far his palm is above the thing's top, seconds
+            best = lift
+            for tp in (self.T(x) for x in times):
+                if abs(t - tp) < D_ * 2.2: best = min(best, lift * _ease(max(0.0, abs(t - tp) - D_ * 0.2) / (D_ * 2.0)))
+            return best
+        for f in range(1, self.NF + 1):
+            o.location = home - Vector((0, 0, depth * max(0.0, dip((f - 1) / FPS)))); o.keyframe_insert("location", frame=f)
+        t0, t1 = max(0.0, self.T(times[0]) - D_ * 4), min(self.DUR, self.T(times[-1]) + D_ * 3)
+        def fn(t):
+            return top + Vector((0, 0, hover * 0 + up(t) - depth * max(0.0, dip(t))))
+        d.reach(side, fn, t0, t1, lead=lead, back=back)       # back: seconds his hand takes to fall relaxed after the last press
+        self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + 0.4)]
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
+        return o
+
+    def _point(self, x):
+        if isinstance(x, dict): x = x.get("root") or x.get("objects", [None])[0]
+        if hasattr(x, "matrix_world"):
+            ps = [x.matrix_world.translation] if x.type == 'EMPTY' and not x.children else None
+            if ps is None:
+                import compose as _c
+                cs = [Vector(c) for c in _c.corners(self.parts(x))] if self.parts(x) else []
+                cs = cs or [o.matrix_world.translation.copy() for o in self.parts(x)] or [x.matrix_world.translation.copy()]
+                return sum(cs, Vector()) / len(cs)
+            return ps[0]
+        return Vector(x)
+
+    # ------------------------------------------------------------------------------------------------ hand it over
+    def happens(self, what, objs, t0, t1=None, moves=None, whole=False):
+        """declare the beat's EVENT for the measured checks: what happens (words), to which things, from t0 to t1"""
+        ps = []
+        for o in (objs if isinstance(objs, (list, tuple)) else [objs]): ps += self.parts(o)
+        opt = {"whole": whole, "hero": False}
+        if moves: opt["moves"] = True if moves is True else sum((self.parts(o) for o in moves), [])
+        self.conseq.append((what, ps, self.T(t0), self.T(t1) if t1 is not None else self.DUR, opt))
+
+    def done(self):
+        d = self.data
+        d.alive(0.0, self.DUR + 0.3)
+        d.finish()
+        if self._shakes:                                    # the locked lens shudders at an impact and settles
+            base = self.cam.location.copy()
+            for f in range(1, self.NF + 1):
+                x = (f - 1) / FPS; off = Vector()
+                for t, amp, dur in self._shakes:
+                    if x >= t:
+                        k = math.exp(-5.0 * (x - t) / dur)
+                        off += Vector((amp * math.sin(2 * math.pi * 13 * (x - t)), 0, amp * 0.8 * math.sin(2 * math.pi * 17 * (x - t) + 1.0))) * k
+                self.cam.location = base + off; self.cam.keyframe_insert("location", frame=f)
+        self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        fl = self._float_props()
+        print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
+        return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,
+                    boxes=[], conseq=self.conseq, no_blur=False,
+                    touch=tuple(getattr(self, "touch", ())))      # pairs a story puts INTO each other on purpose (clipping.props)

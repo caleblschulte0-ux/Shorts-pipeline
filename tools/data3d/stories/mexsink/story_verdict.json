@@ -1,0 +1,37 @@
+{
+ "retell": "Mexico City is sinking so fast its famous Angel monument keeps needing new steps, and the cause is the city pumping its own drinking water out of the old lakebed it sits on, so the ground squeezes down like a wrung-out sponge.",
+ "twist": "The thing sinking the city is its own drinking water: every glass it pours comes out of the ground holding it up.",
+ "payoff": "Yes. The title asks why the city is sinking. Lines 3 and 4 answer it, and line 5 brings it back to the Angel from line 1 with an irony: the city can't stop drinking what is sinking it. The ending is a bit flat, though. It says what the opening already implied and adds no new stakes, such as how much lower it will go or what breaks next.",
+ "chain": "Lines 1 to 4 chain well. Line 2 escalates from the monument to the streets, line 3 turns to the hidden cause, and line 4 follows from it ('so'). Line 5 is labelled 'But', but it doesn't turn against line 4. It mostly restates lines 3 and 4 as an irony, so it is the weakest link, though not a stray fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "The Angel of Independence column in its Mexico City roundabout, with a stack of freshly added pale stone steps at its base and the old ground line marked on the column above the street, so it's clear the street dropped away from the monument.",
+  "A Mexico City street split by a long crack. One side of the pavement has dropped a full foot below the other, and a pedestrian's knee-height curb ends in a sudden step, with the ghost of last year's street level at the top edge.",
+  "A cutaway through the ground under city blocks: buildings on top, wet grey lakebed clay underneath, and a well pipe drawing visible water up from the clay into a rooftop tank.",
+  "The same cutaway as the water drains: the wet clay layer visibly compresses and thins, water beading out of it like a wrung sponge, and the buildings on top drop down with it.",
+  "A hand pouring a glass of water from a kitchen tap in Mexico City. Through the window, the Angel and the street in front of it sit visibly lower than a ghost outline of where they stood before."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "Mexico City and its people, and the Angel of Independence monument",
+  "what": "The city is sinking. Streets have cracked and in spots dropped a foot in a year, and the Angel keeps needing new steps.",
+  "when": "2026",
+  "where": "Mexico City, built on an old lakebed",
+  "why": "The city pumps its drinking water out of the lakebed, and the wet ground compacts as the water leaves."
+ },
+ "learned": "Pumping groundwater out of an old lakebed makes the ground compact like a squeezed sponge. That is why parts of Mexico City dropped about a foot in a single year.",
+ "score": 76,
+ "pass": true,
+ "problems": [
+  "Line 5 restates lines 3 and 4 as an irony instead of turning the story. Its 'But' doesn't really turn against the previous line.",
+  "The closing adds no new stakes, such as how much farther the city will sink or what fails next, so the payoff is just enough to work but doesn't hit hard.",
+  "'In 2026 the streets cracked open' is vague. It doesn't say which streets or how widely, so line 2's picture has to rely on the 'a foot lower' comparison."
+ ],
+ "scores": [
+  68,
+  76,
+  76
+ ],
+ "key": "e9b9195c33752fd6"
+}
