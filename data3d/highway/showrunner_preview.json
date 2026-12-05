@@ -1,8 +1,8 @@
 {
-  "score": 61,
+  "score": 52,
   "verdict": "block",
   "dimensions": {
-    "hook": 3,
+    "hook": 1,
     "data_demo": 2,
     "mascot": 2,
     "craft": 2,
@@ -11,32 +11,32 @@
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: seg0:start-end: Data holds a small orange flag and stands still while the truck goes off-frame. seg2:start-end: he stands beside the slabs holding a small yellow object while one slab tilts on its own. He causes nothing in two of the three beats."
+    "decorative_mascot: seg0:start through seg0:end: Data stands still at the left holding a small orange flag while the truck rolls past. He has nothing to do with the crash. In seg2 he does pour grit, but the opening beat is decoration."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "hook@0.3 through payoff@-0.4: everything is the 3D rendered kit, with no stock or AI cutouts"
+      "evidence": "All frames are consistent 3D rendered scenes on-topic (road, slabs, truck); no stock or AI cutouts."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "seg0:start-end: Data holds a small orange flag and stands still while the truck goes off-frame. seg2:start-end: he stands beside the slabs holding a small yellow object while one slab tilts on its own. He causes nothing in two of the three beats."
+      "evidence": "seg0:start through seg0:end: Data stands still at the left holding a small orange flag while the truck rolls past. He has nothing to do with the crash. In seg2 he does pour grit, but the opening beat is decoration."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background. Every segment is a 3D scene."
+      "evidence": "No beat is a number on a background; every segment is a staged 3D scene."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest static stretch is 0.0s. Frozen runs top out at 7 samples."
+      "evidence": "Measured longest_static_s 0.0. Every segment shows something changing: the truck moves in seg0, the slabs shift in seg1 and a slab buckles up in seg2:end."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is filled with a set: farm street, lab, desert road, highway."
+      "evidence": "dark_fraction 0.0. Every frame is filled with a street, a lab or a road scene."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Hook title and karaoke captions are large white text with a dark outline and readable at phone size. Nothing is cut off or covered."
+      "evidence": "Captions are white with a black outline and readable. At hook@0.3 the title 'THIS HIGHWAY EXPLODED IN THE HEAT' sits over the houses and truck but stays legible."
     }
   },
   "motion": {
@@ -47,63 +47,63 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.413,
-    "effective_fps": 14.1,
+    "duplicate_ratio": 0.369,
+    "effective_fps": 15.2,
     "max_dup_run": 21,
     "measured": true,
-    "frozen_ratio": 0.081,
-    "frozen_fps": 22.1,
+    "frozen_ratio": 0.055,
+    "frozen_fps": 22.7,
     "max_frozen_run": 7,
-    "judder_ratio": 0.003,
-    "judder_fps": 23.9,
-    "held_s": 8.62,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 7.58,
     "max_dup_at_s": 24.33,
     "duration_s": 30.33
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg2",
-    "index": 2,
-    "failure_class": "decorative_mascot / weak demonstration",
-    "visible_evidence": "seg2:start-mid-end: two plain slabs in a desert with cactuses. No grit is ever seen packing the gap. By seg2:end one slab has tilted up only a little, with no snap and no buckle. Data stands at the left holding a small yellow object and does nothing to it.",
-    "root_cause": "The beat's cause chain is grit packs the gap, heat expands the slabs, they shove each other and snap up. None of that is drawn. Data is not the agent, and the payoff motion is too small to read.",
-    "repair_goal": "Put the slabs back on a highway. Have Data shovel or sweep grit INTO the joint until it is packed full. Then have a heat cue (a rising thermometer or heat shimmer) make the slabs visibly grow and push against each other until they burst up into a sharp tent ramp. The payoff should land big and in time to read."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "missing_payoff_action",
+    "visible_evidence": "From seg0:start to seg0:end a black pickup rolls slowly toward the camera on a flat road while the caption says 'INTO THE AIR' and 'ON THE FRONT'. There is no ramp or buckled slab, the truck never leaves the ground, and Data stands holding a flag.",
+    "root_cause": "The scene was staged as a generic street with a moving car. The narrated event (a two-foot heave launching the truck, which then slams down nose-first) was never built, so the picture contradicts the words.",
+    "repair_goal": "Build the buckled two-foot concrete heave on the lane. Show the pickup hitting it, going airborne, then landing nose-down on its front tires with a dust burst. Make Data the cause or the witness in action: he plants the warning flag at the heave a beat too late, then ducks as the truck flies past."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "machine",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A pickup really does jump a ramp, but the ramp is a plain wedge on a farm street, not a buckled highway slab. The truck has mostly left the frame by seg0:start."
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "A generic street with a pickup driving by. The ramp and the launch never appear, so the picture proves nothing the narration claims."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 2,
-      "note": "Lab-bench concrete slabs with gaps that close while Data presses a button. It is made of the subject, but the slabs are shown as a lab model rather than a road."
+      "proves_claim": 1,
+      "note": "Concrete slabs on a lab table nudging together when Data presses a button. The subject is right, but the gaps are hard to see on a phone and the heat is never shown."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "Real slabs, but no grit appears and the snap-up is a slight tilt. The picture barely asserts the buckle."
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Data pours grit into a real road joint, then a slab snaps up into a tent at seg2:end. It is made of the subject and shows the cause in action. The strongest scene."
     }
   ],
-  "one_line": "A strong truck-off-the-ramp hook and a nice sweep-the-gap closing, but the key beat (grit packs the gap, then the slabs snap up) is a near-static desert shot with Data idle.",
+  "one_line": "The hook promises an exploding highway and the next beat a truck flying into the air, and neither is ever shown. The only real payoff is the slab buckling in seg2.",
   "problems": [
-    "seg2: no grit is ever shown packing the gaps, and the slab only tilts slightly. The explosion the title promises never happens on screen.",
-    "seg0: Data just holds a flag while the truck goes by. The jump has mostly happened before the beat starts, and the ramp is a generic wedge, not a buckled road.",
-    "seg2: Data holds a small yellow prop and stands aside. He is decoration, not the cause.",
-    "The settings jump from farm street to lab to desert to highway, so the story never stays on one road.",
-    "payoff: the sweeping bit is good, but the closing never shows the danger it warns about."
+    "Hook: frames hook@0.3 to hook@2.2 show a parked truck and a farmhouse with Data holding a flag. Nothing explodes or buckles, so the opening has no shock.",
+    "seg0: the pickup rolls slowly and never hits a ramp or goes airborne, which contradicts the narration.",
+    "seg0: Data stands holding a flag beside the action and has no part in it.",
+    "seg1: the gaps between slabs are tiny on a phone and closing them reads as a small nudge. Nothing shows heat or expansion.",
+    "Closing: Data sweeps beside a road with a thermometer sign. It is calm, and the ramp the line warns about never appears."
   ],
   "fixes": [
-    "seg2: Data shovels grit into the joint, a heat cue rises, and the slabs swell and burst into a tall tent ramp with debris. That is the big change, landed by about 70% of the beat.",
-    "seg0: start the beat at the truck hitting the buckled slab ramp mid-air, on a highway rather than a farm street. Data waves the flag as a warning that comes too late, or reacts to the slam.",
-    "Keep one recurring highway set across the hook, seg0, seg2 and the closing so the cause chain reads as one place.",
-    "Closing: after the sweep, show the cleaned gap beside a packed one rising in the heat, so the question has a picture."
+    "Open on the finished buckle: a concrete tent erupting out of the highway with debris flying, already there from frame one.",
+    "Rebuild seg0 so the truck hits a two-foot heave, flies up and lands on its front tires, with Data planting the warning flag at the heave.",
+    "In seg1, show the expansion gaps clearly (exaggerate their width or give them a contrasting colour) and add a visible heat cue, such as a glowing sun or heat shimmer, as the slabs grow.",
+    "In the closing, show a grit-packed gap swelling into a ramp ahead of the oncoming car while Data sweeps the grit out."
   ]
 }
