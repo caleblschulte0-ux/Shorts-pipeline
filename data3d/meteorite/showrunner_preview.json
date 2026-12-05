@@ -1,0 +1,118 @@
+{
+  "score": 43,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 1,
+    "data_demo": 1,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg1:start-end: Data stands on the raft talking while a few orange dots drift behind him; he causes nothing. hook@0.3-0.8 is the same idle stance. payoff@-1.8/-0.4: he stands beside the debris and gestures at it."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are consistent 3D renders of the mascot's sets (hook@0.3 raft, seg0 garage cannon, payoff@-1.8 living room); no stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg1:start-end: Data stands on the raft talking while a few orange dots drift behind him; he causes nothing. hook@0.3-0.8 is the same idle stance. payoff@-1.8/-0.4: he stands beside the debris and gestures at it."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background; the only figure, 'one-ton', appears only in the caption at hook@2.2."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. seg0:start-end does hold the same cannon framing for about 5s with only small sparks added, so it is close."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a fully built set (garage wall, backyard, brick living room) with dark_fraction 0.0."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The headline at hook@0.8 and every caption are large white type with a black outline and clear of the mascot. The streak in the sky at hook@1.5 is small but carries no text."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 93
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.256,
+    "effective_fps": 17.9,
+    "max_dup_run": 20,
+    "measured": true,
+    "frozen_ratio": 0.047,
+    "frozen_fps": 22.9,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.003,
+    "judder_fps": 23.9,
+    "held_s": 4.79,
+    "max_dup_at_s": 27.92,
+    "duration_s": 30.83
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "decorative_mascot / no demonstration",
+    "visible_evidence": "seg1:start-end reuses the hook's raft-and-canopy set. Data stands still talking while a few small orange dots float in the background. No rock cracks apart, no bang lands, and no house shakes.",
+    "root_cause": "The beat has no picture of what the narration says happens (a rock fragmenting high over a city, with a shockwave reaching a house). It falls back to a generic idle set with particles, and Data has no action tied to the event.",
+    "repair_goal": "Show the rock bursting into glowing fragments high above a Houston skyline, with a visible shockwave ring reaching the James house and rattling its windows. Data should cause or carry the action, for example striking the rock with a hammer so it splits, or bracing the house as the shockwave hits. The fragments should scatter while the house visibly shakes."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "A generic cannon with a push-button in a garage and a few sparks. It shows no air piling up in front of the rock and no ablating skin."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 0,
+      "proves_claim": 0,
+      "note": "The hook's raft set again with floating orange dots. It shows neither the rock cracking nor the bang reaching the house."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Data holds a dark rock in a fenced yard. Nothing shows air slowing the pieces from flying to falling."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Debris scattered on a living-room rug near a TV is a real place for the story, but the golf-ball piece is not clearly singled out and the one ton is never set against it."
+    }
+  ],
+  "one_line": "A great true story (a space rock landing in a bedroom) told over generic idle sets. The meteor is a tiny streak, the explosion is a few dots, and Data mostly stands and talks.",
+  "problems": [
+    "Hook: the first second (hook@0.3-0.8) is Data idle on a raft under a canopy; the meteor appears only as a small streak in the corner at hook@1.5, so the shock is not on screen from frame one.",
+    "seg0: a cannon-and-button set never shows the rock hitting the air or its skin burning off.",
+    "seg1: it reuses the hook's raft set, and its only motion is a few orange dots; there is no fragmentation and no bang.",
+    "seg2: Data holds a rock in a fenced lot, but nothing visible shows the pieces decelerating.",
+    "Closing: the scale contrast (one ton against a golf ball) is never shown, so the payoff lands weakly.",
+    "Data is a talking presenter in most frames rather than the cause of the motion."
+  ],
+  "fixes": [
+    "Open on the fireball already streaking big and bright across the Houston sky over the house, as the finished frame from the first instant.",
+    "seg0: show a glowing rock with a bow-shock of compressed air and its surface peeling off in flame; Data could be the one pushing it.",
+    "seg1: show the rock shattering into fragments, a shockwave ring, and the James house shaking; Data swings the hammer that splits it.",
+    "seg2: show fragments slowing as the streaks shorten and they tip into a vertical fall; Data could pull a brake lever or open a parachute on them.",
+    "Closing: put a ghost of the one-ton boulder beside the golf-ball stone resting by the TV, then hold on the small stone."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 921,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 925,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 30.84,
+ "bytes": 15596667,
+ "last_word_s": 29.94,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "In March 2026, a one-ton space rock blew up over Houston.",
+  "One piece would land in Sherrie James's bedroom, but first it hit our air so fast the air couldn't get out of its way, and its skin burned off in a blaze of light.",
+  "So the rock cracked apart high over the city, with a bang that shook the James family's house.",
+  "But that same thick air braked every piece, until they weren't flying anymore, just falling.",
+  "So of a one-ton rock, a piece the size of a golf ball bounced off Sherrie's floor and stopped by her TV. Would you keep it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.918375
+  ],
+  [
+   4.918375,
+   13.568708
+  ],
+  [
+   13.568708,
+   18.316666
+  ],
+  [
+   18.316666,
+   22.933416
+  ],
+  [
+   22.933416,
+   30.078874000000003
+  ]
+ ]
+}
