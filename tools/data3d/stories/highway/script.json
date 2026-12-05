@@ -1,0 +1,142 @@
+{
+  "slug": "highway",
+  "pipeline": "daily",
+  "title": "How a Texas Highway Exploded in the Heat",
+  "hook_text": "THIS HIGHWAY EXPLODED IN THE HEAT",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-05 (second of the day). A GROUNDED explainer, asked as a HOW (operator 2026-12-04: 'some of those maybe should have been hows'): HOW a highway explodes, told through the U.S. 69 blowup in Greenville, Texas, in late July 2026, where a black pickup hit the two-foot ramp and went airborne (Washington Post), and July 2026 was the hottest month on record in the lower 48. Topic from the stranger's ranking of 2026-12-05, fourth in order. Scoreboard: most like the sinkhole and spacejunk (the ground or the sky turning on ordinary people in an ordinary place, ~1k median), not the jet flip (a vehicle with no one at stake): here the stake is the viewer's own drive. Data is the road worker on the shoulder when the joint bursts, the flagger when the pickup flies, the one who switches on the heat over a model road in a lab, the one who reads the heat off a packed joint with a thermometer gun when it bursts, and the one who lifts a lantern down a road at dusk.",
+  "pick": {
+    "date": "2026-12-05",
+    "id": "highway_blowup",
+    "why": "A concrete ramp bursting up in front of a pickup is a picture you have to see and it threatens any driver, though a 2-foot ramp is a smaller payoff than the open line promises.",
+    "why_not_first": "bumpier_flights: nine drafts and no true face for it (the famous drops flew into storms, the finding is clear-air turbulence). ebike_battery_fires: the same picture as the powerbank short. yellowstone_blast: made this morning."
+  },
+  "lines": [
+    "In July 2026, a Texas highway swelled in the heat until it exploded.",
+    "In Greenville, a pickup driver hit the two-foot ramp it left, flew into the air, and slammed down on the front tires.",
+    "That road was built as a row of concrete slabs with gaps between them, room for the concrete to grow in the heat.",
+    "But winter grit had packed those gaps shut, so in the summer heat the slabs shoved each other until they snapped up.",
+    "So on a scorching day, a road gap packed with grit is a ramp waiting to happen. Would you spot one before you hit it?"
+  ],
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
+  ],
+  "context": {
+    "who": "a pickup driver",
+    "what": "a texas highway swelled in the heat until it exploded",
+    "when": "in july 2026",
+    "where": "greenville",
+    "why": "room for the concrete to grow in the heat"
+  },
+  "data": {
+    "finding": "U.S. Highway 69 in Greenville, Texas, burst into a two-foot ramp at a pavement joint in late July 2026, the hottest month on record in the contiguous United States; blowups come from slabs with no room left to expand",
+    "source": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk"
+  },
+  "sources": [
+    {
+      "claim": "in late July 2026, with temperatures nearing 100 degrees, a road through Greenville, Texas gave up",
+      "says": "It was another sizzling summer day in late July, with temperatures nearing 100 degrees, when one of the main roads cutting through Greenville, Texas, finally just gave up.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    },
+    {
+      "claim": "U.S. Highway 69 expanded until it exploded into a two-foot ramp at a pavement joint",
+      "says": "The stretch of U.S. Highway 69 kept expanding in the extreme heat until it exploded, creating a sharp, two-foot-tall ramp where it broke at the pavement joint.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    },
+    {
+      "claim": "a pickup hit the ramp and went airborne",
+      "says": "But then a black pickup hit the ramp going about 30 mph, sending the truck airborne, \"Dukes of Hazzard\"-style, flying several feet in the air and slamming down on its front tires.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    },
+    {
+      "claim": "July 2026 was the hottest month on record in the lower 48",
+      "says": "July, federal scientists have said, was the single hottest month on record in the contiguous United States.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    },
+    {
+      "claim": "a blowup comes from too little room for the slabs to expand in hot weather; slabs have gaps (joints) to grow into",
+      "says": "Usually occurs in spring or summer and is the result of insufficient room for slab expansion during hot weather.",
+      "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/blowup/",
+      "publisher": "Pavement Interactive",
+      "year": 2024
+    },
+    {
+      "claim": "in winter the slabs shrink and the gaps open wider, and rocks or soil fill them",
+      "says": "During cold periods (e.g., winter) PCC slabs contract leaving wider joint openings. If these openings become filled with incompressible material (such as rocks or soil)",
+      "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/blowup/",
+      "publisher": "Pavement Interactive",
+      "year": 2024
+    },
+    {
+      "claim": "in summer the slabs expand against each other and buckle and shatter upward at the joint",
+      "says": "subsequent PCC slab expansion during hot periods (e.g., spring, summer) may cause high compressive stresses. ... the slabs may buckle and shatter at their joint to relieve the stresses.",
+      "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/blowup/",
+      "publisher": "Pavement Interactive",
+      "year": 2024
+    },
+    {
+      "claim": "the pickup came down on its front tires",
+      "says": "But then a black pickup hit the ramp going about 30 mph, sending the truck airborne, \"Dukes of Hazzard\"-style, flying several feet in the air and slamming down on its front tires.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    },
+    {
+      "claim": "many more roads like it are at risk, in record heat",
+      "says": "Why one highway exploded this summer, and why many more are at risk ... July, federal scientists have said, was the single hottest month on record in the contiguous United States.",
+      "url": "https://adn.com/nation-world/2026/08/20/why-one-highway-exploded-this-summer-and-why-many-more-are-at-risk",
+      "publisher": "The Washington Post (via Anchorage Daily News)",
+      "year": 2026
+    }
+  ],
+  "sets": [
+    "noon_concrete_highway_fields",
+    "afternoon_town_road_feed_store",
+    "grey_lab_model_road",
+    "sunset_desert_test_slabs",
+    "blue_hour_long_highway_thermometer"
+  ],
+  "sets_why": "a concrete highway through flat fields at noon, a hazy afternoon stretch of road past a feed store, a grey lab with a model road under a heat lamp, two full-size slabs on a desert test strip at sunset, and a long highway at blue hour under a giant roadside thermometer: five different grounds and skies",
+  "world": {
+    "logline": "A concrete highway in Greenville, Texas, swells in record heat until a joint bursts into a two-foot ramp and launches a pickup; the road is a row of slabs with gaps to grow into, but winter grit packs the gaps, so summer heat shoves the slabs until they snap up.",
+    "hero": "Data as the road worker and the explainer: on the shoulder with a water bottle when the joint bursts and chunks fly at him, waving a flag as the pickup flies off the ramp, switching on the heat over a model road, reading a packed joint with a thermometer gun as the slabs buckle, and at blue hour waving a lantern as cars drive down a long road of packed joints under a giant roadside thermometer whose red climbs past its top.",
+    "place": "U.S. Highway 69, Greenville, Texas",
+    "continuity": {
+      "the concrete slabs and their joints": "seen whole in the first beat, broken in the second, as a model in the third, packed and bursting in the fourth, stretching to the horizon in the last"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      5.0
+    ],
+    [
+      5.0,
+      11.5
+    ],
+    [
+      11.5,
+      18.5
+    ],
+    [
+      18.5,
+      25.0
+    ],
+    [
+      25.0,
+      31.5
+    ]
+  ]
+}
