@@ -130,7 +130,7 @@ def shot2():
         x = -4.0 + 0.6 * k + rnd.uniform(-0.1, 0.1)
         K.box("street lip chunk", (x, yc + rnd.uniform(0.02, 0.12), -0.06), (rnd.uniform(0.25, 0.5), rnd.uniform(0.1, 0.2), 0.12), asphalt, bev=0.01, parent=far).rotation_euler = (0, 0, rnd.uniform(-0.3, 0.3))
     # the Metro entrance across the street: rails round a stair hole and an orange canopy on posts, a lit glow
-    mx, my = s.at(0.7, 3.4).x, yc + 1.4
+    mx, my = s.at(0.7, 3.4).x, yc + 1.75
     rail = _mat("metro rail", "#2E3133", rough=0.4, metal=0.7); orange = _mat("metro orange", "#E8701E", rough=0.4, emit=0.4)
     for (dx, dy) in ((-0.6, -0.5), (0.6, -0.5), (-0.6, 0.6), (0.6, 0.6)): K.cyl("metro post", (mx + dx, my + dy, 0.55), 0.025, 1.1, rail, v=12, parent=far)
     K.box("metro canopy", (mx, my, 1.12), (1.4, 1.3, 0.06), orange, bev=0.01, parent=far)
