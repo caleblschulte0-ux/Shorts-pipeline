@@ -1318,5 +1318,437 @@
       ],
       "music_vibe": "awkward comedic tension building into a satisfying payoff"
     }
+  },
+  "20260905": {
+    "01_graph-byd-passed-tesla-ev.json": {
+      "format": "graph_race",
+      "slug": "graph-byd-passed-tesla-ev",
+      "title": "BYD Passed Tesla To Lead The Global EV Race",
+      "hook": "BYD quietly took the EV crown",
+      "y_label": "Vehicles sold per year (thousands)",
+      "duration": 13,
+      "source": "Tesla quarterly delivery reports (battery-electric deliveries only). BYD company sales figures as compiled by CnEVPost/Reuters/InsideEVs (new-energy vehicles: battery-electric + plug-in hybrid combined). Different vehicle-mix definitions \u2014 Tesla's pure battery-electric sales stayed close behind BYD's even as BYD's combined new-energy total pulled far ahead from 2022 onward. Figures approximate, rounded to the nearest thousand.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Tesla",
+          "color": "#e74c3c",
+          "icon": "Tesla",
+          "values": [
+            103,
+            245,
+            367,
+            500,
+            936,
+            1314,
+            1809,
+            1789
+          ]
+        },
+        {
+          "name": "BYD",
+          "color": "#2ecc71",
+          "icon": "BYD",
+          "values": [
+            114,
+            227,
+            230,
+            190,
+            594,
+            1869,
+            3024,
+            4272
+          ]
+        }
+      ],
+      "hashtags": [
+        "byd",
+        "tesla",
+        "electricvehicles",
+        "evsales",
+        "ev",
+        "china",
+        "automotive",
+        "cars",
+        "data",
+        "graph",
+        "electriccars",
+        "shorts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-prime-passed-costco.json": {
+      "format": "graph_race",
+      "slug": "graph-prime-passed-costco",
+      "title": "Amazon Prime Passed Costco And Never Looked Back",
+      "hook": "The membership race flipped fast",
+      "y_label": "Paid members worldwide (millions)",
+      "duration": 13,
+      "source": "Amazon Prime worldwide member figures from company disclosures and earnings calls (the 2013 figure is a widely cited analyst estimate; Amazon last confirmed a count in April 2021 and has not disclosed one since, so the 2023 figure is a commonly cited analyst estimate, e.g. Consumer Intelligence Research Partners). Costco Wholesale paid member households worldwide from Costco's SEC 10-K filings. Figures approximate, rounded to the nearest million.",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Amazon Prime",
+          "color": "#f5c518",
+          "icon": "Amazon",
+          "values": [
+            20,
+            46,
+            100,
+            150,
+            200,
+            220
+          ]
+        },
+        {
+          "name": "Costco",
+          "color": "#e74c3c",
+          "icon": "Costco",
+          "values": [
+            39,
+            45,
+            49,
+            54,
+            61,
+            66
+          ]
+        }
+      ],
+      "hashtags": [
+        "amazonprime",
+        "costco",
+        "amazon",
+        "membership",
+        "retail",
+        "business",
+        "data",
+        "graph",
+        "shopping",
+        "ecommerce",
+        "statistics",
+        "shorts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_graph-wikipedia-vs-britannica.json": {
+      "format": "graph_race",
+      "slug": "graph-wikipedia-vs-britannica",
+      "title": "Wikipedia Buried Every Encyclopedia Before It",
+      "hook": "One line never moved",
+      "y_label": "Number of articles",
+      "duration": 13,
+      "source": "English Wikipedia article-count statistics, Wikimedia Foundation (Wikipedia:Size of Wikipedia); 2026 figure is the current live count. Encyclopaedia Britannica's own reported entry count has held near 120,000 since its final print edition (2010) and its move to online-only (2012). Figures approximate, rounded.",
+      "years": [
+        2005,
+        2010,
+        2015,
+        2020,
+        2023,
+        2026
+      ],
+      "series": [
+        {
+          "name": "Wikipedia",
+          "color": "#3498db",
+          "icon": "Wikipedia",
+          "values": [
+            500000,
+            3200000,
+            5000000,
+            6100000,
+            6700000,
+            7235313
+          ]
+        },
+        {
+          "name": "Britannica",
+          "color": "#95a5a6",
+          "icon": "Britannica",
+          "values": [
+            120000,
+            120000,
+            120000,
+            120000,
+            120000,
+            120000
+          ]
+        }
+      ],
+      "hashtags": [
+        "wikipedia",
+        "britannica",
+        "encyclopedia",
+        "internet",
+        "history",
+        "data",
+        "graph",
+        "knowledge",
+        "internethistory",
+        "didyouknow",
+        "statistics",
+        "shorts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_graph-elders-passed-toddlers.json": {
+      "format": "graph_race",
+      "slug": "graph-elders-passed-toddlers",
+      "title": "Old People Just Outnumbered The World's Toddlers",
+      "hook": "Humanity crossed a line in 2018",
+      "y_label": "Global population (millions)",
+      "duration": 13,
+      "source": "UN Department of Economic and Social Affairs, World Population Prospects (2024 revision) and UN World Population Ageing reports. Around 2018, people aged 65 and over outnumbered children under age 5 worldwide for the first time in recorded history, and the gap has widened since. Figures approximate, rounded to the nearest million.",
+      "years": [
+        1960,
+        1980,
+        2000,
+        2010,
+        2018,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Under age 5",
+          "color": "#f5c518",
+          "values": [
+            360,
+            480,
+            605,
+            635,
+            677,
+            668
+          ]
+        },
+        {
+          "name": "Age 65+",
+          "color": "#e74c3c",
+          "values": [
+            151,
+            260,
+            420,
+            524,
+            687,
+            840
+          ]
+        }
+      ],
+      "hashtags": [
+        "population",
+        "demographics",
+        "aging",
+        "unitednations",
+        "worldpopulation",
+        "data",
+        "graph",
+        "didyouknow",
+        "statistics",
+        "society",
+        "future",
+        "shorts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-storage-auction-buyback.json": {
+      "subreddit": "ProRevenge",
+      "slug": "reddit-storage-auction-buyback",
+      "title": "They Auctioned My Storage Unit By Mistake",
+      "hashtags": [
+        "prorevenge",
+        "storageunit",
+        "storagewars",
+        "auction",
+        "smallclaims",
+        "consumerrights",
+        "insurance",
+        "karma",
+        "redditstories",
+        "storage",
+        "revenge",
+        "shorts"
+      ],
+      "script": "My storage facility double-charged my card in March. My bank reversed it as fraud, and their system logged that as nonpayment without ever emailing me. Two months later I got a text: my unit had already gone to public auction the day before. I drove over and the manager just shrugged, said the paperwork was final. But storage auctions have to be posted publicly, so I found the buyer's name pinned on the facility's own bulletin board and called him that night. He'd paid one hundred ten dollars for four totes he hadn't even opened, mostly my late grandmother's dishes and a box of tax records. He sold it all back to me for one hundred fifty dollars, no questions asked. Then I mailed the facility their own lien-sale statute in a certified letter. Their insurance cut me a check for three thousand dollars for wrongful auction, plus a refund of every storage fee I'd ever paid them.",
+      "shots": [
+        {
+          "phrase": "double-charged my card in March",
+          "query": "credit card statement closeup",
+          "image_url": "https://pixabay.com/get/gd53bd447b5e4e6922ba70d745c63dc76ae90a9922be7408ba0441d7675cd09c444e07378e904b30d014a3267a408c7837b5f27ee02fa0b97a4db0444a5051304_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "gone to public auction the day before",
+          "query": "storage unit auction sign",
+          "image_url": "https://pixabay.com/get/g4d155423057cf1f180bf454ac80879d06ce5aaa6211a7a6d7973f6f1d2e94bae6bbe71d657eafe874192bffb75af18c9dd3544154c6cd69b80086132bf025773_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "the manager just shrugged",
+          "query": "office manager shrugging desk",
+          "image_url": "https://pixabay.com/get/g965b768b459f9d2cf58db0502f3a22128feb55a61aec30322054ef46bb0d2b28b5edd8e5417c1b0fbb9ab79624b53c787a7ab872a0bb17c62fa54ff5288ddd1b_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "pinned on the facility's own bulletin board",
+          "query": "bulletin board corkboard flyers",
+          "image_url": "https://pixabay.com/get/g04f84715eb366ae0ba512883df7ef4485ff9672a17c7b431d72dc1cc31ae5d171cab425748fe8a6b0dd58667cc9a9c22111c6abf5905fcceae7c17af77781261_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "four totes he hadn't even opened",
+          "query": "plastic storage totes stacked",
+          "image_url": "https://pixabay.com/get/ga753a66dddfe72699371bbfd9ec6401dde868d5123bd1d3a38a82b70b38cc3d9afc22e45b1469747df4e0ecfae74ed0e3399cc86b9ca2c67ff544d218bf1d51b_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "my late grandmother's dishes",
+          "query": "vintage china dishes stacked",
+          "image_url": "https://pixabay.com/get/g63418254f4bbb29a27b3b957cc8e480c6e07230c6ecf529198748856c4c95cd8a8caa13d4af4fcb2f7ecdaf3f29d90623ae50b5cc88743e451a12ba38b14a4a2_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "a certified letter",
+          "query": "certified mail envelope",
+          "image_url": "https://pixabay.com/get/g651a1be094f89ceabac4fb4f27ba242545f1fba574184eec3eefefb9016c7b787fefb57ae9873f2477d09bed338d32a4bdbf817b3f041e1047a28196b9c4c181_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "three thousand dollars for wrongful auction",
+          "query": "insurance check closeup",
+          "image_url": "https://pixabay.com/get/g3f3129c2f1eb46bcb54bb32496966de2b6204bb41bc139cbeff676028425e52e53277f9622f1e17522d60e14a7c449f5a4e4308d9f946983338a845f31eb5211_1280.jpg",
+          "media_origin": "self_fill"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "double-charged my card in March",
+          "text": "DOUBLE CHARGED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "gone to public auction the day before",
+          "text": "UNIT AUCTIONED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "one hundred fifty dollars",
+          "text": "BOUGHT BACK CHEAP",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "three thousand dollars for wrongful auction",
+          "text": "$3,000 PAID OUT",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "slow-burn tension building into a satisfying payoff"
+    },
+    "06_reddit-kennel-false-injury-claim.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "reddit-kennel-false-injury-claim",
+      "title": "She Blamed My Kennel. The Camera Disagreed",
+      "hashtags": [
+        "talesfromthecustomer",
+        "dogboarding",
+        "dogdaycare",
+        "smallbusiness",
+        "falseclaim",
+        "karma",
+        "redditstories",
+        "dogsoftiktok",
+        "receiptsdontlie",
+        "businessowner",
+        "dogmom",
+        "shorts"
+      ],
+      "script": "A regular at my dog boarding business picked up her golden retriever and posted that night that we'd sprained the dog's leg through neglect, tagging every local rescue page. I run cameras in every play yard for insurance, so I pulled the full seventy-two hours of footage before I said a word back. The dog never limped once inside our building. What the timestamps showed was her own car dropping the dog off already favoring that leg, four hours before her booking even started. I sent her the clip privately and asked if she wanted to reconsider the post. She didn't reply, so I sent the same clip to the three rescue pages she'd tagged, with the drop-off timestamp circled in red. Within a day she'd deleted every comment and messaged apologizing, offering to pay for the mix-up. I told her the boarding fee was fine. The five-star review from her old account, though, that could stay exactly where it was.",
+      "shots": [
+        {
+          "phrase": "sprained the dog's leg",
+          "query": "golden retriever leg closeup"
+        },
+        {
+          "phrase": "I run cameras in every play yard",
+          "query": "cctv camera dog daycare",
+          "image_url": "https://images.pexels.com/photos/37443358/pexels-photo-37443358.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "seventy-two hours of footage",
+          "query": "security footage playback screen",
+          "image_url": "https://pixabay.com/get/g64c9c895e4109a21cbaba39a4acbb0a176c2cbe5c420f8c4299d1f0bd9c3bd7ccd3805bd3a2d0c338061a52749b892e124daa596ecb85c824b8cb10f2a849895_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "her own car dropping the dog off",
+          "query": "car trunk dog carrier",
+          "image_url": "https://pixabay.com/get/ge9bb130a2d68bb0fe2d0da9db86cbee986652243865b968072e5b487531fa368189125658257de0a01735b6becd435a29a9f2f56811e9f245f24cdb8cb76b65a_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "already favoring that leg",
+          "query": "dog limping outside",
+          "image_url": "https://pixabay.com/get/g6dd080d031fc1184bda52ac9e6e4e3d8249697fa40531325d11039a75104ad66ec13d691e9b5f3df7260e26e3583f6164999b59edd0cda4bd129f72d49300184_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "the three rescue pages she'd tagged",
+          "query": "phone screen social media tags"
+        },
+        {
+          "phrase": "deleted every comment",
+          "query": "phone deleting notification screen",
+          "image_url": "https://pixabay.com/get/g449b0d1440790293a7c022a6b9b2a9e96425072e9caf4974f4704c31e8a46b77ec4017c1bca2d9e0efcc4308c8280153e7b8adadd968fec35965155a294f718e_1280.jpg",
+          "media_origin": "self_fill"
+        },
+        {
+          "phrase": "the five-star review",
+          "query": "five star rating review screen",
+          "image_url": "https://images.pexels.com/photos/15879815/pexels-photo-15879815.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "media_origin": "self_fill"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "sprained the dog's leg",
+          "text": "FALSE CLAIM",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "seventy-two hours of footage",
+          "text": "72 HOURS OF FOOTAGE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "already favoring that leg",
+          "text": "ALREADY INJURED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "deleted every comment",
+          "text": "POST DELETED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "slow-burn tension building into a satisfying payoff"
+    }
   }
 }
