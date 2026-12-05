@@ -25122,14 +25122,41 @@
       "director_cut": true
     },
     "clip-20261205-6": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-76559586d70da0ac",
-      "streamer": "jasontheween",
+      "url": "https://youtube.com/shorts/wr1LB4sp-jo",
       "title": "Jasontheween sees who's presenting at the Streamer Awards",
       "kind": "story",
-      "ts": "2026-12-05T13:36:20.122359+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-05T13:36:31.605687+00:00",
+      "uploaded_at": "2026-12-05T13:36:31.605703+00:00",
+      "publish_at": "2026-12-06T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261205-jasontheween-sees-who-s-presenting-at-the-stream-c7166abd",
+        "tiktok": "queued for 2026-12-06T03:30:00Z"
+      },
+      "story_key": "story-76559586d70da0ac",
+      "member_keys": [
+        "vodmine://2926143637/1318-1558",
+        "vodmine://2926143637/1318-1558",
+        "https://www.twitch.tv/jasontheween/clip/TenderSparklyParrotSaltBae-SOCI5Y3K__I8Ykle",
+        "vodmine://2926143637/1565-1805"
+      ],
+      "streamer": "jasontheween",
+      "who": [
+        "jasontheween"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 4,
+      "story_structure": "chronological",
+      "duration_s": 48.2,
+      "narrative_score": 0,
+      "narrative_summary": "Jasontheween hopes a friend will present him an award at the Streamer Awards, then sees Yousif is presenting one and tries to play it cool.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 0,
+      "replay_count": 0
     }
   }
 }

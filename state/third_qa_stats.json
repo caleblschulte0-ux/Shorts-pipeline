@@ -3,58 +3,6 @@
     {
       "date": "20261126",
       "dry_run": false,
-      "ts": "2026-11-26T13:42:26+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 135,
-        "with_retention": 103,
-        "with_curve": 15,
-        "fetched_at": "2026-11-26T13:34:10.626976+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261126-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261126",
-      "dry_run": false,
       "ts": "2026-11-26T20:07:30+00:00",
       "feedback": {
         "snapshot": true,
@@ -6804,6 +6752,259 @@
             }
           },
           "took_s": 20.1
+        }
+      ]
+    },
+    {
+      "date": "20261205",
+      "dry_run": false,
+      "ts": "2026-12-05T13:36:31+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 144,
+        "with_retention": 96,
+        "with_curve": 14,
+        "fetched_at": "2026-12-05T08:58:53.147587+00:00"
+      },
+      "brain": {
+        "ok": 17,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261205-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: frozen video at 14.1s; render_qa: freeze: 2.7s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 40% of the canvas height, with large empty blu",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, known name, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "GTA6 concert cutscene, static, vague rea",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Moistcr1Tikal Can't Believe The Crash He Just Hit In This Concert"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "frozen video at 14.1s",
+                "render_qa: freeze: 2.7s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about 40% of the canvas height, with large empty blurred areas above and below, so th",
+                "The visible content is the backs of crowd members' heads and a distant stage sign. No crash or clear subject of the acti",
+                "The streamer facecam is a tiny inset in the corner and is unreadable on a phone.",
+                "The framing is identical in all 12 frames across 21.9s. There is no crop toward the action or any variety.",
+                "The captions in the sharp strip are tiny and sit at its bottom edge. The title card duplicates what is on screen but doe"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "render_qa: freeze: 14.2s of frozen frames (>= 2s) \u2014 stalled render or dead source",
+                "vision: The sharp picture is a thin strip, about 25-30% of the canvas height, for nearly the whole clip. It should be about 75%.",
+                "vision: The subject is tiny and lost. The streamer facecam is a small thumbnail in the corner, and the concert is mostly dark cr",
+                "vision: The framing is inconsistent. At 0.9s the picture is cropped much larger, then it switches to a thin letterboxed strip, w",
+                "vision: The first frame has a malformed layout. The hook text sits on a black bar and overlaps the picture, with black bands abo"
+              ]
+            }
+          },
+          "took_s": 189.6
+        },
+        {
+          "slug": "clip-20261205-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "vague title, unknown streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Dark game scene, unclear event, reactive",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Joe Joe_Bartolozzi Says Let's Leave: \"He's Not Going To Be A Drug King Anyway\""
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The game footage in the lower half is very dark in several frames, so the action is hard to read.",
+                "The hook card sits in a mostly black band, which leaves a lot of empty space at the bottom."
+              ]
+            }
+          },
+          "took_s": 127.7
+        },
+        {
+          "slug": "clip-20261205-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261205-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261205-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261205-6",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 142,
+                "refused_shown": 15,
+                "scouted": [],
+                "vod_arcs": 289,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2945,
+                "pool_with_vod": 2076,
+                "arc_sizes": [
+                  2,
+                  6,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6,
+                  2,
+                  2,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "structure_failed",
+                  "why": "length 17s outside 18-75s; 7.1s of dead air at 6s"
+                },
+                {
+                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
+                  "outcome": "already_refused",
+                  "why": "2026-12-01: director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pix"
+                },
+                {
+                  "cluster": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
+                  "outcome": "already_refused",
+                  "why": "2026-12-02: its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "egorikshkred@momentyawningmoderncariboucoolstorybob-p5x2ikoo",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The clip is a streamer clutching his head and throwing up his hands. The sources never show why. The quiz before it is garbled and its stakes ('you or me', 'ice fight') are never explained. The footag"
+                },
+                {
+                  "cluster": "@momententertainingpleasantdinosaurosfrog-4zh5xzip77w2fdyq",
+                  "outcome": "already_refused",
+                  "why": "2026-12-04: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "fpsshaka@momentcaringlachrymosesrirachawow-_qaqepb-zfdvbdih",
+                  "outcome": "already_refused",
+                  "why": "2026-12-04: director judged: not a story \u2014 The footage doesn't hold a story. All three sources show a Japanese Twitch chat panel with a tiny facecam, and no gameplay or mai"
+                },
+                {
+                  "cluster": "jasontheween@momenttendersparklyparrotsaltbae-soci5y3k__i8yk",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                }
+              ]
+            }
+          },
+          "took_s": 2447.0
         }
       ]
     }
