@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r3",
+  "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+  "by": "chatgpt",
+  "written_at": "2026-12-05T12:16:16.563Z",
+  "title": "Private Health Spending Creates A Massive Global Gap",
+  "hook": "One country's private health spending barely buys a cup of coffee.",
+  "closing": "Where you live can decide whether private health spending buys options or almost nothing.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "Global Private Health",
+      "say": "Private health spending reached 510.2 dollars per person worldwide. The global average hides enormous gaps."
+    },
+    {
+      "topic": "Highest Private Health",
+      "say": "Switzerland spends 7,885 dollars per person privately. The highest level sits far above the global average."
+    },
+    {
+      "topic": "Swiss Private Health",
+      "say": "Swiss private health spending reached 7,885 dollars per person. The burden has kept climbing."
+    },
+    {
+      "topic": "US Private Health",
+      "say": "United States private health spending reached 6,204 dollars per person. High private costs are not limited to Switzerland."
+    },
+    {
+      "topic": "Lowest Private Health",
+      "say": "Tuvalu spends 1.06 dollars per person privately. Some countries have almost no private health spending at all."
+    }
+  ]
+}
