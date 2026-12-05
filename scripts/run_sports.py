@@ -87,6 +87,14 @@ def permalink_key(c: dict) -> str:
 REFUSED = ROOT / "state" / "sports_refused.json"
 FOR_GOOD = ("too short: the post runs", "no sound", "not English",
             "author: no setup or no payoff", "someone else's edit")
+# A POST THE JUDGE BLOCKED IN TWO RUNS IS DONE (2026-12-04: Baker
+# Mayfield's presser was cut, judged and blocked six times across three
+# runs, Al Michaels on Tucker and Joey McGuire three each; every try took
+# a slot's minutes from a post never judged). A run already repairs a
+# block REPAIRS times from the judge's own notes. One more run gets a
+# second look (the cutter may have improved since); a second block, like
+# a second failed download, is for good.
+STRIKES = ("download failed", "showrunner_block")
 DL_TRIES = 2
 
 
@@ -104,9 +112,9 @@ def note_refused(refused: dict, key: str, why: str) -> None:
         return
     if why.startswith(FOR_GOOD):
         refused[key] = {"why": why[:160], "n": DL_TRIES}
-    elif why == "download failed":
+    elif why.startswith(STRIKES):
         n = int((refused.get(key) or {}).get("n") or 0) + 1
-        refused[key] = {"why": why, "n": n}
+        refused[key] = {"why": why[:160], "n": n}
 
 
 def never_again(refused: dict) -> set[str]:

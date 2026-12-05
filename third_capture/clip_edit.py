@@ -1752,6 +1752,14 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             cuts = cut_in.ready(cut_in.plan(
                 cut_in.snap(direct["broll"], words, offset=t0), dur,
                 offset=t0), tmp, title=hook)
+        if cuts and words and not own_subs:
+            # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
+            # Baker Mayfield, Joey McGuire and Herbstreit for "our line is
+            # printed over the TV scorebug during the game b-roll"). A
+            # broadcast cut in fills the frame with its own scorebug and
+            # chyron, so for its seconds our words and our line step off.
+            build_ass(cut_in.clear_of(words, cuts), credit, dur,
+                      tmp / "caps.ass")
         ledger_ae["cut_in"] = [f"{c['who']}@{c['at']}" for c in cuts]
         ledger_ae["cut_in_s"] = round(sum(float(c.get("secs") or 0)
                                           for c in cuts), 2)
@@ -1794,19 +1802,22 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                         + f"[{under}]{pre + ',' if pre else ''}ass=")
             parts, cur = [vf0], "capped"
             if with_line and line_png:
+                off = cut_in.off_expr(cuts) if with_mood else ""
                 inputs.append(line_png)
                 if with_mood and line2_png:
                     a2 = mv["line2"]["at"]
                     parts.append(f"[{cur}][{len(inputs)}:v]overlay=0:"
                                  f"{line_y}:"
-                                 f"enable='lt(t,{a2:.2f})'[ln1]")
+                                 f"enable='lt(t,{a2:.2f}){off}'[ln1]")
                     inputs.append(line2_png)
                     parts.append(f"[ln1][{len(inputs)}:v]overlay=0:"
                                  f"{line_y}:"
-                                 f"enable='gte(t,{a2:.2f})'[ln]")
+                                 f"enable='gte(t,{a2:.2f}){off}'[ln]")
                 else:
                     parts.append(f"[{cur}][{len(inputs)}:v]overlay=0:"
-                                 f"{line_y}[ln]")
+                                 f"{line_y}"
+                                 + (f":enable='1{off}'" if off else "")
+                                 + "[ln]")
                 cur = "ln"
             if with_mood:
                 for i, sh in enumerate(shows):

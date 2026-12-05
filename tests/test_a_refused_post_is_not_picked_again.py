@@ -27,9 +27,17 @@ class RefusedLedger(unittest.TestCase):
         rs.note_refused(r, "d", "download failed")
         self.assertEqual(rs.never_again(r), {"d"})
 
-    def test_a_judgement_on_our_cut_is_not_remembered(self):
+    def test_a_post_the_judge_blocked_in_two_runs_is_done(self):
+        # 2026-12-04: Baker Mayfield blocked six times over three runs
         r = {}
-        for why in ("showrunner_block: x", "too short: the cut runs 9s",
+        rs.note_refused(r, "j", "showrunner_block: our line over the bug")
+        self.assertEqual(rs.never_again(r), set())
+        rs.note_refused(r, "j", "showrunner_block: still over the bug")
+        self.assertEqual(rs.never_again(r), {"j"})
+
+    def test_other_judgements_on_our_cut_are_not_remembered(self):
+        r = {}
+        for why in ("too short: the cut runs 9s",
                     "render failed: X", "author: no title"):
             rs.note_refused(r, "e", why)
         self.assertEqual(rs.never_again(r), set())
