@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 906,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 910,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 30.333,
+ "bytes": 17991384,
+ "last_word_s": 29.421,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "In July 2026, a Texas highway swelled in the heat until it exploded.",
+  "In Greenville, a pickup driver hit the two-foot ramp it left, flew into the air, and slammed down on the front tires.",
+  "That road was built as a row of concrete slabs with gaps between them, room for the concrete to grow in the heat.",
+  "But winter grit had packed those gaps shut, so in the summer heat the slabs shoved each other until they snapped up.",
+  "So on a scorching day, a road gap packed with grit is a ramp waiting to happen. Would you spot one before you hit it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.721083
+  ],
+  [
+   5.721083,
+   12.058416000000001
+  ],
+  [
+   12.058416000000001,
+   16.698374
+  ],
+  [
+   16.698374,
+   22.823249
+  ],
+  [
+   22.823249,
+   29.554041
+  ]
+ ]
+}
