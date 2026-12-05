@@ -195,7 +195,7 @@ def shot1():
     s.glow(s.air(0.62, 0.8, 8.0), power=900, col=(1.0, 0.8, 0.55), keys=[(0.0, 0.0), (0.1, 0.3), (tb, 1.0), (tb + 0.12, 0.0)], r=2.0)
     s.shake(0.62, amp=0.03, dur=0.6)
     s.act([(0.02, "look", gr), (0.04, "face", "happy"), (0.18, "look", main), (0.24, "face", "surprised"), (tb, "look", m), (tb + 0.02, "face", "alarmed"),
-           (0.62, "whoa"), (0.8, "look", "lens"), (0.84, "face", "worried")])
+           (0.62, "face", "surprised"), (0.8, "look", "lens"), (0.84, "face", "worried")])
     s._caused = getattr(s, "_caused", set()) | {o.name for o in trail}
     s.happens("in a Houston backyard in the afternoon, while he flips burgers on a kettle grill by the pool, a fireball streaks over the roofs, flares white and bursts into burning pieces, and the bang shakes the yard", [main] + pieces, 0.06, 0.8, moves=[main] + pieces)
     return s.done()
@@ -213,7 +213,7 @@ def shot2():
     K.box("lever box", (lp.x, lp.y + 0.02, (lp.z - 0.06) / 2), (0.12, 0.1, lp.z - 0.06), _mat("control box", "#D9DCDE", rough=0.4), bev=0.01)
     lever = K.box("cannon lever", (lp.x, lp.y, lp.z - 0.03), (0.05, 0.05, 0.05), red, bev=0.01)
     s.press(lever, [0.16], side="R", depth=0.04, dur=0.06, lift=0.03, back=None, lead=0.8)
-    c0 = s.at(0.36, 2.6); cy = c0.y; cz = 0.42; cx0 = c0.x; sx = s.at(0.78, 2.6).x
+    c0 = s.at(0.4, 2.6); cy = c0.y; cz = 0.42; cx0 = c0.x - 0.35; sx = s.at(0.8, 2.6).x
     duct = _mat("ceiling duct", "#B9BEC2", rough=0.35, metal=0.8)
     for k, dy in enumerate((0.4, 1.4)): K.cyl("ceiling duct", (0.6, cy + dy, 1.72), 0.09, 6.0, duct, rot=(0, RAD(90), 0), v=20)
     for k in range(6): K.box("duct strap", (-2.0 + 0.9 * k, cy + 0.4, 1.8), (0.02, 0.2, 0.16), duct, bev=0.0)
@@ -223,6 +223,7 @@ def shot2():
     K.cyl("air cannon barrel", (cx0 + 0.45, cy, cz), 0.16, 0.9, steel, rot=(0, RAD(90), 0), v=32)
     K.cyl("air cannon muzzle", (cx0 + 0.92, cy, cz), 0.19, 0.06, dark, rot=(0, RAD(90), 0), v=32)
     K.cyl("air cannon tank", (cx0 + 0.3, cy + 0.32, 0.25), 0.14, 0.5, steel, v=24)
+    for k in range(5): K.cyl("air cannon band", (cx0 + 0.1 + 0.18 * k, cy, cz), 0.165, 0.025, dark, rot=(0, RAD(90), 0), v=32)
     for dx in (0.15, 0.75): K.box("air cannon stand", (cx0 + dx, cy, cz / 2), (0.06, 0.24, cz), dark, bev=0.01)
     hb = _mat("hose black", "#1C1C1E", rough=0.6); hv = Vector((cx0 + 0.3, cy + 0.32, 0.012)) - Vector((lp.x, lp.y, 0.012))
     K.cyl("air hose", ((lp.x + cx0 + 0.3) / 2, (lp.y + cy + 0.32) / 2, 0.012), 0.012, hv.length, hb, rot=(RAD(90), 0, math.atan2(-hv.x, hv.y)), v=8)
@@ -258,7 +259,7 @@ def shot2():
     sparks = s.debris(Vector((sx + 0.05, cy, cz)), 40, tb + 0.06, spark_m, speed=2.0, size=(0.006, 0.014), seed=4, spread=0.6, up=0.4, life=0.5)
     s.glow(Vector((sx - 0.12, cy - 0.1, cz)), power=60, col=(1.0, 0.5, 0.18), keys=[(0.0, 0.0), (tb, 0.0), (tb + 0.1, 1.0), (1.0, 0.8)], r=0.15)
     s._caused = getattr(s, "_caused", set()) | {o.name for o in blast}
-    s.touch = ("stone stand:test stone", "test stone:test stone glowing face", "air hose:lever box", "air hose:air cannon", "air hose:room floor")
+    s.touch = ("air blast:test stone", "air blast:air blast", "stone stand:test stone", "test stone:test stone glowing face", "air hose:lever box", "air hose:air cannon", "air hose:room floor")
     s.model("metal_toolbox", at=(cx0 + 1.0, cy + 1.0, 0), yaw=10)
     s.model("flood_lights", at=(sx + 0.7, cy + 0.4, 0), yaw=-120)
     s.act([(0.02, "look", lever), (0.04, "face", "determined"), (tb, "look", rk), (tb + 0.04, "face", "surprised"), (0.6, "look", rk), (0.82, "look", "lens"), (0.86, "face", "wry")])
@@ -285,7 +286,15 @@ def shot3():
     K.cyl("gondola rail", (0.75, 0.25, 0.6), 0.012, 1.1, st, rot=(RAD(90), 0, 0), v=8)
     K.cyl("gondola rail", (-0.55, 0.25, 0.6), 0.012, 1.1, st, rot=(RAD(90), 0, 0), v=8)
     s.model("vintage_spacecraft_instrument", at=(-0.35, 0.6, 0.0), yaw=160, scale=0.8)
-    env = FX.ph_mat("metal_plate_02", scale=2.0, tint="#E8EAEC", name="balloon skin", bump=0.6, rough=0.35)
+    env = bpy.data.materials.new("balloon skin"); env.use_nodes = True; nt = env.node_tree; bs = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    at = nt.nodes.new("ShaderNodeMath"); at.operation = 'ARCTAN2'; nt.links.new(sep.outputs["Y"], at.inputs[0]); nt.links.new(sep.outputs["X"], at.inputs[1])
+    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 12 / (2 * math.pi); nt.links.new(at.outputs[0], mul.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath"); fr.operation = 'PINGPONG'; fr.inputs[1].default_value = 1.0; nt.links.new(mul.outputs[0], fr.inputs[0])
+    rmp = nt.nodes.new("ShaderNodeValToRGB"); e = rmp.color_ramp.elements; e[0].position = 0.5; e[0].color = (0.85, 0.12, 0.08, 1); e[1].position = 0.52; e[1].color = (0.95, 0.93, 0.9, 1)
+    nt.links.new(fr.outputs[0], rmp.inputs["Fac"]); nt.links.new(rmp.outputs["Color"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.5
+    bs.inputs["Emission Color"].default_value = (0.25, 0.22, 0.2, 1); bs.inputs["Emission Strength"].default_value = 0.6
+    nt.links.new(rmp.outputs["Color"], bs.inputs["Emission Color"])
     K.sph("balloon envelope", (0.1, 0.6, 4.6), 2.6, env, scale=(1.0, 1.0, 1.25), seg=48, ring=24)
     for k in range(12):
         a_ = 2 * math.pi * k / 12; K.cyl("balloon seam", (0.1 + math.cos(a_) * 1.6, 0.6 + math.sin(a_) * 1.6, 2.2), 0.008, 1.2, rope, v=6)
@@ -307,6 +316,7 @@ def shot3():
             he.inputs["Strength"].default_value = w; he.inputs["Strength"].keyframe_insert("default_value", frame=int(s.T(t) * D.FPS) + 1)
         pieces.append(p)
     s.flash(m, tb, power=9000, dur=0.35, r=1.0, col=(1.0, 0.95, 0.85))
+    s.touch = ("rock piece:rock piece", "space rock:rock piece", "space rock burning:rock piece")
     s.shake(tb + 0.04, amp=0.04, dur=0.7)
     s.act([(0.02, "look", rk), (0.05, "face", "surprised"), (tb, "look", m), (tb + 0.02, "face", "alarmed"), (tb + 0.06, "whoa"),
            (0.7, "look", pieces[2]), (0.86, "look", "lens"), (0.9, "face", "worried")])
@@ -318,7 +328,7 @@ def shot4():
     """a sandlot ball field at sunset: a dark stone, no fire on it any more, drops straight down out of the sky and
     lands in his ball glove with a puff of dust; he looks at it and holds it up"""
     s = D.Shot(globals(), "sunset_sandlot_backstop"); s.sky("sunset", sun_az=150)
-    s.hero(u=0.32, height=0.34, face_v=0.42, cam_h=1.0, yaw=30)
+    s.hero(u=0.32, height=0.34, face_v=0.42, cam_h=1.35, yaw=30)
     FX.ground("meadow", area=(-16, 16, -6, 30), relief=0.02, tint="#8FA35E")
     dirt = FX.ph_mat("brown_mud", scale=0.8, tint="#D2A577", name="infield dirt", bump=0.6)
     K.cyl("infield dirt", (0.4, 2.0, 0.004), 2.4, 0.01, dirt, v=64)
@@ -346,10 +356,10 @@ def shot4():
     K.cyl("ball glove lacing", (0.0, 0.03, 0.06), 0.004, 0.09, _mat("glove lace", "#3A2314", rough=0.7), rot=(0, RAD(90), 0), parent=gl, v=6)
     W = (0.5, 0.75, 0.05)
     s.handle(gl, [(0.0, W), (1.0, W)], side="L", back=None)
-    cp = s.hand_point("L", W, 0.4) + Vector((0, 0.02, 0.07))
-    rk = stone("the stone", tuple(cp + Vector((0, 0, 6.0))), 0.06, seed=17, mat=rock_mat("stone crust", "#1E1A18"))
+    cp = s.hand_point("L", W, 0.4) + Vector((0, 0.02, 0.12))
+    rk = stone("the stone", tuple(cp + Vector((0, 0, 2.5))), 0.06, seed=17, mat=rock_mat("stone crust", "#1E1A18"))
     tl = 0.42
-    s.fall(rk, cp + Vector((0, 0, 6.0)), cp, 0.12, tl, spin=(180, 60, 90))
+    s.fall(rk, cp + Vector((0, 0, 2.5)), cp, 0.12, tl, spin=(180, 60, 90))
     tr = []
     for k in range(0):
         o = K.sph(f"stone dust trail {k}", tuple(cp + Vector((0, 0, 0.6 + k * 0.7))), 0.02, trail, seg=10, ring=6); o.scale = (0.0,) * 3
@@ -382,7 +392,10 @@ def shot5():
     floor, hits the ceiling, drops and rolls to a stop by the TV right beside him"""
     s = D.Shot(globals(), "upstairs_bedroom_tv")
     s.room(floor="wood_floor", wall="red_brick_03", tint="#D9B49A", w=(-2.6, 2.0), d=(-3.6, 2.0), window=(-2.2, -1.0), sun_az=160, hole=(0.48, 0.42, 0.08), floor_tile=0.9)
-    s.hero(u=0.3, height=0.42, face_v=0.5, cam_h=0.95, yaw=30)
+    s.hero(u=0.3, height=0.42, face_v=0.6, cam_h=1.1, yaw=30)
+    cm = FX.ph_mat("ceiling_interior", scale=0.5, tint="#EDE6DA", name="bedroom ceiling tiles", bump=1.0)
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and o.name.startswith("room ceiling"): o.data.materials.clear(); o.data.materials.append(cm)
     bed("bed", (-1.9, 1.4, 0.0), yaw=0)
     s.model("modern_arm_chair_01", at=(1.4, 0.4, 0), yaw=-120)
     tvp = Vector((0.85, 1.1, 0.0))
@@ -395,6 +408,8 @@ def shot5():
     s.model("wooden_bookshelf_worn", at=(1.75, 1.7, 0), yaw=180)
     s.model("boombox", at=(tvp.x - 0.3, tvp.y, 0.36), yaw=170)
     s.model("ceiling_fan", at=(-0.9, 0.9, 1.74), yaw=0)
+    K.box("bedroom rug", (0.2, 0.7, 0.004), (1.6, 1.1, 0.006), FX.ph_mat("dirty_carpet", scale=0.5, tint="#B88A6A", name="rug", bump=0.8), bev=0.002)
+    s.model("cardboard_box_01", at=(-0.7, 1.6, 0), yaw=15, scale=0.7)
     room_h = 1.75
     top = Vector((0.48, 0.42, room_h + 0.05)); A = Vector((0.45, 0.3, 0.04)); B = Vector((0.6, 0.55, room_h - 0.05)); C = Vector((0.7, 0.8, 0.04))
     rest = Vector((0.76, 0.92, 0.04))
