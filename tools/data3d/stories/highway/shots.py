@@ -174,45 +174,51 @@ def shot1():
 
 
 def shot2():
-    """a hazy afternoon on the road past a red feed store: the ramp stands up out of the road. A black pickup comes
-    along, hits it, flies through the air and slams down on its front tires, then rolls to a stop, while he waves
-    an orange flag from the shoulder"""
+    """a hazy afternoon on U.S. 69 where it runs through town: the two-foot ramp stands up out of the near lane. A black
+    pickup comes down the highway toward us, hits it, flies through the air and slams down on its front tires right
+    in front of the lens, while he waves an orange flag from the shoulder, too late"""
     s = D.Shot(globals(), "afternoon_town_road_feed_store"); s.sky("afternoon", sun_az=-120)
-    s.hero(u=0.2, height=0.24, face_v=0.42, cam_h=0.6, yaw=50)
-    FX.ground("gravel", area=(-16, 16, -6, 30), tint="#B5A890")
-    c = s.at(0.9, 4.2, 0.0); yr = c.y + 0.3; xj = c.x; W = 1.9
-    mat = concrete("#C4BEB2")
-    road_slabs("town road", "x", xj - 10, xj + 10, yr, W, 0.0, [xj - 2.8, xj - 1.4, xj, xj + 1.4, xj + 2.8], mat, skip=(2, 3))
-    h = 0.34; th = math.degrees(math.asin(h / 1.4))
-    ha, sa = hinged_slab("ramp slab A", (xj - 1.394, yr, -SLAB_T / 2), (0.694, 0, 0), (1.388, W, SLAB_T), mat); ha.rotation_euler = (0, RAD(-th), 0)
-    hb, sb = hinged_slab("ramp slab B", (xj + 1.394, yr, -SLAB_T / 2), (-0.694, 0, 0), (1.388, W, SLAB_T), mat); hb.rotation_euler = (0, RAD(th), 0)
-    for k in range(10):                                    # broken concrete round the ramp
-        K.sph("broken concrete", (xj + 0.25 * (k - 5), yr - W / 2 + 0.1 + 0.18 * (k % 4), 0.01), 0.025 + 0.01 * (k % 3), concrete("#B8B2A6"), scale=(1.3, 1, 0.6), seg=8, ring=6)
-    car = s.kit("car", name="pickup", kind="pickup", col="#17181B", loc=(xj + 5.5, yr - 0.35, 0.0), yaw=RAD(-90), lights=True, dirt=0.3)
-    root = car["root"]; root.rotation_mode = 'XYZ'; y = yr - 0.35
+    s.hero(u=0.24, height=0.26, face_v=0.46, cam_h=1.1, yaw=30)
+    FX.ground("gravel", area=(-16, 16, -6, 40), tint="#B5A890")
+    W = 2.6; xc = 0.45 + W / 2; mat = concrete("#D8D3C8", tex="concrete_floor_02")
+    jy = 5.4; L = 1.4
+    joints = [jy - 2 * L, jy - L, jy, jy + L, jy + 2 * L] + [jy + 2 * L + 1.5 * k for k in range(1, 12)]
+    road_slabs("town road", "y", -3.0, 32.0, xc, W, 0.0, [j for j in joints if j > -3.0], mat, skip=(2, 3))
+    K.box("centre line", (xc, 14.5, 0.002), (0.05, 35.0, 0.003), _mat("centre paint", "#E8B820", rough=0.6), bev=0.0)
+    h = 0.34; th = math.degrees(math.asin(h / L))
+    ha, sa = hinged_slab("ramp slab A", (xc, jy - L + 0.006, -SLAB_T / 2), (0, L / 2, 0), (W, L - 0.012, SLAB_T), mat)
+    hb, sb = hinged_slab("ramp slab B", (xc, jy + L - 0.006, -SLAB_T / 2), (0, -L / 2, 0), (W, L - 0.012, SLAB_T), mat)
+    ha.rotation_euler = (RAD(th), 0, 0); hb.rotation_euler = (RAD(-th), 0, 0)
+    rb = random.Random(12)
+    for k in range(12):                                    # broken concrete round the ramp
+        K.sph("broken concrete", (xc - W / 2 + 0.2 + 0.2 * k, jy + rb.uniform(-L - 0.3, -L - 0.1), 0.01), 0.025 + 0.01 * (k % 3), concrete("#B8B2A6"), scale=(1.3, 1, 0.6), seg=8, ring=6)
+    xt = xc - W / 4
+    car = s.kit("car", name="pickup", kind="pickup", col="#17181B", loc=(xt, 16.0, 0.0), yaw=0.0, lights=False, dirt=0.3)
+    root = car["root"]; root.rotation_mode = 'XYZ'
     ta, tl = 0.3, 0.5
     pickup_flight(s, root, [
-        (0.0, (xj + 5.5, y, 0.0), (0, 0, -90)), (ta - 0.06, (xj + 2.4, y, 0.0), (0, 0, -90)), (ta, (xj + 1.2, y, 0.12), (-9, 0, -90)),
-        (ta + 0.04, (xj + 0.2, y, 0.36), (-12, 0, -90)), (ta + 0.08, (xj - 0.7, y, 0.62), (-6, 0, -90)), (ta + 0.12, (xj - 1.5, y, 0.66), (2, 0, -90)),
-        (tl - 0.03, (xj - 2.2, y, 0.38), (11, 0, -90)), (tl, (xj - 2.7, y, 0.02), (9, 0, -90)), (tl + 0.03, (xj - 3.0, y, 0.04), (-4, 0, -90)),
-        (tl + 0.07, (xj - 3.3, y, 0.0), (1, 0, -90)), (tl + 0.12, (xj - 3.6, y, 0.0), (0, 0, -90)), (0.85, (xj - 4.4, y, 0.0), (0, 0, -90)), (1.0, (xj - 4.5, y, 0.0), (0, 0, -90))])
+        (0.0, (xt, 16.0, 0.0), (0, 0, 0)), (ta - 0.06, (xt, jy + 2.6, 0.0), (0, 0, 0)), (ta, (xt, jy + 0.9, 0.14), (-10, 0, 0)),
+        (ta + 0.04, (xt, jy - 0.3, 0.4), (-12, 0, 0)), (ta + 0.08, (xt, jy - 1.3, 0.66), (-6, 0, 0)), (ta + 0.12, (xt, jy - 2.2, 0.7), (2, 0, 0)),
+        (tl - 0.03, (xt, jy - 2.8, 0.4), (11, 0, 0)), (tl, (xt, jy - 3.2, 0.02), (9, 0, 0)), (tl + 0.03, (xt, jy - 3.4, 0.05), (-4, 0, 0)),
+        (tl + 0.07, (xt, jy - 3.55, 0.0), (1, 0, 0)), (tl + 0.12, (xt, jy - 3.65, 0.0), (0, 0, 0)), (1.0, (xt, jy - 3.7, 0.0), (0, 0, 0))])
     s.touch = ("pickup:ramp slab", "pickup:town road slab", "ground:ramp slab")
-    s.dust(Vector((xj - 2.9, y, 0.05)), tl, w=1.8, h=0.9, dur=1.8, col=(0.74, 0.68, 0.58), dens=3.5)
-    s.dust(Vector((xj + 0.6, y, 0.3)), ta + 0.02, w=1.0, h=0.6, dur=1.2, col=(0.8, 0.76, 0.68), dens=2.5)
-    chunks(s, Vector((xj + 0.2, y, 0.3)), 16, ta + 0.03, seed=7, speed=2.2, size=(0.02, 0.05), up=1.2, spread=0.6)
-    s.shake(tl, amp=0.03, dur=0.5)
-    s.kit("house", loc=(xj + 1.0, yr + 4.0, 0.0), yaw=RAD(5), wall="#A8382C", seed=11)
-    s.kit("house", loc=(xj - 3.6, yr + 4.6, 0.0), yaw=RAD(-8), wall="#D9CBB0", seed=12)
-    for k in range(4): pole(f"power pole {k}", (xj - 6 + 4.0 * k, yr + W / 2 + 0.9), h=2.8)
-    tree_line(s, 5, n=14, depth=(9.0, 13.0))
-    for k, (x, yy) in enumerate(((xj + 4.2, yr + 2.0), (xj - 5.0, yr + 2.2))):
-        s.model("shrub_0%d" % (1 + k % 3), at=(x, yy, 0.0), yaw=30 * k, scale=0.7)
+    s.dust(Vector((xt, jy - 3.3, 0.05)), tl, w=2.0, h=1.0, dur=1.8, col=(0.74, 0.68, 0.58), dens=3.5)
+    s.dust(Vector((xt, jy - 0.2, 0.3)), ta + 0.02, w=1.2, h=0.7, dur=1.2, col=(0.8, 0.76, 0.68), dens=2.5)
+    chunks(s, Vector((xt, jy, 0.3)), 18, ta + 0.03, seed=7, speed=2.2, size=(0.02, 0.05), up=1.2, spread=0.6)
+    s.shake(tl, amp=0.035, dur=0.5)
+    s.kit("house", loc=(xc + W / 2 + 2.4, 12.0, 0.0), yaw=RAD(-80), wall="#A8382C", seed=11)
+    s.kit("house", loc=(xc + W / 2 + 2.6, 17.5, 0.0), yaw=RAD(-95), wall="#D9CBB0", seed=12)
+    s.kit("house", loc=(-2.6, 14.0, 0.0), yaw=RAD(80), wall="#E8E1D2", seed=13)
+    for k in range(6): pole(f"power pole {k}", (xc + W / 2 + 0.9, 3.0 + 5.0 * k), h=2.8)
+    tree_line(s, 5, n=14, depth=(24.0, 30.0))
+    for k, (x, yy) in enumerate(((-1.8, 5.0), (-2.6, 9.0), (xc + W / 2 + 3.6, 6.0))):
+        oak(f"town tree {k}", (x, yy, 0.0), h=2.0, seed=60 + k)
     fl = _E("orange flag")
     K.cyl("flag stick", (0, 0, 0.09), 0.006, 0.22, _mat("flag stick", "#3A2A1C", rough=0.7), parent=fl, v=8)
     K.box("flag cloth", (0.06, 0, 0.16), (0.11, 0.004, 0.08), _mat("flag orange", "#F06A1A", rough=0.7), bev=0.0, parent=fl)
     s.handle(fl, [(0.0, "show"), (0.14, "show"), (0.28, (0.72, 0.4, -0.1)), (0.42, (0.7, 0.3, -0.2)), (0.56, (0.72, 0.4, -0.1)), (0.74, "show"), (1.0, "show")], side="R", back=None, both=False, lead=0.6)
     s.act([(0.02, "look", root), (0.05, "face", "worried"), (ta, "face", "alarmed"), (tl + 0.05, "look", root), (tl + 0.08, "face", "surprised"), (0.86, "look", "lens"), (0.9, "face", "worried")])
-    s.happens("on a hazy afternoon road past a red feed store, a black pickup truck hits a two-foot concrete ramp sticking up out of the road, flies through the air and slams down on its front tires, while he waves an orange flag from the shoulder", [root], ta, tl + 0.12, moves=[root])
+    s.happens("on a hazy afternoon highway through a small town, a black pickup truck coming toward us hits a two-foot concrete ramp sticking up out of the road, flies through the air and slams down on its front tires, while he waves an orange warning flag from the shoulder", [root], ta, tl + 0.12, moves=[root])
     return s.done()
 
 
@@ -270,57 +276,60 @@ def shot3():
 
 
 def shot4():
-    """sunset on a desert test strip: two full-size concrete slabs run away from him beside his feet, the joint
-    between them packed with grey grit. He aims a thermometer gun at it, the slabs creep and strain, then snap up into
-    a peak with a burst of grit and dust"""
-    s = D.Shot(globals(), "sunset_desert_test_slabs"); s.sky("sunset", sun_az=-150)
-    s.hero(u=0.2, height=0.26, face_v=0.46, cam_h=1.05, yaw=40)
-    FX.ground("trail", area=(-16, 16, -6, 30), tint="#D9BC8C")
-    rock = FX.ph_mat("rock_face", scale=1.2, tint="#B0603A", name="mesa rock", bump=1.4)
-    rr = random.Random(31)
-    for k in range(9):                                     # far red buttes
-        K.sph("butte", (rr.uniform(-8, 12), rr.uniform(16, 24), 0.0), rr.uniform(0.9, 1.7), rock, scale=(1.6, 1.0, 0.9), seg=12, ring=8)
-    for k, (x, y) in enumerate(((2.6, 3.5), (-1.8, 4.8), (3.8, 7.0), (-3.4, 8.5), (1.2, 10.0))):
-        cm = _mat("cactus green", "#4E6A3A", rough=0.7)
-        K.cyl("cactus", (x, y, 0.35), 0.06, 0.7, cm, v=12)
-        for sg in (-1, 1): K.cyl("cactus arm", (x + sg * 0.1, y, 0.42 + 0.06 * sg), 0.04, 0.24, cm, v=10)
-    xc = 0.85; W = 1.0; jy = 1.45; L = 1.3; mat = concrete("#EEEAE2", tex="concrete_floor_02")
-    ha, sa = hinged_slab("test slab A", (xc, jy - L - 0.006, -SLAB_T / 2), (0, L / 2, 0), (W, L - 0.012, SLAB_T), mat)
-    hb, sb = hinged_slab("test slab B", (xc, jy + L + 0.006, -SLAB_T / 2), (0, -L / 2, 0), (W, L - 0.012, SLAB_T), mat)
+    """high noon on the same kind of Texas highway, golden fields and heat: he stands on a slab, the joint at his side
+    packed with grey grit, and pours one more pail of it in. Then the next slab strains against his and snaps up into
+    a tall steep ramp right beside him, in a burst of grit, chunks and dust"""
+    s = D.Shot(globals(), "sunset_desert_test_slabs"); s.sky("noon", sun_az=-60)
+    s.hero(u=0.24, height=0.26, face_v=0.46, cam_h=0.8, yaw=30)
+    FX.ground("meadow", area=(-16, 16, -6, 40), tint="#C9B26A")
+    P = (0.5, 0.8, -0.1); hp = s.hand_point("R", P, 0.3)
+    W = 1.7; y0 = hp.y - 0.6; yc = y0 + W / 2; jx = hp.x + 0.03; L = 1.4; GAP = 0.05
+    mat = concrete("#E6E1D6", tex="concrete_floor_02")
+    road_slabs("long road", "x", jx - 9.0, jx + 9.0, yc, W, 0.0, [jx - 2 * L, jx - L, jx, jx + L, jx + 2 * L], mat, skip=(3,))
+    hb, sb = hinged_slab("test slab B", (jx + L - 0.006, yc, -SLAB_T / 2), (-(L - GAP) / 2, 0, 0), (L - GAP - 0.012, W, SLAB_T), mat)
     grit = FX.ph_mat("gravel_floor_02", scale=0.4, tint="#8E8578", name="packed grit", bump=1.6)
-    gs = K.box("packed grit strip", (xc, jy, -0.01), (W, 0.03, 0.02), grit, bev=0.0)
+    gs = K.box("packed grit strip", (jx, yc, -0.012), (GAP + 0.01, W, 0.024), grit, bev=0.0)
+    jy = hp.y
     rnd = random.Random(4); stones = []
-    for k in range(14):
-        st = K.sph(f"grit stone {k}", (xc - W / 2 + 0.05 + 0.065 * k, jy + rnd.uniform(-0.01, 0.01), 0.004), rnd.uniform(0.008, 0.014), grit, scale=(1.2, 1, 0.7), seg=8, ring=6)
-        stones.append(st)
-    tb = 0.62; th = math.degrees(math.asin(0.36 / L))
-    for hp, sg in ((ha, 1), (hb, -1)):
-        hp.rotation_mode = 'XYZ'
-        s.move(hp, [(0.0, tuple(hp.location), (0, 0, 0)), (0.35, tuple(hp.location), (0, 0, 0)), (tb - 0.02, tuple(hp.location), (sg * 1.6, 0, 0)),
-                    (tb + 0.04, tuple(hp.location), (sg * (th + 3), 0, 0)), (tb + 0.08, tuple(hp.location), (sg * th, 0, 0)), (1.0, tuple(hp.location), (sg * th, 0, 0))], ease=False, by="machine")
-    s._caused = getattr(s, "_caused", set()) | {sa.name, sb.name}
+    for k in range(12):                                    # the heap his pail tops up, at the near end of the joint
+        st = K.sph(f"grit stone {k}", (jx + rnd.uniform(-0.015, 0.015), hp.y - 0.1 + 0.018 * k, 0.006), rnd.uniform(0.012, 0.018), grit, scale=(1.2, 1, 0.7), seg=8, ring=6)
+        s.appear(st, 0.3 if k < 6 else 0.4); s.appear(st, 0.6, show=False); stones.append(st)
+    # the pail: its bail in his right palm, the pail tipping out over the joint
+    pl = _E("grit pail"); tilt = _E("grit pail tilt", parent=pl)
+    zinc = _mat("pail zinc", "#9AA0A6", rough=0.35, metal=0.8)
+    K.cyl("pail body", (0, 0, -0.075), 0.055, 0.09, zinc, parent=tilt, v=24)
+    K.cyl("pail grit", (0, 0, -0.036), 0.05, 0.012, grit, parent=tilt, v=20)
+    K.box("pail bail", (0, 0, -0.014), (0.11, 0.005, 0.005), _mat("pail wire", "#5A5E62", rough=0.4, metal=0.7), bev=0.0, parent=tilt)
+    tilt.rotation_mode = 'XYZ'
+    for t, a in ((0.0, 0), (0.22, 0), (0.3, -140), (0.42, -140), (0.5, 0), (1.0, 0)):
+        tilt.rotation_euler = (0, RAD(a), 0); tilt.keyframe_insert("rotation_euler", frame=int(s.T(t) * D.FPS) + 1)
+    s.handle(pl, [(0.0, "low"), (0.05, "low"), (0.22, P), (0.44, P), (0.58, "low"), (1.0, "low")], side="R", back=None, both=False, lead=0.8)
+    for k in range(10):                                    # the grit pouring from the pail into the joint
+        fs = K.sph(f"falling grit {k}", (0, 0, -5), 0.01, grit, seg=8, ring=6)
+        t0 = 0.27 + 0.014 * k
+        s.fall(fs, (jx, hp.y + 0.02, hp.z - 0.06), (jx + rnd.uniform(-0.01, 0.01), hp.y - 0.09 + 0.018 * k, 0.008), t0, t0 + 0.05)
+        s.appear(fs, t0); s.appear(fs, 0.6, show=False)
+    tb = 0.62; th = math.degrees(math.asin(0.62 / L))
+    for hpv, sg in ((hb, -1),):
+        hpv.rotation_mode = 'XYZ'
+        s.move(hpv, [(0.0, tuple(hpv.location), (0, 0, 0)), (0.5, tuple(hpv.location), (0, 0, 0)), (tb - 0.02, tuple(hpv.location), (0, -sg * 1.8, 0)),
+                     (tb + 0.04, tuple(hpv.location), (0, -sg * (th + 3), 0)), (tb + 0.08, tuple(hpv.location), (0, -sg * th, 0)), (1.0, tuple(hpv.location), (0, -sg * th, 0))], ease=False, by="machine")
+    s._caused = getattr(s, "_caused", set()) | {sb.name}
     s.appear(gs, tb, show=False)
-    for st in stones: s.appear(st, tb, show=False)
-    s.touch = ("test slab:grit stone", "test slab:packed grit", "ground:test slab")
-    jp = Vector((xc, jy, 0.04))
-    s.dust(jp, tb, w=1.6, h=1.2, dur=2.0, col=(0.82, 0.74, 0.6), dens=3.5)
-    s.debris(jp, 34, tb, grit, speed=2.8, size=(0.012, 0.03), seed=6, spread=0.7, up=1.5, ground_z=0.0)
-    chunks(s, jp, 14, tb + 0.02, seed=9, speed=2.4, size=(0.02, 0.05), up=1.3, spread=0.6)
-    s.shake(tb, amp=0.03, dur=0.5)
-    for k in range(3):                                     # the rest of the test strip, flat, running on
-        K.box("test strip slab", (xc, jy + L + 0.75 + 1.5 * k + 0.6, -SLAB_T / 2), (W, 1.488, SLAB_T), mat, bev=0.006)
-        seam("test strip joint", (xc, jy + L + 0.006 + 1.5 * k + 0.0, -0.004), (W, 0.014, 0.01))
-    stn = FX.ph_mat("rock_face", scale=0.6, tint="#9A7A5A", name="desert stone", bump=1.5)
-    for k in range(10):
-        K.sph("desert stone", (rr.uniform(3.6, 9.0), rr.uniform(4.0, 11.0), 0.0), rr.uniform(0.12, 0.3), stn, scale=(1.3, 1.0, 0.6), seg=10, ring=6)
-    gun = _E("thermometer gun")
-    K.box("gun body", (0, 0.02, 0.0), (0.035, 0.07, 0.035), _mat("gun yellow", "#E8B820", rough=0.4), bev=0.008, parent=gun)
-    K.box("gun grip", (0, -0.005, -0.03), (0.025, 0.025, 0.045), _mat("gun black", "#1E1E20", rough=0.5), bev=0.006, parent=gun)
-    K.sph("gun lens glow", (0, 0.057, 0.0), 0.009, _mat("gun lens red", "#FF2A1A", rough=0.2, emit=5.0), parent=gun, seg=10, ring=6)
-    gun.rotation_euler = (0, 0, math.atan2(-(xc - 0.25), jy) * 0.6)
-    s.handle(gun, [(0.0, "show"), (1.0, "show")], side="R", back=None, both=False)
-    s.act([(0.02, "look", jp), (0.05, "face", "determined"), (0.4, "face", "worried"), (tb, "face", "alarmed"), (0.85, "look", "lens"), (0.88, "face", "surprised")])
-    s.happens("at sunset on a desert test strip, two concrete slabs meet at a joint packed with grey grit beside him; he aims a yellow thermometer gun at it, the slabs strain against each other and then snap up into a sharp peak in a burst of grit and dust", [sa, sb], 0.35, 0.95, moves=[sa, sb])
+    s.touch = ("test slab:grit stone", "test slab:packed grit", "test slab:falling grit", "ground:test slab", "test slab:long road", "falling grit:packed grit", "falling grit:grit stone", "falling grit:long road")
+    jp = Vector((jx, yc, 0.04))
+    s.dust(jp, tb, w=2.0, h=1.4, dur=2.0, col=(0.82, 0.76, 0.64), dens=3.5)
+    s.debris(jp, 40, tb, grit, speed=3.0, size=(0.012, 0.03), seed=6, spread=0.9, up=1.6, ground_z=0.0)
+    chunks(s, jp, 18, tb + 0.02, seed=9, speed=2.6, size=(0.02, 0.06), up=1.4, spread=0.8)
+    s.shake(tb, amp=0.035, dur=0.5)
+    fence("field fence", jx - 9.0, jx + 9.0, y0 + W + 0.9)
+    for k in range(5): pole(f"power pole {k}", (jx - 7.0 + 3.6 * k, y0 + W + 1.4), h=2.8)
+    silo("grain silo", (jx + 2.6, y0 + 8.0)); silo("grain silo b", (jx + 3.6, y0 + 8.5), h=2.2, r=0.36)
+    s.kit("house", loc=(jx - 2.4, y0 + 7.5, 0.0), yaw=RAD(12), wall="#B8C4CC", seed=21)
+    tree_line(s, 9, n=18, depth=(10.0, 15.0))
+    for k, (x, y) in enumerate(((jx - 4.5, y0 + 3.2), (jx + 4.0, y0 + 3.6), (jx + 1.2, y0 + 4.8))): oak(f"field oak {k}", (x, y, 0.0), h=2.2, seed=80 + k)
+    s.act([(0.02, "look", gs), (0.05, "face", "determined"), (0.5, "look", sb), (0.52, "face", "worried"), (tb, "face", "alarmed"), (0.85, "look", "lens"), (0.88, "face", "surprised")])
+    s.happens("at high noon on a concrete highway through golden fields, he pours a pail of grey grit into the joint at his side that is already packed with grit; then the slab beyond the joint strains against his and snaps up into a tall steep ramp right beside him in a burst of grit, concrete chunks and dust", [sb, pl], 0.22, 0.95, moves=[pl, sb])
     return s.done()
 
 
