@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r1",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-05T12:16:16.563Z",
+  "title": "World Hunger Rebounded And India Holds The Largest Count",
+  "hook": "One country carries a huge share of rebounding hunger.",
+  "closing": "Ending the rebound requires progress where the largest hunger counts are concentrated.",
+  "question": "",
+  "segments": [
+    {
+      "topic": "World Hunger Rebound",
+      "say": "World hunger rebounded to 685.6 million people. Years of progress have partly unraveled."
+    },
+    {
+      "topic": "India Hunger Count",
+      "say": "India has 172.1 million undernourished people. It carries the largest national share of the global burden."
+    },
+    {
+      "topic": "India Hunger Rebound",
+      "say": "India's hunger count rose to 172.1 million after earlier declines. That reversal helps explain the global rebound."
+    }
+  ]
+}
