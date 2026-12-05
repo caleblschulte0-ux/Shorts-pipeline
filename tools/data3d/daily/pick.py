@@ -18,23 +18,22 @@ GROUNDED (operator, 2026-12-04, of a freight-train heist and a pickup driven int
 supposed to be a data explainer channel ... there's no what, when, where, why, how, who ... these stories about someone
 crashing a pickup truck into a shop ... is just not anywhere close to what this is supposed to be"; and "not everything
 needs to be ... all pure data ... but our stories are getting very ungrounded"). From GROUNDED_SINCE a candidate is an
-EXPLAINER with a real event as its face, never a crime caper:
+EXPLAINER with a real event as its face:
   question  the why or how about the real world the video answers ("Why are hailstones getting bigger?")
   data      {"finding", "publisher", "url"}: the measured fact it teaches, with its number, from a named source in `sources`
   w5        {"who", "what", "when", "where", "why"}: all five, so a viewer is never asking "are these real people? when?"
-A crime story (a robbery, a heist, a scam, an arrest) is refused before any brain is asked, and `villain` is no stake.
+No topic is banned by name (operator, same night: "we don't need to do anything crazy like, oh, block crime, block
+heist ... we gotta remember what the main point of this channel is ... It's to explain stuff to people"): a story of
+any kind passes when it EXPLAINS something, which the three fields and the stranger's LEARN score hold.
 """
 import datetime, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 STAKES = ("threat", "money", "villain", "extreme")        # memory data-3d-topic-pick: a threat, their money, a villain, an extreme
 GROUNDED_SINCE = "2026-12-05"                              # batches from here on are explainers (operator 2026-12-04)
-GROUNDED_STAKES = ("threat", "money", "extreme", "you")    # no villain; "you": it changes the viewer's own everyday life
+GROUNDED_STAKES = STAKES + ("you",)                       # "you": it changes the viewer's own everyday life
 W5 = ("who", "what", "when", "where", "why")
 MIN_LEARN = 6                                              # the stranger's 0-10 for "I now know something true about the world"
-CRIME = re.compile(r"\b(rob(s|bed|bery|beries|bing)?|heists?|stole|stolen|steal(s|ing)?|thefts?|thie(f|ves)|burglar\w*|loot\w*|"
-                   r"arrest(s|ed)?|charged with|indicted|convicted|smash-and-grab|scam(s|med|mer|mers)?|fraud\w*|ransom|kidnap\w*|"
-                   r"murder\w*|shoot(ing|er)s?|carjack\w*)\b", re.I)
 MIN_CANDIDATES = 8
 BEATS = 5                                                  # a candidate is pitched as five pictures, not one twist
 BEATS_SINCE = "2026-12-03"                                 # batches written before the rule are not asked for them
@@ -49,7 +48,7 @@ Judge each as that stranger, honestly and harshly. Most videos get scrolled past
 - SEND: would you send it to a friend, and what would you type with it? If you cannot think of the message, you would not send it.
 - PICTURES: read its five pictures in order. Are they five different things happening, each worth watching, or one idea shown again and again (the same reveal, the same thing counted, a person looking at a screen)? Score 0-10; a video that shows one gag five times gets 3 or less, because by the third time you have swiped.
 - SO WHAT: after the first line, could a viewer say "so what"? A curiosity about an object, a plant, an animal or a place with nothing at stake for a person gets a low score however odd it is.
-- LEARN: when it ends, do you know something TRUE about how the world works that you did not know, with a real number you could repeat to a friend, and do you know who, what, when, where and why? Or did you just watch some people do something? Score 0-10; a news story about strangers, a crime caper or a stunt with nothing to understand gets 3 or less, however wild.
+- LEARN: when it ends, do you know something TRUE about how the world works that you did not know, with a real number you could repeat to a friend, and do you know who, what, when, where and why? Or did you just watch some people do something? Score 0-10; a news story about strangers or a stunt with nothing to understand gets 3 or less, however wild.
 {evidence}
 THE VIDEOS:
 {items}
@@ -88,7 +87,7 @@ def problems(doc, used):
 
 
 def grounded_problems(c):
-    """an explainer, not a caper: a question about the world, the measured finding, all five Ws, and no crime"""
+    """an explainer: a question about the world, the measured finding, and all five Ws"""
     i = c.get("id", "?"); out = []
     q = str(c.get("question", "")).strip()
     if not q.endswith("?") or not re.match(r"(why|how|what)\b", q, re.I):
@@ -101,8 +100,6 @@ def grounded_problems(c):
     w = c.get("w5") if isinstance(c.get("w5"), dict) else {}
     miss = [k for k in W5 if not str(w.get(k, "")).strip()]
     if miss: out.append(f"{i}: `w5` is missing {', '.join(miss)}: a viewer must never ask who, what, when, where or why")
-    m = CRIME.search(" ".join(str(c.get(k, "")) for k in ("hook", "story", "seen", "question")))
-    if m: out.append(f"{i}: '{m.group(0)}': a crime story is not a Data explainer (operator 2026-12-04)")
     return out
 
 

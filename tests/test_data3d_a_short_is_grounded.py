@@ -28,9 +28,18 @@ HAIL = {"id": "hail", "stake": "you", "when": Y, "hook": "Hail the size of grape
 def batch(*cs): return {"date": pick.GROUNDED_SINCE, "candidates": [dict(c, id=f"{c['id']}{k}") for k in range(pick.MIN_CANDIDATES) for c in cs]}
 
 
-def test_the_heist_that_was_picked_is_refused_before_any_brain():
+def test_the_heist_as_pitched_explains_nothing_and_is_refused_before_any_brain():
     ps = pick.problems(batch(HEIST), {"stories": []})
-    for word in ("stake", "question", "data.finding", "w5", "crime story"): assert any(word in p for p in ps), word
+    for word in ("question", "data.finding", "w5"): assert any(word in p for p in ps), word
+
+
+def test_no_topic_is_banned_by_name_a_crime_that_explains_passes():
+    # operator, 2026-12-04: "we don't need to do anything crazy like, oh, block crime, block heist"
+    why = dict(HEIST, question="Why are freight trains so easy to rob?",
+               data={"finding": "more than 30 trains hit, $22 million taken", "publisher": "NBC Los Angeles", "url": "https://www.nbclosangeles.com/x"},
+               w5={"who": "a crew led by a 21-year-old", "what": "freight train robberies", "when": "November 2026",
+                   "where": "Los Angeles", "why": "trains stop in the open and the cars are easy to open"})
+    assert pick.problems(batch(why), {"stories": []}) == []
 
 
 def test_a_grounded_explainer_meets_the_floor():

@@ -18,7 +18,7 @@ was a pass from a panel that tops out near 78 against a bar of 70. A daily short
 
 Nothing here posts. `data3d_upload.yml` on main posts, on the operator's word, through the showrunner gate.
 
-## A Data EXPLAINER, grounded, never a crime caper (operator, 2026-12-04)
+## A Data EXPLAINER, grounded: the point is to explain stuff (operator, 2026-12-04)
 
 *"Did we forget this is supposed to be a data explainer channel ... the reason they're so hard to get into is there's
 no what, when, where, why, how, who. Like, men drove their pickup truck into a card shop. Okay, like, are they real
@@ -38,8 +38,9 @@ picture. Every candidate and every script from `GROUNDED_SINCE` (2026-12-05) car
   how it works. The close says what it means for the viewer, then the question.
 - **soul**: a real person the viewer can feel for (the farmer, the family, the pilot), not a faceless "someone".
 
-A crime caper (a robbery, a heist, a scam, an arrest, a smash-and-grab) is refused by `pick.py` before the stranger
-sees it, and `villain` is no longer a stake (`you`, it changes the viewer's own life, is). The stranger now scores
+No topic is banned by name (operator, same night: *"we don't need to do anything crazy like, oh, block crime, block
+heist ... It's to explain stuff to people"*): any story passes when it EXPLAINS something. A new stake, `you` (it
+changes the viewer's own life), joins the others. The stranger now scores
 LEARN (do I know something true about the world, with a number, and the five Ws?) and code takes nothing under
 `MIN_LEARN`. `story_gate.py` holds the script to `context` and `data` in code and asks its cold readers to name all
 five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
@@ -60,7 +61,7 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    that thinks of a topic never chooses it. Search the web for what happened THIS year or the last two, and write
    at least ten candidates to `daily/picks/<date>.json` (shape in `pick.py`): each an EXPLAINER (a `question`, the
    `data` finding with its source, the five Ws in `w5`; see the section above) told as a true STORY (someone wants
-   something, a turn, a payoff), each with a `stake` for the viewer (`threat`, `money`, `extreme` or `you`: a
+   something, a turn, a payoff), each with a `stake` for the viewer (`threat`, `money`, `villain`, `extreme` or `you`: a
    curiosity about a plant, an animal or an object has none), the one picture a viewer would describe (`seen`), and a
    source. None already in `daily/used.json`, no history. Push `.github/triggers/data3d_pick` (`date=<date>`, a new
    `rev=`); in about three minutes `preview-renders:data3d/picks/<date>/pick.json` holds a blind brain's ranking,
