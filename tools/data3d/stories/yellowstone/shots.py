@@ -262,83 +262,112 @@ def crack(name, pts, w, mat, ay):
 
 
 def shot3():
-    """noon, the ground below a hot spring cut open toward the lens: under the blue pool, bright near-boiling water
-    sits in cracks through the rock. Steam wisps out of the crack's mouth at the surface until he presses a slab of
-    white mineral crust down over it like a lid on a pot; the wisp stops and bubbles crowd up under the lid"""
+    """noon, the ground below a hot spring cut open toward the lens: under the blue pool, pockets of bright
+    near-boiling water sit in cracks through the rock and steam wisps out of the crack's mouth at the surface. He
+    trowels a white crust of minerals across the mouth, stroke by stroke, like a lid on a pot; the wisp stops and
+    bubbles crowd up under the lid"""
     s = D.Shot(globals(), "cutaway_under_the_pool"); s.sky("noon", sun_az=-40)
     s.hero(u=0.16, height=0.24, face_v=0.42, cam_h=0.7, yaw=70)
     FX.ground("scree", area=(-14, 14, -6, 30), tint="#B8AC98")
-    hp = s.hand_point("R", (0.68, 0.3, -0.2), 0.0); top = hp.z - 0.02
-    x0 = hp.x; x1 = x0 + 3.6; ay = hp.y + 0.06
-    cutaway(s, x0, x1, ay, top, seed=3)
-    hot = _mat("hot water", "#4FD3E6", rough=0.05, emit=1.6)
-    mouth = x0 + 0.05
-    crk = crack("water crack", [(mouth, top - 0.04), (mouth + 0.15, top - 0.25), (mouth + 0.05, top - 0.45), (mouth + 0.4, top - 0.7)], 0.05, hot, ay)
-    crk += crack("water crack", [(mouth + 0.15, top - 0.25), (mouth + 0.9, top - 0.38), (mouth + 1.6, top - 0.3)], 0.035, hot, ay)
-    crk += crack("water crack", [(mouth + 0.05, top - 0.45), (mouth + 1.1, top - 0.62), (mouth + 2.4, top - 0.55)], 0.04, hot, ay)
+    PA, PB = (0.66, 0.22, -0.22), (0.72, 0.42, -0.22)
+    hp = s.hand_point("R", PA, 0.0); top = hp.z - 0.075
+    x0 = hp.x - 0.05; x1 = x0 + 3.6; ay = hp.y + 0.12
+    cutaway(s, x0, x1, ay, top, rock_tint="#C4B19A", seed=3)
+    hot = _mat("hot water", "#36B8D8", rough=0.05, emit=0.9)
+    mouth = hp.x + 0.08
+    crk = crack("water crack", [(mouth, top - 0.04), (mouth + 0.15, top - 0.25), (mouth + 0.05, top - 0.45)], 0.05, hot, ay)
+    crk += crack("water crack", [(mouth + 0.15, top - 0.25), (mouth + 0.9, top - 0.38), (mouth + 1.6, top - 0.3)], 0.04, hot, ay)
+    for k, (px, pz, rx, rz) in enumerate(((mouth + 0.05, top - 0.5, 0.16, 0.07), (mouth + 0.95, top - 0.4, 0.2, 0.08), (mouth + 1.7, top - 0.32, 0.14, 0.06))):
+        K.sph(f"hot water pocket {k}", (px, ay - 0.005, pz), 1.0, hot, scale=(rx, 0.02, rz), seg=24, ring=12)   # the water SITS in the rock
     pool_c = Vector((mouth + 1.1, ay + 0.6, top)); hot_pool("pool above", pool_c, 0.5, top, seed=3)
     K.box("pool throat", (mouth + 1.1, ay - 0.006, top - 0.15), (0.06, 0.012, 0.26), hot, bev=0.0)
-    s.glow(Vector((mouth + 0.8, ay - 0.3, top - 0.4)), power=40.0, col=(0.5, 0.9, 1.0), r=0.5, name="crack glow")
-    lid = K.box("mineral lid", (mouth, ay - 0.02, top + 0.03), (0.16, 0.14, 0.035), FX.ph_mat("white_rough_plaster", scale=0.6, tint="#EDE6D6", name="lid crust"), bev=0.012)
-    s.press(lid, [0.45], side="R", depth=0.012, dur=0.06, lift=0.03, back=1.2, lead=0.9)
-    FX.steam(base=(mouth, ay + 0.02, top + 0.04), w=0.25, h=1.4, dens=1.2, keys=[(0.0, 1.0), (s.T(0.45), 1.0), (s.T(0.5), 0.0), (s.T(1.0), 0.0)], name="crack wisp steam")
+    s.glow(Vector((mouth + 0.8, ay - 0.6, top - 0.3)), power=60.0, col=(1.0, 0.96, 0.9), r=0.8, name="cut face light")
+    s.glow(Vector((mouth + 0.6, ay - 0.2, top - 0.42)), power=30.0, col=(0.5, 0.9, 1.0), r=0.5, name="crack glow")
+    crust = FX.ph_mat("white_rough_plaster", scale=0.6, tint="#F2EEE4", name="lid crust")
+    lid = K.box("mineral lid", (mouth + 0.05, ay + 0.08, top + 0.01), (0.3, 0.22, 0.025), crust, bev=0.006)
+    lid.scale = (0.1, 0.6, 1.0); lid.keyframe_insert("scale", frame=1)
+    for t, sx, sy in ((0.16, 0.1, 0.6), (0.26, 0.45, 0.8), (0.36, 0.75, 0.95), (0.46, 1.0, 1.0)):
+        lid.scale = (sx, sy, 1.0); lid.keyframe_insert("scale", frame=int(s.T(t) * D.FPS) + 1)
+    s._caused = getattr(s, "_caused", set()) | {lid.name}
+    tw = _E("trowel")                                      # a mason's trowel: a flat steel blade under a wooden handle
+    K.box("trowel blade", (0.02, 0, -0.05), (0.1, 0.06, 0.004), _mat("trowel steel", "#9AA0A6", rough=0.3, metal=0.85), bev=0.002, parent=tw)
+    K.cyl("trowel neck", (0.0, 0, -0.03), 0.004, 0.04, _mat("trowel steel", "#9AA0A6", rough=0.3, metal=0.85), parent=tw, v=8)
+    K.cyl("trowel handle", (0.0, 0, -0.005), 0.01, 0.05, _mat("trowel wood", "#9A6B3F", rough=0.6), rot=(0, RAD(90), 0), parent=tw, v=12)
+    s.handle(tw, [(0.0, "low"), (0.06, "low"), (0.16, PA), (0.22, PB), (0.28, PA), (0.34, PB), (0.4, PA), (0.46, PB), (0.56, "low"), (1.0, "low")], side="R", back=None, both=False, lead=0.8)
+    s.touch = ("trowel:mineral lid", "trowel:sinter layer", "trowel:lid crust")
+    FX.steam(base=(mouth, ay + 0.04, top + 0.03), w=0.2, h=0.9, dens=0.9, keys=[(0.0, 1.0), (s.T(0.4), 1.0), (s.T(0.48), 0.0), (s.T(1.0), 0.0)], name="crack wisp steam")
     bub = []
-    for k in range(6):                                     # trapped: bubbles crowd up under the lid
-        q = Vector((mouth + 0.03 * (k % 3 - 1), ay - 0.012, top - 0.07 - 0.035 * (k // 3)))
-        b = K.sph(f"trapped bubble {k}", tuple(q), 0.014, _mat("steam bubble", "#F4FBFF", rough=0.1, emit=0.8), seg=10, ring=6)
-        s.appear(b, 0.5 + 0.05 * k); bub.append(b)
-    s._caused = getattr(s, "_caused", set()) | {b.name for b in bub}
+    for k in range(8):                                     # trapped: bubbles crowd up under the lid
+        q = Vector((mouth + 0.03 * (k % 4 - 1.5), ay - 0.012, top - 0.07 - 0.035 * (k // 4)))
+        b = K.sph(f"trapped bubble {k}", tuple(q), 0.016, _mat("steam bubble", "#F4FBFF", rough=0.1, emit=0.8), seg=10, ring=6)
+        s.appear(b, 0.5 + 0.04 * k); bub.append(b)
+    s._caused = s._caused | {b.name for b in bub}
     dressing_far(s, seed=13, n_trees=24, depth=(5.0, 9.0), z=top)
-    s.model("magnifying_glass_01", at=(hp.x - 0.4, hp.y - 0.5, 0), yaw=30, scale=0.9)
-    s.act([(0.02, "look", crk[0]), (0.05, "face", "determined"), (0.52, "look", bub[0]), (0.56, "face", "surprised"), (0.86, "face", "worried")])
-    s.happens("the ground under a blue hot spring cut open like an ant farm: bright blue near-boiling water fills cracks through layered rock; steam wisps out of a crack at the surface until he presses a white slab of mineral crust down over it like a lid on a pot, and bubbles crowd up underneath", crk + [lid] + bub, 0.1, 0.95, moves=[lid])
+    s.act([(0.02, "look", lid), (0.05, "face", "determined"), (0.52, "look", bub[0]), (0.56, "face", "surprised"), (0.86, "face", "worried")])
+    s.happens("the ground under a blue hot spring cut open like an ant farm: pockets of bright blue near-boiling water sit in cracks through layered rock and steam wisps out of a crack at the surface; he smooths a white crust of minerals across the crack's mouth with a trowel, stroke by stroke, like a lid on a pot, the steam stops and bubbles crowd up underneath", crk + [lid, tw] + bub, 0.12, 0.95, moves=[tw, lid])
     return s.done()
 
 
 def shot4():
-    """dusk, the same kind of cut through the ground: he pulls down the red lever of a vent, the pressure drops, a
-    cup-sized blob of hot water in the crack turns to white steam and swells to the size of a bathtub beside a mug on
-    a ledge, and the lid of crust above it blows apart in a burst of steam and rock"""
-    s = D.Shot(globals(), "cutaway_flash_to_steam"); s.sky("dusk", sun_az=-140)
-    s.hero(u=0.16, height=0.24, face_v=0.42, cam_h=0.7, yaw=70)
-    FX.ground("rock", area=(-14, 14, -6, 30), tint="#9C8E7C")
-    hp = s.hand_point("R", (0.75, 0.3, -0.2), 0.0); top = hp.z + 0.32
-    x0 = hp.x + 0.05; x1 = x0 + 3.6; ay = hp.y + 0.08
-    cutaway(s, x0, x1, ay, top, depth_m=1.1, rock_tint="#A28E7A", sinter_tint="#E2D8C4", seed=4)
-    hot = _mat("hot water", "#4FD3E6", rough=0.05, emit=1.6)
-    cx = x0 + 1.0; cz = top - 0.55
-    crk = crack("water crack", [(cx - 0.5, cz - 0.3), (cx, cz), (cx + 0.1, top - 0.05)], 0.05, hot, ay)
-    crk += crack("water crack", [(cx, cz), (cx + 0.9, cz - 0.15), (cx + 1.8, cz + 0.05)], 0.04, hot, ay)
-    K.box("ledge", (cx - 0.42, ay - 0.04, cz + 0.02), (0.22, 0.08, 0.03), FX.ph_mat("rock_face", scale=0.5, tint="#6E5E50", name="ledge rock"), bev=0.006)
-    mug("mug", (cx - 0.42, ay - 0.05, cz + 0.035))
-    tf = 0.42; tb = 0.68
-    blob = K.sph("hot water blob", (cx, ay - 0.04, cz), 0.04, _mat("water blob", "#5ED8EA", rough=0.05, emit=1.2), seg=24, ring=12)
-    stm = K.sph("steam pocket", (cx, ay - 0.04, cz), 0.04, alpha(_mat("steam pocket", "#F4F8FA", rough=0.4, emit=0.6), 0.85), seg=32, ring=16)
-    s.appear(blob, tf, show=False); s.appear(stm, tf)
-    stm.scale = (0.01,) * 3; stm.keyframe_insert("scale", frame=1)
-    for t, sc in ((tf, 1.0), (tb - 0.04, 7.5), (tb, 8.0)):
-        stm.scale = (sc, sc * 0.8, sc * 0.75); stm.keyframe_insert("scale", frame=int(s.T(t) * D.FPS) + 1)
-    s.appear(stm, tb + 0.02, show=False)
-    s._caused = getattr(s, "_caused", set()) | {stm.name}
-    s.touch = ("steam pocket:cut rock", "steam pocket:water crack", "steam pocket:rock band", "steam pocket:sinter layer", "steam pocket:ledge", "steam pocket:mug body", "steam pocket:mug water", "steam pocket:mug handle")
-    lid = K.box("mineral lid", (cx + 0.1, ay + 0.3, top + 0.02), (0.5, 0.6, 0.06), FX.ph_mat("white_rough_plaster", scale=0.6, tint="#EDE6D6", name="lid crust"), bev=0.01)
-    lid.rotation_mode = 'XYZ'; L0 = lid.location.copy()
-    s.move(lid, [(0.0, tuple(L0), (0, 0, 0)), (tb, tuple(L0), (0, 0, 0)), (tb + 0.12, tuple(L0 + Vector((0.3, 0.6, 1.6))), (70, 30, 40)), (1.0, tuple(L0 + Vector((0.9, 1.6, 2.6))), (160, 70, 90))], ease=False, by="machine")
-    s.debris(Vector((cx + 0.1, ay + 0.3, top + 0.05)), 30, tb, FX.ph_mat("white_rough_plaster", scale=0.6, tint="#E4DCCB", name="flung crust"), speed=3.8, size=(0.03, 0.08), seed=7, spread=0.6, up=1.7, ground_z=top)
-    FX.steam(base=(cx + 0.1, ay + 0.3, top), w=1.0, h=5.0, dens=5.0, keys=[(0.0, 0.0), (s.T(tb) - 0.03, 0.0), (s.T(tb) + 0.3, 1.0), (s.T(1.0), 0.7)], name="blast steam")
-    s.flash(Vector((cx, ay - 0.4, top + 0.3)), tb, power=200.0, col=(0.85, 0.92, 1.0), dur=0.5, r=0.6, name="blast light")
-    s.shake(tb, amp=0.03, dur=0.6)
-    valve = _E("vent valve")
-    K.cyl("valve stem", (0, -0.005, 0), 0.008, 0.05, _mat("pipe steel", "#8A8E92", rough=0.35, metal=0.8), rot=(RAD(90), 0, 0), v=12, parent=valve)
-    K.cyl("vent pipe", (0, 0.11, 0), 0.03, 0.18, _mat("pipe steel", "#8A8E92", rough=0.35, metal=0.8), rot=(RAD(90), 0, 0), v=16, parent=valve)
-    lev = K.box("valve lever", (0, -0.05, 0.0), (0.05, 0.04, 0.05), _mat("valve red", "#C42A1E", rough=0.4), bev=0.01, parent=valve)
-    vp = s.hand_point("R", (0.75, 0.3, -0.2), 0.0); valve.location = (vp.x, ay - 0.02, vp.z - 0.03)
-    s.press(lev, [tf - 0.04], side="R", depth=0.03, dur=0.05, lift=0.03, back=1.2)
-    s.glow(Vector((cx, ay - 0.3, cz)), power=35.0, col=(0.5, 0.9, 1.0), r=0.5, name="crack glow")
-    FX.rocks(n=7, area=(x0 - 0.2, x1, ay - 1.6, ay - 0.6), seed=8, size=(0.08, 0.2))
-    dressing_far(s, seed=17, n_trees=24, depth=(5.0, 9.0), z=top)
-    s.act([(0.02, "look", lev), (0.05, "face", "determined"), (tf + 0.02, "look", stm), (tf + 0.05, "face", "surprised"), (tb, "face", "alarmed"), (0.88, "face", "worried")])
-    s.happens("the ground cut open at dusk: he pulls the red lever of a vent pipe, the pressure drops, a cup-sized blob of bright blue hot water in a crack turns to white steam and swells to the size of a bathtub beside a white mug on a ledge, then the slab of crust on top blows off in a burst of steam and flying rock", [stm, lid], tf, 0.95, moves=[stm, lid])
+    """late afternoon on the pale sinter beside a hot spring: a vent in the ground is capped with a white crust lid.
+    He pumps a red hand pump hosed into the vent, three strokes, until the lid cracks in two and a cup-sized puff of
+    steam beside a white mug swells out of the vent and fills the white bathtub standing next to it to the brim"""
+    s = D.Shot(globals(), "cutaway_flash_to_steam"); s.sky("afternoon", sun_az=-130)
+    s.hero(u=0.2, height=0.26, face_v=0.46, cam_h=0.85, yaw=40)
+    FX.ground("scree", area=(-14, 14, -6, 30), tint="#D8CFBC")
+    vp = s.hand_point("R", (0.68, 0.38, -0.25), 0.0)
+    red = _mat("pump red", "#C42A1E", rough=0.4); steel = _mat("pipe steel", "#8A8E92", rough=0.35, metal=0.8)
+    K.cyl("pump barrel", (vp.x, vp.y, (vp.z - 0.09) / 2), 0.022, vp.z - 0.09, red, v=16)
+    K.box("pump foot", (vp.x, vp.y, 0.006), (0.12, 0.05, 0.012), steel, bev=0.003)
+    K.cyl("pump rod", (vp.x, vp.y, vp.z - 0.07), 0.006, 0.05, steel, v=8)
+    plunger = K.box("pump handle", (vp.x, vp.y, vp.z - 0.04), (0.1, 0.025, 0.022), _mat("pump grip", "#1E1E20", rough=0.5), bev=0.008)
+    s.press(plunger, [0.12, 0.24, 0.36], side="R", depth=0.035, dur=0.06, lift=0.03, back=None, lead=1.0)
+    V = Vector((vp.x + 0.55, vp.y + 0.55, 0.0))           # the vent
+    hz = 0.008
+    for k in range(6):                                     # the hose, from the pump's foot along the ground to the vent
+        a = Vector((vp.x, vp.y, 0)).lerp(V, (k + 0.5) / 6)
+        K.sph("pump hose", (a.x, a.y, hz), 0.012, _mat("hose black", "#202022", rough=0.6), scale=(4.0, 1.0, 1.0), seg=10, ring=6).rotation_euler = (0, 0, math.atan2(V.y - vp.y, V.x - vp.x))
+    K.cyl("vent mouth", (V.x, V.y, 0.002), 0.11, 0.004, _mat("vent dark", "#2A2420", rough=0.9), v=32)
+    hot_pool("pool behind", Vector((V.x + 0.3, V.y + 1.6, 0.0)), 0.55, 0.0, seed=4)
+    crust = FX.ph_mat("white_rough_plaster", scale=0.6, tint="#F2EEE4", name="lid crust")
+    tb = 0.46
+    halves = []
+    for sg in (-1, 1):
+        h = K.box("lid half", (V.x, V.y + sg * 0.06, 0.015), (0.24, 0.12, 0.03), crust, bev=0.008); h.rotation_mode = 'XYZ'; L0 = h.location.copy()
+        s.move(h, [(0.0, tuple(L0), (0, 0, 0)), (0.3, tuple(L0), (0, 0, 0)), (tb - 0.02, tuple(L0 + Vector((0, 0, 0.012))), (-sg * 3, 0, 0)),
+                   (tb + 0.08, tuple(L0 + Vector((-0.08, sg * 0.18, 0.22))), (-sg * 60, 0, 20 * sg)), (tb + 0.16, tuple(L0 + Vector((-0.12, sg * 0.3, 0.02))), (-sg * 160, 0, 30 * sg)), (1.0, tuple(L0 + Vector((-0.12, sg * 0.32, 0.02))), (-sg * 180, 0, 30 * sg))], ease=False, by="machine")
+        halves.append(h)
+    s.debris(V + Vector((0, 0, 0.03)), 16, tb, crust, speed=2.2, size=(0.015, 0.035), seed=7, spread=0.6, up=1.4, ground_z=0.0)
+    s.shake(tb, amp=0.025, dur=0.4)
+    tubx = V.x + 0.5; tuby = V.y + 0.1; TL, TW, TH = 0.7, 0.36, 0.3   # the bathtub: white enamel, rolled rim, four feet
+    enamel = _mat("tub enamel", "#F6F4EE", rough=0.25)
+    K.box("bathtub", (tubx, tuby, TH / 2 + 0.05), (TL, TW, TH), enamel, bev=0.06)
+    K.box("bathtub inside", (tubx, tuby, TH + 0.045), (TL - 0.08, TW - 0.08, 0.012), _mat("tub inside", "#D9DCDC", rough=0.3), bev=0.03)
+    for sx in (-1, 1):
+        for sy in (-1, 1): K.sph("bathtub foot", (tubx + sx * (TL / 2 - 0.08), tuby + sy * (TW / 2 - 0.06), 0.03), 0.03, _mat("tub brass", "#B8923A", rough=0.3, metal=0.8), seg=10, ring=6)
+    chrome = _mat("tap chrome", "#D8DCE0", rough=0.15, metal=0.9)
+    K.cyl("bathtub spout", (tubx + TL / 2 - 0.06, tuby, TH + 0.1), 0.012, 0.1, chrome, v=12)
+    K.cyl("bathtub spout lip", (tubx + TL / 2 - 0.1, tuby, TH + 0.145), 0.01, 0.08, chrome, rot=(0, RAD(90), 0), v=12)
+    for sy in (-1, 1): K.sph("bathtub tap", (tubx + TL / 2 - 0.06, tuby + sy * 0.06, TH + 0.08), 0.016, chrome, seg=10, ring=6)
+    mug("mug", (V.x - 0.2, V.y - 0.12, 0.0))
+    puff = alpha(_mat("steam puff", "#F7FAFB", rough=0.5, emit=0.5), 0.9); stm = []
+    goals = [(-0.22, 0.0, 0.14, 0.17), (0.0, 0.0, 0.16, 0.19), (0.22, 0.0, 0.14, 0.17), (-0.12, 0.02, 0.26, 0.15), (0.12, -0.02, 0.27, 0.15), (0.0, 0.0, 0.33, 0.13)]
+    for k, (gx, gy, gz, gr) in enumerate(goals):
+        o = K.sph(f"steam puff {k}", (V.x, V.y, 0.06), 1.0, puff, seg=24, ring=12)
+        o.scale = (0.0,) * 3; o.keyframe_insert("scale", frame=1); o.keyframe_insert("location", frame=1)
+        for t, u in ((tb, 0.0), (tb + 0.04, 0.12), (tb + 0.16, 0.6), (tb + 0.26, 1.0), (1.0, 1.04)):
+            w = 0.04 + (gr - 0.04) * u
+            o.scale = (w * 1.2, w, w * 0.9)
+            o.location = Vector((V.x, V.y, 0.06)).lerp(Vector((tubx + gx, tuby + gy, TH - 0.1 + gz)), u)
+            f = int(s.T(t) * D.FPS) + 1; o.keyframe_insert("scale", frame=f); o.keyframe_insert("location", frame=f)
+        stm.append(o)
+    s._caused = getattr(s, "_caused", set()) | {o.name for o in stm} | {h.name for h in halves}
+    s.touch = ("steam puff:bathtub", "steam puff:tub", "steam puff:lid half", "steam puff:vent", "steam puff:steam puff", "steam puff:ground", "lid half:ground", "lid half:vent", "pump hose:vent", "pump hose:ground", "pump hose:hand pump", "pump hose:pump")
+    FX.steam(base=(V.x + 0.3, V.y + 1.6, 0.0), w=0.5, h=1.2, dens=0.8, name="pool steam")
+    FX.rocks(n=6, area=(V.x + 1.4, V.x + 4.0, V.y - 0.4, V.y + 2.5), seed=8, size=(0.08, 0.2))
+    dressing_far(s, seed=17, n_trees=22, depth=(6.0, 10.0), z=0.0)
+    s.act([(0.02, "look", plunger), (0.05, "face", "determined"), (tb, "look", halves[0]), (tb + 0.02, "face", "alarmed"), (0.62, "look", stm[1]), (0.66, "face", "surprised"), (0.86, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("on pale ground beside a hot spring, he pumps a red hand pump hosed into a vent capped with a white crust lid, three strokes; the lid cracks in two and flies apart, and a mug-sized puff of white steam swells out of the vent and fills the white bathtub standing beside it to the brim, next to a small white mug", [plunger] + halves + stm, 0.1, 0.95, moves=[plunger] + halves + stm)
     return s.done()
 
 
@@ -357,9 +386,9 @@ def shot5():
     for k in range(7):                                     # the fresh crack runs from the pool across the ground
         a = c + Vector((-0.5 - 0.35 * k, 0.15 * math.sin(k * 1.3) + 0.08 * k, 0))
         o = K.box("fresh crack", (a.x, a.y, gz + 0.012), (0.4, 0.05 + 0.02 * (k % 2), 0.01), crm, bev=0.0); o.rotation_euler = (0, 0, RAD(15 * math.sin(k * 2.1)))
-    FX.steam(base=(c.x - 0.8, c.y + 0.3, gz), w=0.8, h=2.2, dens=1.5, name="crack steam")
-    FX.steam(base=(c.x, c.y, gz), w=0.9, h=2.8, dens=2.0, keys=[(0.0, 0.4), (s.T(0.4), 0.4), (s.T(0.48), 1.0), (s.T(1.0), 0.6)], name="pool steam")
-    s.debris(c + Vector((0, 0, 0.05)), 18, 0.42, FX.ph_mat("rocky_trail", scale=0.5, tint="#8E8478", name="spat stones"), speed=2.8, size=(0.035, 0.07), seed=9, spread=0.5, up=1.3, ground_z=gz)
+    FX.steam(base=(c.x - 0.8, c.y + 0.3, gz), w=0.6, h=1.4, dens=0.7, name="crack steam")
+    FX.steam(base=(c.x, c.y, gz), w=0.8, h=2.4, dens=1.2, keys=[(0.0, 0.2), (s.T(0.4), 0.2), (s.T(0.48), 1.0), (s.T(1.0), 0.5)], name="pool steam")
+    s.debris(c + Vector((0, 0, 0.05)), 34, 0.42, FX.ph_mat("rocky_trail", scale=0.5, tint="#8E8478", name="spat stones"), speed=3.4, size=(0.035, 0.08), seed=9, spread=0.6, up=1.6, ground_z=gz)
     wreck = FX.ph_mat("wood_floor_deck", scale=0.9, tint="#6E6A64", name="wrecked planks", bump=1.4, rough=0.9)
     for k in range(6):                                     # the far boardwalk, wrecked in 2024: planks broken and askew
         q = c + Vector((-1.2 + 0.5 * k, 1.5 + 0.1 * (k % 2), 0))

@@ -150,13 +150,24 @@ def artifact(shot, key, part, parts):
 
 
 def holds(names, shot, key):
-    """True when these artifact names carry every part of this shot under this key"""
+    """True when these artifact names carry every part of this shot under this key: one whole set of parts, or parts
+    of different cuts that tile it with no overlap (a run that copied 21 parts of 22 and rendered the lost one as four
+    smaller parts holds the whole shot, so the next run copies it rather than losing that part again)"""
+    from fractions import Fraction as Fr
     got = {}
     for nm in names:
         m = re.fullmatch(rf"frames-s{shot}-{re.escape(key)}-p(\d+)of(\d+)", nm)
         if m:
             got.setdefault(int(m.group(2)), set()).add(int(m.group(1)))
-    return any(p > 0 and have == set(range(p)) for p, have in got.items())
+    if any(p > 0 and have == set(range(p)) for p, have in got.items()):
+        return True
+    spans = sorted((Fr(i, p), Fr(i + 1, p)) for p, have in got.items() if p > 0 for i in have if i < p)
+    at = Fr(0)
+    for a, b in spans:
+        if a != at:
+            return False
+        at = b
+    return bool(spans) and at == 1
 
 
 def partial(names, shot, key):

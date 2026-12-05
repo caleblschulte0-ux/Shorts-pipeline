@@ -388,3 +388,11 @@ def test_a_shot_missing_one_part_copies_the_rest_and_renders_only_the_lost_part_
     got = {}
     assert rp.find_reuse("o/p", "42", {3: k}, workflow="data3d_ship.yml", parts_out=got) == {}
     assert got == {3: ("41", k, 4, have)}
+
+
+def test_a_shot_tiled_by_two_cuts_is_held_whole_and_an_overlap_is_not():
+    k = KEYS[3]
+    mixed = [rp.artifact(3, k, i, 4) for i in (0, 1, 3)] + [rp.artifact(3, k, j, 4 * rp.SPLIT) for j in range(2 * rp.SPLIT, 3 * rp.SPLIT)]
+    assert rp.holds(mixed, 3, k), "the copied parts and the lost part re-rendered smaller are the whole shot"
+    assert not rp.holds(mixed[:-1], 3, k)
+    assert not rp.holds(mixed + [rp.artifact(3, k, 0, 2)], 3, k), "two cuts over the same frames are not a tiling"
