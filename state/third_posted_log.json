@@ -25065,6 +25065,43 @@
       "rejected_by": "director",
       "rejected_why": "clip incomplete (no setup / payoff cut off)",
       "ts": "2026-12-05T12:37:15.172804+00:00"
+    },
+    "rejected-comfortablefamousasparagushassanchop-wmlf0helyallij9f": {
+      "source_url": "https://www.twitch.tv/itmejp/clip/ComfortableFamousAsparagusHassanChop-WmLF0hELyAlliJ9F",
+      "streamer": "itmejp",
+      "title": "Instant callout",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Watching a video, 'lizard genitals' joke)",
+      "ts": "2026-12-05T12:45:10.246990+00:00"
+    },
+    "rejected-altruisticcrackyechidnaanele-ycfmd1fteqed-ajq": {
+      "source_url": "https://www.twitch.tv/hasanabi/clip/AltruisticCrackyEchidnaANELE-Ycfmd1FteqED-ajQ",
+      "streamer": "hasanabi",
+      "title": "Hasanabi Loses It And Yells \"Son Of A Bitch\" Then Realizes What It Meant",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height, with large blurred bands above and below. It is w; vision: The full 16:9 gameplay and stream layout is letterboxed without cropping toward the action. The characters are small and; vision: The hook is about Hasan's reacti",
+      "ts": "2026-12-05T12:49:10.550449+00:00"
+    },
+    "rejected-triumphantunusualconsoleripepperonis-flqka-muzpwpadeh": {
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/TriumphantUnusualConsoleRiPepperonis-flQka-mUzPWPAdeH",
+      "streamer": "moistcr1tikal",
+      "title": "Moistcr1Tikal Can't Believe The Crash He Just Hit In This Concert",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "frozen video at 14.1s; render_qa: freeze: 2.7s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 40% of the canvas height, with large empty blurred areas above and below, so th; vision: The visible content is the backs of crowd members' heads ",
+      "ts": "2026-12-05T12:52:20.183871+00:00"
+    },
+    "clip-20261205-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/TangibleDeterminedStarBCouch-nzjTsWgepBJA6qVH",
+      "story_key": null,
+      "streamer": "joe_bartolozzi",
+      "title": "Joe Joe_Bartolozzi Says Let's Leave: \"He's Not Going To Be A Drug King Anyway\"",
+      "kind": "twitch_clip",
+      "ts": "2026-12-05T12:55:32.845681+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
