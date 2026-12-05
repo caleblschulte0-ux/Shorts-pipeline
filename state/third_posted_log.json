@@ -25157,6 +25157,25 @@
       "used_narration": false,
       "context_overlay_count": 0,
       "replay_count": 0
+    },
+    "rejected-colorfulintelligentherbssquadgoals-aimgvc9siiqjgxml": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/ColorfulIntelligentHerbsSquadGoals-aimGVc9siiqjGxMl",
+      "streamer": "erobb221",
+      "title": "o7",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (doom rant, no visible event)",
+      "ts": "2026-12-05T13:42:24.371792+00:00"
+    },
+    "clip-20261205-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/baupenner/clip/MushyIntelligentRhinocerosDoubleRainbow-O4nC8GnXl_LxPOjV",
+      "story_key": null,
+      "streamer": "baupenner",
+      "title": "Baupenner Sees A Bridge Collapse And Can't Believe What Cars Can Do",
+      "kind": "twitch_clip",
+      "ts": "2026-12-05T13:45:19.887468+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
