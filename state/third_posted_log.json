@@ -25168,14 +25168,32 @@
       "ts": "2026-12-05T13:42:24.371792+00:00"
     },
     "clip-20261205-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/baupenner/clip/MushyIntelligentRhinocerosDoubleRainbow-O4nC8GnXl_LxPOjV",
-      "story_key": null,
-      "streamer": "baupenner",
+      "url": "https://youtube.com/shorts/Z0IUK9rz-7w",
       "title": "Baupenner Sees A Bridge Collapse And Can't Believe What Cars Can Do",
       "kind": "twitch_clip",
-      "ts": "2026-12-05T13:45:19.887468+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-05T13:45:30.473972+00:00",
+      "uploaded_at": "2026-12-05T13:45:30.473985+00:00",
+      "publish_at": "2026-12-06T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261205-baupenner-sees-a-bridge-collapse-and-can-t-belie-81d477dd",
+        "tiktok": "queued for 2026-12-06T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/baupenner/clip/MushyIntelligentRhinocerosDoubleRainbow-O4nC8GnXl_LxPOjV",
+      "streamer": "baupenner",
+      "series": "fail",
+      "hook": "Baupenner sees a bridge collapse \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2963,
+      "banger": 0.45,
+      "cut": {
+        "start": 0.0,
+        "end": 13.4
+      },
+      "director_cut": true
     }
   }
 }
