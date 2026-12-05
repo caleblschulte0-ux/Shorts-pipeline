@@ -354,7 +354,7 @@ def shot4():
     for k in range(4): K.cyl("ball glove finger", (-0.03 + 0.02 * k, 0.012, 0.065), 0.011, 0.05, leather, parent=gl, v=10)
     K.cyl("ball glove thumb", (0.055, 0.01, 0.02), 0.012, 0.05, leather, rot=(0, RAD(-35), 0), parent=gl, v=10)
     K.cyl("ball glove lacing", (0.0, 0.03, 0.06), 0.004, 0.09, _mat("glove lace", "#3A2314", rough=0.7), rot=(0, RAD(90), 0), parent=gl, v=6)
-    W = (0.5, 0.75, 0.05)
+    W = (0.45, 0.95, 0.0)
     s.handle(gl, [(0.0, W), (1.0, W)], side="L", back=None)
     cp = s.hand_point("L", W, 0.4) + Vector((0, 0.02, 0.12))
     rk = stone("the stone", tuple(cp + Vector((0, 0, 2.5))), 0.06, seed=17, mat=rock_mat("stone crust", "#1E1A18"))
