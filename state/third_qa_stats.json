@@ -3,58 +3,6 @@
     {
       "date": "20261126",
       "dry_run": false,
-      "ts": "2026-11-26T13:39:56+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 135,
-        "with_retention": 103,
-        "with_curve": 15,
-        "fetched_at": "2026-11-26T13:34:10.626976+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261126-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261126-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261126",
-      "dry_run": false,
       "ts": "2026-11-26T13:42:26+00:00",
       "feedback": {
         "snapshot": true,
@@ -6473,6 +6421,389 @@
           "slug": "clip-20261204-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261205",
+      "dry_run": false,
+      "ts": "2026-12-05T12:37:15+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 144,
+        "with_retention": 96,
+        "with_curve": 14,
+        "fetched_at": "2026-12-05T08:58:53.147587+00:00"
+      },
+      "brain": {
+        "ok": 43,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261205-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about 30% of the canvas height. The rest is blurred padding, well short of the roughl; vision: The game subject (the climber on the tower) is tiny and hard t",
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "visible stunt, shocking action",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA6 stunt, unclear payoff, unknown stre",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ohnepixel Streamer Gets Set On Fire And Thrown Off In Wild Moment \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin strip, about 30% of the canvas height. The rest is blurred padding, well short of the roughl",
+                "The game subject (the climber on the tower) is tiny and hard to read on a phone. In several frames it is a few pixels ta",
+                "The hook promises someone getting set on fire, but no fire or clear action is visible in the sampled frames. Most frames",
+                "The streamer's facecam covers the lower-left corner of the gameplay strip in every frame, and it never changes.",
+                "In the 23-27s frames the subject is almost absent (a dark crouched shape and UI menu text), so the action reads as lost."
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: The hook caption sits on the streamer's facecam in every frame and covers his mouth and chin.",
+                "vision: The game action is hard to read. The person on fire is a tiny or off-screen speck in most frames, and many frames show o",
+                "vision: The picture is a loose, full-bleed gameplay crop with the facecam taking the bottom third. The main subject is small and"
+              ]
+            }
+          },
+          "took_s": 375.0
+        },
+        {
+          "slug": "clip-20261205-2",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "searched name, vague title",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "GTA6 highway driving, minor crash, uncle",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 24.7
+        },
+        {
+          "slug": "clip-20261205-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "vague title, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "GTA 6 police shootout, visible event",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Reacts Loudly As The Crowd Goes Wild"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "The game footage is a fairly thin strip in the middle, with the facecam stacked above it. It is still readable.",
+                "The game scenes are graphically violent (blood, crash). This is a mild age-restriction risk, not a render defect."
+              ]
+            }
+          },
+          "took_s": 156.1
+        },
+        {
+          "slug": "clip-20261205-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 143,
+                "refused_shown": 15,
+                "scouted": [
+                  {
+                    "premise": "ohnePixel's GTA 6 stream: a zap moment early on, then he wrecks his car and refuses to pay 6K for the repairs.",
+                    "shape": "one_stream",
+                    "n": 2
+                  },
+                  {
+                    "premise": "xQc spends several days picking apart Hasan: he says Hasan can lie about anything, that live chat conditions him, and th",
+                    "shape": "multi_stream",
+                    "n": 6
+                  },
+                  {
+                    "premise": "CaseOh's GTA-style runs keep going wrong: he almost catches a body, takes a shortcut with an injured passenger, can't ge",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Jynxzi's GTA week: he crashes out playing GTA 6 for the first time, checks on Nickeh30 and finds Lucia, then hands over ",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA 6 debut as Lucia: he loses it hitting 6 stars, and the clip everyone is talking about.",
+                    "shape": "multi_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 288,
+                "moments": 40,
+                "candidates": 490,
+                "pool": 2945,
+                "pool_with_vod": 2075,
+                "arc_sizes": [
+                  2,
+                  6,
+                  2,
+                  4,
+                  3,
+                  5,
+                  6,
+                  2,
+                  2,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-answ-ohnepixel-2026w49",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The footage does not show what the scout proposed. The first clip (at 0h31m) is not GTA gameplay. ohnePixel plays a prompt-and-answer game, naming pet products, cosmetic procedures and instrument part"
+                },
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "kaicenat@vod2922436506",
+                  "outcome": "already_refused",
+                  "why": "2026-12-02: rendered; critic scored 64 after 2 revision(s) \u2014 @37s confusing: The last clip opens mid-conversation with 'didn't they that one kid? What's his name?' and nobo"
+                },
+                {
+                  "cluster": "scout:xqc+xqcclips/xqc-xqcclips-about-hasan-2026w49",
+                  "outcome": "plan_rejected",
+                  "why": "take 0: a context overlay on every beat = decoration; take 1: a context overlay on every beat = decoration; take 2: last beat ended mid-sentence: cut back to the last finished sentence, end 48.8s -> 46.2s (repaired); take 2: a context overlay on every beat = decoration"
+                },
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 58, 74] after 2 revision(s) \u2014 @33s confusing: The lines 'I'm Mouserals, check. I'm not speed' and 'I don't even know who that guy is' are garbled and cut mid-thought. Start the payoff clip on a clearer line, or trim to the Miles Morales/Brooklyn ; @17s pacing: The first clip ends on a st"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague scene reaction, searchable streame",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Awkward reaction, near-nude game scene, ",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jynxzi Reacts To Mandy Calling Out Stalking Online \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.55,
+              "problems": [
+                "The game character is in a thong-style bikini and fills the frame for about 20s. This risks age-restriction or demonetiz",
+                "The framing is inconsistent. The first 30s is a tight crop with the facecam filling the lower half, then the layout swit",
+                "Stream overlay fragments are cropped at the top edge: the cut-off viewer count '1,280' and ',356'.",
+                "The hook caption sits over the lower game scene, and a stray cut-off subtitle ('You', 'Yeah... I thi') appears at the ri",
+                "The title says 'Mandy Calling Out Stalking Online', but the footage is mostly a dark game scene with little visible acti"
+              ]
+            }
+          },
+          "took_s": 218.9
+        },
+        {
+          "slug": "clip-20261205-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, unknown streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 photo-mode NPC, mild banter",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Veesylva Welcomes Him In Then Dares Him To Play That"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": []
+            }
+          },
+          "took_s": 112.3
+        },
+        {
+          "slug": "clip-20261205-6",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261205-6",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "vague title, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 crash, wasted, Kai reaction",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 20.1
         }
       ]
     }

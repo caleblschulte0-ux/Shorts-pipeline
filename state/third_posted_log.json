@@ -25021,14 +25021,50 @@
       "ts": "2026-12-05T12:33:28.221879+00:00"
     },
     "clip-20261205-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/veesylva/clip/BadSneakyGarageNerfBlueBlaster-Df7AS2BFt2A7Yz8a",
-      "story_key": null,
-      "streamer": "veesylva",
+      "url": "https://youtube.com/shorts/WJOQEP1Nvlk",
       "title": "Veesylva Welcomes Him In Then Dares Him To Play That",
       "kind": "twitch_clip",
-      "ts": "2026-12-05T12:35:09.612767+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-05T12:35:20.523958+00:00",
+      "uploaded_at": "2026-12-05T12:35:20.523983+00:00",
+      "publish_at": "2026-12-05T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261205-veesylva-welcomes-him-in-then-dares-him-to-play--b2caddf4",
+        "tiktok": "queued for 2026-12-05T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/veesylva/clip/BadSneakyGarageNerfBlueBlaster-Df7AS2BFt2A7Yz8a",
+      "streamer": "veesylva",
+      "series": "drama",
+      "hook": "Veesylva welcomes him in \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 11887,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 15.08
+      },
+      "director_cut": true
+    },
+    "rejected-attractivewimpyhornettrihard-dpokorqaofnntyhv": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/AttractiveWimpyHornetTriHard-dPOkORqaofNntyhv",
+      "streamer": "ohnepixel",
+      "title": "lucia boobs OMG",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (nude shower scene, age-restrict risk)",
+      "ts": "2026-12-05T12:36:55.036766+00:00"
+    },
+    "rejected-obedientclearhabaneronomnom-8gpzfshq2dvj7ntz": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/ObedientClearHabaneroNomNom-8GPzfsHq2dvJ7Ntz",
+      "streamer": "kaicenat",
+      "title": "bruh",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-05T12:37:15.172804+00:00"
     }
   }
 }
