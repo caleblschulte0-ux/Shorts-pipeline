@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r7",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-05T12:16:16.563Z",
+  "title": "School Expanded From Preschool Through College As Literacy Rose",
+  "hook": "School expanded at both ends while youth literacy climbed.",
+  "closing": "Wider school access matters because it gives more children time to build useful skills.",
+  "question": "Which school gain matters most?",
+  "segments": [
+    {
+      "topic": "School Primary Pupils",
+      "say": "Primary school now serves 780.9 million pupils. The foundation of education reaches far more children."
+    },
+    {
+      "topic": "School Secondary Pupils",
+      "say": "India has 133.2 million secondary pupils. One country carries an enormous share of school enrollment."
+    },
+    {
+      "topic": "School College Enrollment",
+      "say": "Tertiary school enrollment reached 43.6 percent. College-level study has moved much closer to the mainstream."
+    },
+    {
+      "topic": "School Youth Literacy",
+      "say": "Youth literacy reached 93.1 percent. Wider education now leaves far fewer young people unable to read."
+    },
+    {
+      "topic": "School Preschool Enrollment",
+      "say": "Preprimary school enrollment reached 60.9 percent. Education now begins before first grade for most children."
+    }
+  ]
+}
