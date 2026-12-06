@@ -2,91 +2,78 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 9,
+   "count": 5,
    "stories": {
-    "sports_josh_hart_runson_would": 3,
-    "sports_al_michaels_kers_history": 1,
-    "sports_ian_garry__white_spoke": 2,
-    "sports_hansi_flick_6_cmon_im_61": 1,
-    "sports_cro_cop_kes_me_happy": 2
+    "sports_cro_cop_kes_me_happy": 2,
+    "sports_jalen_brunson_yama_and_the": 1,
+    "sports_jusuf_nurkic__immediately": 1,
+    "sports_tom_brady__he_analyzed": 1
    },
    "timestamps": [
-    "2026-12-05T01:45:37+00:00",
-    "2026-12-05T02:16:38+00:00",
-    "2026-12-05T02:23:28+00:00",
-    "2026-12-05T02:28:37+00:00",
-    "2026-12-05T11:45:30+00:00",
-    "2026-12-05T11:49:53+00:00",
-    "2026-12-05T12:11:55+00:00",
     "2026-12-05T12:27:32+00:00",
-    "2026-12-05T12:30:12+00:00"
+    "2026-12-05T12:30:12+00:00",
+    "2026-12-06T00:55:18+00:00",
+    "2026-12-06T01:19:31+00:00",
+    "2026-12-06T12:09:11+00:00"
    ],
    "examples": [
-    "junk_imagery: mid2-payoff@-0.4: the wide shot centres the older host in the middle chair, while the speaker (right chair) is cut off at the frame edge, showing only legs and a shoulder. The footage is",
-    "junk_imagery: hook@0.3 through mid4: the shot is a broadcast lower-third reading 'HARRISON BUTKER' on a Chiefs kicker, while our line says 'Tucker's past'. A stranger sees the wrong name on the person",
-    "junk_imagery: hook@0.3 through payoff@-0.4: this is another clipper's composite reposted. The top half is a frozen still of Dana White that never changes, and Garry plays in a box laid over the Dana b"
+    "junk_imagery: hook@0.3-mid0: the opening ~2.5s sits on a podcast set (moai statue, wrestler toy, Money in the Bank case) while Cro Cop is a cut-off sliver on a TV in the top-right corner. The speaker ",
+    "junk_imagery: hook@0.3-hook@2.2: the crop sits on an empty studio set (a moai statue, a toy figure, a Money in the Bank case) while the interviewer's question plays. Cro Cop is a sliver of headphones ",
+    "junk_imagery: mid2 (t=22.18s): the Spurs B-roll is cropped so tight the player's face is cut off at the right edge, leaving his ear and jaw in frame. Nobody can see who it is or what he is reacting to"
    ],
    "recurred_after_fix": false
   },
   "other": {
    "count": 5,
    "stories": {
-    "sports_al_michaels_kers_history": 1,
-    "sports_ian_garry__white_spoke": 1,
-    "sports_hansi_flick_6_cmon_im_61": 1,
-    "sports_josh_hart_runson_would": 1,
-    "sports_cro_cop_kes_me_happy": 1
+    "sports_cro_cop_kes_me_happy": 1,
+    "sports_jusuf_nurkic__immediately": 1,
+    "sports_amon_ra_st__brown_e_0101_lions": 1,
+    "sports_tom_brady__he_analyzed": 1,
+    "sports_paul_george_ejected_from": 1
    },
    "timestamps": [
-    "2026-12-05T02:16:38+00:00",
-    "2026-12-05T02:23:28+00:00",
-    "2026-12-05T02:28:37+00:00",
-    "2026-12-05T11:45:30+00:00",
-    "2026-12-05T12:27:32+00:00"
+    "2026-12-05T12:27:32+00:00",
+    "2026-12-06T01:19:31+00:00",
+    "2026-12-06T01:22:26+00:00",
+    "2026-12-06T12:09:11+00:00",
+    "2026-12-06T12:36:52+00:00"
    ],
    "examples": [
-    "unreadable: hook@0.3 through mid4: our line 'Al Michaels airs out Tucker's past' sits straight on top of the broadcast's 'HARRISON BUTKER' lower-third and the KC logo bar, so our text is printed over ",
-    "unreadable: mid1 and mid2: our hook line sits directly under the source's own burned-in word captions ('BUSINESS MINDSET.', 'WHY SPEAK NEGATIVELY'). Two caption layers are stacked across Garry's face,",
-    "unreadable: hook@0.3, hook@0.8, mid4 and payoff@-0.4: our white line 'Flick asked about GTA 6 in the dressing room' is printed directly over the source's own 'Grand Theft Auto VI' logo graphic, so the"
+    "unreadable: mid2: our hook line 'Cro Cop answers critics of his comeback at 52' sits on top of the footage's own lower-third name graphic (a 'MIRKO CRO COP' plate and @CROCOP1009), so the two texts co",
+    "unreadable: Our line 'Nurkic does the night night on Steph' sits right under the footage's own burned-in captions ('IT'S OKAY TO', 'BUT JUST UNDERSTAND.') in hook@0.3 through mid0 and mid4, so two cap",
+    "unreadable: In mid3, mid4, mid5 and payoff@-0.4 our line 'Amon-Ra ends the Lions' winless streak' sits directly on top of the CBS score bug ('CBS 29 1-10-1' plus the Lions logo). The text overlaps the"
+   ],
+   "recurred_after_fix": false
+  },
+  "temporal_gate": {
+   "count": 3,
+   "stories": {
+    "sports_lebron_james__buffett_one": 1,
+    "longform:foreign-aid-never-broke-0-32-of-health-spending": 2
+   },
+   "timestamps": [
+    "2026-12-06T01:09:33+00:00",
+    "2026-12-06T17:25:46+00:00",
+    "2026-12-06T23:12:55+00:00"
+   ],
+   "examples": [
+    "temporal_gate: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)",
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
    "count": 1,
    "stories": {
-    "sports_ian_garry__white_spoke": 1
+    "sports_jalen_brunson_yama_and_the": 1
    },
    "timestamps": [
-    "2026-12-05T02:23:28+00:00"
+    "2026-12-06T00:55:18+00:00"
    ],
    "examples": [
-    "empty_void: mid0 to mid4: the whole top half is the same frozen Dana photo for about 37 seconds, so half the frame is wasted space while only the bottom panel moves."
-   ],
-   "recurred_after_fix": false
-  },
-  "dead_air": {
-   "count": 1,
-   "stories": {
-    "sports_hansi_flick_6_cmon_im_61": 1
-   },
-   "timestamps": [
-    "2026-12-05T02:28:37+00:00"
-   ],
-   "examples": [
-    "dead_air: mid0-mid3: about 8s of a car slowly driving through a parking lot, with nobody speaking on screen and no line of text. Nothing connected to the moment happens."
-   ],
-   "recurred_after_fix": false
-  },
-  "temporal_gate": {
-   "count": 1,
-   "stories": {
-    "sports_israel_adesanya_nny_physique": 1
-   },
-   "timestamps": [
-    "2026-12-05T02:34:27+00:00"
-   ],
-   "examples": [
-    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.83s of 32.33s (~2.2s frozen)"
+    "empty_void: hook@0.3, mid0, mid1, mid5: the footage is a 16:9 strip in the middle of the frame. The top quarter and the bottom 40% are blurred, enlarged copies of the same shot, so most of the phone s"
    ],
    "recurred_after_fix": false
   }
@@ -98,7 +85,7 @@
    "max": 3
   },
   "data_demo": {
-   "median": 2,
+   "median": 3,
    "min": 0,
    "max": 4
   },
@@ -108,12 +95,12 @@
    "max": 4
   },
   "craft": {
-   "median": 1,
+   "median": 2,
    "min": 0,
    "max": 2
   },
   "pace": {
-   "median": 1,
+   "median": 2,
    "min": 0,
    "max": 2
   },
@@ -129,25 +116,25 @@
   }
  },
  "scores": [
-  70,
-  62,
-  74,
-  70,
-  66,
-  62,
-  61,
-  62,
-  62,
-  61,
-  9,
-  62,
-  53,
-  78,
-  62,
-  83,
   87,
   62,
   74,
-  70
+  70,
+  57,
+  14,
+  49,
+  75,
+  83,
+  83,
+  83,
+  83,
+  61,
+  78,
+  66,
+  79,
+  87,
+  83,
+  14,
+  14
  ]
 }
