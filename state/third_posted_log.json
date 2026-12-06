@@ -25343,14 +25343,32 @@
       "ts": "2026-12-06T12:47:49.519205+00:00"
     },
     "clip-20261206-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/saber2080/clip/HumbleGoodChamoisGrammarKing-iGRCj2kP7PlOsRo1",
-      "story_key": null,
-      "streamer": "saber2080",
+      "url": "https://youtube.com/shorts/nRJNZFZIisE",
       "title": "Saber2080 G-Wagon Becomes Omnipotent And Levitates Mid Kidnapping",
       "kind": "twitch_clip",
-      "ts": "2026-12-06T12:51:03.750209+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-06T12:51:13.050845+00:00",
+      "uploaded_at": "2026-12-06T12:51:13.050861+00:00",
+      "publish_at": "2026-12-07T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261206-saber2080-g-wagon-becomes-omnipotent-and-levitat-b8c66271",
+        "tiktok": "queued for 2026-12-07T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/saber2080/clip/HumbleGoodChamoisGrammarKing-iGRCj2kP7PlOsRo1",
+      "streamer": "saber2080",
+      "series": "chaos",
+      "hook": "G-Wagon levitates mid kidnapping \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1752,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 14.67
+      },
+      "director_cut": true
     }
   }
 }

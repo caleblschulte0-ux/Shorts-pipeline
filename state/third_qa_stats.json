@@ -3,222 +3,6 @@
     {
       "date": "20261127",
       "dry_run": false,
-      "ts": "2026-11-27T13:09:07+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 140,
-        "with_retention": 107,
-        "with_curve": 15,
-        "fetched_at": "2026-11-27T08:46:20.547886+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261127-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "famous name, reaction unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA-style heist wandering, no clear payo",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Shroud Asks If He Just Stole This For No Reason"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.55,
-              "problems": [
-                "The sharp picture fills only about a third of the canvas height. It is a 16:9 gameplay strip with a lot of blurred paddi",
-                "The player is small in frame but still readable, so this is not a lost subject.",
-                "The hook card sits in the blurred bottom padding and covers nothing important.",
-                "The facecam inset is small."
-              ]
-            }
-          },
-          "took_s": 299.3
-        },
-        {
-          "slug": "clip-20261127-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "searched name, vague milestone",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 backyard shootout, small facecam",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Xqc Can't Believe This 13 Years Moment \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.55,
-              "problems": [
-                "From about 1.5s to 3.5s the sharp picture shrinks to a thin strip in the middle third of the canvas. The subject and the",
-                "Framing is inconsistent. The clip alternates between a full-bleed crop (0.5s and 4.5s onward) and a small letterboxed st",
-                "The subject is small and far away for much of the clip, so the action is hard to follow. At 5.5\u20139.5s the character is a ",
-                "The hook caption sits over the lower-middle of the picture for the whole clip, and the gameplay UI text ('Mami, get insi"
-              ]
-            }
-          },
-          "took_s": 151.2
-        },
-        {
-          "slug": "clip-20261127-6",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin horizontal strip, roughly 25-30% of the canvas height. The rest is blurred padding. The fram; vision: The streamer's facecam is tiny in the bottom-left corner, so t",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "unknown content, searchable-ish name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.58,
-              "why": "GTA 6 shower scene reaction, age-restric",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Stableronaldo Reacts To This Moment And Can't Believe It"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin horizontal strip, roughly 25-30% of the canvas height. The rest is blurred padding. The fram",
-                "The streamer's facecam is tiny in the bottom-left corner, so the reaction the title promises is barely visible.",
-                "The streamer's UI, chat overlays and the stream's own captions are all shrunk into the strip and are illegible.",
-                "The footage is a shirtless, sexual shower and bed scene. This risks age-restriction or a platform flag, beyond the 'dign",
-                "The hook card sits in the blurred bottom padding, away from the action. The framing looks like a reposted full-screen st"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Word captions run off the right edge of the frame, so 'Almost almost' and 'Morning hand' are cut off, and 'Morn' is cut ",
-                "vision: The channel's word captions overlap the stream's own captions ('Mornin' hands') in the 26.2s frame",
-                "vision: The source footage is sexualised: a wet bare back at 13.8s and a bed and kissing scene from 21s onward. It risks age-res",
-                "vision: The 28.8s frame shows a different layout, with a tiny streamer in the corner and the stream HUD (viewer count) visible. ",
-                "vision: The streamer's webcam is small in the early frames, and the stream HUD and viewer counter clutter the top"
-              ]
-            }
-          },
-          "took_s": 306.2
-        }
-      ]
-    },
-    {
-      "date": "20261127",
-      "dry_run": false,
       "ts": "2026-11-27T13:16:21+00:00",
       "feedback": {
         "snapshot": true,
@@ -6773,6 +6557,446 @@
           "slug": "clip-20261205-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261206",
+      "dry_run": false,
+      "ts": "2026-12-06T12:51:13+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 144,
+        "with_retention": 93,
+        "with_curve": 15,
+        "fetched_at": "2026-12-06T08:46:10.512668+00:00"
+      },
+      "brain": {
+        "ok": 34,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:moistcr1tikal": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:lirik": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nymn": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nickmercs": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:sykkuno": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:squeex": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261206-1",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly 15-20% of the canvas height, with a large blurred area above and below. This ; vision: The full 16:9 stream is letterboxed with no crop toward the ac",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 132,
+                "refused_shown": 12,
+                "scouted": [
+                  {
+                    "premise": "xQc reacts on the same stream to Hasan taking a $10 million Polymarket deal, then says Hasan can lie about anything he w",
+                    "shape": "one_stream",
+                    "n": 5
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA marathon: the setup people mock, the chaos on stream, and a fan asking him to restart the whole thing.",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Forsen's WARDOGS runs over two days, from a mistaken revive of the enemy team to a sniper duel to a miracle win.",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Streamers' first reactions to GTA 6 and Lucia: Kai Cenat hits 6 stars as her, then Lacy gushes over her.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 305,
+                "moments": 40,
+                "candidates": 503,
+                "pool": 2951,
+                "pool_with_vod": 2074,
+                "arc_sizes": [
+                  3,
+                  6,
+                  2,
+                  2,
+                  6,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:xqc+xqcclips/xqc-xqcclips-about-hasan-2026w49",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                },
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "kaicenat@vod2922436506/kaicenat-cenat-drive-2026w45",
+                  "outcome": "narrative_failed",
+                  "why": "scores [79, 78, 76] after 2 revision(s) \u2014 @56s confusing: The ending is muddled. The 'messed up my order' line and the last line about Big Smoke loving sweet and sour don't spell out what came back wrong. Trim to the clearest reaction beat, or add a short co; @30s missing_context: The 'AGTA' and Big"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.62,
+              "why": "Ludwig charity stunt, searchable name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Walking to band, no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ludwig Kidnaps A Live Band After Mario Kart World Audio Breaks"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.82,
+              "problems": [
+                "The sharp picture is a thin strip, roughly 15-20% of the canvas height, with a large blurred area above and below. This ",
+                "The full 16:9 stream is letterboxed with no crop toward the action. Ludwig and the band are small and hard to read on a ",
+                "The stream's own UI is still visible at the bottom of the strip: donation ticker, chat and captions. It adds clutter and",
+                "The hook text sits in a mostly empty blurred area, so the frame looks like a reposted stream and not an edited clip."
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 197.7
+        },
+        {
+          "slug": "clip-20261206-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, high velocity, unknown",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Finger-sniff prank, unclear, insider ban",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stableronaldo Gets Hit With ABCs And Has No Idea What Just Happened"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "The last ~3s (19.2s and 21.1s) show a dark, empty room with no person, so the clip ends weakly",
+                "At 13.8s and 15.6s the second person's face is cropped at the left edge, which is slightly awkward",
+                "The hook card and word captions are stacked in the lower third. They stay off the faces but read as a bit busy"
+              ]
+            }
+          },
+          "took_s": 219.6
+        },
+        {
+          "slug": "clip-20261206-3",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.12 < 0.35 (static stats screen, streamer talking)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "Insider stat, meme number title",
+              "blind": false
+            },
+            "content": {
+              "score": 0.12,
+              "why": "static stats screen, streamer talking",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 20.0
+        },
+        {
+          "slug": "clip-20261206-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261206-4",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "Vague title, unknown streamer, no contex",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "GTA6 alligator near Lucia, shouting",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Illojuan Screams Lucia's Name As Something Goes Wrong"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "Game footage is dark and fairly small in the middle band",
+                "Large empty black area in the lower third apart from the hook card",
+                "Word caption size jumps around (tiny 'WATCH OUT,' and 'LUCIA!' at 1.2s and 2.2s)"
+              ]
+            }
+          },
+          "took_s": 144.0
+        },
+        {
+          "slug": "clip-20261206-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, police appears, unclear eve",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA 6 cop crash, visible wreck",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Staryuuki Stream Gets Interrupted When The Police Show Up \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Gameplay region is a bit small in the frame, though still readable",
+                "The hook card never changes and doesn't match the footage, which is a GTA-style crash with no police visible, but this i"
+              ]
+            }
+          },
+          "took_s": 209.3
+        },
+        {
+          "slug": "clip-20261206-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, likely game clip",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "GTA 6 G-Wagon glitch, visible levitation",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Saber2080 G-Wagon Becomes Omnipotent And Levitates Mid Kidnapping"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "Our word captions overlap the stream's own burned-in captions in several frames (0.6s, 1.8s, 3.1s, 5.5s), so the text is",
+                "The stream's own caption text is cut off at the left and right edges",
+                "The 'THAT WAS TOUGH' overlay sits right on the car in the later frames"
+              ]
+            }
+          },
+          "took_s": 203.5
         }
       ]
     }
