@@ -5664,7 +5664,7 @@
         "https://www.twitch.tv/ohnepixel/clip/RelatedComfortableBillPartyTime-iwOeTC82RSBb_jVO"
       ],
       "published_versions": [],
-      "last_updated": "2026-11-25"
+      "last_updated": "2026-12-06"
     },
     "kaicenat-about-cenat-2026w46": {
       "event_id": "kaicenat-about-cenat-2026w46",
@@ -6833,6 +6833,29 @@
         "story-76559586d70da0ac"
       ],
       "last_updated": "2026-12-05"
+    },
+    "kaicenat-asks-cenat-2026w47": {
+      "event_id": "kaicenat-asks-cenat-2026w47",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "asks",
+        "cenat",
+        "kaicenat",
+        "lucia"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-06",
+      "known_claims": [],
+      "candidate_sources": [
+        "https://www.twitch.tv/kaicenat/clip/SillyTubularOilYee-GTZ5PXa-rOA8pYoA",
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel"
+      ],
+      "published_versions": [
+        "story-d8ef86d3e5ce358e"
+      ],
+      "last_updated": "2026-12-06"
     }
   }
 }
