@@ -331,6 +331,14 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1yavy81/lowlight_warriors_broadcaster_immediately": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is block"
+ },
+ "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold "
+ },
  "https://www.reddit.com/r/nba/comments/1yb2as5/jalen_brunson_when_asked_about_the_knicks": {
   "n": 2,
   "why": "too short: the post runs 10.3s (< 15s)"
@@ -338,6 +346,10 @@
  "https://www.reddit.com/r/nba/comments/1yblm6a/that_time_dangelo_and_kobe_had_differing": {
   "n": 2,
   "why": "too short: the post runs 10.6s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yc0i1w/jalen_brunson_defends_victor_wembanyama_and_the": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: A letterboxed podcast clip that opens on the host's 'RIGHT?' and shows the Spurs celebration only as a crop with half a face"
  },
  "https://www.reddit.com/r/nba/comments/1yc8gbr/malik_monk_apparently_called_russell_westbrook_in": {
   "n": 2,
@@ -598,5 +610,9 @@
  "https://www.reddit.com/r/sports/comments/1y6hots/tom_brady_squeals_as_jake_elliots_60_yard_fg_wins": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/sports/comments/1ydj2xt/manchester_united_fans_stop_their_team_vans_from": {
+  "n": 2,
+  "why": "not English (English p=0.17, 63% English words)"
  }
 }
