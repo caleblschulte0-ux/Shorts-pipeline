@@ -25417,14 +25417,40 @@
       "director_cut": true
     },
     "clip-20261206-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-d8ef86d3e5ce358e",
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/lLd9QIsCGOI",
       "title": "Kaicenat: Kai Cenat goes from silent to screaming in GTA 6",
       "kind": "story",
-      "ts": "2026-12-06T19:29:29.464056+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-06T19:29:40.217481+00:00",
+      "uploaded_at": "2026-12-06T19:29:40.217496+00:00",
+      "publish_at": "2026-12-07T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261206-kaicenat-kai-cenat-goes-from-silent-to-screaming-5f579e17",
+        "tiktok": "queued for 2026-12-07T05:00:00Z"
+      },
+      "story_key": "story-d8ef86d3e5ce358e",
+      "member_keys": [
+        "https://www.twitch.tv/kaicenat/clip/SillyTubularOilYee-GTZ5PXa-rOA8pYoA",
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel",
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel"
+      ],
+      "streamer": "kaicenat",
+      "who": [
+        "kaicenat"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 3,
+      "story_structure": "escalation",
+      "duration_s": 32.2,
+      "narrative_score": 82,
+      "narrative_summary": "Kai Cenat goes from sitting silent with his hand over his mouth at his first look at GTA 6 to flailing and shouting through a 6-star police chase later the same night.",
+      "revision_count": 1,
+      "used_vod_expansion": false,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
     }
   }
 }

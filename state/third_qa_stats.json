@@ -1,135 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261127",
-      "dry_run": false,
-      "ts": "2026-11-27T19:59:28+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 139,
-        "with_retention": 106,
-        "with_curve": 15,
-        "fetched_at": "2026-11-27T18:22:01.440345+00:00"
-      },
-      "brain": {
-        "ok": 9,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261127-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "GTA6 glitch, searchable, vague event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA6 car flip glitch, visible event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Banksatkin: Banks Atkin Reacts To Crazy GTA 6 Car Glitch Someone Clipped"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Sharp picture is a thin 16:9 strip, about 30% of the canvas height, with large blurred areas above and below. The game c",
-                "The streamer facecam is tiny in the corner.",
-                "The hook caption sits in the blurred lower padding and doesn't cover the action."
-              ]
-            }
-          },
-          "took_s": 115.9
-        }
-      ]
-    },
-    {
       "date": "20261128",
       "dry_run": false,
       "ts": "2026-11-28T13:18:25+00:00",
@@ -7145,6 +7016,113 @@
             }
           },
           "took_s": 282.7
+        },
+        {
+          "slug": "clip-20261206-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261206",
+      "dry_run": false,
+      "ts": "2026-12-06T19:29:40+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 143,
+        "with_retention": 92,
+        "with_curve": 15,
+        "fetched_at": "2026-12-06T17:22:59.654485+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261206-1",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 139,
+                "refused_shown": 14,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's GTA 6 playthrough goes from first hype reaction, to hitting 6 stars as Lucia, to crying over the worst endin",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "CaseOh's chaotic driving missions in GTA-style games: a rush to the hospital, a hospital call that goes nowhere, then gr",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Streamer Awards night: Jynxzi wins Gamer of the Year, CaseOh wins Best Variety, and IShowSpeed closes the night as Strea",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Jasontheween's GTA 6 run: he loses 10 hours of progress to a crash, then panics and screams as another attempt goes badl",
+                    "shape": "multi_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 297,
+                "moments": 40,
+                "candidates": 497,
+                "pool": 2959,
+                "pool_with_vod": 2071,
+                "arc_sizes": [
+                  3,
+                  6,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  3,
+                  2,
+                  4
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                }
+              ]
+            }
+          },
+          "took_s": 930.3
+        },
+        {
+          "slug": "clip-20261206-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-3",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261206-4",
