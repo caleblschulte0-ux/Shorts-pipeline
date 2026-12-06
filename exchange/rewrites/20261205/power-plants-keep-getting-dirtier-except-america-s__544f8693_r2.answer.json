@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r2",
+  "slug": "power-plants-keep-getting-dirtier-except-america-s",
+  "by": "chatgpt",
+  "written_at": "2026-12-06T13:05:00Z",
+  "title": "Power Plant Emissions Rose Globally But Fell In America",
+  "hook": "China drove the climb while United States power plants reversed course.",
+  "closing": "America's reversal shows rising power plant emissions are not inevitable.",
+  "question": "Which power shift matters most?",
+  "segments": [
+    {
+      "topic": "Global Power Plants",
+      "say": "Power plants emit 15,486 megatonnes worldwide. The total is nearly four times its starting level."
+    },
+    {
+      "topic": "China Power Plants",
+      "say": "China emits 6,578 megatonnes from power plants. It accounts for the ranking's largest share."
+    },
+    {
+      "topic": "China Plant Surge",
+      "say": "China's plant emissions reached 6,578 megatonnes. That surge drove much of the global climb."
+    },
+    {
+      "topic": "U.S. Plant Reversal",
+      "say": "United States plant emissions fell to 1,488 megatonnes. That reversal separates it from the global direction."
+    }
+  ]
+}
