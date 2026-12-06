@@ -64,9 +64,10 @@ def brain(name, r=0.12, see=None):
     return root
 
 
-def spoon(name, s=1.0):
-    """a white plastic spoon lying along +X: an oval bowl and a flat handle; origin at its middle"""
-    root = _E(name); m = plastic_mat()
+def spoon(name, s=1.0, bright=False):
+    """a white plastic spoon lying along +X: an oval bowl and a flat handle; origin at its middle. bright: a faint
+    self-light so it stays solid white seen through the glass and the brain"""
+    root = _E(name); m = _mat("plastic white bright", "#FFFFFF", rough=0.3, emit=0.6) if bright else plastic_mat()
     K.sph(name + " bowl", (-0.05 * s, 0, 0), 0.03 * s, m, scale=(1.3, 0.85, 0.3), parent=root, seg=24, ring=12)
     K.box(name + " handle", (0.045 * s, 0, 0.004 * s), (0.11 * s, 0.014 * s, 0.004 * s), m, bev=0.002, parent=root)
     return root
@@ -137,10 +138,11 @@ def shot1():
     K.cyl("glass head neck", (px, py, ztop + 0.05), 0.08, 0.1, glass("head glass"), v=32)
     hz = ztop + 0.1 + R
     head = K.sph("glass head", (px, py, hz), R, glass("head glass", 0.12), scale=(0.85, 0.95, 1.0), seg=48, ring=24)
-    br = brain("glass head brain", r=0.12, see=0.45); br.location = (px, py + 0.02, hz + 0.03)
+    br = brain("glass head brain", r=0.12, see=0.4); br.location = (px, py + 0.02, hz + 0.03)
     spc = (px, py + 0.02, hz + 0.03)
-    sp = spoon("brain spoon", s=1.0); sp.location = spc; sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10))
-    grow(s, sp, [(0.0, 1.45), (0.3, 1.45), (0.8, 1.75), (1.0, 1.75)])
+    sp = spoon("brain spoon", s=1.0, bright=True); sp.location = spc; sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10))
+    grow(s, sp, [(0.0, 1.25), (0.3, 1.25), (0.8, 1.5), (1.0, 1.5)])
+    s.glow(Vector((spc[0] - 0.12, spc[1] - 0.25, spc[2] + 0.12)), power=18, col=(1.0, 0.98, 0.95), r=0.05, name="spoon light")
     flakes(s, (px, py - 0.05, hz + 0.05), 26, 0.1, 0.25, 0.78, seed=3, size=0.012, gather=spc)
     s.glow(Vector((px - 0.1, py - 0.6, hz + 0.5)), power=70, col=(0.85, 0.9, 1.0), r=0.2, name="gallery spot")
     s.glow(Vector((hp.x - 0.3, hp.y - 0.7, hp.z + 0.3)), power=25, col=(1.0, 0.95, 0.9), r=0.3, name="fill on him")
@@ -244,13 +246,20 @@ def shot3():
     for k in range(7): K.cyl("gate bar", (gx - 0.6 + 0.2 * k, gy, 1.3), 0.02, 2.6, iron, v=12, parent=gate)
     for z in (0.15, 0.8, 1.5, 2.2): K.box("gate rail", (gx, gy, z), (1.3, 0.04, 0.04), iron, bev=0.004, parent=gate)
     K.box("gate post", (gx - 0.75, gy, 1.4), (0.08, 0.08, 2.8), iron, bev=0.006); K.box("gate post", (gx + 0.75, gy, 1.4), (0.08, 0.08, 2.8), iron, bev=0.006)
-    hp = s.hand_point("R", (0.55, 0.9, 0.15), 0.0); lo = s.hand_point("R", (0.55, 0.9, -0.25), 0.0)
+    hp = s.hand_point("R", (0.5, 0.9, 0.3), 0.0); lo = s.hand_point("R", (0.55, 0.9, -0.3), 0.0)   # a full overhead haul down
     grip = _E("gate chain grip", loc=tuple(hp))
     K.cyl("gate chain handle", tuple(hp), 0.02, 0.1, _mat("chain grip red", "#B02A1E", rough=0.4), rot=(0, RAD(90), 0), v=12, parent=grip)
     t0, t1 = 0.18, 0.4
     s.handle(grip, [(0.0, Vector(hp)), (t0, Vector(hp)), (t1, Vector(lo)), (1.0, Vector(lo))], side="R", back=None, both=False, under=0.0, lead=0.6)
-    chain = K.cyl("gate chain", (0, 0, 0), 0.02, 1.0, _mat("chain steel", "#B8BCC0", rough=0.3, metal=0.9), v=8)
+    chain = K.cyl("gate chain", (0, 0, 0), 0.016, 1.0, FX.ph_mat("brown_mud", scale=0.02, tint="#C8A870", name="gate rope", bump=2.0, rough=0.8), v=8)
     top = Vector((gx - 0.75, gy, 2.6))
+    wheel = _E("gate pulley", loc=tuple(top))     # the rope runs over a pulley on the post: he hauls, the wheel turns, the gate drops
+    K.cyl("gate pulley wheel", tuple(top), 0.14, 0.05, iron, rot=(0, RAD(90), 0), v=24, parent=wheel)
+    for k in range(4): K.box("gate pulley spoke", tuple(top), (0.012, 0.26, 0.02), _mat("pulley brass", "#B08A3A", rough=0.3, metal=0.9), bev=0.002, parent=wheel).rotation_euler = (RAD(45 * k), 0, 0)
+    wheel.rotation_mode = 'XYZ'
+    for t, a in ((0.0, 0), (t0, 0), (t1, 260), (1.0, 260)):
+        wheel.rotation_euler = (RAD(a), 0, 0); wheel.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
+    s._caused = getattr(s, "_caused", set()) | {wheel.name}
     for f in range(1, s.NF + 1):
         s.sc.frame_set(f); bpy.context.view_layer.update(); g = grip.matrix_world.translation; v = top - g
         chain.location = (top + g) / 2; chain.scale = (1, 1, v.length); chain.rotation_euler = v.to_track_quat('Z', 'Y').to_euler()
@@ -266,12 +275,12 @@ def shot3():
         s.move(c, [(0.0, (x, y0, z), None), (0.5, (x, max(stop, y0 - 4.5 * 0.5), z), None), (1.0, (x, max(stop, y0 - 4.5), z), None)], ease=False, by="water")
         cells.append(c)
     fl = []
-    for k in range(30):
-        x = gx + rnd.uniform(-0.55, 0.55); z = rnd.uniform(0.25, 2.4); y0 = rnd.uniform(3.0, 7.0)
-        o = K.box("plastic flake", (x, y0, z), (0.03, 0.02, 0.004), plastic_mat(), bev=0.0); o.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), 0)
+    for k in range(24):
+        x = gx + rnd.uniform(-0.55, 0.55); z = rnd.uniform(0.25, 1.6); y0 = rnd.uniform(3.0, 7.0)
+        o = K.box("plastic flake", (x, y0, z), (0.11, 0.07, 0.008), _mat("plastic shard bright", "#FFFFFF", rough=0.25, emit=1.2), bev=0.0); o.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), 0)
         s.move(o, [(0.0, (x, y0, z), None), (1.0, (x, y0 - 5.5, z - 0.1), None)], ease=False, by="water")
         fl.append(o)
-    s.touch = ("red blood cell:red blood cell", "plastic flake:", "red blood cell:vessel", "gate:vessel", "gate post:vessel", "gate chain:", "gate bar:vessel", "gate rail:vessel", "red blood cell:gate")
+    s.touch = ("red blood cell:red blood cell", "plastic flake:", "red blood cell:vessel", "gate:vessel", "gate post:vessel", "gate chain:", "gate pulley:", "gate bar:vessel", "gate rail:vessel", "red blood cell:gate")
     s.act([(0.02, "look", grip), (0.04, "face", "determined"), (t1, "look", gate), (0.5, "face", "surprised"), (0.62, "face", "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
     s.happens("in a red-lit tunnel inside a blood vessel he hauls down the chain of an iron gate that drops across it; the red blood cells pile up against its bars while the white plastic flakes slip straight through toward him",
               _meshes(gate) + cells + fl, t0, 0.95, moves=_meshes(gate) + fl)
@@ -354,18 +363,32 @@ def shot5():
     JR, JH = 0.13, 0.28
     ztop = hp.z - 0.08 - JH
     spoons = []
-    for k, (dx, dy, year, s0) in enumerate(((-0.06 + JR, 0.0, "2024", 1.1), (-0.06 + 3.4 * JR, 0.2, "2016", 0.75))):
+    piles = []
+    pile_m = FX.ph_mat("white_rough_plaster", scale=0.06, tint="#FAFAF6", name="plastic pile", bump=2.5)
+    for k, (dx, dy, year, s0) in enumerate(((-0.06 + JR, 0.0, "2024", 1.0), (-0.06 + 3.4 * JR, 0.2, "2016", 1.0))):
         x, y = hp.x + dx, hp.y + dy
         K.box(f"plinth {year}", (x, y, ztop / 2), (0.34, 0.34, ztop), stone, bev=0.01)
         K.box(f"plaque {year}", (x, y - 0.172, ztop - 0.07), (0.22, 0.004, 0.08), band, bev=0.0)
         K.text(f"plaque {year} text", year, (x, y - 0.176, ztop - 0.09), 0.06, (RAD(90), 0, 0), ink)
         K.cyl(f"specimen jar {year}", (x, y, ztop + JH / 2), JR, JH, glass(f"jar {year}", 0.14), v=48)
         K.cyl(f"specimen jar {year} rim", (x, y, ztop + JH), JR + 0.006, 0.012, _mat("jar rim", "#C9CED2", rough=0.3, metal=0.8), v=48)
-        b = brain(f"jar brain {year}", r=0.1, see=0.45); b.location = (x, y, ztop + 0.1)
-        sp = spoon(f"spoon {year}", s=1.0); sp.location = (x, y, ztop + 0.12); sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10)); sp.scale = (s0, s0, s0)
+        b = brain(f"jar brain {year}", r=0.09, see=0.3); b.location = (x, y, ztop + 0.2)
+        sp = spoon(f"spoon {year}", s=0.8, bright=True); sp.location = (x, y, ztop + 0.21); sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10)); sp.scale = (s0, s0, s0)
         spoons.append(sp)
+        # the plastic taken out of that year's brains, heaped on the jar floor: the 2024 heap ends half again as tall
+        pl = _E(f"plastic pile {year}", loc=(x, y, ztop + 0.004))
+        K.cyl(f"plastic pile {year} body", (x, y, ztop + 0.004 + 0.035), JR - 0.012, 0.07, pile_m, v=40, parent=pl)
+        K.sph(f"plastic pile {year} mound", (x, y, ztop + 0.004 + 0.07), JR - 0.014, pile_m, scale=(1, 1, 0.25), parent=pl, seg=32, ring=12)
+        piles.append(pl)
+    pl24 = piles[0]
+    for t, k in ((0.0, 1.0), (0.5, 1.0), (0.8, 1.5), (1.0, 1.5)):
+        pl24.scale = (1, 1, k); pl24.keyframe_insert("scale", frame=D._F(s.T(t)))
+    s._caused = getattr(s, "_caused", set()) | {pl24.name}
+    # the then-mark: a red band round the 2024 jar at the height the 2016 heap reached
+    bpy.ops.mesh.primitive_torus_add(major_radius=JR + 0.004, minor_radius=0.004, location=(hp.x - 0.06 + JR, hp.y, ztop + 0.004 + 0.07 + (JR - 0.014) * 0.25))
+    tm = bpy.context.active_object; tm.name = "then mark 2016"; tm.data.materials.append(_mat("then mark red", "#D0302A", rough=0.4, emit=0.4))
     sp24 = spoons[0]; x24, y24 = hp.x - 0.06 + JR, hp.y
-    grow(s, sp24, [(0.0, 1.1), (0.5, 1.1), (0.8, 1.45), (1.0, 1.45)])
+    grow(s, sp24, [(0.0, 1.0), (0.5, 1.0), (0.8, 1.2), (1.0, 1.2)])
     jar = _E("flake cup")
     K.cyl("flake cup glass", (0, 0, 0.06), 0.055, 0.12, glass("cup glass", 0.3), v=24, parent=jar)
     K.cyl("flake cup flakes", (0, 0, 0.04), 0.05, 0.07, FX.ph_mat("white_rough_plaster", scale=0.1, tint="#F4F4F0", name="cup flakes", bump=1.2), v=24, parent=jar)
@@ -374,16 +397,16 @@ def shot5():
     jar.rotation_mode = 'XYZ'
     for t, a in ((0.0, 0), (0.4, 0), (0.5, 100), (0.72, 100), (0.8, 0), (1.0, 0)):
         jar.rotation_euler = (0, RAD(a), 0); jar.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    flakes(s, (x24, y24 - 0.05, ztop + JH * 0.6), 18, 0.06, 0.5, 0.8, seed=12, size=0.012, gather=(x24, y24, ztop + 0.1))
+    flakes(s, (x24, y24 - 0.05, ztop + JH * 0.6), 18, 0.06, 0.5, 0.8, seed=12, size=0.012, gather=(x24, y24, ztop + 0.1))   # they settle onto the 2024 heap as it rises
     s.glow(Vector((hp.x - 0.3, hp.y - 0.7, hp.z + 0.3)), power=25, col=(1.0, 0.95, 0.9), r=0.3, name="fill on him")
     for x in (-1.2, 2.2): K.cyl("hall column", (x, 1.45, 0.8), 0.1, 1.6, stone, v=32)
     for x in (-0.5, 1.4): s.model("hanging_picture_frame_01", at=(x, 1.56, 0.95), yaw=0)
     s.model("potted_plant_01", at=(-1.1, 1.0, 0), yaw=0, scale=0.8)
     s.touch = ("specimen jar:spoon", "specimen jar:jar brain", "specimen jar:plastic flake", "jar brain:spoon", "jar brain:plastic flake", "spoon:plastic flake", "plastic flake:plastic flake",
-               "plinth:specimen jar", "plaque:plinth", "hall column:room", "flake cup:", "cup flakes:cup glass", "specimen jar:specimen jar", "jar brain:jar brain")
+               "plinth:specimen jar", "plaque:plinth", "hall column:room", "flake cup:", "cup flakes:cup glass", "specimen jar:specimen jar", "jar brain:jar brain", "plastic pile:", "then mark:")
     s.act([(0.02, "look", jar), (0.04, "face", "determined"), (0.48, "look", sp24), (0.6, "face", "surprised"), (0.82, "look", spoons[1]), (0.88, "look", "lens"), (0.92, "face", "worried")])
-    s.happens("in a bright white museum room two glass jars stand on plinths marked 2016 and 2024, a white plastic spoon inside the see-through pink brain in each, the 2024 spoon bigger; he tips a cup of white flakes into the 2024 jar and its spoon grows bigger still",
-              _meshes(jar) + _meshes(sp24) + _meshes(spoons[1]), 0.14, 0.85, moves=_meshes(jar) + _meshes(sp24))
+    s.happens("in a bright white museum room two glass jars stand on plinths marked 2016 and 2024, each with a see-through pink brain holding a white plastic spoon over a white heap of plastic on its floor; he tips a cup of white flakes into the 2024 jar and its heap rises half again as tall, well above a red mark at the 2016 heap's height",
+              _meshes(jar) + _meshes(pl24) + _meshes(piles[1]), 0.14, 0.85, moves=_meshes(jar) + _meshes(pl24))
     return s.done()
 
 
