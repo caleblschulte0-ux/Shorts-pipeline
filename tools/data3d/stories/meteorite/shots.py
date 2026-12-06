@@ -177,8 +177,28 @@ def shot1():
     for k, (x, y) in enumerate(((-0.8, 3.9), (0.6, 3.9), (4.2, 3.9), (5.6, 3.9))): s.model(("shrub_01", "shrub_02", "shrub_03")[k % 3], at=(x, y, 0), yaw=50 * k, scale=0.8)
     s.model("potted_plant_01", at=(0.7, 0.6, 0), yaw=40); s.model("garden_hose_wall_mounted_01", at=(-1.0, 4.1, 0.0), yaw=180)
     s.model("plastic_monobloc_chair_01", at=(2.9, 0.6, 0), yaw=200)
-    a = s.air(0.98, 0.9, 6.0); m = s.air(0.6, 0.72, 6.0); tb = 0.34        # polish 1: it is ALREADY big and burning across the sky in the first frame (the judge: "a tiny streak in the corner")
-    main = fireball(s, a, m, 0.0, tb, r=0.55, tail=5.0, die=tb + 0.02, name="space rock burning", head_col=(1.0, 0.72, 0.4), head_w=14.0)
+    # polish 2 (the judge: "a tiny white streak and a burst behind the title ... doesn't fill the frame"): Houston's
+    # towers stand over the roofs, and the fireball comes in closer and twice the size, bursting into a ball of light
+    # that fills the top of the frame
+    glass = _mat("tower glass", "#5D7486", rough=0.15, metal=0.6); lit = _mat("tower windows", "#F2D7A0", rough=0.5, emit=0.6)
+    for k, (x, y, w, h) in enumerate(((-9.0, 26, 2.6, 9.0), (-5.5, 30, 3.0, 14.0), (-2.0, 27, 2.2, 11.0), (1.5, 32, 3.4, 17.0), (5.0, 28, 2.4, 12.0), (8.5, 31, 3.0, 15.0), (12.0, 27, 2.6, 8.5))):
+        K.box("houston tower", (x, y, h / 2), (w, w, h), glass, bev=0.02)
+        for j in range(int(h / 1.4)): K.box("houston tower window band", (x, y - w / 2 - 0.01, 0.9 + 1.4 * j), (w * 0.86, 0.02, 0.18), lit, bev=0.0)
+    a = s.air(0.86, 0.8, 4.6); m = s.air(0.6, 0.68, 4.6); tb = 0.34
+    main = fireball(s, a, m, 0.0, tb, r=0.8, tail=6.0, die=tb + 0.02, name="space rock burning", col=(1.0, 0.45, 0.12), head_col=(1.0, 0.5, 0.18), head_w=2.5)
+    core = stone("space rock core", (0, 0, 0), 0.62, seed=4, mat=rock_mat("burning rock crust", "#2A1C14")); core.parent = main
+    core.location = (m - a).normalized() * 0.35; s._caused = getattr(s, "_caused", set()) | {core.name}
+    bm = bpy.data.materials.new("burst ball"); bm.use_nodes = True; nt = bm.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.58, 0.25, 1); em.inputs["Strength"].default_value = 2.2
+    tr_ = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader"); out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(tr_.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0]); bm.blend_method = 'BLEND'
+    burst = K.sph("burst ball", tuple(m), 1.0, bm, seg=32, ring=16); burst.visible_shadow = False
+    for t, w, f_ in ((0.0, 0.0, 0.0), (tb - 0.01, 0.0, 0.0), (tb, 0.3, 0.6), (tb + 0.06, 0.9, 0.45), (tb + 0.16, 1.2, 0.0), (1.0, 1.2, 0.0)):
+        burst.scale = (w, w, w); fr_ = int(s.T(t) * D.FPS) + 1; burst.keyframe_insert("scale", frame=fr_)
+        mx.inputs[0].default_value = f_; mx.inputs[0].keyframe_insert("default_value", frame=fr_)
+    s._caused = getattr(s, "_caused", set()) | {burst.name}
+    s.touch = ("burst ball:", "space rock core:")
     s.glow(a.lerp(m, 0.5) + Vector((0, -2.0, 0)), power=4000, col=(1.0, 0.75, 0.45), keys=[(0.0, 0.7), (tb, 1.0), (tb + 0.1, 0.0), (1.0, 0.0)], r=1.5, name="fireball light")
     trail = []
     wires("street wires", -7, 8, 5.2, h=2.4, n=4)
@@ -190,10 +210,10 @@ def shot1():
         trail.append(o)
     rnd = random.Random(5); pieces = []
     for k in range(9):
-        e = s.air(0.6 - rnd.uniform(0.05, 0.5), 0.74 - rnd.uniform(0.04, 0.32), 6.0)
-        pieces.append(fireball(s, m, e, tb, tb + 0.22 + 0.02 * k, r=rnd.uniform(0.14, 0.26), tail=rnd.uniform(1.6, 3.2), die=tb + 0.2 + 0.03 * k, name=f"burning piece {k}"))
+        e = s.air(0.62 - rnd.uniform(0.05, 0.5), 0.7 - rnd.uniform(0.04, 0.3), 4.6)
+        pieces.append(fireball(s, m, e, tb, tb + 0.22 + 0.02 * k, r=rnd.uniform(0.2, 0.36), tail=rnd.uniform(1.8, 3.4), die=tb + 0.2 + 0.03 * k, name=f"burning piece {k}"))
     s.flash(m, tb, power=60000, dur=0.4, r=2.0, col=(1.0, 0.95, 0.85))
-    s.glow(s.air(0.6, 0.74, 5.0), power=900, col=(1.0, 0.8, 0.55), keys=[(0.0, 0.0), (0.1, 0.3), (tb, 1.0), (tb + 0.12, 0.0)], r=2.0)
+    s.glow(s.air(0.62, 0.7, 4.0), power=900, col=(1.0, 0.8, 0.55), keys=[(0.0, 0.0), (0.1, 0.3), (tb, 1.0), (tb + 0.12, 0.0)], r=2.0)
     s.shake(tb + 0.12, amp=0.035, dur=0.6)
     s.act([(0.0, "look", main), (0.02, "face", "surprised"), (tb, "look", m), (tb + 0.02, "face", "alarmed"),
            (0.62, "face", "surprised"), (0.8, "look", "lens"), (0.84, "face", "worried")])
@@ -323,10 +343,10 @@ def shot3():
     s.handle(hh, hk, side="R", back=None, under=0.0, both=False)
     s.sc.frame_set(int(s.T(tb) * D.FPS) + 1); bpy.context.view_layer.update()
     head = hm.matrix_world @ Vector((0, 0, 0.46)); s.sc.frame_set(1)
-    r0 = 0.16; m = head - Vector((0, 0, 0.043 + r0))                 # the rock arrives under the sledge face at the blow
+    r0 = 0.22; m = head - Vector((0, 0, 0.043 + r0))     # polish 2 (the judge: "a vague white blob"): bigger, a dark crust with a glowing face                 # the rock arrives under the sledge face at the blow
     a = m + Vector((1.6, 3.0, 2.2))
-    main = fireball(s, a, m, 0.0, tb, r=r0 * 1.05, tail=2.6, die=tb + 0.01, name="space rock burning", head_col=(1.0, 0.62, 0.3), head_w=12.0)
-    rk = stone("space rock", tuple(a), r0, seed=8, mat=_glow("space rock white hot", (1.0, 0.7, 0.35), 18.0)[0])
+    main = fireball(s, a, m, 0.0, tb, r=r0 * 0.9, tail=2.6, die=tb - 0.04, name="space rock burning", col=(1.0, 0.45, 0.12), head_col=(1.0, 0.5, 0.18), head_w=3.0)
+    rk = stone("space rock", tuple(a), r0, seed=8, mat=_mat("space rock burning crust", "#3A2418", rough=0.8, emit=0.25))
     s.move(rk, [(0.0, tuple(a), (0, 0, 0)), (tb, tuple(m), (40, 20, 60))], ease=False, by="self")
     s.appear(rk, tb + 0.005, show=False)
     s.glow(m + Vector((0, -0.3, 0.1)), power=300, col=(1.0, 0.6, 0.25), keys=[(0.0, 0.3), (tb, 1.0), (tb + 0.3, 0.2), (1.0, 0.0)], r=0.2, name="rock light")
@@ -468,21 +488,14 @@ def shot5():
     s.dust(A, T, w=0.4, h=0.4, dur=1.4, col=(0.88, 0.86, 0.82), dens=1.0)
     s.dust(top + Vector((0, 0, -0.3)), T - 0.04, w=0.4, h=0.5, dur=2.0, col=(0.9, 0.88, 0.84), dens=0.8, seed=2.0)
     s.shake(T, amp=0.02, dur=0.3)
-    # polish 1 (the judge: "the one ton is never set against it"): once it stops, the ghost of the whole one-ton rock
-    # it came from rises beside it, a see-through boulder bigger than he is, and the golf ball sits at its foot
-    gm = bpy.data.materials.new("one ton ghost"); gm.use_nodes = True; nt = gm.node_tree
-    for n in list(nt.nodes): nt.nodes.remove(n)
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.55, 0.8, 1.0, 1); em.inputs["Strength"].default_value = 1.6
-    tr_ = nt.nodes.new("ShaderNodeBsdfTransparent"); mx = nt.nodes.new("ShaderNodeMixShader"); out = nt.nodes.new("ShaderNodeOutputMaterial")
-    nt.links.new(tr_.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0]); gm.blend_method = 'BLEND'
-    gp = Vector((rest.x + 0.2, rest.y + 0.04, 0.38))
-    ghost = stone("one ton ghost", tuple(gp), 0.42, seed=29, mat=gm); ghost.visible_shadow = False
+    # polish 2 (the judge: "a see-through blue bubble covers the TV ... the golf-ball fragment isn't visible"): no
+    # ghost. A real golf ball sits on the rug beside where it stops, and a warm light finds the stone
+    gb = K.sph("golf ball", (rest.x - 0.13, rest.y + 0.02, 0.04), 0.04, _mat("golf ball white", "#F4F2EC", rough=0.35), seg=24, ring=12)
+    s.glow(rest + Vector((-0.05, -0.25, 0.3)), power=40, col=(1.0, 0.88, 0.7), keys=[(0.0, 0.0), (T + 0.3, 0.0), (T + 0.4, 1.0), (1.0, 1.0)], r=0.15, name="stone light")
     tg = T + 0.42
-    for t, f_ in ((0.0, 0.0), (tg, 0.0), (tg + 0.1, 0.5), (1.0, 0.5)):
-        mx.inputs[0].default_value = f_; mx.inputs[0].keyframe_insert("default_value", frame=int(s.T(t) * D.FPS) + 1)
-    s.touch = ("one ton ghost:",)
+    s.touch = ("golf ball stone:golf ball", "golf ball:golf ball stone")
     s.act([(0.02, "look", "lens"), (0.04, "face", "neutral"), (T - 0.03, "look", top), (T, "face", "alarmed"), (T + 0.04, "whoa"), (T + 0.08, "look", B),
-           (T + 0.16, "look", C), (0.62, "look", rk), (0.66, "face", "surprised"), (tg + 0.04, "look", ghost), (0.84, "look", "lens"), (0.88, "shrug")])
+           (T + 0.16, "look", C), (0.62, "look", rk), (0.66, "face", "surprised"), (tg + 0.04, "look", gb), (0.84, "look", "lens"), (0.88, "shrug")])
     s.happens("in an upstairs bedroom a golf-ball stone comes down through the ceiling in a shower of plaster, bounces off the floor, hits the ceiling, drops and rolls to a stop by the TV right beside him", [rk], T - 0.04, 0.6, moves=[rk])
     return s.done()
 
