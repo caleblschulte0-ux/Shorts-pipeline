@@ -33,10 +33,10 @@ def test_history_and_repeats_are_refused():
 
 
 def test_code_decides_from_the_strangers_numbers():
-    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol", "learn": 8, "rare": 8, "mine": 7},
-                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this", "learn": 8, "rare": 8, "mine": 7},
-                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": "", "learn": 8, "rare": 8, "mine": 7},
-                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow", "learn": 8, "rare": 8, "mine": 7},
+    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol", "learn": 8, "rare": 8, "mine": 7, "why_score": 8},
+                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this", "learn": 8, "rare": 8, "mine": 7, "why_score": 8},
+                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": "", "learn": 8, "rare": 8, "mine": 7, "why_score": 8},
+                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow", "learn": 8, "rare": 8, "mine": 7, "why_score": 8},
                        {"id": "zz", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "x", "learn": 8}]}
     d = pick.decide(batch(10), raw)
     assert d["ok"] and d["pick"] == "c2" and d["order"] == ["c2"]          # "so what", nothing to send, under 7, not a candidate: all out
@@ -74,3 +74,23 @@ def test_a_second_batch_the_same_day_keeps_the_first_batchs_picks_valid():
         assert pick.check(sc, used) == [], slug
     sc = json.loads((ROOT / "tools/data3d/stories/yellowstone/script.json").read_text()); sc["pick"] = dict(sc["pick"], id="never_ranked")
     assert pick.check(sc, used)
+
+
+def test_from_why_since_a_topic_is_a_why_about_a_thing_you_can_see_changing():
+    """operator, 2026-12-06: "why is hail getting bigger? That's a good idea" and the car-key batch "all bad"."""
+    doc = {"date": pick.WHY_SINCE, "candidates": [{"id": "hail"}, {"id": "keys"}]}
+    base = {"stop": 9, "send": 9, "so_what": False, "message_to_friend": "look", "learn": 8, "rare": 8, "pictures": 8}
+    raw = {"ranking": [dict(base, id="keys", mine=9, why_score=2), dict(base, id="hail", mine=2, why_score=9)]}
+    res = pick.decide(doc, raw)
+    assert res["order"] == ["hail"]                     # MINE no longer refuses; WHY does
+    old = pick.decide({"date": "2026-12-06", "candidates": doc["candidates"]}, raw)
+    assert old["order"] == ["keys"]                     # earlier batches judged as they were
+
+
+def test_the_question_starts_with_why_or_how_and_the_seeds_reach_the_stranger():
+    c = {"id": "x", "question": "What did thieves steal?"}
+    doc = {"date": pick.WHY_SINCE, "candidates": [c]}
+    assert any("Why or How" in p for p in pick.problems(doc, {"stories": []}))
+    s = pick.seeds()
+    assert "hailstones" in s and "car without the key" in s
+    assert "{seeds}" in pick.PROMPT

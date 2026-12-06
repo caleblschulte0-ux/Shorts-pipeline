@@ -37,6 +37,14 @@ else. The channel's best numbers (saffron, bananas, the $25M fake call, lightnin
 far-off spectacles (Grindavik's lava walls 127 views, the flipped jet 1) flopped. From MINE_SINCE the stranger scores
 MINE, "does this touch MY life: my money, my food, my phone, my home, my family, my safety?", and code refuses a topic
 under MIN_MINE however rare or spectacular it is.
+
+WHY (operator, 2026-12-06, of a batch of "your own life" ideas, car-key theft first: "Those are all bad. Like the idea
+you had the other day, why is hail getting bigger? That's a good idea. There's plastic in your brain"; then "we should
+be able to pick thousands of topics", and "Sure" to fifteen more in that shape, `topic_seeds.json`). The channel's
+topic is a WHY about a real, physical thing you can SEE getting bigger, stranger or worse, answered by science. From
+WHY_SINCE every `question` starts with Why or How, the stranger scores WHY, and code refuses a topic under MIN_WHY.
+MINE stops being a floor then: the pattern it taught (car keys, bills, scams) is the one the operator threw out; it is
+still scored, as a tie-break the stranger weighs.
 """
 import datetime, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -53,6 +61,9 @@ RARE_SINCE = "2026-12-06"                                  # batches from here o
 MIN_RARE = 7                                               # the stranger's 0-10 for "I have never seen this kind of thing happen"
 MINE_SINCE = "2026-12-06"                                  # batches from here on are asked whether it touches the viewer (operator 2026-12-05)
 MIN_MINE = 6                                               # the stranger's 0-10 for "this is about my own life"
+WHY_SINCE = "2026-12-07"                                   # batches from here on are a WHY about a visible thing changing (operator 2026-12-06)
+MIN_WHY = 7                                                # the stranger's 0-10 for "a real thing I could see is changing, and now I know why"
+SEEDS = Path(__file__).parent / "topic_seeds.json"         # the operator's own yes and no, shown to the writer and the stranger
 MIN_PICTURES = 6                                           # the stranger's 0-10 for "are these five different things to watch"
 SINCE = "2026-12-01"                                       # stories delivered before the pick existed are not asked for one
 
@@ -66,13 +77,14 @@ Judge each as that stranger, honestly and harshly. Most videos get scrolled past
 - SO WHAT: after the first line, could a viewer say "so what"? A curiosity about an object, a plant, an animal or a place with nothing at stake for a person gets a low score however odd it is.
 - LEARN: when it ends, do you know something TRUE about how the world works that you did not know, with a real number you could repeat to a friend, and do you know who, what, when, where and why? Or did you just watch some people do something? Score 0-10; a news story about strangers or a stunt with nothing to understand gets 3 or less, however wild.
 - MINE: does this touch YOUR life: your money, your food, your phone, your home, your family, your safety, something you will run into? A freak event that happened to strangers far away (a city sinking, a meteorite, a geyser blast, a ship in a garden) gets 3 or less however spectacular it is. Only a thing you could feel the next time you shop, eat, drive, answer the phone or pay a bill scores 6 or more.
-- RARE: have you seen this KIND of thing before, in the news or in your own life? A car hitting a bump, a road crack, a crash, a storm knocking down trees, a fire, a flood, a robbery: things that happen all the time get 3 or less, however well the video explains them and however big the number. Only a thing that almost never happens, or that you did not know could happen at all, scores 7 or more.
+- WHY: is this a WHY about a real, physical thing you could see with your own eyes getting bigger, stranger or worse (hailstones the size of softballs, plastic in human brains, turbulence on planes), and do you learn the science of why? Score 0-10. A scam, a price, a tip, a gadget, a crime or a one-off stunt gets 3 or less however useful it is.
+{seeds}- RARE: have you seen this KIND of thing before, in the news or in your own life? A car hitting a bump, a road crack, a crash, a storm knocking down trees, a fire, a flood, a robbery: things that happen all the time get 3 or less, however well the video explains them and however big the number. Only a thing that almost never happens, or that you did not know could happen at all, scores 7 or more.
 {evidence}
 THE VIDEOS:
 {items}
 
 Return ONLY a JSON object:
-{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "learn": 0-10, "rare": 0-10, "mine": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
+{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "learn": 0-10, "rare": 0-10, "mine": 0-10, "why_score": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
  "none_good_enough": true|false,
  "note": "<one sentence on what the batch lacks, if anything>"}}"""
 
@@ -93,6 +105,8 @@ def problems(doc, used):
         stakes = GROUNDED_STAKES if grounded else STAKES
         if c.get("stake") not in stakes: out.append(f"{i}: stake must be one of {stakes}, not {c.get('stake')!r}")
         if grounded: out += grounded_problems(c)
+        if str(doc.get("date", "")) >= WHY_SINCE and not re.match(r"(why|how)\b", str(c.get("question", "")).strip(), re.I):
+            out.append(f"{i}: the `question` starts with Why or How about a thing you can see changing, e.g. \"Why are hailstones getting bigger?\"")
         if not c.get("sources"): out.append(f"{i}: no source")
         if str(doc.get("date", "")) >= BEATS_SINCE:
             bs = [str(b).strip() for b in c.get("beats") or [] if str(b).strip()]
@@ -119,6 +133,16 @@ def grounded_problems(c):
     miss = [k for k in W5 if not str(w.get(k, "")).strip()]
     if miss: out.append(f"{i}: `w5` is missing {', '.join(miss)}: a viewer must never ask who, what, when, where or why")
     return out
+
+
+def seeds(path=SEEDS):
+    """the operator's own verdicts on topics, for calibration"""
+    try:
+        d = json.loads(Path(path).read_text())
+    except Exception:
+        return ""
+    good = "; ".join(d.get("good") or []); bad = "; ".join(d.get("bad") or [])
+    return (f"  For calibration, topics the owner liked: {good}.\n" if good else "") + (f"  Topics the owner threw out: {bad}.\n" if bad else "")
 
 
 def evidence(path):
@@ -151,7 +175,7 @@ def rank(doc, ev=""):
                       + (f"\n  it answers: {c['question']}" if c.get("question") else "")
                       + (f"\n  the fact it teaches: {c['data'].get('finding')} ({c['data'].get('publisher')})" if isinstance(c.get("data"), dict) else "") + "".join(f"\n  picture {k + 1}: {b}" for k, b in enumerate(c.get("beats") or [])) for c in cs)
     if not shutil.which("claude"): raise RuntimeError("claude CLI not installed")
-    proc = subprocess.run(["claude", "-p", PROMPT.format(n=len(cs), items=items, evidence=ev), "--model", os.environ.get("SHOWRUNNER_MODEL", "opus"), "--output-format", "text"], capture_output=True, text=True, timeout=420)
+    proc = subprocess.run(["claude", "-p", PROMPT.format(n=len(cs), items=items, evidence=ev, seeds=seeds()), "--model", os.environ.get("SHOWRUNNER_MODEL", "opus"), "--output-format", "text"], capture_output=True, text=True, timeout=420)
     if proc.returncode != 0: raise RuntimeError(f"claude CLI rc={proc.returncode}: {(proc.stderr or proc.stdout)[:200]}")
     return _json(proc.stdout or "")
 
@@ -170,9 +194,13 @@ def decide(doc, raw):
     for r in rows: r["everyday"] = rare and int(r.get("rare") or 0) < MIN_RARE            # "things ramp trucks all the time": not picked
     mine = str(doc.get("date", "")) >= MINE_SINCE
     for r in rows: r["far_off"] = mine and int(r.get("mine") or 0) < MIN_MINE             # "these topics suck": a stranger's freak event, not picked
-    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and not r["shallow"] and not r["everyday"] and not r["far_off"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
+    why = str(doc.get("date", "")) >= WHY_SINCE
+    for r in rows:
+        r["not_why"] = why and int(r.get("why_score") or 0) < MIN_WHY                   # "why is hail getting bigger? That's a good idea"
+        if why: r["far_off"] = False                                                   # MINE taught car keys and scams: scored, no longer a floor
+    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and not r["shallow"] and not r["everyday"] and not r["far_off"] and not r["not_why"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
     return {"ok": bool(ok), "pick": ok[0]["id"] if ok else None, "order": [r["id"] for r in ok], "ranking": rows,
-            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', nothing to send, nothing learned, an everyday thing, or nothing to do with the viewer's own life): write a new batch with real stakes"}
+            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', nothing to send, nothing learned, an everyday thing, nothing to do with the viewer's own life, or not a why about a thing you can see changing): write a new batch with real stakes"}
 
 
 def check(script, used):
