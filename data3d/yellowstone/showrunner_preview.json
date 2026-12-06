@@ -1,42 +1,40 @@
 {
-  "score": 70,
+  "score": 61,
   "verdict": "block",
   "dimensions": {
-    "hook": 4,
-    "data_demo": 3,
+    "hook": 3,
+    "data_demo": 2,
     "mascot": 2,
     "craft": 2,
     "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [
-    "decorative_mascot: Data stands in one spot with an arm out in hook@0.3 through seg0:end, again through seg1:start-end, and at payoff@-1.8/-0.4 (only his face and head angle change). He causes something only in seg2, where he works the pump."
-  ],
+  "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is the same lit 3D Yellowstone set: pool, boardwalk, pines, tourists, bathtub prop. No stock photos or cutouts."
+      "evidence": "All frames are the channel's own 3D scene: pool, boardwalk, pines, tourists, bathtub (seg2:mid). Nothing is stock or AI."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "Data stands in one spot with an arm out in hook@0.3 through seg0:end, again through seg1:start-end, and at payoff@-1.8/-0.4 (only his face and head angle change). He causes something only in seg2, where he works the pump."
+      "present": false,
+      "evidence": "In seg2:start through seg2:mid Data works a pump and the bathtub fills with steam, so he causes something. But in seg0 and seg1 he only stands beside the pool or holds a phone."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a plain background. Every beat is a staged 3D scene."
+      "evidence": "No beat is a number on a plain background. Every beat is a scene (seg0:mid blast, seg1:start cutaway, seg2:mid bathtub)."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Code measured longest_static_s=0.0. Seg1:start to seg1:end looks almost the same picture (only Data's head moves), but it lasts about 3.3s, under the 4s limit."
+      "evidence": "Code measured a longest static run of 0.0s. Still, seg1:start, seg1:mid and seg1:end are almost the same picture; only Data's head tilts, and the cracks and lid never change."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is filled with sky, trees, ground and props. dark_fraction=0.0."
+      "evidence": "Dark fraction is 0.0, and every frame is filled with trees, ground and pool (seg1:mid, payoff@-1.8)."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The captions are large white text with a black outline and read clearly in every frame, e.g. hook@2.2 'A YELLOWSTONE HOT' and payoff@-1.8 'BOARDWALK. WOULD YOU'. Nothing is cut off or covered."
+      "evidence": "Captions are white with dark outlines and readable. In seg0:start the 'BASIN BOARDWALK AND' line clips Data's arm a little but can still be read."
     }
   },
   "motion": {
@@ -47,16 +45,16 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.317,
-    "effective_fps": 16.4,
+    "duplicate_ratio": 0.321,
+    "effective_fps": 16.3,
     "max_dup_run": 20,
     "measured": true,
-    "frozen_ratio": 0.05,
-    "frozen_fps": 22.8,
-    "max_frozen_run": 10,
+    "frozen_ratio": 0.055,
+    "frozen_fps": 22.7,
+    "max_frozen_run": 12,
     "judder_ratio": 0.003,
     "judder_fps": 23.9,
-    "held_s": 5.42,
+    "held_s": 5.58,
     "max_dup_at_s": 27.25,
     "duration_s": 32.46
   },
@@ -65,51 +63,44 @@
     "id": "seg1",
     "index": 1,
     "failure_class": "static_explanation_no_cause",
-    "visible_evidence": "From seg1:start to seg1:end the picture is the same cutaway under the pool with blue crack lines, and Data stands at the left edge looking at it. The narration says 'minerals can seal it in like a lid on a pot', but no lid ever forms and no pressure builds on screen.",
-    "root_cause": "The scene draws the plumbing once and holds it. The mechanism in the narration (minerals closing the cracks, a lid over trapped boiling water) is never animated, and Data has no job in the scene.",
-    "repair_goal": "Animate the mineral lid forming: Data spreads or troweling mineral crust over the glowing cracks, the crust closes over the cutaway, and the water under it visibly bubbles and swells against the lid by the end of the beat. That sets up seg2's pump and cracking lid."
+    "visible_evidence": "seg1:start, seg1:mid and seg1:end show the same cutaway: a pool with glowing blue cracks and Data leaning at its edge. No mineral lid ever forms and no pressure builds.",
+    "root_cause": "The narration says minerals seal near-boiling water in like a lid on a pot, but nothing in the scene does it. Data has no act and the cracks never change.",
+    "repair_goal": "Have Data do the sealing himself, for example troweling a mineral crust over the glowing cracks in one arc, so the lid visibly closes. The water under it should brighten or bubble as it is trapped, so the 'lid on a pot' idea is seen."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 3,
+      "bespoke": 2,
       "proves_claim": 2,
-      "note": "The scene is made of the event itself: the real pool blasting rock and steam over the boardwalk. The distance claim ('farther than a football field') is not shown to scale."
+      "note": "Real blast at the real basin, with rocks flying and a tourist nearby. The 'farther than a football field' scale is never shown, and Data only watches."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 1,
-      "note": "The cutaway of cracks under the pool is a real invented form for this story, but the sealing 'lid' and the trapped pressure are never shown."
+      "note": "The cutaway of glowing cracks under the pool is a good idea, but no lid or seal is ever drawn and nothing changes across the beat."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Data pumps and a bathtub fills with billowing steam beside the pool, so the cup-to-bathtub expansion reads. The bathtub is a generic container next to the spring, not part of it."
-    },
-    {
-      "id": "closing",
-      "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "Broken railing and a grey crater show the wreck, but nothing shows the June 2026 repeat blast or the cracks sealing back over."
+      "note": "Data pumps and a bathtub swells with steam, so he is the cause. The 'cup' half of cup to bathtub never appears, so the ratio isn't seen."
     }
   ],
-  "one_line": "A strong explosion hook and a good pump-and-steam beat, but seg1 is a held cutaway with no lid and Data stands and points in most of the video.",
+  "one_line": "Strong 3D setting and a good hook blast, but the middle beat is a still cutaway with no lid, and Data only causes anything in one beat.",
   "problems": [
-    "seg1: the cutaway holds almost the same picture for about 3s; the mineral 'lid' the narration describes never appears",
-    "hook/seg0: Data stands at the left edge pointing while the blast happens; he is not part of the action",
-    "Closing: Data is static at the railing; the 'blew again in June 2026' twist has no picture",
-    "seg0: the 'farther than a football field' distance has no scale on screen"
+    "seg1: the mineral lid and pressure build are never shown, and the cutaway barely changes across the beat",
+    "seg0: Data stands holding a phone while the blast happens, with no bit of his own",
+    "seg2: there is no cup, so 'cup to bathtub' expansion is only half shown",
+    "payoff: the closing is a static damaged rail with Data pointing; the June 2026 re-eruption is not shown"
   ],
   "fixes": [
-    "seg1: animate a mineral crust sealing over the cracks (Data applying it), with pressure bubbling and swelling under it",
-    "seg0: have Data duck, run or shield himself from the falling rock, reacting physically to the blast",
-    "Closing: show the crust re-forming, then a second small burst beside the wrecked boardwalk, with Data backing off the boards",
-    "seg0: mark the throw distance against a football-field length along the boardwalk"
+    "seg1: Data seals the cracks with a trowel of mineral crust, and the trapped water glows hotter under it",
+    "seg2: start with a small cup of water at the pump end and have it swell into the bathtub of steam",
+    "seg0: Data shields a tourist or steadies the boardwalk as rocks fly, then a distance marker shows 'past a football field'",
+    "closing: the crust re-seals, then a second puff erupts beside the wrecked boardwalk to land the 'blew again' payoff"
   ]
 }

@@ -1,10 +1,10 @@
 {
   "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "seg1: animate a mineral crust sealing over the cracks (Data applying it), with pressure bubbling and swelling under it",
-    "seg0: have Data duck, run or shield himself from the falling rock, reacting physically to the blast",
-    "Closing: show the crust re-forming, then a second small burst beside the wrecked boardwalk, with Data backing off the boards",
-    "seg0: mark the throw distance against a football-field length along the boardwalk"
+    "seg1: Data seals the cracks with a trowel of mineral crust, and the trapped water glows hotter under it",
+    "seg2: start with a small cup of water at the pump end and have it swell into the bathtub of steam",
+    "seg0: Data shields a tourist or steadies the boardwalk as rocks fly, then a distance marker shows 'past a football field'",
+    "closing: the crust re-seals, then a second puff erupts beside the wrecked boardwalk to land the 'blew again' payoff"
   ]
 }
