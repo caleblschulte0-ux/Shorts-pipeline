@@ -1,0 +1,694 @@
+{
+ "date": "2026-12-06",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Jalen Brunson",
+   "why": "A household-name star defends Wemby and the Spurs' emotions after the WCF, candid and about another named star.",
+   "post_title": "Jalen Brunson defends Victor Wembanyama and the Spurs being emotional after beating the Thunder in the WCF",
+   "upvotes": 2701,
+   "url": "https://streamable.com/im73ac",
+   "topic": "https://www.reddit.com/r/nba/comments/1yc0i1w/jalen_brunson_defends_victor_wembanyama_and_the",
+   "title": "Jalen Brunson Says Wemby And The Spurs Thought It Was Over After Beating The Thunder",
+   "hook": "Brunson on Wemby's emotional Spurs",
+   "ledger": {
+    "moves": [
+     "zoom@0.3"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "facecam_gameplay",
+     "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible",
+     "shots": [
+      {
+       "mode": "stacked",
+       "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.292
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Victor Wembanyama Spurs@5.51",
+     "Victor Wembanyama@18.09",
+     "New York Knicks sweep@40.09"
+    ],
+    "cut_in_s": 20.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A letterboxed podcast clip that opens on the host's 'RIGHT?' and shows the Spurs celebration only as a crop with half a face cut off.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A letterboxed podcast clip that opens on the host's 'RIGHT?' and shows the Spurs celebration only as a crop with half a face cut off."
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron pays a personal tribute to Warren Buffett, talking about the man who shaped his business career.",
+   "post_title": "LeBron James pays tribute to Warren Buffett. \u201cOne of the best men that I\u2019ve ever met in that field. \u2026 He definitely put me in the right position as far as to be able to create something that can last ",
+   "upvotes": 3400,
+   "url": "https://streamable.com/ida0d6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one",
+   "title": "LeBron James Pays Tribute To Warren Buffett After His Passing",
+   "hook": "LeBron pays tribute to Warren Buffett",
+   "ledger": {
+    "moves": [
+     "sad@0.3(silent)"
+    ],
+    "mood": "sad",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 38.57,
+       "reason": "the framer: LeBron's face in the beanie and hoodie, speaking, fills columns 5-7 (hat and beard edges stay whole).",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "LeBron James@22.77"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Amon-Ra St. Brown",
+   "why": "He compares the Lions' loss to the Bears with how Josh Allen feels against the Chiefs, a candid line about another star.",
+   "post_title": "[Highlight] Amon-Ra St. Brown On Loss to Bears: \"I kind of feel like this is how Josh Allen feels a lot of time when he's playing against the Chiefs, like, you gave them the ball last, and it's GGs...",
+   "upvotes": 1517,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydq5rl/highlight_amonra_st_brown_on_loss_to_bears_i_kind/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydq5rl/highlight_amonra_st_brown_on_loss_to_bears_i_kind",
+   "skipped": "same story (brain): repeats \"Tom Brady Can't Believe The Call On This Goff Throw\" (2026-10-28, https://youtube.com/shorts/0FOsYi6C1sU)"
+  },
+  {
+   "sub": "nba",
+   "who": "Karl-Anthony Towns",
+   "why": "A high school freshman interviews his idol Kevin Durant, and the kid's nerves and Durant's reaction carry it.",
+   "post_title": "A high school freshman Karl Anthony Towns interviewing his idol Kevin Durant (2012)",
+   "upvotes": 2774,
+   "url": "https://streamable.com/n7bbo1",
+   "topic": "https://www.reddit.com/r/nba/comments/1yc07ny/a_high_school_freshman_karl_anthony_towns",
+   "title": "Karl-Anthony Towns At 15 Interviews His Idol Kevin Durant And Asks One Telling Question",
+   "hook": "Freshman Karl-Anthony Towns interviews Kevin Durant \ud83c\udfc0",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.73,
+       "reason": "the framer: Karl-Anthony Towns centered, face whole at columns 4-6, with the mic and jacket below.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.73,
+       "t1": 17.07,
+       "reason": "the framer: Towns (cols 2-4) and Kevin Durant (cols 8-9, face at the right edge) are about six columns apart, so a tall crop cannot hold both. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "nba",
+   "who": "Jusuf Nurkic",
+   "why": "The Warriors broadcaster breaks down live as Nurkic does the night night celebration.",
+   "post_title": "[Lowlight] Warriors broadcaster immediately breaking down as Nurkic hits the \"night night\" celerbration: \u201cAre you allowed to do a night-night with 4 wins\u201d",
+   "upvotes": 2749,
+   "url": "https://streamable.com/56d5z9",
+   "topic": "https://www.reddit.com/r/nba/comments/1yavy81/lowlight_warriors_broadcaster_immediately",
+   "title": "Jusuf Nurkic Hits The Steph Curry Night Night And The Warriors Booth Loses It",
+   "hook": "Nurkic does the night night on Steph \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@11.91"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "10 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.05,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.05,
+       "t1": 7.54,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.54,
+       "t1": 8.17,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.17,
+       "t1": 10.77,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.77,
+       "t1": 12.54,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        144,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.54,
+       "t1": 13.14,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        584,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.14,
+       "t1": 14.19,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.19,
+       "t1": 22.55,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.55,
+       "t1": 27.37,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.37,
+       "t1": 28.13,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        34,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.052,
+      0.0,
+      0.052,
+      0.0,
+      0.052
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.415,
+       0.773
+      ],
+      [
+       0.034,
+       0.568
+      ],
+      [
+       0.0,
+       0.885
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is blocked by a jacket, and the clip ends on an unrelated sleeping-fan meme.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is blocked by a jacket, and the clip ends on an unrelated sleeping-fan meme."
+  },
+  {
+   "sub": "nfl",
+   "who": "Amon-Ra St. Brown",
+   "why": "A rookie wins it for the winless Lions and new coach Dan Campbell.",
+   "post_title": "[Highlight] 5 Years Ago Today, the 0-10-1 Lions Defeated the Minnesota Vikings When Rookie Amon-Ra St. Brown Caught the Game-Winner, Giving the Rookies & Their New HC Dan Campbell a Win",
+   "upvotes": 1542,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydqbsl/highlight_5_years_ago_today_the_0101_lions/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydqbsl/highlight_5_years_ago_today_the_0101_lions",
+   "title": "Amon-Ra St. Brown Catches The Game-Winner And The 0-10-1 Lions Go Nuts",
+   "hook": "Rookie Amon-Ra wins it for the Lions \ud83d\udd25",
+   "ledger": {
+    "moves": [
+     "whoa@7.4"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "15 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.33,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.33,
+       "t1": 7.73,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.73,
+       "t1": 11.6,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.6,
+       "t1": 13.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.97,
+       "t1": 15.53,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        0,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.53,
+       "t1": 20.37,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.37,
+       "t1": 22.47,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.47,
+       "t1": 25.87,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.87,
+       "t1": 27.53,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.53,
+       "t1": 31.6,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 31.6,
+       "t1": 34.87,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        428,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 34.87,
+       "t1": 40.5,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 40.5,
+       "t1": 43.83,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 43.83,
+       "t1": 47.23,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 47.23,
+       "t1": 53.2,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.205,
+      0.69,
+      0.323,
+      0.436,
+      0.264
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.544,
+       0.933
+      ],
+      [
+       0.034,
+       0.751
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The moment is real and the celebration footage is good, but the game-winning catch is never shown, and for the last 9 seconds our hook line is stamped on top of the CBS score graphic beneath the source's own captions."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/-r6BDG1Ci4k",
+   "ok": true,
+   "publish_at": "2026-12-06T02:30:00Z",
+   "seconds": 468,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261206-amon-ra-st-brown-catches-the-game-winner-and-the-e16100ad",
+    "tiktok": "queued for 2026-12-06T02:30:00Z"
+   }
+  },
+  {
+   "sub": "sports",
+   "who": "Manchester United fans",
+   "why": "Fans block their own team's vans and the game is delayed with no end in sight.",
+   "post_title": "Manchester United fans stop their team vans from leaving for their game against Coventry, resulting in an indefinite delay of the game",
+   "upvotes": 1300,
+   "url": "https://www.reddit.com/r/sports/comments/1ydj2xt/manchester_united_fans_stop_their_team_vans_from/",
+   "topic": "https://www.reddit.com/r/sports/comments/1ydj2xt/manchester_united_fans_stop_their_team_vans_from",
+   "skipped": "not English (English p=0.17, 63% English words)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Gunnersaurus",
+   "why": "The Arsenal mascot joins the fans in a cheeky chant aimed at Man City.",
+   "post_title": "Gunnersaurus joins Arsenal fans in chanting \"Arsenal win the league and the cheats are going down\"",
+   "upvotes": 2028,
+   "url": "https://www.reddit.com/r/soccer/comments/1y8iahl/gunnersaurus_joins_arsenal_fans_in_chanting/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1y8iahl/gunnersaurus_joins_arsenal_fans_in_chanting",
+   "title": "Gunnersaurus Joins The Arsenal Fans And Belts Out The Chant",
+   "hook": "Gunnersaurus joins the Arsenal fans' chant",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 6.12,
+       "reason": "the framer: Gunnersaurus mascot (green head, red cap, number 9 shirt, raised green arm) is centred in columns 4-6.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.12,
+       "t1": 11.97,
+       "reason": "the framer: Gunnersaurus's green head, red cap and shirt sit in columns 5-7, beside the chanting fans.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "skipped": "too short: the cut runs 11.9s (< 15s)"
+  }
+ ],
+ "already_today": 0,
+ "pool": 133,
+ "already_posted": 9,
+ "refused_before": 12,
+ "shipped": 1
+}
