@@ -3,141 +3,6 @@
     {
       "date": "20261127",
       "dry_run": false,
-      "ts": "2026-11-27T13:16:21+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 140,
-        "with_retention": 107,
-        "with_curve": 15,
-        "fetched_at": "2026-11-27T12:47:18.701442+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261127-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261127-6",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, not the roughly 75% expected. The framing failed a; vision: From about 13s to the end (~11s of a 24.5s clip) the sharp reg",
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "named streamer, funny premise",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 chaos, but half is a static map",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ludwig Gets Dragged Back Into The Chair While Jason Yells Stop \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, not the roughly 75% expected. The framing failed a",
-                "From about 13s to the end (~11s of a 24.5s clip) the sharp region is a static game map with no person or action. The pro",
-                "In the first half, the characters are small and hard to read on a phone. The chair gag is barely visible.",
-                "The hook card text sits over the blurred padding while the real action stays small, so the clip reads as a reposted stre"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 106.8
-        }
-      ]
-    },
-    {
-      "date": "20261127",
-      "dry_run": false,
       "ts": "2026-11-27T19:59:28+00:00",
       "feedback": {
         "snapshot": true,
@@ -6997,6 +6862,304 @@
             }
           },
           "took_s": 203.5
+        }
+      ]
+    },
+    {
+      "date": "20261206",
+      "dry_run": false,
+      "ts": "2026-12-06T14:08:38+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": true,
+        "retention_scope": true,
+        "videos": 144,
+        "with_retention": 93,
+        "with_curve": 15,
+        "fetched_at": "2026-12-06T08:46:10.512668+00:00"
+      },
+      "brain": {
+        "ok": 16,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:lirik": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:moistcr1tikal": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:vedal987": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:sykkuno": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nickmercs": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:alinity": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:squeex": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261206-1",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas height. The renderer did not crop toward the ac; vision: The subject is small in the sharp strip. In the later frames (",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 135,
+                "refused_shown": 13,
+                "scouted": [
+                  {
+                    "premise": "xQc spends a week going after Hasan: first that he can lie freely on air, then how live chat conditions a streamer's beh",
+                    "shape": "multi_stream",
+                    "n": 6
+                  },
+                  {
+                    "premise": "xQc argues GTA 6's design makes players do the wrong things: first locking you into a relationship, then asking you to k",
+                    "shape": "multi_stream",
+                    "n": 2
+                  },
+                  {
+                    "premise": "Ohnepixel's GTA 6 stream goes from a chaotic zap moment early on to him wrecking his car and refusing to pay 6K for the ",
+                    "shape": "one_stream",
+                    "n": 2
+                  }
+                ],
+                "vod_arcs": 306,
+                "moments": 40,
+                "candidates": 503,
+                "pool": 2950,
+                "pool_with_vod": 2079,
+                "arc_sizes": [
+                  3,
+                  6,
+                  2,
+                  2,
+                  6,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:xqc+xqcclips/xqc-xqcclips-about-deal-2026w49",
+                  "outcome": "narrative_failed",
+                  "why": "scores [58, 68, 58] after 2 revision(s) \u2014 @0s missing_context: The opening line ('What would the reaction to that be?') refers to a deal the viewer hasn't been told about. Start on the line that states the $10M Polymarket scenario, or put the setup in the overlay; @10s missing_context: The middle cl"
+                },
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "kaicenat@vod2922436506/kaicenat-about-driv-2026w45",
+                  "outcome": "narrative_failed",
+                  "why": "scores [79, 74, 72] after 2 revision(s) \u2014 @19s missing_context: The 'Kai plays Big Smoke in GTA San Andreas' text is on screen for under 3 seconds and comes after the bit has already started. Move it earlier or hold it longer, so a stranger gets the Big Smoke refe; @22s confusing: The order of event"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "rocket launcher gag, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 rocket launcher blast, visible exp",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Baupenner Finally Gets A Rocket Launcher And Instantly Regrets It"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas height. The renderer did not crop toward the ac",
+                "The subject is small in the sharp strip. In the later frames (7.3s\u201312.9s) the player is tiny and dark, and a streamer fa",
+                "The first frame (0.6s) is nearly black, so the opening shows nothing.",
+                "From 10.7s to 12.9s the frames show a cluttered inventory/menu screen and a dark player, with no clear action."
+              ]
+            },
+            "first_render": {
+              "reframe": "action",
+              "layout": "action",
+              "problems": [
+                "vision: The burned-in German subtitles collide with the hook card text at 3.9s, 5.1s, 6.2s, 7.3s, 8.4s and 12.9s. The two lines ",
+                "vision: The sharp picture is out of focus in the last ~3 seconds (10.7s, 11.8s, 12.9s). The whole frame is blurred, so the endin",
+                "vision: The picture is a thin strip with a tiny subject at 0.6s and 1.7s. The 0.6s frame also has a large empty black band at th",
+                "vision: The hook card stays at the same spot for the whole clip, partly covering the lower picture, and overlaps the in-game sub"
+              ]
+            }
+          },
+          "took_s": 205.1
+        },
+        {
+          "slug": "clip-20261206-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.55,
+              "why": "GTA VI curse reaction likely",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA6 highway crashes, flip; weak reactio",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Montanablack88 Can't Believe What Happens In GTA 6 Right After This \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "Facecam crop clips the top of the Santa hat in the top panel, but the face is fully visible",
+                "Word captions are small and sit in the blurred band; they are legible and don't cover the action"
+              ]
+            }
+          },
+          "took_s": 282.7
+        },
+        {
+          "slug": "clip-20261206-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261206-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }

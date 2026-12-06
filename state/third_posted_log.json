@@ -25389,14 +25389,32 @@
       "ts": "2026-12-06T14:02:32.685763+00:00"
     },
     "clip-20261206-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/montanablack88/clip/TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
-      "story_key": null,
-      "streamer": "montanablack88",
+      "url": "https://youtube.com/shorts/BLyw_No9SKg",
       "title": "Montanablack88 Can't Believe What Happens In GTA 6 Right After This \ud83d\ude33",
       "kind": "twitch_clip",
-      "ts": "2026-12-06T14:08:27.897211+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-06T14:08:38.694576+00:00",
+      "uploaded_at": "2026-12-06T14:08:38.694595+00:00",
+      "publish_at": "2026-12-07T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261206-montanablack88-can-t-believe-what-happens-in-gta-0f534a79",
+        "tiktok": "queued for 2026-12-07T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/montanablack88/clip/TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
+      "streamer": "montanablack88",
+      "series": "chaos",
+      "hook": "Montanablack88 sees GTA 6 for the first time \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1925,
+      "banger": 0.55,
+      "cut": {
+        "start": 7.2,
+        "end": 37.2
+      },
+      "director_cut": true
     }
   }
 }
