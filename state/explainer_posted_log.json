@@ -6091,12 +6091,13 @@
       "duration_s": 41.9
     },
     "yellowstone-hot-spring-exploded-3d": {
-      "claimed_at": "2026-12-06T04:36:03.967285+00:00",
+      "url": "https://youtube.com/shorts/3AbIytMyXQQ",
       "title": "A Yellowstone Hot Spring Exploded Beside Tourists",
+      "at": "2026-12-06T04:36:11.430231+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 32.47
     }
   },
   "uploads": [
@@ -7919,10 +7920,11 @@
       "claimed_at": "2026-12-06T04:36:03.967285+00:00",
       "title": "A Yellowstone Hot Spring Exploded Beside Tourists",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/3AbIytMyXQQ",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "yellowstone-hot-spring-exploded-3d"
+      "slug": "yellowstone-hot-spring-exploded-3d",
+      "at": "2026-12-06T04:36:11.430231+00:00"
     }
   ]
 }
