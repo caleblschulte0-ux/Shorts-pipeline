@@ -1,0 +1,22 @@
+{
+  "schema": "chatgpt-exchange-response/v1",
+  "date": "20261206",
+  "status": "fulfilled",
+  "contract": {
+    "registry_revision": 11,
+    "registry_sha256": "5cbe3c9e2a82c6e65062c34df31a379786a1b4fc781bc64ec36c3a6c9ea9c3a9",
+    "source_commit": "0e44478a7a0f7569ab0a2dd41cc56d0ca96a7fc5",
+    "production_date": "20261206",
+    "bundle_sha256": "2471797d11a2f4ff7a78c930c9f793aa37ed7ad79b069152c33279fe5b8023ab"
+  },
+  "media": [],
+  "packages": [],
+  "authored": [],
+  "authored_explainer": [],
+  "notes": [
+    "The frozen revision-11 contract retires Explainer data_story, sets its target to zero, and defines no active Explainer formats.",
+    "The bundle contains zero media requests; Third clips and Trending sports moments accept no ChatGPT-supplied images.",
+    "The frozen daily contract requires 6 Third-channel clips and 6 Trending sports moments.",
+    "Response and DONE trigger downstream handling but do not prove publication."
+  ]
+}
