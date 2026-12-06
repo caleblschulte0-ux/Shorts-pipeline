@@ -25278,13 +25278,41 @@
       "ts": "2026-12-06T12:40:58.369509+00:00"
     },
     "clip-20261206-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/illojuan/clip/AbnegatePlainCakeThunBeast-j3MTfQwFp6s4RhU_",
-      "story_key": null,
-      "streamer": "illojuan",
+      "url": "https://youtube.com/shorts/5cQQygUPW44",
       "title": "Illojuan Screams Lucia's Name As Something Goes Wrong",
       "kind": "twitch_clip",
-      "ts": "2026-12-06T12:43:13.394482+00:00",
+      "ts": "2026-12-06T12:43:22.335125+00:00",
+      "uploaded_at": "2026-12-06T12:43:22.335135+00:00",
+      "publish_at": "2026-12-06T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261206-illojuan-screams-lucia-s-name-as-something-goes--802ac197",
+        "tiktok": "queued for 2026-12-06T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/illojuan/clip/AbnegatePlainCakeThunBeast-j3MTfQwFp6s4RhU_",
+      "streamer": "illojuan",
+      "series": "chaos",
+      "hook": "illojuan yells for Lucia",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2240,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 6.0
+      },
+      "director_cut": true
+    },
+    "clip-20261206-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/staryuuki/clip/BigAttractivePieSuperVinlin-ibwIpHg43L_q1ETB",
+      "story_key": null,
+      "streamer": "staryuuki",
+      "title": "Staryuuki Stream Gets Interrupted When The Police Show Up \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-06T12:47:27.554184+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
