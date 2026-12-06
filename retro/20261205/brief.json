@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261205",
-  "generated_at": "2026-12-05T23:40:47Z",
+  "generated_at": "2026-12-06T00:38:38Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 72.77,
+          "days": 72.81,
           "samples": 2,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1605,10 +1605,13 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "3c8f15e",
-    "commits_since": "2026-12-04",
+    "head": "f6c129c",
+    "commits_since": "2026-12-05",
     "commit_count": 50,
     "commits": [
+      "f6c129c exchange: phase A bundle for 20261206 [skip ci]",
+      "0e44478 claim: mailbox verdicts 2026-12-05T23:54Z [skip ci]",
+      "c9fe595 retro: brief + triage for 20261205 [skip ci]",
       "3c8f15e claim: mailbox verdicts 2026-12-05T22:27Z [skip ci]",
       "ee02253 watchdog: chatgpt task verdicts 20261205 [skip ci]",
       "cae8cd7 watchdog: chatgpt task verdicts 20261205 [skip ci]",
@@ -1645,10 +1648,7 @@
       "f68846f third: checkpoint posted log (claim upload slot) [skip ci]",
       "ab9b8e0 deadman: repaired 2026-12-05 [skip ci]",
       "fde386a deadman: repaired 2026-12-05 [skip ci]",
-      "d793f4c claim: mailbox verdicts 2026-12-05T12:49Z [skip ci]",
-      "27308a5 daily: 2026-12-05 report + state [skip ci]",
-      "fe0bd5a third: analytics [skip ci]",
-      "221efcb third: update posted log + analytics [skip ci]"
+      "d793f4c claim: mailbox verdicts 2026-12-05T12:49Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
