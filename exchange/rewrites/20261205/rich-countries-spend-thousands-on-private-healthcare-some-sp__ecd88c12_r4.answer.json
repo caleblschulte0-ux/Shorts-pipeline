@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r4",
+  "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
+  "by": "chatgpt",
+  "written_at": "2026-12-06T13:05:00Z",
+  "title": "Private Health Spending Spans Dollars To Thousands",
+  "hook": "Switzerland and Tuvalu sit at opposite ends of private health spending.",
+  "closing": "Where you live radically changes how much private health money is available.",
+  "question": "What drives this spending gap?",
+  "segments": [
+    {
+      "topic": "World Private Health",
+      "say": "Private health spending reached 510 dollars per person worldwide. The average has more than doubled since the series began."
+    },
+    {
+      "topic": "Swiss Private Health",
+      "say": "Switzerland leads at 7,885 dollars per person. The top of the ranking is measured in thousands."
+    },
+    {
+      "topic": "Swiss Spending Rise",
+      "say": "Swiss private spending reached 7,885 dollars per person. It has more than tripled across the series."
+    },
+    {
+      "topic": "U.S. Spending Rise",
+      "say": "United States private spending reached 6,204 dollars per person. Its long rise mirrors Switzerland's direction."
+    },
+    {
+      "topic": "Tuvalu Private Health",
+      "say": "Tuvalu records 1.06 dollars per person. The ranking spans from a single dollar to thousands."
+    }
+  ]
+}
