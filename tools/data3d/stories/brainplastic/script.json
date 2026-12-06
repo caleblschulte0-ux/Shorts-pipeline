@@ -1,0 +1,131 @@
+{
+ "slug": "brainplastic",
+ "pipeline": "daily",
+ "title": "There's a Plastic Spoon in Your Brain",
+ "hook_text": "A PLASTIC SPOON IN YOUR BRAIN",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-06 (the 7:17 Central run, restarted on caaleb's word, 9:22 AM: 'There's plastic in your brain, if you could frame it better'). A grounded WHY in the viewer's own body: University of New Mexico scientists (Nihart, Campen et al., Nature Medicine, February 3, 2025) measured microplastics in donated human brains: a median 4,917 micrograms a gram in 2024, about half a percent of the brain by weight, roughly a plastic spoon's worth; about 50% more than in 2016; about ten times more than in liver and kidney; mostly thin shards of polyethylene, the plastic of bags and bottles; how they get in is unknown, and the harm is unknown.",
+ "pick": {
+  "date": "2026-12-06",
+  "id": "plastic_brain",
+  "why": "there's a spoon's worth of plastic in your brain apparently",
+  "why_not_first": "the operator turned down the first two in that order (keyless car theft and the voice-clone scam) and chose this one, 2026-12-06 9:22 AM: 'There's plastic in your brain, if you could frame it better.'"
+ },
+ "lines": [
+  "A plastic spoon's worth sits in human brains, New Mexico scientists found in 2025.",
+  "But it didn't start in anyone's head: bags and bottles crumble into flakes too small to see.",
+  "So those flakes ride in your blood, and the brain's gate, built to keep things out, somehow lets them slip through.",
+  "So they pile up: the brain held far more plastic than the liver, the organ built to clean your blood.",
+  "But it is growing: brains from 2024 held nearly half more than brains from 2016, so the spoon in yours is getting bigger. Still drinking from plastic bottles?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "so",
+  "but"
+ ],
+ "context": {
+  "who": "New Mexico scientists",
+  "what": "A plastic spoon's worth sits in human brains",
+  "when": "in 2025",
+  "where": "New Mexico",
+  "why": "bags and bottles crumble into flakes too small to see"
+ },
+ "data": {
+  "finding": "human brain samples from 2024 held a median 4,917 micrograms of plastic per gram, about half a percent by weight and about 50% more than in 2016 (Nature Medicine, February 3, 2025)",
+  "source": "https://www.sciencenews.org/article/plastic-human-brains-microplastics"
+ },
+ "sources": [
+  {
+   "claim": "brain samples hold roughly a plastic spoon's worth of plastic",
+   "says": "Human brain samples contain an entire spoon's worth of nanoplastics, study says",
+   "url": "https://www.yahoo.com/news/human-brain-samples-contain-entire-172935345.html",
+   "publisher": "Yahoo News",
+   "year": 2025
+  },
+  {
+   "claim": "the concentration rose about 50 percent from 2016 to 2024",
+   "says": "From 2016 to 2024, the median concentration of MNPs increased by about 50 percent, from 3,345 micrograms per gram to 4,917 micrograms per gram.",
+   "url": "https://www.sciencenews.org/article/plastic-human-brains-microplastics",
+   "publisher": "Science News",
+   "year": 2025
+  },
+  {
+   "claim": "about ten times more plastic in the brain than in liver and kidney",
+   "says": "concentrations of MNPs in brain tissue were about 10 times higher than levels in liver and kidney tissue",
+   "url": "https://www.sciencenews.org/article/plastic-human-brains-microplastics",
+   "publisher": "Science News",
+   "year": 2025
+  },
+  {
+   "claim": "thin shards, under 200 nanometers long and 40 wide, mostly polyethylene from bags and bottles",
+   "says": "Particles found in the brain were mostly tiny shards or flakes of polyethylene, one of the most common plastics in the world, often used in packaging.",
+   "url": "https://www.nationalgeographic.com/science/article/microplastic-human-brain-health",
+   "publisher": "National Geographic",
+   "year": 2025
+  },
+  {
+   "claim": "the brain's barrier did not keep them out; how they get in is unknown",
+   "says": "Big questions remain, including how MNPs get into the brain.",
+   "url": "https://www.sciencenews.org/article/plastic-human-brains-microplastics",
+   "publisher": "Science News",
+   "year": 2025
+  },
+  {
+   "claim": "the study was by University of New Mexico scientists, published February 2025 in Nature Medicine",
+   "says": "study author Matthew Campen, professor of pharmaceutical sciences at the University of New Mexico",
+   "url": "https://www.nationalgeographic.com/science/article/microplastic-human-brain-health",
+   "publisher": "National Geographic",
+   "year": 2025
+  },
+  {
+   "claim": "nobody knows yet what it does",
+   "says": "Simply put, we do not know the health implications of microplastics in the brain",
+   "url": "https://www.sciencenews.org/article/plastic-human-brains-microplastics",
+   "publisher": "Science News",
+   "year": 2025
+  },
+  {
+   "claim": "the liver is the organ that cleans the blood",
+   "says": "Concentrations of MNPs in brain tissue were about 10 times higher than levels in liver and kidney tissue, the researchers report.",
+   "url": "https://www.sciencenews.org/article/plastic-human-brains-microplastics",
+   "publisher": "Science News",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "moonlit_glass_head_gallery",
+  "sunny_shore_bottle_crumble",
+  "red_vessel_gate_tunnel",
+  "night_desert_lab_two_columns",
+  "white_museum_two_brains"
+ ],
+ "sets_why": "a dark gallery with a glass head on a plinth, a university lab at night in the desert, a sunny shoreline of litter, a red-lit tunnel of a blood vessel with a gate, and a bright white museum hall: five different grounds, skies and rooms",
+ "world": {
+  "logline": "A plastic spoon grows inside a glass head's brain; a bottle shatters into flakes too small to see; the flakes slip through the bars of the brain's gate; a brain's column of flakes fills far higher than the liver's; the 2024 brain's spoon grows past the 2016 one.",
+  "hero": "Data does each step: he pulls the cloth off the glass head, hammers a bottle into flakes, hauls the gate's chain down while flakes slip through the bars, spins the valve that fills the brain's and liver's columns, and tips a jar of flakes into the 2024 brain."
+ },
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   12.0
+  ],
+  [
+   12.0,
+   19.0
+  ],
+  [
+   19.0,
+   27.0
+  ],
+  [
+   27.0,
+   35.5
+  ]
+ ]
+}
