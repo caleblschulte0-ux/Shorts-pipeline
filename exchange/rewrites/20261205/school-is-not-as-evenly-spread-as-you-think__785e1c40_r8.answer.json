@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r8",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-06T13:05:00Z",
+  "title": "School's Biggest Expansion Reached Beyond Primary Classrooms",
+  "hook": "Education expanded before primary school and far beyond it.",
+  "closing": "Longer access to education changes when people learn and which skills they carry.",
+  "question": "Which school level changed most?",
+  "segments": [
+    {
+      "topic": "Primary School Scale",
+      "say": "Primary school serves about 781 million pupils. Its reach nearly doubled across the series."
+    },
+    {
+      "topic": "Secondary School Scale",
+      "say": "India has 133 million secondary students. One country anchors the largest national system."
+    },
+    {
+      "topic": "Tertiary School Reach",
+      "say": "Tertiary enrollment reached 43.6 percent. Advanced study shifted from uncommon toward widespread."
+    },
+    {
+      "topic": "School Age Literacy",
+      "say": "Youth literacy reached 93.1 percent. Reading and writing now cover nearly the entire age group."
+    },
+    {
+      "topic": "Preprimary School Reach",
+      "say": "Preprimary enrollment reached 60.9 percent. Education now reaches most children before primary school."
+    }
+  ]
+}
