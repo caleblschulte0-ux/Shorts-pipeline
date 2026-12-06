@@ -1,0 +1,145 @@
+{
+ "slug": "firestorm",
+ "pipeline": "daily",
+ "title": "This Wildfire Built Its Own Thunderstorm",
+ "hook_text": "THIS FIRE MADE ITS OWN STORM",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-06 (the 15:17 Central run). Second 2026-12-06 batch of WHY topics in the operator's approved shape. The stranger ranked tick_meat, fungus_rising, fire_storms; tick_meat was written nine times and held at 62-74 by the story gate because its middle (a sugar in tick spit, antibodies in blood) happens inside the body and no place can show it; fungus_rising has the same problem (a microbe in a ward). fire_storms is all physical. Facts: a wildfire near Saumos, Gironde, in July 2026 built France's first recorded pyrocumulonimbus, whose lightning lit new fires (AP via PBS, July 27, 2026); Reuters (December 2026) analysed more than 1,000 pyroCbs from 2013 to 2025: a fire burning in a heat wave is more than two and a half times as likely to explode into one; Canada suffered 146 in 2023; heat rising like a chimney, ice in the cloud, lightning.",
+ "pick": {
+  "date": "2026-12-06",
+  "id": "fire_storms",
+  "why": "fires are making their own lightning now??",
+  "why_not_first": "tick_meat (first) was written nine times and the story gate held it at 62-74 every time: its middle steps, a sugar in a tick's spit and antibodies in the blood, happen inside the body and no single place can show them. fungus_rising (second) has the same problem, a microbe in a hospital ward. fire_storms is the stranger's third pick and every step of it is something a camera can see."
+ },
+ "lines": [
+  "This July, French firefighters watched a wildfire build its own thunderstorm.",
+  "So how? Near Bordeaux, in a heat wave, the fire burned so hot its smoke and steam shot straight up like a chimney.",
+  "So up high, the water in that smoke froze into ice, and a towering thundercloud built itself right over the flames.",
+  "You'd think a thunderstorm's rain would drown the fire, but its lightning struck beyond the flames and lit brand-new fires.",
+  "So the fire leapt ahead from the sky, and whole villages around Bordeaux had to pack up and flee."
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "French firefighters",
+  "what": "a wildfire build its own thunderstorm",
+  "when": "This July",
+  "where": "near Bordeaux",
+  "why": "the fire burned so hot its smoke and steam shot straight up like a chimney"
+ },
+ "data": {
+  "finding": "a fire burning in a heat wave is more than two and a half times as likely to explode into a pyrocumulonimbus thunderstorm, from more than 1,000 recorded since 2013; Canada suffered 146 in 2023 (Reuters, December 2026)",
+  "source": "https://www.devdiscourse.com/article/international/4016570-takeaways-eight-takeaways-from-our-special-report-on-apocalypse-fires"
+ },
+ "sources": [
+  {
+   "claim": "a wildfire in France built the country's first recorded fire thunderstorm, in July 2026",
+   "says": "French wildfire created country's 1st recorded pyrocumulonimbus cloud ... France's national firefighters federation said it had never before recorded one in the country.",
+   "url": "https://www.pbs.org/newshour/world/french-wildfire-created-countrys-1st-recorded-pyrocumulonimbus-cloud-igniting-more-fires",
+   "publisher": "AP via PBS NewsHour",
+   "year": 2026
+  },
+  {
+   "claim": "its lightning struck beyond the flames and lit new fires, French officials said",
+   "says": "generating lightning that struck the ground and ignited new fires beyond the original blaze, French officials said",
+   "url": "https://www.pbs.org/newshour/world/french-wildfire-created-countrys-1st-recorded-pyrocumulonimbus-cloud-igniting-more-fires",
+   "publisher": "AP via PBS NewsHour",
+   "year": 2026
+  },
+  {
+   "claim": "a big hot fire drives its smoke up like a chimney",
+   "says": "Large wildfires belch vast quantities of smoke, which drive upwards as if through a chimney.",
+   "url": "https://www.devdiscourse.com/article/international/4016570-takeaways-eight-takeaways-from-our-special-report-on-apocalypse-fires",
+   "publisher": "Reuters",
+   "year": 2026
+  },
+  {
+   "claim": "up high the smoke freezes into a thundercloud",
+   "says": "Above the freezing level, droplets become ice crystals whose collisions separate electrical charges, as in an ordinary thunderstorm.",
+   "url": "https://www.pbs.org/newshour/world/french-wildfire-created-countrys-1st-recorded-pyrocumulonimbus-cloud-igniting-more-fires",
+   "publisher": "AP via PBS NewsHour",
+   "year": 2026
+  },
+  {
+   "claim": "a fire in a heat wave is more than two and a half times as likely to explode into a storm",
+   "says": "more than two -and-a-half times as likely to explode into a pyrocumulonimbus",
+   "url": "https://www.devdiscourse.com/article/international/4016572-special-report-how-heat-storms-fuel-apocalypse-fires",
+   "publisher": "Reuters",
+   "year": 2026
+  },
+  {
+   "claim": "Canada suffered 146 in one summer",
+   "says": "In 2023, Canada suffered 146 pyroCbs.",
+   "url": "https://www.devdiscourse.com/article/international/4016570-takeaways-eight-takeaways-from-our-special-report-on-apocalypse-fires",
+   "publisher": "Reuters",
+   "year": 2026
+  },
+  {
+   "claim": "Reuters counted more than 1,000 since 2013",
+   "says": "more than 1,000 pyrocumulonimbus events recorded since 2013",
+   "url": "https://www.devdiscourse.com/article/international/4016572-special-report-how-heat-storms-fuel-apocalypse-fires",
+   "publisher": "Reuters",
+   "year": 2026
+  },
+  {
+   "claim": "the fire was near Saumos, in Gironde, the Bordeaux region",
+   "says": "erupted near Saumos on July 22",
+   "url": "https://www.pbs.org/newshour/world/french-wildfire-created-countrys-1st-recorded-pyrocumulonimbus-cloud-igniting-more-fires",
+   "publisher": "AP via PBS NewsHour",
+   "year": 2026
+  },
+  {
+   "claim": "heat waves more than double the odds",
+   "says": "more than two -and-a-half times as likely to explode into a pyrocumulonimbus",
+   "url": "https://www.devdiscourse.com/article/international/4016572-special-report-how-heat-storms-fuel-apocalypse-fires",
+   "publisher": "Reuters",
+   "year": 2026
+  },
+  {
+   "claim": "220,000 people in the Bordeaux region (Gironde) were forced to evacuate",
+   "says": "forced 220,000 people to evacuate in Gironde",
+   "url": "https://www.pbs.org/newshour/world/french-wildfire-created-countrys-1st-recorded-pyrocumulonimbus-cloud-igniting-more-fires",
+   "publisher": "AP via PBS NewsHour",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "night_pine_ridge_france",
+  "dusk_quarry_chimney_bellows",
+  "mountain_summit_ice_cloud",
+  "dawn_wheat_field_strike",
+  "gironde_village_evacuation_night"
+ ],
+ "sets_why": "a pine ridge at night, a wheat field at dawn, a stone quarry at dusk, a dry pine plain at blazing noon, and a Canadian lake under a smoky sky: five different grounds, skies and lights",
+ "world": {
+  "logline": "A forest fire's smoke tower boils into a white thundercloud over a French pine ridge at night; a fire fed by a bellows shoots its smoke and steam up a stone chimney; on a freezing mountain summit the steam turns to ice and a thundercloud towers up; the cloud's lightning strikes a wheat field and lights a new fire; in a village at night, cars stream out under the glowing storm cloud as families flee.",
+  "hero": "Data does each step: he swings a fire beater at the ridge fire as its cloud boils up, pumps the bellows that drives the smoke up the chimney, cranks a weather balloon winch on the icy summit as the cloud forms around it, is knocked back by the lightning strike in the wheat, and swings open the village gate so the line of cars can flee."
+ },
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   12.0
+  ],
+  [
+   12.0,
+   19.0
+  ],
+  [
+   19.0,
+   27.0
+  ],
+  [
+   27.0,
+   35.5
+  ]
+ ]
+}
