@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r2",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-06T13:05:00Z",
+  "title": "Hunger Fell For Years Then Reversed Worldwide",
+  "hook": "Years of progress reversed, with India carrying the largest hunger count.",
+  "closing": "The reversal shows why recent gains against hunger cannot be taken for granted.",
+  "question": "What could restart the decline?",
+  "segments": [
+    {
+      "topic": "World Hunger Reversal",
+      "say": "World hunger rose back to 685.6 million people. A long decline has reversed since its low point."
+    },
+    {
+      "topic": "India Hunger Scale",
+      "say": "India has 172.1 million undernourished people. Its count is the largest in the ranking."
+    },
+    {
+      "topic": "India Hunger Reversal",
+      "say": "India's count returned to 172.1 million. Its earlier progress has stalled and begun reversing."
+    }
+  ]
+}
