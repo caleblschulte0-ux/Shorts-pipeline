@@ -1,0 +1,39 @@
+{
+ "slug": "mexsink",
+ "lines": [
+  "Mexico City is sinking so fast the Angel of Independence keeps needing new steps.",
+  "But the steps are the small part: in 2026 the streets under its people cracked open, and in spots the ground sat a foot lower than a year before.",
+  "But the cause is under their feet: the city pumps its drinking water up out of an old lakebed.",
+  "So as the water leaves, the wet ground squeezes down like a sponge being wrung out, and the city sinks with it.",
+  "But the city still drinks from that lakebed, so every glass it pours pulls the Angel and its streets a little lower."
+ ],
+ "windows": [
+  [
+   0.0,
+   5.03325
+  ],
+  [
+   5.03325,
+   13.508582999999998
+  ],
+  [
+   13.508582999999998,
+   18.123540999999996
+  ],
+  [
+   18.123540999999996,
+   24.640540999999995
+  ],
+  [
+   24.640540999999995,
+   30.807498999999996
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

@@ -1,0 +1,117 @@
+{
+  "score": 57,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg0:start/mid/end: Data stands still on the same spot in a night street, only his expression changes. He does nothing about the cracked streets or the foot-lower ground for the whole 8.5s beat.",
+    "dead_air: seg0:start through seg0:end (7.15-12.24s) are almost the same frame: the camera drifts slightly, nothing cracks and nothing sinks. That is more than 4s of no meaningful change, even though the code measured some pixel motion."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All scenes are consistent 3D renders on topic (street, pump, press, Angel column); nothing garbled or off-topic."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg0:start/mid/end: Data stands still on the same spot in a night street, only his expression changes. He does nothing about the cracked streets or the foot-lower ground for the whole 8.5s beat."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "There is no number card. The trouble with seg0 is the opposite: the beat shows nothing at all, not a number on a blob."
+    },
+    "dead_air": {
+      "present": true,
+      "evidence": "seg0:start through seg0:end (7.15-12.24s) are almost the same frame: the camera drifts slightly, nothing cracks and nothing sinks. That is more than 4s of no meaningful change, even though the code measured some pixel motion."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is filled with full-bleed set dressing (buildings, brick walls, sky). No dark void."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are large white type with a dark outline and read clearly in every frame. The hook title in hook@0.3 sits over the building windows but stays legible."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 95
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.275,
+    "effective_fps": 17.4,
+    "max_dup_run": 21,
+    "measured": true,
+    "frozen_ratio": 0.045,
+    "frozen_fps": 22.9,
+    "max_frozen_run": 16,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.46,
+    "max_dup_at_s": 30.71,
+    "duration_s": 31.58
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg0:start, mid and end show Data standing idle beside a trash can on an intact street at night. No crack opens, the ground does not drop, nothing shows how far it sank.",
+    "root_cause": "The beat's claim (streets cracked open, ground a foot lower in a year) got a generic street set with no mechanism, so the narration has no picture to stand on.",
+    "repair_goal": "Redraw seg0 so the street visibly splits open and one side drops a foot as the beat plays. Draw a ghost of last year's curb height on the subject so the drop reads at a glance. Have Data cause it or measure it with his own hands, for example holding a ruler across the step that opens, or a pick that cracks the paving as it settles."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 0,
+      "proves_claim": 0,
+      "note": "A plain street backdrop with no crack and no drop. It asserts nothing the narration says."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 2,
+      "note": "Data works a hand pump while a clear tank drains low. That is a stock tank, but you can see water leaving."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A press crushes a layered dark block of soil and water squeezes out at the base. It works as the sponge idea, but it is a generic press with Data only pointing at it."
+    },
+    {
+      "id": "closing",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "Data fills a glass at a standpipe with the Angel in the background. Nothing shows the Angel or the street getting lower."
+    }
+  ],
+  "one_line": "The pump and squeeze beats explain the cause well, but the sinking itself, cracked streets and a foot of drop, is never shown. seg0 is Data standing on an unchanged street.",
+  "problems": [
+    "seg0: no cracking or lowered ground; Data stands idle for the whole 8.5s beat",
+    "hook: the Angel column appears, but nothing shows the new steps or the sinking, so the hook's promise is never pictured",
+    "seg2: Data points at the press beside it instead of working it",
+    "closing: a glass at a tap with the Angel far off; the payoff shows nothing of the city getting lower",
+    "Only seg1 and seg2 carry visual change; the hook and seg0 rely on the narration"
+  ],
+  "fixes": [
+    "Redraw seg0: the paving splits, one side drops a foot against a ghost of last year's curb line, and Data does or measures it with his own hands",
+    "In the hook, show the Angel's base pulling up out of the plaza as the ground sinks and the new steps appear, so it reads in a second",
+    "In seg2, have Data crank the press himself (grip the handle) so he causes the squeeze",
+    "In the closing, as he fills the glass, have the Angel and the street visibly settle lower in the background so the payoff lands"
+  ]
+}
