@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Everything is in-house 3D: the backyard (hook@1.5), the cannon rig (seg0:mid) and the brick room (payoff@-0.4). No stock or AI photos, though the see-through blue blob over the TV in payoff@-0.4 looks unfinished."
+      "evidence": "Every scene is a consistent rendered 3D set (gondola, backyard, lab tube, field, living room); no stray stock or AI images."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data hits a red button to fire the rig in seg0:start and swings a hammer in seg1:start to seg1:mid, so the bits are tied to the story. In seg2:start to seg2:end he only stands holding a rock, and in payoff@-0.4 he just gestures."
+      "evidence": "Data drives the action in most beats: he swings the hammer at the rock in seg1:start to seg1:mid and presses the button in seg0:start. In seg2:start to seg2:end he only holds a rock and looks up, which is weak but does not cover most of the video."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a big number on a plain background. The video has almost no on-screen numbers."
+      "evidence": "No beat is a number on a background. Every beat is a staged scene, and the hook text in hook@0.3 sits over a scene."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Code measured longest_static_s at 0.0. Still, seg2:start to seg2:end barely changes: Data holds the same rock while a few small dark dots fall."
+      "evidence": "Measured longest_static_s is 0.0. seg0:start to seg0:end barely changes apart from sparks and Data's face, but it never fully freezes."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full set (backyard, workshop, platform, field, room) with no black void."
+      "evidence": "dark_fraction is 0.0, and every frame has a full set behind it (for example the lab in seg0:mid and the room in payoff@-0.4)."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The title in hook@0.3 and the caption words in every segment are large white text with a black outline and read clearly. Nothing is cut off at the frame edge."
+      "evidence": "The captions are large white text with a black outline, inside the frame and clear of Data, for example 'THICK AIR BRAKED' in seg2:start and 'JAMES FAMILY'S HOUSE.' in seg1:end."
     }
   },
   "motion": {
@@ -45,17 +45,17 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.189,
-    "effective_fps": 19.5,
-    "max_dup_run": 16,
+    "duplicate_ratio": 0.203,
+    "effective_fps": 19.1,
+    "max_dup_run": 20,
     "measured": true,
-    "frozen_ratio": 0.039,
-    "frozen_fps": 23.1,
+    "frozen_ratio": 0.047,
+    "frozen_fps": 22.9,
     "max_frozen_run": 8,
     "judder_ratio": 0.003,
     "judder_fps": 23.9,
-    "held_s": 3.0,
-    "max_dup_at_s": 8.96,
+    "held_s": 3.5,
+    "max_dup_at_s": 27.92,
     "duration_s": 30.83
   },
   "judge": "headless-claude",
@@ -63,53 +63,53 @@
     "id": "seg2",
     "index": 2,
     "failure_class": "weak_demonstration",
-    "visible_evidence": "In seg2:start, seg2:mid and seg2:end Data stands in a grey fenced field holding a dark rock, with a few small black dots high in the sky and lying on the dirt. Nothing shows the air slowing the pieces down.",
-    "root_cause": "The beat is about thick air braking the pieces from flying to falling, but the scene draws no air, no drag and no change in speed. Data is a bystander holding a prop.",
-    "repair_goal": "Show the slowdown itself. Glowing fragments streak in fast with long trails, the trails shrink as they push into visible thick air (layered haze bands or a dense air cushion), and the pieces end up tumbling slowly straight down. Data should cause the braking, for example by pulling a giant parachute or air-brake lever, then catch a now-slow piece in his hand."
+    "visible_evidence": "From seg2:start to seg2:end Data stands in a fenced field holding a dark ball by his face. A few tiny dark dots fall far in the background. Nothing shows the air braking the pieces or slowing them from flying to falling.",
+    "root_cause": "The beat's idea is that the air slows the pieces from very fast to just falling. That idea was never turned into a visible change in speed. Data holds a prop instead of causing anything, and the falling pieces are too small to read on a phone.",
+    "repair_goal": "Show the slowdown as the subject's own physics. Large burning fragments come in fast with long streaks, then the streaks shorten and the glow cools to dark rocks that tumble gently. Data should cause or catch it, for example by opening a big parachute or air brake on a fragment, or catching a slowed piece in a mitt as it drops. Keep the pieces big and in the hero band."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "machine",
-      "bespoke": 2,
+      "bespoke": 1,
       "proves_claim": 1,
-      "note": "A cannon/wind-tunnel rig with a scorched nose cone hints at the skin burning off, but it reads as a lab gadget, not a rock blazing through the air."
+      "note": "A lab cannon/tube with a scorched rock at its mouth and sparks. It reads as a generic machine, and there is no sense of air piling up in front of the rock or its skin burning off."
     },
     {
       "id": "seg1",
-      "kind": "machine",
-      "bespoke": 1,
+      "kind": "bespoke",
+      "bespoke": 2,
       "proves_claim": 1,
-      "note": "Data hammers a white blob with a shock ring. The rock and the city below are unclear, and a hammer strike could stand in for any subject."
+      "note": "Data hammers a rock in a balloon gondola above the clouds, which ties to 'cracked apart high', but the rock is small and hard to make out, and the bang never reaches the house."
     },
     {
       "id": "seg2",
       "kind": "machine",
       "bespoke": 1,
       "proves_claim": 0,
-      "note": "Data holds a rock while dots fall. Nothing shows the air slowing them."
+      "note": "Tiny dark dots fall behind Data in a field. Nothing shows braking or the change from flying to falling."
     },
     {
       "id": "closing",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A room with floor debris and a ghosted TV/table bubble. The golf-ball-sized piece by the TV can't be seen, so the payoff object is missing."
+      "proves_claim": 2,
+      "note": "A living room with a small white rock by the TV stand and debris on the rug. It is clear and on story, but the golf-ball size is not set against anything."
     }
   ],
-  "one_line": "Good-looking 3D sets with Data doing real bits early on, but the meteor itself is barely shown. No beat lets you see the speed, the breakup or the braking, and the closing never shows the golf-ball piece by the TV.",
+  "one_line": "A good story told in clean 3D sets, but the beats rarely show the physics they describe, and the braking beat (seg2) shows nothing but Data holding a rock.",
   "problems": [
-    "Hook: the 'one-ton space rock' is a tiny white streak and a burst behind the title in hook@1.5 to hook@2.2. The explosion doesn't fill the frame.",
-    "seg0: the cannon rig with a scorched cone is hard to read as a rock's skin burning off on entry.",
-    "seg1: the rock is a vague white blob. There is no city and no house shaking to go with 'a bang that shook the James family's house'.",
-    "seg2: Data stands holding a rock. Nothing shows air braking the pieces.",
-    "Closing: a see-through blue bubble covers the TV area, and the golf-ball fragment that should land by the TV isn't visible."
+    "seg2: Data holds a ball while tiny dots fall far behind him; the air braking the pieces is never shown.",
+    "seg0: the static lab cannon reads as a generic machine; the air not getting out of the way and the skin burning off are not visible, and the scene barely changes over 5s.",
+    "The hook reuses the gondola-and-hammer set from seg1 and then cuts to a backyard where the streak is small and behind the text, so the explosion over Houston never lands as a big moment.",
+    "The closing never sets the golf-ball piece against the one-ton rock, so the payoff's size contrast is lost.",
+    "Data covers about a third of the frame in most shots, which leaves the subject small."
   ],
   "fixes": [
-    "Open on the finished fireball over the Houston skyline filling the frame, then the boom.",
-    "seg0: show the rock pushing a glowing bow shock of air in front of it, with flaming skin peeling off in streaks.",
-    "seg1: show the rock splitting into pieces over rooftops, with the James house visibly shaking.",
-    "seg2: fragment trails shorten through haze bands until the pieces tumble straight down, with Data working an air brake.",
-    "Closing: a small rock bounces off the bedroom floor and rolls to a stop beside a clearly drawn TV, compared against a golf ball. Remove the ghost bubble."
+    "seg2: show big glowing fragments whose streaks shorten as they cool and slow to a tumble, with Data opening an air brake or parachute on one, or catching a slowed piece.",
+    "seg0: show a compressed glowing air cap building in front of the rock and its outer layer peeling off in flame as it comes in.",
+    "Hook: open on a big fireball bursting over a recognizable Houston skyline, with the burst filling the frame.",
+    "Closing: place the golf-ball piece next to a faded ghost outline of the one-ton rock so the size drop reads at a glance.",
+    "Shrink Data or move him to the side so the subject holds the hero band."
   ]
 }
