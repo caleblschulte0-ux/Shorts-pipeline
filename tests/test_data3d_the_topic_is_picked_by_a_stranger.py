@@ -33,10 +33,10 @@ def test_history_and_repeats_are_refused():
 
 
 def test_code_decides_from_the_strangers_numbers():
-    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol", "learn": 8, "rare": 8},
-                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this", "learn": 8, "rare": 8},
-                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": "", "learn": 8, "rare": 8},
-                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow", "learn": 8, "rare": 8},
+    raw = {"ranking": [{"id": "c1", "stop": 9, "send": 9, "so_what": True, "message_to_friend": "lol", "learn": 8, "rare": 8, "mine": 7},
+                       {"id": "c2", "stop": 8, "send": 6, "so_what": False, "message_to_friend": "look at this", "learn": 8, "rare": 8, "mine": 7},
+                       {"id": "c3", "stop": 9, "send": 8, "so_what": False, "message_to_friend": "", "learn": 8, "rare": 8, "mine": 7},
+                       {"id": "c4", "stop": 6, "send": 9, "so_what": False, "message_to_friend": "wow", "learn": 8, "rare": 8, "mine": 7},
                        {"id": "zz", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "x", "learn": 8}]}
     d = pick.decide(batch(10), raw)
     assert d["ok"] and d["pick"] == "c2" and d["order"] == ["c2"]          # "so what", nothing to send, under 7, not a candidate: all out

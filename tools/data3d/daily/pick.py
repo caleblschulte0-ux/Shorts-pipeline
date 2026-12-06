@@ -30,6 +30,13 @@ RARE (operator, 2026-12-05, of a Texas highway that buckled and launched a picku
 one gives a fuck about some truck ramping. Things ramp trucks all the time"). A grounded, well-made explainer about
 something a viewer has seen a hundred times is still scrolled past. From RARE_SINCE the stranger scores RARE, "have
 I seen this kind of thing before?", and code refuses a topic under MIN_RARE however well it explains.
+
+MINE (operator, 2026-12-05, after a sinking city, a meteorite and a geyser blast: "these topics suck I think there is
+just somthing your getting fundamentally wrong"). They were freak events that happened to someone else, somewhere
+else. The channel's best numbers (saffron, bananas, the $25M fake call, lightning) touch the viewer's own life; the
+far-off spectacles (Grindavik's lava walls 127 views, the flipped jet 1) flopped. From MINE_SINCE the stranger scores
+MINE, "does this touch MY life: my money, my food, my phone, my home, my family, my safety?", and code refuses a topic
+under MIN_MINE however rare or spectacular it is.
 """
 import datetime, json, os, re, shutil, subprocess, sys
 from pathlib import Path
@@ -44,6 +51,8 @@ BEATS = 5                                                  # a candidate is pitc
 BEATS_SINCE = "2026-12-03"                                 # batches written before the rule are not asked for them
 RARE_SINCE = "2026-12-06"                                  # batches from here on are asked how rare the thing is (operator 2026-12-05)
 MIN_RARE = 7                                               # the stranger's 0-10 for "I have never seen this kind of thing happen"
+MINE_SINCE = "2026-12-06"                                  # batches from here on are asked whether it touches the viewer (operator 2026-12-05)
+MIN_MINE = 6                                               # the stranger's 0-10 for "this is about my own life"
 MIN_PICTURES = 6                                           # the stranger's 0-10 for "are these five different things to watch"
 SINCE = "2026-12-01"                                       # stories delivered before the pick existed are not asked for one
 
@@ -56,13 +65,14 @@ Judge each as that stranger, honestly and harshly. Most videos get scrolled past
 - PICTURES: read its five pictures in order. Are they five different things happening, each worth watching, or one idea shown again and again (the same reveal, the same thing counted, a person looking at a screen)? Score 0-10; a video that shows one gag five times gets 3 or less, because by the third time you have swiped.
 - SO WHAT: after the first line, could a viewer say "so what"? A curiosity about an object, a plant, an animal or a place with nothing at stake for a person gets a low score however odd it is.
 - LEARN: when it ends, do you know something TRUE about how the world works that you did not know, with a real number you could repeat to a friend, and do you know who, what, when, where and why? Or did you just watch some people do something? Score 0-10; a news story about strangers or a stunt with nothing to understand gets 3 or less, however wild.
+- MINE: does this touch YOUR life: your money, your food, your phone, your home, your family, your safety, something you will run into? A freak event that happened to strangers far away (a city sinking, a meteorite, a geyser blast, a ship in a garden) gets 3 or less however spectacular it is. Only a thing you could feel the next time you shop, eat, drive, answer the phone or pay a bill scores 6 or more.
 - RARE: have you seen this KIND of thing before, in the news or in your own life? A car hitting a bump, a road crack, a crash, a storm knocking down trees, a fire, a flood, a robbery: things that happen all the time get 3 or less, however well the video explains them and however big the number. Only a thing that almost never happens, or that you did not know could happen at all, scores 7 or more.
 {evidence}
 THE VIDEOS:
 {items}
 
 Return ONLY a JSON object:
-{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "learn": 0-10, "rare": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
+{{"ranking": [{{"id": "<id>", "stop": 0-10, "send": 0-10, "pictures": 0-10, "learn": 0-10, "rare": 0-10, "mine": 0-10, "so_what": true|false, "message_to_friend": "<what you would type, or empty>", "why": "<one sentence>"}}, ...best first, every video listed],
  "none_good_enough": true|false,
  "note": "<one sentence on what the batch lacks, if anything>"}}"""
 
@@ -158,9 +168,11 @@ def decide(doc, raw):
     for r in rows: r["shallow"] = grounded and int(r.get("learn") or 0) < MIN_LEARN       # nothing true to take away: not picked
     rare = str(doc.get("date", "")) >= RARE_SINCE
     for r in rows: r["everyday"] = rare and int(r.get("rare") or 0) < MIN_RARE            # "things ramp trucks all the time": not picked
-    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and not r["shallow"] and not r["everyday"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
+    mine = str(doc.get("date", "")) >= MINE_SINCE
+    for r in rows: r["far_off"] = mine and int(r.get("mine") or 0) < MIN_MINE             # "these topics suck": a stranger's freak event, not picked
+    ok = [r for r in rows if not r.get("so_what") and not r["one_gag"] and not r["shallow"] and not r["everyday"] and not r["far_off"] and int(r.get("stop") or 0) >= 7 and str(r.get("message_to_friend", "")).strip()]
     return {"ok": bool(ok), "pick": ok[0]["id"] if ok else None, "order": [r["id"] for r in ok], "ranking": rows,
-            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', nothing to send, nothing learned, or an everyday thing): write a new batch with real stakes"}
+            "note": raw.get("note", ""), "why_not": "" if ok else "the stranger would stop for none of them (stop under 7, 'so what', nothing to send, nothing learned, an everyday thing, or nothing to do with the viewer's own life): write a new batch with real stakes"}
 
 
 def check(script, used):
