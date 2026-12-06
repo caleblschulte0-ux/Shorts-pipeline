@@ -1,0 +1,150 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261206",
+  "bundle_id": "3534ef0ac5504c8a2c37d1e85ae80df489d97a3d52879a510b937c76b5c6f1fb",
+  "contract": {
+    "registry_revision": 11,
+    "required": {
+      "explainer": 0,
+      "third": 6,
+      "trending": 6,
+      "total": 12
+    },
+    "verified_posted": {
+      "explainer": 0,
+      "third": 3,
+      "trending": 5,
+      "total": 8
+    },
+    "pending_shortfall": {
+      "explainer": 0,
+      "third": 3,
+      "trending": 1,
+      "total": 4
+    },
+    "note": "Explainer data_story is retired by the frozen revision-11 contract and was not resurrected."
+  },
+  "verified_urls": {
+    "explainer": [],
+    "third": [
+      {
+        "key": "clip-20261205-2",
+        "title": "Joe Joe_Bartolozzi Says Let's Leave: \"He's Not Going To Be A Drug King Anyway\"",
+        "url": "https://youtube.com/shorts/omjs4cgrzjc",
+        "publish_at": "2026-12-06T02:00:00Z"
+      },
+      {
+        "key": "clip-20261205-6",
+        "title": "Jasontheween sees who's presenting at the Streamer Awards",
+        "url": "https://youtube.com/shorts/wr1LB4sp-jo",
+        "publish_at": "2026-12-06T03:30:00Z"
+      },
+      {
+        "key": "clip-20261205-1",
+        "title": "Baupenner Sees A Bridge Collapse And Can't Believe What Cars Can Do",
+        "url": "https://youtube.com/shorts/Z0IUK9rz-7w",
+        "publish_at": "2026-12-06T05:00:00Z"
+      }
+    ],
+    "trending": [
+      {
+        "title": "Cro Cop Calls Out The Headlines About His Comeback At 52",
+        "url": "https://youtube.com/shorts/GfRGbun6lug",
+        "posted_at": "2026-12-05T12:35:52Z",
+        "publish_at": "2026-12-06T00:00:00Z"
+      },
+      {
+        "title": "Amon-Ra St. Brown Catches The Game-Winner And The 0-10-1 Lions Go Nuts",
+        "url": "https://youtube.com/shorts/-r6BDG1Ci4k",
+        "posted_at": "2026-12-06T01:27:18Z",
+        "publish_at": "2026-12-06T02:30:00Z"
+      },
+      {
+        "title": "Amon-Ra St. Brown Says Loss to Bears Felt Like Josh Allen vs The Chiefs",
+        "url": "https://youtube.com/shorts/6PX32WvGLuE",
+        "posted_at": "2026-12-06T11:46:28Z",
+        "publish_at": "2026-12-06T14:00:00Z"
+      },
+      {
+        "title": "Steph Curry Reveals Klay's Hilarious Text After Passing Ray Allen",
+        "url": "https://youtube.com/shorts/6coCSSLUQ8U",
+        "posted_at": "2026-12-06T11:53:53Z",
+        "publish_at": "2026-12-06T16:30:00Z"
+      },
+      {
+        "title": "Daniel Gafford Is In Awe Of What Cooper Flagg Is Doing Next To Kyrie",
+        "url": "https://youtube.com/shorts/6Cfwjb_-Jz0",
+        "posted_at": "2026-12-06T12:04:10Z",
+        "publish_at": "2026-12-06T19:00:00Z"
+      }
+    ]
+  },
+  "exact_failed_step": "Downstream production/upload verification did not reach the frozen daily contract: Third has only three accepted URLs and Trending has five, leaving four required outputs unverified.",
+  "attempts": [
+    "Read the frozen bundle, registry, exchange contract, section 7, all three mailbox indexes, and current posted logs from main.",
+    "Committed STARTED before every other repository write.",
+    "Ran all three mailboxes before response/DONE and repeated them after Phase B.",
+    "Authored and read back ten capped rewrite answers in the first round; inspected claim commit 64ab186a4a7128ed9a9019e8dc72a4ccd9c21118.",
+    "The claim rejected the carbon rewrite and filed r5; authored and read back the supported r5 answer at its exact path.",
+    "Committed and read back response.json, committed DONE separately, then corrected response.json to the validator-reported bundle identity.",
+    "Read Phase B report: no envelope, media, checkpoint, authored-package, or contract-refusal problems.",
+    "Searched Drive for the deterministic 20261206__ image prefix; no files existed and the contract required no ChatGPT images.",
+    "Read state/third_posted_log.json and state/posted_log.json; accepted URLs were counted only from the logs."
+  ],
+  "pending_details": {
+    "third": {
+      "explicit_pending": [],
+      "absent_required_outputs": 3,
+      "note": "No additional accepted Third upload URLs were present in the posted log."
+    },
+    "trending": {
+      "absent_required_outputs": 1
+    }
+  },
+  "mailbox": {
+    "rounds": 2,
+    "reviews": {
+      "indexed_open": 0,
+      "answered_new": 0,
+      "reused": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "indexed_open": 56,
+      "inspected_per_cap": 20,
+      "answered_new": 0,
+      "reused_existing": 20,
+      "skipped": 36,
+      "skip_reason": "section 7 per-round cap"
+    },
+    "rewrites": {
+      "indexed_open_latest": 94,
+      "answered_new": 11,
+      "reused_followup": 9,
+      "skipped_latest": 84,
+      "skip_reason": "section 7 per-round cap"
+    }
+  },
+  "commits": {
+    "started": "be76472725629512ddce0c35b9772a0703764995",
+    "answers": [
+      "543db38d255e0bfa33d8b7955d62c6d139884e82",
+      "c95445df545fca870728d63f703c8f573aec8772",
+      "196b89af3a22ba99a68a09cdcfc7b946edaf1021",
+      "0ebdbed08a7611b807fbb395996406e963b4ed18",
+      "2c61529f40fac869e6d5ca3f7ddb7314931210da",
+      "ea21c8c41146b9f8bceb0c43514a1dc00f498d1a",
+      "b387f6a348d8d442a5923e15c1fc85c510bbda09",
+      "a49c43216b6607fa481b89f06176468383cd9825",
+      "5cc1a2648c431c815f70ddb5b0641ed4a1f57a64",
+      "7193dae7bfb31abbe08c4ce02845fff14e1341d8",
+      "bcb4be7bf1d522b309a517e0927d738454587fa9"
+    ],
+    "response_initial": "3edb3fe01d74499ab68d494061ab5e7536049c59",
+    "response_validated": "de87beabecbcd9e416408b9fe7e678598dbaca3d",
+    "done": "7b074d4c1a07605c9b44d8907ba8b095a9c3d2e2",
+    "phase_b": "fe5ff1d72e3911c969c0efd61a0d9ec2a6a8a867",
+    "claim_result": "64ab186a4a7128ed9a9019e8dc72a4ccd9c21118"
+  },
+  "day_closed": false
+}
