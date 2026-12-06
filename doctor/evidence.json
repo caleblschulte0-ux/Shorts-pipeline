@@ -1,27 +1,21 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261205",
-  "judged_date": "20261204",
+  "date": "20261206",
+  "judged_date": "20261205",
   "alarm": {
-    "date": "20261204",
+    "date": "20261205",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261204 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261204.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
         "code": "short_slate_third",
         "severity": "warning",
-        "detail": "third: 5/6 posted for 20261204.",
+        "detail": "third: 5/6 posted for 20261205.",
         "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (87 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (88 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
@@ -213,353 +207,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-03T16:20:10+00:00",
-      "slug": "sports_bryce_young_ut_the_field",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, well-framed press clip, but it never sets up Baker's complaint, so 40 seconds of polite praise is a weak moment with little tension.",
-      "auto_fails": [],
-      "problems": [
-        "The hook opens mid-sentence on a pursed-lip talking head with no context about Baker's field complaint (hook@0.3 to hook@2.2)",
-        "Nearly the whole runtime is one static podium shot with no zooms or sound hits on a reaction (mid0, mid1, mid3, mid4, mid5)",
-        "The payoff is soft: the clip ends on Young looking down with no line that lands (payoff@-0.4)",
-        "The mid2 game cutaway is vague: it never shows the field conditions being talked about"
-      ],
-      "fixes": [
-        "Add Baker's complaint, or a context line about it, in the first 2 seconds, then cut to Young's 'there's field conditions' answer",
-        "Trim to about 20-25 seconds around the strongest praise line and end on it",
-        "Add punch-in zooms on the key praise lines ('way he leads') so the edit moves",
-        "Replace the game cutaway with footage that shows the field or Baker's interview"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 122
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 to hook@2.2 show Young with lips pressed together and mid-sentence captions ('YOU AS A', 'THROWING MOTION DID', 'HAVE AN IMPACT'). Nothing says what Baker complained about, so a stranger does not know what the 'refusal' is about",
-        "root_cause": "The cut opens mid-answer on a static talking head and never sets up Baker's field complaint, so the tension the line promises is never shown",
-        "repair_goal": "Open on the question, or a one-line context caption about Baker blaming the field, or a short clip of Baker's complaint, then cut to Young's 'there's field conditions' deflection (mid0) inside the first 2 seconds; trim the long middle of the praise so the answer lands sooner"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.051,
-        "effective_fps": 22.8,
-        "max_dup_run": 10,
-        "measured": true,
-        "frozen_ratio": 0.001,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.001,
-        "judder_fps": 24.0,
-        "held_s": 0.38,
-        "max_dup_at_s": 9.42,
-        "duration_s": 40.67
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
-    {
-      "ts": "2026-12-03T16:26:31+00:00",
-      "slug": "sports_baker_mayfield_hy_mnf_field",
-      "score": 70,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real Baker presser that lands its quote, but our line collides with the TV scorebug on the game cutaways and the comparison is never shown.",
-      "auto_fails": [
-        "unreadable: In mid0 (t=2.50s) and mid2 (t=9.36s) the second line of our caption, 'Young field debate', sits on top of the TV scorebug ('17 ... 2ND :11 ... 10'). The words and the score graphic collide and are hard to read on a phone."
-      ],
-      "problems": [
-        "mid0/mid2: the hook line 'Young field debate' overlaps the broadcast scorebug.",
-        "There is a large blurred-duplicate lower half on the presser shots (hook, mid4, payoff), so only the top half carries information.",
-        "The hook is a calm podium shot with a soft line, 'Baker explains the Bryce Young field debate'. It gives a stranger little reason to stay.",
-        "Neither QB's throwing motion is shown, and no slip or field-condition play is shown either, so the claim is only talked about."
-      ],
-      "fixes": [
-        "Move the caption line above the scorebug on game footage, or reposition the broadcast frame.",
-        "Open on a slip or bad-footing play from the MNF game, then cut to Baker's 'I'm extremely violent' line.",
-        "Cut in a side-by-side of Baker's and Bryce Young's throwing motions at the moment he says 'comparing two people's throwing motions'.",
-        "Make the hook line sharper and about the stakes, e.g. 'Baker says the field hurt him more than Bryce \u2014 here's why'."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 65
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid0",
-        "index": 0,
-        "failure_class": "text_over_broadcast_graphic",
-        "visible_evidence": "mid0/mid2: the hook line's second line 'Young field debate' is printed directly over the game's scorebug bar, so our text collides with the TV graphic.",
-        "root_cause": "The hook line is pinned at a fixed y in the lower third. On the game-footage cutaways the letterboxed broadcast puts its scorebug at the same height, and the line placement does not check for it.",
-        "repair_goal": "On game-footage segments, move the hook line above the scorebug (or move the broadcast frame up) so no caption sits over the TV graphic. Keep one clean line that is readable on a phone."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.075,
-        "effective_fps": 22.2,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.002,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.08,
-        "duration_s": 21.62
-      },
-      "fingerprint": "?|unreadable|text_over_broadcast_graphic"
-    },
-    {
-      "ts": "2026-12-03T16:35:05+00:00",
-      "slug": "sports_baker_mayfield_hy_mnf_field",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real Baker presser, but half the frame is a blurred logo and his 'violent throwing motion' point is never shown or captioned, so it doesn't land.",
-      "auto_fails": [
-        "empty_void: hook@0.3, mid2, mid3, mid4, mid5 and payoff@-0.4: the whole bottom half is a blurred, blown-up Bucs logo backdrop with nothing happening in it. Half the frame is wasted for about 17 of the 21.6 seconds."
-      ],
-      "problems": [
-        "Bottom half of the frame is a blurred Bucs logo backdrop for most of the video (mid2 to payoff@-0.4), which is wasted space.",
-        "The hook opens on a silent, pursed-lip Baker (hook@0.3\u20131.5) with no action, so a stranger has little reason to stay.",
-        "The b-roll (mid0, mid1) is generic Panthers plays, not a slip on the MNF field and not a comparison of throwing motions.",
-        "There are no speech captions, so the payoff about his lower-half mechanics depends entirely on audio.",
-        "The hook line sits on his cap and forehead instead of clear space."
-      ],
-      "fixes": [
-        "Re-crop the presser full-bleed and vertical on Baker, or put relevant footage in the bottom panel (Baker's throwing motion or footing on the MNF field).",
-        "Start on the strongest quote ('I'm extremely violent...') or a slip on the field instead of a silent stare.",
-        "Add word captions for his explanation so the payoff reads with the sound off.",
-        "Move our line into clear space so it doesn't sit over his face."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 65
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void"
-      ],
-      "weakest_scene": {
-        "id": "mid2",
-        "index": 2,
-        "failure_class": "empty_void",
-        "visible_evidence": "mid2 through payoff@-0.4: Baker's presser fills only the top half. The bottom half is a soft, oversized Bucs pirate logo, and his explanation of his 'violent' lower-body motion is never shown or captioned.",
-        "root_cause": "The landscape presser was laid out as a split-screen with filler from the backdrop instead of a full-bleed crop or a second useful panel. Without captions or a demonstration, the actual claim (his throwing motion vs Bryce's) only exists in the audio.",
-        "repair_goal": "Crop the presser full-frame on Baker's face, or fill the bottom half with Baker's own throwing motion or a slip on the MNF field, and add speech captions so the 'extremely violent' lower-half line can be read and lands as the payoff."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.097,
-        "effective_fps": 21.7,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.004,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.002,
-        "judder_fps": 24.0,
-        "held_s": 0.46,
-        "max_dup_at_s": 0.08,
-        "duration_s": 21.62
-      },
-      "fingerprint": "?|empty_void|empty_void"
-    },
-    {
-      "ts": "2026-12-03T16:40:35+00:00",
-      "slug": "sports_baker_mayfield_hy_mnf_field",
-      "score": 49,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "The promised moment, Baker's field answer, is buried under unrelated game B-roll and a split screen that wastes half the frame on a blurred logo, so a stranger never learns what happened on the MNF field.",
-      "auto_fails": [
-        "junk_imagery: mid1, mid3, mid4 and mid5 cut away to unrelated game highlights: a Panthers-Falcons 1st & 10 play in mid1, and a daytime Bucs-at-Saints goal-line play in mid3/mid5. Neither shows the MNF field or the throwing motion Baker is talking about.",
-        "empty_void: In hook@0.3, hook@1.5, mid0, mid2 and payoff@-0.4, the whole bottom half of the frame is a blurred, blown-up Bucs logo and 'Adv' sponsor backdrop. Baker is squeezed into the top half and half the screen is wasted."
-      ],
-      "problems": [
-        "The bottom half of every press-conference frame (hook@0.3, mid0, mid2, payoff@-0.4) is a blurred, zoomed Bucs backdrop logo, which wastes half the screen.",
-        "The B-roll in mid1 (Panthers-Falcons) and mid3/mid4/mid5 (daytime Bucs at Saints) is not the MNF game and does not show field conditions or a throwing motion.",
-        "The hook frames show Baker silent with pursed lips under a flat 'answers the question' line, so there is no reaction or hit in the first two seconds.",
-        "The payoff never shows or explains the field difference. The clip ends on a celebration in another game, and a stranger could not say what the comparison was."
-      ],
-      "fixes": [
-        "Crop the press conference to fill the full 9:16 frame on Baker and drop the split-screen logo half.",
-        "Remove the unrelated highlight B-roll. If cutaways are needed, use the actual MNF game footage of Baker slipping or throwing on that field.",
-        "Open on Baker's strongest line ('I'm extremely violent...') with a punch-in, instead of a silent stare.",
-        "End on the completed sentence of his explanation so the comparison with Bryce Young lands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 65
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 1,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "mid1 shows a Panthers-Falcons tackle with a 10-0 2ND scorebug under 'Baker answers the Bryce Young field question'. mid3 and mid5 show a daytime Bucs-Saints 1st & goal. None of it is the MNF field, and none of it shows Baker's 'violent lower half' throwing motion.",
-        "root_cause": "The source clip pads Baker's answer with generic highlight B-roll from other games. The press-conference shot is laid out as a split screen whose bottom half is a zoomed backdrop logo, so the actual moment (Baker explaining) gets half the frame and gets interrupted.",
-        "repair_goal": "Use only the press-conference answer, cropped to fill the full 9:16 frame on Baker's face. Cut out the unrelated Panthers-Falcons and Saints game B-roll. Keep his full 'extremely violent lower half' explanation through to the end of his sentence so the payoff lands."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.042,
-        "effective_fps": 23.0,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.004,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.004,
-        "judder_fps": 23.9,
-        "held_s": 0.29,
-        "max_dup_at_s": 0.08,
-        "duration_s": 21.62
-      },
-      "fingerprint": "?|empty_void+junk_imagery|junk_imagery"
-    },
-    {
-      "ts": "2026-12-03T16:47:45+00:00",
-      "slug": "sports_jusuf_nurkic__immediately",
-      "score": 49,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "A re-upload of another channel's edit that never clearly shows Nurkic's night-night or the broadcaster's reaction. It ends on an unrelated fan, so a stranger cannot tell what happened.",
-      "auto_fails": [
-        "junk_imagery: This is a re-uploaded edit from another channel, not the moment itself. mid0 has another editor's NBC peacock transition across the whole frame. Every hook frame and mid0 to mid2 carry that editor's burned-in word captions ('IT'S OKAY TO', 'CELEBRATE,', 'PETTY.'). The footage centres on Warriors #15 SANTOS (hook@1.5, hook@2.2), not Nurkic, and Nurkic's night-night is never clearly shown. The video then drifts to random reaction shots: a ball in the crowd (mid1), a fan holding up fingers (mid2), Curry on the bench (mid3), and an unrelated fan in a blue hoodie (mid5, payoff).",
-        "unreadable: Our hook line sits just under the source's own burned-in captions ('IT'S OKAY TO' at hook@0.3, 'BUT JUST UNDERSTAND.' at mid0, 'HE STEPPED OUT' at mid5/payoff@-1.8). Two caption systems are stacked, and our line is printed over a re-edit's own captions."
-      ],
-      "problems": [
-        "The source is another creator's finished edit: an NBC peacock transition (mid0) and their burned-in word captions in every early frame.",
-        "The footage centres on Warriors #15 Santos (hook@1.5, hook@2.2), not Nurkic. The celebration the line promises is never clearly framed.",
-        "Our hook line sits just under the source's own captions, so two caption layers compete.",
-        "The last third is a random fan in a blue hoodie (mid5 to payoff@-0.4), which has nothing to do with the line, so the payoff never lands.",
-        "The broadcaster's reaction, the heart of the post, is never on screen."
-      ],
-      "fixes": [
-        "Pull the original broadcast clip, not a repost edit, so there are no foreign captions or transitions.",
-        "Open the first two seconds on Nurkic's night-night gesture, clearly framed, with the broadcaster's line audible.",
-        "End on Curry or the broadcaster's reaction, not an unrelated fan.",
-        "Keep only our one line of text, placed where no source text sits."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.011,
-        "sampled": 93
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "seg1",
-        "index": 1,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "mid3 to payoff@-0.4 show Curry on the bench, a Warriors player at the free-throw line, then a long hold on an unrelated fan in a blue hoodie. 'HE STEPPED OUT' is captioned in another editor's style. There is no night-night celebration and no Nurkic.",
-        "root_cause": "The capture took a reposter's finished edit (NBC transition, burned-in word captions, reaction-cutaway montage) instead of the original broadcast clip. The moment the title promises is never framed: no clear Nurkic night-night and no broadcaster reaction.",
-        "repair_goal": "Source the original broadcast clip. Open on Nurkic doing the night-night gesture, clearly framed, keep the broadcaster's 'are you allowed to do a night-night with 4 wins' audio over it, cut in Curry's reaction, and end there. Use no third-party captions or transitions, and drop the unrelated fan sho"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.035,
-        "effective_fps": 23.2,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 15.25,
-        "duration_s": 30.92
-      },
-      "fingerprint": "?|junk_imagery+unreadable|junk_imagery"
-    },
     {
       "ts": "2026-12-03T17:03:48+00:00",
       "slug": "sports_rick_tocchet_t_giving_the",
@@ -4286,29 +3933,356 @@
         "duration_s": 41.42
       },
       "fingerprint": "?|-|weak_hook_static_talking_head"
+    },
+    {
+      "ts": "2026-12-06T00:55:18+00:00",
+      "slug": "sports_jalen_brunson_yama_and_the",
+      "score": 57,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A letterboxed podcast clip that opens on the host's 'RIGHT?' and shows the Spurs celebration only as a crop with half a face cut off.",
+      "auto_fails": [
+        "junk_imagery: mid2 (t=22.18s): the Spurs B-roll is cropped so tight the player's face is cut off at the right edge, leaving his ear and jaw in frame. Nobody can see who it is or what he is reacting to.",
+        "empty_void: hook@0.3, mid0, mid1, mid5: the footage is a 16:9 strip in the middle of the frame. The top quarter and the bottom 40% are blurred, enlarged copies of the same shot, so most of the phone screen carries nothing."
+      ],
+      "problems": [
+        "Hook (0\u20132.5s) opens on the host's banter, not on Brunson's line or the Spurs celebration.",
+        "mid2: the Spurs player's face is cut off at the right edge, so the clip shows an ear instead of the emotion it is talking about.",
+        "The podcast footage fills only the middle strip of the frame. The rest is blurred filler, so the shot looks small on a phone.",
+        "A stranger cannot work out from the clip what Brunson's actual point about the Spurs is. Without a single clear line, the payoff never lands."
+      ],
+      "fixes": [
+        "Open on the Spurs celebrating after the WCF win, then hard-cut to Brunson's most quotable sentence.",
+        "Re-crop the mid2 B-roll so the player's whole face is centred in the frame.",
+        "Reframe the podcast shots to full vertical, cropped onto whoever is speaking, instead of the letterbox with blurred fill.",
+        "Trim the host's lines and end on Brunson's punchline about the Finals."
+      ],
+      "motion": {
+        "longest_static_s": 0.33,
+        "static_at_s": 36.33,
+        "dark_fraction": 0.0,
+        "sampled": 161
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "weak_hook_and_letterbox",
+        "visible_evidence": "hook@0.3\u20132.2: a small letterboxed podcast shot cuts from Brunson to the host, who is saying 'RIGHT?'. The Spurs celebration the title promises does not appear until mid2, and there it is cropped to half a face.",
+        "root_cause": "The cut opens on podcast chatter instead of the moment the line is about. The 16:9 source is shown as a small strip on a blurred fill instead of being reframed for vertical, and the B-roll crop was not checked for faces.",
+        "repair_goal": "Open on the Spurs celebrating after beating the Thunder, with the player's whole face in frame, then cut to Brunson saying the key line. Reframe the podcast shots to vertical so the speaker fills the frame, and make sure every B-roll crop keeps the full face of the person who matters."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.268,
+        "effective_fps": 17.6,
+        "max_dup_run": 37,
+        "measured": true,
+        "frozen_ratio": 0.06,
+        "frozen_fps": 22.6,
+        "max_frozen_run": 14,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 11.21,
+        "max_dup_at_s": 35.75,
+        "duration_s": 53.71
+      },
+      "fingerprint": "?|empty_void+junk_imagery|weak_hook_and_letterbox"
+    },
+    {
+      "ts": "2026-12-06T01:09:33+00:00",
+      "slug": "sports_lebron_james__buffett_one",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)",
+      "auto_fails": [
+        "temporal_gate: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)"
+      ],
+      "problems": [
+        "max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.79s of 38.58s (~4.8s frozen)"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 4.0,
+        "static_at_s": 23.33,
+        "dark_fraction": 0.0,
+        "sampled": 116
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.144,
+        "effective_fps": 20.5,
+        "max_dup_run": 115,
+        "measured": true,
+        "frozen_ratio": 0.125,
+        "frozen_fps": 21.0,
+        "max_frozen_run": 114,
+        "judder_ratio": 0.003,
+        "judder_fps": 23.9,
+        "held_s": 4.92,
+        "max_dup_at_s": 22.79,
+        "duration_s": 38.58
+      },
+      "fingerprint": "?|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-06T01:19:31+00:00",
+      "slug": "sports_jusuf_nurkic__immediately",
+      "score": 49,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is blocked by a jacket, and the clip ends on an unrelated sleeping-fan meme.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 and hook@0.8 are mostly a black jacket and back blocking the court, so you can't see who matters. payoff@-0.4 ends on a close-up of an unrelated sleeping fan, a meme insert. Nurkic doing the night-night is not seen in any sampled frame.",
+        "unreadable: Our line 'Nurkic does the night night on Steph' sits right under the footage's own burned-in captions ('IT'S OKAY TO', 'BUT JUST UNDERSTAND.') in hook@0.3 through mid0 and mid4, so two caption layers stack. In mid0 both are printed over a full-frame NBC peacock logo."
+      ],
+      "problems": [
+        "Hook frames hook@0.3 and hook@0.8 are taken up by a dark jacket and back blocking the players.",
+        "Nurkic doing the night-night is never clearly visible in any sampled frame.",
+        "mid0 has a full-frame NBC peacock logo transition over the action.",
+        "payoff@-0.4 ends on an unrelated sleeping fan's face (meme insert) instead of the moment.",
+        "Our line stacks right under the source's own burned-in captions.",
+        "The booth's 'Are you allowed to do a night-night with 4 wins' line, which is the post's premise, isn't clearly delivered as the payoff."
+      ],
+      "fixes": [
+        "Cut from the original broadcast: Nurkic's night-night gesture, clear and centred, in the first second.",
+        "Follow with Steph's bench reaction and the booth audio line as the payoff.",
+        "Remove the reposter's NBC logo transition, sparkle effects and sleeping-fan ending.",
+        "Use a source without burned-in captions, or move our line clear of them."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.012,
+        "sampled": 84
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "moment_not_shown_bad_crop",
+        "visible_evidence": "At hook@0.3 and hook@0.8 a dark jacket and back fill most of the frame. hook@2.2 to mid0 shows #15 Santos walking away behind sparkle effects and an NBC logo. Across 28s the night-night is never clearly seen, and the clip ends on a stock-looking sleeping fan.",
+        "root_cause": "The source is another account's repost edit with its own captions, transitions and a meme ending. It was used as-is instead of cutting to the actual celebration, so the line promises something the footage doesn't show.",
+        "repair_goal": "Open on Nurkic clearly in frame doing the night-night gesture within the first second. Cut to Steph's reaction on the bench and the booth audio. Drop the NBC logo transition, the sparkle effects and the sleeping-fan meme. Move our line so it doesn't stack against the source's burned-in captions."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.043,
+        "effective_fps": 23.0,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 14.25,
+        "duration_s": 28.12
+      },
+      "fingerprint": "?|junk_imagery+unreadable|moment_not_shown_bad_crop"
+    },
+    {
+      "ts": "2026-12-06T01:22:26+00:00",
+      "slug": "sports_amon_ra_st__brown_e_0101_lions",
+      "score": 75,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The moment is real and the celebration footage is good, but the game-winning catch is never shown, and for the last 9 seconds our hook line is stamped on top of the CBS score graphic beneath the source's own captions.",
+      "auto_fails": [
+        "unreadable: In mid3, mid4, mid5 and payoff@-0.4 our line 'Amon-Ra ends the Lions' winless streak' sits directly on top of the CBS score bug ('CBS 29 1-10-1' plus the Lions logo). The text overlaps the graphic's numbers and logo, so the line and the TV graphic run into each other."
+      ],
+      "problems": [
+        "From mid3 through payoff@-0.4, our line overlaps the CBS score bug ('29 / 1-10-1' plus the Lions logo), which makes both hard to read.",
+        "The source is a repost with its own burned-in word captions ('BROWN WITH A', 'NICE TOUCHDOWN AND'), so the lower third stacks two caption systems.",
+        "The actual catch with zeros on the clock is never shown. The clip opens after the touchdown, already into the celebration, so the title's promise is only told, not seen.",
+        "The ending (mid5, payoff) is a generic handshake between coaches, with no peak reaction at the finish."
+      ],
+      "fixes": [
+        "Move our line above the CBS banner, or into the top band, for t\u226512s, or crop the score bug out of frame.",
+        "Open on the catch itself as time expires, then cut to the celebration.",
+        "End on the strongest reaction, such as Amon-Ra's grin (mid3) or the sideline mob, rather than the handshake."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 66
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid3",
+        "index": 3,
+        "failure_class": "unreadable",
+        "visible_evidence": "From mid3 (t=12.97s) to the end, our white hook line lies over the CBS score banner ('29', '1-10-1', Lions logo). The source's burned-in captions ('LIONS 15 GAME', 'WINLESS STREAK IS') sit right above it, so three layers of text are stacked in the lower third.",
+        "root_cause": "The caption line has a fixed position in the lower third and never checks where the broadcast's own score graphic sits. The source is also a repost that already has burned-in word captions.",
+        "repair_goal": "For the CBS-broadcast stretch (t\u224812-22s), move our line above the score bug, or into the upper letterbox band, so it never overlaps the TV graphic or the source captions. Better still, crop or zoom the clip so the score bug falls outside the frame."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.008,
+        "effective_fps": 23.8,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.006,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.004,
+        "judder_fps": 23.9,
+        "held_s": 0.0,
+        "max_dup_at_s": 7.83,
+        "duration_s": 21.88
+      },
+      "fingerprint": "?|unreadable|unreadable"
+    },
+    {
+      "ts": "2026-12-06T01:27:07+00:00",
+      "slug": "sports_amon_ra_st__brown_e_0101_lions",
+      "score": 83,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, well-chosen moment (0-10-1 Lions, 4th down, 0:04, rookie wins it) with a strong hook and celebration, but it ends on a replay tail instead of the catch.",
+      "auto_fails": [],
+      "problems": [
+        "The ending (mid5 to payoff@-0.4) is the end-zone replay before or around the catch, and it ends on a lone defender instead of the touchdown or the celebration.",
+        "Our text line sits on top of the source video's replay inset strip at mid4 and mid5."
+      ],
+      "fixes": [
+        "Trim the replay so the clip ends on St. Brown securing the catch, or cut back to the mid3 team pile for the final second.",
+        "Crop or mask the source's top PIP strip in the replay section so our line sits on clean footage."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 160
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "seg5",
+        "index": 5,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "mid4 to payoff@-0.4: the clip ends on an end-zone replay with a Vikings defender (#23) alone in the end zone. The catch is not repeated at the close, and the source's PIP strip sits behind our text.",
+        "root_cause": "The cut runs the source's replay to the end instead of ending on the catch or the celebration, so the last beat is a defender waiting.",
+        "repair_goal": "End on the catch in the replay, or loop back to the St. Brown celebration at mid3. Trim the replay tail so the clip ends on the moment."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.017,
+        "effective_fps": 23.6,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.004,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.001,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.42,
+        "duration_s": 53.21
+      },
+      "fingerprint": "?|-|weak_payoff"
     }
   ],
   "showrunner_recurrence": {
-    "?|-|weak_hook": {
-      "count": 7,
+    "?|-|weak_payoff": {
+      "count": 6,
       "days": [
-        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ]
+    },
+    "?|-|weak_hook": {
+      "count": 6,
+      "days": [
         "2026-12-04",
         "2026-12-05"
       ]
     },
     "?|unreadable|text_over_broadcast_graphic": {
-      "count": 5,
+      "count": 4,
       "days": [
-        "2026-12-03",
         "2026-12-04"
-      ]
-    },
-    "?|-|weak_payoff": {
-      "count": 5,
-      "days": [
-        "2026-12-04",
-        "2026-12-05"
       ]
     },
     "?|junk_imagery|junk_imagery": {
@@ -4317,24 +4291,11 @@
         "2026-12-04"
       ]
     },
-    "?|empty_void+junk_imagery|junk_imagery": {
+    "?|temporal_gate|-": {
       "count": 2,
       "days": [
-        "2026-12-03",
-        "2026-12-04"
-      ]
-    },
-    "?|junk_imagery+unreadable|junk_imagery": {
-      "count": 2,
-      "days": [
-        "2026-12-03",
-        "2026-12-05"
-      ]
-    },
-    "?|empty_void|empty_void": {
-      "count": 1,
-      "days": [
-        "2026-12-03"
+        "2026-12-05",
+        "2026-12-06"
       ]
     },
     "?|junk_imagery+unreadable|unreadable_and_crop": {
@@ -4404,6 +4365,12 @@
       ]
     },
     "?|empty_void+junk_imagery|bad_crop_empty_half": {
+      "count": 1,
+      "days": [
+        "2026-12-04"
+      ]
+    },
+    "?|empty_void+junk_imagery|junk_imagery": {
       "count": 1,
       "days": [
         "2026-12-04"
@@ -4499,7 +4466,7 @@
         "2026-12-05"
       ]
     },
-    "?|temporal_gate|-": {
+    "?|junk_imagery+unreadable|junk_imagery": {
       "count": 1,
       "days": [
         "2026-12-05"
@@ -4546,11 +4513,29 @@
       "days": [
         "2026-12-05"
       ]
+    },
+    "?|empty_void+junk_imagery|weak_hook_and_letterbox": {
+      "count": 1,
+      "days": [
+        "2026-12-06"
+      ]
+    },
+    "?|junk_imagery+unreadable|moment_not_shown_bad_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-06"
+      ]
+    },
+    "?|unreadable|unreadable": {
+      "count": 1,
+      "days": [
+        "2026-12-06"
+      ]
     }
   },
   "recent_commits": [
-    "a40093d 2026-12-05 claim: mailbox verdicts 2026-12-05T13:48Z [skip ci]",
-    "6a6c91b 2026-12-05 third: analytics [skip ci]"
+    "6145661 2026-12-06 claim: mailbox verdicts 2026-12-06T04:47Z [skip ci]",
+    "53958f8 2026-12-06 explainer: posted yellowstone-hot-spring-exploded-3d [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4565,10 +4550,11 @@
         "2026-12-02": 5,
         "2026-12-03": 4,
         "2026-12-04": 6,
-        "2026-12-05": 6
+        "2026-12-05": 6,
+        "2026-12-06": 1
       },
-      "total_posted": 632,
-      "attempted": 632,
+      "total_posted": 633,
+      "attempted": 633,
       "rejected_or_pending": 0
     },
     "explainer": {
@@ -4580,15 +4566,15 @@
         "2026-11-30": 3,
         "2026-12-01": 1,
         "2026-12-02": 2,
-        "2026-12-03": 1
+        "2026-12-03": 1,
+        "2026-12-06": 1
       },
-      "total_posted": 431,
-      "attempted": 431,
+      "total_posted": 432,
+      "attempted": 432,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-21": 2,
         "2026-11-22": 6,
         "2026-11-23": 7,
         "2026-11-24": 6,
@@ -4652,40 +4638,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 144,
+      "videos": 142,
       "top_by_vph": [
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 3.93,
-          "views": 164
+          "vph": 3.49,
+          "views": 165
         },
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 2.0,
+          "vph": 1.97,
           "views": 739
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.97,
-          "views": 36
+          "vph": 0.89,
+          "views": 38
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
           "vph": 0.66,
-          "views": 88
+          "views": 91
         },
         {
           "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly ",
-          "vph": 0.51,
+          "vph": 0.48,
           "views": 54
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261202/brief.json",
       "retro/20261203/brief.json",
-      "retro/20261204/brief.json"
+      "retro/20261204/brief.json",
+      "retro/20261205/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
