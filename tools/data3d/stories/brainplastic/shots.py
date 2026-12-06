@@ -1,7 +1,7 @@
 """a plastic spoon's worth in the brain (Nihart, Campen et al., University of New Mexico, Nature Medicine, February 3,
 2025: human brain samples from 2024 held a median 4,917 micrograms of plastic a gram, about half a percent by weight,
 about 50% more than in 2016 and about ten times more than liver and kidney): a daily-pipeline GROUNDED explainer staged
-with store/director.py. Five beats, five built places, one locked lens each: in a dark gallery he pulls the cloth off a
+with store/director.py. Five beats, five built places, one locked lens each: in a dark gallery he shines a torch through a
 glass head and inside its pink brain a white plastic spoon grows out of drifting flakes; on a sunny shore of litter he
 brings a hammer down on a plastic bottle on a rock and it bursts into white flakes that blow away; in a red-lit tunnel
 of a blood vessel he hauls the chain of an iron gate down across it, and the red cells stop at the bars while the white
@@ -52,10 +52,11 @@ def plastic_mat():
     return _mat("plastic white", "#F4F4F0", rough=0.3)
 
 
-def brain(name, r=0.12):
+def brain(name, r=0.12, see=None):
     """a brain at the shorts' scale: two wrinkled pink halves either side of a groove, a cerebellum tucked under the
     back; built round the origin, then placed by its root"""
     root = _E(name); m = brain_mat()
+    if see is not None: m = alpha(m, see)
     for sd in (-1, 1):
         K.sph(name + " half", (sd * r * 0.47, 0, 0), r, m, scale=(0.5, 0.82, 0.62), parent=root, seg=40, ring=24)
     K.sph(name + " cerebellum", (0, r * 0.55, -r * 0.42), r * 0.42, m, scale=(1.0, 0.7, 0.5), parent=root, seg=24, ring=14)
@@ -119,8 +120,9 @@ def ceiling(s, w, d, h, wood="#3A2E26", lamps=((0.3, 0.4), (1.4, 0.9)), shade="#
 
 # ---------------------------------------------------------------------------------------------------------- the shots
 def shot1():
-    """a dark gallery: a glass head on a plinth at his side under a red cloth; he pulls the cloth away, and inside the
-    head, in front of its pink brain, a white plastic spoon grows out of drifting white flakes"""
+    """a dark gallery: a glass head on a plinth at his side, a white plastic spoon lying inside its see-through pink
+    brain from the first frame; he raises a torch and shines it through the glass while white flakes drift in and the
+    spoon grows"""
     s = D.Shot(globals(), "moonlit_glass_head_gallery")
     s.room(floor="black_painted_planks", wall="painted_plaster_wall", tint="#2E3440", w=(-1.9, 2.4), d=(-3.6, 1.6), h=1.45,
            window=(-1.4, -0.4), sky="night", sun_az=-120, lamp=12.0, trim="#1E222A", floor_tile=1.0)
@@ -135,22 +137,21 @@ def shot1():
     K.cyl("glass head neck", (px, py, ztop + 0.05), 0.08, 0.1, glass("head glass"), v=32)
     hz = ztop + 0.1 + R
     head = K.sph("glass head", (px, py, hz), R, glass("head glass", 0.12), scale=(0.85, 0.95, 1.0), seg=48, ring=24)
-    br = brain("glass head brain", r=0.12); br.location = (px, py + 0.06, hz + 0.03)
-    spc = (px, py - 0.1, hz - 0.03)
-    sp = spoon("brain spoon", s=1.3); sp.location = spc; sp.rotation_euler = (RAD(70), 0, RAD(-20))
-    grow(s, sp, [(0.0, 0.0), (0.4, 0.0), (0.74, 1.0), (1.0, 1.0)])
-    flakes(s, spc, 26, 0.09, 0.3, 0.72, seed=3, size=0.012, gather=spc)
+    br = brain("glass head brain", r=0.12, see=0.45); br.location = (px, py + 0.02, hz + 0.03)
+    spc = (px, py + 0.02, hz + 0.03)
+    sp = spoon("brain spoon", s=1.0); sp.location = spc; sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10))
+    grow(s, sp, [(0.0, 1.45), (0.3, 1.45), (0.8, 1.75), (1.0, 1.75)])
+    flakes(s, (px, py - 0.05, hz + 0.05), 26, 0.1, 0.25, 0.78, seed=3, size=0.012, gather=spc)
     s.glow(Vector((px - 0.1, py - 0.6, hz + 0.5)), power=70, col=(0.85, 0.9, 1.0), r=0.2, name="gallery spot")
     s.glow(Vector((hp.x - 0.3, hp.y - 0.7, hp.z + 0.3)), power=25, col=(1.0, 0.95, 0.9), r=0.3, name="fill on him")
-    G = Vector((px - R * 0.85 - 0.05, py - 0.02, hz + 0.02))
-    cloth = _E("dust cloth", loc=tuple(G))
-    cm = FX.ph_mat("denim_fabric", scale=0.3, tint="#B0262E", name="cloth velvet", bump=0.6, paint=True)
-    K.sph("dust cloth top", (px, py, hz + 0.06), R * 1.02, cm, scale=(0.9, 1.0, 0.75), parent=cloth, seg=32, ring=16)
-    K.cyl("dust cloth skirt", (px, py, hz - 0.08), R * 0.95, 0.26, cm, v=32, parent=cloth)
+    # his torch: he raises it and shines it through the glass head, and the beam lights the spoon inside the brain
+    lo = s.hand_point("R", (0.4, 0.8, -0.5), 0.0); up = s.hand_point("R", (0.35, 0.7, -0.22), 0.0)
+    torch = _E("torch", loc=tuple(lo))
+    K.cyl("torch body", tuple(lo), 0.026, 0.17, _mat("torch black", "#1A1B1E", rough=0.4, metal=0.5), rot=(0, RAD(90), 0), v=16, parent=torch)
+    K.cyl("torch lens", (lo.x + 0.088, lo.y, lo.z), 0.031, 0.012, _mat("torch lens", "#FFF4D6", emit=8.0), rot=(0, RAD(90), 0), v=16, parent=torch)
+    s.handle(torch, [(0.0, lo), (0.08, lo), (0.26, up), (1.0, up)], side="R", back=None, both=False, under=0.0, lead=0.6)
+    s.glow(Vector((px - R * 0.6, py - 0.05, hz)), power=35, col=(1.0, 0.95, 0.8), keys=[(0.0, 0.0), (0.24, 0.0), (0.3, 1.0), (1.0, 1.0)], r=0.08, name="torch beam")
     top = Vector((px, py, hz))
-    side = G + Vector((0.04, -0.12, 0.0))
-    s.handle(cloth, [(0.0, G), (0.14, G), (0.38, side), (0.52, side + Vector((0.0, -0.02, 0.0)))], side="R", back=0.7, both=False, under=0.0, lead=0.8)
-    s.appear(cloth, 0.52, show=False)
     bm = FX.ph_mat("white_plaster_02", scale=0.4, tint="#BFB8AC", name="bust plaster", bump=0.4)
     for x, y in ((-1.2, 1.1), (1.6, 1.2), (0.6, 1.35)):
         K.box("gallery plinth", (x, y, 0.3), (0.3, 0.3, 0.6), stone, bev=0.01)
@@ -158,11 +159,11 @@ def shot1():
         K.cyl("gallery bust neck", (x, y, 0.63), 0.05, 0.08, bm, v=16)
     for x in (-0.6, 1.1, 2.0): s.model("hanging_picture_frame_01", at=(x, 1.56, 0.9), yaw=0)
     s.touch = ("glass head:glass head brain", "glass head:brain spoon", "glass head:plastic flake", "glass head brain:brain spoon", "glass head brain:plastic flake",
-               "brain spoon:plastic flake", "plastic flake:plastic flake", "dust cloth:glass head", "glass head neck:plinth", "glass head neck:glass head", "gallery bust:gallery plinth",
-               "gallery bust neck:gallery", "glass head neck:glass head brain", "dust cloth:dust cloth", "dust cloth:plinth", "dust cloth:glass head neck", "dust cloth:glass head brain")
-    s.act([(0.02, "look", top), (0.04, "face", "determined"), (0.4, "look", sp), (0.44, "face", "surprised"), (0.66, "face", "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
-    s.happens("in a dark gallery he pulls a red cloth off a clear glass head on a plinth beside him; inside it, in front of its pink brain, white flakes of plastic drift together into a white plastic spoon",
-              [head] + _meshes(br) + _meshes(sp) + _meshes(cloth), 0.14, 0.8, moves=_meshes(sp) + _meshes(cloth))
+               "brain spoon:plastic flake", "plastic flake:plastic flake", "glass head neck:plinth", "glass head neck:glass head", "gallery bust:gallery plinth",
+               "gallery bust neck:gallery", "glass head neck:glass head brain", "torch:")
+    s.act([(0.02, "look", top), (0.04, "face", "determined"), (0.3, "look", sp), (0.44, "face", "surprised"), (0.66, "face", "alarmed"), (0.84, "look", "lens"), (0.88, "face", "worried")])
+    s.happens("in a dark gallery a clear glass head stands on a plinth beside him with a white plastic spoon lying inside its see-through pink brain; he raises a torch and shines it through the glass, and white flakes of plastic drift into the brain and the spoon grows",
+              [head] + _meshes(br) + _meshes(sp) + _meshes(torch), 0.08, 0.8, moves=_meshes(sp) + _meshes(torch))
     return s.done()
 
 
@@ -293,6 +294,8 @@ def shot4():
         K.cyl(f"{name} column glass", (x, y, H / 2 + 0.05), 0.13, H, glass(f"{name} column glass", 0.15), v=40)
         K.cyl(f"{name} column foot", (x, y, 0.025), 0.155, 0.05, steel, v=40)
         fill = K.cyl(f"{name} column flakes", (x, y, 0.06), 0.12, 0.02, FX.ph_mat("white_rough_plaster", scale=0.2, tint="#F2F2EE", name="flake pile", bump=1.4), v=40)
+        K.box(f"{name} plate", (x, y - 0.158, 0.1), (0.2, 0.004, 0.07), _mat("plate band", "#F4F2EC", rough=0.5), bev=0.0)
+        K.text(f"{name} plate text", name.upper(), (x, y - 0.162, 0.08), 0.05, (RAD(90), 0, 0), _mat("plate ink", "#14161A", rough=0.5))
         cols.append((x, y, fill, name))
     bx, by, bfill, _ = cols[0]; lx, ly, lfill, _ = cols[1]
     br = brain("column brain", r=0.14); br.location = (bx, by, H + 0.2)
@@ -329,7 +332,7 @@ def shot4():
     s.model("metal_toolbox", at=(-1.2, 1.2, 0), yaw=20); s.model("desk_lamp_arm_01", at=(-0.9, 1.6, 0), yaw=0)
     s.model("clipboard", at=(lx + 0.5, ly + 0.2, 0), yaw=30)
     s.touch = ("column glass:column flakes", "column glass:column foot", "column flakes:column foot", "column brain:feed", "column liver:feed", "feed pipe:feed drop", "feed drop:column",
-               "valve:valve", "valve pipe:valve wheel", "plastic flake:", "column brain:column glass", "column liver:column glass", "valve hand point:")
+               "valve:valve", "valve pipe:valve wheel", "plastic flake:", "column brain:column glass", "column liver:column glass", "valve hand point:", "plate:column foot", "plate text:plate")
     s.act([(0.02, "look", wheel), (0.04, "face", "determined"), (t1, "look", bfill), (0.5, "face", "surprised"), (0.7, "face", "alarmed"), (0.86, "look", "lens"), (0.9, "face", "worried")])
     s.happens("in a lab at night he spins a red valve wheel and white plastic flakes pour into two tall glass columns, one under a pink brain and one under a dark red liver; the brain's column fills almost to the top, ten times higher than the liver's",
               _meshes(wheel) + [bfill, lfill] + _meshes(br), t0, 0.9, moves=_meshes(wheel) + [bfill, lfill])
@@ -337,8 +340,8 @@ def shot4():
 
 
 def shot5():
-    """a bright white museum room: two glass specimen jars on plinths marked 2016 and 2024, a pink brain in each and a
-    white plastic spoon in front of it, the 2024 spoon bigger; the 2024 jar stands at his side, and he tips a jar of
+    """a bright white museum room: two glass specimen jars on plinths marked 2016 and 2024, a see-through pink brain in
+    each with a white plastic spoon inside it, the 2024 spoon bigger; the 2024 jar stands at his side, and he tips a jar of
     flakes into its open top and its spoon grows bigger still"""
     s = D.Shot(globals(), "white_museum_two_brains")
     s.room(floor="herringbone_parquet", wall="white_rough_plaster", tint="#F2EFE8", w=(-1.9, 2.6), d=(-3.6, 1.6), h=1.6,
@@ -351,18 +354,18 @@ def shot5():
     JR, JH = 0.13, 0.28
     ztop = hp.z - 0.08 - JH
     spoons = []
-    for k, (dx, dy, year, s0) in enumerate(((-0.06 + JR, 0.0, "2024", 1.3), (-0.06 + 3.4 * JR, 0.2, "2016", 0.8))):
+    for k, (dx, dy, year, s0) in enumerate(((-0.06 + JR, 0.0, "2024", 1.1), (-0.06 + 3.4 * JR, 0.2, "2016", 0.75))):
         x, y = hp.x + dx, hp.y + dy
         K.box(f"plinth {year}", (x, y, ztop / 2), (0.34, 0.34, ztop), stone, bev=0.01)
         K.box(f"plaque {year}", (x, y - 0.172, ztop - 0.07), (0.22, 0.004, 0.08), band, bev=0.0)
         K.text(f"plaque {year} text", year, (x, y - 0.176, ztop - 0.09), 0.06, (RAD(90), 0, 0), ink)
         K.cyl(f"specimen jar {year}", (x, y, ztop + JH / 2), JR, JH, glass(f"jar {year}", 0.14), v=48)
         K.cyl(f"specimen jar {year} rim", (x, y, ztop + JH), JR + 0.006, 0.012, _mat("jar rim", "#C9CED2", rough=0.3, metal=0.8), v=48)
-        b = brain(f"jar brain {year}", r=0.1); b.location = (x, y + 0.04, ztop + 0.1)
-        sp = spoon(f"spoon {year}", s=1.0); sp.location = (x, y - 0.08, ztop + 0.04); sp.rotation_euler = (RAD(70), 0, RAD(-15)); sp.scale = (s0, s0, s0)
+        b = brain(f"jar brain {year}", r=0.1, see=0.45); b.location = (x, y, ztop + 0.1)
+        sp = spoon(f"spoon {year}", s=1.0); sp.location = (x, y, ztop + 0.12); sp.rotation_euler = (RAD(15), RAD(-35), RAD(-10)); sp.scale = (s0, s0, s0)
         spoons.append(sp)
     sp24 = spoons[0]; x24, y24 = hp.x - 0.06 + JR, hp.y
-    grow(s, sp24, [(0.0, 1.3), (0.5, 1.3), (0.8, 1.9), (1.0, 1.9)])
+    grow(s, sp24, [(0.0, 1.1), (0.5, 1.1), (0.8, 1.45), (1.0, 1.45)])
     jar = _E("flake cup")
     K.cyl("flake cup glass", (0, 0, 0.06), 0.055, 0.12, glass("cup glass", 0.3), v=24, parent=jar)
     K.cyl("flake cup flakes", (0, 0, 0.04), 0.05, 0.07, FX.ph_mat("white_rough_plaster", scale=0.1, tint="#F4F4F0", name="cup flakes", bump=1.2), v=24, parent=jar)
@@ -371,7 +374,7 @@ def shot5():
     jar.rotation_mode = 'XYZ'
     for t, a in ((0.0, 0), (0.4, 0), (0.5, 100), (0.72, 100), (0.8, 0), (1.0, 0)):
         jar.rotation_euler = (0, RAD(a), 0); jar.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    flakes(s, (x24, y24 - 0.05, ztop + JH * 0.6), 18, 0.06, 0.5, 0.8, seed=12, size=0.012, gather=(x24, y24 - 0.08, ztop + 0.04))
+    flakes(s, (x24, y24 - 0.05, ztop + JH * 0.6), 18, 0.06, 0.5, 0.8, seed=12, size=0.012, gather=(x24, y24, ztop + 0.1))
     s.glow(Vector((hp.x - 0.3, hp.y - 0.7, hp.z + 0.3)), power=25, col=(1.0, 0.95, 0.9), r=0.3, name="fill on him")
     for x in (-1.2, 2.2): K.cyl("hall column", (x, 1.45, 0.8), 0.1, 1.6, stone, v=32)
     for x in (-0.5, 1.4): s.model("hanging_picture_frame_01", at=(x, 1.56, 0.95), yaw=0)
@@ -379,7 +382,7 @@ def shot5():
     s.touch = ("specimen jar:spoon", "specimen jar:jar brain", "specimen jar:plastic flake", "jar brain:spoon", "jar brain:plastic flake", "spoon:plastic flake", "plastic flake:plastic flake",
                "plinth:specimen jar", "plaque:plinth", "hall column:room", "flake cup:", "cup flakes:cup glass", "specimen jar:specimen jar", "jar brain:jar brain")
     s.act([(0.02, "look", jar), (0.04, "face", "determined"), (0.48, "look", sp24), (0.6, "face", "surprised"), (0.82, "look", spoons[1]), (0.88, "look", "lens"), (0.92, "face", "worried")])
-    s.happens("in a bright white museum room two glass jars stand on plinths marked 2016 and 2024, a pink brain and a white plastic spoon in each, the 2024 spoon bigger; he tips a cup of white flakes into the 2024 jar and its spoon grows bigger still",
+    s.happens("in a bright white museum room two glass jars stand on plinths marked 2016 and 2024, a white plastic spoon inside the see-through pink brain in each, the 2024 spoon bigger; he tips a cup of white flakes into the 2024 jar and its spoon grows bigger still",
               _meshes(jar) + _meshes(sp24) + _meshes(spoons[1]), 0.14, 0.85, moves=_meshes(jar) + _meshes(sp24))
     return s.done()
 
