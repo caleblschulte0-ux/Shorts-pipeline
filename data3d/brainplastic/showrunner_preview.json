@@ -1,0 +1,113 @@
+{
+  "score": 82,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 4,
+    "mascot": 3,
+    "craft": 3,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every scene is rendered in the same 3D house style and fits the topic: a lab with brain and liver tubes (seg2:mid), a desert of broken bottles (seg0:mid), a blood vessel with a barred gate (seg1:mid). No stock or AI photo appears."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data does the work in each beat: he swings a hammer and bottles break into flakes (seg0:start\u2192end), he turns the valve that fills the brain tube (seg2:start\u2192end), and he holds the gate's bar while flakes pass (seg1:mid). The seg1 act is the weakest of the three, but he is still part of the scene."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "There is no number card. The brain-vs-liver comparison is shown as two tubes filling (seg2:end), and 2016 vs 2024 is shown as a small spoon next to a big one (payoff@-1.8)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s and the longest held stretch is 3.92s. Flakes, blood cells and fill levels keep moving across seg0, seg1 and seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Each frame is a fully dressed set. The darkest frames (hook@1.5, seg1:start) are lit rooms with detail, not black voids."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The title and caption lines are white with a black outline and read clearly on a phone. The pedestal labels '2024' and '2016' are legible (payoff@-0.4). Nothing is cut off at the frame edge."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 100
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.25,
+    "effective_fps": 18.0,
+    "max_dup_run": 23,
+    "measured": true,
+    "frozen_ratio": 0.02,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.92,
+    "max_dup_at_s": 24.79,
+    "duration_s": 33.21
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "hook",
+    "index": 0,
+    "failure_class": "opening_does_not_read",
+    "visible_evidence": "At hook@0.3 and hook@0.8 Data holds a valve in front of a brain on a pedestal and two empty tubes, and no spoon is visible. Then hook@1.5 to hook@2.2 cuts to a dark room with an unidentifiable red cushion-like object. The 'plastic spoon in your brain' promise is never pictured in the first two seconds.",
+    "root_cause": "The hook borrows the seg2 lab set before anything happens in it, then cuts to a second shot whose hero object can't be recognised. The shock image of a spoon inside a brain is never drawn.",
+    "repair_goal": "Open on one shot: a translucent human brain with a whole plastic spoon visibly inside it, fully formed from frame one, with Data reacting or pulling the spoon out. Drop the unreadable red object and keep the empty-tube lab for seg2."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Data hammers bottles and they scatter into white flakes across the dirt. It shows the crumbling physically, but the dark rock he strikes reads as generic and the flakes never look 'too small to see'."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A blood vessel with red cells, a barred gate and white flakes slipping through it is made of the subject. Data leaning on a bar is a weak act, and the gate letting flakes through could be shown more clearly."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 3,
+      "note": "Two fill tubes with a brain and a liver on top: the brain's tube fills high and the liver's barely does, and Data turns the valve. It reads at a glance, but it is a stock fill-tube machine with organ icons on top."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 3,
+      "note": "The 2016 and 2024 brain jars each sit beside a spoon sized to the amount, so the bigger spoon for 2024 shows the growth without a number. The spoons lie outside the jars instead of inside the brains."
+    }
+  ],
+  "one_line": "The beats are strong and Data causes the action, but the hook never shows the spoon in a brain and its second shot is an unreadable red object.",
+  "problems": [
+    "Hook: the first two seconds show an idle lab set and then an unidentifiable red cushion-like object (hook@1.5). The promised 'plastic spoon in a brain' is never pictured.",
+    "seg1: Data just leans on a gate bar while flakes drift; he doesn't cause the slip-through.",
+    "seg2: the stock fill-tube comparison has no labels on the brain or liver tubes; a viewer has to infer which organ is which from the props on top.",
+    "Payoff: the size spoons lie beside the jars rather than inside the brains, which weakens the 'spoon in YOUR brain' image."
+  ],
+  "fixes": [
+    "Redraw the hook as one shot: a translucent brain with a full plastic spoon visible inside it, drawn finished from frame one and tied to the title line.",
+    "seg1: have Data pry the gate bars apart or hold the gate open so the flakes pass because of him.",
+    "seg2: add small 'BRAIN' and 'LIVER' plates on the pedestals.",
+    "Closing: put each spoon inside its brain jar, scaled 2016 vs 2024."
+  ]
+}
