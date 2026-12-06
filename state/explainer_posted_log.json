@@ -6089,6 +6089,14 @@
       "story_structure": "auto+auto+auto+auto",
       "narrative_score": 70,
       "duration_s": 41.9
+    },
+    "yellowstone-hot-spring-exploded-3d": {
+      "claimed_at": "2026-12-06T04:36:03.967285+00:00",
+      "title": "A Yellowstone Hot Spring Exploded Beside Tourists",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -7906,6 +7914,15 @@
       "state": "posted",
       "slug": "one-country-drove-the-world-s-recent-displacement-surge",
       "at": "2026-12-03T13:31:56.415542+00:00"
+    },
+    {
+      "claimed_at": "2026-12-06T04:36:03.967285+00:00",
+      "title": "A Yellowstone Hot Spring Exploded Beside Tourists",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "yellowstone-hot-spring-exploded-3d"
     }
   ]
 }
