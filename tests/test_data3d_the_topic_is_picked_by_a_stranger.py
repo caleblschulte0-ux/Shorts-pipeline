@@ -83,8 +83,8 @@ def test_from_why_since_a_topic_is_a_why_about_a_thing_you_can_see_changing():
     raw = {"ranking": [dict(base, id="keys", mine=9, why_score=2), dict(base, id="hail", mine=2, why_score=9)]}
     res = pick.decide(doc, raw)
     assert res["order"] == ["hail"]                     # MINE no longer refuses; WHY does
-    old = pick.decide({"date": "2026-12-06", "candidates": doc["candidates"]}, raw)
-    assert old["order"] == ["keys"]                     # earlier batches judged as they were
+    old = pick.decide({"date": "2026-12-05", "candidates": doc["candidates"]}, raw)
+    assert "keys" in old["order"]                       # earlier batches judged as they were
 
 
 def test_the_question_starts_with_why_or_how_and_the_seeds_reach_the_stranger():

@@ -61,7 +61,7 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    at 91: *"What's picking these topics? ... at the end of the day, it's still a video about tumbleweeds."* The run
    that thinks of a topic never chooses it. Search the web for what happened THIS year or the last two, and write
    at least ten candidates to `daily/picks/<date>.json` (shape in `pick.py`). Read `daily/topic_seeds.json` first:
-   from 2026-12-07 every topic is a WHY about a real thing you can SEE getting bigger, stranger or worse, answered by
+   from 2026-12-06 (second batch) every topic is a WHY about a real thing you can SEE getting bigger, stranger or worse, answered by
    science (operator, 2026-12-06: *"why is hail getting bigger? That's a good idea"*; scams, prices, tips and gadgets
    are out), and the stranger refuses one under `MIN_WHY`. Each is an EXPLAINER (a `question`, the
    `data` finding with its source, the five Ws in `w5`; see the section above) told as a true STORY (someone wants
