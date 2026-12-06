@@ -9,7 +9,7 @@
 | drama | 10 | 0.01 |
 | win | 8 | 0.04 |
 | argument | 5 | 0.01 |
-| rage | 4 | 0.025 |
+| rage | 4 | 0.02 |
 | clutch | 2 | 0.035 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
