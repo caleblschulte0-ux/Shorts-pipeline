@@ -1,0 +1,242 @@
+{
+ "schema": "shorts-rewrite-request/v1",
+ "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r5",
+ "filed": "2026-12-06T12:21:38Z",
+ "status": "open",
+ "channel": "explainer",
+ "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+ "current": {
+  "title": "The Biggest Carbon Jump Isn't From A Superpower",
+  "hook": "Greenland's carbon emissions exploded, and it's not the superpower you blamed.",
+  "closing": "Small places can swing the climate story, so we have to watch them too.",
+  "question": "",
+  "segments": [
+   {
+    "topic": "Carbon emissions growth: worldwide",
+    "say": "Worldwide, carbon emissions are up 74 percent since 1990. The planet pumps out far more than it did a generation ago."
+   },
+   {
+    "topic": "Carbon emissions: top five",
+    "say": "Greenland tops the list, up 53,909 percent. That's hundreds of times its 1990 level, from a tiny starting base."
+   },
+   {
+    "topic": "Carbon emissions growth: Greenland",
+    "say": "Greenland's jump came almost overnight, hitting 54,800 percent by 2004. It has barely come down since."
+   },
+   {
+    "topic": "Carbon emissions: United States",
+    "say": "Meanwhile the United States, the giant everyone blames, is down 7.05 percent since 1990. Its emissions are now shrinking."
+   }
+  ]
+ },
+ "segments": [
+  {
+   "index": 0,
+   "topic": "Carbon emissions growth: worldwide",
+   "say": "Worldwide, carbon emissions are up 74 percent since 1990. The planet pumps out far more than it did a generation ago.",
+   "role": "1 · CARBON EMISSIONS G",
+   "data": {
+    "file": "en_ghg_co2_zg_ar5_trend.json",
+    "unit": "% change from 1990",
+    "title": "Carbon emissions growth",
+    "points": [
+     {
+      "label": "1991",
+      "value": 0.58,
+      "period": "1991"
+     },
+     {
+      "label": "1998",
+      "value": 8.52,
+      "period": "1998"
+     },
+     {
+      "label": "2004",
+      "value": 26.6,
+      "period": "2004"
+     },
+     {
+      "label": "2011",
+      "value": 53.6,
+      "period": "2011"
+     },
+     {
+      "label": "2017",
+      "value": 62.0,
+      "period": "2017"
+     },
+     {
+      "label": "2024",
+      "value": 74.0,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 1,
+   "topic": "Carbon emissions: top five",
+   "say": "Greenland tops the list, up 53,909 percent. That's hundreds of times its 1990 level, from a tiny starting base.",
+   "role": "2 · CARBON EMISSIONS G",
+   "data": {
+    "file": "en_ghg_co2_zg_ar5_rank.json",
+    "unit": "% change from 1990",
+    "title": "Carbon emissions growth",
+    "points": [
+     {
+      "label": "Greenland",
+      "value": 53909
+     },
+     {
+      "label": "Lao PDR",
+      "value": 10085
+     },
+     {
+      "label": "Equatorial Guinea",
+      "value": 6689
+     },
+     {
+      "label": "Cambodia",
+      "value": 4423
+     },
+     {
+      "label": "Turks and Caicos Islands",
+      "value": 4392
+     }
+    ],
+    "n_points": 5
+   }
+  },
+  {
+   "index": 2,
+   "topic": "Carbon emissions growth: Greenland",
+   "say": "Greenland's jump came almost overnight, hitting 54,800 percent by 2004. It has barely come down since.",
+   "role": "3 · CARBON EMISSIONS G",
+   "data": {
+    "file": "en_ghg_co2_zg_ar5_trend_grl.json",
+    "unit": "% change from 1990",
+    "title": "Carbon emissions growth",
+    "points": [
+     {
+      "label": "1991",
+      "value": 9.09,
+      "period": "1991"
+     },
+     {
+      "label": "1998",
+      "value": 18.2,
+      "period": "1998"
+     },
+     {
+      "label": "2004",
+      "value": 54800,
+      "period": "2004"
+     },
+     {
+      "label": "2011",
+      "value": 61982,
+      "period": "2011"
+     },
+     {
+      "label": "2017",
+      "value": 45636,
+      "period": "2017"
+     },
+     {
+      "label": "2024",
+      "value": 53909,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  },
+  {
+   "index": 3,
+   "topic": "Carbon emissions: United States",
+   "say": "Meanwhile the United States, the giant everyone blames, is down 7.05 percent since 1990. Its emissions are now shrinking.",
+   "role": "4 · CARBON EMISSIONS G",
+   "data": {
+    "file": "en_ghg_co2_zg_ar5_trend_usa.json",
+    "unit": "% change from 1990",
+    "title": "Carbon emissions growth",
+    "points": [
+     {
+      "label": "1991",
+      "value": -0.89,
+      "period": "1991"
+     },
+     {
+      "label": "1998",
+      "value": 15.3,
+      "period": "1998"
+     },
+     {
+      "label": "2004",
+      "value": 18.0,
+      "period": "2004"
+     },
+     {
+      "label": "2011",
+      "value": 6.5,
+      "period": "2011"
+     },
+     {
+      "label": "2017",
+      "value": -0.48,
+      "period": "2017"
+     },
+     {
+      "label": "2024",
+      "value": -7.05,
+      "period": "2024"
+     }
+    ],
+    "n_points": 6
+   }
+  }
+ ],
+ "held_for": [
+  "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
+ ],
+ "reasons": [
+  "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
+ ],
+ "judge": null,
+ "prior_rejection": [
+  "segment 0: new named entity not in the data: World",
+  "segment 2: new named entity not in the data: Surge",
+  "segment 3: new named entity not in the data: Turn"
+ ],
+ "rules": [
+  "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
+  "TITLE must be a PREMISE, not a searchable noun phrase: more than five words, or a number, or a question mark, or a tension word. 'Oldest Written Languages' is the failure; 'Why 3 of the 5 Oldest Scripts Are Still Unreadable' is the shape.",
+  "The beats are ONE STORY in order: each one helps prove the headline AND follows from the beat before it (it happens because of it, or turns against it) — never 'and another fact'. A judge reads every beat for that; with no judge answering, each TOPIC (a 2-4 word on-screen label) must share a real word with the TITLE, so name the topics for what they are about.",
+  "Every NUMBER you say in a segment's SAY must be one that segment's data can show: a listed value, a difference between two of them, a percent change, a share of the total, or the same value in a bigger unit. A number from nowhere is refused — a guard derives every spoken quantity from the listed points.",
+  "Keep every number that is already correct. Do not add a country, company or person the data does not name.",
+  "PACE: each SAY is at most two short spoken sentences and 24 words: the beat's number, then what it MEANS (why it is surprising, what it caused, why the viewer should care), nothing else; the HOOK at most 14 words, the CLOSING at most 18 words and it says why this matters to the viewer, the QUESTION at most 8. A beat is on screen about 8 seconds; a longer line is refused. Each SAY says its beat's headline number out loud.",
+  "Each beat is part of a STORY, not a readout, simple enough for a distracted viewer: at most ONE number a beat, said with what it means (a change in words: 'it nearly doubled'). Name no group a viewer would not know ('the experts', not 'the OECD'); the WHO, NASA and the White House are fine.",
+  "TOPIC labels are printed on the video: at most 4 words, no clause.",
+  "The HOOK is clickbait, never a scam: the most surprising TRUE fact in the story, 5-14 words, said the way a person tells a friend. It makes sense heard once. 'You' only when it is the viewer's own money, body or kids. No formula tags ('...and nobody told you', '...shocking everyone'), no quiz ('Which animal...', 'Did you know...'), no hedge (might, may), no vague size ('astonishing'). Exaggerate nothing."
+ ],
+ "answer_path": "exchange/rewrites/20261206/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r5.answer.json",
+ "answer_schema": {
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "<copied from the request>",
+  "slug": "<copied>",
+  "by": "chatgpt",
+  "written_at": "<ISO-8601 UTC>",
+  "title": "<the premise>",
+  "hook": "<one line that stops the thumb: the threat or twist, no number>",
+  "closing": "<lands the point>",
+  "question": "<an engagement question, optional>",
+  "segments": [
+   {
+    "topic": "<2-4 words>",
+    "say": "<the line>"
+   }
+  ]
+ },
+ "how_to_answer": "Rewrite the WORDS so this story clears every rule above and answers every reason in `held_for`. Same number of segments, same order. Use ONLY numbers you can derive from each segment's `data.points` (or a year that appears as a label). If `judge` is present, its `problems`/`fixes` are what the video editor saw on the RENDERED video — shorter topics and one clear number per line are what fix 'unreadable' and 'text on text'. Write answer_path as one JSON object matching answer_schema, request_id and slug copied, and commit it. Do not touch the request."
+}
