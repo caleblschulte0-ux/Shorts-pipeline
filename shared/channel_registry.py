@@ -290,6 +290,10 @@ def quality_problems(q) -> list[str]:
     b = q.get("polish_budget_min", 0)
     if not isinstance(b, (int, float)) or b < 0:
         out.append(f"quality.polish_budget_min must be >= 0, got {b!r}")
+    m = q.get("ship_min")
+    if m is not None and (not isinstance(m, int) or not 1 <= m <= 100
+                          or (isinstance(t, int) and m > t)):
+        out.append(f"quality.ship_min must be an int 1..target, got {m!r}")
     return out
 
 
@@ -302,8 +306,11 @@ def quality(cid: str, fid: str, reg=None) -> dict:
     except Exception:  # noqa: BLE001
         q = None
     if not isinstance(q, dict) or quality_problems(q):
-        return {"target": None, "polish_rounds": 0, "polish_budget_min": 0}
+        return {"target": None, "polish_rounds": 0, "polish_budget_min": 0,
+                "ship_min": None}
     return {"target": int(q["target"]),
+            "ship_min": (int(q["ship_min"]) if q.get("ship_min") is not None
+                         else None),
             "polish_rounds": int(q.get("polish_rounds", 0)),
             "polish_budget_min": float(q.get("polish_budget_min", 0))}
 

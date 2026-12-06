@@ -328,6 +328,54 @@ def repeats(c: dict, corpus: list[dict], *, title: str = "",
     return ""
 
 
+def _rank(gate: dict) -> tuple:
+    return (not gate.get("blocked"),
+            (gate.get("verdict") or {}).get("score") or 0)
+
+
+def keep_best(best, gate, made, meta, mp4: Path):
+    """The best cut so far (ships first, then score), its file copied
+    aside so a polish that makes it worse costs nothing."""
+    import shutil
+    if best is not None and best["gate"] is gate:
+        return best
+    if best is None or _rank(gate) > _rank(best["gate"]):
+        keep = mp4.with_suffix(".best.mp4")
+        try:
+            shutil.copyfile(mp4, keep)
+        except OSError:
+            return best
+        return {"gate": gate, "made": made, "meta": meta, "mp4": keep}
+    return best
+
+
+def wants_repair(gate: dict, q: dict, done: int) -> bool:
+    """A block worth fixing gets REPAIRS tries; a cut the judge SHIPS
+    under the format's quality.target is polished from the judge's own
+    notes polish_rounds more (operator, 2026-12-05, of a day of 70-78
+    passes the judge itself called "a flat talking head": "This recent
+    string of videos we posted are all kind of ass")."""
+    score = (gate.get("verdict") or {}).get("score") or 0
+    if score < REPAIR_MIN:
+        return False
+    if gate.get("blocked"):
+        return done < REPAIRS
+    t = q.get("target")
+    return bool(t) and score < t and \
+        done < REPAIRS + int(q.get("polish_rounds") or 0)
+
+
+def below_bar(gate: dict, q: dict) -> str:
+    """A shipped cut under the format's quality.ship_min does not post:
+    code adding a block, never removing one."""
+    m = q.get("ship_min")
+    score = (gate.get("verdict") or {}).get("score") or 0
+    if gate.get("blocked") or not m or score >= m:
+        return ""
+    return (f"below the channel bar: the judge shipped it at {score}, "
+            f"the bar is {m}")
+
+
 def judge(mp4: Path, c: dict, meta: dict, hook: str, *,
           will_upload: bool) -> dict:
     from shared import showrunner_gate
@@ -519,9 +567,12 @@ def main() -> int:
                      will_upload=not a.dry_run)
         line_top = False
         no_words = False
-        for _ in range(REPAIRS):
+        q = reg.quality(CHANNEL, FORMAT)
+        best = None
+        for _ in range(REPAIRS + int(q.get("polish_rounds") or 0)):
             v = gate.get("verdict") or {}
-            if not gate["blocked"] or (v.get("score") or 0) < REPAIR_MIN:
+            best = keep_best(best, gate, made, meta, mp4)
+            if not wants_repair(gate, q, len(row.get("repairs") or [])):
                 break
             line_top = line_top or over_graphic(v)
             no_words = no_words or words_collide(v)
@@ -542,6 +593,18 @@ def main() -> int:
                        ledger=made.get("ledger"))
             gate = judge(mp4, c, meta, made.get("hook") or "",
                          will_upload=not a.dry_run)
+        best = keep_best(best, gate, made, meta, mp4)
+        if best and best["gate"] is not gate:
+            # the polish made it worse: the better cut goes out
+            import shutil
+            shutil.copyfile(best["mp4"], mp4)
+            gate, made, meta = best["gate"], best["made"], best["meta"]
+            row.update(title=meta["title"], hook=made.get("hook"),
+                       ledger=made.get("ledger"))
+        low = below_bar(gate, q)
+        if low:
+            row["skipped"] = low
+            continue
         brief = sports_scope.too_short(ss._dur(mp4))
         if brief:                     # a repair re-cut it short
             row["skipped"] = brief

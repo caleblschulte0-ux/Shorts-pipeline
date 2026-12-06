@@ -465,7 +465,7 @@ def discover(period: str) -> list[dict]:
             if got:
                 break
         print(f"[sports] r/{sub}: {len(got)} video posts", flush=True)
-        pool += got[:15]
+        pool += got[:30]
     return pool
 
 
