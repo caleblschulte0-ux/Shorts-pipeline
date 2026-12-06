@@ -128,7 +128,7 @@ def shot2():
         p = s.at(-0.4 + 0.3 * k, rnd.uniform(9.0, 11.0)); h = rnd.uniform(3.0, 5.5)
         b = K.box("quarry wall", (p.x, p.y, h / 2), (rnd.uniform(1.6, 2.6), 1.2, h), cliff, bev=0.08); b.rotation_euler = (0, 0, rnd.uniform(-0.2, 0.2))
         K.box("quarry ledge", (p.x + rnd.uniform(-0.3, 0.3), p.y - 0.8, rnd.uniform(0.3, 0.8)), (rnd.uniform(0.8, 1.6), 0.6, 0.6), cliff, bev=0.05)
-    hp = s.hand_point("R", (0.55, 0.85, -0.3), 0.0)
+    hp = s.hand_point("R", (0.55, 0.85, -0.3), 0.0) - Vector((0.08, -0.05, -0.05))   # the bellows grip lands ON his reach point
     ch = s.at(0.74, 4.6); cx, cy = ch.x, ch.y
     stone = FX.ph_mat("red_brick_03", scale=0.5, name="chimney brick", bump=1.0)
     K.box("chimney stack", (cx, cy + 0.05, 1.1), (0.5, 0.5, 2.2), stone, bev=0.01)
@@ -144,7 +144,7 @@ def shot2():
     K.cyl("bellows nozzle", (hp.x + 0.28, hp.y - 0.05, hp.z - 0.09), 0.012, 0.12, _mat("bellows brass", "#B08A3A", rough=0.3, metal=0.9), rot=(0, RAD(90), 0), v=12, parent=bel)
     top = _E("bellows top", loc=(hp.x + 0.12, hp.y - 0.05, hp.z - 0.06))
     K.box("bellows top board", (hp.x + 0.12, hp.y - 0.05, hp.z - 0.06), (0.22, 0.14, 0.015), wood, bev=0.003, parent=top)
-    mid = K.box("bellows leather", (hp.x + 0.12, hp.y - 0.05, hp.z - 0.08), (0.2, 0.13, 0.03), lea, bev=0.006)
+    mid = K.box("bellows leather", (hp.x + 0.15, hp.y - 0.05, hp.z - 0.08), (0.13, 0.13, 0.03), lea, bev=0.006)
     K.box("bellows stand", (hp.x + 0.12, hp.y - 0.05, (hp.z - 0.11) / 2), (0.08, 0.08, hp.z - 0.11), _mat("stand stone", "#7C766C", rough=0.8), bev=0.004)
     pumps = []
     for k in range(4):
@@ -156,7 +156,7 @@ def shot2():
         top.location = p - Vector((hp.x + 0.08 - (hp.x + 0.12), 0, 0)) - Vector((0.04, 0, 0)) + Vector((0.04, 0, 0)); top.keyframe_insert("location", frame=D._F(s.T(t)))
         mid.scale = (1, 1, 1.0 if p.z == hi.z else 0.35); mid.keyframe_insert("scale", frame=D._F(s.T(t)))
     for o in (top, mid): s._caused = getattr(s, "_caused", set()) | {o.name}
-    s.handle(_E("bellows grip"), keys, side="R", back=0.5, both=False, under=0.0, lead=0.5)
+    s.handle(_E("bellows grip"), [(t, p + Vector((0, 0, 0.03))) for t, p in keys], side="R", back=0.5, both=False, under=0.0, lead=0.5)
     nz = Vector((hp.x + 0.34, hp.y - 0.05, hp.z - 0.09)); fb = Vector((cx, cy - 0.56, 0.12))
     v = fb - Vector((nz.x, nz.y, 0.03))
     K.cyl("air hose", tuple((Vector((nz.x, nz.y, 0.03)) + fb) / 2), 0.025, v.length, _mat("air hose", "#2A2420", rough=0.7), rot=tuple(v.to_track_quat('Z', 'Y').to_euler()), v=12)
