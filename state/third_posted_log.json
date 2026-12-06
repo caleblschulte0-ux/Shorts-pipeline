@@ -25369,6 +25369,34 @@
         "end": 14.67
       },
       "director_cut": true
+    },
+    "rejected-encouragingmagnificentpeppermintunsane-djefurp1yeqt-qg3": {
+      "source_url": "https://www.twitch.tv/adrianachechik_/clip/EncouragingMagnificentPeppermintUnSane-DjeFURP1YEQT-qG3",
+      "streamer": "adrianachechik_",
+      "title": "Adrianachechik: Adriana Chechik Finds The First OF Girl In GTA 6 And She Lives On A Farm",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is only about a third of the 9:16 canvas, a thin 16:9 strip between two large blurred bands. The rende; vision: The game character and the streamer facecam are both small and hard to read on a phone. The subject looks distant and lo; vision: The hook card sits in the lower ",
+      "ts": "2026-12-06T13:59:07.566341+00:00"
+    },
+    "rejected-blatantrelatedclamcclamchamp-yuquvnzggr58gqek": {
+      "source_url": "https://www.twitch.tv/baupenner/clip/BlatantRelatedClamCclamChamp-yUQUvnZggR58gqek",
+      "streamer": "baupenner",
+      "title": "Baupenner Finally Gets A Rocket Launcher And Instantly Regrets It",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas height. The renderer did not crop toward the ac; vision: The subject is small in the sharp strip. In the later frames (7.3s\u201312.9s) the player is tiny and dark, and a streamer fa; vision: The first frame (0.6s) is nearly",
+      "ts": "2026-12-06T14:02:32.685763+00:00"
+    },
+    "clip-20261206-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/montanablack88/clip/TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
+      "story_key": null,
+      "streamer": "montanablack88",
+      "title": "Montanablack88 Can't Believe What Happens In GTA 6 Right After This \ud83d\ude33",
+      "kind": "twitch_clip",
+      "ts": "2026-12-06T14:08:27.897211+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
