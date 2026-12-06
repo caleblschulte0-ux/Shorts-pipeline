@@ -88,3 +88,16 @@ def test_a_year_before_a_comma_is_a_date_not_a_count():
     # a grounded line says WHEN, and "In May 2024, a jet..." was read as a count of 2024
     assert G.showable_problems({"lines": ["In May 2024, a jet over Myanmar dropped 178 feet in under five seconds."]}) == []
     assert G.numbers("2,500 people")[0][0] == 2500
+
+
+def test_an_everyday_thing_is_not_picked_however_well_it_explains():
+    """operator, 2026-12-05, of a buckled Texas highway that launched a pickup: "no one gives a fuck about some truck
+    ramping. Things ramp trucks all the time." """
+    assert "RARE" in pick.PROMPT and '"rare": 0-10' in pick.PROMPT
+    day = dict(batch(HAIL), date=pick.RARE_SINCE)
+    raw = {"ranking": [{"id": "hail0", "stop": 9, "send": 9, "so_what": False, "message_to_friend": "look", "learn": 9, "rare": 2},
+                       {"id": "hail1", "stop": 8, "send": 7, "so_what": False, "message_to_friend": "look", "learn": 8, "rare": 8}]}
+    assert pick.decide(day, raw)["order"] == ["hail1"]
+    raw["ranking"][1]["rare"] = pick.MIN_RARE - 1
+    assert not pick.decide(day, raw)["ok"]
+    assert pick.decide(dict(day, date="2026-12-05"), raw)["order"] == ["hail0", "hail1"]    # an earlier batch is not re-judged
