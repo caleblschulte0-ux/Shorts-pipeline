@@ -25223,13 +25223,68 @@
       "ts": "2026-12-06T12:35:14.733037+00:00"
     },
     "clip-20261206-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/stableronaldo/clip/HumbleAbnegateSpaghettiMikeHogu-av9Wjb5iALqnakNt",
-      "story_key": null,
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/kIvRwkufMuc",
       "title": "Stableronaldo Gets Hit With ABCs And Has No Idea What Just Happened",
       "kind": "twitch_clip",
-      "ts": "2026-12-06T12:38:42.067293+00:00",
+      "ts": "2026-12-06T12:38:54.378418+00:00",
+      "uploaded_at": "2026-12-06T12:38:54.378433+00:00",
+      "publish_at": "2026-12-06T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261206-stableronaldo-gets-hit-with-abcs-and-has-no-idea-f673c215",
+        "tiktok": "queued for 2026-12-06T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/HumbleAbnegateSpaghettiMikeHogu-av9Wjb5iALqnakNt",
+      "streamer": "stableronaldo",
+      "series": "chaos",
+      "hook": "Stableronaldo is so confused \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 17877,
+      "banger": 0.5,
+      "cut": {
+        "start": 8.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "rejected-famousbenevolentchoughseemsgood-fvggsvpujvclih6s": {
+      "source_url": "https://www.twitch.tv/moonmoon/clip/FamousBenevolentChoughSeemsGood-fvGGsVPUJVcLiH6S",
+      "streamer": "moonmoon",
+      "title": "That looks like a trap",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source has 1.6s of black frames \u2014 dropped feed / hard fade",
+      "ts": "2026-12-06T12:39:09.972788+00:00"
+    },
+    "rejected-tangentialantediluvianmulebuddhabar-frixs48d-uho70fw": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/TangentialAntediluvianMuleBuddhaBar-FRiXs48D-uHO70FW",
+      "streamer": "erobb221",
+      "title": "67",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (static stats screen, streamer talking)",
+      "ts": "2026-12-06T12:40:09.049762+00:00"
+    },
+    "rejected-obedientcorrectferretpjsugar-d0haqi1gb1lk8sae": {
+      "source_url": "https://www.twitch.tv/elajjaz/clip/ObedientCorrectFerretPJSugar-d0Haqi1gb1LK8sAE",
+      "streamer": "elajjaz",
+      "title": "bankruptcy stream LULE",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (Dead Space deaths counter, no clear payo)",
+      "ts": "2026-12-06T12:40:58.369509+00:00"
+    },
+    "clip-20261206-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/illojuan/clip/AbnegatePlainCakeThunBeast-j3MTfQwFp6s4RhU_",
+      "story_key": null,
+      "streamer": "illojuan",
+      "title": "Illojuan Screams Lucia's Name As Something Goes Wrong",
+      "kind": "twitch_clip",
+      "ts": "2026-12-06T12:43:13.394482+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
