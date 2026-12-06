@@ -110,6 +110,13 @@
             "foreign_ok": ["soccer"],
             "ruled": "Operator, 2026-11-11: 'no more videos that aren't English, and no more weird-ass sports ... No sports from other countries, besides soccer.' American mainstream and mainstream-adjacent sports, plus soccer, every spoken line in English, and no cut shorter than min_cut_s. Held in code by shared/sports_scope.py, which needs no model, so it holds whichever model is running."
           },
+          "quality": {
+            "target": 82,
+            "ship_min": 75,
+            "polish_rounds": 1,
+            "polish_budget_min": 0,
+            "note": "Operator 2026-12-05: 'This recent string of videos we posted are all kind of ass.' The judge was shipping 70-78 cuts it called a flat talking head. A cut it ships under target is repaired once more from its own notes and re-judged, keeping the better cut; one still under ship_min does not post (code adding a block, never removing one) and the afternoon run refills the slot."
+          },
           "repeat": {
             "same_person_days": 3,
             "ruled": "2026-12-02: the Luka Doncic fan incident posted twice from two Reddit posts (11-28, 12-01) and Josh Hokit three times in four days, deduped only by permalink. scripts/run_sports.py asks shared/near_duplicate.py before a post is cut: a story already posted or claimed on trending inside no_repeat_subject_days is refused, and so is a post whose person appeared in a trending post inside same_person_days unless a brain says it is clearly a different story."
