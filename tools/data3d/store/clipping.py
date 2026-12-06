@@ -96,7 +96,7 @@ def check(data, nf, step=3, name="shot", grips=()):
                 k, dd = _inside(mesh[h][0][::3], tr, DEPTH_SELF if o.name.startswith("Coat") else DEPTH)
                 if k: key = f"{h.name} into {o.name}"; bad.setdefault(key, set()).add(f); worst[key] = max(worst.get(key, 0), dd)
         # the set: anything near him he must not pass through
-        for s in bpy.data.objects:
+        for s in bpy.context.scene.objects:
             if s.type != 'MESH' or s in parts or s.hide_render or s.name.startswith(SKIP) or s.parent == data.arm: continue
             if any(w in s.name.lower() for w in FX): continue          # dust, sparks, a beam: an effect has no body to pass through
             bb = [s.matrix_world @ Vector(c) for c in s.bound_box]
@@ -142,7 +142,7 @@ def props(data, nf, step=4, name="shot", allow=()):
     substrings ("man:pipe")."""
     sc = bpy.context.scene
     mine = set(_data_parts(data)) | {data.arm}
-    cand = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and o not in mine and o.parent != data.arm
+    cand = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render and o not in mine and o.parent != data.arm
             and not o.name.startswith(SKIP) and not any(w in o.name.lower() for w in FX)]
     samples = sorted({1, nf} | set(range(1, nf + 1, max(1, nf // 8))))
     pose = {}

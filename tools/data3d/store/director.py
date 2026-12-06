@@ -281,7 +281,7 @@ class Shot:
         that no s.move(by=...) gave a cause: a prop moving by itself"""
         caused = set(self.grips) | getattr(self, "_caused", set())
         arm = self.data.arm if self.data is not None else None
-        cand = [o for o in bpy.data.objects if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name not in caused
+        cand = [o for o in bpy.context.scene.objects if o.type in ('MESH', 'EMPTY', 'FONT', 'CURVE') and o.name not in caused
                 and o.animation_data and o.animation_data.action and o != arm and o.parent != arm and not o.name.startswith("debris")
                 and not any(w in o.name.lower() for w in ("dust", "smoke", "fire", "steam", "flash", "glow", "puff"))]
         def ancestors(o):
