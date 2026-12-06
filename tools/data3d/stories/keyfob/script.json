@@ -3,7 +3,7 @@
  "pipeline": "daily",
  "title": "How Thieves Steal Your Car Without the Key",
  "hook_text": "THEY STOLE IT WITHOUT THE KEY",
- "cold_open_shot": 1,
+ "cold_open_shot": 4,
  "voice": "am_fenrir",
  "note": "Daily-pipeline 3D short, 2026-12-06 (the 7:17 Central run). A grounded HOW, about the viewer's own car: keyless cars unlock for their key's signal; relay thieves work in pairs, one box catches the signal of a key sitting inside the house and a second box replays it beside the car, which unlocks and starts in under a minute (Help Net Security, June 5, 2026); in the Netherlands 59% of passenger cars stolen in 2025 had keyless entry (Stichting VbV); a signal-blocking pouch stops it. First of the stranger's ranking of 2026-12-06, the first batch written to the new MINE rule after caaleb's 12-05 'these topics suck'.",
  "pick": {
@@ -13,9 +13,9 @@
   "why_not_first": ""
  },
  "lines": [
-  "In the Netherlands in 2025, thieves were driving off in keyless cars while the key still sat inside the owner's house.",
-  "So one thief stands at the front door with a box that catches the key's faint signal right through the wall.",
-  "But the car cannot tell an echo from its key, so when a second box beside it repeats the signal, its lights blink and the doors unlock.",
+  "Thieves are driving off in cars while the key sits inside the house.",
+  "So in the Netherlands in 2025, one thief stood at the front door with a box that caught the key's signal through the wall.",
+  "But the car cannot tell a copy from its key, so when a partner's box by the car repeats it, the lights blink and the doors unlock.",
   "So the car starts as if it were yours and rolls off the driveway, with your key still lying on the table.",
   "But zip the key into a signal-blocking pouch and the box hears nothing, so the car stays put. Where is your key right now?"
  ],
@@ -26,11 +26,11 @@
   "but"
  ],
  "context": {
-  "who": "thieves",
-  "what": "driving off in keyless cars while the key still sat inside the owner's house",
+  "who": "Thieves",
+  "what": "driving off in cars while the key sits inside the house",
   "when": "in 2025",
-  "where": "In the Netherlands",
-  "why": "the car cannot tell an echo from its key"
+  "where": "in the Netherlands",
+  "why": "the car cannot tell a copy from its key"
  },
  "data": {
   "finding": "59% of passenger cars stolen in the Netherlands in 2025 had keyless entry (Stichting VbV); a relay theft takes under a minute",
