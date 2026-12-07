@@ -1,40 +1,42 @@
 {
-  "score": 74,
-  "verdict": "ship",
+  "score": 57,
+  "verdict": "block",
   "dimensions": {
-    "hook": 3,
-    "data_demo": 3,
-    "mascot": 3,
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
     "craft": 2,
-    "pace": 2,
+    "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [],
+  "auto_fails": [
+    "decorative_mascot: In seg0:start to seg0:end Data stands still in the same spot. Only his face and a spiky red blob on his ankle change. In payoff@-1.8 and payoff@-0.4 he stands beside the table, and his only action is a small raised hand."
+  ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every prop fits the story: barbecue grill and burger (hook@1.5), ticks on the ankle (seg0:mid), steak at a campsite (seg1:start), burger with a tick on it (payoff@-1.8)."
+      "evidence": "All props are on topic and in one consistent 3D style: a burger and grill at hook@1.5, steak and tent at seg1:start, ticks on the burger at payoff@-1.8."
     },
     "decorative_mascot": {
-      "present": false,
-      "evidence": "Data acts out each beat: he holds then drops the burger (hook@1.5 to hook@2.2), bites swell on his ankle (seg0:mid to seg0:end), he serves the steak (seg1:start), ticks climb his coat and his lips swell (seg2:mid to seg2:end)."
+      "present": true,
+      "evidence": "In seg0:start to seg0:end Data stands still in the same spot. Only his face and a spiky red blob on his ankle change. In payoff@-1.8 and payoff@-0.4 he stands beside the table, and his only action is a small raised hand."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background. The only number is the spoken '2024' caption over a full scene (seg0:start)."
+      "evidence": "No beat is a number on a plain background. The '2024' in seg0:start is caption text only."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Each segment changes from start to end: the ankle swells in seg0, the plate falls in seg1, the lips swell in seg2."
+      "evidence": "The longest static stretch measured is 0s, and the longest frozen run is 10 samples. Each segment changes set or prop state, for example swelling lips from seg2:start to seg2:end."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a fully set 3D scene: yard, campsite at night, cabin wall, deck. dark_fraction is 0.0."
+      "evidence": "Every frame is a fully dressed set (yard, campsite, deck), and the dark fraction is 0.0."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Hook title and karaoke captions are white with a black outline, high contrast and clear of the mascot's face (hook@0.8, seg1:mid). Nothing is cut off."
+      "evidence": "Captions are white on black outline at mid-frame and readable at phone size, e.g. 'VIOLENTLY SICK IN' at seg1:mid and 'A BURGER KILLED THIS PILOT' at hook@0.3."
     }
   },
   "motion": {
@@ -45,64 +47,64 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.236,
-    "effective_fps": 18.3,
+    "duplicate_ratio": 0.23,
+    "effective_fps": 18.5,
     "max_dup_run": 16,
     "measured": true,
-    "frozen_ratio": 0.064,
-    "frozen_fps": 22.5,
+    "frozen_ratio": 0.074,
+    "frozen_fps": 22.2,
     "max_frozen_run": 10,
     "judder_ratio": 0.004,
     "judder_fps": 23.9,
-    "held_s": 3.71,
+    "held_s": 3.83,
     "max_dup_at_s": 15.75,
     "duration_s": 23.0
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "weak_demonstration",
-    "visible_evidence": "seg1:mid and seg1:end show 'violently sick' as two faint red dots on his cheeks while he stands still. The steak plate slides off the stump and ends half cut off at the bottom edge of the frame (seg1:end). The pilot cap has ear-like nubs poking through it (seg1:start).",
-    "root_cause": "The scene has no physical sick act. Data only rests a hand by the stump, so the turn that starts the story (red meat now makes him ill) is barely visible. The plate falling reads as a staging accident, not something he did.",
-    "repair_goal": "Night at the campsite: Data takes a bite of the steak, then doubles over clutching his stomach and staggers toward the tent, with a clearly unwell face. Keep the plate fully in frame, have Data drop it himself, and fix the cap clipping through the head."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "From seg0:start to seg0:end Data stands frozen in the same pose in the yard. 'A dozen tiny bites on his ankle' shows as a single spiky red-brown blob on his foot, which reads as a burr or a sea urchin, not as bites. The tick-like specks are scattered on the grass and nothing links them to him.",
+    "root_cause": "The beat was staged as a pose plus a prop overlay, not an action. Nobody performs the bites, and the shot is too wide to show 'a dozen tiny' marks.",
+    "repair_goal": "Make him the cause. Data walks through the tall grass, stops, pulls up his trouser leg and scratches. Cut to a close-up of his ankle where 12 small red dots appear one at a time. Then he shrugs and flicks away a tiny 'chigger' he has misidentified. Keep the ankle and the bites large in the frame."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 2,
-      "note": "The cluster of bites swelling on Data's own ankle in a grassy yard shows 'a dozen tiny bites'. It is small on a phone and the ticks themselves are hard to see."
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "The red blob on his ankle doesn't read as a dozen bites. The ticks in the grass are tiny and disconnected from him."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "The steak at a campsite sets the scene, but 'violently sick' is only two faint red dots. The reaction is not shown."
+      "proves_claim": 2,
+      "note": "The campfire, steak and sick, blushing face tell the steak-dinner reaction clearly, but Data just stands at the table."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Ticks crawl up his coat, then his lips swell. This is the clearest cause-and-effect picture in the video, though it never ties back to red meat on screen."
+      "note": "Ticks appear on his coat and his lips swell, which shows the cause. The red object in his hand is unexplained."
     }
   ],
-  "one_line": "A coherent tick-to-meat-allergy story where Data acts out each beat, but the sickness beat is barely shown and the ending does not make the death clear.",
+  "one_line": "The story is clear and stays on topic, but Data mostly stands and reacts with his face. The bites beat is an unreadable blob, and the death ending is muddy (a beret on Data and the pilot cap on the table).",
   "problems": [
-    "seg1: 'violently sick' is shown only as faint red cheek dots, and the steak plate ends half cut off at the bottom edge (seg1:end).",
-    "The pilot cap clips through Data's head, with ear-like nubs poking up (seg1:start to seg1:end).",
-    "The ending (payoff@-1.8 to payoff@-0.4) swaps Data into a red cap beside an empty pilot hat and a burger with a tick on it. It hints at the death, but a viewer may not read it, so the climax falls flat.",
-    "The hook opens with Data standing in the yard and nothing happening until the burger appears at hook@1.5.",
-    "seg2 never connects the tick bites to red meat on screen. A steak or burger next to the swelling would make the link clear."
+    "seg0: Data stands frozen for about 3s. The 'dozen tiny bites' are one spiky red blob on his foot that doesn't read as bites.",
+    "seg1: He reacts with his face only (smile, then sick). He never eats the steak or doubles over.",
+    "seg2: An unexplained red block in his hand. The baby ticks are tiny brown specks on his coat.",
+    "payoff: Data wears a red beret while the pilot cap sits on the table, so it is unclear that the pilot died. The burger has an odd white disc on it. His only action is a small gesture.",
+    "Hook: Data stands in the yard and the burger only appears at hook@1.5, so the first frame is a man standing in a yard."
   ],
   "fixes": [
-    "seg1: Data bites the steak, then doubles over clutching his stomach and staggers. Keep all props inside the frame.",
-    "Fix the pilot cap so it sits on the head without clipping.",
-    "Closing: make the loss clear, e.g. a half-eaten burger on the plate beside the empty pilot hat at dusk, with the tick on the burger in focus, and keep the hat continuity.",
-    "Hook: start on the burger already in Data's hand with the grill flaring from frame one.",
-    "seg2: put a steak in Data's hand at the moment his lips swell, so ticks lead visibly to meat and then the reaction."
+    "seg0: Show Data scratching his ankle, cut to a close-up of 12 red dots popping up, and have him shrug 'chiggers'.",
+    "seg1: Have Data take a bite of the steak and then clutch his stomach and collapse into the tent at night.",
+    "seg2: Show a magnified view of a lone star tick (white dot on its back) crawling up his leg, then he bites a steak and his face swells.",
+    "payoff: Make the burger the menace. Data lifts it, the lights dim and the empty pilot cap falls onto the deck. Drop the unexplained beret.",
+    "Hook: Open on the burger and grill in frame from frame 1."
   ]
 }

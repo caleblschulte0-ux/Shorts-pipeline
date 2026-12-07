@@ -1,11 +1,11 @@
 {
-  "deliver": false,
-  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "57 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "seg1: Data bites the steak, then doubles over clutching his stomach and staggers. Keep all props inside the frame.",
-    "Fix the pilot cap so it sits on the head without clipping.",
-    "Closing: make the loss clear, e.g. a half-eaten burger on the plate beside the empty pilot hat at dusk, with the tick on the burger in focus, and keep the hat continuity.",
-    "Hook: start on the burger already in Data's hand with the grill flaring from frame one.",
-    "seg2: put a steak in Data's hand at the moment his lips swell, so ticks lead visibly to meat and then the reaction."
+    "seg0: Show Data scratching his ankle, cut to a close-up of 12 red dots popping up, and have him shrug 'chiggers'.",
+    "seg1: Have Data take a bite of the steak and then clutch his stomach and collapse into the tent at night.",
+    "seg2: Show a magnified view of a lone star tick (white dot on its back) crawling up his leg, then he bites a steak and his face swells.",
+    "payoff: Make the burger the menace. Data lifts it, the lights dim and the empty pilot cap falls onto the deck. Drop the unexplained beret.",
+    "Hook: Open on the burger and grill in frame from frame 1."
   ]
 }
