@@ -2229,5 +2229,504 @@
       ],
       "music_vibe": "slow-burn petty tension building into a satisfying payoff"
     }
+  },
+  "20260907": {
+    "01_graph-norway-ev-buried-gas-cars.json": {
+      "format": "graph_race",
+      "slug": "graph-norway-ev-buried-gas-cars",
+      "title": "Norway's EVs Buried Gas Cars On The Road",
+      "hook": "One country ditched gas cars",
+      "y_label": "Share of new car sales (percent)",
+      "duration": 13,
+      "source": "Norwegian Road Federation (OFV) new-car registration data. Battery-electric vehicles' share of new car sales in Norway climbed from single digits in the early 2010s past gasoline-and-diesel models around 2019, and now accounts for the vast majority of new cars sold there. Figures approximate as publicly reported, rounded to the nearest percentage point; hybrids omitted so the two shown shares don't sum to 100.",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Electric",
+          "color": "#27ae60",
+          "icon": null,
+          "values": [
+            6,
+            17,
+            21,
+            42,
+            65,
+            79,
+            82,
+            88
+          ]
+        },
+        {
+          "name": "Gas & Diesel",
+          "color": "#7f8c8d",
+          "icon": null,
+          "values": [
+            90,
+            73,
+            64,
+            35,
+            17,
+            10,
+            7,
+            5
+          ]
+        }
+      ],
+      "hashtags": [
+        "norway",
+        "electricvehicles",
+        "ev",
+        "gascars",
+        "cleanenergy",
+        "transportation",
+        "sustainability",
+        "dieselcars",
+        "greenrevolution",
+        "climate",
+        "data",
+        "graph",
+        "statistics",
+        "shorts"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-china-passed-us-exports.json": {
+      "format": "graph_race",
+      "slug": "graph-china-passed-us-exports",
+      "title": "China's Exports Blew Past America's",
+      "hook": "One nation out-exported the US",
+      "y_label": "Goods exports ($ billions)",
+      "duration": 13,
+      "source": "Total goods (merchandise) exports as compiled from IMF/WTO/UN Comtrade trade statistics. China's annual export value overtook the United States' around 2007 and the gap has kept widening since, as China became the world's dominant manufacturing exporter. Figures approximate, rounded to the nearest reported billion; goods only, excludes services.",
+      "years": [
+        2000,
+        2003,
+        2005,
+        2007,
+        2009,
+        2011,
+        2015,
+        2023
+      ],
+      "series": [
+        {
+          "name": "United States",
+          "color": "#3c3b6e",
+          "icon": "US",
+          "values": [
+            782,
+            724,
+            904,
+            1148,
+            1056,
+            1480,
+            1505,
+            2020
+          ]
+        },
+        {
+          "name": "China",
+          "color": "#de2910",
+          "icon": "CN",
+          "values": [
+            249,
+            438,
+            762,
+            1220,
+            1202,
+            1899,
+            2282,
+            3380
+          ]
+        }
+      ],
+      "hashtags": [
+        "china",
+        "unitedstates",
+        "exports",
+        "globaltrade",
+        "economy",
+        "manufacturing",
+        "geopolitics",
+        "worldeconomy",
+        "supplychain",
+        "data",
+        "graph",
+        "statistics",
+        "business",
+        "shorts"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "03_graph-bottled-water-buried-soda.json": {
+      "format": "graph_race",
+      "slug": "graph-bottled-water-buried-soda",
+      "title": "Bottled Water Buried Soda In America",
+      "hook": "Water quietly beat soda",
+      "y_label": "US per-capita consumption (gallons/year)",
+      "duration": 13,
+      "source": "Beverage Marketing Corporation per-capita consumption tracking, as widely reported in US beverage-industry coverage. Bottled water consumption passed soda around 2016, ending soda's decades-long run as America's top-consumed packaged beverage. Figures approximate as publicly reported, rounded to the nearest tenth of a gallon.",
+      "years": [
+        1998,
+        2004,
+        2008,
+        2010,
+        2013,
+        2016,
+        2019,
+        2022
+      ],
+      "series": [
+        {
+          "name": "Soda",
+          "color": "#c0392b",
+          "icon": null,
+          "values": [
+            54,
+            50,
+            46,
+            44,
+            40,
+            38.5,
+            38,
+            37
+          ]
+        },
+        {
+          "name": "Bottled Water",
+          "color": "#2e86de",
+          "icon": null,
+          "values": [
+            14,
+            24,
+            26,
+            28.3,
+            32,
+            39.3,
+            45.5,
+            48
+          ]
+        }
+      ],
+      "hashtags": [
+        "bottledwater",
+        "soda",
+        "beverages",
+        "healthtrends",
+        "nutrition",
+        "consumerhabits",
+        "sodaindustry",
+        "wellness",
+        "data",
+        "graph",
+        "statistics",
+        "usa",
+        "food",
+        "shorts"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "04_graph-solar-cheaper-than-coal.json": {
+      "format": "graph_race",
+      "slug": "graph-solar-cheaper-than-coal",
+      "title": "Solar Power Got Cheaper Than Coal",
+      "hook": "Sunlight beat coal on price",
+      "y_label": "Levelized cost of energy ($/MWh)",
+      "duration": 13,
+      "source": "Lazard's annual Levelized Cost of Energy Analysis, the benchmark widely cited in energy journalism. Utility-scale solar's cost per megawatt-hour fell from roughly $359 in 2009 to under $30 by 2023, dropping below coal's cost somewhere around 2018-2020 as coal's own cost drifted slightly upward. Figures approximate as publicly reported, rounded to the nearest dollar.",
+      "years": [
+        2009,
+        2012,
+        2015,
+        2017,
+        2018,
+        2020,
+        2022,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Solar",
+          "color": "#f39c12",
+          "icon": null,
+          "values": [
+            359,
+            100,
+            61,
+            50,
+            43,
+            37,
+            33,
+            29
+          ]
+        },
+        {
+          "name": "Coal",
+          "color": "#3d3d3d",
+          "icon": null,
+          "values": [
+            111,
+            100,
+            102,
+            102,
+            102,
+            112,
+            117,
+            118
+          ]
+        }
+      ],
+      "hashtags": [
+        "solarpower",
+        "coal",
+        "renewableenergy",
+        "cleanenergy",
+        "energy",
+        "climate",
+        "electricity",
+        "sustainability",
+        "data",
+        "graph",
+        "statistics",
+        "science",
+        "shorts",
+        "greenenergy"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-landlord-notary-clause-backfire.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "reddit-landlord-notary-clause-backfire",
+      "title": "He Made Me Notarize Everything. So I Did.",
+      "hashtags": [
+        "maliciouscompliance",
+        "landlord",
+        "tenantrights",
+        "rent",
+        "leaseclause",
+        "karma",
+        "redditstories",
+        "housing",
+        "smallclaims",
+        "shorts",
+        "satisfying",
+        "eviction"
+      ],
+      "script": "He enforced what clause? My landlord refused to fix a dead furnace in January, then cited an obscure lease clause: every tenant message had to be hand-delivered and notarized. The heat, apparently, needed paperwork. Fine. I found a notary two blocks away, got the demand stamped, then hand-delivered it to his office with a witness present. The same clause gave him twenty-four hours; after that, I could hire an emergency HVAC company and deduct the full cost from rent. He missed the deadline. I paid eleven hundred dollars, sent the notarized invoice, and reduced the following rent payment by that exact amount. He tried filing for eviction. The judge read his favorite clause, dismissed the case in about four minutes, and ordered him to cover my legal filing fees too. Was the landlord's notarized clause worth it?",
+      "shots": [
+        {
+          "phrase": "a dead furnace",
+          "query": "broken furnace repair",
+          "image_url": "https://drive.google.com/uc?export=download&id=1qEWhVT2wuPywOV6hUiH2Nf2EnMl2ji6o",
+          "media_origin": "chatgpt",
+          "media_file_id": "1qEWhVT2wuPywOV6hUiH2Nf2EnMl2ji6o",
+          "media_sha256": "ebbe63ef434f58d9aefadebb149d7455575220eceb35e7d4436f60f1b9b85e89",
+          "media_bytes": 1123090
+        },
+        {
+          "phrase": "hand-delivered and notarized",
+          "query": "notary stamp document",
+          "image_url": "https://drive.google.com/uc?export=download&id=1c7--jpx2Wp7y-v5VW33FlDv-uGek2AWM",
+          "media_origin": "chatgpt",
+          "media_file_id": "1c7--jpx2Wp7y-v5VW33FlDv-uGek2AWM",
+          "media_sha256": "591bd78895f360f58b2dc4deae759fc2cae5358e942990bea5c69a0b305ea0d2",
+          "media_bytes": 1101320
+        },
+        {
+          "phrase": "hand-delivered it to his office with a witness present",
+          "query": "delivering documents office",
+          "image_url": "https://drive.google.com/uc?export=download&id=148VFTIFXR8fd05KHI3TLC_83VEdCASl7",
+          "media_origin": "chatgpt",
+          "media_file_id": "148VFTIFXR8fd05KHI3TLC_83VEdCASl7",
+          "media_sha256": "b58ae6c238d67e030fe4cdedb4b6bdbf23095798ea1f37cbb280a9777c6e3bf5",
+          "media_bytes": 1042558
+        },
+        {
+          "phrase": "an emergency HVAC company",
+          "query": "hvac technician furnace",
+          "pin_query": "HVAC",
+          "pin_context": "He Made Me Notarize Everything. So I Did.",
+          "news_query": "HVAC",
+          "news_angle": "He Made Me Notarize Everything. So I Did.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1grehw6iEbvN0ogeZT4vblTFT2Sj1RpPU",
+          "media_origin": "chatgpt",
+          "media_file_id": "1grehw6iEbvN0ogeZT4vblTFT2Sj1RpPU",
+          "media_sha256": "2fcd89f6f4bc38a0c7fbdd48455e12fbdcf70d27e833eef24e52eda450551534",
+          "media_bytes": 1259064
+        },
+        {
+          "phrase": "paid eleven hundred dollars",
+          "query": "cash payment receipt",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Q-8Fk8kKrBcBmAhBZ7-GCXrAD09EIrJ1",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Q-8Fk8kKrBcBmAhBZ7-GCXrAD09EIrJ1",
+          "media_sha256": "8eba471fab1aad67e2377390caeca471575d773af903771297ec5613b796ee1f",
+          "media_bytes": 1255990
+        },
+        {
+          "phrase": "filing for eviction",
+          "query": "eviction notice paper",
+          "image_url": "https://drive.google.com/uc?export=download&id=1T9xZf_DCM1LJIKZcrmNsHPB57q-50kDF",
+          "media_origin": "chatgpt",
+          "media_file_id": "1T9xZf_DCM1LJIKZcrmNsHPB57q-50kDF",
+          "media_sha256": "78df288d20bef8655fc1c078c0c490ebe067c86309bb75b21540271cb8c35a88",
+          "media_bytes": 1579028
+        },
+        {
+          "phrase": "dismissed the case in about four minutes",
+          "query": "courtroom judge gavel",
+          "image_url": "https://drive.google.com/uc?export=download&id=1JzG3QFp2B8IYP9dO673Vm2SnABDubw6A",
+          "media_origin": "chatgpt",
+          "media_file_id": "1JzG3QFp2B8IYP9dO673Vm2SnABDubw6A",
+          "media_sha256": "a37af03dce980c5c386a6928d66096c4361f5030818a9b547334168ff8ced52e",
+          "media_bytes": 1265304
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "a dead furnace",
+          "text": "NO HEAT",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "paid eleven hundred dollars",
+          "text": "$1,100",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "filing for eviction",
+          "text": "EVICTION FILED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "dismissed the case in about four minutes",
+          "text": "CASE DISMISSED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "deadpan bureaucratic payback that snowballs into a courtroom loss",
+      "punched_up": true
+    },
+    "06_reddit-bakery-empty-box-refund.json": {
+      "subreddit": "entitledparents",
+      "slug": "reddit-bakery-empty-box-refund",
+      "title": "She Ate The Cake, Then Demanded A Refund",
+      "hashtags": [
+        "entitledparents",
+        "bakery",
+        "customercomplaint",
+        "refund",
+        "karma",
+        "smallbusiness",
+        "redditstories",
+        "pettyrevenge",
+        "shorts",
+        "satisfying",
+        "customerservice"
+      ],
+      "script": "She returned how much cake? A woman stormed to my bakery counter waving a nearly empty cake box and demanding a full refund because it tasted wrong. Her toddler had blue frosting smeared across his face. The evidence was subtle. Our return policy, taped right there on the counter, refunds custom orders only if at least eighty percent comes back for inspection. I opened the box and counted maybe two slices left inside. Asked where the rest went, she said the kids ate it before she noticed the sign. I photographed the mostly empty box, pointed to the laminated policy sign, and offered to refund the missing eighty percent she could still produce. She grabbed it, threatened a review, and left without the refund or the rest of the cake. Where did the rest of the cake go?",
+      "shots": [
+        {
+          "phrase": "a nearly empty cake box",
+          "query": "empty bakery box",
+          "image_url": "https://drive.google.com/uc?export=download&id=142KROuKgpu1PfBnKXN0P0C24EwfWwL3S",
+          "media_origin": "chatgpt",
+          "media_file_id": "142KROuKgpu1PfBnKXN0P0C24EwfWwL3S",
+          "media_sha256": "fe3a37f5ae95c5a08c295e8e9a85d39ddecbf4e122318ea54dd9459a6641f733",
+          "media_bytes": 1106569
+        },
+        {
+          "phrase": "blue frosting smeared across his face",
+          "query": "toddler messy face frosting",
+          "image_url": "https://drive.google.com/uc?export=download&id=12-UeVOxlxTZyPusbmGZFMrfjIAilcHFy",
+          "media_origin": "chatgpt",
+          "media_file_id": "12-UeVOxlxTZyPusbmGZFMrfjIAilcHFy",
+          "media_sha256": "c78081d084c32b0039a2f70ae37c7834023ec81124cf89e446c384565cb89f9f",
+          "media_bytes": 1346507
+        },
+        {
+          "phrase": "taped right there on the counter",
+          "query": "store policy sign counter",
+          "image_url": "https://drive.google.com/uc?export=download&id=1m7j5H-RVX15hJhzAQEDXxhW6L4PO2ROu",
+          "media_origin": "chatgpt",
+          "media_file_id": "1m7j5H-RVX15hJhzAQEDXxhW6L4PO2ROu",
+          "media_sha256": "d85c0d3e139fcbbcbedec9a188ca35d79df74c607e597f408cec3bcf4a66fbce",
+          "media_bytes": 1401234
+        },
+        {
+          "phrase": "counted maybe two slices left inside",
+          "query": "leftover cake slices",
+          "image_url": "https://drive.google.com/uc?export=download&id=1jVmoF0h84WcWSxfrWfE4nm9PDVTwYJzy",
+          "media_origin": "chatgpt",
+          "media_file_id": "1jVmoF0h84WcWSxfrWfE4nm9PDVTwYJzy",
+          "media_sha256": "8a94d37e53b8a2f8318dbfda644e9b75285e650065648bde8da87e0454a23eff",
+          "media_bytes": 1561416
+        },
+        {
+          "phrase": "I photographed the mostly empty box",
+          "query": "phone photographing box",
+          "image_url": "https://drive.google.com/uc?export=download&id=1rjteF0t-5KQ-B_U4E4VYmat-F9T9vFIo",
+          "media_origin": "chatgpt",
+          "media_file_id": "1rjteF0t-5KQ-B_U4E4VYmat-F9T9vFIo",
+          "media_sha256": "3d2db0f63d595341591fabc895a854af0a8681d452bf9c53c7dd21c46ab0e4c9",
+          "media_bytes": 1058010
+        },
+        {
+          "phrase": "the laminated policy sign",
+          "query": "laminated sign",
+          "image_url": "https://drive.google.com/uc?export=download&id=1bGv9gUP7kbioRr-YnuUqwupb2AEBm1Wx",
+          "media_origin": "chatgpt",
+          "media_file_id": "1bGv9gUP7kbioRr-YnuUqwupb2AEBm1Wx",
+          "media_sha256": "fb766348ed5c84f63864cd93d5f453a82f0670f34d0d350d28d0321deacdb65a",
+          "media_bytes": 1302536
+        },
+        {
+          "phrase": "left without the refund or the rest of the cake",
+          "query": "customer leaving store upset",
+          "image_url": "https://drive.google.com/uc?export=download&id=1D7Ao3AEr004AxwaDihH9jy0WzZuyFkuP",
+          "media_origin": "chatgpt",
+          "media_file_id": "1D7Ao3AEr004AxwaDihH9jy0WzZuyFkuP",
+          "media_sha256": "1d7d7931aae5d86e5a2c49f378ed815b57df8520806ae2eeede1913a8372b291",
+          "media_bytes": 1355079
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "demanding a full refund",
+          "text": "REFUND DEMAND",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "counted maybe two slices left inside",
+          "text": "ONLY 2 SLICES LEFT",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "I photographed the mostly empty box",
+          "text": "EVIDENCE LOGGED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "left without the refund or the rest of the cake",
+          "text": "REFUND DENIED",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "polite deadpan counter-service standoff that ends in defeat",
+      "punched_up": true
+    }
   }
 }
