@@ -1,16 +1,16 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-06T12:26:18Z",
+ "updated": "2026-12-07T12:20:12Z",
  "open": [
   {
-   "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r5",
+   "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6",
    "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
-   "filed": "2026-12-06T12:26:18Z",
+   "filed": "2026-12-07T12:20:12Z",
    "why": [
     "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
    ],
-   "request": "exchange/rewrites/20261206/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r5.request.json",
-   "answer_path": "exchange/rewrites/20261206/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r5.answer.json"
+   "request": "exchange/rewrites/20261207/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6.request.json",
+   "answer_path": "exchange/rewrites/20261207/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6.answer.json"
   },
   {
    "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r9",
@@ -93,6 +93,16 @@
    ],
    "request": "exchange/rewrites/20261206/america-isn-t-even-top-five-for-refugees__29482786_r4.request.json",
    "answer_path": "exchange/rewrites/20261206/america-isn-t-even-top-five-for-refugees__29482786_r4.answer.json"
+  },
+  {
+   "id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r3",
+   "slug": "power-plants-keep-getting-dirtier-except-america-s",
+   "filed": "2026-12-06T12:23:46Z",
+   "why": [
+    "thesis: seg3 ('Power plant: United States') does not continue the story of the headline (\"Power Plants Keep Getting Dirtier, Except America's\") — brain: Introduces US decline without a causal link to the previous beat about China's growth; it's just another fact, not a con"
+   ],
+   "request": "exchange/rewrites/20261206/power-plants-keep-getting-dirtier-except-america-s__544f8693_r3.request.json",
+   "answer_path": "exchange/rewrites/20261206/power-plants-keep-getting-dirtier-except-america-s__544f8693_r3.answer.json"
   },
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r1",
