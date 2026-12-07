@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6",
- "filed": "2026-12-07T12:20:12Z",
+ "filed": "2026-12-07T12:22:43Z",
  "status": "open",
  "channel": "explainer",
  "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
@@ -243,8 +243,10 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg2 ('Switzerland private health') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Repeats Switzerland data without adding new proof and does not follow from the previous beat.",
-  "still held by the gate: thesis: seg3 ('United States private health') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Introduces US data as a separate fact, not a logical continuation of the previous Switzerland point."
+  "still held by the gate: thesis: seg1 ('Private health Switzerland') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Adds a new example rather than following logically from beat 0",
+  "still held by the gate: thesis: seg2 ('Switzerland private health') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Repeats Switzerland data without logical progression from beat 1",
+  "still held by the gate: thesis: seg3 ('United States private health') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Introduces US data without a causal link to previous beat",
+  "still held by the gate: thesis: seg4 ('Tuvalu private health') does not continue the story of the headline ('Private Health Spending Spans Dollars To Thousands') — brain: Introduces Tuvalu data without a logical connection to beat 3"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
