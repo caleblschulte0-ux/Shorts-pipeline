@@ -38,6 +38,13 @@ For EVERY shot answer:
   little contrast with what it is written on; Data's face or the story's prop inside the band from 14% to 28% down
   the frame in SHOT 1 (the hook text is laid there on the finished video and will cover it); a prop held at his
   mouth, which reads as him eating or drinking it; two things the line compares that are never in one still together.
+  And, from the plastic-brain short the operator called not good enough (2026-12-06): a COMPARISON whose difference
+  a stranger cannot read at a glance (more, bigger, fuller, then versus now: the winner must be plainly, hugely
+  bigger, side by side, each labelled, the change seen happening); a TOOL (hammer, pick, axe, pump) or a hand act
+  whose CONTACT is never in a still (the tool must be seen touching the thing as it breaks, not raised while the
+  result appears); the thing acted on not MADE of what the line names (plastic that reads as a rock); Data holding
+  something that does nothing (a pole, a stick) while the event happens without him; any shape a stranger could
+  read as something rude or silly (a body part that reads as a butt).
 - fix: one concrete restaging that would solve the shot's problems (where each thing is in frame, how big, what moves).
 
 Then look at the WHOLE video, every shot side by side, as the viewer who has to stay to the end:
@@ -106,6 +113,10 @@ if __name__ == "__main__":
     try: v = verdict(judge(stills, script, repo), script["lines"])
     except Exception as e:  # noqa: BLE001      no judge is said, never read as a pass
         v = {"ok": False, "error": f"no judge answered: {e}"[:300], "shots": []}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ship                                        # what ship.py checks this look against (daily/ship.look_owed)
+    v["shots_hash"] = ship.shots_hash(Path(script_p).resolve().parent.name)
+    v["round"] = int(os.environ.get("LOOK_ROUND") or 1)
     json.dump(v, open(os.path.join(out, "look.json"), "w"), indent=1)
     print("LOOK", "clean" if v["ok"] else "problems", v.get("error") or v.get("one_line"))
     for r in v.get("repeats") or []: print(f"  REPEATS in shots {r.get('shots')}: {r.get('what')}")

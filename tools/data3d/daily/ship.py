@@ -18,7 +18,7 @@ cut, and posting is data3d_upload.yml, as before.
 
     python ship.py check STORY     exit 0 and why it may ship; exit 1 and what it still owes
 """
-import json, math, re, sys
+import hashlib, json, math, re, sys
 from pathlib import Path
 
 STORIES = Path(__file__).resolve().parents[1] / "stories"
@@ -43,7 +43,7 @@ def owed(story, script=None, rounds_text=None):
     d = STORIES / story
     script = script if script is not None else json.loads((d / "script.json").read_text())
     if script.get("pipeline") == "daily":
-        return []
+        return look_owed(story, script)
     if rounds_text is None:
         p = d / "judge_rounds.md"; rounds_text = p.read_text() if p.exists() else ""
     t = tally(rounds_text); out = []
@@ -52,6 +52,50 @@ def owed(story, script=None, rounds_text=None):
         if not passed and rounds < CAP:
             out.append(f"shot {n}: judged {rounds} time(s), never passed; it gets {CAP} rounds before the best take ships")
     return out
+
+
+# THE STRANGER LOOKS BEFORE THE RENDER, OR IT DOES NOT START (operator, 2026-12-06, of the plastic-brain short the
+# judge then held at 78: "the scripts and animations still need work the next video better be better"). Its
+# hammer never visibly struck, the "plastic" it cracked read as a rock, Data stood with a pole in one beat, and the
+# brain-vs-liver and 2016-vs-2024 beats never SHOWED the difference they claimed. daily/look.py asks exactly those
+# questions of four stills a shot, ten minutes before the render; it was a step in daily/README.md, and a step a
+# session may skip is how those two shorts rendered on the session's own eye. Now the ship run refuses a daily story
+# until its stranger's look is in the story folder (look.json, copied from preview-renders) for THESE shots, clean,
+# or LOOKS looks have been spent (the operator's "three looks a shot at most"), when the best stills render.
+LOOKS = 3
+LOOK_SINCE = "2026-12-07"     # stories picked before this rendered on the old rule; they are not re-held
+
+
+def shots_hash(story):
+    """what the stranger looked at: the story's shots.py and its lines. A look at other shots is no look at these."""
+    d = STORIES / story
+    h = hashlib.sha256((d / "shots.py").read_bytes() if (d / "shots.py").exists() else b"")
+    h.update(json.dumps(json.loads((d / "script.json").read_text()).get("lines") or []).encode())
+    return h.hexdigest()[:16]
+
+
+def look_owed(story, script, look=None, current=None):
+    """what a daily story still owes the stranger's look: [] means it may render. Pure when look and current are given."""
+    if str((script.get("pick") or {}).get("date") or "") < LOOK_SINCE:
+        return []
+    if look is None:
+        p = STORIES / story / "look.json"
+        look = json.loads(p.read_text()) if p.exists() else None
+    if not look:
+        return [f"no stranger's look: push .github/triggers/data3d_look (story={story}), copy "
+                f"preview-renders:data3d/{story}/look/look.json to stories/{story}/look.json, fix what it names"]
+    rounds = int(look.get("round") or 1)
+    if rounds >= LOOKS:
+        return []
+    if look.get("error"):
+        return [f"the look did not finish ({look['error'][:80]}): look again"]
+    current = current if current is not None else shots_hash(story)
+    probs = sum(len(s.get("problems") or []) for s in look.get("shots") or []) + len(look.get("repeats") or [])
+    if not look.get("ok"):
+        return [f"look {rounds} of {LOOKS} found {probs} problem(s): fix every one, then look again"]
+    if look.get("shots_hash") != current:
+        return [f"the shots changed after the stranger's clean look {rounds}: look again"]
+    return []
 
 
 def review_context(script, narration):

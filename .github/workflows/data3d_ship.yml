@@ -52,7 +52,7 @@ jobs:
           test -f tools/data3d/stories/$story/script.json || { echo "::error::no story folder tools/data3d/stories/$story"; exit 1; }
           python3 tools/data3d/daily/pick.py check tools/data3d/stories/$story/script.json tools/data3d/daily/used.json || { echo "::error::$story has no topic pick: push .github/triggers/data3d_pick first (tools/data3d/daily/README.md step 1)"; exit 1; }
           python3 tools/data3d/daily/opening.py check tools/data3d/stories/$story/script.json || { echo "::error::$story's opening: a short hook_text on screen and a short first line (tools/data3d/daily/opening.py)"; exit 1; }
-          python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): judge it with data3d_board.yml / data3d_render.yml first"; exit 1; }
+          python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): a daily story needs its stranger's look (data3d_look.yml, copied to look.json); a legacy one its panel rounds (data3d_board.yml / data3d_render.yml)"; exit 1; }
           echo "story=$story" >> $GITHUB_OUTPUT
           echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
           run=$(sed -n 's/^narration_run=//p' $cfg)

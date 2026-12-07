@@ -130,7 +130,11 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    defects its stills already showed. Push `.github/triggers/data3d_look` (`story=<slug>`, a new `rev=`); in about
    ten minutes `preview-renders:data3d/<slug>/look/look.json` holds the showrunner's own read of four stills a shot:
    what it sees, whether each thing the line names is visible, what it READS AS, whether the size reads, and a fix.
-   Fix every problem it names and look again, three looks at most, BEFORE step 5. What the picture must hold, learned
+   Fix every problem it names and look again, three looks at most, BEFORE step 5. **Copy each `look.json` to
+   `stories/<slug>/look.json`: from stories picked 2026-12-07 the ship run REFUSES to render without a clean look at
+   the current shots, or the third look (`ship.look_owed`; operator, 2026-12-06, of the plastic-brain short: "the
+   scripts and animations still need work the next video better be better" — it rendered on the session's own eye,
+   with a hammer that never struck and comparisons that never showed their difference).** What the picture must hold, learned
    the hard way: the thing the story is about is the biggest prop in the frame and never behind his hand; a size is
    shown against a familiar thing in the same still, both at the same scale-up (he is a cartoon: at true size a
    pineapple reads as an egg, so scale the story's props about 2x together); a made prop has a real surface (bump,

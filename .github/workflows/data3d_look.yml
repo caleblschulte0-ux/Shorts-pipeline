@@ -56,10 +56,19 @@ jobs:
             ( SHOT=$n QUICK=1 KEYS=4 python -I shots.py "$GITHUB_WORKSPACE/stills/q$n" 6 30 > "$GITHUB_WORKSPACE/q$n.log" 2>&1 || { echo "::error::shot $n did not build"; tail -25 "$GITHUB_WORKSPACE/q$n.log"; } ) &
           done; wait
           ls "$GITHUB_WORKSPACE"/stills/*/
+      - name: Which look this is (daily/ship.py allows three; the round is counted from the last one published)
+        id: r
+        working-directory: branch
+        run: |
+          git fetch -q --depth 1 origin preview-renders 2>/dev/null && prev=$(git show "FETCH_HEAD:data3d/${{ steps.c.outputs.story }}/look/look.json" 2>/dev/null || true)
+          echo "round=$(printf '%s' "$prev" | python3 -c "import json,sys
+          try: print(int(json.load(sys.stdin).get('round') or 1) + 1)
+          except Exception: print(1)")" >> $GITHUB_OUTPUT
       - name: The showrunner looks
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           REPO: ${{ github.workspace }}/main
+          LOOK_ROUND: ${{ steps.r.outputs.round }}
         run: python3 branch/tools/data3d/daily/look.py stills branch/tools/data3d/stories/${{ steps.c.outputs.story }}/script.json out
       - name: Push to preview-renders/data3d/<story>/look
         if: always()

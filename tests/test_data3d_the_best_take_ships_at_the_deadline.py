@@ -96,3 +96,42 @@ def test_a_seventy_is_not_brought_until_it_is_polished():
     assert ship.deliver({"verdict": "block", "score": 95})["deliver"] is False
     assert ship.deliver(mid, ship.POLISH)["deliver"] is True      # the day still gets its video, the score said plainly
     assert ship.deliver(None)["deliver"] is False
+
+
+# THE STRANGER LOOKS BEFORE THE RENDER (operator, 2026-12-06: "the next video better be better"). The plastic-brain
+# short rendered on the session's own eye: a hammer that never struck, comparisons that never showed a difference.
+NEW = dict(SCRIPT, pipeline="daily", pick={"date": "2026-12-07"})
+
+
+def test_a_new_daily_story_does_not_render_without_the_strangers_look():
+    assert "look" in ship.look_owed("x", NEW, look={}, current="h")[0]
+
+
+def test_a_look_with_problems_holds_the_render_until_its_third_look():
+    bad = {"ok": False, "round": 1, "shots": [{"shot": 2, "problems": ["the hammer never touches the bottle"]}]}
+    assert "1 problem" in ship.look_owed("x", NEW, look=bad, current="h")[0]
+    assert ship.look_owed("x", NEW, look=dict(bad, round=2), current="h")
+    assert ship.look_owed("x", NEW, look=dict(bad, round=3), current="h") == []
+
+
+def test_a_clean_look_counts_only_for_the_shots_it_saw():
+    clean = {"ok": True, "round": 1, "shots": [], "shots_hash": "h"}
+    assert ship.look_owed("x", NEW, look=clean, current="h") == []
+    assert "changed" in ship.look_owed("x", NEW, look=clean, current="other")[0]
+
+
+def test_a_look_that_never_finished_is_no_look():
+    assert ship.look_owed("x", NEW, look={"ok": False, "error": "no judge answered"}, current="h")
+
+
+def test_older_daily_stories_are_not_re_held():
+    assert ship.look_owed("x", dict(NEW, pick={"date": "2026-12-06"}), look={}, current="h") == []
+
+
+def test_the_look_asks_what_the_plastic_brain_short_got_wrong_and_records_what_it_saw():
+    src = (ROOT / "tools" / "data3d" / "daily" / "look.py").read_text()
+    for words in ("COMPARISON", "CONTACT", "MADE of", "does nothing", "rude"):
+        assert words in src, words
+    assert 'v["shots_hash"] = ship.shots_hash' in src and 'v["round"]' in src
+    wf = (ROOT / ".github" / "workflows" / "data3d_look.yml").read_text()
+    assert "LOOK_ROUND" in wf
