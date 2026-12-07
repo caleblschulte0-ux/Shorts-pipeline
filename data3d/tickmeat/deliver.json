@@ -1,10 +1,11 @@
 {
   "deliver": false,
-  "why": "66 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Fix the hook@0.3 rig frame so the face and glasses are seated on the head from frame one",
-    "In seg0, frame the ankle close up so the cluster of tiny bites reads at phone size, and drop the unrelated shovel",
-    "In seg1, show the steak being eaten, then a cut to night with Data doubled over and hives appearing",
-    "In the closing, bring back the burger from the hook: the half-eaten burger on the barbecue table beside the empty hat at dusk, so the burger visibly pays off the hook's promise"
+    "seg1: Data bites the steak, then doubles over clutching his stomach and staggers. Keep all props inside the frame.",
+    "Fix the pilot cap so it sits on the head without clipping.",
+    "Closing: make the loss clear, e.g. a half-eaten burger on the plate beside the empty pilot hat at dusk, with the tick on the burger in focus, and keep the hat continuity.",
+    "Hook: start on the burger already in Data's hand with the grill flaring from frame one.",
+    "seg2: put a steak in Data's hand at the moment his lips swell, so ticks lead visibly to meat and then the reaction."
   ]
 }
