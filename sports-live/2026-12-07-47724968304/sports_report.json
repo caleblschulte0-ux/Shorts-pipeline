@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-07",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron gets personal about Warren Buffett and what the man did for his business future.",
+   "post_title": "LeBron James pays tribute to Warren Buffett. \u201cOne of the best men that I\u2019ve ever met in that field. \u2026 He definitely put me in the right position as far as to be able to create something that can last ",
+   "upvotes": 3400,
+   "url": "https://streamable.com/ida0d6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one",
+   "title": "LeBron James Gets Emotional Paying Tribute To Warren Buffett: 'A Real Dear Friend'",
+   "hook": "LeBron pays tribute to Warren Buffett \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "sad@0.3(silent)"
+    ],
+    "mood": "sad",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 29.5,
+       "reason": "the framer: LeBron's whole face in the beanie and gray hoodie is spread over columns 5-7; the locker and shoes to the left are backdrop.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.129,
+       0.945
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Warren Buffett@2.1"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [
+     "Warren Buffett@17.68"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=2.08s of 29.5s (~2.2s frozen)",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=2.08s of 29.5s (~2.2s frozen)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Todd Monken",
+   "why": "A 60-year-old head coach jokes that his middle name is 'Fun' and gets the room laughing.",
+   "post_title": "[Highlight] Todd Monken was asked about his ability to relate to young players as a 60-year-old HC: \u201cWhy is that hard? I like having fun. I told them my middle name is \u2018Fun.\u2019 Todd Fun Monken. That\u2019s m",
+   "upvotes": 5310,
+   "url": "https://www.reddit.com/r/nfl/comments/1yemauu/highlight_todd_monken_was_asked_about_his_ability/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yemauu/highlight_todd_monken_was_asked_about_his_ability",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron jokes with a young fan about wishing he could grow hair like theirs.",
+   "post_title": "LeBron keeping it real with a young fan, \u201cI wish I could grow my hair like yours\u201d",
+   "upvotes": 1952,
+   "url": "https://streamable.com/38dfm5",
+   "topic": "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i",
+   "skipped": "same story (brain): repeats \"VJ Edgecombe Can't Believe LeBron Is Old Enough To Be His Dad\" (2026-10-21, https://youtube.com/shorts/GcagQ2ajkdY)"
+  },
+  {
+   "sub": "nba",
+   "who": "Amen Thompson",
+   "why": "A Rockets star tells a fan to keep talking trash to Devin Booker.",
+   "post_title": "[Highlight] Amen Thompson encourages Rockets fan to keep talking shit to Devin Booker",
+   "upvotes": 953,
+   "url": "https://streamable.com/wdk59l",
+   "topic": "https://www.reddit.com/r/nba/comments/1yelsly/highlight_amen_thompson_encourages_rockets_fan_to",
+   "skipped": "too short: the post runs 10.8s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Jamal Murray",
+   "why": "A star visibly gets annoyed when a reporter asks about the Nuggets' repeated losses.",
+   "post_title": "Jamal Murray Gets Annoyed Once Reporter Asks About The Nuggets Frustration After Losing Repeatedly",
+   "upvotes": 478,
+   "url": "https://streamable.com/c37xmg",
+   "topic": "https://www.reddit.com/r/nba/comments/1ydtdqd/jamal_murray_gets_annoyed_once_reporter_asks",
+   "title": "Jamal Murray Gets Annoyed When Reporter Asks About Nuggets Frustration",
+   "hook": "Jamal Murray gets asked about losing \ud83d\ude2c",
+   "ledger": {
+    "moves": [
+     "zoom@27.3"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 28.31,
+       "reason": "the framer: Jamal Murray, the speaker, fills columns 3-5 with his whole face and head, the Nuggets shirt and the microphones in front of him.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.183,
+       0.733
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "skipped": "talking head: someone talks the whole cut and nothing they talk about is shown"
+  },
+  {
+   "sub": "soccer",
+   "who": "Matheus Cunha",
+   "why": "He laughs off fans blocking the bus in a postgame interview, saying it's common where he's from in Brazil.",
+   "post_title": "Matheus Cunha Post Game Coventry Interview (Fans Blocking Bus? I'm from Brazil, it's common there)",
+   "upvotes": 4585,
+   "url": "https://www.reddit.com/r/soccer/comments/1ydpdva/matheus_cunha_post_game_coventry_interview_fans/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ydpdva/matheus_cunha_post_game_coventry_interview_fans",
+   "title": "Matheus Cunha Reacts To Fans Blocking The Bus After Two Goals",
+   "hook": "Cunha on fans blocking the bus",
+   "ledger": {
+    "moves": [
+     "zoom@9.53"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.433,
+      0.727,
+      0.727,
+      0.689,
+      0.727
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Coventry City fans blocking Manchester United team bus@3.17"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "baseball",
+   "who": "Payton Tolle",
+   "why": "A baseball player reads out the Boston Bruins' lineup card and gets it wonderfully wrong.",
+   "post_title": "Payton Tolle reads out the Boston Bruins' lineup card ahead of today's game against the Detroit Red Wings",
+   "upvotes": 995,
+   "url": "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup",
+   "title": "Payton Tolle Takes Over The Bruins' Lineup Card And Loses It In The Garden",
+   "hook": "Payton Tolle reads the Bruins lineup \ud83d\udd25",
+   "ledger": {
+    "moves": [
+     "zoom@8.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Boston Bruins Detroit Red Wings@20.76"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real moment arrives late and no context explains who Tolle is."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real moment arrives late and no context explains who Tolle is.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real moment arrives late and no context explains who Tolle is."
+  }
+ ],
+ "already_today": 0,
+ "pool": 225,
+ "already_posted": 13,
+ "refused_before": 12,
+ "shipped": 0
+}
