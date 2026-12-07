@@ -25573,13 +25573,41 @@
       "ts": "2026-12-07T12:35:07.143145+00:00"
     },
     "clip-20261207-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/aryssa614/clip/PlacidBusyRadishDancingBaby-0ZtOO-5IDkOHz6hb",
-      "story_key": null,
-      "streamer": "aryssa614",
+      "url": "https://youtube.com/shorts/m10UCwXjgzs",
       "title": "Aryssa614 Hits Him With Lemonade After Classic Littering Moment",
       "kind": "twitch_clip",
-      "ts": "2026-12-07T12:37:13.013146+00:00",
+      "ts": "2026-12-07T12:37:20.280154+00:00",
+      "uploaded_at": "2026-12-07T12:37:20.280170+00:00",
+      "publish_at": "2026-12-07T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261207-aryssa614-hits-him-with-lemonade-after-classic-l-58075031",
+        "tiktok": "queued for 2026-12-07T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/aryssa614/clip/PlacidBusyRadishDancingBaby-0ZtOO-5IDkOHz6hb",
+      "streamer": "aryssa614",
+      "series": "chaos",
+      "hook": "Aryssa614 catches a littering classic \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6010,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 13.87
+      },
+      "director_cut": true
+    },
+    "clip-20261207-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/illojuan/clip/DistinctBoringCrocodileUWot-7_As1IozoErW70Q5",
+      "story_key": null,
+      "streamer": "illojuan",
+      "title": "Illojuan Reacts To The Landing Going Completely Wrong",
+      "kind": "twitch_clip",
+      "ts": "2026-12-07T12:39:46.223222+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
