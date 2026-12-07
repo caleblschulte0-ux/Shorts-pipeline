@@ -6100,12 +6100,13 @@
       "duration_s": 32.47
     },
     "plastic-spoon-in-your-brain-3d": {
-      "claimed_at": "2026-12-07T05:02:43.281885+00:00",
+      "url": "https://youtube.com/shorts/PidpKqDhl_A",
       "title": "There's a Plastic Spoon in Your Brain",
+      "at": "2026-12-07T05:02:51.306313+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 23.8
     }
   },
   "uploads": [
@@ -7938,10 +7939,11 @@
       "claimed_at": "2026-12-07T05:02:43.281885+00:00",
       "title": "There's a Plastic Spoon in Your Brain",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/PidpKqDhl_A",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "plastic-spoon-in-your-brain-3d"
+      "slug": "plastic-spoon-in-your-brain-3d",
+      "at": "2026-12-07T05:02:51.306313+00:00"
     }
   ]
 }
