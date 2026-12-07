@@ -1,32 +1,21 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261206",
-  "judged_date": "20261205",
+  "date": "20261207",
+  "judged_date": "20261206",
   "alarm": {
-    "date": "20261205",
+    "date": "20261206",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261205 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261205.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 5/6 posted for 20261205.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
-      },
-      {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (88 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (89 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
+      "third: 6/6 posted",
       "trending: 6/6 posted"
     ],
     "deferred": false
@@ -213,341 +202,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-04T11:39:29+00:00",
-      "slug": "sports_parker_washington_s_his_sister",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, well-framed interview of a likeable player telling a sibling-rivalry story, but it plays flat with no punch-in or hit on the best line, and the Bears-exec stakes never appear.",
-      "auto_fails": [],
-      "problems": [
-        "No zoom or sound hit on the key line 'DEFINITELY TALKING TRASH' (mid2)",
-        "The fact that the sister is a Bears executive, the actual hook of the story, is not on screen",
-        "The ending at payoff@-0.4 trails off on 'ALL THE TIME.' with no punchline beat",
-        "The sponsor logo (top right) and the station bug (top left) crowd the top band next to our line"
-      ],
-      "fixes": [
-        "Punch in with a boom on mid2's 'TRASH' word",
-        "Add a second line at the turn: 'His sister works for the Bears'",
-        "Cut the ending on his biggest laugh (around hook@0.3 or mid4)"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 46
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "payoff@-0.4 ends on him smiling with eyes closed under 'ALL THE TIME.' The sister is never shown, and the Bears-exec angle is never stated on screen.",
-        "root_cause": "The clip is one static talking head. It has no cut-in, zoom or sound hit on the funniest line, so the ending fades out instead of landing.",
-        "repair_goal": "Punch in with a sound hit on 'DEFINITELY TALKING TRASH' (mid2). Add a short second line saying the sister is a Bears exec so strangers get the stakes, and end on his biggest laugh."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.014,
-        "effective_fps": 23.7,
-        "max_dup_run": 3,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 8.58,
-        "duration_s": 15.29
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-04T11:44:20+00:00",
-      "slug": "sports_baker_mayfield_hy_mnf_field",
-      "score": 57,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "An explanatory press-conference soundbite with no reaction or moment: the hook is a neutral talking head, the B-roll is generic snaps that never show the field or his footwork, and our line sits on the TV scorebug.",
-      "auto_fails": [
-        "unreadable: In mid0, mid1, mid2, mid3 and mid4, our hook line \"Baker explains why MNF field hurt him\" sits directly on the broadcast scorebug. \"MNF field hurt him\" collides with the team logos and score bar (in mid3 it is printed over \"TB 6 / 3RD 05 / CHI 17\"), so on a phone it is hard to read and clashes with the TV graphic."
-      ],
-      "problems": [
-        "The hook (hook@0.3-2.2) is Baker standing silent with a flat face under \"WHEN YOU SAY / A LOT OF\". Nothing in the first two seconds would stop a scroll.",
-        "In mid0-mid4, our line \"Baker explains why MNF field hurt him\" is printed over the broadcast scorebug and team logos.",
-        "The B-roll (mid3/mid4) is soft, upscaled footage of a different game (at the Bears) and never shows the slippery MNF field or a throw affected by his footing.",
-        "The payoff (payoff@-0.4) ends on \"DIFFERENCE THERE.\" in a talking head. There is no punchline, reaction or visual proof of the claim.",
-        "The bottom half of every presser frame is padding from the blurred background, so half the screen does nothing."
-      ],
-      "fixes": [
-        "Open on the most striking moment: Baker slipping or flinging a throw on the MNF field, or the \"I'm extremely violent\" line itself, before the setup.",
-        "Reframe the game B-roll so the scorebug falls outside our text band, or move our line above it.",
-        "Replace generic snaps with Baker's actual MNF throws and footing from that game, timed to \"extremely violent on my lower half\".",
-        "End on a beat that lands, such as a slip or a bad throw on the wet turf, rather than a mid-sentence podium shot."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 65
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid3",
-        "index": 7,
-        "failure_class": "text_over_broadcast_graphic",
-        "visible_evidence": "mid3/mid4: in a soft, upscaled clip of the Bucs at Bears game, our caption line is printed over the scorebug (\"TB 6 3RD 05 17 CHI\"), and the blurred duplicate of the bug repeats underneath. Nothing in the footage shows a slippery field or Baker's lower-body throwing motion.",
-        "root_cause": "The B-roll was laid in at the broadcast's own framing, so the fixed bottom-third hook line lands on the TV score bar. The clip chosen is generic snaps from a different game, not footage of the field conditions or Baker's throws.",
-        "repair_goal": "Crop or position the game B-roll so the scorebug sits outside the text band, or move our line clear of it. Better still, replace generic snaps with Baker's actual throws or footing slips from the MNF game, so the claim about a violent lower half is SHOWN when he says it."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.073,
-        "effective_fps": 22.2,
-        "max_dup_run": 6,
-        "measured": true,
-        "frozen_ratio": 0.006,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.004,
-        "judder_fps": 23.9,
-        "held_s": 0.21,
-        "max_dup_at_s": 2.75,
-        "duration_s": 21.62
-      },
-      "fingerprint": "?|unreadable|text_over_broadcast_graphic"
-    },
-    {
-      "ts": "2026-12-04T11:53:29+00:00",
-      "slug": "sports_paul_skenes_s_hes_made_a",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "An on-topic, cleanly cropped Skenes presser clip with its own youth-baseball cutaway. It is a real moment, but a static talking head with a soft, topic-only hook.",
-      "auto_fails": [],
-      "problems": [
-        "The hook (hook@0.3 to 2.2) is a static scrum shot mid-sentence and gives a scroller no reason to stop.",
-        "The dead-rose emoji in the on-screen line reads as sad, not defiant.",
-        "A 38s talking head with almost no punch-ins or sound hits, apart from one blurry fence-shot cutaway at mid5."
-      ],
-      "fixes": [
-        "Lead with the strongest quote (the 11-year-olds line) and punch in on it.",
-        "Rewrite the on-screen line as a claim, with a fitting emoji.",
-        "Add one or two punch-ins on key phrases ('devoted our lives', '11-year-olds') to break up the static presser."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 116
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 to hook@2.2 show a static media-scrum shot of Skenes mid-sentence ('AND WE HAVE'). Nothing visually striking happens, and the line is a soft 'Skenes on why players are fighting' with a dead-rose emoji that does not match the defiant tone.",
-        "root_cause": "The cut opens on the plain start of a press answer instead of on its strongest quote. The on-screen line states a topic but makes no claim.",
-        "repair_goal": "Open on the '11-year-olds' quote or on the youth-baseball cutaway, with a punch-in, and rewrite the line as a claim (e.g. 'Skenes: we're doing this for the 11-year-olds'), using a tone-appropriate emoji."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.133,
-        "effective_fps": 20.8,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.002,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 3,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 2.12,
-        "max_dup_at_s": 13.25,
-        "duration_s": 38.5
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
-    {
-      "ts": "2026-12-04T11:58:35+00:00",
-      "slug": "sports_al_michaels_kers_history",
-      "score": 49,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "Our line says Tucker but the footage shows and names Harrison Butker, and the clip ends mid-sentence on 'but there are' with no payoff.",
-      "auto_fails": [
-        "junk_imagery: hook@0.3 through mid4: the footage shows a different kicker and the TV graphic names him 'HARRISON BUTKER', while our line says 'Al Michaels airs out Tucker's history'. Tucker is never shown, so the footage names the wrong person.",
-        "empty_void: Every frame from hook@0.3 to mid4 has the broadcast boxed inside a dark frame with blue lines, leaving roughly 20% of the height as empty bars at the top and bottom. A sliver of a second panel shows at the right edge."
-      ],
-      "problems": [
-        "Wrong person on screen: the TV graphic says HARRISON BUTKER in every frame from hook through mid4, while the title and line say Tucker.",
-        "The clip ends mid-sentence ('BUT THERE ARE' at mid5) and the kickoff never resolves, so there is no payoff.",
-        "The broadcast is boxed inside a dark frame with a second panel's edge visible at the right, so it reads as a repost with wasted bars at the top and bottom.",
-        "The hook is a smiling kicker on the sideline with nothing happening, so the first two seconds give a stranger no reason to stay."
-      ],
-      "fixes": [
-        "Use footage that shows Tucker, or the suspension graphic Michaels is reading from, while he talks.",
-        "Extend the cut to the end of Michaels' sentence and the kick result so the clip lands.",
-        "Crop the broadcast to full frame and drop the picture-in-picture border and the second panel.",
-        "Open on the line or the moment that makes it notable (the suspension), not on idle sideline smiling."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 88
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "mid5 cuts to a wide kickoff shot as the caption says 'BUT THERE ARE', and at payoff@-0.4 the clip ends with no caption and no kick result. Before that, mid0 to mid4 show Harrison Butker, named on screen, while the audio talks about Tucker.",
-        "root_cause": "The source was cut before Michaels finished his sentence. It is also a repost of a broadcast clip in which Butker's sideline shot plays under commentary about Tucker, so the person on screen is not the person in the story.",
-        "repair_goal": "Cut a source that shows Tucker himself, either the Chiefs kicker in frame or a graphic about his suspension. Extend the clip past 'but there are' so it ends on Michaels' finished line or the kick result, and crop full-frame so there are no dark bars or picture-in-picture border."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.028,
-        "effective_fps": 23.3,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 28.25,
-        "duration_s": 29.33
-      },
-      "fingerprint": "?|empty_void+junk_imagery|weak_payoff"
-    },
-    {
-      "ts": "2026-12-04T12:16:27+00:00",
-      "slug": "sports_bruce_meyer_meyer_on_mlb",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A strong, quotable union-boss soundbite, but the edit is a 45-second static press conference shown twice in a split screen, with captions over his face and no punch-ins on the money lines.",
-      "auto_fails": [],
-      "problems": [
-        "Every frame stacks the same podium feed twice in a split screen. That is wasted space, not a face-and-content split.",
-        "In the bottom crop the word captions sit across Meyer's face (hook@0.3, mid2, mid3, mid4).",
-        "For 45 seconds it is a static podium shot with no zoom or sound hit on 'country club' or 'other billionaires'.",
-        "The mid1 Blue Jays home-run cutaway has nothing to do with the owners or the lockout and breaks the thread.",
-        "The payoff line 'other billionaires' lands, but the visuals do nothing to sell it."
-      ],
-      "fixes": [
-        "Use one full-frame crop on Meyer.",
-        "Move the speech captions off his face.",
-        "Punch in with a sound hit on 'country club' and 'other billionaires'.",
-        "Drop the unrelated home-run cutaway, or replace it with lockout-relevant footage.",
-        "Trim to the tightest 20\u201330 seconds of the quote."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 136
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid2",
-        "index": 2,
-        "failure_class": "redundant_split_crop",
-        "visible_evidence": "In mid2 and mid3 the frame is the same podium feed stacked twice. The top half shows Meyer at the right edge. In the bottom half the word captions ('THAT'S WHAT THEY'RE', 'WHO HAVE ACHIEVED') sit right across his eyes and mouth, so neither half gives a clean, readable shot of the speaker.",
-        "root_cause": "The face-and-content split was used where nothing else was on screen, so the same shot was duplicated. Then the speech captions were placed at a fixed SPEECH_Y that lands on the speaker's face in the lower crop.",
-        "repair_goal": "Use one full-height crop centred on Meyer, not two copies of the same feed. Move the word captions to a band clear of his face (chest or podium level), and punch in on the hardest lines ('country club', 'other billionaires')."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.468,
-        "effective_fps": 12.8,
-        "max_dup_run": 22,
-        "measured": true,
-        "frozen_ratio": 0.178,
-        "frozen_fps": 19.7,
-        "max_frozen_run": 9,
-        "judder_ratio": 0.03,
-        "judder_fps": 23.3,
-        "held_s": 17.38,
-        "max_dup_at_s": 40.12,
-        "duration_s": 45.46
-      },
-      "fingerprint": "?|-|redundant_split_crop"
-    },
     {
       "ts": "2026-12-04T12:19:55+00:00",
       "slug": "sports_bruce_meyer_meyer_on_mlb",
@@ -4241,11 +3895,316 @@
         "duration_s": 19.42
       },
       "fingerprint": "?|-|order_and_context"
+    },
+    {
+      "ts": "2026-12-06T17:25:46+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.394,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-06T23:12:55+00:00",
+      "slug": "longform:foreign-aid-never-broke-0-32-of-health-spending",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master",
+      "auto_fails": [
+        "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "problems": [
+        "effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 7.33,
+        "static_at_s": 55.33,
+        "dark_fraction": 0.026,
+        "sampled": 189
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": "longform",
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.931,
+        "effective_fps": 1.7,
+        "max_dup_run": 83,
+        "measured": true,
+        "frozen_ratio": 0.394,
+        "frozen_fps": 14.5,
+        "max_frozen_run": 24,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 54.62,
+        "max_dup_at_s": 22.46,
+        "duration_s": 63.08
+      },
+      "fingerprint": "longform|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-07T01:09:51+00:00",
+      "slug": "sports_lebron_james__buffett_one",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=2.08s of 29.5s (~2.2s frozen)",
+      "auto_fails": [
+        "temporal_gate: max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=2.08s of 29.5s (~2.2s frozen)"
+      ],
+      "problems": [
+        "max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=2.08s of 29.5s (~2.2s frozen)"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 1.33,
+        "static_at_s": 2.67,
+        "dark_fraction": 0.0,
+        "sampled": 89
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.098,
+        "effective_fps": 21.7,
+        "max_dup_run": 53,
+        "measured": true,
+        "frozen_ratio": 0.074,
+        "frozen_fps": 22.2,
+        "max_frozen_run": 53,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 2.17,
+        "max_dup_at_s": 2.08,
+        "duration_s": 29.5
+      },
+      "fingerprint": "?|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-07T01:22:08+00:00",
+      "slug": "sports_payton_tolle_ruins_lineup",
+      "score": 70,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real moment arrives late and no context explains who Tolle is.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 through mid0 show Bruins head coach Marco Sturm talking under the line 'Payton Tolle reads the Bruins lineup', so for the first 2.5s a stranger takes the coach for Tolle. Tolle in his cap and jacket first appears at mid2."
+      ],
+      "problems": [
+        "The hook shows the coach under a line that names Tolle, so a stranger misidentifies who is speaking.",
+        "Tolle's hyped read, the promised moment, does not appear until about 14.7s.",
+        "Nothing tells a stranger why a Red Sox pitcher is reading a Bruins lineup, so the payoff is muddy.",
+        "The game cutaways in mid3/mid4 are letterboxed and show no clear payoff play.",
+        "Our line sits tightly under the footage's burned-in subtitles in the hook and mid1."
+      ],
+      "fixes": [
+        "Start the cut on Tolle shouting the card (the mid5 / payoff@-1.8 footage).",
+        "Drop or shorten the coach intro.",
+        "Use the line to say who Tolle is, e.g. 'Red Sox pitcher Payton Tolle reads the Bruins lineup \ud83d\udd25'.",
+        "End on the room's or the crowd's reaction to his read, not mid-gesture.",
+        "Move our line lower or skip burned-in subtitle stretches so the two never crowd."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 105
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "wrong_subject_in_hook",
+        "visible_evidence": "From hook@0.3 to mid0 the coach in shirt and tie is the only speaker on screen while our line names Payton Tolle. The moment the title promises (Tolle hyped, reading the lineup) does not start until mid2 at about 14.7s.",
+        "root_cause": "The cut keeps the source video's intro of the coach's pre-game speech instead of starting on Tolle, so the opening seconds pair the line with the wrong person.",
+        "repair_goal": "Open on Tolle mid-shout reading the card (the payoff@-1.8 / mid5 footage), trim or drop the coach intro, and keep the game cutaway only after his read so the hype lands first."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.001,
+        "effective_fps": 24.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.001,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 34.92
+      },
+      "fingerprint": "?|junk_imagery|wrong_subject_in_hook"
+    },
+    {
+      "ts": "2026-12-07T01:26:46+00:00",
+      "slug": "sports_payton_tolle_ruins_lineup",
+      "score": 53,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The line promises Tolle reading the Bruins lineup, but 22 of 24 seconds are the coach from behind and letterboxed game footage, and Tolle appears only at the very end.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3-hook@2.2 and mid0 show a different man (coach in white shirt and tie, from behind) under the line 'Red Sox pitcher Payton Tolle reads the Bruins lineup'. mid2-mid4 are game action with no Tolle at all. Tolle only appears at mid5/payoff (~22s).",
+        "empty_void: mid2-mid4: the game footage is letterboxed between blurred bands about 120px tall at the top and about 100px at the bottom, so roughly a quarter of the frame is blur."
+      ],
+      "problems": [
+        "Hook (0-2.5s) shows a different man from behind, not Tolle, under a line that names Tolle.",
+        "mid2-mid4 are letterboxed game action with large blurred bands; the lineup reading is not shown.",
+        "The promised moment (Tolle reading names, the room reacting) gets only about 2s at the end, so a stranger cannot follow it before the clip ends."
+      ],
+      "fixes": [
+        "Trim the source to Tolle's lineup reading only and open on him mid-shout from the first frame.",
+        "Remove the letterboxed game footage, or crop it to full bleed if any is kept.",
+        "Put a punch-in and sound hit on the players' reaction to his reading so the moment lands."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 72
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "junk_imagery",
+        "visible_evidence": "The opening 2.5s show the back of a man in a white dress shirt, not Payton Tolle, while the line says Tolle is reading the lineup. Tolle does not appear until about 22s, after about 8s of letterboxed game footage.",
+        "root_cause": "The cut starts at the beginning of the team's 'Behind the B' episode (the coach's speech, then game action) instead of at Tolle's lineup reading. The promised moment is only the last couple of seconds.",
+        "repair_goal": "Cut straight to Tolle in the cap and Bruins jersey reading the lineup card from frame one (the mid5 / payoff footage). Drop the coach-from-behind opening and the letterboxed game action, so the whole clip is him reading names and the room reacting."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.002,
+        "effective_fps": 24.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.002,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.002,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 22.46,
+        "duration_s": 24.04
+      },
+      "fingerprint": "?|empty_void+junk_imagery|junk_imagery"
     }
   ],
   "showrunner_recurrence": {
     "?|-|weak_payoff": {
-      "count": 11,
+      "count": 10,
       "days": [
         "2026-12-04",
         "2026-12-05",
@@ -4253,29 +4212,37 @@
       ]
     },
     "?|-|weak_hook": {
-      "count": 6,
+      "count": 5,
       "days": [
         "2026-12-04",
         "2026-12-05"
       ]
     },
-    "?|unreadable|text_over_broadcast_graphic": {
+    "?|temporal_gate|-": {
       "count": 3,
       "days": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ]
+    },
+    "?|unreadable|text_over_broadcast_graphic": {
+      "count": 2,
+      "days": [
         "2026-12-04"
+      ]
+    },
+    "?|empty_void+junk_imagery|junk_imagery": {
+      "count": 2,
+      "days": [
+        "2026-12-04",
+        "2026-12-07"
       ]
     },
     "?|junk_imagery|junk_imagery": {
       "count": 2,
       "days": [
         "2026-12-04"
-      ]
-    },
-    "?|temporal_gate|-": {
-      "count": 2,
-      "days": [
-        "2026-12-05",
-        "2026-12-06"
       ]
     },
     "?|-|soft_hook": {
@@ -4291,16 +4258,10 @@
         "2026-12-06"
       ]
     },
-    "?|empty_void+junk_imagery|weak_payoff": {
-      "count": 1,
+    "longform|temporal_gate|-": {
+      "count": 2,
       "days": [
-        "2026-12-04"
-      ]
-    },
-    "?|-|redundant_split_crop": {
-      "count": 1,
-      "days": [
-        "2026-12-04"
+        "2026-12-06"
       ]
     },
     "?|-|static_talking_head_hook": {
@@ -4316,12 +4277,6 @@
       ]
     },
     "?|empty_void+junk_imagery|bad_crop_empty_half": {
-      "count": 1,
-      "days": [
-        "2026-12-04"
-      ]
-    },
-    "?|empty_void+junk_imagery|junk_imagery": {
       "count": 1,
       "days": [
         "2026-12-04"
@@ -4482,11 +4437,17 @@
       "days": [
         "2026-12-06"
       ]
+    },
+    "?|junk_imagery|wrong_subject_in_hook": {
+      "count": 1,
+      "days": [
+        "2026-12-07"
+      ]
     }
   },
   "recent_commits": [
-    "db2842a 2026-12-06 third: analytics [skip ci]",
-    "7669c65 2026-12-06 third: update posted log + analytics [skip ci]"
+    "783278b 2026-12-07 explainer: posted plastic-spoon-in-your-brain-3d [skip ci]",
+    "dc3f2d4 2026-12-07 explainer: claim upload slot plastic-spoon-in-your-brain-3d [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4510,7 +4471,6 @@
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-11-22": 2,
         "2026-11-23": 1,
         "2026-11-25": 2,
         "2026-11-26": 1,
@@ -4518,15 +4478,15 @@
         "2026-12-01": 1,
         "2026-12-02": 2,
         "2026-12-03": 1,
-        "2026-12-06": 1
+        "2026-12-06": 1,
+        "2026-12-07": 1
       },
-      "total_posted": 432,
-      "attempted": 432,
+      "total_posted": 433,
+      "attempted": 433,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-22": 6,
         "2026-11-23": 7,
         "2026-11-24": 6,
         "2026-11-25": 6,
@@ -4541,10 +4501,10 @@
         "2026-12-04": 5,
         "2026-12-05": 5,
         "2026-12-06": 6,
-        "2026-12-07": 2
+        "2026-12-07": 3
       },
-      "total_posted": 668,
-      "attempted": 1745,
+      "total_posted": 669,
+      "attempted": 1746,
       "rejected_or_pending": 1077
     },
     "analytics_curiosity": {
@@ -4594,36 +4554,36 @@
       "top_by_vph": [
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 2.49,
+          "vph": 2.31,
           "views": 165
         },
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.87,
+          "vph": 1.85,
           "views": 739
         },
         {
-          "title": "Ishowspeed Reacts Loudly As The Crowd Goes Wild",
-          "vph": 0.72,
-          "views": 13
-        },
-        {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.65,
-          "views": 102
+          "vph": 0.63,
+          "views": 103
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.65,
+          "vph": 0.6,
           "views": 40
+        },
+        {
+          "title": "Ishowspeed Reacts Loudly As The Crowd Goes Wild",
+          "vph": 0.55,
+          "views": 13
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261203/brief.json",
       "retro/20261204/brief.json",
-      "retro/20261205/brief.json"
+      "retro/20261205/brief.json",
+      "retro/20261206/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
