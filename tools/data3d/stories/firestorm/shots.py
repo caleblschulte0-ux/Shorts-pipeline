@@ -369,7 +369,7 @@ def shot5():
     nozzle.rotation_mode = 'XYZ'
     target = Vector((sp.x, sp.y - 0.05, 0.8))
     rest = s.hand_point("R", (0.35, 0.75, -0.45), 0.0)
-    s.handle(nozzle, [(0.0, rest), (0.2, rest), (0.34, hold), (1.0, hold)], side="R", back=None, both=True, under=0.0, lead=0.3)
+    s.handle(nozzle, [(0.0, rest), (0.2, rest), (0.34, hold), (1.0, hold)], side="R", back=None, both=False, under=0.0, lead=0.3)
     ra = tuple((Vector((0.2, 0, -1))).to_track_quat('Z', 'Y').to_euler())
     aimr = tuple((target - hold).to_track_quat('Z', 'Y').to_euler())
     _key(nozzle, "rotation_euler", [(0.0, ra), (0.2, ra), (0.34, aimr), (1.0, aimr)], s)
