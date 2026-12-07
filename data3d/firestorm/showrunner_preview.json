@@ -1,0 +1,111 @@
+{
+  "score": 52,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 1,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg0:start/mid/end Data rests one hand on a box with the same pose in all three while the chimney does nothing. seg2:start/mid/end and payoff@-1.8/-0.4 he only points at the fire or the village. Only in seg1 does he hold a tether while the cloud grows.",
+    "dead_air: seg0:start to seg0:end (~3.2s): the same chimney, a faint glow, no smoke rising, Data's pose unchanged. The code measured 1.38s held, but the scene shows nothing happening for the whole beat."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent 3D world (fields, pines, chimney, cloud, village); no stock or AI photo or garbled cutout."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg0:start/mid/end Data rests one hand on a box with the same pose in all three while the chimney does nothing. seg2:start/mid/end and payoff@-1.8/-0.4 he only points at the fire or the village. Only in seg1 does he hold a tether while the cloud grows."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background; the story has no on-screen numbers."
+    },
+    "dead_air": {
+      "present": true,
+      "evidence": "seg0:start to seg0:end (~3.2s): the same chimney, a faint glow, no smoke rising, Data's pose unchanged. The code measured 1.38s held, but the scene shows nothing happening for the whole beat."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Frames are filled with set dressing. seg0's backdrop of blank brown slabs is flat but not a void."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are white with a dark outline and read clearly. The hook title 'THIS FIRE MADE ITS OWN STORM' is legible over the clouds in hook@0.3."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 80
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.128,
+    "effective_fps": 20.9,
+    "max_dup_run": 22,
+    "measured": true,
+    "frozen_ratio": 0.017,
+    "frozen_fps": 23.6,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.38,
+    "max_dup_at_s": 25.75,
+    "duration_s": 26.67
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "claim_not_shown",
+    "visible_evidence": "seg0:start/mid/end: a small brick chimney stove with a faint glow, a lever on a box Data leans on, and blank brown slabs behind. The narration says the smoke 'shot straight up, like a chimney', but no smoke or heat column is ever visible, and nothing changes across the beat.",
+    "root_cause": "The metaphor was built as a literal chimney prop with no plume. Data's lever is not linked to any visible result, so neither the picture nor the mascot carries the claim.",
+    "repair_goal": "Redraw seg0 as the wildfire itself in the field or forest from the hook. A tall dark smoke column should punch straight up out of the flames, fast and narrow, rising past the top of the frame. Data should work a bellows or pump the heat (a heat-wave sun?) that drives the plume higher, so the column grows on his stroke. Drop the brown slabs and the stove."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "A brick chimney stove with a lever is a stock prop. No smoke rises, so the 'shot straight up' claim is never shown."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A white thunderhead balloons up behind Data, which reads as a cloud piling up. But it sits over a snowfield, not the flames, and the tethered balloon is generic."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Dark clouds over a burning wheat field match the story, but no lightning bolt strikes or lights a new fire during the beat. It is one static glow."
+    }
+  ],
+  "one_line": "A strong hook (lightning over a field, a fire glow) gives way to beats that never show their claims: seg0 has no smoke column, seg2 has no lightning starting new fires, and Data mostly leans or points.",
+  "problems": [
+    "seg0: the chimney metaphor has no smoke and no visible change for the whole beat, and the brown slab backdrop reads as an unfinished set",
+    "seg0: Data's lever or box is not connected to any visible result",
+    "seg1: the thundercloud grows over a snowfield, disconnected from the fire it should sit above",
+    "seg2: no lightning strikes and no new fires ignite, though that is the twist the narration delivers",
+    "payoff: Data just points at a village under a big orange ball. The fire jumping to villages is not shown and nobody runs.",
+    "Data's pose is near-identical across seg2 and the closing: an outstretched pointing arm"
+  ],
+  "fixes": [
+    "seg0: show the wildfire's plume shooting straight up as a narrow column, with Data driving it (bellows or stoking), and remove the blank slabs",
+    "seg1: place the growing thundercloud above the smoke column from seg0 so the cause and effect carries over",
+    "seg2: have bolts fall from the cloud onto the field ahead and new fires flare where each one lands, with Data swatting at or chasing the new fires",
+    "closing: put embers or bolts landing near the village with flames starting, and Data running or hauling a hose, not pointing"
+  ]
+}

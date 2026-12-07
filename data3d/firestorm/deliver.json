@@ -1,0 +1,10 @@
+{
+  "deliver": false,
+  "why": "52 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "seg0: show the wildfire's plume shooting straight up as a narrow column, with Data driving it (bellows or stoking), and remove the blank slabs",
+    "seg1: place the growing thundercloud above the smoke column from seg0 so the cause and effect carries over",
+    "seg2: have bolts fall from the cloud onto the field ahead and new fires flare where each one lands, with Data swatting at or chasing the new fires",
+    "closing: put embers or bolts landing near the village with flames starting, and Data running or hauling a hose, not pointing"
+  ]
+}

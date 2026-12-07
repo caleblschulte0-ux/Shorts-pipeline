@@ -1,0 +1,39 @@
+{
+ "slug": "firestorm",
+ "lines": [
+  "This July, French firefighters watched a wildfire build its own thunderstorm.",
+  "Near Bordeaux, the heat wave made it burn so hot that its smoke shot straight up, like a chimney.",
+  "Miles up, the water in that smoke froze, and a giant thundercloud piled up over the flames.",
+  "You'd think its rain would drown the fire. Instead, its lightning hit the fields ahead and lit new ones.",
+  "The fire was jumping from the sky now, and whole villages ran for it. Could yours be next?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.906917
+  ],
+  [
+   4.906917,
+   10.210917
+  ],
+  [
+   10.210917,
+   14.98125
+  ],
+  [
+   14.98125,
+   20.471667
+  ],
+  [
+   20.471667,
+   25.906375
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
