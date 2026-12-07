@@ -3,235 +3,6 @@
     {
       "date": "20261128",
       "dry_run": false,
-      "ts": "2026-11-28T13:44:38+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 137,
-        "with_retention": 101,
-        "with_curve": 15,
-        "fetched_at": "2026-11-28T08:54:10.194004+00:00"
-      },
-      "brain": {
-        "ok": 22,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261128-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "vague, misleading title, mild",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 dog-hit shock, real reaction",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Bronxmamii Loses It After Her Game Goes Horribly Wrong \ud83d\udc80"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Gameplay strip in the middle is fairly small, so the character is small on a phone",
-                "Facecam panel at the top has a black filler area beside the face, which looks slightly unpolished",
-                "Profanity in the big caption (\"WHAT THE FUCK?\") may limit monetization"
-              ]
-            }
-          },
-          "took_s": 150.7
-        },
-        {
-          "slug": "clip-20261128-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-4",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about 30% of the canvas height, against a target of roughly 75%. The rest is blurred ; vision: The streamer's facecam is tiny and the gameplay is small. Neit",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, unknown event, small stream",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 reaction, chat laughing, shocked s",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Silky Reacts To The Wildest Question Chat Could Ask \ud83d\udc80"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin strip, about 30% of the canvas height, against a target of roughly 75%. The rest is blurred ",
-                "The streamer's facecam is tiny and the gameplay is small. Neither reads on a phone.",
-                "Frames at 15.5s, 19.9s, 42.0s and 46.4s show a dark GTA pause menu with almost no action, so a large share of the clip i",
-                "Word captions sit at the bottom edge of the sharp strip and partly cover the footage.",
-                "The hook card repeats at the same spot for the whole video over a muddy blurred background, with no clear payoff moment "
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Several frames (15.5s, 19.9s, 42.0s, 46.4s) are nearly black or an out-of-focus blur with no recognizable subject or per",
-                "vision: Frames at 2.2s, 11.0s and 50.8s show cropped body parts (hands, torso, legs) with no face or clear action, so the subjec",
-                "vision: The source footage looks like GTA 6 gameplay, not a Silky reaction, so the 'Silky reacts' hook doesn't match the visuals",
-                "vision: Captions are garbled or nonsensical ('NOT MY IT', 'AN TOES TOES', 'GOOD'S GOT ALL', 'AVERAGE IN PINK'), and a caption ov",
-                "vision: The picture is dark and murky throughout, and the sharp region is a small band in the middle of the canvas"
-              ]
-            }
-          },
-          "took_s": 335.0
-        },
-        {
-          "slug": "clip-20261128-5",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, fall maybe, unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "GTA 6 NPC trips, visible physics fail",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ohnepixel Can't Believe What Just Happened After Lucia Tripped"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The sharp picture is a fairly thin strip, so the subjects are small on a phone, but they stay readable.",
-                "The hook caption sits on the blurred padding and does not cover the action."
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: The hook caption 'Lucia tripped and ohnepixel lost it' sits over the streamer's face (glasses and forehead) in the facec",
-                "vision: The game footage mostly shows a wall pillar, ground and a parked car. The tripping moment the title promises is barely v",
-                "vision: The framing shifts a lot between game shots, and the facecam crop sits low and tight. The result looks less intentional "
-              ]
-            }
-          },
-          "took_s": 174.4
-        },
-        {
-          "slug": "clip-20261128-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261128",
-      "dry_run": false,
       "ts": "2026-11-28T13:54:54+00:00",
       "feedback": {
         "snapshot": true,
@@ -7099,6 +6870,144 @@
             }
           },
           "took_s": 112.9
+        }
+      ]
+    },
+    {
+      "date": "20261207",
+      "dry_run": false,
+      "ts": "2026-12-07T12:49:06+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 144,
+        "with_retention": 92,
+        "with_curve": 15,
+        "fetched_at": "2026-12-07T08:46:39.000641+00:00"
+      },
+      "brain": {
+        "ok": 6,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261207-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261207-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261207-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261207-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "bellydance, visible but unclear payoff",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "Dancing with belly dancer, visible but g",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Nahyunworld Gets Mugged So Hard During Her Belly Dance Stream"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.78,
+              "problems": [
+                "Frame at 23.8s is a motion-blurred close-up with no clear subject, which is brief and probably camera movement in the so",
+                "Word captions sit over the dancers' torsos in a few frames but do not cover faces"
+              ]
+            }
+          },
+          "took_s": 304.6
+        },
+        {
+          "slug": "clip-20261207-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261207-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
