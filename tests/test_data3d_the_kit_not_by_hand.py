@@ -309,3 +309,15 @@ def test_the_harness_runs_the_lint_before_the_build_and_measures_the_scene_after
 def test_the_reviser_is_given_the_kit_list():
     src = (STORE / "proof_loop.py").read_text()
     assert "fx_kit.brief()" in src[src.index("def revise("):]
+
+
+def test_kit_keys_in_fractions_of_the_shot_are_refused_and_seconds_pass():
+    """KEYS (2026-12-07): FX keys are SECONDS. The firestorm and tick shorts keyed fires in fractions of the shot
+    ([(0.0, 0), (0.4, 1), (1.0, 1)]) and every flare landed inside the first second."""
+    frac = ("import fx_kit as FX\ndef shot1():\n    lvl = [(0.0, 0.0), (0.4, 1.0)]\n    lvl += [(1.0, 0.5)]\n"
+            "    FX.fire(base=(0, 0, 0), keys=lvl)\n    FX.steam(base=(0, 0, 0), keys=[(0.0, 0.0), (1.0, 1.0)])\n    FX.glow_light((0, 0, 0))\n")
+    ps = [p for p in fx_lint.shot_problems(frac, 1) if p.startswith("KEYS")]
+    assert len(ps) == 2, ps
+    secs = ("import fx_kit as FX\ndef shot1():\n    FX.fire(base=(0, 0, 0), keys=[(0.0, 0.0), (2.4, 1.0), (6.0, 0.5)])\n"
+            "    FX.fire(base=(0, 0, 0), keys=[(s.T(0.0), 0.0), (s.T(1.0), 1.0)])\n")
+    assert not [p for p in fx_lint.shot_problems(secs, 1) if p.startswith("KEYS")]

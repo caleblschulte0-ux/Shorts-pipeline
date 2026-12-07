@@ -237,7 +237,7 @@ def shot1():
     for k in range(9): K.cyl("grill grate", (gx, gy - 0.16 + 0.04 * k, gz + 0.005), 0.003, 0.34, steel, rot=(0, RAD(90), 0), v=6)
     for k in range(3): patty("grill patty", (gx - 0.08 + 0.08 * k, gy + 0.02 * k, gz + 0.02), 0.05)
     t_bite, t_hit = 0.3, 0.55
-    FX.fire(base=(gx, gy, gz), w=0.3, h=0.45, smoke=1.4, seed=4.0, keys=[(0.0, 0.5), (t_hit, 0.5), (t_hit + 0.05, 1.0), (1.0, 0.8)], name="grill flare", brightness=12.0)
+    FX.fire(base=(gx, gy, gz), w=0.3, h=0.45, smoke=1.4, seed=4.0, keys=[(s.T(a), b) for a, b in [(0.0, 0.5), (t_hit, 0.5), (t_hit + 0.05, 1.0), (1.0, 0.8)]], name="grill flare", brightness=12.0)
     # the burger: in both hands at his chest, up to his mouth for the bite, then it falls from his hands to the grass
     c, r, fw = head_ball(s)
     mouth = c + fw * r * 1.25 - Vector((0, 0, r * 0.45))

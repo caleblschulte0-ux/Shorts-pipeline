@@ -10,6 +10,7 @@ elements the panel accepted are in store/fx_kit.py. This reads a story's shots.p
 
   HAND   a primitive (K.sph, K.box, K.cyl, K.capsule, or a sphere puff) whose name says it IS one of the kit's
          elements. The fix is the kit's element, named in the message.
+  KEYS   a kit call keyed in fractions of the shot (its keys end at 1.0): the kit's keys are SECONDS (s.T converts).
   UNLIT  a shot whose own code makes something glow (an emission material, a fire or lava material) and creates no
          lamp at all: the glow is paint, it lights nothing. The fix is the kit's emitter (it brings its lamp) or
          FX.glow_light beside the glowing thing.
@@ -141,6 +142,10 @@ def scope_problems(fns, kit=("FX", "fx_kit")):
             name, mod = _name(c)
             if mod in kit:
                 lights += 1 if _kit_emits(name) else 0     # the kit's emitters bring their lamp
+                kt = _key_times(c, fn)
+                if kt and max(kt) == 1.0:
+                    out.append(f"KEYS: {fn.name} line {c.lineno}: {mod}.{name}(keys=...) ends its keys at 1.0, a FRACTION of the shot, but the "
+                               f"kit's keys are SECONDS, so the whole change happens inside the first second. Give it [(s.T(t), v) ...]")
                 continue
             label = _text(c.args[0]) if c.args else ""
             if (name in PRIMS and mod) or name in PUFFS:
@@ -162,6 +167,26 @@ def scope_problems(fns, kit=("FX", "fx_kit")):
                    f"nothing near it (the panel: \"the fountain lights nothing\", \"pasted on\"). Use the kit's emitter, which brings "
                    f"its lamp, or put FX.glow_light beside each glowing thing")
     return out
+
+
+def _key_times(call, fn):
+    """the constant times of a kit call's keys=[(t, v), ...] (a literal, or a name the function fills with literals);
+    [] when none can be read (KEYS, 2026-12-07: the firestorm and tick shorts keyed FX fires in fractions of the shot,
+    and FX.fire took them as seconds: every flare and every new fire landed in the first second)"""
+    kw = next((k.value for k in call.keywords if k.arg == "keys"), None)
+    if kw is None: return []
+    lists = []
+    if isinstance(kw, ast.List): lists = [kw]
+    elif isinstance(kw, ast.Name):
+        for n in ast.walk(fn):
+            tg = n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, ast.AugAssign) else []
+            if any(isinstance(t, ast.Name) and t.id == kw.id for t in tg) and isinstance(n.value, ast.List): lists.append(n.value)
+    ts = []
+    for L in lists:
+        for e in L.elts:
+            if isinstance(e, ast.Tuple) and e.elts and isinstance(e.elts[0], ast.Constant) and isinstance(e.elts[0].value, (int, float)):
+                ts.append(float(e.elts[0].value))
+    return ts
 
 
 def _kit_emits(name):
