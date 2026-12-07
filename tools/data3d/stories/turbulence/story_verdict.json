@@ -1,0 +1,80 @@
+{
+ "retell": "A jet from Colombia to New York hit turbulence this October that hurt nine people, and the worst kind of turbulence comes out of a clear sky. A warming planet is making the jet stream's winds churn harder, so there is more of it every year. Keep your seatbelt on.",
+ "twist": "The most dangerous turbulence has no storm cloud at all, and climate change is the reason there is more of it.",
+ "payoff": "Yes, mostly. The title asks why turbulence is getting worse. Line 4 answers it: warming makes the jet stream's winds shear harder. Line 5 turns that into what it means for the viewer: wear your belt the whole flight, because you can't see it coming. That closes the loop opened by the injured passengers in line 1. The payoff lands a line early, and the last line before the question is advice rather than a reveal, so it is a little soft.",
+ "chain": "1→2 turns: you'd expect a storm, but the worst kind hides in clear sky. 2→3 follows: it's getting worse. 3→4 follows: this is why. 4→5 follows: so buckle up. No line is a bare 'and here's another fact'. One weak spot: the lines never say the October flight was clear-air turbulence, so 1→2 is a pivot to a new topic, not a proven link.",
+ "cut": [],
+ "physical": [
+  3
+ ],
+ "pictures": [
+  "A passenger jet over the sea at night, cabin cut away, lurching hard. Nine passengers are thrown up out of their seats toward the ceiling, with a Colombia-to-New York route line implied by the coast below.",
+  "A perfectly blue, cloudless sky. A jet flies through it and suddenly shakes violently. Faint contrail vapour around it twists into churning eddies that were invisible a moment before.",
+  "Two jets crossing the same stretch of North Atlantic, one above the other: a 1979 jet whose contrail is rough and torn along a short stretch, and a modern jet whose contrail is torn along a stretch half again as long.",
+  "High over the ocean, two broad rivers of cloud race past each other in opposite directions at different speeds. Where they meet, the cloud boils into tumbling rolls. A warm, hazy planet surface glows below.",
+  "Close-up of a seated passenger's lap: the belt clicked and snug while the 'fasten seatbelt' sign overhead is OFF. The cup on the tray jumps."
+ ],
+ "unshowable": [
+  3
+ ],
+ "stiff": [],
+ "context": {
+  "who": "Passengers on a jet flying from Colombia to New York; scientists in England; the FAA",
+  "what": "Turbulence hurt nine people on board, and severe clear-air turbulence is becoming more common",
+  "when": "This October; compared with 1979",
+  "where": "A Colombia-to-New York flight; the North Atlantic",
+  "why": "A warmer planet makes the jet stream's winds shear harder, which churns the sky, so belts should stay on the whole flight"
+ },
+ "learned": "Planes over the North Atlantic now spend 55% longer in the worst clear-air turbulence than in 1979, because warming makes the jet stream's winds shear harder.",
+ "score": 74,
+ "pass": false,
+ "problems": [
+  "Line 3's 55%-longer exposure over the North Atlantic since 1979 is a share of time over decades. No single frame lets a viewer see it at a glance; the two-contrail picture is a stretch and reads as a diagram.",
+  "The lines never say the October flight hit clear-air turbulence, so the hook and the 'hides in clear sky' twist are not shown to be the same event.",
+  "The payoff lands in line 4. Line 5 is safety advice rather than a final turn, so the ending is a little flat before the question."
+ ],
+ "scores": [
+  72,
+  74,
+  78
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3
+   ],
+   "unshowable": [
+    3
+   ],
+   "stiff": []
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3
+   ],
+   "unshowable": [
+    3
+   ],
+   "stiff": []
+  },
+  {
+   "score": 78,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3
+   ],
+   "unshowable": [
+    3
+   ],
+   "stiff": []
+  }
+ ],
+ "key": "53eb64de59bd1c3b"
+}
