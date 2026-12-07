@@ -143,7 +143,7 @@ def pilot_cap(s):
     navy = _mat("cap navy", "#1C2438", rough=0.55); black = _mat("cap peak", "#0C0C0E", rough=0.25); gold = _mat("cap gold", "#D4A838", rough=0.3, metal=0.9)
     top = c + Vector((0, 0, r * 0.78)) - fw * r * 0.1
     parts = [K.cyl("pilot cap band", tuple(top), r * 0.66, r * 0.22, black, v=40),
-             K.cyl("pilot cap crown", tuple(top + Vector((0, 0, r * 0.2))), r * 0.8, r * 0.2, navy, v=40, bev=r * 0.06)]
+             K.cyl("pilot cap crown", tuple(top + Vector((0, 0, r * 0.2))), r * 0.8, r * 0.2, _mat("cap white", "#F2F2F0", rough=0.4), v=40, bev=r * 0.06)]
     pk = K.sph("pilot cap peak", tuple(top + fw * r * 0.62 - Vector((0, 0, r * 0.08))), 1.0, black, scale=(r * 0.5, r * 0.5, r * 0.06), seg=24, ring=10)
     pk.rotation_euler = (0, 0, math.atan2(fw.y, fw.x)); parts.append(pk)
     parts.append(K.sph("pilot cap badge", tuple(top + fw * r * 0.7 + Vector((0, 0, r * 0.18))), r * 0.1, gold, scale=(1, 1, 0.8), seg=16, ring=8))
@@ -309,47 +309,50 @@ def shot3():
     pine = FX.ph_mat("leafy_grass", scale=0.5, tint="#4A6A40", name="pine needles", bump=2.0); bark = FX.ph_mat("brown_mud", scale=0.4, tint="#5A4030", name="pine bark", bump=1.5)
     rnd = random.Random(6)
     for k in range(30):
-        p = s.at(rnd.uniform(-0.6, 1.6), rnd.uniform(5.0, 14.0)); h = rnd.uniform(3.0, 7.0)
+        p = s.at(rnd.uniform(-0.6, 1.6), rnd.uniform(9.0, 18.0)); h = rnd.uniform(3.0, 6.0)
         K.cyl("camp pine", (p.x, p.y, h * 0.3), h * 0.022, h * 0.6, bark, v=8)
         for z, r in ((0.42, 0.22), (0.62, 0.16), (0.82, 0.1)):
             bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=r * h, radius2=0.0, depth=h * 0.3, location=(p.x, p.y, h * z))
             o = bpy.context.active_object; o.name = "camp pine needles"; o.data.materials.append(pine)
     s.glow(Vector(tuple(s.at(0.5, 7.0, 3.0))), power=2500, col=(0.55, 0.65, 1.0), r=2.0, name="moonlight on the pines")
+    s.glow(Vector(tuple(s.at(0.5, 9.0, 6.0))), power=6000, col=(0.55, 0.65, 1.0), r=3.0, name="moonlight on the crowns")
     FX.rocks(n=20, area=(-3, 4, 0.8, 7), size=(0.08, 0.3), seed=4, tint="#7A746C")
     cap = pilot_cap(s)
     # his tent right behind him: he starts in its door and stumbles out toward us
     canvas = _mat("tent canvas", "#D0702E", rough=0.75)
-    fw = Vector(s.data.forward()); tp = -fw * 0.75
+    fw = Vector(s.data.forward()); tp = s.at(0.78, 3.0); cvt = s.C - tp; cvt.z = 0; cvt.normalize(); fw = -cvt   # its door to the lens
     w, h, ln = 0.95, 0.75, 1.3
     vs = [(-w / 2, -ln / 2, 0), (w / 2, -ln / 2, 0), (0, -ln / 2, h), (-w / 2, ln / 2, 0), (w / 2, ln / 2, 0), (0, ln / 2, h)]
-    me = bpy.data.meshes.new("tent"); me.from_pydata(vs, [], [(0, 2, 5, 3), (1, 4, 5, 2), (0, 1, 2)]); me.update()
+    me = bpy.data.meshes.new("tent"); me.from_pydata(vs, [], [(0, 2, 5, 3), (1, 4, 5, 2), (0, 1, 2), (3, 5, 4)]); me.update()
     tent = bpy.data.objects.new("tent canvas", me); bpy.context.collection.objects.link(tent); me.materials.append(canvas)
-    tent.location = (tp.x, tp.y, 0.0); tent.rotation_euler = (0, 0, math.atan2(fw.y, fw.x) - RAD(90))
-    s.glow(Vector((tp.x, tp.y, 0.4)), power=30, col=(1.0, 0.7, 0.4), r=0.2, name="tent glow")
+    tent.location = (tp.x, tp.y, 0.0); tent.rotation_euler = (0, 0, math.atan2(cvt.y, cvt.x) - RAD(90))
+    s.glow(Vector((tp.x, tp.y, 0.35)), power=40, col=(1.0, 0.7, 0.4), r=0.2, name="tent glow")
+    door = K.box("tent door glow", tuple(tp + cvt * 0.67 + Vector((0, 0, 0.2))), (0.36, 0.01, 0.36), _mat("tent door glow", "#FFB060", emit=1.2), bev=0.0)
+    door.rotation_euler = (0, 0, math.atan2(cvt.y, cvt.x) + RAD(90))
     lan = s.at(0.08, 2.4)
     s.model("Lantern_01", at=tuple(lan), yaw=0, scale=1.0)
     s.glow(Vector((lan.x, lan.y - 0.15, 0.3)), power=40, col=(1.0, 0.78, 0.45), r=0.1, name="lantern light")
     # the dead campfire in front with the steak dinner beside it: a tin plate, a half-eaten steak, a fork
-    fp = s.at(0.75, 1.9)
+    fp = s.at(0.3, 1.8)
     stone = FX.ph_mat("rock_face", scale=0.6, tint="#8A847C", name="pit stone", bump=1.4)
     for k in range(12):
         a = 2 * math.pi * k / 12; K.sph("pit stone", (fp.x + 0.2 * math.cos(a), fp.y + 0.2 * math.sin(a), 0.03), 0.045, stone, scale=(1.2, 1.0, 0.8), seg=12, ring=8)
     for k in range(4): K.cyl("fire log", (fp.x, fp.y, 0.04), 0.022, 0.3, _mat("charred log", "#2A1A10", rough=0.9), rot=(RAD(90), 0, RAD(45 * k)), v=10)
     FX.glow_light((fp.x, fp.y, 0.08), power=25, col=(1.0, 0.35, 0.1), r=0.15, flickers=True, seed=3, name="embers")
     for k in range(4): K.cyl("fire log glow", (fp.x, fp.y, 0.025), 0.012, 0.24, _mat("log embers", "#FF5A14", emit=2.0), rot=(RAD(90), 0, RAD(45 * k + 20)), v=8)
-    pl = Vector((fp.x - 0.35, fp.y - 0.2, 0.0))
+    pl = Vector((fp.x + 0.32, fp.y - 0.15, 0.0))
     K.cyl("tin plate", (pl.x, pl.y, 0.006), 0.11, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
     K.box("steak", (pl.x + 0.01, pl.y, 0.02), (0.13, 0.08, 0.02), FX.ph_mat("brown_mud", scale=0.1, tint="#7A2E1A", name="steak sear", bump=2.0), bev=0.01)
     K.box("fork", (pl.x + 0.06, pl.y - 0.07, 0.016), (0.12, 0.012, 0.004), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001)
     s.model("wooden_crate_01", at=tuple(s.at(1.0, 2.8)), yaw=15, scale=0.6)
     t_out = 0.08
-    welts = hives(s, 16, 0.28, 0.6, seed=5, size=0.09, where="face")
+    welts = hives(s, 12, 0.28, 0.6, seed=5, size=0.07, where="cheeks")
     belly = s.hand_point("L", (0.35, -0.2, -0.3), 0.0)
     s.handle(_E("belly hand"), [(0.0, belly), (1.0, belly)], side="L", back=None, both=False, under=0.0, lead=0.1)
     s.glow(Vector((-0.6, -1.2, 1.2)), power=60, col=(0.75, 0.82, 1.0), r=0.6, name="moon fill on him")
     s.glow(Vector((0.5, -0.6, 0.5)), power=20, col=(1.0, 0.75, 0.45), r=0.3, name="lantern fill on him")
     s.touch = ("tent:", "Lantern:", "rock:", "pit stone:", "fire log:", "tin plate:", "steak:", "fork:", "camp pine:", "camp pine needles:", "welt:", "belly hand:", "pilot cap:", "wooden_crate:")
-    s.act([(0.02, "face", "sad"), (t_out, "step", (0.0, -0.22), 0.8), (0.3, "look", pl), (0.34, "face", "alarmed"), (0.55, "sad"), (0.8, "look", "lens"), (0.82, "face", "sad")])
+    s.act([(0.02, "face", "sad"), (t_out, "step", (0.0, -0.22), 0.8), (0.3, "look", pl), (0.34, "face", "alarmed"), (0.55, "face", "sad"), (0.8, "look", "lens"), (0.82, "face", "sad")])
     s.happens("at the campsite in the middle of the night he lurches out of his tent doubled over with his hand on his stomach, his face breaking out in red welts, past the dead campfire and the half-eaten steak on its tin plate",
               welts, 0.28, 0.9, moves=welts)
     return s.done()
@@ -451,11 +454,14 @@ def shot5():
     cp = Vector((hp.x, hp.y, 0.05))
     capo = _E("fallen pilot cap")
     navy = _mat("cap navy", "#1C2438", rough=0.55); black = _mat("cap peak", "#0C0C0E", rough=0.25); gold = _mat("cap gold", "#D4A838", rough=0.3, metal=0.9)
-    K.cyl("fallen pilot cap crown", (0, 0, 0.03), 0.075, 0.05, navy, v=40, bev=0.01, parent=capo)
-    K.cyl("fallen pilot cap band", (0, 0, 0.0), 0.06, 0.02, black, v=40, parent=capo)
-    K.sph("fallen pilot cap peak", (0.06, 0, -0.005), 1.0, black, scale=(0.05, 0.05, 0.008), seg=20, ring=8, parent=capo)
-    K.sph("fallen pilot cap badge", (0.065, 0, 0.035), 0.012, gold, seg=12, ring=8, parent=capo)
-    capo.location = cp
+    K.cyl("fallen pilot cap band", (0, 0, 0.02), 0.08, 0.04, black, v=40, parent=capo)
+    K.cyl("fallen pilot cap crown", (0, 0, 0.06), 0.105, 0.04, _mat("cap white", "#F2F2F0", rough=0.4), v=40, bev=0.012, parent=capo)
+    K.sph("fallen pilot cap peak", (0.08, 0, 0.005), 1.0, black, scale=(0.065, 0.075, 0.01), seg=24, ring=8, parent=capo)
+    K.sph("fallen pilot cap badge", (0.088, 0, 0.05), 0.024, gold, scale=(0.5, 1, 1), seg=16, ring=8, parent=capo)
+    K.box("fallen pilot cap braid", (0.082, 0, 0.026), (0.01, 0.12, 0.008), gold, bev=0.002, parent=capo)
+    capo.location = cp; capo.rotation_mode = 'XYZ'
+    s.sc.frame_set(1); bpy.context.view_layer.update(); cc = s.C - cp; cc.z = 0
+    capo.rotation_euler = (0, RAD(-12), math.atan2(cc.y, cc.x))
     t_lift = 0.45
     chest = s.hand_point("R", "chest", 0.0)
     s.handle(capo, [(0.0, cp), (0.3, cp), (t_lift, cp + Vector((0, 0, 0.15))), (0.62, chest), (1.0, chest)], side="R", back=None, both=True)
