@@ -167,6 +167,10 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real"
+ },
  "https://www.reddit.com/r/hockey/comments/1xse0o6/celebrini_showing_off_his_soccer_moves": {
   "n": 2,
   "why": "too short: the post runs 7.3s (< 15s)"
@@ -336,8 +340,8 @@
   "why": "showrunner_block: showrunner BLOCK: The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is block"
  },
  "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 114 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold "
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 53 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/nba/comments/1yb2as5/jalen_brunson_when_asked_about_the_knicks": {
   "n": 2,
@@ -362,6 +366,10 @@
  "https://www.reddit.com/r/nba/comments/1ycrh9v/highlight_josh_hart_says_that_jalen_brunson_would": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appea"
+ },
+ "https://www.reddit.com/r/nba/comments/1yelsly/highlight_amen_thompson_encourages_rockets_fan_to": {
+  "n": 2,
+  "why": "too short: the post runs 10.8s (< 15s)"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -480,6 +488,10 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nfl/comments/1yd6zhm/highlight_brock_purdy_on_midgame_trash_thats_part": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yemauu/highlight_todd_monken_was_asked_about_his_ability": {
   "n": 1,
   "why": "download failed"
  },
@@ -606,6 +618,10 @@
  "https://www.reddit.com/r/soccer/comments/1ycxbq9/alex_telles_broke_down_in_tears_following": {
   "n": 2,
   "why": "not English (English p=0.02, 44% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ydpdva/matheus_cunha_post_game_coventry_interview_fans": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
