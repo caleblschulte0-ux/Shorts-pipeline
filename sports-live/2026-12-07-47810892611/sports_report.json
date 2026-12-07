@@ -1,0 +1,628 @@
+{
+ "date": "2026-12-07",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Tom Brady",
+   "why": "Brady shuts down the FOX crew's clip of him yelling during a game-winning kick with a one-liner.",
+   "post_title": "[Highlight] The FOX crew played a clip of Tom Brady moaning and yelling during a game-winning field goal. Brady responded by telling the guys: \u201cSave that for your girlfriends, fellas.\u201d",
+   "upvotes": 5728,
+   "url": "https://www.reddit.com/r/nfl/comments/1yeu3eu/highlight_the_fox_crew_played_a_clip_of_tom_brady/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yeu3eu/highlight_the_fox_crew_played_a_clip_of_tom_brady",
+   "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
+   "hook": "Brady shuts down the FOX crew \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@29.35"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "facecam_gameplay",
+     "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible",
+     "shots": [
+      {
+       "mode": "stacked",
+       "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.292
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Tom Brady@11.59"
+    ],
+    "cut_in_s": 10.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/1WpMjSkBbNM",
+   "ok": true,
+   "publish_at": "2026-12-07T14:00:00Z",
+   "seconds": 302,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-tom-brady-fires-back-at-fox-crew-after-they-play-b735f74e",
+    "tiktok": "queued for 2026-12-07T14:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "George Kittle",
+   "why": "Kittle jokes about Brock Purdy flying private to the Giants game with a sarcastic 'Must be nice... Brock.'",
+   "post_title": "[Highlight] \"Must be nice... Brock.\"-George Kittle jokes about Brock Purdy flying private to the 49ers vs. Giants game",
+   "upvotes": 828,
+   "url": "https://www.reddit.com/r/nfl/comments/1yev7c5/highlight_must_be_nice_brockgeorge_kittle_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yev7c5/highlight_must_be_nice_brockgeorge_kittle_jokes",
+   "title": "George Kittle Roasts Brock Purdy For Flying Private To A Giants Game",
+   "hook": "Kittle jokes Brock flew private \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@8.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Kendrick Perkins",
+   "why": "Perkins says he'd kiss Wembanyama on the mouth, a spicy take on a household-name star.",
+   "post_title": "Kendrick Perkins on Victor Wembanyama \"If I was in front of Wemby right now, I'd kiss him dead in the mouth!\"",
+   "upvotes": 471,
+   "url": "https://streamable.com/24lsiq",
+   "topic": "https://www.reddit.com/r/nba/comments/1yan60l/kendrick_perkins_on_victor_wembanyama_if_i_was_in",
+   "title": "Kendrick Perkins Says He'd Kiss Wemby Dead In The Mouth After This",
+   "hook": "Perkins would kiss Wemby \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@8.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.27,
+       "reason": "the framer: Four-person grid; Perkins (headphones, beard, bottom-left) fills columns 1-3, with his face at columns 2-3",
+       "crop": [
+        386,
+        688,
+        126,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.27,
+       "t1": 9.78,
+       "reason": "the framer: Perkins full-frame with headphones; his face and head sit at columns 4-6",
+       "crop": [
+        386,
+        688,
+        510,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.78,
+       "t1": 17.1,
+       "reason": "the framer: Four-person grid; Perkins grinning in the bottom-left panel, his face at columns 2-3",
+       "crop": [
+        386,
+        688,
+        126,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.1,
+       "t1": 26.75,
+       "reason": "the framer: Perkins full-frame, face and headphones at columns 4-6",
+       "crop": [
+        386,
+        688,
+        510,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 3,
+     "face_bands": [
+      [
+       0.372,
+       0.726
+      ],
+      [
+       0.0,
+       0.835
+      ],
+      [
+       0.307,
+       0.708
+      ],
+      [
+       0.001,
+       0.934
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Victor Wembanyama@7.26"
+    ],
+    "cut_in_s": 2.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/Gmf61llgpfM",
+   "ok": true,
+   "publish_at": "2026-12-07T16:30:00Z",
+   "seconds": 1011,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-kendrick-perkins-says-he-d-kiss-wemby-dead-in-th-5ded22ee",
+    "tiktok": "queued for 2026-12-07T16:30:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Todd Monken",
+   "why": "The Browns coach answers a question about relating to young players by saying his middle name is 'Fun'.",
+   "post_title": "[Highlight] Todd Monken was asked about his ability to relate to young players as a 60-year-old HC: \u201cWhy is that hard? I like having fun. I told them my middle name is \u2018Fun.\u2019 Todd Fun Monken. That\u2019s m",
+   "upvotes": 8240,
+   "url": "https://www.reddit.com/r/nfl/comments/1yemauu/highlight_todd_monken_was_asked_about_his_ability/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yemauu/highlight_todd_monken_was_asked_about_his_ability",
+   "title": "Todd Monken Says His Middle Name Is 'Fun' And Won't Back Down",
+   "hook": "Monken explains why age is no barrier \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@28.47"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.995,
+      0.995,
+      0.996,
+      0.98,
+      0.912
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Jusuf Nurkic",
+   "why": "Nurkic hits the 'night night' celebration and the Warriors announcers melt down on air.",
+   "post_title": "[Highlight] The Warriors announcers didn't like Jusuf Nurkic doing a 'night night'",
+   "upvotes": 4616,
+   "url": "https://streamable.com/i0f6wa",
+   "topic": "https://www.reddit.com/r/nba/comments/1yaqbog/highlight_the_warriors_announcers_didnt_like",
+   "title": "Jusuf Nurkic Hits Steph Curry's Night Night On The Warriors And Announcers Can't Believe It",
+   "hook": "Nurkic hits the night night on Warriors",
+   "ledger": {
+    "moves": [
+     "whoa@1.45"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "15 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.62,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.62,
+       "t1": 4.17,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.17,
+       "t1": 4.93,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.93,
+       "t1": 9.18,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.18,
+       "t1": 10.57,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.57,
+       "t1": 13.75,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.75,
+       "t1": 15.57,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.57,
+       "t1": 19.13,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.13,
+       "t1": 19.77,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.77,
+       "t1": 22.37,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.37,
+       "t1": 24.13,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        46,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.13,
+       "t1": 24.73,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        566,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.73,
+       "t1": 25.78,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.78,
+       "t1": 34.13,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 34.13,
+       "t1": 37.4,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.125,
+      0.123,
+      0.0,
+      0.052,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.503,
+       0.872
+      ],
+      [
+       0.124,
+       0.463
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "nba",
+   "who": "Micah Nori",
+   "why": "His daughter feeds him secret words that he has to sneak into his post-win press conferences.",
+   "post_title": "The Portland Trail Blazers had Micah Nori's daughter give him secret words to sneak into his post-win press conferences",
+   "upvotes": 1099,
+   "url": "https://streamable.com/ao0z5s",
+   "topic": "https://www.reddit.com/r/nba/comments/1yadtfz/the_portland_trail_blazers_had_micah_noris",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "CJ Stroud",
+   "why": "Stroud spikes a live ball, a blooper everyone reacts to.",
+   "post_title": "[Highlight] CJ Stroud spikes a live ball",
+   "upvotes": 4445,
+   "url": "https://www.reddit.com/r/nfl/comments/1yetb6a/highlight_cj_stroud_spikes_a_live_ball/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yetb6a/highlight_cj_stroud_spikes_a_live_ball",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Kelly Oubre Jr.",
+   "why": "A fan hits a halfcourt shot for $10,000 and Oubre smiles and points at him.",
+   "post_title": "A Cavaliers fan hits a halfcourt shot to win $10,000, and the Pacers' announcers simply loving it, even Kelly Oubre Jr. from the Pacers smiles and points at him (then he needs to explain it to the ref",
+   "upvotes": 981,
+   "url": "https://streamable.com/v7t63m",
+   "topic": "https://www.reddit.com/r/nba/comments/1yamyj7/a_cavaliers_fan_hits_a_halfcourt_shot_to_win",
+   "title": "Kelly Oubre Jr. Points And Smiles After A Fan Hits A Halfcourt Shot For $10K",
+   "hook": "Fan hits halfcourt for $10,000 \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 8.55,
+       "reason": "the framer: The fan in the white shirt (cols 4-5) is face to face with the woman (cols 6-7). The bald man at the right edge and the cameraman at the left are left out.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.55,
+       "t1": 12.85,
+       "reason": "the framer: The fan is mid-shot at halfcourt (cols 4-5) with his arm raised toward the far hoop, which is at col 4-5.",
+       "crop": [
+        404,
+        720,
+        438,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.85,
+       "t1": 30.0,
+       "reason": "the framer: The fan's shocked face and white shirt fill cols 5-7. The bald man's back at cols 2-4 is not needed.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.0,
+       "t1": 32.02,
+       "reason": "the framer: The fan hugs the bald man in white (cols 5-7), both whole. The crowd behind is left out. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        0,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.204,
+       0.529
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The fan's celebration lands, but the clip opens on blurry B-roll, cuts to a DAZN bumper, crops onto legs, and never shows Kelly Oubre Jr., whom the title promises.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The fan's celebration lands, but the clip opens on blurry B-roll, cuts to a DAZN bumper, crops onto legs, and never shows Kelly Oubre Jr., whom the title promises."
+  }
+ ],
+ "already_today": 0,
+ "pool": 216,
+ "already_posted": 8,
+ "refused_before": 11,
+ "shipped": 2
+}
