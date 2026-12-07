@@ -480,7 +480,7 @@ def shot4():
     K.box("steak bite", (0.05, 0, 0.02), (0.08, 0.06, 0.04), _mat("red meat", "#B42828", rough=0.55), bev=0.008, parent=fk)
     lrest = s.hand_point("L", (0.4, 0.7, -0.4), 0.0)
     s.handle(fk, [(0.0, lrest), (0.42, lrest), (t_bite, mouth), (t_bite + 0.05, mouth - Vector((0, 0, 0.08))), (t_bite + 0.2, mouth - Vector((0, 0, 0.08))), (t_bite + 0.32, lrest), (1.0, lrest)], side="L", back=None, both=False, under=0.0, lead=0.5)
-    sw = hives(s, 7, t_bite + 0.06, t_bite + 0.18, seed=9, size=0.09, where="lips", col="#D0453E") + arm_welts(s, 8, t_bite + 0.1, t_bite + 0.22, seed=10)
+    sw = hives(s, 7, t_bite + 0.06, t_bite + 0.18, seed=9, size=0.09, where="lips", col="#D0453E") + arm_welts(s, 8, t_bite + 0.1, t_bite + 0.22, seed=10, sides=("R",))
     s.touch = ("shed wall:", "shed window:", "metal_toolbox:", "potted_plant:", "potting bench:", "oak leaf:", "tin plate:", "steak:", "magnifier:", "lone star tick:", "baby tick:", "steak fat:", "fork:", "steak bite:", "welt:", "pilot cap:")
     s.act([(0.02, "look", Vector((bx, by, bz))), (0.04, "face", "worried"), (t_in + 0.04, "look", centre), (t_in + 0.06, "face", "alarmed"),
            (0.52, "look", "lens"), (0.54, "face", "wry"), (t_bite + 0.08, "face", "alarmed"), (0.84, "face", "worried")])
