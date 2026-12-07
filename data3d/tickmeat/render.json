@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 686,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 690,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 23.0,
+ "bytes": 10557341,
+ "last_word_s": 22.098,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A healthy pilot ate a burger at a barbecue, and it killed him.",
+  "In 2024 he found a dozen tiny bites on his ankle in New Jersey and figured they were chiggers.",
+  "Weeks later, a steak dinner while camping left him violently sick in the middle of the night.",
+  "Those weren't chiggers. They were baby lone star ticks, and from then on, red meat would make him swell up.",
+  "He ate the burger, and that evening his son found him dead. Has a tick bitten you?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.290875
+  ],
+  [
+   3.290875,
+   8.303917
+  ],
+  [
+   8.303917,
+   12.24775
+  ],
+  [
+   12.24775,
+   17.711667
+  ],
+  [
+   17.711667,
+   22.236417
+  ]
+ ]
+}

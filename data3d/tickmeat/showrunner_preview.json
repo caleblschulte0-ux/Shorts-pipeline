@@ -1,0 +1,107 @@
+{
+  "score": 66,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 2,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All imagery is on-topic 3D: a barbecue grill and burger (hook@1.5), ticks on the ankle (seg0:mid), a steak at a campsite (seg1:start), ticks and swollen lips (seg2:end). One rig glitch: at hook@0.3 the glasses float sideways off a faceless head."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data performs the story himself: he holds the burger and drops it (hook@1.5 to hook@2.2), has bites on his ankle (seg0:mid), and his lips swell (seg2:end). In seg1 he mostly just stands next to the steak."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background. The only number is '2024' in a caption (seg0:start)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0. seg1:start, mid and end are almost the same pose, but the eyes and expression change between them."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame has a fully dressed set: a garden, a campsite, a cabin wall, a deck. dark_fraction is 0."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The white captions with black outlines are readable at phone size in every frame, and the hook title (hook@0.8) is clear."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 69
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.22,
+    "effective_fps": 18.7,
+    "max_dup_run": 16,
+    "measured": true,
+    "frozen_ratio": 0.062,
+    "frozen_fps": 22.5,
+    "max_frozen_run": 10,
+    "judder_ratio": 0.007,
+    "judder_fps": 23.8,
+    "held_s": 3.08,
+    "max_dup_at_s": 15.75,
+    "duration_s": 23.0
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "narration_not_shown",
+    "visible_evidence": "seg1:start through seg1:end: Data stands still next to an uneaten steak on a stump at a campsite, frowning a little, while the narration says 'violently sick in the middle of the night'. Nothing happens across the three frames.",
+    "root_cause": "The beat's event (he eats the steak, then gets violently sick at night) was never staged. The set is dressed, but Data's performance is a near-static idle with a mild frown.",
+    "repair_goal": "Stage the cause and effect: Data eats the steak at the campfire, the scene drops to night, and he doubles over clutching his stomach with hives or swelling appearing. The steak should clearly be eaten, not sitting there."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Ticks or bites appear on Data's ankle, but they are small and at the bottom edge of the frame, and the shot reuses the hook's garden set with a shovel that has nothing to do with the beat."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A steak on a stump next to a tent. The sickness is never shown and Data just stands there."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Ticks crawl onto his chest and his lips swell up, so the allergy is shown on his body. This is the strongest beat."
+    }
+  ],
+  "one_line": "The hook and the tick-allergy beat land, but the steak-sickness beat is a static stand-around and the death ending is a quiet hat on a table, with no punch.",
+  "problems": [
+    "hook@0.3 has a rig glitch: the glasses float off a faceless head in the opening frame",
+    "seg0 reuses the hook's garden set and shovel, and the ankle bites are tiny at the frame's bottom edge",
+    "seg1 never shows him eating the steak or getting sick; Data idles beside it",
+    "The payoff shows a calm, alive Data next to a pilot hat on a table while the narration says he was found dead, so the ending loses its impact",
+    "There is no visual cause-and-effect link between the burger in the hook and the death in the closing"
+  ],
+  "fixes": [
+    "Fix the hook@0.3 rig frame so the face and glasses are seated on the head from frame one",
+    "In seg0, frame the ankle close up so the cluster of tiny bites reads at phone size, and drop the unrelated shovel",
+    "In seg1, show the steak being eaten, then a cut to night with Data doubled over and hives appearing",
+    "In the closing, bring back the burger from the hook: the half-eaten burger on the barbecue table beside the empty hat at dusk, so the burger visibly pays off the hook's promise"
+  ]
+}
