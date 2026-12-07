@@ -1,0 +1,459 @@
+{
+ "date": "2026-12-07",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Klay Thompson",
+   "why": "Klay talks on the court after passing Ray Allen on the all-time threes list.",
+   "post_title": "Klay Thompson full postgame interview on the court, after the 125-121 win over the Washington Wizards, in a game in which he also surpassed Ray Allen for 3rd on the all-time 3-pointers list.Talks abou",
+   "upvotes": 851,
+   "url": "https://streamable.com/zpf7pb",
+   "topic": "https://www.reddit.com/r/nba/comments/1yceh27/klay_thompson_full_postgame_interview_on_the",
+   "title": "Klay Thompson Passes Ray Allen And Admits He Was Shaking Before It",
+   "hook": "Klay was nervous about the record \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.63,
+       "reason": "the framer: Reporter (cols 2-4) and Klay with his head down (cols 5-8) are far apart, so both are kept \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        612,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.63,
+       "t1": 13.17,
+       "reason": "the framer: Klay's face and towel, cols 5-7; the reporter is at the left edge and is cut off",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.17,
+       "t1": 14.2,
+       "reason": "the framer: Klay's face fills cols 4-6, with the mic at the bottom",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.2,
+       "t1": 25.75,
+       "reason": "the framer: Klay's face in close-up, cols 4-6",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.75,
+       "t1": 26.55,
+       "reason": "the framer: Klay's face in close-up, cols 4-6, eyes closed while speaking",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.55,
+       "t1": 28.87,
+       "reason": "the framer: Klay's face, cols 4-7, with the ear at col 7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.87,
+       "t1": 33.35,
+       "reason": "the framer: Klay's face, cols 4-7, with the ear at col 7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.079,
+       0.621
+      ],
+      [
+       0.0,
+       0.838
+      ],
+      [
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Klay Thompson Stephen Curry@23.02",
+     "Reggie Miller@28.94"
+    ],
+    "cut_in_s": 9.24,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/TgizsBFlPbA",
+   "ok": true,
+   "publish_at": "2026-12-07T19:00:00Z",
+   "seconds": 1515,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-klay-thompson-passes-ray-allen-and-admits-he-was-7d81a86a",
+    "tiktok": "queued for 2026-12-07T19:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Dusty Baker",
+   "why": "Dusty Baker and Tony La Russa chat like old friends, in honor of his Hall of Fame election.",
+   "post_title": "In honor of Dusty Baker making the Hall of Fame, let's look at him and Tony La Russa having a nice friendly convo.",
+   "upvotes": 1562,
+   "url": "https://www.reddit.com/r/baseball/comments/1yeqhh3/in_honor_of_dusty_baker_making_the_hall_of_fame/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yeqhh3/in_honor_of_dusty_baker_making_the_hall_of_fame",
+   "title": "Dusty Baker And Tony La Russa Have A \"Friendly\" Chat That Looks Anything But",
+   "hook": "Dusty Baker and La Russa get heated \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@15.67"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.63,
+       "reason": "the framer: Dusty Baker in the Cubs cap and glasses, face and shoulders, with the pole passing in front of him",
+       "crop": [
+        270,
+        480,
+        238,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.63,
+       "t1": 3.97,
+       "reason": "the framer: La Russa in the Cardinals cap and sunglasses, the whole face centred around columns 3-5",
+       "crop": [
+        270,
+        480,
+        112,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.97,
+       "t1": 14.6,
+       "reason": "the framer: Baker turned in profile, with the cap, face and chain in columns 4-8 and the pole at 7",
+       "crop": [
+        360,
+        480,
+        224,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.6,
+       "t1": 17.73,
+       "reason": "the framer: Wide shot of the pitcher, batter, umpire and catcher at the plate, so the whole play is kept (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.02,
+       0.736
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": "showrunner BLOCK: The real Baker and La Russa dugout jawing works, but our line sits over the TV score bug and the clip ends on an ordinary pitch instead of the exchange landing."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/lX_ddwprUdI",
+   "ok": true,
+   "publish_at": "2026-12-07T21:30:00Z",
+   "seconds": 591,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-dusty-baker-and-tony-la-russa-have-a-friendly-ch-5f4dc536",
+    "tiktok": "queued for 2026-12-07T21:30:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Steph Curry",
+   "why": "Steph explains his Spotify Wrapped is all his kids' music, and it's funny.",
+   "post_title": "Steph Curry on his Spotify Wrapped: \"It\u2019s literally all of my kids, so I feel like I have KATSEYE and I think it\u2019s called ILLIT\"",
+   "upvotes": 3583,
+   "url": "https://streamable.com/rsfxva",
+   "topic": "https://www.reddit.com/r/nba/comments/1ye0fya/steph_curry_on_his_spotify_wrapped_its_literally",
+   "title": "Steph Curry Finds Out His Spotify Wrapped Is Basically Just His Kids' Music",
+   "hook": "Steph's Spotify Wrapped is all his kids \ud83d\ude2d",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 36.97,
+       "reason": "the framer: Steph Curry speaking at the podium; face is in columns 4-5 and his shoulders and the mic run through column 6.",
+       "crop": [
+        540,
+        720,
+        368,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.19,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "KATSEYE@14.19",
+     "ILLIT@20.59"
+    ],
+    "cut_in_s": 7.0,
+    "shown": [
+     "KATSEYE@13.83"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 91
+   },
+   "video_url": "https://youtube.com/shorts/zRztqO_IIZM",
+   "ok": true,
+   "publish_at": "2026-12-08T00:00:00Z",
+   "seconds": 345,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-steph-curry-finds-out-his-spotify-wrapped-is-bas-09d99c1b",
+    "tiktok": "queued for 2026-12-08T00:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Cam Spencer",
+   "why": "Asked if he's the NBA's best shooter, Spencer defers to Steph.",
+   "post_title": "Cam Spencer on being called the best shooter in the NBA: \"I think Steph is still in the league, so I gotta give it to him.\"",
+   "upvotes": 4202,
+   "url": "https://streamable.com/6t5umu",
+   "topic": "https://www.reddit.com/r/nba/comments/1ye2jz4/cam_spencer_on_being_called_the_best_shooter_in",
+   "title": "Cam Spencer Is Asked If He's The Best Shooter In The NBA And Says Steph",
+   "hook": "Cam Spencer gives Steph his flowers \ud83d\udc10",
+   "ledger": {
+    "moves": [
+     "zoom@10.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.32,
+       "reason": "the framer: Cam Spencer's whole face and torso, who is speaking, in columns 2-5. The interviewer's face is far right in columns 7-9.",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.32,
+       "t1": 6.53,
+       "reason": "the framer: Cam Spencer's smiling face and jersey in columns 3-5. The interviewer is cut off at the right edge.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.53,
+       "t1": 16.53,
+       "reason": "the framer: Cam Spencer's face and shoulders in columns 3-6, with the mic at the edge.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.606
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Stephen Curry@9.38"
+    ],
+    "cut_in_s": 6.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/0AwYx-N2tLg",
+   "ok": true,
+   "publish_at": "2026-12-08T02:30:00Z",
+   "seconds": 880,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261207-cam-spencer-is-asked-if-he-s-the-best-shooter-in-aa782e33",
+    "tiktok": "queued for 2026-12-08T02:30:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 188,
+ "already_posted": 8,
+ "refused_before": 5,
+ "shipped": 4
+}
