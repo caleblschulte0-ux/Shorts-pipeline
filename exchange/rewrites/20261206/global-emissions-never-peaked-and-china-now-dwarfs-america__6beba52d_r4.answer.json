@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r4",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-07T12:22:00Z",
+  "title": "Global Emissions Doubled While China Passed America",
+  "hook": "World emissions kept climbing as China pulled far ahead of America.",
+  "closing": "Cuts in one country cannot outweigh a global total that keeps growing.",
+  "question": "What would reverse the global rise?",
+  "segments": [
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "Greenhouse gas emissions reached 53,206 megatonnes worldwide. The total more than doubled across the series."
+    },
+    {
+      "topic": "China greenhouse gas",
+      "say": "China emits 15,536 megatonnes. It now leads the ranking by a wide margin."
+    },
+    {
+      "topic": "Greenhouse gas China",
+      "say": "China's emissions reached 15,536 megatonnes. That sustained climb created its present lead."
+    },
+    {
+      "topic": "Greenhouse gas United States",
+      "say": "United States emissions are 5,913 megatonnes. They sit almost exactly where the series began."
+    }
+  ]
+}
