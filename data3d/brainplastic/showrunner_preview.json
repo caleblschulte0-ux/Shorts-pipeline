@@ -1,5 +1,5 @@
 {
-  "score": 83,
+  "score": 87,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
@@ -7,98 +7,100 @@
     "mascot": 3,
     "craft": 3,
     "pace": 2,
-    "payoff": 1,
+    "payoff": 2,
     "temporal_craft": 3
   },
   "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every scene is in-house 3D art that matches the story: brain jars (hook@0.3), bottles smashed on a rock (seg0:mid), a blood vessel with a gate (seg1:mid), brain and liver tubes (seg2:end)."
+      "evidence": "Every frame is a coherent 3D scene that fits the topic: jars dated 2024/2016 (hook@0.3), a brain in a glass dome (hook@1.5), a blood vessel with a gate (seg1:mid), brain and liver columns (seg2:mid)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data hammers bottles into flakes (seg0:mid) and turns the valve that fills the brain tube (seg2:mid to seg2:end). In seg1 he only holds a pole, but most beats have him causing the action."
+      "evidence": "Data does something in most beats. He swings a hammer at the plastic and flakes scatter (seg0:mid), and he turns a valve that fills the brain column (seg2:mid to seg2:end). He only stands holding a passive pole in seg1."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number on a background. Every beat shows something happening, e.g. the brain tube filling far past the liver tube (seg2:end)."
+      "evidence": "No beat is just a number. Each claim is shown as an object: flakes, a gate, fill columns, spoon jars."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Code measured longest_static_s at 0.0. Flakes pile up and red cells drift between seg1:start and seg1:end."
+      "evidence": "Measured longest_static_s is 0.0. Each segment changes visibly, e.g. flakes accumulate between seg0:start and seg0:mid, and the brain column fills between seg2:start and seg2:end."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full set (lab, desert, vessel tunnel) with no large dead areas. dark_fraction is 0.0."
+      "evidence": "Frames are full-bleed lit sets with no large dead areas. dark_fraction is 0.0, and even the dark vessel in seg1 is textured red tissue."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are white with a black outline and easy to read. The 2016, 2024, BRAIN and LIVER plates are legible at phone size (seg2:end, payoff@-0.4)."
+      "evidence": "Captions are big white text with an outline. The BRAIN/LIVER plates (seg2:mid) and 2024/2016 plates (payoff@-0.4) read clearly at phone size."
     }
   },
   "motion": {
     "longest_static_s": 0.0,
     "static_at_s": null,
     "dark_fraction": 0.0,
-    "sampled": 100
+    "sampled": 72
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.276,
-    "effective_fps": 17.4,
-    "max_dup_run": 23,
+    "duplicate_ratio": 0.177,
+    "effective_fps": 19.8,
+    "max_dup_run": 16,
     "measured": true,
-    "frozen_ratio": 0.021,
-    "frozen_fps": 23.5,
+    "frozen_ratio": 0.033,
+    "frozen_fps": 23.2,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 5.04,
-    "max_dup_at_s": 24.79,
-    "duration_s": 33.21
+    "held_s": 2.29,
+    "max_dup_at_s": 6.75,
+    "duration_s": 23.83
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "passive_mascot_weak_proof",
-    "visible_evidence": "seg1:start to seg1:end: Data stands still holding a long pole beside a barred gate. A few small white specks drift among the red cells, too small to read as plastic getting through the gate.",
-    "root_cause": "The 'gate lets them slip through' beat has no act for Data, and the flakes are too small to see. The idea of a gate built to block things but letting plastic through never shows on screen.",
-    "repair_goal": "Make the flakes clearly visible as bright white plastic shards that slip between the bars while the red cells are held back. Give Data a cause act, for example pushing a flake through the bars with the pole or prying a bar open, so the leak happens because of what he does."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "unclear_cause",
+    "visible_evidence": "seg0:start-end: Data holds a hammer beside a dark boulder topped by a small bottle in a desert. The hammer stays raised across all three frames and never visibly strikes, and white flakes simply appear around his feet. The boulder reads as a rock or egg, not as plastic.",
+    "root_cause": "The thing being cracked is not made of the subject: the bottle is a token sitting on a rock. The strike never lands on screen, so the cause-and-effect of plastic cracking into flakes is asserted, not seen.",
+    "repair_goal": "Make the hero a recognisable plastic bottle and bag at hero scale. Data swings the hammer in one wind-up, strike and hold so the bottle visibly shatters into the flakes on the strike frame, ending on a fine glittering heap of flakes. Remove the boulder."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 3,
-      "proves_claim": 2,
-      "note": "Data smashes real bottles on a rock and the shards scatter. Made of the subject, though the 'too small to see' part isn't shown."
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A hammer cracking plastic into flakes is the right verb, but the target reads as a rock with a bottle on it and the strike never lands."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A blood vessel with barred gates is a good invented form, but the plastic specks are tiny and don't clearly cross the gate."
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A blood vessel carrying red cells and white plastic flakes through a barred gate that lets the flakes pass is made of the subject. Data only holds a pole beside it."
     },
     {
       "id": "seg2",
-      "kind": "machine",
+      "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 3,
-      "note": "Brain tube fills tall with plastic flakes while the liver tube stays near empty. The comparison reads instantly, but it is a two-tube vessel machine with organs on top."
+      "note": "Data opens a valve and the brain column fills tall with flakes while the liver's stays a stub, so the comparison reads without a number. The columns are still generic fill tubes, and the pink brain looks somewhat like a butt."
     }
   ],
-  "one_line": "Strong build: Data smashes, the gate leaks, and the brain-vs-liver tubes read at a glance, but the closing 2016-vs-2024 'half more' comparison is invisible and the gate beat is weak.",
+  "one_line": "A solid, lit, story-led video where Data mostly causes the motion; the hammer beat is the weak link because the cracked object reads as a rock and the strike never lands.",
   "problems": [
-    "Payoff (payoff@-1.8, payoff@-0.4): the 2024 and 2016 jars look almost the same. You can't see that the newer brain holds about half more plastic, and the spoon inside is a faint sliver.",
-    "seg1: Data holds a pole and does nothing. The plastic flakes passing the gate are specks among the red cells.",
-    "Hook (hook@1.5, hook@2.2): the glowing brain with a spoon is a good image, but the spoon is small and translucent, so it doesn't land as 'a spoon in your brain' within one second."
+    "seg0: the dark boulder with a bottle on top does not read as bag and bottle plastic, and the hammer stays raised in every sampled frame while flakes just appear.",
+    "seg1: Data holds a static pole beside the gate and does not drive the blood flow or the flakes through it.",
+    "seg2: the pink two-lobed brain on a stalk can read as a butt at phone size.",
+    "The hook opens on two jars whose meaning (spoon-sized plastic) is not obvious in the first second, before cutting to the brain dome."
   ],
   "fixes": [
-    "Closing: put a visibly bigger plastic pile or spoon in the 2024 jar next to a smaller one in 2016, with a then-mark on the 2016 level, so 'nearly half more' reads without words.",
-    "seg1: make the flakes large bright shards that slip between the bars while the cells bounce off, and give Data a cause act at the gate.",
-    "Hook: make the spoon in the brain opaque, larger and lit so it is the first thing the eye lands on."
+    "seg0: replace the boulder with a hero-scale plastic bottle and bag. Give the hammer one visible wind-up, strike and hold, with the bottle shattering into flakes on the strike.",
+    "seg1: have Data pump or push the blood flow, for example working a valve or plunger, so the flakes slip through the bars because of him.",
+    "seg2: model the brain with recognisable gyri folds and a brainstem so the silhouette cannot be misread.",
+    "Hook: lead with the brain dome holding a visible plastic spoon on frame 1, then show the jars."
   ]
 }
