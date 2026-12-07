@@ -222,7 +222,7 @@ def shot1():
     """the pilot (Data, in his pilot's cap) at a sunny backyard barbecue: he takes a big bite of a cheeseburger off the
     grill, chews, and it hits him: the burger drops from his hands and he grabs his throat while the grill flares"""
     s = D.Shot(globals(), "afternoon_backyard_barbecue_grill"); s.sky("day", sun_az=-125)
-    s.hero(u=0.34, height=0.46, face_v=0.56, cam_h=0.85, yaw=18)
+    s.hero(u=0.36, height=0.44, face_v=0.64, cam_h=0.85, yaw=18)
     _yard(s)
     FX.house("back house", loc=tuple(s.at(0.85, 10.0)), yaw=-12, seed=5, lit=())
     for k, (u, d) in enumerate(((0.05, 5.5), (0.95, 6.0), (1.2, 5.0))): s.model("shrub_0%d" % (k % 3 + 1), at=tuple(s.at(u, d)), yaw=k * 50, scale=0.8)
@@ -380,25 +380,25 @@ def shot3():
     K.box("fork", (pl.x + 0.06, pl.y - 0.07, 0.016), (0.12, 0.012, 0.004), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001)
     s.model("wooden_crate_01", at=tuple(s.at(1.0, 2.8)), yaw=15, scale=0.6)
     # the dinner, close to the lens on a stump: a big T-bone, red in the middle, the white bone through it
-    sp = s.at(0.7, 1.45); sz = 0.38
+    sp = s.at(0.7, 1.45); sz = 0.3
     K.cyl("stump", (sp.x, sp.y, sz / 2), 0.17, sz, bark, v=16)
     K.cyl("stump top", (sp.x, sp.y, sz + 0.002), 0.16, 0.006, _mat("stump rings", "#C8A070", rough=0.8), v=24)
-    K.cyl("tin plate", (sp.x, sp.y, sz + 0.012), 0.15, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
+    K.cyl("tin plate", (sp.x, sp.y, sz + 0.012), 0.19, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
     tb = _E("t-bone steak")
-    K.sph("t-bone steak", (0, 0, 0), 1.0, FX.ph_mat("brown_mud", scale=0.1, tint="#6A2414", name="t-bone sear", bump=2.0), scale=(0.12, 0.085, 0.02), seg=24, ring=10, parent=tb)
-    K.sph("t-bone steak pink", (0.015, 0.0, 0.019), 1.0, _mat("t-bone pink", "#D04040", rough=0.6), scale=(0.085, 0.06, 0.008), seg=20, ring=8, parent=tb)
+    K.sph("t-bone steak", (0, 0, 0), 1.0, FX.ph_mat("brown_mud", scale=0.1, tint="#6A2414", name="t-bone sear", bump=2.0), scale=(0.16, 0.11, 0.022), seg=24, ring=10, parent=tb)
+    K.sph("t-bone steak pink", (0.015, 0.0, 0.019), 1.0, _mat("t-bone pink", "#D04040", rough=0.6), scale=(0.115, 0.08, 0.008), seg=20, ring=8, parent=tb)
     bone = _mat("t-bone bone", "#EFE6D2", rough=0.5)
-    K.box("t-bone steak bone", (-0.01, 0.0, 0.016), (0.012, 0.15, 0.012), bone, bev=0.004, parent=tb)
-    K.box("t-bone steak bone", (-0.04, 0.0, 0.016), (0.06, 0.012, 0.012), bone, bev=0.004, parent=tb)
+    K.box("t-bone steak bone", (-0.01, 0.0, 0.026), (0.016, 0.2, 0.012), bone, bev=0.004, parent=tb)
+    K.box("t-bone steak bone", (-0.05, 0.0, 0.026), (0.08, 0.016, 0.012), bone, bev=0.004, parent=tb)
     for k in range(4): K.box("t-bone steak grill mark", (-0.06 + 0.035 * k, 0.0, 0.021), (0.006, 0.12, 0.002), _mat("grill mark", "#2A1008", rough=0.7), bev=0.0, parent=tb).rotation_euler = (0, 0, RAD(35))
     tb.location = (sp.x, sp.y, sz + 0.03)
-    cvs = s.C - Vector((sp.x, sp.y, 0)); tb.rotation_euler = (0, RAD(35), math.atan2(cvs.y, cvs.x))
+    cvs = s.C - Vector((sp.x, sp.y, 0)); tb.rotation_euler = (0, 0, math.atan2(cvs.y, cvs.x))
     s.glow(Vector((sp.x, sp.y, sz + 0.6)) + (s.C - Vector((sp.x, sp.y, sz))).normalized() * 0.3, power=30, col=(1.0, 0.8, 0.55), r=0.15, name="lantern on the steak")
     K.box("fork", (sp.x + 0.1, sp.y - 0.08, sz + 0.03), (0.14, 0.012, 0.004), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001)
     t_out = 0.08
     belly = s.hand_point("L", (0.35, -0.2, -0.3), 0.0)
     s.handle(_E("belly hand"), [(0.0, belly), (1.0, belly)], side="L", back=None, both=False, under=0.0, lead=0.1)
-    welts = arm_welts(s, 16, 0.25, 0.62, seed=5) + hives(s, 5, 0.4, 0.62, seed=6, size=0.06, where="lips")
+    welts = arm_welts(s, 18, 0.25, 0.62, seed=5)
     s.glow(Vector((-0.6, -1.2, 1.2)), power=60, col=(0.75, 0.82, 1.0), r=0.6, name="moon fill on him")
     s.glow(Vector((0.5, -0.6, 0.5)), power=20, col=(1.0, 0.75, 0.45), r=0.3, name="lantern fill on him")
     s.touch = ("tent:", "Lantern:", "rock:", "pit stone:", "fire log:", "tin plate:", "steak:", "fork:", "camp pine:", "camp pine needles:", "welt:", "belly hand:", "pilot cap:", "wooden_crate:", "stump:", "t-bone steak:")
@@ -431,9 +431,9 @@ def shot4():
     for dx in (-0.32, 0.52):
         for dy in (-0.16, 0.24): K.box("potting bench leg", (bx + dx, by + dy, (bz - 0.05) / 2), (0.04, 0.04, bz - 0.05), wood, bev=0.004)
     leaf = K.sph("oak leaf", (bx, by, bz - 0.005), 0.09, _mat("leaf green", "#5A8A30", rough=0.55), scale=(1.4, 0.8, 0.04), seg=24, ring=8)
-    K.cyl("tin plate", (bx + 0.32, by + 0.05, bz - 0.005), 0.1, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
-    K.box("steak", (bx + 0.32, by + 0.05, bz + 0.014), (0.15, 0.1, 0.024), _mat("red meat", "#B42828", rough=0.55), bev=0.01)
-    for k in range(3): K.box("steak fat", (bx + 0.27 + 0.05 * k, by + 0.05, bz + 0.027), (0.006, 0.08, 0.002), _mat("steak fat", "#F2DCD0", rough=0.6), bev=0.0)
+    K.cyl("tin plate", (bx + 0.22, by + 0.08, bz - 0.005), 0.11, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
+    K.box("steak", (bx + 0.22, by + 0.08, bz + 0.014), (0.15, 0.1, 0.024), _mat("red meat", "#B42828", rough=0.55), bev=0.01)
+    for k in range(3): K.box("steak fat", (bx + 0.17 + 0.05 * k, by + 0.08, bz + 0.027), (0.006, 0.08, 0.002), _mat("steak fat", "#F2DCD0", rough=0.6), bev=0.0)
     mg = _E("magnifier")
     brass = _mat("magnifier brass", "#B8923E", rough=0.3, metal=0.9)
     rim_r = 0.12
@@ -470,7 +470,7 @@ def shot4():
     K.box("steak bite", (0.04, 0, 0.016), (0.05, 0.045, 0.03), _mat("red meat", "#B42828", rough=0.55), bev=0.008, parent=fk)
     lrest = s.hand_point("L", (0.4, 0.7, -0.4), 0.0)
     s.handle(fk, [(0.0, lrest), (0.5, lrest), (t_bite, mouth), (t_bite + 0.06, mouth), (t_bite + 0.14, lrest), (1.0, lrest)], side="L", back=None, both=False, under=0.0, lead=0.3)
-    sw = hives(s, 7, t_bite + 0.06, t_bite + 0.18, seed=9, size=0.16, where="lips", col="#D0453E") + arm_welts(s, 8, t_bite + 0.1, t_bite + 0.22, seed=10)
+    sw = hives(s, 7, t_bite + 0.06, t_bite + 0.18, seed=9, size=0.09, where="lips", col="#D0453E") + arm_welts(s, 8, t_bite + 0.1, t_bite + 0.22, seed=10)
     s.touch = ("shed wall:", "shed window:", "metal_toolbox:", "potted_plant:", "potting bench:", "oak leaf:", "tin plate:", "steak:", "magnifier:", "lone star tick:", "baby tick:", "steak fat:", "fork:", "steak bite:", "welt:", "pilot cap:")
     s.act([(0.02, "look", Vector((bx, by, bz))), (0.04, "face", "worried"), (t_in + 0.04, "look", centre), (t_in + 0.06, "face", "alarmed"),
            (0.52, "look", "lens"), (0.54, "face", "wry"), (t_bite + 0.08, "face", "alarmed"), (0.84, "face", "worried")])
