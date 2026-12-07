@@ -1,11 +1,11 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-07T12:22:44Z",
+ "updated": "2026-12-07T12:25:21Z",
  "open": [
   {
    "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r7",
    "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
-   "filed": "2026-12-07T12:22:44Z",
+   "filed": "2026-12-07T12:25:19Z",
    "why": [
     "story: fatal: invented_fact, false_comparison — fix the words so it is true and pays off what it promises"
    ],
@@ -13,39 +13,9 @@
    "answer_path": "exchange/rewrites/20261207/the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r7.answer.json"
   },
   {
-   "id": "rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6",
-   "slug": "rich-countries-spend-thousands-on-private-healthcare-some-sp",
-   "filed": "2026-12-07T12:22:43Z",
-   "why": [
-    "story: fatal: unrenderable_visual, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261207/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6.request.json",
-   "answer_path": "exchange/rewrites/20261207/rich-countries-spend-thousands-on-private-healthcare-some-sp__ecd88c12_r6.answer.json"
-  },
-  {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r10",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-07T12:22:43Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261207/school-is-not-as-evenly-spread-as-you-think__785e1c40_r10.request.json",
-   "answer_path": "exchange/rewrites/20261207/school-is-not-as-evenly-spread-as-you-think__785e1c40_r10.answer.json"
-  },
-  {
-   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6",
-   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
-   "filed": "2026-12-07T12:22:40Z",
-   "why": [
-    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261207/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6.request.json",
-   "answer_path": "exchange/rewrites/20261207/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6.answer.json"
-  },
-  {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r10",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-07T12:22:40Z",
+   "filed": "2026-12-07T12:25:18Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -55,9 +25,19 @@
    "answer_path": "exchange/rewrites/20261207/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r10.answer.json"
   },
   {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r10",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-07T12:25:18Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261207/school-is-not-as-evenly-spread-as-you-think__785e1c40_r10.request.json",
+   "answer_path": "exchange/rewrites/20261207/school-is-not-as-evenly-spread-as-you-think__785e1c40_r10.answer.json"
+  },
+  {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r4",
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-07T12:22:39Z",
+   "filed": "2026-12-07T12:25:17Z",
    "why": [
     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
    ],
@@ -65,9 +45,19 @@
    "answer_path": "exchange/rewrites/20261207/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r4.answer.json"
   },
   {
+   "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6",
+   "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+   "filed": "2026-12-07T12:25:17Z",
+   "why": [
+    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261207/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6.request.json",
+   "answer_path": "exchange/rewrites/20261207/kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6.answer.json"
+  },
+  {
    "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r4",
    "slug": "disaster-displacement-is-falling-not-climbing",
-   "filed": "2026-12-07T12:22:37Z",
+   "filed": "2026-12-07T12:25:15Z",
    "why": [
     "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
    ],
@@ -77,7 +67,7 @@
   {
    "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r5",
    "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-07T12:22:37Z",
+   "filed": "2026-12-07T12:25:15Z",
    "why": [
     "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
    ],
@@ -87,7 +77,7 @@
   {
    "id": "america-isn-t-even-top-five-for-refugees__29482786_r5",
    "slug": "america-isn-t-even-top-five-for-refugees",
-   "filed": "2026-12-07T12:22:36Z",
+   "filed": "2026-12-07T12:25:14Z",
    "why": [
     "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
    ],
@@ -97,7 +87,7 @@
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r2",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-07T12:22:34Z",
+   "filed": "2026-12-07T12:25:12Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
