@@ -3,7 +3,7 @@ first recorded pyrocumulonimbus and its lightning lit new fires beyond the blaze
 heat wave is more than two and a half times as likely to explode into one): a daily-pipeline GROUNDED explainer staged
 with store/director.py. Five beats, five built places, one locked lens each: on a pine ridge at night he beats out
 the flames at his feet while the big fire behind him boils its smoke up into a white thundercloud; at a stone quarry
-at dusk he pumps a bellows into a firebox and smoke and steam shoot up the tall chimney; on a frozen summit he cranks
+at dusk he blasts a leaf blower into a hearth fire and its smoke punches straight up like a chimney; on a frozen summit he cranks
 a weather balloon up into the rising steam as it turns to ice and a thundercloud towers over him; in a wheat field
 at dawn the cloud's bolt hits the wheat beside him and a new fire springs up while he shields his face; in a village
 at night under the glowing storm he swings the gate open and a car drives out as the people flee."""
@@ -122,12 +122,12 @@ def shot1():
 
 
 def shot2():
-    """a burnt pine clearing at dusk: he pumps a big forge bellows into a log fire on a stone hearth; with every stroke
+    """a burnt pine clearing at dusk: he blasts a leaf blower into a log fire on a stone hearth; with every blast
     the fire roars and the smoke punches straight up out of it in a narrow dark column, higher each time, out of the
     top of the frame (the judge, 2026-12-07, of the chimney cut: "no smoke rises ... Data's lever is not linked to any
     visible result")"""
     s = D.Shot(globals(), "dusk_forest_bellows_plume"); s.sky("dusk", sun_az=-140)
-    s.hero(u=0.24, height=0.38, face_v=0.5, cam_h=0.8, yaw=24)
+    s.hero(u=0.24, height=0.34, face_v=0.5, cam_h=0.8, yaw=24)
     FX.ground("burned", area=(-16, 16, -6, 40), relief=0.05)
     for k, (u, d, h) in enumerate(((0.0, 6.0, 3.0), (1.1, 7.0, 3.4), (-0.3, 9.0, 3.8), (0.35, 10.0, 4.2), (0.75, 12.0, 4.6), (1.4, 11.0, 4.0), (0.15, 14.0, 5.0), (1.0, 15.0, 5.2))):
         pine(f"pine {k}", s.at(u, d), h, seed=60 + k, burnt=(k % 2 == 0))
@@ -138,7 +138,7 @@ def shot2():
         K.cyl("charred log", (p.x, p.y, 0.06), 0.06, rnd.uniform(0.6, 1.2), char, rot=(RAD(90), 0, rnd.uniform(0, 3)), v=10)
     # the hearth: a low ring of stones, a heap of pine logs, out to his right and a step ahead
     hp = s.hand_point("R", (0.5, 0.95, -0.3), 0.0)
-    fp = Vector((hp.x + 0.75, hp.y + 0.55, 0.0))
+    fp = Vector((hp.x + 0.6, hp.y + 0.5, 0.0))
     stone = FX.ph_mat("rock_face", scale=0.6, tint="#8A847C", name="hearth stone", bump=1.4)
     for k in range(14):
         a = 2 * math.pi * k / 14
@@ -150,42 +150,48 @@ def shot2():
     lvl = [(0.0, 0.35)]
     for k, t in enumerate(pumps): lvl += [(t, 0.45 + 0.1 * k), (t + 0.04, 1.0), (t + 0.12, 0.6 + 0.08 * k)]
     lvl += [(1.0, 0.9)]
-    FX.fire(base=tuple(fp), w=0.55, h=0.8, smoke=0.6, seed=2.0, keys=[(s.T(a), b) for a, b in lvl], name="hearth fire", brightness=12.0)
+    FX.fire(base=tuple(fp), w=0.45, h=0.8, smoke=0.3, lean=(0.0, 0.0), seed=2.0, keys=[(s.T(a), b) for a, b in lvl], name="hearth fire", brightness=12.0)
     FX.glow_light((fp.x - 0.3, fp.y - 0.5, 0.5), power=200, col=(1.0, 0.5, 0.2), r=0.2, flickers=True, seed=1, name="hearth glow")
-    # the column: grey smoke punched straight up out of the fire like a chimney; each stroke sends it higher
-    ck = [(0.0, 0.15)]
-    for k, t in enumerate(pumps): ck += [(t, 0.15 + 0.2 * k), (t + 0.08, 0.35 + 0.22 * k)]
-    ck += [(1.0, 1.0)]
-    colv = FX.gas("smoke column", tuple(fp), w=0.45, h_fire=0.5, h_smoke=13.0, lean=(0.0, 0.02), fire=0.0, flame_d=0.0, smoke_d=5.0,
-                  smoke=(0.42, 0.4, 0.38), rise=3.0, keys=[(s.T(a), b) for a, b in ck], grow=True, spread=0.05, foot=0.4, lit=0.5)
-    col = [colv]
-    s._caused = getattr(s, "_caused", set()) | {colv.name}
-    # the bellows: two teardrop boards and pleated leather between, on a stand at his hand, its nozzle in the fire
-    bx, by, bz = hp.x + 0.32, hp.y + 0.14, hp.z - 0.09
-    wood = _mat("bellows wood", "#8A5A30", rough=0.55); lea = _mat("bellows leather", "#5A3420", rough=0.75)
-    K.box("bellows stand", (bx, by, (bz - 0.03) / 2), (0.1, 0.1, bz - 0.03), _mat("stand stone", "#7C766C", rough=0.8), bev=0.004)
-    K.sph("bellows bottom board", (bx, by, bz), 0.26, wood, scale=(1.35, 0.8, 0.06), seg=24, ring=8)
-    nz = Vector((bx + 0.38, by + 0.05, bz)); tip = Vector((fp.x - 0.2, fp.y - 0.05, 0.1))
-    v = tip - nz
-    K.cyl("bellows nozzle", tuple((nz + tip) / 2), 0.02, v.length, _mat("bellows brass", "#B08A3A", rough=0.3, metal=0.9), rot=tuple(v.to_track_quat('Z', 'Y').to_euler()), v=12)
-    tb = K.sph("bellows top board", (bx, by, bz + 0.1), 0.26, wood, scale=(1.35, 0.8, 0.06), seg=24, ring=8)
-    hd = K.cyl("bellows handle", (bx - 0.42, by, bz + 0.1), 0.016, 0.22, wood, rot=(0, RAD(90), 0), v=10)
-    pleats = [K.cyl("bellows leather", (bx, by, bz + 0.02 + 0.025 * k), 0.25 - 0.02 * abs(k - 1.5), 0.03, lea, v=24) for k in range(4)]
-    hi, lo = 0.18, 0.04
-    keys = [(0.0, hi)]
-    for t in pumps: keys += [(t - 0.06, hi), (t, lo), (t + 0.06, hi)]
-    keys += [(1.0, hi)]
-    for t, h in keys:
-        f = D._F(s.T(t))
-        for o in (tb, hd): o.location.z = bz + h; o.keyframe_insert("location", frame=f)
-        for k, o in enumerate(pleats):
-            o.location.z = bz + 0.01 + (h - 0.01) * (k + 0.5) / 4; o.keyframe_insert("location", frame=f)
-    for o in [tb, hd] + pleats: s._caused = getattr(s, "_caused", set()) | {o.name}
-    s.handle(_E("bellows grip"), [(t, Vector((bx - 0.45, by, bz + h + 0.02))) for t, h in keys], side="R", back=0.5, both=False, under=0.0, lead=0.4)
-    s.touch = ("pine:", "rock:", "charred log:", "hearth stone:", "pine log:", "hearth fire:", "smoke column:", "bellows:", "stand stone:")
-    s.act([(0.02, "look", tb), (0.04, "face", "determined"), (0.5, "look", Vector((fp.x, fp.y, 3.0))), (0.54, "face", "surprised"), (0.84, "look", "lens"), (0.86, "face", "worried")])
-    s.happens("in a burnt pine clearing at dusk he pumps a big bellows into a log fire, and with every stroke the fire roars and the smoke punches straight up out of it in a narrow dark column, higher each time, out of the top of the frame",
-              [tb, hd] + pleats + col, pumps[0] - 0.06, 0.9, moves=[tb, hd] + pleats)
+    # the column: dark smoke lumps punched straight up out of the fire like a chimney, low ones first, out of the top
+    # of the frame (the gas volume never showed in a still: the column is built of solid billows it can't lose)
+    smk = SK.cloud_mat("smoke billow", a="#141312", b="#2E2B29"); rs = random.Random(11); col = []
+    for n in smk.node_tree.nodes:
+        if n.type == 'DISPLACEMENT': n.inputs["Scale"].default_value = 0.12      # soft billows, not a rock pillar
+    fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); dep = (Vector((fp.x, fp.y, 0)) - Vector((s.C.x, s.C.y, 0))).dot(fh)
+    top = s.at(0.5, dep + 1.5, 0.0)                       # it climbs in toward the middle of the frame, out of the top
+    for k in range(120):
+        f = (k // 2) / 59; z = 0.6 + 8.5 * f; r = 0.2 + 0.4 * f + rs.uniform(-0.04, 0.1)
+        c = Vector((fp.x, fp.y, 0)).lerp(Vector((top.x, top.y, 0)), f) + Vector((rs.uniform(-0.15, 0.15) * (1 + f), rs.uniform(-0.1, 0.1), z))
+        o = K.sph("smoke column", tuple(c), 1.0, smk, scale=(r, r, r * 0.8), seg=20, ring=10)
+        o.rotation_euler = (rs.uniform(0, 3), rs.uniform(0, 3), rs.uniform(0, 3))
+        sc = Vector(o.scale); ta = pumps[0] + (0.9 - pumps[0]) * f * 0.85
+        for t, k2 in ((0.0, 0.0), (ta, 0.0), (ta + 0.1, 1.0), (1.0, 1.05)):
+            o.scale = sc * max(k2, 0.0001); o.keyframe_insert("scale", frame=D._F(s.T(t)))
+        col.append(o)
+    ember = _mat("ember spark", "#FF8A2A", emit=8.0)
+    # the leaf blower: he aims it into the fire and gives it a blast on every stroke; the fire roars and sparks fly up
+    hold = s.hand_point("R", (0.55, 0.8, -0.35), 0.0)
+    aimv = Vector((fp.x, fp.y, 0.15)) - hold; yaw = math.atan2(aimv.y, aimv.x); pitch = math.atan2(-aimv.z, Vector((aimv.x, aimv.y)).length)
+    bl = _E("leaf blower")
+    orange = _mat("blower orange", "#E2641E", rough=0.4); blk = _mat("blower black", "#1A1A1A", rough=0.5)
+    K.box("leaf blower body", (0.02, 0, -0.08), (0.24, 0.13, 0.15), orange, bev=0.025, parent=bl)
+    K.cyl("leaf blower handle", (0.0, 0, 0.0), 0.016, 0.16, blk, rot=(0, RAD(90), 0), v=10, parent=bl)
+    for dx in (-0.08, 0.08): K.box("leaf blower handle post", (dx, 0, -0.02), (0.02, 0.02, 0.05), blk, bev=0.004, parent=bl)
+    K.cyl("leaf blower tube", (0.38, 0, -0.1), 0.035, 0.5, blk, rot=(0, RAD(90), 0), v=16, parent=bl)
+    K.cyl("leaf blower nozzle", (0.66, 0, -0.1), 0.028, 0.08, orange, rot=(0, RAD(90), 0), v=16, parent=bl)
+    bl.rotation_mode = 'XYZ'; bl.rotation_euler = (0, pitch, yaw)
+    back = Vector((math.cos(yaw), math.sin(yaw), 0)) * -0.03
+    hk = [(0.0, hold)]
+    for t in pumps: hk += [(t - 0.03, hold), (t, hold + back), (t + 0.08, hold)]
+    hk += [(1.0, hold)]
+    s.handle(bl, hk, side="R", back=None, both=False, under=0.0, lead=0.3)
+    for k, t in enumerate(pumps):
+        s.debris(Vector((fp.x, fp.y, 0.3)), 18, t + 0.01, ember, speed=1.4 + 0.3 * k, size=(0.008, 0.016), seed=30 + k, spread=0.5, up=2.5, ground_z=0.0)
+    s._caused = getattr(s, "_caused", set()) | {o.name for o in col}
+    s.touch = ("pine:", "rock:", "charred log:", "hearth stone:", "pine log:", "hearth fire:", "smoke column:", "leaf blower:", "debris:", "ember spark:")
+    s.act([(0.02, "look", Vector((fp.x, fp.y, 0.2))), (0.04, "face", "determined"), (0.5, "look", Vector((fp.x, fp.y, 3.0))), (0.54, "face", "surprised"), (0.84, "look", "lens"), (0.86, "face", "worried")])
+    s.happens("in a burnt pine clearing at dusk he blasts a leaf blower into a log fire, and with every blast the fire roars, sparks fly and the smoke punches straight up out of it in a narrow dark column, higher each time, out of the top of the frame",
+              col, pumps[0] - 0.06, 0.9, moves=_meshes(bl))
     return s.done()
 
 
@@ -268,17 +274,17 @@ def shot4():
         p = s.at(u, d); h = rnd.uniform(0.32, 0.46)
         st = K.cyl("wheat stalk", (p.x, p.y, h / 2), 0.004, h, straw, v=5); st.rotation_euler = (rnd.uniform(-0.12, 0.12), rnd.uniform(-0.12, 0.12), 0)
         K.sph("wheat head", (p.x + st.rotation_euler[1] * h * 0.5, p.y - st.rotation_euler[0] * h * 0.5, h), 0.012, head, scale=(0.8, 0.8, 2.6), seg=8, ring=6)
-    anvil = SK.cloud_mat("storm anvil", a="#3A3D44", b="#8C9098"); rnd2 = random.Random(5)
+    anvil = _mat("storm anvil", "#555A64", rough=1.0); rnd2 = random.Random(5)
     for k in range(30):
         p = s.at(rnd2.uniform(-0.5, 1.5), rnd2.uniform(14.0, 30.0)); r = rnd2.uniform(2.4, 4.5)
-        K.sph("storm anvil", (p.x, p.y, rnd2.uniform(6.5, 10.0)), 1.0, anvil, scale=(r * 1.5, r, r * 0.5), seg=24, ring=12)
+        K.sph("storm anvil", (p.x, p.y, rnd2.uniform(8.0, 10.5)), 1.0, anvil, scale=(r * 1.8, r * 1.2, r * 0.3), seg=32, ring=16)
     for k in range(16):
         u = -0.3 + 1.6 * k / 15; pine(f"far tree {k}", s.at(u, 16.0 + 3.0 * (k % 3)), rnd2.uniform(3.0, 4.5), seed=40 + k)
     # the strikes: far, middle, the near one he fights, and one more behind it
     hits = [(s.at(0.85, 9.0), 0.08), (s.at(0.4, 6.5), 0.24), (s.at(0.72, 3.0), 0.4), (s.at(0.95, 5.0), 0.86)]
     near = hits[2][0]; t_throw = 0.68
     for k, (p, t) in enumerate(hits):
-        b = SK.bolt(f"field bolt {k}", Vector((p.x + 0.5, p.y + 1.5, 8.0)), Vector((p.x, p.y, 0.0)), seed=4 + k, branches=4, width=0.06, glow=9.0)
+        b = SK.bolt(f"field bolt {k}", Vector((p.x + 0.5, p.y + 1.5, 8.0)), Vector((p.x, p.y, 0.0)), seed=4 + k, branches=5, width=0.018, glow=4.0)
         SK.strike(b, [s.T(t) + 0.12 * j for j in range(6)], s.NF, light_at=Vector((p.x, p.y - 0.5, 0.8)), energy=600.0)
         for n in b["parts"]: bpy.data.objects[n].hide_viewport = False
         s.flash(Vector((p.x, p.y - 0.3, 0.6)), t, power=500.0, col=(0.85, 0.9, 1.0), dur=0.25, r=0.4, name=f"strike flash {k}")
