@@ -1,0 +1,106 @@
+{
+ "retell": "A fungus that most drugs can't kill is spreading through American hospitals every year, it survives on bed rails and some disinfectants, and scientists think warming swamps taught it to survive our body heat.",
+ "twist": "Line 4: our own body heat used to protect us from fungi like this, and hotter swamps may have trained this one to survive it. The threat may be a side effect of climate change.",
+ "payoff": "Partly. The title promises a 'why'. Lines 3 and 4 give two answers: it lasts on surfaces and cleaners, and it learned to survive our body heat. The swamp answer is the real payoff, but it is stated as a suspicion and comes with no picture of the fungus actually beating a human body. It also lands at the origin instead of returning to the spread in hospitals. The title itself trips the ear: 'a Fungus Medicine Can't Kill' first reads as 'fungus medicine'.",
+ "chain": "1→2 follows (it's named, then shown growing). 2→3 follows (this is how it spreads). 3→4 does not follow from line 3 or turn against it. It jumps from hospital cleaning to swamp origins as 'and here is another fact about where it came from'. It would chain if line 4 were framed as the reason it can live in us at all.",
+ "cut": [],
+ "physical": [
+  2,
+  4
+ ],
+ "pictures": [
+  "A long hospital corridor at night with a pale fungal bloom creeping along the floor and up the door frames of patient rooms.",
+  "The same hospital ward shown in growing sizes: a few beds with sick patients, then more, then a full ward. But 'every year since 2016' can't be counted in one frame.",
+  "A metal bed rail coated in a fungal film. A cleaner sprays and wipes it, and the film is still there, untouched.",
+  "A steaming hot swamp with the fungus thriving on the water's edge, beside a human silhouette whose warmth no longer stops it. The 'body heat used to kill it' half has no real-place event.",
+  "A worried relative at a nursing-home bedside, looking at the bed rail."
+ ],
+ "unshowable": [
+  2,
+  4
+ ],
+ "stiff": [
+  2,
+  4
+ ],
+ "context": {
+  "who": "Candida auris, a fungus; patients in American hospitals and nursing homes; Johns Hopkins scientists",
+  "what": "A drug-resistant fungus is infecting more patients every year and survives hospital cleaning",
+  "when": "Every year since 2016",
+  "where": "American hospitals and nursing homes; hotter swamps as its suspected origin",
+  "why": "It clings to surfaces, resists some disinfectants, and may have been trained by hotter swamps to survive human body heat"
+ },
+ "learned": "Candida auris, a fungus most medicines can't kill, has sickened more US hospital patients every year since 2016, and warming may have taught it to survive the human body heat that used to protect us from fungi.",
+ "score": 66,
+ "pass": false,
+ "problems": [
+  "Line 2 is a year-over-year rate ('every single year since 2016 ... more than the year before'), which no single frame can show as a count.",
+  "Line 2 sounds written, not spoken: 'every single year since 2016 it has made more patients sick than the year before' is a mouthful.",
+  "Line 4 stacks two clauses and a citation into one breath ('Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it'). It needs splitting.",
+  "Line 4 is a 'suspect' with no picture: neither body heat killing fungi nor swamps training one can be shown as one physical event in a real place.",
+  "Line 3→4 is a jump, not a chain. The origin is told as another fact instead of the reason it can live in us at all.",
+  "The title reads as a garden path ('Fungus Medicine'). It needs something like 'Why a Fungus Medicine Can't Kill Is Spreading in Hospitals', or rewording so 'Fungus' isn't read as a modifier of 'Medicine'.",
+  "The payoff returns to the origin, not to the hospital spread the title and line 1 promised."
+ ],
+ "scores": [
+  66,
+  66,
+  68
+ ],
+ "panel": [
+  {
+   "score": 66,
+   "pass": false,
+   "cut": [
+    2
+   ],
+   "physical": [
+    2,
+    4
+   ],
+   "unshowable": [
+    2,
+    4
+   ],
+   "stiff": [
+    2,
+    4
+   ]
+  },
+  {
+   "score": 66,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    2,
+    4
+   ],
+   "unshowable": [
+    2,
+    4
+   ],
+   "stiff": [
+    2,
+    4
+   ]
+  },
+  {
+   "score": 68,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    2,
+    4
+   ],
+   "unshowable": [
+    2,
+    4
+   ],
+   "stiff": [
+    2,
+    4
+   ]
+  }
+ ],
+ "key": "e4a39d11cb2d89eb"
+}
