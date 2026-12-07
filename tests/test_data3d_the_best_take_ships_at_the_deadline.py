@@ -136,3 +136,18 @@ def test_the_look_asks_what_the_plastic_brain_short_got_wrong_and_records_what_i
     assert 'v["shots_hash"] = ship.shots_hash' in src and 'v["round"]' in src
     wf = (ROOT / ".github" / "workflows" / "data3d_look.yml").read_text()
     assert "LOOK_ROUND" in wf
+
+
+def test_the_deadline_brings_the_best_take_not_the_last():
+    """tickmeat, 2026-12-07: polish 1 scored 74 (ship), polish 2 scored 57 (block) on near the same cut, and the 57
+    was delivered as "the best take". The chain remembers every round's best and the deadline names its run."""
+    r1 = {"verdict": "ship", "score": 74, "fixes": ["a"]}
+    d1 = ship.deliver(r1, 1, earlier={"verdict": "block", "score": 66, "run": "r0"}, run="r1")
+    assert d1["deliver"] is False and d1["best_take"]["run"] == "r1"
+    r1["run"] = "r1"; r1["best_take"] = d1["best_take"]
+    d2 = ship.deliver({"verdict": "block", "score": 57}, ship.POLISH, earlier=r1, run="r2")
+    assert d2["deliver"] is True and d2["best_take"]["run"] == "r1" and "r1" in d2["why"]
+    d3 = ship.deliver({"verdict": "ship", "score": 80}, ship.POLISH, earlier=r1, run="r2")
+    assert d3["best_take"]["run"] == "r2"
+    old = {"verdict": "block", "score": 50, "best_take": {"run": "r0", "verdict": "ship", "score": 79}}
+    assert ship.deliver({"verdict": "ship", "score": 74}, ship.POLISH, earlier=old, run="r2")["best_take"]["run"] == "r0"

@@ -326,6 +326,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           command -v claude >/dev/null 2>&1 || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          rr=$(sed -n 's/^reuse_run=//p' ../branch/.github/triggers/data3d_ship)
+          if [ -n "$rr" ]; then GH_TOKEN=${{ github.token }} gh run download "$rr" -R ${{ github.repository }} -n showrunner-preview -D ../earlier || echo "no earlier verdict in run $rr"; fi
           python3 - <<'PY'
           import json, sys
           from pathlib import Path
@@ -341,7 +343,13 @@ jobs:
           import re
           from ship import deliver
           m = re.search(r'^polish=(\d+)', Path('../branch/.github/triggers/data3d_ship').read_text(), re.M)
-          d = deliver(v, int(m.group(1)) if m else 0)
+          # the take this one reshot: its verdict (and the best take it remembered), so the deadline brings the best
+          ev = Path('../earlier/showrunner_preview.json'); earlier = json.loads(ev.read_text()) if ev.exists() else None
+          rr = re.search(r'^reuse_run=(\d+)', Path('../branch/.github/triggers/data3d_ship').read_text(), re.M)
+          if earlier is not None and rr: earlier.setdefault("run", rr.group(1))
+          d = deliver(v, int(m.group(1)) if m else 0, earlier=earlier, run="${{ github.run_id }}")
+          v["run"] = "${{ github.run_id }}"; v["best_take"] = d["best_take"]
+          Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
           Path('../out/deliver.json').write_text(json.dumps(d, indent=2)); print("DELIVER", d["deliver"], d["why"])
           print("SHOWRUNNER (preview)", v.get("verdict"), v.get("score"), v.get("summary") or v.get("reason"))
           PY

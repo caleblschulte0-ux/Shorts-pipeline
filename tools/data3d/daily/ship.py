@@ -130,16 +130,29 @@ TARGET = 85      # the judge's "ship" is 70; the operator's is not (2026-12-01, 
 POLISH = 2       # reshoot rounds a shipped-but-mid take gets from the judge's own fixes before the best take is brought
 
 
-def deliver(verdict, polish=0):
-    """is this take what the operator is brought? Pure. A take under TARGET is reshot from the judge's fixes, POLISH times."""
+def _rank(v):
+    return ((v or {}).get("verdict") == "ship", int((v or {}).get("score") or 0))
+
+
+def deliver(verdict, polish=0, earlier=None, run=None):
+    """is this take what the operator is brought? Pure. A take under TARGET is reshot from the judge's fixes, POLISH times.
+    earlier: the verdict of the take this one reshot (the reuse_run's showrunner_preview.json), which carries its own
+    `best_take`, so the chain remembers every round. At the deadline the BEST take is brought, not the last one: the
+    judge is noisy, and tickmeat's second polish scored 57 (block) after the first scored 74 (ship) on near the same
+    cut, and the 57 was delivered as "the best take". `best_take` names the run whose short to bring."""
     score = int((verdict or {}).get("score") or 0); ships = (verdict or {}).get("verdict") == "ship"
     fixes = list((verdict or {}).get("fixes") or [])
+    me = {"run": run, "verdict": (verdict or {}).get("verdict"), "score": score}
+    best = me
+    for c in (((earlier or {}).get("best_take")), ({"run": (earlier or {}).get("run"), "verdict": (earlier or {}).get("verdict"), "score": (earlier or {}).get("score")} if earlier else None)):
+        if c and c.get("run") and _rank(c) > _rank(best): best = c
     if ships and score >= TARGET:
-        return {"deliver": True, "why": f"{score}: at or over the target of {TARGET}", "fixes": []}
+        return {"deliver": True, "why": f"{score}: at or over the target of {TARGET}", "fixes": [], "best_take": me}
     if polish >= POLISH:
-        return {"deliver": True, "why": f"{score} after {polish} polish rounds: the best take is brought, with its score said plainly", "fixes": fixes}
-    return {"deliver": False, "why": f"{score} is under the target of {TARGET}: reshoot the shots the fixes name (reshoot=, reuse_run=, polish={polish + 1}), do not bring this take", "fixes": fixes}
-
+        if best is not me:
+            return {"deliver": True, "why": f"{score} after {polish} polish rounds, under an earlier take's {best['score']} ({best['verdict']}): bring run {best['run']}'s short, with its score said plainly", "fixes": fixes, "best_take": best}
+        return {"deliver": True, "why": f"{score} after {polish} polish rounds: the best take is brought, with its score said plainly", "fixes": fixes, "best_take": me}
+    return {"deliver": False, "why": f"{score} is under the target of {TARGET}: reshoot the shots the fixes name (reshoot=, reuse_run=, polish={polish + 1}), do not bring this take", "fixes": fixes, "best_take": best}
 
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] != "check":
