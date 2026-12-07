@@ -57,3 +57,24 @@ def test_a_line_that_cannot_be_a_physical_event_fails_the_story():
     assert G.parse(good)["pass"]
     assert not G.parse(good.replace('"physical": []', '"physical": [3]'))["pass"]
     assert "big physical event in a real place" in G.PROMPT
+
+
+def test_a_script_is_said_not_written():
+    """operator 2026-12-06, "Our scripts suck": the links were obeyed with the words ("But ... So ... So ... But ...",
+    "So how? Near Bordeaux, ..."). A link is the logic between lines; a person has to be able to say every line."""
+    new = {"pick": {"date": "2026-12-06"}}
+    stiff = dict(new, lines=["A spoon's worth of plastic is in your brain.", "But it didn't start there.",
+                             "So the flakes ride your blood.", "So they pile up.", "But it is growing."])
+    ps = G.voice_problems(stiff)
+    assert ps and "line 2 opens on 'but'" in ps[0] and "line 5 opens on 'but'" in ps[0]
+    assert any("clears its throat" in p for p in G.voice_problems(dict(new, lines=["hook", "So how? The fire got hot."])))
+    said = dict(new, lines=["There's a plastic spoon in your head.", "It started as a water bottle.",
+                            "Sun and waves crack it into flakes too small to see.", "But your blood carries them in.",
+                            "And brains from 2024 hold half again what brains from 2016 did."])
+    assert G.voice_problems(said) == [] or all("opens on" in p for p in G.voice_problems(said)) and len(G.voice_problems(said)) == 1
+    assert G.voice_problems(dict(said, lines=said["lines"][:4])) == [], "one connector opener is fine"
+    assert G.voice_problems(dict(stiff, pick={"date": "2026-12-05"})) == [], "older stories are not re-judged"
+    good = '{"retell": "x", "twist": "y", "payoff": "z", "cut": [], "stiff": [], "score": 80, "pass": true}'
+    assert G.parse(good)["pass"]
+    assert not G.parse(good.replace('"stiff": []', '"stiff": [2]'))["pass"], "a cold reader who trips on a line fails it"
+    assert "stiff" in G.PROMPT

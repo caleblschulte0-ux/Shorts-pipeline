@@ -95,18 +95,20 @@ def test_an_everyday_thing_is_not_picked_however_well_it_explains():
     ramping. Things ramp trucks all the time." """
     assert "RARE" in pick.PROMPT and '"rare": 0-10' in pick.PROMPT
     day = dict(batch(HAIL), date=pick.RARE_SINCE)
-    raw = {"ranking": [{"id": "hail0", "stop": 9, "send": 9, "so_what": False, "message_to_friend": "look", "learn": 9, "rare": 2, "mine": 9},
-                       {"id": "hail1", "stop": 8, "send": 7, "so_what": False, "message_to_friend": "look", "learn": 8, "rare": 8, "mine": 7}]}
+    raw = {"ranking": [{"id": "hail0", "stop": 9, "send": 9, "so_what": False, "message_to_friend": "look", "learn": 9, "rare": 2, "mine": 9, "why_score": 8},
+                       {"id": "hail1", "stop": 8, "send": 7, "so_what": False, "message_to_friend": "look", "learn": 8, "rare": 8, "mine": 7, "why_score": 8}]}
     assert pick.decide(day, raw)["order"] == ["hail1"]
     raw["ranking"][1]["rare"] = pick.MIN_RARE - 1
     assert not pick.decide(day, raw)["ok"]
     assert pick.decide(dict(day, date="2026-12-05"), raw)["order"] == ["hail0", "hail1"]    # an earlier batch is not re-judged
 
 
-def test_a_strangers_freak_event_far_away_is_not_picked_however_spectacular():
+def test_a_strangers_freak_event_far_away_is_not_picked_however_spectacular(monkeypatch):
     """operator, 2026-12-05, after a sinking city, a meteorite and a geyser blast: "these topics suck I think there is
     just somthing your getting fundamentally wrong". The hits touched the viewer's own life; the far-off spectacles flopped."""
     assert "MINE" in pick.PROMPT and '"mine": 0-10' in pick.PROMPT
+    # the floor as it stood until the WHY ruling of the same day (operator 2026-12-06: MINE had taught car keys and scams)
+    monkeypatch.setattr(pick, "WHY_SINCE", "2099-01-01")
     day = dict(batch(HAIL), date=pick.MINE_SINCE)
     raw = {"ranking": [{"id": "hail0", "stop": 10, "send": 10, "so_what": False, "message_to_friend": "look", "learn": 9, "rare": 10, "mine": 2},
                        {"id": "hail1", "stop": 8, "send": 7, "so_what": False, "message_to_friend": "look", "learn": 8, "rare": 8, "mine": 7}]}

@@ -182,7 +182,7 @@ def wrap(name="reserve on the tail", rnd=None, tail=1.0):
     tx = bpy.data.textures.new(name + " wrinkle", 'CLOUDS'); tx.noise_scale = 0.09
     dm = o.modifiers.new("wrinkle", "DISPLACE"); dm.texture = tx; dm.strength = 0.05; dm.mid_level = 0.5
     for k, (h, wd, sp) in enumerate(((0.11, 0.55, 2.2), (0.05, 0.23, 3.4))):
-        wm = o.modifiers.new(f"ripple {k}", "WAVE"); wm.use_x = True; wm.use_y = bool(k); wm.use_cyclic = True; wm.height = h; wm.width = wd; wm.narrowness = 2.2 / wd; wm.speed = sp / 24.0; wm.vertex_group = "tail"; wm.time_offset = -40 * (k + 1)
+        wm = o.modifiers.new(f"ripple {k}", "WAVE"); wm.use_x = True; wm.use_y = bool(k); wm.use_cyclic = True; wm.height = h; wm.width = wd; wm.narrowness = 2.2 / wd; wm.speed = sp / D.FPS; wm.vertex_group = "tail"; wm.time_offset = -40 * (k + 1)
     sd = o.modifiers.new("thick", "SOLIDIFY"); sd.thickness = 0.012
     return root, []
 

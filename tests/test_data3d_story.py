@@ -40,7 +40,8 @@ def test_every_story_folder_is_complete():
         shots = next(node for node in tree.body if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "SHOTS")
         assert [k.value for k in shots.value.keys] == list(range(1, n + 1)), f"{st.name}: one shot per line"
         if st.name != "checkout":     # the first short predates the folder; every story after it carries all of it
-            assert len(s["storyboard"]) == n
+            if s.get("pipeline") != "daily":    # the daily pipeline stages from QUICK stills and the board, not a storyboard
+                assert len(s["storyboard"]) == n
             assert s["sources"] and all(x["url"].startswith("https://") and x["says"] for x in s["sources"])
             # every beat happens SOMEWHERE OF ITS OWN (caaleb 2026-11-12, of five beats in one store aisle: "way too
             # similar to be the whole 4 different beats"): no two beats in a row share a place, and a short has three
@@ -66,7 +67,7 @@ def test_a_new_story_fits_the_explainers_pacing():
     reg = json.loads((ROOT / "config" / "channel_registry.json").read_text())
     pace = reg["channels"]["explainer"]["formats"]["data_story"]["pacing"]
     for st in STORIES:
-        if st.name == "checkout":
+        if st.name == "checkout" or st.name in POSTED_BEFORE_THE_QUESTION:    # on the channel already: never re-cut
             continue
         lines = json.loads((st / "script.json").read_text())["lines"]
         words = [len(x.split()) for x in lines]

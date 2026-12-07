@@ -29,6 +29,15 @@ Two parts, both binding on every story not grandfathered below:
            (each the words of the lines that say it: who, what, when and where in the first two lines, why anywhere)
            and "data" {finding, source} (the measured fact it teaches, its source one of the script's urls), and the cold
            readers must be able to say all five and what they LEARNED about the world from the lines alone.
+  spoken   (operator, 2026-12-06, after the plastic-brain and wildfire scripts: "Our scripts suck"). Every gate judged
+           WHAT a script said and none how it SOUNDS, and the links rule was being obeyed with the words themselves:
+           "But it didn't start in anyone's head ... So those flakes ride ... So they pile up ... But it is growing",
+           "So how? Near Bordeaux, in a heat wave, ...". The playbook (data_learning/STORY_FIRST_SCRIPT_PLAYBOOK.md §5,
+           §8) says it plainly: use but/therefore causality "without repeating the words mechanically", and a line
+           that "sounds written rather than spoken" is revised. A link is the LOGIC between two lines, never a word
+           the line has to start with. A floor in code (voice_problems: at most one line opens on a connector, no
+           throat-clearing like "So how?" or "Here's why") and a question to the cold readers: name every line a
+           person would not say out loud that way (stiff), or the story fails.
 problems(story, script) lists what fails; store/shots.py refuses to build a shot while it is not empty.
 """
 import hashlib, json, os, re, subprocess, sys
@@ -68,11 +77,17 @@ Answer honestly:
   where, and why it happened or why it matters. An empty string for any the lines do not say; do not guess.
 - learned: the one true thing about how the world works a viewer now knows, with its number ("hailstones the size of
   grapefruit are three times as common as in 2000"). Empty if it is only a tale about some people.
+- stiff: every line (by number) a person would NOT say out loud that way to a friend: report-speak or a press
+  release ("..., scientists found in 2025" bolted on as a citation, "a study revealed"), a connector word opening the line as
+  filler ("So ...", "But ...", "So how?"), clauses stacked into a list, a phrase nobody says, a word the ear trips
+  on. Read each line aloud in your head. A line that sounds written rather than spoken goes here. Saying WHO found
+  it and WHEN is required, not stiff: this channel explains real findings and a viewer is never left asking "who says?"
+  ("Last year, doctors in Texas opened up..."). Judge only whether it is said the way a person tells news to a friend.
 - score: 0-100 as a story that makes a stranger watch to the end. pass: true only if score >= {bar}, there is a twist,
-  the payoff matches the title, nothing is in cut, physical or unshowable, all five of context are said and
+  the payoff matches the title, nothing is in cut, physical, unshowable or stiff, all five of context are said and
   something is learned.
 Return ONLY JSON: {{"retell": "...", "twist": "...", "payoff": "...", "chain": "...", "cut": [n, ...],
-"physical": [n, ...], "pictures": ["line 1's picture", "..."], "unshowable": [n, ...],
+"physical": [n, ...], "pictures": ["line 1's picture", "..."], "unshowable": [n, ...], "stiff": [n, ...],
 "context": {{"who": "...", "what": "...", "when": "...", "where": "...", "why": "..."}}, "learned": "...", "score": n,
 "pass": true|false, "problems": ["..."]}}"""
 
@@ -116,6 +131,32 @@ def context_problems(script):
         out.append("data: no `finding`: the measured fact about the world the video teaches, with its number")
     if d.get("source") not in urls:
         out.append("data: `source` must be the url of one of the script's sources")
+    return out
+
+
+# the words a line may not lean on to sound connected (a link is the logic between lines, not a word to start with)
+CONNECTORS = ("so", "but", "and", "then", "because", "which means", "that's why", "that is why", "and then", "now")
+THROAT = re.compile(r"^\s*(so how|so what|so why|here'?s (why|how|the thing)|turns out|it turns out|the answer)\b", re.I)
+VOICE_SINCE = "2026-12-06"       # a story picked on or after this date is held to it; older ones are not re-judged
+
+
+def opens_on_connector(line):
+    w = re.sub(r"^[^a-z']+", "", str(line).lower())
+    return next((c for c in CONNECTORS if re.match(rf"{re.escape(c)}\b", w)), None)
+
+
+def voice_problems(script):
+    """the code floor of how a script SOUNDS: the links are obeyed with the logic, not with the words"""
+    if str((script.get("pick") or {}).get("date", "")) < VOICE_SINCE:
+        return []
+    lines = script.get("lines") or []
+    out = [f"spoken: line {i + 1} clears its throat ({THROAT.match(str(l)).group(0).strip()!r}): start on the thing itself"
+           for i, l in enumerate(lines) if THROAT.match(str(l))]
+    opened = [(i + 1, c) for i, l in enumerate(lines) if (c := opens_on_connector(l))]
+    if len(opened) > 1:
+        out.append("spoken: " + ", ".join(f"line {n} opens on {c!r}" for n, c in opened) + ": a link is the logic between "
+                   "two lines, not a word to start them with. At most one line may open on a connector; say the next "
+                   "thing and let the picture and the cause carry it")
     return out
 
 
@@ -229,7 +270,7 @@ def verdict(story):
 def problems(story, script):
     if not held(story):
         return []
-    out = link_problems(script) + showable_problems(script) + context_problems(script)
+    out = link_problems(script) + showable_problems(script) + context_problems(script) + voice_problems(script)
     v = verdict(story)
     if not v:
         out.append(f"no story verdict: run python tools/data3d/store/story_gate.py judge {story}")
@@ -237,7 +278,7 @@ def problems(story, script):
         out.append(f"the story verdict is for an older script: run python tools/data3d/store/story_gate.py judge {story}")
     elif not v.get("pass"):
         out.append(f"the story judge failed it ({v.get('score')}): {'; '.join(v.get('problems') or [])[:400]} "
-                   f"cut: {v.get('cut')} not physical: {v.get('physical')} unshowable: {v.get('unshowable')} "
+                   f"cut: {v.get('cut')} not physical: {v.get('physical')} unshowable: {v.get('unshowable')} stiff: {v.get('stiff')} "
                    f"payoff: {str(v.get('payoff'))[:200]}")
     return out
 
@@ -254,7 +295,7 @@ def parse(text, lines=None, ground=False):
     except ValueError:
         return None
     v["pass"] = bool(v.get("pass")) and int(v.get("score") or 0) >= PASS and bool(str(v.get("twist") or "").strip()) \
-        and not v.get("cut") and not v.get("physical") and not v.get("unshowable")
+        and not v.get("cut") and not v.get("physical") and not v.get("unshowable") and not v.get("stiff")
     if lines is not None:
         pics = v.get("pictures") if isinstance(v.get("pictures"), list) else []
         named = [bool(str(p or "").strip()) for p in pics[:lines]] + [False] * max(0, lines - len(pics))
@@ -296,7 +337,7 @@ def main(argv):
     if len(argv) == 3 and argv[1] == "judge":
         v = judge(argv[2])
         print(f"STORY GATE {argv[2]}: {'PASS' if v['pass'] else 'FAIL'} {v['scores']}\n  retell: {v.get('retell')}\n"
-              f"  twist: {v.get('twist')}\n  payoff: {v.get('payoff')}\n  cut: {v.get('cut')}  physical: {v.get('physical')}  unshowable: {v.get('unshowable')}\n  problems: {v.get('problems')}")
+              f"  twist: {v.get('twist')}\n  payoff: {v.get('payoff')}\n  cut: {v.get('cut')}  physical: {v.get('physical')}  unshowable: {v.get('unshowable')}  stiff: {v.get('stiff')}\n  problems: {v.get('problems')}")
         return 0 if v["pass"] else 1
     if len(argv) == 3 and argv[1] == "check":
         script = json.loads((STORIES / argv[2] / "script.json").read_text())

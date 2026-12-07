@@ -32,7 +32,7 @@ stills show, BEFORE / ACTION / RESULT / REACTION, and shape_problems() refuses, 
 RECIPE is the staging that passes; the README and the proof loop's reviser are given it word for word."""
 import re
 
-POSTED = {"checkout", "banana"}          # already on the channel: the same set the ending-question test exempts
+POSTED = {"checkout", "banana", "fakecall"}        # already on the channel: the same set the ending-question test exempts
 GRANDFATHERED = {}                       # saffron came off 2026-11-14: beat 2 rewritten around a giant crocus
 
 TINY = re.compile(r"\b(barely|slightly|subtl[ey]|subtlety|hardly|faint(ly)?|imperceptibl[ey]|a tiny (change|move|flick|twitch)|"

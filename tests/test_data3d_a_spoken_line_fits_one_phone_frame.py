@@ -94,7 +94,7 @@ def test_the_cold_reader_must_name_the_one_picture_for_every_line():
     assert not G.parse(json.dumps(dict(good, pictures=["a", "b"])), lines=3)["pass"], "one picture per line"
     v = G.parse(json.dumps(base), lines=3)
     assert not v["pass"] and any("no picture named for line 1" in p for p in v["problems"])
-    assert "{title}" in G.PROMPT and G.PROMPT.format(title="t", lines="l", bar=G.PASS), "the brief still formats"
+    assert "{title}" in G.PROMPT and G.PROMPT.format(title="t", lines="l", bar=G.PASS, grounded_note=""), "the brief still formats"
 
 
 def test_the_judge_asks_about_every_line_of_the_script():
