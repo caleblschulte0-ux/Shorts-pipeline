@@ -25453,13 +25453,41 @@
       "replay_count": 0
     },
     "clip-20261207-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/yogscast/clip/AssiduousAnimatedScallionEagleEye-IMtWPG4T3nSF__SR",
-      "story_key": null,
-      "streamer": "yogscast",
+      "url": "https://youtube.com/shorts/R4hde9XBYlo",
       "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
       "kind": "twitch_clip",
-      "ts": "2026-12-07T11:41:18.207557+00:00",
+      "ts": "2026-12-07T11:41:32.021632+00:00",
+      "uploaded_at": "2026-12-07T11:41:32.021648+00:00",
+      "publish_at": "2026-12-07T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261207-yogscast-reacts-to-asmongold-s-2027-plan-and-say-ca4a2fc9",
+        "tiktok": "queued for 2026-12-07T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/yogscast/clip/AssiduousAnimatedScallionEagleEye-IMtWPG4T3nSF__SR",
+      "streamer": "yogscast",
+      "series": "chaos",
+      "hook": "Yogscast roasts Asmongold's 2027 plan \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 27113,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 41.0
+      },
+      "director_cut": true
+    },
+    "clip-20261207-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jynxzi/clip/FilthyPeacefulScorpionMoreCowbell-BvNiOUveqOYx9QN0",
+      "story_key": null,
+      "streamer": "jynxzi",
+      "title": "Jynxzi Panics After Joking About Killing A Random Civilian",
+      "kind": "twitch_clip",
+      "ts": "2026-12-07T11:45:21.078479+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
