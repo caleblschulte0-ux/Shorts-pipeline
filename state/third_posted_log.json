@@ -25601,14 +25601,32 @@
       "director_cut": true
     },
     "clip-20261207-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/illojuan/clip/DistinctBoringCrocodileUWot-7_As1IozoErW70Q5",
-      "story_key": null,
-      "streamer": "illojuan",
+      "url": "https://youtube.com/shorts/T_aeIjCEXqg",
       "title": "Illojuan Reacts To The Landing Going Completely Wrong",
       "kind": "twitch_clip",
-      "ts": "2026-12-07T12:39:46.223222+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-07T12:39:52.673570+00:00",
+      "uploaded_at": "2026-12-07T12:39:52.673584+00:00",
+      "publish_at": "2026-12-08T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261207-illojuan-reacts-to-the-landing-going-completely--c0314f72",
+        "tiktok": "queued for 2026-12-08T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/illojuan/clip/DistinctBoringCrocodileUWot-7_As1IozoErW70Q5",
+      "streamer": "illojuan",
+      "series": "chaos",
+      "hook": "Illojuan's landing goes wrong \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3171,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 10.83
+      },
+      "director_cut": true
     }
   }
 }
