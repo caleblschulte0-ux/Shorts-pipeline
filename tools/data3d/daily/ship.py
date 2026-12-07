@@ -63,7 +63,8 @@ def owed(story, script=None, rounds_text=None):
 # until its stranger's look is in the story folder (look.json, copied from preview-renders) for THESE shots, clean,
 # or LOOKS looks have been spent (the operator's "three looks a shot at most"), when the best stills render.
 LOOKS = 3
-LOOK_SINCE = "2026-12-07"     # stories picked before this rendered on the old rule; they are not re-held
+LOOK_SINCE = "2026-12-06"     # stories picked before this rendered on the old rule; they are not re-held
+LOOK_GRANDFATHERED = {"firestorm", "brainplastic"}     # rendering under the old rule when it was written
 
 
 def shots_hash(story):
@@ -76,7 +77,7 @@ def shots_hash(story):
 
 def look_owed(story, script, look=None, current=None):
     """what a daily story still owes the stranger's look: [] means it may render. Pure when look and current are given."""
-    if str((script.get("pick") or {}).get("date") or "") < LOOK_SINCE:
+    if str((script.get("pick") or {}).get("date") or "") < LOOK_SINCE or story in LOOK_GRANDFATHERED:
         return []
     if look is None:
         p = STORIES / story / "look.json"

@@ -131,7 +131,7 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    ten minutes `preview-renders:data3d/<slug>/look/look.json` holds the showrunner's own read of four stills a shot:
    what it sees, whether each thing the line names is visible, what it READS AS, whether the size reads, and a fix.
    Fix every problem it names and look again, three looks at most, BEFORE step 5. **Copy each `look.json` to
-   `stories/<slug>/look.json`: from stories picked 2026-12-07 the ship run REFUSES to render without a clean look at
+   `stories/<slug>/look.json`: from stories picked 2026-12-06 (but firestorm and brainplastic) the ship run REFUSES to render without a clean look at
    the current shots, or the third look (`ship.look_owed`; operator, 2026-12-06, of the plastic-brain short: "the
    scripts and animations still need work the next video better be better" — it rendered on the session's own eye,
    with a hammer that never struck and comparisons that never showed their difference).** What the picture must hold, learned

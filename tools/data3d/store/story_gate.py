@@ -61,7 +61,9 @@ LINES:
 Answer honestly:
 - retell: the story in ONE sentence, as you would tell a friend. If all you can say is "a few facts about X", say that.
 - twist: the moment a viewer did not see coming (empty string if there is none).
-- payoff: does the last beat pay off what the TITLE and the first line promised? Say how, or why not.
+- payoff: does the last beat pay off what the TITLE and the first line promised? Say how, or why not. The last line
+  ENDS on a short question to the viewer: that is this channel's required comment prompt (the operator's rule), not
+  a dodge. Judge the payoff on the words BEFORE that question, and never count the question itself against it.
 - chain: does every line follow from the one before (it happens BECAUSE of it, or it turns AGAINST it)? Name any line
   that is just "and here is another fact".
 - cut: every line (by number) that could be cut without the story losing anything (trivia, a tangent).
@@ -328,6 +330,8 @@ def judge(story, runs=3):
     v = dict(vs[len(vs) // 2])
     v["pass"] = sum(1 for x in vs if x["pass"]) * 2 > len(vs)
     v["scores"] = [int(x.get("score") or 0) for x in vs]
+    # every reader's lists, not just the median's: a writer has to tell a line ALL readers flag from one reader's flag
+    v["panel"] = [{k: x.get(k) for k in ("score", "pass", "cut", "physical", "unshowable", "stiff")} for x in vs]
     v["key"] = key(script)
     (STORIES / story / NAME).write_text(json.dumps(v, indent=1, ensure_ascii=False) + "\n")
     return v
@@ -338,6 +342,8 @@ def main(argv):
         v = judge(argv[2])
         print(f"STORY GATE {argv[2]}: {'PASS' if v['pass'] else 'FAIL'} {v['scores']}\n  retell: {v.get('retell')}\n"
               f"  twist: {v.get('twist')}\n  payoff: {v.get('payoff')}\n  cut: {v.get('cut')}  physical: {v.get('physical')}  unshowable: {v.get('unshowable')}  stiff: {v.get('stiff')}\n  problems: {v.get('problems')}")
+        for r in v.get("panel") or []:
+            print(f"  reader {r['score']} {'pass' if r['pass'] else 'fail'}: cut {r['cut']} physical {r['physical']} unshowable {r['unshowable']} stiff {r['stiff']}")
         return 0 if v["pass"] else 1
     if len(argv) == 3 and argv[1] == "check":
         script = json.loads((STORIES / argv[2] / "script.json").read_text())

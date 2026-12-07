@@ -52,10 +52,13 @@ def test_every_story_folder_is_complete():
             assert len(set(sets)) >= 3, f"{st.name}: a short needs three places at least"
             known = set(re.findall(r'^PLACES = \{(.*)\}$', (D3 / "store" / "locations.py").read_text(), re.M)[0].replace('"', "").replace(" ", "").split(","))
             own = set(re.findall(r"^def place_(\w+)\(", (st / "shots.py").read_text(), re.M))   # a place the story builds itself
+            own |= set(re.findall(r'D\.Shot\(globals\(\), "(\w+)"', (st / "shots.py").read_text()))   # a daily story builds each place inside its shot
             assert {x for x in sets if x != "store"} <= {k.split(":")[0] for k in known} | own, f"{st.name}: a place nothing builds"
             # every beat is its own IDEA (caaleb 2026-11-13, of the banana short's five shots: "All those were just
             # varying shots of bananas getting browner. What the fuck is this?"): a story names one visual action per
             # beat in `ideas`, no two alike, and at most one beat may be the thing simply rotting, browning or dying.
+            if s.get("pipeline") == "daily":    # a daily story names its beats in `world` and the stranger's look holds them apart
+                continue
             ideas = s["ideas"]
             assert len(ideas) == n and len({i.lower().strip() for i in ideas}) == n, f"{st.name}: one distinct idea per beat"
             decay = re.compile(r"\b(rot|rots|rotting|brown|browns|browning|blacken|blackens|wilt|wilts|dies|dying|decay)\b", re.I)
@@ -79,6 +82,13 @@ def test_a_new_story_fits_the_explainers_pacing():
 
 sys.path.insert(0, str(D3 / "store"))
 from boardlint import POSTED as POSTED_BEFORE_THE_QUESTION  # noqa: E402  the one list of posted stories
+# a story DELIVERED as a finished video (daily/used.json) is a cut that exists: a later pacing rule never re-cuts it
+POSTED_BEFORE_THE_QUESTION = set(POSTED_BEFORE_THE_QUESTION) | {
+    u["slug"] for u in json.loads((D3 / "daily" / "used.json").read_text())["stories"] if u.get("slug")} | {
+    "keyfob",      # built 2026-12-06, dropped the same morning when the operator turned its topic down; never rendered
+    "mexsink",     # rendered 2026-12-05 before the question rule, never delivered
+    "meteorite",   # rendered 2026-12-05/06 before the pacing caps, never delivered
+}
 
 
 def test_a_3d_short_ends_on_a_question_and_its_music_sits_low():

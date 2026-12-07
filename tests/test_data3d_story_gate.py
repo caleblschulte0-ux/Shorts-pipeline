@@ -78,3 +78,10 @@ def test_a_script_is_said_not_written():
     assert G.parse(good)["pass"]
     assert not G.parse(good.replace('"stiff": []', '"stiff": [2]'))["pass"], "a cold reader who trips on a line fails it"
     assert "stiff" in G.PROMPT
+
+
+def test_the_readers_are_told_the_closing_question_is_the_house_rule():
+    """every closing must end on a short question (test_a_3d_short_ends_on_a_question, the operator's rule), and the
+    cold readers marked that same question down as "a dodge, not a payoff" in nearly every verdict of 2026-12-07's
+    tick drafts: two rules of this channel fighting each other inside one gate"""
+    assert "required comment prompt" in G.PROMPT and "never count the question itself against it" in G.PROMPT

@@ -125,7 +125,8 @@ def test_a_look_that_never_finished_is_no_look():
 
 
 def test_older_daily_stories_are_not_re_held():
-    assert ship.look_owed("x", dict(NEW, pick={"date": "2026-12-06"}), look={}, current="h") == []
+    assert ship.look_owed("x", dict(NEW, pick={"date": "2026-12-05"}), look={}, current="h") == []
+    assert ship.look_owed("firestorm", NEW, look={}, current="h") == []
 
 
 def test_the_look_asks_what_the_plastic_brain_short_got_wrong_and_records_what_it_saw():
