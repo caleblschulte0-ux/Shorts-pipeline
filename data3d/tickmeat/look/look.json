@@ -1,0 +1,285 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "In a sunny backyard with a farmhouse and picnic tables, the teal cartoon scientist grills a few small brown patties on a black kettle grill with flames rising. He waves a thin stick over them.",
+   "props": [
+    {
+     "name": "burger",
+     "visible": true,
+     "reads_as": "small brown discs on a grill (patties, not a burger)",
+     "size_reads": null
+    },
+    {
+     "name": "barbecue",
+     "visible": true,
+     "reads_as": "black kettle grill with flames",
+     "size_reads": null
+    },
+    {
+     "name": "healthy pilot",
+     "visible": false,
+     "reads_as": "absent; only Data in a lab coat",
+     "size_reads": null
+    },
+    {
+     "name": "death / it killed him",
+     "visible": false,
+     "reads_as": "nothing; no victim or collapse",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a thin stick or tongs over the patties. The stick barely touches them, and he looks at the camera.",
+   "problems": [
+    "The pilot is missing. There is no pilot cap, uniform, wings or plane, so 'healthy pilot' never appears.",
+    "Nobody eats the burger. The patties just sit on a grill.",
+    "'It killed him' has no picture. Nothing alarming happens, so it is a calm cookout.",
+    "The patties are small far-off discs, not a recognisable burger with a bun.",
+    "The hook would not stop a scrolling thumb. A guy grilling in a sunny yard is an ordinary picture.",
+    "The top half of the frame is mostly sky, clouds and house, with no story in it.",
+    "The four stills are almost identical. Nothing changes after still 2.",
+    "healthy pilot: not visible",
+    "death / it killed him: not visible"
+   ],
+   "fix": "Show a big, clearly built burger (bun, lettuce, cheese, patty) at the bottom-centre, about 40% of the frame wide. Next to it is a pilot figure in a captain's cap and wings badge, or Data wearing them. He bites into it with the burger held below his face, not at his mouth. By still 3 he clutches his throat. By still 4 the burger has dropped onto the plate and the lighting has gone red. Keep his face and the burger below 30% of the frame height.",
+   "line": "A healthy pilot ate a burger at a barbecue, and it killed him."
+  },
+  {
+   "shot": 2,
+   "sees": "On a garden path of round stepping stones beside tall grass, the scientist holds a blue paddle-on-a-stick. Brown specks scatter over the stones and around his foot.",
+   "props": [
+    {
+     "name": "dozen tiny bites",
+     "visible": true,
+     "reads_as": "brown crumbs or dirt on stepping stones",
+     "size_reads": false
+    },
+    {
+     "name": "ankle",
+     "visible": true,
+     "reads_as": "plain teal cartoon foot with no marks on it",
+     "size_reads": null
+    },
+    {
+     "name": "chiggers",
+     "visible": false,
+     "reads_as": "brown specks could be bugs, crumbs or mulch",
+     "size_reads": null
+    },
+    {
+     "name": "New Jersey / 2024",
+     "visible": false,
+     "reads_as": "generic garden, no sign or date",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands holding a blue paddle that does nothing. He looks down at the specks, then at the camera.",
+   "problems": [
+    "The bites are not on his ankle. The specks sit on the stones, so a viewer sees dirt on a path, not bites on skin.",
+    "No count of 'a dozen' can be read. The specks are a random scatter of dozens of crumbs.",
+    "The chiggers do not read as bugs. They read as brown crumbs.",
+    "The blue paddle is a held thing that does nothing while the specks appear.",
+    "There is no New Jersey or 2024 cue, such as a sign or calendar.",
+    "The top 45% of the frame is trees and sky, and the bottom right is empty path.",
+    "His only act is standing and looking, so nothing is discovered.",
+    "dozen tiny bites: its size does not read",
+    "chiggers: not visible",
+    "New Jersey / 2024: not visible"
+   ],
+   "fix": "Show a close-up low shot of his bare teal ankle filling the lower half of the frame, with twelve distinct raised red dots on it. He rolls up a lab-coat or trouser hem in still 1 and spots them in still 2. In still 3 he points with a magnifier at them while a few tiny red mite-shaped bugs with legs crawl on the skin. A small 'NJ 2024' garden sign sits in the corner, clear of his body.",
+   "line": "In 2024 he found a dozen tiny bites on his ankle in New Jersey and figured they were chiggers."
+  },
+  {
+   "shot": 3,
+   "sees": "At night at a campsite with an orange tent and dark pine trees, the scientist stands by a stone-ringed campfire grill holding a long stick. Later he puts a hand to his chest and looks glum.",
+   "props": [
+    {
+     "name": "steak",
+     "visible": true,
+     "reads_as": "dark brown lump on a grill, hard to see",
+     "size_reads": null
+    },
+    {
+     "name": "camping",
+     "visible": true,
+     "reads_as": "orange tent, campfire ring, pine trees",
+     "size_reads": null
+    },
+    {
+     "name": "violently sick",
+     "visible": false,
+     "reads_as": "a mild frown and hand on chest",
+     "size_reads": null
+    },
+    {
+     "name": "middle of the night",
+     "visible": true,
+     "reads_as": "dim lighting, but sky not clearly night",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds an upright roasting stick that does nothing, then rests a hand on his belly or chest with a sad face.",
+   "problems": [
+    "'Violently sick' is shown as a slight frown with a hand on the chest. There is no doubling over, no swelling, no rash and no rush out of the tent.",
+    "The steak is a dim brown lump half-buried in the grill grate. It does not read as a steak.",
+    "Data holds a stick that does nothing while the meal just sits there.",
+    "No eating is shown, so the link between meal and sickness is missing.",
+    "'Weeks later' and the time jump from dinner to the middle of the night are not shown.",
+    "Low light and a busy rock floor make it hard to read on a phone.",
+    "Meat on a grill repeats shot 1's picture.",
+    "violently sick: not visible"
+   ],
+   "fix": "Still 1: a big T-bone-shaped steak with a bone and grill marks on a tin plate on his lap by the fire. Still 2: the tent is dark under a moon and he bursts out of it. Still 3: he is doubled over clutching his stomach, his face turned green-grey with red blotches. Still 4: he sprawls on the ground with hives spreading up his arms, the empty plate in the foreground.",
+   "line": "Weeks later, a steak dinner while camping left him violently sick in the middle of the night."
+  },
+  {
+   "shot": 4,
+   "sees": "At a wooden table against a wooden wall, the scientist moves a big gold magnifying ring over a white paper of specks. A large brown egg-shaped thing then appears inside the ring.",
+   "props": [
+    {
+     "name": "chiggers (not)",
+     "visible": true,
+     "reads_as": "specks on a white paper",
+     "size_reads": null
+    },
+    {
+     "name": "baby lone star ticks",
+     "visible": true,
+     "reads_as": "brown egg or acorn inside a gold ring",
+     "size_reads": false
+    },
+    {
+     "name": "magnifying glass (proof)",
+     "visible": true,
+     "reads_as": "gold ring on a handle",
+     "size_reads": true
+    },
+    {
+     "name": "red meat",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "swelling",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds the magnifier over the paper and turns to the camera, alarmed.",
+   "problems": [
+    "The tick reads as a smooth brown egg or acorn. It has no eight legs, no flat body, no mouthparts and no lone-star white spot on its back.",
+    "The 'not chiggers vs ticks' comparison is never in one still. There is no labelled pair of a chigger next to a tick.",
+    "The magnified tick looks the same size as a chicken egg. The 'baby' tick versus the tiny speck under the lens is not made clear.",
+    "Red meat and 'swell up' are not shown at all, which leaves half the line with no picture.",
+    "The upper half of the frame is a plain brown wood wall.",
+    "baby lone star ticks: its size does not read",
+    "red meat: not visible",
+    "swelling: not visible"
+   ],
+   "fix": "Still 1: under the lens, a speck becomes a big flat reddish-brown eight-legged tick with a white star dot, labelled 'TICK'. A crossed-out small red mite labelled 'CHIGGER' sits beside it. Stills 3 and 4: Data takes a bite of a red steak held at chest height and his hand and face puff up visibly, with the cheeks doubling in size and red hives. The steak and swelling sit side by side in one still.",
+   "line": "Those weren't chiggers. They were baby lone star ticks, and from then on, red meat would make him swell up."
+  },
+  {
+   "shot": 5,
+   "sees": "On a wooden deck in front of a farmhouse, the scientist lifts a shiny silver cloche off a plate to reveal a burger with a small brown blob on top.",
+   "props": [
+    {
+     "name": "burger",
+     "visible": true,
+     "reads_as": "small cartoon burger on a plate",
+     "size_reads": null
+    },
+    {
+     "name": "tick",
+     "visible": true,
+     "reads_as": "small brown blob on the bun",
+     "size_reads": null
+    },
+    {
+     "name": "son",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "found him dead",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "cloche",
+     "visible": true,
+     "reads_as": "silver dome",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Lifts the silver cloche and holds it up, looking shocked, then glum.",
+   "problems": [
+    "'He ate the burger' is not shown. The burger is untouched under a cloche.",
+    "The death and the son finding him are entirely missing, so the climax of the story has no picture.",
+    "The ending is not an answer. The last shot ends on a reveal of a burger, not the outcome or the 'has a tick bitten you?' check.",
+    "The tick on the bun is tiny and reads as a brown olive or blob.",
+    "The cloche reveal is a staged trick, not the event the line describes.",
+    "The upper half of the frame is the house wall and sky.",
+    "son: not visible",
+    "found him dead: not visible"
+   ],
+   "fix": "Still 1: a half-eaten burger with a big bite mark lies on a dropped plate at the bottom-centre. Still 2: an empty deck chair has a pilot cap fallen beside it. Still 3: a small boy figure runs in from the right with his hands over his mouth. Still 4: Data, close-up, rolls up his trouser cuff and holds a big magnifier over his own ankle to show one leggy tick. He looks at the camera, asking the question.",
+   "line": "He ate the burger, and that evening his son found him dead. Has a tick bitten you?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Meat sitting on a grill or plate as the main picture (patties on grill, steak on campfire grill, burger under cloche). Food just sits there each time instead of being eaten.",
+   "shots": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Brown specks on a flat white or grey surface, read as crumbs",
+   "shots": [
+    2,
+    4
+   ]
+  },
+  {
+   "what": "Shots 1 and 3 are hard to tell apart at a glance: Data standing left with a stick beside a round grill of brown lumps on the right",
+   "shots": [
+    1,
+    3
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "A man grilling patties on a sunny day. Nothing dangerous, no pilot, no death."
+  },
+  {
+   "shot": 2,
+   "why": "He stands on a garden path while crumbs appear on stones. Nothing happens to him."
+  },
+  {
+   "shot": 3,
+   "why": "'Violently sick' is played as a mild frown in the dark."
+  },
+  {
+   "shot": 5,
+   "why": "A cloche lift reveals a burger, but the death and the son are not shown, so the payoff has no shock."
+  }
+ ],
+ "repeat_fix": "Shot 1: Data in a pilot's cap bites a big burger and clutches his throat. Shot 3: show the night-time result rather than the meal: he bursts out of the tent covered in hives and doubles over. Shot 5: show the aftermath rather than food again: a dropped half-eaten burger, an empty chair with a pilot cap, a boy rushing in, then the ankle-check close-up. Shot 4: show a big leggy tick with a star next to a crossed-out chigger, then his face swelling after a bite of steak.",
+ "one_line": "Every shot shows meat or specks sitting still while Data stands beside them. The pilot, the bites on the ankle, the sickness, the swelling, the death and the son are never on screen, so a viewer sees a cookout, not a killer tick.",
+ "shots_hash": "6575eb8d2f777428",
+ "round": 1,
+ "rev": "1",
+ "sha": "128c659b4fc5169e293237fa0a6c0813a3231f98"
+}
