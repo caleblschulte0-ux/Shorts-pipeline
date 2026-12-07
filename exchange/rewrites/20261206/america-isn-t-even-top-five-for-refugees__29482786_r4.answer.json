@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-isn-t-even-top-five-for-refugees__29482786_r4",
+  "slug": "america-isn-t-even-top-five-for-refugees",
+  "by": "chatgpt",
+  "written_at": "2026-12-07T12:22:00Z",
+  "title": "America Is Outside The Top Five Refugee Hosts",
+  "hook": "Germany now hosts far more refugees than the United States.",
+  "closing": "Knowing who hosts refugees shows where support and resources carry the greatest weight.",
+  "question": "Which host country surprised you?",
+  "segments": [
+    {
+      "topic": "Refugees hosted worldwide",
+      "say": "The world hosts 28.5 million refugees. The total is more than double its level a decade earlier."
+    },
+    {
+      "topic": "Refugees hosted Germany",
+      "say": "Germany hosts 2.66 million refugees. It leads the five largest host countries shown."
+    },
+    {
+      "topic": "Germany refugees hosted",
+      "say": "Germany's refugee count reached 2.66 million. Its change explains why it now tops the ranking."
+    },
+    {
+      "topic": "United States refugees",
+      "say": "United States hosts 457,647 refugees. That leaves it outside the five largest hosts shown."
+    }
+  ]
+}
