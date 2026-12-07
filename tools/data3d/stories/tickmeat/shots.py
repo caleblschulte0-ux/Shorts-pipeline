@@ -7,7 +7,7 @@ his ankle and he swats them; at a campsite at night he jabs the campfire under a
 over sick as the fire sinks to embers; on a potting bench he swings a big magnifier over a tray of specks and a lone
 star tick, white spot and all, fills the glass; on the patio at evening he lifts the cover off a burger and a tick
 sits on the bun, a lawn chair knocked over behind him."""
-import math, random
+import math, random, os
 import bpy
 from mathutils import Vector
 import director as D
@@ -183,6 +183,18 @@ def pilot_cap(s):
     return parts
 
 
+def ball_cap(s, col="#B8282C"):
+    """the son's red baseball cap: a dome on his head between his ears and a bill toward where he faces"""
+    c, r, fw = head_ball(s); m = _mat("ball cap", col, rough=0.7)
+    top = c + Vector((0, 0, r * 0.62)) - fw * r * 0.05
+    parts = [K.sph("ball cap crown", tuple(top), 1.0, m, scale=(r * 0.78, r * 0.78, r * 0.5), seg=32, ring=12)]
+    bl = K.sph("ball cap bill", tuple(top + fw * r * 0.78 - Vector((0, 0, r * 0.12))), 1.0, m, scale=(r * 0.5, r * 0.55, r * 0.05), seg=24, ring=8)
+    bl.rotation_euler = (0, 0, math.atan2(fw.y, fw.x)); parts.append(bl)
+    parts.append(K.sph("ball cap button", tuple(top + Vector((0, 0, r * 0.5))), r * 0.07, m, seg=12, ring=6))
+    for p in parts: wear(s, p, "head")
+    return parts
+
+
 def hives(s, n, t0, t1, seed=0, size=0.12, where="cheeks", col="#D8443A"):
     """red welts that come up on his face between t0 and t1 (the reaction: hives, swelling)"""
     c, r, fw = head_ball(s); rt = Vector((fw.y, -fw.x, 0)); rnd = random.Random(seed); out = []
@@ -265,7 +277,7 @@ def shot2():
     """a summer lawn: baby ticks crawl out of the long grass, up over his shoe and onto his ankle and shin, and a red
     bite comes up where each one stops; he looks down, swats at his own ankle and knocks them flying, and scratches"""
     s = D.Shot(globals(), "summer_lawn_ankle_bites"); s.sky("day", sun_az=-100)
-    s.hero(u=0.32, height=0.58, face_v=0.6, cam_h=0.42, yaw=20)
+    s.hero(u=0.32, height=0.5, face_v=0.66, cam_h=0.36, yaw=20)
     _yard(s, seed=1)
     cap = pilot_cap(s)
     rnd = random.Random(2)
@@ -280,11 +292,11 @@ def shot2():
     wm = _mat("bite welt", "#D8443A", rough=0.5)
     for k in range(n):
         r = random.Random(50 + k)
-        along = r.uniform(0.62, 0.95); around = r.uniform(-0.9, 0.9)
+        along = 0.45 + 0.5 * k / (n - 1) + r.uniform(-0.03, 0.03); around = r.uniform(-1.1, 1.1)
         a = Vector((src.x + r.uniform(-0.3, 0.3), src.y + r.uniform(-0.3, 0.3), 0.005))
         ts = 0.02 + 0.025 * k; tf = ts + 0.18; tu = tf + 0.12            # crawl the lawn, reach the shoe, climb to the spot
-        tk = tick(f"tick {k}", tuple(a), 0.045, adult=False, yaw=0)
-        wl = K.sph("bite welt", (0, 0, -1), 0.017, wm, scale=(1, 1, 0.6), seg=10, ring=6)
+        tk = tick(f"tick {k}", tuple(a), 0.06, adult=False, yaw=0)
+        wl = K.sph("bite welt", (0, 0, -1), 0.026, wm, scale=(1, 1, 0.6), seg=10, ring=6)
         for f in range(1, s.NF + 1):
             s.sc.frame_set(f); bpy.context.view_layer.update(); x = (f - 1) / 30.0
             ank = on_shin(s, "R", 1.0, around); spot = on_shin(s, "R", along, around)
@@ -293,10 +305,7 @@ def shot2():
             if x <= T(ts): p = a; dirv = foot - a
             elif x <= T(tf): u = (x - T(ts)) / (T(tf) - T(ts)); p = a.lerp(foot, u); dirv = foot - a
             elif x <= T(tu): u = (x - T(tf)) / (T(tu) - T(tf)); p = foot.lerp(spot, u); dirv = spot - foot
-            elif x <= T(t_swat): p = spot; dirv = Vector((0, 0, 1))
-            else:
-                u = min(1.0, (x - T(t_swat)) / 0.4); fly = spot + Vector((0.25 + 0.04 * k % 3, -0.1, 0.0)) * u; fly.z = max(0.0, spot.z + 0.25 * math.sin(math.pi * min(u, 1.0)) - spot.z * u)
-                p = fly; dirv = Vector((1, 0, 0))
+            else: p = spot; dirv = Vector((0, 0, 1))
             tk.location = p
             if dirv.length > 1e-6:
                 hx = dirv.normalized()
@@ -311,32 +320,20 @@ def shot2():
         s._caused = getattr(s, "_caused", set()) | {tk.name, wl.name} | {o.name for o in _tree(tk)}
         ticks.append(tk); welts.append(wl)
     s.sc.frame_set(1)
-    # the swatter: wound up, brought down flat across his own ankle
-    sw = _E("swatter")
-    K.cyl("swatter handle", (0, 0, 0.16), 0.006, 0.36, _mat("swatter handle", "#2F6FB0", rough=0.4), v=8, parent=sw)
-    K.box("swatter mesh", (0, 0, 0.38), (0.12, 0.006, 0.12), _mat("swatter mesh", "#3A86D0", rough=0.5), bev=0.01, parent=sw)
-    sw.rotation_mode = 'XYZ'
-    def aim(h, p): return tuple((p - h).to_track_quat('Z', 'X').to_euler())
-    rest = s.hand_point("R", (0.1, 0.95, -0.5), 0.0); upk = s.hand_point("R", (0.35, 0.9, 0.2), 0.0); down = s.hand_point("R", (0.45, 0.8, -0.55), 0.0)
-    s.sc.frame_set(D._F(s.T(t_swat))); bpy.context.view_layer.update(); hit = on_shin(s, "R", 0.85, 0.0) + Vector((0.0, 0.0, 0.0))
-    s.handle(sw, [(0.0, rest), (0.5, rest), (0.6, upk), (t_swat, down), (0.8, upk), (1.0, upk)], side="R", back=None, both=False, under=0.0, lead=0.3)
-    ra = aim(rest, rest + Vector((0.05, 0, -1.0))); ua = aim(upk, upk + Vector((-0.2, 0.1, 1.0))); da = aim(down, hit)
-    _key(sw, "rotation_euler", [(0.0, ra), (0.5, ra), (0.6, ua), (t_swat, da), (0.8, ua), (1.0, ua)], s)
-    s.shake(t_swat, amp=0.01, dur=0.15)
     s.sc.frame_set(1); bpy.context.view_layer.update()
     ankle = on_shin(s, "R", 0.85, 0.0)
-    s.touch = ("tick:", "bite welt:", "swatter:", "garden_gnome:", "shrub:", "yard fence:", "garden house:", "island_tree:", "pilot cap:")
+    s.touch = ("tick:", "bite welt:", "garden_gnome:", "shrub:", "yard fence:", "garden house:", "island_tree:", "pilot cap:")
     s.act([(0.02, "look", Vector((src.x, src.y, 0.0))), (0.04, "face", "neutral"), (0.3, "look", ankle), (0.34, "face", "surprised"), (0.46, "face", "alarmed"),
-           (t_swat + 0.04, "face", "determined"), (0.84, "look", "lens"), (0.86, "face", "worried")])
-    s.happens("on a summer lawn a dozen baby ticks crawl out of the long grass, over his shoe and up onto his ankle and shin, and a red bite comes up where each one stops; he swats at his own ankle and knocks them flying",
+           (0.78, "look", "lens"), (0.8, "face", "worried")])
+    s.happens("on a summer lawn a dozen baby ticks crawl out of the long grass, over his shoe and up onto his ankle and shin, and a big red bite comes up where each one stops while he stares down at them",
               ticks + welts, 0.02, 0.9, moves=ticks)
     return s.done()
 
 
 def shot3():
-    """the campsite in the middle of the night: he lurches out of his tent doubled over, hand on his stomach, his face
-    breaking out in red welts, past the dead campfire and the steak dinner he ate (the look: "show the night-time
-    result rather than the meal")"""
+    """the campsite in the middle of the night: beside the half-eaten T-bone he just ate, it hits him; he knocks the
+    plate flying off the stump, clutches his stomach, and hives break out over his face and arms (the judge, 66: "show
+    the steak being eaten ... he doubled over, hives appearing")"""
     s = D.Shot(globals(), "night_campsite_campfire_tent"); s.sky("night", sun_az=-40)
     s.hero(u=0.36, height=0.42, face_v=0.52, cam_h=0.9, yaw=8)
     FX.ground("trail", area=(-16, 16, -6, 40), relief=0.04)
@@ -374,37 +371,49 @@ def shot3():
     for k in range(4): K.cyl("fire log", (fp.x, fp.y, 0.04), 0.022, 0.3, _mat("charred log", "#2A1A10", rough=0.9), rot=(RAD(90), 0, RAD(45 * k)), v=10)
     FX.glow_light((fp.x, fp.y, 0.08), power=25, col=(1.0, 0.35, 0.1), r=0.15, flickers=True, seed=3, name="embers")
     for k in range(4): K.cyl("fire log glow", (fp.x, fp.y, 0.025), 0.012, 0.24, _mat("log embers", "#FF5A14", emit=2.0), rot=(RAD(90), 0, RAD(45 * k + 20)), v=8)
-    pl = Vector((fp.x + 0.32, fp.y - 0.15, 0.0))
-    K.cyl("tin plate", (pl.x, pl.y, 0.006), 0.11, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
-    K.box("steak", (pl.x + 0.01, pl.y, 0.02), (0.13, 0.08, 0.02), FX.ph_mat("brown_mud", scale=0.1, tint="#7A2E1A", name="steak sear", bump=2.0), bev=0.01)
-    K.box("fork", (pl.x + 0.06, pl.y - 0.07, 0.016), (0.12, 0.012, 0.004), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001)
     s.model("wooden_crate_01", at=tuple(s.at(1.0, 2.8)), yaw=15, scale=0.6)
-    # the dinner, close to the lens on a stump: a big T-bone, red in the middle, the white bone through it
-    sp = s.at(0.7, 1.45); sz = 0.3
-    K.cyl("stump", (sp.x, sp.y, sz / 2), 0.17, sz, bark, v=16)
-    K.cyl("stump top", (sp.x, sp.y, sz + 0.002), 0.16, 0.006, _mat("stump rings", "#C8A070", rough=0.8), v=24)
-    K.cyl("tin plate", (sp.x, sp.y, sz + 0.012), 0.19, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32)
-    tb = _E("t-bone steak")
-    K.sph("t-bone steak", (0, 0, 0), 1.0, FX.ph_mat("brown_mud", scale=0.1, tint="#6A2414", name="t-bone sear", bump=2.0), scale=(0.16, 0.11, 0.022), seg=24, ring=10, parent=tb)
-    K.sph("t-bone steak pink", (0.015, 0.0, 0.019), 1.0, _mat("t-bone pink", "#D04040", rough=0.6), scale=(0.115, 0.08, 0.008), seg=20, ring=8, parent=tb)
+    # the dinner he ate, close to the lens on a stump at his right hand: a half-eaten T-bone, a bite out of it, the
+    # fork stuck in it. It hits him: his hand knocks the plate off the stump, he clutches his stomach, hives come up
+    hp = s.hand_point("R", (0.35, 1.05, -0.45), 0.0)
+    cvs = s.C - hp; cvs.z = 0; cvs.normalize(); rts = Vector((cvs.y, -cvs.x, 0))
+    away = Vector((hp.x, hp.y, 0)).normalized()       # out from his body through his hand
+    sp = hp + away * 0.1; sp.z = 0; sz = hp.z - 0.07
+    K.cyl("stump", (sp.x, sp.y, sz / 2), 0.13, sz, FX.ph_mat("brown_mud", scale=0.4, tint="#8A6A4E", name="stump bark", bump=1.5), v=16)
+    K.cyl("stump top", (sp.x, sp.y, sz + 0.002), 0.12, 0.006, _mat("stump rings", "#C8A070", rough=0.8), v=24)
+    dn = _E("dinner")            # built about the world origin, then set on the stump (the kit parents keep the world place)
+    K.cyl("tin plate", (0, 0, 0.012), 0.19, 0.012, _mat("tin plate", "#A8AEB4", rough=0.3, metal=0.9), v=32, parent=dn)
+    tb = _E("t-bone steak", parent=dn)
+    stk = K.sph("t-bone steak", (0, 0, 0), 1.0, FX.ph_mat("brown_mud", scale=0.1, tint="#6A2414", name="t-bone sear", bump=2.0), scale=(0.16, 0.11, 0.022), seg=24, ring=10, parent=tb)
+    pink = K.sph("t-bone steak pink", (0.015, 0.0, 0.019), 1.0, _mat("t-bone pink", "#D04040", rough=0.6), scale=(0.115, 0.08, 0.008), seg=20, ring=8, parent=tb)
     bone = _mat("t-bone bone", "#EFE6D2", rough=0.5)
     K.box("t-bone steak bone", (-0.01, 0.0, 0.026), (0.016, 0.2, 0.012), bone, bev=0.004, parent=tb)
     K.box("t-bone steak bone", (-0.05, 0.0, 0.026), (0.08, 0.016, 0.012), bone, bev=0.004, parent=tb)
     for k in range(4): K.box("t-bone steak grill mark", (-0.06 + 0.035 * k, 0.0, 0.021), (0.006, 0.12, 0.002), _mat("grill mark", "#2A1008", rough=0.7), bev=0.0, parent=tb).rotation_euler = (0, 0, RAD(35))
-    tb.location = (sp.x, sp.y, sz + 0.03)
-    cvs = s.C - Vector((sp.x, sp.y, 0)); tb.rotation_euler = (0, 0, math.atan2(cvs.y, cvs.x))
-    s.glow(Vector((sp.x, sp.y, sz + 0.6)) + (s.C - Vector((sp.x, sp.y, sz))).normalized() * 0.3, power=30, col=(1.0, 0.8, 0.55), r=0.15, name="lantern on the steak")
-    K.box("fork", (sp.x + 0.1, sp.y - 0.08, sz + 0.03), (0.14, 0.012, 0.004), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001)
-    t_out = 0.08
+    cut = K.sph("t-bone steak bite cutter", (0.15, 0.03, 0.0), 0.085, bone, scale=(1, 1, 1), seg=16, ring=8, parent=tb)
+    for o in (stk, pink):
+        m = o.modifiers.new("bitten", "BOOLEAN"); m.object = cut; m.operation = 'DIFFERENCE'
+    cut.hide_render = True; cut.hide_viewport = True
+    tb.location = (0, 0, 0.03); tb.rotation_euler = (0, 0, math.atan2(cvs.y, cvs.x) + RAD(180))
+    fk = K.box("fork", (-0.04, -0.05, 0.075), (0.012, 0.004, 0.14), _mat("fork steel", "#C8CCD0", rough=0.2, metal=1.0), bev=0.001, parent=dn)
+    fk.rotation_euler = (RAD(20), RAD(-15), 0)
+    dn.location = (sp.x, sp.y, sz); bpy.context.view_layer.update()
+    s.glow(hp + Vector((0, 0, 0.6)) + cvs * 0.3, power=30, col=(1.0, 0.8, 0.55), r=0.15, name="lantern on the steak")
+    t_knock = 0.42
+    rest = s.hand_point("R", (0.35, 0.8, -0.5), 0.0); top = Vector((sp.x, sp.y, sz + 0.05)) - away * 0.15
+    s.handle(_E("knock hand"), [(0.0, rest), (0.22, rest), (t_knock, top), (t_knock + 0.12, top + away * 0.03 - Vector((0, 0, 0.02))), (0.75, rest), (1.0, rest)],
+             side="R", back=None, both=False, under=0.0, lead=0.4)
+    land = Vector((sp.x, sp.y, 0.0)) + cvs * 0.3 - away * 0.04
+    s.fall(dn, tuple(dn.location), tuple(land), t_knock + 0.04, t_knock + 0.2, spin=(10, 0, 45), bounce=0.02)
     belly = s.hand_point("L", (0.55, 0.2, -0.4), 0.0)
     s.handle(_E("belly hand"), [(0.0, belly), (1.0, belly)], side="L", back=None, both=False, under=0.0, lead=0.1)
-    welts = arm_welts(s, 18, 0.25, 0.62, seed=5)
+    s.shake(t_knock + 0.04, amp=0.012, dur=0.25)
+    welts = arm_welts(s, 18, t_knock + 0.05, 0.75, seed=5) + hives(s, 9, t_knock + 0.08, 0.7, seed=12, size=0.1, where="cheeks", col="#C9453C")
     s.glow(Vector((-0.6, -1.2, 1.2)), power=60, col=(0.75, 0.82, 1.0), r=0.6, name="moon fill on him")
     s.glow(Vector((0.5, -0.6, 0.5)), power=20, col=(1.0, 0.75, 0.45), r=0.3, name="lantern fill on him")
-    s.touch = ("tent:", "Lantern:", "rock:", "pit stone:", "fire log:", "tin plate:", "steak:", "fork:", "camp pine:", "camp pine needles:", "welt:", "belly hand:", "pilot cap:", "wooden_crate:", "stump:", "t-bone steak:")
-    s.act([(0.02, "face", "alarmed"), (0.3, "look", Vector((sp.x, sp.y, sz))), (0.34, "face", "alarmed"), (0.55, "face", "sad"), (0.8, "look", "lens"), (0.82, "face", "sad")])
-    s.happens("at the campsite in the middle of the night he lurches out of his tent clutching his stomach, red hives blooming up both his arms, past the T-bone steak dinner he ate on a stump by the dead campfire",
-              welts, 0.28, 0.9, moves=welts)
+    s.touch = ("tent:", "Lantern:", "rock:", "pit stone:", "fire log:", "camp pine:", "camp pine needles:", "welt:", "belly hand:", "knock hand:", "pilot cap:", "wooden_crate:", "stump:", "dinner:", "tin plate:", "t-bone steak:", "fork:")
+    s.act([(0.02, "look", Vector((sp.x, sp.y, sz))), (0.04, "face", "worried"), (t_knock, "face", "alarmed"), (0.62, "look", "lens"), (0.64, "face", "sad")])
+    s.happens("at the campsite in the middle of the night, beside the half-eaten T-bone dinner he just ate, it hits him: he knocks the plate off the stump, clutches his stomach, and red hives break out over his face and arms",
+              welts + _meshes(dn), t_knock, 0.9, moves=_meshes(dn))
     return s.done()
 
 
@@ -505,17 +514,10 @@ def shot5():
     hp = s.hand_point("R", (1.25, 0.9, -0.3), 0.0)
     ch = s.model("plastic_monobloc_chair_01", at=tuple(s.at(0.78, 2.2)), yaw=40, scale=1.0)
     ch.rotation_euler = (RAD(88), 0, RAD(40))
-    bp = s.at(0.62, 1.7, 0.04)
-    bg = burger("dropped burger", tuple(bp), 0.07, bitten=True); bg.rotation_euler = (RAD(70), 0, RAD(30))
-    s.sc.frame_set(1); bpy.context.view_layer.update()
-    cv = (s.C - bp); cv.z = 0; cv.normalize()
-    tk = tick("lone star tick on the bun", tuple(bp + cv * 0.07 + Vector((0, 0, 0.09))), 0.07, adult=True, yaw=0)
-    orient(tk, (0.3, 0.2, 1.0), cv + Vector((0, 0, 0.6)))
-    K.cyl("plate shard", (bp.x - 0.2, bp.y + 0.1, 0.045), 0.07, 0.008, _mat("plate white", "#F4F2EC", rough=0.3), v=24)
     # the cap on the deck at his feet; he bends and lifts it to his chest
     cp = Vector((hp.x, hp.y, hp.z + 0.02))
     dt = Vector((hp.x, hp.y, 0)).normalized(); tc = hp + dt * 0.1
-    K.box("side table top", (tc.x, tc.y, hp.z - 0.01), (0.26, 0.26, 0.03), deck, bev=0.004)
+    K.box("side table top", (tc.x, tc.y, hp.z - 0.01), (0.46, 0.46, 0.03), deck, bev=0.004)
     K.cyl("side table post", (tc.x, tc.y, (hp.z - 0.02) / 2), 0.03, hp.z - 0.02, _mat("table post", "#3A2A1C", rough=0.6), v=12)
     capo = _E("fallen pilot cap")
     navy = _mat("cap navy", "#1C2438", rough=0.55); black = _mat("cap peak", "#0C0C0E", rough=0.25); gold = _mat("cap gold", "#D4A838", rough=0.3, metal=0.9)
@@ -527,8 +529,16 @@ def shot5():
     capo.location = cp; capo.rotation_mode = 'XYZ'
     s.sc.frame_set(1); bpy.context.view_layer.update(); cc = s.C - cp; cc.z = 0
     capo.rotation_euler = (0, RAD(-12), math.atan2(cc.y, cc.x))
-    t_lift = 0.45
-    _c5, _r5, fw5 = head_ball(s)
+    # beside the cap on the table, nearer the lens: the burger from the barbecue on its plate, a big bite out of it
+    ccn = cc.normalized(); rtc = Vector((ccn.y, -ccn.x, 0))
+    bq = tc + rtc * 0.1 + ccn * 0.03
+    K.cyl("burger plate", (bq.x, bq.y, hp.z + 0.008), 0.1, 0.01, _mat("plate white", "#F4F2EC", rough=0.3), v=32)
+    bg = burger("half-eaten burger", (bq.x, bq.y, hp.z + 0.014), 0.085, bitten=True)
+    bg.rotation_euler = (0, 0, math.atan2(ccn.y, ccn.x))
+    capo.location = Vector((tc.x, tc.y, cp.z)) - rtc * 0.1
+    tk = tick("lone star tick on the bun", (bq.x, bq.y, hp.z + 0.13), 0.06, adult=True, yaw=0)
+    orient(tk, (0, 0, 1), ccn + Vector((0, 0, 0.8)))
+    son = ball_cap(s)
     chest = s.hand_point("R", (0.75, 0.25, -0.2), 0.0)
     # then the answer: he turns his bare left forearm to us, and a lone star tick is dug into it
     t_show = 0.7
@@ -541,9 +551,9 @@ def shot5():
     bm = K.sph("tick bite welt", tuple(p - to * 0.003), 0.03, _mat("bite welt", "#D8443A", rough=0.5), scale=(1, 1, 0.4), seg=16, ring=8)
     bm.rotation_euler = to.to_track_quat('Z', 'Y').to_euler(); wear(s, bm, "fore.L", f)
     s.touch = ("patio deck:", "string light pole:", "string bulb:", "potted_plant:", "wooden_picnic_table:", "plastic_monobloc_chair:", "dropped burger:",
-               "lone star tick on the bun:", "plate shard:", "fallen pilot cap:", "side table:", "table post:", "shrub:", "island_tree:", "lone star tick on his arm:", "tick bite welt:", "arm show:")
-    s.act([(0.02, "look", bg), (0.04, "face", "alarmed"), (0.2, "look", cp), (0.24, "face", "sad"), (t_show, "look", "lens"), (t_show + 0.04, "face", "worried")])
-    s.happens("on the patio that evening his lawn chair lies knocked over, the half-eaten burger dropped on the deck with a lone star tick on its bun; Data stares at the dead pilot's cap left on the side table, then turns his bare forearm to us: a lone star tick is dug into it",
+               "lone star tick on the bun:", "half-eaten burger:", "burger plate:", "ball cap:", "fallen pilot cap:", "side table:", "table post:", "shrub:", "island_tree:", "lone star tick on his arm:", "tick bite welt:", "arm show:")
+    s.act([(0.02, "look", ch), (0.04, "face", "alarmed"), (0.2, "look", cp), (0.24, "face", "sad"), (t_show, "look", "lens"), (t_show + 0.04, "face", "worried")])
+    s.happens("on the patio that evening his lawn chair lies knocked over and the half-eaten burger from the barbecue sits on its plate beside the dead pilot's cap; his son (Data, in a red ball cap) stares at them, then turns his bare forearm to us: a lone star tick is dug into it",
               _meshes(atk), 0.6, 0.95)
     return s.done()
 
