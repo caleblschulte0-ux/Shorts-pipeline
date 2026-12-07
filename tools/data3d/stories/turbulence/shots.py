@@ -299,11 +299,12 @@ def shot3():
         jet.location = jp + Vector((-tt * 3.0, 0, 0.6 * math.sin(tt * 4.1) + 0.3 * math.sin(tt * 9.3)))
         jet.rotation_euler = (RAD(9) * math.sin(tt * 3.3) + RAD(4) * math.sin(tt * 8.7), RAD(3) * math.sin(tt * 5.1), RAD(180))
         jet.keyframe_insert("location", frame=f); jet.keyframe_insert("rotation_euler", frame=f)
+    s._caused = getattr(s, "_caused", set()) | {x.name for x in _tree(jet)}     # its own engines fly it
     cliff = FX.ph_mat("rock_face", scale=2.0, tint="#6C6A64", name="cliff rock") if FX.have("rock_face") else _mat("cliff rock", "#6C6A64", rough=0.9)
     K.box("cliff face", (0, 7.4, -6.0), (40, 1.0, 12.2), cliff, bev=0.2)
     stone = FX.ph_mat("rock_face", scale=1.0, tint="#B4B0A6", name="plinth stone") if FX.have("rock_face") else _mat("plinth stone", "#8A8780", rough=0.85)
     # the plinths and the glasses: 1979 farther right, NOW right beside him so he can crank it
-    p_old = s.at(0.13, 2.1); p_new = s.at(0.43, 2.1)
+    p_old = s.at(0.18, 2.1); p_new = s.at(0.45, 2.1)
     Hn, Ho = 0.96, 0.62
     K.box("plinth 1979", (p_old.x, p_old.y, 0.12), (0.42, 0.42, 0.24), stone, bev=0.03)
     K.box("plinth now", (p_new.x, p_new.y, 0.12), (0.56, 0.56, 0.24), stone, bev=0.03)
@@ -348,7 +349,7 @@ def shot3():
     _run_sand(new, s, t1c + 0.02, 1.0, 1.0, 0.6)
     _key(new["stream"], "scale", [(0.0, (0.001, 0.001, 0.001)), (t1c, (0.001, 0.001, 0.001)), (t1c + 0.02, (1, 1, 1)), (1.0, (1, 1, 1))], s)
     _label("label 1979", "1979", (p_old.x, p_old.y - 0.215, 0.12), 0.1, 0)
-    _label("label now", "NOW +55%", (p_new.x, p_new.y - 0.285, 0.12), 0.085, 0)
+    _label("label now", "NOW +55%", (p_new.x - 0.07, p_new.y - 0.285, 0.12), 0.07, 0)
     s.act([(0.02, "look", knob), (0.05, "face", "determined"), (t1c + 0.04, "look", new["top_sand"]), (0.5, "face", "surprised"), (0.62, "turn", -5, 0.9), (0.66, "look", old["low_sand"]), (0.82, "look", "lens"), (0.85, "face", "wry")])
     s.happens("on a sea cliff over the grey North Atlantic at dusk he cranks a giant hourglass marked NOW over on its frame and its sand starts to pour, beside a smaller hourglass marked 1979; the NOW glass is half again as tall", _meshes(new["root"]) + _meshes(old["root"]), t0c, 0.95, moves=_meshes(new["root"]) + [wheel] + _meshes(wheel))
     return s.done()
@@ -370,20 +371,21 @@ def shot4():
         g = K.cyl("prairie grass", (p.x, p.y, h / 2), 0.004, h, straw, v=4); g.rotation_euler = (rnd.uniform(-0.25, 0.25), rnd.uniform(-0.25, 0.25), 0)
     for k in range(500):                       # tall grass right by the lens fills the bottom of the frame
         u = rnd.uniform(-0.3, 1.3); d = rnd.uniform(0.4, 2.6)
-        if 0.38 < u < 0.82 and d < 1.8: continue
+        if (0.38 < u < 0.82 and d < 1.8) or (0.0 < u < 0.3 and d > 1.6): continue
         p = s.at(u, d); h = rnd.uniform(0.22, 0.45)
         g = K.cyl("prairie grass", (p.x, p.y, h / 2), 0.005, h, straw, v=4); g.rotation_euler = (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), 0)
     # the warming: a big field thermometer on the ridge, its red climbing before the winds tear apart
-    tp = s.at(0.06, 3.2)
+    tp = s.at(0.14, 3.2)
     K.box("thermometer board", (tp.x, tp.y + 0.03, 1.0), (0.26, 0.04, 1.7), _mat("thermo board", "#EDEAE2", rough=0.6), bev=0.02)
     K.cyl("thermometer post", (tp.x, tp.y + 0.06, 0.2), 0.03, 0.4, _mat("mast steel", "#9AA0A6", rough=0.35, metal=0.9), v=12)
     for j in range(9): K.box("thermometer tick", (tp.x + 0.06, tp.y, 0.45 + 0.13 * j), (0.06, 0.01, 0.012), _mat("tick ink", "#20242A", rough=0.6), bev=0.0)
     tube = K.cyl("thermometer tube", (tp.x, tp.y - 0.005, 1.03), 0.035, 1.3, _mat("thermo glass", "#E9F1F5", rough=0.1), v=16)
-    K.sph("thermometer bulb", (tp.x, tp.y - 0.005, 0.34), 0.075, _mat("thermo red", "#D62A22", rough=0.3, emit=0.6), seg=20, ring=12)
-    col = K.cyl("thermometer red", (0, 0, 0.5), 0.024, 1.0, _mat("thermo red", "#D62A22", rough=0.3, emit=0.6), v=12)
-    col.location = (tp.x, tp.y - 0.02, 0.38)
-    for t, zz in ((0.0, 0.35), (0.05, 0.35), (0.34, 1.05), (1.0, 1.08)):
-        col.scale = (1, 1, zz); col.keyframe_insert("scale", frame=D._F(s.T(t)))
+    bulb = K.sph("thermometer bulb", (tp.x, tp.y - 0.005, 0.34), 0.075, _mat("thermo red", "#D62A22", rough=0.3, emit=0.6), seg=20, ring=12)
+    rise = _E("thermometer rise")              # the column grows UP from the bulb: scale about its foot
+    col = K.cyl("thermometer red", (0, 0, 0.5), 0.024, 1.0, _mat("thermo red", "#D62A22", rough=0.3, emit=0.6), v=12, parent=rise)
+    rise.location = (tp.x, tp.y - 0.02, 0.38)
+    for t, zz in ((0.0, 0.3), (0.05, 0.3), (0.34, 1.0), (1.0, 1.02)):
+        rise.scale = (1, 1, zz); rise.keyframe_insert("scale", frame=D._F(s.T(t)))
     s.happens("the field thermometer's red column climbs high as the planet warms", [col], 0.05, 0.34, moves=[col])
     # the two winds, made visible: a tall mast on the ridge with two windsocks, the high one streaming right and the
     # low one streaming left; when the shear hardens both stand out stiff and thrash, and the kite between them is torn
@@ -427,7 +429,7 @@ def shot4():
     hp0 = s.hand_point("R", "out", 0.0); hp1 = s.hand_point("R", "out", 0.5)
     s.act([(0.02, "look", base), (0.05, "face", "happy"), (t_rip + 0.03, "face", "angry"), (t_rip + 0.1, "turn", -45, 1.2), (0.86, "look", "lens"), (0.88, "face", "determined")])
     s.handle(reel, [(0.0, hp0), (t_rip, hp0), (t_rip + 0.2, s.hand_point("R", "out", t_rip + 0.2)), (1.0, s.hand_point("R", "out", 1.0))], side="R", back=None, both=False, lead=0.3)
-    s.touch = ("kite line:reel drum", "kite line:reel line", f"{col.name}:{tube.name}")
+    s.touch = ("kite line:reel drum", "kite line:reel line", f"{col.name}:{tube.name}", f"{col.name}:{bulb.name}")
     for o in reel.children:                    # the reel spins as the kite tears line off it
         o.rotation_mode = 'XYZ'
         _key(o, "rotation_euler", [(0.0, (0, RAD(90), 0)), (t_rip, (0, RAD(90), 0)), (t_rip + 0.4, (RAD(1440), RAD(90), 0)), (1.0, (RAD(1700), RAD(90), 0))], s)
@@ -477,8 +479,8 @@ def shot5():
     sgn_p = Vector((OX + 0.25, rows[0] + 0.1, h - 0.14))
     K.box("seatbelt sign", tuple(sgn_p), (0.8, 0.05, 0.16), _mat("sign housing", "#0E0F11", rough=0.4), bev=0.01)
     lit_txt = K.text("seatbelt sign words", "FASTEN SEAT BELT", (sgn_p.x, sgn_p.y - 0.03, sgn_p.z - 0.03), 0.068, (RAD(90), 0, 0), _mat("sign amber", "#FFE7B0", rough=0.4, emit=14.0), extrude=0.002)
-    s.appear(lit_txt, 0.52)
-    s.glow(sgn_p + Vector((0, -0.1, -0.05)), power=3.0, col=(1.0, 0.75, 0.35), keys=[(0.0, 0.0), (0.51, 0.0), (0.53, 1.0), (1.0, 1.0)], r=0.05, name="seatbelt sign light")
+    s.appear(lit_txt, 0.64)                     # the jolt comes FIRST, with the sign still dark; it lights after
+    s.glow(sgn_p + Vector((0, -0.1, -0.05)), power=3.0, col=(1.0, 0.75, 0.35), keys=[(0.0, 0.0), (0.63, 0.0), (0.65, 1.0), (1.0, 1.0)], r=0.05, name="seatbelt sign light")
     near = sitter("buckled passenger", "#3E6E8C"); near.location = (OX + 0.76, rows[0] - 0.05, 0.39)
     far = sitter("unbuckled passenger", "#9C4A3A", skin="#8A5C40"); far.location = (OX + 0.42, rows[0] - 0.05, 0.39)
     belt = _mat("seatbelt webbing", "#46628F", rough=0.8); buckle = _mat("buckle steel", "#C9CDD2", rough=0.25, metal=1.0)
