@@ -25518,13 +25518,68 @@
       "ts": "2026-12-07T12:28:37.093899+00:00"
     },
     "clip-20261207-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/agent00/clip/CleanHelpfulPeanutDancingBanana-Pg-rif1eFuYeFt87",
-      "story_key": null,
-      "streamer": "agent00",
+      "url": "https://youtube.com/shorts/CwlJB8H7WwQ",
       "title": "Agent00 Says Unlimited Focus Means You Can't Crash, Is He Right?",
       "kind": "twitch_clip",
-      "ts": "2026-12-07T12:32:15.555274+00:00",
+      "ts": "2026-12-07T12:32:25.912543+00:00",
+      "uploaded_at": "2026-12-07T12:32:25.912557+00:00",
+      "publish_at": "2026-12-07T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261207-agent00-says-unlimited-focus-means-you-can-t-cra-cbdf6ab5",
+        "tiktok": "queued for 2026-12-07T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/agent00/clip/CleanHelpfulPeanutDancingBanana-Pg-rif1eFuYeFt87",
+      "streamer": "agent00",
+      "series": "chaos",
+      "hook": "Agent00 thinks unlimited focus can't crash",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 6965,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 21.0
+      },
+      "director_cut": true
+    },
+    "rejected-onerousbigicecreamdogface-6ubee-kuapkqr-vv": {
+      "source_url": "https://www.twitch.tv/happydies/clip/OnerousBigIcecreamDogFace-6ubee-kuApKQR-vV",
+      "streamer": "happydies",
+      "title": "\u0422\u0440\u0443\u043f \u043d\u0430 \u0431\u043e\u043b\u043e\u0442\u0435, \u043d\u0430\u0447\u0430\u043b\u043e \u0437\u0430\u0433\u0430\u0434\u043a\u0438",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (Russian GTA roleplay, no visible payoff)",
+      "ts": "2026-12-07T12:33:30.500621+00:00"
+    },
+    "rejected-clearspoopypartridgetoospicy-ochime6ojzvqykq5": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ClearSpoopyPartridgeTooSpicy-OcHiMe6OjZVqykq5",
+      "streamer": "ohnepixel",
+      "title": "Girl GTA real life realization",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (static screen, talking, no visible event)",
+      "ts": "2026-12-07T12:34:02.805066+00:00"
+    },
+    "rejected-arbitrarythankfulsardinewow-qumayggjfajefjsw": {
+      "source_url": "https://www.twitch.tv/marlon/clip/ArbitraryThankfulSardineWow-quMayGGJfaJEfjSW",
+      "streamer": "marlon",
+      "title": "sniped",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA6 bedroom sleep, no visible snipe)",
+      "ts": "2026-12-07T12:35:07.143145+00:00"
+    },
+    "clip-20261207-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/aryssa614/clip/PlacidBusyRadishDancingBaby-0ZtOO-5IDkOHz6hb",
+      "story_key": null,
+      "streamer": "aryssa614",
+      "title": "Aryssa614 Hits Him With Lemonade After Classic Littering Moment",
+      "kind": "twitch_clip",
+      "ts": "2026-12-07T12:37:13.013146+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
