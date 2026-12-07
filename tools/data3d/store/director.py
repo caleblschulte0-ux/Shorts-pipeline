@@ -184,6 +184,7 @@ class Shot:
         d = self.data = self.G["load_data"]()
         if yaw is None: yaw = 24 if u < 0.5 else -24
         d.place(0.0, 0.0, yaw); self.yaw = yaw
+        d._own = {o.name for o in bpy.data.objects if o.type == 'MESH' and o.parent == d.arm}   # HIM; anything later is worn (store/fit.py)
         if costume: costume(d)
         h = ENV_H if cam_h is None else cam_h
         side = -1 if u < 0.5 else 1                   # the lens stands off to the side he is on, so the far side opens up

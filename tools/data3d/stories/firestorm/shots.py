@@ -115,7 +115,7 @@ def shot1():
         bt.rotation_euler = (0, RAD(a), 0); bt.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
     for t in (0.32, 0.52): s.debris(near + Vector((0, 0, 0.05)), 14, t, _mat("ember", "#FF7A1A", emit=6.0), speed=1.0, size=(0.006, 0.014), seed=int(t * 100), spread=0.6, up=1.0, ground_z=0.0)
     s.touch = ("pine:", "ground flames:", "ridge fire:", "pyro cloud:pyro cloud", "beater:", "debris:", "rock:", "shrub:")
-    s.act([(0.02, "look", near), (0.04, "face", "determined"), (0.6, "look", "lens"), (0.66, "face", "alarmed"), (0.84, "face", "worried")])
+    s.act([(0.02, "look", near), (0.04, "face", "determined"), (0.6, "look", "lens"), (0.62, "turn", 0), (0.66, "alarmed"), (0.84, "face", "worried")])
     s.happens("on a burnt pine ridge at night he beats out the small flames at his feet with a fire beater, while behind him a huge forest fire shoots its smoke straight up and a giant white thundercloud boils up over it, lit orange from below",
               _meshes(bt), 0.1, 0.9, moves=_meshes(bt))
     return s.done()
@@ -189,7 +189,7 @@ def shot2():
         s.debris(Vector((fp.x, fp.y, 0.3)), 18, t + 0.01, ember, speed=1.4 + 0.3 * k, size=(0.008, 0.016), seed=30 + k, spread=0.5, up=2.5, ground_z=0.0)
     s._caused = getattr(s, "_caused", set()) | {o.name for o in col}
     s.touch = ("pine:", "rock:", "charred log:", "hearth stone:", "pine log:", "hearth fire:", "smoke column:", "leaf blower:", "debris:", "ember spark:")
-    s.act([(0.02, "look", Vector((fp.x, fp.y, 0.2))), (0.04, "face", "determined"), (0.5, "look", Vector((fp.x, fp.y, 3.0))), (0.54, "face", "surprised"), (0.84, "look", "lens"), (0.86, "face", "worried")])
+    s.act([(0.02, "look", Vector((fp.x, fp.y, 0.2))), (0.04, "face", "determined"), (0.5, "look", Vector((fp.x, fp.y, 3.0))), (0.54, "surprised"), (0.82, "turn", 0), (0.84, "look", "lens"), (0.86, "face", "worried")])
     s.happens("in a burnt pine clearing at dusk he blasts a leaf blower into a log fire, and with every blast the fire roars, sparks fly and the smoke punches straight up out of it in a narrow dark column, higher each time, out of the top of the frame",
               col, pumps[0] - 0.06, 0.9, moves=_meshes(bl))
     return s.done()
@@ -252,8 +252,8 @@ def shot3():
     ice = _mat("ice glint", "#E8F6FF", rough=0.05, emit=2.5)
     for k, t in enumerate((0.35, 0.5, 0.65)):
         s.debris(b1.lerp(b0, 0.3 + 0.2 * k), 30, t, ice, speed=0.6, size=(0.01, 0.025), seed=20 + k, spread=1.5, up=0.4, ground_z=-5.0)
-    s.touch = ("winch:", "weather balloon:", "balloon line:", "summit rock:", "far peak:", "near stone:", "ice cloud:ice cloud", "debris:", "rock:")
-    s.act([(0.02, "look", drum), (0.04, "face", "determined"), (0.4, "look", bal), (0.5, "face", "surprised"), (0.82, "look", "lens"), (0.86, "face", "worried")])
+    s.touch = ("winch:", "weather balloon:", "balloon line:", "summit rock:", "far peak:", "near stone:", "ice cloud:ice cloud", "ice cloud:far peak", "winch drum:winch stand", "debris:", "rock:")
+    s.act([(0.02, "look", drum), (0.04, "face", "determined"), (0.4, "look", bal), (0.5, "face", "surprised"), (0.78, "turn", 0, 1.0), (0.82, "look", "lens"), (0.86, "face", "worried")])
     s.happens("on a frozen mountain summit in bright sun he cranks a red winch and a white weather balloon climbs on its line up into a column of rising steam, which sparkles into ice as a giant white thundercloud towers up over him",
               _meshes(drum) + _meshes(bal), t0, 0.9, moves=_meshes(drum) + _meshes(bal))
     return s.done()
@@ -292,6 +292,8 @@ def shot4():
         keys = [(0.0, 0.0), (t + 0.02, 0.0), (t + 0.15, 1.0), (1.0, 1.0)] if k != 2 else [(0.0, 0.0), (t + 0.02, 0.0), (t + 0.15, 1.0), (t_throw + 0.02, 1.0), (t_throw + 0.12, 0.25), (1.0, 0.2)]
         FX.fire(base=tuple(p), w=0.8, h=0.7, smoke=1.6, seed=6.0 + k, keys=[(s.T(a), b) for a, b in keys], name=f"new fire {k}", brightness=10.0)
         if k == 2: s.shake(t + 0.01, amp=0.03, dur=0.35)
+    # he turns to us at the end, keyed FIRST, so the shovel's last rest is where his hand is once he has turned
+    s.act([(0.86, "turn", 0, 0.9)])
     # the shovel: blade into the earth at his feet, up, and the load thrown onto the near fire
     sh = _E("shovel")
     K.cyl("shovel shaft", (0, 0, 0.22), 0.011, 0.5, _mat("shovel shaft", "#9A7A50", rough=0.6), v=10, parent=sh)
@@ -302,9 +304,10 @@ def shot4():
     rest = s.hand_point("R", (0.4, 0.85, -0.4), 0.0); dig = s.hand_point("R", (0.6, 0.8, -0.5), 0.0)
     lift = s.hand_point("R", (0.4, 0.9, -0.1), 0.0); throw = s.hand_point("R", (0.75, 0.8, -0.05), 0.0)
     ground = Vector((dig.x + 0.25, dig.y - 0.1, 0.02))
-    s.handle(sh, [(0.0, rest), (0.46, rest), (0.54, dig), (0.6, lift), (t_throw, throw), (0.82, rest), (1.0, rest)], side="R", back=None, both=False, under=0.0, lead=0.3)
+    rest_end = s.hand_point("R", (0.4, 0.85, -0.4), 1.0)
+    s.handle(sh, [(0.0, rest), (0.46, rest), (0.54, dig), (0.6, lift), (t_throw, throw), (0.82, rest), (0.86, rest), (1.0, rest_end)], side="R", back=None, both=False, under=0.0, lead=0.3)
     r0 = aim(rest, rest + Vector((0.1, 0, -1.0)))
-    _key(sh, "rotation_euler", [(0.0, r0), (0.46, r0), (0.54, aim(dig, ground)), (0.6, aim(lift, lift + Vector((0.4, 0.1, -0.15)))), (t_throw, aim(throw, near + Vector((0, 0, 0.5)))), (0.82, r0), (1.0, r0)], s)
+    _key(sh, "rotation_euler", [(0.0, r0), (0.46, r0), (0.54, aim(dig, ground)), (0.6, aim(lift, lift + Vector((0.4, 0.1, -0.15)))), (t_throw, aim(throw, near + Vector((0, 0, 0.5)))), (0.82, r0), (0.86, r0), (1.0, aim(rest_end, rest_end + Vector((0.1, 0, -1.0))))], s)
     _key(load, "scale", [(0.0, (0.0001,) * 3), (0.54, (0.0001,) * 3), (0.57, (1, 0.7, 0.6)), (t_throw, (1, 0.7, 0.6)), (t_throw + 0.01, (0.0001,) * 3), (1.0, (0.0001,) * 3)], s)
     s.sc.frame_set(D._F(s.T(t_throw))); bpy.context.view_layer.update()
     blade = sh.matrix_world @ Vector((0, 0, 0.5))
@@ -321,7 +324,7 @@ def shot4():
         s._caused = getattr(s, "_caused", set()) | {o.name}
     s.sc.frame_set(1)
     s.touch = ("wheat:", "field bolt:", "new fire:", "debris:", "storm anvil:", "far tree:", "pine:", "shovel:", "thrown earth:")
-    s.act([(0.02, "look", hits[0][0]), (0.04, "face", "worried"), (0.24, "look", hits[1][0]), (0.4, "look", near), (0.41, "face", "alarmed"), (0.5, "face", "determined"),
+    s.act([(0.02, "look", hits[0][0]), (0.04, "face", "worried"), (0.24, "look", hits[1][0]), (0.4, "look", near), (0.41, "alarmed"), (0.5, "face", "determined"),
            (0.86, "look", hits[3][0]), (0.88, "face", "alarmed")])
     s.happens("in a golden wheat field at dawn bolt after bolt of lightning cracks down into the wheat ahead and a new fire springs up where each one lands; he throws a shovel of earth onto the nearest and another bolt lands behind it",
               _meshes(sh) + [bpy.data.objects[n] for k in range(4) for n in bpy.data.objects.keys() if n.startswith(f"field bolt {k}")][:1], 0.06, 0.92, moves=_meshes(sh))
@@ -335,21 +338,21 @@ def shot5():
     s = D.Shot(globals(), "gironde_village_evacuation_night"); s.sky("night", sun_az=-30)
     s.hero(u=0.24, height=0.38, face_v=0.5, cam_h=0.85, yaw=24)
     FX.ground("lawn", area=(-16, 16, -6, 40), relief=0.03)
-    for k, (u, d, yaw) in enumerate(((1.05, 8.0, 20), (-0.15, 11.0, -15), (0.5, 14.0, 5))):
+    for k, (u, d, yaw) in enumerate(((1.3, 14.0, 20), (-0.15, 11.0, -15), (0.5, 15.0, 5))):
         FX.house(f"village house {k}", loc=tuple(s.at(u, d)), yaw=yaw, seed=k + 3, lit=(0, 1))
     fp = s.at(0.7, 34.0)
     tower(s, "glowing storm", (fp.x, fp.y, 3.0), 16.0, 6.0, 0.0, 0.5, seed=11, m=SK.cloud_mat("glowing storm", a="#8A5A40", b="#E8B080"))
     FX.glow_light((fp.x, fp.y - 6.0, 6.0), power=40000, col=(1.0, 0.5, 0.2), r=4.0, name="storm underglow")
     s.glow(Vector((-0.8, -1.4, 1.6)), power=40, col=(0.7, 0.8, 1.0), r=0.5, name="moon fill on him")
-    for u, d in ((0.15, 4.5), (0.9, 10.0)): s.model("street_lamp_01", at=tuple(s.at(u, d)), yaw=0)
-    for u, d in ((0.15, 4.5), (0.9, 10.0)):
+    for u, d in ((-0.05, 3.4), (0.9, 10.0)): s.model("street_lamp_01", at=tuple(s.at(u, d)), yaw=0)
+    for u, d in ((-0.05, 3.4), (0.9, 10.0)):
         p = s.at(u, d); FX.glow_light((p.x, p.y, 2.0), power=120, col=(1.0, 0.8, 0.5), r=0.2, name="street lamp light")
-    FX.road(a=tuple(s.at(1.3, 7.5))[:2], b=tuple(s.at(-0.8, 5.0))[:2], width=1.6, line=True, seed=2)
+    FX.road(a=tuple(s.at(1.4, 6.6))[:2], b=tuple(s.at(-0.8, 5.0))[:2], width=1.6, line=True, seed=2)
     FX.glow_light((fp.x, fp.y - 4.0, 4.0), power=60000, col=(1.0, 0.45, 0.15), r=4.0, flickers=True, seed=3, name="fire on the horizon")
     for k, (u, d, h) in enumerate(((-0.3, 18.0, 10.0), (-0.05, 20.0, 11.5), (0.15, 22.0, 12.0), (0.3, 19.0, 10.5), (0.45, 24.0, 11.0), (0.6, 19.0, 8.5), (1.2, 21.0, 10.0), (1.45, 17.0, 9.0))):
         pine(f"far pine tall {k}", s.at(u, d), h, seed=50 + k)
-    FX.rocks(n=14, area=(-3, 4, 0.8, 8), size=(0.1, 0.35), seed=12, tint="#6A6660")
-    for k, (u, d) in enumerate(((0.0, 2.5), (-0.2, 5.0), (0.4, 6.5))): s.model("shrub_0%d" % (k % 3 + 1), at=tuple(s.at(u, d)), yaw=k * 70, scale=0.7)
+    FX.rocks(n=14, area=(-3, 4, 0.8, 3.5), size=(0.1, 0.35), seed=12, tint="#6A6660")
+    for k, (u, d) in enumerate(((0.0, 2.5), (-0.4, 7.5), (0.4, 8.5))): s.model("shrub_0%d" % (k % 3 + 1), at=tuple(s.at(u, d)), yaw=k * 70, scale=0.7)
     # the woodshed out to his right: plank walls, a sloped roof that catches as the embers land
     sp = s.at(0.8, 2.9); planks = FX.ph_mat("weathered_planks", scale=0.6, tint="#8A6A4C", name="shed planks", bump=1.0)
     K.box("woodshed wall", (sp.x, sp.y, 0.32), (0.9, 0.6, 0.64), planks, bev=0.01)
@@ -386,14 +389,14 @@ def shot5():
     s.sc.frame_set(1)
     FX.steam(base=tuple(target), w=0.6, h=1.2, keys=[(s.T(a), b) for a, b in [(0.0, 0.0), (t_spray + 0.1, 0.0), (t_spray + 0.25, 1.0), (1.0, 0.8)]], seed=2.0, name="hissing steam")
     import fx_vehicles as V
-    c0 = s.at(1.1, 7.2); c1 = s.at(-0.7, 5.0)
+    c0 = s.at(1.4, 6.6); c1 = s.at(-0.7, 5.0)
     car = V.car("fleeing car", loc=tuple(c0), yaw=-110, kind="hatch", col="#3A5A8C", lights=True, seed=2)
     root = car["root"] if isinstance(car, dict) else car
     s.move(root, [(0.0, tuple(c0), None), (0.3, tuple(c0), None), (1.0, tuple(c1), None)], ease=True, by="machine")
     s.touch = ("village house:", "fleeing car:", "glowing storm:glowing storm", "far pine:", "pine:", "street_lamp:", "road:", "rock:", "shrub:", "woodshed:", "shed roof fire:",
                "debris:", "hose nozzle:", "garden hose:", "hose spray:", "hissing steam:")
-    s.act([(0.02, "look", Vector((sp.x, sp.y, 2.0))), (0.04, "face", "worried"), (t_catch + 0.04, "look", target), (t_catch + 0.06, "face", "alarmed"), (0.36, "face", "determined"),
-           (0.62, "look", root), (0.66, "face", "worried"), (0.84, "look", "lens"), (0.86, "face", "alarmed")])
+    s.act([(0.02, "look", Vector((sp.x, sp.y, 2.0))), (0.04, "face", "worried"), (t_catch + 0.04, "look", target), (t_catch + 0.06, "alarmed"), (0.36, "face", "determined"),
+           (0.62, "look", root), (0.66, "face", "worried"), (0.82, "turn", 0), (0.84, "look", "lens"), (0.86, "face", "alarmed")])
     s.happens("in a village at night under a storm cloud glowing orange, embers rain down and the woodshed roof catches fire; he sprays it with the garden hose while a car packed to flee drives out behind him",
               _meshes(nozzle), t_catch, 0.95, moves=_meshes(nozzle))
     return s.done()

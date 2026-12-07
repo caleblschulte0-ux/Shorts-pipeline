@@ -191,7 +191,7 @@ jobs:
           SHOT: ${{ matrix.shot }}
         run: |
           cd tools/data3d/store
-          NARR="$GITHUB_WORKSPACE/narr/narration.json" python -I shots.py "$RUNNER_TEMP/phys" 6 30 2>&1 | grep -E "^(PHYSICAL|ANATOMY|CLIPPING|PROPS|TWITCH shot [0-9]+:|FLUID|REACH|STEADY|FLOAT|Traceback|[A-Za-z]*Error)" ; rc=${PIPESTATUS[0]}
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" python -I shots.py "$RUNNER_TEMP/phys" 6 30 2>&1 | grep -E "^(PHYSICAL|ANATOMY|FIT|BODY|CLIPPING|PROPS|TWITCH shot [0-9]+:|FLUID|REACH|STEADY|FLOAT|Traceback|[A-Za-z]*Error)" ; rc=${PIPESTATUS[0]}
           [ "$rc" = 0 ] || { echo "::error::shot ${{ matrix.shot }} fails the physical gate (exit $rc): fix the shot, never the gate"; exit 1; }
 
   frames:

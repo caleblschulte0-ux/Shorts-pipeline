@@ -124,6 +124,8 @@ def check(data, nf, step=3, name="shot", grips=()):
     return not fails
 
 
+import re
+_FIRE = re.compile(r'\bfire( \d+)?(\.\d+)?$')   # an FX.fire gas volume ("hearth fire", "new fire 2"): its box is not a body
 PROP_DEPTH = 0.015     # metres: a prop resting on another grazes it; one passing THROUGH sinks deeper than this
 PROP_GRACE = 1         # sampled frames: one sampled frame is a contact, two is a thing going through a thing
 
@@ -143,14 +145,17 @@ def props(data, nf, step=4, name="shot", allow=()):
     sc = bpy.context.scene
     mine = set(_data_parts(data)) | {data.arm}
     cand = [o for o in bpy.context.scene.objects if o.type == 'MESH' and not o.hide_render and o not in mine and o.parent != data.arm
-            and not o.name.startswith(SKIP) and not any(w in o.name.lower() for w in FX)]
+            and not o.name.startswith(SKIP) and not any(w in o.name.lower() for w in FX) and not _FIRE.search(o.name.lower())]
     samples = sorted({1, nf} | set(range(1, nf + 1, max(1, nf // 8))))
     pose = {}
     for f in samples:
         sc.frame_set(f); bpy.context.view_layer.update()
         for o in cand: pose.setdefault(o, []).append(o.matrix_world.copy())
     moving = [o for o in cand if any(max(abs(a - b) for ra, rb in zip(m, pose[o][0]) for a, b in zip(ra, rb)) > 1e-4 for m in pose[o][1:])]
-    pairs = [tuple(p.split(":")) for p in allow]
+    pairs = [tuple(p.split(":")) for p in allow if all(x.strip() for x in p.split(":")[:2]) and ":" in p]
+    # an entry with an empty side ("stump:") used to match EVERY name ("" is in any string), so a story's touch list of
+    # bare names switched this check off for each of them: tickmeat's plate fell through its stump with PROPS=OK
+    # (2026-12-07). A pair names BOTH things it lets meet.
     bad, worst = {}, {}
     for f in range(1, nf + 1, step):
         sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
