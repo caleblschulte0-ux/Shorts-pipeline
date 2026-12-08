@@ -5664,7 +5664,7 @@
         "https://www.twitch.tv/ohnepixel/clip/RelatedComfortableBillPartyTime-iwOeTC82RSBb_jVO"
       ],
       "published_versions": [],
-      "last_updated": "2026-12-06"
+      "last_updated": "2026-12-08"
     },
     "kaicenat-about-cenat-2026w46": {
       "event_id": "kaicenat-about-cenat-2026w46",
@@ -6856,6 +6856,31 @@
         "story-d8ef86d3e5ce358e"
       ],
       "last_updated": "2026-12-06"
+    },
+    "jynxzi-charact-facecam-2026w50": {
+      "event_id": "jynxzi-charact-facecam-2026w50",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "charact",
+        "facecam",
+        "find",
+        "jynxzi"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-08",
+      "known_claims": [],
+      "candidate_sources": [
+        "https://www.twitch.tv/jynxzi/clip/EvilKindChamoisFreakinStinkin-_Q6h9MGvEezIzSw0",
+        "https://www.twitch.tv/jynxzi/clip/SparklingDeliciousElephantDuDudu-7ZtEIG3eWcRoA8BV",
+        "https://www.twitch.tv/jynxzi/clip/JoyousTubularWolverineLitty-p-i72u4nXuwfzkK8",
+        "https://www.twitch.tv/jynxzi/clip/FilthyPeacefulScorpionMoreCowbell-BvNiOUveqOYx9QN0"
+      ],
+      "published_versions": [
+        "story-9c2751e886719cb7"
+      ],
+      "last_updated": "2026-12-08"
     }
   }
 }
