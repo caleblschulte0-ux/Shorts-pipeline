@@ -25858,14 +25858,32 @@
       "ts": "2026-12-08T12:34:00.825845+00:00"
     },
     "clip-20261208-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/WanderingJoyousStapleFutureMan-m4_K3X5iLQXRuY4P",
-      "story_key": null,
-      "streamer": "joe_bartolozzi",
+      "url": "https://youtube.com/shorts/O3P10NqWYVA",
       "title": "Joe Joe_Bartolozzi Told AI To Come Kill Him And Got A Red Dot On His Face",
       "kind": "twitch_clip",
-      "ts": "2026-12-08T12:37:43.223652+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-08T12:37:54.491787+00:00",
+      "uploaded_at": "2026-12-08T12:37:54.491803+00:00",
+      "publish_at": "2026-12-09T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261208-joe-joe-bartolozzi-told-ai-to-come-kill-him-and--e13c69bd",
+        "tiktok": "queued for 2026-12-09T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/WanderingJoyousStapleFutureMan-m4_K3X5iLQXRuY4P",
+      "streamer": "joe_bartolozzi",
+      "series": "chaos",
+      "hook": "Joe told AI to come kill him \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3869,
+      "banger": 0.35,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }
