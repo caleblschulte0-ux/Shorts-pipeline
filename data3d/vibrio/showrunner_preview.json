@@ -1,43 +1,42 @@
 {
-  "score": 70,
+  "score": 78,
   "verdict": "block",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
-    "mascot": 2,
+    "mascot": 3,
     "craft": 2,
     "pace": 2,
-    "payoff": 1,
+    "payoff": 2,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: In seg1:mid and seg1:end Data stands beside the THEN/NOW tanks and reacts while the bloom grows by itself. In seg2:start through seg2:end he holds a small card and watches the bather. He causes nothing in either beat.",
-    "unreadable: The right-hand signs are cut off by the frame edge: 'CAPE COD' is clipped and 'AUG 202' is missing its last digit in hook@0.3 and seg2:start/mid/end."
+    "unreadable: At hook@0.3 and hook@0.8 the title 'FLESH-EATING BACTERIA IN THE WATER' sits on top of the 'NO SWIMMING WITH CUTS' sign, so the sign reads as garbled 'NO SWIMMING / WITH CU...'. The map labels at hook@1.5 ('LOUISIANA', 'CAPE COD') are also tiny at phone size."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are consistent 3D renders on the topic: beach, bather, coastline map, tanks (hook@0.3, seg1:mid, payoff@-1.8)."
+      "evidence": "Every frame is the channel's own lit 3D world: a beach, a map with grave markers (hook@1.5), a boat deck (seg0), tanks (seg1) and Cape Cod (seg2). No stock or AI cutouts."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "In seg1:mid and seg1:end Data stands beside the THEN/NOW tanks and reacts while the bloom grows by itself. In seg2:start through seg2:end he holds a small card and watches the bather. He causes nothing in either beat."
+      "present": false,
+      "evidence": "In seg0:start to seg0:end Data holds a pot on a pole to the man's cut leg and the infection spreads and darkens around the wound, so he causes the action. seg1 is weaker: he stands next to the tanks while the bloom grows by itself (seg1:mid to seg1:end)."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "'1 IN 5' is on a lifeguard tower over a row of bathers, and a red X lands on one (payoff@-0.4). It is not a bare card."
+      "evidence": "The '1 IN 5' sign (payoff@-1.8) is shown by a red X striking one of five swimmers (payoff@-0.4), and the five deaths are five graves on the map (hook@1.5). Neither is a bare number."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The measured longest static stretch is 0s and the infection spreads on the leg across seg2:start to seg2:end. But seg2 repeats the hook@0.3 set almost exactly."
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4. Something changes in every segment: the wound spreads, the bloom grows, the leg infects."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Frames are full-bleed scenes with no black areas, dark_fraction 0.0. The lower third of seg1 and the payoff is empty dirt ground, though."
+      "evidence": "dark_fraction is 0.0. Every shot fills the frame with ground, a set and sky."
     },
     "unreadable": {
       "present": true,
-      "evidence": "The right-hand signs are cut off by the frame edge: 'CAPE COD' is clipped and 'AUG 202' is missing its last digit in hook@0.3 and seg2:start/mid/end."
+      "evidence": "At hook@0.3 and hook@0.8 the title 'FLESH-EATING BACTERIA IN THE WATER' sits on top of the 'NO SWIMMING WITH CUTS' sign, so the sign reads as garbled 'NO SWIMMING / WITH CU...'. The map labels at hook@1.5 ('LOUISIANA', 'CAPE COD') are also tiny at phone size."
     }
   },
   "motion": {
@@ -48,71 +47,68 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.192,
-    "effective_fps": 19.4,
-    "max_dup_run": 21,
+    "duplicate_ratio": 0.203,
+    "effective_fps": 19.1,
+    "max_dup_run": 12,
     "measured": true,
-    "frozen_ratio": 0.01,
-    "frozen_fps": 23.8,
+    "frozen_ratio": 0.015,
+    "frozen_fps": 23.6,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 3.33,
+    "held_s": 3.29,
     "max_dup_at_s": 19.75,
     "duration_s": 30.25
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg2",
-    "index": 2,
-    "failure_class": "decorative_mascot",
-    "visible_evidence": "seg2:start to seg2:end reuse the hook@0.3 Cape Cod set nearly shot for shot. Data stands holding a small card while orange lumps appear on the bather's leg, and the 'CAPE COD' / 'AUG 202' signs are clipped by the right edge.",
-    "root_cause": "The beat was laid onto the hook's existing set, with Data placed as an onlooker and the date sign positioned partly out of frame.",
-    "repair_goal": "Give seg2 its own shot of the bather wading into the Cape Cod surf with a visible cut, the green bacteria reaching the wound. Make Data the cause in the scene (for example, him pushing a thermometer flag up the coast from Louisiana to Cape Cod). Bring both signs fully inside the frame so 'AUG 2025' reads in full."
+    "id": "hook",
+    "index": 0,
+    "failure_class": "unreadable",
+    "visible_evidence": "At hook@0.3 and hook@0.8 the title plate is drawn over the in-scene 'NO SWIMMING WITH CUTS' sign, so both texts are muddled. The map shot at hook@1.5 has small labels and a tiny grave row in a corner, with the title plate covering the top third.",
+    "root_cause": "The opening scene puts its own lettered sign and its key map at the same height as the persistent hook title plate. Nothing keeps the scene's text clear of the plate.",
+    "repair_goal": "Move or lower the 'NO SWIMMING WITH CUTS' sign below the title plate, or remove its text from the hook shot, so no scene lettering sits under the title. On the map shot, enlarge the five graves and the Louisiana-to-Cape Cod route so it reads at phone size without small labels."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 2,
-      "note": "Bacteria glow on a cut leg and the flesh around it darkens, so the subject is the picture. Data's pot-on-a-stick prop is unclear."
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Data dips the pot into the water and pours it onto the man's cut leg, and the wound spreads and blackens. The picture is made of the claim itself: it gets in through a cut and eats the flesh."
     },
     {
       "id": "seg1",
       "kind": "machine",
       "bespoke": 1,
       "proves_claim": 2,
-      "note": "Two THEN/NOW tanks where only the warm one blooms. It is a generic two-vessel comparison, and Data does not heat the water."
+      "note": "Two tanks labelled THEN and NOW, with a bloom growing in the warm one. It is a generic before/after comparison, and Data stands beside it instead of heating it."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "The infection grows on the Cape Cod bather, but the set repeats the hook and nothing shows the bacteria moving north."
+      "proves_claim": 2,
+      "note": "A Cape Cod lighthouse, a swimmer whose leg becomes infected, and a signpost reading CAPE COD, MA / AUG 2025. The signpost carries the place and date. Data only holds a small card."
     }
   ],
-  "one_line": "A clear, on-topic story with good 3D sets, but Data watches instead of acting in two of three beats, seg2 re-uses the hook set, and the date sign is cropped off the frame.",
+  "one_line": "Strong 3D story, and seg0 (Data pouring infected water on the cut) is a real bit, but in the hook the title plate is printed over the in-scene sign, and seg1 is a generic two-tank comparison with Data standing by.",
   "problems": [
-    "seg1: Data stands beside the THEN/NOW tanks and does nothing to warm the water or start the bloom.",
-    "seg2: the set is a near copy of the hook@0.3 set, and Data only holds a card.",
-    "The 'CAPE COD' and 'AUG 202' signs are cut off by the right frame edge in the hook and seg2.",
-    "The 'creeping north' claim is never shown as movement up the coast after the hook map.",
-    "Payoff: '1 IN 5' sits above only four clearly visible bathers, so the count is muddy, and the bottom half of the frame is empty dirt.",
-    "seg0: the pot-on-a-stick prop Data holds toward the leg has no clear meaning."
+    "hook@0.3 and hook@0.8: the title plate covers the 'NO SWIMMING WITH CUTS' sign, so the two texts overlap and become garbled.",
+    "hook@1.5: the map's five graves and its labels are small and pushed into a corner under the title plate.",
+    "seg1: the THEN/NOW tanks are a stock comparison. Data stands beside them and the bloom grows by itself, so he does not cause the warming.",
+    "seg2: Data holds a small card with no action. The infection happens on its own behind him."
   ],
   "fixes": [
-    "seg1: have Data turn a heater dial or pour warm water into the NOW tank so the bloom follows his action.",
-    "seg2: build a new shot of the bacteria creeping up a coastline to Cape Cod, with Data pushing a marker north.",
-    "Move the place and date signs fully inside the frame so 'AUG 2025' is readable.",
-    "Payoff: show five distinct bathers with one X'd out, and frame them lower to fill the ground.",
-    "seg0: replace the pot prop with a magnifying glass or swab so Data's action matches 'slips in through a cut'."
+    "Move the hook sign out from under the title band, or drop its lettering in the hook.",
+    "Enlarge the map's graves and the route north so the threat reads at a glance.",
+    "In seg1, have Data heat the water himself (for example by turning a heater dial or pouring hot water) so the bloom grows because of what he does.",
+    "In seg2, give Data a part in the action, such as reaching to stop the swimmer from wading in."
   ],
-  "run": "48017417070",
+  "run": "48087925584",
   "best_take": {
-    "run": "48017417070",
+    "run": "48087925584",
     "verdict": "block",
-    "score": 70
+    "score": 78
   }
 }

@@ -1,16 +1,15 @@
 {
-  "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "78 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "seg1: have Data turn a heater dial or pour warm water into the NOW tank so the bloom follows his action.",
-    "seg2: build a new shot of the bacteria creeping up a coastline to Cape Cod, with Data pushing a marker north.",
-    "Move the place and date signs fully inside the frame so 'AUG 2025' is readable.",
-    "Payoff: show five distinct bathers with one X'd out, and frame them lower to fill the ground.",
-    "seg0: replace the pot prop with a magnifying glass or swab so Data's action matches 'slips in through a cut'."
+    "Move the hook sign out from under the title band, or drop its lettering in the hook.",
+    "Enlarge the map's graves and the route north so the threat reads at a glance.",
+    "In seg1, have Data heat the water himself (for example by turning a heater dial or pouring hot water) so the bloom grows because of what he does.",
+    "In seg2, give Data a part in the action, such as reaching to stop the swimmer from wading in."
   ],
   "best_take": {
-    "run": "48017417070",
+    "run": "48087925584",
     "verdict": "block",
-    "score": 70
+    "score": 78
   }
 }
