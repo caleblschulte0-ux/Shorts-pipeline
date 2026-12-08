@@ -21,13 +21,13 @@
       "n": 9,
       "median_vph": 0.01
     },
+    "argument": {
+      "n": 7,
+      "median_vph": 0.01
+    },
     "win": {
       "n": 7,
       "median_vph": 0.04
-    },
-    "argument": {
-      "n": 7,
-      "median_vph": 0.02
     },
     "rage": {
       "n": 4,
@@ -35,7 +35,7 @@
     },
     "clutch": {
       "n": 2,
-      "median_vph": 0.035
+      "median_vph": 0.03
     }
   },
   "excluded": {

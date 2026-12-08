@@ -7,10 +7,10 @@
 | extended | 12 | 0.0 |
 | wholesome | 10 | 0.05 |
 | drama | 9 | 0.01 |
+| argument | 7 | 0.01 |
 | win | 7 | 0.04 |
-| argument | 7 | 0.02 |
 | rage | 4 | 0.02 |
-| clutch | 2 | 0.035 |
+| clutch | 2 | 0.03 |
 
 Excluded from the content-mix comparison (unclassified / non-series structure):
 
