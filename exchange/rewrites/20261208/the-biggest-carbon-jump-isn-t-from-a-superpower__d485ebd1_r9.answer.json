@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r9",
+  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:27:00Z",
+  "title": "Why Carbon Growth Rankings Can Fool You",
+  "hook": "Greenland's giant percentage hides a tiny baseline and a different world story.",
+  "closing": "Growth rates need scale, or the biggest percentage can give you the wrong picture.",
+  "question": "Would you trust that ranking?",
+  "segments": [
+    {
+      "topic": "Carbon Emissions Growth",
+      "say": "Worldwide carbon emissions growth reached 74 percent. That broad rise is the baseline for judging national changes."
+    },
+    {
+      "topic": "Carbon Emissions Greenland",
+      "say": "Greenland ranks first at 53,909 percent. Its tiny starting base makes the percentage tower over the worldwide rise."
+    },
+    {
+      "topic": "Carbon Emissions Greenland",
+      "say": "Greenland's growth peaked at 61,982 percent. The huge swings reveal how unstable that tiny baseline is."
+    },
+    {
+      "topic": "Carbon Emissions United States",
+      "say": "United States growth is negative 7.05 percent. A large emitter can shrink while a tiny baseline wins the growth ranking."
+    }
+  ]
+}
