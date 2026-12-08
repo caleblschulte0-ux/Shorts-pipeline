@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r5",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:27:00Z",
+  "title": "India Holds One Quarter Of Rising World Hunger",
+  "hook": "World hunger reversed, and India's stalled progress helps explain why.",
+  "closing": "Restarting India's decline would move the global hunger total more than almost anywhere else.",
+  "question": "What would restart that progress?",
+  "segments": [
+    {
+      "topic": "Undernourished People Worldwide",
+      "say": "World hunger rose to 685.6 million people. Years of progress reversed."
+    },
+    {
+      "topic": "Undernourished People India",
+      "say": "India has 172.1 million undernourished people. That is roughly one quarter of the world total."
+    },
+    {
+      "topic": "Undernourished People India",
+      "say": "India's count rose to 172.1 million. Its stalled progress now weighs heavily on the worldwide reversal."
+    }
+  ]
+}
