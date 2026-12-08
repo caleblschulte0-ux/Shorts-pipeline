@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r10",
- "filed": "2026-12-08T12:28:49Z",
+ "filed": "2026-12-08T12:31:22Z",
  "status": "open",
  "channel": "explainer",
  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
@@ -205,7 +205,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: premise: brain: The pitch is vague and relies on abstract percentages without a clear, concrete surprise or stakes for the viewer"
+  "still held by the gate: thesis: seg3 ('Carbon Emissions United States') does not continue the story of the headline ('Why Carbon Growth Rankings Can Fool You') — brain: Introduces a US example that is not a consequence of the previous Greenland instability point, breaking the required log"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
