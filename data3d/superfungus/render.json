@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 771,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 776,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 25.867,
+ "bytes": 11691680,
+ "last_word_s": 24.963,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A fungus most medicines can't kill is creeping through American hospitals.",
+  "It's called Candida auris, and every single year since 2016 it has made more patients sick than the year before.",
+  "It clings to bed rails for months, and some of the cleaners hospitals use don't even hurt it.",
+  "Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it.",
+  "If someone you love is in a hospital or nursing home, would you ask how they clean the rails?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.480917
+  ],
+  [
+   4.480917,
+   10.820416999999999
+  ],
+  [
+   10.820416999999999,
+   15.292041999999999
+  ],
+  [
+   15.292041999999999,
+   21.217333999999997
+  ],
+  [
+   21.217333999999997,
+   25.083250999999997
+  ]
+ ]
+}

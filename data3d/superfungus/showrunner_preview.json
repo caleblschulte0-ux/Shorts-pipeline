@@ -1,0 +1,114 @@
+{
+  "score": 74,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "unreadable: seg2:mid: the 'OLD FUNGUS' tag is partly covered by the lamp arm. The pump-box label and the 'SWAMP-TRAINED' and '37\u00b0C' tags are too small to read at phone size. In hook@0.3 the 'C. AU...' sign is cut off behind Data's head."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are consistent in-house 3D scenes tied to the story: fungus on the bed rail (hook@1.5), tubes filling (seg0:mid), a spray bottle against the fungus (seg1:mid), a swamp with a heat lamp (seg2:mid)."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data causes each change: he presses the pump that fills the tubes (seg0:start), sprays the fungus that survives (seg1:mid), presses the heater button (seg2:start) and holds the bleach at the rail (payoff@-1.8)."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background. The growth is shown as tubes rising year by year (seg0:end), and survival is shown as fungus outlasting JAN to JUL (seg1:end)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. Each segment changes between its start, mid and end frames (tubes rise, the calendar flips, the lamp arm swings)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "The frames are full-bleed scenes with no dark areas (dark_fraction 0.0). The swamp, hospital room and lab wall fill the frame."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "seg2:mid: the 'OLD FUNGUS' tag is partly covered by the lamp arm. The pump-box label and the 'SWAMP-TRAINED' and '37\u00b0C' tags are too small to read at phone size. In hook@0.3 the 'C. AU...' sign is cut off behind Data's head."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 78
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.16,
+    "effective_fps": 20.2,
+    "max_dup_run": 7,
+    "measured": true,
+    "frozen_ratio": 0.027,
+    "frozen_fps": 23.3,
+    "max_frozen_run": 6,
+    "judder_ratio": 0.003,
+    "judder_fps": 23.9,
+    "held_s": 1.33,
+    "max_dup_at_s": 5.79,
+    "duration_s": 25.88
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "unreadable",
+    "visible_evidence": "seg2:mid: the lamp arm covers the 'OLD FUNGUS' tag, the button-box label is illegible, and 'SWAMP-TRAINED' and '37\u00b0C' are tiny tags in the far plane. The contrast between the old fungus dying and the swamp-trained fungus surviving under the heat is hard to read at a glance.",
+    "root_cause": "The scene relies on small text tags to say which fungus is which, and the moving lamp arm passes over one of them. The two fungi are small, sit in the background and look alike in shape.",
+    "repair_goal": "Drop the small tags. Put the two fungi side by side in the foreground under a large body-heat lamp. The old fungus should visibly shrivel and vanish, and the swamp fungus should keep growing as Data turns up the heat. If a thermometer reading is kept, make it one big number that nothing passes over."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 2,
+      "note": "Glass tubes filling from a pump read as a bar chart. Rising every year is clear, but nothing in it is made of the fungus."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 3,
+      "note": "The fungus on the bed rail shrugs off the spray while the calendar runs JAN to JUL, so 'months' and 'cleaners don't hurt it' read without any words."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A heat lamp over two fungi in a swamp is a good idea, but the contrast depends on tiny tags and the survivor is not clearly marked."
+    }
+  ],
+  "one_line": "A solid causal story with Data driving every beat, but the swamp-heat beat leans on tiny, partly covered tags, and the closing is a static bleach handoff with no visual payoff.",
+  "problems": [
+    "seg2: 'OLD FUNGUS' tag partly covered by the lamp arm; pump-box label, 'SWAMP-TRAINED' and '37\u00b0C' too small to read on a phone",
+    "hook@0.3: the 'C. AU...' sign is cut off behind Data's head",
+    "seg0: the tubes are a stock bar chart with no fungus in them",
+    "closing (payoff@-1.8, payoff@-0.4): nearly identical frames of Data holding bleach at the rail; no visual resolution of the threat"
+  ],
+  "fixes": [
+    "seg2: remove the text tags and show the old fungus dying and the swamp fungus thriving in the foreground under one large heat source Data controls",
+    "hook: move Data or the sign so 'CANDIDA AURIS' is never covered",
+    "seg0: fill the tubes with fungus colonies, or show the fungus spreading bed to bed, instead of plain liquid columns",
+    "closing: give Data an action, such as wiping the rail and showing the fungus survive, so the question lands on something visible"
+  ],
+  "run": "47979574857",
+  "best_take": {
+    "run": "47979574857",
+    "verdict": "block",
+    "score": 74
+  }
+}

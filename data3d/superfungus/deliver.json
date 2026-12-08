@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "fixes": [
+    "seg2: remove the text tags and show the old fungus dying and the swamp fungus thriving in the foreground under one large heat source Data controls",
+    "hook: move Data or the sign so 'CANDIDA AURIS' is never covered",
+    "seg0: fill the tubes with fungus colonies, or show the fungus spreading bed to bed, instead of plain liquid columns",
+    "closing: give Data an action, such as wiping the rail and showing the fungus survive, so the question lands on something visible"
+  ],
+  "best_take": {
+    "run": "47979574857",
+    "verdict": "block",
+    "score": 74
+  }
+}
