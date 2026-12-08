@@ -1,16 +1,15 @@
 {
   "deliver": false,
-  "why": "57 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Make Data the cause in every beat: he pumps a bellows that visibly drives the fire hotter and the smoke higher (seg0), cranks the column up into the cloud (seg1), and gets chased or ducks as the lightning hits the field (seg2).",
-    "Redraw seg1 in the fire world: the smoke chimney from the burning field rises and tops out into a dark anvil thundercloud, with no snowfield and no balloon.",
-    "Give the hook its own shot: a towering smoke column already crowned with a thundercloud above the flames, so the opening does not show seg2's lightning first.",
-    "Make the payoff move: fire spots leap from the sky onto village roofs and figures run, with Data fleeing or hauling a hose instead of standing still.",
-    "Scale up the seg0 fire to a field or forest blaze under a heat-wave sky."
+    "Give Data an agent act in each beat: pump a bellows so the smoke shoots up in seg0, and in seg2 let him run with a water bucket that is useless against the lightning strikes.",
+    "Frame the seg0 smoke column so it rises straight out of the flames like a chimney.",
+    "Open the hook on the finished thundercloud towering over the fire, using the flash-forward.",
+    "Make the closing a village with people or cars fleeing as embers fall from the sky, and bring the new fires in seg2 into the foreground."
   ],
   "best_take": {
-    "run": "47881891004",
+    "run": "47962283389",
     "verdict": "block",
-    "score": 57
+    "score": 61
   }
 }

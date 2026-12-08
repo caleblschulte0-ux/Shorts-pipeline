@@ -1,42 +1,42 @@
 {
-  "score": 57,
+  "score": 61,
   "verdict": "block",
   "dimensions": {
-    "hook": 3,
-    "data_demo": 2,
+    "hook": 2,
+    "data_demo": 3,
     "mascot": 1,
     "craft": 2,
-    "pace": 1,
+    "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: Data stands in the same left-foreground spot holding a prop in every scene and never moves or performs. seg0:start-end: he holds an orange box toward the campfire while the smoke rises by itself. seg1:start-end: his hand rests on a plunger post while the cloud grows. seg2:start-end: he holds a stick while the lightning strikes on its own. payoff@-1.8/-0.4: he just stands in front of the firestorm."
+    "decorative_mascot: Data never causes anything. In seg0:start-end he stands still holding an orange box while the fire and smoke grow without him. In seg1 he holds a thin pointer at a post while the cloud builds behind him. In seg2 he leans on a stick while lightning strikes the field, and at payoff@-0.4 he stands facing the camera."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are one consistent 3D world (wheat field, campfire, cloud column, village); no stock or AI photos and no garbled cutouts."
+      "evidence": "All frames are one consistent 3D world of pines, fire, a smoke column, a wheat field and a farmhouse. No stock or AI cutouts appear (hook@0.3 through payoff@-0.4)."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "Data stands in the same left-foreground spot holding a prop in every scene and never moves or performs. seg0:start-end: he holds an orange box toward the campfire while the smoke rises by itself. seg1:start-end: his hand rests on a plunger post while the cloud grows. seg2:start-end: he holds a stick while the lightning strikes on its own. payoff@-1.8/-0.4: he just stands in front of the firestorm."
+      "evidence": "Data never causes anything. In seg0:start-end he stands still holding an orange box while the fire and smoke grow without him. In seg1 he holds a thin pointer at a post while the cloud builds behind him. In seg2 he leans on a stick while lightning strikes the field, and at payoff@-0.4 he stands facing the camera."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a background. Each beat is a staged scene: the smoke chimney (seg0), the cloud piling up (seg1) and the lightning lighting fires (seg2)."
+      "evidence": "There are no number cards. Every beat is a scene: the smoke column in seg0, the pyrocumulus building in seg1:mid/end, and the lightning igniting the field in seg2:mid."
     },
     "dead_air": {
       "present": false,
-      "evidence": "The measured longest_static_s is 0.0, and each scene has motion: the smoke column grows from seg0:start to seg0:end, the cloud swells across seg1, and the lightning strikes and spreads fire across seg2."
+      "evidence": "Measured longest_static_s is 0.0. The smoke rises in seg0, the cloud grows in seg1, and lightning and fires move in seg2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "The frames are filled with sky, trees, ground and props; dark_fraction is 0.0. The storm cloud at the top of seg2 is a dark mass, but it is part of the scene."
+      "evidence": "dark_fraction is 0.0. Every frame is filled with trees, ground and sky."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The hook title 'THIS FIRE MADE ITS OWN STORM' and the captions ('A GIANT THUNDERCLOUD', 'ITS LIGHTNING HIT') are white with a black outline and readable at phone size. The lightning bolt crosses the title in hook@0.3, but the title stays legible."
+      "evidence": "The hook title and the caption words are white with a black outline and read clearly at phone size (hook@0.3, seg1:mid, seg2:start)."
     }
   },
   "motion": {
@@ -47,70 +47,69 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.072,
-    "effective_fps": 22.3,
-    "max_dup_run": 6,
+    "duplicate_ratio": 0.03,
+    "effective_fps": 23.3,
+    "max_dup_run": 4,
     "measured": true,
     "frozen_ratio": 0.005,
     "frozen_fps": 23.9,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.38,
-    "max_dup_at_s": 15.0,
+    "held_s": 0.0,
+    "max_dup_at_s": 26.5,
     "duration_s": 26.67
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg1",
-    "index": 1,
-    "failure_class": "story_mismatch_setting",
-    "visible_evidence": "seg1:start-end shows a white, snowy ground with black boulders, a blue daytime sky and a white weather balloon on a string from a plunger post. A white cloud column grows in the background, but no fire, smoke or flames appear anywhere, even though the narration says 'over the flames'.",
-    "root_cause": "The scene shows 'water froze' with a literal snowfield and a balloon instead of a smoke column freezing into a thundercloud above the fire. It breaks continuity with the seg0 campfire and the seg2 burning field, and Data's plunger does not visibly drive anything.",
-    "repair_goal": "Keep the seg0 fire world. Show the smoke chimney rising from the burning field and topping out into an anvil-shaped thundercloud that grows dark and heavy, with ice glinting inside it. Have Data actively cause it, for example cranking a lever that visibly pumps the smoke column higher until the cloud mushrooms over the flames."
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "From seg0:start to seg0:end Data holds an orange box in the same pose beside a campfire-sized blaze. A puffy smoke column slides in from the top-right edge, so it never reads as smoke shooting straight up like a chimney.",
+    "root_cause": "Data's act isn't tied to the beat's verb, which is the heat driving the smoke upward. The smoke enters from off-frame instead of rising from the fire, so the chimney effect is never shown.",
+    "repair_goal": "Show the chimney: Data works a bellows or stokes the fire, and with each push a tall, narrow smoke column shoots straight up out of the flames into the sky, framed so the whole column rises within the shot."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 2,
-      "note": "A smoke column rising straight up from the fire like a chimney fits the line, but it is a small campfire, not a heat-wave wildfire, and Data's orange box does nothing visible."
+      "proves_claim": 1,
+      "note": "Fire and smoke column, but the smoke drifts in from off-frame and doesn't read as a chimney rising from the heat."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 1,
-      "proves_claim": 1,
-      "note": "The cloud tower grows, but over a snowfield with a weather balloon and no fire, so it reads as weather on a winter day rather than a fire making its own storm."
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A pyrocumulus visibly grows from the smoke column into an icy white cap over the flames. Strongest beat."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 3,
-      "proves_claim": 3,
-      "note": "The strongest picture: lightning from the black cloud hits the wheat field and new fires spread where it lands. You can see the twist (no rain, only new fires) without reading anything."
+      "proves_claim": 2,
+      "note": "Lightning from the black cloud strikes the wheat and starts new fires, which shows the twist, though the new fires are small and far back."
     }
   ],
-  "one_line": "The fire-lightning scene is strong, but Data stands like a statue holding props in every shot, seg1 drops the fire for a snowfield with a balloon, and the hook reuses the seg2 scene, so the story never builds visually.",
+  "one_line": "The picture tells the firestorm story well, but Data is a bystander holding props in every scene, and the closing never shows villages running.",
   "problems": [
-    "Data stands in the same left-foreground pose in all five scenes. He holds a box, a plunger or a stick but never performs an action that causes what happens (seg0, seg1, seg2, payoff).",
-    "seg1 switches to a snowy rock field with a weather balloon and no fire, which breaks the chain of cause and effect from the fire to the cloud.",
-    "The hook (hook@0.3/0.8) is the same wheat-field lightning scene as seg2:start/mid, so the opening uses up the payoff of beat 3 and the shot repeats.",
-    "The payoff (payoff@-1.8/-0.4) shows the firestorm behind a single house with no village fleeing or fire jumping, and Data stands still with a stick at his feet. 'Whole villages ran for it' is not shown.",
-    "The seg0 fire is a small campfire rather than a heat-wave wildfire, which weakens the sense of scale."
+    "seg0: Data stands still holding an orange box and does nothing to the fire. The smoke column enters from the frame edge instead of shooting up from the flames.",
+    "seg1: Data holds a pointer beside a post while the cloud builds by itself.",
+    "seg2: Data leans on a stick while lightning does all the work, and the new fires are small and in the background.",
+    "Closing: the line says whole villages ran, but the frame shows one empty house, a fire whirl and Data staring at the camera. Nobody flees and the payoff doesn't land.",
+    "Hook: the opening frame shows the fire only as a distant orange haze, with no storm cloud visible yet."
   ],
   "fixes": [
-    "Make Data the cause in every beat: he pumps a bellows that visibly drives the fire hotter and the smoke higher (seg0), cranks the column up into the cloud (seg1), and gets chased or ducks as the lightning hits the field (seg2).",
-    "Redraw seg1 in the fire world: the smoke chimney from the burning field rises and tops out into a dark anvil thundercloud, with no snowfield and no balloon.",
-    "Give the hook its own shot: a towering smoke column already crowned with a thundercloud above the flames, so the opening does not show seg2's lightning first.",
-    "Make the payoff move: fire spots leap from the sky onto village roofs and figures run, with Data fleeing or hauling a hose instead of standing still.",
-    "Scale up the seg0 fire to a field or forest blaze under a heat-wave sky."
+    "Give Data an agent act in each beat: pump a bellows so the smoke shoots up in seg0, and in seg2 let him run with a water bucket that is useless against the lightning strikes.",
+    "Frame the seg0 smoke column so it rises straight out of the flames like a chimney.",
+    "Open the hook on the finished thundercloud towering over the fire, using the flash-forward.",
+    "Make the closing a village with people or cars fleeing as embers fall from the sky, and bring the new fires in seg2 into the foreground."
   ],
-  "run": "47881891004",
+  "run": "47962283389",
   "best_take": {
-    "run": "47881891004",
+    "run": "47962283389",
     "verdict": "block",
-    "score": 57
+    "score": 61
   }
 }
