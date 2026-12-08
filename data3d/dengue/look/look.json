@@ -3,183 +3,196 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A teal cartoon scientist holding a red fly swatter stands in front of a wooden house while a man sits in a green chair and a black mosquito flies past his face and lands on his shin.",
+   "sees": "Data stands in front of a wooden house holding a small red paddle while a huge black mosquito drifts past a seated man in a blue shirt, then drops to the ground beside his leg, where a red dot appears on his knee.",
    "props": [
     {
-     "name": "Los Angeles local",
+     "name": "Los Angeles local (man at home)",
      "visible": true,
-     "reads_as": "man in a red cap and blue shirt sitting on a lawn chair",
+     "reads_as": "stiff wooden doll in a blue shirt and red cap sitting on a green chair",
      "size_reads": null
     },
     {
-     "name": "home",
-     "visible": true,
-     "reads_as": "tan wooden house with a red roof",
-     "size_reads": null
-    },
-    {
-     "name": "mosquito carrying dengue",
-     "visible": true,
-     "reads_as": "small black-and-white winged bug, about thumbnail size",
-     "size_reads": null
-    },
-    {
-     "name": "dengue illness",
+     "name": "dengue (the man getting sick)",
      "visible": false,
-     "reads_as": "not shown; the man stays calm and healthy",
+     "reads_as": "only a tiny red dot on his knee in still 4; his face and body never change",
+     "size_reads": null
+    },
+    {
+     "name": "mosquito",
+     "visible": true,
+     "reads_as": "giant black insect as wide as the man's chest, which a stranger would call a fly or an ant when it is on the ground",
+     "size_reads": null
+    },
+    {
+     "name": "home / not leaving",
+     "visible": true,
+     "reads_as": "wooden house with a palm tree",
+     "size_reads": null
+    },
+    {
+     "name": "2025",
+     "visible": false,
+     "reads_as": "not shown",
      "size_reads": null
     }
    ],
-   "he_does": "holds a red fly swatter up in the air and never swings it",
+   "he_does": "holds a red fly swatter out to the side and reacts; it never touches the mosquito",
    "problems": [
-    "The bite is shown only as a tiny bug resting on a shin in stills 3 and 4. There is no reaction, welt or flinch, so you can't tell anything happened.",
-    "Nothing shows him catching dengue: no fever, sweat, thermometer or sick face.",
-    "Nothing in the picture says Los Angeles or 2025.",
-    "Data holds a swatter that does nothing while the event happens without him.",
-    "The opening still is a calm man sitting in a chair, which won't stop a scrolling thumb in one second.",
-    "The scene is a generic house and could be anywhere, so the 'tropical disease at home' contrast never comes across.",
-    "Data's ear tips come close to the 28% line of the hook-text band, and the mosquito's first pass at face height is close to it too.",
-    "dengue illness: not visible"
+    "The bite is never shown: the mosquito floats past the man's head and then lies on the ground, and its mouth never touches his skin.",
+    "Catching dengue is not shown. The man stays calm and unchanged, and a tiny red dot on his knee is the only sign of anything.",
+    "The swatter reads as a little red flag. Data holds it and does nothing while the event happens without him.",
+    "The mosquito is the size of the man's torso, so it reads as a monster bug, not a real mosquito. It also has no white stripes.",
+    "There is no 2025 and no Los Angeles marker anywhere in frame.",
+    "The bottom third is empty grey patio. The man and the mosquito are small and pushed to the right, so the hook would not stop a thumb in one second.",
+    "When the mosquito lands on the ground (stills 3\u20134) it reads as a dead ant.",
+    "dengue (the man getting sick): not visible",
+    "2025: not visible"
    ],
-   "fix": "Open close on the man's bare forearm filling the lower half of the frame, with a fist-sized striped mosquito plunging its needle into the skin. Cut to him flushed red and sweating with a big thermometer reading 104\u00b0F, a palm tree and an 'LA 2025' mailbox beside his house. Data swings the swatter, misses and smacks the chair. Keep all faces and the mosquito below 30% of the frame height.",
+   "fix": "Frame tighter on the man's bare forearm resting on the chair arm, filling the right half of the frame below the 28% line, with an 'LA 2025' mailbox beside him. Show a hand-sized black-and-white striped mosquito land, push its needle into the skin (contact visible), and fly off. Then show the man flushing red, sweating, with a thermometer jumping in his mouth (keep it in his mouth, not a prop Data holds). Data swings the swatter and hits the mosquito a beat too late.",
    "line": "In 2025, a Los Angeles local caught tropical dengue without leaving home."
   },
   {
    "shot": 2,
-   "sees": "At dusk Data shines a small flashlight toward a field of little lit box houses behind a low wall, with a 'LOS ANGELES 2024' sign, and some windows turn orange-red.",
+   "sees": "Data stands on grass in front of a crowd of capsule-shaped people under a sign, while pink bubbles float up and the crowd turns pink one by one as the sign counts 6, 12, then 14 SICK.",
    "props": [
     {
      "name": "fourteen people",
-     "visible": false,
-     "reads_as": "no people at all, only glowing box houses",
+     "visible": true,
+     "reads_as": "crowd of smooth coloured capsules with heads, about 16 of them packed in a clump",
      "size_reads": false
     },
     {
-     "name": "Los Angeles / the year before",
+     "name": "count 14",
      "visible": true,
-     "reads_as": "small white sign reading LOS ANGELES 2024",
+     "reads_as": "white sign reading '6 SICK' \u2192 '12 SICK' \u2192 '14 SICK'",
+     "size_reads": true
+    },
+    {
+     "name": "Los Angeles / the year before (2024)",
+     "visible": true,
+     "reads_as": "tiny 'LOS ANGELES 2024' strip, too small to read on a phone",
      "size_reads": null
     },
     {
-     "name": "infection spreading",
-     "visible": true,
-     "reads_as": "some house windows changing from yellow to orange-red",
-     "size_reads": false
+     "name": "caught it the same way (mosquito bites)",
+     "visible": false,
+     "reads_as": "pink floating bubbles, not bites",
+     "size_reads": null
     }
    ],
-   "he_does": "points a flashlight beam at the ground in front of a wall",
+   "he_does": "stands to the side and reacts",
    "problems": [
-    "The number fourteen is never shown. There are no 14 people or 14 marked houses, and you can't count the red windows.",
-    "The windows changing from yellow to orange is a weak change in dim light and is easy to miss.",
-    "The frame is very dark: the bottom half is empty brown ground and the top third is empty sky.",
-    "The sign text is small and low in contrast against the dusk.",
-    "The flashlight does nothing to the event.",
-    "The houses are featureless white boxes, so the place doesn't read as Los Angeles.",
-    "fourteen people: not visible",
+    "Data only stands beside the event and does nothing.",
+    "'The same way' is not shown. There is no mosquito, and the pink bubbles read as balloons or soap bubbles, not bites.",
+    "The crowd can't be counted at a glance. About 16 overlapping figures does not read as 14, and the sick ones are not clearly separated from the healthy ones.",
+    "The 'LOS ANGELES 2024' strip is tiny, low-contrast and partly blocked by the floating bubbles.",
+    "The people are smooth featureless capsules with no surface detail.",
+    "The bottom 40% of the frame is empty lawn.",
     "fourteen people: its size does not read",
-    "infection spreading: its size does not read"
+    "caught it the same way (mosquito bites): not visible"
    ],
-   "fix": "Daylight LA street with palm trees. Fourteen little people stand in a row in the foreground, and one at a time each turns red with a big floating counter ticking 1\u219214 above them. Data slaps a large '2024' calendar page onto a board beside the row. Fill the frame with the row and drop the empty ground.",
+   "fix": "Line up 14 people in a single row of distinct figures across the middle of the frame, with a big 'LA 2024' banner above them in black on yellow. Have the shot-1 mosquito zip down the row, visibly landing on each arm in turn, and each person flips to flushed red with a big tally number popping over their head (1\u202614). Data runs along behind the row swinging the swatter and missing every time.",
    "line": "And they weren't the first. The year before, fourteen people in Los Angeles caught it the same way."
   },
   {
    "shot": 3,
-   "sees": "At a stacked-shipping-container port, Data presses a green button on a yellow post, a red crate opens to show a few mosquitoes, and a swarm of big striped mosquitoes pours out over the containers.",
+   "sees": "In a yard of stacked shipping containers, Data presses a button on a yellow post, a small red box opens, a swarm of black bugs flies out, and they end up in a palm tree.",
    "props": [
     {
      "name": "striped mosquito",
      "visible": true,
-     "reads_as": "big black-and-white striped flying bugs",
+     "reads_as": "black spiky bugs with no visible stripes, which become tiny dark specks in the palm tree in still 4",
      "size_reads": null
     },
     {
      "name": "shipped cargo",
      "visible": true,
-     "reads_as": "stacked colorful shipping containers and an open red crate",
+     "reads_as": "wall of coloured corrugated containers plus a small red cabinet",
      "size_reads": null
     },
     {
-     "name": "California (arrival)",
+     "name": "riding into California (a ship / the arrival)",
      "visible": false,
-     "reads_as": "no ship, sea, dock edge or California marker",
+     "reads_as": "no ship, no water, no travel; a 'WELCOME' sign is cut off at the right edge",
      "size_reads": null
     },
     {
-     "name": "never left",
-     "visible": false,
-     "reads_as": "swarm simply flies off frame",
+     "name": "never left (settling in)",
+     "visible": true,
+     "reads_as": "dark specks in the palm fronds, cut by the top edge",
      "size_reads": null
     }
    ],
-   "he_does": "presses a green button on a yellow post that opens the crate",
+   "he_does": "presses a green button on a yellow post, then watches",
    "problems": [
-    "'Rode into California' is never shown: no ship, no unloading, no California sign. It reads as a warehouse.",
-    "The bugs inside the crate are tiny dark shapes in still 2.",
-    "'Never left' isn't staged: the swarm just fills the sky with no sign it stays and settles.",
-    "Pressing a button is an indirect act; Data never touches the cargo or the bugs.",
-    "California (arrival): not visible",
-    "never left: not visible"
+    "The mosquitoes are plain black. 'Striped' is never visible.",
+    "'Rode in on cargo' is not shown. The red box is already sitting still on the ground, and no ship, crane or arrival is ever seen.",
+    "The container that opens is small and reads as a red cabinet or oven, not a shipping container.",
+    "The 'WELCOME \u2026' sign is cut by the right frame edge and is too small to read, so 'California' never appears.",
+    "In still 4 the mosquitoes in the palm are tiny and cut by the top edge, so 'it never left' doesn't read.",
+    "The yellow button post is a gimmick that does nothing to explain the story. It reads as a detonator.",
+    "riding into California (a ship / the arrival): not visible"
    ],
-   "fix": "A cargo ship labeled 'SHIPPED FROM ASIA' docks beside a 'WELCOME TO CALIFORNIA' sign. A crane lowers a crate of tires, Data pries the lid open with a crowbar that is seen touching the lid, and the striped mosquitoes crawl out of tire water. They land on a palm tree and stay, with a 'STILL HERE' sign added under them.",
+   "fix": "Open on a cargo ship with a 'SHIPPED FROM ASIA' crate being craned onto a dock beside a big readable 'WELCOME TO CALIFORNIA' sign that sits fully in frame. Data pries the crate lid open with a crowbar, with the bar visibly touching the lid as it pops. Five fist-sized mosquitoes with bold white leg stripes crawl out of wet old tires inside, then fly past camera and land on the sign and a palm right in front of the lens.",
    "line": "The striped mosquito behind it rode into California on shipped cargo, and it never left."
   },
   {
    "shot": 4,
-   "sees": "Data holds a round paddle beside two men in underwear on a red striped picnic blanket, and a tiny mosquito drifts from the first man to the second man's waist.",
+   "sees": "Two men stand on a red picnic blanket while a big black mosquito hovers by the hat-wearing man, then appears at the second man, who gets a ring of glowing dots around him as the mosquito slides off the right edge; Data holds a tan disc over a teal box.",
    "props": [
+    {
+     "name": "traveler sick with dengue",
+     "visible": true,
+     "reads_as": "man in a straw hat, looking healthy; nothing says traveler or sick",
+     "size_reads": null
+    },
     {
      "name": "mosquito",
      "visible": true,
-     "reads_as": "tiny dark speck-bug, barely visible",
+     "reads_as": "black bug floating at chest height, half cut off by the right edge in stills 2\u20134",
      "size_reads": null
     },
     {
-     "name": "sick traveler",
-     "visible": true,
-     "reads_as": "tall man in a straw hat and underwear, looking healthy",
-     "size_reads": null
-    },
-    {
-     "name": "virus",
+     "name": "virus picked up",
      "visible": false,
      "reads_as": "not shown",
      "size_reads": null
     },
     {
-     "name": "next person",
+     "name": "next person bitten",
      "visible": true,
-     "reads_as": "man in a green shirt beside a blue suitcase",
+     "reads_as": "man in a green shirt outlined with tiny lights like fairy lights",
      "size_reads": null
     }
    ],
-   "he_does": "stands holding a round wooden paddle and talks",
+   "he_does": "holds a tan disc (magnifier or bell?) over a teal case and reacts",
    "problems": [
-    "The mosquito is tiny, smaller than a thumbnail, between the men.",
-    "The traveler doesn't look sick or like a traveler: no fever, no luggage on him, no passport.",
-    "No virus is shown being picked up or passed on, such as glowing red specks in the bug's belly.",
-    "Neither bite is visible as contact on skin; the bug just drifts sideways.",
-    "The second bite lands at the man's groin or waistband, which reads as rude.",
-    "Both men in underwear look silly rather than alarming.",
-    "Data holds a paddle that does nothing.",
-    "virus: not visible"
+    "Neither bite is shown. The mosquito hovers near the men, and its needle never touches either one.",
+    "The traveler doesn't read as sick or as a traveler: no suitcase, no fever, no virus glow on him.",
+    "Picking up the virus is not shown. Nothing moves from the first man into the mosquito.",
+    "The mosquito is cut by the right frame edge in stills 2\u20134, and only its legs show by still 3.",
+    "The dotted outline on the second man reads as fairy lights or a sparkler trail, not infection.",
+    "Data holds a tan disc over a teal box that does nothing, and a stranger can't name it.",
+    "The top 30% is empty sky, and the bottom 35% is empty dirt.",
+    "virus picked up: not visible"
    ],
-   "fix": "Big striped mosquito, about a third of the frame. The first man is clearly a sick traveler: suitcase with airplane tags, red face, thermometer in his armpit. The bug's needle is seen in his arm, its belly fills with glowing red virus dots, then it flies along a dotted arc and sinks its needle into the second person's forearm, which starts glowing red. Data traces the arc on a clipboard as it happens.",
+   "fix": "Put the traveler on the left with a suitcase covered in airline stickers, sweating, red-faced, with glowing green virus specks on his skin. The mosquito lands on his arm and its see-through belly fills with glowing green, and the specks visibly flow up the needle. Then it flies across the centre and lands on the second man's arm, needle in, and the green specks flow into him as he turns red. Keep both men and the mosquito fully in frame. Data watches through a big magnifying glass held up to the bug so the glass frames the needle contact.",
    "line": "It bites a traveler sick with dengue, picks up the virus, then passes it to the next person it bites."
   },
   {
    "shot": 5,
-   "sees": "Data stands at a table with two orange flower pots by a house, mosquitoes rise from the pots and hover over the roof, and Data spills a little blue water from a tool at his feet.",
+   "sees": "Data stands by a wooden table with an orange flower pot, a potted shrub and a large black insect lying flat; he lifts the pot toward the camera, and then a blue puddle with white shards is on the ground.",
    "props": [
     {
      "name": "flower pot",
      "visible": true,
-     "reads_as": "orange pots holding round green shrubs",
+     "reads_as": "orange pot; in still 3 it reads as an orange disc or road sign with a black octagon",
      "size_reads": null
     },
     {
      "name": "water in the pot",
      "visible": false,
-     "reads_as": "not visible; the pots look full of soil and plants",
+     "reads_as": "never seen inside the pot; later a blue puddle with white shards like broken glass or ice",
      "size_reads": null
     },
     {
@@ -189,79 +202,87 @@
      "size_reads": null
     },
     {
-     "name": "your yard",
+     "name": "mosquito laying eggs",
      "visible": true,
-     "reads_as": "gravel yard in front of a house",
+     "reads_as": "big black bug lying flat on the table like a dead ant, doing nothing",
      "size_reads": null
     },
     {
-     "name": "dumping the pot",
-     "visible": false,
-     "reads_as": "a few blue drops from an orange stick in Data's hand, not a pot tipped over",
+     "name": "your yard",
+     "visible": true,
+     "reads_as": "house and gravel yard",
      "size_reads": null
     }
    ],
-   "he_does": "holds a small tray, then an orange stick that drips water near his feet",
+   "he_does": "picks up the orange pot and holds it out; the puddle appears without the pour being seen",
    "problems": [
-    "No standing water in the pot and no eggs are ever visible.",
-    "The answer, dumping the pot, isn't shown: the pots stay upright on the table and Data drips water from a stick instead.",
-    "The mosquitoes rising and hovering over the house repeat shot 3's swarm.",
-    "The mosquitoes on the roof are small and look like they are perched rather than threatening.",
-    "The house is a dull grey wall that takes up most of the frame.",
-    "The stick Data holds reads as a pole that does nothing.",
+    "Egg-laying is never shown. The mosquito lies still on the table, and no eggs or water surface ever appear.",
+    "There is no water in the pot. The dumping is never seen happening: the puddle just appears in still 4 with no tipping or pouring between stills.",
+    "In still 3 the pot points straight at camera, so it reads as an orange disc or sign with an octagon symbol.",
+    "The white shards in the puddle read as broken glass or ice, not wrigglers or eggs.",
+    "The mosquito lying flat reads as a dead ant or beetle.",
+    "The ending doesn't show the answer, the empty dry pot with no larvae, clearly.",
+    "The bottom 30% is empty gravel in stills 1\u20133.",
     "water in the pot: not visible",
-    "eggs: not visible",
-    "dumping the pot: not visible"
+    "eggs: not visible"
    ],
-   "fix": "Close on a pot saucer full of water filling the lower third, with a striped mosquito laying a visible row of white eggs, and wrigglers seen hatching. Data grabs the pot with both hands and flips it over, sending a big splash of water and eggs onto the gravel, then gives a thumbs-up to camera. Last still: the empty pot upside down and the yard clear.",
+   "fix": "Close up on the pot at table height in the centre of the frame. The mosquito lands on the rim, dips its abdomen to the water and leaves a row of dark eggs at the waterline, and wrigglers squirm in the water. Data grabs the pot with both hands and tips it sideways. The pour is seen mid-stream, with water and wrigglers splashing onto the gravel. He turns the dry, empty pot upside down on the table, and the mosquito flies off defeated.",
    "line": "It lays its eggs in the water of a flower pot, so your yard could be next. Will you dump yours tonight?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 1,
  "repeats": [
   {
-   "what": "A mosquito swarm pours out of a container and fills the sky over the scene",
-   "shots": [
-    3,
-    5
-   ]
-  },
-  {
-   "what": "A small mosquito drifts over and settles on a person's body with no visible bite",
+   "what": "The big black mosquito floats up beside a person but no bite is ever shown, and a small mark (red dot or glowing dots) then appears on them",
    "shots": [
     1,
     4
    ]
   },
   {
-   "what": "Data stands at the left holding a small hand prop (swatter, flashlight, paddle, stick) that does nothing while the event happens on the right",
+   "what": "Same composition every shot: Data standing on the left reacting while the event happens on the right in the background",
    "shots": [
     1,
     2,
+    3,
     4,
     5
+   ]
+  },
+  {
+   "what": "Glowing dots or bubbles used as the 'infected' signal",
+   "shots": [
+    2,
+    4
+   ]
+  },
+  {
+   "what": "Shots 1 and 4 look alike at a glance: Data on the left holding a small object, people standing or sitting centre-right, a black bug hovering at chest height",
+   "shots": [
+    1,
+    4
    ]
   }
  ],
  "dull": [
   {
    "shot": 2,
-   "why": "A dark, static field of box houses where only a few windows change color; no people, no count, no action."
+   "why": "Only a number on a sign changes and a crowd slowly turns pink; nobody moves and Data just stands."
   },
   {
    "shot": 4,
-   "why": "Two still men in underwear and a speck-sized bug drifting between them; the bite and the virus are never seen."
+   "why": "Two men stand still on a blanket while a bug drifts off-frame; no bite, no reaction, nothing alarming."
   },
   {
-   "shot": 1,
-   "why": "The hook is a calm man sitting in a chair; the bug is small and nothing alarming happens."
+   "shot": 5,
+   "why": "For three of four stills Data stands by a table holding a pot; the dump happens off-camera between stills."
   }
  ],
- "repeat_fix": "Shot 3 should show the arrival rather than a swarm: a ship unloads a crate of wet tires at a California dock and mosquitoes crawl out and settle on a palm tree. Shot 5 should show standing water with eggs and Data flipping the pot so it splashes, with no swarm. Shot 4 should be a close-up bite chain with glowing virus dots, not another bug-lands-on-person moment. Give Data a real act in each shot: swing and miss with the swatter (1), slap down a 14-counter (2), pry the crate open (3), trace the infection arc (4), dump the pot (5).",
- "one_line": "The mosquito, the bites, the count of 14, the eggs and the dumping, which carry the story, are all missing, tiny or not shown happening. Data holds a useless prop in every shot, and shots 3 and 5 repeat the same swarm.",
- "shots_hash": "91729361ea141978",
- "round": 1,
- "rev": "1",
- "sha": "8ef718fcb441c356afb211ac7614faa97c14d4c5"
+ "repeat_fix": "Shot 1: show one dramatic close-up bite on the local's arm, with the needle in the skin, and him going feverish. Shot 4: make it about the virus moving instead: a see-through mosquito belly glowing green as it fills from the traveler, then injecting the second person. Shot 2: drop the mosquito and bubbles and use a fast tally of 14 people lighting up on a big LA map. To break the Data-on-the-left template, have Data act in the event each time: chasing with the swatter (1), on the map (2), prying the crate (3), magnifying the needle (4), tipping the pot (5).",
+ "one_line": "The mosquito never visibly bites anyone and never lays an egg, the stripes, cargo ship and water in the pot are missing, and Data stands on the left in every shot while the story happens behind him, so the key events are told by the narration but never shown.",
+ "shots_hash": "267d77208b290a47",
+ "round": 2,
+ "rev": "2",
+ "sha": "980bcd5949418b707caacded24af58ca398a4d1b"
 }
