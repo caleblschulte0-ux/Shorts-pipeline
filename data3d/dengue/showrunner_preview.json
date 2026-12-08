@@ -1,43 +1,42 @@
 {
-  "score": 52,
+  "score": 83,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
-    "data_demo": 2,
-    "mascot": 1,
+    "hook": 3,
+    "data_demo": 4,
+    "mascot": 3,
     "craft": 2,
-    "pace": 1,
-    "payoff": 1,
+    "pace": 2,
+    "payoff": 2,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: seg0:start to seg0:end: Data stands at the left edge talking while the sign counts 3 to 14. seg2:start to seg2:end: he stands beside the travelers and does nothing to them. He only acts in seg1 (presses the button) and the payoff (tips the pot).",
-    "unreadable: seg1:start: the sign is cut off at the left edge and reads 'ELCOME TO CALIFORNIA' because Data's arm covers it. In seg1:mid and seg1:end the mosquito swarm sits on top of the sign."
+    "unreadable: In hook@0.3 and hook@0.8 the title 'TROPICAL FEVER IN LOS ANGELES' is laid over the 'WELCOME TO CALIFORNIA' sign, so all a viewer can read is '...O CALIFORNIA' (the full sign shows uncovered in seg1:start)."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are one consistent 3D style. The shipping containers, mosquitoes, house and people all fit the topic."
+      "evidence": "Every frame is consistent 3D kit art on the subject: shipping containers and mosquitoes (hook@0.3, seg1:mid), a crowd of LA residents (seg0:mid), a biting mosquito (seg2:mid), a flower pot and water (payoff@-0.4)."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "seg0:start to seg0:end: Data stands at the left edge talking while the sign counts 3 to 14. seg2:start to seg2:end: he stands beside the travelers and does nothing to them. He only acts in seg1 (presses the button) and the payoff (tips the pot)."
+      "present": false,
+      "evidence": "Data does the action in each scene. He presses a plunger that turns the crowd sick (seg0:mid to seg0:end), swats with a flyswatter (hook@2.2, seg2:mid) and tips the flower pot that spills the water (payoff@-1.8 to payoff@-0.4). The button press in seg0 and seg1 is generic, though."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "seg0: '14 SICK' sits on a sign above a crowd that changes colour, so the number has people under it, not a plain background."
+      "evidence": "The '8 SICK' then '14 SICK' sign sits on a crowd whose figures turn pink one by one (seg0:mid, seg0:end). It is a demonstration, not a bare card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. seg1 opens on the same container yard as hook@0.3, so the picture repeats, but something keeps moving."
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 3. Every segment changes between its start, mid and end frames."
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0. Every frame has a full set (yard, lawn, desert picnic, house)."
+      "evidence": "Each frame is a full-bleed set (container yard, house, desert picnic, yard with table), dark_fraction 0.0."
     },
     "unreadable": {
       "present": true,
-      "evidence": "seg1:start: the sign is cut off at the left edge and reads 'ELCOME TO CALIFORNIA' because Data's arm covers it. In seg1:mid and seg1:end the mosquito swarm sits on top of the sign."
+      "evidence": "In hook@0.3 and hook@0.8 the title 'TROPICAL FEVER IN LOS ANGELES' is laid over the 'WELCOME TO CALIFORNIA' sign, so all a viewer can read is '...O CALIFORNIA' (the full sign shows uncovered in seg1:start)."
     }
   },
   "motion": {
@@ -48,78 +47,68 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.057,
-    "effective_fps": 22.6,
-    "max_dup_run": 6,
+    "duplicate_ratio": 0.063,
+    "effective_fps": 22.5,
+    "max_dup_run": 5,
     "measured": true,
-    "frozen_ratio": 0.005,
+    "frozen_ratio": 0.003,
     "frozen_fps": 23.9,
     "max_frozen_run": 3,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.21,
-    "max_dup_at_s": 14.62,
+    "held_s": 0.33,
+    "max_dup_at_s": 17.54,
     "duration_s": 23.96
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg2",
-    "index": 2,
-    "failure_class": "story_not_shown",
-    "visible_evidence": "seg2:start/mid/end: two travelers stand still on a picnic blanket with Data parked in front. The mosquito biting the sick traveler and then the next person is at most a few faint specks near the green man's shoulder in seg2:mid. Nothing visibly goes from one person to the other.",
-    "root_cause": "The scene shows the people but not the mosquito, and the mosquito is the subject. The transmission chain the narration describes never appears on screen.",
-    "repair_goal": "Draw one big, readable striped mosquito that lands on the sick traveler (who has a fever flush or thermometer), visibly fills with red virus, flies across and bites the second person, who then turns sick. Give Data the cause, for example he releases or steers the mosquito along a dotted flight path, or he tries to swat it and misses."
+    "id": "hook",
+    "index": 0,
+    "failure_class": "unreadable",
+    "visible_evidence": "In hook@0.3 and hook@0.8 the title plate covers the left half of the 'WELCOME TO CALIFORNIA' sign, leaving '...O CALIFORNIA' visible behind 'ANGELES'. The opening shot also reuses the container-yard set that seg1 shows again at 10s, so seg1 reads as a repeat.",
+    "root_cause": "The hook title plate is placed in the top band without checking for scene text under it, and the hook borrows seg1's set instead of having its own shot.",
+    "repair_goal": "Give the hook its own opening shot: the LA local on their patio, bitten by a striped mosquito, with the swat (hook@2.2) visible from frame one. Or move or remove the 'WELCOME TO CALIFORNIA' sign so no scene text sits under the title plate. Keep the container set for seg1 only."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "bespoke",
+      "kind": "machine",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A crowd of Angelenos turning flesh-toned 'sick' under a 3 to 14 counter is made of people, but the crowd is about 20 and never changes size. The counter sign still carries the number."
+      "proves_claim": 2,
+      "note": "A row of LA residents turns sick-pink one by one as the counter climbs from 8 to 14. The picture is made of the people, but a generic plunger drives it."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Mosquitoes pouring out of a shipping container past a Welcome to California sign shows the cargo arrival well. It reuses the hook's set, and the mosquitoes settling into the palm only weakly says 'never left'."
+      "note": "Mosquitoes pour out of a shipping container under a 'WELCOME TO CALIFORNIA' sign and swarm the palm. They do ride in on cargo, but a button releases them and the set repeats the hook."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 1,
-      "proves_claim": 0,
-      "note": "Two static travelers. The bite-and-pass-on chain isn't visible."
-    },
-    {
-      "id": "closing",
-      "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 1,
-      "note": "Data tips a pot and water spills, which is the right action. But the 'flower pot' reads as an orange disc on a blue pole, and the mosquito on the table doesn't react."
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A mosquito bites the traveler, carries red virus and bites the next person, who comes out in spots. The transmission chain plays out on screen."
     }
   ],
-  "one_line": "The cargo-container mosquitoes land, but Data is a bystander in two of three beats and the dengue transmission chain in seg2 is never shown.",
+  "one_line": "A clear cause-and-effect story with good transmission and payoff scenes, but the hook title covers the 'WELCOME TO CALIFORNIA' sign and the opening reuses seg1's container set.",
   "problems": [
-    "seg0: Data stands at the frame edge while the counter ticks up, and he plays no part in it.",
-    "seg0: the crowd stays about 20 people while the sign says 3 to 14, so the picture and the number disagree.",
-    "seg1 repeats the hook's container-yard set, so the opening idea is spent twice.",
-    "seg1:start: the 'WELCOME TO CALIFORNIA' sign is cut off by Data's arm, and in later frames the mosquito swarm covers it.",
-    "seg2: the mosquito carrying the virus from person to person is barely visible, and the two travelers don't move.",
-    "Closing: the flower pot is unrecognisable (an orange disc on a pole), which weakens the call to action."
+    "Hook (hook@0.3, hook@0.8): the title plate covers the 'WELCOME TO CALIFORNIA' sign, leaving '...O CALIFORNIA' as a half-hidden label.",
+    "Hook and seg1 use the same container-yard set and camera, so seg1 at 10s feels like a replay of the opening.",
+    "seg0 and seg1: Data presses a generic plunger to make things happen instead of doing the act himself, e.g. opening the container door.",
+    "seg1:end: the mosquito swarm blurs into a grey smear by the palm and is hard to read as mosquitoes at phone size."
   ],
   "fixes": [
-    "seg0: have Data walk people into the line or flip the counter himself, and make the crowd exactly match the number (14 figures turning sick one by one).",
-    "Give the hook its own shot, such as the LA local bitten in their own backyard, and save the container yard for seg1.",
-    "seg1: move the welcome sign clear of Data's arm and the swarm so it reads in full.",
-    "seg2: draw a large striped mosquito biting the feverish traveler, filling red, flying a visible path and biting the second person, who then turns sick. Data should drive or chase it.",
-    "Closing: draw a clear terracotta pot full of standing water with larvae, have Data tip it over, and have the mosquito fly off thwarted."
+    "Give the hook its own shot: the patio bite and swat from hook@2.2, finished from frame one, with no scene text under the title band.",
+    "In seg1, have Data pry open the container door (a grip on the door edge) so the mosquitoes spill out because he opened it, and drop the button.",
+    "Keep the seg1 swarm sharp, with fewer, larger striped mosquitoes landing on the palm, so it reads at a glance.",
+    "Keep seg2 and the payoff as they are; they meet the bar."
   ],
-  "run": "48113093577",
+  "run": "48149563771",
   "best_take": {
-    "run": "48113093577",
+    "run": "48149563771",
     "verdict": "block",
-    "score": 52
+    "score": 83
   }
 }
