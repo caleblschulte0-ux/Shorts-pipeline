@@ -3,236 +3,206 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands on a wooden dock next to a shed and flooded trees, then scoops a ladle of glowing green capsules out of the water and frowns at it.",
+   "sees": "Data stands on a wooden dock in a dim swamp. He pokes a stick into glowing green water full of lily-pad blobs and scoops up a glowing green clump. Behind him are a 'LOUISIANA' sign, a red arrow marked 'NORTH' and a row of five small white posts.",
    "props": [
     {
-     "name": "flesh-eating bacteria (Vibrio)",
+     "name": "flesh-eating bacteria",
      "visible": true,
-     "reads_as": "glowing lime-green pills or beans floating on the water",
-     "size_reads": null
-    },
-    {
-     "name": "Louisiana location",
-     "visible": true,
-     "reads_as": "small white sign reading LOUISIANA on a post",
+     "reads_as": "glowing green lily pads / slime on pond water",
      "size_reads": null
     },
     {
      "name": "five people killed",
-     "visible": false,
-     "reads_as": "nothing in frame",
+     "visible": true,
+     "reads_as": "five small white posts or tiny gravestones on a far islet",
      "size_reads": false
     },
     {
-     "name": "creeping north (movement/direction)",
-     "visible": false,
-     "reads_as": "nothing in frame",
+     "name": "Louisiana",
+     "visible": true,
+     "reads_as": "small white signpost reading LOUISIANA",
+     "size_reads": null
+    },
+    {
+     "name": "creeping north",
+     "visible": true,
+     "reads_as": "small red arrow on a post with a tiny 'NORTH' tag",
      "size_reads": false
     }
    ],
-   "he_does": "Scoops green capsules out of the water with a long-handled ladle and holds them up.",
+   "he_does": "pokes the green slime with a long stick, lifts a clump onto the stick and carries it over his shoulder",
    "problems": [
-    "The green capsules read as floating pills or beans, not as something that eats flesh; there is no menace and no flesh.",
-    "The five deaths are never shown: no victims, markers or count.",
-    "'Creeping north' is never shown: nothing moves, and there is no map, arrow or direction.",
-    "In stills 2 to 4 Data's head cuts into the LOUISIANA sign, so it reads LOUISIAN, LOUISIA and then LOUIS.",
-    "The hook doesn't stop a thumb in one second: a calm dock and a cartoon scooping pills look like a gardening scene, not a killer bacteria.",
-    "The top third of the frame is mostly empty sky.",
-    "five people killed: not visible",
+    "The bacteria reads as harmless glowing lily pads or pond scum. Nothing about it says 'eats flesh'.",
+    "The five deaths are five tiny white stubs far in the background. A stranger would not read them as graves or count them as five.",
+    "Nothing creeps north. The slime never moves toward the arrow, and the 'NORTH' tag is thumbnail-tiny with low contrast.",
+    "Data handles it with a stick (the 'holding a pole' pattern) while nothing alarming happens. This hook would not stop a thumb in one second.",
+    "The upper third of the frame is dark trees and sky, so the story sits small in the lower right.",
     "five people killed: its size does not read",
-    "creeping north (movement/direction): not visible",
-    "creeping north (movement/direction): its size does not read"
+    "creeping north: its size does not read"
    ],
-   "fix": "Open close on a big glowing green swarm with jagged, toothy edges creeping up a large US coastline map laid on the dock. A trail runs from a LOUISIANA pin up toward the north, five small tombstones stand at the Louisiana pin, and the swarm visibly slides north across all four stills. Data recoils and stamps a big red arrow pointing north. Keep his face and the map below 28% of the frame height, and move the sign to the right edge clear of his head.",
+   "fix": "Put a big US East Coast map on the dock floor, filling the lower half of the frame. Show a glowing green stain spreading visibly up the coastline from Louisiana across the four stills. Put five large labelled tombstones beside Louisiana, each one about half Data's height. Data leaps back as the stain crawls toward his feet. Keep his face below 28% of the frame height and keep the map out of the 14\u201328% band.",
    "line": "A flesh-eating bacteria that killed five people in Louisiana in 2025 is creeping north."
   },
   {
    "shot": 2,
-   "sees": "On a boat deck, Data presses a stick with a white pad against the shin of a stiff mannequin-like man sitting on a blue cooler, and a green spot, then a brown patch, appears on the man's leg.",
+   "sees": "On a boat deck, Data holds a stick with a white pad on the end against a seated fisherman. A red spot on the man's shin grows into a dark, ragged patch with green bits.",
    "props": [
     {
-     "name": "Vibrio (named)",
-     "visible": false,
-     "reads_as": "tiny green speck on the shin, no name written",
+     "name": "Vibrio",
+     "visible": true,
+     "reads_as": "small green squiggles on the wound, only in the last two stills",
      "size_reads": null
     },
     {
      "name": "warm coastal water",
-     "visible": false,
-     "reads_as": "thin strip of distant sea behind the boat",
+     "visible": true,
+     "reads_as": "flat blue sea far behind the boat",
      "size_reads": null
     },
     {
      "name": "cut",
-     "visible": false,
-     "reads_as": "no cut visible before the green speck appears",
+     "visible": true,
+     "reads_as": "red dot on a leg",
      "size_reads": null
     },
     {
-     "name": "flesh being eaten around the cut",
+     "name": "flesh eaten around it",
      "visible": true,
-     "reads_as": "small brown stain on a shin",
-     "size_reads": false
+     "reads_as": "brown/dark circular patch around the red dot",
+     "size_reads": true
     }
    ],
-   "he_does": "Holds a long stick with a white pad and dabs it near the man's knee.",
+   "he_does": "holds a white-tipped stick against the fisherman's knee and reacts",
    "problems": [
-    "The cut is never shown before infection, so 'slips in through a cut' has no picture.",
-    "The stick's contact is at the knee while the mark appears lower on the shin; the stick does nothing to cause the event.",
-    "The brown patch is tiny and reads as a dirt stain, not flesh being eaten away; there is no spreading across stills.",
-    "The name Vibrio is never written or shown.",
-    "Warm coastal water isn't shown, just a faint sea strip in the background.",
-    "The man is a rigid mannequin who doesn't react, so there's no alarm.",
-    "Vibrio (named): not visible",
-    "warm coastal water: not visible",
-    "cut: not visible",
-    "flesh being eaten around the cut: its size does not read"
+    "The bacteria is never shown entering the cut from the water. The green squiggles just appear on the leg.",
+    "The water is a distant background strip and never touches the leg, so 'lives in warm coastal water and slips in' is not shown.",
+    "Data again holds a long stick that does nothing. His pad sits on the knee, not on the wound.",
+    "The fisherman stays frozen and calm except for a small open mouth. The flesh-eating barely reads as a scary event.",
+    "The name 'Vibrio' is never shown on screen."
    ],
-   "fix": "Frame the man's lower leg big in the foreground, half in glowing warm water with a red steam-wavy surface and a thermometer reading 85\u00b0F. Still 1: a red cut on the shin. Still 2: green rod-shaped VIBRIO microbes with tails (labelled) swim to it and dive in. Stills 3 and 4: a dark wound visibly widens around the cut while the man yelps. Data points with a magnifier held right at the wound.",
+   "fix": "Put the fisherman on the boat's edge with his cut shin dangling into a close-up bucket of glowing warm seawater (a red thermometer in it, label 'VIBRIO' on the bucket). Show big comma-shaped green microbes wriggling up the leg and into the cut. The wound blooms into a large dark crater. The man yelps and yanks his leg out while Data drops a magnifier to look.",
    "line": "It's called Vibrio. It lives in warm coastal water and slips in through a cut, eating the flesh around it."
   },
   {
    "shot": 3,
-   "sees": "On a grey beach, Data stands beside a table with a glass tank labelled SEAWATER; a plate under the tank glows orange and a small green blob spreads into green squiggles.",
+   "sees": "Outdoors by a barn, Data stands beside a table with two fish tanks labelled NOW and THEN. A hotplate under the NOW tank glows orange and green slime grows in it, while the THEN tank stays clear blue.",
    "props": [
     {
-     "name": "ocean / seawater",
+     "name": "heat",
      "visible": true,
-     "reads_as": "glass tank of clear water with a small label",
+     "reads_as": "black hotplate under the left tank, glowing orange",
      "size_reads": null
     },
     {
-     "name": "heat / warming",
+     "name": "warming ocean",
      "visible": true,
-     "reads_as": "orange glowing plate under the tank",
-     "size_reads": true
+     "reads_as": "small glass tank of water",
+     "size_reads": null
     },
     {
      "name": "bacteria blooming",
      "visible": true,
-     "reads_as": "green squiggles or worms in the tank",
+     "reads_as": "small green cloud in the left tank",
      "size_reads": true
     },
     {
      "name": "water that used to be too cold",
-     "visible": false,
-     "reads_as": "nothing; no cold comparison",
-     "size_reads": false
+     "visible": true,
+     "reads_as": "blue tank labelled THEN",
+     "size_reads": null
     }
    ],
-   "he_does": "Presses a red button on the table, then stands and reacts.",
+   "he_does": "presses a red button on the table, then steps away and stands reacting",
    "problems": [
-    "Then versus now is never side by side: there's no cold tank with no bacteria next to the warm tank full of them.",
-    "There's no thermometer or number, so 'keeps warming' is only an orange glow.",
-    "The bloom is modest, a few squiggles in a big tank; the bloom isn't hugely bigger at a glance.",
-    "The SEAWATER label is tiny and low contrast.",
-    "After the button press Data only stands beside the event.",
-    "The upper half of the frame is empty grey sky.",
-    "water that used to be too cold: not visible",
-    "water that used to be too cold: its size does not read"
+    "The tanks fill less than a quarter of the frame. The bottom half is empty dirt.",
+    "No thermometer or number shows the temperature, so 'warming' and 'too cold' are not measured.",
+    "The THEN tank has a small blue dot in it that might be bacteria, which muddles the comparison. The bloom in NOW is a modest green fog, not plainly huge.",
+    "The labels read backwards from time order: NOW sits left of THEN.",
+    "After pressing the button, Data only stands and reacts."
    ],
-   "fix": "Put two tanks side by side, filling the lower two thirds: the left tank is blue with ice and a thermometer at 55\u00b0F, labelled OLD OCEAN, with no bacteria. The right tank is red and steamy, with a thermometer climbing from 60\u00b0F to 80\u00b0F, labelled OCEAN NOW. Data turns a big heat dial, and the right tank explodes with green bacteria until it is packed solid while the left stays clear. Use big white-on-dark labels.",
+   "fix": "Move the camera close so the two tanks fill the frame width, with Data between them. Put THEN on the left with a big frosty blue thermometer and empty water, and NOW on the right with a big red thermometer climbing. Data cranks a burner knob under NOW, and the green bloom boils up until it fills the tank and spills over the rim. Leave the THEN tank perfectly empty.",
    "line": "It loves heat, and the ocean keeps warming, so it now blooms in water that used to be too cold for it."
   },
   {
    "shot": 4,
-   "sees": "By a wooden house with a partly hidden CAPE sign and a red-and-white lighthouse, Data stands beside an empty blue chair over puddles of green capsules, holding a cane, then holds up an orange sponge-like block.",
+   "sees": "On a rocky beach with a lighthouse sign reading 'CAPE COD, MA' and 'AUG 2025', an old bald man in blue trunks stands still while an orange-red swelling grows on his thigh. Data holds up a first-aid kit, and green slime lies around the man's feet.",
    "props": [
     {
      "name": "older swimmer",
-     "visible": false,
-     "reads_as": "nothing; only an empty blue chair and red sandals",
+     "visible": true,
+     "reads_as": "bald mannequin man in blue trunks",
      "size_reads": null
     },
     {
      "name": "open cut",
-     "visible": false,
-     "reads_as": "nothing",
+     "visible": true,
+     "reads_as": "small red mark on his thigh that grows into an orange lump",
      "size_reads": null
     },
     {
-     "name": "Cape Cod, Massachusetts beach",
+     "name": "the bacteria caught",
      "visible": true,
-     "reads_as": "sign reading CAPE, mostly behind Data's head, plus a lighthouse",
+     "reads_as": "glowing green slime puddle at his feet",
      "size_reads": null
     },
     {
-     "name": "bacteria",
+     "name": "Cape Cod beach",
      "visible": true,
-     "reads_as": "green pills on puddles",
+     "reads_as": "sign reading 'CAPE COD, MA' on a post",
      "size_reads": null
     },
     {
      "name": "August 2025",
-     "visible": false,
-     "reads_as": "nothing",
+     "visible": true,
+     "reads_as": "small 'AUG 2025' tag",
      "size_reads": null
     }
    ],
-   "he_does": "Leans on a cane, then holds up a small orange block.",
+   "he_does": "holds up a white first-aid box and reacts",
    "problems": [
-    "The swimmer the line is about is missing; an empty chair and sandals don't read as an older swimmer who got infected.",
-    "The open cut and the infection are never shown.",
-    "Data's head cuts the CAPE sign to CAPE, then CA; Massachusetts is never readable.",
-    "August 2025 appears nowhere.",
-    "The orange block reads as food held near his face and does nothing.",
-    "Data holds a cane that does nothing while the event (if any) happens without him.",
-    "The green capsules in water repeat shot 1's look.",
-    "older swimmer: not visible",
-    "open cut: not visible",
-    "August 2025: not visible"
+    "Swimming is never shown. The man stands dry on land.",
+    "The orange swelling on the thigh reads oddly, close to a growth on the groin or a rude shape.",
+    "This repeats shot 2: a stiff man whose leg wound darkens while Data stands beside him holding something.",
+    "Data's huge head fills the left third and covers much of the frame. In still 1, his hand and the kit sit right at the frame edge.",
+    "The 'AUG 2025' tag is small and low-contrast, and in still 1 the 'CAPE COD, MA' sign is clipped by the right frame edge.",
+    "The first-aid kit does nothing."
    ],
-   "fix": "Show a grey-haired swimmer in a cap wading out of the surf in the foreground with a bandaged cut on the forearm. Green microbes swarm into the cut, and the arm reddens across stills while he clutches it. Move a big CAPE COD, MA sign to the clear right side beside the lighthouse with a calendar flag reading AUG 2025. Data runs in holding up a first-aid kit, stopping at the swimmer's side.",
+   "fix": "Show the old swimmer wading out of the surf onto a sand beach under a large 'CAPE COD, MA \u00b7 AUG 2025' banner, set fully inside the frame. Have a green glow trail him out of the water onto a bandage on his shin. He collapses onto a beach towel. Data sprints in from the right and slaps on a big red-cross bandage. Keep the wound on the shin.",
    "line": "In August 2025, an older swimmer with an open cut caught it at a beach on Cape Cod, Massachusetts."
   },
   {
    "shot": 5,
-   "sees": "On a sunny beach, Data stands by a short grey post in front of a lifeguard tower with a blank red board and a tiny '1 IN 5 DIE' sign, gesturing and looking sad.",
+   "sees": "On a sunny beach, five men in colourful trunks stand under a lifeguard tower labelled '1 IN 5'. The green-trunk man vanishes into a green slime puddle on a blanket, while Data, seen from the side, holds a post with a sign his head mostly covers.",
    "props": [
     {
      "name": "your beach",
      "visible": true,
-     "reads_as": "sunny beach with lifeguard tower and umbrella",
+     "reads_as": "sandy beach with sea and umbrella",
      "size_reads": null
     },
     {
-     "name": "1 in 5 people killed",
+     "name": "one in five killed",
      "visible": true,
-     "reads_as": "tiny white sign reading 1 IN 5 DIE on the tower",
-     "size_reads": false
+     "reads_as": "five men in a row, with one missing in later stills",
+     "size_reads": true
     },
     {
-     "name": "cut / swimming with a cut",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
-    },
-    {
-     "name": "bacteria arriving (could be next)",
+     "name": "swimming-with-a-cut warning",
      "visible": true,
-     "reads_as": "faint green line along the shoreline",
-     "size_reads": null
-    },
-    {
-     "name": "grey post",
-     "visible": true,
-     "reads_as": "grey pipe stuck in the sand, meaning unclear",
+     "reads_as": "small white sign on a stick, cut off to '...MMING ...H CUTS'",
      "size_reads": null
     }
    ],
-   "he_does": "Stands, points vaguely and raises a hand toward the red board.",
+   "he_does": "stands side-on holding a signpost while the swimmer vanishes behind him",
    "problems": [
-    "'1 in 5' is a tiny low-contrast sign; the ratio isn't shown as five people with one falling.",
-    "The big red board is blank and says nothing.",
-    "Nobody is swimming and no cut is shown, so the closing question has no picture.",
-    "'Your beach could be next' isn't shown: the bacteria don't arrive and nothing moves across the stills.",
-    "The grey post means nothing.",
-    "Data only stands and gestures; the last shot shows no answer or payoff.",
-    "Most of the frame is empty sand and sky.",
-    "1 in 5 people killed: its size does not read",
-    "cut / swimming with a cut: not visible"
+    "Data's head and body block most of the five swimmers from still 2 on, so the one-in-five loss is hard to see.",
+    "The sign's words are cut off by Data's head: 'NO SWIMMING WITH CUTS' reads as '...MMING ...H CUTS'.",
+    "The '1 IN 5' label on the tower is small, and the missing man's disappearance isn't shown happening.",
+    "Data holds a pole that does nothing while the event happens without him.",
+    "Melting into green slime repeats the green-puddle gag from shots 1, 3 and 4.",
+    "Most of the lower frame is empty sand. The ending does not deliver the answer as a clear payoff."
    ],
-   "fix": "Line up five beachgoers in swimsuits along the waterline, filling the middle of the frame. A green bacteria tide rolls up the shore across the stills and one of the five, the one with a bandaged leg cut, glows green and topples. A big '1 IN 5' in white on the red board stands above them. Data steps in front of a kid holding a band-aid and swim ring and blocks the kid with an outstretched arm toward a 'NO SWIMMING WITH CUTS' flag.",
+   "fix": "Move Data to the frame's left edge, facing camera, with five swimmers spread across the middle at full height. Put a big '1 IN 5' over them. Have one swimmer, with a visible red cut, get pulled backward into a glowing wave and a big red X or lifeguard flag replace them. Data turns to camera holding a large full 'NO SWIMMING WITH A CUT' sign, the text fully clear of his body.",
    "line": "Your beach could be next, and it kills about one in five people it infects. Still swimming with a cut?"
   }
  ],
@@ -240,25 +210,26 @@
  "worst": 1,
  "repeats": [
   {
-   "what": "Glowing green capsules floating on water or puddles stand in for the bacteria, with the same look and no change",
+   "what": "Glowing green slime puddles/blobs used as 'the bacteria' every time",
    "shots": [
     1,
-    4,
-    5
-   ]
-  },
-  {
-   "what": "Data stands beside the event and reacts instead of doing anything",
-   "shots": [
     3,
     4,
     5
    ]
   },
   {
-   "what": "A wooden waterfront house with a place-name sign blocked by Data's head, with green pills in the water: shots 1 and 4 are hard to tell apart at a glance",
+   "what": "Data holding a long stick or pole that does nothing while the event happens",
    "shots": [
     1,
+    2,
+    5
+   ]
+  },
+  {
+   "what": "A stiff mannequin man standing still while a wound spreads on his leg; a stranger could not tell these two apart at a glance",
+   "shots": [
+    2,
     4
    ]
   }
@@ -266,21 +237,21 @@
  "dull": [
   {
    "shot": 1,
-   "why": "Data calmly ladles pills out of still water; there's no danger, death or movement for a hook."
+   "why": "Poking glowing lily pads in a pond with a stick is calm and pretty, not alarming. Nothing creeps."
+  },
+  {
+   "shot": 3,
+   "why": "Two small tanks on a far table, one slowly getting greener, and Data just stands there."
   },
   {
    "shot": 4,
-   "why": "An empty chair and an orange block; the victim and the infection the line describes are never shown."
-  },
-  {
-   "shot": 5,
-   "why": "Data stands by a blank board and a post on a quiet beach; nothing happens and the payoff is a tiny sign."
+   "why": "A frozen man on dry land with a growing blotch while Data holds up a box; nobody swims or reacts."
   }
  ],
- "repeat_fix": "Shot 1: show toothy bacteria spreading north up a big coast map past five tombstones, instead of pills on water. Shot 4: show an actual older swimmer whose cut gets invaded and swells, in a distinct Cape Cod frame with the lighthouse and a clear CAPE COD, MA sign; drop the dock-and-pills look. Shot 5: show a bacteria tide washing up a crowded beach and one in five swimmers falling, with Data physically stopping a kid with a cut from going in. Give Data an active job in shots 3 to 5 (turning the heat dial, running with a first-aid kit, blocking the kid).",
- "one_line": "The bacteria are cute green pills throughout, the victims, the cut, the deaths, the north spread and the warm-versus-cold comparison are never shown, and Data mostly stands beside props, so the video lacks a hook, menace and payoff.",
- "shots_hash": "1c6009cb943d0cda",
- "round": 2,
- "rev": "2",
- "sha": "c2bb3d14f86602dc95aad53e02568dd042fa5b51"
+ "repeat_fix": "Shot 1: replace the slime with a green stain crawling up a coastline map past five tombstones. Shot 3: show the bloom as microbes multiplying in a heated tank against a big red thermometer, not a puddle. Shot 4: have the swimmer wade out of the surf and collapse, and have Data run in with a bandage instead of standing by. Shot 5: show the one-in-five loss as a swimmer swept away and replaced by a red X, not another melt. Shot 2: replace Data's pole with a magnifier, and in Shot 5 swap the pole for a hand-held sign.",
+ "one_line": "Every shot shows the bacteria as the same glowing green slime and Data usually just holds a stick beside it; the hook doesn't creep north, the two leg-wound men look alike, and the one-in-five payoff is blocked by Data's head.",
+ "shots_hash": "d93e9ee73a776a6b",
+ "round": 3,
+ "rev": "3",
+ "sha": "03a11e5fbe4593fc05d74c6cc8bfec8426cf8899"
 }
