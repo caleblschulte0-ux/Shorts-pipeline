@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261128",
-      "dry_run": false,
-      "ts": "2026-11-28T19:04:25+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 136,
-        "with_retention": 99,
-        "with_curve": 15,
-        "fetched_at": "2026-11-28T17:07:46.829084+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261128-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261128-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261129",
       "dry_run": false,
       "ts": "2026-11-29T12:47:02+00:00",
@@ -6928,6 +6876,386 @@
           "slug": "clip-20261207-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261208",
+      "dry_run": false,
+      "ts": "2026-12-08T01:33:38+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 146,
+        "with_retention": 94,
+        "with_curve": 15,
+        "fetched_at": "2026-12-07T22:02:55.615891+00:00"
+      },
+      "brain": {
+        "ok": 33,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261208-1",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 132,
+                "refused_shown": 11,
+                "scouted": [
+                  {
+                    "premise": "Jynxzi's first week in GTA 6: he crashes out on his first play, finds Lucia, reacts to Mandy, then panics over a joke ab",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Kyedae is pulled into the fallout after the Tyson breakup. She says her name is being dragged through the mud, recalls b",
+                    "shape": "multi_stream",
+                    "n": 6
+                  },
+                  {
+                    "premise": "A running bit across streams: chat watches the streamer scroll slowly while he tries to ignore it.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 315,
+                "moments": 40,
+                "candidates": 517,
+                "pool": 2901,
+                "pool_with_vod": 2021,
+                "arc_sizes": [
+                  4,
+                  5,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  4,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                }
+              ]
+            }
+          },
+          "took_s": 932.3
+        },
+        {
+          "slug": "clip-20261208-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.7,
+              "why": "funny fly 1v1, visible reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "CS2 esports, donk reacts; needs context",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Pgl: Donk Gets Mald After Dying First And Going Back For More"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Word captions overlap the hook card at ~6.8s and ~14.4s, so the text is briefly messy",
+                "Subject is slightly off-center or partly out of frame in a few webcam frames (~8.3s, ~11.4s), but he is still visible",
+                "Gameplay is shown fullscreen with no blurred padding at the start and end, so framing is inconsistent between segments"
+              ]
+            }
+          },
+          "took_s": 179.1
+        },
+        {
+          "slug": "clip-20261208-3",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "CS wallbang, niche gameplay",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "CS2 pro play, needs game context",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 23.6
+        },
+        {
+          "slug": "clip-20261208-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "GTA 6 bike crash, wasted, reaction",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ohnepixel Asks 'Are You Good?' And The Answer Is No"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": []
+            }
+          },
+          "took_s": 170.5
+        },
+        {
+          "slug": "clip-20261208-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: audio dead for 3.3s at 16.7s; vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas. The renderer did not crop toward the action to; vision: In the first 20s the streamer is",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "mild family moment, niche streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "mom laughing, mild, needs streamer conte",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Hasanabi: Hasan's Mom Laughs At His Mutton Chops On Stream"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "audio dead for 3.3s at 16.7s"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas. The renderer did not crop toward the action to",
+                "In the first 20s the streamer is small and far from the camera inside that strip. He is readable but not framed close en",
+                "From about 21s to the end the sharp region is a wide game screenshot with tiny characters and a tiny facecam. The subjec",
+                "The hook card sits over the large blurred area and repeats unchanged for the whole video. Its position is fine, but it a"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "audio dead for 3.3s at 16.7s",
+                "vision: From about 21s to the end (3 of 12 sampled frames, roughly the last 9s), the sharp picture shrinks to a thin strip in th",
+                "vision: The sharp region fills far less than three quarters of the canvas in those final frames, so the subjects are tiny and lo",
+                "vision: The framing is inconsistent. The first 8 frames are a tight full-frame close-up of Hasan, then it abruptly switches to a",
+                "vision: The hook caption sits over the blurred area beneath the strip in the final frames, which leaves the payoff section looki"
+              ]
+            }
+          },
+          "took_s": 198.5
+        },
+        {
+          "slug": "clip-20261208-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 137,
+                "refused_shown": 11,
+                "scouted": [],
+                "vod_arcs": 315,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2901,
+                "pool_with_vod": 2021,
+                "arc_sizes": [
+                  4,
+                  5,
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  4,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
+                  "outcome": "already_refused",
+                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "structure_failed",
+                  "why": "4.2s of dead air at 6s"
+                },
+                {
+                  "cluster": "fpsshaka@momentcaringlachrymosesrirachawow-_qaqepb-zfdvbdih",
+                  "outcome": "already_refused",
+                  "why": "2026-12-04: director judged: not a story \u2014 The footage doesn't hold a story. All three sources show a Japanese Twitch chat panel with a tiny facecam, and no gameplay or mai"
+                },
+                {
+                  "cluster": "stylishnoob4@momentalivetransparentcakemikehogu-7gvxfds6swce",
+                  "outcome": "render_failed",
+                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 2.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.72,
+              "why": "Searched name, visible near-attack scare",
+              "blind": false
+            },
+            "content": {
+              "score": 0.8,
+              "why": "GTA 6 alligator attack, Speed's real pan",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Almost Dies To An Alligator And Can't Believe It"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "The facecam crop slices through a view-counter overlay at its bottom edge, which is minor.",
+                "The gameplay strip is fairly small and the action in it is distant, but it is still readable.",
+                "The hook caption sits on the blurred bottom padding and doesn't cover any action."
+              ]
+            }
+          },
+          "took_s": 258.7
         }
       ]
     }

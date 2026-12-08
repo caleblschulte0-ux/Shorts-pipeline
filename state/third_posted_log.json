@@ -25794,14 +25794,32 @@
       "ts": "2026-12-08T00:59:47.891640+00:00"
     },
     "clip-20261208-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/SaltyNurturingLemurTheTarFu-3ej0bUCgdkgqGxkT",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/-aPrUj9_YLY",
       "title": "Ishowspeed Almost Dies To An Alligator And Can't Believe It",
       "kind": "twitch_clip",
-      "ts": "2026-12-08T01:33:29.945835+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-08T01:33:38.690458+00:00",
+      "uploaded_at": "2026-12-08T01:33:38.690472+00:00",
+      "publish_at": "2026-12-09T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261208-ishowspeed-almost-dies-to-an-alligator-and-can-t-c3cb5e4c",
+        "tiktok": "queued for 2026-12-09T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SaltyNurturingLemurTheTarFu-3ej0bUCgdkgqGxkT",
+      "streamer": "ishowspeed",
+      "series": "jumpscare",
+      "hook": "Speed almost got eaten by an alligator \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2252,
+      "banger": 0.72,
+      "cut": {
+        "start": 5.0,
+        "end": 41.0
+      },
+      "director_cut": true
     }
   }
 }
