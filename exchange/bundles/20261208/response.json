@@ -1,0 +1,110 @@
+{
+  "schema": "chatgpt-exchange-response/v1",
+  "date": "20261208",
+  "status": "fulfilled",
+  "contract": {
+    "registry_revision": 11,
+    "registry_sha256": "b468375d719c14f65e15140eeb82d1f6d94bee23867b1db51dc37e263d34fad3",
+    "source_commit": "29d83e660e01ab64166ffe1243fbfd8344850e35",
+    "production_date": "20261208",
+    "bundle_sha256": "3260a314f9b02c3416aaae1d68efe0951be329b0bf7c1696becd77bda3ccd329"
+  },
+  "media": [],
+  "packages": [],
+  "authored": [],
+  "authored_explainer": [
+    {
+      "slug": "cereal-production-is-1-5x-higher-than-in-1972",
+      "title": "Cereal Production Is 1.5x Higher Than In 1972",
+      "hook": "In the 1970s, experts feared world famine. The data tells another story.",
+      "closing": "The predicted famine never arrived, because food production outran the warning.",
+      "question": "Which number surprised you most—school, grain, or land?",
+      "says": [
+        "In 1985, progression to secondary school was 77.8%. By 2017, it reached 91.3%—1.2 times higher.",
+        "Cereal production rose from 1083.7 million metric tons in 1972 to 1644.1 million by 2024—1.5 times higher.",
+        "China leads with 5.2 million square kilometers of farmland; the United States has 4.2, Australia 3.6, Brazil 2.4, and Russia 2.2 million."
+      ]
+    },
+    {
+      "slug": "combustible-renewables-and-waste-is-3-0x-higher-than-in-1990",
+      "title": "Combustible Renewables And Waste Is 3.0x Higher Than In 1990",
+      "hook": "One energy source tripled since 1990—and it isn't solar or wind.",
+      "closing": "A third of energy now comes from materials once treated as waste.",
+      "question": "Which number surprised you most—fuel, power, or waste?",
+      "says": [
+        "Combustible renewables and waste rose from 10.2% of energy in 1990 to 30.1% in 2024—3.0 times higher.",
+        "Electricity access rose from 73.2% of people in 1998 to 91.9% in 2024—1.3 times higher.",
+        "Waste methane emissions rose from 903.8 Mt CO2e in 1972 to 1,652 in 2024—1.8 times higher."
+      ]
+    },
+    {
+      "slug": "population-growth-fell-54-since-1972",
+      "title": "Population Growth Fell 54% Since 1972",
+      "hook": "Population growth was supposed to accelerate forever. Instead, it collapsed.",
+      "closing": "The planet is still growing, but the speed of growth is fading fast.",
+      "question": "Which number surprised you most—rural, city, or growth?",
+      "says": [
+        "Rural population fell from 63.1% in 1972 to 42.2% in 2025—down to 67 percent of its old share.",
+        "People in the largest city slipped from 18.2% of urban population in 1972 to 16.2% in 2025—barely moving.",
+        "Population growth fell from 2 annual % in 1972 to 0.91 in 2025—down to 46 percent of that."
+      ]
+    },
+    {
+      "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+      "title": "Pol3 Immunization Is 4.6x Higher Than In 1980",
+      "hook": "Pol3 immunization jumped from 18.3 in 1980 to 84.2—and almost nobody noticed.",
+      "closing": "Quiet public-health gains changed childhood survival while barely making headlines.",
+      "question": "",
+      "says": [
+        "1972: 11.7 per 1,000 people. By 2024 it was 7.55—down to 65 percent of that.",
+        "2000: 48.9. By 2019 it was 40.5—down to 83 percent of that.",
+        "1980: 18.3. By 2024 it was 84.2—4.6 times higher.",
+        "1985: 625,000. By 2023 it was 260,000—down to 42 percent of that."
+      ]
+    },
+    {
+      "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+      "title": "Passengers Carried Air Transport Is 10.6x Higher Than In 1973",
+      "hook": "Air passengers rose from 401.6 million in 1973 to 4269.0 million.",
+      "closing": "Mass air travel reshaped who can cross the world—and how often.",
+      "question": "",
+      "says": [
+        "Air passengers rose from 401.6 million in 1973 to 4269.0 million in 2023—10.6 times higher.",
+        "China leads at 946,499 million passenger-km; Korea, Rep. follows with 100,381 million.",
+        "Container traffic rose from 547.1 million in 2010 to 913.3 million in 2024—1.7 times higher.",
+        "Tourism receipts fell from 8.54% of exports in 1995 to 7.39% in 2019—down to 87 percent of that."
+      ]
+    },
+    {
+      "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+      "title": "Urban People Practicing Open Defecation Fell 87% Since 2000",
+      "hook": "Urban open defecation fell from 5.14 in 2000 to 0.69—and almost nobody noticed.",
+      "closing": "Sanitation gains protect whole cities from disease, especially as urban populations keep growing.",
+      "question": "",
+      "says": [
+        "Urban population rose from 2191.8 million in 1972 to 5355.5 million in 2025—2.4 times higher.",
+        "Russian Federation leads at 17.1 million sq. km; Brazil follows at 8.5 million sq. km.",
+        "Urban open defecation fell from 5.14% in 2000 to 0.69% in 2024—down to 13 percent of that.",
+        "Urban populations in large cities rose from 41.1 million in 2010 to 117.3 million in 2025—2.9 times higher."
+      ]
+    },
+    {
+      "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+      "title": "China Beats Everyone On Vocational Pupils Secondary Education—By 4.2x",
+      "hook": "You'd guess Mexico leads vocational secondary education. China does: 15.9 million to 3.8 million.",
+      "closing": "Vocational education at this scale can reshape how quickly a workforce gains practical skills.",
+      "question": "",
+      "says": [
+        "Nigeria leads with 9.1 million; Ethiopia follows at 4.2 million.",
+        "China leads with 15.9 million; India follows at 2.3 million.",
+        "The total rose from 28720.0 million in 1972 to 33327.0 million in 2025—1.2 times higher.",
+        "Internet use, all forms, rose from 32% in 2000 to 78% in 2024—2.4 times higher."
+      ]
+    }
+  ],
+  "notes": [
+    "Frozen bundle contained zero media requests and zero packages.",
+    "Google Drive search for deterministic 20261208__ image names returned no orphaned assets.",
+    "Completed all seven protected Explainer rewrite_words requests; numbers, years, named entities, segment count and segment order were preserved."
+  ]
+}
