@@ -95,7 +95,9 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    2026-11-27): HE does the thing (s.handle) or it happens to him; one locked lens; three props at most; the event beside him, big.
    Look at each: `STORY=<slug> SHOT=n QUICK=1 KEYS=4 python -I store/shots.py /tmp/out 6 30` (four stills, 20 s).
    **Then MEASURE each: `STORY=<slug> SHOT=n PHYS=1 python -I store/shots.py /tmp/out 6 30` (about 4 minutes; exit 0
-   is a pass).** caaleb, 2026-12-04, of the day's shorts: *"props were constantly going through each other and data was
+   is a pass). Once the voice exists, measure with `NARR=<narration.json>` too (`gh run download <run> -n narration`): the
+   ship's check times every shot to the voice, and a move keyed near the end of a 6 s test shot is cut off in a 5.4 s
+   one (firestorm, 2026-12-08: two shots passed at 6 s and failed the ship).** caaleb, 2026-12-04, of the day's shorts: *"props were constantly going through each other and data was
    freaking [like] the exorcist"*. The ship workflow used to render with every measured check reporting and nothing
    stopping, so the checks named all of it in the log and the video went out anyway. Now `data3d_ship.yml`'s
    `physical` job runs exactly this, STRICT, before a frame renders: CLIPPING (him through anything), PROPS (a moving
