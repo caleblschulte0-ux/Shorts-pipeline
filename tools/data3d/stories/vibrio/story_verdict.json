@@ -1,0 +1,71 @@
+{
+ "retell": "A flesh-eating germ that killed five people in Louisiana is moving north as the ocean warms, and this summer it reached a swimmer on Cape Cod, so it could turn up at your beach next.",
+ "twist": "It turns up at Cape Cod, Massachusetts, cold New England water a viewer would think is safe from a Gulf Coast germ.",
+ "payoff": "Yes. The title promises a germ creeping up the coast, and line 1 says it is moving north. Line 3 says why (warming water) and line 4 shows it has already reached Massachusetts. Line 5 brings it to the viewer's own beach and states the stakes (it kills about one in five). The closing question is the required comment prompt.",
+ "chain": "It holds together. Line 2 names the germ the first line raised. Line 3 explains why it is moving (it loves heat and the water is warming). Line 4 is the result (it reached Cape Cod). Line 5 follows from that (your beach next, and this is how deadly it is). Line 2 is the closest to 'here is another fact', but it sets up the cut that line 4 and line 5 pay off, so it stays.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A Louisiana Gulf beach at dusk: five empty beach towels in a row by the waterline, and a dark reddish tint in the shallow water sliding up the shoreline toward the top of the frame.",
+  "Close cutaway at the waterline: a shin with a fresh cut under warm, cloudy surf, and the flesh around the cut darkening and spreading outward as the water touches it.",
+  "The same stretch of coast shown twice side by side: then, cold grey-green water with a small reddish bloom offshore; now, steaming, sun-glazed water with the bloom spread wide right up to the sand.",
+  "A Cape Cod beach: a weathered shingled lifeguard shack, dune grass, a grey-haired swimmer wading in with a bandage peeling off his leg, and the reddish tint in the water around his knees.",
+  "A crowded summer beach: five swimmers standing in the surf in a row, and one of them, the fifth, slumps as the water around him goes red."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Five people in Louisiana who died, and an older swimmer on Cape Cod",
+  "what": "A flesh-eating bacterium called Vibrio killed people and is spreading north into waters that used to be too cold for it",
+  "when": "2025 (August 2025 for the Cape Cod case)",
+  "where": "Louisiana, and up the coast to Cape Cod, Massachusetts",
+  "why": "The ocean keeps warming, so Vibrio now blooms in water that used to be too cold for it"
+ },
+ "learned": "Vibrio, a germ that gets in through a cut and kills about one in five people it infects, is spreading north as the ocean warms; in 2025 it reached Cape Cod, Massachusetts.",
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "The 'creeping' is shown with only two points, Louisiana and Cape Cod, so the spread up the coast is told more than seen.",
+  "The twist is a place name. It only lands if the viewer knows Cape Cod is cold New England water; one word like 'even chilly Cape Cod' would make it land for everyone.",
+  "Line 2 shows the mechanism through the wound, not the germ (a bacterium can't be seen), so the scene has to make the flesh change around the cut obvious.",
+  "Line 1 is long for one breath; 'in 2025' could move or be dropped without losing anything, since line 4 already dates the story."
+ ],
+ "scores": [
+  72,
+  78,
+  80
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    1
+   ],
+   "unshowable": [
+    1
+   ],
+   "stiff": [
+    1
+   ]
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "89a8901410d41f20"
+}
