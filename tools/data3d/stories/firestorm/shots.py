@@ -380,7 +380,7 @@ def shot4():
         FX.fire(base=tuple(p), w=0.8, h=0.7, smoke=1.6, seed=6.0 + k, keys=[(s.T(a), b) for a, b in keys], name=f"new fire {k}", brightness=10.0)
         if k == 2: s.shake(t + 0.01, amp=0.03, dur=0.35)
     # he turns to us at the end, keyed FIRST, so the shovel's last rest is where his hand is once he has turned
-    s.act([(0.47, "step", (0.06, -0.1), 1.0), (0.84, "turn", 0, 0.4), (0.88, "step", (0.0, -0.16), 0.9)])   # he goes at the fire, and ducks back from the last bolt
+    s.act([(0.42, "step", (0.08, -0.14), 1.1), (0.84, "turn", 0, 0.4)])   # he goes at the fire, and ducks back from the last bolt
     # the shovel: blade into the earth at his feet, up, and the load thrown onto the near fire
     sh = _E("shovel")
     K.cyl("shovel shaft", (0, 0, 0.24), 0.013, 0.56, _mat("shovel shaft", "#C8A070", rough=0.6), v=10, parent=sh)
@@ -414,7 +414,7 @@ def shot4():
     s.sc.frame_set(1)
     s.touch = ("wheat:", "field bolt:", "far hill:", "farmhouse:", "barn:", "hay bale:", "fence:", "new fire:", "debris:", "storm anvil:", "far tree:", "pine:", "shovel:", "thrown earth:")
     s.act([(0.02, "look", hits[0][0]), (0.04, "face", "worried"), (0.24, "look", hits[1][0]), (0.4, "look", near), (0.41, "face", "alarmed"), (0.52, "face", "determined"),
-           (0.86, "look", hits[3][0]), (0.87, "alarmed"), (0.96, "look", "lens")])
+           (0.86, "look", hits[3][0]), (0.87, "face", "alarmed"), (0.96, "look", "lens")])
     s.happens("in a golden wheat field at dawn bolt after bolt of lightning cracks down into the wheat ahead and a new fire springs up where each one lands; he throws a shovel of earth onto the nearest and another bolt lands behind it",
               _meshes(sh) + [bpy.data.objects[n] for k in range(4) for n in bpy.data.objects.keys() if n.startswith(f"field bolt {k}")][:1], 0.06, 0.92, moves=_meshes(sh))
     return s.done()
@@ -466,7 +466,7 @@ def shot5():
             keys=[(s.T(a), b) for a, b in [(0.0, 0.0), (t_catch, 0.0), (t_catch + 0.12, 1.0), (t_spray + 0.1, 1.0), (0.8, 0.35), (1.0, 0.3)]], name="shed roof fire", brightness=10.0)
     s.glow(Vector((sp.x - 0.4, sp.y - 0.8, 0.9)), power=150, col=(1.0, 0.5, 0.2), keys=[(0.0, 0.0), (t_catch, 0.0), (t_catch + 0.12, 1.0), (0.8, 0.4), (1.0, 0.35)], r=0.3, name="shed fire light")
     # the hose: from the tap on the house wall across the grass to the nozzle in his hand
-    s.act([(0.08, "step", (0.07, -0.15), 1.0), (0.82, "turn", 0), (0.86, "step", (0.0, -0.12), 0.9)])    # he hauls the hose up to the shed, and backs off at the end
+    s.act([(0.08, "step", (0.07, -0.15), 1.0), (0.82, "turn", 0), (0.85, "step", (0.0, -0.12), min(0.9, s.DUR * 0.15 - 0.3))])    # he hauls the hose up to the shed, and backs off at the end
     HOLD, REST = (0.6, 0.6, -0.15), (0.5, 0.6, -0.35)
     hold = s.hand_point("R", HOLD, t_spray)
     nozzle = _E("hose nozzle")
