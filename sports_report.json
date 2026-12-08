@@ -5,27 +5,275 @@
  "dry_run": false,
  "slots": [
   {
-   "sub": "soccer",
-   "who": "Diego Simeone",
-   "why": "Simeone begs Flick for Lamine Yamal for one day right after the match, a candid line about a star.",
-   "post_title": "Diego Simeone to Hansi Flick and his assistant right after the match yesterday: \u201cGive me Lamine Yamal, just for one day\u201d",
-   "upvotes": 3347,
-   "url": "https://www.reddit.com/r/soccer/comments/1ybz60d/diego_simeone_to_hansi_flick_and_his_assistant/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1ybz60d/diego_simeone_to_hansi_flick_and_his_assistant",
-   "skipped": "not English (English p=0.01, 46% English words)"
+   "sub": "nfl",
+   "who": "Dan Orlovsky",
+   "why": "A household-name analyst on Justin Herbert's rise and sudden fall after McDaniel's firing.",
+   "post_title": "[Highlight] Dan Orlovsky on Justin Herbert following Mike McDaniel\u2019s firing: \u201cI don\u2019t know if we\u2019ve ever seen a quarterback have the success that Justin has had, and then\u2026 just this unbelievable fall ",
+   "upvotes": 3179,
+   "url": "https://www.reddit.com/r/nfl/comments/1yffld1/highlight_dan_orlovsky_on_justin_herbert/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yffld1/highlight_dan_orlovsky_on_justin_herbert",
+   "title": "Dan Orlovsky Calls Justin Herbert's Fall Historic, Then Says What Chargers Must Decide First",
+   "hook": "Orlovsky on Herbert's unbelievable fall",
+   "ledger": {
+    "moves": [
+     "zoom@2.43"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.753,
+      0.739,
+      0.584,
+      0.761,
+      0.573
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
    "sub": "nfl",
-   "who": "Bryce Young",
-   "why": "A quarterback stops to tie his guard's shoe, a funny and human moment.",
-   "post_title": "[Highlight] Panthers Guard Damien Lewis needs his shoe tied, and Bryce Young delivers",
-   "upvotes": 908,
-   "url": "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his",
-   "title": "Bryce Young Gets Asked To Tie A Teammate's Shoe Mid-Practice And Nails The Reaction",
-   "hook": "Damien Lewis needs his shoe tied \ud83d\ude02",
+   "who": "Shedeur Sanders",
+   "why": "A candid postgame line from a famous young QB after a win.",
+   "post_title": "[Highlight] \"All I care about is winning.\"-Shedeur Sanders after Cleveland's 27-10 victory over the Bengals",
+   "upvotes": 1827,
+   "url": "https://www.reddit.com/r/nfl/comments/1yen00e/highlight_all_i_care_about_is_winningshedeur/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yen00e/highlight_all_i_care_about_is_winningshedeur",
+   "title": "Shedeur Sanders: \"All I Care About Is Winning\" After Browns Beat Bengals",
+   "hook": "Shedeur says people misunderstand him",
    "ledger": {
     "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Cleveland Bengals game@17.57"
+    ],
+    "cut_in_s": 3.68,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The real Shedeur postgame moment is correctly cropped and clear, but it arrives as an already-edited split-screen repost with the speech captioned twice, and the payoff is a soft quote rather than an emotional beat."
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
+  },
+  {
+   "sub": "nba",
+   "who": "Malika Andrews",
+   "why": "She confirms her husband was with her at Luka Don\u010di\u0107's house, which is gossip people will stop for.",
+   "post_title": "Malika Andrews confirms that Dave McMenamin, her husband, was indeed with her at Luka Don\u010di\u0107\u2019s estate while being given her granted private interview:",
+   "upvotes": 2364,
+   "url": "https://streamable.com/vfnoss",
+   "topic": "https://www.reddit.com/r/nba/comments/1yag7b8/malika_andrews_confirms_that_dave_mcmenamin_her",
+   "skipped": "same story (brain): repeats 'Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d' (2026-12-02, https://youtube.com/shorts/S99Q7o1eeXw)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Josh Hokit",
+   "why": "He offers Alex Pereira a peace deal in his own words after the feud.",
+   "post_title": "Josh Hokit agrees to a peace deal with Alex Pereira: \u201cThere's a time for love, there's a time for hate, there's a time for peace, there's a time for war. Yeah, we could have some peace right now. He h",
+   "upvotes": 207,
+   "url": "https://x.com/DovySimuMMA/status/2128987840440938702?a=jt0jFRmqKTfbYwr8nyE&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yd3dzc/josh_hokit_agrees_to_a_peace_deal_with_alex",
+   "title": "Josh Hokit Offers Alex Pereira Peace, Then Warns He'll Rob Him Of Everything",
+   "hook": "Hokit says peace, for now \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "whoa@10.55"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "closeup",
+     "reason": "one large persistent face \u2014 the face is the content",
+     "shots": [
+      {
+       "mode": "closeup",
+       "reason": "one large persistent face \u2014 the face is the content"
+      }
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.137,
+       0.949
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Alex Pereira@5.55"
+    ],
+    "cut_in_s": 10.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "baseball",
+   "who": "Max Scherzer",
+   "why": "A star pitcher gets candid about the lockout and the proposed salary cap, a topic that has worked for this channel.",
+   "post_title": "Max Scherzer speaks on the proposed salary cap, warns that more money will go to young players and prospects instead of middle-class free agents",
+   "upvotes": 918,
+   "url": "https://www.reddit.com/r/baseball/comments/1yc7xtt/max_scherzer_speaks_on_the_proposed_salary_cap/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yc7xtt/max_scherzer_speaks_on_the_proposed_salary_cap",
+   "title": "Max Scherzer Warns The Salary Cap Could Push Veterans Out Of A Job",
+   "hook": "Scherzer says a cap could cost middle-class players their jobs",
+   "ledger": {
+    "moves": [
+     "whoa@52.45"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.486,
+      0.83,
+      0.754,
+      0.78,
+      0.754
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "MLB teams prospects minor leaguers@15.03"
+    ],
+    "cut_in_s": 4.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Luka Don\u010di\u0107",
+   "why": "A superstar sends his shoes to a young fan, a wholesome moment.",
+   "post_title": "[NBA] Luka Don\u010di\u0107 made this young Lakers fan's day EXTRA SPECIAL by sending his shoes her way",
+   "upvotes": 0,
+   "url": "https://streamable.com/f1wkvk",
+   "topic": "https://www.reddit.com/r/nba/comments/1ya9zfq/nba_luka_don\u010di\u0107_made_this_young_lakers_fans_day",
+   "skipped": "too short: the post runs 10.8s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Micah Nori",
+   "why": "His daughter hands him secret words to sneak into his press conferences, which is funny and shows a side of him fans rarely see.",
+   "post_title": "[Highlight] The Portland Trail Blazers had Micah Nori's daughter give him secret words to sneak into his post-win press conferences",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nba/comments/1yad9z6/highlight_the_portland_trail_blazers_had_micah/",
+   "topic": "https://www.reddit.com/r/nba/comments/1yad9z6/highlight_the_portland_trail_blazers_had_micah",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "baseball",
+   "who": "Payton Tolle",
+   "why": "He reads out the Bruins' lineup card, a quirky personality moment.",
+   "post_title": "Payton Tolle reads out the Boston Bruins' lineup card ahead of today's game against the Detroit Red Wings",
+   "upvotes": 1035,
+   "url": "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup",
+   "title": "Payton Tolle Reads Out The Bruins' Lineup Card Before The Red Wings Game",
+   "hook": "Payton Tolle reads the Bruins lineup \ud83d\udd25",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Boston Bruins@9.87"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The real moment is fun, a Red Sox pitcher hyping up the Bruins locker room, but about 5 seconds of blurred, letterboxed footage from an unrelated game interrupts it right after the hook."
+    },
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "soccer",
+   "who": "Timothy Krstovic",
+   "why": "His teammate bandages his broken nose in an odd way, and the clip is hard not to laugh at.",
+   "post_title": "During yesterday's match against Lecce, Atalanta's Krstovic broke his nose, after previously scoring. Teammate De Ketelaere bandaged him up in an unusual way.",
+   "upvotes": 646,
+   "url": "https://www.reddit.com/r/soccer/comments/1ya49oa/during_yesterdays_match_against_lecce_atalantas/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ya49oa/during_yesterdays_match_against_lecce_atalantas",
+   "skipped": "not English (English p=0.08, 40% English words)"
+  },
+  {
+   "sub": "baseball",
+   "who": "Local league catcher",
+   "why": "A catcher gets hyped when the kid actually calls his home run.",
+   "post_title": "Catcher in a local league gets excited about the opponent's HR because the kid actually called it.",
+   "upvotes": 867,
+   "url": "https://www.reddit.com/r/baseball/comments/1yb9dyw/catcher_in_a_local_league_gets_excited_about_the/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yb9dyw/catcher_in_a_local_league_gets_excited_about_the",
+   "title": "This Local league catcher Loses It When The Kid Actually Called The Home Run \ud83d\ude33",
+   "hook": "Catcher hypes the other team's home run",
+   "ledger": {
+    "moves": [
+     "zoom@9.65"
+    ],
     "mood": null,
     "shot_plan": {
      "layout": "wide",
@@ -44,211 +292,57 @@
    "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "CFB",
-   "who": "Curt Cignetti",
-   "why": "Cignetti throws shade at No. 1 Georgia, saying they don't play anybody.",
-   "post_title": "[Marcello] Curt Cignetti with some shade for No. 1 Georgia: \u201cWe are 38-4, but you know we don\u2019t play anybody, even though North Texas is ranked higher than Georgia Tech, and you look at a couple of sc",
-   "upvotes": 1803,
-   "url": "https://x.com/bmarcello/status/2129437653267513794?a=ccujlpcB8zOB0mMUxCo&s=46",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ye3tiv/marcello_curt_cignetti_with_some_shade_for_no_1",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "CFB",
-   "who": "Kirby Smart",
-   "why": "Smart gives an emotional goodbye to the SEC title game, thanking Spurrier, Richt and Saban.",
-   "post_title": "[Zach Klein] Bulldogs head coach Kirby Smart\u2026 With an emotional goodbye to the SEC championship game\u2026 Thanks those before him\u2026 Steve Spurrier\u2026 Mark Richt\u2026 And Nick Saban \u201cSpurrier would tell me \u2018Kirby",
-   "upvotes": 714,
-   "url": "https://x.com/zachkleinwsb/status/2129394120779026922?a=8Fo6kkKSmQgqnPhVRg0&s=46",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ydyqos/zach_klein_bulldogs_head_coach_kirby_smart_with",
-   "title": "Kirby Smart's Emotional Goodbye To The SEC Title Game Honors Saban, Spurrier And Richt",
-   "hook": "Kirby Smart honors the legends who paved his way \ud83e\udd40",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 31.1,
-       "reason": "the framer: Kirby Smart, the speaker, in a red Georgia visor. His face spans columns 3.7 to 5.5 and his shoulders are in columns 2 to 6.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.114,
-      0.0,
-      0.0,
-      0.0,
-      0.208
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.057,
-       0.657
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Steve Spurrier@9.55"
-    ],
-    "cut_in_s": 4.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": ""
-    },
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: It's real footage of the right person, but the opening is a static presser and the visor joke never visibly lands. No laugh or reaction is shown before he walks off."
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
-  },
-  {
-   "sub": "MMA",
-   "who": "Ian Machado Garry",
-   "why": "Garry answers fan questions, saying he can respect someone and still break their face.",
-   "post_title": "Ian Garry answers fan questions: \"I can respect someone and break their face. Look at Islam's face and tell me: do you think I respected him too much, or was I trying to cause damage? Do I think I'm b",
+   "sub": "nba",
+   "who": "Franz Wagner",
+   "why": "He argues with a fan sitting courtside.",
+   "post_title": "Franz Wagner's argument with a fan sitting courtside \ud83d\ude02",
    "upvotes": 96,
-   "url": "https://streamable.com/1mvijk",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ya3r75/ian_garry_answers_fan_questions_i_can_respect",
-   "title": "Ian Ian Machado Garry Says UFC Protected Islam's Stardom And Dodged Him After This Fight",
-   "hook": "Garry says the UFC protected Islam \ud83d\ude33",
+   "url": "https://streamable.com/bqr6el",
+   "topic": "https://www.reddit.com/r/nba/comments/1ya0lz3/franz_wagners_argument_with_a_fan_sitting",
+   "title": "Franz Wagner Gets Heckled About His Brother By A Courtside Fan \ud83d\ude02",
+   "hook": "Fan goes off on Franz Wagner courtside \ud83d\ude02",
    "ledger": {
     "moves": [
-     "zoom@11.92"
+     "zoom@7.99"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "wide",
-     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "reason": "no persistent subject \u2014 show the whole frame",
      "shots": [],
-     "n_subjects": 1
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [
-     "Islam Makhachev@14.12"
+     "Franz Wagner Moritz Wagner@6.25"
     ],
-    "cut_in_s": 7.0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "MMA",
-   "who": "Ian Machado Garry",
-   "why": "Garry rips the division and the fighters praised for sitting around waiting.",
-   "post_title": "Ian Garry: \"Fighters don't sit around and wait for the division to find easy fights and perfect matchups...Real fighters they fight. I'm sick of this division and sport, lads getting praised for sitti",
-   "upvotes": 800,
-   "url": "https://streamable.com/nb1wh9",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ydv360/ian_garry_fighters_dont_sit_around_and_wait_for",
-   "title": "Ian Machado Garry Says Real Fighters Fight And Calls Out The Division",
-   "hook": "Garry says he's sick of this division \ud83d\ude24",
-   "ledger": {
-    "moves": [
-     "whoa@26.19",
-     "line2@23.69"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 2.47,
-       "reason": "the framer: Ian Machado Garry's face and the UFC microphone he is speaking into sit in columns 3-4, and column 2 keeps his shoulder and arm.",
-       "crop": [
-        404,
-        720,
-        246,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 2.47,
-       "t1": 28.37,
-       "reason": "the framer: Garry's whole face and torso with the mic sit in columns 3-5, and his face is complete with the interviewer's mic hand at the edge.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.135,
-      0.136,
-      0.135,
-      0.453
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.088,
-       0.572
-      ],
-      [
-       0.054,
-       0.387
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Ian Machado Garry UFC fight@11.67",
-     "Ian Machado Garry@23.25"
-    ],
-    "cut_in_s": 13.0,
+    "cut_in_s": 6.0,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": true
+    "talking": false
    },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: The opening two seconds crop the speaker out and sit on Bisping listening. The rest is a clean but flat interview with no peak moment at the end."
-    },
-    {
-     "score": 79,
-     "reason": "showrunner BLOCK:"
-    }
-   ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK:",
-    "score": 79
+    "reason": "showrunner BLOCK: The heckle is audible, but the cut splices in an unrelated broadcast game, carries another app's UI, never clearly shows Franz, and ends without him reacting.",
+    "score": 53
    },
-   "skipped": "showrunner_block: showrunner BLOCK:"
+   "skipped": "showrunner_block: showrunner BLOCK: The heckle is audible, but the cut splices in an unrelated broadcast game, carries another app's UI, never clearly shows Franz, and ends without him reacting."
+  },
+  {
+   "sub": "soccer",
+   "who": "Luke Shaw",
+   "why": "A raw demand for fight from a Manchester United player when the football isn't good.",
+   "post_title": "Luke Shaw: \"The minimum we have to do is fight. If the football is not good, if we are not playing well, everyone has to give everything. It's what this club deserves, it's what the fans deserve. I ca",
+   "upvotes": 1932,
+   "url": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if",
+   "skipped": "download failed"
   }
  ],
  "already_today": 0,
  "pool": 213,
- "already_posted": 3,
- "refused_before": 4,
+ "already_posted": 8,
+ "refused_before": 14,
  "shipped": 0
 }
