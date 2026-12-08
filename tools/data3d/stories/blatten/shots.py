@@ -178,32 +178,32 @@ def shot1():
     out across the meadow at him"""
     s = D.Shot(globals(), "blatten_village_street_noon")
     s.sky("noon", sun_az=-40)
-    zf = backdrop(s, y0=15.5, snow_from=34.0, seed=1, lift=0.95)
+    zf = backdrop(s, y0=12.5, snow_from=30.0, seed=1, lift=0.95)
     s.hero(u=0.18, height=0.3, face_v=0.5, cam_h=0.9, yaw=14)
     rnd = random.Random(9)
     # the glacier tongue lying in its trough on the mountain above the village
-    gc = s.at(0.66, 27.0)
-    tongue, tz = ice_tongue("glacier tongue", zf, gc.x, 6.5, gc.y - 7.0, gc.y + 22.0, thick=1.6, seed=3)
+    gc = s.at(0.66, 22.0)
+    tongue, tz = ice_tongue("glacier tongue", zf, gc.x, 6.0, gc.y - 7.0, gc.y + 22.0, thick=1.6, seed=3)
     FX.rocks(n=14, area=(gc.x - 7, gc.x + 7, gc.y - 6, gc.y + 10), zfn=tz, size=(0.4, 1.0), seed=4, avoid=lambda x, y: abs(x - gc.x) < 3.5, tint="#5E5A56", name="moraine rock")
     # the village: seven chalets and the church in a row along the valley floor
     homes = []
-    for i, (u, dep, st) in enumerate(((0.36, 12.6, 2), (0.5, 13.4, 1), (0.6, 12.2, 2), (0.72, 13.8, 2), (0.84, 12.4, 1), (0.98, 13.6, 2), (1.12, 12.0, 2))):
-        p = s.at(u, dep); p.z = zf(p.x, p.y) - 0.05; homes.append(chalet(f"village chalet {i}", p, RAD(8 - 6 * i), 11 + i, storeys=st))
-    cp = s.at(0.66, 15.6); cp.z = zf(cp.x, cp.y) - 0.05; ch = church("village church", cp, RAD(-8), 31); homes.insert(3, ch)
+    for i, (u, dep, st) in enumerate(((0.36, 9.4, 2), (0.49, 10.4, 1), (0.6, 9.2, 2), (0.72, 10.6, 2), (0.84, 9.4, 1), (0.97, 10.4, 2), (1.1, 9.0, 2))):
+        p = s.at(u, dep); p.z = zf(p.x, p.y) - 0.05; homes.append(chalet(f"village chalet {i}", p, RAD(8 - 6 * i), 11 + i, storeys=st, w=2.0, d=2.0))
+    cp = s.at(0.66, 12.2); cp.z = zf(cp.x, cp.y) - 0.05; ch = church("village church", cp, RAD(-8), 31); homes.insert(3, ch)
     # a fence and stones along the meadow in front of him
     fm = _mat("fence larch", "#6A4A30", rough=0.85)
     for k in range(9):
-        q = s.at(0.3 + 0.11 * k, 5.2 + 0.25 * k); q.z = zf(q.x, q.y)
+        q = s.at(0.3 + 0.11 * k, 4.6 + 0.2 * k); q.z = zf(q.x, q.y)
         K.box(f"fence post {k}", (q.x, q.y, q.z + 0.45), (0.08, 0.08, 0.9), fm, bev=0.01)
-    q0 = s.at(0.3, 5.2); q1 = s.at(0.3 + 0.11 * 8, 5.2 + 0.25 * 8)
+    q0 = s.at(0.3, 4.6); q1 = s.at(0.3 + 0.11 * 8, 4.6 + 0.2 * 8)
     for zz in (0.35, 0.72):
         mid = (q0 + q1) / 2; mid.z = zf(mid.x, mid.y) + zz; L_ = (q1 - q0).length
         r_ = K.box(f"fence rail {zz}", tuple(mid), (L_, 0.05, 0.08), fm, bev=0.01); r_.rotation_euler = (0, 0, math.atan2((q1 - q0).y, (q1 - q0).x))
-    FX.rocks(n=10, area=(-4, 6, 1.5, 5.0), zfn=zf, size=(0.12, 0.35), seed=12, avoid=lambda x, y: abs(x) < 1.1 and y < 2.6, tint="#7A7670")
+    FX.rocks(n=10, area=(-4, 6, 1.5, 4.2), zfn=zf, size=(0.12, 0.35), seed=12, avoid=lambda x, y: abs(x) < 1.1 and y < 2.6, tint="#7A7670")
     # the front of the glacier breaks: a flood of ice chunks and rock pours down onto the village
     rm = rock_mat("#5E5A56"); movers = []
     for k in range(30):
-        u = rnd.uniform(0.5, 0.9); a = s.at(u, rnd.uniform(20.5, 25.0)); a.z = tz(a.x, a.y) + 0.6
+        u = rnd.uniform(0.5, 0.9); a = s.at(u, rnd.uniform(15.5, 19.0)); a.z = tz(a.x, a.y) + 0.6
         tgt = homes[1 + k % (len(homes) - 2)]["root"].location
         b = Vector((tgt.x + rnd.uniform(-1.6, 1.6), tgt.y + rnd.uniform(-1.4, 1.6), 0)); r = rnd.uniform(0.55, 1.15)
         b.z = zf(b.x, b.y) + r * 0.5 + 0.9 * (k // 10)
@@ -214,16 +214,16 @@ def shot1():
     for i, h in enumerate(hit):                                     # the chalets it reaches tip over and go under
         r = h["root"]; a = Vector(r.location); tt = 0.33 + 0.015 * i
         s.fall(r, a, a + Vector((0.2 * (i % 2 * 2 - 1), 0.8, -1.6)), tt, tt + 0.16, spin=(-22 - 6 * (i % 3), 8 * (i % 2 * 2 - 1), 12 - 5 * i))
-    for k, (u, dep, t) in enumerate(((0.66, 23, 0.12), (0.62, 18.5, 0.22), (0.5, 13.5, 0.33), (0.7, 13.5, 0.35), (0.9, 13.0, 0.37), (1.05, 12.5, 0.4))):
+    for k, (u, dep, t) in enumerate(((0.66, 18, 0.12), (0.62, 14.5, 0.22), (0.5, 10.0, 0.33), (0.7, 10.2, 0.35), (0.9, 9.8, 0.37), (1.05, 9.5, 0.4))):
         p = s.at(u, dep); p.z = zf(p.x, p.y)
         s.dust(p, t, w=7.0, h=5.5, dur=2.6, col=(0.84, 0.86, 0.88), dens=1.3, seed=k)
-    p = s.at(0.55, 8.0); s.dust(p, 0.5, w=8.0, h=3.0, dur=2.4, col=(0.86, 0.87, 0.88), dens=0.9, seed=21)
+    p = s.at(0.55, 6.5); s.dust(p, 0.5, w=8.0, h=3.0, dur=2.4, col=(0.86, 0.87, 0.88), dens=0.9, seed=21)
     p = s.at(0.4, 4.0); s.dust(p, 0.68, w=6.0, h=2.4, dur=2.0, col=(0.88, 0.88, 0.89), dens=0.7, seed=22)
     s.shake(0.34, amp=0.025, dur=0.9)
     pairs = ["ice chunk", "falling rock", "village chalet", "village church", "meadow ground", "glacier tongue", "moraine rock", "mountain ground", "snow ground"]
     s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs)
-    s.act([(0.02, "look", homes[2]["root"]), (0.03, "face", "happy"), (0.04, "step", (0.04, -0.14), 0.9), (0.12, "look", s.at(0.66, 22.0, 1.0)), (0.14, "face", "surprised"),
-           (0.36, "look", homes[3]["root"]), (0.38, "face", "alarmed"), (0.46, "step", (0.06, -0.15), 1.0), (0.82, "look", "lens"), (0.84, "face", "worried")])
+    s.act([(0.02, "look", homes[2]["root"]), (0.03, "face", "happy"), (0.04, "step", (0.04, -0.14), 0.9), (0.12, "look", s.at(0.66, 17.0, 1.0)), (0.14, "face", "surprised"),
+           (0.22, "turn", 50, 1.2), (0.44, "look", homes[3]["root"]), (0.46, "face", "alarmed"), (0.82, "look", "lens"), (0.84, "face", "worried")])
     s.happens("in the Swiss village of Blatten at noon the front of the glacier on the mountain above breaks off and a flood of ice chunks and rock pours down the slope, smashes into the row of chalets and the church, they tip over and go under, and the dust cloud rolls across the meadow at Data",
               [x for o in movers for x in _meshes(o)] + [x for h in hit for x in _meshes(h["root"])], 0.12, 0.7, moves=movers + [h["root"] for h in hit])
     return s.done()
@@ -264,7 +264,7 @@ def shot2():
     bp = s.at(0.5, 2.7)
     K.cyl("beacon pole", (bp.x, bp.y, 0.8), 0.025, 1.6, _mat("pole grey", "#8A8E92", rough=0.4, metal=0.7), v=12)
     K.cyl("siren horn", (bp.x, bp.y - 0.05, 1.5), 0.07, 0.16, _mat("horn white", "#E6E4DE", rough=0.4), rot=(RAD(90), 0, 0), v=16)
-    lamp = K.sph("beacon lamp", (bp.x, bp.y, 1.66), 0.07, _mat("beacon red", "#E0201A", rough=0.3, emit=0.4), seg=16, ring=10)
+    lamp = K.sph("beacon lamp", (bp.x, bp.y, 1.66), 0.07, _mat("beacon red", "#8A2A24", rough=0.3), seg=16, ring=10)
     keys = [(0.0, 0.0), (0.3, 0.0)]
     for j in range(10): keys += [(0.32 + 0.065 * j, 1.0), (0.355 + 0.065 * j, 0.1)]
     s.glow((bp.x, bp.y - 0.12, 1.66), power=60.0, col=(1.0, 0.12, 0.08), keys=keys, r=0.1, name="beacon light")
@@ -276,7 +276,7 @@ def shot2():
         dep = 3.5 + 0.55 * k; a = s.at(1.02, dep); b = s.at(-0.4, dep - 0.3); a.z = b.z = 0.03
         o = person(f"villager {k}", shirts[k], h=1.2 + 0.08 * (k % 3)); o.location = a
         yaw = math.atan2(-(b - a).x, (b - a).y)
-        walk_away(s, o, a, b, 0.28 + 0.05 * k, 0.28 + 0.05 * k + 0.6, yaw); folk.append(o)
+        walk_away(s, o, a, b, 0.32 + 0.045 * k, 0.32 + 0.045 * k + 0.6, yaw); folk.append(o)
     # the geologist at her survey instrument, watching the slope
     gp = s.at(0.82, 7.5); gp.z = zf(gp.x, gp.y)
     geo = person("geologist", "#E8641E", h=1.25); geo.location = gp; geo.rotation_euler = (0, 0, RAD(180 + 20))
@@ -317,7 +317,7 @@ def shot3():
     FX.rocks(n=10, area=(-8, 8, 6.0, 14.0), zfn=gz, size=(0.2, 0.5), seed=3, avoid=lambda x, y: abs(x - 1.5) < 2.2, tint="#4E4A47")
     # the slab beside him, which will go
     sp = s.at(0.7, 3.6); sp.z = gz(sp.x, sp.y); root = _E("hanging slab")
-    slab = K.box("hanging slab ice", (0, 0, 0.5), (1.7, 1.4, 1.05), im, bev=0.12, parent=root)
+    slab = ice_chunk("hanging slab ice", (0, 0, 0.35), 0.95, rnd, squash=0.75); slab.parent = root
     for j, (x, y, r, h) in enumerate(((-0.6, -0.35, 0.5, 0.7), (0.5, 0.25, 0.55, 0.75), (0.1, -0.5, 0.42, 0.62), (-0.2, 0.45, 0.5, 0.7))):
         ice_chunk(f"hanging slab serac {j}", (x, y, h), r, rnd, squash=1.1).parent = root
     root.location = (sp.x, sp.y, sp.z)
@@ -347,8 +347,8 @@ def shot3():
     s.touch = ("piled rock:hanging slab", "hanging slab:piled rock", "piled rock:piled rock", "piled rock:snow ground", "snow ground:piled rock", "piled rock:ice serac", "piled rock:rock",
                "hanging slab:snow ground", "snow ground:hanging slab", "ice crack:hanging slab", "hanging slab:ice crack", "hanging slab:ice serac",
                "piled rock:glacier tongue", "glacier tongue:piled rock", "hanging slab:glacier tongue", "glacier tongue:hanging slab", "piled rock:mountain ground", "ice serac:glacier tongue", "glacier tongue:ice serac", "glacier tongue:snow ground", "snow ground:glacier tongue", "glacier tongue:rock", "rock:glacier tongue", "piled rock:peak snow")
-    s.act([(0.02, "look", s.at(0.7, 17.0, 6.0)), (0.04, "face", "worried"), (0.2, "look", slab), (0.22, "face", "surprised"), (0.5, "face", "alarmed"),
-           (0.56, "step", (0.0, -0.16), 0.9), (0.72, "look", s.at(1.1, 1.0, 0.5)), (0.88, "look", "lens"), (0.9, "face", "worried")])
+    s.act([(0.02, "look", s.at(0.7, 17.0, 6.0)), (0.04, "face", "worried"), (0.05, "step", (0.06, -0.14), 0.9), (0.2, "look", slab), (0.22, "face", "surprised"), (0.5, "face", "alarmed"),
+           (0.56, "face", "alarmed"), (0.72, "look", s.at(1.1, 1.0, 0.5)), (0.88, "look", "lens"), (0.9, "face", "worried")])
     s.happens("standing on the snow of the glacier below the dark crumbling peak, Data watches rocks break off the cliff, tumble down the snow and pile one after another onto the great slab of blue ice beside him; under their weight the slab cracks, breaks loose and slides down the glacier right past him as he jumps back",
               [x for o in pile for x in _meshes(o)] + _meshes(root), 0.08, 0.98, moves=[root] + pile)
     return s.done()
@@ -369,6 +369,7 @@ def shot4():
     s.ground("mountain", area=(-70, 70, 24, 80), zfn=zf, step=1.0, tint="#8C8782")
     s.ground("snow", area=(-70, 70, 40, 80), zfn=lambda x, y: zf(x, y) + 0.12, step=1.0)
     y0 = s.at(0.5, 4.6).y; y1 = s.at(0.5, 9.0).y                 # the river, dammed by the rubble, backs up over the meadow toward him
+    river = FX.water(area=(-40, 40, s.at(0.5, 8.3).y, s.at(0.5, 9.2).y), z=0.05, col="#3E6A78", wave=0.4, name="river")
     lake = FX.water(area=(-40, 40, y0, y1), z=0.0, col="#3E5E6A", wave=0.3, name="dammed lake")
     lk = lake["water"]
     s.move(lk, [(0.0, (0, 0, -0.4), None), (0.3, (0, 0, -0.4), None), (0.95, (0, 0, 0.14), None), (1.0, (0, 0, 0.15), None)], by="water")
@@ -376,7 +377,7 @@ def shot4():
     for i in range(10):
         u = 0.25 + 0.08 * i; dep = 10.0 + 0.8 * (i % 2) + 0.2 * i
         p = s.at(u, dep); p.z = rz(p.x, p.y) - 0.05
-        homes.append(chalet(f"village chalet {i}", p, RAD(6 - 4 * i), 50 + i, storeys=1 + (i % 2), w=2.2, d=2.0))
+        homes.append(chalet(f"village chalet {i}", p, RAD(6 - 4 * i), 50 + i, storeys=1 + (i % 3 == 0), w=1.5, d=1.5))
     # the flood of rock and ice comes in from the left and buries nine of the ten
     rm = rock_mat("#6A6662"); gm = FX.ph_mat("gray_rocks", scale=1.4, tint="#8A8682", name="debris stone"); movers = []
     for k in range(54):
@@ -392,10 +393,10 @@ def shot4():
         p = Vector(a); p.z = rz(p.x, p.y); s.dust(p, tt, w=4.5, h=3.5, dur=2.4, col=(0.66, 0.64, 0.62), dens=1.2, seed=i)
     s.dust(s.at(0.4, 5.0), 0.62, w=7.0, h=2.6, dur=2.2, col=(0.7, 0.68, 0.66), dens=0.8, seed=31)
     s.shake(0.25, amp=0.02, dur=0.9)
-    pairs = ["ice chunk", "debris rock", "village chalet", "meadow ground", "dammed lake", "mountain ground"]
+    pairs = ["ice chunk", "debris rock", "village chalet", "meadow ground", "dammed lake", "mountain ground", "river"]
     s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs)
-    s.act([(0.06, "look", homes[2]["root"]), (0.08, "face", "alarmed"), (0.3, "look", homes[6]["root"]), (0.32, "face", "sad"),
-           (0.5, "step", (0.06, -0.15), 1.0), (0.66, "look", homes[9]["root"]), (0.7, "face", "worried"), (0.86, "look", "lens")])
+    s.act([(0.06, "look", homes[2]["root"]), (0.08, "face", "alarmed"), (0.5, "look", homes[6]["root"]), (0.52, "face", "sad"),
+           (0.58, "face", "alarmed"), (0.68, "look", homes[9]["root"]), (0.7, "face", "worried"), (0.86, "look", "lens")])
     s.happens("in the valley under a grey sky a flood of grey rock and ice pours in from the left and buries a row of ten chalets one after another until only the last one stands, while the river dammed by the rubble backs up into a lake that spreads across the meadow toward Data",
               [x for o in movers for x in _meshes(o)] + [lk], 0.1, 0.95, moves=movers + [lk] + [h["root"] for h in homes[:9]])
     return s.done()
@@ -439,7 +440,7 @@ def shot5():
     lamp.rotation_euler = dv.to_track_quat('Z', 'Y').to_euler()
     s.handle(lamp, [(0.2, (0.55, 0.62, 0.0)), (1.0, (0.55, 0.62, 0.0))], side="R", back=None, both=False, under=0.0, lead=0.5)
     gp = hp + dv * 0.2
-    s.glow(tuple(gp), power=40.0, col=(1.0, 0.45, 0.15), keys=[(0.0, 0.0), (0.21, 0.0), (0.24, 1.0), (1.0, 1.0)], r=0.06, name="lamp light")
+    s.glow(tuple(gp), power=140.0, col=(1.0, 0.45, 0.15), keys=[(0.0, 0.0), (0.21, 0.0), (0.24, 1.0), (1.0, 1.0)], r=0.06, name="lamp light")
     # the joints melt: each thins, and every block above it settles by what it lost
     t_melt = [(0.24, 0.52), (0.25, 0.5), (0.26, 0.54)]
     for k, i in enumerate(ice):
