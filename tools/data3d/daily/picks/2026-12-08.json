@@ -1,40 +1,7 @@
 {
  "date": "2026-12-08",
- "note": "First batch of 2026-12-08. Yesterday the stranger only stopped for the fungus (a threat to you, in a place you go); so most new pitches are a WHY where the threat reaches the viewer's own beach, backyard or river: vibrio_north and dengue_la are most like the fungus/tick shorts (not yet scored), texas_flood and hurricane_melissa most like the hailstone short (STALLED 930, weather spectacle), orange_rivers and iceland_mosquitoes most like lightning (STALLED 1045, a strange true fact). None is most like a FLOP (lava walls, checkout, jet flip). Carried over unchanged: turbulence_worse, myopia_kids, cities_sinking, glacier_village.",
+ "note": "Second batch of 2026-12-08 (the first batch's order held only vibrio_north and dengue_la, both now made). Carried over unchanged: orange_rivers, iceland_mosquitoes, hurricane_melissa, texas_flood, turbulence_worse, myopia_kids, cities_sinking, glacier_village. New: sargassum_blob (most like the superfungus/vibrio shorts, a threat on the viewer's own beach, not yet scored) and jellyfish_reactor (most like lightning, STALLED 1045, a strange true event). None is most like a FLOP (lava walls, checkout, jet flip).",
  "candidates": [
-  {
-   "id": "vibrio_north",
-   "stake": "threat",
-   "when": 2025,
-   "hook": "A flesh-eating bacteria is creeping up the beach toward you.",
-   "story": "In summer 2025 Louisiana, which usually sees about seven Vibrio vulnificus infections a year, confirmed 26 cases and five deaths, people infected through a cut in warm coastal water; cases also turned up as far north as Massachusetts. Scientists say warmer seas let the bacteria survive longer and spread north, and about one in five people infected die.",
-   "seen": "a swimmer wading into warm brown surf while the water glows with bacteria spreading up a coastline map drawn in the sand",
-   "question": "Why is a flesh-eating bacteria spreading up the coast?",
-   "data": {
-    "finding": "Louisiana usually reports about 7 Vibrio vulnificus infections a year; by September 2025 it had confirmed 26 cases and 5 deaths",
-    "publisher": "HealthDay (Louisiana Department of Health figures)",
-    "url": "https://www.healthday.com/health-news/first-aid-and-emergencies/rare-flesh-eating-bacteria-claims-fifth-life-in-louisiana"
-   },
-   "w5": {
-    "who": "swimmers and fishermen on the Gulf coast",
-    "what": "a record year of flesh-eating Vibrio infections",
-    "when": "summer 2025",
-    "where": "Louisiana, up to Massachusetts",
-    "why": "warmer coastal water lets Vibrio survive and spread north"
-   },
-   "sources": [
-    "https://www.healthday.com/health-news/first-aid-and-emergencies/rare-flesh-eating-bacteria-claims-fifth-life-in-louisiana",
-    "https://abc7.com/post/flesh-eating-bacteria-vibrio-vulnificus-cases-cause-necrotizing-fasciitis-rising-due-climate-change-scientists-say/17688785/",
-    "https://gizmodo.com/a-dangerous-bacteria-is-moving-up-the-east-coast-heres-what-that-means-for-you-2000750005"
-   ],
-   "beats": [
-    "a fisherman wades into warm brackish water with a cut on his leg",
-    "a thermometer in the bay climbs past bath temperature",
-    "bacteria bloom and multiply in the warm water",
-    "the danger zone crawls north up the coast, state by state",
-    "a beach warning flag goes up"
-   ]
-  },
   {
    "id": "iceland_mosquitoes",
    "stake": "extreme",
@@ -168,39 +135,6 @@
    ]
   },
   {
-   "id": "dengue_la",
-   "stake": "threat",
-   "when": 2025,
-   "hook": "Los Angeles now catches a tropical fever at home.",
-   "story": "Dengue used to reach California only in travellers' blood, but in 2024 Southern California had 18 people infected by local mosquitoes and Los Angeles County confirmed its first local case of 2025 in October. The striped Aedes mosquito that spreads it has moved in, and warmer, longer summers let it breed.",
-   "seen": "a striped mosquito biting an ankle by a backyard plant saucer full of water",
-   "question": "Why are tropical diseases showing up in California?",
-   "data": {
-    "finding": "18 locally acquired dengue infections in Southern California in 2024, unprecedented for Los Angeles County",
-    "publisher": "CDC",
-    "url": "https://cdc.gov/eis-conference/php/media-resources/locally-acquired-dengue-cases.html"
-   },
-   "w5": {
-    "who": "residents of the San Gabriel Valley and Los Angeles County",
-    "what": "caught dengue from local mosquitoes",
-    "when": "2024 and October 2025",
-    "where": "Los Angeles County, California",
-    "why": "the invasive Aedes mosquito spreads and warm summers let it breed"
-   },
-   "sources": [
-    "https://cdc.gov/eis-conference/php/media-resources/locally-acquired-dengue-cases.html",
-    "https://www.foxla.com/news/la-county-reports-1st-local-dengue-case-2025",
-    "https://kffhealthnews.org/public-health/california-los-angeles-dengue-fever-public-health-mosquitoes/"
-   ],
-   "beats": [
-    "a traveller's suitcase lands with a mosquito stowaway",
-    "mosquitoes hatch in a plant saucer of water",
-    "a bite on a backyard porch",
-    "the virus passes bite to bite down a street",
-    "a fogging truck rolls down the block"
-   ]
-  },
-  {
    "id": "turbulence_worse",
    "stake": "threat",
    "when": 2026,
@@ -329,6 +263,73 @@
     "the glacier breaks and pours down the valley",
     "the frozen ground that held the mountain together thawing",
     "the river dammed behind the debris"
+   ]
+  },
+  {
+   "id": "sargassum_blob",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A seaweed blob bigger than the US is burying beaches.",
+   "story": "In 2025 the Great Atlantic Sargassum Belt hit a record 38 million tons, stretching from West Africa to the Gulf; it washes onto Caribbean and Florida beaches in brown walls that rot and give off rotten-egg hydrogen sulfide gas, and scientists link its growth to nutrients pouring out of rivers like the Amazon and warmer water.",
+   "seen": "a turquoise Caribbean beach buried waist-deep in rotting brown seaweed",
+   "question": "Why is a giant seaweed blob getting bigger every year?",
+   "data": {
+    "finding": "the Atlantic held a record 38 million metric tons of sargassum in 2025, 40% above the previous all-time high of June 2022",
+    "publisher": "University of South Florida Optical Oceanography Lab",
+    "url": "https://www.wusf.org/environment/2026-03-21/largest-marine-bioinvasion-of-sargassum-ever-recorded-heading-to-florida-caribbean"
+   },
+   "w5": {
+    "who": "USF satellite scientists and Caribbean beach towns",
+    "what": "a record seaweed belt burying beaches",
+    "when": "summer 2025",
+    "where": "the Atlantic, from West Africa to the Caribbean and Florida",
+    "why": "extra nutrients from rivers and warmer water feed it"
+   },
+   "sources": [
+    "https://www.wusf.org/environment/2026-03-21/largest-marine-bioinvasion-of-sargassum-ever-recorded-heading-to-florida-caribbean",
+    "https://www.nationalgeographic.com/environment/article/seaweed-blob-great-atlantic-sargassum-belt-beach-threat",
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.fau.edu/newsdesk/articles/sargassum-story-forty-years-data"
+   ],
+   "beats": [
+    "a beach buried in a brown wall of seaweed",
+    "the belt seen from orbit stretching across an ocean",
+    "a river mouth pouring fertilizer-green water into the sea",
+    "the rotting pile gives off rotten-egg gas",
+    "the next wave rolls in heavier"
+   ]
+  },
+  {
+   "id": "jellyfish_reactor",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Jellyfish just shut down a nuclear power plant.",
+   "story": "On August 10 and 11, 2025, a swarm of jellyfish clogged the seawater filters of the Gravelines nuclear plant in northern France, France's biggest, and four of its six reactors shut down automatically; jellyfish around the plant have increased as the water warms, and it happened again later.",
+   "seen": "a cooling-water intake screen clogged solid with glowing jellyfish as reactor alarms go off",
+   "question": "How did jellyfish shut down a nuclear power plant?",
+   "data": {
+    "finding": "a jellyfish swarm took four of Gravelines' six reactors offline in August 2025 by clogging the filter drums that pump in cooling seawater",
+    "publisher": "Al Jazeera / EDF",
+    "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant"
+   },
+   "w5": {
+    "who": "EDF's Gravelines plant crews",
+    "what": "jellyfish shut down four nuclear reactors",
+    "when": "August 10-11, 2025",
+    "where": "Gravelines, northern France",
+    "why": "warmer water lets jellyfish multiply and swarm into cooling intakes"
+   },
+   "sources": [
+    "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+    "https://www.sciencealert.com/frances-largest-nuclear-plant-was-brought-to-a-halt-by-jellyfish",
+    "https://www.neimagazine.com/news/jellyfish-trigger-shutdown-at-gravelines/"
+   ],
+   "beats": [
+    "a reactor control room goes red",
+    "the intake screen clogged with jellyfish",
+    "warm water full of pulsing jellyfish",
+    "a pump drum jammed solid",
+    "the plant goes dark"
    ]
   }
  ]
