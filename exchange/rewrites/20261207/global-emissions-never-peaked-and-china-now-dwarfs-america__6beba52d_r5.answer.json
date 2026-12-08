@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r5",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:30:00Z",
+  "title": "Global Greenhouse Emissions Doubled As China Pulled Ahead",
+  "hook": "The world kept emitting more while China became the largest source.",
+  "closing": "Climate progress depends on bending the global total down, not celebrating one country's plateau.",
+  "question": "Which country should cut fastest?",
+  "segments": [
+    {
+      "topic": "Global Emissions Double",
+      "say": "Global greenhouse emissions reached 53,206 megatonnes. The world now emits more than twice its early-seventies level."
+    },
+    {
+      "topic": "China Emissions Lead",
+      "say": "China emits 15,536 megatonnes. It now leads every country by a wide margin."
+    },
+    {
+      "topic": "China Emissions Surge",
+      "say": "China's emissions reached 15,536 megatonnes. That steep rise drove much of the global increase."
+    },
+    {
+      "topic": "U.S. Emissions Plateau",
+      "say": "United States emissions are 5,913 megatonnes. Its long plateau contrasts with China's surge, but the world total still rose."
+    }
+  ]
+}
