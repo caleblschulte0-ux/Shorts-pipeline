@@ -1,0 +1,250 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "In a dim hospital ward, the teal cartoon scientist touches a bed's metal rail and lilac foam puffs up on it and spreads along the rail and mattress while he backs away gaping.",
+   "props": [
+    {
+     "name": "fungus",
+     "visible": true,
+     "reads_as": "lilac foam / purple cotton-candy puffs",
+     "size_reads": true
+    },
+    {
+     "name": "hospital (bed rail)",
+     "visible": true,
+     "reads_as": "hospital bed with a steel side rail",
+     "size_reads": null
+    },
+    {
+     "name": "medicines that can't kill it",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "touches the rail with one finger, then steps back and stares",
+   "problems": [
+    "The fungus reads as soft lilac foam or a bath-bubble spill, not as mould or a germ. It has no spore, fuzz or colony surface.",
+    "'Most medicines can't kill' is never shown. There's no pill, drip or spray hitting it and failing.",
+    "The room is dark and grey-brown with low contrast, so it wouldn't stop a scrolling thumb in one second.",
+    "Data's ears and the top of his head sit inside the 14\u201328% hook-text band in stills 1\u20132.",
+    "In stills 3\u20134 Data just stands facing the camera while the spread happens behind him, out of his view.",
+    "'Creeping' is a jump between stills 2 and 3 rather than visible crawling.",
+    "medicines that can't kill it: not visible"
+   ],
+   "fix": "Frame the bed rail big across the lower half, with Data low-left so his head starts below 30%. Drip a bright medicine dropper onto a fuzzy, spore-textured purple colony on the rail. The drop splashes off, and the colony visibly crawls toward his hand as he yanks it back. Brighten the ward.",
+   "line": "A fungus most medicines can't kill is creeping through American hospitals."
+  },
+  {
+   "shot": 2,
+   "sees": "Data holds a small orange gadget with a glowing light beside a row of glass tubes, and purple liquid rises in them into a rising bar chart.",
+   "props": [
+    {
+     "name": "Candida auris (named)",
+     "visible": false,
+     "reads_as": "only purple liquid in tubes",
+     "size_reads": null
+    },
+    {
+     "name": "sick patients per year",
+     "visible": true,
+     "reads_as": "purple bars in clear tubes",
+     "size_reads": false
+    },
+    {
+     "name": "years since 2016",
+     "visible": true,
+     "reads_as": "tiny white tag at the bottom left",
+     "size_reads": false
+    }
+   ],
+   "he_does": "holds up an orange gadget at chin height and talks",
+   "problems": [
+    "The year labels are thumbnail-tiny white tags with low contrast against the grey base and can't be read.",
+    "In still 3 the last tube is shorter than the one before it, which contradicts 'every single year more'.",
+    "The purple bars don't read as sick patients. Nothing shows people, beds or a count.",
+    "The orange gadget does nothing visible to the tubes. He holds a prop while the bars fill on their own.",
+    "The name Candida auris isn't on screen anywhere.",
+    "It's a plain bar chart in an empty concrete room, with no tension.",
+    "Candida auris (named): not visible",
+    "sick patients per year: its size does not read",
+    "years since 2016: its size does not read"
+   ],
+   "fix": "Turn the tubes into a row of hospital beds or patient silhouettes, one row per year from 2016. Each row is labelled in big dark-on-white type and grows longer, left to right, with no dips. Data presses the gadget, and each press drops a new, longer row in with a thud. Put a 'C. AURIS' label on a jar of the purple colony beside him.",
+   "line": "It's called Candida auris, and every single year since 2016 it has made more patients sick than the year before."
+  },
+  {
+   "shot": 3,
+   "sees": "In a tiled lab, Data frowns at a small blue block and a purple rod on a little stand next to a steel cabinet, then sets them down and looks glum.",
+   "props": [
+    {
+     "name": "bed rail",
+     "visible": true,
+     "reads_as": "short purple stick on a metal stand",
+     "size_reads": null
+    },
+    {
+     "name": "fungus clinging",
+     "visible": false,
+     "reads_as": "indistinguishable from the purple rod itself",
+     "size_reads": null
+    },
+    {
+     "name": "hospital cleaner",
+     "visible": true,
+     "reads_as": "small blue block / sponge",
+     "size_reads": null
+    },
+    {
+     "name": "months passing",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds the blue block over the rod, then lowers his hands and stands",
+   "problems": [
+    "The 'bed rail' is a tiny purple stick and doesn't read as a hospital bed rail.",
+    "The cleaner is a small featureless blue block, not a spray bottle or wipe, and its contact with the fungus is never clearly shown.",
+    "Nothing happens across the four stills. The cleaner isn't seen failing and the fungus doesn't stay or regrow.",
+    "'For months' isn't shown. There's no calendar or clock.",
+    "By stills 3\u20134 Data just stands in front of the props with his body half covering them.",
+    "The setting jumps from the ward in shot 1 to a lab, so the rail is no longer the one from the hook.",
+    "fungus clinging: not visible",
+    "months passing: not visible"
+   ],
+   "fix": "Go back to the shot-1 ward rail, filling the lower half of the frame. Data sprays a big labelled 'CLEANER' bottle and wipes hard, with the cloth seen dragging across the fuzzy purple colony. The cloth lifts and the colony is still there. A wall calendar behind flips JAN\u2192APR\u2192JUL while the colony stays put, and Data throws the empty bottle down.",
+   "line": "It clings to bed rails for months, and some of the cleaners hospitals use don't even hurt it."
+  },
+  {
+   "shot": 4,
+   "sees": "At dusk in a mangrove swamp, Data presses a red button on a post beside a brown log topped with green and purple blobs under a heat lamp, and the green blobs shrink while a purple one at the edge survives.",
+   "props": [
+    {
+     "name": "body heat",
+     "visible": false,
+     "reads_as": "only a desk-lamp-style heat lamp",
+     "size_reads": null
+    },
+    {
+     "name": "other fungi killed",
+     "visible": true,
+     "reads_as": "green jelly-bean blobs on a log",
+     "size_reads": true
+    },
+    {
+     "name": "hotter swamp",
+     "visible": true,
+     "reads_as": "mangrove trees in water at dusk",
+     "size_reads": null
+    },
+    {
+     "name": "surviving fungus",
+     "visible": true,
+     "reads_as": "purple blob cut off by the right frame edge",
+     "size_reads": false
+    },
+    {
+     "name": "Johns Hopkins scientists",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "presses the red button, then stands and reacts",
+   "problems": [
+    "The surviving purple fungus is half cut off by the right frame edge, so the shot's payoff is hidden.",
+    "Body heat isn't shown. There's no body, thermometer or 37\u00b0 number, only a lamp.",
+    "The swamp isn't shown being hot. It's a cool blue-grey dusk with no sun, heat shimmer or temperature.",
+    "The log reads as a featureless brown barrel or cylinder.",
+    "The lamp doesn't visibly glow or heat the blobs. The green blobs just shrink.",
+    "The 'trained to survive' story (swamp heat makes it tough, so it then beats body heat) isn't told in pictures; it's one lamp test.",
+    "Johns Hopkins isn't referenced.",
+    "body heat: not visible",
+    "surviving fungus: its size does not read",
+    "Johns Hopkins scientists: not visible"
+   ],
+   "fix": "Show a big thermometer labelled 37\u00b0C beside a human-body silhouette. Its heat glow (red waves) hits a dish of green fungi that visibly shrivel, with the purple colony fully in frame centre. Cut to a scorching orange sun over the swamp, the thermometer climbing, and the purple colony growing bigger. Back under the body-heat glow, the purple colony stays plump while Data holds a 'Johns Hopkins' clipboard and recoils.",
+   "line": "Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it."
+  },
+  {
+   "shot": 5,
+   "sees": "In a sunny room with a featureless bald pink figure in a green armchair, Data wipes a purple-and-yellow lump on a side table with a sponge until the table is clean, then smiles at the camera.",
+   "props": [
+    {
+     "name": "loved one in hospital / nursing home",
+     "visible": true,
+     "reads_as": "faceless bald pink mannequin in an armchair",
+     "size_reads": null
+    },
+    {
+     "name": "rails",
+     "visible": false,
+     "reads_as": "absent; there's only a tray table",
+     "size_reads": null
+    },
+    {
+     "name": "cleaning",
+     "visible": true,
+     "reads_as": "yellow-blue sponge on purple goo",
+     "size_reads": null
+    }
+   ],
+   "he_does": "wipes the tray table with a sponge, then stands and smiles",
+   "problems": [
+    "There are no rails. The line asks about rails, but the cleaning is on a tray table.",
+    "The cleaning works and the purple vanishes, which contradicts shot 3 (cleaners don't hurt it) and undercuts the fear.",
+    "The loved one is a faceless pink mannequin that reads as eerie or silly, not a grandparent.",
+    "In still 1 the purple-and-yellow lump is a shapeless blob of colours that doesn't read clearly as sponge plus fungus.",
+    "The last shot doesn't show the answer or action. No one asks staff anything.",
+    "The armchair and window read as a living room, not a hospital or nursing home.",
+    "The sponge drops out of view behind the table in stills 3\u20134.",
+    "rails: not visible"
+   ],
+   "fix": "Show a hospital bed with steel rails and a grandma with a face, glasses and a blanket, plus a nurse in scrubs holding a labelled spray bottle. Data points at the rail, where a small fuzzy purple patch is visible, and holds up a speech card reading 'HOW DO YOU CLEAN THIS?' as the nurse sprays the rail.",
+   "line": "If someone you love is in a hospital or nursing home, would you ask how they clean the rails?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 4,
+ "repeats": [
+  {
+   "what": "The purple fungus shows up as a smooth lilac blob on a rail-like surface, and Data stands beside it (a rail in a ward, a rod on a stand, goo on a tray)",
+   "shots": [
+    1,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Data holds a small handheld prop (orange gadget, blue block, sponge) at chest height that doesn't visibly act on anything",
+   "shots": [
+    2,
+    3,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "A slow bar chart filling in an empty concrete room, with unreadable labels and Data just holding a gadget."
+  },
+  {
+   "shot": 3,
+   "why": "Nothing happens. Data holds two tiny props and sets them down, so the cleaner failing, the key scare, is never shown."
+  },
+  {
+   "shot": 5,
+   "why": "A calm sunny room where the wipe succeeds and Data smiles. There's no threat and no rail, so the payoff is flat."
+  }
+ ],
+ "repeat_fix": "Shot 1: keep the rail but show medicine drops bouncing off a fuzzy colony. Shot 3: instead of another blob next to Data, make it an action shot \u2014 he sprays and scrubs hard, and the colony survives as a calendar flips through months. Shot 5: drop the third blob and show a person asking a nurse about the rail on a real hospital bed. Shot 2: swap the handheld gadget for patient-bed rows that slam in year by year. Shot 3: Data throws the empty cleaner bottle instead of holding a block.",
+ "one_line": "Data and the sets look good, but the fungus is a smooth lilac foam that never looks like a germ. The key events (medicine failing, cleaner failing, heat training it) are never shown happening, and the finale wipes the fungus clean off a table with no rails, contradicting the story.",
+ "shots_hash": "cda097e350f34d42",
+ "round": 1,
+ "rev": "1",
+ "sha": "9a0210e3a226e002f14d0a5850493f7949b8f8e0"
+}

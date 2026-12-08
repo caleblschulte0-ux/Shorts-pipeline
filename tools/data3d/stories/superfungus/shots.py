@@ -92,7 +92,23 @@ def sitter(name, shirt, skin="#C99A7A", hair="#2A1C14"):
 PURPLE = "#8A4BA8"
 
 
-def crust_mat(): return _mat("candida crust", PURPLE, rough=0.55, emit=0.35)
+def SPORE(): return bpy.data.materials.get("candida spore") or _mat("candida spore", "#EDE2F2", rough=0.7, emit=0.2)
+
+
+def crust_mat():
+    """a mould colony's surface: velvety purple with paler fuzz and a fine bumpy grain (look 1: "reads as soft lilac
+    foam ... it has no spore, fuzz or colony surface")"""
+    m = bpy.data.materials.get("candida colony")
+    if m: return m
+    m = _mat("candida colony", PURPLE, rough=0.9, emit=0.25); nt = m.node_tree; bs = nt.nodes.get("Principled BSDF")
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 260.0; nz.inputs["Detail"].default_value = 8.0
+    rmp = nt.nodes.new("ShaderNodeValToRGB"); rmp.color_ramp.elements[0].position = 0.45; rmp.color_ramp.elements[1].position = 0.7
+    rmp.color_ramp.elements[0].color = (0.2, 0.05, 0.3, 1.0); rmp.color_ramp.elements[1].color = (0.62, 0.38, 0.72, 1.0)
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.9; bump.inputs["Distance"].default_value = 0.002
+    nt.links.new(nz.outputs["Fac"], rmp.inputs["Fac"]); nt.links.new(rmp.outputs["Color"], bs.inputs["Base Color"])
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], bs.inputs["Normal"])
+    if "Sheen Weight" in bs.inputs: bs.inputs["Sheen Weight"].default_value = 1.0; bs.inputs["Sheen Tint"].default_value = (0.95, 0.9, 1.0, 1.0)
+    return m
 
 
 def crust(name, pts, times, s, r=0.02, grow=0.05, seed=1, m=None):
@@ -102,6 +118,9 @@ def crust(name, pts, times, s, r=0.02, grow=0.05, seed=1, m=None):
         rr = r * rnd.uniform(0.7, 1.25)
         b = K.sph(f"{name} {k}", tuple(p), rr, m, scale=(1.0, 1.0, rnd.uniform(0.55, 0.8)), seg=12, ring=8)
         full = tuple(b.scale)
+        for j in range(4):                                # pale spore heads standing out of the fuzz
+            a = rnd.uniform(0, 2 * math.pi); q = Vector(p) + Vector((math.cos(a) * rr * 0.5, math.sin(a) * rr * 0.5, rr * full[2] * 0.85))
+            K.sph(f"{name} {k} spore", tuple(q), rr * 0.16, SPORE(), seg=8, ring=6, parent=b)
         _key(b, "scale", [(0.0, (0.001, 0.001, 0.001)), (max(0.0, t), (0.001, 0.001, 0.001)), (min(1.0, t + grow), full)], s)
         b["full"] = full; out.append(b)
     return out
@@ -117,7 +136,7 @@ def _back(blobs, times, s, dur=0.06):
         full = tuple(b["full"]); _key(b, "scale", [(t, (0.001, 0.001, 0.001)), (t + dur, full)], s)
 
 
-def hospital_bed(name, loc, rail_z, yaw=0.0):
+def hospital_bed(name, loc, rail_z, yaw=0.0, gap=0.0):
     """a ward bed: frame, mattress, sheet, pillow, a steel side rail along its near (-y) side at rail_z. Returns
     (root, rail_y_local)"""
     root = _E(name); steel = _mat("bed steel", "#C3C8CC", rough=0.3, metal=1.0)
@@ -128,9 +147,11 @@ def hospital_bed(name, loc, rail_z, yaw=0.0):
     K.box(name + " sheet", (0.25, 0, 0.6), (1.4, 0.9, 0.04), _mat("sheet white", "#EEF1F2", rough=0.8), bev=0.02, parent=root)
     K.box(name + " pillow", (-0.75, 0.0, 0.64), (0.34, 0.6, 0.1), _mat("pillow white", "#F4F4F2", rough=0.8), bev=0.04, parent=root)
     K.box(name + " headboard", (-1.02, 0, 0.75), (0.05, 0.9, 0.55), _mat("headboard", "#D9DEE2", rough=0.5), bev=0.02, parent=root)
-    ry = -0.5
+    ry = -0.5 - gap
     K.cyl(name + " rail", (0, ry, rail_z), 0.016, 1.3, steel, rot=(0, math.radians(90), 0), v=16, parent=root)
-    for x in (-0.6, 0.0, 0.6): K.cyl(name + " rail post", (x, ry, (rail_z + 0.45) / 2), 0.012, rail_z - 0.45, steel, v=10, parent=root)
+    for x in (-0.6, 0.0, 0.6):
+        K.cyl(name + " rail post", (x, ry, (rail_z + 0.45) / 2), 0.012, rail_z - 0.45, steel, v=10, parent=root)
+        if gap: K.box(name + " rail arm", (x, (ry - 0.45) / 2, 0.45), (0.024, -ry - 0.45 + 0.02, 0.024), steel, bev=0.004, parent=root)
     root.location = loc; root.rotation_euler = (0, 0, math.radians(yaw))
     return root, ry
 
@@ -141,8 +162,8 @@ def shot1():
     toward his hand; he snatches the hand back and turns to us"""
     h = 1.7
     s = D.Shot(globals(), "night_ward_bed_rail")
-    s.room(floor="laminate_floor_02", wall="painted_plaster_wall", tint="#B9CBC4", w=(-1.4, 2.6), d=(-2.6, 3.4), h=h, window=(0.2, 1.4), sky="night", sun_az=160, lamp=40.0, trim="#8FA39C", floor_tile=1.0)
-    s.hero(u=0.32, height=0.42, face_v=0.55, cam_h=0.7, yaw=24)
+    s.room(floor="laminate_floor_02", wall="painted_plaster_wall", tint="#B9CBC4", w=(-1.4, 2.6), d=(-2.6, 3.4), h=h, window=(0.2, 1.4), sky="night", sun_az=160, lamp=130.0, trim="#8FA39C", floor_tile=1.0)
+    s.hero(u=0.32, height=0.4, face_v=0.5, cam_h=0.7, yaw=24)
     hp = s.hand_point("R", "out", 0.2)
     rail_z = hp.z
     bed, ry = hospital_bed("ward bed", (hp.x + 0.57, hp.y + 0.05, 0), rail_z, yaw=-90)     # its length runs away from us at his right
@@ -165,11 +186,25 @@ def shot1():
         f = k / 25; p = a.lerp(b, -0.15 + f * 1.05) + Vector((0.1 + 0.05 * math.sin(k * 1.7), 0, 0.17))
         blobs += crust(f"crust on sheet {k}", [p], [0.06 + 0.44 * f], s, r=0.055, seed=10 + k)
     near = a.lerp(b, (a.y - hp.y) / (a.y - b.y)) + Vector((0, 0, 0.06))
-    s.touch = ("crust on:crust on", "crust on rail:ward bed", "crust on sheet:ward bed")
-    s.data.reach("R", lambda t: near, s.T(0.06), s.T(0.42), back=0.35)
+    # the medicine: he squeezes a dropper over the colony, and the drops bead and roll straight off it
+    drop_at = a.lerp(b, 0.45) + Vector((0, -0.005, 0.05))           # the colony is there by the time he drips
+    dr = _E("medicine dropper")
+    K.cyl("dropper glass", (0, 0, 0.05), 0.014, 0.1, _mat("dropper glass", "#CFE6F0", rough=0.1), v=14, parent=dr)
+    K.sph("dropper bulb", (0, 0, 0.12), 0.024, _mat("dropper bulb", "#D8322A", rough=0.5), scale=(1, 1, 1.3), seg=16, ring=10, parent=dr)
+    tip_up = 0.0
+    s.handle(dr, [(0.04, "out"), (0.12, (0.45, 0.75, 0.25)), (0.42, (0.45, 0.75, 0.25)), (0.52, (0.4, 0.75, 0.0)), (0.6, (0.4, 0.75, 0.0))], side="R", back=0.6, both=False, lead=0.6)
+    s.sc.frame_set(D._F(s.T(0.2))); bpy.context.view_layer.update(); tip = dr.matrix_world.translation.copy()
+    med = _mat("medicine drop", "#3FD0FF", rough=0.05, emit=1.5)
+    for j, t in enumerate((0.2, 0.27, 0.34)):
+        d_ = K.sph("medicine drop", tuple(tip), 0.012, med, seg=12, ring=8)
+        hit = drop_at + Vector((0.03 * (j - 1), 0, 0.02)); off = hit + Vector((0.0, -0.12, -hit.z + 0.01))
+        _key(d_, "scale", [(0.0, (0.001,) * 3), (t - 0.005, (0.001,) * 3), (t, (1, 1, 1)), (1.0, (1, 1, 1))], s)
+        s.move(d_, [(t, tuple(tip), None), (t + 0.04, tuple(hit), None), (t + 0.1, tuple(off), None)], ease=False, by="machine")
+    s.sc.frame_set(1)
+    s.touch = ("crust on:crust on", "crust on rail:ward bed", "crust on sheet:ward bed", "medicine drop:", "medicine dropper:ward bed")
     s.glow(near + Vector((0, -0.05, 0.1)), power=2.0, col=(0.7, 0.4, 1.0), keys=[(0.0, 0.0), (0.3, 0.0), (0.5, 1.0), (1.0, 1.0)], r=0.06, name="crust glow")
-    s.act([(0.02, "look", near), (0.05, "face", "neutral"), (0.38, "face", "alarmed"), (0.5, "turn", -5, 0.8), (0.72, "look", "lens"), (0.76, "face", "worried")])
-    s.happens("in a dim hospital ward at night he reaches for the bed rail, and a purple crust of fungus creeps along the rail toward his hand; he snatches it back", blobs, 0.08, 0.6, moves=blobs)
+    s.act([(0.02, "look", drop_at), (0.05, "face", "determined"), (0.38, "look", near), (0.4, "face", "alarmed"), (0.74, "turn", -5, 0.8), (0.8, "step", (0.0, -0.13), 1.0), (0.84, "look", "lens"), (0.86, "face", "worried")])
+    s.happens("in a hospital ward at night he drips medicine from a dropper onto a fuzzy purple mould on the bed rail; the drops roll straight off and the mould keeps creeping along the rail toward his hand; he yanks the dropper back and backs away", blobs, 0.08, 0.6, moves=blobs)
     return s.done()
 
 
@@ -188,7 +223,9 @@ def shot2():
     btn = K.cyl("pump button", (0.0, -0.028, 0.09), 0.02, 0.012, _mat("button red", "#D2332B", rough=0.35, emit=0.0), rot=(math.radians(90), 0, 0), v=20, parent=pend)
     em = btn.data.materials[0].node_tree.nodes.get("Principled BSDF")
     if em and "Emission Strength" in em.inputs:
-        for t, v in ((0.0, 0.0), (0.19, 0.0), (0.21, 6.0), (1.0, 6.0)):
+        ek = [(0.0, 0.0)]
+        for k in range(10): t = 0.22 + 0.045 * k; ek += [(t - 0.012, 0.0), (t, 8.0), (t + 0.025, 0.0)]     # it flashes with every press
+        for t, v in ek + [(1.0, 0.0)]:
             em.inputs["Emission Strength"].default_value = v; em.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
     if em and "Emission Color" in em.inputs: em.inputs["Emission Color"].default_value = (1.0, 0.2, 0.1, 1.0)
     glass = _mat("column glass", "#DDEBF2", rough=0.05); glass.blend_method = 'BLEND'
@@ -207,61 +244,98 @@ def shot2():
         rise = _E(f"column rise {k}")
         K.cyl(f"column culture {k}", (0, 0, 0.5), 0.034, 1.0, culture, v=24, parent=rise)
         rise.location = (x, y, 0.06)
-        t0 = 0.24 + 0.045 * k; t1 = t0 + 0.08
+        t0 = 0.22 + 0.045 * k; t1 = t0 + 0.04
         _key(rise, "scale", [(0.0, (1, 1, 0.001)), (t0, (1, 1, 0.001)), (t1, (1, 1, H * hh / 1.6)), (1.0, (1, 1, H * hh / 1.6))], s)
         fills.append(rise)
         K.box("feed pipe", (x, y - 0.12, 0.05), (0.03, 0.16, 0.03), _mat("pipe grey", "#8A9096", rough=0.35, metal=0.8), bev=0.005)
     K.box("feed manifold", (x0 + 0.4, hp.y + 0.46, 0.05), (0.9, 0.04, 0.04), _mat("pipe grey", "#8A9096", rough=0.35, metal=0.8), bev=0.005)
-    _label("label 2016", "2016", (x0, hp.y + 0.53, 0.16), 0.03, 0)
-    _label("label 2025", "2025", (x0 + 0.79, hp.y + 0.53, 0.16), 0.03, 0)
-    s.handle(pend, [(0.0, "out"), (0.16, (0.4, 0.7, 0.2)), (0.3, "out"), (1.0, "out")], side="R", back=None, both=False, lead=0.6)     # he lifts it and thumbs the button
+    _label("label 2016", "2016", (x0 + 0.02, hp.y + 0.5, 0.2), 0.07, 0)
+    _label("label 2025", "2025", (x0 + 0.77, hp.y + 0.5, 0.2), 0.07, 0)
+    _label("wall title", "C. AURIS CASES", (x0 + 0.4, hp.y + 1.2, 1.85), 0.09, 0)
+    # the culture it comes from: a labelled jar of the purple colony on a cart beside him, and the lab around him
+    cart = K.box("lab cart", (hp.x - 0.35, hp.y + 0.5, 0.3), (0.4, 0.3, 0.6), _mat("cart steel", "#C9CDD1", rough=0.3, metal=0.9), bev=0.01)
+    K.cyl("culture jar", (hp.x - 0.35, hp.y + 0.5, 0.72), 0.08, 0.24, glass, v=24)
+    crust("culture in jar", [Vector((hp.x - 0.35 + 0.03 * math.cos(j), hp.y + 0.5 + 0.03 * math.sin(j), 0.64 + 0.02 * (j % 3))) for j in range(8)], [0.0] * 8, s, r=0.035, seed=21, grow=0.01)
+    _label("jar label", "C. AURIS", (hp.x - 0.35, hp.y + 0.415, 0.68), 0.03, 0)
+    for k in range(4):
+        K.box("lab shelf", (x0 + 0.4, hp.y + 1.25, 0.9 + 0.3 * k), (1.3, 0.22, 0.025), _mat("shelf white", "#E4E6E8", rough=0.5), bev=0.004) if k else None
+    for k in range(9):
+        c = ("#3A7BC8", "#E8C83A", "#5AA05A", "#D0402F")[k % 4]
+        K.cyl("reagent bottle", (x0 - 0.15 + 0.15 * k, hp.y + 1.25, 1.27 + 0.3 * (k % 2)), 0.03, 0.12, _mat(f"reagent {c}", c, rough=0.3), v=14)
+    keys = [(0.0, "out"), (0.16, (0.4, 0.7, 0.2))]     # he lifts it and clicks the button once a year, the hand dipping with each click
+    for k in range(10):
+        t = 0.22 + 0.045 * k; keys += [(t - 0.015, (0.4, 0.7, 0.2)), (t, (0.4, 0.7, 0.17))]
+    keys += [(0.7, (0.4, 0.7, 0.2)), (0.76, "out")] + [(0.76 + 0.02 * k, "out") for k in range(1, 13)]
+    s.handle(pend, keys, side="R", back=None, both=False, lead=0.6)
     s.act([(0.02, "look", pend), (0.05, "face", "determined"), (0.3, "look", fills[5]), (0.6, "look", fills[9]), (0.62, "face", "surprised"), (0.86, "look", "lens"), (0.88, "face", "worried")])
-    s.happens("in a white lab at dusk he presses the pump button and a row of glass columns, one a year from 2016 to 2025, fills with purple culture one after another, each taller than the last, the 2025 one towering over him", [x for r in fills for x in r.children], 0.2, 0.7, moves=[x for r in fills for x in r.children])
+    s.touch = ("culture in jar:culture in jar", "culture in jar:culture jar", "culture jar:lab cart", "jar label:culture jar", "reagent bottle:lab shelf", "column:column", "feed pipe:column", "feed manifold:feed pipe", "label 2016:", "label 2025:")
+    s.happens("in a white lab at dusk he clicks the pump button once a year and a row of glass columns, one a year from 2016 to 2025, fills with purple culture one after another, each taller than the last, the 2025 one towering over him", [x for r in fills for x in r.children], 0.2, 0.7, moves=[x for r in fills for x in r.children])
     return s.done()
 
 
 # ======================================================================================================= shot 3
 def shot3():
-    """a green-tiled cleaning room under strip lights: the steel grab rail beside him is crusted purple; he scrubs it
-    clean with a cloth, and behind the cloth the crust grows right back"""
-    s = D.Shot(globals(), "green_tiled_sluice_room")
-    s.room(floor="concrete_floor_worn_001", wall="white_plaster_02", tint="#9FC7B4", w=(-1.3, 2.2), d=(-2.6, 1.6), h=2.0, window=None, sky="day", sun_az=-150, lamp=170.0, trim="#5E8A78", floor_tile=1.0)
-    s.hero(u=0.3, height=0.44, face_v=0.55, cam_h=0.65, yaw=30)
-    tile = _mat("tile grout", "#7FA898", rough=0.5)
-    for k in range(12): K.box("tile line", (-1.3 + 0.3 * k, 1.595, 1.0), (0.008, 0.005, 2.0), tile, bev=0.0)
-    for k in range(7): K.box("tile line", (0.45, 1.595, 0.3 * k), (3.5, 0.005, 0.008), tile, bev=0.0)
-    hp = s.hand_point("R", "out", 0.1)
-    steel = _mat("rail steel", "#C6CBCF", rough=0.25, metal=1.0)
-    q0 = hp + Vector((0, 0, -0.05)); q1 = hp.lerp(s.hand_point("R", "show", 0.1), 0.6) + Vector((0, 0, -0.05)); q1.z = q0.z
+    """a bright ward by day, a calendar on the wall: the steel side rail of the bed beside him is crusted with the
+    fuzzy purple colony; he scrubs it with a cleaning cloth and the rail comes up clean, and then, as the calendar
+    flips from January to April to July, the colony grows right back where he wiped; he flings the cloth down (look 1:
+    "the cleaner isn't seen failing ... 'for months' isn't shown ... go back to the ward rail")"""
+    s = D.Shot(globals(), "bright_day_ward_calendar")
+    s.room(floor="laminate_floor_02", wall="painted_plaster_wall", tint="#E8EEF0", w=(-1.3, 2.4), d=(-2.6, 1.8), h=2.0, window=(-1.0, 0.2), sky="day", sun_az=-150, lamp=170.0, trim="#AFC2C8", floor_tile=1.0)
+    s.hero(u=0.3, height=0.42, face_v=0.55, cam_h=0.65, yaw=30)
+    s.act([(0.01, "step", (0.075, -0.13), 0.8)])                 # he walks up to the bed
+    hp = s.hand_point("R", "out", 0.22)
+    q0 = hp + Vector((0, 0, -0.05)); q1 = hp.lerp(s.hand_point("R", "show", 0.22), 0.6) + Vector((0, 0, -0.05)); q1.z = q0.z
     dv = (q1 - q0).normalized()
-    a = q1 - dv * 0.06 - Vector((0, 0, 0.095)); b = q0 - dv * 0.5 - Vector((0, 0, 0.095))      # out past his reach, away from him
-    v = b - a
-    rail = K.cyl("grab rail", tuple((a + b) / 2), 0.016, v.length, steel, v=16)
-    rail.rotation_mode = 'QUATERNION'; rail.rotation_quaternion = v.to_track_quat('Z', 'Y')
-    K.cyl("rail post", (b.x, b.y, b.z / 2), 0.014, b.z, steel, v=12)
-    K.box("sluice sink", (hp.x + 0.9, 1.25, 0.45), (0.8, 0.6, 0.9), _mat("sink steel", "#B9BEC2", rough=0.3, metal=1.0), bev=0.02)
-    K.box("shelf", (hp.x + 0.9, 1.45, 1.3), (0.8, 0.25, 0.03), steel, bev=0.005)
-    for k, c in enumerate(("#2F7FD0", "#E6D24A", "#D0402F")):
-        K.cyl("cleaner bottle", (hp.x + 0.65 + 0.2 * k, 1.45, 1.42), 0.04, 0.2, _mat(f"bottle {c}", c, rough=0.3), v=16)
-    n = 16; pts = [a.lerp(b, 0.08 + 0.84 * k / (n - 1)) + Vector((0, -0.006, 0.03)) for k in range(n)]
-    blobs = crust("crust on grab rail", pts, [0.0] * n, s, r=0.026, seed=5, grow=0.01)
+    a = q1 - dv * 0.06 - Vector((0, 0, 0.095)); b = q0 - dv * 0.5 - Vector((0, 0, 0.095))      # the rail's run: out past his reach, away from him
+    # the bed whose side rail that is: turned along the rail, its mattress on the far side of it, sized so the rail is at his hand
+    c = (a + b) / 2; u = Vector((b.x - a.x, b.y - a.y, 0)).normalized(); n = Vector((-u.y, u.x, 0))
+    yaw = math.atan2(u.y, u.x)
+    if n.dot(Vector((c.x, c.y, 0))) < 0: yaw += math.pi; n = -n
+    RZ = 0.72; sc = c.z / RZ
+    bed, ry = hospital_bed("ward bed", (0, 0, 0), RZ, yaw=0.0, gap=0.12)
+    bed.scale = (sc, sc, sc); bed.rotation_euler = (0, 0, yaw); bed.location = (c.x - n.x * ry * sc, c.y - n.y * ry * sc, 0.0)
+    bpy.context.view_layer.update()
+    # the bedside cabinet with the ward's cleaner on it, a chair, a drip stand
+    cab = Vector((c.x - n.x * ry * sc, c.y - n.y * ry * sc, 0)) + Vector((u.x, u.y, 0)) * (1.25 * sc)
+    K.box("bedside cabinet", (cab.x, cab.y, 0.25 * sc), (0.4 * sc, 0.4 * sc, 0.5 * sc), _mat("cabinet", "#DCE3E6", rough=0.5), bev=0.01)
+    K.cyl("cleaner bottle", (cab.x, cab.y, 0.5 * sc + 0.09), 0.035, 0.18, _mat("cleaner blue", "#2F7FD0", rough=0.3), v=16)
+    K.box("cleaner trigger", (cab.x, cab.y, 0.5 * sc + 0.2), (0.05, 0.03, 0.05), _mat("trigger white", "#F2F2F2", rough=0.4), bev=0.006)
+    K.cyl("drip stand", (cab.x + 0.2, cab.y + 0.25, 0.8), 0.012, 1.6, _mat("bed steel", "#C3C8CC", rough=0.3, metal=1.0), v=10)
+    K.box("drip bag", (cab.x + 0.2, cab.y + 0.22, 1.45), (0.1, 0.03, 0.16), _mat("drip bag", "#DDEBF0", rough=0.2), bev=0.02)
+    # the wall calendar: January, then April, then July
+    cal = Vector((hp.x + 0.75, 1.77, 1.2))
+    K.box("calendar page", (cal.x, cal.y, cal.z), (0.42, 0.01, 0.5), _mat("calendar white", "#FAFAF7", rough=0.6), bev=0.004)
+    K.box("calendar top", (cal.x, cal.y - 0.006, cal.z + 0.19), (0.42, 0.01, 0.12), _mat("calendar red", "#C8362E", rough=0.5), bev=0.004)
+    ink = _mat("calendar ink", "#14161A", rough=0.6)
+    for k in range(4):
+        for j in range(5): K.box("calendar day", (cal.x - 0.15 + 0.075 * j, cal.y - 0.007, cal.z - 0.18 + 0.065 * k), (0.05, 0.004, 0.04), _mat("day grey", "#D4D6D8", rough=0.6), bev=0.0)
+    months = []
+    for m, (t0, t1) in zip(("JAN", "APR", "JUL"), ((0.0, 0.56), (0.56, 0.66), (0.66, 1.01))):
+        o = K.text("calendar month", m, (cal.x, cal.y - 0.015, cal.z + 0.04), 0.13, (RAD(90), 0, 0), ink, extrude=0.003)
+        for f in range(1, s.NF + 1, 1):
+            t = (f - 1) / 30.0; vis = s.T(t0) <= t < s.T(t1)
+            if f == 1 or (s.T(t0) <= t < s.T(t0) + 1 / 30.0) or (s.T(t1) <= t < s.T(t1) + 1 / 30.0):
+                o.hide_render = not vis; o.keyframe_insert("hide_render", frame=f)
+        months.append(o)
+    s._caused = getattr(s, "_caused", set()) | {o.name for o in months}
+    # the colony on the rail, thick along the stretch he wipes
+    nb = 18; pts = [a.lerp(b, 0.06 + 0.88 * k / (nb - 1)) + Vector((0, 0, 0.03)) for k in range(nb)]
+    blobs = crust("crust on bed rail", pts, [0.0] * nb, s, r=0.034, seed=5, grow=0.01)
     cloth = _E("cleaning cloth")
-    K.box("cloth", (0, 0, 0.025), (0.1, 0.07, 0.04), _mat("cloth blue", "#3A7BC8", rough=0.9), bev=0.01, parent=cloth)
-    p0 = q0 + Vector((0, 0, 0.0)); p1 = q1
-    t_a, t_b = 0.2, 0.44
-    up = s.hand_point("R", "out", 0.0) + Vector((0, 0, 0.08))
+    K.box("cloth", (0, 0, 0.025), (0.12, 0.08, 0.04), _mat("cloth blue", "#3A7BC8", rough=0.9), bev=0.01, parent=cloth)
+    p0 = q0 + Vector((0, 0, -0.012)); p1 = q1 + Vector((0, 0, -0.012))
+    t_a, t_b = 0.28, 0.5
     cloth.location = p0
-    p0 = p0 + Vector((0, 0, -0.012)); p1 = p1 + Vector((0, 0, -0.012)); cloth.location = p0
-    s.handle(cloth, [(0.13, p0), (0.2, p0), (t_b, p1), (0.5, p0.lerp(p1, 0.5))], side="R", back=1.2, both=False, lead=0.9)     # he picks it up off the rail, scrubs, and leaves it there
+    s.handle(cloth, [(0.22, p0), (t_a, p0), (t_b, p1), (0.56, p0.lerp(p1, 0.5)), (0.64, (0.4, 0.8, -0.3))] + [(0.64 + 0.02 * k, (0.4, 0.8, -0.3)) for k in range(1, 19)], side="R", back=None, both=False, lead=0.9)     # he picks it up off the rail, scrubs, and lowers it
     L = (b - a).length; fq0 = (q0 - a).dot((b - a).normalized()) / L; fq1 = (q1 - a).dot((b - a).normalized()) / L
-    fk = [0.08 + 0.84 * k / (n - 1) for k in range(n)]
-    under = [k for k in range(n) if min(fq0, fq1) - 0.02 <= fk[k] <= max(fq0, fq1) + 0.02]        # the stretch his cloth covers
+    fk = [0.06 + 0.88 * k / (nb - 1) for k in range(nb)]
+    under = [k for k in range(nb) if min(fq0, fq1) - 0.02 <= fk[k] <= max(fq0, fq1) + 0.02]        # the stretch his cloth covers
     wipe = [t_a + (t_b - t_a) * (fq0 - fk[k]) / (fq0 - fq1) for k in under]
     _gone([blobs[k] for k in under], wipe, s)
-    _back([blobs[k] for k in under], [w + 0.14 + 0.012 * j for j, w in enumerate(wipe)], s, dur=0.08)
-    s.touch = ("cloth:crust on", "crust on:crust on", "crust on grab rail:grab rail", "cloth:grab rail")
-    s.act([(0.02, "look", cloth), (0.05, "face", "determined"), (0.72, "turn", 0, 0.8), (0.58, "look", blobs[3]), (0.6, "face", "angry"), (0.84, "look", "lens"), (0.86, "face", "sad")])
-    s.happens("in a green-tiled cleaning room he scrubs a purple fungus crust off a steel grab rail with a cloth, and right behind the cloth the crust grows back", blobs, t_a, 0.8, moves=blobs)
+    _back([blobs[k] for k in under], [0.56 + 0.01 * j for j in range(len(under))], s, dur=0.1)       # back by April
+    s.touch = ("cloth:crust on", "crust on:crust on", "crust on bed rail:ward bed", "cloth:ward bed", "calendar:calendar", "cleaner:bedside cabinet", "drip:drip")
+    s.act([(0.02, "look", cloth), (0.05, "face", "determined"), (0.5, "look", cal), (0.52, "face", "surprised"), (0.6, "look", blobs[3]), (0.66, "face", "angry"), (0.86, "look", "lens"), (0.88, "face", "sad")])
+    s.happens("in a bright hospital ward he scrubs a fuzzy purple fungus off a bed's steel rail with a cloth; the rail comes up clean, but as the wall calendar flips from January to April to July the fungus grows right back, and he backs away from it", blobs + [cloth], t_a, 0.8, moves=blobs)
     return s.done()
 
 
@@ -271,8 +345,12 @@ def shot4():
     by side under a heat lamp; he turns the lamp's dial up, the lamp glows orange, the green mould shrivels black and
     the purple crust spreads over the whole log"""
     s = D.Shot(globals(), "sunset_mangrove_heat_lamp"); s.sky("sunset", sun_az=-120)
-    s.hero(u=0.3, height=0.42, face_v=0.57, cam_h=0.6, yaw=26)
+    s.hero(u=0.24, height=0.4, face_v=0.57, cam_h=0.6, yaw=26)
     s.ground("mud", area=(-8, 8, -4, 2.8))
+    # a scorching sun low over the swamp, and its heat haze
+    sun_p = s.at(0.62, 40.0, 7.0)
+    K.sph("scorching sun", tuple(sun_p), 2.2, _mat("sun disc", "#FF8A20", rough=1.0, emit=2.5), seg=32, ring=16)
+    FX.glow_light(tuple(sun_p + Vector((0, -6, 0))), power=60000, col=(1.0, 0.55, 0.2), r=3.0, name="sun glow")
     FX.water(area=(-60, 60, 2.6, 80), z=0.02, col="#3E4A2E", wave=0.15, name="swamp water")
     rnd = random.Random(4); bark = _mat("mangrove bark", "#4A3A2C", rough=0.85); leaf = _mat("mangrove leaf", "#3F5A2A", rough=0.7)
     for k in range(18):
@@ -284,7 +362,11 @@ def shot4():
         K.sph("mangrove crown", (x, y, hh + 0.3), 1.0, leaf, scale=(1.4, 1.2, 0.8), seg=16, ring=10)
     hp = s.hand_point("R", "out", 0.1)
     log_z = hp.z - 0.2
-    lg = K.cyl("fallen log", (hp.x + 0.5, hp.y - 0.1, log_z / 2 + 0.06), log_z / 2 + 0.06, 0.9, bark, rot=(0, math.radians(90), math.radians(15)), v=20)
+    logbark = FX.ph_mat("bark_brown_02" if FX.have("bark_brown_02") else "brown_mud", scale=0.3, tint="#5A4232", name="log bark", bump=1.6)
+    lg = K.cyl("fallen log", (hp.x + 0.5, hp.y - 0.1, log_z / 2 + 0.06), log_z / 2 + 0.06, 0.9, logbark, rot=(0, math.radians(90), math.radians(15)), v=20)
+    for sgn in (-1, 1):                                 # the sawn ends show their rings
+        e = Vector((hp.x + 0.5, hp.y - 0.1, log_z / 2 + 0.06)) + sgn * 0.451 * Vector((math.cos(math.radians(15)), math.sin(math.radians(15)), 0))
+        K.cyl("log end", tuple(e), log_z / 2 + 0.055, 0.004, _mat("log rings", "#B08A5A", rough=0.8), rot=(0, math.radians(90), math.radians(15)), v=20)
     top = Vector((hp.x + 0.5, hp.y - 0.1, log_z + 0.12))
     lamp_p = top + Vector((0.05, 0.25, 0.0))
     steel = _mat("lamp steel", "#9AA0A6", rough=0.35, metal=0.9)
@@ -306,65 +388,108 @@ def shot4():
     rnd2 = random.Random(8); molds = []
     ax = Vector((math.cos(math.radians(15)), math.sin(math.radians(15)), 0))
     for k in range(10):
-        p = top + ax * (-0.38 + 0.03 * k) + Vector((0, rnd2.uniform(-0.04, 0.04), 0))
+        p = top + ax * (0.04 + 0.03 * k) + Vector((0, rnd2.uniform(-0.04, 0.04), 0))
         m_ = K.sph(f"green mould {k}", tuple(p), 0.065, green, scale=(1, 1, 0.6), seg=12, ring=8); molds.append(m_)
         _key(m_, "scale", [(0.0, (1, 1, 0.6)), (0.32 + 0.01 * k, (1, 1, 0.6)), (0.5 + 0.01 * k, (0.35, 0.35, 0.15))], s)
     for m_ in molds: m_.data.materials.append(dead)
     pts = []; ts = []
     for k in range(24):
-        f = k / 23; p = top + ax * (-0.05 + 0.45 * f) + Vector((0, random.Random(k).uniform(-0.05, 0.05), 0))
+        f = k / 23; p = top + ax * (-0.36 + 0.36 * f) + Vector((0, random.Random(k).uniform(-0.05, 0.05), 0))
         pts.append(p); ts.append(0.0 if f < 0.15 else 0.34 + 0.3 * f)
     blobs = crust("crust on log", pts, ts, s, r=0.065, seed=7)
-    s.touch = ("crust on:crust on", "crust on log:fallen log", "green mould:fallen log", "green mould:green mould", "green mould:crust on")
+    # the thermometer by the log: its red column climbs past body heat as he turns the lamp up
+    th = top + Vector((-0.3, 0.45, -top.z))
+    K.box("thermometer board", (th.x, th.y, 0.75), (0.16, 0.03, 1.3), _mat("thermo board", "#F2EFE8", rough=0.6), bev=0.01)
+    K.cyl("thermometer tube", (th.x, th.y - 0.02, 0.8), 0.022, 1.0, _mat("thermo glass", "#DDEBF2", rough=0.05), v=16)
+    K.sph("thermometer bulb", (th.x, th.y - 0.02, 0.25), 0.045, _mat("thermo red", "#D2232A", rough=0.3, emit=1.0), seg=16, ring=10)
+    col = _E("thermometer rise"); col.location = (th.x, th.y - 0.03, 0.28)
+    K.cyl("thermometer column", (th.x, th.y - 0.03, 0.28 + 0.5), 0.014, 1.0, _mat("thermo red", "#D2232A", rough=0.3, emit=1.0), v=12, parent=col)
+    col.location = (th.x, th.y - 0.03, 0.28)
+    _key(col, "scale", [(0.0, (1, 1, 0.35)), (0.22, (1, 1, 0.35)), (0.5, (1, 1, 0.82)), (1.0, (1, 1, 0.84))], s)
+    s._caused = getattr(s, "_caused", set()) | {col.name}
+    K.box("body heat mark", (th.x, th.y - 0.025, 0.28 + 0.62), (0.1, 0.006, 0.012), _mat("mark ink", "#14161A", rough=0.6), bev=0.0)
+    _label("body heat label", "37°C", (th.x + 0.17, th.y - 0.02, 0.28 + 0.62), 0.05, 0)
+    s.touch = ("crust on:crust on", "crust on log:fallen log", "green mould:fallen log", "green mould:green mould", "green mould:crust on", "thermometer:thermometer", "log end:fallen log", "crust on log:log end")
     s.act([(0.02, "look", dial), (0.05, "face", "determined"), (0.42, "turn", 50, 0.9), (0.38, "look", molds[3]), (0.55, "look", blobs[-1]), (0.56, "face", "surprised"), (0.84, "look", "lens"), (0.86, "face", "wry")])
     s.happens("in a hot mangrove swamp at sunset he turns a heat lamp up over a log: the ordinary green mould shrivels and dies, and the purple fungus spreads across the whole log", blobs + molds, 0.34, 0.8, moves=blobs + molds)
     return s.done()
 
 
 # ======================================================================================================= shot 5
+def face(name, head, r, sk, parent, glasses=False, look=(0, -1, 0)):
+    """eyes, brows, nose and mouth on a round head at `head` (radius r) facing -y; glasses: round wire frames"""
+    dark = _mat("eye dark", "#1A1512", rough=0.4); lip = _mat("lip", "#A85A50", rough=0.5)
+    for sx in (-1, 1):
+        K.sph(name + " eye", (head.x + sx * 0.36 * r, head.y - 0.9 * r, head.z + 0.1 * r), 0.11 * r, dark, seg=10, ring=8, parent=parent)
+        K.box(name + " brow", (head.x + sx * 0.36 * r, head.y - 0.88 * r, head.z + 0.32 * r), (0.26 * r, 0.04 * r, 0.05 * r), dark, bev=0.002, parent=parent)
+        if glasses:
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.2 * r, minor_radius=0.025 * r, location=(head.x + sx * 0.36 * r, head.y - 0.98 * r, head.z + 0.1 * r), rotation=(RAD(90), 0, 0))
+            g = bpy.context.active_object; g.name = name + " glasses"; g.data.materials.append(_mat("glasses wire", "#6A6A70", rough=0.3, metal=1.0))
+            K._link  # (already linked by the operator)
+            g.parent = parent; g.matrix_parent_inverse = parent.matrix_world.inverted()
+    K.sph(name + " nose", (head.x, head.y - 0.98 * r, head.z - 0.1 * r), 0.1 * r, sk, seg=10, ring=8, parent=parent)
+    K.box(name + " mouth", (head.x, head.y - 0.93 * r, head.z - 0.4 * r), (0.3 * r, 0.04 * r, 0.05 * r), lip, bev=0.002, parent=parent)
+
+
 def shot5():
-    """a sunny nursing-home sunroom: an old woman dozes in her armchair; the armrest beside him is crusted purple; he
-    sprays it with the right cleaner and wipes it, and it is gone; then he turns to us"""
+    """a sunny nursing-home room: grandma is propped up in a hospital bed under a pink blanket, and on the near steel rail
+    of her bed is a small fuzzy patch of the purple colony; a nurse in teal scrubs is spraying the rail with a cleaner
+    and wiping. He walks in, sees the patch still there, looks at the nurse, and turns to us and asks (look 1: "there are
+    no rails ... the cleaning works and the purple vanishes, which contradicts shot 3")"""
     s = D.Shot(globals(), "sunny_nursing_home_sunroom")
     s.room(floor="herringbone_parquet", wall="beige_wall_001", tint="#F3E6CC", w=(-1.5, 2.6), d=(-2.6, 2.4), h=2.1, window=(-0.6, 1.8), sky="day", sun_az=-140, lamp=120.0, trim="#D9C7A6", floor_tile=1.0)
-    s.hero(u=0.28, height=0.42, face_v=0.55, cam_h=0.7, yaw=26)
-    hp = s.hand_point("R", "out", 0.1)
-    arm_z = hp.z - 0.03
-    chair = _E("armchair")
-    fab = _mat("chair fabric", "#7A8F5C", rough=0.85)
-    K.box("chair seat", (0, 0, arm_z - 0.17), (0.6, 0.55, 0.16), fab, bev=0.05, parent=chair)
-    K.box("chair back", (0, 0.27, arm_z + 0.12), (0.6, 0.12, 0.6), fab, bev=0.05, parent=chair)
-    for sx in (-1, 1): K.box("chair arm", (sx * 0.33, 0, arm_z - 0.06), (0.1, 0.55, 0.12), fab, bev=0.03, parent=chair)
-    K.box("chair base", (0, 0, (arm_z - 0.25) / 2), (0.62, 0.55, arm_z - 0.25), _mat("chair wood", "#6A4A30", rough=0.5), bev=0.02, parent=chair)
-    chair.location = (hp.x + 0.55, hp.y + 0.55, 0); chair.rotation_euler = (0, 0, math.radians(-20))
+    s.hero(u=0.26, height=0.38, face_v=0.55, cam_h=0.75, yaw=24)
+    # the bed across the frame right beside him, its rail at his hand, her pillow at the far (right) end
+    hp = s.hand_point("R", "out", 0.2); RZ = 0.72; sc = hp.z / RZ
+    bed, ry = hospital_bed("resident bed", (0, 0, 0), RZ, yaw=0.0)
+    bed.scale = (-sc, sc, sc); bed.location = (hp.x + 0.35, hp.y + 0.05 - ry * sc, 0.0)
     bpy.context.view_layer.update()
-    granny = sitter("resident", "#C98FA6", skin="#E2B999", hair="#D8D8D8")
-    granny.location = chair.matrix_world @ Vector((0, 0.03, arm_z - 0.06)); granny.rotation_euler = (0, 0, math.radians(-20))
-    armtop = chair.matrix_world @ Vector((-0.33, 0, arm_z))
-    q0 = hp + Vector((0, 0, -0.05)); q1 = hp.lerp(s.hand_point("R", "show", 0.1), 0.6) + Vector((0, 0, -0.05)); q1.z = q0.z
-    dv = (q1 - q0).normalized(); mid = (q0 + q1) / 2; tz = q0.z - 0.05
-    tray = K.box("tray table top", (mid.x, mid.y, tz - 0.012), (0.34, 0.26, 0.024), _mat("tray top", "#E9E2D3", rough=0.4), bev=0.006)
-    tray.rotation_euler = (0, 0, math.atan2(dv.y, dv.x))
-    off = Vector((-dv.y, dv.x, 0)) * 0.09
-    K.cyl("tray table post", (mid.x + off.x, mid.y + off.y, (tz - 0.024) / 2), 0.015, tz - 0.024, _mat("tray steel", "#B9BEC2", rough=0.3, metal=1.0), v=12)
-    K.box("tray table foot", (mid.x + off.x, mid.y + off.y, 0.02), (0.36, 0.06, 0.03), _mat("tray steel", "#B9BEC2", rough=0.3, metal=1.0), bev=0.006).rotation_euler = (0, 0, math.atan2(dv.y, dv.x))
-    rnd = random.Random(9); n = 12; pts = []
-    for k in range(n):
-        f = -0.15 + 1.3 * k / (n - 1); pts.append(q0.lerp(q1, f) + Vector((0, 0, -0.05 + 0.012)) + Vector((-dv.y, dv.x, 0)) * rnd.uniform(-0.05, 0.05))
-    blobs = crust("crust on tray", pts, [0.0] * n, s, r=0.034, seed=9, grow=0.01)
-    s.model("potted_plant_01", at=(hp.x + 1.4, hp.y + 1.1, 0), scale=1.0)
-    s.model("side_table_01", at=(hp.x + 1.0, hp.y + 0.7, 0), scale=1.0)
-    cloth = _E("cleaning cloth")
-    K.box("cloth", (0, 0, 0.025), (0.1, 0.07, 0.04), _mat("cloth yellow", "#E8C83A", rough=0.9), bev=0.01, parent=cloth)
-    p0 = q0 + Vector((0, 0, 0.0)); p1 = q1
-    t_a, t_b = 0.14, 0.4
-    up = s.hand_point("R", "out", 0.0) + Vector((0, 0, 0.08))
-    cloth.location = p0
-    s.handle(cloth, [(0.08, p0), (t_a, p0), (t_b, p1), (0.46, p0.lerp(p1, 0.5))], side="R", back=1.5, both=False, lead=0.9)
-    _gone(blobs, [t_a + (t_b - t_a) * min(1.0, max(0.0, (pp - q0).dot(dv) / max(1e-3, (q1 - q0).length))) for pp in pts], s, dur=0.05)
-    s.touch = ("cloth:crust on", "crust on:crust on", "crust on tray:tray table", "cloth:tray table")
-    s.act([(0.02, "look", cloth), (0.05, "face", "determined"), (0.46, "look", granny), (0.48, "face", "pleased"), (0.62, "turn", 0, 0.9), (0.76, "look", "lens"), (0.78, "face", "happy"), (0.8, "talk", 1.0)])
-    s.happens("in a sunny nursing-home sunroom he wipes a purple fungus crust off the armrest of a dozing old woman's armchair with the right cleaner, and it is gone", blobs, t_a, 0.5, moves=blobs)
+    rail_mid = bed.matrix_world @ Vector((0.0, ry, RZ))
+    # grandma: propped up on the pillow end, under a pink blanket, white hair, a face and glasses
+    sk = _mat("grandma skin", "#E8C2A6", rough=0.55)
+    gm = _E("grandma"); gm.location = (0, 0, 0)
+    hd = bed.matrix_world @ Vector((-0.72, 0.02, 0.98))
+    K.box("grandma blanket", tuple(bed.matrix_world @ Vector((0.2, 0.0, 0.7))), (1.3 * sc, 0.8 * sc, 0.12 * sc), _mat("blanket pink", "#E39AB0", rough=0.9), bev=0.03, parent=gm)
+    K.capsule("grandma body", tuple(bed.matrix_world @ Vector((-0.5, 0.02, 0.68))), tuple(bed.matrix_world @ Vector((-0.66, 0.02, 0.9))), 0.13 * sc / 0.62 * 0.62, _mat("nightgown", "#9FB8D8", rough=0.8), parent=gm)
+    r = 0.075
+    K.sph("grandma head", tuple(hd), r, sk, scale=(0.95, 1.0, 1.08), seg=24, ring=14, parent=gm)
+    K.sph("grandma hair", tuple(hd + Vector((0, 0.012, 0.02))), r * 1.04, _mat("white hair", "#ECECEA", rough=0.8), scale=(0.98, 0.98, 0.9), seg=24, ring=14, parent=gm)
+    face("grandma", hd, r, sk, gm, glasses=True)
+    # the patch on the rail, on the stretch near us
+    patch = Vector((hp.x + 0.04, rail_mid.y, rail_mid.z))
+    pts = [patch + Vector((0.022 * k - 0.055, -0.004, 0.014 + 0.004 * (k % 2))) for k in range(6)]
+    blobs = crust("crust on bed rail", pts, [0.0] * 6, s, r=0.022, seed=31, grow=0.01)
+    # the nurse at the foot of the bed, spraying the rail and wiping it with a cloth
+    nz = Vector((hp.x + 0.2, rail_mid.y + 0.9 * sc + 0.2, 0.0))
+    scrubs = _mat("scrubs teal", "#2E8C8A", rough=0.8); nsk = _mat("nurse skin", "#8A5A40", rough=0.55)
+    nurse = _E("nurse"); hN = 1.2
+    for sx in (-1, 1): K.capsule("nurse leg", (nz.x + sx * 0.06, nz.y, 0.56 * hN / 1.55), (nz.x + sx * 0.06, nz.y, 0.05), 0.055, scrubs, parent=nurse)
+    K.capsule("nurse torso", (nz.x, nz.y, 0.6 * hN / 1.55 * 1.0), (nz.x, nz.y, 1.0 * hN / 1.55), 0.14, scrubs, parent=nurse)
+    nh = Vector((nz.x, nz.y, 1.18 * hN / 1.55)); K.sph("nurse head", tuple(nh), 0.09, nsk, scale=(0.92, 1.0, 1.08), seg=24, ring=14, parent=nurse)
+    K.sph("nurse hair", tuple(nh + Vector((0, 0.015, 0.03))), 0.092, _mat("nurse hair", "#1E1410", rough=0.7), scale=(0.98, 0.98, 0.82), seg=24, ring=14, parent=nurse)
+    face("nurse", nh, 0.09, nsk, nurse)
+    sh_l = Vector((nz.x - 0.16, nz.y, 0.98 * hN / 1.55)); sh_r = Vector((nz.x + 0.16, nz.y, 0.98 * hN / 1.55))
+    K.capsule("nurse arm", tuple(sh_r), (nz.x + 0.2, nz.y, 0.6 * hN / 1.55), 0.04, scrubs, parent=nurse)
+    tgt = Vector((hp.x + 0.25, rail_mid.y + 0.35 * sc, rail_mid.z + 0.25))
+    hand_n = sh_l.lerp(tgt, 0.6)
+    K.capsule("nurse arm", tuple(sh_l), tuple(hand_n), 0.04, scrubs, parent=nurse)
+    K.sph("nurse hand", tuple(hand_n), 0.035, nsk, parent=nurse)
+    bt = Vector((hand_n.x, hand_n.y, hand_n.z + 0.04))
+    K.cyl("nurse spray bottle", tuple(bt), 0.03, 0.14, _mat("cleaner blue", "#2F7FD0", rough=0.3), v=16, parent=nurse)
+    K.box("nurse spray trigger", tuple(bt + Vector((0, 0, 0.09))), (0.04, 0.05, 0.04), _mat("trigger white", "#F2F2F2", rough=0.4), bev=0.005, parent=nurse)
+    nurse.rotation_euler = (0, 0, 0)
+    mist = _mat("cleaner mist", "#E8F4FF", rough=0.2, emit=0.6)
+    for k, t in enumerate((0.3, 0.42, 0.54)):
+        s.debris(bt + Vector((-0.03, -0.02, 0.09)), 14, t, mist, speed=0.6, size=(0.004, 0.009), seed=60 + k, spread=0.4, up=0.2, ground_z=rail_mid.z - 0.02)
+    # the window light, a plant, a side table, a framed picture
+    s.model("potted_plant_01", at=tuple(s.at(1.15, 3.0)), scale=1.0)
+    s.model("side_table_01", at=tuple(s.at(-0.2, 2.8)), scale=1.0)
+    s.touch = ("crust on:crust on", "crust on bed rail:resident bed", "grandma:resident bed", "grandma:grandma", "nurse:nurse", "nurse:resident bed")
+    above = patch + Vector((0.0, -0.02, 0.05))
+    s.data.reach("R", lambda t: above, s.T(0.1), s.T(0.42), back=0.5)            # he points right at the patch still on the rail
+    s.act([(0.02, "look", patch), (0.05, "face", "worried"), (0.3, "face", "alarmed"), (0.48, "look", nh), (0.52, "shrug"),
+           (0.66, "turn", 0, 0.8), (0.78, "step", (0.0, -0.13), 1.0), (0.8, "look", "lens"), (0.82, "face", "worried"), (0.84, "talk", 1.2)])
+    s.happens("in a sunny nursing-home room a nurse sprays and wipes the steel rail of grandma's bed, but a fuzzy purple patch of the fungus is still on it; he walks in, sees it, shrugs at the nurse and turns to ask us", blobs + [bed], 0.06, 0.8, moves=blobs)
     return s.done()
 
 

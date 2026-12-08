@@ -1,124 +1,124 @@
 {
- "slug": "superfungus",
- "pipeline": "daily",
- "title": "Why a Fungus Medicine Can't Kill Is Spreading",
- "hook_text": "A FUNGUS MEDICINE CAN'T KILL",
- "cold_open_shot": 2,
- "voice": "am_fenrir",
- "note": "Daily-pipeline 3D short, 2026-12-07 (the 15:17 Central run). The stranger's ranking of the 2026-12-07 batch passed only fungus_rising (stop 7, why 9). turbulence was built first under the 12-06 pick and refused at ship: the stranger scores turbulence as an everyday thing, twice. The microbe is staged the way the channel stages everything: scaled up, a glowing purple crust a viewer can see creep.",
- "pick": {
-  "date": "2026-12-07",
-  "id": "fungus_rising",
-  "why": "It's a real threat to your family's hospital stay, with a scary picture, a CDC number that rises every year and a heat-adaptation why most people have never heard.",
-  "why_not_first": ""
- },
- "lines": [
-  "A fungus most medicines can't kill is creeping through American hospitals.",
-  "It's called Candida auris, and every single year since 2016 it has made more patients sick than the year before.",
-  "It clings to bed rails for months, and some of the cleaners hospitals use don't even hurt it.",
-  "Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it.",
-  "If someone you love is in a hospital or nursing home, would you ask how they clean the rails?"
- ],
- "links": [
-  "so",
-  "so",
-  "but",
-  "so"
- ],
- "context": {
-  "who": "patients in American hospitals",
-  "what": "A fungus most medicines can't kill is creeping",
-  "when": "every single year since 2016",
-  "where": "American hospitals",
-  "why": "hotter swamps trained this one to survive it"
- },
- "data": {
-  "finding": "in 2025 there were 8,780 new clinical cases of Candida auris in the United States, and the number has risen every year since the first case in 2016 (CDC)",
-  "source": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html"
- },
- "sources": [
-  {
-   "claim": "a fungus most medicines can't kill",
-   "says": "C. auris is often resistant to multiple antifungal drugs.",
-   "url": "https://www.cdc.gov/candida-auris/hcp/clinical-overview/",
-   "publisher": "CDC",
-   "year": 2025
+  "slug": "superfungus",
+  "pipeline": "daily",
+  "title": "Why a Fungus Medicine Can't Kill Is Spreading",
+  "hook_text": "A FUNGUS MEDICINE CAN'T KILL",
+  "cold_open_shot": 2,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-07 (the 15:17 Central run). The stranger's ranking of the 2026-12-07 batch passed only fungus_rising (stop 7, why 9). turbulence was built first under the 12-06 pick and refused at ship: the stranger scores turbulence as an everyday thing, twice. The microbe is staged the way the channel stages everything: scaled up, a glowing purple crust a viewer can see creep.",
+  "pick": {
+    "date": "2026-12-07",
+    "id": "fungus_rising",
+    "why": "It's a real threat to your family's hospital stay, with a scary picture, a CDC number that rises every year and a heat-adaptation why most people have never heard.",
+    "why_not_first": ""
   },
-  {
-   "claim": "from one patient in 2016, rising every year",
-   "says": "The number of U.S. clinical cases has increased each year since the first case was reported in 2016.",
-   "url": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html",
-   "publisher": "CDC",
-   "year": 2026
-  },
-  {
-   "claim": "it clings to surfaces for months",
-   "says": "C. auris can colonize patients and persist on surfaces for many months",
-   "url": "https://www.cdc.gov/candida-auris/hcp/infection-control/",
-   "publisher": "CDC",
-   "year": 2025
-  },
-  {
-   "claim": "some cleaners hospitals use don't kill it",
-   "says": "is not killed by some common disinfectants",
-   "url": "https://www.cdc.gov/candida-auris/hcp/infection-control/",
-   "publisher": "CDC",
-   "year": 2025
-  },
-  {
-   "claim": "every year since 2016 it has made more patients sick than the year before",
-   "says": "The number of U.S. clinical cases has increased each year since the first case was reported in 2016.",
-   "url": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html",
-   "publisher": "CDC",
-   "year": 2026
-  },
-  {
-   "claim": "scientists suspect it adapted to heat in warming wetlands, so body heat no longer stops it",
-   "says": "the fungus may have evolved greater thermal tolerance in the environment, potentially in wetlands ... Humans have a natural ability to fight fungal infections because of our high body temperature ... C. auris may have adapted to higher temperatures",
-   "url": "https://publichealth.jhu.edu/2019/is-deadly-candida-auris-a-product-of-global-warming",
-   "publisher": "Johns Hopkins Bloomberg School of Public Health",
-   "year": 2019
-  },
-  {
-   "claim": "it hits the sickest patients hardest",
-   "says": "C. auris ... most often affects people who are very sick, have invasive medical devices, or have long or frequent stays in healthcare facilities",
-   "url": "https://www.cdc.gov/candida-auris/about/",
-   "publisher": "CDC",
-   "year": 2025
-  }
- ],
- "sets": [
-  "night_ward_bed_rail",
-  "window_lab_culture_columns",
-  "green_tiled_sluice_room",
-  "sunset_mangrove_heat_lamp",
-  "sunny_nursing_home_sunroom"
- ],
- "sets_why": "a dim hospital ward at night, a green-tiled cleaning room under strip lights, a white lab with a window on a city at dusk, a hot mangrove swamp at sunset, and a sunny nursing-home sunroom: five different floors, walls, skies and lights",
- "world": {
-  "logline": "In a dim ward at night a purple crust creeps along a bed rail toward his hand; in a lab at dusk he fills a glass column for each year and the last, 2025, towers over the rest; in a tiled cleaning room he scrubs a rail with a spray and the crust grows right back behind his cloth; in a hot swamp at sunset he turns up a heat lamp over two crusts and the ordinary one shrivels while this one spreads; in a sunny nursing home he wipes an armrest with the right cleaner and the glow goes out.",
-  "hero": "Data does each step: grabs the rail the fungus creeps onto, pours the columns, scrubs the rail, turns up the heat, and wipes the armrest clean."
- },
- "draft_windows": [
-  [
-   0,
-   6.0
+  "lines": [
+    "A fungus most medicines can't kill is creeping through American hospitals.",
+    "It's called Candida auris, and every single year since 2016 it has made more patients sick than the year before.",
+    "It clings to bed rails for months, and some of the cleaners hospitals use don't even hurt it.",
+    "Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it.",
+    "If someone you love is in a hospital or nursing home, would you ask how they clean the rails?"
   ],
-  [
-   6.0,
-   12.5
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
   ],
-  [
-   12.5,
-   19.5
+  "context": {
+    "who": "patients in American hospitals",
+    "what": "A fungus most medicines can't kill is creeping",
+    "when": "every single year since 2016",
+    "where": "American hospitals",
+    "why": "hotter swamps trained this one to survive it"
+  },
+  "data": {
+    "finding": "in 2025 there were 8,780 new clinical cases of Candida auris in the United States, and the number has risen every year since the first case in 2016 (CDC)",
+    "source": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html"
+  },
+  "sources": [
+    {
+      "claim": "a fungus most medicines can't kill",
+      "says": "C. auris is often resistant to multiple antifungal drugs.",
+      "url": "https://www.cdc.gov/candida-auris/hcp/clinical-overview/",
+      "publisher": "CDC",
+      "year": 2025
+    },
+    {
+      "claim": "from one patient in 2016, rising every year",
+      "says": "The number of U.S. clinical cases has increased each year since the first case was reported in 2016.",
+      "url": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html",
+      "publisher": "CDC",
+      "year": 2026
+    },
+    {
+      "claim": "it clings to surfaces for months",
+      "says": "C. auris can colonize patients and persist on surfaces for many months",
+      "url": "https://www.cdc.gov/candida-auris/hcp/infection-control/",
+      "publisher": "CDC",
+      "year": 2025
+    },
+    {
+      "claim": "some cleaners hospitals use don't kill it",
+      "says": "is not killed by some common disinfectants",
+      "url": "https://www.cdc.gov/candida-auris/hcp/infection-control/",
+      "publisher": "CDC",
+      "year": 2025
+    },
+    {
+      "claim": "every year since 2016 it has made more patients sick than the year before",
+      "says": "The number of U.S. clinical cases has increased each year since the first case was reported in 2016.",
+      "url": "https://www.cdc.gov/candida-auris/tracking-c-auris/index.html",
+      "publisher": "CDC",
+      "year": 2026
+    },
+    {
+      "claim": "scientists suspect it adapted to heat in warming wetlands, so body heat no longer stops it",
+      "says": "the fungus may have evolved greater thermal tolerance in the environment, potentially in wetlands ... Humans have a natural ability to fight fungal infections because of our high body temperature ... C. auris may have adapted to higher temperatures",
+      "url": "https://publichealth.jhu.edu/2019/is-deadly-candida-auris-a-product-of-global-warming",
+      "publisher": "Johns Hopkins Bloomberg School of Public Health",
+      "year": 2019
+    },
+    {
+      "claim": "it hits the sickest patients hardest",
+      "says": "C. auris ... most often affects people who are very sick, have invasive medical devices, or have long or frequent stays in healthcare facilities",
+      "url": "https://www.cdc.gov/candida-auris/about/",
+      "publisher": "CDC",
+      "year": 2025
+    }
   ],
-  [
-   19.5,
-   26.5
+  "sets": [
+    "night_ward_bed_rail",
+    "window_lab_culture_columns",
+    "bright_day_ward_calendar",
+    "sunset_mangrove_heat_lamp",
+    "sunny_nursing_home_sunroom"
   ],
-  [
-   26.5,
-   33.5
+  "sets_why": "a dim hospital ward at night, a green-tiled cleaning room under strip lights, a white lab with a window on a city at dusk, a hot mangrove swamp at sunset, and a sunny nursing-home sunroom: five different floors, walls, skies and lights",
+  "world": {
+    "logline": "In a hospital ward at night medicine drops roll off a fuzzy purple mould creeping along a bed rail; in a lab one glass column a year fills with it, 2025 towering over 2016; in a bright ward a cloth scrubs the rail clean and the mould grows back as the calendar turns to July; in a swamp under a scorching sun the heat kills the green mould while the purple one spreads as the thermometer climbs past body heat; in a nursing-home room a nurse sprays grandma's bed rail and the purple patch is still there.",
+    "hero": "Data does each step: drips the medicine that rolls off, clicks the pump once a year, scrubs the rail and flings the cloth down, turns up the heat, and walks in on the nurse to ask how the rail is cleaned."
+  },
+  "draft_windows": [
+    [
+      0,
+      6.0
+    ],
+    [
+      6.0,
+      12.5
+    ],
+    [
+      12.5,
+      19.5
+    ],
+    [
+      19.5,
+      26.5
+    ],
+    [
+      26.5,
+      33.5
+    ]
   ]
- ]
 }
