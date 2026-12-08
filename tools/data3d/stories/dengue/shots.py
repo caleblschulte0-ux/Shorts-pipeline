@@ -125,11 +125,11 @@ def mosquito(name, sz=0.06, loc=(0, 0, 0), yaw=0.0):
     K.box(name + " stripe", (0.02 * sz, 0, 0.31 * sz), (0.42 * sz, 0.06 * sz, 0.04 * sz), wht, bev=0.01 * sz, parent=root)
     K.sph(name + " head", (0.48 * sz, 0, 0.04 * sz), 0.2 * sz, blk, parent=root, seg=14, ring=10)
     K.sph(name + " eye", (0.56 * sz, 0, 0.08 * sz), 0.12 * sz, _mat("mosquito eye", "#3A0E10", rough=0.25), scale=(0.8, 1.2, 1.0), parent=root, seg=12, ring=8)
-    K.capsule(name + " beak", (0.62 * sz, 0, -0.02 * sz), (1.45 * sz, 0, -0.42 * sz), 0.035 * sz, blk, parent=root, seg=6)
+    K.capsule(name + " beak", (0.62 * sz, 0, -0.02 * sz), (1.45 * sz, 0, -0.42 * sz), 0.05 * sz, blk, parent=root, seg=6)
     K.capsule(name + " abdomen", (-0.25 * sz, 0, -0.02 * sz), (-1.35 * sz, 0, -0.2 * sz), 0.24 * sz, blk, parent=root, seg=14)
     for j in range(4):
         x = -0.42 * sz - 0.25 * sz * j
-        K.sph(name + " band", (x, 0, -0.05 * sz - 0.04 * sz * j), 0.235 * sz, wht, scale=(0.16, 1.03, 1.03), parent=root, seg=14, ring=8)
+        K.sph(name + " band", (x, 0, -0.05 * sz - 0.04 * sz * j), 0.235 * sz, wht, scale=(0.3, 1.06, 1.06), parent=root, seg=14, ring=8)
     belly = K.sph(name + " blood", (-0.8 * sz, 0, -0.12 * sz), 0.31 * sz, _mat("mosquito blood", "#B0101A", rough=0.3, emit=0.6), scale=(1.9, 1.0, 1.0), parent=root, seg=14, ring=8)
     belly.scale = (0.001,) * 3
     for k, x in enumerate((0.22, 0.02, -0.18)):
@@ -269,7 +269,7 @@ def shot1():
     ankle = man.matrix_world @ Vector((0.065, -0.29, -0.08))     # the front of his bare shin
     for k, (u, d, h) in enumerate(((0.1, 6.2, 3.6), (1.0, 5.6, 3.1), (0.78, 8.5, 3.9))): palm(f"palm {k}", s.at(u, d), h, seed=k)
     # the mosquito: in from the right, past his swatter, round, and its needle into the shin
-    SZ = 0.2; ROT = (0, RAD(-35), RAD(180))
+    SZ = 0.15; ROT = (0, RAD(35), RAD(180))
     mq, belly, wings = mosquito("mosquito", SZ, yaw=RAD(180))
     from mathutils import Euler
     land = ankle - Euler(ROT, 'XYZ').to_matrix() @ Vector((1.45 * SZ, 0, -0.42 * SZ))
@@ -277,7 +277,7 @@ def shot1():
     fly(mq, s, [(0.0, s.at(1.08, 1.4, 0.85)), (0.12, hp + Vector((0.18, -0.05, 0.25))), (0.26, hp + Vector((0.05, -0.08, 0.3))),
                 (0.34, hp + Vector((0.12, -0.12, 0.42))), (0.42, hp.lerp(ankle, 0.5) + Vector((0, -0.1, 0.35))), (0.52, land + Vector((0.04, -0.06, 0.12))),
                 (0.56, land), (1.0, land)], seed=3, wob=0.03)
-    _key(mq, "rotation_euler", [(0.0, (0, 0, RAD(180))), (0.46, (0, 0, RAD(180))), (0.54, (0, RAD(-35), RAD(180))), (1.0, (0, RAD(-35), RAD(180)))], s)
+    _key(mq, "rotation_euler", [(0.0, (0, 0, RAD(180))), (0.46, (0, 0, RAD(180))), (0.54, (0, RAD(35), RAD(180))), (1.0, (0, RAD(35), RAD(180)))], s)
     buzz(s, wings, 0.0, 0.56); buzz(s, wings, 0.56, 1.0, amp=8.0)
     feed(belly, s, 0.58, 0.78)
     flush("skin #B98A68", s, 0.66, 0.88, strength=1.3)
@@ -331,14 +331,12 @@ def shot2():
         t0 = 0.12 + 0.62 * j / 13
         flush(f"skin neighbour {n}", s, t0, t0 + 0.05, strength=1.4); flush(f"shirt neighbour {n}", s, t0, t0 + 0.05, strength=0.9)
         top = Vector(folk[n].location) + Vector((0, 0, 1.3 + 0.1 * ((n * 7) % 3)))
-        m = K.sph("fever marker", tuple(top), 0.06, fever, seg=12, ring=8)
-        _key(m, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.03, (1.3,) * 3), (t0 + 0.05, (1, 1, 1)), (1.0, (1, 1, 1))], s)
         s.glow(top + Vector((0, -0.2, 0)), power=3.0, col=(1.0, 0.15, 0.08), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.04, 1.0), (1.0, 1.0)], r=0.1, name="fever glow")
     # the count over the street: LOS ANGELES 2024, and the number that ticks 1 to 14
     bc = s.at(0.66, 4.6); wood = _mat("board post", "#5A4632", rough=0.85)
     for dx in (-0.55, 0.55): K.cyl("count board post", (bc.x + dx, bc.y, 1.0), 0.03, 2.0, wood, v=10)
     K.box("count board", (bc.x, bc.y + 0.02, 1.85), (1.5, 0.04, 0.62), _mat("board navy", "#1E2A44", rough=0.6), bev=0.01)
-    _label("count head", "LOS ANGELES 2024", (bc.x, bc.y - 0.02, 2.06), 0.08, 0)
+    _label("count head", "LOS ANGELES 2024", (bc.x, bc.y - 0.02, 2.06), 0.1, 0)
     nums = []
     for j in range(14):
         t0 = 0.12 + 0.62 * j / 13
@@ -419,9 +417,9 @@ def shot3():
         t = s.model("old_tyre", at=(p.x, p.y, p.z + 0.01), yaw=rnd.uniform(0, 90), scale=1.0)
         tyres.append(p)
     s.glow(M @ Vector((0, -0.6, 0.6)), power=20.0, col=(1.0, 0.95, 0.85), keys=[(0.0, 0.0), (0.24, 0.0), (0.36, 1.0), (1.0, 1.0)], r=0.3, name="container inside light")
-    pt = s.at(0.86, 3.1); palm("dock palm", pt, 2.0, seed=7, lean=0.06)          # the palm they settle on, and stay
-    _sign("ca sign", "WELCOME TO CALIFORNIA", s.at(1.0, 2.4), 0.05, 0, post_h=0.62)
-    crown = Vector((pt.x, pt.y, 2.0)); rl = random.Random(17)
+    pt = s.at(0.84, 3.1); palm("dock palm", pt, 1.55, seed=7, lean=0.06)          # the palm they settle on, and stay
+    _sign("ca sign", "WELCOME TO CALIFORNIA", s.at(0.6, 2.3), 0.055, 0, post_h=0.42)
+    crown = Vector((pt.x, pt.y, 1.55)); rl = random.Random(17)
     swarm_ = []
     for k in range(18):                                             # they pour out of the tyres, up and out of the doors
         p0 = Vector(tyres[k % len(tyres)]) + Vector((0, 0, 0.2)); mq, belly, wings = mosquito(f"swarm mosquito {k}", rnd.uniform(0.13, 0.16), loc=tuple(p0), yaw=rnd.uniform(-0.6, 0.6) + (math.pi if k % 2 else 0))
@@ -484,15 +482,16 @@ def shot4():
     flush("skin #C99A7A", s, 0.0, 0.02, strength=1.1)            # he is already burning with it
     flush("skin #B07A58", s, 0.64, 0.86, strength=1.3)
     bpy.context.view_layer.update()
-    arm_t = tr.matrix_world @ Vector((0.245, -0.02, 0.63)); arm_f = fr.matrix_world @ Vector((0.245, -0.02, 0.63))   # the outside of each elbow
-    SZ = 0.24; mq, belly, wings = mosquito("mosquito", SZ, yaw=RAD(180))
-    off = Vector((1.45 * SZ, 0, 0.42 * SZ))                          # its needle tip is on the skin
+    arm_t = tr.matrix_world @ Vector((0.245, -0.02, 0.63)); arm_f = fr.matrix_world @ Vector((-0.245, -0.02, 0.63))   # the outside of each elbow
+    SZ = 0.17; mq, belly, wings = mosquito("mosquito", SZ, yaw=RAD(180))
+    off = Vector((1.45 * SZ, 0, 0.42 * SZ)); offf = Vector((-1.45 * SZ, 0, 0.42 * SZ))   # its needle tip is on the skin (facing left, then right)
     vir = _mat("virus glow", "#FF6A1A", rough=0.3, emit=8.0); rv = random.Random(3)
     for j in range(7):                                                # the virus it picks up, glowing in its belly
         d = K.sph("mosquito virus", (-0.8 * SZ + rv.uniform(-0.25, 0.25) * SZ, rv.uniform(-0.1, 0.1) * SZ, -0.12 * SZ + rv.uniform(-0.1, 0.1) * SZ), 0.05 * SZ, vir, parent=mq, seg=8, ring=6)
         _key(d, "scale", [(0.0, (0.001,) * 3), (0.2 + 0.015 * j, (0.001,) * 3), (0.24 + 0.015 * j, (1, 1, 1)), (1.0, (1, 1, 1))], s)
     fly(mq, s, [(0.0, s.at(0.95, 2.0, 1.1)), (0.1, arm_t + Vector((-0.05, -0.15, 0.2))), (0.16, arm_t + off), (0.32, arm_t + off),
-                (0.4, arm_t.lerp(arm_f, 0.5) + off + Vector((0, -0.2, 0.3))), (0.48, arm_f + off + Vector((0.02, -0.08, 0.1))), (0.52, arm_f + off), (1.0, arm_f + off)], seed=9, wob=0.03)
+                (0.4, arm_t.lerp(arm_f, 0.5) + Vector((0, -0.2, 0.3))), (0.48, arm_f + offf + Vector((-0.02, -0.08, 0.1))), (0.52, arm_f + offf), (1.0, arm_f + offf)], seed=9, wob=0.03)
+    _key(mq, "rotation_euler", [(0.0, (0, 0, RAD(180))), (0.36, (0, 0, RAD(180))), (0.44, (0, 0, 0)), (1.0, (0, 0, 0))], s)
     buzz(s, wings, 0.0, 0.16); buzz(s, wings, 0.16, 0.32, amp=8.0); buzz(s, wings, 0.32, 0.52); buzz(s, wings, 0.52, 1.0, amp=8.0)
     feed(belly, s, 0.17, 0.3)
     for j in range(9):                                                # the dotted arc it carries the virus along
@@ -503,20 +502,13 @@ def shot4():
         w = K.sph("bite welt", tuple(p), 0.025, _mat("welt red", "#D8302A", rough=0.4, emit=1.2), scale=(1, 1, 0.8), seg=10, ring=8)
         _key(w, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.12, (1.2, 1.2, 1.0)), (1.0, (1.3, 1.3, 1.05))], s)
     s.glow(Vector((fp.x, fp.y - 0.3, 0.8)), power=6.0, col=(1.0, 0.25, 0.15), keys=[(0.0, 0.0), (0.64, 0.0), (0.86, 1.0), (1.0, 1.0)], r=0.2, name="fever glow")
-    # the magnifier in his hand: he lifts it to follow the mosquito
-    mg = _E("magnifier")
-    K.cyl("magnifier handle", (0, 0, -0.07), 0.012, 0.14, _mat("magnifier handle", "#2A1E16", rough=0.5), v=10, parent=mg)
-    K.cyl("magnifier rim", (0, 0, 0.06), 0.065, 0.012, _mat("magnifier brass", "#B08A3A", rough=0.3, metal=0.9), rot=(RAD(90), 0, 0), v=24, parent=mg)
-    K.cyl("magnifier glass", (0, 0, 0.06), 0.058, 0.006, _alpha(_mat("magnifier glass", "#E8F4FA", rough=0.05), 0.3), rot=(RAD(90), 0, 0), v=24, parent=mg)
-    s.act([(0.34, "turn", 52, 0.9)])                          # before the hand
-    s.handle(mg, [(0.0, "out")] + [(round(0.04 * i, 3), (0.3 + 0.1 * min(1, i / 12), 0.82, 0.18)) for i in range(4, 26)],
-             side="R", back=None, both=False, lead=0.6, under=0.0)
+    s.act([(0.3, "step", (0.06, -0.14), 0.9), (0.6, "turn", 45, 0.8)])     # he steps after it, and turns as it crosses to the friend
     s.touch = ("mosquito:traveller", "mosquito:friend", "traveller:traveller", "friend:friend", "traveller sun hat:traveller", "shirt:", "sleeve:", "traveller:picnic blanket", "friend:picnic blanket",
-               "blanket check:picnic blanket", "suitcase:picnic blanket", "suitcase tag:suitcase", "suitcase handle:suitcase", "trouser:", "thermometer:", "mosquito virus:", "virus trail:", "bite welt:", "mosquito:bite welt", "bite welt:traveller", "bite welt:friend", "golden hill:", "oak:oak", "magnifier:magnifier")
+               "blanket check:picnic blanket", "suitcase:picnic blanket", "suitcase tag:suitcase", "suitcase handle:suitcase", "trouser:", "thermometer:", "mosquito virus:", "virus trail:", "virus trail:mosquito", "mosquito:virus trail", "bite welt:", "mosquito:bite welt", "bite welt:traveller", "bite welt:friend", "golden hill:", "oak:oak")
     s.act([(0.02, "look", mq), (0.05, "face", "determined"), (0.4, "face", "surprised"), (0.55, "look", fr), (0.66, "face", "alarmed"),
            (0.86, "look", "lens"), (0.88, "face", "worried")])
     s.happens("at a picnic on dry golden hills a traveller back from the tropics, flushed with dengue, suitcase at his feet, sits beside his friend; a big striped mosquito bites the traveller's arm and its belly fills red, flies to the friend and bites him, and the friend flushes red too, while Data follows it with a magnifier",
-              _meshes(mq) + _meshes(mg), 0.1, 0.9, moves=_meshes(mg))
+              _meshes(mq), 0.1, 0.9, moves=[])
     return s.done()
 
 
@@ -555,7 +547,7 @@ def shot5():
         K.cyl("far pot", (c.x, c.y, c.z + 0.1), 0.075, 0.17, clay, v=20)
         K.sph("far pot plant", (c.x, c.y, c.z + 0.24), 0.11, _mat("pot leaves", "#4E7A34", rough=0.85), scale=(1.0, 1.0, 0.8), seg=14, ring=8)
         for j in range(8):
-            a = -1.9 + 0.12 * j; e = K.sph("far egg", (c.x + 0.088 * math.cos(a), c.y + 0.088 * math.sin(a), c.z + 0.02), 0.007, egg, scale=(1.6, 1, 1), seg=8, ring=6)
+            a = -1.9 + 0.12 * j; e = K.sph("far egg", (c.x + 0.088 * math.cos(a), c.y + 0.088 * math.sin(a), c.z + 0.02), 0.012, egg, scale=(1.6, 1, 1), seg=8, ring=6)
             _key(e, "scale", [(0.0, (0.001,) * 3), (0.08 + 0.03 * j, (0.001,) * 3), (0.1 + 0.03 * j, (1.6, 1, 1)), (1.0, (1.6, 1, 1))], s)
         p0 = Vector((c.x + 0.1 * math.cos(-1.4), c.y + 0.1 * math.sin(-1.4), c.z + 0.05))
         m, belly, wings = mosquito(f"mother mosquito {k}", 0.13, loc=tuple(p0), yaw=RAD(150 + 40 * k))
@@ -576,16 +568,18 @@ def shot5():
     sau.location = tuple(b0)
     up1 = s.hand_point("R", (0.55, 0.9, -0.05), 0.46); up2 = s.hand_point("R", (0.5, 1.0, 0.0), 0.56)     # straight up off the bench, then out over the gravel
     s.handle(sau, [(0.38, b0), (0.46, up1), (0.56, up2), (1.0, up2)], side="R", back=None, both=False, lead=0.6, under=0.0)
-    _key(sau, "rotation_euler", [(0.0, (0, 0, 0)), (0.44, (0, 0, 0)), (0.54, (RAD(22), 0, 0)), (0.62, (RAD(22), 0, 0)), (0.7, (RAD(100), 0, 0)), (1.0, (RAD(100), 0, 0))], s)
-    s.appear(bpy.data.objects["near pot water"], 0.72, show=False)
+    _key(sau, "rotation_euler", [(0.0, (0, 0, 0)), (0.44, (0, 0, 0)), (0.54, (RAD(22), 0, 0)), (0.6, (RAD(22), 0, 0)), (0.76, (RAD(100), 0, 0)), (1.0, (RAD(100), 0, 0))], s)
+    s.appear(bpy.data.objects["near pot water"], 0.74, show=False)
     for lv in larvae:
-        s.appear(lv, 0.7, show=False)
+        s.appear(lv, 0.73, show=False)
     tip = up2 + Vector((0.0, -0.12, 0.0))
-    splash_ = s.debris(tip + Vector((0.1, -0.05, -0.04)), 60, 0.71, _mat("splash water", "#6AB4C8", rough=0.05, emit=0.4), speed=1.2, size=(0.012, 0.03), seed=5, up=0.3, spread=0.6, ground_z=0.0, life=0.9)
+    splash_ = s.debris(tip + Vector((0.1, -0.05, -0.04)), 40, 0.7, _mat("splash water", "#3E8AA8", rough=0.05), speed=1.0, size=(0.01, 0.022), seed=5, up=0.3, spread=0.6, ground_z=0.0, life=0.9)
+    st = K.cyl("pour stream", (tip.x, tip.y - 0.06, tip.z / 2), 0.03, tip.z, _alpha(_mat("stream water", "#4E9AB8", rough=0.05, emit=0.3), 0.75), v=16)
+    s.appear(st, 0.0, show=False); s.appear(st, 0.68, show=True); s.appear(st, 0.8, show=False)
     pd = K.cyl("splash puddle", (tip.x, tip.y - 0.1, 0.004), 0.3, 0.004, _alpha(_mat("puddle water", "#4E8A9A", rough=0.05), 0.7), v=28)
     _key(pd, "scale", [(0.0, (0.001,) * 3), (0.72, (0.001,) * 3), (0.82, (1, 1, 1)), (1.0, (1.1, 1.1, 1))], s)
-    s.touch = ("mother mosquito:far pot", "mother mosquito:potting bench", "mother mosquito:far saucer", "mother mosquito:", "far egg:", "far saucer:", "far pot:", "near pot:near pot", "larva:near pot", "larva:larva", "larva egg:near pot", "larva:larva egg", "potting bench:potting bench", "far pot plant:far pot",
-               "garden fence board:", "shrub_02:", "splash water:", "splash puddle:")
+    s.touch = ("mother mosquito:far pot", "mother mosquito:potting bench", "mother mosquito:far saucer", "mother mosquito:", "far egg:", "far egg:mother mosquito", "mother mosquito:far egg", "far saucer:", "far pot:", "near pot:near pot", "larva:near pot", "larva:larva", "larva egg:near pot", "larva:larva egg", "potting bench:potting bench", "far pot plant:far pot",
+               "garden fence board:", "shrub_02:", "splash water:", "splash puddle:", "pour stream:")
     s.act([(0.02, "look", adults[0]), (0.05, "face", "worried"), (0.3, "look", sau), (0.36, "face", "determined"), (0.78, "face", "happy"),
            (0.86, "look", "lens"), (0.88, "face", "wry")])
     s.happens("on a garden patio in the morning sun big striped mosquitoes sit on the rims of flower pot saucers on a potting bench, laying rows of white eggs on the water; Data lifts the near clay pot full of rainwater squirming with dark larvae and dumps it over: a big splash of water, eggs and larvae pours onto the gravel and the pot is empty",
