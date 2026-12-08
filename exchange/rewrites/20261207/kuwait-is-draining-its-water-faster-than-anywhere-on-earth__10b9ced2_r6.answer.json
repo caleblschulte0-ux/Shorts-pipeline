@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r6",
+  "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:30:00Z",
+  "title": "Freshwater Withdrawal Pressure Peaks In Kuwait",
+  "hook": "Kuwait's water pressure towers over every country in the ranking.",
+  "closing": "Extreme water pressure can threaten supply and food security, even in wealthy countries.",
+  "question": "Could your city handle that pressure?",
+  "segments": [
+    {
+      "topic": "Kuwait Water Pressure",
+      "say": "Kuwait's freshwater withdrawal pressure reaches 3,850. No other country in the ranking comes close."
+    },
+    {
+      "topic": "Kuwait Pressure Rises",
+      "say": "Kuwait's pressure reached 3,850 in 2022. The long climb shows its water squeeze intensifying."
+    },
+    {
+      "topic": "U.S. Water Pressure",
+      "say": "United States withdrawal pressure is 28.2. A large economy can face far less water strain than Kuwait."
+    },
+    {
+      "topic": "Lowest Water Pressure",
+      "say": "Congo, Republic records pressure of 0.03. The global water gap spans radically different levels of strain."
+    }
+  ]
+}
