@@ -396,7 +396,13 @@ def shot4():
     s.handle(towel, [(0.0, Vector(towel.location)), (0.36, Vector(towel.location)), (0.52, s.hand_point("R", sh_, 0.52)), (0.58, s.hand_point("R", sh_, 0.58)), (0.92, s.hand_point("R", sh_, 0.95))], side="R", back=None, both=False, lead=0.6)
     # the glowing tide: a sheet of water rolls up the sand from the sea, swarming with them, round the chair and back
     tide = _E("glowing tide")
-    K.sph("tide water", (0, 0, 0.0), 0.75, sea["mat"], scale=(1.0, 0.7, 0.014), parent=tide, seg=32, ring=12)
+    rl = random.Random(12)
+    for j in range(9):                                     # a wash of sea over the sand: overlapping lobes, a ragged edge, never a plate
+        r = rl.uniform(0.25, 0.42); x = -0.55 + 0.14 * j + rl.uniform(-0.05, 0.05); y = rl.uniform(-0.12, 0.18)
+        K.sph("tide water", (x, y, 0.0), r, sea["mat"], scale=(1.0, 0.75, 0.018), parent=tide, seg=24, ring=10)
+    wet = _mat("wet sand", "#3A3A32", rough=0.25)
+    for j in range(7):
+        r = rl.uniform(0.2, 0.3); K.sph("tide wet sand", (-0.5 + 0.17 * j, -0.3 + rl.uniform(-0.04, 0.04), -0.004), r, wet, scale=(1.0, 0.6, 0.01), parent=tide, seg=20, ring=8)
     tb = []
     rnd = random.Random(4)
     for k in range(22):
