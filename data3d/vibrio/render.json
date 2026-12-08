@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 908,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 908,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 30.267,
+ "bytes": 22129705,
+ "last_word_s": 29.22,
+ "tts": {
+  "engine": "speechify",
+  "voice": null,
+  "why_not_elevenlabs": "ELEVENLABS_API_KEY is not set",
+  "why_not_chatterbox": "not installed in this run",
+  "why_not_gemini": "a line came out at 4.8 words/s"
+ },
+ "lines": [
+  "A flesh-eating bacteria that killed five people in Louisiana in 2025 is creeping north.",
+  "It's called Vibrio. It lives in warm coastal water and slips in through a cut, eating the flesh around it.",
+  "It loves heat, and the ocean keeps warming, so it now blooms in water that used to be too cold for it.",
+  "In August 2025, an older swimmer with an open cut caught it at a beach on Cape Cod, Massachusetts.",
+  "Your beach could be next, and it kills about one in five people it infects. Still swimming with a cut?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.665646
+  ],
+  [
+   5.665646,
+   12.159084
+  ],
+  [
+   12.159084,
+   17.734147
+  ],
+  [
+   17.734147,
+   24.122751
+  ],
+  [
+   24.122751,
+   29.636314000000002
+  ]
+ ]
+}
