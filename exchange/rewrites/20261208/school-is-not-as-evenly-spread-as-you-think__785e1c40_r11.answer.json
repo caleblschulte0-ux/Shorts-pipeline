@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r11",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:27:00Z",
+  "title": "School's Ladder Expanded At Both Ends",
+  "hook": "Education's biggest expansion happened before first grade and after high school.",
+  "closing": "Longer access to school shapes literacy, skills and the opportunities available throughout your life.",
+  "question": "Which rung changed your life?",
+  "segments": [
+    {
+      "topic": "Pupils Primary Education",
+      "say": "Primary education reached 780.9 million pupils. The bottom of the school ladder expanded across generations."
+    },
+    {
+      "topic": "Pupils Secondary Education",
+      "say": "India has 133.2 million secondary pupils. One country carries an extraordinary share of the middle grades."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent. The top of the education ladder became broadly accessible."
+    },
+    {
+      "topic": "Youth Total Literacy",
+      "say": "Youth literacy reached 93.1 percent. A longer school ladder now leaves fewer young people without basic reading skills."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent. The ladder now begins before children enter primary classrooms."
+    }
+  ]
+}
