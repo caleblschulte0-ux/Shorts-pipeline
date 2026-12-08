@@ -1,0 +1,39 @@
+{
+ "slug": "dengue",
+ "lines": [
+  "In 2025, a Los Angeles local caught tropical dengue without leaving home.",
+  "And they weren't the first. The year before, fourteen people in Los Angeles caught it the same way.",
+  "The striped mosquito behind it rode into California on shipped cargo, and it never left.",
+  "It bites a traveler sick with dengue, picks up the virus, then passes it to the next person it bites.",
+  "It lays its eggs in the water of a flower pot, so your yard could be next. Will you dump yours tonight?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.3089580000000005
+  ],
+  [
+   4.3089580000000005,
+   8.871333
+  ],
+  [
+   8.871333,
+   13.411916
+  ],
+  [
+   13.411916,
+   17.882208
+  ],
+  [
+   17.882208,
+   23.223708
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
