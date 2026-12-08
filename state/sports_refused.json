@@ -415,6 +415,10 @@
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appea"
  },
+ "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i": {
+  "n": 2,
+  "why": "too short: the post runs 8.7s (< 15s)"
+ },
  "https://www.reddit.com/r/nba/comments/1yelsly/highlight_amen_thompson_encourages_rockets_fan_to": {
   "n": 2,
   "why": "too short: the post runs 10.8s (< 15s)"
@@ -559,6 +563,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yen00e/highlight_all_i_care_about_is_winningshedeur": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a repost of someone else's split-screen edit with double captions and a crop that cuts the speaker in half, and the "
+ },
  "https://www.reddit.com/r/nfl/comments/1yetb6a/highlight_cj_stroud_spikes_a_live_ball": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -702,6 +710,10 @@
  "https://www.reddit.com/r/soccer/comments/1ycxbq9/alex_telles_broke_down_in_tears_following": {
   "n": 2,
   "why": "not English (English p=0.02, 44% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ydh5u5/mauricio_pochettino_attempts_to_negotiate_with": {
+  "n": 2,
+  "why": "not English (English p=0.25, 53% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1ydpdva/matheus_cunha_post_game_coventry_interview_fans": {
   "n": 2,

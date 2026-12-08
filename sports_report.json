@@ -6,615 +6,70 @@
  "slots": [
   {
    "sub": "nba",
-   "who": "Luka Doncic",
-   "why": "A mic'd-up Luka snaps at Zion about the officiating, a live exchange between two stars.",
-   "post_title": "Luka to Zion: \"Shut the fk up, I ain't get one call.\"",
-   "upvotes": 1477,
-   "url": "https://streamable.com/usio5q",
-   "topic": "https://www.reddit.com/r/nba/comments/1ybmvdu/luka_to_zion_shut_the_fk_up_i_aint_get_one_call",
-   "title": "Luka Doncic Goes At Zion Mid-Game And Won't Back Down After This",
-   "hook": "Luka and Zion go at it \ud83d\ude33",
+   "who": "Draymond Green",
+   "why": "Draymond candidly owns up to his part in the Jordan Poole fight and says he is still hurt by it.",
+   "post_title": "Draymond Green on his postgame interaction with Jordan Poole: \u201cHe showed more maturity than I\u2019ve shown \u2026 I was the immature one in the whole situation \u2026 He was wronged \u2026 I\u2019m still hurt by (what happen",
+   "upvotes": 3562,
+   "url": "https://streamable.com/sp8f9v",
+   "topic": "https://www.reddit.com/r/nba/comments/1yfoh9x/draymond_green_on_his_postgame_interaction_with",
+   "title": "Draymond Green Says Jordan Poole Showed More Maturity Than Him: 'I Was The Immature One'",
+   "hook": "Draymond says Poole was the mature one \ud83e\udd40",
    "ledger": {
-    "moves": [
-     "zoom@12.25"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
-     "shots": [
-      {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
-      }
-     ],
-     "n_subjects": 0,
-     "crop": [
-      744,
-      992,
-      120,
-      0
-     ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 75,
-     "reason": "showrunner BLOCK: The confrontation is real, but our hook line is printed over the source repost's caption bar and then over the TV stat lower-third, and the word captions are misheard commentary, so a stranger never gets Luka's actual line."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The confrontation is real, but our hook line is printed over the source repost's caption bar and then over the TV stat lower-third, and the word captions are misheard commentary, so a stranger never gets Luka's actual line.",
-    "score": 75
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The confrontation is real, but our hook line is printed over the source repost's caption bar and then over the TV stat lower-third, and the word captions are misheard commentary, so a stranger never gets Luka's actual line."
-  },
-  {
-   "sub": "nfl",
-   "who": "Cam Heyward",
-   "why": "A Steelers star says candidly how his locker room feels about Aaron Rodgers leaving.",
-   "post_title": "[Highlight] Cam Heyward on if Aaron Rodgers quit \u2018We don\u2019t see it that way. He\u2019s not in our locker room and that bums us out. We got a lot of love for Aaron. He immersed himself with us. Even at lunch",
-   "upvotes": 127,
-   "url": "https://youtu.be/RXpofQBt0fI?is=o2ksiRRMl1snu8o1",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yag3vk/highlight_cam_heyward_on_if_aaron_rodgers_quit_we",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "nba",
-   "who": "Jusuf Nurkic",
-   "why": "The Warriors broadcaster melts down on air over Nurkic's night night celebration.",
-   "post_title": "[Lowlight] Warriors broadcaster immediately breaking down as Nurkic hits the \"night night\" celerbration: \u201cAre you allowed to do a night-night with 4 wins\u201d",
-   "upvotes": 2749,
-   "url": "https://streamable.com/56d5z9",
-   "topic": "https://www.reddit.com/r/nba/comments/1yavy81/lowlight_warriors_broadcaster_immediately",
-   "title": "Jusuf Nurkic Hits The Night-Night And The Warriors Broadcast Can't Help But Say It",
-   "hook": "Nurkic hits the night night on Steph \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "zoom@19.49"
-    ],
+    "moves": [],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "14 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "reason": "2 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 1.22,
-       "reason": "framed on this shot's face",
+       "t1": 5.77,
+       "reason": "the framer: Draymond's whole face (cols 4-5) and the mic in col 3, with his shoulders.",
        "crop": [
         404,
         720,
-        210,
+        374,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 1.22,
-       "t1": 2.73,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 2.73,
-       "t1": 3.68,
-       "reason": "framed on this shot's face",
+       "t0": 5.77,
+       "t1": 25.8,
+       "reason": "the framer: Draymond's whole face (cols 4-5) and the mic in col 3, centred in the crop.",
        "crop": [
         404,
         720,
-        0,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.68,
-       "t1": 5.07,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.07,
-       "t1": 8.25,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 8.25,
-       "t1": 10.07,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 10.07,
-       "t1": 13.63,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 13.63,
-       "t1": 14.27,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 14.27,
-       "t1": 16.87,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 16.87,
-       "t1": 18.63,
-       "reason": "framed on this shot's face",
-       "crop": [
-        404,
-        720,
-        46,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 18.63,
-       "t1": 19.23,
-       "reason": "framed on this shot's face",
-       "crop": [
-        404,
-        720,
-        796,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 19.23,
-       "t1": 20.28,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 20.28,
-       "t1": 28.63,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 28.63,
-       "t1": 32.6,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
+        374,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.126,
       0.0,
       0.0,
-      0.052,
-      0.052
+      0.0,
+      0.0,
+      0.0
      ],
-     "n_subjects": 0,
+     "n_subjects": 1,
      "face_bands": [
       [
-       0.257,
-       0.585
-      ],
-      [
-       0.16,
-       0.574
-      ],
-      [
-       0.502,
-       0.872
-      ],
-      [
-       0.0,
-       0.333
+       0.03,
+       0.546
       ]
      ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 65,
-     "reason": "showrunner BLOCK: The line promises Nurkic's night-night on Steph, but no sampled frame shows the gesture. The hook is blurry crowd faces, and NBC logo wipes take up mid-video."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Nurkic's night-night on Steph, but no sampled frame shows the gesture. The hook is blurry crowd faces, and NBC logo wipes take up mid-video.",
-    "score": 65
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Nurkic's night-night on Steph, but no sampled frame shows the gesture. The hook is blurry crowd faces, and NBC logo wipes take up mid-video."
-  },
-  {
-   "sub": "nfl",
-   "who": "Deone Walker",
-   "why": "A mic'd-up lineman compares Josh Allen to the Tooth Fairy.",
-   "post_title": "[Mic'd Up] Deone Walker compares Josh Allen to the Tooth Fairy",
-   "upvotes": 100,
-   "url": "https://www.reddit.com/r/nfl/comments/1yb87x6/micd_up_deone_walker_compares_josh_allen_to_the/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yb87x6/micd_up_deone_walker_compares_josh_allen_to_the",
-   "title": "Deone Walker Compares Josh Allen To The Tooth Fairy And Mic'd Up Gets Wild",
-   "hook": "Deone Walker on Josh Allen runs \ud83d\ude02",
-   "ledger": {
-    "moves": [
-     "zoom@12.67"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [
-     "Josh Allen@9.51"
+     "Jordan Poole@6.29"
     ],
-    "cut_in_s": 9.0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "soccer",
-   "who": "Lionel Messi",
-   "why": "Messi opens up on how losing his father shaped the second half of his season.",
-   "post_title": "Lionel Messi on how the death of his father affected his 2nd half of the MLS season",
-   "upvotes": 762,
-   "url": "https://www.reddit.com/r/soccer/comments/1yfhjc7/lionel_messi_on_how_the_death_of_his_father/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yfhjc7/lionel_messi_on_how_the_death_of_his_father",
-   "skipped": "not English (English p=0.01, 55% English words)"
-  },
-  {
-   "sub": "nba",
-   "who": "Cavaliers fan",
-   "why": "A fan hits a halfcourt shot for $10,000 and Kelly Oubre Jr. points at him from the Pacers' bench.",
-   "post_title": "A Cavaliers fan hits a halfcourt shot to win $10,000, and the Pacers' announcers simply loving it, even Kelly Oubre Jr. from the Pacers smiles and points at him (then he needs to explain it to the ref",
-   "upvotes": 981,
-   "url": "https://streamable.com/v7t63m",
-   "topic": "https://www.reddit.com/r/nba/comments/1yamyj7/a_cavaliers_fan_hits_a_halfcourt_shot_to_win",
-   "title": "Cavaliers Fan Drains Halfcourt Shot In Pacers Arena And The Place Loses It",
-   "hook": "Cavs fan hits halfcourt for $10K \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "zoom@15.15"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "4 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 8.55,
-       "reason": "the framer: The fan in the white shirt and the woman face each other, celebrating. Their faces sit in columns 4-6, and the man's face reaches into column 5.",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 8.55,
-       "t1": 12.85,
-       "reason": "the framer: The fan in the white shirt has just thrown the halfcourt shot and is in the follow-through at center court. He is in columns 4-5, with the hoop above him.",
-       "crop": [
-        404,
-        720,
-        438,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 12.85,
-       "t1": 30.0,
-       "reason": "the framer: The fan's shocked, open-mouthed face and white Cavs shirt are in columns 5-7. The bald man's back is at the left and isn't needed.",
-       "crop": [
-        404,
-        720,
-        630,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 30.0,
-       "t1": 32.02,
-       "reason": "the framer: The fan hugs the bald man in the white shirt, and both faces are in columns 5-7. The cheering crowd is behind them. \u2014 overruled: every face in the shot fits a tall crop on them",
-       "crop": [
-        404,
-        720,
-        0,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": [
-      [
-       0.204,
-       0.529
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
+    "cut_in_s": 2.5,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": false
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The celebration is great, but the first 13 seconds are mis-cropped build-up (a silhouette, bare floor, a camera operator, a DAZN logo, legs) and the shot itself is barely visible.",
-    "score": 57
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The celebration is great, but the first 13 seconds are mis-cropped build-up (a silhouette, bare floor, a camera operator, a DAZN logo, legs) and the shot itself is barely visible."
-  },
-  {
-   "sub": "nba",
-   "who": "Scottie Barnes",
-   "why": "Scottie Barnes lets one rip on the bench and the reaction makes the clip.",
-   "post_title": "[Highlight] Scottie Barnes is both rootin' and tootin' on this ere' bench",
-   "upvotes": 2450,
-   "url": "https://streamable.com/8ojz0j",
-   "topic": "https://www.reddit.com/r/nba/comments/1ybhk14/highlight_scottie_barnes_is_both_rootin_and",
-   "title": "Scottie Barnes Is Fully Locked In From The Bench, And Everyone Noticed",
-   "hook": "Scottie Barnes living it up on the bench",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The outfit hook is strong, but nothing happens on the bench, the wide-shot crop loses Scottie, and the clip ends on a blurry boot mid-sentence."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The outfit hook is strong, but nothing happens on the bench, the wide-shot crop loses Scottie, and the clip ends on a blurry boot mid-sentence.",
-    "score": 62
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The outfit hook is strong, but nothing happens on the bench, the wide-shot crop loses Scottie, and the clip ends on a blurry boot mid-sentence."
-  },
-  {
-   "sub": "nfl",
-   "who": "Cam Heyward",
-   "why": "A Steelers captain publicly says the defense isn't connecting with Mike McCarthy.",
-   "post_title": "[Highlight] Cam Heyward on Mike McCarthy not connecting with the defense \u201cThat\u2019s something that needs to improve. We\u2019ve all voiced our opinion. There needs to be strides and I just hope all party\u2019s ar",
-   "upvotes": 458,
-   "url": "https://youtu.be/RXpofQBt0fI?is=JKEhSK_aCErcLObj",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yafzsx/highlight_cam_heyward_on_mike_mccarthy_not",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "baseball",
-   "who": "White Sox radio caller",
-   "why": "A caller goes on a gloriously unhinged rant about the state of the franchise.",
-   "post_title": "Early into the 2023 season, a White Sox radio caller goes on an incredible 7-minute rant about the state of the franchise",
-   "upvotes": 451,
-   "url": "https://www.reddit.com/r/baseball/comments/1ya98cw/early_into_the_2023_season_a_white_sox_radio/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1ya98cw/early_into_the_2023_season_a_white_sox_radio",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "baseball",
-   "who": "Randy Savage",
-   "why": "Macho Man Randy Savage, a former Reds minor leaguer, cuts a wrestling-style promo during the 1994 MLB strike.",
-   "post_title": "WWF \"Our Season Never Ends\" ad that aired during the 1994 MLB player's strike. Starring former Reds minor leaguer Randy Poffo, fka Randy Savage.",
-   "upvotes": 365,
-   "url": "https://www.reddit.com/r/baseball/comments/1ybaf95/wwf_our_season_never_ends_ad_that_aired_during/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1ybaf95/wwf_our_season_never_ends_ad_that_aired_during",
-   "title": "Randy Savage Pitches To A Kid In The WWF Ad That Aired During The 1994 MLB Strike",
-   "hook": "Macho Man pitches to a kid during the strike \u26be",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "8 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 3.57,
-       "reason": "the framer: Handwritten 'NO GAME TODAY' sign spans nearly the full width; a crop would cut the words (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 3.57,
-       "t1": 4.33,
-       "reason": "the framer: Baseball in glove at columns 2-4 and the dark cap above and beside it; the shot is an abstract blur of orange",
-       "crop": [
-        534,
-        712,
-        170,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.33,
-       "t1": 4.93,
-       "reason": "the framer: Baseball in the glove at columns 2-4, with the dark cap/shoe object at the top",
-       "crop": [
-        400,
-        712,
-        188,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.93,
-       "t1": 11.7,
-       "reason": "the framer: Kid's whole face in profile: cap and ear at columns 1-2, eyes and nose at 5-6, mouth at 5-6 (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 11.7,
-       "t1": 13.0,
-       "reason": "the framer: Kid's whole face and cap, from the cap brim and ear at column 3 to the cheek at 7",
-       "crop": [
-        534,
-        712,
-        266,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 13.0,
-       "t1": 13.7,
-       "reason": "the framer: Macho Man in green cap with long hair and beard, centered at columns 4-6 with hair out to 3 and 7",
-       "crop": [
-        534,
-        712,
-        266,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 13.7,
-       "t1": 14.33,
-       "reason": "the framer: Kid's smiling face, cap at column 2 through the cheek at 7 (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 14.33,
-       "t1": 21.27,
-       "reason": "the framer: Wide overhead field shot with a batter at the left, a runner at column 6 and a bat at the right; the play spans the whole frame (whole frame)",
-       "crop": null
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
+    "talking": true
    },
    "repairs": [
     {
@@ -627,19 +82,254 @@
     "reason": "",
     "score": 83
    },
-   "video_url": "https://youtube.com/shorts/kRRed1u0Plo",
+   "video_url": "https://youtube.com/shorts/TkAt7AFTatg",
    "ok": true,
-   "publish_at": "2026-12-08T14:00:00Z",
-   "seconds": 348,
+   "publish_at": "2026-12-08T16:30:00Z",
+   "seconds": 1200,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261208-randy-savage-pitches-to-a-kid-in-the-wwf-ad-that-3b10a7ed",
-    "tiktok": "queued for 2026-12-08T14:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261208-draymond-green-says-jordan-poole-showed-more-mat-668feff8",
+    "tiktok": "queued for 2026-12-08T16:30:00Z"
    }
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron jokes with a young fan about wishing he could grow his hair like the kid's.",
+   "post_title": "LeBron keeping it real with a young fan, \u201cI wish I could grow my hair like yours\u201d",
+   "upvotes": 3416,
+   "url": "https://streamable.com/38dfm5",
+   "topic": "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i",
+   "skipped": "too short: the post runs 8.7s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Anthony Davis",
+   "why": "Davis defends Trae Young against the narrative about his struggles and blames the losing.",
+   "post_title": "Anthony Davis on the narrative surrounding Trae Young\u2019s struggles: \u201cI guarantee if we were winning more games here than losing, they wouldn\u2019t be saying that. It\u2019s only because we\u2019re losing. We\u2019re goin",
+   "upvotes": 881,
+   "url": "https://streamable.com/bcjg73",
+   "topic": "https://www.reddit.com/r/nba/comments/1yerzek/anthony_davis_on_the_narrative_surrounding_trae",
+   "title": "Anthony Davis Says Trae Young's Critics Would Stop If The Team Was Winning",
+   "hook": "Davis defends Trae: it's only because we're losing",
+   "ledger": {
+    "moves": [
+     "whoa@25.94"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.73,
+       "reason": "the framer: Davis's face and beard, centred about columns 3-6 (head spans roughly x 350-650).",
+       "crop": [
+        404,
+        718,
+        298,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.73,
+       "t1": 32.47,
+       "reason": "the framer: Davis's head is left of centre, spanning columns 3-5, with his mouth open mid-speech.",
+       "crop": [
+        404,
+        718,
+        248,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.969
+      ],
+      [
+       0.027,
+       0.887
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Trae Young@2.27"
+    ],
+    "cut_in_s": 1.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/c7JaKFLmh8A",
+   "ok": true,
+   "publish_at": "2026-12-08T19:00:00Z",
+   "seconds": 1167,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261208-anthony-davis-says-trae-young-s-critics-would-st-d2081a53",
+    "tiktok": "queued for 2026-12-08T19:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Shedeur Sanders",
+   "why": "Shedeur says all he cares about is winning after the Browns beat the Bengals.",
+   "post_title": "[Highlight] \"All I care about is winning.\"-Shedeur Sanders after Cleveland's 27-10 victory over the Bengals",
+   "upvotes": 1881,
+   "url": "https://www.reddit.com/r/nfl/comments/1yen00e/highlight_all_i_care_about_is_winningshedeur/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yen00e/highlight_all_i_care_about_is_winningshedeur",
+   "title": "Shedeur Sanders Gets Emotional After Win: \"All I Care About Is Winning\"",
+   "hook": "Shedeur on what keeps him going \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Cleveland Browns vs Cincinnati Bengals@12.53",
+     "Shedeur Sanders@32.31"
+    ],
+    "cut_in_s": 11.02,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: This is a repost of someone else's split-screen edit with double captions and a crop that cuts the speaker in half, and the title's 'All I care about is winning' line doesn't arrive until about 28s."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a repost of someone else's split-screen edit with double captions and a crop that cuts the speaker in half, and the title's 'All I care about is winning' line doesn't arrive until about 28s.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a repost of someone else's split-screen edit with double captions and a crop that cuts the speaker in half, and the title's 'All I care about is winning' line doesn't arrive until about 28s."
+  },
+  {
+   "sub": "nba",
+   "who": "Scottie Barnes",
+   "why": "Barnes ties a franchise scoring record, then grumbles that he should have made the last free throw.",
+   "post_title": "Scottie Barnes after tying Fred VanVleet's record for most points in a Raptors uniform: \"Should have made the last free throw, god damn it!\"",
+   "upvotes": 1808,
+   "url": "https://streamable.com/zxmo46",
+   "topic": "https://www.reddit.com/r/nba/comments/1yfms9q/scottie_barnes_after_tying_fred_vanvleets_record",
+   "title": "Scottie Barnes Ties Raptors Scoring Record And Is Furious About One Free Throw",
+   "hook": "Scottie Barnes ties the Raptors record \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "whoa@10.75"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 15.1,
+       "reason": "the framer: Scottie Barnes, the speaker, is in the Raptors jersey with his whole face in columns 3-4. Columns 2-4 keep his face and torso. The interviewer is at the right edge and isn't needed. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        488,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.107,
+       0.618
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Scottie Barnes@4.49"
+    ],
+    "cut_in_s": 5.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/1DdiCFyUsHk",
+   "ok": true,
+   "publish_at": "2026-12-08T21:30:00Z",
+   "seconds": 262,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261208-scottie-barnes-ties-raptors-scoring-record-and-i-f25c953f",
+    "tiktok": "queued for 2026-12-08T21:30:00Z"
+   }
+  },
+  {
+   "sub": "soccer",
+   "who": "Mauricio Pochettino",
+   "why": "Pochettino tries to negotiate with Manchester United protesters blocking the team bus.",
+   "post_title": "Mauricio Pochettino attempts to negotiate with Manchester United protestors as team bus blocked",
+   "upvotes": 5350,
+   "url": "https://www.reddit.com/r/soccer/comments/1ydh5u5/mauricio_pochettino_attempts_to_negotiate_with/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ydh5u5/mauricio_pochettino_attempts_to_negotiate_with",
+   "skipped": "not English (English p=0.25, 53% English words)"
   }
  ],
- "already_today": 0,
- "pool": 202,
- "already_posted": 10,
- "refused_before": 13,
- "shipped": 1
+ "already_today": 1,
+ "pool": 235,
+ "already_posted": 11,
+ "refused_before": 16,
+ "shipped": 3
 }
