@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "power-plants-keep-getting-dirtier-except-america-s__544f8693_r3",
+  "slug": "power-plants-keep-getting-dirtier-except-america-s",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:30:00Z",
+  "title": "Power Plant Emissions Rose Worldwide, But America Reversed",
+  "hook": "Global power pollution surged while American plants moved the other way.",
+  "closing": "Power plants can reverse their emissions, and that choice directly affects the warming you inherit.",
+  "question": "Can other countries copy that reversal?",
+  "segments": [
+    {
+      "topic": "Global Power Plants",
+      "say": "Power plant emissions reached 15,486 megatonnes. The global electricity system became far more carbon-heavy."
+    },
+    {
+      "topic": "China Power Plants",
+      "say": "China's power plants emit 6,578 megatonnes. They now drive a huge share of the worldwide total."
+    },
+    {
+      "topic": "China Plant Surge",
+      "say": "China's plant emissions reached 6,578 megatonnes. That surge helps explain why global power pollution kept rising."
+    },
+    {
+      "topic": "U.S. Plant Reversal",
+      "say": "United States plant emissions fell to 1,488 megatonnes. That reversal shows the global rise is not inevitable."
+    }
+  ]
+}
