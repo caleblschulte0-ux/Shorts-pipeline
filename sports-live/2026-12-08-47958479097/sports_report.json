@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-08",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "soccer",
+   "who": "Diego Simeone",
+   "why": "Simeone begs Flick for Lamine Yamal for one day right after the match, a candid line about a star.",
+   "post_title": "Diego Simeone to Hansi Flick and his assistant right after the match yesterday: \u201cGive me Lamine Yamal, just for one day\u201d",
+   "upvotes": 3347,
+   "url": "https://www.reddit.com/r/soccer/comments/1ybz60d/diego_simeone_to_hansi_flick_and_his_assistant/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ybz60d/diego_simeone_to_hansi_flick_and_his_assistant",
+   "skipped": "not English (English p=0.01, 46% English words)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "A quarterback stops to tie his guard's shoe, a funny and human moment.",
+   "post_title": "[Highlight] Panthers Guard Damien Lewis needs his shoe tied, and Bryce Young delivers",
+   "upvotes": 908,
+   "url": "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his",
+   "title": "Bryce Young Gets Asked To Tie A Teammate's Shoe Mid-Practice And Nails The Reaction",
+   "hook": "Damien Lewis needs his shoe tied \ud83d\ude02",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "CFB",
+   "who": "Curt Cignetti",
+   "why": "Cignetti throws shade at No. 1 Georgia, saying they don't play anybody.",
+   "post_title": "[Marcello] Curt Cignetti with some shade for No. 1 Georgia: \u201cWe are 38-4, but you know we don\u2019t play anybody, even though North Texas is ranked higher than Georgia Tech, and you look at a couple of sc",
+   "upvotes": 1803,
+   "url": "https://x.com/bmarcello/status/2129437653267513794?a=ccujlpcB8zOB0mMUxCo&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ye3tiv/marcello_curt_cignetti_with_some_shade_for_no_1",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CFB",
+   "who": "Kirby Smart",
+   "why": "Smart gives an emotional goodbye to the SEC title game, thanking Spurrier, Richt and Saban.",
+   "post_title": "[Zach Klein] Bulldogs head coach Kirby Smart\u2026 With an emotional goodbye to the SEC championship game\u2026 Thanks those before him\u2026 Steve Spurrier\u2026 Mark Richt\u2026 And Nick Saban \u201cSpurrier would tell me \u2018Kirby",
+   "upvotes": 714,
+   "url": "https://x.com/zachkleinwsb/status/2129394120779026922?a=8Fo6kkKSmQgqnPhVRg0&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ydyqos/zach_klein_bulldogs_head_coach_kirby_smart_with",
+   "title": "Kirby Smart's Emotional Goodbye To The SEC Title Game Honors Saban, Spurrier And Richt",
+   "hook": "Kirby Smart honors the legends who paved his way \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 31.1,
+       "reason": "the framer: Kirby Smart, the speaker, in a red Georgia visor. His face spans columns 3.7 to 5.5 and his shoulders are in columns 2 to 6.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.114,
+      0.0,
+      0.0,
+      0.0,
+      0.208
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.057,
+       0.657
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Steve Spurrier@9.55"
+    ],
+    "cut_in_s": 4.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: It's real footage of the right person, but the opening is a static presser and the visor joke never visibly lands. No laugh or reaction is shown before he walks off."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Machado Garry",
+   "why": "Garry answers fan questions, saying he can respect someone and still break their face.",
+   "post_title": "Ian Garry answers fan questions: \"I can respect someone and break their face. Look at Islam's face and tell me: do you think I respected him too much, or was I trying to cause damage? Do I think I'm b",
+   "upvotes": 96,
+   "url": "https://streamable.com/1mvijk",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ya3r75/ian_garry_answers_fan_questions_i_can_respect",
+   "title": "Ian Ian Machado Garry Says UFC Protected Islam's Stardom And Dodged Him After This Fight",
+   "hook": "Garry says the UFC protected Islam \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@11.92"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Islam Makhachev@14.12"
+    ],
+    "cut_in_s": 7.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Machado Garry",
+   "why": "Garry rips the division and the fighters praised for sitting around waiting.",
+   "post_title": "Ian Garry: \"Fighters don't sit around and wait for the division to find easy fights and perfect matchups...Real fighters they fight. I'm sick of this division and sport, lads getting praised for sitti",
+   "upvotes": 800,
+   "url": "https://streamable.com/nb1wh9",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ydv360/ian_garry_fighters_dont_sit_around_and_wait_for",
+   "title": "Ian Machado Garry Says Real Fighters Fight And Calls Out The Division",
+   "hook": "Garry says he's sick of this division \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "whoa@26.19",
+     "line2@23.69"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.47,
+       "reason": "the framer: Ian Machado Garry's face and the UFC microphone he is speaking into sit in columns 3-4, and column 2 keeps his shoulder and arm.",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.47,
+       "t1": 28.37,
+       "reason": "the framer: Garry's whole face and torso with the mic sit in columns 3-5, and his face is complete with the interviewer's mic hand at the edge.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.135,
+      0.136,
+      0.135,
+      0.453
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.088,
+       0.572
+      ],
+      [
+       0.054,
+       0.387
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Ian Machado Garry UFC fight@11.67",
+     "Ian Machado Garry@23.25"
+    ],
+    "cut_in_s": 13.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The opening two seconds crop the speaker out and sit on Bisping listening. The rest is a clean but flat interview with no peak moment at the end."
+    },
+    {
+     "score": 79,
+     "reason": "showrunner BLOCK:"
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK:",
+    "score": 79
+   },
+   "skipped": "showrunner_block: showrunner BLOCK:"
+  }
+ ],
+ "already_today": 0,
+ "pool": 213,
+ "already_posted": 3,
+ "refused_before": 4,
+ "shipped": 0
+}
