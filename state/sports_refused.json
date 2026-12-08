@@ -39,6 +39,10 @@
   "n": 1,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CFB/comments/1ye3tiv/marcello_curt_cignetti_with_some_shade_for_no_1": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CollegeBasketball/comments/1xse798/a_guy_is_sleeping_in_the_rafters_near_the_end_of": {
   "n": 2,
   "why": "too short: the post runs 11.3s (< 15s)"
@@ -103,9 +107,17 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
+ "https://www.reddit.com/r/MMA/comments/1ya3r75/ian_garry_answers_fan_questions_i_can_respect": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/MMA/comments/1yabn0s/ian_garry_didnt_agree_with_how_dana_white_spoke": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: This is a sloppy recrop of another channel's split-screen: a frozen Dana still on top, stray panel slivers at the edges, and"
+ },
+ "https://www.reddit.com/r/MMA/comments/1ydv360/ian_garry_fighters_dont_sit_around_and_wait_for": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK:"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -487,6 +499,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/nfl/comments/1ybfy9c/highlight_fernando_mendoza_makes_a_cantina": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -618,6 +634,10 @@
  "https://www.reddit.com/r/soccer/comments/1ybdn7e/luke_shaw_the_minimum_we_have_to_do_is_fight_if": {
   "n": 1,
   "why": "download failed"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ybz60d/diego_simeone_to_hansi_flick_and_his_assistant": {
+  "n": 2,
+  "why": "not English (English p=0.01, 46% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1yc65tk/sandro_tonali_hugs_the_linesman_after_he_awards": {
   "n": 2,
