@@ -160,7 +160,7 @@
   "why": "no sound: the post has no audio track"
  },
  "https://www.reddit.com/r/baseball/comments/1ya98cw/early_into_the_2023_season_a_white_sox_radio": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/baseball/comments/1yabz39/sh\u014dta_imanaga_in_his_rangers_introductory_press": {
@@ -368,16 +368,16 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yamyj7/a_cavaliers_fan_hits_a_halfcourt_shot_to_win": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The fan's celebration lands, but the clip opens on blurry B-roll, cuts to a DAZN bumper, crops onto legs, and never shows Ke"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The celebration is great, but the first 13 seconds are mis-cropped build-up (a silhouette, bare floor, a camera operator, a "
  },
  "https://www.reddit.com/r/nba/comments/1yap0vk/coach_darko_walks_out_midpostgame_presser_ripping": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nba/comments/1yavy81/lowlight_warriors_broadcaster_immediately": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The on-screen line promises Nurkic doing the night-night on Steph, but the gesture is never clearly shown: the hook is block"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The line promises Nurkic's night-night on Steph, but no sampled frame shows the gesture. The hook is blurry crowd faces, and"
  },
  "https://www.reddit.com/r/nba/comments/1yb0s36/lebron_james_pays_tribute_to_warren_buffett_one": {
   "n": 2,
@@ -387,9 +387,17 @@
   "n": 2,
   "why": "too short: the post runs 10.3s (< 15s)"
  },
+ "https://www.reddit.com/r/nba/comments/1ybhk14/highlight_scottie_barnes_is_both_rootin_and": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The outfit hook is strong, but nothing happens on the bench, the wide-shot crop loses Scottie, and the clip ends on a blurry"
+ },
  "https://www.reddit.com/r/nba/comments/1yblm6a/that_time_dangelo_and_kobe_had_differing": {
   "n": 2,
   "why": "too short: the post runs 10.6s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1ybmvdu/luka_to_zion_shut_the_fk_up_i_aint_get_one_call": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The confrontation is real, but our hook line is printed over the source repost's caption bar and then over the TV stat lower"
  },
  "https://www.reddit.com/r/nba/comments/1yc0i1w/jalen_brunson_defends_victor_wembanyama_and_the": {
   "n": 1,
@@ -519,7 +527,19 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yafzsx/highlight_cam_heyward_on_mike_mccarthy_not": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yag3vk/highlight_cam_heyward_on_if_aaron_rodgers_quit_we": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/nfl/comments/1yaiuwm/highlight_panthers_guard_damien_lewis_needs_his": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yb87x6/micd_up_deone_walker_compares_josh_allen_to_the": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
@@ -686,6 +706,10 @@
  "https://www.reddit.com/r/soccer/comments/1ydpdva/matheus_cunha_post_game_coventry_interview_fans": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yfhjc7/lionel_messi_on_how_the_death_of_his_father": {
+  "n": 2,
+  "why": "not English (English p=0.01, 55% English words)"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
