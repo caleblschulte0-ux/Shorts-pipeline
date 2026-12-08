@@ -280,7 +280,7 @@ def shot2():
     if bs:
         bs.inputs["Alpha"].default_value = 0.12
         if "Transmission Weight" in bs.inputs: bs.inputs["Transmission Weight"].default_value = 0.0
-    culture = _mat("culture mould", "#55603A", rough=0.8, emit=0.35)
+    culture = crust_mat()                                   # the columns fill with the colony itself (showrunner: "no fungus in them")
     heights = [0.03, 0.06, 0.1, 0.18, 0.3, 0.45, 0.72, 0.98, 1.3, 1.6]   # shares of the 2025 column (CDC counts, rounded to the eye)
     H = 1.5; fills = []; x0 = hp.x + 0.2
     for k, hh in enumerate(heights):
@@ -299,7 +299,7 @@ def shot2():
     K.box("feed manifold", (x0 + 0.32, hp.y + 0.46, 0.05), (0.75, 0.04, 0.04), _mat("pipe grey", "#8A9096", rough=0.35, metal=0.8), bev=0.005)
     _label("label 2016", "2016", (x0, hp.y + 0.53, 0.62), 0.05, 0)
     _label("label 2025", "2025", (x0 + 0.612, hp.y + 0.53, 0.62), 0.05, 0)
-    _label("name card", "CANDIDA AURIS", (hp.x + 0.3, hp.y + 1.2, 2.0), 0.085, 0)
+    _label("name card", "CANDIDA AURIS", (hp.x + 0.66, hp.y + 1.2, 1.86), 0.085, 0)
     _label("wall title", "U.S. PATIENTS INFECTED", (x0 + 0.31, hp.y + 0.5, 0.36), 0.04, 0)
     # the culture it comes from: a labelled jar of the purple colony on a cart beside him, and the lab around him
     cart = K.box("lab cart", (hp.x - 0.35, hp.y + 0.5, 0.3), (0.4, 0.3, 0.6), _mat("cart steel", "#C9CDD1", rough=0.3, metal=0.9), bev=0.01)
@@ -438,7 +438,7 @@ def shot4():
     ax = rt
     for k in range(10):
         p = top + ax * (0.04 + 0.025 * k) + Vector((0, rnd2.uniform(-0.04, 0.04), 0))
-        m_ = K.sph(f"green mould {k}", tuple(p), 0.065, green, scale=(1, 1, 0.6), seg=12, ring=8); molds.append(m_)
+        m_ = K.sph(f"green mould {k}", tuple(p), 0.085, green, scale=(1, 1, 0.6), seg=12, ring=8); molds.append(m_)
         _key(m_, "scale", [(0.0, (1, 1, 0.6)), (0.32 + 0.01 * k, (1, 1, 0.6)), (0.5 + 0.01 * k, (0.3, 0.3, 0.08)), (0.62, (0.12, 0.12, 0.04)), (1.0, (0.12, 0.12, 0.04))], s)
     smoke = _mat("mould smoke", "#5A5650", rough=1.0)
     for k in range(8):                                    # the old mould cooks: wisps of smoke rise off it as it shrivels
@@ -446,14 +446,11 @@ def shot4():
         w = K.sph("mould smoke", tuple(p0), 0.03, smoke, seg=10, ring=6)
         _key(w, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.06, (1, 1, 1)), (t0 + 0.2, (1.8, 1.8, 1.8)), (t0 + 0.24, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
         s.move(w, [(t0, tuple(p0), None), (t0 + 0.24, tuple(p0 + Vector((0.02, 0, 0.45))), None)], ease=False, by="machine")
-    _label("old label", "OLD FUNGUS", tuple(top + ax * 0.2 + Vector((0, 0.1, 0.2))), 0.026, LY)
-    _label("swamp label", "SWAMP-TRAINED", tuple(top + ax * (-0.19) + Vector((0, 0.1, 0.2))), 0.026, LY)
-    _label("hopkins label", "JOHNS HOPKINS", (hp.x + 0.04, hp.y + 0.015, hp.z - 0.2), 0.016, 0)
     pts = []; ts = []
     for k in range(24):
         f = k / 23; p = top + ax * (-0.29 + 0.29 * f) + Vector((0, random.Random(k).uniform(-0.05, 0.05), 0))
         pts.append(p); ts.append(0.0 if f < 0.15 else 0.34 + 0.3 * f)
-    blobs = crust("crust on log", pts, ts, s, r=0.065, seed=7)
+    blobs = crust("crust on log", pts, ts, s, r=0.085, seed=7)
     # the thermometer by the log: its red column climbs past body heat as he turns the lamp up
     th = top + Vector((-0.3, 0.45, -top.z))
     K.box("thermometer board", (th.x, th.y, 0.75), (0.16, 0.03, 1.3), _mat("thermo board", "#F2EFE8", rough=0.6), bev=0.01)
@@ -465,7 +462,7 @@ def shot4():
     _key(col, "scale", [(0.0, (1, 1, 0.15)), (0.22, (1, 1, 0.15)), (0.5, (1, 1, 0.66)), (1.0, (1, 1, 0.7))], s)
     s._caused = getattr(s, "_caused", set()) | {col.name}
     K.box("body heat mark", (th.x, th.y - 0.025, 0.28 + 0.62), (0.1, 0.006, 0.012), _mat("mark ink", "#14161A", rough=0.6), bev=0.0)
-    _label("body heat label", "37°C", (th.x + 0.13, th.y - 0.02, 0.28 + 0.62), 0.035, 0)
+    _label("body heat label", "37°C", (th.x + 0.2, th.y - 0.02, 0.28 + 0.62), 0.075, 0)
     s.touch = ("crust on:crust on", "crust on log:fallen log", "green mould:fallen log", "green mould:green mould", "green mould:crust on", "thermometer:thermometer", "log end:fallen log", "crust on log:log end", "mould smoke:", "old label:", "swamp label:", "hopkins label:", "body heat label:")
     s.act([(0.02, "look", dial), (0.05, "face", "determined"), (0.42, "turn", 50, 0.9), (0.38, "look", molds[3]), (0.55, "look", blobs[-1]), (0.56, "face", "surprised"), (0.84, "look", "lens"), (0.86, "face", "wry")])
     s.happens("in a hot mangrove swamp at sunset he turns a heat lamp up over a log as the thermometer climbs past 37°C body heat: the OLD FUNGUS shrivels and smokes, and the SWAMP-TRAINED fuzzy mould stays plump and spreads across the log", blobs + molds, 0.34, 0.8, moves=blobs + molds)
@@ -541,7 +538,7 @@ def shot5():
     p0 = patch + Vector((0.055, -0.01, 0.05)); p1 = patch + Vector((-0.06, -0.01, 0.05))
     wipe.location = p0
     pe = p0.lerp(p1, 0.3)
-    s.handle(wipe, [(0.0, (0.4, 0.75, -0.12))] + [(0.02 * k, (0.4, 0.75, -0.12)) for k in range(1, 9)] + [(0.22, p0), (0.26, p0), (0.42, p1), (0.5, pe)] + [(0.5 + 0.025 * k, pe) for k in range(1, 21)], side="R", back=None, both=False, lead=0.8)
+    s.handle(wipe, [(0.0, (0.4, 0.75, -0.12))] + [(0.02 * k, (0.4, 0.75, -0.12)) for k in range(1, 9)] + [(0.22, p0), (0.26, p0), (0.42, p1), (0.5, pe), (0.58, p0.lerp(p1, 0.75)), (0.66, pe), (0.74, p0.lerp(p1, 0.75)), (0.82, pe)] + [(0.82 + 0.03 * k, pe) for k in range(1, 7)], side="R", back=None, both=False, lead=0.8)
     xs = [bl.location.x for bl in blobs]
     _gone(blobs, [0.26 + 0.16 * (p0.x - x) / (p0.x - p1.x) for x in xs], s)
     green = _mat("tick green", "#2DBE5A", rough=0.4, emit=1.5); tk = _E("clean tick")
