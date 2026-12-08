@@ -187,6 +187,47 @@ def facing(s, p):
     v = Vector((s.C.x - p.x, s.C.y - p.y, 0)); return math.atan2(v.x, -v.y)
 
 
+def palm(name, base, h=3.2, seed=0, lean=0.12):
+    """a Los Angeles fan-topped palm: a tall thin ringed trunk that leans a little, and a burst of drooping green fronds"""
+    rnd = random.Random(seed); base = Vector(base)
+    bark = bpy.data.materials.get("palm bark") or _mat("palm bark", "#8A7558", rough=0.9)
+    ring = bpy.data.materials.get("palm ring") or _mat("palm ring", "#6A5840", rough=0.9)
+    leaf = bpy.data.materials.get("palm frond") or _mat("palm frond", "#3F7A32", rough=0.75)
+    a = rnd.uniform(0, 6.28); top = base + Vector((lean * h * math.cos(a), lean * h * math.sin(a), h)); v = top - base
+    K.cyl(name + " trunk", tuple((base + top) / 2), 0.07, v.length, bark, rot=tuple(v.to_track_quat('Z', 'Y').to_euler()), v=12)
+    for j in range(1, 9):
+        p = base.lerp(top, j / 9); K.cyl(name + " ring", tuple(p), 0.076, 0.03, ring, rot=tuple(v.to_track_quat('Z', 'Y').to_euler()), v=12)
+    K.sph(name + " crown", tuple(top), 0.16, ring, seg=12, ring=8)
+    for k in range(11):
+        b = 2 * math.pi * k / 11 + rnd.uniform(-0.15, 0.15); d = Vector((math.cos(b), math.sin(b), 0))
+        mid = top + d * 0.55 + Vector((0, 0, -0.05 if k % 2 else 0.08))
+        f = K.sph(name + " frond", tuple(mid), 1.0, leaf, scale=(0.62, 0.16, 0.03), seg=12, ring=6)
+        f.rotation_euler = (0, RAD(25 + 12 * (k % 3)), b)
+
+
+def person(name, shirt, pants="#3A4458", skin="#C99A7A", hair="#2A2018", h=1.2):
+    """a standing person, every part a direct child of the root at the feet, front -Y: shoes, long trousers, a shirt,
+    bare forearms and a face; its own skin and shirt materials, so it alone can flush red"""
+    root = _E(name); k = h / 1.2
+    sk = _mat(f"skin {name}", skin, rough=0.55); sh = _mat(f"shirt {name}", shirt, rough=0.8)
+    tr = bpy.data.materials.get(f"trousers {pants}") or _mat(f"trousers {pants}", pants, rough=0.8)
+    hr = bpy.data.materials.get(f"hair {hair}") or _mat(f"hair {hair}", hair, rough=0.7)
+    shoe = bpy.data.materials.get("shoe dark") or _mat("shoe dark", "#2A2624", rough=0.6)
+    for sx in (-1, 1):
+        K.box(name + " shoe", (sx * 0.06 * k, -0.03 * k, 0.03 * k), (0.08 * k, 0.15 * k, 0.06 * k), shoe, bev=0.02 * k, parent=root)
+        K.capsule(name + " leg", (sx * 0.06 * k, 0, 0.08 * k), (sx * 0.06 * k, 0, 0.5 * k), 0.05 * k, tr, parent=root, seg=12)
+    K.capsule(name + " torso", (0, 0, 0.56 * k), (0, 0, 0.84 * k), 0.13 * k, sh, parent=root, seg=16)
+    K.cyl(name + " neck", (0, 0, 0.93 * k), 0.035 * k, 0.08 * k, sk, parent=root, v=12)
+    K.sph(name + " head", (0, 0, 1.04 * k), 0.095 * k, sk, scale=(0.92, 1.0, 1.1), parent=root, seg=22, ring=12)
+    K.sph(name + " hair", (0, 0.02 * k, 1.09 * k), 0.094 * k, hr, scale=(0.96, 1.0, 0.72), parent=root, seg=22, ring=12)
+    eye = bpy.data.materials.get("eye dark") or _mat("eye dark", "#1A1512", rough=0.3)
+    for sx in (-1, 1):
+        K.sph(name + " eye", (sx * 0.03 * k, -0.085 * k, 1.06 * k), 0.011 * k, eye, parent=root, seg=10, ring=8)
+        K.capsule(name + " upper arm", (sx * 0.16 * k, 0, 0.82 * k), (sx * 0.18 * k, 0, 0.62 * k), 0.038 * k, sh, parent=root, seg=10)
+        K.capsule(name + " forearm", (sx * 0.18 * k, 0, 0.62 * k), (sx * 0.18 * k, -0.02 * k, 0.44 * k), 0.032 * k, sk, parent=root, seg=10)
+    return root
+
+
 # ======================================================================================================= shot 1
 def shot1():
     """a Los Angeles backyard patio at dusk, a stucco house with a tile roof, a lemon tree, a LOS ANGELES sign: a
@@ -225,17 +266,23 @@ def shot1():
         for sy in (-0.2, 0.1): K.cyl("deck chair leg", (sx * 0.17, sy, 0.13), 0.01, 0.26, alu, v=8, parent=ch)
     ch.location = (rp.x, rp.y, 0); ch.rotation_euler = (0, 0, facing(s, rp) + RAD(-15))
     bpy.context.view_layer.update()
-    ankle = man.matrix_world @ Vector((0.065, -0.27, -0.16))
-    # the mosquito: in from the right, past his swatter, round, and onto the ankle
-    mq, belly, wings = mosquito("mosquito", 0.1, yaw=RAD(180))
+    ankle = man.matrix_world @ Vector((0.065, -0.29, -0.08))     # the front of his bare shin
+    for k, (u, d, h) in enumerate(((0.1, 6.2, 3.6), (1.0, 5.6, 3.1), (0.78, 8.5, 3.9))): palm(f"palm {k}", s.at(u, d), h, seed=k)
+    # the mosquito: in from the right, past his swatter, round, and its needle into the shin
+    SZ = 0.2; ROT = (0, RAD(-35), RAD(180))
+    mq, belly, wings = mosquito("mosquito", SZ, yaw=RAD(180))
+    from mathutils import Euler
+    land = ankle - Euler(ROT, 'XYZ').to_matrix() @ Vector((1.45 * SZ, 0, -0.42 * SZ))
     hp = s.hand_point("R", "out", 0.3)
     fly(mq, s, [(0.0, s.at(1.08, 1.4, 0.85)), (0.12, hp + Vector((0.18, -0.05, 0.25))), (0.26, hp + Vector((0.05, -0.08, 0.3))),
-                (0.34, hp + Vector((0.12, -0.12, 0.42))), (0.42, hp.lerp(ankle, 0.5) + Vector((0, -0.1, 0.35))), (0.52, ankle + Vector((0.02, -0.06, 0.12))),
-                (0.56, ankle + Vector((0.0, -0.065, 0.075))), (1.0, ankle + Vector((0.0, -0.065, 0.075)))], seed=3, wob=0.03)
+                (0.34, hp + Vector((0.12, -0.12, 0.42))), (0.42, hp.lerp(ankle, 0.5) + Vector((0, -0.1, 0.35))), (0.52, land + Vector((0.04, -0.06, 0.12))),
+                (0.56, land), (1.0, land)], seed=3, wob=0.03)
     _key(mq, "rotation_euler", [(0.0, (0, 0, RAD(180))), (0.46, (0, 0, RAD(180))), (0.54, (0, RAD(-35), RAD(180))), (1.0, (0, RAD(-35), RAD(180)))], s)
     buzz(s, wings, 0.0, 0.56); buzz(s, wings, 0.56, 1.0, amp=8.0)
     feed(belly, s, 0.58, 0.78)
     flush("skin #B98A68", s, 0.66, 0.88, strength=1.3)
+    welt = K.sph("bite welt", tuple(ankle + Vector((0, -0.022, 0.0))), 0.026, _mat("welt red", "#D8302A", rough=0.4, emit=1.2), scale=(1, 0.6, 1), seg=12, ring=8)
+    _key(welt, "scale", [(0.0, (0.001,) * 3), (0.6, (0.001,) * 3), (0.8, (1.2, 0.7, 1.2)), (1.0, (1.3, 0.75, 1.3))], s)
     s.glow(Vector((rp.x, rp.y - 0.3, 0.7)), power=6.0, col=(1.0, 0.25, 0.15), keys=[(0.0, 0.0), (0.66, 0.0), (0.88, 1.0), (1.0, 1.0)], r=0.2, name="fever glow")
     # the fly swatter: he raises it at his side and strikes where it was, and it is gone
     sw = _E("fly swatter")
@@ -243,11 +290,11 @@ def shot1():
     K.box("fly swatter head", (0, 0, 0.28), (0.12, 0.006, 0.12), _mat("swatter red", "#D23A2A", rough=0.5), bev=0.01, parent=sw)
     for j in range(4): K.box("fly swatter mesh", (-0.045 + 0.03 * j, -0.004, 0.28), (0.005, 0.003, 0.11), _mat("swatter dark", "#8E1E16", rough=0.5), bev=0.0, parent=sw)
     sw.rotation_euler = (0, RAD(28), 0)
-    s.act([(0.46, "turn", 52, 0.7)])                       # locomotion before the hand, so his hand keys follow the turned body
-    s.handle(sw, [(0.0, "out"), (0.18, (0.1, 0.8, 0.32)), (0.27, (0.4, 0.8, 0.36)), (0.32, (0.55, 0.7, 0.05)), (0.42, "out"), (1.0, "out")],
+    s.act([(0.5, "turn", 52, 0.7)])                        # locomotion before the hand, so his hand keys follow the turned body
+    s.handle(sw, [(0.0, "out"), (0.2, (0.1, 0.8, 0.32)), (0.3, (0.4, 0.8, 0.38)), (0.37, (0.55, 0.7, 0.05)), (0.42, (0.5, 0.72, 0.02)), (0.48, "out"), (1.0, "out")],
              side="R", back=None, both=False, lead=0.6, under=0.0)
     s.touch = ("mosquito:resident", "resident:resident", "resident:deck chair", "deck chair:deck chair", "deck chair:resident", "patio:patio", "lemon:lemon",
-               "la sign:", "la date:", "fly swatter:fly swatter", "patio joint:patio slab")
+               "la sign:", "la date:", "fly swatter:fly swatter", "patio joint:patio slab", "palm:", "bite welt:", "mosquito:bite welt", "bite welt:resident")
     s.act([(0.02, "look", mq), (0.05, "face", "determined"), (0.36, "face", "surprised"), (0.5, "look", man),
            (0.62, "face", "alarmed"), (0.86, "look", "lens"), (0.88, "face", "worried")])
     s.happens("on a Los Angeles backyard patio at dusk a big black-and-white striped mosquito flies in; he swings a red fly swatter at it and misses; it flies to the resident in the deck chair, bites his ankle, its belly fills red with blood and the man flushes red with fever",
@@ -257,58 +304,54 @@ def shot1():
 
 # ======================================================================================================= shot 2
 def shot2():
-    """a hilltop lookout over a Los Angeles neighbourhood at night: he sweeps a flashlight over the bungalows below, and
-    as its beam reaches them fourteen of their lit windows turn red, far to near, by a LOS ANGELES 2024 sign"""
-    s = D.Shot(globals(), "bungalow_street_night")
-    s.sky("blue_hour", sun_az=60)
-    s.ground("meadow", area=(-14, 14, -6, 40))
-    s.hero(u=0.18, height=0.3, face_v=0.5, cam_h=1.3, yaw=20)
-    rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fw = Vector((s.fw.x, s.fw.y, 0)).normalized()
-    roofs = [_mat(f"tile roof {c}", c, rough=0.8) for c in ("#8A4632", "#6E5446", "#9A5A3C", "#5A4E48")]
-    wallm = [_mat(f"bungalow wall {c}", c, rough=0.85) for c in ("#D9C3A0", "#B8C7C9", "#E2D6C0", "#C9A890", "#AFC0A2")]
-    warm = _mat("window warm", "#FFC86A", rough=0.3, emit=5.0); red = _mat("window red", "#FF2A1A", rough=0.3, emit=9.0)
-    rnd = random.Random(12); homes = []
-    for j in range(5):                                          # a neighbourhood of bungalows spread down the slope below
-        for i in range(9):
-            u = 0.3 + 0.085 * i + rnd.uniform(-0.02, 0.02); dep = 4.2 + 1.7 * j + rnd.uniform(-0.2, 0.2)
-            c = s.at(u, dep); k = len(homes)
-            hb = K.box("bungalow", (c.x, c.y, 0.17), (0.42, 0.34, 0.34), wallm[k % 5], bev=0.01)
-            rf = K.box("bungalow roof", (c.x, c.y, 0.38), (0.48, 0.4, 0.1), roofs[k % 4], bev=0.03)
-            wp = c - fw * 0.172; wp.z = 0.18
-            K.box("bungalow window", (wp.x, wp.y, wp.z), (0.12, 0.012, 0.1), warm, bev=0.0)
-            homes.append((wp, dep))
-    pick = sorted(range(len(homes)), key=lambda k: (homes[k][1], rnd.random()))
-    sick = sorted(random.Random(7).sample(pick[4:], 14), key=lambda k: -homes[k][1])
-    lamps = []
-    for n, k in enumerate(sick):                                # fourteen of them go red, far to near, as his beam reaches them
-        wp, dep = homes[k]; t0 = 0.14 + 0.6 * n / 13
-        r = K.box("bungalow window red", (wp.x, wp.y - 0.0, wp.z), (0.13, 0.016, 0.11), red, bev=0.0)
-        r.location = tuple(wp - fw * 0.003)
-        _key(r, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.03, (1.3, 1.3, 1.3)), (t0 + 0.05, (1, 1, 1)), (1.0, (1, 1, 1))], s)
-        s.glow(wp - fw * 0.25 + Vector((0, 0, 0.1)), power=4.0, col=(1.0, 0.12, 0.06), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.04, 1.0), (1.0, 1.0)], r=0.1, name="window red glow")
-        lamps.append(r)
-    wall = _mat("lookout stone", "#8E8676", rough=0.9)
-    for i in range(6):                                          # the low stone wall of the lookout he stands at
-        c = s.at(0.25 + 0.16 * i, 2.2); K.box("lookout wall", (c.x, c.y, 0.12), (0.5, 0.2, 0.24), wall, bev=0.02)
-    sg = s.at(0.82, 2.0)
-    _sign("street sign", "LOS ANGELES", sg, 0.055, 0, post_h=0.82)
-    _label("street year", "2024", (sg.x, sg.y - 0.024, 0.62), 0.06, 0)
-    # the flashlight in his hand, its beam sweeping the street as he turns
-    fl = _E("flashlight")
-    K.cyl("flashlight body", (0, 0.06, 0), 0.02, 0.14, _mat("flashlight black", "#1E2024", rough=0.4, metal=0.4), rot=(RAD(90), 0, 0), v=12, parent=fl)
-    K.cyl("flashlight lens", (0, 0.13, 0), 0.026, 0.01, _mat("flashlight glass", "#FFF6D8", rough=0.1, emit=8.0), rot=(RAD(90), 0, 0), v=14, parent=fl)
-    beam = _alpha(_mat("flashlight beam", "#FFF2C4", rough=0.2, emit=0.8), 0.05)
-    cone = K.cone("flashlight beam", (0, 1.3, 0), 0.35, 0.02, 2.3, beam, rot=(RAD(-90), 0, 0), v=20, parent=fl) if hasattr(K, "cone") else K.cyl("flashlight beam", (0, 2.4, 0), 0.22, 4.6, beam, rot=(RAD(90), 0, 0), v=20, parent=fl)
-    cone.visible_shadow = False
-    yaw0 = math.radians(-12)
-    _key(fl, "rotation_euler", [(0.0, (RAD(-12), 0, yaw0)), (0.1, (RAD(-12), 0, yaw0)), (0.75, (RAD(-12), 0, yaw0 - RAD(20))), (1.0, (RAD(-12), 0, yaw0 - RAD(20)))], s)
-    s.act([(0.1, "turn", 58, 3.6)])                          # he turns down the street with it, slowly (before the hand)
-    keys = [(round(0.03 * i, 3), "out") for i in range(34)]
-    s.handle(fl, keys, side="R", back=None, both=False, lead=0.6, under=0.0)
-    s.touch = ("flashlight:flashlight", "flashlight beam:", "bungalow:", "bungalow window red:", "street sign:", "street year:", "lookout wall:")
-    s.act([(0.02, "look", lamps[0]), (0.05, "face", "determined"), (0.4, "look", lamps[6]), (0.5, "face", "worried"), (0.72, "look", lamps[-1]), (0.86, "look", "lens"), (0.88, "face", "alarmed")])
-    s.happens("at a hilltop lookout over a Los Angeles neighbourhood at night he sweeps a flashlight over the bungalows below; as its beam reaches them fourteen of their lit windows turn red, one after another, by a LOS ANGELES 2024 sign",
-              lamps + _meshes(fl), 0.12, 0.85, moves=_meshes(fl))
+    """a sunny Los Angeles street of palms and bungalows: fourteen neighbours stand along the sidewalk, and one after
+    another each goes red with fever while the count over the street ticks from 1 to 14 under LOS ANGELES 2024; he
+    walks along the line, looking from one to the next"""
+    s = D.Shot(globals(), "palm_street_afternoon")
+    s.sky("afternoon", sun_az=-130)
+    s.ground("lawn", area=(-14, 14, -6, 40))
+    s.hero(u=0.14, height=0.32, face_v=0.5, cam_h=0.95, yaw=18)
+    for k, (u, d, yw, wl, rf) in enumerate(((0.3, 7.5, -10, "#E3C9A4", "#A8553A"), (0.85, 8.0, 8, "#C9D6D2", "#8C4A32"), (1.35, 7.0, 15, "#EAD9B8", "#9A5A3C"))):
+        s.kit("house", u=u, depth=d, yaw=yw, h=1.0, wall=wl, roof=rf, seed=40 + k, storeys=1, weather=0.15)
+    for k, (u, d, h) in enumerate(((0.05, 5.8, 3.6), (0.58, 6.3, 4.0), (1.1, 6.0, 3.4), (1.45, 7.5, 3.8))): palm(f"palm {k}", s.at(u, d), h, seed=10 + k)
+    walk = _mat("sidewalk", "#C8C2B6", rough=0.85); c0 = s.at(0.2, 3.3); c1 = s.at(1.3, 3.3); v = c1 - c0
+    K.box("sidewalk", tuple((c0 + c1) / 2 + Vector((0, 0, 0.01))), (v.length + 2.0, 1.6, 0.02), walk, bev=0.004).rotation_euler = (0, 0, math.atan2(v.y, v.x))
+    # the fourteen: two rows along the sidewalk, each its own skin and shirt
+    shirts = ("#3A6A9A", "#D8B040", "#5A8A4A", "#B84A3A", "#7A5A9A", "#E08A3A", "#3A8A8A", "#9A9A9A", "#C86A8A", "#4A5AAA", "#8A6A4A", "#6AAAD0", "#D0D0C0", "#AA4A6A")
+    skins = ("#C99A7A", "#8A5A40", "#E2C0A0", "#B98A68", "#6E4630", "#D9B59C", "#A87A58")
+    folk = []
+    for n in range(14):
+        row = n % 2; i = n // 2
+        p = s.at(0.34 + 0.095 * i + 0.045 * row, 2.9 + 0.7 * row)
+        f = person(f"neighbour {n}", shirts[n], skin=skins[n % 7], hair=("#2A2018", "#5A3A20", "#9A9A98", "#1A1512")[n % 4], h=1.0 + 0.08 * ((n * 7) % 3))
+        f.location = tuple(p); f.rotation_euler = (0, 0, facing(s, p)); folk.append(f)
+    order = sorted(range(14), key=lambda n: (folk[n].location.x))
+    fever = _mat("fever marker", "#FF2A1A", rough=0.3, emit=6.0)
+    for j, n in enumerate(order):                               # one after another they go red with fever
+        t0 = 0.12 + 0.62 * j / 13
+        flush(f"skin neighbour {n}", s, t0, t0 + 0.05, strength=1.4); flush(f"shirt neighbour {n}", s, t0, t0 + 0.05, strength=0.9)
+        top = Vector(folk[n].location) + Vector((0, 0, 1.3 + 0.1 * ((n * 7) % 3)))
+        m = K.sph("fever marker", tuple(top), 0.06, fever, seg=12, ring=8)
+        _key(m, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.03, (1.3,) * 3), (t0 + 0.05, (1, 1, 1)), (1.0, (1, 1, 1))], s)
+        s.glow(top + Vector((0, -0.2, 0)), power=3.0, col=(1.0, 0.15, 0.08), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.04, 1.0), (1.0, 1.0)], r=0.1, name="fever glow")
+    # the count over the street: LOS ANGELES 2024, and the number that ticks 1 to 14
+    bc = s.at(0.66, 4.6); wood = _mat("board post", "#5A4632", rough=0.85)
+    for dx in (-0.55, 0.55): K.cyl("count board post", (bc.x + dx, bc.y, 1.0), 0.03, 2.0, wood, v=10)
+    K.box("count board", (bc.x, bc.y + 0.02, 1.85), (1.5, 0.04, 0.62), _mat("board navy", "#1E2A44", rough=0.6), bev=0.01)
+    _label("count head", "LOS ANGELES 2024", (bc.x, bc.y - 0.02, 2.06), 0.08, 0)
+    nums = []
+    for j in range(14):
+        t0 = 0.12 + 0.62 * j / 13
+        o = _label(f"count {j + 1}", f"{j + 1} SICK", (bc.x, bc.y - 0.02, 1.76), 0.17, 0)
+        s.appear(o, t0, show=True)
+        if j < 13: s.appear(o, 0.12 + 0.62 * (j + 1) / 13, show=False)
+        nums.append(o)
+    s.act([(0.06, "step", (0.06, -0.14), 1.0), (0.5, "turn", 40, 0.9), (0.8, "turn", 0, 0.8)])   # he walks up the line, then turns to us
+    s.touch = ("neighbour:", "fever marker:", "count:", "count board:", "count board post:", "count head:", "palm:", "sidewalk:")
+    s.act([(0.02, "look", folk[order[0]]), (0.05, "face", "worried"), (0.3, "look", folk[order[5]]), (0.45, "face", "surprised"), (0.6, "look", folk[order[11]]),
+           (0.86, "look", "lens"), (0.88, "face", "alarmed")])
+    s.happens("on a sunny Los Angeles street of palms and bungalows fourteen neighbours stand along the sidewalk and one after another each turns red with fever, a red light popping over their head, while the count on the board over the street ticks from 1 SICK to 14 SICK under LOS ANGELES 2024; he walks along the line",
+              [x for f in folk for x in _meshes(f)][:40] + [x for o in nums for x in _meshes(o)], 0.12, 0.8, moves=[])
     return s.done()
 
 
@@ -376,21 +419,25 @@ def shot3():
         t = s.model("old_tyre", at=(p.x, p.y, p.z + 0.01), yaw=rnd.uniform(0, 90), scale=1.0)
         tyres.append(p)
     s.glow(M @ Vector((0, -0.6, 0.6)), power=20.0, col=(1.0, 0.95, 0.85), keys=[(0.0, 0.0), (0.24, 0.0), (0.36, 1.0), (1.0, 1.0)], r=0.3, name="container inside light")
+    pt = s.at(0.86, 3.1); palm("dock palm", pt, 2.0, seed=7, lean=0.06)          # the palm they settle on, and stay
+    _sign("ca sign", "WELCOME TO CALIFORNIA", s.at(1.0, 2.4), 0.05, 0, post_h=0.62)
+    crown = Vector((pt.x, pt.y, 2.0)); rl = random.Random(17)
     swarm_ = []
     for k in range(18):                                             # they pour out of the tyres, up and out of the doors
-        p0 = Vector(tyres[k % len(tyres)]) + Vector((0, 0, 0.2)); mq, belly, wings = mosquito(f"swarm mosquito {k}", rnd.uniform(0.075, 0.095), loc=tuple(p0), yaw=rnd.uniform(-0.6, 0.6) + (math.pi if k % 2 else 0))
+        p0 = Vector(tyres[k % len(tyres)]) + Vector((0, 0, 0.2)); mq, belly, wings = mosquito(f"swarm mosquito {k}", rnd.uniform(0.13, 0.16), loc=tuple(p0), yaw=rnd.uniform(-0.6, 0.6) + (math.pi if k % 2 else 0))
         t0 = 0.3 + 0.025 * k
         out = M @ Vector((rnd.uniform(-0.4, 0.4), -1.8 - rnd.uniform(0, 0.8), 0.5 + rnd.uniform(0, 0.4)))
-        far = out + Vector((rnd.uniform(-1.4, 0.4), rnd.uniform(-1.2, -0.2), rnd.uniform(0.1, 0.9)))
-        s.appear(mq, t0)
-        fly(mq, s, [(0.0, p0), (t0, p0), (t0 + 0.12, out), (min(1.0, t0 + 0.45), far), (1.0, far + Vector((0.1, 0, 0.1)))], seed=60 + k, wob=0.06)
-        buzz(s, wings, t0, 1.0)
+        b = 2 * math.pi * k / 18 + rl.uniform(-0.1, 0.1); d = Vector((math.cos(b), math.sin(b), 0))
+        land = crown + d * rl.uniform(0.35, 0.8) + Vector((0, 0, 0.06))
+        s.appear(mq, t0); t1 = min(0.9, t0 + 0.38)
+        fly(mq, s, [(0.0, p0), (t0, p0), (t0 + 0.12, out), (t1, land), (1.0, land)], seed=60 + k, wob=0.06)
+        buzz(s, wings, t0, t1); buzz(s, wings, t1, 1.0, amp=6.0)
         swarm_.append(mq)
     s.touch = ("cargo container:cargo container", "container shutter:cargo container", "cargo container:container shutter", "container shutter slat:container shutter", "old_tyre:cargo container",
-               "old_tyre:old_tyre", "swarm mosquito:swarm mosquito", "old_tyre:swarm mosquito", "swarm mosquito:old_tyre", "swarm mosquito:cargo container", "swarm mosquito:", "stack container:", "crane:", "button:button", "green button:button pad", "button pad:button post", "container door bar:container door")
+               "old_tyre:old_tyre", "swarm mosquito:swarm mosquito", "old_tyre:swarm mosquito", "swarm mosquito:old_tyre", "swarm mosquito:cargo container", "swarm mosquito:", "dock palm:", "ca sign:", "swarm mosquito:dock palm", "stack container:", "crane:", "button:button", "green button:button pad", "button pad:button post", "container door bar:container door")
     s.act([(0.02, "look", btn), (0.05, "face", "determined"), (0.36, "look", box), (0.4, "face", "surprised"), (0.5, "turn", 60, 0.8), (0.62, "face", "alarmed"),
            (0.86, "look", "lens"), (0.88, "face", "worried")])
-    s.happens("at a container port at noon he presses a big green button on a post and the shutter of a red IMPORT shipping container rolls up; inside are old tyres holding rainwater, and a swarm of big black-and-white striped mosquitoes pours out of them into the air",
+    s.happens("at a container port at noon he presses a big green button on a post and the shutter of a red IMPORT shipping container rolls up; inside are old tyres holding rainwater, and a swarm of big black-and-white striped mosquitoes pours out of them, flies to the palm tree by the WELCOME TO CALIFORNIA sign and settles on it to stay",
               _meshes(btn) + [x for pv, sx in doors for x in _meshes(pv)] + [x for m in swarm_ for x in _meshes(m)], 0.13, 0.9, moves=[x for pv, sx in doors for x in _meshes(pv)])
     return s.done()
 
@@ -417,27 +464,44 @@ def shot4():
     s.model("wooden_picnic_table", u=0.88, depth=4.2, scale=0.9)
     # the traveller (flushed, sun hat, suitcase) and his friend, side by side on the blanket, facing us
     tp = s.at(0.5, 2.7); fp = s.at(0.74, 2.7)
-    tr = wader("traveller", skin="#C99A7A", trunks="#3E6E8E", hair="#3A2A20"); fr = wader("friend", skin="#B07A58", trunks="#8E6A2E", hair="#1E1A16")
+    tr = wader("traveller", skin="#C99A7A", trunks="#3A4458", hair="#3A2A20"); fr = wader("friend", skin="#B07A58", trunks="#5A4A3A", hair="#1E1A16")
     K.cyl("traveller sun hat", (0, 0.02, 1.2), 0.17, 0.02, _mat("straw hat", "#E2C88A", rough=0.8), v=24, parent=tr)
     K.cyl("traveller sun hat crown", (0, 0.02, 1.25), 0.1, 0.1, _mat("straw hat", "#E2C88A", rough=0.8), v=20, parent=tr)
     for o, col in ((tr, "#E8D8A8"), (fr, "#4A7A4E")):                # dressed for a picnic, not a swim
         K.capsule(o.name + " shirt", (0, 0, 0.6), (0, 0.01, 0.88), 0.152, _mat(f"shirt {col}", col, rough=0.8), parent=o, seg=16)
         K.sph(o.name + " shirt belly", (0, -0.03, 0.66), 0.137, _mat(f"shirt {col}", col, rough=0.8), scale=(1.0, 0.9, 0.9), parent=o, seg=16, ring=10)
         for sx in (-1, 1): K.capsule(o.name + " sleeve", (sx * 0.17, 0.01, 0.86), (sx * 0.2, 0.0, 0.72), 0.046, _mat(f"shirt {col}", col, rough=0.8), parent=o, seg=10)
+        pm = _mat(f"picnic trousers {col}", "#3A4458" if o is tr else "#5A4A3A", rough=0.8)
+        for sx in (-1, 1): K.capsule(o.name + " trouser", (sx * 0.07, 0, 0.06), (sx * 0.07, 0, 0.56), 0.062, pm, parent=o, seg=12)
+    K.capsule("traveller thermometer", (0.0, -0.09, 1.035), (0.05, -0.2, 1.0), 0.008, _mat("thermo glass", "#F2F2F0", rough=0.2), parent=tr, seg=6)
+    K.sph("traveller thermometer tip", (0.05, -0.2, 1.0), 0.012, _mat("thermo red", "#E02A1A", rough=0.3, emit=2.0), parent=tr, seg=8, ring=6)
     for o, p in ((tr, tp), (fr, fp)):
         o.location = tuple(p); o.rotation_euler = (0, 0, facing(s, p))
-    sc = fp + Vector((0.3, 0.05, 0))
+    sc = tp + Vector((-0.28, 0.3, 0))                               # his suitcase, airline tags on it
     K.box("suitcase", (sc.x, sc.y, 0.2), (0.3, 0.14, 0.4), _mat("suitcase teal", "#2E7E8A", rough=0.5), bev=0.02)
-    K.box("suitcase tag", (sc.x + 0.08, sc.y - 0.075, 0.3), (0.07, 0.006, 0.05), _mat("tag white", "#F2F0EA", rough=0.6), bev=0.0)
+    for j, (dx, dz) in enumerate(((0.08, 0.3), (-0.06, 0.24), (0.02, 0.12))): K.box("suitcase tag", (sc.x + dx, sc.y - 0.075, dz), (0.07, 0.006, 0.05), _mat("tag orange", ("#F2F0EA", "#F0A030", "#3A7AD0")[j], rough=0.6), bev=0.0)
+    K.box("suitcase handle", (sc.x, sc.y, 0.43), (0.12, 0.03, 0.03), _mat("handle black", "#1A1A1A", rough=0.5), bev=0.01)
     flush("skin #C99A7A", s, 0.0, 0.02, strength=1.1)            # he is already burning with it
     flush("skin #B07A58", s, 0.64, 0.86, strength=1.3)
     bpy.context.view_layer.update()
-    arm_t = tr.matrix_world @ Vector((0.205, -0.09, 0.56)); arm_f = fr.matrix_world @ Vector((-0.205, -0.09, 0.56))
-    mq, belly, wings = mosquito("mosquito", 0.1, yaw=RAD(180))
-    fly(mq, s, [(0.0, s.at(0.95, 2.0, 1.1)), (0.1, arm_t + Vector((-0.05, -0.15, 0.2))), (0.16, arm_t + Vector((0.0, -0.05, 0.04))), (0.32, arm_t + Vector((0.0, -0.05, 0.04))),
-                (0.4, arm_t.lerp(arm_f, 0.5) + Vector((0, -0.2, 0.35))), (0.48, arm_f + Vector((0.02, -0.12, 0.12))), (0.52, arm_f + Vector((0.0, -0.05, 0.04))), (1.0, arm_f + Vector((0.0, -0.05, 0.04)))], seed=9, wob=0.03)
+    arm_t = tr.matrix_world @ Vector((0.245, -0.02, 0.63)); arm_f = fr.matrix_world @ Vector((0.245, -0.02, 0.63))   # the outside of each elbow
+    SZ = 0.24; mq, belly, wings = mosquito("mosquito", SZ, yaw=RAD(180))
+    off = Vector((1.45 * SZ, 0, 0.42 * SZ))                          # its needle tip is on the skin
+    vir = _mat("virus glow", "#FF6A1A", rough=0.3, emit=8.0); rv = random.Random(3)
+    for j in range(7):                                                # the virus it picks up, glowing in its belly
+        d = K.sph("mosquito virus", (-0.8 * SZ + rv.uniform(-0.25, 0.25) * SZ, rv.uniform(-0.1, 0.1) * SZ, -0.12 * SZ + rv.uniform(-0.1, 0.1) * SZ), 0.05 * SZ, vir, parent=mq, seg=8, ring=6)
+        _key(d, "scale", [(0.0, (0.001,) * 3), (0.2 + 0.015 * j, (0.001,) * 3), (0.24 + 0.015 * j, (1, 1, 1)), (1.0, (1, 1, 1))], s)
+    fly(mq, s, [(0.0, s.at(0.95, 2.0, 1.1)), (0.1, arm_t + Vector((-0.05, -0.15, 0.2))), (0.16, arm_t + off), (0.32, arm_t + off),
+                (0.4, arm_t.lerp(arm_f, 0.5) + off + Vector((0, -0.2, 0.3))), (0.48, arm_f + off + Vector((0.02, -0.08, 0.1))), (0.52, arm_f + off), (1.0, arm_f + off)], seed=9, wob=0.03)
     buzz(s, wings, 0.0, 0.16); buzz(s, wings, 0.16, 0.32, amp=8.0); buzz(s, wings, 0.32, 0.52); buzz(s, wings, 0.52, 1.0, amp=8.0)
     feed(belly, s, 0.17, 0.3)
+    for j in range(9):                                                # the dotted arc it carries the virus along
+        u = (j + 1) / 10; p = arm_t.lerp(arm_f, u) + Vector((0, -0.2, 0.3 * math.sin(math.pi * u) + 0.05))
+        d = K.sph("virus trail", tuple(p), 0.014, vir, seg=8, ring=6)
+        _key(d, "scale", [(0.0, (0.001,) * 3), (0.33 + 0.018 * j, (0.001,) * 3), (0.35 + 0.018 * j, (1, 1, 1)), (1.0, (1, 1, 1))], s)
+    for p, t0 in ((arm_t, 0.2), (arm_f, 0.56)):                       # where it bit, a welt
+        w = K.sph("bite welt", tuple(p), 0.025, _mat("welt red", "#D8302A", rough=0.4, emit=1.2), scale=(1, 1, 0.8), seg=10, ring=8)
+        _key(w, "scale", [(0.0, (0.001,) * 3), (t0, (0.001,) * 3), (t0 + 0.12, (1.2, 1.2, 1.0)), (1.0, (1.3, 1.3, 1.05))], s)
     s.glow(Vector((fp.x, fp.y - 0.3, 0.8)), power=6.0, col=(1.0, 0.25, 0.15), keys=[(0.0, 0.0), (0.64, 0.0), (0.86, 1.0), (1.0, 1.0)], r=0.2, name="fever glow")
     # the magnifier in his hand: he lifts it to follow the mosquito
     mg = _E("magnifier")
@@ -448,7 +512,7 @@ def shot4():
     s.handle(mg, [(0.0, "out")] + [(round(0.04 * i, 3), (0.3 + 0.1 * min(1, i / 12), 0.82, 0.18)) for i in range(4, 26)],
              side="R", back=None, both=False, lead=0.6, under=0.0)
     s.touch = ("mosquito:traveller", "mosquito:friend", "traveller:traveller", "friend:friend", "traveller sun hat:traveller", "shirt:", "sleeve:", "traveller:picnic blanket", "friend:picnic blanket",
-               "blanket check:picnic blanket", "suitcase:picnic blanket", "suitcase tag:suitcase", "golden hill:", "oak:oak", "magnifier:magnifier")
+               "blanket check:picnic blanket", "suitcase:picnic blanket", "suitcase tag:suitcase", "suitcase handle:suitcase", "trouser:", "thermometer:", "mosquito virus:", "virus trail:", "bite welt:", "mosquito:bite welt", "bite welt:traveller", "bite welt:friend", "golden hill:", "oak:oak", "magnifier:magnifier")
     s.act([(0.02, "look", mq), (0.05, "face", "determined"), (0.4, "face", "surprised"), (0.55, "look", fr), (0.66, "face", "alarmed"),
            (0.86, "look", "lens"), (0.88, "face", "worried")])
     s.happens("at a picnic on dry golden hills a traveller back from the tropics, flushed with dengue, suitcase at his feet, sits beside his friend; a big striped mosquito bites the traveller's arm and its belly fills red, flies to the friend and bites him, and the friend flushes red too, while Data follows it with a magnifier",
@@ -472,59 +536,59 @@ def shot5():
     for u, dep in ((0.9, 3.0), (0.05, 3.6)):
         s.model("shrub_02", u=u, depth=dep)
     s.model("garden_hose_wall_mounted_01", u=0.72, depth=4.0)
-    hp = s.hand_point("R", (0.45, 0.7, -0.1), 0.0)       # ahead of him and out, where the arm hangs easy
+    s.act([(0.04, "step", (0.06, -0.14), 0.9)])           # he walks up to the bench first (before any hand)
+    hp = s.hand_point("R", (0.45, 0.7, -0.1), 0.4)       # ahead of him and out, where the arm hangs easy, once he is there
     top = hp.z
     wood = _mat("bench wood", "#8E6A48", rough=0.85)
-    tb = Vector((hp.x + 0.6, hp.y + 0.18, 0))
+    tb = Vector((hp.x + 0.52, hp.y + 0.2, 0))
     K.box("potting bench top", (tb.x, tb.y + 0.05, top - 0.02), (1.05, 0.4, 0.04), wood, bev=0.006)
     for dx in (-0.46, 0.46):
         for dy in (-0.12, 0.22): K.box("potting bench leg", (tb.x + dx, tb.y + dy, (top - 0.04) / 2), (0.035, 0.035, top - 0.04), wood, bev=0.004)
     clay = _mat("clay pot", "#B8643A", rough=0.75); dish = _mat("saucer clay", "#A85A34", rough=0.7)
     water = _alpha(_mat("saucer water", "#4E9AA0", rough=0.05, emit=0.2), 0.8)
     rnd = random.Random(21); adults = []
-    for k, dx in enumerate((0.45, 0.8)):                         # the far pots: the adults climb out of their saucers
+    egg = _mat("mosquito egg", "#F4F2EA", rough=0.4, emit=0.3)
+    for k, dx in enumerate((0.45, 0.8)):                         # the far pots: a mother on each saucer rim, her eggs on the water
         c = Vector((hp.x + dx, hp.y + 0.2, top))
         K.cyl("far saucer", (c.x, c.y, c.z + 0.008), 0.11, 0.016, dish, v=24)
         K.cyl("far saucer water", (c.x, c.y, c.z + 0.016), 0.098, 0.004, water, v=24)
         K.cyl("far pot", (c.x, c.y, c.z + 0.1), 0.075, 0.17, clay, v=20)
         K.sph("far pot plant", (c.x, c.y, c.z + 0.24), 0.11, _mat("pot leaves", "#4E7A34", rough=0.85), scale=(1.0, 1.0, 0.8), seg=14, ring=8)
-        for j in range(3):
-            a = rnd.uniform(0, 6.28); p0 = Vector((c.x + 0.085 * math.cos(a), c.y + 0.085 * math.sin(a), c.z + 0.03))
-            m, belly, wings = mosquito(f"hatched mosquito {k}{j}", 0.08, loc=tuple(p0), yaw=rnd.uniform(0, 6.28))
-            t0 = 0.08 + 0.09 * (2 * j + k) / 2
-            up = p0 + Vector((rnd.uniform(-0.4, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0.5, 0.9)))
-            fly(m, s, [(0.0, p0), (t0, p0), (t0 + 0.2, up), (1.0, up + Vector((rnd.uniform(-0.6, 0.6), 0.4, 0.3)))], seed=300 + 3 * k + j, wob=0.05)
-            buzz(s, wings, 0.0, 1.0, amp=30.0); adults.append(m)
-    # the near saucer at his hand, its water squirming with larvae
-    sau = _E("near saucer")
-    K.cyl("near saucer dish", (0.11, 0, 0.008), 0.12, 0.018, dish, v=24, parent=sau)
-    K.cyl("near saucer water", (0.11, 0, 0.017), 0.107, 0.004, water, v=24, parent=sau)
+        for j in range(8):
+            a = -1.9 + 0.12 * j; e = K.sph("far egg", (c.x + 0.088 * math.cos(a), c.y + 0.088 * math.sin(a), c.z + 0.02), 0.007, egg, scale=(1.6, 1, 1), seg=8, ring=6)
+            _key(e, "scale", [(0.0, (0.001,) * 3), (0.08 + 0.03 * j, (0.001,) * 3), (0.1 + 0.03 * j, (1.6, 1, 1)), (1.0, (1.6, 1, 1))], s)
+        p0 = Vector((c.x + 0.1 * math.cos(-1.4), c.y + 0.1 * math.sin(-1.4), c.z + 0.05))
+        m, belly, wings = mosquito(f"mother mosquito {k}", 0.13, loc=tuple(p0), yaw=RAD(150 + 40 * k))
+        s.move(m, [(0.0, tuple(p0), None), (1.0, tuple(p0), None)], by="self")
+        buzz(s, wings, 0.0, 1.0, amp=6.0); adults.append(m)
+    # the near pot at his hand: no plant, just rainwater, squirming with larvae, a raft of eggs on it
+    sau = _E("near pot")
+    K.cyl("near pot body", (0.06, 0.11, 0.08), 0.1, 0.16, clay, v=24, parent=sau)
+    K.cyl("near pot water", (0.06, 0.11, 0.158), 0.088, 0.006, water, v=24, parent=sau)
+    K.cyl("near pot rim", (0.06, 0.11, 0.16), 0.106, 0.02, clay, v=24, parent=sau)
     larvae = []; lm = _mat("larva dark", "#2A2620", rough=0.5)
-    for j in range(7):
-        a = 2 * math.pi * j / 7; p = (0.11 + 0.065 * math.cos(a), 0.065 * math.sin(a), 0.021)
-        lv = _E(f"larva {j}", parent=sau, loc=p)
-        K.capsule(f"larva {j} body", (-0.018, 0, 0), (0.018, 0, 0.004), 0.006, lm, parent=lv, seg=6)
-        K.sph(f"larva {j} head", (0.022, 0, 0.004), 0.008, lm, parent=lv, seg=8, ring=6)
-        lv.rotation_euler = (0, 0, a); larvae.append(lv)
+    for j in range(7):                                                # built with the pot at the origin: K takes absolute positions
+        a = 2 * math.pi * j / 7; p = Vector((0.06 + 0.05 * math.cos(a), 0.11 + 0.05 * math.sin(a), 0.168)); d = Vector((math.cos(a + 1.6), math.sin(a + 1.6), 0))
+        larvae.append(K.capsule(f"larva {j} body", tuple(p - d * 0.02), tuple(p + d * 0.02), 0.009, lm, parent=sau, seg=6))
+    for j in range(6):
+        larvae.append(K.sph(f"larva egg {j}", (0.06 + 0.016 * (j - 2.5), 0.172, 0.165), 0.009, egg, scale=(1.6, 1, 1), parent=sau, seg=8, ring=6))
     b0 = Vector((hp.x, hp.y, top))   # he holds it by the rim that hangs over the bench edge
     sau.location = tuple(b0)
-    for j, lv in enumerate(larvae):                                  # they squirm in it
-        r0 = lv.rotation_euler.z
-        _key(lv, "rotation_euler", [(t, (0, 0, r0 + RAD(25) * (1 if (int(t * 40) + j) % 2 else -1))) for t in [0.025 * i for i in range(41)]], s)
-    s.act([(0.74, "turn", 60, 0.8)])                          # before the hand
-    s.handle(sau, [(0.0, b0), (0.36, b0), (0.5, (0.35, 0.9, 0.0)), (0.62, (0.38, 0.95, -0.02)), (1.0, (0.38, 0.95, -0.02))], side="R", back=None, both=False, lead=0.6, under=0.0)
-    _key(sau, "rotation_euler", [(0.0, (0, 0, 0)), (0.6, (0, 0, 0)), (0.7, (0, RAD(80), 0)), (1.0, (0, RAD(80), 0))], s)
-    _key(sau.children[1] if len(sau.children) > 1 else sau, "scale", [(0.0, (1, 1, 1)), (0.72, (1, 1, 1)), (0.8, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
+    up1 = s.hand_point("R", (0.55, 0.9, -0.05), 0.46); up2 = s.hand_point("R", (0.5, 1.0, 0.0), 0.56)     # straight up off the bench, then out over the gravel
+    s.handle(sau, [(0.38, b0), (0.46, up1), (0.56, up2), (1.0, up2)], side="R", back=None, both=False, lead=0.6, under=0.0)
+    _key(sau, "rotation_euler", [(0.0, (0, 0, 0)), (0.44, (0, 0, 0)), (0.54, (RAD(22), 0, 0)), (0.62, (RAD(22), 0, 0)), (0.7, (RAD(100), 0, 0)), (1.0, (RAD(100), 0, 0))], s)
+    s.appear(bpy.data.objects["near pot water"], 0.72, show=False)
     for lv in larvae:
-        _key(lv, "scale", [(0.0, (1.6, 1.6, 1.6)), (0.68, (1.6, 1.6, 1.6)), (0.74, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
-        s.appear(lv, 0.75, show=False)
-    tip = s.hand_point("R", (0.45, 0.95, 0.15), 0.72)
-    splash_ = s.debris(tip + Vector((0, -0.05, -0.04)), 24, 0.72, _mat("splash water", "#8AA6A0", rough=0.1), speed=0.8, size=(0.008, 0.02), seed=5, up=0.2, spread=0.5, ground_z=0.0, life=0.8)
-    s.touch = ("hatched mosquito:far pot", "hatched mosquito:potting bench", "hatched mosquito:far saucer", "hatched mosquito:hatched mosquito", "hatched mosquito:", "far saucer:", "far pot:", "near saucer:near saucer", "larva:near saucer", "larva:larva", "potting bench:potting bench", "far pot plant:far pot",
-               "garden fence board:", "shrub_02:", "splash water:")
+        s.appear(lv, 0.7, show=False)
+    tip = up2 + Vector((0.0, -0.12, 0.0))
+    splash_ = s.debris(tip + Vector((0.1, -0.05, -0.04)), 60, 0.71, _mat("splash water", "#6AB4C8", rough=0.05, emit=0.4), speed=1.2, size=(0.012, 0.03), seed=5, up=0.3, spread=0.6, ground_z=0.0, life=0.9)
+    pd = K.cyl("splash puddle", (tip.x, tip.y - 0.1, 0.004), 0.3, 0.004, _alpha(_mat("puddle water", "#4E8A9A", rough=0.05), 0.7), v=28)
+    _key(pd, "scale", [(0.0, (0.001,) * 3), (0.72, (0.001,) * 3), (0.82, (1, 1, 1)), (1.0, (1.1, 1.1, 1))], s)
+    s.touch = ("mother mosquito:far pot", "mother mosquito:potting bench", "mother mosquito:far saucer", "mother mosquito:", "far egg:", "far saucer:", "far pot:", "near pot:near pot", "larva:near pot", "larva:larva", "larva egg:near pot", "larva:larva egg", "potting bench:potting bench", "far pot plant:far pot",
+               "garden fence board:", "shrub_02:", "splash water:", "splash puddle:")
     s.act([(0.02, "look", adults[0]), (0.05, "face", "worried"), (0.3, "look", sau), (0.36, "face", "determined"), (0.78, "face", "happy"),
            (0.86, "look", "lens"), (0.88, "face", "wry")])
-    s.happens("on a garden patio in the morning sun big striped mosquitoes climb out of the water in flower pot saucers on a potting bench and fly up; Data lifts the near saucer, its water squirming with dark larvae, and tips it out: the water and the larvae pour out onto the gravel and are gone",
+    s.happens("on a garden patio in the morning sun big striped mosquitoes sit on the rims of flower pot saucers on a potting bench, laying rows of white eggs on the water; Data lifts the near clay pot full of rainwater squirming with dark larvae and dumps it over: a big splash of water, eggs and larvae pours onto the gravel and the pot is empty",
               _meshes(sau) + [x for m in adults for x in _meshes(m)], 0.08, 0.9, moves=_meshes(sau))
     return s.done()
 
