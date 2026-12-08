@@ -46,6 +46,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 1}
       - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cfg=.github/triggers/data3d_ship
           story=$(sed -n 's/^story=//p' $cfg); story=$(printf %s "$story" | tr -cd 'a-z0-9_')
@@ -55,7 +57,18 @@ jobs:
           python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): a daily story needs its stranger's look (data3d_look.yml, copied to look.json); a legacy one its panel rounds (data3d_board.yml / data3d_render.yml)"; exit 1; }
           echo "story=$story" >> $GITHUB_OUTPUT
           echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
-          run=$(sed -n 's/^narration_run=//p' $cfg)
+          run=$(sed -n 's/^narration_run=//p' $cfg | tr -cd '0-9')
+          # A run that itself reused a voice holds no narration artifact: follow
+          # its own trigger's narration_run back to the run that voiced it, so a
+          # chained reuse does not fail every job ten seconds in (2026-12-08).
+          hops=0
+          while [ -n "$run" ] && [ "$(gh api "repos/${{ github.repository }}/actions/runs/$run/artifacts?name=narration" --jq '[.artifacts[]|select(.expired==false)]|length')" = 0 ]; do
+            hops=$((hops+1)); [ $hops -le 5 ] || { echo "::error::no narration artifact behind narration_run (5 hops)"; exit 1; }
+            sha=$(gh api "repos/${{ github.repository }}/actions/runs/$run" --jq .head_sha)
+            prev=$(gh api "repos/${{ github.repository }}/contents/.github/triggers/data3d_ship?ref=$sha" --jq .content | base64 -d | sed -n 's/^narration_run=//p' | tr -cd '0-9')
+            [ -n "$prev" ] || { echo "::error::run $run holds no narration and named none: drop narration_run to voice it here"; exit 1; }
+            echo "run $run reused the voice of run $prev"; run=$prev
+          done
           echo "narr_run=${run:-${{ github.run_id }}}" >> $GITHUB_OUTPUT
           echo "story $story, voice from run ${run:-this one}"
 
