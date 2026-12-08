@@ -25657,13 +25657,58 @@
       "director_cut": true
     },
     "clip-20261208-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-9c2751e886719cb7",
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/oFxQCKIjTOE",
       "title": "Jynxzi went from screaming at the GTA 6 logo to this",
       "kind": "story",
-      "ts": "2026-12-08T00:45:07.968788+00:00",
+      "ts": "2026-12-08T00:45:21.520267+00:00",
+      "uploaded_at": "2026-12-08T00:45:21.520283+00:00",
+      "publish_at": "2026-12-08T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261208-jynxzi-went-from-screaming-at-the-gta-6-logo-to--d1d02b48",
+        "tiktok": "queued for 2026-12-08T17:00:00Z"
+      },
+      "story_key": "story-9c2751e886719cb7",
+      "member_keys": [
+        "https://www.twitch.tv/jynxzi/clip/EvilKindChamoisFreakinStinkin-_Q6h9MGvEezIzSw0",
+        "https://www.twitch.tv/jynxzi/clip/FilthyPeacefulScorpionMoreCowbell-BvNiOUveqOYx9QN0",
+        "https://www.twitch.tv/jynxzi/clip/FilthyPeacefulScorpionMoreCowbell-BvNiOUveqOYx9QN0"
+      ],
+      "streamer": "jynxzi",
+      "who": [
+        "jynxzi"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 3,
+      "story_structure": "before_after",
+      "duration_s": 34.3,
+      "narrative_score": 82,
+      "narrative_summary": "Jynxzi screams with hype at the GTA 6 logo, then two weeks later he climbs a radio tower in the game, finds a bird's nest and an Easter egg, and jokes about the egg landing on a random civilian.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 2,
+      "replay_count": 0
+    },
+    "rejected-originalcaringwolfomgscoots-fok3zu0cbejfjabb": {
+      "source_url": "https://www.twitch.tv/nyanners/clip/OriginalCaringWolfOMGScoots-fOk3zu0cBejFJABb",
+      "streamer": "nyanners",
+      "title": "VTuber farts live on stream",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Static car-repair gameplay, no visible e)",
+      "ts": "2026-12-08T00:47:18.363923+00:00"
+    },
+    "clip-20261208-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/pgl/clip/SavagePeppyCaterpillarPartyTime-k-eyTtftniBbQgxr",
+      "story_key": null,
+      "streamer": "pgl",
+      "title": "Pgl: Donk Gets Mald After Dying First And Going Back For More",
+      "kind": "twitch_clip",
+      "ts": "2026-12-08T00:50:08.063616+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
