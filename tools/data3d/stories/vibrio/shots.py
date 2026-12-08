@@ -226,17 +226,18 @@ def shot1():
     la = f(-91.6, 30.6)                                             # five gravestones standing out of the map at Louisiana
     for k in range(5):
         gx = la.x - 0.2 + 0.1 * k; gz = la.z - 0.06 + 0.02 * (k % 2)
-        K.box("map gravestone", (gx, -0.03, gz), (0.07, 0.03, 0.09), stone, bev=0.012, parent=mp)
-        K.cyl("map gravestone top", (gx, -0.03, gz + 0.045), 0.035, 0.03, stone, rot=(RAD(90), 0, 0), v=16, parent=mp)
-        K.box("map gravestone cross", (gx, -0.047, gz + 0.01), (0.012, 0.004, 0.045), ink, bev=0.0, parent=mp)
-        K.box("map gravestone cross", (gx, -0.047, gz + 0.02), (0.032, 0.004, 0.01), ink, bev=0.0, parent=mp)
-    _label("map louisiana", "LOUISIANA", (la.x - 0.0, -0.035, la.z - 0.15), 0.035, 0, parent=mp)
+        gx = la.x - 0.3 + 0.15 * k
+        K.box("map gravestone", (gx, -0.035, gz), (0.11, 0.04, 0.14), stone, bev=0.016, parent=mp)
+        K.cyl("map gravestone top", (gx, -0.035, gz + 0.07), 0.055, 0.04, stone, rot=(RAD(90), 0, 0), v=16, parent=mp)
+        K.box("map gravestone cross", (gx, -0.057, gz + 0.015), (0.016, 0.004, 0.07), ink, bev=0.0, parent=mp)
+        K.box("map gravestone cross", (gx, -0.057, gz + 0.03), (0.05, 0.004, 0.014), ink, bev=0.0, parent=mp)
+    _label("map louisiana", "LOUISIANA", (la.x - 0.0, -0.04, la.z - 0.17), 0.06, 0, parent=mp)
     cc = f(-70.1, 41.9)
-    _label("map cape cod", "CAPE COD", (cc.x - 0.08, -0.035, cc.z - 0.1), 0.03, 0, parent=mp)
-    stain = []; sm = bug_mat()
+    _label("map cape cod", "CAPE COD", (cc.x - 0.16, -0.04, cc.z - 0.11), 0.05, 0, parent=mp)
+    stain = []; sm = _mat("stain green", "#3CE01E", rough=0.4, emit=3.0)
     for k, (lo, la_) in enumerate(SPREAD):                          # the stain creeps up the coast, one blot after another
         q = f(lo, la_); t0 = 0.08 + 0.75 * k / (len(SPREAD) - 1)
-        b = K.sph("map stain", (q.x, -0.012, q.z), 0.05 if k < 3 else 0.042, sm, scale=(1.0, 0.25, 1.0), parent=mp, seg=16, ring=8)
+        b = K.sph("map stain", (q.x, -0.012, q.z), 0.06 if k < 3 else 0.05, sm, scale=(1.0, 0.25, 1.0), parent=mp, seg=16, ring=8)
         b["t0"] = t0; stain.append(b)
     mp.location = (mc.x, mc.y, mz); mp.rotation_euler = (0, 0, yaw)
     for sx in (-1, 1):
@@ -285,7 +286,7 @@ def shot2():
     out = (Vector((s.rt.x, s.rt.y, 0)).normalized() * 0.9 + Vector((s.fw.x, s.fw.y, 0)).normalized() * 0.44).normalized(); L = 0.5
     bk = _E("bailer")
     K.cyl("bailer handle", (L * 0.5, 0, 0), 0.011, L, _mat("bailer handle", "#B8A27A", rough=0.6), rot=(0, RAD(90), 0), v=10, parent=bk)
-    K.cyl("bailer scoop", (L + 0.07, 0, -0.03), 0.1, 0.13, _mat("bucket white", "#EDEBE4", rough=0.45), v=20, parent=bk)
+    K.cyl("bailer scoop", (L + 0.07, 0, -0.03), 0.1, 0.13, _mat("bucket galvanised", "#7E868C", rough=0.35, metal=0.8), v=20, parent=bk)
     K.cyl("bailer catch", (L + 0.07, 0, 0.03), 0.094, 0.004, bug_mat(), v=20, parent=bk)
     yaw_o = math.atan2(out.y, out.x)
     bk.location = tuple(hpL); bk.rotation_euler = (0, RAD(-6), yaw_o)
@@ -491,7 +492,7 @@ def shot4():
     K.cyl("lighthouse lamp", (lh.x, lh.y, 3.65), 0.22, 0.35, _mat("lamp glass", "#FFF2C0", rough=0.1, emit=4.0), v=20)
     K.sph("lighthouse cap", (lh.x, lh.y, 3.85), 0.26, _mat("lighthouse black", "#2A2C2E", rough=0.5), scale=(1, 1, 0.6), seg=20, ring=10)
     s.glow(Vector((lh.x, lh.y - 0.4, 3.65)), power=40.0, col=(1.0, 0.92, 0.7), r=0.25, name="lighthouse glow")
-    sg = s.at(0.8, 1.9)
+    sg = s.at(0.9, 1.7)
     _sign("cape sign", "CAPE COD, MA", sg, 0.075, 0, post_h=0.8)
     _label("cape date", "AUG 2025", (sg.x, sg.y - 0.024, 0.55), 0.07, 0)
     # the swimmer in the shallows, facing us, an open cut on his right shin just above the water
@@ -512,7 +513,7 @@ def shot4():
     s.sc.frame_set(D._F(s.T(0.3))); bpy.context.view_layer.update()
     mouth = next(o for o in man.children if o.name.startswith("swimmer mouth"))
     _key(mouth, "scale", [(0.0, (1, 1, 1)), (0.56, (1, 1, 1)), (0.6, (0.8, 1.0, 4.0)), (1.0, (0.8, 1.0, 4.0))], s)
-    _key(man, "rotation_euler", [(0.0, (0, 0, 0)), (0.6, (0, 0, 0)), (0.68, (RAD(-6), RAD(4), 0)), (0.8, (RAD(62), RAD(-28), 0)), (0.84, (RAD(58), RAD(-28), 0)), (1.0, (RAD(60), RAD(-28), 0))], s)   # he sags, then collapses face down on the sand
+    _key(man, "rotation_euler", [(0.0, (0, 0, 0)), (0.6, (0, 0, 0)), (0.68, (RAD(-6), RAD(4), 0)), (0.8, (RAD(30), RAD(-10), 0)), (0.84, (RAD(26), RAD(-10), 0)), (1.0, (RAD(28), RAD(-10), 0))], s)   # he sags, then collapses face down on the sand
     # the bacteria in the water round his legs, and the ones that climb out of it into the cut
     pool = swarm("vibrio round legs", (sw.x, sw.y - 0.12, -0.02), 14, (0.32, 0.2), s, sz=0.055, seed=44, z_jit=0.005, drift=0.03)
     climb = []
@@ -553,7 +554,7 @@ def shot5():
     green and falls back into it; Data drives a sign into the sand: NO SWIMMING WITH CUTS"""
     s = D.Shot(globals(), "sunny_beach_lifeguard_flag")
     s.sky("day", sun_az=-40)
-    s.hero(u=0.11, height=0.36, face_v=0.55, cam_h=0.95, yaw=15)
+    s.hero(u=0.16, height=0.36, face_v=0.55, cam_h=0.95, yaw=15)
     wl = s.at(0.5, 4.6)
     s.ground("sand", area=(-14, 14, -6, wl.y))
     sea = FX.water(area=(-30, 30, wl.y - 0.3, 80), z=-0.04, col="#2A6E80", wave=0.5, name="summer sea")
@@ -579,7 +580,7 @@ def shot5():
         m = wader(f"swimmer {k + 1}", skin=looks[k][0], trunks=looks[k][1], hair=looks[k][2]); m["at"] = tuple(p); people.append(m)
     vic = people[2]; vp = Vector(vic["at"])                  # his bandage and glow go on at the origin, before he is placed
     K.cyl("bandage", (0.07, 0, 0.3), 0.06, 0.07, _mat("bandage white", "#F2F0EA", rough=0.8), v=16, parent=vic)
-    K.box("bandage blood", (0.07, -0.058, 0.3), (0.035, 0.008, 0.03), _mat("cut red", "#B3121E", rough=0.35), bev=0.004, parent=vic)
+    K.box("bandage blood", (0.07, -0.06, 0.3), (0.06, 0.01, 0.05), _mat("cut red", "#B3121E", rough=0.35), bev=0.004, parent=vic)
     sick = _mat("infected glow", "#7DC21E", rough=0.4, emit=0.0); sn = sick.node_tree.nodes.get("Principled BSDF")
     if sn and "Emission Strength" in sn.inputs:
         for t, v in ((0.0, 0.0), (0.42, 0.0), (0.55, 3.0), (1.0, 3.0)):
@@ -613,14 +614,14 @@ def shot5():
     s.glow(Vector((vp.x, vp.y, 0.1)), power=30.0, col=(0.7, 1.0, 0.3), keys=[(0.0, 0.2), (0.45, 1.0), (1.0, 1.0)], r=0.6, name="tide glow")
     # Data drives the warning sign into the sand at his side: NO SWIMMING WITH CUTS
     s.act([(0.04, "turn", 48, 0.7)])                        # he swings round to the spot with it (locomotion before the hand)
-    W = (0.3, 0.72, -0.25)
+    W = (0.3, 0.82, -0.25)
     g0 = s.hand_point("R", W, 0.0)
     below = g0.z - 0.06                                     # the post's foot starts just off the sand
     sign = _E("cuts sign")
     wood = _mat("post wood", "#6B5236", rough=0.85)
-    K.cyl("cuts sign post", (0, 0, (0.66 - below) / 2), 0.016, below + 0.66, wood, v=10, parent=sign)
+    K.cyl("cuts sign post", (0, 0, (0.78 - below) / 2), 0.016, below + 0.78, wood, v=10, parent=sign)
     for j, line in enumerate(("NO SWIMMING", "WITH CUTS")):
-        lb = _label(f"cuts sign line {j + 1}", line, (0, -0.02, 0.62 - 0.075 * j), 0.045, 0, parent=sign)
+        lb = _label(f"cuts sign line {j + 1}", line, (0, -0.02, 0.74 - 0.075 * j), 0.045, 0, parent=sign)
     sign.location = tuple(g0)
     walk = [(round(t, 3), s.hand_point("R", W, t)) for t in [0.03 * i for i in range(9)]]   # dense keys through the stride
     g1 = walk[-1][1]; gd = g1 - Vector((0, 0, 0.1))          # driven in: the foot 4 cm under the sand
