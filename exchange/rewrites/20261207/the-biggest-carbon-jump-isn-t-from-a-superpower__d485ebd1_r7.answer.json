@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r7",
+  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:30:00Z",
+  "title": "Greenland Posted The Wildest Carbon Growth Rate",
+  "hook": "A tiny baseline made Greenland's carbon growth chart explode.",
+  "closing": "Growth rates can mislead without scale, so always ask what the baseline was.",
+  "question": "Did that baseline change your reaction?",
+  "segments": [
+    {
+      "topic": "Global Carbon Growth",
+      "say": "Global carbon emissions growth reached 74 percent. The worldwide rise is large, but national growth rates can look far wilder."
+    },
+    {
+      "topic": "Greenland Carbon Growth",
+      "say": "Greenland tops the growth ranking at 53,909 percent. A tiny starting baseline can create a gigantic percentage."
+    },
+    {
+      "topic": "Greenland Carbon Trend",
+      "say": "Greenland's growth rate peaked at 61,982 percent. The chart shows volatility around an unusually small baseline."
+    },
+    {
+      "topic": "U.S. Carbon Growth",
+      "say": "United States carbon growth is negative 7.05 percent. A huge emitter can shrink while a tiny place posts the largest rate."
+    }
+  ]
+}
