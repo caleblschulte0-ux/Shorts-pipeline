@@ -378,7 +378,7 @@ def shot3():
     cn = coil.node_tree.nodes.get("Principled BSDF")
     if cn and "Emission Color" in cn.inputs: cn.inputs["Emission Color"].default_value = (1.0, 0.25, 0.05, 1.0)
     if cn and "Emission Strength" in cn.inputs:
-        for t, v in ((0.0, 0.0), (0.2, 0.0), (0.3, 8.0), (1.0, 8.0)):
+        for t, v in ((0.0, 0.0), (0.08, 0.0), (0.11, 3.0), (0.37, 3.0), (0.4, 8.0), (1.0, 8.0)):
             cn.inputs["Emission Strength"].default_value = v; cn.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
     tc = Vector((btn_at.x + 0.6, btn_at.y + 0.12, top + 0.03))
     K.cyl("heater wire", (btn_at.x + 0.24, btn_at.y + 0.27, top + 0.006), 0.006, 0.42, _mat("heater black", "#1C1D20", rough=0.4), rot=(0, RAD(90), 0), v=8)
@@ -414,17 +414,17 @@ def shot3():
     piv = _E("thermometer column", loc=(bx.x, bx.y, bx.z + 0.07))
     K.cyl("thermometer red", (bx.x, bx.y, bx.z + 0.07 + 0.17), 0.014, 0.34, _mat("thermo red", "#D2231E", rough=0.3, emit=0.8), v=12, parent=piv)
     for j in range(7): K.box("thermometer tick", (bx.x - 0.03, bx.y - 0.012, bx.z + 0.1 + 0.045 * j), (0.02, 0.004, 0.004), _mat("label ink", "#14161A", rough=0.6), bev=0.0)
-    piv.scale = (1, 1, 0.15); _key(piv, "scale", [(0.0, (1, 1, 0.15)), (0.22, (1, 1, 0.15)), (0.8, (1, 1, 1.0)), (1.0, (1, 1, 1.0))], s)
+    piv.scale = (1, 1, 0.15); _key(piv, "scale", [(0.0, (1, 1, 0.15)), (0.09, (1, 1, 0.15)), (0.36, (1, 1, 0.45)), (0.8, (1, 1, 1.0)), (1.0, (1, 1, 1.0))], s)
     ice = _mat("ice chunk", "#E8F4FA", rough=0.15)
     rnd = random.Random(5)
     for k in range(6):                                            # the ice melts away once the coil is hot
         p = (tc.x + rnd.uniform(-0.09, 0.09), tc.y + rnd.uniform(-0.07, 0.07), tc.z + 0.205)
         c = K.box("ice chunk", p, (0.05, 0.045, 0.035), ice, bev=0.008)
-        _key(c, "scale", [(0.0, (1, 1, 1)), (0.3, (1, 1, 1)), (0.55 + 0.03 * k, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
-    s.press(btn, [0.2], side="R", depth=0.01, hover=0.03, lift=0.06)
+        _key(c, "scale", [(0.0, (1, 1, 1)), (0.39, (1, 1, 1)), (0.56 + 0.03 * k, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
+    s.press(btn, [0.07], side="R", depth=0.01, hover=0.03, lift=0.06)
     # the bacteria: one at first, then they double and double, filling the tank
     bugs = []
-    n_at = [(0.0, 1), (0.36, 2), (0.43, 4), (0.5, 8), (0.57, 16), (0.64, 32), (0.71, 48)]
+    n_at = [(0.0, 1), (0.42, 2), (0.49, 4), (0.56, 8), (0.63, 16), (0.7, 32), (0.77, 48)]
     rnd = random.Random(9)
     for k in range(48):
         born = next(t for t, n in n_at if k < n)
@@ -432,11 +432,11 @@ def shot3():
         b = vibrio(f"vibrio in tank {k}", p, 0.042, rnd.uniform(0, 6.28))
         if born > 0: _key(b, "scale", [(0.0, (0.001,) * 3), (born, (0.001,) * 3), (born + 0.04, (1, 1, 1)), (1.0, (1, 1, 1))], s)
         wriggle(b, s, seed=80 + k, amp=22); bugs.append(b)
-    s.glow(Vector((tc.x, tc.y - 0.15, tc.z + 0.1)), power=8.0, col=(0.7, 1.0, 0.3), keys=[(0.0, 0.1), (0.42, 0.2), (0.75, 1.0), (1.0, 1.0)], r=0.1, name="tank glow")
+    s.glow(Vector((tc.x, tc.y - 0.15, tc.z + 0.1)), power=8.0, col=(0.7, 1.0, 0.3), keys=[(0.0, 0.1), (0.45, 0.2), (0.8, 1.0), (1.0, 1.0)], r=0.1, name="tank glow")
     s.sc.frame_set(1)
     s.touch = ("vibrio in tank:tank", "vibrio in tank:vibrio in tank", "vibrio in tank:ice chunk", "ice chunk:tank", "ice chunk:ice chunk", "tank:tank", "tank:heater", "tank label:tank",
                "heater:picnic table", "heater button:heater", "heater button:button pad", "button pad:picnic table", "heater coil:heater", "heater coil:tank", "picnic table:picnic table", "cold tank:cold tank", "cold tank:picnic table", "cold tank ice:cold tank", "cold tank label:cold tank", "cold tank:tank", "thermometer:tank", "thermometer:thermometer", "thermometer:cold tank", "thermometer:heater", "thermometer:picnic table", "thermometer tick:thermometer", "heater wire:picnic table", "heater wire:button pad", "heater wire:heater", "heater wire:cold tank", "vibrio in tank:thermometer", "thermometer:vibrio in tank", "snow drift:", "snow fence:", "dune ridge:")
-    s.act([(0.02, "look", btn), (0.05, "face", "determined"), (0.36, "look", bugs[0]), (0.55, "face", "surprised"), (0.68, "face", "alarmed"), (0.72, "turn", -5, 1.0), (0.86, "look", "lens"), (0.88, "face", "worried")])
+    s.act([(0.02, "look", btn), (0.05, "face", "determined"), (0.45, "look", bugs[0]), (0.55, "face", "surprised"), (0.68, "face", "alarmed"), (0.72, "turn", -5, 1.0), (0.86, "look", "lens"), (0.88, "face", "worried")])
     s.happens("on a grey winter beach he presses the button of a heater under a glass tank of icy seawater on a picnic table; its coil glows red, its thermometer climbs, the ice melts, and the one glowing bacterium in it becomes two, four, eight, sixteen, thirty-two until the tank glows, while the cold tank beside it, THEN, keeps its ice and stays empty", _meshes(btn) + [x for b in bugs for x in _meshes(b)], 0.2, 0.85, moves=[x for b in bugs[1:] for x in _meshes(b)])
     return s.done()
 
@@ -474,7 +474,7 @@ def shot4():
     and holds it out to him"""
     s = D.Shot(globals(), "foggy_cape_cod_shore_cottage")
     s.sky("dawn", sun_az=-150)
-    s.hero(u=0.13, height=0.36, face_v=0.56, cam_h=0.72, yaw=40)
+    s.hero(u=0.2, height=0.36, face_v=0.56, cam_h=0.72, yaw=40)
     wl = s.at(0.5, 2.15)
     s.ground("sand", area=(-14, 14, -6, wl.y))
     sea = FX.water(area=(-30, 30, wl.y - 0.4, 80), z=-0.03, col="#465A60", wave=0.4, name="cape sea")
@@ -492,11 +492,11 @@ def shot4():
     K.cyl("lighthouse lamp", (lh.x, lh.y, 3.65), 0.22, 0.35, _mat("lamp glass", "#FFF2C0", rough=0.1, emit=4.0), v=20)
     K.sph("lighthouse cap", (lh.x, lh.y, 3.85), 0.26, _mat("lighthouse black", "#2A2C2E", rough=0.5), scale=(1, 1, 0.6), seg=20, ring=10)
     s.glow(Vector((lh.x, lh.y - 0.4, 3.65)), power=40.0, col=(1.0, 0.92, 0.7), r=0.25, name="lighthouse glow")
-    sg = s.at(0.9, 1.7)
+    sg = s.at(0.78, 1.7)
     _sign("cape sign", "CAPE COD, MA", sg, 0.075, 0, post_h=0.8)
     _label("cape date", "AUG 2025", (sg.x, sg.y - 0.024, 0.55), 0.07, 0)
     # the swimmer in the shallows, facing us, an open cut on his right shin just above the water
-    sw = s.at(0.66, 2.3); sw.z = -0.1
+    sw = s.at(0.55, 2.3); sw.z = -0.1
     man = wader("swimmer")                                 # built at the origin: K takes absolute positions, so his parts go on first
     cut = Vector((sw.x - 0.07, sw.y - 0.056, sw.z + 0.24))
     K.sph("swimmer cut", (-0.07, -0.052, 0.24), 0.03, _mat("cut red", "#B3121E", rough=0.35), scale=(0.5, 0.35, 1.5), parent=man, seg=14, ring=10)
@@ -507,7 +507,7 @@ def shot4():
         st = K.sph("swimmer infection", p, 0.04 + 0.012 * ring_, (rot, red)[ring_], scale=(0.9, 0.3, 1.3), parent=man, seg=12, ring=8)
         ta, tb = ((0.5, 0.64), (0.66, 0.9))[ring_]
         _key(st, "scale", [(0.0, (0.001,) * 3), (ta + 0.015 * (k % 6), (0.001,) * 3), (tb + 0.01 * (k % 6), (0.9, 0.3, 1.3)), (1.0, (0.9, 0.3, 1.3))], s)
-    sw0 = s.at(0.68, 3.1); sw0.z = -0.24                       # he wades in out of the surf, then stands in the shallows
+    sw0 = s.at(0.57, 3.1); sw0.z = -0.24                       # he wades in out of the surf, then stands in the shallows
     man.location = tuple(sw0)
     s.move(man, [(0.0, tuple(sw0), None), (0.3, tuple(sw), None)], by="self")
     s.sc.frame_set(D._F(s.T(0.3))); bpy.context.view_layer.update()
@@ -576,7 +576,7 @@ def shot5():
     people = []
     looks = (("#D9B59C", "#2F5E9E", "#5A4030"), ("#B98A68", "#D2563A", "#2A2018"), ("#E3C2A8", "#3E8E5A", "#C9C9C4"), ("#8E6448", "#E8B23A", "#1E1A16"), ("#D2A88C", "#6A4E9E", "#8A6A40"))
     for k in range(5):
-        p = s.at(0.34 + 0.13 * k, 3.0); p.z = 0.0
+        p = s.at(0.36 + 0.13 * k, 2.6); p.z = 0.0
         m = wader(f"swimmer {k + 1}", skin=looks[k][0], trunks=looks[k][1], hair=looks[k][2]); m["at"] = tuple(p); people.append(m)
     vic = people[2]; vp = Vector(vic["at"])                  # his bandage and glow go on at the origin, before he is placed
     K.cyl("bandage", (0.07, 0, 0.3), 0.06, 0.07, _mat("bandage white", "#F2F0EA", rough=0.8), v=16, parent=vic)
@@ -595,7 +595,7 @@ def shot5():
         o.hide_render = True; o.keyframe_insert("hide_render", frame=D._F(s.T(0.76)))
     xm = _mat("x red", "#E0201A", rough=0.4, emit=0.6)
     for sgn in (-1, 1):
-        xb = K.box("red x bar", (vp.x, vp.y, 0.45), (0.08, 0.05, 0.75), xm, bev=0.01); xb.rotation_euler = (0, RAD(20 * sgn), 0)
+        xb = K.box("red x bar", (vp.x, vp.y, 0.4), (0.07, 0.04, 0.6), xm, bev=0.01); xb.rotation_euler = (0, RAD(20 * sgn), 0)
         _key(xb, "scale", [(0.0, (0.001,) * 3), (0.78, (0.001,) * 3), (0.84, (1.1, 1.1, 1.1)), (0.88, (1, 1, 1)), (1.0, (1, 1, 1))], s)
     # the glowing tide rolls up the sand round their feet
     tide = _E("glowing tide"); rl = random.Random(31)
