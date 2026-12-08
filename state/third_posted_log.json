@@ -25702,13 +25702,59 @@
       "ts": "2026-12-08T00:47:18.363923+00:00"
     },
     "clip-20261208-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/pgl/clip/SavagePeppyCaterpillarPartyTime-k-eyTtftniBbQgxr",
-      "story_key": null,
-      "streamer": "pgl",
+      "url": "https://youtube.com/shorts/fP0VltEaJtU",
       "title": "Pgl: Donk Gets Mald After Dying First And Going Back For More",
       "kind": "twitch_clip",
-      "ts": "2026-12-08T00:50:08.063616+00:00",
+      "ts": "2026-12-08T00:50:17.503044+00:00",
+      "uploaded_at": "2026-12-08T00:50:17.503060+00:00",
+      "publish_at": "2026-12-08T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261208-pgl-donk-gets-mald-after-dying-first-and-going-b-5d1366e7",
+        "tiktok": "queued for 2026-12-08T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/pgl/clip/SavagePeppyCaterpillarPartyTime-k-eyTtftniBbQgxr",
+      "streamer": "pgl",
+      "series": "rage",
+      "hook": "Donk died first and went back for more \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 9676,
+      "banger": 0.7,
+      "cut": {
+        "start": 0.0,
+        "end": 18.2
+      },
+      "director_cut": true
+    },
+    "rejected-colorfulalivecroissantsoonerlater-8ub3yh006j6hqh5m": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ColorfulAliveCroissantSoonerLater-8Ub3YH006J6HQH5M",
+      "streamer": "ohnepixel",
+      "title": "OhnePixel's thoughts on GTA 6 after completing it in 110 hours",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA6 credits roll, talking, no event)",
+      "ts": "2026-12-08T00:50:55.510217+00:00"
+    },
+    "rejected-sparklingbettertigerbiblethump-oll5ceuqx-p73ri8": {
+      "source_url": "https://www.twitch.tv/olofmeister/clip/SparklingBetterTigerBibleThump-OlL5CEuqx-P73Ri8",
+      "streamer": "olofmeister",
+      "title": "m0nesy wallbang",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-08T00:52:43.357149+00:00"
+    },
+    "clip-20261208-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/FrozenAwkwardJalapenoPJSalt-EEJpc47k5cCond6U",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel Asks 'Are You Good?' And The Answer Is No",
+      "kind": "twitch_clip",
+      "ts": "2026-12-08T00:55:26.633137+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
