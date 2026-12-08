@@ -3,274 +3,278 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands on a grassy field in front of two brown wooden houses while a loose cluster of pale-blue boxes hangs in the sky above one roof, puffs a little smoke and then disappears, leaving the houses untouched.",
+   "sees": "A teal cartoon scientist stands in the foreground on a grass field while, behind a wooden fence, a big white slab of snow with dark rocks slides down a brown slope onto a row of brown houses with a pointed church spire, and by the last still grey-white boulders cover the middle of the houses.",
    "props": [
     {
-     "name": "glacier",
+     "name": "Swiss glacier",
      "visible": true,
-     "reads_as": "a floating stack of pale-blue toy bricks or ice cubes, not a glacier",
+     "reads_as": "white snowy slab or chalk-white cliff with black rocks stuck in it, not clearly a glacier of blue ice",
      "size_reads": null
     },
     {
      "name": "village of Blatten",
      "visible": true,
-     "reads_as": "two brown wooden houses",
+     "reads_as": "one long brown terraced house with a church spire behind a fence",
      "size_reads": null
     },
     {
-     "name": "the fall (glacier hitting the village)",
-     "visible": false,
-     "reads_as": "blocks vanish behind a roof with a puff of smoke",
+     "name": "the fall onto the village",
+     "visible": true,
+     "reads_as": "grey and white boulders sitting in front of the house, which looks more like a pile of rocks than a collapse",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, looks worried, then walks a step",
+   "he_does": "stands and reacts; he only turns his head a little and looks worried while the event happens far behind him",
    "problems": [
-    "The glacier reads as a few floating blue cubes, not a huge river of ice coming down a mountain.",
-    "The line says the glacier fell on the village, but the cubes just vanish, nothing lands and the houses are still standing in still 4.",
-    "Two houses don't read as a village.",
-    "Data only stands beside the event, with his back to it.",
-    "The hook would not stop a thumb: stills 3\u20134 show a quiet field and intact houses.",
-    "The ice cubes sit right in the 14\u201328% hook-text band and will be covered, and Data's ears and head top touch the band.",
-    "The lower 40% of the frame is empty grass.",
-    "the fall (glacier hitting the village): not visible"
+    "Data only stands beside the event; he faces the camera with his back to the disaster and never reacts toward it.",
+    "The glacier and the impact sit about 0-45% down the frame, right inside the 14%-28% hook-text band, so the hook caption will cover the whole event.",
+    "The glacier reads as a flat white sheet or a snow-covered cliff, not ice; there is no blue ice texture, no crevasses, and no glacier tongue.",
+    "The 'fall' is small and slow: across four stills a few boulders appear in front of a house. There is no dust plume, motion or debris spray, so it would not stop a scrolling thumb in one second.",
+    "The bottom half of the frame is empty green grass.",
+    "The 'village' is a single terraced building, so it doesn't read as a whole village.",
+    "Nothing shows the place or date (Switzerland, May 2025): no flag, sign or label."
    ],
-   "fix": "Wide low shot with Data small in the bottom-left corner. A tall, cracked, blue-white glacier tongue with dirty rock streaks fills the top-right third, below the 28% line, and slides down a steep slope. By still 3 it smashes into a row of 6\u20138 small houses with a church steeple; still 4 shows the houses half-buried in ice chunks and dust while Data dives aside, arms up, in the foreground.",
+   "fix": "Put the camera low and behind Data's shoulder so he fills the lower-left third and looks up and back at the slope. Push the event lower so it sits at 30-75% down the frame, below the hook band: a blue-white cracked glacier tongue with a big dust and ice cloud pouring down onto 6-8 small chalets plus a church. Still 1 shows the glacier breaking off, still 2 the wave of ice and rock hitting the first roofs, still 3 roofs vanishing in a white dust cloud, and still 4 Data leaping back with his arms up as the dust rolls toward him. Add a small sign reading 'BLATTEN, CH' in dark letters on a light background at lower right, clear of Data.",
    "line": "In May 2025, a Swiss glacier fell on the village of Blatten."
   },
   {
    "shot": 2,
-   "sees": "Data presses a red button on a yellow post, a lamp on a pole lights red, three people in coloured shirts appear by the houses, and Data grins at the camera.",
+   "sees": "Data stands next to a yellow post with a red button and a tall pole with a red warning light, in front of houses below a snowy mountain; a couple of people appear, then a line of five people stands on the road, then mostly one person is left beside a tripod.",
    "props": [
     {
      "name": "geologists",
-     "visible": false,
-     "reads_as": "no one with instruments; Data is pressing an alarm button",
-     "size_reads": null
-    },
-    {
-     "name": "the mountain moving",
-     "visible": false,
-     "reads_as": "static brown slope with the floating blue cubes hanging still",
-     "size_reads": null
-    },
-    {
-     "name": "whole village packs up and leaves",
      "visible": true,
-     "reads_as": "three small figures standing still near the houses, then mostly gone",
+     "reads_as": "a small orange-shirted figure beside a yellow survey tripod at the far right, tiny and easy to miss",
      "size_reads": null
     },
     {
-     "name": "alarm button / warning light",
+     "name": "mountain moving",
      "visible": true,
-     "reads_as": "yellow post with red button and a lamp pole",
+     "reads_as": "a white snow sheet on a brown cliff with a dark crack/ledge and a few dark rocks; nothing is seen to move",
+     "size_reads": null
+    },
+    {
+     "name": "whole village (residents)",
+     "visible": true,
+     "reads_as": "five small faceless people standing in a row on the road",
+     "size_reads": "No. The line claims the WHOLE village left, but there are only five people and they just stand there; no one is seen walking away, the houses never look empty, and nothing gives a sense of a whole town."
+    },
+    {
+     "name": "packed belongings",
+     "visible": false,
+     "reads_as": "one small dark suitcase at the right edge in still 2, nearly hidden",
+     "size_reads": null
+    },
+    {
+     "name": "alarm / warning device",
+     "visible": true,
+     "reads_as": "yellow post with a red button and a street-lamp pole with a red bulb",
      "size_reads": null
     }
    ],
-   "he_does": "presses the red button, then smiles at the camera",
+   "he_does": "points his arm at the yellow button post in still 1-2 but never presses it visibly; then he just stands",
    "problems": [
-    "Nothing shows the mountain moving: no crack, no instrument, no reading.",
-    "No geologist or measuring device; the button doesn't measure anything.",
-    "Packing up and leaving is not shown: the people stand still with no bags or car, then simply vanish.",
-    "The people are tiny and mid-frame, about thumbnail size at best.",
-    "The floating blue cubes hang in the sky with no meaning.",
-    "Data's grin clashes with an evacuation.",
-    "The bottom third is empty grass.",
-    "geologists: not visible",
-    "the mountain moving: not visible"
+    "The geologists are tiny (one orange figure next to a tripod), and nothing links them to the 'mountain moving'. There is no reading, laser line, crack gauge or screen.",
+    "The mountain moving is not shown. The snow slab and crack stay the same in all four stills.",
+    "'Packed up and left' does not happen: people appear in a static row and then disappear between stills, and no one walks out of frame carrying luggage, with no cars and no line of people leaving.",
+    "The tool contact is missing: Data reaches toward the red button, but his hand is never seen pressing it, and the light is red from the first still.",
+    "The yellow post with the button and the street lamp are unexplained objects that a stranger would not read as an alarm.",
+    "The people are featureless mannequins with no bags, which reads as a crowd standing around rather than evacuating.",
+    "Data's large head blocks the houses and the people in still 3-4.",
+    "packed belongings: not visible"
    ],
-   "fix": "Data in the foreground holds up a big tablet showing a red zig-zag line labelled 'MOUNTAIN MOVING' (white text on a dark screen, fully in frame). Behind him a visible crack opens in the slope above the houses. By stills 3\u20134 a line of villagers with suitcases and a loaded car walk past him, large in the mid-ground, and exit frame left.",
+   "fix": "Split the frame: on the left, a geologist in a hard hat stands at a tripod laser aimed at the mountain, with a big screen beside them showing a red graph line climbing and 'MOVING!' in white on red. The upper mountain visibly slides between stills, with a crack opening wider. Data slams his palm onto a big red siren button (contact clearly in still 2), and a siren on the pole flashes. In stills 3-4, a long line of 10-15 villagers carrying suitcases, a car with luggage on its roof and a cow walk from the houses across the frame and out of frame right, leaving the houses empty with doors open by still 4. Keep Data at lower left, at about one third of the frame height, so he doesn't cover the road.",
    "line": "Days earlier, geologists saw the mountain moving, so the whole village packed up and left."
   },
   {
    "shot": 3,
-   "sees": "Data stands on snowy ground before a big smooth pale-blue block, one dark lump appears on top of it, and then the block slides off to the right, leaving Data alone on empty snow.",
+   "sees": "Data stands on grey snowy ground in front of a big pale ice block; a few dark rocks fall onto the top of it, two giant black boulders loom behind, then the camera swings and the ice block is gone, leaving a white smooth ridge.",
    "props": [
     {
-     "name": "the peak crumbling",
+     "name": "peak above (crumbling)",
      "visible": false,
-     "reads_as": "a static rocky slope in the background; nothing falls from it",
+     "reads_as": "brown rocky slope with small white slabs at the top of the frame; no peak is seen, and nothing crumbles from it",
      "size_reads": null
     },
     {
-     "name": "rock piling onto the glacier",
+     "name": "rock piling on the glacier",
      "visible": true,
-     "reads_as": "one or two small dark boxes on top of the block, in still 2 only",
-     "size_reads": "no \u2014 one small lump, not a growing pile"
+     "reads_as": "a scatter of small black pebbles on top of the ice block, then two huge dark boulders hovering behind it",
+     "size_reads": "Weak. The pebbles are tiny against the block and the big boulders hang behind it rather than visibly sitting on it, so you can't see a pile growing."
     },
     {
      "name": "glacier",
      "visible": true,
-     "reads_as": "smooth pale-blue foam block or ice cube",
+     "reads_as": "a big translucent pale-blue rectangular ice cube or a cooler box",
      "size_reads": null
     },
     {
-     "name": "snaps and roars downhill",
-     "visible": true,
-     "reads_as": "block slides sideways out of frame on flat ground",
+     "name": "glacier snapping and roaring downhill",
+     "visible": false,
+     "reads_as": "in still 3-4 the block simply disappears and a white smooth hump/drift sits there; no crack, break, or downhill rush is seen",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, gasps",
+   "he_does": "stands and reacts: mouth open in still 2-3, then a blank stare",
    "problems": [
-    "The glacier is a smooth, featureless block with no crevasses, dirt or layers; it looks like foam.",
-    "The peak crumbling is not shown; no rocks fall from above.",
-    "The rock pile appears in one still only and is tiny, so the growing weight is invisible.",
-    "It never snaps: no crack or break, it just slides away whole.",
-    "It moves sideways on flat ground, not downhill, and with no speed, dust or debris it doesn't read as roaring.",
-    "Data only stands beside the event.",
-    "Still 4 is mostly empty snow and sky with a stray black line artifact.",
-    "Uses the same pale-blue cube look as shot 1, so it reads as the same object again.",
-    "the peak crumbling: not visible"
+    "The glacier is a smooth rectangular ice cube that reads as an ice block or freezer box, not a glacier on a slope.",
+    "The peak that crumbles is never in the frame, so 'the peak above kept crumbling' has no picture.",
+    "The piling-up is not legible: a few specks, then two black boulders that float behind rather than load onto the ice.",
+    "The key event, the glacier snapping and roaring downhill, is not shown. The block just vanishes between stills with no crack, split or motion, and the camera cuts away.",
+    "Data only stands beside the event and never interacts with it.",
+    "Still 3 tilts the camera and crops the ice block, which reads as a glitch rather than an action.",
+    "The bottom 40% of the frame is empty grey snow.",
+    "peak above (crumbling): not visible",
+    "glacier snapping and roaring downhill: not visible"
    ],
-   "fix": "Side-on shot of a steep slope: a crevassed, dirt-streaked glacier on the slope fills the right two-thirds, with a jagged peak above it. Across stills 1\u20132 boulders tumble off the peak and stack visibly higher on the glacier. In still 3 a jagged crack splits the glacier, and in still 4 the lower half avalanches downhill in a cloud of snow and rock. Data, small at bottom-left, clutches a seismograph whose needle swings wildly.",
+   "fix": "Use a side profile: a steep slope runs diagonally from top-right to bottom-left, with a jagged peak at the top-right corner, a thick blue-white glacier with crevasses lying along the slope in the middle, and Data at the bottom-left on a safe ledge. Still 1: chunks break off the peak and bounce down. Still 2: a growing heap of dark rock sits on the glacier's back, which visibly sags. Still 3: a bright jagged crack splits across the glacier with ice shards flying. Still 4: the whole glacier slides off downhill toward the lower left in a white spray, and Data ducks with his hands over his head as it shoots past.",
    "line": "But the peak above kept crumbling, piling rock onto the glacier until it snapped and roared downhill."
   },
   {
    "shot": 4,
-   "sees": "Data stands on dark cobbled rubble holding a sledgehammer planted on a small grey slab, with half-sunk rooftops and a couple of pale-blue cubes behind him, while a few small chips fly near the hammer head.",
+   "sees": "Data stands on a grassy field in front of a long row of houses; a dark cloud of boulders and ice slams in from the left, a grey dust haze fills the frame, then a ridge of black and white boulders lies where the houses were, with a strip of blue water in front.",
    "props": [
     {
-     "name": "village buried under rock and ice",
+     "name": "village",
      "visible": true,
-     "reads_as": "dark cobblestone ground with roofs poking out",
-     "size_reads": "no \u2014 nothing shows how much is buried, or that it's nine tenths"
+     "reads_as": "one long row of brown terraced houses with a yellow door",
+     "size_reads": null
     },
     {
-     "name": "nine tenths (90%)",
+     "name": "rock and ice burying it",
+     "visible": true,
+     "reads_as": "black faceted boulders mixed with white ice chunks piled in a line",
+     "size_reads": "Partly. The houses go from fully visible to almost entirely covered, but 'nine tenths' is not shown as a fraction: there is no count, no 9-of-10 marking, and one roof corner at the right edge is the only survivor."
+    },
+    {
+     "name": "river",
      "visible": false,
-     "reads_as": "not shown",
-     "size_reads": "no"
+     "reads_as": "there is no river before the burial, only grass",
+     "size_reads": null
     },
     {
-     "name": "ice",
+     "name": "lake (dammed river)",
      "visible": true,
-     "reads_as": "two pale-blue soft-looking cubes",
-     "size_reads": null
-    },
-    {
-     "name": "river dammed into a lake",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "sledgehammer",
-     "visible": true,
-     "reads_as": "wooden-handled hammer",
-     "size_reads": null
+     "reads_as": "a flat blue rectangular strip, like a swimming pool or a pane of glass laid in front of the rubble",
+     "size_reads": "No. You can't see the dam being formed or the water rising; it simply appears in still 4."
     }
    ],
-   "he_does": "leans on a sledgehammer resting on a slab, small chips pop up beside it",
+   "he_does": "stands and reacts; he looks up and to the side, not at the buried village",
    "problems": [
-    "The sledgehammer has nothing to do with the line; it's a prop that does nothing and invites a wrong reading of Data smashing rock.",
-    "The hammer is never seen swinging, only resting while chips appear.",
-    "'Nine tenths' is not visible: there's no before/after and no 10-house count with 9 buried.",
-    "The river and the new lake, half the line, are completely missing.",
-    "The rubble reads as a cobbled street, not a fresh landslide of rock and ice.",
-    "The ice reads as two soft cubes, the same as earlier shots.",
-    "The top third is empty grey sky.",
-    "nine tenths (90%): not visible",
-    "river dammed into a lake: not visible"
+    "Data only stands beside the event and has his back to the burial in every still.",
+    "'Nine tenths' is not readable: there are no counted houses and no 10-house row with one survivor, so the fraction claim is invisible.",
+    "No river exists before the burial, so 'dammed the river into a lake' has no before state and no cause.",
+    "The lake is a flat rectangular blue slab that reads as a pool or a glass sheet, not a lake rising behind a dam.",
+    "Still 3 is mostly grey haze and the subject is unreadable.",
+    "The lower 50% of every frame is empty grass.",
+    "The rocks-and-ice falling onto houses is the same event as Shot 1, seen from almost the same angle with the same houses, so the viewer has watched this already.",
+    "river: not visible"
    ],
-   "fix": "Drop the hammer. High overhead shot of a valley: a row of 10 small houses with number tags, 9 of them swallowed by a grey rock-and-ice debris tongue that sweeps across from top-left in stills 1\u20132, leaving one roof poking out. In stills 3\u20134 the blocked blue river behind the debris swells into a widening lake. Data stands on a ridge in the foreground pointing at the lone surviving house, with a big '9/10' label in high contrast.",
+   "fix": "Use a high, top-down drone angle. Still 1: ten distinct little chalets, each with a big white number 1-10 on its roof, line a winding blue river through the valley, and Data stands on a hillside at the bottom right. Still 2: a dark tongue of rock and ice sweeps over houses 1-9; they vanish and only house 10 at the edge remains. Still 3: the debris blocks the river, and the water on the upstream side visibly swells and spreads. Still 4: a wide irregular lake fills the upper valley with half-drowned roofs poking out, and a big '9/10 BURIED' label in black on yellow sits clear of the frame edges. Data points at the lake with his mouth open.",
    "line": "It buried nine tenths of the village under rock and ice, and dammed the river into a lake."
   },
   {
    "shot": 5,
-   "sees": "Data points a long stick at a tower of brown rock blocks separated by thin white layers; the white layers vanish, the top blocks tip and drop away, and the tower ends two blocks tall.",
+   "sees": "Data stands on rocky ground in front of a snowy mountain range next to a tower of four brown rocks stacked with white slabs between them; he aims a red cylinder (like a hair dryer) at it, the white slabs shrink, and the top rocks tumble off to lie loose beside a pale puddle.",
    "props": [
     {
-     "name": "Alps / peaks",
+     "name": "Alps warming (heat source)",
      "visible": true,
-     "reads_as": "a stack of brown crates or chocolate blocks, plus a grey mountain backdrop",
+     "reads_as": "red hair dryer or red tin can",
      "size_reads": null
     },
     {
-     "name": "frozen ground (glue)",
+     "name": "frozen ground / permafrost that glues peaks",
      "visible": true,
-     "reads_as": "thin white slabs, like icing between cake layers",
+     "reads_as": "thin white plates or frosted saucers wedged between rocks, like a stack of sandwiches",
+     "size_reads": "Yes, roughly: the white slabs get thinner and turn into a pale puddle on the ground by still 3-4."
+    },
+    {
+     "name": "peak (made of rock)",
+     "visible": true,
+     "reads_as": "a cairn of four brown rocks stacked like a totem",
      "size_reads": null
     },
     {
      "name": "melting",
      "visible": true,
-     "reads_as": "white layers just disappear between stills",
-     "size_reads": "partly \u2014 the layers are gone, but no dripping or water is seen"
-    },
-    {
-     "name": "warming",
-     "visible": false,
-     "reads_as": "nothing: no sun, thermometer or heat",
+     "reads_as": "white plates shrinking, and a pale blue puddle spreading at the base",
      "size_reads": null
     },
     {
-     "name": "pointer stick",
+     "name": "'which mountain falls next' (the answer / the next mountain)",
      "visible": true,
-     "reads_as": "wooden stick",
+     "reads_as": "a wall of white mountains in the background, completely static",
      "size_reads": null
     }
    ],
-   "he_does": "holds a pointer stick up at the tower while it collapses by itself",
+   "he_does": "aims a red hair dryer at the rock stack, which melts the ice slabs and makes the stack collapse",
    "problems": [
-    "The pointer stick does nothing; Data just holds it while the event happens without him.",
-    "The block tower reads as crates or a brownie stack, not a mountain peak.",
-    "The white ice layers vanish instead of melting: no drips, puddles or shrinking.",
-    "Warming isn't shown: no thermometer rising, no sun.",
-    "The falling top blocks leave frame upward or vanish rather than crashing down, so the fall is weak.",
-    "The ending question isn't staged: there's no next mountain on screen to threaten.",
-    "The bottom third is empty rocky ground.",
-    "warming: not visible"
+    "The red heater reads as a hair dryer or a red can; nothing on it (glow, heat waves, label, sun) says 'warming', so it reads as a silly gag rather than climate.",
+    "The rock stack reads as a cairn or a sandwich of rocks, not a mountain peak. A stranger would not connect it to the real Alps behind it.",
+    "Contact is weak: the dryer is aimed from the side, but no heat waves or blowing air are seen reaching the slabs, and the collapse happens between still 2 and still 3 with no falling motion.",
+    "The question 'Which mountain falls next?' gets no picture. The background mountains never change: no crack, no warning glow, no highlighted peak. The last shot ends on a small fallen pile rather than a payoff.",
+    "The background mountains are a flat, nearly featureless grey-white wall.",
+    "Data's expression barely changes; he doesn't react to the collapse."
    ],
-   "fix": "Put Data next to a large rock-peak model with blue ice veins, holding a heat lamp (or with a big thermometer beside him whose red column climbs from 0 \u00b0C to +4 \u00b0C). In stills 2\u20133 the ice veins visibly drip and shrink into puddles, cracks open, and a chunk of the peak crashes onto the ground beside him. In still 4 the camera swings to a row of three more peaks in the background, each with a pulsing red '?' tag, and Data turns to stare at them.",
+   "fix": "Make the model a miniature mountain peak: a pointed rocky summit 1.2x Data's height, its rock blocks visibly cemented by glowing blue-white 'ice glue' veins labelled 'PERMAFROST' in dark letters on a light tag at the base. In stills 1-2, a big orange sun lamp marked '+2\u00b0C' shines down from the top-left with visible heat shimmer; the blue veins drip and shrink, and water runs out. In still 3, the summit block slides off and crashes past Data, who jumps back. In still 4, the camera pans to the real snowy Alps behind, where three peaks each get a pulsing red question mark and a warm glow at their bases, and Data turns and points up at them with a worried face.",
    "line": "The Alps are warming, and the frozen ground that glues their peaks together is melting. Which mountain falls next?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 3,
  "repeats": [
   {
-   "what": "Smooth pale-blue cubes stand in for 'ice/glacier' and just sit there or vanish",
+   "what": "Rocks and ice crashing onto the same row of brown houses: the same village, the same terraced building, the same black and white boulder pile, seen from near the same front-on ground angle with Data in the lower left.",
    "shots": [
     1,
+    4
+   ]
+  },
+  {
+   "what": "Black faceted boulders plus white ice chunks appearing or piling up: in the village, on the ice block, in the village again, and in the rock stack that falls apart.",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "The same staging in every shot: Data standing still in the lower left with his back to the event, while something happens far behind him.",
+   "shots": [
+    1,
+    2,
     3,
     4
    ]
   },
   {
-   "what": "Data stands beside an event happening by itself, with no interaction",
+   "what": "Pair hard to tell apart at a glance: both shots show the brown terraced houses behind Data on green grass with a boulder pile appearing in front of them.",
    "shots": [
     1,
-    3,
-    5
-   ]
-  },
-  {
-   "what": "Brown houses with the same blue cubes hanging above the slope; shots 1 and 2 are hard to tell apart at a glance",
-   "shots": [
-    1,
-    2
+    4
    ]
   }
  ],
  "dull": [
   {
-   "shot": 1,
-   "why": "The blue cubes vanish without impact and the houses stay intact, so there's no crash or destruction."
-  },
-  {
    "shot": 2,
-   "why": "A button press and a lamp lighting; people pop in and out with no motion of fleeing."
+   "why": "People appear and vanish in static rows beside an unexplained button post; nobody is seen packing or leaving, and the mountain never moves, so nothing alarming happens."
   },
   {
-   "shot": 4,
-   "why": "Static aftermath of Data leaning on a hammer, with no burial in progress and no lake rising."
+   "shot": 3,
+   "why": "The core action, the glacier snapping and roaring down, happens off-camera: a cube of ice just disappears between stills, and Data stares blankly."
+  },
+  {
+   "shot": 5,
+   "why": "A small rock cairn tips over beside a puddle; the big question of which mountain falls next gets no visual, so the ending is flat."
   }
  ],
- "repeat_fix": "Shot 1: a full glacier tongue smashing through rooftops with debris flying. Shot 3: boulders raining onto a crevassed glacier that visibly cracks and avalanches downhill, while Data reads a wildly swinging seismograph. Shot 4: an overhead view of 9 of 10 numbered houses vanishing under a debris tongue while the river backs up into a growing lake. Shot 2: a tablet showing a 'moving' reading, a slope crack, and villagers hauling suitcases past Data, so it no longer matches shot 1's set.",
- "one_line": "Every disaster in this short is played by soft blue cubes that vanish quietly while Data stands by. Nothing ever hits the village, 'nine tenths' and the lake are never shown, and the hook is a calm field, so it needs a real glacier smashing real houses in the first second.",
- "shots_hash": "3becb4589a204b75",
- "round": 1,
- "rev": "1",
- "sha": "db0f8590fbfc46dacddf236f0d28ed37ac9d056a"
+ "repeat_fix": "Shot 1 should keep the only front-on village impact as the hook, made big and loud with a dust cloud. Shot 3 should show the cause in side profile: the peak crumbling onto a crevassed glacier, which cracks and launches downhill, with Data ducking. Shot 4 should switch to a top-down map-like view: ten numbered roofs with nine vanishing, then the river backing up into a spreading lake over the roofs, with no repeat of the ground-level boulder crash. Shot 5 should use a melting 'ice glue' model peak under a sun lamp and end on the real Alps with question marks on three peaks. Across the shots, vary Data's role: pressing the alarm in 2, ducking in 3, pointing at the lake in 4, and heating the model in 5.",
+ "one_line": "All the right beats are there, but Data stands with his back to every event, the glacier reads as a white sheet and an ice cube, the snap, the evacuation, the nine-tenths and the river-to-lake are never shown happening, the village crash plays twice from the same angle, and the ending asks 'which mountain next?' over a static backdrop.",
+ "shots_hash": "892978f2605502a4",
+ "round": 2,
+ "rev": "2",
+ "sha": "bbd27614f1af928d57353008fa5fba440d128bd0"
 }
