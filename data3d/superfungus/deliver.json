@@ -1,14 +1,14 @@
 {
-  "deliver": false,
-  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "74 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "seg2: remove the text tags and show the old fungus dying and the swamp fungus thriving in the foreground under one large heat source Data controls",
-    "hook: move Data or the sign so 'CANDIDA AURIS' is never covered",
-    "seg0: fill the tubes with fungus colonies, or show the fungus spreading bed to bed, instead of plain liquid columns",
-    "closing: give Data an action, such as wiping the rail and showing the fungus survive, so the question lands on something visible"
+    "Move the seg0 subject label above the tubes, or place Data to the right of the pump, so no label is ever behind him.",
+    "Fill the seg0 tubes with the fuzzy white fungus mass used in seg1 and seg2, so each year's level is the fungus itself.",
+    "In seg2, show the swamp warming (the thermometer climbing past 37\u00b0C, with heat shimmer) while the fungus grows larger under it, so 'trained by heat' can be seen.",
+    "Make the BLEACH label larger and higher-contrast in the closing, and have Data visibly wipe the rail so the question ends on an action."
   ],
   "best_take": {
-    "run": "47979574857",
+    "run": "48040489828",
     "verdict": "block",
     "score": 74
   }
