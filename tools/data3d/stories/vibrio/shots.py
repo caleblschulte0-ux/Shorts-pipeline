@@ -421,7 +421,7 @@ def shot3():
         p = (tc.x + rnd.uniform(-0.09, 0.09), tc.y + rnd.uniform(-0.07, 0.07), tc.z + 0.205)
         c = K.box("ice chunk", p, (0.05, 0.045, 0.035), ice, bev=0.008)
         _key(c, "scale", [(0.0, (1, 1, 1)), (0.39, (1, 1, 1)), (0.56 + 0.03 * k, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
-    s.press(btn, [0.07], side="R", depth=0.01, hover=0.03, lift=0.06)
+    s.press(btn, [0.13], side="R", depth=0.01, hover=0.03, lift=0.06)
     # the bacteria: one at first, then they double and double, filling the tank
     bugs = []
     n_at = [(0.0, 1), (0.42, 2), (0.49, 4), (0.56, 8), (0.63, 16), (0.7, 32), (0.77, 48)]
