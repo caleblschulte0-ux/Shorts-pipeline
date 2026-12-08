@@ -208,9 +208,11 @@ def shot1():
     n = 22; pts = []; ts = []
     for k in range(n):
         f = k / (n - 1); p = a.lerp(b, f * 0.97)
+        if k == 12: continue                              # the spot under his bottle: the drops land there and it regrows
         pts.append(p + Vector((0, -0.005, 0.012))); ts.append(0.0 if f < 0.85 else 0.4 + 0.6 * (f - 0.85))
     blobs = crust("crust on rail", pts, ts, s, r=0.045, seed=3)
     for k in range(26):                                   # and over the mattress's near edge, the whole length
+        if k == 17: continue
         f = k / 25; p = a.lerp(b, -0.15 + f * 1.05) + Vector((0.1 + 0.05 * math.sin(k * 1.7), 0, 0.17))
         blobs += crust(f"crust on sheet {k}", [p], [0.0 if f < 0.75 else 0.35 + 0.4 * (f - 0.75)], s, r=0.07, seed=10 + k)
     # and then it jumps to the beds down the ward
@@ -227,10 +229,13 @@ def shot1():
     K.cyl("antifungal cap", (0, 0, 0.16), 0.022, 0.04, _mat("dropper cap", "#F2F2F2", rough=0.4), v=16, parent=dr)
     K.cyl("antifungal tip", (0, 0, 0.2), 0.008, 0.05, _mat("dropper cap", "#F2F2F2", rough=0.4), v=10, parent=dr)
     _label("antifungal label", "ANTIFUNGAL", (0, -0.047, 0.07), 0.016, 0, parent=dr)
-    s.handle(dr, [(0.04, "out"), (0.12, (0.45, 0.75, 0.32)), (0.42, (0.45, 0.75, 0.32)), (0.52, (0.4, 0.75, 0.18)), (0.6, (0.4, 0.75, 0.18))], side="R", back=0.6, both=False, lead=0.6)
+    rt1 = Vector((s.rt.x, s.rt.y, 0)).normalized(); aimv = (rt1 * math.sin(RAD(55)) + Vector((0, 0, math.cos(RAD(55))))).normalized()
+    eul = Vector((0, 0, 1)).rotation_difference(aimv).to_euler(); dr.rotation_euler = eul     # tipped over the colony, squeezing, never up at his mouth
+    _key(dr, "rotation_euler", [(0.0, tuple(eul)), (1.0, tuple(eul))], s)
+    s.handle(dr, [(0.0, (0.38, 0.75, 0.3)), (0.04, (0.38, 0.75, 0.3)), (0.12, (0.42, 0.75, 0.27)), (0.46, (0.42, 0.75, 0.27)), (0.54, (0.38, 0.75, 0.24)), (0.6, (0.38, 0.75, 0.24))], side="R", back=0.6, both=False, lead=0.6)
     s.sc.frame_set(D._F(s.T(0.2))); bpy.context.view_layer.update(); tip = dr.matrix_world @ Vector((0, 0, 0.225))
     med = _mat("medicine drop", "#3FD0FF", rough=0.05, emit=1.5); fizz = _mat("fizz bubble", "#F4FBFF", rough=0.1, emit=0.8)
-    for j, t in enumerate((0.18, 0.25, 0.32)):
+    for j, t in enumerate((0.22, 0.31, 0.4)):
         d_ = K.sph("medicine drop", tuple(tip), 0.016, med, seg=12, ring=8)
         hit = drop_at + Vector((0.03 * (j - 1), 0, 0.02))
         _key(d_, "scale", [(0.0, (0.001,) * 3), (t - 0.005, (0.001,) * 3), (t, (1, 1, 1)), (t + 0.04, (1, 1, 1)), (t + 0.06, (0.001,) * 3), (1.0, (0.001,) * 3)], s)
@@ -364,12 +369,12 @@ def shot3():
     _label("disinfectant label", "DISINFECTANT", (0, -0.047, -0.06), 0.012, 0, parent=sp)
     th = math.atan2(rt.x, -rt.y); sp.rotation_euler = (0, 0, th)      # its nozzle points along the rail, at the colony
     _key(sp, "rotation_euler", [(0.0, (0, 0, th)), (1.0, (0, 0, th))], s)
-    hold = (0.42, 0.75, -0.12)
+    hold = (0.45, 0.7, -0.2)
     s.handle(sp, [(0.0, hold)] + [(0.02 * k, hold) for k in range(1, 50)] + [(1.0, hold)], side="R", back=None, both=False, lead=0.6)
     mist = _mat("cleaner mist", "#E8F4FF", rough=0.2, emit=0.8)
-    for k, t in enumerate((0.26, 0.36, 0.46)):
+    for k, t in enumerate((0.26, 0.36, 0.5, 0.64)):
         s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update(); nz = sp.matrix_world @ Vector((0, -0.11, 0.065))
-        s.debris(nz, 22, t, mist, speed=0.5, size=(0.005, 0.01), seed=40 + k, spread=0.35, up=0.1, ground_z=a.z + 0.02)
+        s.debris(nz, 40, t, mist, speed=0.45, size=(0.008, 0.016), seed=40 + k, spread=0.3, up=0.1, ground_z=a.z + 0.02)
     s.sc.frame_set(1)
     for k, bl in enumerate(blobs):                       # the colony keeps growing through the spray, month after month
         full = tuple(bl["full"]); big = tuple(v * 1.4 for v in full)
@@ -536,7 +541,7 @@ def shot5():
     p0 = patch + Vector((0.055, -0.01, 0.05)); p1 = patch + Vector((-0.06, -0.01, 0.05))
     wipe.location = p0
     pe = p0.lerp(p1, 0.3)
-    s.handle(wipe, [(0.0, "out")] + [(0.02 * k, "out") for k in range(1, 9)] + [(0.22, p0), (0.26, p0), (0.42, p1), (0.5, pe)] + [(0.5 + 0.025 * k, pe) for k in range(1, 21)], side="R", back=None, both=False, lead=0.8)
+    s.handle(wipe, [(0.0, (0.4, 0.75, -0.12))] + [(0.02 * k, (0.4, 0.75, -0.12)) for k in range(1, 9)] + [(0.22, p0), (0.26, p0), (0.42, p1), (0.5, pe)] + [(0.5 + 0.025 * k, pe) for k in range(1, 21)], side="R", back=None, both=False, lead=0.8)
     xs = [bl.location.x for bl in blobs]
     _gone(blobs, [0.26 + 0.16 * (p0.x - x) / (p0.x - p1.x) for x in xs], s)
     green = _mat("tick green", "#2DBE5A", rough=0.4, emit=1.5); tk = _E("clean tick")

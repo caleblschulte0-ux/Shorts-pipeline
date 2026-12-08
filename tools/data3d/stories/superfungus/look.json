@@ -3,260 +3,261 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A teal cartoon scientist holding a small red-tipped swab stands beside a hospital bed; over the four stills a pale lilac knobbly growth spreads across the mattress and drips down the bed rail, two tiny blue dots appear on the floor, and his face goes from neutral to shocked to glum.",
+   "sees": "A teal cartoon scientist in glasses stands beside a hospital bed. White fuzzy mold with black pin-heads covers the mattress edge and spreads further along the bed. He holds a small orange bottle up by his face, then lowers it and looks worried.",
    "props": [
     {
-     "name": "fungus",
+     "name": "the fungus",
      "visible": true,
-     "reads_as": "lilac bumpy foam or a row of purple pillows / lavender caterpillar",
+     "reads_as": "white fluffy fuzz balls with black-tipped pins, like a dusty pom-pom or a fuzzy caterpillar",
      "size_reads": true
     },
     {
-     "name": "medicines (that can't kill it)",
-     "visible": false,
-     "reads_as": "two tiny pale-blue dots on the floor, unreadable as pills",
+     "name": "medicine that can't kill it",
+     "visible": true,
+     "reads_as": "small orange pill bottle with a white cap and a tiny unreadable label",
      "size_reads": null
     },
     {
-     "name": "American hospital",
+     "name": "American hospitals",
      "visible": true,
-     "reads_as": "generic ward with beds",
+     "reads_as": "one hospital bed in a dim grey room; nothing says America or more than one hospital",
      "size_reads": null
     }
    ],
-   "he_does": "holds up a swab next to the bed and reacts; he never applies anything to the fungus",
+   "he_does": "Holds the orange bottle up beside his mouth, then drops his arm and stands and reacts. The medicine never touches the fungus.",
    "problems": [
-    "The medicine failing to kill it is never shown: the two blue specks on the floor are too small to read as pills, and nothing is seen hitting the fungus and failing.",
-    "The fungus is a smooth lilac lump with no fuzzy, moldy or colony surface, so it reads as purple foam or pillows, not as a fungus.",
-    "Data holds a swab that does nothing while the fungus spreads without him.",
-    "Still 1 is an empty bed and a man with a stick; nothing alarming happens in the first second, so it would not stop a scrolling thumb.",
-    "There is no 'America' or 'hospitals' cue beyond a single generic bed, so 'creeping through hospitals' is not shown at scale.",
-    "The top 40% of the frame is a blank ceiling.",
-    "medicines (that can't kill it): not visible"
+    "The medicine is never used on the fungus. No dose, drop or spray hits it and nothing fails to kill it, so 'can't kill' is not shown happening.",
+    "In stills 1 and 2 the bottle is held right at his mouth, so it reads as him drinking the medicine.",
+    "The bottle label ('ANTIFUNGAL') is tiny, partly cut off by his hand and fingers, and has little contrast. It can't be read on a phone.",
+    "His head and ears sit across the 14% to 28% hook-text band, and his huge head fills the left half of the frame.",
+    "The fungus is a soft white fuzz with no clear surface. A stranger could read it as lint, cotton or a fluffy toy rather than a dangerous mold.",
+    "The spreading between stills 2 and 3 is a jump, not a creep seen happening, and it happens behind his head.",
+    "Nothing in the first second is alarming. A dim room, a cartoon holding a pill bottle and some fluff won't stop a scrolling thumb.",
+    "'American hospitals' (plural) is never shown. It is one bed."
    ],
-   "fix": "Open on the fungus already on screen: a big fuzzy white-and-cream moldy colony with spore stalks, filling the lower-right third of the frame and creeping along the rail. Data squirts a big labelled 'ANTIFUNGAL' dropper bottle straight onto it, the drops land and fizzle, and the colony keeps growing over the drop. Pull back over stills 3\u20134 to show the growth jumping to a row of beds, with a small US-map sign on the wall. Keep Data's face below 28% of frame height.",
+   "fix": "Lower Data so his head starts below 30% of the frame, and put him at the right edge. In the foreground, make a big glass petri dish or bed rail with the bright fuzzy colony at about 40% of the frame width. Data squeezes a large dropper labelled ANTIFUNGAL in bold black on white. The drop is seen landing on the colony in still 2, and the colony keeps growing and creeps over the drop in stills 3 and 4, spilling down the rail toward the camera. Behind it, a row of beds under a small US-flag hospital sign is already fuzzed over.",
    "line": "A fungus most medicines can't kill is creeping through American hospitals."
   },
   {
    "shot": 2,
-   "sees": "In a grey lab, the scientist holds up a small yellow canister in front of a row of clear tubes on a stand labelled 2016 to 2025; purple columns rise in each tube, getting taller each year, while he grins.",
+   "sees": "In a concrete lab, under a 'CANDIDA AURIS' sign, Data presses a red button on a black box labelled PUMP. Clear tubes behind him fill with grey-green liquid in a rising staircase from '2016' to '2025', above a 'U.S. PATIENTS INFECTED' label.",
    "props": [
     {
-     "name": "Candida auris (named)",
-     "visible": false,
-     "reads_as": "nothing; the name is never shown",
+     "name": "Candida auris (name)",
+     "visible": true,
+     "reads_as": "white sign with black text 'CANDIDA AURIS' at the top",
      "size_reads": null
     },
     {
-     "name": "yearly case count rising since 2016",
+     "name": "patients sick each year",
      "visible": true,
-     "reads_as": "purple bar chart in glass tubes",
+     "reads_as": "row of glass tubes filling with murky olive liquid, like a bar chart",
      "size_reads": true
     },
     {
-     "name": "patients",
-     "visible": false,
-     "reads_as": "absent; the bars are abstract",
+     "name": "year span 2016 to now",
+     "visible": true,
+     "reads_as": "two small white tags reading 2016 and 2025",
      "size_reads": null
     }
    ],
-   "he_does": "holds a yellow canister that does nothing and smiles at the chart",
+   "he_does": "Presses the red pump button, then lets go and stands gaping as the tubes fill.",
    "problems": [
-    "The name 'Candida auris' is never written anywhere in frame.",
-    "The yellow canister does nothing and has no connection to the chart.",
-    "Data grins while describing a growing outbreak, which is the wrong emotion.",
-    "The bars are abstract purple liquid, so nothing ties them to sick patients.",
-    "Still 1 shows only empty tubes; the first visible growth is in still 2, so a quarter of the shot shows nothing.",
-    "The 2016 label sits low and small against the grey floor and has weak contrast. Data's arm crowds the 2016 end of the chart.",
-    "This is the second shot in a row of purple stuff swelling up.",
-    "Candida auris (named): not visible",
-    "patients: not visible"
+    "The olive liquid in the clear tubes is low contrast against the grey concrete wall. The rising staircase is faint, not a bold at-a-glance climb.",
+    "There are no numbers on the bars, so 'more than the year before' is only a vague slope with no sense of scale.",
+    "'Patients' are abstract liquid. Nothing reads as people getting sick.",
+    "The shelves of small coloured jars behind the tubes are clutter that competes with the chart.",
+    "The 'PUMP' label is covered by his hand in stills 1 and 2 and by his body in stills 3 and 4.",
+    "The year tags and the axis label are small white tags, readable only if you squint."
    ],
-   "fix": "Put a large name card reading 'CANDIDA AURIS' on the chart frame, top left, in dark text on white. Make each tube a stack of tiny patient-bed icons that fill year by year from 2016 to 2025, with the tallest one bursting out of its tube at 2025. Data steps back from the overflow looking alarmed rather than grinning and drops the canister. Keep both year labels clear of his body.",
+   "fix": "Replace the tubes with a staircase of solid bright red columns, each topped with a stack of tiny patient figures in hospital gowns. Each column has a big year number underneath (2016 \u2026 2025), and they build left to right against a plain dark wall so the last column is about 5\u00d7 the first. Data stands at the right foot, pushed upward as the final column rises under his feet, and he grabs the 2025 column top. Remove the jar shelves.",
    "line": "It's called Candida auris, and every single year since 2016 it has made more patients sick than the year before."
   },
   {
    "shot": 3,
-   "sees": "In a hospital room, the scientist sprays a blue bottle at a purple blob on a bed rail while a wall calendar flips from JAN to JUL; the blob stays put and he frowns.",
+   "sees": "In a bright clinic room, Data holds a white spray bottle with a blue trigger up at eye level. The wall calendar flips from JAN to APR to JUL while fuzzy white mold sits on the edge of an exam bed.",
    "props": [
     {
-     "name": "fungus",
+     "name": "the fungus",
      "visible": true,
-     "reads_as": "small lilac blob or bunch of grapes",
+     "reads_as": "white fuzzy pom-pom with black pins on the mattress edge",
      "size_reads": null
     },
     {
      "name": "bed rail",
-     "visible": true,
-     "reads_as": "thin metal stand, not clearly the bed's rail",
+     "visible": false,
+     "reads_as": "there is no rail; the fuzz sits on the mattress pad edge",
      "size_reads": null
     },
     {
-     "name": "months (duration)",
+     "name": "months passing",
      "visible": true,
-     "reads_as": "wall calendar JAN to JUL",
+     "reads_as": "wall calendar with the red-topped month changing",
      "size_reads": true
     },
     {
      "name": "hospital cleaner",
      "visible": true,
-     "reads_as": "small blue rectangle, maybe a sponge or stapler",
+     "reads_as": "plain white spray bottle with a blue nozzle",
      "size_reads": null
     }
    ],
-   "he_does": "holds the blue cleaner against the blob",
+   "he_does": "Holds the spray bottle still next to his face the whole time and never sprays.",
    "problems": [
-    "The cleaner is a small featureless blue block with no nozzle, label or spray, so it doesn't read as disinfectant.",
-    "No spray, wipe or contact with a visible effect is shown; it isn't clear he cleans anything, so 'doesn't even hurt it' isn't shown happening.",
-    "The fungus is tiny, about thumbnail size, and half hidden by his hand.",
-    "The 'rail' is a separate thin stand next to the bed, not the bed's own rail.",
-    "The calendar is the only change, it is small, and it sits in the background.",
-    "Much of the frame is empty wall and floor."
+    "The line says 'clings to bed rails', but no rail is in the picture. The fungus sits on a mattress.",
+    "The cleaner is never sprayed. No mist hits the fungus, so 'don't even hurt it' is not shown happening.",
+    "The nozzle points at his own face and mouth level, so it reads as him spraying or drinking it himself.",
+    "Data only stands holding a prop that does nothing while the calendar changes on its own.",
+    "The fungus stays the same size across the stills. 'Clings for months' needs it visibly holding on or thriving after attacks.",
+    "The spray bottle is a featureless white cylinder with no label, so a stranger can't tell it's disinfectant.",
+    "This shot looks like shot 1 again: Data holding a bottle up by his face beside fuzzy bed mould.",
+    "bed rail: not visible"
    ],
-   "fix": "Frame close on the bed's side rail with a big fuzzy fungus colony clinging to it, filling the middle of the frame. Data holds a large spray bottle labelled 'DISINFECTANT' with a visible nozzle and sprays a clear mist onto the colony; the colony shrugs it off and even grows a little. Put a large calendar beside the rail, close enough to read, flipping JAN, APR, JUL.",
+   "fix": "Frame a chrome bed rail diagonally across the lower half at large size, with the fuzzy colony gripping it. Data stands at the left and sprays a big yellow bottle labelled DISINFECTANT in bold black. A blue mist cloud is seen hitting the colony in stills 1 and 2. The colony shakes it off and is bigger in still 4, while a calendar in the corner tears off pages (JAN \u2192 JUL). Data ends up gripping the empty bottle with drooping shoulders.",
    "line": "It clings to bed rails for months, and some of the cleaners hospitals use don't even hurt it."
   },
   {
    "shot": 4,
-   "sees": "At dusk in a mangrove swamp, the scientist stands by a giant thermometer marked 37\u00b0C next to a black log; a lilac blob on the log swells into a frothy purple mat, with a heat lamp hanging overhead.",
+   "sees": "On a dusk beach under cartoon mangrove-like trees, Data stands by a black box with a tall thermometer whose red line rises. A lamp shines on a black log, and a patch of green then fuzzy white mold grows on top of it.",
    "props": [
     {
-     "name": "body heat / 37\u00b0C",
-     "visible": true,
-     "reads_as": "giant thermometer with 37\u00b0C sign",
-     "size_reads": true
+     "name": "body heat",
+     "visible": false,
+     "reads_as": "no body; only a thermometer with a tiny unreadable '37\u00b0C' tag",
+     "size_reads": false
     },
     {
-     "name": "fungi killed by heat (past)",
-     "visible": false,
-     "reads_as": "nothing dies; there is no then-versus-now comparison",
+     "name": "hotter swamp",
+     "visible": true,
+     "reads_as": "sandy beach with round-topped trees on stilt roots and calm water; reads more as a beach park than a hot swamp",
      "size_reads": null
     },
     {
-     "name": "hotter swamps",
+     "name": "thermometer / heat",
      "visible": true,
-     "reads_as": "mangrove trees in water at dusk",
+     "reads_as": "white board thermometer with a red line climbing",
+     "size_reads": true
+    },
+    {
+     "name": "the fungus",
+     "visible": true,
+     "reads_as": "green slime pad turning into small grey-white fuzz on a black log",
      "size_reads": null
     },
     {
      "name": "Johns Hopkins scientists",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing in frame",
      "size_reads": null
-    },
-    {
-     "name": "fungus surviving heat",
-     "visible": true,
-     "reads_as": "purple foam or mattress on a log",
-     "size_reads": true
     }
    ],
-   "he_does": "touches a red button on a black box, then stands and reacts",
+   "he_does": "Touches the thermometer box, then lets go and stands and reacts with an open mouth.",
    "problems": [
-    "The 'used to kill' half never happens: no fungus is seen dying at 37\u00b0C, so the before/after comparison can't be read.",
-    "The thermometer does not visibly rise; the red level is about the same in all stills, so the heat test isn't shown.",
-    "The heat lamp is a dark disc and doesn't read as heat hitting the fungus.",
-    "There is no Johns Hopkins cue.",
-    "The purple mass looks like a foam mattress or brain, with no fungal surface.",
-    "The thermometer, sign and log are crowded on the right while the top-left half is dark tree silhouettes; the swamp is murky and low contrast.",
-    "This is the third shot where purple stuff swells up.",
-    "fungi killed by heat (past): not visible",
+    "'Our body heat used to kill fungi' is never shown. No human body, no fungus dying at body temperature, no before and after.",
+    "The comparison (fungus killed by body heat then, surviving it now) is never in one still together.",
+    "The thermometer's temperature tags are tiny white-on-white text with no contrast.",
+    "The fungus on the log is small and far back, less than a thumbnail. Its change from green to fuzzy is hard to see.",
+    "The swamp reads as a calm evening beach, not hot. There is no steam, sun glare, murky water or heat shimmer.",
+    "Johns Hopkins / scientists are absent.",
+    "The bottom third of the frame is empty dirt ground.",
+    "The black log is a smooth featureless cylinder with no bark, wood or roots, so it reads as a black drum.",
+    "In still 3 a beige elongated pole-mounted blob behind the log on the right can read as something silly or rude.",
+    "Data only stands beside the event.",
+    "body heat: not visible",
+    "body heat: its size does not read",
     "Johns Hopkins scientists: not visible"
    ],
-   "fix": "Split the log in two, side by side. On the left, labelled 'OLD FUNGUS', a grey colony under the heat lamp shrivels and smokes as the thermometer climbs to 37\u00b0C. On the right, labelled 'SWAMP-TRAINED', a fuzzy colony stays plump and grows. Data presses the heat button and leans in from the left. Put a small 'Johns Hopkins' clipboard sign on the box, and give the swamp water visible heat shimmer and a hot-sun glow.",
+   "fix": "Split the frame vertically. On the left, a cartoon human arm or body with a '37\u00b0C' badge, with an ordinary grey mold puff withering into dust on it (stills 1 and 2). On the right, a steaming orange-lit swamp with bubbling brown water, where the bold Candida colony bakes under a big sun, toughens, then hops onto the arm and thrives at 37\u00b0C (stills 3 and 4). Data stands between them in a 'JOHNS HOPKINS' cap, holding a giant thermometer, and the colony is seen climbing his thermometer. Crop out the dirt ground and remove the beige pole blob.",
    "line": "Our body heat used to kill fungi like it, but Johns Hopkins scientists suspect hotter swamps trained this one to survive it."
   },
   {
    "shot": 5,
-   "sees": "In a hospital room, the scientist stands in front of a bed with a small purple smear on its rail, while a person in teal scrubs behind him holds a blue bottle up at their face; he looks worried and then sad.",
+   "sees": "Data stands in a warm hospital room at the foot rail of a bed holding a small object. An elderly bald patient peeks from the pillow, and a boxy teal visitor stands behind the bed. Nothing moves.",
    "props": [
     {
-     "name": "loved one in hospital",
-     "visible": false,
-     "reads_as": "no patient in the bed; a staff figure stands behind it",
+     "name": "someone you love (patient)",
+     "visible": true,
+     "reads_as": "white bald egg-headed doll tucked behind the pillow, half hidden by the headboard",
      "size_reads": null
     },
     {
-     "name": "rails",
+     "name": "hospital / nursing home",
      "visible": true,
-     "reads_as": "metal bed rail",
+     "reads_as": "bedroom with a bed, window and wood floor; could be a home bedroom",
+     "size_reads": null
+    },
+    {
+     "name": "bed rails",
+     "visible": true,
+     "reads_as": "thin silver metal bar along the foot of the bed",
      "size_reads": null
     },
     {
      "name": "how they clean (cleaning)",
      "visible": false,
-     "reads_as": "blue bottle held at a person's mouth, which reads as drinking",
-     "size_reads": null
-    },
-    {
-     "name": "fungus on rail",
-     "visible": true,
-     "reads_as": "tiny purple smear",
+     "reads_as": "a tiny white-green thing in Data's hand, unidentifiable",
      "size_reads": null
     }
    ],
-   "he_does": "lifts and drops his arm, then stands and reacts",
+   "he_does": "Holds a tiny unreadable object over the rail and stands. No cleaning, wiping or asking is shown.",
    "problems": [
-    "The staff member holds the blue bottle at their mouth, which reads as drinking it.",
-    "There is no patient or loved one in the bed, so 'someone you love' isn't shown.",
-    "The act of asking isn't shown: Data never talks to the staff member or points at the rail.",
-    "The fungus on the rail is tiny and nearly lost against the pink blanket.",
-    "The last shot shows no answer or payoff, such as a rail being cleaned properly; it just ends on Data's glum face.",
-    "Data's large head covers the staff member, and the bottom third of the frame is empty floor.",
-    "loved one in hospital: not visible",
+    "The last shot does not show the answer. No one cleans the rail, no fungus is wiped away, and no question is asked of staff.",
+    "The object in Data's hand is tiny and unreadable: possibly a swab, a fungus sample or food. Held near his chin in stills 1 and 2, it reads as him eating.",
+    "The rail is a thin bar with no fungus on it, so the link to shot 3's mold is lost.",
+    "The patient is a half-hidden bald doll, and the visitor is a stiff box figure with no arms or face expression. Neither reads as 'someone you love'.",
+    "Nothing happens across the four stills. It is a frozen tableau.",
+    "Data's big head blocks the left third of the bed.",
     "how they clean (cleaning): not visible"
    ],
-   "fix": "Put an elderly patient in the bed with a visitor at the bedside. Data points at a big, clearly fuzzy colony on the near rail, and the visitor turns and asks the nurse, shown by a speech-bubble icon. The nurse wipes the rail with a labelled 'BLEACH' wipe held at hand height, the rail comes up clean and shiny, and a green checkmark pops. Keep Data at the left edge so he doesn't block anyone.",
+   "fix": "Move Data to the right, facing a nurse who holds a bright yellow cloth and a labelled spray. Bring the bed rail big into the foreground at about 50% of the frame width with a visible fuzzy patch on it. Data points at the patch and the nurse wipes it clean: the cloth is seen in contact in still 2 and the rail is shiny in still 4. The patient, clearly an elderly grandma with grey hair and glasses, sits up smiling in the middle. End on a big green check over the clean rail.",
    "line": "If someone you love is in a hospital or nursing home, would you ask how they clean the rails?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 4,
  "repeats": [
   {
-   "what": "A purple blob swells and grows (the same 'fungus inflates' reveal)",
+   "what": "Data holding a bottle (medicine or cleaner) up beside his face, next to fuzzy mould on a bed edge. Same pose, same prop gag, same not-working-but-not-shown beat.",
    "shots": [
     1,
-    2,
+    3
+   ]
+  },
+  {
+   "what": "The same white fuzzy pom-pom fungus with black pins appearing or growing on a surface (bed in 1, bed in 3, log in 4). The 'fungus grows on a thing' reveal repeats.",
+   "shots": [
+    1,
+    3,
     4
    ]
   },
   {
-   "what": "Data stands beside a hospital bed with a small purple blob on it",
+   "what": "Data standing beside a hospital bed holding a small object and reacting.",
    "shots": [
     1,
     3,
     5
-   ]
-  },
-  {
-   "what": "Data holds a small prop that does nothing (swab, canister, bottle, button)",
-   "shots": [
-    1,
-    2,
-    3,
-    4
    ]
   }
  ],
  "dull": [
   {
    "shot": 3,
-   "why": "He holds a blue block against a small blob and the only change is a background calendar flipping; nothing happens to the fungus."
+   "why": "Data just holds a spray bottle that never sprays while a calendar flips. Nothing is attacked or survives."
+  },
+  {
+   "shot": 4,
+   "why": "A calm dusk beach with a slowly rising thermometer and a tiny far-off mold patch. No heat drama or kill-versus-survive moment."
   },
   {
    "shot": 5,
-   "why": "He stands still in front of a bed while a background figure appears to drink; no action and no payoff."
-  },
-  {
-   "shot": 2,
-   "why": "A bar chart grows while he grins and holds a canister; it's abstract, with no sense of sick people or danger."
+   "why": "A static hospital tableau where nobody moves, cleans or asks anything."
   }
  ],
- "repeat_fix": "Shot 2: instead of more purple growth, show patient-bed icons stacking up and overflowing the 2016\u20132025 tubes. Shot 4: instead of the blob swelling, show the side-by-side heat test where the old fungus shrivels and smokes and the swamp fungus stays plump. Shot 3: instead of another bedside blob, show a close-up of a visible disinfectant spray beading off a fuzzy colony on the rail while the calendar flips. Shot 5: instead of a static bedside, show the visitor asking and the nurse wiping the rail clean with a checkmark payoff. Give Data's props a real job in every shot: squirting medicine, spraying cleaner, pressing the heat switch.",
- "one_line": "The fungus is the same lilac foam that swells in three shots and never reads as mould. The medicine and cleaner failures are never shown landing on it, the 37\u00b0C heat comparison has no 'used to die' side, the name is never written, and the ending has a nurse appearing to drink the cleaner with no payoff.",
- "shots_hash": "be1d0acc30eafcf6",
- "round": 2,
- "rev": "2",
- "sha": "a56fe8e3f11cbe6304a75c099d48efc767a16914"
+ "repeat_fix": "Shot 1: show a medicine drop landing on the colony and being swallowed by its growth (medicine failure), in a corridor of fuzzed beds instead of a lone bed. Shot 3: make it a spray-attack event on a big chrome rail, where mist hits and the colony shrugs it off while calendar pages tear away, with Data clutching an empty bottle rather than posing with one. Shot 4: drop the bed and log growth gag entirely and show a then-versus-now split: ordinary mold dying on a 37\u00b0C arm versus the swamp-toughened colony leaping onto it. Shot 5: replace standing-by-a-bed with a nurse wiping the rail clean while Data points, ending on the shiny clean rail.",
+ "one_line": "The fungus appears, but nothing is done to it: the medicine is never applied, the cleaner never sprays, body heat is never shown, and the ending never cleans a rail. Three shots reuse Data holding a prop beside fuzzy bed mold, and the hook is a dim, uneventful frame with his head in the text band.",
+ "shots_hash": "a2e45d43f93982ce",
+ "round": 3,
+ "rev": "3",
+ "sha": "218ffe1547103de912d27a3a93ef88fa7ab90aa8"
 }
