@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r6",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:27:00Z",
+  "title": "China's Rise Rewrote The Global Emissions Leaderboard",
+  "hook": "China's surge explains why the world's emissions line never turned down.",
+  "closing": "Climate progress requires the largest sources to fall, or everyone absorbs the heat.",
+  "question": "Who should cut fastest?",
+  "segments": [
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "Global greenhouse emissions reached 53,206 megatonnes. The worldwide line kept climbing."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China emits 15,536 megatonnes. It now leads the country ranking by a wide margin."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China reached 15,536 megatonnes. Its steep rise reshaped the global leaderboard."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "United States emissions are 5,913 megatonnes. Its plateau was not enough to stop the worldwide increase."
+    }
+  ]
+}
