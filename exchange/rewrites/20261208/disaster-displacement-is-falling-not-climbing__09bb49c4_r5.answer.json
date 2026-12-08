@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r5",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-08T12:27:00Z",
+  "title": "Global Disaster Displacement Fell As China Fell",
+  "hook": "The world total eased, and its biggest national burden eased too.",
+  "closing": "Concentrating prevention where displacement is largest can move the worldwide total faster.",
+  "question": "Where should prevention focus first?",
+  "segments": [
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "Global disaster displacement fell to 26.4 million cases. The worldwide total eased from its recent peak."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China recorded 4.7 million cases. The largest national burden sits inside that lower global total."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China fell to 4.7 million cases. Its decline aligns with the lower worldwide total."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "United States fell to 202,000 cases. Another major decline reinforces the worldwide direction."
+    }
+  ]
+}
