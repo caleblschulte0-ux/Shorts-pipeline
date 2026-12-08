@@ -8,7 +8,7 @@
 | wholesome | 10 | 0.05 |
 | drama | 9 | 0.01 |
 | win | 7 | 0.04 |
-| argument | 6 | 0.015 |
+| argument | 7 | 0.02 |
 | rage | 4 | 0.02 |
 | clutch | 2 | 0.035 |
 
