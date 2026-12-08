@@ -25748,13 +25748,59 @@
       "ts": "2026-12-08T00:52:43.357149+00:00"
     },
     "clip-20261208-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ohnepixel/clip/FrozenAwkwardJalapenoPJSalt-EEJpc47k5cCond6U",
-      "story_key": null,
-      "streamer": "ohnepixel",
+      "url": "https://youtube.com/shorts/dtplbo0ahIo",
       "title": "Ohnepixel Asks 'Are You Good?' And The Answer Is No",
       "kind": "twitch_clip",
-      "ts": "2026-12-08T00:55:26.633137+00:00",
+      "ts": "2026-12-08T00:55:33.896486+00:00",
+      "uploaded_at": "2026-12-08T00:55:33.896501+00:00",
+      "publish_at": "2026-12-08T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261208-ohnepixel-asks-are-you-good-and-the-answer-is-no-7b8c431e",
+        "tiktok": "queued for 2026-12-08T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/FrozenAwkwardJalapenoPJSalt-EEJpc47k5cCond6U",
+      "streamer": "ohnepixel",
+      "series": "chaos",
+      "hook": "ohnepixel asks if he's good \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3932,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 19.1
+      },
+      "director_cut": true
+    },
+    "rejected-wrongconfidentsaladprimeme-b9hcdeok-oxgabxg": {
+      "source_url": "https://www.twitch.tv/anyme023/clip/WrongConfidentSaladPrimeMe-B9hcDEOK-oxGAbXg",
+      "streamer": "anyme023",
+      "title": "C'est de l'art",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-08T00:56:29.344342+00:00"
+    },
+    "rejected-enthusiasticbetterkumquatwtruck-uworejrqlb0nb7ol": {
+      "source_url": "https://www.twitch.tv/hasanabi/clip/EnthusiasticBetterKumquatWTRuck-UWOrEjrQLb0nb7oL",
+      "streamer": "hasanabi",
+      "title": "Hasanabi: Hasan's Mom Laughs At His Mutton Chops On Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 3.3s at 16.7s; vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas. The renderer did not crop toward the action to; vision: In the first 20s the streamer is small and far from the camera inside that strip. He is readable but not framed close en; vision: Fr",
+      "ts": "2026-12-08T00:59:47.891640+00:00"
+    },
+    "clip-20261208-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SaltyNurturingLemurTheTarFu-3ej0bUCgdkgqGxkT",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Almost Dies To An Alligator And Can't Believe It",
+      "kind": "twitch_clip",
+      "ts": "2026-12-08T01:33:29.945835+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
