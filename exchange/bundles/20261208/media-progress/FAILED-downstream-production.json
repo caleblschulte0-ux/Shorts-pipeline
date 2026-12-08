@@ -1,0 +1,157 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261208",
+  "bundle_id": "3260a314f9b02c3416aaae1d68efe0951be329b0bf7c1696becd77bda3ccd329",
+  "contract": {
+    "registry_revision": 11,
+    "required": {
+      "explainer": 0,
+      "third": 6,
+      "trending": 6,
+      "total": 12
+    },
+    "verified_posted": {
+      "explainer": 0,
+      "third": 5,
+      "trending": 2,
+      "total": 7
+    },
+    "pending_shortfall": {
+      "explainer": 0,
+      "third": 1,
+      "trending": 4,
+      "total": 5
+    },
+    "note": "Explainer data_story is retired as an active format. The frozen bundle separately requested seven protected-data word rewrites."
+  },
+  "verified_urls": {
+    "explainer": [],
+    "third": [
+      {
+        "key": "clip-20261207-6",
+        "title": "Illojuan Reacts To The Landing Going Completely Wrong",
+        "url": "https://youtube.com/shorts/T_aeIjCEXqg",
+        "publish_at": "2026-12-08T00:30:00Z"
+      },
+      {
+        "key": "clip-20261207-4",
+        "title": "Nahyunworld Gets Mugged So Hard During Her Belly Dance Stream",
+        "url": "https://youtube.com/shorts/vxmabkIwP_8",
+        "publish_at": "2026-12-08T02:00:00Z"
+      },
+      {
+        "key": "clip-20261208-1",
+        "title": "Jynxzi went from screaming at the GTA 6 logo to this",
+        "url": "https://youtube.com/shorts/oFxQCKIjTOE",
+        "publish_at": "2026-12-08T17:00:00Z"
+      },
+      {
+        "key": "clip-20261208-2",
+        "title": "Pgl: Donk Gets Mald After Dying First And Going Back For More",
+        "url": "https://youtube.com/shorts/fP0VltEaJtU",
+        "publish_at": "2026-12-08T18:30:00Z"
+      },
+      {
+        "key": "clip-20261208-4",
+        "title": "Ohnepixel Asks 'Are You Good?' And The Answer Is No",
+        "url": "https://youtube.com/shorts/dtplbo0ahIo",
+        "publish_at": "2026-12-08T21:30:00Z"
+      }
+    ],
+    "trending": [
+      {
+        "slug": "steph_curry_finds_out_his_spotify_wrappe",
+        "title": "Steph Curry Finds Out His Spotify Wrapped Is Basically Just His Kids' Music",
+        "url": "https://youtube.com/shorts/zRztqO_IIZM",
+        "publish_at": "2026-12-08T00:00:00Z"
+      },
+      {
+        "slug": "cam_spencer_is_asked_if_he_s_the_best_sh",
+        "title": "Cam Spencer Is Asked If He's The Best Shooter In The NBA And Says Steph",
+        "url": "https://youtube.com/shorts/0AwYx-N2tLg",
+        "publish_at": "2026-12-08T02:30:00Z"
+      }
+    ]
+  },
+  "exact_failed_step": "Downstream production/upload verification did not reach the frozen daily contract: Third has five accepted URLs and Trending has two, leaving five required outputs unverified.",
+  "attempts": [
+    "Read the frozen bundle, BUNDLE_ID, registry, exchange contract, section 7, all three mailbox indexes, and posted logs from main.",
+    "Committed STARTED before every other repository write.",
+    "Ran all three mailboxes before response/DONE and repeated them after the claim and Phase B workers filed results.",
+    "Reused the twenty settled ask answers at the per-round cap without overwriting them.",
+    "Authored and read back ten capped rewrite answers in the first round.",
+    "Searched Drive for the deterministic 20261208__ image prefix; no files existed and the contract required no ChatGPT images.",
+    "Authored all seven protected-data Explainer rewrites requested by the frozen bundle.",
+    "Committed and read back response.json, then committed DONE separately.",
+    "Read Phase B report: the envelope and media checks passed; one Explainer rewrite applied and six were rejected.",
+    "The claim filed one supported r8 retry for the carbon-growth story; authored and read back that answer at its exact path.",
+    "Allowed the r8 claim workflow to consume the answer; it remained in progress after two bounded waits, so it was not repeatedly polled.",
+    "Read state/third_posted_log.json and state/posted_log.json; accepted URLs were counted only when publish_at starts with 2026-12-08."
+  ],
+  "pending_details": {
+    "third": {
+      "absent_required_outputs": 1,
+      "note": "No sixth accepted Third URL with a 2026-12-08 publish_at was present."
+    },
+    "trending": {
+      "absent_required_outputs": 4,
+      "note": "Only two accepted Trending URLs with a 2026-12-08 publish_at were present."
+    },
+    "explainer_editorial": {
+      "requested": 7,
+      "applied": 1,
+      "rejected": 6,
+      "supported_retry_requests": 1,
+      "retry_answers_committed": 1,
+      "retry_claim_workflow": "in_progress",
+      "note": "No unsupported facts were fabricated and no refusal was overridden."
+    }
+  },
+  "mailbox": {
+    "rounds": 2,
+    "reviews": {
+      "indexed_open": 0,
+      "answered_new": 0,
+      "reused": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "indexed_open_keys": 56,
+      "inspected_per_cap": 20,
+      "answered_new": 0,
+      "reused_existing": 20,
+      "skipped": 36,
+      "skip_reason": "section 7 per-round cap"
+    },
+    "rewrites": {
+      "indexed_open_latest": 93,
+      "first_round_answered_new": 10,
+      "second_round_answered_new": 1,
+      "second_round_reused": 9,
+      "skipped_latest": 83,
+      "skip_reason": "section 7 per-round cap"
+    }
+  },
+  "commits": {
+    "started": "e7f3af6a41517c0fc40bcd9f6c36001e6d4c52f2",
+    "answers": [
+      "636520d0ce348365ad29d471aa9e172986e598b8",
+      "609c74e82426c8c9644e189ec21be6f8c7bdb73c",
+      "bd3c2ac683b38533a71420ed69c6616625f7670d",
+      "ebf354320f282f6db9f1ae476b3e18f63a6b5a4e",
+      "9e5737d0d63537a9c7ca6e1da5bf9c09a7a2457a",
+      "593cc612ecdceedbdcc3a10bcc442365cea47e30",
+      "53eb6d2cda9d12ddb8cc140a330013acc9a2a7c3",
+      "487cc35299396b9de3c5f4ab5c1913f3b5fa62e6",
+      "9dd885695a357bec950263bc5d197f5f2cf83364",
+      "acb52085e71ea60d0688cc1302d91ed361d5033b",
+      "c5425e7e1457643415a740b8440c36f4e8be915b"
+    ],
+    "response": "5a25b2d250dbcb4d4c76ca6731581c12d0c73370",
+    "done": "544fc37e39c2425fa9bef763e362eec471eefcc8",
+    "phase_b": "6ae3866d82d705118083d277d00ffa3bf9eee52c",
+    "claim_result": "773d764f2469e6d7458e9e45aeb640f512cee32f",
+    "retry_claim_workflow_run": 48058830722
+  },
+  "day_closed": false
+}
