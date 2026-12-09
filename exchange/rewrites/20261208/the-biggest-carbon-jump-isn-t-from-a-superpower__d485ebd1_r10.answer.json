@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "the-biggest-carbon-jump-isn-t-from-a-superpower__d485ebd1_r10",
+  "slug": "the-biggest-carbon-jump-isn-t-from-a-superpower",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "Carbon Growth Rankings Hide Tiny Baselines",
+  "hook": "Greenland tops carbon growth because its starting point was tiny.",
+  "closing": "Growth rankings need a baseline, or small emitters can look like the biggest climate threat.",
+  "question": "Did that ranking fool you?",
+  "segments": [
+    {
+      "topic": "Worldwide Carbon Growth",
+      "say": "Worldwide carbon emissions reached 74 percent above 1990. The increase is large, but it is measured from a global baseline."
+    },
+    {
+      "topic": "Carbon Growth Ranking",
+      "say": "Greenland ranks first at 53,909 percent growth. That percentage reflects a tiny starting level, not the most carbon."
+    },
+    {
+      "topic": "Greenland Carbon Growth",
+      "say": "Greenland hit 54,800 percent growth in 2004. Its percentage can swing wildly when the baseline is small."
+    },
+    {
+      "topic": "US Carbon Growth",
+      "say": "United States emissions are 7.05 percent below 1990. Growth rankings show direction, not which country emits the most."
+    }
+  ]
+}
