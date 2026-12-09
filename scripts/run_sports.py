@@ -527,9 +527,14 @@ def main() -> int:
                 row.update(title=meta["title"], hook=made.get("hook"),
                            ledger=made.get("ledger"))
             else:
-                row["skipped"] = ("talking head: someone talks the whole "
-                                  "cut and nothing they talk about is shown")
-                continue
+                # A TALKING HEAD IS FINE WHEN IT IS INTERESTING (operator,
+                # 2026-12-08: "interview clips that are just like talking
+                # heads, like that's fine, especially if they're
+                # interesting ... I didn't say this has to be forced"):
+                # the retry asked for more b-roll and found none, so the
+                # first cut goes to the judge as it is
+                print("[sports] talking head: no more b-roll found — "
+                      "the judge decides", flush=True)
         said = " ".join(w["w"] for w in clip_edit_words(info))
         made_up = sports_scope.invented(meta["title"], c.get("post_title"),
                                         said)

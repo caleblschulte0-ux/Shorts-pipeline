@@ -1747,10 +1747,14 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # brain checked (third_capture/cut_in.py, funnel/find_footage.py)
         from third_capture import cut_in
         cuts = []
-        if auto and direct and direct.get("broll"):
-            # each on the word that names it (cut_in.snap)
+        if auto and direct and (direct.get("broll") or direct.get("fill")):
+            # each on the word that names it (cut_in.snap); `fill` is the
+            # b-roll a talking cut gets where nothing else is cut in
+            # (sports_samples.fill), planned after what they talk about
             cuts = cut_in.ready(cut_in.plan(
-                cut_in.snap(direct["broll"], words, offset=t0), dur,
+                cut_in.snap(list(direct.get("broll") or [])
+                            + list(direct.get("fill") or []),
+                            words, offset=t0), dur,
                 offset=t0), tmp, title=hook)
         if cuts and words and not own_subs:
             # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
