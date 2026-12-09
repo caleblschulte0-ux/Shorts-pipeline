@@ -1,0 +1,39 @@
+{
+ "slug": "blatten",
+ "lines": [
+  "In May 2025, a Swiss glacier fell on the village of Blatten.",
+  "Days earlier, geologists saw the mountain moving, so the whole village packed up and left.",
+  "But the peak above kept crumbling, piling rock onto the glacier until it snapped and roared downhill.",
+  "It buried nine tenths of the village under rock and ice, and dammed the river into a lake.",
+  "The Alps are warming, and the frozen ground that glues their peaks together is melting. Which mountain falls next?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.4952080000000003
+  ],
+  [
+   3.4952080000000003,
+   7.599083
+  ],
+  [
+   7.599083,
+   12.311041
+  ],
+  [
+   12.311041,
+   16.344999
+  ],
+  [
+   16.344999,
+   22.124874000000002
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

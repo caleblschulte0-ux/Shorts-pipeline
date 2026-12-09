@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "48 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "seg1: Show the cause chain on a slope: rocks pile onto the glacier, a crack spreads, and the tongue breaks and slides. Put Data in the action with a pick or shovel, or have him bearing the load.",
+    "seg2: Pull the camera in so the burial fills the frame. Leave one of the ten chalets standing clear so the nine-tenths share reads at a glance, and fill the lake from the dammed river in front of the camera.",
+    "Hook: Open on the finished image of the village under the collapse (flash-forward) instead of Data standing beside ice blocks.",
+    "Closing: Replace the prop with a clear picture of melting frozen ground, such as ice in cracked rock dripping away while the peak above tilts, so the closing question has an image."
+  ],
+  "best_take": {
+    "run": "48197457166",
+    "verdict": "block",
+    "score": 48
+  }
+}
