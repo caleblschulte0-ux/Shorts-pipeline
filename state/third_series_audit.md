@@ -2,10 +2,10 @@
 
 | series | n | median VPH |
 |---|---|---|
-| chaos | 62 | 0.01 |
-| fail | 16 | 0.01 |
-| extended | 12 | 0.0 |
-| drama | 10 | 0.005 |
+| chaos | 63 | 0.01 |
+| fail | 17 | 0.01 |
+| extended | 13 | 0.0 |
+| drama | 11 | 0.0 |
 | wholesome | 9 | 0.05 |
 | argument | 7 | 0.01 |
 | win | 6 | 0.04 |
