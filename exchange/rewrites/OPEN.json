@@ -1,11 +1,21 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-09T12:26:48Z",
+ "updated": "2026-12-09T12:29:10Z",
  "open": [
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r13",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-09T12:29:10Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261209/school-is-not-as-evenly-spread-as-you-think__785e1c40_r13.request.json",
+   "answer_path": "exchange/rewrites/20261209/school-is-not-as-evenly-spread-as-you-think__785e1c40_r13.answer.json"
+  },
   {
    "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r7",
    "slug": "disaster-displacement-is-falling-not-climbing",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
    ],
@@ -15,7 +25,7 @@
   {
    "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r8",
    "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
    ],
@@ -25,7 +35,7 @@
   {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r7",
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
    ],
@@ -35,7 +45,7 @@
   {
    "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r9",
    "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
@@ -45,7 +55,7 @@
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r8",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
@@ -56,7 +66,7 @@
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r13",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-09T12:26:46Z",
+   "filed": "2026-12-09T12:29:09Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -66,19 +76,9 @@
    "answer_path": "exchange/rewrites/20261209/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r13.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r13",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-09T12:26:46Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261209/school-is-not-as-evenly-spread-as-you-think__785e1c40_r13.request.json",
-   "answer_path": "exchange/rewrites/20261209/school-is-not-as-evenly-spread-as-you-think__785e1c40_r13.answer.json"
-  },
-  {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r5",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-09T12:26:45Z",
+   "filed": "2026-12-09T12:29:08Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
@@ -88,22 +88,12 @@
   {
    "id": "america-isn-t-even-top-five-for-refugees__29482786_r8",
    "slug": "america-isn-t-even-top-five-for-refugees",
-   "filed": "2026-12-09T12:26:45Z",
+   "filed": "2026-12-09T12:29:08Z",
    "why": [
     "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
    ],
    "request": "exchange/rewrites/20261209/america-isn-t-even-top-five-for-refugees__29482786_r8.request.json",
    "answer_path": "exchange/rewrites/20261209/america-isn-t-even-top-five-for-refugees__29482786_r8.answer.json"
-  },
-  {
-   "id": "ocean-is-changing-color__5f09368f_r1",
-   "slug": "ocean-is-changing-color",
-   "filed": "2026-12-02T12:31:15Z",
-   "why": [
-    "story: fatal: missing_payoff, unrenderable_visual — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261202/ocean-is-changing-color__5f09368f_r1.request.json",
-   "answer_path": "exchange/rewrites/20261202/ocean-is-changing-color__5f09368f_r1.answer.json"
   },
   {
    "id": "fifty-otters-survived-climate-fight__a5ff84f7_r1",
