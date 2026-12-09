@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-isn-t-even-top-five-for-refugees__29482786_r7",
+  "slug": "america-isn-t-even-top-five-for-refugees",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "United States Trails Refugee Hosting Leaders",
+  "hook": "The biggest refugee hosts are not the countries most people expect.",
+  "closing": "Hosting burdens shape where housing, schools and international aid are needed most.",
+  "question": "Did you expect this ranking?",
+  "segments": [
+    {
+      "topic": "World Refugee Hosting",
+      "say": "The world hosted about 28.5 million refugees in 2025. The total nearly doubled from 2014."
+    },
+    {
+      "topic": "Refugee Hosting Leaders",
+      "say": "Germany hosted about 2.66 million refugees in 2025. It leads the country ranking."
+    },
+    {
+      "topic": "Germany Refugee Hosting",
+      "say": "Germany hosted about 2.66 million refugees in 2025. Its total climbed dramatically from 2014."
+    },
+    {
+      "topic": "US Refugee Hosting",
+      "say": "The United States hosted 457,647 refugees in 2025. Its total remains far below Germany's."
+    }
+  ]
+}
