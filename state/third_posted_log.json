@@ -26004,13 +26004,59 @@
       "ts": "2026-12-09T13:26:35.728038+00:00"
     },
     "clip-20261209-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
-      "story_key": null,
-      "streamer": "illojuan",
+      "url": "https://youtube.com/shorts/yVE2NNMi3XM",
       "title": "Illojuan Parks By The Train Tracks And Instantly Regrets It",
       "kind": "twitch_clip",
-      "ts": "2026-12-09T13:31:46.760501+00:00",
+      "ts": "2026-12-09T13:31:55.075719+00:00",
+      "uploaded_at": "2026-12-09T13:31:55.075732+00:00",
+      "publish_at": "2026-12-09T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261209-illojuan-parks-by-the-train-tracks-and-instantly-99d3cfa7",
+        "tiktok": "queued for 2026-12-09T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
+      "streamer": "illojuan",
+      "series": "fail",
+      "hook": "Illojuan parks by the train tracks \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2943,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 33.0
+      },
+      "director_cut": true
+    },
+    "rejected-speedyproudspindleyouwhy-jrefb-zwes7yckvq": {
+      "source_url": "https://www.twitch.tv/rubius/clip/SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
+      "streamer": "rubius",
+      "title": "Rubius Goes Wild After This POG VAR Moment",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, against a target of roughly 75%. The renderer did ; vision: The subject is tiny and far away. The GTA character on the ledge is a few pixels tall, and the sniper-scope view shows o; vision: The streamer's facecam is a very",
+      "ts": "2026-12-09T13:37:35.550918+00:00"
+    },
+    "rejected-americanwronggrousewoofer-2by0pgethvgxq_kw": {
+      "source_url": "https://www.twitch.tv/aryssa614/clip/AmericanWrongGrouseWoofer-2bY0PgETHVgXQ_kw",
+      "streamer": "aryssa614",
+      "title": "Aryssa614 Talks Him Into Touching The Secret Lever, And Chat Can't Stop Laughing",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is only about a third of the 9:16 canvas height, a thin strip in the middle. The renderer did not crop; vision: The clip shows a wall of phallic sex-toy objects, and the blurred padding enlarges them. This is likely to be age-restri; vision: A faint streamer-logo watermark ",
+      "ts": "2026-12-09T13:41:56.715252+00:00"
+    },
+    "clip-20261209-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/baupenner/clip/PerfectTriumphantLyrebirdTheThing-1rYVSQ9XtUjsjgN6",
+      "story_key": null,
+      "streamer": "baupenner",
+      "title": "Baupenner Panics After Granaten Fail And Hears Click Click Click",
+      "kind": "twitch_clip",
+      "ts": "2026-12-09T13:45:23.592033+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
