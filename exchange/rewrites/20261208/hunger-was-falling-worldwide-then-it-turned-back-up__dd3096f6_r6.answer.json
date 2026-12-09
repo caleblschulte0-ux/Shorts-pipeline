@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r6",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "World Hunger Fell, Then Reversed Course",
+  "hook": "Years of progress against hunger quietly started running backward.",
+  "closing": "When progress reverses, food policy must protect the countries carrying the largest burden.",
+  "question": "Why did progress reverse?",
+  "segments": [
+    {
+      "topic": "World Hunger Reversal",
+      "say": "World hunger rose to 685.6 million people in 2023. A long decline had reversed after 2014."
+    },
+    {
+      "topic": "India Hunger Burden",
+      "say": "India has 172.1 million undernourished people. Its burden is the largest in the country ranking."
+    },
+    {
+      "topic": "India Hunger Reversal",
+      "say": "India reached 172.1 million undernourished people in 2023. Its earlier progress has begun slipping backward."
+    }
+  ]
+}
