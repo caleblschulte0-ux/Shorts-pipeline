@@ -26076,6 +26076,43 @@
         "end": 18.69
       },
       "director_cut": true
+    },
+    "rejected-venomoussillytruffleunclenox-fgijsfnqk20zve11": {
+      "source_url": "https://www.twitch.tv/avoidingthepuddle/clip/VenomousSillyTruffleUncleNox-FGIJSFNQk20zvE11",
+      "streamer": "avoidingthepuddle",
+      "title": "Avoidingthepuddle Gets Attacked By A Bird In Animal Planet And Loses His Head",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "black screen 5.3s at 44.5s",
+      "ts": "2026-12-09T13:58:48.697131+00:00"
+    },
+    "rejected-bigprotectiveasparagusosfrog-bab0yszmcoglegox": {
+      "source_url": "https://www.twitch.tv/alekslevo/clip/BigProtectiveAsparagusOSfrog-bAb0YszMCOGLEgox",
+      "streamer": "alekslevo",
+      "title": "Aleks Le and Matthew Mercer cosplayed as the characters they voiced in Marvel Rivals",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Static game menu, cosplay never shown)",
+      "ts": "2026-12-09T13:59:17.077515+00:00"
+    },
+    "rejected-fundifferentcroquetteelegiggle-rkrsxfhxl2-1lnkb": {
+      "source_url": "https://www.twitch.tv/rubius/clip/FunDifferentCroquetteEleGiggle-rKrsXFHXL2-1lnKb",
+      "streamer": "rubius",
+      "title": "si ha entrado",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source only 5.0s \u2014 too short to edit",
+      "ts": "2026-12-09T13:59:36.421974+00:00"
+    },
+    "clip-20261209-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/stormfall33/clip/GlutenFreeOutstandingLadiesStrawBeary-TRUODw1LFNeL1INN",
+      "story_key": null,
+      "streamer": "stormfall33",
+      "title": "Stormfall33 Hears Her Friend Say 'Finally Can't Believe She's Gone' And Realizes The Truth",
+      "kind": "twitch_clip",
+      "ts": "2026-12-09T14:03:26.393150+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
