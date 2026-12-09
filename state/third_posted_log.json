@@ -26179,14 +26179,43 @@
       "director_cut": true
     },
     "clip-20261209-5": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-e7c125d09a062b98",
-      "streamer": "lacy",
+      "url": "https://youtube.com/shorts/oJKySJM2YuM",
       "title": "Lacy: Lucia from GTA 6: hot, 6 stars, no hand",
       "kind": "story",
-      "ts": "2026-12-09T15:31:53.881568+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-09T15:32:01.521525+00:00",
+      "uploaded_at": "2026-12-09T15:32:01.521544+00:00",
+      "publish_at": "2026-12-10T06:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261209-lacy-lucia-from-gta-6-hot-6-stars-no-hand-dc8c244c",
+        "tiktok": "queued for 2026-12-10T06:30:00Z"
+      },
+      "story_key": "story-e7c125d09a062b98",
+      "member_keys": [
+        "https://www.twitch.tv/lacy/clip/SlickStylishBeaverStrawBeary-ljpqadoCXEhYwJx5",
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel",
+        "https://www.twitch.tv/sypherpk/clip/ExuberantAgileLadiesSoBayed-hpLCAOhuqCbYE8dl"
+      ],
+      "streamer": "lacy",
+      "who": [
+        "cohhcarnage",
+        "kaicenat",
+        "lacy",
+        "sypherpk"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 3,
+      "story_structure": "before_after",
+      "duration_s": 30.8,
+      "narrative_score": 82,
+      "narrative_summary": "Three streamers react to GTA 6's Lucia: Lacy swoons over her in the trailer, Kai hits 6 stars while playing as her, and SypherPK wonders why she has no hand and says he isn't trying to pour coffee.",
+      "revision_count": 1,
+      "used_vod_expansion": false,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
     }
   }
 }
