@@ -444,22 +444,17 @@ def shot3():
         x = a1 + 0.05 + (b2 - a1 - 0.1) * k / 8
         LK.box(f"panel display {k}", (x, by - 0.25, 0.48), (0.2, 0.01, 0.16), _mat("display glow", "#1E5A8A", rough=0.3, emit=1.2), bev=0.005)
     # out of the glass: a clear blue sky, and ahead the black storm tower that grows to fill it
-    stm = puff_mat("storm tower", "#7A808A", "#1B1E24", scale=0.5, bump=0.8)
-    tower = _E("storm tower", loc=((a1 + b2) / 2 + 1.0, by + 40.0, -2.0))
-    rnd = random.Random(3)
-    for k in range(22):
-        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(0.0, 5.0); z = rnd.uniform(0.0, 14.0)
-        LK.sph(f"storm tower puff {k}", (r * math.cos(a), r * math.sin(a) * 0.5, z), rnd.uniform(3.0, 5.0) * (1.0 - 0.35 * z / 14), stm, seg=20, ring=10, parent=tower).visible_shadow = False
-    _key(tower, "location", [(0.0, Vector(tower.location)), (0.2, Vector(tower.location)), (0.9, Vector(tower.location) + Vector((0, -24.0, 0)))], s)
-    _key(tower, "scale", [(0.0, Vector((0.7, 0.7, 0.7))), (0.2, Vector((0.7, 0.7, 0.7))), (0.9, Vector((1.25, 1.25, 1.25)))], s)
-    s._caused = getattr(s, "_caused", set()) | {tower.name}
+    tc = Vector(((a1 + b2) / 2 + 1.0, by + 38.0, -4.0))
+    FX.smoke_column(base=tuple(tc), w=16.0, h=22.0, lean=(0.0, 0.0), col=(0.16, 0.17, 0.2), dens=2.5, seed=4.0, rise=0.6, name="storm tower",
+                    keys=[(0.0, 0.35), (s.T(0.2), 0.35), (s.T(0.9), 1.0), (s.T(1.0), 1.0)])
+    tower = _E("storm tower centre", loc=tuple(tc + Vector((0, 0, 9.0))))
     for k, t in enumerate((0.45, 0.62, 0.78)):
         s.flash(((a1 + b2) / 2 + 2.0 * k - 1.5, by + 20.0, 4.0), t, power=30000.0, col=(0.85, 0.9, 1.0), dur=0.25, r=3.0, name=f"lightning {k}")
-    # the pedestal beside him: the radar screen, its button
+    # the pedestal beside him: the radar screen, close at his right hand
     hp = Vector(s.hand_point("R", (0.45, 0.85, -0.3), 0.0))
     ped = Vector((hp.x + 0.12, hp.y + 0.2, 0))
     LK.box("centre pedestal", (ped.x, ped.y, (hp.z - 0.06) / 2), (0.36, 0.36, hp.z - 0.06), pm, bev=0.02)
-    scr = _E("radar screen", loc=(ped.x + 0.04, ped.y + 0.05, hp.z + 0.12)); scr.rotation_euler = (RAD(70), 0, math.atan2(s.rt.y, s.rt.x) + RAD(-12))
+    scr = _E("radar screen", loc=(hp.x + 0.05, hp.y + 0.09, hp.z + 0.08)); scr.rotation_euler = (RAD(70), 0, math.atan2(s.rt.y, s.rt.x) + RAD(-12))
     LK.box("radar screen housing", (0, 0, -0.02), (0.36, 0.36, 0.05), _mat("radar housing", "#16181C", rough=0.4), bev=0.02, parent=scr)
     LK.cyl("radar screen face", (0, 0, 0.007), 0.15, 0.004, _mat("radar black", "#04140A", rough=0.3, emit=0.6), v=48, parent=scr)
     gr = _mat("radar ring", "#2BD66A", rough=0.3, emit=3.0)
@@ -472,16 +467,30 @@ def shot3():
     LK.box("radar sweep trail", (0.072, -0.02, -0.0005), (0.14, 0.035, 0.001), _mat("sweep trail", "#1E8A44", rough=0.3, emit=2.0), bev=0.0, parent=sw)
     _lin_keys(sw, "rotation_euler", lambda t: Euler((0, 0, -2.4 * max(0.0, t - s.T(0.16)))), s, step=1)
     s._caused = getattr(s, "_caused", set()) | {sw.name}
-    btn = LK.cyl("radar button", (hp.x, hp.y, hp.z - 0.03), 0.03, 0.03, _mat("radar button", "#E2B536", rough=0.4, emit=0.5), v=20)
-    LK.box("radar button base", (hp.x, hp.y, hp.z - 0.05), (0.09, 0.09, 0.02), pm, bev=0.005)
-    s.press(btn, [0.12, 0.5])
+    t_ = LK.text("radar no weather", "NO WEATHER", (0, -0.07, 0.02), 0.036, (0, 0, 0), _mat("radar word", "#7CFFA6", rough=0.3, emit=5.0), extrude=0.0005, parent=scr)
+    s.appear(t_, 0.0, show=False); s.appear(t_, 0.42)
+    smg = LK.cyl("radar smudge", (0, 0, 0.016), 0.15, 0.002, _mat("smudge grey", "#6F7378", rough=0.9), v=48, parent=scr)
+    _key(smg, "scale", [(0.0, Vector((1, 1, 1))), (0.12, Vector((1, 1, 1))), (0.24, Vector((0.7, 0.7, 1))), (0.34, Vector((0.35, 0.35, 1))), (0.4, Vector((0.01, 0.01, 1))), (1.0, Vector((0.01, 0.01, 1)))], s)
+    s._caused = getattr(s, "_caused", set()) | {smg.name, t_.name}
+    s.sc.frame_set(1); bpy.context.view_layer.update()
+    MW = scr.matrix_world.copy()
+    P = lambda x, y: MW @ Vector((x * 0.055, y * 0.045, 0.05))
+    SIDE = (0.35, 0.55, -0.5)
+    cloth = _E("wiping cloth", loc=tuple(s.hand_point("R", SIDE, 0.0)))
+    LK.box("wiping cloth pad", (0, 0, 0.012), (0.1, 0.08, 0.024), _mat("cloth yellow", "#E8C23A", rough=0.95), bev=0.008, parent=cloth)
+    arm = s.data.arm          # the jet jolts and throws him up
+    for t, dz in ((0.0, 0.0), (0.8, 0.0), (0.86, 0.16), (0.91, 0.18), (0.97, 0.0), (1.0, 0.0)):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    s.handle(cloth, [(0.0, SIDE), (0.08, SIDE), (0.18, P(-0.6, 0.2)), (0.26, P(0.45, 0.1)), (0.34, P(-0.8, -0.4)), (0.42, P(0.5, -0.5)),
+                     (0.56, SIDE), (0.8, SIDE), (0.86, SIDE), (0.91, SIDE), (0.97, SIDE), (1.0, SIDE)], side="R", back=None, under=0.0, both=False, lead=0.8)
     s.shake(0.82, amp=0.04, dur=0.7)
-    nm = ["room", "windscreen", "glareshield", "main panel", "panel display", "storm tower", "centre pedestal", "radar", "lightning"]
+    nm = ["room", "windscreen", "glareshield", "main panel", "panel display", "storm tower", "centre pedestal", "radar", "lightning", "wiping cloth"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", scr), (0.04, "face", "determined"), (0.3, "look", tower), (0.32, "face", "worried"), (0.55, "look", scr), (0.62, "look", tower),
-           (0.64, "face", "alarmed"), (0.7, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
-    s.happens("in the cockpit he presses the radar button and the green sweep goes round and round on an empty screen, while out of the windscreen a black storm tower swells to fill the glass with lightning in it",
-              _meshes(tower) + _meshes(sw), 0.15, 0.9, moves=[tower, sw])
+           (0.64, "face", "alarmed"), (0.9, "look", "lens"), (0.91, "face", "worried")])
+    s.happens("in the cockpit he wipes the fogged radar screen clean with a yellow cloth and it reads NO WEATHER, the green sweep going round an empty screen, while out of the windscreen a black storm tower swells to fill the glass with lightning in it",
+              _meshes(cloth) + [smg], 0.08, 0.5, moves=[cloth])
     return s.done()
 
 
