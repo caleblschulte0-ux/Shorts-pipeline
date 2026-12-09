@@ -609,45 +609,57 @@ def shot5():
     for k in range(4):
         q = s.at(-0.05 + 0.13 * k, 3.4)
         st = seat(f"gate seat {k}", q, seatm, yaw=yaw_c - math.atan2(1, 0) + math.pi / 2 - math.pi / 2)
-    # the board beside him and its lever
-    hp = Vector(s.hand_point("R", (0.6, 0.95, -0.3), 0.0))
-    LK.cyl("board lever stalk", (hp.x, hp.y, hp.z - 0.09), 0.012, 0.09, _mat("lever stalk", "#9AA1A8", rough=0.3, metal=0.8), v=12)
-    lev_base = LK.box("board lever box", (hp.x, hp.y, (hp.z - 0.13) / 2), (0.09, 0.09, hp.z - 0.13), _mat("lever box", "#3A3F46", rough=0.4, metal=0.5), bev=0.01)
-    knob = LK.cyl("board lever knob", (hp.x, hp.y, hp.z - 0.03), 0.035, 0.035, _mat("lever red", "#C8281E", rough=0.4), v=20)
-    bc = Vector((hp.x, hp.y, 0)) + rt * 0.66 + fh * 0.6
-    bw, bh, bz = 1.0, 0.85, 0.88
-    board = _E("turbulence board", loc=(bc.x, bc.y, bz)); board.rotation_euler = (0, 0, yaw_c)
-    LK.box("turbulence board panel", (0, 0, 0), (bw, 0.05, bh), _mat("board white", "#F1EFE8", rough=0.5), bev=0.02, parent=board)
-    LK.box("turbulence board frame", (0, 0.02, 0), (bw + 0.06, 0.04, bh + 0.06), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.01, parent=board)
-    LK.box("turbulence board stand", (0, 0.04, -(bz - bh / 2) / 2 - bh / 2), (0.08, 0.06, bz - bh / 2), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.005, parent=board)
-    LK.box("turbulence board foot", (0, 0.04, -bz + 0.02), (0.5, 0.3, 0.04), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.005, parent=board)
-    ink = _mat("board ink", "#16181B", rough=0.5)
-    def T(nm, body, x, z, size, m=ink, align='LEFT'):
-        o = LK.text(nm, body, (x, -0.03, z), size, (RAD(90), 0, 0), m, extrude=0.002, parent=board, align=align); return o
-    T("board title", "SEVERE CLEAR-AIR BUMPS", -bw / 2 + 0.07, bh / 2 - 0.14, 0.075)
-    T("board sub", "NORTH ATLANTIC, HOURS A YEAR", -bw / 2 + 0.07, bh / 2 - 0.25, 0.05, _mat("board grey ink", "#5A5F66", rough=0.5))
-    amber = _mat("bar amber", "#E8A21C", rough=0.4, emit=0.4); red = _mat("bar red", "#D2452E", rough=0.4, emit=0.4)
-    full = bw - 0.62; scale = full / 27.4
-    bars = []
-    for k, (yr, v, m, z) in enumerate((("1979", 17.7, amber, 0.06), ("2020", 27.4, red, -0.15))):
-        T(f"board year {yr}", yr, -bw / 2 + 0.08, z - 0.04, 0.08)
-        piv = _E(f"board bar pivot {yr}", parent=board, loc=(-bw / 2 + 0.3, -0.035, z))
-        LK.box(f"board bar {yr}", (0.5, 0, 0), (1.0, 0.02, 0.13), m, bev=0.01, parent=piv)
-        num = T(f"board value {yr}", f"{v}", bw / 2 - 0.06, z - 0.035, 0.07, align='RIGHT')
-        t0, t1 = ((0.16, 0.3), (0.46, 0.66))[k]
-        _key(piv, "scale", [(0.0, Vector((0.001, 1, 1))), (t0, Vector((0.001, 1, 1))), (t1, Vector((v * scale, 1, 1))), (1.0, Vector((v * scale, 1, 1)))], s)
-        s._caused = getattr(s, "_caused", set()) | {piv.name}
-        s.appear(num, t1)
-        bars.append(piv)
-    up = T("board up 55", "+55%", bw / 2 - 0.07, -bh / 2 + 0.08, 0.13, red, align='RIGHT')
-    s.appear(up, 0.72)
-    s.press(knob, [0.13, 0.43])
-    nm = ["turbulence board", "board", "gate seat", "gate jet", "room", "cabin seat"]
+    # two tall bars standing on the floor beside him: 1979 already up; he hauls the 2020 bar's cap up by hand
+    UPP = (0.35, 0.85, 0.5)
+    top = Vector(s.hand_point("R", UPP, 0.0)); H1 = top.z; H0 = H1 * 17.7 / 27.4
+    low = Vector((top.x, top.y, H0))
+    amber = _mat("bar amber", "#E8A21C", rough=0.4, emit=0.3); red = _mat("bar red", "#D2452E", rough=0.4, emit=0.3)
+    ink = _mat("board ink", "#16181B", rough=0.5); W = 0.16
+    col = Vector((top.x, top.y, 0)) + rt * (W / 2 + 0.05)
+    b79 = col + rt * 0.3 + fh * 0.05
+    LK.box("bar 1979", (b79.x, b79.y, H0 / 2), (W, W, H0), amber, bev=0.01).rotation_euler = (0, 0, yaw_c)
+    piv = _E("bar 2020 pivot", loc=(col.x, col.y, 0)); piv.rotation_euler = (0, 0, yaw_c)
+    LK.box("bar 2020", (0, 0, 0.5), (W, W, 1.0), red, bev=0.005, parent=piv)
+    lab = _mat("bar label white", "#FFFFFF", rough=0.5, emit=0.6)
+    for yr, q in (("1979", b79), ("2020", col)):
+        f_ = q - fh * (W / 2 + 0.004)
+        LK.text(f"bar year {yr}", yr, (f_.x, f_.y, 0.05), 0.05, (RAD(90), 0, yaw_c), lab, extrude=0.001)
+    f_ = b79 - fh * (W / 2 + 0.004)
+    LK.text("bar value 1979", "17.7", (f_.x, f_.y, H0 - 0.08), 0.05, (RAD(90), 0, yaw_c), lab, extrude=0.001)
+    f2 = col - fh * (W / 2 + 0.004)
+    v20 = LK.text("bar value 2020", "27.4", (f2.x, f2.y, H1 - 0.08), 0.05, (RAD(90), 0, yaw_c), lab, extrude=0.001)
+    s.appear(v20, 0.0, show=False); s.appear(v20, 0.6)
+    cap = _E("bar 2020 cap", loc=tuple(low))
+    LK.box("bar 2020 cap plate", (W / 2 + 0.05, 0, 0.015), (W + 0.03, W + 0.03, 0.03), _mat("cap steel", "#9AA1A8", rough=0.3, metal=0.8), bev=0.008, parent=cap)
+    LK.box("bar 2020 cap handle", (0.0, 0, 0.03), (0.07, 0.04, 0.03), _mat("cap grip", "#1A1C1F", rough=0.5), bev=0.008, parent=cap)
+    cap.rotation_euler = (0, 0, yaw_c)
+    s.handle(cap, [(0.1, low), (0.2, low), (0.36, low + Vector((0, 0, (H1 - H0) * 0.45))), (0.42, low + Vector((0, 0, (H1 - H0) * 0.5))),
+                   (0.6, Vector((top.x, top.y, H1))), (0.7, Vector((top.x, top.y, H1)))], side="R", back=0.7, under=-0.03, both=False, lead=0.9)
+    def bar_h(t):
+        s.sc.frame_set(D._F(t)); bpy.context.view_layer.update()
+        return Vector((1.0, 1.0, max(0.01, cap.matrix_world.translation.z)))
+    _lin_keys(piv, "scale", bar_h, s, step=1)
+    s._caused = getattr(s, "_caused", set()) | {piv.name}
+    # the sign behind the bars, and +55% when the bar is up
+    bc = Vector((top.x, top.y, 0)) + rt * 0.2 + fh * 1.1
+    board = _E("turbulence board", loc=(bc.x, bc.y, 1.25)); board.rotation_euler = (0, 0, yaw_c)
+    LK.box("turbulence board panel", (0, 0, 0), (1.2, 0.05, 0.5), _mat("board white", "#F1EFE8", rough=0.5), bev=0.02, parent=board)
+    def T(nm, body, x, z, size, m=ink, align='CENTER'):
+        return LK.text(nm, body, (x, -0.03, z), size, (RAD(90), 0, 0), m, extrude=0.002, parent=board, align=align)
+    T("board title", "SEVERE CLEAR-AIR BUMPS", 0.0, 0.1, 0.08)
+    T("board sub", "NORTH ATLANTIC, HOURS A YEAR", 0.0, -0.02, 0.055, _mat("board grey ink", "#5A5F66", rough=0.5))
+    up = T("board up 55", "+55%", 0.0, -0.21, 0.2, _mat("up red", "#D2452E", rough=0.4, emit=1.5))
+    s.appear(up, 0.0, show=False); s.appear(up, 0.62)
+    arm = s.data.arm          # he heaves: up on his toes as the bar goes up
+    for t, dz in ((0.0, 0.0), (0.42, 0.0), (0.52, 0.1), (0.6, 0.16), (0.68, 0.0), (1.0, 0.0)):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    nm = ["turbulence board", "board", "bar ", "gate seat", "gate jet", "room", "cabin seat"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", knob), (0.04, "face", "determined"), (0.2, "look", bars[0]), (0.4, "look", knob), (0.5, "look", bars[1]), (0.52, "face", "surprised"),
-           (0.72, "look", up), (0.76, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
-    s.happens("at a night airport gate he pulls the lever of a tall white board: the 1979 bar of severe clear-air turbulence hours slides out to 17.7, then the 2020 bar runs on far past it to 27.4 and +55% lights up",
-              [x for b in bars for x in _meshes(b)] + _meshes(up), 0.16, 0.8, moves=bars)
+    s.act([(0.02, "look", cap), (0.04, "face", "determined"), (0.62, "look", up, 0.8), (0.64, "face", "surprised"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
+    s.happens("at a night airport gate he hauls the cap of the red 2020 bar up with his own hand until it towers over the amber 1979 bar, and +55% lights up on the sign behind",
+              _meshes(cap) + _meshes(piv) + [up], 0.2, 0.7, moves=[cap])
+    s.grips = tuple(s.grips) + ("bar 2020 cap plate",)
     return s.done()
 
 
