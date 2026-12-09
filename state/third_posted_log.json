@@ -25932,13 +25932,85 @@
       "ts": "2026-12-09T12:36:42.863223+00:00"
     },
     "clip-20261209-2": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-2de406c7c4fab8d6",
-      "streamer": "sypherpk",
+      "url": "https://youtube.com/shorts/bSyyy9EmoF8",
       "title": "Sypherpk first GTA 6 robbery goes wrong",
       "kind": "story",
-      "ts": "2026-12-09T13:11:59.253220+00:00",
+      "ts": "2026-12-09T13:12:11.243782+00:00",
+      "uploaded_at": "2026-12-09T13:12:11.243795+00:00",
+      "publish_at": "2026-12-09T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261209-sypherpk-first-gta-6-robbery-goes-wrong-9cb9a8ef",
+        "tiktok": "queued for 2026-12-09T18:30:00Z"
+      },
+      "story_key": "story-2de406c7c4fab8d6",
+      "member_keys": [
+        "https://www.twitch.tv/sypherpk/clip/ExuberantAgileLadiesSoBayed-hpLCAOhuqCbYE8dl",
+        "https://www.twitch.tv/sypherpk/clip/ExuberantAgileLadiesSoBayed-hpLCAOhuqCbYE8dl",
+        "vodmine://2947660727/619-859"
+      ],
+      "streamer": "sypherpk",
+      "who": [
+        "sypherpk"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 26.4,
+      "narrative_score": 0,
+      "narrative_summary": "SypherPK's first-ever GTA 6 robbery: police show up instantly, his character seems to have lost a hand, and he walks away with about $300.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-alivedullpenguindeilluminati-pddife0nuds82da6": {
+      "source_url": "https://www.twitch.tv/welovegames/clip/AliveDullPenguinDeIlluminati-pddIFE0NUdS82Da6",
+      "streamer": "welovegames",
+      "title": "Welovegames Gets Sent Flying Off A Bridge By A Cop In This GTA Moment",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip across the middle, roughly a quarter of the canvas, instead of about three quarte; vision: The subject is tiny and lost. In most frames the character is a barely visible silhouette in the strip.; vision: From about 11s to the end (about 70% of the runti",
+      "ts": "2026-12-09T13:21:20.827219+00:00"
+    },
+    "rejected-headstrongcarelessfunguskeepo-phappp5kzjloua99": {
+      "source_url": "https://www.twitch.tv/samwitch/clip/HeadstrongCarelessFungusKeepo-phapPP5kzJLOua99",
+      "streamer": "samwitch",
+      "title": "Samwitch Is Showering With His Jacket On And Chat Can't Believe It",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about one third of the canvas height, instead of roughly three quarters. The subject ; vision: The first ~6s (the hook) show a distant building and street with no person. The jacket-in-shower premise isn't visible, ; vision: From ~7s to ~16s the footage is ",
+      "ts": "2026-12-09T13:25:12.972648+00:00"
+    },
+    "rejected-coweringdiligentadminbiblethump--djqljmvmbq8b0n2": {
+      "source_url": "https://www.twitch.tv/quin69/clip/CoweringDiligentAdminBibleThump--djQlJMVmbQ8B0N2",
+      "streamer": "quin69",
+      "title": "Oldge",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Talking over a confusing screen, no even)",
+      "ts": "2026-12-09T13:26:26.918117+00:00"
+    },
+    "rejected-tsundereboringsharklitfam-zaut17cao8tbnjgh": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/TsundereBoringSharkLitFam-zAuT17cAO8tbnjGh",
+      "streamer": "caseoh_",
+      "title": "\ud83c\udf85\ud83c\udf84W Christmas Caseoh Vocals\ud83c\udfa4\ud83d\ude02",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source too dark (avg luma 27/255) \u2014 unwatchable IRL/night footage; source barely moves (avg frame delta 0.50) \u2014 static image/paused screen, not a clip",
+      "ts": "2026-12-09T13:26:35.728038+00:00"
+    },
+    "clip-20261209-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
+      "story_key": null,
+      "streamer": "illojuan",
+      "title": "Illojuan Parks By The Train Tracks And Instantly Regrets It",
+      "kind": "twitch_clip",
+      "ts": "2026-12-09T13:31:46.760501+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
