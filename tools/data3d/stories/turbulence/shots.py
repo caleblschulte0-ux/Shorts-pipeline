@@ -522,13 +522,13 @@ def shot4():
     for k in range(40):
         q = s.at(rnd.uniform(-0.6, 1.6), rnd.uniform(8.0, 70.0)); LK.sph(f"cloud sea {k}", (q.x, q.y, -2.5 - rnd.uniform(0, 1.0)), 1.0, cw, scale=(rnd.uniform(4, 8), rnd.uniform(3, 6), rnd.uniform(1.0, 1.8)), seg=20, ring=10).visible_shadow = False
     # the two rivers of wind: streaks
-    fast = _mat("fast wind", "#FFFFFF", rough=0.5, emit=1.5); slow = _mat("slow wind", "#CFE3F2", rough=0.5, emit=0.6)
+    fast = _mat("fast wind", "#FF5A1F", rough=0.5, emit=4.0); slow = _mat("slow wind", "#BFDDF5", rough=0.5, emit=0.8)
     D0 = 9.0; zf, zs = 4.2, 2.2
     streaks = []
     for k in range(26):
         hi = k < 14; dep = D0 + rnd.uniform(-2.5, 3.0); z = (zf if hi else zs) + rnd.uniform(-0.45, 0.45)
-        o = _E(f"wind streak {k}"); L_ = rnd.uniform(1.5, 3.5)
-        LK.cyl(f"wind streak bar {k}", (0, 0, 0), 0.025, L_, fast if hi else slow, rot=(0, RAD(90), 0), v=8, parent=o)
+        o = _E(f"wind streak {k}"); L_ = rnd.uniform(2.5, 4.5) if hi else rnd.uniform(0.6, 1.2)
+        LK.cyl(f"wind streak bar {k}", (0, 0, 0), 0.07 if hi else 0.03, L_, fast if hi else slow, rot=(0, RAD(90), 0), v=10, parent=o)
         o.rotation_euler = (0, 0, yaw_c)
         span = 40.0; x0 = rnd.uniform(-span / 2, span / 2)
         base = s.at(0.5, dep) ; base.z = z
@@ -536,22 +536,28 @@ def shot4():
             v = (2.0 + 9.0 * min(1.0, max(0.0, (t - s.T(0.25)) / 1.0))) if hi else 1.2
             x = (x0 + v * t + span / 2) % span - span / 2
             return base + rt * x
-        _lin_keys(o, "location", fn, s, step=1); streaks.append(o)
-    # the burner beside him; he opens it
-    hp = Vector(s.hand_point("R", (0.45, 0.9, -0.3), 0.0))
-    bu = Vector((hp.x + 0.12, hp.y + 0.22, 0))
-    LK.box("burner box", (bu.x, bu.y, (hp.z - 0.05) / 2), (0.3, 0.3, hp.z - 0.05), _mat("burner red", "#B5302A", rough=0.45, metal=0.3), bev=0.02)
-    LK.cyl("burner nozzle", (bu.x, bu.y + 0.05, hp.z + 0.05), 0.07, 0.12, _mat("nozzle steel", "#8E949A", rough=0.3, metal=0.8), v=20)
-    vb = LK.cyl("burner valve", (hp.x, hp.y, hp.z - 0.03), 0.035, 0.03, _mat("valve black", "#1A1C1F", rough=0.4), v=20)
-    s.press(vb, [0.14])
-    fire = s.glow((bu.x, bu.y + 0.05, hp.z + 0.25), power=120.0, col=(1.0, 0.5, 0.15), keys=[(0.0, 0.0), (0.14, 0.0), (0.2, 1.0), (1.0, 1.0)], r=0.15, name="burner flame")
-    fl = LK.sph("burner flame cone", (bu.x, bu.y + 0.05, hp.z + 0.2), 0.07, _mat("flame", "#FF7A1A", rough=0.5, emit=14.0), scale=(0.8, 0.8, 2.6), seg=16, ring=8)
-    _key(fl, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (0.14, Vector((0.01, 0.01, 0.01))), (0.2, Vector((1, 1, 2.2))), (1.0, Vector((1.1, 1.1, 2.4)))], s)
-    s._caused = getattr(s, "_caused", set()) | {fl.name}
+        _lin_keys(o, "location", fn, s, step=1); streaks.append(o); s._caused = getattr(s, "_caused", set()) | {o.name}
+    # the heat gun in his hand: he aims it at the sky and the high wind heats and races
+    AIM = (0.35, 0.8, 0.3); LOW = (0.3, 0.75, -0.45)
+    arm = s.data.arm          # the billow's gust knocks him off his feet for a beat
+    for t, dz in ((0.0, 0.0), (0.55, 0.0), (0.6, 0.15), (0.65, 0.17), (0.71, 0.0), (0.74, 0.02), (0.77, 0.0), (1.0, 0.0)):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    gun = _E("heat gun", loc=tuple(s.hand_point("R", LOW, 0.0)))
+    gm = _mat("heat gun body", "#D9531E", rough=0.4)
+    LK.box("heat gun grip", (0, 0, 0.0), (0.045, 0.06, 0.12), _mat("heat gun grip", "#26282C", rough=0.6), bev=0.01, parent=gun)
+    LK.box("heat gun body", (0, 0.02, 0.1), (0.08, 0.1, 0.12), gm, bev=0.015, parent=gun)
+    LK.cyl("heat gun nozzle", (0, 0.03, 0.22), 0.03, 0.14, _mat("nozzle steel", "#8E949A", rough=0.3, metal=0.8), v=20, parent=gun)
+    hot = LK.cyl("heat gun glow", (0, 0.03, 0.29), 0.022, 0.01, _mat("nozzle hot", "#FF7A1A", rough=0.4, emit=12.0), v=16, parent=gun)
+    blast = LK.sph("heat gun blast", (0, 0.03, 0.5), 0.045, _mat("heat blast", "#FF6A1A", rough=0.5, emit=8.0), scale=(1, 1, 3.5), seg=16, ring=8, parent=gun)
+    _key(blast, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (0.16, Vector((0.01, 0.01, 0.01))), (0.22, Vector((1, 1, 3.5))), (0.5, Vector((1.1, 1.1, 3.8))), (0.54, Vector((0.01, 0.01, 0.01))), (1.0, Vector((0.01, 0.01, 0.01)))], s)
+    s._caused = getattr(s, "_caused", set()) | {blast.name}
+    hk = [(0.0, LOW), (0.06, LOW), (0.16, AIM), (0.5, AIM)] + [(t, LOW) for t in (0.56, 0.6, 0.65, 0.71, 0.74, 0.77, 1.0)]
+    s.handle(gun, hk, side="R", back=None, under=0.0, both=False, lead=0.8)
     # the billows: where the fast river rubs on the slow one the sky rolls into waves
     bills = []
     for k in range(5):
-        b = billow(f"sky billow {k}", r=1.0)
+        b = billow(f"sky billow {k}", r=1.5)
         q = s.at(0.32 + 0.2 * k, D0 + 1.0); q.z = (zf + zs) / 2
         b.location = q; bills.append(b)
         t0 = 0.3 + 0.05 * k
@@ -562,7 +568,7 @@ def shot4():
         _key(b, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (t0, Vector((0.01, 0.01, 0.01))), (t0 + 0.22, Vector((1.3, 1.3, 1.3))), (1.0, Vector((1.5, 1.5, 1.5)))], s)
         s._caused = getattr(s, "_caused", set()) | {b.name}
     # the small jet thrown about in them
-    jet = airliner("small jet", L=16.0, R=1.0); jet.scale = (0.07, 0.07, 0.07)
+    jet = airliner("small jet", L=16.0, R=1.0); jet.scale = (0.12, 0.12, 0.12)
     j0 = s.at(-0.1, D0 - 2.0); j0.z = (zf + zs) / 2 + 0.2
     def jfly(t):
         x = t / max(1e-6, s.DUR); return j0 + rt * (8.0 * x) + Vector((0, 0, 0.5 * math.sin(9 * t) * max(0.0, x - 0.45) * 2))
@@ -572,12 +578,12 @@ def shot4():
     _lin_keys(jet, "location", jfly, s); _lin_keys(jet, "rotation_euler", jrot, s)
     s._caused = getattr(s, "_caused", set()) | {jet.name}
     s.shake(0.55, amp=0.02, dur=0.6)
-    nm = ["wind streak", "cloud sea", "sky billow", "small jet", "burner", "ground", "snow"]
+    nm = ["wind streak", "cloud sea", "sky billow", "small jet", "ground", "snow"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", vb), (0.04, "face", "determined"), (0.24, "look", streaks[0]), (0.42, "look", bills[2]), (0.44, "face", "surprised"),
-           (0.58, "look", jet), (0.6, "face", "alarmed"), (0.66, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
-    s.happens("on a snowy summit above the clouds he opens the burner, the fast high wind races over the slow wind below and the sky tears into giant rolling waves of cloud that toss a small white jet about",
-              [x for b in bills for x in _meshes(b)] + _meshes(jet), 0.3, 0.95, moves=bills + [jet])
+    s.act([(0.02, "look", streaks[0]), (0.04, "face", "determined"), (0.42, "look", bills[2]), (0.44, "face", "surprised"),
+           (0.6, "face", "alarmed"), (0.62, "look", jet, 0.8), (0.88, "look", "lens", 0.9), (0.91, "face", "worried")])
+    s.happens("on a snowy summit above the clouds he aims a glowing heat gun at the sky: the hot red high wind races over the slow pale blue wind below and the sky tears into giant rolling waves of cloud that toss a white jet about and knock him off his feet",
+              _meshes(gun) + [x for b in bills for x in _meshes(b)] + _meshes(jet), 0.16, 0.95, moves=[gun] + bills + [jet])
     return s.done()
 
 
