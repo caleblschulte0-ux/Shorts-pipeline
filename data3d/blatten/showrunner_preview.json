@@ -1,43 +1,42 @@
 {
-  "score": 48,
+  "score": 65,
   "verdict": "block",
   "dimensions": {
     "hook": 2,
-    "data_demo": 2,
-    "mascot": 1,
-    "craft": 1,
-    "pace": 1,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: Data does one real act, pressing the alarm button in seg0:start to seg0:end. In hook@0.3, seg1:start to seg1:end and seg2:start to seg2:end he stands still with a worried face, off to the side, while the rockfall happens behind him.",
-    "empty_void: In seg2:start to seg2:end the village sits on a thin strip in the top 40% of the frame. The bottom half is empty grass with only Data in it, and the village reads as a flat backdrop."
+    "decorative_mascot: Data only stands and gapes in hook@0.3-2.2, seg1:start-end and seg2:start-end; his only causal acts are pressing the alarm in seg0:start and aiming a heater in payoff@-1.8, so for most of the runtime he is just watching."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is the channel's own 3D world (glacier blocks, chalets, rocks); no stock or AI cutouts, e.g. seg2:mid shows rendered houses under rendered rock."
+      "evidence": "All imagery is on-subject 3D: glacier ice, rock, chalet village, flood lake (hook@1.5, seg2:mid, seg2:end)."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "Data does one real act, pressing the alarm button in seg0:start to seg0:end. In hook@0.3, seg1:start to seg1:end and seg2:start to seg2:end he stands still with a worried face, off to the side, while the rockfall happens behind him."
+      "evidence": "Data only stands and gapes in hook@0.3-2.2, seg1:start-end and seg2:start-end; his only causal acts are pressing the alarm in seg0:start and aiming a heater in payoff@-1.8, so for most of the runtime he is just watching."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a plain background. seg2 shows the village buried under rock and ice beside a lake."
+      "evidence": "No beat is a number on a plain card; seg2:mid-end shows rock and ice over the houses and a lake forming."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Rocks pile up from seg1:start to seg1:mid and the village is buried from seg2:start to seg2:end."
+      "evidence": "Measured longest_static_s is 0.0; the scene changes between seg1:start (ice blocks) and seg1:mid (dark boulders piling up)."
     },
     "empty_void": {
-      "present": true,
-      "evidence": "In seg2:start to seg2:end the village sits on a thin strip in the top 40% of the frame. The bottom half is empty grass with only Data in it, and the village reads as a flat backdrop."
+      "present": false,
+      "evidence": "No black void. seg1:end does leave the lower half as a bare snow plane, but it is lit terrain, not dead space."
     },
     "unreadable": {
       "present": false,
-      "evidence": "The captions are bold white with a black outline on every frame (e.g. seg1:mid 'THE GLACIER UNTIL'). The hook title 'A GLACIER BURIED A VILLAGE' is readable over the chalet in hook@1.5."
+      "evidence": "The hook title is white with a dark outline and reads over the ice in hook@0.3, and captions read in every frame; the mascot covers no text."
     }
   },
   "motion": {
@@ -48,11 +47,11 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.124,
-    "effective_fps": 21.0,
+    "duplicate_ratio": 0.093,
+    "effective_fps": 21.8,
     "max_dup_run": 8,
     "measured": true,
-    "frozen_ratio": 0.013,
+    "frozen_ratio": 0.015,
     "frozen_fps": 23.7,
     "max_frozen_run": 5,
     "judder_ratio": 0.0,
@@ -66,9 +65,9 @@
     "id": "seg1",
     "index": 1,
     "failure_class": "decorative_mascot",
-    "visible_evidence": "From seg1:start to seg1:end Data stands in the same spot on the left with a worried face. Behind him a few low-poly ice blocks and dark rocks shift a little. The glacier never visibly snaps and nothing 'roars downhill'. By seg1:end there is only a white mound.",
-    "root_cause": "The beat is about the peak crumbling and loading the glacier until it fails, but the scene is a static ice pile with Data as a bystander. Nothing shows the cause (rock piling onto the ice) or the snap and run-out, so the line's cause-and-effect never appears on screen.",
-    "repair_goal": "Stage it as one readable arc on a slope. Rocks drop from the peak onto a tilted glacier tongue, the weight visibly builds (a crack line opens and spreads), and then the tongue breaks off and slides downhill toward the chalets. Data should be the cause or be inside the action: for example, stacking or heaving rocks onto the ice, or bracing the cracking tongue with a pick and getting thrown back when it gives way. He should not just watch from the side."
+    "visible_evidence": "In seg1:start through seg1:end Data stands in the left foreground with a worried face while dark boulders appear behind him on a static ice slab. Nothing snaps or roars downhill in a frame; by seg1:end the rocks are gone and only a white mound remains.",
+    "root_cause": "The beat's verb (the peak crumbles and loads the glacier until it snaps) is never shown as a build-up then a break, and Data has no part in it, so he only reacts and the scene reads as a still ice field.",
+    "repair_goal": "Show the cause chain on screen: rocks drop one by one onto a glacier tongue that sags and visibly cracks, then the whole slab breaks loose and slides downhill toward the village before the beat lands. Give Data an active role, such as reading a crack gauge he hammers into the ice whose needle swings into red as the load grows, or bracing a prop that splinters, so his hands are on the moving part."
   },
   "depictions": [
     {
@@ -76,41 +75,42 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Data presses an alarm, a red light flashes and villagers line up to leave beneath the glacier with a geologist's tripod. This is story-specific and readable, though it is staging rather than physics."
+      "note": "Data presses an alarm post, the light turns red and villagers walk off with bags, so the evacuation is shown, not labelled. Generic button-and-beacon device."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 1,
       "proves_claim": 1,
-      "note": "Generic low-poly ice and rock blocks on snow. The glacier failing under the rock load is not readable as a collapse."
+      "note": "Boulders appear on an ice slab, but the glacier is never seen snapping or racing downhill; the claim is mostly carried by the narration."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
-      "bespoke": 2,
+      "bespoke": 3,
       "proves_claim": 2,
-      "note": "The row of chalets is buried by rock and ice and a lake appears in front, which matches the claim. But the nine-tenths share is not shown, since no tenth of the village visibly survives, and the set reads as a flat backdrop strip."
+      "note": "Real rock and ice pile over the chalets and a blue lake spreads in front: made of the subject. The 'nine tenths' share is not readable from the picture, since it never shows one house in ten left standing."
     }
   ],
-  "one_line": "Seg0's alarm-and-evacuation is a strong bit, but after it Data only watches, the glacier never visibly breaks, and the burial plays on a distant backdrop strip over empty grass.",
+  "one_line": "The disaster shots are on-subject (an evacuation, the village buried, the lake), but the collapse itself is never seen happening, and Data watches instead of acting in three of five scenes.",
   "problems": [
-    "seg1: Data stands still with a worried face through the whole beat; the glacier never visibly snaps or slides downhill, and the ice and rocks look crude.",
-    "seg2: The village is a thin flat-looking strip in the top 40% of the frame, with empty grass across the bottom half and Data off to the side.",
-    "seg2: Nine tenths of the village is not shown as a share; there is no surviving tenth for contrast.",
-    "Hook: Data stands idle beside generic ice blocks. The opening shot doesn't show a glacier falling on a village, so the threat isn't the first image.",
-    "Closing: Data holds an unexplained red cylinder or mug next to rocks and a puddle. It doesn't read as permafrost melting or 'which mountain falls next'."
+    "seg1: the glacier snapping and roaring downhill, the story's central event, never happens on screen; boulders appear and then vanish, leaving a quiet snow field by seg1:end.",
+    "Hook: the first frames are Data standing in front of static ice blocks; the glacier falling on the village is only implied in hook@1.5-2.2 and has no impact moment.",
+    "seg1 and seg2: Data stands slack-armed and reacting while the event happens behind him, so he is decorative there.",
+    "seg2: 'nine tenths of the village' has no on-screen scale; nothing shows the one house in ten that survived.",
+    "Closing and seg2 background: the mountain and sky are a flat, grid-tiled grey texture that looks like a plastic backdrop."
   ],
   "fixes": [
-    "seg1: Show the cause chain on a slope: rocks pile onto the glacier, a crack spreads, and the tongue breaks and slides. Put Data in the action with a pick or shovel, or have him bearing the load.",
-    "seg2: Pull the camera in so the burial fills the frame. Leave one of the ten chalets standing clear so the nine-tenths share reads at a glance, and fill the lake from the dammed river in front of the camera.",
-    "Hook: Open on the finished image of the village under the collapse (flash-forward) instead of Data standing beside ice blocks.",
-    "Closing: Replace the prop with a clear picture of melting frozen ground, such as ice in cracked rock dripping away while the peak above tilts, so the closing question has an image."
+    "seg1: animate the load and the failure: rocks rain onto the glacier tongue, cracks open, the slab breaks off and slides toward the village, all within the beat window.",
+    "Hook: open on the finished picture, ice and rock smashing into the chalets with dust, and keep Data small or reacting off to the side.",
+    "Give Data a tool-driven part in seg1 and seg2: hammering in and reading a strain gauge on the ice, or a survey act in seg2 such as planting flags on the few houses left standing.",
+    "seg2: leave one chalet of ten visibly standing beside nine buried roofs so the share reads at a glance.",
+    "Replace the tiled mountain and sky texture with a lit alpine ridge, a sky gradient and real snow shading."
   ],
-  "run": "48197457166",
+  "run": "48244582471",
   "best_take": {
-    "run": "48197457166",
+    "run": "48244582471",
     "verdict": "block",
-    "score": 48
+    "score": 65
   }
 }
