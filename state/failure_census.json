@@ -4,55 +4,72 @@
   "junk_imagery": {
    "count": 6,
    "stories": {
-    "sports_jusuf_nurkic_s_didnt_like": 1,
-    "sports_kelly_oubre_jr___shot_to_win": 1,
-    "sports_klay_thompson_rview_on_the": 1,
-    "sports_ian_machado_garry_and_wait_for": 3
+    "sports_cavaliers_fan__shot_to_win": 1,
+    "sports_scottie_barnes_h_rootin_and": 1,
+    "sports_shedeur_sanders_nningshedeur": 1,
+    "sports_larry_bird__the_celtics": 2,
+    "sports_wayne_rooney_i_am_a_celeb": 1
    },
    "timestamps": [
-    "2026-12-07T12:12:54+00:00",
-    "2026-12-07T12:17:07+00:00",
-    "2026-12-07T12:51:52+00:00",
-    "2026-12-08T01:30:36+00:00",
-    "2026-12-08T01:40:32+00:00",
-    "2026-12-08T01:47:35+00:00"
+    "2026-12-08T12:52:22+00:00",
+    "2026-12-08T12:55:26+00:00",
+    "2026-12-08T14:06:59+00:00",
+    "2026-12-08T16:08:03+00:00",
+    "2026-12-08T16:11:38+00:00",
+    "2026-12-08T16:14:02+00:00"
    ],
    "examples": [
-    "junk_imagery: hook@0.3 and hook@1.5: the frame sits on Jazz bench staff while the gesturing player's arm comes in from the right edge and the player is cut off. The 'night night' that the line promise",
-    "junk_imagery: mid1 is a full-frame DAZN broadcaster logo bumper rather than the moment; at mid3 the crop shows only legs and a white shoulder, so nobody who matters is in frame; hook@0.3 cuts both fac",
-    "junk_imagery: mid1 (t=8.85s): the crop lands on Klay's towel and shoulder. Only his ear is visible at the left edge and the speaker is cut out of frame while he talks ('I THOUGHT ABOUT')."
+    "junk_imagery: The crop keeps cutting away the people who matter. In hook@0.3 the subject is a dark silhouette half out of frame. In hook@1.5 there is empty hardwood with a head at the bottom edge. In ",
+    "junk_imagery: mid4 (t=14.71s) and payoff@-1.8 (t=17.97s): in the wide shot of the bench, Scottie is pushed off the right edge of the 9:16 crop. Only part of his poncho and a white pant leg show while ",
+    "junk_imagery: hook@1.5: the source's split-screen crop pushes Shedeur, who is speaking, to the right edge with only half his face visible while the interviewer fills the frame. The whole clip is anoth"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 2,
+   "count": 3,
    "stories": {
-    "sports_jusuf_nurkic_s_didnt_like": 1,
-    "sports_kelly_oubre_jr___shot_to_win": 1
+    "sports_cavaliers_fan__shot_to_win": 1,
+    "sports_larry_bird__the_celtics": 1,
+    "sports_wayne_rooney_i_am_a_celeb": 1
    },
    "timestamps": [
-    "2026-12-07T12:12:54+00:00",
-    "2026-12-07T12:17:07+00:00"
+    "2026-12-08T12:52:22+00:00",
+    "2026-12-08T16:05:28+00:00",
+    "2026-12-08T16:14:02+00:00"
    ],
    "examples": [
-    "empty_void: mid2 (t=13.81s) is mostly a dark, blurred black area with an arena sign at the top and smeared crowd at the bottom, so most of the frame shows nothing.",
-    "empty_void: mid1 is mostly a black DAZN card; mid3 is mostly dark floor and legs; payoff@-0.4 is a very dark crowd shot with most of the frame unlit"
+    "empty_void: mid1 is mostly black around a cropped DAZN logo. mid3 is a dark frame of legs and a white sleeve with no subject. mid2 is mostly black arena with the shooter tiny at the bottom.",
+    "empty_void: hook@0.3 to hook@2.2: about the top 40% of the frame is a black arena ceiling, with a tiny podium in the centre of a dark aerial shot.",
+    "empty_void: mid4 and payoff@-0.4: the footage shrinks to a small 16:9 band in the middle, and about 65% of the frame is blurred fill."
    ],
    "recurred_after_fix": false
   },
   "other": {
    "count": 2,
    "stories": {
-    "sports_dusty_baker_hall_of_fame": 1,
-    "sports_ian_machado_garry_and_wait_for": 1
+    "sports_larry_bird__the_celtics": 1,
+    "sports_wayne_rooney_i_am_a_celeb": 1
    },
    "timestamps": [
-    "2026-12-07T12:56:57+00:00",
-    "2026-12-08T01:40:32+00:00"
+    "2026-12-08T16:05:28+00:00",
+    "2026-12-08T16:14:02+00:00"
    ],
    "examples": [
-    "unreadable: In hook@1.5 and mid0 our line 'Dusty Baker and La Russa' is printed over the TV score bug ('TL 2 / UBS 0' at upper left), so the graphic and our text collide.",
-    "unreadable: In mid5 and payoff@-0.4 our line 'Anyone, anywhere, anytime' is printed over a leftover TV scorecard graphic ('13 / 11 / 11 / 11 / 11') on the left edge. The line starts on top of the '11'"
+    "unreadable: hook@0.3 and hook@1.5: our line 'Larry Bird turns 70 today' sits right on top of the source's cut-off 'irement Ceremony' graphic, so the two pieces of text clash.",
+    "unreadable: mid3: the word caption 'JUNGLE IS WADE!' is a mis-transcription of 'Wayne', so the line the viewer reads is wrong. mid4 and payoff@-0.4: the broadcaster's 'LIVE 08:36 AUSTRALIA' graphic is"
+   ],
+   "recurred_after_fix": false
+  },
+  "dead_air": {
+   "count": 1,
+   "stories": {
+    "sports_wayne_rooney_i_am_a_celeb": 1
+   },
+   "timestamps": [
+    "2026-12-08T16:14:02+00:00"
+   ],
+   "examples": [
+    "dead_air: mid0 to mid2 (2.5s to 9.7s): Rooney stands still in an almost identical wide shot while the result is read out slowly. The measured held_s is 7.54 and max_dup_run is 67 at 6.33s, so about 7s"
    ],
    "recurred_after_fix": false
   }
@@ -65,7 +82,7 @@
   },
   "data_demo": {
    "median": 3,
-   "min": 1,
+   "min": 2,
    "max": 4
   },
   "mascot": {
@@ -76,7 +93,7 @@
   "craft": {
    "median": 2,
    "min": 1,
-   "max": 3
+   "max": 2
   },
   "pace": {
    "median": 2,
@@ -85,35 +102,35 @@
   },
   "payoff": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "temporal_craft": {
    "median": 3,
-   "min": 3,
+   "min": 2,
    "max": 3
   }
  },
  "scores": [
-  74,
-  53,
   57,
-  79,
-  79,
   62,
-  79,
   74,
-  79,
+  83,
   74,
-  91,
+  83,
   70,
-  74,
+  70,
+  70,
+  83,
+  66,
   87,
+  83,
+  66,
+  79,
   70,
   66,
-  61,
-  70,
   79,
+  74,
   70
  ]
 }
