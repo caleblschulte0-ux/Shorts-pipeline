@@ -1,27 +1,32 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261208",
-  "judged_date": "20261207",
+  "date": "20261209",
+  "judged_date": "20261208",
   "alarm": {
-    "date": "20261207",
+    "date": "20261208",
     "ok": false,
     "alarms": [
       {
         "code": "chatgpt_task_failed_doctor",
         "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261207 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261207.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261208 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261208.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+      },
+      {
+        "code": "short_slate_third",
+        "severity": "warning",
+        "detail": "third: 5/6 posted for 20261208.",
+        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (90 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (91 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
-      "third: 7/6 posted",
       "trending: 6/6 posted"
     ],
     "deferred": false
@@ -208,329 +213,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-07T01:26:46+00:00",
-      "slug": "sports_payton_tolle_ruins_lineup",
-      "score": 53,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The line promises Tolle reading the Bruins lineup, but 22 of 24 seconds are the coach from behind and letterboxed game footage, and Tolle appears only at the very end.",
-      "auto_fails": [
-        "junk_imagery: hook@0.3-hook@2.2 and mid0 show a different man (coach in white shirt and tie, from behind) under the line 'Red Sox pitcher Payton Tolle reads the Bruins lineup'. mid2-mid4 are game action with no Tolle at all. Tolle only appears at mid5/payoff (~22s).",
-        "empty_void: mid2-mid4: the game footage is letterboxed between blurred bands about 120px tall at the top and about 100px at the bottom, so roughly a quarter of the frame is blur."
-      ],
-      "problems": [
-        "Hook (0-2.5s) shows a different man from behind, not Tolle, under a line that names Tolle.",
-        "mid2-mid4 are letterboxed game action with large blurred bands; the lineup reading is not shown.",
-        "The promised moment (Tolle reading names, the room reacting) gets only about 2s at the end, so a stranger cannot follow it before the clip ends."
-      ],
-      "fixes": [
-        "Trim the source to Tolle's lineup reading only and open on him mid-shout from the first frame.",
-        "Remove the letterboxed game footage, or crop it to full bleed if any is kept.",
-        "Put a punch-in and sound hit on the players' reaction to his reading so the moment lands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 72
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "The opening 2.5s show the back of a man in a white dress shirt, not Payton Tolle, while the line says Tolle is reading the lineup. Tolle does not appear until about 22s, after about 8s of letterboxed game footage.",
-        "root_cause": "The cut starts at the beginning of the team's 'Behind the B' episode (the coach's speech, then game action) instead of at Tolle's lineup reading. The promised moment is only the last couple of seconds.",
-        "repair_goal": "Cut straight to Tolle in the cap and Bruins jersey reading the lineup card from frame one (the mid5 / payoff footage). Drop the coach-from-behind opening and the letterboxed game action, so the whole clip is him reading names and the room reacting."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.002,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.002,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.002,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 22.46,
-        "duration_s": 24.04
-      },
-      "fingerprint": "?|empty_void+junk_imagery|junk_imagery"
-    },
-    {
-      "ts": "2026-12-07T11:42:38+00:00",
-      "slug": "sports_tom_brady_of_tom_brady",
-      "score": 87,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, real broadcast moment where Brady's comeback lands at the end. One caption overlap at the punchline is the only craft flaw.",
-      "auto_fails": [],
-      "problems": [
-        "mid4: two speech-caption groups overlap ('Y(SAVE THAT FOR S,') right on the punchline.",
-        "mid1/mid2: our hook line disappears during the full-frame sideline replay.",
-        "mid1/mid2: the replay shows Gronk on the sideline, not Brady. Without the audio, a stranger may not realise this is the Brady moaning clip."
-      ],
-      "fixes": [
-        "De-overlap the caption groups around 25s so one line shows at a time.",
-        "Keep the hook line on screen for the whole video, the replay included.",
-        "Optionally add a short context line over the replay, such as 'the clip FOX played', so the setup is clear."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 99
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 4,
-        "failure_class": "caption_overlap",
-        "visible_evidence": "At mid4 (t=25.2s) the word caption reads 'Y(SAVE THAT FOR S,': two caption groups are drawn on top of each other right at the punchline 'save that for your girlfriends'.",
-        "root_cause": "The speech-caption grouper let the next caption group start before the previous one cleared at a fast word boundary, so two groups render at once in the same slot.",
-        "repair_goal": "Show only one caption group at a time around 24.5-26s so the punchline 'SAVE THAT FOR YOUR GIRLFRIENDS' reads cleanly. Also keep our hook line on screen during the full-frame replay at mid1/mid2."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.264,
-        "effective_fps": 17.7,
-        "max_dup_run": 23,
-        "measured": true,
-        "frozen_ratio": 0.014,
-        "frozen_fps": 23.7,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 2.75,
-        "max_dup_at_s": 6.17,
-        "duration_s": 32.83
-      },
-      "fingerprint": "?|-|caption_overlap"
-    },
-    {
-      "ts": "2026-12-07T11:50:40+00:00",
-      "slug": "sports_kendrick_perkins__if_i_was_in",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The kiss line is shown and lands with laughter at about 11s, but the last 13 seconds tail off into plain analysis and the clip ends mid-thought.",
-      "auto_fails": [],
-      "problems": [
-        "After the peak line at mid2, the clip runs about 13s of talking-head analysis and ends mid-sentence ('HE'S LEADING THE').",
-        "In the split-screen hook frames, both caption lines sit over Perkins' face in the bottom panel.",
-        "The hook opens on the host asking a question with Perkins' eyes closed, so the first frame has no visible reaction."
-      ],
-      "fixes": [
-        "Cut the ending to about 2\u20133s after 'I'd kiss him dead in the mouth' and the host's laugh.",
-        "Move the caption stack lower, or tighten the bottom panel so the captions do not cover Perkins' face.",
-        "Consider a cold open on the kiss line before the setup question."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 80
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "seg1",
-        "index": 1,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "mid4/payoff@-0.4: after the kiss line peaks at mid2 (I'D KISS HIM, with Perkins and the host both laughing), the clip runs about 13 more seconds of steady close-up talk ('THAT LEAP THIS', 'HE'S LEADING THE') and ends mid-thought with Perkins looking down.",
-        "root_cause": "The cut is not trimmed around the peak. The emotional high comes at about 11s, and the clip tails off into general analysis with no button.",
-        "repair_goal": "End within about 2\u20133s after the 'I'd kiss him dead in the mouth' line and the host's laughter (around 14\u201316s), or end on a punchier sentence, so the clip finishes on the reaction instead of fading out."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.119,
-        "effective_fps": 21.2,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.005,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.003,
-        "judder_fps": 23.9,
-        "held_s": 0.58,
-        "max_dup_at_s": 16.42,
-        "duration_s": 26.75
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-07T11:54:02+00:00",
-      "slug": "sports_kendrick_perkins__if_i_was_in",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The real Perkins quote lands with a visible laugh at about 11s, but the opening spends its first seconds on the host's question and the clip trails off mid-sentence.",
-      "auto_fails": [],
-      "problems": [
-        "The hook (0\u20132.2s) is the host's setup question while Perkins sits with his eyes closed, so a stranger gets no reason to stay.",
-        "The payoff line lands about 11s in, then 15s of follow-up talk runs to the end, which finishes mid-thought on 'he's leading the\u2026'.",
-        "In the split-screen frames the caption stack sits across Perkins' face and mouth."
-      ],
-      "fixes": [
-        "Open on 'If I was in front of Wemby right now, I'd kiss him dead in the mouth' and the host's laugh.",
-        "Cut the tail after his explanation lands. End on a reaction, not mid-sentence.",
-        "Move the word captions and the hook line below Perkins' face in the split layout."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 80
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "From hook@0.3 to hook@2.2, the top half is a host asking 'YOU FEEL ABOUT\u2026 HIM BEING SO\u2026 WILLINGLY TO JUST', while Perkins sits below with his eyes closed and his face behind the caption stack. The 'kiss him dead in the mouth' payoff does not come until about 11s (mid2).",
-        "root_cause": "The cut opens on the host's slow setup question instead of Perkins' outrageous line, so the first two seconds show a question rather than a reaction.",
-        "repair_goal": "Start the cut on Perkins delivering 'I'd kiss him dead in the mouth' with the host laughing (around mid2), or trim the question to under 1s. Then end on his laugh or reaction rather than mid-sentence ('HE'S LEADING THE\u2026')."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.12,
-        "effective_fps": 21.1,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.005,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.003,
-        "judder_fps": 23.9,
-        "held_s": 0.58,
-        "max_dup_at_s": 16.42,
-        "duration_s": 26.75
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
-    {
-      "ts": "2026-12-07T11:57:28+00:00",
-      "slug": "sports_kendrick_perkins__if_i_was_in",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The real moment is there: Perkins says 'I'd kiss him' and the host laughs. But it opens on a slow setup question with our text covering his face, and it ends on generic stat praise instead of the punchline.",
-      "auto_fails": [],
-      "problems": [
-        "The hook (0-2.5s) is the host's question, 'How do you feel about him', not the shocking line, so a stranger has no reason to stay.",
-        "In the split-screen frames (hook@0.3, mid2, mid3), the caption word and our line sit over Perkins's face.",
-        "The 'I'd kiss him dead in the mouth' line lands around 10s, and the last ~12s ('dominating the rim', 'the points in') trail off with no punchline at the end.",
-        "In mid1 the crop shoves Perkins to the left edge of the frame."
-      ],
-      "fixes": [
-        "Open on the kiss line, or flash-forward to it, then cut back for context.",
-        "Put our hook line in the black gap between the panels, or lower down, so the speaker's face is never covered.",
-        "Trim the clip to end on the host's laugh after 'I'd kiss him' instead of on the stat rundown.",
-        "Recentre the single-shot crop on Perkins's face."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 72
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook_text_over_speaker",
-        "visible_evidence": "From hook@0.3 to hook@2.2 the top half shows the host asking 'HOW DO YOU / FEEL ABOUT HIM'. In the bottom half, Perkins's face is covered by the caption word and our two-line hook, so the eyes and mouth of the person the video is about are hidden behind text.",
-        "root_cause": "The clip opens on the setup question instead of the punchline, and our hook line is placed at a fixed Y on the half of the frame that holds the speaker's face.",
-        "repair_goal": "Open on, or flash-forward to, the 'I'd kiss him dead in the mouth' line, with Perkins full frame and the host laughing. Move our line into the gap between the panels, or under his chin, so his face stays clear."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.107,
-        "effective_fps": 21.4,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.009,
-        "frozen_fps": 23.8,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.003,
-        "judder_fps": 23.9,
-        "held_s": 0.58,
-        "max_dup_at_s": 16.58,
-        "duration_s": 24.08
-      },
-      "fingerprint": "?|-|weak_hook_text_over_speaker"
-    },
     {
       "ts": "2026-12-07T12:03:40+00:00",
       "slug": "sports_kendrick_perkins__if_i_was_in",
@@ -4148,6 +3830,318 @@
         "duration_s": 21.54
       },
       "fingerprint": "?|-|slow_hook_late_payoff"
+    },
+    {
+      "ts": "2026-12-09T12:47:10+00:00",
+      "slug": "sports_lebron_james__was_visibly",
+      "score": 14,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 0,
+        "data_demo": 0,
+        "mascot": 0,
+        "craft": 0,
+        "pace": 0,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.08s of 56.21s (~2.2s frozen)",
+      "auto_fails": [
+        "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.08s of 56.21s (~2.2s frozen)"
+      ],
+      "problems": [
+        "max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.08s of 56.21s (~2.2s frozen)"
+      ],
+      "fixes": [
+        "raise real motion per output frame (see temporal thresholds)"
+      ],
+      "motion": {
+        "longest_static_s": 1.33,
+        "static_at_s": 22.67,
+        "dark_fraction": 0.0,
+        "sampled": 169
+      },
+      "judge": "code-temporal-pregate",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "temporal_gate"
+      ],
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.271,
+        "effective_fps": 17.5,
+        "max_dup_run": 52,
+        "measured": true,
+        "frozen_ratio": 0.05,
+        "frozen_fps": 22.8,
+        "max_frozen_run": 52,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 12.71,
+        "max_dup_at_s": 22.08,
+        "duration_s": 56.21
+      },
+      "fingerprint": "?|temporal_gate|-"
+    },
+    {
+      "ts": "2026-12-09T13:05:25+00:00",
+      "slug": "sports_don_zimmer_ges_at_pedro",
+      "score": 70,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, famous moment, but the clip opens on the aftermath and crops the actual takedown into a blurry close-up where Zimmer is barely in frame, so the promised moment never cleanly lands.",
+      "auto_fails": [
+        "junk_imagery: mid5 (t=28.19s) and payoff@-1.8 (t=28.39s): the actual throw-down is a blurry, over-zoomed crop on Pedro; Zimmer is only a dark blob at the bottom-left edge, half out of frame, in the one moment the title promises."
+      ],
+      "problems": [
+        "The hook opens on the aftermath (Zimmer already down, tiny at left in hook@0.3), not the charge.",
+        "The takedown at mid5 and payoff@-1.8 is a grainy punch-in on Pedro; Zimmer is a dark blob at the frame edge.",
+        "The final frame is #34's back walking away, not the result of the takedown.",
+        "The source is a low-res re-upload carrying another channel's burned-in captions."
+      ],
+      "fixes": [
+        "Start on Zimmer's charge in the first second, with a crop that holds both men.",
+        "Frame the throw-down wide enough that Pedro and Zimmer are both fully visible; drop the blurry zoom.",
+        "End on Zimmer hitting the ground or the instant reaction, not on #34.",
+        "Pull a cleaner broadcast source without someone else's captions."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 91
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 10,
+        "failure_class": "crop_cuts_subject",
+        "visible_evidence": "At mid5 and payoff@-1.8 the takedown is a grainy, heavily punched-in frame on Pedro's torso with Zimmer reduced to a dark smear at the bottom-left. The last frame (payoff@-0.4) is the back of #34 walking away, so the 'thrown to the ground' moment never reads.",
+        "root_cause": "The vertical crop and zoom track the red jacket instead of the two-person contact. The clip also opens on the aftermath (Zimmer already on the ground, small, at hook@0.3) instead of the charge, and the source is a low-res re-upload that already has its own burned-in captions.",
+        "repair_goal": "Recut so the opening seconds show Zimmer charging in a crop wide enough to hold both men. Land the payoff on the throw-down framed with Pedro AND Zimmer fully in shot, without a blurry punch-in. End on Zimmer on the ground, not on #34's back. Prefer a cleaner source without someone else's burned cap"
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.001,
+        "effective_fps": 24.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.001,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 30.08,
+        "duration_s": 30.17
+      },
+      "fingerprint": "?|junk_imagery|crop_cuts_subject"
+    },
+    {
+      "ts": "2026-12-09T13:07:51+00:00",
+      "slug": "sports_wayne_rooney__the_current",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, funny moment: Rooney is fed one bad United result after another and ends in a laughing facepalm. The framing is a little loose.",
+      "auto_fails": [],
+      "problems": [
+        "hook@1.5: the informant's back dominates the frame and Rooney is pushed to the left edge",
+        "Thin blurred letterbox bands above and below the footage in every frame",
+        "The Coventry win the title mentions is only implied ('PLUS SIDE WE' at mid4); a viewer never clearly hears it"
+      ],
+      "fixes": [
+        "Crop to fill the frame height and keep Rooney centred with face tracking",
+        "Keep the word caption for the Coventry line on screen long enough to read so the 'only good news' beat lands"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 48
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid0",
+        "index": 4,
+        "failure_class": "framing",
+        "visible_evidence": "In hook@1.5 the informant's back and shoulder fill most of the frame while Rooney is pushed to the left edge. Thin blurred letterbox bands waste the top and bottom throughout.",
+        "root_cause": "A static centre crop of 16:9 footage, with a blurred-fill pad instead of a fill-height crop.",
+        "repair_goal": "Fill the height of the frame with a face-tracked crop that keeps Rooney centred, and cut to the informant only when he speaks. Remove the blurred letterbox bands."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.029,
+        "effective_fps": 23.3,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 9.92,
+        "duration_s": 16.08
+      },
+      "fingerprint": "?|-|framing"
+    },
+    {
+      "ts": "2026-12-09T13:34:22+00:00",
+      "slug": "sports_payton_tolle_ruins_lineup",
+      "score": 79,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The locker-room hype energy is real and well framed, but the game-footage insert in the middle and a stranger's 'who is Payton Tolle?' gap blunt the payoff.",
+      "auto_fails": [],
+      "problems": [
+        "mid2 and mid3 cut to letterboxed Islanders game footage, which breaks the lineup moment and contradicts the 'vs Red Wings' context.",
+        "Nothing tells a stranger who Payton Tolle is (a Red Sox pitcher guest-reading for the Bruins), so the reason it's a moment is unclear.",
+        "The ending (payoff@-0.4) is a mid-motion swing with no clear final crescendo or crowd-roar beat."
+      ],
+      "fixes": [
+        "Cut the game-footage insert and keep the clip on Tolle and the players' reactions.",
+        "Rewrite the line to give context, e.g. 'Red Sox pitcher Payton Tolle reads the Bruins lineup \ud83d\udd25'.",
+        "End on the loudest shout and the players' cheer, with a punch-in."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 51
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid2",
+        "index": 6,
+        "failure_class": "off_story_insert",
+        "visible_evidence": "mid2 and mid3 cut away from Tolle to letterboxed game footage of the Bruins against the Islanders (#15 Clutterbuck, goalie #30), with our line gone. It interrupts the lineup-reading moment, and the opponent does not match the Red Wings claim.",
+        "root_cause": "The source edit inserts game highlights in the middle of the speech, and the cut keeps them, which breaks the single-moment hype arc.",
+        "repair_goal": "Trim or replace the game-footage insert (about 6.5 to 11s) so the clip stays on Tolle reading names to the players and ends on the biggest roar. Alternatively, drop the 'vs Red Wings' claim so nothing contradicts the footage."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 17.08
+      },
+      "fingerprint": "?|-|off_story_insert"
+    },
+    {
+      "ts": "2026-12-09T13:37:34+00:00",
+      "slug": "sports_payton_tolle_ruins_lineup",
+      "score": 83,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A fun, real moment that matches the line: a Red Sox pitcher hypes the Bruins locker room, but the ending is a blurry crop rather than the room erupting.",
+      "auto_fails": [],
+      "problems": [
+        "The payoff frame is a blurry mid-turn shot with his face cut by the right edge and no clear eruption to end on.",
+        "The mid2 and mid3 game cutaways interrupt the locker-room moment, and nothing explains them.",
+        "The title promises 'the room erupts', but no sampled frame shows a full-room eruption."
+      ],
+      "fixes": [
+        "End the cut on the loudest player reaction after the final name, with Tolle fully in frame.",
+        "Drop the game cutaways or keep them under a second.",
+        "Reframe the last seconds on the speaker's face instead of a passing shoulder."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 51
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 11,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "payoff@-0.4 is a blurry mid-turn shot. Tolle's face is cut by the right edge and the source watermark is cropped to 'hind the'. There is no final lineup line or room eruption to end on.",
+        "root_cause": "The cut ends on a transition frame of him walking off instead of on the loudest room reaction. The mid2 and mid3 game cutaways also break the locker-room moment, and their meaning is unclear without context.",
+        "repair_goal": "End on the biggest crowd and player eruption after his last name call, framed with his face fully in the shot. Trim or shorten the mid-clip game cutaways so the locker-room energy builds to that ending."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 17.08
+      },
+      "fingerprint": "?|-|weak_payoff"
     }
   ],
   "showrunner_recurrence": {
@@ -4155,20 +4149,15 @@
       "count": 11,
       "days": [
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-09"
       ]
     },
     "?|-|weak_hook": {
-      "count": 7,
+      "count": 6,
       "days": [
         "2026-12-07",
         "2026-12-08"
-      ]
-    },
-    "?|empty_void+junk_imagery|junk_imagery": {
-      "count": 2,
-      "days": [
-        "2026-12-07"
       ]
     },
     "?|empty_void+junk_imagery|crop_misses_subject": {
@@ -4197,25 +4186,26 @@
         "2026-12-08"
       ]
     },
+    "?|junk_imagery|crop_cuts_subject": {
+      "count": 2,
+      "days": [
+        "2026-12-08",
+        "2026-12-09"
+      ]
+    },
     "?|-|slow_open": {
       "count": 2,
       "days": [
         "2026-12-08"
       ]
     },
-    "?|-|caption_overlap": {
-      "count": 1,
-      "days": [
-        "2026-12-07"
-      ]
-    },
-    "?|-|weak_hook_text_over_speaker": {
-      "count": 1,
-      "days": [
-        "2026-12-07"
-      ]
-    },
     "?|-|slow_open_and_trailing_end": {
+      "count": 1,
+      "days": [
+        "2026-12-07"
+      ]
+    },
+    "?|empty_void+junk_imagery|junk_imagery": {
       "count": 1,
       "days": [
         "2026-12-07"
@@ -4365,12 +4355,6 @@
         "2026-12-08"
       ]
     },
-    "?|junk_imagery|crop_cuts_subject": {
-      "count": 1,
-      "days": [
-        "2026-12-08"
-      ]
-    },
     "?|dead_air+empty_void+junk_imagery+unreadable|dead_air": {
       "count": 1,
       "days": [
@@ -4382,11 +4366,29 @@
       "days": [
         "2026-12-08"
       ]
+    },
+    "?|temporal_gate|-": {
+      "count": 1,
+      "days": [
+        "2026-12-09"
+      ]
+    },
+    "?|-|framing": {
+      "count": 1,
+      "days": [
+        "2026-12-09"
+      ]
+    },
+    "?|-|off_story_insert": {
+      "count": 1,
+      "days": [
+        "2026-12-09"
+      ]
     }
   },
   "recent_commits": [
-    "3d34c78 2026-12-08 sports: 2026-12-08 posted log + verdicts [skip ci]",
-    "32c8e81 2026-12-08 trending: posted wayne_rooney_is_crowned_king_of_the_jung [skip ci]"
+    "915a0c0 2026-12-09 claim: mailbox verdicts 2026-12-09T17:10Z [skip ci]",
+    "820155d 2026-12-09 third: analytics [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4404,10 +4406,11 @@
         "2026-12-05": 6,
         "2026-12-06": 6,
         "2026-12-07": 6,
-        "2026-12-08": 6
+        "2026-12-08": 6,
+        "2026-12-09": 2
       },
-      "total_posted": 650,
-      "attempted": 650,
+      "total_posted": 652,
+      "attempted": 652,
       "rejected_or_pending": 0
     },
     "explainer": {
@@ -4427,7 +4430,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-24": 6,
         "2026-11-25": 6,
         "2026-11-26": 4,
         "2026-11-27": 6,
@@ -4442,11 +4444,12 @@
         "2026-12-06": 6,
         "2026-12-07": 7,
         "2026-12-08": 5,
-        "2026-12-09": 3
+        "2026-12-09": 5,
+        "2026-12-10": 4
       },
-      "total_posted": 681,
-      "attempted": 1771,
-      "rejected_or_pending": 1090
+      "total_posted": 687,
+      "attempted": 1790,
+      "rejected_or_pending": 1103
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4491,40 +4494,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 149,
+      "videos": 153,
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.67,
-          "views": 739
+          "vph": 1.58,
+          "views": 741
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 1.52,
+          "vph": 1.23,
           "views": 172
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.57,
-          "views": 62
+          "vph": 0.56,
+          "views": 76
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.55,
-          "views": 113
+          "vph": 0.49,
+          "views": 114
         },
         {
           "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will ",
-          "vph": 0.45,
-          "views": 9
+          "vph": 0.47,
+          "views": 22
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261205/brief.json",
       "retro/20261206/brief.json",
-      "retro/20261207/brief.json"
+      "retro/20261207/brief.json",
+      "retro/20261208/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
