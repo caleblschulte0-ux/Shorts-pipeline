@@ -237,7 +237,18 @@ def shack(name, p, yaw, w=1.4, d=1.2, h=0.9, wall="#E8C77A", seed=0, roof=True):
     for x in (0.12 * w, 0.34 * w):
         LK.box(f"{name} shutter", (x, -d / 2 - 0.042, 0.6), (0.2, 0.03, 0.26), shut, bev=0.005, parent=root)
     sheet = None
-    if roof:
+    if roof == "pitched":                                         # a red tin roof on a ridge: two corrugated slopes, gable ends, one piece
+        zm = FX.ph_mat("corrugated_iron_02", scale=0.5, tint="#B8402E", name="red tin roof", rough=0.45)
+        sheet = _E(f"{name} zinc roof", parent=root, loc=(0, 0, h)); sheet.matrix_parent_inverse.identity()
+        rise = 0.34; half = d / 2 + 0.14; slope = math.hypot(half, rise); ang = math.atan2(rise, half)
+        for sg in (-1, 1):
+            o = LK.box(f"{name} zinc roof slope", (0, sg * half / 2, rise / 2 + 0.02), (w + 0.24, slope, 0.025), zm, bev=0.004, parent=sheet)
+            o.rotation_euler = (-sg * ang, 0, 0)
+        gm = _mat(f"gable {wall}", wall, rough=0.8)
+        for sx in (-1, 1):
+            g = LK.box(f"{name} zinc roof gable", (sx * (w / 2 - 0.02), 0, rise * 0.34), (0.05, d * 0.7, rise * 0.66), gm, bev=0.003, parent=sheet)
+        LK.box(f"{name} zinc roof ridge", (0, 0, rise + 0.03), (w + 0.26, 0.07, 0.03), _mat("ridge cap", "#8A2E22", rough=0.5), bev=0.006, parent=sheet)
+    elif roof:
         zm = FX.ph_mat("corrugated_iron_02", scale=0.5, tint="#C2C6C8", name="zinc roof", rough=0.4)
         sheet = LK.box(f"{name} zinc roof", (0, 0, h + 0.09), (w + 0.26, d + 0.3, 0.03), zm, bev=0.004, parent=root)
         sheet.rotation_euler = (RAD(-12), 0, 0)
@@ -357,39 +368,91 @@ def plane_window(s, name, c, r, flashes=(), roll=(0.56, 0.9)):
     return root, view
 
 
+def p3_plane(name, L=5.0):
+    """a four-engine hurricane hunter turboprop: a white-over-grey fuselage with a dark nose radome and cockpit
+    windows, straight high wings with four engines and spinning propellers, a tall tail with the red stripe. Built
+    about its middle, nose along +X, wings along Y. Returns (root, props)"""
+    root = _E(name); r = L * 0.075
+    wt = _mat("p3 white", "#ECEDEF", rough=0.4, metal=0.2); gr = _mat("p3 grey", "#8C939B", rough=0.45, metal=0.3)
+    dk = _mat("p3 dark", "#1E2226", rough=0.4); rd = _mat("p3 red", "#C8281E", rough=0.45); gl = _mat("p3 glass", "#26323C", rough=0.1, metal=0.3)
+    LK.capsule(name + " fuselage", (-L * 0.42, 0, 0), (L * 0.42, 0, 0), r, wt, parent=root, seg=24)
+    LK.capsule(name + " belly", (-L * 0.38, 0, -r * 0.35), (L * 0.36, 0, -r * 0.35), r * 0.78, gr, parent=root, seg=20)
+    LK.sph(name + " radome", (L * 0.47, 0, -r * 0.1), r * 0.62, dk, scale=(1.4, 1, 0.95), parent=root, seg=20, ring=12)
+    for sy in (-1, 1): LK.box(name + " cockpit window", (L * 0.4, sy * r * 0.55, r * 0.45), (r * 0.5, 0.02, r * 0.28), gl, bev=0.01, parent=root)
+    for k in range(7):
+        for sy in (-1, 1): LK.sph(name + " window", (L * (0.25 - 0.08 * k), sy * r * 0.97, r * 0.25), r * 0.1, gl, parent=root, seg=10, ring=6)
+    LK.box(name + " wing", (L * 0.02, 0, r * 0.85), (L * 0.13, L * 1.2, r * 0.18), wt, bev=0.02, parent=root)
+    props = []
+    for sy in (-0.42, -0.22, 0.22, 0.42):
+        LK.capsule(name + " engine", (L * 0.0, sy * L, r * 0.75), (L * 0.16, sy * L, r * 0.75), r * 0.28, gr, parent=root, seg=14)
+        pv = _E(name + " prop hub", parent=root, loc=(L * 0.17, sy * L, r * 0.75))
+        LK.sph(name + " spinner", (0, 0, 0), r * 0.14, dk, parent=pv, seg=10, ring=6)
+        for j in range(4):
+            bp = _E(name + " blade pivot", parent=pv); bp.rotation_euler = (RAD(90 * j), 0, 0)
+            LK.box(name + " blade", (0, 0, r * 0.45), (0.03, r * 0.12, r * 0.9), dk, bev=0.0, parent=bp)
+        props.append(pv)
+    LK.box(name + " tail fin", (-L * 0.4, 0, r * 1.5), (L * 0.15, 0.06, r * 2.2), wt, bev=0.02, parent=root)
+    LK.box(name + " tail stripe", (-L * 0.4, 0, r * 1.9), (L * 0.152, 0.065, r * 0.35), rd, bev=0.0, parent=root)
+    LK.box(name + " tailplane", (-L * 0.42, 0, r * 0.4), (L * 0.1, L * 0.42, r * 0.12), wt, bev=0.01, parent=root)
+    LK.box(name + " cheatline", (0, 0, r * 0.05), (L * 0.8, r * 2.02, r * 0.1), rd, bev=0.0, parent=root)
+    return root, props
+
+
 def shot1():
-    """inside the hurricane plane: a grey metal cabin with round windows full of storm cloud, a crew member in a flight
-    suit at the radar console, and on the wall the big wind gauge. He presses the launch button; the sensor drops down
-    its tube; the gauge needle whips round into the red as lightning flashes in the windows, and the cabin lurches,
-    throwing the crew's cups and clipboard off the console"""
+    """inside the hurricane plane: a grey metal cabin with a crew member at the radar console and a wide window. Out of
+    the window, in the storm's dark eyewall with rain streaming past, the other hurricane hunter flies alongside. Lightning;
+    the wall dial whips round to 252; then the gust hits: out of the window the other plane is flung over on its back and
+    thrown down and away like a toy, the cabin lurches, the cups and the clipboard leap off the sill and he is thrown
+    off his feet"""
     s = D.Shot(globals(), "hurricane_plane_cabin_storm")
     room = s.room(floor="metal_plate_02", wall="painted_plaster_wall", tint="#A9AEB3", w=(-1.6, 2.6), d=(-3.6, 1.9), h=1.75, window=None,
                   sky="heavy", sun_az=-150, lamp=110.0, trim="#6E7378", floor_tile=0.8)
-    s.hero(u=0.24, height=0.36, face_v=0.5, cam_h=0.9, yaw=22)
-    by = 1.9                                                       # the back wall
-    yaw_w = 0.0
-    # the ribbed cabin: frames arching up the walls and over, and a cable tray
+    s.hero(u=0.22, height=0.34, face_v=0.5, cam_h=0.9, yaw=24)
+    by = 1.9; wm = FX.ph_mat("painted_plaster_wall", scale=1.4, tint="#A9AEB3", name="room wall painted_plaster_wall #A9AEB3", paint=True)
+    for o in list(bpy.data.objects):
+        if o.name.startswith("room wall back"): bpy.data.objects.remove(o, do_unlink=True)
+    a_, b_ = wall_pt(s, 0.36, 0.6, by).x, wall_pt(s, 0.96, 0.6, by).x; z0, z1 = 0.5, 1.45; x0, x1 = -1.6, 2.6; th = 0.08; yb = by + th / 2
+    for n, loc, size in (("l", ((x0 + a_) / 2, yb, 0.875), (a_ - x0, th, 1.75)), ("r", ((b_ + x1) / 2, yb, 0.875), (x1 - b_, th, 1.75)),
+                         ("sill", ((a_ + b_) / 2, yb, z0 / 2), (b_ - a_, th, z0)), ("head", ((a_ + b_) / 2, yb, (z1 + 1.75) / 2), (b_ - a_, th, 1.75 - z1))):
+        K.box("room wall back " + n, loc, size, wm)
+    fr = _mat("window frame", "#5E6368", rough=0.4, metal=0.5)
+    for n, loc, size in (("l", (a_, by - 0.02, (z0 + z1) / 2), (0.06, 0.12, z1 - z0)), ("r", (b_, by - 0.02, (z0 + z1) / 2), (0.06, 0.12, z1 - z0)),
+                         ("t", ((a_ + b_) / 2, by - 0.02, z1), (b_ - a_ + 0.06, 0.12, 0.06)), ("m", ((a_ + b_) / 2, by - 0.02, (z0 + z1) / 2), (0.05, 0.1, z1 - z0))):
+        LK.box("cabin window frame " + n, loc, size, fr, bev=0.008)
+    sill = LK.box("window sill ledge", ((a_ + b_) / 2, by - 0.16, z0 - 0.02), (b_ - a_ + 0.1, 0.3, 0.04), fr, bev=0.008)
+    # outside: the eyewall, rain, and the other plane
+    cw = cloud_mat("eyewall cloud", light="#5A626C", dark="#1A1E24", eye=0.0, spiral=0.8)
+    for k, (dx, dz, sc_) in enumerate(((-6.0, 2.0, (14, 6, 9)), (9.0, -1.0, (16, 6, 8)), (2.0, 9.0, (30, 8, 6)), (0.0, -7.0, (30, 8, 5)))):
+        LK.sph(f"eyewall cloud {k}", ((a_ + b_) / 2 + dx, by + 30.0, 1.0 + dz), 1.0, cw, scale=sc_, seg=32, ring=16).visible_shadow = False
+    pl, props = p3_plane("hunter plane", L=5.0)
+    P0 = Vector(((a_ + b_) / 2 + 0.3, by + 10.0, 1.3))
+    for pv in props: _lin_keys(pv, "rotation_euler", lambda t: Euler((40.0 * t, 0, 0)), s, step=1)
+    def fly(t):
+        x = max(0.0, (t - s.T(0.56)) / max(1e-6, s.T(0.95) - s.T(0.56))); e = min(1.0, x)
+        bob = Vector((0, 0, 0.15 * math.sin(2.2 * t)))
+        return P0 + bob + Vector((-4.0 * e * e, 2.0 * e, -3.0 * e + 1.0 * math.sin(math.pi * e)))
+    def tumble(t):
+        x = max(0.0, min(1.0, (t - s.T(0.56)) / max(1e-6, s.T(0.95) - s.T(0.56))))
+        return Euler((RAD(4 * math.sin(1.7 * t)) + RAD(230) * (x ** 1.4), RAD(-35) * x, RAD(200) + RAD(70) * x * x))
+    _lin_keys(pl, "location", fly, s, step=1); _lin_keys(pl, "rotation_euler", tumble, s, step=1)
+    s._caused = getattr(s, "_caused", set()) | {pl.name}
+    for k, t in enumerate((0.18, 0.55, 0.78)):
+        s.flash(((a_ + b_) / 2 + 2.0 * k - 2.0, by + 22.0, 5.0), t, power=40000.0, col=(0.85, 0.9, 1.0), dur=0.3, r=4.0, name=f"lightning {k}")
+    # the ribbed cabin, its ceiling
     rib = _mat("cabin rib", "#7E848A", rough=0.45, metal=0.6)
-    for k in range(5):
-        x = -1.2 + 0.95 * k
+    for k, x in enumerate((-1.2, -0.3, a_ - 0.08, b_ + 0.08)):
         LK.box(f"cabin rib {k}", (x, by - 0.05, 0.875), (0.06, 0.1, 1.75), rib, bev=0.01)
-    LK.box("cable tray", (0.5, by - 0.12, 1.62), (4.2, 0.12, 0.06), _mat("cable tray", "#3A3E44", rough=0.6), bev=0.01)
-    # the big window: the hurricane's wall and the plane's wing, rolling over in the lurch
-    wp = wall_pt(s, 0.5, 0.62, by - 0.03)
-    win, view = plane_window(s, "plane window", wp, 0.36, flashes=(0.1, 0.56, 0.8), roll=(0.55, 0.95))
-    # overhead: stowage bins and ducting fill the cabin's ceiling, grab straps hang and swing in the lurch
     bin_m = _mat("stowage bin", "#C9CCCF", rough=0.5); duct = _mat("duct silver", "#A4A9AE", rough=0.35, metal=0.7)
-    LK.box("stowage bins", (0.5, by - 0.26, 1.6), (4.2, 0.46, 0.3), bin_m, bev=0.02)
-    for k in range(6): LK.box(f"bin seam {k}", (-1.3 + 0.75 * k, by - 0.495, 1.6), (0.015, 0.01, 0.28), _mat("bin seam", "#7A7F85", rough=0.5), bev=0.0)
-    for k in range(5): LK.box(f"bin latch {k}", (-0.95 + 0.75 * k, by - 0.5, 1.5), (0.08, 0.012, 0.03), _mat("bin latch", "#2B2E33", rough=0.4), bev=0.004)
+    LK.box("stowage bins", (0.5, by - 0.26, 1.62), (4.2, 0.46, 0.26), bin_m, bev=0.02)
+    for k in range(5): LK.box(f"bin latch {k}", (-0.95 + 0.75 * k, by - 0.5, 1.53), (0.08, 0.012, 0.03), _mat("bin latch", "#2B2E33", rough=0.4), bev=0.004)
     LK.cyl("ceiling duct", (0.5, by - 0.9, 1.68), 0.07, 4.2, duct, rot=(0, RAD(90), 0), v=16)
-    for k, x in enumerate((0.35, 1.25)):
+    for k, x in enumerate((0.45, 1.3)):
         sw = _E(f"grab strap pivot {k}", loc=(x, by - 0.9, 1.62))
         LK.box(f"grab strap {k}", (0, 0, -0.14), (0.035, 0.012, 0.28), _mat("strap yellow", "#D8A42A", rough=0.7), bev=0.003, parent=sw)
         LK.cyl(f"grab handle {k}", (0, 0, -0.3), 0.012, 0.11, _mat("strap handle", "#22252A", rough=0.5), rot=(0, RAD(90), 0), v=8, parent=sw)
         _lin_keys(sw, "rotation_euler", lambda t, k=k: Euler((0, RAD(30) * math.exp(-1.6 * max(0.0, t - s.T(0.56))) * math.sin(7 * max(0.0, t - s.T(0.56)) + k) * (t > s.T(0.56)), 0)), s, step=1)
         s._caused = getattr(s, "_caused", set()) | {sw.name}
-    # the radar console along the back wall, the crew member at it, the loose things on it
+    # the radar console and the crew member at it, left
     cm = FX.ph_mat("metal_plate_02", scale=0.5, tint="#5C6168", name="console metal")
     cx0 = -1.3
     LK.box("radar console", (cx0 + 0.6, by - 0.32, 0.38), (1.3, 0.5, 0.76), cm, bev=0.015)
@@ -398,77 +461,37 @@ def shot1():
         LK.box(f"radar screen {j}", (cx0 + 0.3 + 0.6 * j, by - 0.1, 1.0), (0.46, 0.04, 0.34), scr, bev=0.01)
         LK.box(f"screen bezel {j}", (cx0 + 0.3 + 0.6 * j, by - 0.08, 1.0), (0.52, 0.03, 0.4), _mat("bezel", "#1E2125", rough=0.4), bev=0.01)
     crew = person("flight crew", "#5E6A4A", pants="#5E6A4A", h=1.22); crew.location = (cx0 + 0.95, by - 0.82, 0.0); crew.rotation_euler = (0, 0, RAD(160))
-    loose = []
-    cup_m = _mat("cup white", "#ECEAE4", rough=0.4)
-    shelf_m = _mat("shelf grey", "#4A4F56", rough=0.5, metal=0.4)
-    sh0 = Vector((1.65, by - 0.28, 0.0))
-    LK.box("crew shelf", (sh0.x, sh0.y, 0.36), (0.75, 0.42, 0.72), cm, bev=0.012)
-    for j, (dx, kind) in enumerate(((-0.3, "cup"), (-0.05, "cup"), (0.22, "clip"))):
-        p = Vector((sh0.x + dx, sh0.y - 0.05, 0.72))
+    # the wind dial under the window: it whips round to the record
+    gc = Vector(((a_ + b_) / 2 + 0.45, by - 0.06, 0.27))
+    g, needle, reading = dial(s, "wind gauge", gc, 0.24, 0.0, 0.3, 0.52)
+    s.appear(reading, 0.5)
+    # the loose things on the sill: they leap off in the lurch
+    loose = []; cup_m = _mat("cup white", "#ECEAE4", rough=0.4)
+    for j, (dx, kind) in enumerate(((-0.55, "cup"), (-0.3, "cup"), (0.2, "clip"))):
+        p = Vector(((a_ + b_) / 2 + dx, by - 0.18, z0))
         if kind == "cup": o = LK.cyl(f"loose cup {j}", (p.x, p.y, p.z + 0.06), 0.045, 0.12, cup_m, v=20)
         else: o = s.model("clipboard", at=(p.x, p.y, p.z + 0.005), yaw=20, scale=1.3, name="loose clipboard")
         loose.append((o, p))
-    # the cabin's kit: equipment racks with dials and lamps, an oxygen bottle, cables
-    rack_m = _mat("rack black", "#22252A", rough=0.5); led = _mat("rack led", "#3CFF7A", rough=0.3, emit=4.0); amber = _mat("rack amber", "#FFB02A", rough=0.3, emit=4.0)
-    rnd0 = random.Random(2)
-    for k, x in enumerate((2.3,)):
-        LK.box(f"equipment rack {k}", (x, by - 0.2, 0.75), (0.5, 0.36, 1.5), rack_m, bev=0.01)
-        for j in range(6):
-            LK.box(f"rack unit {k}{j}", (x, by - 0.39, 0.2 + 0.22 * j), (0.44, 0.02, 0.16), _mat("rack face", "#3A3E45", rough=0.4), bev=0.004)
-            for q in range(3):
-                LK.sph(f"rack lamp {k}{j}{q}", (x - 0.15 + 0.1 * q, by - 0.405, 0.24 + 0.22 * j), 0.012, led if rnd0.random() < 0.6 else amber, seg=8, ring=6)
-    LK.cyl("oxygen bottle", (2.45, by - 0.65, 0.4), 0.09, 0.8, _mat("oxygen green", "#2F6B3E", rough=0.4), v=20)
-    for k in range(4):
-        LK.cyl(f"cable run {k}", (0.5, by - 0.06, 1.45 - 0.05 * k), 0.012, 4.0, _mat("cable", "#1A1A1A", rough=0.6), rot=(0, RAD(90), 0), v=8)
-    # the launch panel at his hand and the sensor tube beside it
-    hp = s.hand_point("R", (0.5, 0.9, -0.42), 0.0)
-    pb = Vector((hp.x, hp.y, 0)); top = hp.z - 0.035
-    LK.box("launch panel", (pb.x, pb.y, top / 2), (0.12, 0.12, top), cm, bev=0.01)
-    LK.box("launch pad", (pb.x, pb.y, top + 0.012), (0.14, 0.14, 0.024), _mat("pad black", "#1C1D20", rough=0.4), bev=0.006)
-    btn = LK.cyl("launch button", (pb.x, pb.y, top + 0.034), 0.035, 0.022, _mat("button red", "#D2302A", rough=0.35, emit=0.8), v=20)
-    tp = s.at(0.05, 2.3)
-    tube_m = _mat("tube steel", "#9AA0A6", rough=0.3, metal=0.9)
-    LK.cyl("launch tube", (tp.x, tp.y, 0.55), 0.07, 1.1, tube_m, v=24)
-    LK.cyl("launch tube collar", (tp.x, tp.y, 1.08), 0.09, 0.05, _mat("collar yellow", "#E0B22A", rough=0.4), v=24)
-    sonde = _E("dropsonde", loc=(tp.x, tp.y, 1.22))
-    LK.cyl("dropsonde body", (0, 0, 0), 0.05, 0.26, _mat("sonde white", "#F0EFEA", rough=0.4), v=20, parent=sonde)
-    LK.cyl("dropsonde chute pack", (0, 0, 0.15), 0.052, 0.05, _mat("sonde orange", "#E2641E", rough=0.6), v=20, parent=sonde)
-    s.move(sonde, [(0.0, tuple(sonde.location), None), (0.33, tuple(sonde.location), None), (0.42, (tp.x, tp.y, 0.3), None)], ease=False, by="machine")
-    s.appear(sonde, 0.42, show=False)
-    # the gauge on the back wall: it whips round into the red
-    gc = wall_pt(s, 0.84, 0.6, by - 0.06)
-    g, needle, reading = dial(s, "wind gauge", gc, 0.3, yaw_w, 0.36, 0.56)
-    # the wall is riveted panels with placards and an extinguisher
-    pan = _mat("wall panel", "#9DA2A7", rough=0.5, metal=0.3); riv = _mat("rivet", "#6A6F74", rough=0.4, metal=0.7)
-    for k, (u, v, w_, h_) in enumerate(((0.3, 0.42, 0.5, 0.4), (0.7, 0.78, 0.4, 0.25), (0.98, 0.7, 0.4, 0.5))):
-        q = wall_pt(s, u, v, by - 0.03); LK.box(f"wall panel {k}", tuple(q), (w_, 0.02, h_), pan, bev=0.006)
-        for j in range(4): LK.sph(f"wall rivet {k}{j}", (q.x + (w_ / 2 - 0.03) * (1 if j % 2 else -1), q.y - 0.012, q.z + (h_ / 2 - 0.03) * (1 if j < 2 else -1)), 0.008, riv, seg=8, ring=6)
-    q = wall_pt(s, 0.3, 0.42, by - 0.05); LK.text("wall placard", "DROP ZONE", (q.x, q.y - 0.01, q.z), 0.06, (RAD(90), 0, 0), _mat("placard ink", "#C8281E", rough=0.5))
-    q = wall_pt(s, 0.98, 0.42, by - 0.05); LK.cyl("fire extinguisher", (q.x, q.y - 0.08, q.z), 0.06, 0.36, _mat("extinguisher red", "#C02A20", rough=0.35), v=16)
-    s.appear(reading, 0.54)
-    # the lurch: lamp flicker, the lens jolts, the cups and the clipboard leap off the console and crash down
     lamp = room["lamp"]; ld = lamp.data; e0 = ld.energy
     for f in range(1, s.NF + 1):
         x = (f - 1) / D.FPS; dt = x - s.T(0.56)
         ld.energy = e0 * (1.0 if dt < 0 or dt > 0.9 else (0.6 if int(dt * 14) % 2 else 1.0)); ld.keyframe_insert("energy", frame=f)
-    s.shake(0.56, amp=0.045, dur=1.2); s.shake(0.8, amp=0.025, dur=0.6)
+    s.shake(0.56, amp=0.05, dur=1.2); s.shake(0.8, amp=0.03, dur=0.6)
     rnd = random.Random(4)
     for j, (o, p) in enumerate(loose):
-        up = Vector((p.x + rnd.uniform(-0.1, 0.1), p.y - 0.3, p.z + 0.62 + 0.1 * j))
-        hang = up + Vector((rnd.uniform(-0.08, 0.08), -0.08, 0.06))
-        end = Vector((p.x + rnd.uniform(-0.25, 0.15), p.y - 0.75 - 0.15 * j, 0.05))
+        up = Vector((p.x + rnd.uniform(-0.1, 0.1), p.y - 0.35, p.z + 0.55 + 0.1 * j))
+        hang = up + Vector((rnd.uniform(-0.08, 0.08), -0.1, 0.06))
+        end = Vector((p.x + rnd.uniform(-0.25, 0.15), p.y - 0.8 - 0.15 * j, 0.05))
         o0 = Vector(o.location); r1 = (rnd.uniform(-80, 80), rnd.uniform(-90, 90), 30)
         s.move(o, [(0.0, tuple(o0), None), (0.56, tuple(o0), None), (0.63, tuple(up), r1), (0.71, tuple(hang), (r1[0] + 60, r1[1] - 40, 50))], ease=True, by="slide")
         s.fall(o, hang, end, 0.71, 0.8, spin=(rnd.uniform(-200, 200), rnd.uniform(-200, 200), 40), bounce=0.04)
-    s.press(btn, [0.32], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.9)
-    pairs = ["loose cup", "loose clipboard", "radar console", "crew shelf", "room floor", "dropsonde", "launch tube", "launch tube collar", "plane window", "porthole",
-             "stowage bins", "bin seam", "bin latch", "ceiling duct", "grab strap", "grab handle", "cabin rib", "cable tray", "equipment rack", "rack unit", "rack lamp", "wind gauge", "wall panel", "wall rivet", "wall placard", "fire extinguisher"]
-    s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs) + ("launch button:launch pad", "launch pad:launch panel", "wind gauge:cabin rib", "cabin rib:wind gauge",
-                                                                  "porthole:cabin rib", "cabin rib:porthole", "flight crew:room floor", "flight crew:radar console")
-    s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.42, "look", g, 0.5), (0.44, "face", "surprised"), (0.57, "face", "alarmed"),
-           (0.64, "step", (0.02, -0.17), 1.0), (0.86, "look", "lens", 0.5), (0.88, "face", "worried")])
-    s.happens("inside a hurricane hunter plane in the storm, Data presses the red launch button, the white sensor drops down its tube, the big wind gauge on the wall whips round into the red to the record 252, lightning flashes in the round windows and the cabin lurches, throwing the cups and the clipboard off the console",
-              _meshes(btn) + _meshes(sonde) + _meshes(g) + [o for o, _ in loose], 0.2, 0.9, moves=[sonde] + [o for o, _ in loose])
+    pairs = ["loose cup", "loose clipboard", "radar console", "window sill ledge", "room floor", "cabin window frame", "room wall back", "stowage bins", "bin latch", "ceiling duct",
+             "grab strap", "grab handle", "cabin rib", "wind gauge", "eyewall cloud", "hunter plane"]
+    s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs) + ("flight crew:room floor", "flight crew:radar console")
+    s.act([(0.02, "look", pl), (0.04, "face", "worried"), (0.3, "look", g, 0.5), (0.32, "face", "surprised"), (0.5, "look", pl), (0.57, "face", "alarmed"),
+           (0.6, "step", (0.06, -0.19), 0.9), (0.88, "look", "lens"), (0.9, "face", "worried")])
+    s.happens("inside a hurricane hunter plane in the storm's eyewall: out of the wide cabin window the other hurricane hunter plane flies alongside in rain and lightning, the wind dial whips round to 252, then the gust hits and the plane out of the window is flung over on its back and thrown down and away like a toy, the cabin lurches, cups and a clipboard leap off the sill and Data is thrown off his feet",
+              _meshes(pl) + _meshes(g) + [o for o, _ in loose], 0.2, 0.95, moves=[pl] + [o for o, _ in loose])
     return s.done()
 
 
@@ -479,7 +502,7 @@ def shot2():
     tear off one after another and tumble through the air, the nearest one over his head as he ducks away"""
     s = D.Shot(globals(), "jamaica_black_river_landfall")
     s.sky("heavy", sun_az=-80, strength=0.9)
-    s.hero(u=0.2, height=0.34, face_v=0.46, cam_h=0.5, yaw=26)
+    s.hero(u=0.2, height=0.28, face_v=0.4, cam_h=1.7, yaw=26)
     rz = lambda x, y: 0.04 * FX.fbm(x * 0.5, y * 0.5, 3)
     s.ground("shore", area=(-40, 40, -6, 13), zfn=rz, step=0.3)
     s.ground("sand", area=(-60, 60, 12.5, 17), zfn=lambda x, y: -0.15 - 0.03 * (y - 12.5), step=0.4)
@@ -491,11 +514,14 @@ def shot2():
     for k, dep in enumerate((2.4, 5.2, 9.0)):
         rain_sheet(s, f"rain sheet {k}", dep, tilt=26.0)
     # the houses, their roofs
-    walls = ("#E8C77A", "#7FB7A6", "#E59A7A", "#F1E2C0", "#9CC3E0", "#D9A3C0")
+    walls = ("#E8C77A", "#7FB7A6", "#E59A7A", "#F1E2C0", "#9CC3E0", "#D9A3C0", "#B9D98A", "#F0B07A")
     houses = []
-    for i, (u, dep) in enumerate(((0.47, 4.4), (0.83, 4.7), (0.28, 6.8), (0.64, 6.6), (0.98, 7.0), (0.47, 9.2))):
+    spots = ((0.42, 4.6), (0.75, 4.8), (1.05, 5.0), (0.24, 7.0), (0.56, 7.0), (0.88, 7.2), (0.4, 9.6), (0.7, 9.8))
+    for i, (u, dep) in enumerate(spots):
         p = s.at(u, dep); p.z = rz(p.x, p.y) - 0.02
-        houses.append(shack(f"shore house {i}", p, RAD(-14 + 7 * i), w=1.25, wall=walls[i], seed=i))
+        houses.append(shack(f"shore house {i}", p, RAD(-14 + 5 * i), w=1.2, wall=walls[i], seed=i, roof="pitched"))
+    SURVIVOR = 7
+    rank = {i: r for r, i in enumerate(sorted((i for i in range(len(spots)) if i != SURVIVOR), key=lambda i: spots[i][0]))}
     palms = []
     for k, (u, dep, h) in enumerate(((1.02, 3.6, 2.4), (0.9, 10.5, 2.8), (0.16, 11.0, 2.6), (0.55, 12.5, 3.0))):
         p = s.at(u, dep); p.z = rz(p.x, p.y)
@@ -505,14 +531,14 @@ def shot2():
     rnd = random.Random(7); flying = []
     lft = Vector((-s.rt.x, -s.rt.y, 0)).normalized(); fwd = Vector((s.fw.x, s.fw.y, 0)).normalized()
     for i, (hr, sh) in enumerate(houses):
-        if sh is None: continue
+        if sh is None or i == SURVIVOR: continue
         bpy.context.view_layer.update()
         w0 = sh.matrix_world.translation.copy(); e0 = sh.matrix_world.to_euler()
         sh.parent = None; sh.location = w0; sh.rotation_euler = e0
-        t0 = 0.1 + 0.06 * [1, 3, 0, 2, 4, 5][i]
+        t0 = 0.06 + 0.07 * rank[i]
         far = 9.0 + 2.0 * i
         peel = [(t0 + 0.05, w0 + Vector((0, 0, 0.14)), (-38, 4, 0)), (t0 + 0.1, w0 + Vector((0, 0, 0.55)) + lft * 0.3, (-95, 14, 10))]   # it PEELS: the far edge lifts on the near one, stands up, then goes
-        if i == 0:                                                # the nearest flies over him, toward the lens, left
+        if i == 0:                                                # the nearest flies right over his head, toward the lens, left
             pts = [(t0 + 0.18, Vector(s.at(0.3, 2.2, 2.0)), None), (t0 + 0.26, Vector(s.at(-0.1, 1.6, 2.4)), None), (t0 + 0.34, Vector(s.at(-0.8, 1.6, 2.2)), None)]
         else:
             pts = [(t0 + 0.2, w0 + Vector((0, 0, 2.6)) + lft * (far * 0.45) - fwd * 0.8, None), (t0 + 0.34, w0 + Vector((0, 0, 3.4)) + lft * far - fwd * 1.5, None)]
@@ -526,7 +552,7 @@ def shot2():
         s.move(sh, keys, ease=False, by="wind"); flying.append(sh)
         s.appear(sh, pts[-1][0] + 0.01, show=False)
     # the town's sign, bottom right by the lens: BLACK RIVER on a green board that flaps on one bolt in the wind
-    sp = s.at(0.72, 2.0); sp.z = rz(sp.x, sp.y)
+    sp = s.at(0.76, 1.9); sp.z = rz(sp.x, sp.y)
     sign_m = _mat("sign green", "#1F4A32", rough=0.7); post_m = _mat("sign post", "#5A4632", rough=0.85)
     for k, du in enumerate((-0.42, 0.42)):
         q = sp + s.rt * du; LK.box(f"town sign post {k}", (q.x, q.y, 0.25), (0.07, 0.07, 0.5), post_m, bev=0.008)
@@ -536,13 +562,38 @@ def shot2():
     LK.text("town sign words", "BLACK RIVER", (-0.42, -0.068, 0.0), 0.12, (RAD(90), 0, 0), _mat("sign white", "#F2F2EC", rough=0.5, emit=0.3), parent=hinge)
     _lin_keys(hinge, "rotation_euler", lambda t: Euler((RAD(4) * math.sin(5 * t), RAD(-9 - 7 * min(1.0, t / max(1e-6, s.T(0.3)))) + RAD(5) * math.sin(13 * t + 1), math.atan2(s.rt.y, s.rt.x))), s, step=1)
     s._caused = getattr(s, "_caused", set()) | {hinge.name}
+    # Jamaica's flag on a short pole by the lens, whipping in the gale: green, black, a gold cross
+    fpp = s.at(0.97, 3.2); fpp.z = rz(fpp.x, fpp.y)
+    LK.cyl("flag pole", (fpp.x, fpp.y, 0.7), 0.02, 1.4, _mat("flag pole", "#D8D8D2", rough=0.4, metal=0.5), v=10)
+    fl = _E("jamaica flag", loc=(fpp.x, fpp.y, 1.25))
+    FW, FH = 0.5, 0.25
+    def tri(name, pts, m):
+        me = bpy.data.meshes.new(name); me.from_pydata([(x, 0.0, z) for x, z in pts], [], [list(range(len(pts)))]); me.update()
+        o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m); _P(o, fl); return o
+    gm = _mat("jam green", "#009B3A", rough=0.8); bm = _mat("jam black", "#111111", rough=0.8); ym = _mat("jam gold", "#FED100", rough=0.7)
+    tri("jamaica flag green top", [(0.02, FH / 2), (FW, FH / 2), (FW / 2 + 0.01, 0.0)], gm)
+    tri("jamaica flag green bottom", [(0.02, -FH / 2), (FW / 2 + 0.01, 0.0), (FW, -FH / 2)], gm)
+    tri("jamaica flag black left", [(0.02, FH / 2), (FW / 2 + 0.01, 0.0), (0.02, -FH / 2)], bm)
+    tri("jamaica flag black right", [(FW, FH / 2), (FW, -FH / 2), (FW / 2 + 0.01, 0.0)], bm)
+    for sg in (-1, 1):
+        x_ = LK.box("jamaica flag cross", (FW / 2 + 0.01, -0.002, 0.0), (math.hypot(FW, FH), 0.003, 0.04), ym, bev=0.0, parent=fl)
+        x_.rotation_euler = (0, sg * math.atan2(FH, FW), 0)
+    _lin_keys(fl, "rotation_euler", lambda t: Euler((RAD(6) * math.sin(9 * t), 0, math.atan2(-s.rt.y, -s.rt.x) + RAD(25) * math.sin(6.5 * t) + RAD(10) * math.sin(15 * t + 1))), s, step=1)
+    s._caused = getattr(s, "_caused", set()) | {fl.name}
+    # wreckage blowing through the sky: planks and fronds tumbling across
+    pk = FX.ph_mat("weathered_planks", scale=0.4, name="blown plank")
+    for k, (t0, v0, v1, dep) in enumerate(((0.12, 0.84, 0.74, 6.0), (0.34, 0.9, 0.78, 8.0), (0.5, 0.8, 0.86, 5.0), (0.66, 0.88, 0.7, 7.0))):
+        o = LK.box(f"blown plank {k}", (0, 0, 0), (0.7, 0.1, 0.03), pk, bev=0.004)
+        a_ = s.air(1.15, v0, dep); b_ = s.air(-0.2, v1, dep)
+        s.move(o, [(0.0, tuple(a_), (0, 0, 0)), (t0, tuple(a_), (0, 0, 0)), (t0 + 0.3, tuple(b_), (rnd.uniform(300, 600), rnd.uniform(-200, 200), rnd.uniform(100, 300)))], ease=False, by="wind")
+        s.appear(o, t0); s.appear(o, t0 + 0.3, show=False)
     s.shake(0.3, amp=0.02, dur=1.4)
     for k, t in enumerate((0.05, 0.3, 0.62)):
         s.flash(s.at(0.55 + 0.2 * k, 40.0, 14.0), t, power=60000.0, col=(0.85, 0.9, 1.0), dur=0.3, r=6.0, name=f"lightning {k}")
     s.glow(s.at(0.1, 1.2, 1.2), power=25.0, col=(0.8, 0.85, 1.0), r=0.5, name="storm fill")
     for k, (u, dep, t) in enumerate(((0.55, 5.5, 0.28), (0.8, 7.0, 0.32), (1.0, 6.3, 0.42))):
         s.dust(s.at(u, dep, 0.9), t, w=1.8, h=1.0, dur=1.4, col=(0.78, 0.8, 0.82), dens=0.8, seed=k)
-    pairs = ["zinc roof", "shore house", "palm", "shore ground", "sand ground", "rain sheet", "storm sea", "town sign"]
+    pairs = ["zinc roof", "shore house", "palm", "shore ground", "sand ground", "rain sheet", "storm sea", "town sign", "flag pole", "jamaica flag", "blown plank"]
     s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs)
     s.act([(0.0, "face", "worried"), (0.02, "look", houses[0][0]), (0.04, "step", (0.06, -0.14), 0.9), (0.2, "look", flying[0]), (0.22, "face", "alarmed"),
            (0.42, "turn", -10, 0.6), (0.52, "look", flying[3] if len(flying) > 3 else houses[2][0]), (0.58, "face", "alarmed"), (0.82, "look", "lens"), (0.84, "face", "sad")])
@@ -604,61 +655,59 @@ def shot3():
         LK.cyl("anemometer arm", (0.08 * math.cos(a), 0.08 * math.sin(a), 0), 0.006, 0.16, steel, rot=(0, RAD(90), a), v=6, parent=cups)
         LK.sph("anemometer cup", (0.16 * math.cos(a), 0.16 * math.sin(a), 0), 0.035, _mat("cup grey", "#E8E8E8", rough=0.4), parent=cups, seg=10, ring=6)
     _lin_keys(cups, "rotation_euler", lambda t: Euler((0, 0, 3.0 * t + 6.0 * max(0.0, t - s.T(0.3)) ** 2)), s, step=2)
-    # the day board beside him: a big flip sign on its post reading DAY 1; he presses its button and a day later
-    # the flap drops over it: DAY 2
-    hp0 = s.hand_point("R", (0.62, 0.8, -0.4), 0.2)
-    fh3 = Vector((s.fw.x, s.fw.y, 0)).normalized(); q = s.at(0.66, (Vector(hp0) - s.C).dot(fh3) + 0.7)
-    yaw_b = math.atan2(s.rt.y, s.rt.x)
-    board_m = _mat("day board white", "#F4F2EA", rough=0.5); frame_m = _mat("day board frame", "#26292E", rough=0.4, metal=0.5)
-    ink = _mat("day ink", "#16181B", rough=0.5); red = _mat("day red", "#C8281E", rough=0.5)
-    LK.box("day board post", (q.x, q.y, 0.53), (0.07, 0.07, 1.06), steel, bev=0.008)
-    LK.box("day board foot", (q.x, q.y, 0.02), (0.3, 0.3, 0.04), steel, bev=0.008)
-    brd = _E("day board", loc=(q.x, q.y, 1.24)); brd.rotation_euler = (0, 0, yaw_b)
-    BW, BH = 0.5, 0.36
-    LK.box("day board frame", (0, 0.0, 0), (BW + 0.06, 0.05, BH + 0.06), frame_m, bev=0.01, parent=brd)
-    LK.box("day board face", (0, -0.027, 0), (BW, 0.006, BH), board_m, bev=0.0, parent=brd)
-    LK.text("day board day 1", "DAY 1", (0, -0.032, -0.02), 0.13, (RAD(90), 0, 0), ink, extrude=0.004, parent=brd)
-    LK.box("day board top", (0, -0.031, BH / 2 - 0.05), (BW, 0.004, 0.07), red, bev=0.0, parent=brd)
-    fl = _E("day board flap hinge", parent=brd, loc=(0, -0.05, BH / 2 + 0.005)); fl.rotation_euler = (RAD(92), 0, 0)
-    LK.box("day board flap", (0, 0, -BH / 2), (BW, 0.008, BH), board_m, bev=0.0, parent=fl)
-    LK.box("day board flap top", (0, -0.005, -0.05), (BW, 0.004, 0.07), red, bev=0.0, parent=fl)
-    LK.text("day board day 2", "DAY 2", (0, -0.006, -BH / 2 - 0.02), 0.13, (RAD(90), 0, 0), red, extrude=0.004, parent=fl)
-    fl0 = tuple(fl.location)
-    s.move(fl, [(0.0, fl0, (92, 0, 0)), (0.78, fl0, (92, 0, 0)), (0.86, fl0, (-4, 0, 0)), (0.9, fl0, (2, 0, 0)), (1.0, fl0, (0, 0, 0))], ease=True, by="machine")
-    # the button box on the post at his hand: he presses it and the clock runs
-    LK.box("day board button box", (hp0.x, hp0.y, hp0.z - 0.08), (0.12, 0.12, 0.12), frame_m, bev=0.01)
-    btn = LK.cyl("day board button", (hp0.x, hp0.y, hp0.z - 0.08 + 0.06 + 0.011), 0.035, 0.022, _mat("button green", "#2AA84A", rough=0.35, emit=0.8), v=20)
-    arm = Vector(q) - Vector((hp0.x, hp0.y, 0))
-    LK.box("day board button arm", ((q.x + hp0.x) / 2, (q.y + hp0.y) / 2, hp0.z - 0.08), (arm.length, 0.04, 0.04), steel, bev=0.004,
-           ).rotation_euler = (0, 0, math.atan2(arm.y, arm.x))
-    s.press(btn, [0.3], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.9)
-    # the storm on the sea far below: a loose swirl that spins up into a monster
-    c = s.at(0.62, 140.0, SEA + 1.0)
-    st = storm("hurricane melissa", c, 1.0, 1.0, mat=cloud_mat("storm cloud", light="#F2F3F4", dark="#6A717A", eye=0.07))
-    def grow(t):
-        x = max(0.0, min(1.0, (t - s.T(0.3)) / (s.T(0.86) - s.T(0.3)))); e = x * x * (3 - 2 * x)
-        return Vector((12 + 58 * e, 12 + 58 * e, 3 + 22 * e))
-    _lin_keys(st, "scale", grow, s, step=2)
-    _lin_keys(st, "location", lambda t: Vector(c) + Vector((0, 0, 0.62 * grow(t).x)), s, step=2)     # the eye stays above the sea as it grows
-    s._caused = getattr(s, "_caused", set()) | {st.name}
-    def spin(t):
-        x = max(0.0, min(1.0, (t - s.T(0.3)) / (s.T(0.86) - s.T(0.3))))
-        return Euler((0, 0, -(0.1 * t + 2.2 * (x ** 2) * s.T(0.86))))
-    st.rotation_euler = (RAD(55), 0, 0)                                  # its face tipped up toward the lens, so the spiral and the eye read
-    _lin_keys(st.children[0], "rotation_euler", spin, s, step=2)
-    weak = label(s, "storm tag weak", "WEAK", 0.66, 0.53, depth=40.0, frac=0.05)
-    cat5 = label(s, "storm tag cat 5", "CAT 5", 0.3, 0.92, depth=40.0, frac=0.075, col="#FFD23A")
-    for o in weak: s.appear(o, 0.55, show=False)
-    for o in cat5: s.appear(o, 0.84)
-    s.touch = ("tower leg:tower deck", "tower deck:tower leg",
-               "rail post:deck rail", "deck rail:rail post", "rail post:deck rail low", "deck rail low:rail post", "rail post:tower deck", "rail post:deck rail back", "deck rail back:rail post",
-               "deck rail:deck rail back", "deck rail back:deck rail", "deck rail low:deck rail back", "tower brace:tower leg", "tower leg:tower brace", "tower leg:open sea", "open sea:tower leg",
-               "weather mast:tower deck", "anemometer arm:weather mast", "anemometer cup:anemometer arm", "anemometer arm:anemometer cup", "anemometer arm:anemometer arm", "weather mast:anemometer arm",
-               ) + tuple(f"{x}:{y}" for x in ("day board", "tower deck", "deck rail", "rail post") for y in ("day board", "tower deck", "deck rail", "rail post"))
-    s.act([(0.05, "look", btn), (0.08, "face", "determined"), (0.42, "look", st), (0.44, "face", "surprised"), (0.6, "face", "alarmed"),
-           (0.64, "step", (0.04, -0.16), 0.9), (0.8, "look", brd), (0.9, "look", "lens"), (0.92, "face", "worried")])
-    s.happens("on the top deck of an offshore weather tower high over a calm sunny sea, Data presses the button on a big DAY 1 board; far below a small loose swirl of cloud tagged WEAK spins faster and faster and swells into a vast hurricane with a clear eye, tagged CAT 5, and he stumbles back as the board flips to DAY 2",
-              _meshes(btn) + _meshes(st) + _meshes(fl), 0.25, 0.95, moves=[fl])
+    # the weather radar on its stand at his side: on its screen the storm swells from a loose green blob to a tight
+    # red-and-purple spiral with a clear eye while the clock in its corner runs from 0h to 24h
+    yaw_c = math.atan2(s.rt.y, s.rt.x); fh = Vector((s.fw.x, s.fw.y, 0)).normalized()
+    hp0 = s.hand_point("R", "out", 0.0); dD = (Vector(hp0) - s.C).dot(fh)
+    q = s.at(0.64, dD + 1.0)
+    SW, SH = 1.0, 0.76; zc = 1.2
+    LK.box("radar stand", (q.x, q.y, (zc - SH / 2) / 2), (0.08, 0.08, zc - SH / 2), steel, bev=0.008)
+    LK.box("radar foot", (q.x, q.y, 0.02), (0.5, 0.36, 0.04), steel, bev=0.008)
+    scr = _E("radar screen", loc=(q.x, q.y, zc)); scr.rotation_euler = (RAD(90), 0, yaw_c)
+    LK.box("radar case", (0, 0, -0.04), (SW + 0.1, SH + 0.1, 0.08), _mat("radar case", "#2A2D32", rough=0.4, metal=0.5), bev=0.015, parent=scr)
+    LK.box("radar glass", (0, 0, 0.002), (SW, SH, 0.004), _mat("radar black", "#04140C", rough=0.3, emit=0.6), bev=0.0, parent=scr)
+    grid = _mat("radar grid", "#1E7A44", rough=0.4, emit=1.2)
+    for k, rr in enumerate((0.12, 0.24, 0.36)):
+        for j in range(36):
+            a = 2 * math.pi * j / 36
+            LK.box(f"radar ring {k}", (0.02 + rr * math.cos(a), -0.04 + rr * math.sin(a), 0.006), (0.012, 0.004, 0.002), grid, bev=0.0, parent=scr).rotation_euler = (0, 0, a)
+    LK.box("radar cross h", (0.02, -0.04, 0.0055), (0.8, 0.004, 0.002), grid, bev=0.0, parent=scr)
+    LK.box("radar cross v", (0.02, -0.04, 0.0055), (0.004, 0.76, 0.002), grid, bev=0.0, parent=scr)
+    sm = cloud_mat("radar storm", light="#4CD964", dark="#0E3A1C", eye=0.12, spiral=3.0, emit=2.2, back="#04140C")
+    ramp = [n for n in sm.node_tree.nodes if n.type == 'VALTORGB'][0]
+    for t, lc, dc in ((0.0, "#4CD964", "#0E3A1C"), (0.3, "#4CD964", "#0E3A1C"), (0.6, "#FFB020", "#7A2A10"), (0.85, "#FF3B30", "#5A1E8C"), (1.0, "#FF3B30", "#5A1E8C")):
+        f = D._F(s.T(t)); E = ramp.color_ramp.elements
+        E[0].color = (*K.lin(dc), 1); E[1].color = (*K.lin(lc), 1)
+        for e in (E[0], E[1]): e.keyframe_insert("color", frame=f)
+    piv = _E("radar storm pivot", parent=scr, loc=(0.02, -0.04, 0.009))
+    disc = LK.cyl("radar storm", (0, 0, 0), 1.0, 0.002, sm, v=48, parent=piv)
+    _key(piv, "scale", [(0.0, (0.1, 0.1, 1)), (0.28, (0.1, 0.1, 1)), (0.5, (0.2, 0.2, 1)), (0.7, (0.3, 0.3, 1)), (0.86, (0.37, 0.37, 1)), (1.0, (0.37, 0.37, 1))], s)
+    _lin_keys(disc, "rotation_euler", lambda t: Euler((0, 0, -0.4 * t - 3.0 * max(0.0, t - s.T(0.28)) ** 1.5)), s, step=2)
+    s._caused = getattr(s, "_caused", set()) | {piv.name, disc.name}
+    for j in range(24):                                                     # where it started: a faint ring at its first size
+        a = 2 * math.pi * j / 24
+        LK.box("radar start ring", (0.02 + 0.1 * math.cos(a), -0.04 + 0.1 * math.sin(a), 0.012), (0.018, 0.005, 0.002), _mat("start ring", "#CFEFD8", rough=0.4, emit=1.5), bev=0.0, parent=scr).rotation_euler = (0, 0, a)
+    ink = _mat("tag ink", "#111111", rough=0.5)
+    def tag(name, word, x, y, w, bg, t0, t1):
+        root = _E(name, parent=scr, loc=(x, y, 0.016))
+        LK.box(name + " card", (0, 0, 0), (w, 0.085, 0.004), _mat(name + " bg", bg, rough=0.5, emit=0.8), bev=0.0, parent=root)
+        LK.text(name + " word", word, (0, 0, 0.004), 0.06, (0, 0, 0), ink, extrude=0.001, parent=root)
+        if t0 > 0: s.appear(root, t0)
+        if t1 < 1: s.appear(root, t1, show=False)
+    tag("radar tag weak", "TROPICAL STORM", 0.02, -0.2, 0.52, "#F4F4F0", 0.0, 0.6)
+    tag("radar tag cat5", "CAT 5", 0.02, -0.33, 0.22, "#F2C230", 0.62, 1.0)
+    for k, (word, t0, t1) in enumerate((("0h", 0.0, 0.36), ("6h", 0.36, 0.52), ("12h", 0.52, 0.7), ("24h", 0.7, 1.0))):
+        root = _E(f"radar clock {k}", parent=scr, loc=(SW / 2 - 0.16, SH / 2 - 0.09, 0.016))
+        LK.text(f"radar clock {k} word", word, (0, 0, 0), 0.085, (0, 0, 0), _mat("clock amber", "#FFC34A", rough=0.5, emit=2.0), extrude=0.001, parent=root)
+        if t0 > 0: s.appear(root, t0)
+        if t1 < 1: s.appear(root, t1, show=False)
+    s.glow(tuple(Vector((q.x, q.y, zc)) - fh * 0.6), power=12.0, col=(0.4, 1.0, 0.6), r=0.3, keys=[(0.0, 1.0), (0.6, 1.0), (0.86, 0.0), (1.0, 0.0)], name="screen light green")
+    s.glow(tuple(Vector((q.x, q.y, zc)) - fh * 0.6), power=12.0, col=(1.0, 0.3, 0.3), r=0.3, keys=[(0.0, 0.0), (0.6, 0.0), (0.86, 1.0), (1.0, 1.0)], name="screen light red")
+    s.touch = tuple(f"{x}:{y}" for x in ("tower", "rail", "deck rail", "weather mast", "anemometer", "radar") for y in ("tower", "rail", "deck rail", "weather mast", "anemometer", "radar"))
+    s.act([(0.02, "look", scr), (0.04, "step", (0.08, -0.06), 0.9), (0.06, "face", "determined"), (0.4, "face", "surprised"), (0.56, "face", "alarmed"),
+           (0.62, "step", (-0.02, -0.16), 0.9), (0.84, "look", "lens"), (0.86, "face", "worried")])
+    s.happens("on the deck of an offshore weather tower, Data watches the weather radar on its stand: the storm on its screen swells from a loose green TROPICAL STORM to a tight red-and-purple spiral with a clear eye, CAT 5, while its clock runs from 0h to 24h, and he backs away",
+              _meshes(scr), 0.25, 0.95, moves=[piv])
     return s.done()
 
 
@@ -701,68 +750,58 @@ def deep_mat(name="hot deep water"):
 
 
 def shot4():
-    """night on a wooden dock over a dark sea that glows orange-hot under its surface; above, the storm's spiral wall
-    of cloud turns, lit by lightning. He lowers a long thermometer into the water; its red shoots up the tube; steam
-    pours off the hot sea and is sucked up in a spinning column into the storm, which swells and turns faster"""
+    """night, the sea cut open like a tank: he stands on the stone ledge at the waterline; below him the whole lower
+    frame is the sea's cross-section, glowing orange under the surface and red layer under layer far down. He pushes a
+    big thermometer down through the layers; its red shoots up; beyond him the hot water pours up off the sea in
+    orange columns into the dark storm overhead, which swells as it drinks"""
     s = D.Shot(globals(), "warm_sea_pump_dock_night")
     s.sky("night", sun_az=-120)
-    s.hero(u=0.26, height=0.25, face_v=0.74, cam_h=0.45, yaw=24)
-    s.act([(0.0, "step", (0.07, -0.16), 0.9)])
-    dk = FX.ph_mat("wood_floor_deck", scale=0.8, tint="#8A7A68", name="dock deck"); pm = _mat("dock pile", "#3E3226", rough=0.85)
-    hp = s.hand_point("R", (0.4, 0.95, -0.45), 0.2)
-    edge_x = hp.x - 0.1                                                     # the deck stops just short of where the thermometer goes in
-    LK.box("dock deck", ((edge_x - 4.0) / 2, -0.6, -0.04), (edge_x + 4.0, 6.0, 0.08), dk, bev=0.01)
-    for y in (0.6, 2.2): LK.cyl("dock pile", (edge_x - 0.12, y, -0.5), 0.09, 1.2, pm, v=14)
-    # a dock lantern on its post behind him lights him; the hot sea lights him from below
-    lp = Vector((edge_x - 0.9, 0.9, 0.0))
-    LK.cyl("lantern post", (lp.x, lp.y, 0.6), 0.04, 1.2, pm, v=12)
-    s.model("Lantern_01", at=(lp.x, lp.y - 0.06, 1.2), scale=1.2, name="dock lantern")
-    s.glow((lp.x, lp.y - 0.25, 1.25), power=90.0, col=(1.0, 0.76, 0.5), r=0.15, name="lantern light")
-    s.glow(tuple(s.C + s.fw * 0.7 + s.up * 0.35 - s.rt * 0.3), power=45.0, col=(0.9, 0.93, 1.0), r=0.6, name="key on him")
-    s.glow((hp.x + 0.3, hp.y - 0.6, -0.1), power=30.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.2), (0.3, 0.3), (0.55, 1.0), (1.0, 1.0)], r=0.3, name="sea glow on him")
-    # the sea, hot under its surface
-    fh0 = Vector((s.fw.x, s.fw.y, 0)).normalized(); dth0 = (Vector(hp) - s.C).dot(fh0); y_cut = (s.C + fh0 * (dth0 + 0.16)).y
-    sea = FX.water(area=(-200, 200, y_cut + 0.05, 260), z=-0.42, col="#1A2226", wave=0.5, drift=(0.25, 0.1), name="hot sea")
+    s.hero(u=0.3, height=0.24, face_v=0.76, cam_h=-0.25, yaw=22)
+    s.act([(0.0, "step", (0.1, -0.14), 0.8)])
+    WL = -0.08                                                              # the waterline, just under his ledge
+    fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yaw_c = math.atan2(s.rt.y, s.rt.x)
+    hp = s.hand_point("R", (0.75, 0.6, -0.55), 0.3)
+    dth = (Vector(hp) - s.C).dot(fh); cut = s.C + fh * (dth + 0.07); cut.z = 0
+    led = LK.box("stone ledge", (cut.x + fh.x * 1.6, cut.y + fh.y * 1.6, -0.06), (6.0, 3.0, 0.12), _mat("ledge stone", "#77726A", rough=0.9), bev=0.01)
+    led.rotation_euler = (0, 0, yaw_c)
+    # the sea's cross-section: the whole lower frame
+    slab = LK.box("hot sea cutaway", (cut.x + fh.x * 4.0, cut.y + fh.y * 4.0, WL - 1.6), (40.0, 8.0, 3.2), deep_mat(), bev=0.0)
+    slab.rotation_euler = (0, 0, yaw_c); slab.visible_shadow = False
+    sl = LK.box("hot sea surface line", (cut.x - fh.x * 0.01, cut.y - fh.y * 0.01, WL), (40.0, 0.02, 0.03), _mat("surface line", "#FFE2A8", rough=0.3, emit=3.0), bev=0.0)
+    sl.rotation_euler = slab.rotation_euler
+    rnd = random.Random(3)
+    for k in range(14):                                                     # rising bubbles of hot water in the cut
+        q = cut - fh * 0.02 + Vector((s.rt.x, s.rt.y, 0)).normalized() * rnd.uniform(-1.6, 2.4); z0 = WL - rnd.uniform(0.6, 2.6)
+        b = LK.sph(f"hot bubble {k}", (q.x, q.y, z0), rnd.uniform(0.015, 0.035), _mat("bubble", "#FFD9A0", rough=0.2, emit=1.5), seg=10, ring=6)
+        s.move(b, [(0.0, (q.x, q.y, z0), None), (1.0, (q.x, q.y, min(WL - 0.03, z0 + rnd.uniform(0.8, 1.6))), None)], ease=False, by="water")
+    hot = label(s, "deep tag", "HOT ALL THE WAY DOWN", 0.55, 0.14, depth=dth + 0.02, frac=0.032, col="#FFF4E0")
+    # the sea beyond, glowing, and the storm drinking it
+    sea = FX.water(area=(-200, 200, (cut + fh * 8.0).y, 260), z=WL, col="#1A2226", wave=0.5, drift=(0.25, 0.1), name="hot sea")
     m = sea["mat"]; bsdf = m.node_tree.nodes["Principled BSDF"]
     if "Emission Color" in bsdf.inputs:
-        bsdf.inputs["Emission Color"].default_value = (1.0, 0.32, 0.06, 1)
-        es = bsdf.inputs["Emission Strength"]
-        for f in range(1, s.NF + 1):
-            x = (f - 1) / D.FPS; es.default_value = 0.05 + 0.5 * max(0.0, min(1.0, (x - s.T(0.2)) / max(1e-6, s.T(0.55) - s.T(0.2)))); es.keyframe_insert("default_value", frame=f)
-    for k, (u, dep) in enumerate(((0.6, 6.0), (0.85, 10.0), (0.4, 14.0))):
-        s.glow(s.at(u, dep, -0.2), power=260.0, col=(1.0, 0.38, 0.1), keys=[(0.0, 0.15), (0.2, 0.2), (0.55, 1.0), (1.0, 1.0)], r=2.0, name=f"sea heat glow {k}")
-    # the thermometer: lowered into the water, its red climbs
+        bsdf.inputs["Emission Color"].default_value = (1.0, 0.32, 0.06, 1); bsdf.inputs["Emission Strength"].default_value = 0.4
+    s.glow(tuple(s.C + s.fw * 0.7 + s.up * 0.5 - s.rt * 0.3), power=45.0, col=(0.9, 0.93, 1.0), r=0.6, name="key on him")
+    s.glow((hp.x, hp.y, WL + 0.3), power=25.0, col=(1.0, 0.45, 0.15), keys=[(0.0, 0.3), (0.3, 0.4), (0.5, 1.0), (1.0, 1.0)], r=0.3, name="sea glow on him")
     th, col = thermometer("sea thermometer", L=1.15)
-    th.location = s.hand_point("R", (0.35, 0.95, 0.05), 0.12)
-    s.handle(th, [(0.12, Vector(th.location)), (0.28, (0.4, 0.95, -0.45)), (1.0, (0.4, 0.95, -0.45))], side="R", back=None, both=False, under=0.0, lead=0.6)
-    # the sea cut open in front of him: below the surface it glows orange, then red, layer under layer, far down
-    fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); dth = (Vector(hp) - s.C).dot(fh)
-    cut = s.C + fh * (dth + 0.16); cut.z = 0
-    slab = LK.box("hot sea cutaway", (cut.x + fh.x * 3.0, cut.y + fh.y * 3.0, -0.43 - 0.9), (40.0, 6.0, 1.8), deep_mat(), bev=0.0)
-    slab.rotation_euler = (0, 0, math.atan2(s.rt.y, s.rt.x)); slab.visible_shadow = False
-    sl = LK.box("hot sea surface line", (cut.x, cut.y, -0.43), (40.0, 0.04, 0.025), _mat("surface line", "#FFE2A8", rough=0.3, emit=3.0), bev=0.0)
-    sl.rotation_euler = slab.rotation_euler
-    hot = label(s, "deep tag", "HOT, FAR DOWN", 0.74, 0.22, depth=dth + 0.12, frac=0.04, col="#FFF4E0")
-    for k, (u, dep) in enumerate(((0.55, 7.0), (0.92, 11.0))):
-        s.model("ocean_buoy", at=tuple(s.at(u, dep, -0.5)), scale=0.9, name=f"sea buoy {k}")
-    _key(col, "scale", [(0.0, (1, 1, 0.12)), (0.28, (1, 1, 0.12)), (0.5, (1, 1, 1.0)), (1.0, (1, 1, 1.02))], s)
-    # the storm above, and the steam it pulls off the sea
-    st = storm("hurricane melissa", s.at(0.62, 60.0, 14.0), 70.0, 10.0, mat=cloud_mat("storm cloud night", light="#8A6A5E", dark="#1E1A1C", eye=0.0, spiral=1.2))
-    st.scale = (1.0, 1.0, 1.0)
+    th.location = s.hand_point("R", (0.6, 0.6, 0.1), 0.12)
+    s.handle(th, [(0.12, Vector(th.location)), (0.3, (0.75, 0.6, -0.55)), (1.0, (0.75, 0.6, -0.55))], side="R", back=None, both=False, under=0.0, lead=0.6)
+    _key(col, "scale", [(0.0, (1, 1, 0.12)), (0.32, (1, 1, 0.12)), (0.52, (1, 1, 1.0)), (1.0, (1, 1, 1.02))], s)
+    st = storm("hurricane melissa", s.at(0.62, 60.0, 16.0), 70.0, 10.0, mat=cloud_mat("storm cloud night", light="#6E5A54", dark="#151214", eye=0.0, spiral=1.2))
     _lin_keys(st, "rotation_euler", lambda t: Euler((0, 0, -0.05 * t - 0.25 * max(0.0, t - s.T(0.4)) ** 2)), s, step=2)
-    _key(st, "scale", [(0.0, (0.8, 0.8, 0.8)), (0.35, (0.8, 0.8, 0.8)), (0.95, (1.5, 1.5, 2.0)), (1.0, (1.5, 1.5, 2.0))], s)
+    _key(st, "scale", [(0.0, (0.7, 0.7, 0.7)), (0.35, (0.7, 0.7, 0.7)), (0.95, (1.5, 1.5, 2.0)), (1.0, (1.5, 1.5, 2.0))], s)
     s._caused = getattr(s, "_caused", set()) | {st.name}
-    for k, (u, dep, w, h) in enumerate(((0.64, 8.0, 3.2, 14.0), (0.82, 12.0, 1.8, 9.0), (0.48, 14.0, 1.8, 9.0))):
-        p = s.at(u, dep, -0.42)
+    for k, (u, dep, w, h) in enumerate(((0.7, 14.0, 3.6, 20.0), (0.9, 18.0, 2.2, 14.0), (0.5, 20.0, 2.2, 14.0))):
+        p = s.at(u, dep, WL)
         FX.steam(base=tuple(p), w=w, h=h, keys=[(0.0, 0.0), (s.T(0.3 + 0.04 * k), 0.0), (s.T(0.5 + 0.04 * k), 1.0), (s.T(1.0), 1.0)],
-                 lean=(0.2, 0.4), dens=7.0 if k == 0 else 4.0, seed=k, name=f"sea steam {k}", col=(1.0, 0.62, 0.42))
+                 lean=(0.2, 0.4), dens=8.0 if k == 0 else 5.0, seed=k, name=f"sea steam {k}", col=(1.0, 0.55, 0.3))
+        s.glow(s.at(u, dep, WL + 0.5), power=600.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.2), (0.3, 0.3), (0.55, 1.0), (1.0, 1.0)], r=2.0, name=f"sea heat glow {k}")
     for k, t in enumerate((0.42, 0.66, 0.86)):
         s.flash(s.at(0.5 + 0.15 * k, 50.0, 12.0), t, power=90000.0, col=(0.8, 0.85, 1.0), dur=0.25, r=5.0, name=f"lightning {k}")
-    s.touch = ("sea thermometer:hot sea", "hot sea:sea thermometer", "dock pile:hot sea", "hot sea:dock pile", "dock pile:dock deck", "dock deck:dock pile") + tuple(
-        f"{x}:{y}" for x in ("hot sea cutaway", "hot sea surface line", "sea thermometer", "dock pile", "dock deck", "hot sea", "sea buoy") for y in ("hot sea cutaway", "hot sea surface line", "sea thermometer", "dock pile", "dock deck", "hot sea"))
-    s.act([(0.08, "look", Vector((hp.x, hp.y, -0.4))), (0.1, "face", "determined"), (0.44, "look", th), (0.46, "face", "surprised"),
-           (0.6, "look", s.at(0.62, 40.0, 10.0)), (0.62, "face", "worried"), (0.88, "look", "lens"), (0.9, "face", "worried")])
-    s.happens("at night on a wooden dock Data lowers a long thermometer into the dark sea, which glows orange-hot under its surface; the red in the thermometer shoots up the tube, steam pours off the hot water and is sucked up into the spinning storm overhead, which swells and turns faster",
+    nm = ("hot sea cutaway", "hot sea surface line", "sea thermometer", "stone ledge", "hot sea", "hot bubble")
+    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
+    s.act([(0.04, "look", Vector((hp.x, hp.y, WL - 0.3))), (0.06, "face", "determined"), (0.4, "look", Vector((hp.x, hp.y, WL - 0.6))), (0.42, "face", "surprised"),
+           (0.58, "look", s.at(0.7, 30.0, 8.0)), (0.6, "face", "worried"), (0.86, "look", "lens"), (0.88, "face", "worried")])
+    s.happens("at night the sea is cut open like a tank: Data, on the ledge at the waterline, pushes a big thermometer down into the water, which glows orange under the surface and red far down; the red shoots up the thermometer, and beyond him hot water pours up off the sea in orange columns into the dark storm overhead, which swells",
               _meshes(th) + _meshes(st), 0.12, 0.95, moves=[th])
     return s.done()
 
@@ -777,83 +816,85 @@ def flag(name, w=0.26, h=0.26):
     return root
 
 
+def storm_icon(name, r=0.1):
+    """a hurricane as a token: a thick disc of white-and-grey spiral cloud round a dark eye, faced to the lens"""
+    root = _E(name)
+    LK.cyl(name + " body", (0, 0, 0), r, 0.05, cloud_mat("icon cloud", light="#FFFFFF", dark="#5E6E80", eye=0.0, spiral=3.0), v=32, parent=root)
+    LK.cyl(name + " eye", (0, 0, 0.026), r * 0.16, 0.004, _mat("icon eye", "#1B2633", rough=0.6), v=20, parent=root)
+    return root
+
+
 def shot5():
-    """the morning after, on the broken concrete sea wall at the end of the wrecked street (two roofless houses behind,
-    torn zinc on the wall); the open sea fills the view, and the sky over it is split in two. Left, faded: 1970s, one
-    storm. Right, hot: NOW, and over a glowing orange sea the storms pop up one, two, three. He presses the button on the
-    storm siren at his side, its red lamp spins, and he turns to the lens: is your coast next?"""
+    """the morning after, on the broken sea wall with the town's intact houses down the shore behind: two tall glass
+    columns stand side by side, each over a basin of sea. The left, 1970S, over cool blue water, holds one storm. The
+    right, NOW, over red-hot water: two storms drop into it, then he lifts a third out of the hot basin at his side and
+    drops it in; the stack climbs to three times the other, and he turns to the lens: is your coast next?"""
     s = D.Shot(globals(), "roofless_street_after_morning")
     s.sky("sunset", sun_az=-60)
-    s.hero(u=0.42, height=0.3, face_v=0.36, cam_h=1.0, yaw=20)
+    s.hero(u=0.8, height=0.3, face_v=0.42, cam_h=1.0, yaw=-26)
     rz = lambda x, y: 0.03 * FX.fbm(x * 0.5, y * 0.5, 5)
     s.ground("mud", area=(-40, 40, -6, 4.0), zfn=rz, step=0.3)
-    fh = Vector((s.fw.x, s.fw.y, 0)).normalized()
-    wall_c = s.at(0.5, 4.6); conc = FX.ph_mat("painted_plaster_wall", scale=1.2, tint="#9A9A94", name="sea wall concrete")
-    sw = LK.box("sea wall", (wall_c.x, wall_c.y, -0.3), (40.0, 1.2, 0.9), conc, bev=0.03); sw.rotation_euler = (0, 0, math.atan2(s.rt.y, s.rt.x))
+    yaw_c = math.atan2(s.rt.y, s.rt.x); rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized()
+    wall_c = s.at(0.5, 4.8); conc = FX.ph_mat("painted_plaster_wall", scale=1.2, tint="#9A9A94", name="sea wall concrete")
+    sw = LK.box("sea wall", (wall_c.x, wall_c.y, -0.3), (40.0, 1.2, 0.9), conc, bev=0.03); sw.rotation_euler = (0, 0, yaw_c)
     cap = LK.box("sea wall cap", (wall_c.x, wall_c.y, 0.2), (40.0, 1.3, 0.1), _mat("wall cap", "#B8B6AE", rough=0.7), bev=0.02); cap.rotation_euler = sw.rotation_euler
-    for k, u in enumerate((0.1, 0.62, 0.95)):                               # the broken railing: some posts bent, a gap
-        q = s.at(u, 4.6); rp = LK.box(f"rail post {k}", (q.x, q.y, 0.65), (0.05, 0.05, 0.8), _mat("rail rust", "#7A4A32", rough=0.7, metal=0.5), bev=0.006)
-        rp.rotation_euler = (RAD([0, 18, -8][k]), RAD([0, 6, 12][k]), 0)
     FX.water(area=(-400, 400, wall_c.y + 0.6, 600), z=-0.6, col="#2B5466", wave=0.45, drift=(0.15, 0.05), name="morning sea")
-    walls = ("#E59A7A", "#7FB7A6")
-    for i, (u, dep) in enumerate(((-0.05, 2.6), (0.1, 3.6))):
+    walls = ("#E59A7A", "#7FB7A6", "#F1E2C0", "#E8C77A", "#9CC3E0")
+    for i, (u, dep) in enumerate(((0.02, 9.0), (0.14, 11.5), (0.27, 14.0), (0.38, 17.0), (-0.1, 7.0))):   # the coast: houses still standing
         p = s.at(u, dep); p.z = rz(p.x, p.y) - 0.02
-        shack(f"roofless house {i}", p, RAD(-30 + 20 * i), wall=walls[i], seed=10 + i, roof=False)
-    zm = FX.ph_mat("corrugated_iron_02", scale=0.5, tint="#9EA3A6", name="zinc roof", rough=0.45)
-    rnd = random.Random(5)
-    for k, (u, dep) in enumerate(((0.75, 2.4), (0.95, 3.4), (0.25, 1.9))):    # torn roofing lying in the mud
-        p = s.at(u, dep); p.z = rz(p.x, p.y) + 0.03
-        o = LK.box(f"torn zinc {k}", tuple(p), (rnd.uniform(0.7, 1.0), rnd.uniform(0.5, 0.7), 0.02), zm, bev=0.004)
-        o.rotation_euler = (RAD(rnd.uniform(-8, 8)), RAD(rnd.uniform(-10, 10)), RAD(rnd.uniform(0, 180)))
-    # the storm siren at his side: a squat yellow box, a red button on top, a red lamp that spins once he presses it
-    hp = s.hand_point("R", (0.55, 0.85, -0.42), 0.15)
-    box_h = hp.z - 0.03
-    out = Vector((hp.x, hp.y, 0)).normalized(); bc = Vector((hp.x, hp.y, 0)) + out * 0.1
-    LK.box("siren box", (bc.x, bc.y, box_h / 2), (0.16, 0.2, box_h), _mat("siren yellow", "#E2B42A", rough=0.45), bev=0.012).rotation_euler = (0, 0, math.atan2(out.y, out.x))
-    LK.box("siren stripe", (bc.x, bc.y, box_h * 0.35), (0.165, 0.205, 0.05), _mat("siren black", "#1A1A1A", rough=0.5), bev=0.004).rotation_euler = (0, 0, math.atan2(out.y, out.x))
-    btn = LK.cyl("siren button", (hp.x, hp.y, box_h + 0.011), 0.035, 0.022, _mat("button red", "#D2302A", rough=0.35, emit=0.8), v=20)
-    lamp_m = _mat("siren lamp", "#E0281E", rough=0.3, emit=0.5)
-    lp_ = bc + out * 0.06
-    lamp = LK.sph("siren lamp", (lp_.x, lp_.y, box_h + 0.06), 0.05, lamp_m, scale=(1, 1, 0.9), seg=16, ring=10)
-    es = lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    for f in range(1, s.NF + 1):
-        x = (f - 1) / D.FPS; on = x >= s.T(0.36)
-        es.default_value = (2.0 + 6.0 * (0.5 + 0.5 * math.sin(14 * (x - s.T(0.36))))) if on else 0.4; es.keyframe_insert("default_value", frame=f)
-    s.glow((lp_.x, lp_.y, box_h + 0.25), power=30.0, col=(1.0, 0.15, 0.1), keys=[(0.0, 0.0), (0.35, 0.0), (0.37, 1.0), (1.0, 1.0)], r=0.1, name="siren glow")
-    s.press(btn, [0.3], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.9)
-    # the split sky: THEN on the left, faded; NOW on the right, hot
-    D_ = 160.0
-    then = storm("storm then", s.air(0.2, 0.76, D_), 1.0, 1.0, mat=cloud_mat("storm cloud sepia", light="#D8C9A8", dark="#7A6A50", eye=0.08))
-    then.scale = (13.0, 13.0, 7.0); then.rotation_euler = (RAD(62), 0, math.atan2(s.rt.y, s.rt.x))
-    _lin_keys(then.children[0], "rotation_euler", lambda t: Euler((0, 0, -0.3 * t)), s, step=3)
+        shack(f"coast house {i}", p, RAD(-30 + 9 * i), wall=walls[i], seed=20 + i, roof=True)
+    for k, (u, dep) in enumerate(((0.08, 13.0), (0.32, 19.0))):
+        q = s.at(u, dep); q.z = rz(q.x, q.y); palm(f"coast palm {k}", q, h=2.6, seed=11 + k)
+    # the two columns behind him, side by side: tall glass over a basin of sea each
+    dD = (Vector(s.hand_point("L", "out", 0.0)) - s.C).dot(fh)
+    glass = _mat("column glass", "#D8ECF4", rough=0.05)
+    bsd = glass.node_tree.nodes.get("Principled BSDF")
+    if bsd:
+        bsd.inputs["Alpha"].default_value = 0.16
+        try: glass.blend_method = 'BLEND'
+        except Exception: pass
+    rod = _mat("column rod", "#E8EEF2", rough=0.3, metal=0.6)
+    R_ = 0.2; BASE = 0.34; TOP = 1.75
+    def column(name, c, water_col, emit, plate_col, word):
+        LK.box(name + " basin", (c.x, c.y, BASE / 2), (0.56, 0.56, BASE), _mat("basin steel", "#4A4F56", rough=0.4, metal=0.6), bev=0.015).rotation_euler = (0, 0, yaw_c)
+        LK.box(name + " water", (c.x, c.y, BASE + 0.005), (0.44, 0.44, 0.02), _mat(name + " water", water_col, rough=0.1, emit=emit), bev=0.0).rotation_euler = (0, 0, yaw_c)
+        LK.cyl(name + " glass", (c.x, c.y, (BASE + TOP) / 2), R_, TOP - BASE, glass, v=32)
+        for j in range(4):
+            a = math.pi / 4 + j * math.pi / 2; LK.cyl(name + " rod", (c.x + R_ * math.cos(a), c.y + R_ * math.sin(a), (BASE + TOP) / 2), 0.01, TOP - BASE, rod, v=8)
+        for z in (BASE + 0.02, TOP):
+            LK.cyl(name + " ring", (c.x, c.y, z), R_ + 0.015, 0.03, rod, v=32)
+        pl = c - fh * 0.285
+        LK.box(name + " plate", (pl.x, pl.y, BASE * 0.5), (0.5, 0.012, 0.2), _mat(name + " plate", plate_col, rough=0.5), bev=0.005).rotation_euler = (0, 0, yaw_c)
+        LK.text(name + " word", word, (pl.x - fh.x * 0.008, pl.y - fh.y * 0.008, BASE * 0.5), 0.12, (RAD(90), 0, yaw_c), _mat("plate ink", "#111111", rough=0.5), extrude=0.002)
+    ct = s.at(0.24, dD + 1.3); cn = s.at(0.53, dD + 1.3)
+    column("then column", ct, "#2E7FC0", 0.8, "#F4F2EA", "1970s")
+    column("now column", cn, "#FF5A1E", 3.0, "#F2C230", "NOW")
+    s.glow((cn.x, cn.y, BASE + 0.3), power=20.0, col=(1.0, 0.35, 0.1), r=0.12, name="now glow")
+    # the storms: the 1970s column holds one; in NOW three bubble up out of the red-hot water, one after another
+    slot = lambda c, k: Vector((c.x, c.y, TOP - 0.2 - 0.36 * k))
+    face = (RAD(90), 0, yaw_c)
+    i0 = storm_icon("storm then 0", r=0.16); i0.location = slot(ct, 0); i0.rotation_euler = face
     nows = []
-    for k, (u, v, t0) in enumerate(((0.6, 0.82, 0.14), (0.86, 0.8, 0.24), (0.73, 0.7, 0.34))):
-        st = storm(f"storm now {k}", s.air(u, v, D_), 1.0, 1.0, mat=cloud_mat("storm cloud hot", light="#FFF4E6", dark="#8A4A3A", eye=0.08), seed=k)
-        st.rotation_euler = (RAD(62), 0, math.atan2(s.rt.y, s.rt.x))
-        _key(st, "scale", [(0.0, (0.01, 0.01, 0.01)), (t0, (0.01, 0.01, 0.01)), (t0 + 0.08, (14.0, 14.0, 7.5)), (t0 + 0.11, (12.5, 12.5, 7.0)), (1.0, (12.5, 12.5, 7.0))], s)
-        _lin_keys(st.children[0], "rotation_euler", lambda t, k=k: Euler((0, 0, -0.6 * t - k)), s, step=3)
-        nows.append(st)
-    s._caused = getattr(s, "_caused", set()) | {x.name for x in nows}
-    divider = LK.box("sky divider", tuple(s.air(0.41, 0.72, D_ * 0.9)), (1.2, 1.2, 70.0), _mat("divider white", "#FFFFFF", rough=0.5, emit=1.5), bev=0.0)
-    divider.rotation_euler = (0, 0, math.atan2(s.rt.y, s.rt.x)); divider.visible_shadow = False
-    tags = label(s, "then tag", "1970s", 0.2, 0.92, depth=40.0, frac=0.065, col="#E6D9BC", glow=1.0) + label(s, "then count", "1", 0.2, 0.64, depth=40.0, frac=0.12, col="#E6D9BC", glow=1.0)
-    tags += label(s, "now tag", "NOW", 0.73, 0.92, depth=40.0, frac=0.075, col="#FFD23A")
-    cnt = label(s, "now count", "3", 0.9, 0.66, depth=40.0, frac=0.12, col="#FFFFFF")
-    hill = _mat("far headland", "#3E4A44", rough=0.9)
-    for k, (u, sc_) in enumerate(((-0.05, (70, 30, 14)), (1.08, (60, 30, 11)))):
-        q = s.at(u, 320.0, -6.0); LK.sph(f"far headland {k}", tuple(q), 1.0, hill, scale=sc_, seg=24, ring=12)
-    for k, (u, dep) in enumerate(((0.3, 14.0), (0.55, 22.0), (0.8, 11.0))):           # wreckage afloat off the wall
-        q = s.at(u, dep, -0.58); o = LK.box(f"floating debris {k}", tuple(q), (1.2 - 0.3 * k, 0.4, 0.08), FX.ph_mat("weathered_planks", scale=0.4, name="broken plank"), bev=0.01)
-        o.rotation_euler = (0, RAD(4), RAD(30 + 50 * k))
-    for o in cnt: s.appear(o, 0.46)
-    for k in range(3):                                                    # the sea glows hot under the NOW storms
-        s.glow(s.at(0.62 + 0.14 * k, 40.0 + 20 * k, -0.4), power=900.0, col=(1.0, 0.42, 0.12), keys=[(0.0, 0.2), (0.14, 0.4), (0.4, 1.0), (1.0, 1.0)], r=4.0, name=f"hot sea glow {k}")
-    pairs = ["roofless house", "torn zinc", "mud ground", "morning sea", "sea wall", "sea wall cap", "rail post", "siren box", "siren stripe", "siren lamp", "far headland", "floating debris"]
-    s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs) + ("siren button:siren box", "siren box:siren button")
-    s.act([(0.06, "look", btn), (0.08, "face", "determined"), (0.42, "look", then), (0.46, "face", "worried"), (0.56, "look", nows[1]),
-           (0.62, "face", "alarmed"), (0.66, "step", (0.04, -0.15), 0.9), (0.84, "look", "lens"), (0.86, "face", "worried")])
-    s.happens("on the broken sea wall the morning after, Data presses the button on the storm siren and its red lamp spins; over the sea the sky is split: on the left, faded, 1970s and one storm; on the right, NOW, over a glowing orange sea, three storms pop up one after another, and he turns to the lens",
-              _meshes(btn) + _meshes(lamp) + [x for st in nows for x in _meshes(st)], 0.12, 0.95, moves=nows)
+    for k, t0 in enumerate((0.12, 0.3, 0.48)):
+        ic = storm_icon(f"storm now {k}", r=0.16); ic.rotation_euler = face
+        b0 = Vector((cn.x, cn.y, BASE + 0.05))
+        s.move(ic, [(0.0, tuple(b0), (90, 0, math.degrees(yaw_c))), (t0, tuple(b0), (90, 0, math.degrees(yaw_c))), (t0 + 0.12, tuple(slot(cn, k)), (90, 0, math.degrees(yaw_c) + 0)),
+                    (t0 + 0.15, tuple(slot(cn, k) + Vector((0, 0, 0.03))), None), (t0 + 0.18, tuple(slot(cn, k)), None)], ease=True, by="water")
+        s.appear(ic, t0); nows.append(ic)
+        s.flash((cn.x, cn.y, BASE + 0.1), t0, power=60.0, col=(1.0, 0.5, 0.2), dur=0.3, r=0.1, name=f"bubble flash {k}")
+    tagp = cn + rt * 0.33 - fh * 0.1
+    tag = LK.box("times three tag", (tagp.x, tagp.y, TOP - 0.55), (0.3, 0.012, 0.18), _mat("tag yellow", "#F2C230", rough=0.5), bev=0.005)
+    tag.rotation_euler = (0, 0, yaw_c)
+    tw = LK.text("times three word", "x3", (tagp.x - fh.x * 0.008, tagp.y - fh.y * 0.008, TOP - 0.55), 0.13, (RAD(90), 0, yaw_c), _mat("plate ink", "#111111"), extrude=0.002)
+    for o in (tag, tw): s.appear(o, 0.68)
+    # the storm coming at the coast: a dark wall of cloud over the sea, right
+    ic = nows[-1]; cn_ = cn
+    nm = ["coast house", "coast palm", "mud ground", "morning sea", "sea wall", "sea wall cap", "then column", "now column", "storm then", "storm now", "times three"]
+    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
+    s.act([(0.02, "look", i0), (0.04, "face", "worried"), (0.14, "look", nows[0]), (0.32, "look", nows[1]), (0.34, "face", "surprised"),
+           (0.5, "look", nows[2]), (0.52, "face", "alarmed"), (0.56, "step", (-0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
+    s.happens("on the sea wall in front of the coast's houses, two tall glass columns stand side by side: 1970s over cool blue water holds one storm; NOW over red-hot water, and three storms bubble up out of the hot water one after another and stack in it, x3, while a dark storm wall rolls in over the sea",
+              [x for o in nows for x in _meshes(o)], 0.1, 0.95, moves=nows)
     return s.done()
 
 
