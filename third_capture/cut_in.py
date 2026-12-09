@@ -20,6 +20,8 @@ from pathlib import Path
 
 MAX_CUTS = 5           # Shaq named five centers (2026-12-03); three were cut
 GAP = 3.0               # seconds between two cut-ins
+FILL_GAP = 6.0          # a filler b-roll keeps this clear of any cut-in
+FILL_EVERY = 9.0        # a talking cut wants a cut-in about this often
 STILL_S = 2.2           # a picture of who they name, when no footage checks
 
 
@@ -48,7 +50,10 @@ def parse(raw, clip_dur: float = 0.0) -> list[dict]:
                         **({"said": _text(r.get("said"), 60)}
                            if r.get("said") else {}),
                         **({"game": False} if r.get("game") is False
-                           else {})})
+                           else {}),
+                        **({"about": _text(r.get("about"), 80)}
+                           if r.get("about") else {}),
+                        **({"filler": True} if r.get("filler") else {})})
     return out
 
 
@@ -104,25 +109,32 @@ def plan(items, dur: float, offset: float = 0.0) -> list[dict]:
     the cut, in its first second, or with no room left, is dropped."""
     from funnel.find_footage import MAX_MOMENT, MIN_MOMENT
     keep: list[dict] = []
-    for r in sorted(parse(items), key=lambda r: r["at"]):
+    # what they talk about is placed first; filler only in the gaps left
+    for r in sorted(parse(items),
+                    key=lambda r: (bool(r.get("filler")), r["at"])):
         at = r["at"] - float(offset or 0.0)
         if at < 1.0 or at + MIN_MOMENT > dur - 0.8:
             print(f"[cut-in] {r['who']!r} @{r['at']}: outside the cut "
                   "— not cut in", flush=True)
             continue
-        if any(_norm_who(k["who"]) == _norm_who(r["who"]) for k in keep):
+        if not r.get("filler") and any(
+                _norm_who(k["who"]) == _norm_who(r["who"])
+                and not k.get("filler") for k in keep):
             # ONE CUT-IN A PERSON (2026-12-03: Wilt was cut in twice, four
             # seconds apart, the same play from two re-uploads)
             print(f"[cut-in] {r['who']!r} @{r['at']}: already cut in — "
                   "not again", flush=True)
             continue
-        if any(abs(at - k["at"]) < GAP for k in keep):
+        if any(abs(at - k["at"]) < GAP for k in keep) or (
+                r.get("filler") and any(abs(at - k["at"]) < FILL_GAP
+                                        for k in keep)):
             print(f"[cut-in] {r['who']!r} @{r['at']}: too close to the "
                   "last — not cut in", flush=True)
             continue
         keep.append({**r, "at": round(at, 2)})
         if len(keep) >= MAX_CUTS:
             break
+    keep.sort(key=lambda r: r["at"])
     out = []
     for k, r in enumerate(keep):
         nxt = keep[k + 1]["at"] - 0.3 if k + 1 < len(keep) else dur - 0.8
@@ -154,7 +166,24 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                 context=it.get("said") or "",
                 avoid=[{"url": o["url"], "from_s": o["from_s"]}
                        for o in out])
-        if not hit:
+        if not hit and it.get("game") is False and not it.get("filler"):
+            # not a play: its picture before anything looser
+            hit = still(it, work)
+        if not hit and it.get("game") is False and it.get("about"):
+            # STILL NOT JUST A FACE TALKING (operator, 2026-12-08: "we
+            # need to be more prone to showing clips, even if it's more
+            # B-roll than what they're actually talking about ... not
+            # forced"): the thing could not be found, so footage of who it
+            # is about stands in, rather than nothing
+            hit = find_footage.any_play(
+                it["about"], secs=it["secs"], work=work, title=title,
+                context=it.get("said") or "",
+                avoid=[{"url": o["url"], "from_s": o["from_s"]}
+                       for o in out])
+            if hit:
+                print(f"[cut-in] {it['who']!r}: not found — b-roll of "
+                      f"{it['about']!r} instead", flush=True)
+        if not hit and not it.get("filler"):
             # NAMED AND NEVER SHOWN (operator, 2026-12-03, of Shaq naming
             # five centers: "he starts talking about other players and we
             # just don't show anything" — the footage for Ewing, Robinson

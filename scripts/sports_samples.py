@@ -216,20 +216,25 @@ BROLL_SYSTEM = (
     "event, a car, a party. NEVER the speaker's own game highlights "
     "unless they are talking about that play or that game: a player "
     "talking about a fan, a show or his family gets that fan, show or "
-    "family, or nothing. Their OWN plays count when they talk about "
+    "family; when it cannot be found, footage of who it is about stands in (about). Their OWN plays count when they talk about "
     "them. Return STRICT JSON "
     "{\"broll\": [{\"who\": str, \"look\": str, \"at\": number, "
-    "\"said\": str, \"game\": bool}]}: who = who or what it is, as a "
+    "\"said\": str, \"game\": bool, \"about\": str}]}: who = who or what it is, as a "
     "search finds them (a player, a team, the show's or channel's name, "
     "the commentator); look = what the footage must SHOW, in search words "
     "(\"Cam Skattebo lowers helmet run Giants\", \"Turkish basketball "
     "commentators Kevin Durant reaction stream\", \"Jimmy Butler sideline "
-    "coach outfit Heat\"); game = true only when it is a play or a player "
+    "coach outfit Heat\"); about = the player or team "
+    "it is most tied to, as a search finds them (when the thing itself "
+    "cannot be found, game footage of them stands in); game = true only when it is a play or a player "
     "in action in a game (only then may any other game footage of them "
     "stand in for it), false for everything else; never a press "
     "conference or interview of the speaker; at = the second it is said, from the "
     "time-stamped transcript; said = the word or two of the transcript "
-    "that name it there. 0-5, at least 3s apart; when they run through "
+    "that name it there. 0-5, at least 3s apart; in a clip of someone "
+    "talking, lean toward MORE: about one every 8-10 seconds, so the "
+    "viewer is not just watching a face (the operator, 2026-12-08: \"more "
+    "prone to showing clips, even if it's more B-roll\"); when they run through "
     "a LIST of people (the five centers better than them, their top "
     "three), every one of them gets one, on their name. THIS IS THE DEFAULT, "
     "NOT THE EXCEPTION (the operator, 2026-11-14: \"it's a cut-in. "
@@ -390,7 +395,55 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
         edit["broll"] = keep
     if shows and not edit.get("show"):
         edit["show"] = shows
+    extra = [r for r in fill(c, said, edit.get("broll") or [], lo, hi)
+             if r.get("filler")]
+    if extra:
+        edit["fill"] = extra      # cut in with `broll` by clip_edit
     return edit
+
+
+def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
+         hi: float) -> list[dict]:
+    """MORE PRONE TO B-ROLL (operator, 2026-12-08: "we need to be more
+    prone to showing clips, even if it's more B-roll than what they're
+    actually talking about. Just something to like make it so we're not
+    just watching their face move and talk ... I didn't say this has to be
+    forced"). A talking cut with a stretch of about FILL_EVERY seconds and
+    nothing cut in gets footage of the person it is about in that stretch,
+    on a word, when a game reel of them is found: never over a cut-in,
+    never a picture, and a stretch with nothing found just plays."""
+    from third_capture import cut_in
+    who = str(c.get("who") or "").strip()
+    if not who or not said:
+        return keep
+    marks = sorted(float(k["at"]) for k in keep if _isnum(k.get("at")))
+    out = list(keep)
+    t = lo + 2.0
+    while t < hi - cut_in.FILL_EVERY / 2:
+        nxt = t + cut_in.FILL_EVERY
+        if not any(t <= m < nxt for m in marks):
+            mid = t + cut_in.FILL_EVERY / 2
+            w = min((w for w in said if t <= float(w["s"]) < nxt
+                     and len(str(w.get("w") or "").strip(".,!?")) >= 3
+                     and all(abs(float(w["s"]) - m) >= cut_in.FILL_GAP
+                             for m in marks)),
+                    key=lambda w: abs(float(w["s"]) - mid), default=None)
+            if w is not None and len(out) < cut_in.MAX_CUTS:
+                at = round(float(w["s"]), 2)
+                out.append({"who": who, "look": PLAY_LOOK_REF(), "at": at,
+                            "said": str(w["w"]).strip(), "filler": True})
+                marks.append(at)
+        t = nxt
+    added = len(out) - len(keep)
+    if added:
+        print(f"[cut-in] {added} b-roll of {who} where nothing else is "
+              "cut in", flush=True)
+    return sorted(out, key=lambda r: float(r["at"]))
+
+
+def PLAY_LOOK_REF() -> str:
+    from funnel import find_footage
+    return find_footage.PLAY_LOOK
 
 
 def worked(made: dict) -> dict:

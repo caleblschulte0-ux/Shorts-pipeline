@@ -62,8 +62,8 @@ class ACutInLandsOnItsWord(unittest.TestCase):
         src = (REPO / "third_capture" / "author.py").read_text()
         self.assertIn('"said": str', src)
         edit = (REPO / "third_capture" / "clip_edit.py").read_text()
-        self.assertIn("cut_in.snap(direct[\"broll\"], words, offset=t0)",
-                      edit)
+        self.assertIn("cut_in.snap(list(direct.get(\"broll\") or [])", edit)
+        self.assertIn("words, offset=t0)", edit)
 
 
 def _clip(d: Path, w: int, h: int) -> Path:
