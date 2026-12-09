@@ -1,0 +1,39 @@
+{
+ "slug": "turbulence",
+ "lines": [
+  "In May 2024, a Singapore Airlines jet fell 178 feet in under five seconds.",
+  "Anyone without a seatbelt flew into the air. One man died, and the jet made an emergency landing in Bangkok.",
+  "Its radar missed the storm behind it. Worse, scientists found that turbulence no radar can see is growing.",
+  "Warming makes the fast winds up high rip past the slower air around them, tearing up clear blue sky.",
+  "Over the North Atlantic, the worst clear-sky bumps now last 55% longer a year than in 1979. Do you keep your seatbelt on?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.813625
+  ],
+  [
+   5.813625,
+   11.243792
+  ],
+  [
+   11.243792,
+   17.043208999999997
+  ],
+  [
+   17.043208999999997,
+   21.652458999999997
+  ],
+  [
+   21.652458999999997,
+   28.962666999999996
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

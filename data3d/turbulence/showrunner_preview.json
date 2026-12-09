@@ -1,0 +1,123 @@
+{
+  "score": 56,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg2:start-seg2:end: Data stands in the same corner of an ice field holding an orange canister while the clouds swirl above him. He causes none of it. hook@1.5-2.2 he stands beside a passenger who never leaves his seat.",
+    "unreadable: seg1:end: the radar label reading '..WEATHER' is cut off by Data's hand and the caption. payoff@-1.8: the caption covers the 1979 bar's value, and the '+55%' label overlaps the top edge of the 2020 bar."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every scene is the channel's own 3D art and fits the topic: jet in clouds (hook@0.3), plane cabin (hook@1.5), apron (seg0), cockpit radar (seg1:start)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg2:start-seg2:end: Data stands in the same corner of an ice field holding an orange canister while the clouds swirl above him. He causes none of it. hook@1.5-2.2 he stands beside a passenger who never leaves his seat."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is only a number on a background. The closing (payoff@-1.8) is a two-bar chart in a room, not a bare card."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Something moves in every segment: clouds roll at seg2:mid-end and the radar sweeps at seg1:mid."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction is 0.0. The seg1 cockpit is dim, but the radar, windows and Data fill it. The payoff room's top third is a bare ceiling, which is a weak composition but not a void."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "seg1:end: the radar label reading '..WEATHER' is cut off by Data's hand and the caption. payoff@-1.8: the caption covers the 1979 bar's value, and the '+55%' label overlaps the top edge of the 2020 bar."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 89
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.196,
+    "effective_fps": 19.3,
+    "max_dup_run": 16,
+    "measured": true,
+    "frozen_ratio": 0.039,
+    "frozen_fps": 23.1,
+    "max_frozen_run": 10,
+    "judder_ratio": 0.004,
+    "judder_fps": 23.9,
+    "held_s": 3.5,
+    "max_dup_at_s": 2.08,
+    "duration_s": 29.75
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg2:start-end: wind streaks and rolling clouds tear across the sky while Data stands still in the lower-left corner holding a canister. He does nothing to the air, and the plane is a small icon far away.",
+    "root_cause": "The scene draws wind shear as ambient weather and puts Data in it as a bystander. Nobody acts out the fast air ripping past the slow air.",
+    "repair_goal": "Make Data the cause of the shear. For example, he cranks a big fan or pulls a lever that drives a fast orange jet-stream band past a slow blue layer, and the boundary between them curls into visible eddies that the plane then hits and jolts. Keep the plane large and near the camera so the bump reads on a phone."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A plane on the Bangkok apron with an ambulance, and Data waving marshal wands. It shows the landing but not the injuries or the fall."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A cockpit radar Data wipes beside a storm window. The idea that radar misses clear-air turbulence is hinted at but never made visible."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Speed streaks and rolling clouds near a plane are made of the subject, but fast air shearing past slow air is never shown as a contrast."
+    },
+    {
+      "id": "closing",
+      "kind": "chart",
+      "bespoke": 0,
+      "proves_claim": 1,
+      "note": "Two bars, 1979 at 17.7 and 2020 at 27.4, with a +55% label. A plain chart for the payoff."
+    }
+  ],
+  "one_line": "The topic is strong and every scene moves, but the 178-foot drop is never shown, Data watches the wind shear instead of causing it, and the payoff is two bars with clashing labels.",
+  "problems": [
+    "The hook says the jet fell 178 feet, but the screen shows a calm cabin with a standing passenger (hook@1.5-2.2). There is no fall and no one in the air, even though the title reads 'Passengers flew out of their seats'.",
+    "seg2: Data stands in a corner holding a canister while the shear happens without him.",
+    "seg1:end: the radar's 'NO WEATHER' readout is hidden by Data's hand and the caption, so the scene's main point can't be read.",
+    "The closing is a two-bar chart. The caption covers the 1979 bar's value, and '+55%' crowds the top of the 2020 bar (payoff@-1.8).",
+    "Data mostly stands in the lower left and barely changes position across the whole video."
+  ],
+  "fixes": [
+    "Open on the drop itself: the cabin lurches, and passengers and cups lift off their seats, with a big altimeter needle falling 178 ft. Data is thrown up and grabs his seatbelt.",
+    "seg2: Data drives the fast air layer past the slow one, with the eddies at the boundary as the visible result.",
+    "seg1: place the 'NO WEATHER' readout clear of Data's hand and the caption band, and show an invisible bump sitting right in front of the plane while the radar shows nothing.",
+    "Replace the bar chart with a bespoke picture: a turbulence 'bump meter' or a timeline of the plane's path where the bumpy stretch grows 55% longer. Keep the caption clear of the numbers."
+  ],
+  "run": "48347732964",
+  "best_take": {
+    "run": "48347732964",
+    "verdict": "block",
+    "score": 56
+  }
+}

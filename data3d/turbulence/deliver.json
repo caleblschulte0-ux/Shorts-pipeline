@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "56 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the drop itself: the cabin lurches, and passengers and cups lift off their seats, with a big altimeter needle falling 178 ft. Data is thrown up and grabs his seatbelt.",
+    "seg2: Data drives the fast air layer past the slow one, with the eddies at the boundary as the visible result.",
+    "seg1: place the 'NO WEATHER' readout clear of Data's hand and the caption band, and show an invisible bump sitting right in front of the plane while the radar shows nothing.",
+    "Replace the bar chart with a bespoke picture: a turbulence 'bump meter' or a timeline of the plane's path where the bumpy stretch grows 55% longer. Keep the caption clear of the numbers."
+  ],
+  "best_take": {
+    "run": "48347732964",
+    "verdict": "block",
+    "score": 56
+  }
+}
