@@ -2968,5 +2968,662 @@
       "bottom_theme": "auto",
       "_authored_by": "chatgpt-takeover"
     }
+  },
+  "20260909": {
+    "01_graph-mobile-gaming-passed-console-pc.json": {
+      "format": "graph_race",
+      "slug": "graph-mobile-gaming-passed-console-pc",
+      "title": "Mobile Gaming Just Passed Console And PC Combined",
+      "hook": "Your phone out-earns the PS5.",
+      "y_label": "Global games revenue ($ billions)",
+      "duration": 13,
+      "source": "Newzoo Global Games Market Report estimates (2015-2025) for mobile vs. combined console + PC games revenue, as cited by Newzoo, VentureBeat, and GamesIndustry.biz.",
+      "years": [
+        2015,
+        2017,
+        2019,
+        2021,
+        2023,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Mobile",
+          "color": "#25f4ee",
+          "values": [
+            30,
+            46,
+            68,
+            93,
+            92,
+            103
+          ]
+        },
+        {
+          "name": "Console + PC Combined",
+          "color": "#f5c518",
+          "values": [
+            61,
+            68,
+            79,
+            87,
+            94,
+            86
+          ]
+        }
+      ],
+      "hashtags": [
+        "mobilegaming",
+        "gaming",
+        "videogames",
+        "gamingindustry",
+        "console",
+        "pcgaming",
+        "esports",
+        "gamers",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "02_graph-streaming-buried-music-formats.json": {
+      "format": "graph_race",
+      "slug": "graph-streaming-buried-music-formats",
+      "title": "Streaming Buried Every Other Way We Buy Music",
+      "hook": "CDs had a good run.",
+      "y_label": "Global recorded music revenue ($ millions)",
+      "duration": 13,
+      "source": "IFPI Global Music Report (2011-2023) revenue splits between streaming and physical + digital-download formats.",
+      "years": [
+        2011,
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Streaming",
+          "color": "#1ed760",
+          "icon": "Spotify",
+          "values": [
+            400,
+            1000,
+            2900,
+            7400,
+            11400,
+            16900,
+            19400
+          ]
+        },
+        {
+          "name": "Physical + Downloads",
+          "color": "#c0392b",
+          "values": [
+            14900,
+            12500,
+            10300,
+            6400,
+            5900,
+            5400,
+            4900
+          ]
+        }
+      ],
+      "hashtags": [
+        "music",
+        "streaming",
+        "spotify",
+        "musicindustry",
+        "cds",
+        "vinyl",
+        "digitalmusic",
+        "data",
+        "shorts",
+        "trending",
+        "throwback"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "03_graph-china-ev-chargers-passed-gas-stations.json": {
+      "format": "graph_race",
+      "slug": "graph-china-ev-chargers-passed-gas-stations",
+      "title": "China's EV Chargers Just Passed Its Gas Stations",
+      "hook": "One of these grew 70x.",
+      "y_label": "China charging points vs. fuel stations (thousands)",
+      "duration": 13,
+      "source": "China Electric Vehicle Charging Infrastructure Promotion Alliance (EVCIPA) public charging-pile counts (2015-2024); China fuel-station counts per Ministry of Commerce estimates, as reported by Reuters and Bloomberg.",
+      "years": [
+        2015,
+        2017,
+        2019,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Public EV Chargers",
+          "color": "#00d2ff",
+          "values": [
+            50,
+            214,
+            516,
+            1147,
+            1800,
+            2597,
+            3600
+          ]
+        },
+        {
+          "name": "Gas Stations",
+          "color": "#7f8c8d",
+          "values": [
+            95,
+            98,
+            100,
+            103,
+            105,
+            107,
+            110
+          ]
+        }
+      ],
+      "hashtags": [
+        "ev",
+        "electricvehicles",
+        "china",
+        "evcharging",
+        "gasstations",
+        "energy",
+        "data",
+        "shorts",
+        "trending",
+        "future"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "04_graph-nyc-rideshare-buried-yellow-cabs.json": {
+      "format": "graph_race",
+      "slug": "graph-nyc-rideshare-buried-yellow-cabs",
+      "title": "NYC's Yellow Cabs Got Buried By Uber And Lyft",
+      "hook": "One of these isn't coming back.",
+      "y_label": "NYC monthly trips (thousands)",
+      "duration": 13,
+      "source": "NYC Taxi & Limousine Commission (TLC) monthly trip-record data, Yellow Taxi vs. For-Hire Vehicle (Uber/Lyft/Via) trips (2015-2023).",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Yellow Taxi",
+          "color": "#f5c518",
+          "values": [
+            12500,
+            10500,
+            8800,
+            7200,
+            6500,
+            2000,
+            5000
+          ]
+        },
+        {
+          "name": "Rideshare (Uber & Lyft)",
+          "color": "#25f4ee",
+          "icon": "Uber",
+          "values": [
+            2000,
+            6000,
+            11000,
+            15000,
+            17500,
+            9000,
+            16000
+          ]
+        }
+      ],
+      "hashtags": [
+        "nyc",
+        "uber",
+        "lyft",
+        "taxi",
+        "rideshare",
+        "yellowcab",
+        "newyorkcity",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-movers-video-proof-claim.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "reddit-movers-video-proof-claim",
+      "title": "They Lost My Grandmother's Clock. I Had Video.",
+      "hashtags": [
+        "talesfromthecustomer",
+        "movers",
+        "insurance",
+        "consumerrights",
+        "karma",
+        "redditstories",
+        "shorts",
+        "satisfying",
+        "customerservice",
+        "moving"
+      ],
+      "script": "They lost my grandmother's clock? My cross-country movers arrived, and the antique clock I'd wrapped myself was suddenly missing from the truck. Their own contract required full-value protection claims to include documentation from before loading, so I pulled up the eleven-minute walkthrough video I'd filmed that morning, every box timestamped, narrated, clock included at the four-minute mark. Their claims adjuster opened with the standard offer: sixty dollars, the depreciated released-value rate. I forwarded the video instead, along with their own certificate of insurance clause. Support flagged it to legal within the hour. Two weeks later I got a check for the clock's full appraised value and an apology email. Funny how thorough a mover's contract reads once you've actually got the receipts. Turns out that sixty-dollar rate only applies when a customer can't prove otherwise.",
+      "shots": [
+        {
+          "phrase": "the antique clock",
+          "query": "moving boxes truck",
+          "image_url": "https://drive.google.com/uc?export=download&id=17So27z0c_OddMtmFRkFsjK4Q02YaBH4x",
+          "media_origin": "chatgpt",
+          "media_file_id": "17So27z0c_OddMtmFRkFsjK4Q02YaBH4x",
+          "media_sha256": "5aaecb87b83955db96ee32daa962c3c2817791c409b71bd6b728354a1066910c",
+          "media_bytes": 2040685,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=17So27z0c_OddMtmFRkFsjK4Q02YaBH4x",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:46Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "eleven-minute walkthrough video",
+          "query": "person filming boxes phone",
+          "pin_query": "Eleven-Minute Walkthrough Video",
+          "pin_context": "video evidence documentation moving claim",
+          "news_query": "Eleven-Minute Walkthrough Video",
+          "news_angle": "The Eleven-Minute Walkthrough Video served as crucial documentation proving the grandmother's clock was loaded onto the moving truck.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1mH1dA6WO3D0xkE_rCXCm5miygNV-Ata8",
+          "media_origin": "chatgpt",
+          "media_file_id": "1mH1dA6WO3D0xkE_rCXCm5miygNV-Ata8",
+          "media_sha256": "15498406746b914e09ccae9d701a849d9eb2f38f59aca61552123e0b2500cf54",
+          "media_bytes": 1776290,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1mH1dA6WO3D0xkE_rCXCm5miygNV-Ata8",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:47Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "timestamped, narrated, clock included",
+          "query": "grandfather clock antique",
+          "image_url": "https://drive.google.com/uc?export=download&id=1xCHErtLxH0k5poaQi8sLYkRqfJEx-y2Q",
+          "media_origin": "chatgpt",
+          "media_file_id": "1xCHErtLxH0k5poaQi8sLYkRqfJEx-y2Q",
+          "media_sha256": "ac1058398c3423be39c8d9db00063d2e1b851261e7b021ab6380bd12c7d427a8",
+          "media_bytes": 1897532,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1xCHErtLxH0k5poaQi8sLYkRqfJEx-y2Q",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:48Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "sixty dollars, the depreciated",
+          "query": "insurance claim form",
+          "image_url": "https://drive.google.com/uc?export=download&id=1G4WG-tCyvV_6MGqExGg-Bji1JKKhQQtB",
+          "media_origin": "chatgpt",
+          "media_file_id": "1G4WG-tCyvV_6MGqExGg-Bji1JKKhQQtB",
+          "media_sha256": "2d6999ee478d02f5868139c120e3567c77503832ffb01c573c09e09d95cf2d69",
+          "media_bytes": 1878347,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1G4WG-tCyvV_6MGqExGg-Bji1JKKhQQtB",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:49Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "their own certificate of insurance clause",
+          "query": "contract paperwork signing",
+          "pin_query": "Certificate of Insurance Clause",
+          "pin_context": "mover's insurance policy documentation",
+          "news_query": "Certificate of Insurance Clause",
+          "news_angle": "The narrator used the mover's own certificate of insurance clause to strengthen their claim for the missing clock.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1MAxgpECn7S4NQ3KJBvmlqOFHpiqwKxER",
+          "media_origin": "chatgpt",
+          "media_file_id": "1MAxgpECn7S4NQ3KJBvmlqOFHpiqwKxER",
+          "media_sha256": "8b835a0c606ad102d56ceeb3334a44a6ebc31e4f7a6f62851eccb2ef8e0d76a6",
+          "media_bytes": 1822641,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1MAxgpECn7S4NQ3KJBvmlqOFHpiqwKxER",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:50Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "flagged it to legal within the hour",
+          "query": "office desk laptop",
+          "image_url": "https://drive.google.com/uc?export=download&id=1QayWKOTxQDPRilNXtyRdwoqpkCJKjPut",
+          "media_origin": "chatgpt",
+          "media_file_id": "1QayWKOTxQDPRilNXtyRdwoqpkCJKjPut",
+          "media_sha256": "383a097c198e6a2fc2b4555b3f680983bd8ef81660c4dab32844090946875854",
+          "media_bytes": 1627563,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1QayWKOTxQDPRilNXtyRdwoqpkCJKjPut",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:52Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a check for the clock's full appraised value",
+          "query": "bank check envelope",
+          "pin_query": "Check for Full Appraised Value",
+          "pin_context": "payment settlement compensation dispute",
+          "news_query": "Check for Full Appraised Value",
+          "news_angle": "The Check for Full Appraised Value was received by the customer as compensation for the lost grandmother's clock after providing video evidence.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Kgm1YzdNb4v2X0MjhdO3xNI0cIhiEvn7",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Kgm1YzdNb4v2X0MjhdO3xNI0cIhiEvn7",
+          "media_sha256": "9efc69e014ff1efe83622365da6bc8ebcf5b0801d16ebdc2c85c33705b8b39be",
+          "media_bytes": 2134143,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1Kgm1YzdNb4v2X0MjhdO3xNI0cIhiEvn7",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:53Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "an apology email",
+          "query": "email inbox laptop",
+          "pin_query": "Apology Email",
+          "pin_context": "email communication settlement dispute",
+          "news_query": "Apology Email",
+          "news_angle": "An Apology Email was sent to the customer by the movers after settling the claim for the lost grandmother's clock.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1TJAR4lG4c8laxN3sTHRjbIJhXIs3IY2M",
+          "media_origin": "chatgpt",
+          "media_file_id": "1TJAR4lG4c8laxN3sTHRjbIJhXIs3IY2M",
+          "media_sha256": "9990cb8d7f7fd85ce581cf37e62a21a76fc7651f18c5512cace73c4ed0e01009",
+          "media_bytes": 1465898,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1TJAR4lG4c8laxN3sTHRjbIJhXIs3IY2M",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:53:54Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "the antique clock",
+          "text": "CLOCK: GONE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "sixty dollars, the depreciated",
+          "text": "$60 OFFER",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "a check for the clock's full appraised value",
+          "text": "FULL VALUE PAID",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "an apology email",
+          "text": "APOLOGY SENT",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "quiet documentation tension resolving into a full-value payout"
+    },
+    "06_reddit-subcontractor-lien-payback.json": {
+      "subreddit": "ProRevenge",
+      "slug": "reddit-subcontractor-lien-payback",
+      "title": "He Ghosted My Invoice. So I Filed A Lien.",
+      "hashtags": [
+        "prorevenge",
+        "contractor",
+        "construction",
+        "smallbusiness",
+        "karma",
+        "redditstories",
+        "shorts",
+        "satisfying",
+        "invoice",
+        "revenge"
+      ],
+      "script": "He thought I'd just eat the invoice. I finished the electrical rough-in on a twelve-unit building for a general contractor who had stiffed me twice before and always talked his way out of it. This time he ghosted for six weeks after final walkthrough, forty-one thousand dollars unpaid. I didn't call again. I filed a mechanic's lien against the property, exactly within my state's deadline, and mailed notice to both him and the property owner. Turns out the owner was refinancing the building that same month, and a title company will not close on a property with an active lien sitting right there on the report. The owner called the contractor demanding it resolved immediately. The contractor, apparently allergic to paperwork until it costs him a closing, wired the full amount plus the late fee within two days. Title cleared, my lien released, refinance closed on schedule, everyone happy except the guy who thought unpaid invoices just quietly disappear.",
+      "shots": [
+        {
+          "phrase": "the electrical rough-in on a twelve-unit building",
+          "query": "electrician wiring construction",
+          "image_url": "https://drive.google.com/uc?export=download&id=19zc4LzILGq0BV_byfULcw_K9kWvcyDXF",
+          "media_origin": "chatgpt",
+          "media_file_id": "19zc4LzILGq0BV_byfULcw_K9kWvcyDXF",
+          "media_sha256": "983d05a64cf79e14128b310f1709212df161833f30f74de3296d96c7ebe7bb93",
+          "media_bytes": 2049241,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=19zc4LzILGq0BV_byfULcw_K9kWvcyDXF",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:05Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "forty-one thousand dollars unpaid",
+          "query": "unpaid invoice paperwork",
+          "image_url": "https://drive.google.com/uc?export=download&id=1PQ0ljMtak_BqYl8-Xnip0q215oOGAJJR",
+          "media_origin": "chatgpt",
+          "media_file_id": "1PQ0ljMtak_BqYl8-Xnip0q215oOGAJJR",
+          "media_sha256": "becf3039ace11ef85c8b91ca79bb559b5f13b5079d078bede65b1ad5b028af49",
+          "media_bytes": 1846475,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1PQ0ljMtak_BqYl8-Xnip0q215oOGAJJR",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:05Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a mechanic's lien against the property",
+          "query": "legal document filing",
+          "pin_query": "mechanic's lien",
+          "pin_context": "legal document construction debt collection",
+          "news_query": "mechanic's lien",
+          "news_angle": "The narrator filed a mechanic's lien against a property to force payment from a general contractor.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1JF6gE5boPBdywq0W4rR88Pf_T8ALtvRL",
+          "media_origin": "chatgpt",
+          "media_file_id": "1JF6gE5boPBdywq0W4rR88Pf_T8ALtvRL",
+          "media_sha256": "3082646769167ca003481e0f85810ae66d79b5415b53ec2aa69f18b68b39bfa7",
+          "media_bytes": 1651204,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1JF6gE5boPBdywq0W4rR88Pf_T8ALtvRL",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:07Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the property owner",
+          "query": "office building exterior",
+          "image_url": "https://drive.google.com/uc?export=download&id=1qEv3Nm7RXjABIV2uc4zBMcKqH8Zi1OLs",
+          "media_origin": "chatgpt",
+          "media_file_id": "1qEv3Nm7RXjABIV2uc4zBMcKqH8Zi1OLs",
+          "media_sha256": "3edddf9ff0ed13b437673c95ccb15808e27d1f9d72b42e4a4be431e6d69890d8",
+          "media_bytes": 1800961,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1qEv3Nm7RXjABIV2uc4zBMcKqH8Zi1OLs",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:08Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "refinancing the building that same month",
+          "query": "bank loan paperwork",
+          "image_url": "https://drive.google.com/uc?export=download&id=1XFFsbrPdOrPXEnXUIn9VQ80523ll3o6k",
+          "media_origin": "chatgpt",
+          "media_file_id": "1XFFsbrPdOrPXEnXUIn9VQ80523ll3o6k",
+          "media_sha256": "7c5628d931c85980f5f6c43e4ecbacb91fc3742cc98f1b23f320cc7757300111",
+          "media_bytes": 1697386,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1XFFsbrPdOrPXEnXUIn9VQ80523ll3o6k",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:09Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a title company will not close",
+          "query": "real estate closing table",
+          "pin_query": "property title",
+          "pin_context": "real estate ownership legal document",
+          "news_query": "property title",
+          "news_angle": "The property title was encumbered by a mechanic's lien, preventing the owner's refinancing until it was cleared.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1LuPrI2-FBYrSlR3-xTloiGtcIyFVKoNd",
+          "media_origin": "chatgpt",
+          "media_file_id": "1LuPrI2-FBYrSlR3-xTloiGtcIyFVKoNd",
+          "media_sha256": "4ebda098736b27c9a6ba69f353c8c701d56d4a201b4001052f7f146c76c9158f",
+          "media_bytes": 1551697,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1LuPrI2-FBYrSlR3-xTloiGtcIyFVKoNd",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:10Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "wired the full amount plus the late fee",
+          "query": "bank transfer laptop",
+          "image_url": "https://drive.google.com/uc?export=download&id=170iVSNfuYUa4Y2hpTxkpIKWQYmEePxyz",
+          "media_origin": "chatgpt",
+          "media_file_id": "170iVSNfuYUa4Y2hpTxkpIKWQYmEePxyz",
+          "media_sha256": "c330b3811410b7828f828845e54271a23427f52d10f3ece21d505381ec9184ee",
+          "media_bytes": 1685664,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=170iVSNfuYUa4Y2hpTxkpIKWQYmEePxyz",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:11Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "refinance closed on schedule",
+          "query": "handshake office deal",
+          "image_url": "https://drive.google.com/uc?export=download&id=1rVmZzXP9vdtRWjuNEuywyGwbb49C4Ju0",
+          "media_origin": "chatgpt",
+          "media_file_id": "1rVmZzXP9vdtRWjuNEuywyGwbb49C4Ju0",
+          "media_sha256": "0f043b25fcae8978fcce56b706f7ccf25c209eea58edb9172feecd116ba45f09",
+          "media_bytes": 1743615,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1rVmZzXP9vdtRWjuNEuywyGwbb49C4Ju0",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-09T23:54:12Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "forty-one thousand dollars unpaid",
+          "text": "$41,000 UNPAID",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "a mechanic's lien against the property",
+          "text": "LIEN FILED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "wired the full amount plus the late fee",
+          "text": "PAID IN FULL",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "refinance closed on schedule",
+          "text": "DEAL CLOSED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "slow-burn contractor standoff resolving into a forced payout"
+    }
   }
 }
