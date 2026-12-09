@@ -6832,7 +6832,7 @@
       "published_versions": [
         "story-76559586d70da0ac"
       ],
-      "last_updated": "2026-12-05"
+      "last_updated": "2026-12-09"
     },
     "kaicenat-asks-cenat-2026w47": {
       "event_id": "kaicenat-asks-cenat-2026w47",
@@ -6881,6 +6881,52 @@
         "story-9c2751e886719cb7"
       ],
       "last_updated": "2026-12-08"
+    },
+    "about-japanese-2026w49": {
+      "event_id": "about-japanese-2026w49",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "about",
+        "japanese",
+        "picture",
+        "while"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-09",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2947943703/1986-2226",
+        "https://www.twitch.tv/oniyadayo/clip/EnjoyableLaconicPorcupineArgieB8-NFP4PQT_h3m5Jq34",
+        "vodmine://2947943703/2281-2521"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-09"
+    },
+    "sypherpk-about-hand-2026w49": {
+      "event_id": "sypherpk-about-hand-2026w49",
+      "people": [
+        "sypherpk"
+      ],
+      "actions": [
+        "about",
+        "hand",
+        "lucia",
+        "sypherpk"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-09",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2947660727/340-580",
+        "https://www.twitch.tv/sypherpk/clip/ExuberantAgileLadiesSoBayed-hpLCAOhuqCbYE8dl",
+        "vodmine://2947660727/619-859"
+      ],
+      "published_versions": [
+        "story-2de406c7c4fab8d6"
+      ],
+      "last_updated": "2026-12-09"
     }
   }
 }
