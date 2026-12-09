@@ -300,7 +300,7 @@ def shot1():
         _key(o, "location", [(0.0, Vector(o.location)), (T0, Vector(o.location)), (T0 + 0.08, Vector((o.location.x, o.location.y, z0 + 9.0))), (1.0, Vector((o.location.x, o.location.y, z0 + 10.0)))], s)
         s._caused = getattr(s, "_caused", set()) | {o.name}
     for j, h in enumerate(lids):
-        _key(h, "rotation_euler", [(0.0, Euler((0, 0, 0))), (T0 + 0.03, Euler((0, 0, 0))), (T0 + 0.08, Euler((RAD(-100), 0, 0))), (T0 + 0.12, Euler((RAD(-88), 0, 0))), (1.0, Euler((RAD(-92), 0, 0)))], s)
+        _key(h, "rotation_euler", [(0.0, Euler((0, 0, 0))), (T0 + 0.03, Euler((0, 0, 0))), (T0 + 0.08, Euler((RAD(-80), 0, 0))), (T0 + 0.12, Euler((RAD(-72), 0, 0))), (1.0, Euler((RAD(-75), 0, 0)))], s)
         s._caused = getattr(s, "_caused", set()) | {h.name}
     masks = []; ym = _mat("mask yellow", "#F2C630", rough=0.6); tube = _mat("mask tube", "#E9E6DA", rough=0.5)
     for j, x in enumerate(xs):
