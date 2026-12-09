@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-09T00:03:23+00:00",
+ "checked_at": "2026-12-09T00:41:52+00:00",
  "date": "20261209",
  "deadline_central": 8,
  "deadline_passed": false,
@@ -8,12 +8,12 @@
   "exchange/bundles/20261209/DONE"
  ],
  "found": [],
- "headline": "finalizer: not_required",
- "ok": true,
+ "headline": "finalizer: pending",
+ "ok": false,
  "partial": false,
- "required": false,
+ "required": true,
  "schema": "chatgpt-task-outcome/v1",
- "status": "not_required",
+ "status": "pending",
  "task": "finalizer",
- "why_required": "no bundle.json \u2014 nothing was asked for"
+ "why_required": "a bundle exists for this date"
 }
