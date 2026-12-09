@@ -1,152 +1,180 @@
 {
  "slug": "turbulence",
  "pipeline": "daily",
- "title": "Why Turbulence Is Getting Worse",
- "hook_text": "THE SKY IS GETTING ROUGHER",
- "cold_open_shot": 1,
+ "title": "Why Plane Turbulence Is Getting Worse",
+ "hook_text": "PASSENGERS FLEW OUT OF THEIR SEATS",
+ "cold_open_shot": 4,
  "voice": "am_fenrir",
- "note": "Daily-pipeline 3D short, 2026-12-07 (the 15:17 Central run). From the 2026-12-06 stranger's ranking: tick_meat, fungus_rising and fire_storms were the three in its order; tick_meat and fire_storms are made, fungus_rising cannot be staged (a microbe in a ward); turbulence_worse is the stranger's own second-highest score (stop 8, send 7). Its face is current: Avianca Flight 42, an Airbus A320 from Medellin to New York, hit severe turbulence early on 9 October 2026; nine people (six passengers, three crew) were hurt and it diverted to Miami, where a passenger saw seven ambulances waiting with their lights on (CBS Miami; AP). The why: warmer air is increasing windshear in the jet streams; severe clear-air turbulence over the North Atlantic lasted 55% longer in 2020 than in 1979 (University of Reading / AGU, 2023), and it is essentially invisible to the tools aviation uses to see weather. Story gate (cold readers, 2026-12-07): medians 72-78 over ten rewrites; the panel's lasting objection was that line 3's 'more than half' can't be seen in one frame, which the shot answers with two hourglasses side by side, 1979 and NOW half again as tall.",
+ "note": "Daily-pipeline 3D short, 2026-12-09 (the 07:17 Central run). The stranger's ranking of the second 2026-12-09 batch put turbulence_sq321 first (stop 9, why 9). The jet is a plain white airliner with no airline's livery. The final report says SQ321's turbulence came from weather its radar did not show, so the video does not call that flight clear-air turbulence; line 4 turns to the clear-air kind the 2023 study measured.",
  "pick": {
-  "date": "2026-12-06",
-  "id": "turbulence_worse",
-  "why": "A cabin with coffee hitting the ceiling stops your thumb, it's a threat to anyone who flies, and the 55% jet-stream number explains why it's happening.",
-  "why_not_first": "the stranger's order was tick_meat, fungus_rising, fire_storms: tick_meat and fire_storms are already made, and fungus_rising's middle is a microbe in a hospital ward that no place can show. turbulence_worse is the stranger's next-highest score, every step of it is something a camera can see, and the October 2026 Avianca diversion makes it current."
+  "date": "2026-12-09",
+  "id": "turbulence_sq321",
+  "why": "Floating passengers in a clear sky is a picture that stops your thumb, it's a danger anyone who flies can feel, and the jet-stream wind-shear explanation gives the 55% number a reason.",
+  "why_not_first": ""
  },
  "lines": [
-  "This October, a jet flying from Colombia to New York hit air so rough that nine people on board were hurt.",
-  "The most dangerous kind hides in perfectly clear sky, with no storm cloud to warn anyone it's there.",
-  "It's getting worse. Scientists in England found planes over the North Atlantic now spend fifty-five percent longer in the worst of it than in 1979.",
-  "A warmer planet makes the jet stream's winds rip past each other harder, and that churns the sky.",
-  "Keep it buckled the whole flight, like the FAA says, not just when the sign comes on. Is yours on?"
+  "In May 2024, a Singapore Airlines jet fell 178 feet in under five seconds.",
+  "Anyone without a seatbelt flew into the air. One man died, and the jet made an emergency landing in Bangkok.",
+  "Its radar missed the storm behind it. Worse, scientists found that turbulence no radar can see is growing.",
+  "Warming makes the fast winds up high rip past the slower air around them, tearing up clear blue sky.",
+  "Over the North Atlantic, the worst clear-sky bumps now last 55% longer a year than in 1979. Do you keep your seatbelt on?"
  ],
  "links": [
-  "but",
   "so",
+  "but",
   "so",
   "so"
  ],
  "context": {
-  "who": "nine people on board",
-  "what": "hit air so rough that nine people on board were hurt",
-  "when": "This October",
-  "where": "a jet flying from Colombia to New York",
-  "why": "A warmer planet makes the jet stream's winds rip past each other harder"
+  "who": "a Singapore Airlines jet",
+  "what": "fell 178 feet in under five seconds",
+  "when": "In May 2024",
+  "where": "Bangkok",
+  "why": "Warming makes the fast winds up high rip past the slower air"
  },
  "data": {
-  "finding": "at a typical point over the North Atlantic, the yearly time spent in severe clear-air turbulence rose 55%, from 17.7 hours in 1979 to 27.4 hours in 2020, as warmer air increased windshear in the jet streams (University of Reading, Geophysical Research Letters, 2023)",
+  "finding": "severe clear-air turbulence over the North Atlantic rose 55%, from 17.7 hours a year in 1979 to 27.4 hours in 2020 (Prosser, Williams et al., Geophysical Research Letters 2023); SQ321 dropped 178 ft in 4.6 seconds on 21 May 2024",
   "source": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows"
  },
  "sources": [
   {
-   "claim": "in October 2026 an Avianca flight from Colombia to New York hit severe turbulence",
-   "says": "Avianca Flight 42 was headed from Medellín, Colombia, to New York City's John F. Kennedy International Airport when the severe turbulence was reported.",
-   "url": "https://www.cbsnews.com/miami/news/severe-turbulence-miami-international-airport-flight-october-9-2026/",
-   "publisher": "CBS Miami",
+   "claim": "a Singapore Airlines jet fell 178 feet in under five seconds",
+   "says": "The rapid changes in G over the 4.6 seconds duration resulted in an altitude drop of 178 ft, from 37,362 ft to 37,184 ft.",
+   "url": "https://www.nbcnews.com/news/world/singapore-airlines-severe-turbulence-altitude-drop-injuries-rcna154452",
+   "publisher": "NBC News",
+   "year": 2024
+  },
+  {
+   "claim": "In May 2024 (the flight from London to Singapore)",
+   "says": "The May 21 flight",
+   "url": "https://www.nbcnews.com/news/world/singapore-airlines-severe-turbulence-altitude-drop-injuries-rcna154452",
+   "publisher": "NBC News",
+   "year": 2024
+  },
+  {
+   "claim": "passengers without seatbelts flew into the air",
+   "says": "causing those who were not belted up to become airborne.",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/19/severe-turbulence-that-hit-sia-flight-in-2024-not-detected-by-weather-radar-singapore-investigators",
+   "publisher": "The Star (TSIB final report)",
    "year": 2026
   },
   {
-   "claim": "nine people were hurt",
-   "says": "nine people – three crew members and six passengers – were hurt.",
-   "url": "https://www.cbsnews.com/miami/news/severe-turbulence-miami-international-airport-flight-october-9-2026/",
-   "publisher": "CBS Miami",
+   "claim": "one man died",
+   "says": "A 73-year-old passenger died of a suspected heart attack",
+   "url": "https://www.nbcnews.com/news/world/singapore-airlines-severe-turbulence-altitude-drop-injuries-rcna154452",
+   "publisher": "NBC News",
+   "year": 2024
+  },
+  {
+   "claim": "the jet made an emergency landing in Bangkok",
+   "says": "diverted to Bangkok for an emergency landing",
+   "url": "https://www.nbcnews.com/news/world/singapore-airlines-severe-turbulence-altitude-drop-injuries-rcna154452",
+   "publisher": "NBC News",
+   "year": 2024
+  },
+  {
+   "claim": "its radar never saw the storm coming",
+   "says": "Radar failed to detect weather likely behind severe turbulence, say investigators",
+   "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/19/severe-turbulence-that-hit-sia-flight-in-2024-not-detected-by-weather-radar-singapore-investigators",
+   "publisher": "The Star (TSIB final report)",
    "year": 2026
   },
   {
-   "claim": "the jet, an Airbus A320, diverted to Miami",
-   "says": "the Airbus A320 had to divert to Miami.",
-   "url": "https://www.wbko.com/2026/10/09/severe-turbulence-injures-least-8-aboard-avianca-flight-forcing-emergency-landing-miami/",
-   "publisher": "AP",
-   "year": 2026
-  },
-  {
-   "claim": "it landed in the night and ambulances were waiting with their lights on",
-   "says": "landed safely at MIA around 3:30 a.m. ... Seven of them with their lights on as if they were waiting for something.",
-   "url": "https://www.cbsnews.com/miami/news/severe-turbulence-miami-international-airport-flight-october-9-2026/",
-   "publisher": "CBS Miami",
-   "year": 2026
-  },
-  {
-   "claim": "warmer air is increasing windshear in the jet streams, strengthening turbulence",
-   "says": "Warmer air as a result of carbon dioxide emissions is increasing windshear in the jet streams, strengthening clear-air turbulence in the North Atlantic and globally.",
+   "claim": "warming makes the fast winds up high rip past the slower air (more wind shear in the jet streams)",
+   "says": "Warmer air as a result of carbon dioxide emissions is increasing windshear in the jet streams",
    "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "publisher": "AGU",
    "year": 2023
   },
   {
-   "claim": "over the North Atlantic, severe turbulence now lasts 55% longer each year than in 1979",
-   "says": "At a typical point over the North Atlantic, one of the world's busiest flight routes, the total annual duration of severe turbulence increased by 55% from 1979 to 2020, the researchers found.",
+   "claim": "turbulence no radar can see",
+   "says": "it's essentially invisible to remote sensing tools used for aviation",
    "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "publisher": "AGU",
    "year": 2023
   },
   {
-   "claim": "clear-air turbulence is invisible to the instruments aviation uses",
-   "says": "unlike turbulence associated with a storm, it's essentially invisible to remote sensing tools used for aviation.",
-   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "claim": "the worst clear-sky bumps over the North Atlantic now last 55% longer each year than in 1979",
+   "says": "the total annual duration of severe turbulence increased by 55% from 17.7 hours in 1979 to 27.4 hours in 2020",
+   "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+   "publisher": "University of Reading",
    "year": 2023
   },
   {
-   "claim": "more time in turbulence means more risk of injury to passengers and crew",
-   "says": "Every additional minute spent traveling through turbulence increases wear-and-tear on the aircraft, as well as the risk of injuries to passengers and flight attendants.",
-   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "claim": "clear-air turbulence is invisible",
+   "says": "clear-air turbulence, which is invisible and hazardous to aircraft",
+   "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+   "publisher": "University of Reading",
    "year": 2023
   },
   {
-   "claim": "clear-air turbulence is rising around the world",
-   "says": "strengthening clear-air turbulence in the North Atlantic and globally.",
+   "claim": "the bumps no radar can see (clear-air turbulence)",
+   "says": "Clear-air turbulence can be particularly hazardous because unlike turbulence associated with a storm, it's essentially invisible to remote sensing tools used for aviation.",
    "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "publisher": "AGU",
    "year": 2023
   },
   {
-   "claim": "the FAA recommends staying buckled whenever possible",
-   "says": "The FAA recommends that passengers stay buckled whenever possible to protect against unexpected turbulence.",
-   "url": "https://www.wbko.com/2026/10/09/severe-turbulence-injures-least-8-aboard-avianca-flight-forcing-emergency-landing-miami/",
-   "publisher": "AP",
-   "year": 2026
+   "claim": "scientists say the bumps no radar can see are getting worse",
+   "says": "Hazardous clear-air turbulence up 55% from 1979, study shows",
+   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
+   "publisher": "AGU",
+   "year": 2023
   },
   {
-   "claim": "the worst turbulence happens in clear sky, unlike turbulence from a storm",
-   "says": "Clear-air turbulence can be particularly hazardous because unlike turbulence associated with a storm, it's essentially invisible",
-   "url": "https://news.agu.org/press-release/hazardous-clear-air-turbulence-up-55-from-1979-study-shows",
-   "publisher": "AGU / University of Reading",
+   "claim": "University of Reading scientists found a kind no radar can see is growing",
+   "says": "clear-air turbulence, which is invisible and hazardous to aircraft",
+   "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed",
+   "publisher": "University of Reading",
    "year": 2023
   }
  ],
  "sets": [
-  "night_galley_drop",
-  "cockpit_clear_blue_radar",
-  "atlantic_cliff_hourglasses",
-  "sunset_prairie_kite_shear",
-  "dawn_window_row_seatbelt"
+  "airliner_cabin_bluesky",
+  "bangkok_runway_dusk",
+  "cockpit_radar_clear_sky",
+  "jet_stream_summit_above_clouds",
+  "airport_gate_night_board"
  ],
- "sets_why": "a steel airliner galley at night, a floodlit Miami apron at 3 a.m., a golden prairie ridge at sunset under rolling wave clouds, a grey North Atlantic sea cliff at dusk, and a cockpit in noon blue sky: five different grounds, skies and lights",
+ "sets_why": "a bright airliner cabin with blue seats and a sunny sky in the windows, a Bangkok runway at dusk with ambulance lights, a dark cockpit facing a clear blue sky, a mountaintop observatory deck above a sea of clouds, and a night airport gate with a departures board: five different floors, skies and lights",
  "world": {
-  "logline": "In a jet's steel galley at night he is pouring coffee when the floor drops and the cups fly up to the ceiling; in a cockpit in clear blue sky the weather screen is empty and then the horizon lurches; on a North Atlantic sea cliff he cranks today's giant hourglass over beside the smaller one for 1979; on a prairie ridge a high windsock streams one way and a low one the other while his kite is torn between them; in a dawn cabin he clicks a seatbelt shut in the safety demo and the jolt throws the unbuckled man up out of his seat.",
-  "hero": "Data does each step: he pours the coffee the drop throws up, taps the empty weather screen, cranks the hourglass over, flies the kite the shear rips, and clicks the belt shut in his safety demo."
+  "logline": "In a sunny airliner cabin he pours coffee for a passenger and the jet drops: cups, bags and the coffee pot fly up to the ceiling, the bins burst open and the masks fall; on the Bangkok runway at dusk he wheels a stretcher down the stairs to a flashing ambulance; in the cockpit he presses the radar button and the screen stays empty while a wave of clear air rolls at the windscreen; on a summit above the clouds he opens the warm-air burner and the fast wind above the slow wind curls into rolling waves; at a night gate he pulls the board's lever and it clicks from 17.7 hours to 27.4, then he buckles a seatbelt.",
+  "hero": "Data as cabin crew turned investigator: serves when it hits, carries the hurt off, checks the radar, shows the cause, and buckles up.",
+  "goal": "show why turbulence on planes is getting worse",
+  "place": "a jet from London to Singapore, Bangkok, and the North Atlantic sky",
+  "time": "May 2024 and the decades since 1979",
+  "weather": "clear blue sky that hides the bumps",
+  "path": [
+   "airliner_cabin_bluesky",
+   "bangkok_runway_dusk",
+   "cockpit_radar_clear_sky",
+   "jet_stream_summit_above_clouds",
+   "airport_gate_night_board"
+  ],
+  "continuity": {
+   "the jet": "the same plain white airliner with a blue cheat line"
+  }
  },
  "draft_windows": [
   [
    0,
-   6.0
+   5.5
   ],
   [
-   6.0,
+   5.5,
    12.5
   ],
   [
    12.5,
-   19.5
+   18.0
   ],
   [
-   19.5,
-   26.5
+   18.0,
+   25.0
   ],
   [
-   26.5,
-   33.5
+   25.0,
+   32.0
   ]
  ]
 }
