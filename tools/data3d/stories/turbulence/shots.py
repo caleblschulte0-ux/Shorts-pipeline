@@ -277,6 +277,13 @@ def shot1():
     for k in range(0):
         o = LK.cyl(f"flying can {k}", (hp.x + 0.02 + 0.08 * k, hp.y + 0.2, hp.z + 0.04), 0.022, 0.07, can, v=16); loose.append(o)
     T0 = 0.5
+    rt1 = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh1 = Vector((s.fw.x, s.fw.y, 0)).normalized(); yc1 = math.atan2(rt1.y, rt1.x)
+    ap = s.at(0.66, by - 0.2); ap.z = 1.18
+    LK.box("altitude panel", (ap.x, ap.y, ap.z), (0.62, 0.03, 0.26), _mat("altitude panel black", "#101215", rough=0.4), bev=0.01).rotation_euler = (0, 0, yc1)
+    tp = ap - fh1 * 0.02
+    a1_ = LK.text("altitude reading", "37,000 FT", (tp.x, tp.y, ap.z - 0.04), 0.09, (RAD(90), 0, yc1), _mat("altitude green", "#7CFFA6", rough=0.3, emit=5.0), extrude=0.001)
+    a2_ = LK.text("altitude drop", "-178 FT", (tp.x, tp.y, ap.z - 0.05), 0.12, (RAD(90), 0, yc1), _mat("altitude red", "#FF3B30", rough=0.3, emit=6.0), extrude=0.001)
+    s.appear(a2_, 0.0, show=False); s.appear(a1_, T0 + 0.02, show=False); s.appear(a2_, T0 + 0.02)
     for j, o in enumerate(loose):
         o0 = Vector(o.location); up = Vector((o0.x + rnd.uniform(-0.15, 0.15), o0.y - rnd.uniform(0.15, 0.3), 1.0 + rnd.uniform(-0.04, 0.1)))
         hang = up + Vector((rnd.uniform(-0.06, 0.06), -0.05, 0.04))
@@ -309,7 +316,7 @@ def shot1():
         x = (f - 1) / D.FPS; dt = x - s.T(T0)
         ld.energy = e0 * (1.0 if dt < 0 or dt > 0.8 else (0.5 if int(dt * 14) % 2 else 1.0)); ld.keyframe_insert("energy", frame=f)
     s.shake(T0, amp=0.06, dur=1.0); s.shake(T0 + 0.25, amp=0.025, dur=0.5)
-    nm = ["flying", "cabin seat", "overhead bins", "bin lid", "service panel", "room floor", "room wall", "window", "cloud deck", "oxygen mask", "unbelted passenger"]
+    nm = ["flying", "cabin seat", "overhead bins", "bin lid", "service panel", "altitude", "room floor", "room wall", "window", "cloud deck", "oxygen mask", "unbelted passenger"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", pax), (0.04, "face", "pleased"), (0.3, "look", seats[1]), (T0 + 0.01, "face", "alarmed"), (T0 + 0.02, "look", pax),
            (0.72, "step", (0.07, -0.16), 0.9), (0.85, "look", "lens"), (0.87, "face", "worried")])
@@ -346,13 +353,13 @@ def shot2():
     # the terminal far behind, its name on the roof
     term = s.at(0.55, 60.0)
     K.box("terminal building", (term.x, term.y, 4.0), (60.0, 10.0, 8.0), _mat("terminal glass", "#2E3A48", rough=0.2, metal=0.4), bev=0.1).rotation_euler = (0, 0, yaw_c)
-    sg = s.at(0.3, 54.5)
-    LK.box("terminal sign board", (sg.x, sg.y, 10.0), (14.0, 0.3, 3.2), _mat("sign board", "#F2F0EA", rough=0.5), bev=0.05).rotation_euler = (0, 0, yaw_c)
-    LK.text("terminal sign word", "BANGKOK", (sg.x - fh.x * 0.2, sg.y - fh.y * 0.2, 9.0), 2.4, (RAD(90), 0, yaw_c), _mat("sign ink", "#1B2A4A", rough=0.5), extrude=0.05)
+    sg = s.at(0.22, 54.5)
+    LK.box("terminal sign board", (sg.x, sg.y, 13.5), (14.0, 0.3, 3.2), _mat("sign board", "#F2F0EA", rough=0.5), bev=0.05).rotation_euler = (0, 0, yaw_c)
+    LK.text("terminal sign word", "BANGKOK", (sg.x - fh.x * 0.2, sg.y - fh.y * 0.2, 12.5), 2.4, (RAD(90), 0, yaw_c), _mat("sign ink", "#1B2A4A", rough=0.5), extrude=0.05)
     # the jet comes down out of the dusk and lands across the frame behind him
     R = 1.0
     jet = airliner("landing jet", L=16.0, R=R)
-    jd = 17.0; jA = s.at(-0.9, jd); jB = s.at(0.45, jd); jC = s.at(0.75, jd)
+    jd = 12.5; jA = s.at(-0.9, jd); jB = s.at(0.45, jd); jC = s.at(0.75, jd)
     TD = 0.42
     _key(jet, "location", [(0.0, Vector((jA.x, jA.y, 7.0))), (TD, Vector((jB.x, jB.y, R + 1.0))), (0.8, Vector((jC.x, jC.y, R + 1.0))), (1.0, Vector((jC.x, jC.y, R + 1.0)))], s)
     _key(jet, "rotation_euler", [(0.0, Euler((0, RAD(-6), yaw_c))), (TD - 0.04, Euler((0, RAD(-8), yaw_c))), (TD + 0.04, Euler((0, 0, yaw_c))), (1.0, Euler((0, 0, yaw_c)))], s)
@@ -368,7 +375,7 @@ def shot2():
     # the ambulance waiting beside him, lights going, a stretcher at its open back
     tyre = _mat("tyre black", "#151516", rough=0.8)
     W, L, H = 1.2, 2.6, 1.45
-    ar = s.at(0.58, 7.0)
+    ar = s.at(0.8, 6.0)
     ac = ar + rt * (L / 2)
     body = _mat("ambulance white", "#F2F2EE", rough=0.35); cr = _mat("cross red", "#C8281E", rough=0.5)
     amb = LK.box("ambulance body", (ac.x, ac.y, 0.3 + H / 2), (L, W, H), body, bev=0.05); amb.rotation_euler = (0, 0, yaw_c)
@@ -398,7 +405,7 @@ def shot2():
         s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
         arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
     wands = []
-    UP = {"R": (0.3, 0.7, 0.55), "L": (0.3, 0.7, 0.55)}; OUT = (0.25, 0.8, 0.0)
+    UP = {"R": (0.25, 0.82, 0.5), "L": (0.25, 0.82, 0.5)}; OUT = (0.25, 0.8, 0.0)
     for sd in ("R", "L"):
         w = _E(f"marshal wand {sd}", loc=tuple(s.hand_point(sd, OUT, 0.0)))
         LK.cyl(f"marshal wand {sd} light", (0, 0, 0.1), 0.018, 0.2, wm_, v=12, parent=w)
@@ -467,7 +474,7 @@ def shot3():
     LK.box("radar sweep trail", (0.072, -0.02, -0.0005), (0.14, 0.035, 0.001), _mat("sweep trail", "#1E8A44", rough=0.3, emit=2.0), bev=0.0, parent=sw)
     _lin_keys(sw, "rotation_euler", lambda t: Euler((0, 0, -2.4 * max(0.0, t - s.T(0.16)))), s, step=1)
     s._caused = getattr(s, "_caused", set()) | {sw.name}
-    t_ = LK.text("radar no weather", "NO WEATHER", (0, -0.07, 0.02), 0.036, (0, 0, 0), _mat("radar word", "#7CFFA6", rough=0.3, emit=5.0), extrude=0.0005, parent=scr)
+    t_ = LK.text("radar no weather", "NO WEATHER", (0, -0.06, 0.02), 0.05, (0, 0, 0), _mat("radar word", "#FFFFFF", rough=0.3, emit=6.0), extrude=0.0005, parent=scr)
     s.appear(t_, 0.0, show=False); s.appear(t_, 0.42)
     smg = LK.cyl("radar smudge", (0, 0, 0.016), 0.15, 0.002, _mat("smudge grey", "#6F7378", rough=0.9), v=48, parent=scr)
     _key(smg, "scale", [(0.0, Vector((1, 1, 1))), (0.12, Vector((1, 1, 1))), (0.24, Vector((0.7, 0.7, 1))), (0.34, Vector((0.35, 0.35, 1))), (0.4, Vector((0.01, 0.01, 1))), (1.0, Vector((0.01, 0.01, 1)))], s)
@@ -475,6 +482,13 @@ def shot3():
     s.sc.frame_set(1); bpy.context.view_layer.update()
     MW = scr.matrix_world.copy()
     P = lambda x, y: MW @ Vector((x * 0.055, y * 0.045, 0.05))
+    c0 = Vector((ped.x + 0.12, ped.y + 0.1, hp.z - 0.06))
+    mug = _E("coffee cup", loc=tuple(c0))
+    LK.cyl("coffee cup body", (0, 0, 0.045), 0.035, 0.09, _mat("cup white", "#F0EEE8", rough=0.4), v=16, parent=mug)
+    LK.cyl("coffee in cup", (0, 0, 0.087), 0.031, 0.004, _mat("coffee brown", "#3B2414", rough=0.2), v=16, parent=mug)
+    _key(mug, "location", [(0.0, c0), (0.8, c0), (0.86, c0 + Vector((0.02, 0.0, 0.3))), (0.92, c0 + Vector((0.05, 0.02, 0.34))), (0.98, c0 + Vector((0.07, 0.03, 0.0))), (1.0, c0 + Vector((0.07, 0.03, 0.0)))], s)
+    _key(mug, "rotation_euler", [(0.0, Euler((0, 0, 0))), (0.8, Euler((0, 0, 0))), (0.92, Euler((RAD(70), RAD(30), 0))), (0.98, Euler((RAD(90), 0, RAD(20)))), (1.0, Euler((RAD(90), 0, RAD(20))))], s)
+    s._caused = getattr(s, "_caused", set()) | {mug.name}
     SIDE = (0.35, 0.55, -0.5)
     cloth = _E("wiping cloth", loc=tuple(s.hand_point("R", SIDE, 0.0)))
     LK.box("wiping cloth pad", (0, 0, 0.012), (0.1, 0.08, 0.024), _mat("cloth yellow", "#E8C23A", rough=0.95), bev=0.008, parent=cloth)
@@ -485,7 +499,7 @@ def shot3():
     s.handle(cloth, [(0.0, SIDE), (0.08, SIDE), (0.18, P(-0.6, 0.2)), (0.26, P(0.45, 0.1)), (0.34, P(-0.8, -0.4)), (0.42, P(0.5, -0.5)),
                      (0.56, SIDE), (0.8, SIDE), (0.86, SIDE), (0.91, SIDE), (0.97, SIDE), (1.0, SIDE)], side="R", back=None, under=0.0, both=False, lead=0.8)
     s.shake(0.82, amp=0.04, dur=0.7)
-    nm = ["room", "windscreen", "glareshield", "main panel", "panel display", "storm tower", "centre pedestal", "radar", "lightning", "wiping cloth"]
+    nm = ["room", "windscreen", "glareshield", "main panel", "panel display", "storm tower", "centre pedestal", "radar", "lightning", "wiping cloth", "coffee"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", scr), (0.04, "face", "determined"), (0.3, "look", tower), (0.32, "face", "worried"), (0.55, "look", scr), (0.62, "look", tower),
            (0.64, "face", "alarmed"), (0.9, "look", "lens"), (0.91, "face", "worried")])
@@ -567,6 +581,11 @@ def shot4():
         _lin_keys(b, "rotation_euler", lambda t, k=k, t0=t0: Euler((0, -2.6 * max(0.0, t - s.T(t0)) - 0.4 * k, yaw_c), 'ZYX'), s, step=1)
         _key(b, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (t0, Vector((0.01, 0.01, 0.01))), (t0 + 0.22, Vector((1.3, 1.3, 1.3))), (1.0, Vector((1.5, 1.5, 1.5)))], s)
         s._caused = getattr(s, "_caused", set()) | {b.name}
+    bm_ = bpy.data.materials.get("billow cloud")
+    if bm_:
+        pb_ = bm_.node_tree.nodes.get("Principled BSDF")
+        for k_, v_ in (("Alpha", 0.55),):
+            if k_ in pb_.inputs: pb_.inputs[k_].default_value = v_
     # the small jet thrown about in them
     jet = airliner("small jet", L=16.0, R=1.0); jet.scale = (0.12, 0.12, 0.12)
     j0 = s.at(-0.1, D0 - 2.0); j0.z = (zf + zs) / 2 + 0.2
@@ -648,8 +667,11 @@ def shot5():
         return LK.text(nm, body, (x, -0.03, z), size, (RAD(90), 0, 0), m, extrude=0.002, parent=board, align=align)
     T("board title", "SEVERE CLEAR-AIR BUMPS", 0.0, 0.1, 0.08)
     T("board sub", "NORTH ATLANTIC, HOURS A YEAR", 0.0, -0.02, 0.055, _mat("board grey ink", "#5A5F66", rough=0.5))
-    up = T("board up 55", "+55%", 0.0, -0.21, 0.2, _mat("up red", "#D2452E", rough=0.4, emit=1.5))
-    s.appear(up, 0.0, show=False); s.appear(up, 0.62)
+    tg = col - fh * (W / 2 + 0.03)
+    up = K.text("bar up 55", "+55%", (tg.x, tg.y, H0 + 0.06), 0.09, (RAD(90), 0, yaw_c), _mat("up red", "#E0281E", rough=0.4, emit=2.5), extrude=0.003)
+    s.sc.frame_set(1); bpy.context.view_layer.update()
+    up.parent = cap; up.matrix_parent_inverse = cap.matrix_world.inverted()
+    s.appear(up, 0.0, show=False); s.appear(up, 0.24)
     arm = s.data.arm          # he heaves: up on his toes as the bar goes up
     for t, dz in ((0.0, 0.0), (0.42, 0.0), (0.52, 0.1), (0.6, 0.16), (0.68, 0.0), (1.0, 0.0)):
         s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
