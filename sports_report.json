@@ -1,8 +1,11 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "format": "sports_moment",
  "want": 6,
  "dry_run": false,
  "slots": [],
- "already_today": 6
+ "already_today": 0,
+ "pool": 0,
+ "already_posted": 0,
+ "refused_before": 0
 }
