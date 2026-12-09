@@ -580,12 +580,10 @@ def shot5():
     gb.inputs["Emission Color"].default_value = (1.0, 0.96, 0.85, 1)
     for t, v in ((0.0, 0.2), (0.15, 0.2), (0.35, 2.5), (1.0, 3.0)):
         gb.inputs["Emission Strength"].default_value = v; gb.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
-    for nmx, c, r in (("road glare under him", Vector((0, 0, 0)) - fh * 0.1, 0.45), ("road glare under the man", mq, 0.4)):
-        LK.cyl(nmx, (c.x, c.y, 0.004), r, 0.004, gl, v=40).visible_shadow = False
     for nmx, c in (("glare up light", Vector((0, 0, 0)) - fh * 0.25), ("glare up light man", mq - fh * 0.2)):
-        s.glow((c.x, c.y, 0.06), power=90.0, col=(1.0, 0.95, 0.8), keys=[(0.0, 0.1), (0.15, 0.1), (0.35, 1.0), (1.0, 1.1)], r=0.3, name=nmx)
+        s.glow((c.x, c.y, 0.06), power=35.0, col=(1.0, 0.95, 0.8), keys=[(0.0, 0.1), (0.15, 0.1), (0.35, 1.0), (1.0, 1.1)], r=0.3, name=nmx)
     for k, c in enumerate((Vector((0, 0, 0)) - fh * 0.2 + rt * 0.25, mq - fh * 0.1)):
-        FX.steam(base=(c.x, c.y, 0.0), w=0.9, h=1.2, dens=1.6, col=(0.97, 0.95, 0.9), seed=12.0 + k, name=f"road steam shimmer {k}",
+        FX.steam(base=(c.x, c.y, 0.0), w=0.9, h=1.0, dens=0.7, col=(0.97, 0.95, 0.9), seed=12.0 + k, name=f"road steam shimmer {k}",
                  keys=[(0.0, 0.2), (s.T(0.2), 0.2), (s.T(0.5), 1.0), (s.T(1.0), 1.0)])
     # his sunshade, held high: it shades him from the sky, not from the road
     UPP = (0.2, 0.7, 0.55)
@@ -605,7 +603,7 @@ def shot5():
     s.act([(0.02, "look", "lens", 0.5), (0.04, "face", "worried"), (0.2, "look", Vector((0.3, 0.6, 0.0)), 0.5), (0.22, "face", "alarmed"), (0.55, "look", man, 0.6),
            (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
     s.happens("at a noon bus stop on the pale sealed street he holds up a red sunshade, but the pale road under him glares white and throws the sun straight back up into him and into the old man waiting in the shelter, and he hops from foot to foot on the hot ground",
-              [o for o in bpy.data.objects if o.name.startswith("road glare")] + [man], 0.15, 0.9)
+              [man], 0.15, 0.9)
     return s.done()
 
 
