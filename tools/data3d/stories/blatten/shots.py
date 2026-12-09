@@ -348,7 +348,7 @@ def shot3():
                "hanging slab:snow ground", "snow ground:hanging slab", "ice crack:hanging slab", "hanging slab:ice crack", "hanging slab:ice serac",
                "piled rock:glacier tongue", "glacier tongue:piled rock", "hanging slab:glacier tongue", "glacier tongue:hanging slab", "piled rock:mountain ground", "ice serac:glacier tongue", "glacier tongue:ice serac", "glacier tongue:snow ground", "snow ground:glacier tongue", "glacier tongue:rock", "rock:glacier tongue", "piled rock:peak snow")
     s.act([(0.02, "look", s.at(0.7, 17.0, 6.0)), (0.04, "face", "worried"), (0.05, "step", (0.06, -0.14), 0.9), (0.2, "look", slab), (0.22, "face", "surprised"), (0.5, "face", "alarmed"),
-           (0.56, "face", "alarmed"), (0.72, "look", s.at(1.1, 1.0, 0.5)), (0.88, "look", "lens"), (0.9, "face", "worried")])
+           (0.56, "face", "alarmed"), (0.6, "step", (-0.06, -0.24), 0.9), (0.76, "look", s.at(1.1, 1.0, 0.5)), (0.9, "look", "lens"), (0.92, "face", "worried")])
     s.happens("standing on the snow of the glacier below the dark crumbling peak, Data watches rocks break off the cliff, tumble down the snow and pile one after another onto the great slab of blue ice beside him; under their weight the slab cracks, breaks loose and slides down the glacier right past him as he jumps back",
               [x for o in pile for x in _meshes(o)] + _meshes(root), 0.08, 0.98, moves=[root] + pile)
     return s.done()
@@ -368,14 +368,14 @@ def shot4():
     zf = mountain_z(26.0, lift=0.55, seed=8, base=-0.6)
     s.ground("mountain", area=(-70, 70, 24, 80), zfn=zf, step=1.0, tint="#8C8782")
     s.ground("snow", area=(-70, 70, 40, 80), zfn=lambda x, y: zf(x, y) + 0.12, step=1.0)
-    y0 = s.at(0.5, 4.6).y; y1 = s.at(0.5, 9.0).y                 # the river, dammed by the rubble, backs up over the meadow toward him
-    river = FX.water(area=(-40, 40, s.at(0.5, 8.3).y, s.at(0.5, 9.2).y), z=0.05, col="#3E6A78", wave=0.4, name="river")
+    y0 = s.at(0.5, 2.6).y; y1 = s.at(0.5, 5.9).y                 # the river, dammed by the rubble, backs up over the meadow toward him
+    river = FX.water(area=(-40, 40, s.at(0.5, 9.6).y, s.at(0.5, 10.4).y), z=0.05, col="#3E6A78", wave=0.4, name="river")
     lake = FX.water(area=(-40, 40, y0, y1), z=0.0, col="#3E5E6A", wave=0.3, name="dammed lake")
     lk = lake["water"]
-    s.move(lk, [(0.0, (0, 0, -0.4), None), (0.3, (0, 0, -0.4), None), (0.95, (0, 0, 0.14), None), (1.0, (0, 0, 0.15), None)], by="water")
+    s.move(lk, [(0.0, (0, 0, -0.12), None), (0.25, (0, 0, -0.1), None), (0.95, (0, 0, 0.14), None), (1.0, (0, 0, 0.15), None)], by="water")
     rnd = random.Random(14); homes = []
     for i in range(10):
-        u = 0.25 + 0.08 * i; dep = 10.0 + 0.8 * (i % 2) + 0.2 * i
+        u = 0.28 + 0.075 * i; dep = 6.6 + 0.7 * (i % 2) + 0.12 * i
         p = s.at(u, dep); p.z = rz(p.x, p.y) - 0.05
         homes.append(chalet(f"village chalet {i}", p, RAD(6 - 4 * i), 50 + i, storeys=1 + (i % 3 == 0), w=1.5, d=1.5))
     # the flood of rock and ice comes in from the left and buries nine of the ten
@@ -396,7 +396,7 @@ def shot4():
     pairs = ["ice chunk", "debris rock", "village chalet", "meadow ground", "dammed lake", "mountain ground", "river"]
     s.touch = tuple(f"{x}:{y}" for x in pairs for y in pairs)
     s.act([(0.06, "look", homes[2]["root"]), (0.08, "face", "alarmed"), (0.5, "look", homes[6]["root"]), (0.52, "face", "sad"),
-           (0.58, "face", "alarmed"), (0.68, "look", homes[9]["root"]), (0.7, "face", "worried"), (0.86, "look", "lens")])
+           (0.58, "face", "alarmed"), (0.68, "look", homes[9]["root"]), (0.7, "face", "worried"), (0.74, "step", (-0.04, -0.2), 1.0), (0.9, "look", "lens")])
     s.happens("in the valley under a grey sky a flood of grey rock and ice pours in from the left and buries a row of ten chalets one after another until only the last one stands, while the river dammed by the rubble backs up into a lake that spreads across the meadow toward Data",
               [x for o in movers for x in _meshes(o)] + [lk], 0.1, 0.95, moves=movers + [lk] + [h["root"] for h in homes[:9]])
     return s.done()
