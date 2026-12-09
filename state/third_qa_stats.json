@@ -1,134 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261130",
-      "dry_run": false,
-      "ts": "2026-11-30T13:52:22+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 136,
-        "with_retention": 94,
-        "with_curve": 14,
-        "fetched_at": "2026-11-30T12:40:31.300088+00:00"
-      },
-      "brain": {
-        "ok": 6,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261130-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.68,
-              "why": "Visible scare from earthquake",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "Real scared reaction, quake unseen, unkn",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Velvet_7 Is Terrified As An Earthquake Hits Mid-Stream"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Framing is chest-heavy: the face sits in the top third and the cleavage fills much of the frame. Not broken, but a tight",
-                "The hook caption and the word captions sit over the torso. They don't cover the face."
-              ]
-            }
-          },
-          "took_s": 241.0
-        },
-        {
-          "slug": "clip-20261130-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261130-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261130-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261130-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261130-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261201",
       "dry_run": false,
       "ts": "2026-12-01T01:19:38+00:00",
@@ -6693,6 +6565,294 @@
             }
           },
           "took_s": 169.8
+        }
+      ]
+    },
+    {
+      "date": "20261209",
+      "dry_run": false,
+      "ts": "2026-12-09T14:44:00+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 11,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 150,
+        "with_retention": 96,
+        "with_curve": 15,
+        "fetched_at": "2026-12-08T22:20:53.748487+00:00"
+      },
+      "brain": {
+        "ok": 17,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:qtcinderella": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tenz": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:sykkuno": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:marlon": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:squeex": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261209-1",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Static game menu, cosplay never shown)",
+          "judges": {
+            "banger": {
+              "score": 0.7,
+              "why": "named stars cosplay, upvoted, visible",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Static game menu, cosplay never shown",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 28.4
+        },
+        {
+          "slug": "clip-20261209-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261209-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "vague title, no visible event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 Lucia scene, streamer laughing rea",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stormfall33 Hears Her Friend Say 'Finally Can't Believe She's Gone' And Realizes The Truth"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.72,
+              "problems": [
+                "The gameplay panel is fairly small, and some scenes are dark (about 23.8s).",
+                "The 23.8s gameplay panel is almost empty."
+              ]
+            }
+          },
+          "took_s": 241.5
+        },
+        {
+          "slug": "clip-20261209-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261209-5",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 136,
+                "refused_shown": 7,
+                "scouted": [
+                  {
+                    "premise": "GTA 6 hits streamers: Kai Cenat reacts to the gameplay, then hits 6 stars as Lucia, and Lacy gushes over Lucia.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "xQc's changing verdict on GTA 6, from a masterpiece with janky console performance, to an objection about killing hundre",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Jynxzi finally beats a series of bosses and loses it, ending after 4 hours of struggle on Putrescent Knight.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "GTA 6 oddities in streamers' runs: SypherPK finds Lucia's hand missing, Cohh meets the identity-stealing cyclist, and Jy",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 317,
+                "moments": 40,
+                "candidates": 519,
+                "pool": 2915,
+                "pool_with_vod": 2037,
+                "arc_sizes": [
+                  5,
+                  2,
+                  2,
+                  2,
+                  3,
+                  6,
+                  2,
+                  2,
+                  2,
+                  5
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "already_refused",
+                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
+                },
+                {
+                  "cluster": "kaicenat@vod2872697283/kaicenat-model-runway-2026w37",
+                  "outcome": "qa_failed",
+                  "why": "frozen video at 47.2s"
+                },
+                {
+                  "cluster": "scout:xqc/xqc-about-final-2026w48",
+                  "outcome": "narrative_failed",
+                  "why": "scores [76, 77, 64] after 2 revision(s) \u2014 @34s confusing: The final clip opens mid-sentence ('know maybe even just at 990 you know 90') and the rating is garbled. Pick a segment where he says the score clearly, such as '9 out of 10', and start it on a clean ; @0s pacing: The first 14s are mostly 'it"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, insider forsen joke",
+              "blind": false
+            },
+            "content": {
+              "score": 0.4,
+              "why": "Absurd butt-racing game, no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 40.3
+        },
+        {
+          "slug": "clip-20261209-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
