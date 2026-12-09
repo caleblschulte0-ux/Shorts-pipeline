@@ -151,6 +151,20 @@ def person(name, shirt, pants="#3A4458", skin="#8A5A3E", hair="#1A1410", h=1.2):
 
 
 
+def puff_mat(name, light, dark, scale=1.2, bump=0.6):
+    """cloud puff: a noisy two-tone surface with soft bumps (World coordinates, so neighbouring puffs agree)"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = K.mat(name, light, rough=0.95); nt = m.node_tree; N = nt.nodes; Ln = nt.links; b = N.get("Principled BSDF")
+    tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 10.0; nz.inputs["Roughness"].default_value = 0.6
+    Ln.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); E = ramp.color_ramp.elements
+    E[0].position = 0.35; E[0].color = (*K.lin(dark), 1); E[1].position = 0.7; E[1].color = (*K.lin(light), 1)
+    Ln.new(nz.outputs["Fac"], ramp.inputs["Fac"]); Ln.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    bm = N.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = bump; Ln.new(nz.outputs["Fac"], bm.inputs["Height"]); Ln.new(bm.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def back_wall(s, by, openings, z0, z1, H, x0, x1, mat, name="room wall back"):
     """the far wall at y=by with rectangular openings [(x_a, x_b)] between z0 and z1; returns the frame pieces' list"""
     th = 0.08; yb = by + th / 2; xs = [x0]
@@ -311,4 +325,326 @@ def shot1():
     return s.done()
 
 
-SHOTS = {1: shot1}
+
+# ======================================================================================================= shot 2
+def shot2():
+    """Bangkok at dusk: the plain white jet parked on the apron with the stairs at its door, an ambulance with its rear
+    doors open beside him under flashing red and blue light, a stretcher with a hurt passenger on its lift. He presses
+    the lift button: the platform rises and the stretcher rolls into the ambulance; a second ambulance waits by the
+    stairs and a crew member helps a passenger down"""
+    s = D.Shot(globals(), "bangkok_runway_dusk")
+    s.sky("dusk", sun_az=-120)
+    s.hero(u=0.18, height=0.22, face_v=0.36, cam_h=0.7, yaw=26)
+    rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yaw_c = math.atan2(rt.y, rt.x)
+    ap = FX.ph_mat("asphalt_02", scale=2.5, tint="#8C8C88", name="apron asphalt")
+    c0 = s.at(0.5, 20.0)
+    K.box("apron", (c0.x, c0.y, -0.05), (120.0, 120.0, 0.1), ap, bev=0.0).rotation_euler = (0, 0, yaw_c)
+    yl = _mat("taxi line", "#E2B536", rough=0.6, emit=0.2)
+    for k in range(14):
+        q = s.at(0.5, 3.0 + 1.6 * k) + rt * 1.6
+        LK.box(f"taxi line {k}", (q.x, q.y, 0.002), (0.08, 1.0, 0.004), yl, bev=0.0).rotation_euler = (0, 0, yaw_c)
+    for k in range(8):
+        q = s.at(-0.3 + 0.25 * k, 40.0); g = s.glow((q.x, q.y, 0.15), power=40.0, col=(0.3, 0.5, 1.0), r=0.08, name=f"edge light {k}")
+    # the jet, side on, nose to frame left, on its gear
+    jc = s.at(0.5, 19.0); R = 1.0
+    jet = airliner("parked jet", L=16.0, R=R); jet.location = (jc.x, jc.y, R + 1.0); jet.rotation_euler = (0, 0, yaw_c + math.pi)
+    gm = _mat("gear grey", "#5E6368", rough=0.4, metal=0.6); tyre = _mat("tyre black", "#151516", rough=0.8)
+    for k, x in enumerate((-6.0, 0.4, 0.4)):
+        sy = (0, -1.2, 1.2)[k]
+        p = Vector((jc.x, jc.y, 0)) - rt * x + fh * sy
+        LK.cyl(f"jet gear leg {k}", (p.x, p.y, 0.6), 0.07, 1.2, gm, v=12)
+        LK.cyl(f"jet wheel {k}", (p.x, p.y, 0.3), 0.3, 0.25, tyre, rot=(RAD(90), 0, yaw_c), v=24)
+    door = Vector((jc.x, jc.y, 0)) - rt * 5.0 - fh * (R - 0.02)
+    LK.box("jet open door", (door.x, door.y, R + 1.35), (0.6, 0.06, 1.0), _mat("door dark", "#1A1C20", rough=0.6), bev=0.02).rotation_euler = (0, 0, yaw_c)
+    stair = _mat("stairs white", "#DADCDF", rough=0.45, metal=0.3)
+    for k in range(9):
+        q = door - fh * (0.35 * (k + 1)); z = R + 0.82 - 0.23 * k
+        LK.box(f"air stairs step {k}", (q.x, q.y, z), (0.9, 0.32, 0.06), stair, bev=0.01).rotation_euler = (0, 0, yaw_c)
+    sb = door - fh * 1.7
+    LK.box("air stairs truck", (sb.x, sb.y, 0.35), (1.2, 3.4, 0.6), _mat("stairs truck", "#E3E5E8", rough=0.4), bev=0.04).rotation_euler = (0, 0, yaw_c)
+    for k in range(2):
+        q = door - fh * (0.5 + 1.2 * k) - rt * 0.0
+        pr = person(f"stairs passenger {k}", ("#3C5A7A", "#7A3C3C")[k], h=1.3); pr.location = (q.x, q.y, R + 0.82 - 0.23 * (1 + 3 * k)); pr.rotation_euler = (0, 0, yaw_c + RAD(180))
+    # the ambulance beside him, rear doors open toward the lens
+    hp = Vector(s.hand_point("R", (0.45, 0.9, -0.25), 0.0))
+    post = LK.box("lift control post", (hp.x, hp.y, (hp.z - 0.04) / 2), (0.08, 0.08, hp.z - 0.04), _mat("post yellow", "#E2B536", rough=0.5), bev=0.01)
+    btn = LK.cyl("lift button", (hp.x, hp.y, hp.z - 0.02), 0.035, 0.035, _mat("button red", "#C8281E", rough=0.4), v=20)
+    W, L, H = 1.2, 2.6, 1.45
+    ar = Vector((hp.x, hp.y, 0)) + fh * 0.55 + rt * 1.05            # the middle of its rear end; it runs away to frame right
+    ac = ar + rt * (L / 2)
+    body = _mat("ambulance white", "#F2F2EE", rough=0.35); cr = _mat("cross red", "#C8281E", rough=0.5)
+    amb = LK.box("ambulance body", (ac.x, ac.y, 0.3 + H / 2), (L, W, H), body, bev=0.05); amb.rotation_euler = (0, 0, yaw_c)
+    cab = ac + rt * (L / 2 + 0.5)
+    LK.box("ambulance cab", (cab.x, cab.y, 0.3 + 0.5), (1.0, W, 1.0), body, bev=0.06).rotation_euler = (0, 0, yaw_c)
+    sidep = ac - fh * (W / 2 + 0.006)
+    LK.box("ambulance stripe", (sidep.x, sidep.y, 0.75), (L, 0.01, 0.14), cr, bev=0.0).rotation_euler = (0, 0, yaw_c)
+    for sz in ((0.5, 0.012, 0.16), (0.16, 0.012, 0.5)):
+        LK.box("ambulance cross", (sidep.x, sidep.y, 1.25), sz, cr, bev=0.0).rotation_euler = (0, 0, yaw_c)
+    for k, dx in enumerate((-0.85, 0.85)):
+        w = ac + rt * dx - fh * (W / 2 - 0.1)
+        LK.cyl(f"ambulance wheel {k}", (w.x, w.y, 0.24), 0.24, 0.18, tyre, rot=(RAD(90), 0, yaw_c), v=24)
+    q = cab - fh * (W / 2 + 0.006)
+    LK.box("ambulance window", (q.x, q.y, 1.0), (0.6, 0.01, 0.32), _mat("amb glass", "#2A3440", rough=0.15), bev=0.0).rotation_euler = (0, 0, yaw_c)
+    q = ar + rt * 0.04
+    LK.box("ambulance inside", (q.x, q.y, 0.3 + H / 2), (0.02, W - 0.12, H - 0.12), _mat("ambulance inside", "#E9EEF2", rough=0.6, emit=1.2), bev=0.0).rotation_euler = (0, 0, yaw_c)
+    for k in range(3):
+        q = ar + rt * 0.05 + fh * (-0.35 + 0.35 * k)
+        LK.box(f"ambulance inside shelf {k}", (q.x, q.y, 0.3 + 0.8 + 0.25 * (k % 2)), (0.02, 0.25, 0.2), _mat(f"shelf kit {k}", ("#D23A2E", "#5A6E86", "#3B7BC8")[k], rough=0.5), bev=0.0).rotation_euler = (0, 0, yaw_c)
+    hg = _E("ambulance tailgate hinge", loc=tuple(ar + Vector((0, 0, 0.3 + H)))); hg.rotation_euler = (0, RAD(-100), yaw_c)
+    LK.box("ambulance tailgate", (0.0, 0, -H / 2), (0.04, W, H - 0.04), body, bev=0.02, parent=hg)
+    # the gate turns with yaw_c about z then lifts: build it in a pivot that carries the yaw
+    hg.rotation_mode = 'ZYX'
+    for k, (col, sd) in enumerate((((1.0, 0.1, 0.1), -1), ((0.15, 0.3, 1.0), 1))):
+        q = ar + rt * 0.2 + fh * sd * (W / 2 - 0.2)
+        LK.box(f"ambulance beacon {k}", (q.x, q.y, 0.3 + H + 0.06), (0.12, 0.22, 0.1), _mat(f"beacon {k}", "#FF2020" if k == 0 else "#2850FF", rough=0.3, emit=4.0), bev=0.02).rotation_euler = (0, 0, yaw_c)
+        s.glow((q.x, q.y, 0.3 + H + 0.3), power=80.0, col=col, keys=[(i / 24, (1.0 if (i + k) % 2 else 0.05)) for i in range(25)], r=0.12, name=f"beacon glow {k}")
+    plat_m = _mat("lift plate", "#8D9399", rough=0.4, metal=0.7)
+    lc = ar - rt * 0.45
+    lift = _E("ambulance lift", loc=(lc.x, lc.y, 0.04)); lift.rotation_euler = (0, 0, yaw_c)
+    LK.box("ambulance lift plate", (0, 0, 0), (0.85, W - 0.15, 0.04), plat_m, bev=0.008, parent=lift)
+    st = _E("stretcher", loc=(lc.x, lc.y, 0.06)); st.rotation_euler = (0, 0, yaw_c + RAD(90))
+    sm = _mat("stretcher frame", "#B8BDC2", rough=0.3, metal=0.8)
+    LK.box("stretcher bed", (0, 0, 0.12), (0.45, 0.75, 0.06), _mat("stretcher mattress", "#2E5FA8", rough=0.7), bev=0.02, parent=st)
+    for sx in (-1, 1):
+        for sy in (-1, 1): LK.cyl("stretcher leg", (sx * 0.18, sy * 0.3, 0.045), 0.015, 0.09, sm, v=8, parent=st)
+    pt = person("hurt passenger", "#C9A35A", h=0.7); pt.parent = st; pt.matrix_parent_inverse.identity()
+    pt.location = (0, -0.34, 0.23); pt.rotation_euler = (RAD(-90), 0, 0)
+    LK.box("stretcher pillow", (0, 0.28, 0.17), (0.3, 0.14, 0.05), _mat("pillow white", "#F2F2EE", rough=0.9), bev=0.02, parent=st)
+    fh = rt                                       # the stretcher rolls in along the ambulance, to frame right
+    T1, T2, T3 = 0.22, 0.42, 0.62
+    s.press(btn, [T1 - 0.03])
+    up = 0.3 + 0.02
+    s.move(lift, [(0.0, tuple(lift.location), None), (T1, tuple(lift.location), None), (T2, tuple(Vector(lift.location) + Vector((0, 0, up - 0.04))), None), (1.0, tuple(Vector(lift.location) + Vector((0, 0, up - 0.04))), None)], ease=True, by="machine")
+    s0 = Vector(st.location); s1 = s0 + Vector((0, 0, up - 0.04)); s2 = s1 + fh * 1.3
+    s.move(st, [(0.0, tuple(s0), None), (T1, tuple(s0), None), (T2, tuple(s1), None), (T2 + 0.04, tuple(s1), None), (T3, tuple(s2), None), (1.0, tuple(s2), None)], ease=True, by="machine")
+    nm = ["ambulance", "stretcher", "hurt passenger", "lift", "apron", "taxi line", "parked jet", "jet gear", "jet wheel", "air stairs", "stairs passenger", "jet open door", "beacon"]
+    s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
+    s.act([(0.02, "look", st), (0.04, "face", "worried"), (T2, "look", amb), (0.66, "step", (0.06, -0.15), 0.9), (0.72, "look", jet), (0.9, "look", "lens"), (0.91, "face", "sad")])
+    s.happens("on the apron at dusk beside the white jet that made the emergency landing, he presses the ambulance lift button and the hurt passenger on the stretcher rises and rolls into the ambulance under flashing red and blue lights",
+              _meshes(st) + _meshes(lift), T1, T3, moves=[st, lift])
+    return s.done()
+
+
+
+# ======================================================================================================= shot 3
+def shot3():
+    """the cockpit, facing a wide windscreen of bright blue sky with a black storm tower dead ahead. Beside him on the
+    centre pedestal the round radar screen: he presses its button, the green sweep goes round and round and paints
+    NOTHING, while out of the windscreen the storm swells to fill the glass, lightning flickering in it, and the
+    cockpit jolts"""
+    s = D.Shot(globals(), "cockpit_radar_clear_sky")
+    room = s.room(floor="metal_plate_02", wall="painted_plaster_wall", tint="#30353D", w=(-1.6, 2.6), d=(-3.6, 1.4), h=1.55, window=None,
+                  sky="day", sun_az=-160, lamp=60.0, trim="#1E2228", floor_tile=0.7)
+    s.hero(u=0.22, height=0.34, face_v=0.4, cam_h=1.25, yaw=28)
+    by = 1.4
+    for o in list(bpy.data.objects):
+        if o.name.startswith("room wall back"): bpy.data.objects.remove(o, do_unlink=True)
+    wm = FX.ph_mat("painted_plaster_wall", scale=1.2, tint="#30353D", name="cockpit wall", paint=True)
+    a1, b1 = wall_pt(s, 0.3, 0.6, by).x, wall_pt(s, 0.62, 0.6, by).x; a2, b2 = wall_pt(s, 0.66, 0.6, by).x, wall_pt(s, 0.97, 0.6, by).x
+    back_wall(s, by, [(a1, b1), (a2, b2)], 0.72, 1.32, 1.55, -1.6, 2.6, wm)
+    fr = _mat("windscreen frame", "#15181C", rough=0.4, metal=0.4)
+    for j, (a, b) in enumerate(((a1, b1), (a2, b2))):
+        for n, loc, size in (("l", (a, by - 0.03, 1.02), (0.05, 0.08, 0.6)), ("r", (b, by - 0.03, 1.02), (0.05, 0.08, 0.6)),
+                             ("t", ((a + b) / 2, by - 0.03, 1.32), (b - a + 0.05, 0.08, 0.05)), ("b", ((a + b) / 2, by - 0.03, 0.72), (b - a + 0.05, 0.08, 0.05))):
+            LK.box(f"windscreen frame {j} {n}", loc, size, fr, bev=0.01)
+    # the glareshield and the panel of dials under the glass
+    pm = _mat("panel grey", "#2A2E34", rough=0.5)
+    LK.box("glareshield", (0.5, by - 0.25, 0.68), (4.2, 0.5, 0.06), _mat("glareshield black", "#111316", rough=0.7), bev=0.02)
+    LK.box("main panel", (0.5, by - 0.12, 0.34), (4.2, 0.25, 0.66), pm, bev=0.02)
+    for k in range(9):
+        x = a1 + 0.05 + (b2 - a1 - 0.1) * k / 8
+        LK.box(f"panel display {k}", (x, by - 0.25, 0.48), (0.2, 0.01, 0.16), _mat("display glow", "#1E5A8A", rough=0.3, emit=1.2), bev=0.005)
+    # out of the glass: a clear blue sky, and ahead the black storm tower that grows to fill it
+    stm = puff_mat("storm tower", "#7A808A", "#1B1E24", scale=0.5, bump=0.8)
+    tower = _E("storm tower", loc=((a1 + b2) / 2 + 1.0, by + 40.0, -2.0))
+    rnd = random.Random(3)
+    for k in range(22):
+        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(0.0, 5.0); z = rnd.uniform(0.0, 14.0)
+        LK.sph(f"storm tower puff {k}", (r * math.cos(a), r * math.sin(a) * 0.5, z), rnd.uniform(3.0, 5.0) * (1.0 - 0.35 * z / 14), stm, seg=20, ring=10, parent=tower).visible_shadow = False
+    _key(tower, "location", [(0.0, Vector(tower.location)), (0.2, Vector(tower.location)), (0.9, Vector(tower.location) + Vector((0, -24.0, 0)))], s)
+    _key(tower, "scale", [(0.0, Vector((0.7, 0.7, 0.7))), (0.2, Vector((0.7, 0.7, 0.7))), (0.9, Vector((1.25, 1.25, 1.25)))], s)
+    s._caused = getattr(s, "_caused", set()) | {tower.name}
+    for k, t in enumerate((0.45, 0.62, 0.78)):
+        s.flash(((a1 + b2) / 2 + 2.0 * k - 1.5, by + 20.0, 4.0), t, power=30000.0, col=(0.85, 0.9, 1.0), dur=0.25, r=3.0, name=f"lightning {k}")
+    # the pedestal beside him: the radar screen, its button
+    hp = Vector(s.hand_point("R", (0.45, 0.85, -0.3), 0.0))
+    ped = Vector((hp.x + 0.12, hp.y + 0.2, 0))
+    LK.box("centre pedestal", (ped.x, ped.y, (hp.z - 0.06) / 2), (0.36, 0.36, hp.z - 0.06), pm, bev=0.02)
+    scr = _E("radar screen", loc=(ped.x + 0.04, ped.y + 0.05, hp.z + 0.12)); scr.rotation_euler = (RAD(70), 0, math.atan2(s.rt.y, s.rt.x) + RAD(-12))
+    LK.box("radar screen housing", (0, 0, -0.02), (0.36, 0.36, 0.05), _mat("radar housing", "#16181C", rough=0.4), bev=0.02, parent=scr)
+    LK.cyl("radar screen face", (0, 0, 0.007), 0.15, 0.004, _mat("radar black", "#04140A", rough=0.3, emit=0.6), v=48, parent=scr)
+    gr = _mat("radar ring", "#2BD66A", rough=0.3, emit=3.0)
+    for k, r in enumerate((0.05, 0.1, 0.145)):
+        for j in range(24):
+            a = 2 * math.pi * j / 24
+            LK.box(f"radar ring {k} {j}", (r * math.cos(a), r * math.sin(a), 0.011), (0.006, 0.006, 0.002), gr, bev=0.0, parent=scr)
+    sw = _E("radar sweep", parent=scr, loc=(0, 0, 0.012))
+    LK.box("radar sweep line", (0.072, 0, 0), (0.145, 0.008, 0.002), _mat("sweep green", "#5CFF8E", rough=0.3, emit=6.0), bev=0.0, parent=sw)
+    LK.box("radar sweep trail", (0.072, -0.02, -0.0005), (0.14, 0.035, 0.001), _mat("sweep trail", "#1E8A44", rough=0.3, emit=2.0), bev=0.0, parent=sw)
+    _lin_keys(sw, "rotation_euler", lambda t: Euler((0, 0, -2.4 * max(0.0, t - s.T(0.16)))), s, step=1)
+    s._caused = getattr(s, "_caused", set()) | {sw.name}
+    btn = LK.cyl("radar button", (hp.x, hp.y, hp.z - 0.03), 0.03, 0.03, _mat("radar button", "#E2B536", rough=0.4, emit=0.5), v=20)
+    LK.box("radar button base", (hp.x, hp.y, hp.z - 0.05), (0.09, 0.09, 0.02), pm, bev=0.005)
+    s.press(btn, [0.12, 0.5])
+    s.shake(0.82, amp=0.04, dur=0.7)
+    nm = ["room", "windscreen", "glareshield", "main panel", "panel display", "storm tower", "centre pedestal", "radar", "lightning"]
+    s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
+    s.act([(0.02, "look", scr), (0.04, "face", "determined"), (0.3, "look", tower), (0.32, "face", "worried"), (0.55, "look", scr), (0.62, "look", tower),
+           (0.64, "face", "alarmed"), (0.7, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
+    s.happens("in the cockpit he presses the radar button and the green sweep goes round and round on an empty screen, while out of the windscreen a black storm tower swells to fill the glass with lightning in it",
+              _meshes(tower) + _meshes(sw), 0.15, 0.9, moves=[tower, sw])
+    return s.done()
+
+
+# ======================================================================================================= shot 4
+def billow(name, r=1.0, n=26):
+    """one rolling wave of cloud: puffs along a curl in the root's X-Z plane (it rolls about its Y)"""
+    root = _E(name); m = puff_mat("billow cloud", "#FFFFFF", "#B9C3CE", scale=2.5, bump=0.5); rnd = random.Random(len(name) * 7 + n)
+    for k in range(n):
+        u = k / (n - 1); a = 1.5 * math.pi * u; rr = r * (0.25 + 0.75 * u)
+        for j in range(2):
+            o = Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.12, 0.12), rnd.uniform(-0.06, 0.06))) * r
+            LK.sph(f"{name} puff {k} {j}", (rr * math.cos(a) + o.x, o.y, rr * math.sin(a) + o.z), r * (0.14 + 0.18 * u) * rnd.uniform(0.75, 1.15), m, seg=18, ring=10, parent=root).visible_shadow = False
+    return root
+
+
+def shot4():
+    """on a snowy summit above a sea of clouds, under a dark blue sky: two rivers of wind stream past overhead, a fast
+    one high and a slow one under it. He opens the red burner valve beside him: the air shimmers orange, the fast river
+    races, and where it rubs on the slow one the sky tears into giant rolling waves of cloud that curl over and over;
+    a small white jet flying through them is thrown about"""
+    s = D.Shot(globals(), "jet_stream_summit_above_clouds")
+    s.sky("noon", sun_az=-40)
+    s.hero(u=0.24, height=0.27, face_v=0.32, cam_h=0.6, yaw=24)
+    rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yaw_c = math.atan2(rt.y, rt.x)
+    rz = lambda x, y: 0.05 * FX.fbm(x * 0.6, y * 0.6, 4) - 0.02 * max(0.0, (Vector((x, y, 0)) - Vector((0, 0, 0))).length - 2.0) ** 2
+    s.ground("snow", area=(-6, 6, -4, 6), zfn=rz, step=0.15)
+    cw = _mat("cloud sea", "#FFFFFF", rough=0.95)
+    rnd = random.Random(5)
+    for k in range(40):
+        q = s.at(rnd.uniform(-0.6, 1.6), rnd.uniform(8.0, 70.0)); LK.sph(f"cloud sea {k}", (q.x, q.y, -2.5 - rnd.uniform(0, 1.0)), 1.0, cw, scale=(rnd.uniform(4, 8), rnd.uniform(3, 6), rnd.uniform(1.0, 1.8)), seg=20, ring=10).visible_shadow = False
+    # the two rivers of wind: streaks
+    fast = _mat("fast wind", "#FFFFFF", rough=0.5, emit=1.5); slow = _mat("slow wind", "#CFE3F2", rough=0.5, emit=0.6)
+    D0 = 9.0; zf, zs = 4.2, 2.2
+    streaks = []
+    for k in range(26):
+        hi = k < 14; dep = D0 + rnd.uniform(-2.5, 3.0); z = (zf if hi else zs) + rnd.uniform(-0.45, 0.45)
+        o = _E(f"wind streak {k}"); L_ = rnd.uniform(1.5, 3.5)
+        LK.cyl(f"wind streak bar {k}", (0, 0, 0), 0.025, L_, fast if hi else slow, rot=(0, RAD(90), 0), v=8, parent=o)
+        o.rotation_euler = (0, 0, yaw_c)
+        span = 40.0; x0 = rnd.uniform(-span / 2, span / 2)
+        base = s.at(0.5, dep) ; base.z = z
+        def fn(t, x0=x0, hi=hi, base=base):
+            v = (2.0 + 9.0 * min(1.0, max(0.0, (t - s.T(0.25)) / 1.0))) if hi else 1.2
+            x = (x0 + v * t + span / 2) % span - span / 2
+            return base + rt * x
+        _lin_keys(o, "location", fn, s, step=1); streaks.append(o)
+    # the burner beside him; he opens it
+    hp = Vector(s.hand_point("R", (0.45, 0.9, -0.3), 0.0))
+    bu = Vector((hp.x + 0.12, hp.y + 0.22, 0))
+    LK.box("burner box", (bu.x, bu.y, (hp.z - 0.05) / 2), (0.3, 0.3, hp.z - 0.05), _mat("burner red", "#B5302A", rough=0.45, metal=0.3), bev=0.02)
+    LK.cyl("burner nozzle", (bu.x, bu.y + 0.05, hp.z + 0.05), 0.07, 0.12, _mat("nozzle steel", "#8E949A", rough=0.3, metal=0.8), v=20)
+    vb = LK.cyl("burner valve", (hp.x, hp.y, hp.z - 0.03), 0.035, 0.03, _mat("valve black", "#1A1C1F", rough=0.4), v=20)
+    s.press(vb, [0.14])
+    fire = s.glow((bu.x, bu.y + 0.05, hp.z + 0.25), power=120.0, col=(1.0, 0.5, 0.15), keys=[(0.0, 0.0), (0.14, 0.0), (0.2, 1.0), (1.0, 1.0)], r=0.15, name="burner flame")
+    fl = LK.sph("burner flame cone", (bu.x, bu.y + 0.05, hp.z + 0.2), 0.07, _mat("flame", "#FF7A1A", rough=0.5, emit=14.0), scale=(0.8, 0.8, 2.6), seg=16, ring=8)
+    _key(fl, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (0.14, Vector((0.01, 0.01, 0.01))), (0.2, Vector((1, 1, 2.2))), (1.0, Vector((1.1, 1.1, 2.4)))], s)
+    s._caused = getattr(s, "_caused", set()) | {fl.name}
+    # the billows: where the fast river rubs on the slow one the sky rolls into waves
+    bills = []
+    for k in range(5):
+        b = billow(f"sky billow {k}", r=1.0)
+        q = s.at(0.32 + 0.2 * k, D0 + 1.0); q.z = (zf + zs) / 2
+        b.location = q; bills.append(b)
+        t0 = 0.3 + 0.05 * k
+        def rot(t, k=k, t0=t0):
+            x = max(0.0, t - s.T(t0)); return Euler((0, 2.6 * x + 0.4 * k, yaw_c + math.pi / 2 - math.pi / 2), 'XYZ')
+        b.rotation_mode = 'ZYX'
+        _lin_keys(b, "rotation_euler", lambda t, k=k, t0=t0: Euler((0, -2.6 * max(0.0, t - s.T(t0)) - 0.4 * k, yaw_c), 'ZYX'), s, step=1)
+        _key(b, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (t0, Vector((0.01, 0.01, 0.01))), (t0 + 0.22, Vector((1.3, 1.3, 1.3))), (1.0, Vector((1.5, 1.5, 1.5)))], s)
+        s._caused = getattr(s, "_caused", set()) | {b.name}
+    # the small jet thrown about in them
+    jet = airliner("small jet", L=16.0, R=1.0); jet.scale = (0.07, 0.07, 0.07)
+    j0 = s.at(-0.1, D0 - 2.0); j0.z = (zf + zs) / 2 + 0.2
+    def jfly(t):
+        x = t / max(1e-6, s.DUR); return j0 + rt * (8.0 * x) + Vector((0, 0, 0.5 * math.sin(9 * t) * max(0.0, x - 0.45) * 2))
+    def jrot(t):
+        x = t / max(1e-6, s.DUR); a = max(0.0, x - 0.45) * 2
+        return Euler((RAD(40) * a * math.sin(7 * t), RAD(25) * a * math.sin(5 * t + 1), yaw_c + RAD(10) * a * math.sin(3 * t)))
+    _lin_keys(jet, "location", jfly, s); _lin_keys(jet, "rotation_euler", jrot, s)
+    s._caused = getattr(s, "_caused", set()) | {jet.name}
+    s.shake(0.55, amp=0.02, dur=0.6)
+    nm = ["wind streak", "cloud sea", "sky billow", "small jet", "burner", "ground", "snow"]
+    s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
+    s.act([(0.02, "look", vb), (0.04, "face", "determined"), (0.24, "look", streaks[0]), (0.42, "look", bills[2]), (0.44, "face", "surprised"),
+           (0.58, "look", jet), (0.6, "face", "alarmed"), (0.66, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
+    s.happens("on a snowy summit above the clouds he opens the burner, the fast high wind races over the slow wind below and the sky tears into giant rolling waves of cloud that toss a small white jet about",
+              [x for b in bills for x in _meshes(b)] + _meshes(jet), 0.3, 0.95, moves=bills + [jet])
+    return s.done()
+
+
+# ======================================================================================================= shot 5
+def shot5():
+    """a night airport gate: a big window on the lit jet outside, a row of gate seats, and beside him a tall white board
+    headed SEVERE CLEAR-AIR TURBULENCE, NORTH ATLANTIC, HOURS A YEAR. He pulls its lever: the 1979 bar slides out to
+    17.7; he pulls again and the 2020 bar runs on far past it to 27.4, and +55% lights up"""
+    s = D.Shot(globals(), "airport_gate_night_board")
+    room = s.room(floor="laminate_floor_02", wall="concrete_wall_008", tint="#7C828A", w=(-1.8, 3.0), d=(-3.6, 2.2), h=1.9, window=(-1.2, 1.2),
+                  sky="night", sun_az=-60, lamp=90.0, trim="#3A3F46", floor_tile=0.8)
+    s.hero(u=0.14, height=0.27, face_v=0.42, cam_h=0.85, yaw=30)
+    rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yaw_c = math.atan2(rt.y, rt.x)
+    # outside: the lit jet at the stand
+    jet = airliner("gate jet", L=16.0, R=1.0); jc = s.at(0.3, 14.0); jet.location = (jc.x, jc.y, 2.0); jet.rotation_euler = (0, 0, yaw_c + math.pi)
+    for k in range(12):
+        q = Vector((jc.x, jc.y, 0)) - rt * (-5.5 + 0.9 * k) - fh * 1.02
+        LK.box(f"gate jet lit window {k}", (q.x, q.y, 2.32), (0.18, 0.02, 0.2), _mat("lit window", "#FFE3A0", rough=0.3, emit=5.0), bev=0.01).rotation_euler = (0, 0, yaw_c)
+    for k in range(3):
+        q = s.at(0.1 + 0.3 * k, 22.0); s.glow((q.x, q.y, 4.0), power=900.0, col=(1.0, 0.8, 0.5), r=0.6, name=f"apron flood {k}")
+    # gate seats along the window
+    seatm = _mat("gate seat blue", "#2F4E86", rough=0.5)
+    for k in range(4):
+        q = s.at(-0.05 + 0.13 * k, 3.4)
+        st = seat(f"gate seat {k}", q, seatm, yaw=yaw_c - math.atan2(1, 0) + math.pi / 2 - math.pi / 2)
+    # the board beside him and its lever
+    hp = Vector(s.hand_point("R", (0.6, 0.95, -0.3), 0.0))
+    LK.cyl("board lever stalk", (hp.x, hp.y, hp.z - 0.09), 0.012, 0.09, _mat("lever stalk", "#9AA1A8", rough=0.3, metal=0.8), v=12)
+    lev_base = LK.box("board lever box", (hp.x, hp.y, (hp.z - 0.13) / 2), (0.09, 0.09, hp.z - 0.13), _mat("lever box", "#3A3F46", rough=0.4, metal=0.5), bev=0.01)
+    knob = LK.cyl("board lever knob", (hp.x, hp.y, hp.z - 0.03), 0.035, 0.035, _mat("lever red", "#C8281E", rough=0.4), v=20)
+    bc = Vector((hp.x, hp.y, 0)) + rt * 0.66 + fh * 0.6
+    bw, bh, bz = 1.0, 0.85, 0.88
+    board = _E("turbulence board", loc=(bc.x, bc.y, bz)); board.rotation_euler = (0, 0, yaw_c)
+    LK.box("turbulence board panel", (0, 0, 0), (bw, 0.05, bh), _mat("board white", "#F1EFE8", rough=0.5), bev=0.02, parent=board)
+    LK.box("turbulence board frame", (0, 0.02, 0), (bw + 0.06, 0.04, bh + 0.06), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.01, parent=board)
+    LK.box("turbulence board stand", (0, 0.04, -(bz - bh / 2) / 2 - bh / 2), (0.08, 0.06, bz - bh / 2), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.005, parent=board)
+    LK.box("turbulence board foot", (0, 0.04, -bz + 0.02), (0.5, 0.3, 0.04), _mat("board frame", "#2B2F35", rough=0.4, metal=0.5), bev=0.005, parent=board)
+    ink = _mat("board ink", "#16181B", rough=0.5)
+    def T(nm, body, x, z, size, m=ink, align='LEFT'):
+        o = LK.text(nm, body, (x, -0.03, z), size, (RAD(90), 0, 0), m, extrude=0.002, parent=board, align=align); return o
+    T("board title", "SEVERE CLEAR-AIR BUMPS", -bw / 2 + 0.07, bh / 2 - 0.14, 0.075)
+    T("board sub", "NORTH ATLANTIC, HOURS A YEAR", -bw / 2 + 0.07, bh / 2 - 0.25, 0.05, _mat("board grey ink", "#5A5F66", rough=0.5))
+    amber = _mat("bar amber", "#E8A21C", rough=0.4, emit=0.4); red = _mat("bar red", "#D2452E", rough=0.4, emit=0.4)
+    full = bw - 0.62; scale = full / 27.4
+    bars = []
+    for k, (yr, v, m, z) in enumerate((("1979", 17.7, amber, 0.06), ("2020", 27.4, red, -0.15))):
+        T(f"board year {yr}", yr, -bw / 2 + 0.08, z - 0.04, 0.08)
+        piv = _E(f"board bar pivot {yr}", parent=board, loc=(-bw / 2 + 0.3, -0.035, z))
+        LK.box(f"board bar {yr}", (0.5, 0, 0), (1.0, 0.02, 0.13), m, bev=0.01, parent=piv)
+        num = T(f"board value {yr}", f"{v}", bw / 2 - 0.06, z - 0.035, 0.07, align='RIGHT')
+        t0, t1 = ((0.16, 0.3), (0.46, 0.66))[k]
+        _key(piv, "scale", [(0.0, Vector((0.001, 1, 1))), (t0, Vector((0.001, 1, 1))), (t1, Vector((v * scale, 1, 1))), (1.0, Vector((v * scale, 1, 1)))], s)
+        s._caused = getattr(s, "_caused", set()) | {piv.name}
+        s.appear(num, t1)
+        bars.append(piv)
+    up = T("board up 55", "+55%", bw / 2 - 0.07, -bh / 2 + 0.08, 0.13, red, align='RIGHT')
+    s.appear(up, 0.72)
+    s.press(knob, [0.13, 0.43])
+    nm = ["turbulence board", "board", "gate seat", "gate jet", "room", "cabin seat"]
+    s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
+    s.act([(0.02, "look", knob), (0.04, "face", "determined"), (0.2, "look", bars[0]), (0.4, "look", knob), (0.5, "look", bars[1]), (0.52, "face", "surprised"),
+           (0.72, "look", up), (0.76, "step", (0.06, -0.15), 0.9), (0.9, "look", "lens"), (0.91, "face", "worried")])
+    s.happens("at a night airport gate he pulls the lever of a tall white board: the 1979 bar of severe clear-air turbulence hours slides out to 17.7, then the 2020 bar runs on far past it to 27.4 and +55% lights up",
+              [x for b in bars for x in _meshes(b)] + _meshes(up), 0.16, 0.8, moves=bars)
+    return s.done()
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
