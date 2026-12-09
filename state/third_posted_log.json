@@ -26149,6 +26149,16 @@
       "rejected_by": "director",
       "rejected_why": "clip incomplete (no setup / payoff cut off)",
       "ts": "2026-12-09T14:44:00.199908+00:00"
+    },
+    "clip-20261209-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/OnerousAssiduousVanillaDendiFace-4RzGMLSNSsQEzO_h",
+      "story_key": null,
+      "streamer": "ohnepixel",
+      "title": "Ohnepixel Gets Off The Motorcycle And Pulls Off The Perfect Escape",
+      "kind": "twitch_clip",
+      "ts": "2026-12-09T14:53:43.009800+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
