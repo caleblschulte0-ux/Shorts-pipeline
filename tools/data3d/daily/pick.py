@@ -165,8 +165,12 @@ def evidence(path):
 
 
 def _json(text):
+    """the stranger's reply as json; a trailing comma before ] or } (2026-12-09: a whole batch's ranking lost to one)
+    is dropped rather than losing the pick"""
     m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0)) if m else {}
+    if not m: return {}
+    try: return json.loads(m.group(0))
+    except json.JSONDecodeError: return json.loads(re.sub(r",(\s*[\]}])", r"\1", m.group(0)))
 
 
 def rank(doc, ev=""):

@@ -94,3 +94,11 @@ def test_the_question_starts_with_why_or_how_and_the_seeds_reach_the_stranger():
     s = pick.seeds()
     assert "hailstones" in s and "car without the key" in s
     assert "{seeds}" in pick.PROMPT
+
+
+def test_a_trailing_comma_in_the_strangers_reply_does_not_lose_the_pick():
+    """2026-12-09: a ranking with one trailing comma failed the whole pick run"""
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("pick", pathlib.Path(__file__).parents[1] / "tools/data3d/daily/pick.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m._json('ranking: {"ranking": [{"id": "a", "stop": 8,},], "x": 1}') == {"ranking": [{"id": "a", "stop": 8}], "x": 1}
