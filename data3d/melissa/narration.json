@@ -1,0 +1,39 @@
+{
+ "slug": "melissa",
+ "lines": [
+  "In October 2025, Hurricane Melissa tossed a hurricane hunter plane like a toy.",
+  "Hours later it slammed into Jamaica and blew the roof off almost every house in the town of Black River.",
+  "Days before, Melissa was a weak storm. Then, in a single day, it grew into a monster.",
+  "The sea was hot far below the surface, so the churning storm kept sucking up warm water and feeding itself.",
+  "Melissa wasn't a fluke. As seas warm, storms blow up this fast nearly three times as often as in the 1970s. Is your coast next?"
+ ],
+ "windows": [
+  [
+   0.0,
+   6.0695
+  ],
+  [
+   6.0695,
+   10.6905
+  ],
+  [
+   10.6905,
+   15.561583
+  ],
+  [
+   15.561583,
+   20.678208
+  ],
+  [
+   20.678208,
+   27.721541000000002
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "65 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "seg1: replace the monitor with the storm itself over the sea, and have Data feed it (cranking a heat valve or pumping warm water) so each stroke spins it up toward CAT 5.",
+    "seg0: rip the roofs off on screen during the beat, with Data bracing or chasing one, and finish on the row of roofless houses.",
+    "payoff: have Data drop the storms into the NOW tube one at a time, so the x3 is built by his hands.",
+    "hook: make the plane cabin pitch and shake, with Data thrown across it, and match the on-screen line to the narration."
+  ],
+  "best_take": {
+    "run": "48265004033",
+    "verdict": "block",
+    "score": 65
+  }
+}

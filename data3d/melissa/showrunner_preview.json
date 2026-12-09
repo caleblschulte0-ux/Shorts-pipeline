@@ -1,0 +1,115 @@
+{
+  "score": 65,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg0:start-end, Data stands still in the corner while the roofs are already gone. seg1:start-end, he stands beside the radar screen while the storm grows by itself. payoff@-1.8/-0.4, he stands next to the tubes. Only seg2 gives him a job (pushing the probe down)."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "hook@0.3 to payoff@-0.4: every scene is the channel's own lit 3D art (Black River houses, plane cabin, radar screen, ocean probe, storm tubes). None of it is stock or a garbled cutout."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg0:start-end, Data stands still in the corner while the roofs are already gone. seg1:start-end, he stands beside the radar screen while the storm grows by itself. payoff@-1.8/-0.4, he stands next to the tubes. Only seg2 gives him a job (pushing the probe down)."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "seg1:end shows CAT 5 as a storm that has grown on radar, and payoff@-1.8 shows x3 as three storms in a tube against one. Neither is a bare number on a background."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Rain, the storm's growth and the probe keep moving through seg0 to seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a full-bleed scene and dark_fraction is 0.0."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The captions, the hook title, BLACK RIVER, 1970s/NOW and x3 all read at phone size. HOT ALL THE WAY DOWN in seg2:mid is small but has clear contrast."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 86
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.124,
+    "effective_fps": 21.0,
+    "max_dup_run": 17,
+    "measured": true,
+    "frozen_ratio": 0.022,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 2.04,
+    "max_dup_at_s": 26.21,
+    "duration_s": 28.5
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg1:start, mid and end: Data stands on a deck next to a TV on a stand while a storm icon grows on the screen from 0h to 24h and becomes CAT 5. He never touches anything.",
+    "root_cause": "The overnight blow-up is shown as a readout on a generic monitor. Data watches it instead of causing it, so the scene is a screen inside a scene.",
+    "repair_goal": "Show the storm itself over the open sea, growing from a loose swirl into a tight-eyed monster across the beat. Make Data the cause: he cranks a heat valve or pumps warm water up into its base, and each stroke spins it tighter. Keep a 0h to 24h clock in the shot and land the CAT 5 shape before 72% of the beat."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A row of roofless Black River houses shows 'almost every roof' directly. The roofs are already gone at seg0:start, so the loss is never seen happening."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 2,
+      "note": "A radar monitor with a storm that grows over 24h. The growth reads clearly, but the TV-on-a-stand frame is a generic machine."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Data pushes a probe deep into the sea and it reads hot all the way down. This one is made of the subject, but nothing shows the storm drawing that heat up."
+    }
+  ],
+  "one_line": "The scenes are strong and readable, but Data is a bystander in most beats. Seg1's radar-TV growth is the weakest link, and the x3 payoff lands with Data just standing there.",
+  "problems": [
+    "seg1: the storm's growth plays out on a TV monitor while Data stands idle beside it, so it is a screen inside a scene.",
+    "seg0: the roofs are already gone from the first frame of the beat, so the roof-ripping moment is never seen.",
+    "payoff: the x3 tubes are static by the time they are read, and Data stands beside them doing nothing.",
+    "hook: the title THE STRONGEST WIND EVER MEASURED does not match the narration about a plane tossed like a toy, and hook@1.5 cuts to a plane cabin where Data just stands.",
+    "The mascot performs a real act only in seg2."
+  ],
+  "fixes": [
+    "seg1: replace the monitor with the storm itself over the sea, and have Data feed it (cranking a heat valve or pumping warm water) so each stroke spins it up toward CAT 5.",
+    "seg0: rip the roofs off on screen during the beat, with Data bracing or chasing one, and finish on the row of roofless houses.",
+    "payoff: have Data drop the storms into the NOW tube one at a time, so the x3 is built by his hands.",
+    "hook: make the plane cabin pitch and shake, with Data thrown across it, and match the on-screen line to the narration."
+  ],
+  "run": "48265004033",
+  "best_take": {
+    "run": "48265004033",
+    "verdict": "block",
+    "score": 65
+  }
+}
