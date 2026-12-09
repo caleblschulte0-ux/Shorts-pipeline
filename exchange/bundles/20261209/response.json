@@ -1,0 +1,110 @@
+{
+  "schema": "chatgpt-exchange-response/v1",
+  "date": "20261209",
+  "status": "fulfilled",
+  "contract": {
+    "registry_revision": 11,
+    "registry_sha256": "b468375d719c14f65e15140eeb82d1f6d94bee23867b1db51dc37e263d34fad3",
+    "source_commit": "358162337376e06eb32e45c3da6f8e4a720b9dba",
+    "production_date": "20261209",
+    "bundle_sha256": "94acbefa64cb371614d70777577899cdb3c11493f7e2b24cb1def69e73041279"
+  },
+  "media": [],
+  "packages": [],
+  "authored": [],
+  "authored_explainer": [
+    {
+      "slug": "cereal-production-is-1-5x-higher-than-in-1972",
+      "title": "Cereal Production Is 1.5x Higher Than In 1972",
+      "hook": "The 1970s famine warnings missed how fast food production would rise.",
+      "says": [
+        "Progression to secondary school rose from 77.8% in 1985 to 91.3% in 2017, reaching 1.2 times its earlier level.",
+        "Cereal production rose from 1,083.7 million metric tons in 1972 to 1,644.1 million in 2024, reaching 1.5 times its level.",
+        "China leads at 5.2 million square kilometers; United States 4.2, Australia 3.6, Brazil 2.4, and Russia 2.2 million."
+      ],
+      "closing": "The predicted famine missed how schooling, grain output and farmland together reshaped food security.",
+      "question": "Which surprised you: school, grain, or land?"
+    },
+    {
+      "slug": "combustible-renewables-and-waste-is-3-0x-higher-than-in-1990",
+      "title": "Combustible Renewables And Waste Is 3.0x Higher Than In 1990",
+      "hook": "Since 1990, the energy source that tripled was not solar or wind.",
+      "says": [
+        "Combustible renewables and waste rose from 10.2% of energy in 1990 to 30.1% in 2024, reaching 3.0 times its share.",
+        "Electricity access rose from 73.2% of people in 1998 to 91.9% in 2024, reaching 1.3 times its earlier level.",
+        "Waste methane rose from 903.8 Mt CO2e in 1972 to 1,652 Mt CO2e in 2024, reaching 1.8 times its level."
+      ],
+      "closing": "Turning waste into energy still produces methane, so the fuel source matters as much as access.",
+      "question": "Which surprised you: fuel, power, or waste?"
+    },
+    {
+      "slug": "population-growth-fell-54-since-1972",
+      "title": "Population Growth Fell 54% Since 1972",
+      "hook": "Population kept growing, but its yearly growth rate collapsed.",
+      "says": [
+        "Rural population fell from 63.1% in 1972 to 42.2% in 2025, leaving it at 67% of its earlier share.",
+        "Largest-city population shifted from 18.2% of urban residents in 1972 to 16.2% in 2025, so it barely moved.",
+        "Population growth fell from 2% annually in 1972 to 0.91% in 2025, leaving it at 46% of its earlier rate."
+      ],
+      "closing": "Slower growth changes schools, housing and workforces long before the total population stops rising.",
+      "question": "Which surprised you: rural, city, or growth?"
+    },
+    {
+      "slug": "pol3-immunization-is-4-6x-higher-than-in-1980",
+      "title": "Pol3 Immunization Is 4.6x Higher Than In 1980",
+      "hook": "In 1980 it was 18.3; now it is 84.2.",
+      "says": [
+        "The rate fell from 11.7 per 1,000 people in 1972 to 7.55 in 2024, reaching 65% of its level.",
+        "The measure fell from 48.9 in 2000 to 40.5 in 2019, leaving it at 83% of its earlier level.",
+        "Pol3 immunization rose from 18.3 in 1980 to 84.2 in 2024, reaching 4.6 times its earlier level.",
+        "The count fell from 625,000 in 1985 to 260,000 in 2023, leaving it at 42% of its earlier level."
+      ],
+      "closing": "Higher immunization and lower rates show how routine health systems quietly prevent harm.",
+      "question": "Which health shift mattered most?"
+    },
+    {
+      "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+      "title": "Passengers Carried By Air Is 10.6x Higher Than In 1973",
+      "hook": "Air travel grew from 401.6 million in 1973 to 4,269.0 million.",
+      "says": [
+        "Air passengers rose from 401.6 million in 1973 to 4,269.0 million in 2023, reaching 10.6 times the earlier total.",
+        "China leads rail travel at 946,499 million passenger-km; Korea, Rep. records 100,381 million passenger-km.",
+        "Container traffic rose from 547.1 million in 2010 to 913.3 million in 2024, reaching 1.7 times its earlier level.",
+        "Tourism receipts fell from 8.54% of exports in 1995 to 7.39% in 2019, leaving 87% of the earlier share."
+      ],
+      "closing": "Moving more people and cargo does not guarantee tourism captures more of the money.",
+      "question": "Which transport change surprised you?"
+    },
+    {
+      "slug": "urban-people-practicing-open-defecation-fell-87-since-2000",
+      "title": "Urban Open Defecation Fell 87% Since 2000",
+      "hook": "Urban open defecation fell from 5.14% in 2000 to 0.69%.",
+      "says": [
+        "Urban population rose from 2,191.8 million in 1972 to 5,355.5 million in 2025, reaching 2.4 times its earlier total.",
+        "Russian Federation leads at 17.1 million sq. km; Brazil records 8.5 million sq. km.",
+        "Urban open defecation fell from 5.14% in 2000 to 0.69% in 2024, leaving 13% of its earlier share.",
+        "The total rose from 41.1 million in 2010 to 117.3 million in 2025, reaching 2.9 times its earlier level."
+      ],
+      "closing": "Sanitation progress matters because rapid urban growth keeps raising the number of people cities must serve.",
+      "question": "Which urban shift surprised you?"
+    },
+    {
+      "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+      "title": "China Leads Vocational Secondary Pupils By 4.2x",
+      "hook": "Mexico does not lead: China has 15.9 million to 3.8 million.",
+      "says": [
+        "Nigeria leads at 9.1 million, while Ethiopia records 4.2 million. The gap shows how unevenly pupils are distributed.",
+        "China leads vocational secondary pupils at 15.9 million; India records 2.3 million.",
+        "The total rose from 28,720.0 million in 1972 to 33,327.0 million in 2025, reaching 1.2 times its earlier level.",
+        "The share rose from 32% in 2000 to 78% in 2024, reaching 2.4 times its earlier level across all forms."
+      ],
+      "closing": "Vocational enrollment matters because it determines how many students leave school with job-ready training.",
+      "question": "Which education gap surprised you?"
+    }
+  ],
+  "notes": [
+    "Frozen contract has no bundle media requests; no Drive uploads were required.",
+    "Explainer target_count is 0, but the bundle explicitly requested seven deterministic-word rewrites.",
+    "Third and Trending are capture-worker formats; response.json does not fabricate packages for them."
+  ]
+}
