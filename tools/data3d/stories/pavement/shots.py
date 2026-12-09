@@ -278,14 +278,14 @@ def shot1():
     egg = _E("held egg", loc=tuple(s.hand_point("R", HOLD, 0.0)))
     LK.sph("held egg shell", (0, 0, 0.07), 0.07, em, scale=(0.82, 0.82, 1.05), parent=egg, seg=20, ring=12)
     TD = 0.34
-    s.handle(egg, [(0.0, (0.3, 0.7, -0.15)), (0.18, HOLD), (TD, HOLD), (0.5, HOLD), (0.6, "low")], side="R", back=0.55, both=False, lead=0.6)
+    TL = TD + 0.07
+    s.handle(egg, [(0.0, (0.3, 0.7, -0.15)), (0.18, HOLD), (TD, HOLD), (TL, HOLD)], side="R", back=0.44, both=False, lead=0.6)
     s.sc.frame_set(D._F(s.T(TD))); bpy.context.view_layer.update()
-    p0 = egg.matrix_world.translation.copy() + Vector((0, 0, 0.07))
+    p0 = egg.matrix_world.translation.copy() + Vector((0, 0, 0.07)) + rt * 0.12
     s.sc.frame_set(1)
     ground = Vector((p0.x, p0.y, 0.07))
     twin = LK.sph("falling egg", tuple(p0), 0.07, em, scale=(0.82, 0.82, 1.05), seg=20, ring=12)
     s.appear(twin, 0.0, show=False); s.appear(twin, TD)
-    TL = TD + 0.07
     s.fall(twin, p0, ground, TD, TL)
     s.appear(twin, TL, show=False); s.appear(egg, TD, show=False)
     fr = _E("fried egg", loc=(p0.x, p0.y, 0.003))
@@ -298,7 +298,7 @@ def shot1():
     FX.steam(base=(p0.x, p0.y, 0.0), w=0.7, h=1.6, dens=10.0, col=(0.96, 0.96, 0.97), seed=9.0, name="egg steam",
              keys=[(0.0, 0.0), (s.T(TL - 0.01), 0.0), (s.T(TL + 0.04), 1.0), (s.T(TL + 0.3), 0.6), (s.T(1.0), 0.35)])
     s.glow((p0.x, p0.y, 0.08), power=25.0, col=(1.0, 0.6, 0.25), keys=[(0.0, 0.0), (TL, 0.0), (TL + 0.04, 1.0), (1.0, 0.5)], r=0.1, name="egg sizzle glow")
-    hop(s, [(0.0, 0.0), (TL, 0.0), (TL + 0.05, 0.16), (TL + 0.1, 0.18), (TL + 0.16, 0.0), (TL + 0.19, 0.02), (TL + 0.22, 0.0)])
+    hop(s, [(0.0, 0.0), (0.56, 0.0), (0.61, 0.16), (0.66, 0.18), (0.72, 0.0), (0.75, 0.02), (0.78, 0.0)])
     s.shake(TL, amp=0.02, dur=0.4)
     nm = ["sidewalk", "street", "curb", "house", "saguaro", "shimmer", "egg", "fried egg", "hydrant", "trash can", "street lamp", "yard shrub"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
@@ -381,7 +381,7 @@ def shot2():
             q = ry + rt * x; return Vector((q.x, q.y, (RZ + 0.12) / 2))
         _lin_keys(o, "location", loc, s, step=2)
     caused(s, *pleats)
-    hop(s, [(0.0, 0.0), (0.3, 0.0), (0.38, 0.05), (0.44, 0.0), (0.62, 0.0), (0.68, 0.1), (0.74, 0.0), (1.0, 0.0)])
+    hop(s, [(0.0, 0.0), (0.3, 0.0), (0.36, 0.08), (0.42, 0.0), (0.64, 0.0), (0.7, 0.17), (0.74, 0.18), (0.8, 0.0), (1.0, 0.0)])
     nm = ["ward bed", "patient", "ward board", "curtain", "room"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", knob), (0.04, "face", "determined"), (0.44, "look", beds[0], 0.8), (0.46, "face", "sad"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
@@ -454,10 +454,10 @@ def shot3():
     for j in range(7):
         q = foot + fh * (-0.11 + 0.037 * j) + Vector((0, 0, -0.005))
         LK.box(f"rake tine {j}", tuple(q), (0.008, 0.008, 0.02), st_, bev=0.0, parent=rk)
-    P = lambda a: hp + rt * (0.06 * a)
-    s.handle(rk, [(0.0, hp), (0.12, P(1)), (0.24, P(-0.4)), (0.36, P(1.2)), (0.48, P(-0.4)), (0.6, P(1.0)), (0.72, P(0)), (1.0, P(0))],
+    hop(s, [(0.0, 0.0), (0.74, 0.0), (0.8, 0.17), (0.86, 0.18), (0.92, 0.0), (1.0, 0.0)])     # first: his hand's keys are read off his body
+    P = lambda a: (0.25, 0.85 + 0.08 * a, -0.35)
+    s.handle(rk, [(0.0, SIDE), (0.12, P(1)), (0.24, P(-0.4)), (0.36, P(1.2)), (0.48, P(-0.4)), (0.6, P(1.0)), (0.72, P(0)), (0.77, P(0)), (0.8, P(0)), (0.83, P(0)), (0.86, P(0)), (0.89, P(0)), (0.92, P(0)), (0.96, P(0)), (1.0, P(0))],
              side="R", back=None, under=0.0, both=False, lead=0.6)
-    hop(s, [(0.0, 0.0), (0.74, 0.0), (0.8, 0.12), (0.86, 0.14), (0.92, 0.0), (1.0, 0.0)])
     nm = ["fresh blacktop", "pale lane", "blacktop steam", "road thermometer", "road reading", "sunbeam", "desert shrub", "road barrier", "roadside saguaro", "rake"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.5, "look", tuple(dc), 0.6), (0.62, "face", "surprised"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
@@ -514,7 +514,8 @@ def shot4():
     sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(tip_l.normalized())
     LK.sph("spray wand nozzle", tuple(tip_l), 0.02, _mat("nozzle black", "#1A1C1F", rough=0.4), parent=wand, seg=12, ring=8)
     LK.box("spray wand grip", (0, 0, 0), (0.05, 0.04, 0.06), _mat("grip black", "#1A1C1F", rough=0.6), bev=0.01, parent=wand)
-    s.handle(wand, [(0.0, (0.35, 0.75, -0.3)), (T0 - 0.05, HOLD), (0.45, (0.45, 0.85, 0.05)), (T1, (0.45, 0.85, 0.2)), (0.85, HOLD), (1.0, (0.35, 0.75, -0.3))],
+    hop(s, [(0.0, 0.0), (0.8, 0.0), (0.86, 0.16), (0.9, 0.17), (0.96, 0.0), (1.0, 0.0)])
+    s.handle(wand, [(0.0, (0.35, 0.75, -0.3)), (T0 - 0.05, HOLD), (0.45, (0.45, 0.85, 0.05)), (T1, (0.45, 0.85, 0.2))] + [(t, (0.45, 0.85, 0.2)) for t in (0.8, 0.83, 0.86, 0.88, 0.9, 0.93, 0.96, 1.0)],
              side="R", back=None, both=False, lead=0.6)
     jet = LK.cyl("seal jet", (0, 0, 0), 0.008, 1.0, _mat("seal jet grey", "#9D9A92", rough=0.3), v=8); jet.visible_shadow = False
     jet.rotation_mode = 'QUATERNION'
@@ -534,7 +535,6 @@ def shot4():
     bq = s.at(0.78, 3.4)
     board = band_sign(s, "cooler board", [("SEALED STREET", 0.07, 0.07), ("12°F COOLER", 0.11, -0.07)], Vector((bq.x, bq.y, 0.95)), yc, w=0.95, h=0.36)
     s.appear(board, 0.0, show=False); s.appear(board, 0.72)
-    hop(s, [(0.0, 0.0), (0.8, 0.0), (0.86, 0.14), (0.9, 0.16), (0.96, 0.0), (1.0, 0.0)])
     nm = ["black street", "kerb", "house", "yard shrub", "pale seal", "street steam", "sealer", "spray wand", "seal jet", "cooler board"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", wand), (0.04, "face", "determined"), (0.3, "look", pv, 0.6), (0.74, "look", board, 0.6), (0.76, "face", "pleased"), (0.9, "look", "lens", 0.9)])
@@ -586,18 +586,18 @@ def shot5():
         FX.steam(base=(c.x, c.y, 0.0), w=0.9, h=1.0, dens=0.7, col=(0.97, 0.95, 0.9), seed=12.0 + k, name=f"road steam shimmer {k}",
                  keys=[(0.0, 0.2), (s.T(0.2), 0.2), (s.T(0.5), 1.0), (s.T(1.0), 1.0)])
     # his sunshade, held high: it shades him from the sky, not from the road
-    UPP = (0.2, 0.7, 0.55)
+    UPP = (0.2, 0.85, 0.45)
     um = _E("sunshade umbrella", loc=tuple(s.hand_point("R", UPP, 0.0)))
-    LK.cyl("sunshade pole", (0, 0, 0.25), 0.008, 0.5, _mat("pole black", "#202326", rough=0.4), v=8, parent=um)
-    LK.sph("sunshade canopy", (0, 0, 0.5), 0.2, _mat("canopy red", "#C8372D", rough=0.6), scale=(1.0, 1.0, 0.4), parent=um, seg=24, ring=12)
-    LK.sph("sunshade tip", (0, 0, 0.585), 0.012, _mat("pole black", "#202326", rough=0.4), parent=um, seg=8, ring=6)
-    s.handle(um, [(0.0, UPP), (0.5, UPP), (1.0, UPP)], side="R", back=None, both=False, lead=0.6)
+    LK.cyl("sunshade pole", (0, 0, 0.33), 0.008, 0.66, _mat("pole black", "#202326", rough=0.4), v=8, parent=um)
+    LK.sph("sunshade canopy", (0, 0, 0.66), 0.2, _mat("canopy red", "#C8372D", rough=0.6), scale=(1.0, 1.0, 0.4), parent=um, seg=24, ring=12)
+    LK.sph("sunshade tip", (0, 0, 0.745), 0.012, _mat("pole black", "#202326", rough=0.4), parent=um, seg=8, ring=6)
     # the hot-foot hop: he cannot stand still on it
     ks = [(0.0, 0.0)]
-    for k in range(5):
-        t = 0.2 + 0.13 * k; ks += [(t, 0.0), (t + 0.04, 0.09), (t + 0.08, 0.0)]
+    for k in range(3):
+        t = 0.2 + 0.2 * k; ks += [(t, 0.0), (t + 0.05, 0.16), (t + 0.08, 0.17), (t + 0.13, 0.0)]
     ks += [(1.0, 0.0)]
     hop(s, ks)
+    s.handle(um, [(0.0, UPP)] + [(t, UPP) for t, _ in ks[1:]], side="R", back=None, both=False, lead=0.6)
     nm = ["sealed street", "bus shelter", "old man", "street temperature", "glare", "sunshade", "house", "stop saguaro", "verge shrub"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", "lens", 0.5), (0.04, "face", "worried"), (0.2, "look", Vector((0.3, 0.6, 0.0)), 0.5), (0.22, "face", "alarmed"), (0.55, "look", man, 0.6),
