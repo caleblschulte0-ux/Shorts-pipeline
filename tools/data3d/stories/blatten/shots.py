@@ -265,10 +265,10 @@ def shot2():
     K.cyl("beacon pole", (bp.x, bp.y, 0.8), 0.025, 1.6, _mat("pole grey", "#8A8E92", rough=0.4, metal=0.7), v=12)
     K.cyl("siren horn", (bp.x, bp.y - 0.05, 1.5), 0.07, 0.16, _mat("horn white", "#E6E4DE", rough=0.4), rot=(RAD(90), 0, 0), v=16)
     lamp = K.sph("beacon lamp", (bp.x, bp.y, 1.66), 0.07, _mat("beacon red", "#8A2A24", rough=0.3), seg=16, ring=10)
-    keys = [(0.0, 0.0), (0.3, 0.0)]
-    for j in range(10): keys += [(0.32 + 0.065 * j, 1.0), (0.355 + 0.065 * j, 0.1)]
+    keys = [(0.0, 0.0), (0.44, 0.0)]
+    for j in range(8): keys += [(0.46 + 0.065 * j, 1.0), (0.495 + 0.065 * j, 0.1)]
     s.glow((bp.x, bp.y - 0.12, 1.66), power=60.0, col=(1.0, 0.12, 0.08), keys=keys, r=0.1, name="beacon light")
-    s.press(btn, [0.28], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.8)
+    s.press(btn, [0.34], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.8)
     # the villagers come out and walk away down the road with their suitcases
     shirts = ("#2F5E9E", "#A8332A", "#3E7E5A", "#C8A232", "#5A4A7E", "#D2702A")
     folk = []
@@ -276,7 +276,7 @@ def shot2():
         dep = 3.5 + 0.55 * k; a = s.at(1.02, dep); b = s.at(-0.4, dep - 0.3); a.z = b.z = 0.03
         o = person(f"villager {k}", shirts[k], h=1.2 + 0.08 * (k % 3)); o.location = a
         yaw = math.atan2(-(b - a).x, (b - a).y)
-        walk_away(s, o, a, b, 0.32 + 0.045 * k, 0.32 + 0.045 * k + 0.6, yaw); folk.append(o)
+        walk_away(s, o, a, b, 0.44 + 0.03 * k, 0.44 + 0.03 * k + 0.5, yaw); folk.append(o)
     # the geologist at her survey instrument, watching the slope
     gp = s.at(0.82, 7.5); gp.z = zf(gp.x, gp.y)
     geo = person("geologist", "#E8641E", h=1.25); geo.location = gp; geo.rotation_euler = (0, 0, RAD(180 + 20))
@@ -289,7 +289,7 @@ def shot2():
     s.act([(0.02, "look", crack), (0.05, "face", "worried"), (0.2, "look", btn), (0.22, "face", "determined"), (0.44, "look", folk[0]),
            (0.6, "face", "determined"), (0.72, "look", folk[3]), (0.74, "step", (0.07, -0.16), 1.1), (0.88, "look", "lens"), (0.9, "face", "worried")])
     s.happens("on the valley road at dawn a dark crack opens across the mountain slope above the village and stones tumble down it; Data presses the red button on a yellow alarm post, the red beacon on the pole beside him flashes, and the villagers come out of their wooden chalets with their suitcases and walk away down the road",
-              _meshes(btn) + [lamp] + [x for o in folk for x in _meshes(o)], 0.28, 0.98, moves=folk)
+              _meshes(btn) + [lamp] + [x for o in folk for x in _meshes(o)], 0.42, 0.98, moves=folk)
     return s.done()
 
 
