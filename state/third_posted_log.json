@@ -26050,14 +26050,32 @@
       "ts": "2026-12-09T13:41:56.715252+00:00"
     },
     "clip-20261209-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/baupenner/clip/PerfectTriumphantLyrebirdTheThing-1rYVSQ9XtUjsjgN6",
-      "story_key": null,
-      "streamer": "baupenner",
+      "url": "https://youtube.com/shorts/9ZdeFolP564",
       "title": "Baupenner Panics After Granaten Fail And Hears Click Click Click",
       "kind": "twitch_clip",
-      "ts": "2026-12-09T13:45:23.592033+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-09T13:45:34.047139+00:00",
+      "uploaded_at": "2026-12-09T13:45:34.047150+00:00",
+      "publish_at": "2026-12-10T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261209-baupenner-panics-after-granaten-fail-and-hears-c-7590b22a",
+        "tiktok": "queued for 2026-12-10T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/baupenner/clip/PerfectTriumphantLyrebirdTheThing-1rYVSQ9XtUjsjgN6",
+      "streamer": "baupenner",
+      "series": "fail",
+      "hook": "Baupenner hears the grenade click \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1322,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 18.69
+      },
+      "director_cut": true
     }
   }
 }
