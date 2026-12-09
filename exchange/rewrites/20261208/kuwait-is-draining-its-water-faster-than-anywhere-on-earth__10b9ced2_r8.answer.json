@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r8",
+  "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "Kuwait's Water Pressure Tops Every Country",
+  "hook": "Kuwait's freshwater pressure dwarfs every other country.",
+  "closing": "Water pressure reveals which countries face the hardest choices over a limited supply.",
+  "question": "Could your country handle this?",
+  "segments": [
+    {
+      "topic": "Water Pressure Ranking",
+      "say": "Kuwait's freshwater pressure reaches 3,850. It stands far above every other country in the ranking."
+    },
+    {
+      "topic": "Kuwait Water Pressure",
+      "say": "Kuwait reached 3,850 in 2022. Its pressure has more than doubled since 1993."
+    },
+    {
+      "topic": "US Water Pressure",
+      "say": "United States freshwater pressure is 28.2 in 2022. Its level is far below Kuwait's."
+    },
+    {
+      "topic": "Lowest Water Pressure",
+      "say": "Congo, Rep. records freshwater pressure of 0.03. The country gap spans an extraordinary range."
+    }
+  ]
+}
