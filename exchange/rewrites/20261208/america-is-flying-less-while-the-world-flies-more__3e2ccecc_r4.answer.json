@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r4",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "World Flights Grew While America Slipped",
+  "hook": "The world added flights while the biggest market moved backward.",
+  "closing": "Global growth can hide a stalled leader, changing where airlines add routes and jobs.",
+  "question": "Are you flying more?",
+  "segments": [
+    {
+      "topic": "World Flight Growth",
+      "say": "Airlines flew about 34.8 million departures worldwide in 2023. Global flight volume more than doubled from 1993."
+    },
+    {
+      "topic": "US Flight Lead",
+      "say": "United States airlines made about 9.27 million departures in 2023. The country still leads the ranking."
+    },
+    {
+      "topic": "US Flight Decline",
+      "say": "United States departures fell to about 9.27 million in 2023. The world grew while its largest market slipped."
+    }
+  ]
+}
