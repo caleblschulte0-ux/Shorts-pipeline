@@ -774,7 +774,7 @@ def shot4():
         q = cut - fh * 0.02 + Vector((s.rt.x, s.rt.y, 0)).normalized() * rnd.uniform(-1.6, 2.4); z0 = WL - rnd.uniform(0.6, 2.6)
         b = LK.sph(f"hot bubble {k}", (q.x, q.y, z0), rnd.uniform(0.015, 0.035), _mat("bubble", "#FFD9A0", rough=0.2, emit=1.5), seg=10, ring=6)
         s.move(b, [(0.0, (q.x, q.y, z0), None), (1.0, (q.x, q.y, min(WL - 0.03, z0 + rnd.uniform(0.8, 1.6))), None)], ease=False, by="water")
-    hot = label(s, "deep tag", "HOT ALL THE WAY DOWN", 0.55, 0.14, depth=dth + 0.02, frac=0.032, col="#FFF4E0")
+    hot = label(s, "deep tag", "HOT ALL THE WAY DOWN", 0.79, 0.2, depth=dth + 0.02, frac=0.015, col="#FFF4E0")
     # the sea beyond, glowing, and the storm drinking it
     sea = FX.water(area=(-200, 200, (cut + fh * 8.0).y, 260), z=WL, col="#1A2226", wave=0.5, drift=(0.25, 0.1), name="hot sea")
     m = sea["mat"]; bsdf = m.node_tree.nodes["Principled BSDF"]
@@ -866,7 +866,7 @@ def shot5():
         pl = c - fh * 0.285
         LK.box(name + " plate", (pl.x, pl.y, BASE * 0.5), (0.5, 0.012, 0.2), _mat(name + " plate", plate_col, rough=0.5), bev=0.005).rotation_euler = (0, 0, yaw_c)
         LK.text(name + " word", word, (pl.x - fh.x * 0.008, pl.y - fh.y * 0.008, BASE * 0.5), 0.12, (RAD(90), 0, yaw_c), _mat("plate ink", "#111111", rough=0.5), extrude=0.002)
-    ct = s.at(0.24, dD + 1.3); cn = s.at(0.53, dD + 1.3)
+    ct = s.at(0.19, dD + 1.3); cn = s.at(0.46, dD + 1.3)
     column("then column", ct, "#2E7FC0", 0.8, "#F4F2EA", "1970s")
     column("now column", cn, "#FF5A1E", 3.0, "#F2C230", "NOW")
     s.glow((cn.x, cn.y, BASE + 0.3), power=20.0, col=(1.0, 0.35, 0.1), r=0.12, name="now glow")
@@ -883,10 +883,10 @@ def shot5():
         s.appear(ic, t0); nows.append(ic)
         s.flash((cn.x, cn.y, BASE + 0.1), t0, power=60.0, col=(1.0, 0.5, 0.2), dur=0.3, r=0.1, name=f"bubble flash {k}")
     tagp = cn + rt * 0.33 - fh * 0.1
-    tag = LK.box("times three tag", (tagp.x, tagp.y, TOP - 0.55), (0.3, 0.012, 0.18), _mat("tag yellow", "#F2C230", rough=0.5), bev=0.005)
+    tag = LK.box("times three tag", (tagp.x, tagp.y, TOP - 0.55), (0.4, 0.012, 0.24), _mat("tag yellow", "#F2C230", rough=0.5), bev=0.005)
     tag.rotation_euler = (0, 0, yaw_c)
-    tw = LK.text("times three word", "x3", (tagp.x - fh.x * 0.008, tagp.y - fh.y * 0.008, TOP - 0.55), 0.13, (RAD(90), 0, yaw_c), _mat("plate ink", "#111111"), extrude=0.002)
-    for o in (tag, tw): s.appear(o, 0.68)
+    tw = LK.text("times three word", "x3", (tagp.x - fh.x * 0.008, tagp.y - fh.y * 0.008, TOP - 0.55), 0.18, (RAD(90), 0, yaw_c), _mat("plate ink", "#111111"), extrude=0.002)
+    for o in (tag, tw): s.appear(o, 0.62)
     # the storm coming at the coast: a dark wall of cloud over the sea, right
     ic = nows[-1]; cn_ = cn
     nm = ["coast house", "coast palm", "mud ground", "morning sea", "sea wall", "sea wall cap", "then column", "now column", "storm then", "storm now", "times three"]
