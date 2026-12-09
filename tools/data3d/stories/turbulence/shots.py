@@ -226,7 +226,7 @@ def shot1():
     s = D.Shot(globals(), "airliner_cabin_bluesky")
     room = s.room(floor="dirty_carpet", wall="white_plaster_02", tint="#E8EAEC", w=(-1.6, 2.6), d=(-3.6, 1.6), h=1.75, window=None,
                   sky="day", sun_az=-150, lamp=150.0, trim="#C4C9CE", floor_tile=0.9)
-    s.hero(u=0.24, height=0.36, face_v=0.5, cam_h=0.85, yaw=26)
+    s.hero(u=0.24, height=0.33, face_v=0.42, cam_h=0.85, yaw=26)
     by = 1.6
     for o in list(bpy.data.objects):
         if o.name.startswith("room wall back"): bpy.data.objects.remove(o, do_unlink=True)
@@ -259,16 +259,9 @@ def shot1():
         lids.append(hinge)
     psu = _mat("service panel", "#DADDE0", rough=0.5)
     LK.box("service panel", (0.5, by - 0.82, 1.42), (4.2, 0.3, 0.03), psu, bev=0.006)
-    # the cart beside him, his coffee pot on it; what is loose in the cabin
-    hp = Vector(s.hand_point("R", (0.45, 0.95, -0.35), 0.0))
-    cm = _mat("cart steel", "#B9BEC4", rough=0.3, metal=0.7)
-    cart = LK.box("galley cart", (hp.x + 0.1, hp.y + 0.12, (hp.z - 0.03) / 2), (0.26, 0.4, hp.z - 0.03), cm, bev=0.015)
-    LK.box("galley cart stripe", (hp.x + 0.1, hp.y + 0.12 - 0.205, (hp.z - 0.03) * 0.62), (0.22, 0.01, 0.04), _mat("cart red", "#B5302A", rough=0.5), bev=0.002)
-    pot = _E("coffee pot", loc=(hp.x, hp.y, hp.z))
-    LK.cyl("coffee pot body", (0, 0, 0.06), 0.045, 0.12, _mat("pot steel", "#C9CDD2", rough=0.2, metal=0.9), v=24, parent=pot)
-    LK.cyl("coffee pot lid", (0, 0, 0.125), 0.03, 0.02, _mat("pot black", "#1E2022", rough=0.4), v=16, parent=pot)
-    LK.box("coffee pot handle", (-0.055, 0, 0.07), (0.015, 0.02, 0.08), _mat("pot black", "#1E2022", rough=0.4), bev=0.004, parent=pot)
-    s.handle(pot, [(0.0, Vector(pot.location)), (0.22, (0.75, 0.6, -0.2)), (0.49, (0.75, 0.6, -0.2))], side="R", back=1.3, both=False, lead=0.6)
+    # the passenger in the aisle by the far seats, not belted in
+    pax = person("unbelted passenger", "#7A3C5A", pants="#2E3440", skin="#C79A78", hair="#3A2A1E", h=1.15)
+    pq = Vector((xs[1] - 0.05, by - 1.0, 0.0)); pax.location = pq; pax.rotation_euler = (0, 0, RAD(-15))
     loose = []; rnd = random.Random(7)
     cup = _mat("cup white", "#F0EEE8", rough=0.4); bag = _mat("handbag red", "#9B2A2E", rough=0.5)
     pil = _mat("pillow", "#9FB6D8", rough=0.9); can = _mat("can silver", "#C9CDD2", rough=0.25, metal=0.9)
@@ -284,7 +277,6 @@ def shot1():
     for k in range(0):
         o = LK.cyl(f"flying can {k}", (hp.x + 0.02 + 0.08 * k, hp.y + 0.2, hp.z + 0.04), 0.022, 0.07, can, v=16); loose.append(o)
     T0 = 0.5
-    s.sc.frame_set(D._F(s.T(T0))); bpy.context.view_layer.update(); pp = Vector(pot.matrix_world.translation)
     for j, o in enumerate(loose):
         o0 = Vector(o.location); up = Vector((o0.x + rnd.uniform(-0.15, 0.15), o0.y - rnd.uniform(0.15, 0.3), 1.0 + rnd.uniform(-0.04, 0.1)))
         hang = up + Vector((rnd.uniform(-0.06, 0.06), -0.05, 0.04))
@@ -292,13 +284,14 @@ def shot1():
         r1 = (rnd.uniform(-120, 120), rnd.uniform(-120, 120), rnd.uniform(-60, 60))
         s.move(o, [(0.0, tuple(o0), None), (T0, tuple(o0), None), (T0 + 0.07, tuple(up), r1), (T0 + 0.24, tuple(hang), (r1[0] + 70, r1[1] - 50, r1[2] + 30))], ease=True, by="slide")
         s.fall(o, hang, end, T0 + 0.24, T0 + 0.34, spin=(rnd.uniform(-200, 200), rnd.uniform(-200, 200), 40), bounce=0.03)
-    up = pp + Vector((0.15, -0.1, 0.4)); hang = up + Vector((0.05, -0.05, 0.03))
-    for t, q, r in ((T0, pp, (0, 0, 0)), (T0 + 0.07, up, (70, -40, 20)), (T0 + 0.24, hang, (130, -80, 40))):
-        pot.location = q; pot.keyframe_insert("location", frame=D._F(s.T(t)))
-        pot.rotation_euler = Euler([RAD(v) for v in r]); pot.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    pot.rotation_euler = (0, 0, 0); pot.keyframe_insert("rotation_euler", frame=1)
-    s.fall(pot, hang, Vector((pp.x + 0.25, pp.y - 0.4, 0.06)), T0 + 0.24, T0 + 0.34, spin=(160, 90, 30), bounce=0.03)
-    loose.append(pot)
+    pa = Vector(pq); pu = pa + Vector((0.05, 0.05, 0.42)); ph = pu + Vector((0.02, 0.0, 0.02))
+    s.move(pax, [(0.0, tuple(pa), None), (T0, tuple(pa), None), (T0 + 0.07, tuple(pu), (RAD(-25), RAD(10), RAD(-15))), (T0 + 0.22, tuple(ph), (RAD(-35), RAD(14), RAD(-10))), (T0 + 0.3, tuple(pa), (0, 0, RAD(-15))), (1.0, tuple(pa), (0, 0, RAD(-15)))], ease=True, by="slide")
+    loose.append(pax)
+    # out of the windows the clouds leap UP: the jet is falling
+    for o in [o for o in bpy.data.objects if o.name.startswith("cloud deck")]:
+        z0 = o.location.z
+        _key(o, "location", [(0.0, Vector(o.location)), (T0, Vector(o.location)), (T0 + 0.08, Vector((o.location.x, o.location.y, z0 + 9.0))), (1.0, Vector((o.location.x, o.location.y, z0 + 10.0)))], s)
+        s._caused = getattr(s, "_caused", set()) | {o.name}
     for j, h in enumerate(lids):
         _key(h, "rotation_euler", [(0.0, Euler((0, 0, 0))), (T0 + 0.03, Euler((0, 0, 0))), (T0 + 0.08, Euler((RAD(-100), 0, 0))), (T0 + 0.12, Euler((RAD(-88), 0, 0))), (1.0, Euler((RAD(-92), 0, 0)))], s)
         s._caused = getattr(s, "_caused", set()) | {h.name}
@@ -316,11 +309,16 @@ def shot1():
         x = (f - 1) / D.FPS; dt = x - s.T(T0)
         ld.energy = e0 * (1.0 if dt < 0 or dt > 0.8 else (0.5 if int(dt * 14) % 2 else 1.0)); ld.keyframe_insert("energy", frame=f)
     s.shake(T0, amp=0.06, dur=1.0); s.shake(T0 + 0.25, amp=0.025, dur=0.5)
-    nm = ["flying", "cabin seat", "overhead bins", "bin lid", "service panel", "galley cart", "room floor", "room wall", "window", "cloud deck", "oxygen mask", "coffee pot"]
+    nm = ["flying", "cabin seat", "overhead bins", "bin lid", "service panel", "room floor", "room wall", "window", "cloud deck", "oxygen mask", "unbelted passenger"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", pot), (0.04, "face", "pleased"), (0.3, "look", seats[1]), (T0 + 0.01, "face", "alarmed"), (T0 + 0.02, "look", loose[2]),
+    s.act([(0.02, "look", pax), (0.04, "face", "pleased"), (0.3, "look", seats[1]), (T0 + 0.01, "face", "alarmed"), (T0 + 0.02, "look", pax),
            (0.72, "step", (0.07, -0.16), 0.9), (0.85, "look", "lens"), (0.87, "face", "worried")])
-    s.happens("in a bright airliner cabin in a clear blue sky he is holding the coffee pot when the jet drops: cups, a handbag, a pillow, a shoe and cans fly up to the ceiling and crash down, the overhead bins burst open and the yellow oxygen masks fall",
+    # and HE is thrown up off the floor with it
+    arm = s.data.arm
+    for t, dz in ((0.0, 0.0), (T0, 0.0), (T0 + 0.06, 0.26), (T0 + 0.18, 0.3), (T0 + 0.27, 0.0), (T0 + 0.31, 0.03), (T0 + 0.35, 0.0)):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    s.happens("in a bright airliner cabin in a clear blue sky the jet drops: he and an unbelted passenger are thrown up off the floor, cups, a handbag, a pillow and a shoe fly up and crash down, the overhead bins burst open and the yellow oxygen masks fall",
               [x for o in loose for x in _meshes(o)] + [x for m in masks for x in _meshes(m)], T0, 0.9, moves=loose + masks)
     return s.done()
 
@@ -345,37 +343,35 @@ def shot2():
         LK.box(f"taxi line {k}", (q.x, q.y, 0.002), (0.08, 1.0, 0.004), yl, bev=0.0).rotation_euler = (0, 0, yaw_c)
     for k in range(8):
         q = s.at(-0.3 + 0.25 * k, 40.0); g = s.glow((q.x, q.y, 0.15), power=40.0, col=(0.3, 0.5, 1.0), r=0.08, name=f"edge light {k}")
-    # the jet, side on, nose to frame left, on its gear
-    jc = s.at(0.5, 19.0); R = 1.0
-    jet = airliner("parked jet", L=16.0, R=R); jet.location = (jc.x, jc.y, R + 1.0); jet.rotation_euler = (0, 0, yaw_c + math.pi)
+    # the terminal far behind, its name on the roof
+    term = s.at(0.55, 60.0)
+    K.box("terminal building", (term.x, term.y, 4.0), (60.0, 10.0, 8.0), _mat("terminal glass", "#2E3A48", rough=0.2, metal=0.4), bev=0.1).rotation_euler = (0, 0, yaw_c)
+    sg = s.at(0.3, 54.5)
+    LK.box("terminal sign board", (sg.x, sg.y, 10.0), (14.0, 0.3, 3.2), _mat("sign board", "#F2F0EA", rough=0.5), bev=0.05).rotation_euler = (0, 0, yaw_c)
+    LK.text("terminal sign word", "BANGKOK", (sg.x - fh.x * 0.2, sg.y - fh.y * 0.2, 9.0), 2.4, (RAD(90), 0, yaw_c), _mat("sign ink", "#1B2A4A", rough=0.5), extrude=0.05)
+    # the jet comes down out of the dusk and lands across the frame behind him
+    R = 1.0
+    jet = airliner("landing jet", L=16.0, R=R)
+    jd = 17.0; jA = s.at(-0.9, jd); jB = s.at(0.45, jd); jC = s.at(0.75, jd)
+    TD = 0.42
+    _key(jet, "location", [(0.0, Vector((jA.x, jA.y, 7.0))), (TD, Vector((jB.x, jB.y, R + 1.0))), (0.8, Vector((jC.x, jC.y, R + 1.0))), (1.0, Vector((jC.x, jC.y, R + 1.0)))], s)
+    _key(jet, "rotation_euler", [(0.0, Euler((0, RAD(-6), yaw_c))), (TD - 0.04, Euler((0, RAD(-8), yaw_c))), (TD + 0.04, Euler((0, 0, yaw_c))), (1.0, Euler((0, 0, yaw_c)))], s)
+    s._caused = getattr(s, "_caused", set()) | {jet.name}
     gm = _mat("gear grey", "#5E6368", rough=0.4, metal=0.6); tyre = _mat("tyre black", "#151516", rough=0.8)
-    for k, x in enumerate((-6.0, 0.4, 0.4)):
-        sy = (0, -1.2, 1.2)[k]
-        p = Vector((jc.x, jc.y, 0)) - rt * x + fh * sy
-        LK.cyl(f"jet gear leg {k}", (p.x, p.y, 0.6), 0.07, 1.2, gm, v=12)
-        LK.cyl(f"jet wheel {k}", (p.x, p.y, 0.3), 0.3, 0.25, tyre, rot=(RAD(90), 0, yaw_c), v=24)
-    door = Vector((jc.x, jc.y, 0)) - rt * 5.0 - fh * (R - 0.02)
-    LK.box("jet open door", (door.x, door.y, R + 1.35), (0.6, 0.06, 1.0), _mat("door dark", "#1A1C20", rough=0.6), bev=0.02).rotation_euler = (0, 0, yaw_c)
-    stair = _mat("stairs white", "#DADCDF", rough=0.45, metal=0.3)
-    for k in range(9):
-        q = door - fh * (0.35 * (k + 1)); z = R + 0.82 - 0.23 * k
-        LK.box(f"air stairs step {k}", (q.x, q.y, z), (0.9, 0.32, 0.06), stair, bev=0.01).rotation_euler = (0, 0, yaw_c)
-    sb = door - fh * 1.7
-    LK.box("air stairs truck", (sb.x, sb.y, 0.35), (1.2, 3.4, 0.6), _mat("stairs truck", "#E3E5E8", rough=0.4), bev=0.04).rotation_euler = (0, 0, yaw_c)
-    for k in range(2):
-        q = door - fh * (0.5 + 1.2 * k) - rt * 0.0
-        pr = person(f"stairs passenger {k}", ("#3C5A7A", "#7A3C3C")[k], h=1.3); pr.location = (q.x, q.y, R + 0.82 - 0.23 * (1 + 3 * k)); pr.rotation_euler = (0, 0, yaw_c + RAD(180))
-    # the ambulance beside him, rear doors open toward the lens
-    hp = Vector(s.hand_point("R", (0.45, 0.9, -0.25), 0.0))
-    post = LK.box("lift control post", (hp.x, hp.y, (hp.z - 0.04) / 2), (0.08, 0.08, hp.z - 0.04), _mat("post yellow", "#E2B536", rough=0.5), bev=0.01)
-    btn = LK.cyl("lift button", (hp.x, hp.y, hp.z - 0.02), 0.035, 0.035, _mat("button red", "#C8281E", rough=0.4), v=20)
+    for k, (x, y) in enumerate(((5.5, 0), (-0.4, -1.2), (-0.4, 1.2))):
+        LK.cyl(f"jet gear leg {k}", (x, y, -R - 0.5), 0.07, 1.0, gm, v=12, parent=jet)
+        LK.cyl(f"jet wheel {k}", (x, y, -R - 0.75), 0.25, 0.22, tyre, rot=(RAD(90), 0, 0), v=24, parent=jet)
+    for k in range(3):
+        q = jB - rt * (0.6 + 1.6 * k) - fh * 1.2
+        FX.steam(base=(q.x, q.y, 0.0), w=1.8, h=2.0, dens=14.0, col=(0.85, 0.85, 0.87), seed=1.0 + k, name=f"tyre smoke {k}",
+                 keys=[(0.0, 0.0), (s.T(TD - 0.01), 0.0), (s.T(TD + 0.04), 1.0), (s.T(TD + 0.35), 0.5), (s.T(1.0), 0.15)])
+    # the ambulance waiting beside him, lights going, a stretcher at its open back
+    tyre = _mat("tyre black", "#151516", rough=0.8)
     W, L, H = 1.2, 2.6, 1.45
-    ar = Vector((hp.x, hp.y, 0)) + fh * 0.55 + rt * 1.05            # the middle of its rear end; it runs away to frame right
+    ar = s.at(0.58, 7.0)
     ac = ar + rt * (L / 2)
     body = _mat("ambulance white", "#F2F2EE", rough=0.35); cr = _mat("cross red", "#C8281E", rough=0.5)
     amb = LK.box("ambulance body", (ac.x, ac.y, 0.3 + H / 2), (L, W, H), body, bev=0.05); amb.rotation_euler = (0, 0, yaw_c)
-    cab = ac + rt * (L / 2 + 0.5)
-    LK.box("ambulance cab", (cab.x, cab.y, 0.3 + 0.5), (1.0, W, 1.0), body, bev=0.06).rotation_euler = (0, 0, yaw_c)
     sidep = ac - fh * (W / 2 + 0.006)
     LK.box("ambulance stripe", (sidep.x, sidep.y, 0.75), (L, 0.01, 0.14), cr, bev=0.0).rotation_euler = (0, 0, yaw_c)
     for sz in ((0.5, 0.012, 0.16), (0.16, 0.012, 0.5)):
@@ -383,45 +379,38 @@ def shot2():
     for k, dx in enumerate((-0.85, 0.85)):
         w = ac + rt * dx - fh * (W / 2 - 0.1)
         LK.cyl(f"ambulance wheel {k}", (w.x, w.y, 0.24), 0.24, 0.18, tyre, rot=(RAD(90), 0, yaw_c), v=24)
-    q = cab - fh * (W / 2 + 0.006)
-    LK.box("ambulance window", (q.x, q.y, 1.0), (0.6, 0.01, 0.32), _mat("amb glass", "#2A3440", rough=0.15), bev=0.0).rotation_euler = (0, 0, yaw_c)
-    q = ar + rt * 0.04
-    LK.box("ambulance inside", (q.x, q.y, 0.3 + H / 2), (0.02, W - 0.12, H - 0.12), _mat("ambulance inside", "#E9EEF2", rough=0.6, emit=1.2), bev=0.0).rotation_euler = (0, 0, yaw_c)
-    for k in range(3):
-        q = ar + rt * 0.05 + fh * (-0.35 + 0.35 * k)
-        LK.box(f"ambulance inside shelf {k}", (q.x, q.y, 0.3 + 0.8 + 0.25 * (k % 2)), (0.02, 0.25, 0.2), _mat(f"shelf kit {k}", ("#D23A2E", "#5A6E86", "#3B7BC8")[k], rough=0.5), bev=0.0).rotation_euler = (0, 0, yaw_c)
-    hg = _E("ambulance tailgate hinge", loc=tuple(ar + Vector((0, 0, 0.3 + H)))); hg.rotation_euler = (0, RAD(-100), yaw_c)
-    LK.box("ambulance tailgate", (0.0, 0, -H / 2), (0.04, W, H - 0.04), body, bev=0.02, parent=hg)
-    # the gate turns with yaw_c about z then lifts: build it in a pivot that carries the yaw
-    hg.rotation_mode = 'ZYX'
     for k, (col, sd) in enumerate((((1.0, 0.1, 0.1), -1), ((0.15, 0.3, 1.0), 1))):
         q = ar + rt * 0.2 + fh * sd * (W / 2 - 0.2)
         LK.box(f"ambulance beacon {k}", (q.x, q.y, 0.3 + H + 0.06), (0.12, 0.22, 0.1), _mat(f"beacon {k}", "#FF2020" if k == 0 else "#2850FF", rough=0.3, emit=4.0), bev=0.02).rotation_euler = (0, 0, yaw_c)
         s.glow((q.x, q.y, 0.3 + H + 0.3), power=80.0, col=col, keys=[(i / 24, (1.0 if (i + k) % 2 else 0.05)) for i in range(25)], r=0.12, name=f"beacon glow {k}")
-    plat_m = _mat("lift plate", "#8D9399", rough=0.4, metal=0.7)
-    lc = ar - rt * 0.45
-    lift = _E("ambulance lift", loc=(lc.x, lc.y, 0.04)); lift.rotation_euler = (0, 0, yaw_c)
-    LK.box("ambulance lift plate", (0, 0, 0), (0.85, W - 0.15, 0.04), plat_m, bev=0.008, parent=lift)
-    st = _E("stretcher", loc=(lc.x, lc.y, 0.06)); st.rotation_euler = (0, 0, yaw_c + RAD(90))
+    st = _E("stretcher", loc=tuple(ar - rt * 0.55)); st.rotation_euler = (0, 0, yaw_c + RAD(90))
     sm = _mat("stretcher frame", "#B8BDC2", rough=0.3, metal=0.8)
-    LK.box("stretcher bed", (0, 0, 0.12), (0.45, 0.75, 0.06), _mat("stretcher mattress", "#2E5FA8", rough=0.7), bev=0.02, parent=st)
+    LK.box("stretcher bed", (0, 0, 0.32), (0.45, 0.75, 0.06), _mat("stretcher mattress", "#2E5FA8", rough=0.7), bev=0.02, parent=st)
     for sx in (-1, 1):
-        for sy in (-1, 1): LK.cyl("stretcher leg", (sx * 0.18, sy * 0.3, 0.045), 0.015, 0.09, sm, v=8, parent=st)
-    pt = person("hurt passenger", "#C9A35A", h=0.7); pt.parent = st; pt.matrix_parent_inverse.identity()
-    pt.location = (0, -0.34, 0.23); pt.rotation_euler = (RAD(-90), 0, 0)
-    LK.box("stretcher pillow", (0, 0.28, 0.17), (0.3, 0.14, 0.05), _mat("pillow white", "#F2F2EE", rough=0.9), bev=0.02, parent=st)
-    fh = rt                                       # the stretcher rolls in along the ambulance, to frame right
-    T1, T2, T3 = 0.22, 0.42, 0.62
-    s.press(btn, [T1 - 0.03])
-    up = 0.3 + 0.02
-    s.move(lift, [(0.0, tuple(lift.location), None), (T1, tuple(lift.location), None), (T2, tuple(Vector(lift.location) + Vector((0, 0, up - 0.04))), None), (1.0, tuple(Vector(lift.location) + Vector((0, 0, up - 0.04))), None)], ease=True, by="machine")
-    s0 = Vector(st.location); s1 = s0 + Vector((0, 0, up - 0.04)); s2 = s1 + fh * 1.3
-    s.move(st, [(0.0, tuple(s0), None), (T1, tuple(s0), None), (T2, tuple(s1), None), (T2 + 0.04, tuple(s1), None), (T3, tuple(s2), None), (1.0, tuple(s2), None)], ease=True, by="machine")
-    nm = ["ambulance", "stretcher", "hurt passenger", "lift", "apron", "taxi line", "parked jet", "jet gear", "jet wheel", "air stairs", "stairs passenger", "jet open door", "beacon"]
+        for sy in (-1, 1):
+            LK.cyl("stretcher leg", (sx * 0.18, sy * 0.3, 0.15), 0.015, 0.3, sm, v=8, parent=st)
+            LK.cyl("stretcher wheel", (sx * 0.18, sy * 0.3, 0.03), 0.03, 0.02, tyre, rot=(0, RAD(90), 0), v=12, parent=st)
+    LK.box("stretcher sheet", (0, 0.0, 0.39), (0.42, 0.7, 0.08), _mat("sheet white", "#EDEDE8", rough=0.9), bev=0.03, parent=st)
+    # his marshalling wands: he waves the jet in
+    wm_ = _mat("wand orange", "#FF7A1A", rough=0.4, emit=3.0)
+    arm = s.data.arm          # the jet slams down and he jumps
+    for t, dz in ((0.0, 0.0), (TD, 0.0), (TD + 0.06, 0.18), (TD + 0.11, 0.2), (TD + 0.18, 0.0), (TD + 0.21, 0.02), (TD + 0.24, 0.0)):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        arm.location.z = dz; arm.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    wands = []
+    UP = {"R": (0.3, 0.7, 0.55), "L": (0.3, 0.7, 0.55)}; OUT = (0.25, 0.8, 0.0)
+    for sd in ("R", "L"):
+        w = _E(f"marshal wand {sd}", loc=tuple(s.hand_point(sd, OUT, 0.0)))
+        LK.cyl(f"marshal wand {sd} light", (0, 0, 0.1), 0.018, 0.2, wm_, v=12, parent=w)
+        LK.cyl(f"marshal wand {sd} grip", (0, 0, -0.01), 0.02, 0.04, _mat("wand grip", "#1A1C1F", rough=0.5), v=12, parent=w)
+        ks = [(0.0, OUT)] + [(0.08 + 0.09 * k, (UP[sd] if (k + (sd == "L")) % 2 == 0 else OUT)) for k in range(4)] + [(0.4, OUT), (TD + 0.05, "out"), (TD + 0.1, "out"), (TD + 0.16, OUT), (TD + 0.22, OUT), (0.75, (0.35, 0.55, -0.5)), (0.86, (0.35, 0.55, -0.5))]
+        s.handle(w, ks, side=sd, back=None, both=False, lead=0.6)
+        wands.append(w)
+    nm = ["landing jet", "jet gear", "jet wheel", "tyre smoke", "terminal", "apron", "taxi line", "ambulance", "stretcher", "beacon", "marshal wand"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", st), (0.04, "face", "worried"), (T2, "look", amb), (0.66, "step", (0.06, -0.15), 0.9), (0.72, "look", jet), (0.9, "look", "lens"), (0.91, "face", "sad")])
-    s.happens("on the apron at dusk beside the white jet that made the emergency landing, he presses the ambulance lift button and the hurt passenger on the stretcher rises and rolls into the ambulance under flashing red and blue lights",
-              _meshes(st) + _meshes(lift), T1, T3, moves=[st, lift])
+    s.act([(0.02, "look", jet), (0.04, "face", "determined"), (0.64, "look", st, 0.8), (0.62, "face", "sad"), (0.88, "look", "lens", 0.9)])
+    s.happens("at dusk in Bangkok he waves two glowing marshalling wands and the white jet comes down out of the sky and lands hard behind him in a burst of tyre smoke, while an ambulance waits beside him with its lights flashing and a stretcher at its back",
+              _meshes(jet) + [x for w in wands for x in _meshes(w)], 0.05, 0.85, moves=[jet] + wands)
     return s.done()
 
 
