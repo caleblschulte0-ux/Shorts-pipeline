@@ -3,22 +3,22 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands in a plane aisle with his hand on a grey box. A red box, a grey gadget and a white blob float up near the overhead bins and yellow oxygen masks drop. Then a few small things lie on the carpet and Data looks dazed.",
+   "sees": "Inside an airliner cabin, Data stands in the aisle in front of blue seats while a man in a maroon sweater floats up toward the ceiling, yellow oxygen masks drop, and then he is back standing with a white cup on the floor.",
    "props": [
     {
      "name": "Singapore Airlines jet",
      "visible": false,
-     "reads_as": "plain grey-white cabin interior with blue seats, no airline marks",
+     "reads_as": "plain grey-white room with blue chairs; only the seats and small windows say plane",
      "size_reads": null
     },
     {
      "name": "the 178-foot fall",
      "visible": false,
-     "reads_as": "a few small objects floating for one still",
+     "reads_as": "a man lifted off the floor for one still",
      "size_reads": false
     },
     {
-     "name": "under five seconds (timer)",
+     "name": "under five seconds (time)",
      "visible": false,
      "reads_as": "nothing",
      "size_reads": false
@@ -26,193 +26,205 @@
     {
      "name": "oxygen masks",
      "visible": true,
-     "reads_as": "small yellow cups on strings",
+     "reads_as": "small yellow boxes on white strings",
      "size_reads": null
     }
    ],
-   "he_does": "rests his hand on a grey box holding a small gadget, then lets go and stands dazed",
+   "he_does": "stands in the aisle, smiles, then gapes in still 3 and frowns at the camera; he never holds on, rises or touches anything",
    "problems": [
-    "The jet is never seen falling. There is no outside view and no altitude or drop shown, so 178 feet does not register.",
-    "There is no 'under five seconds' cue, such as a clock or counter.",
-    "The floating objects are small and appear in only one still. The fall itself is one frame, then it is over.",
-    "The hook frames (stills 1 and 2) are a calm man by a box in an empty cabin, which would not stop a scrolling thumb in one second.",
-    "The grey box with a red stripe and the gadget in his hand mean nothing. Data does nothing with them.",
-    "Nothing names Singapore Airlines or May 2024.",
-    "No seatbelt or passenger is shown, so the drop has no stakes.",
-    "The floating objects in still 3 sit at the bottom edge of the hook-text band, around 26\u201333% down the frame.",
+    "The jet falling is never shown: no outside view, no window horizon jumping, no altimeter, so '178 feet' and 'under five seconds' have no picture.",
+    "The man rises in only one still (3) and is standing calmly again in still 4, so it reads as a glitch, not a violent drop.",
+    "Data only stands beside the event, and he is unhurt and still while the passenger floats.",
+    "Still 1 is a calm, half-empty grey cabin with a smiling Data, so it would not stop a scrolling thumb in one second.",
+    "The cabin is bare grey walls with a flat ceiling and a few seats; it reads as a waiting room more than a jet.",
+    "The red object on the seat and the white cup on the floor are unexplained blobs.",
     "Singapore Airlines jet: not visible",
     "the 178-foot fall: not visible",
     "the 178-foot fall: its size does not read",
-    "under five seconds (timer): not visible",
-    "under five seconds (timer): its size does not read"
+    "under five seconds (time): not visible",
+    "under five seconds (time): its size does not read"
    ],
-   "fix": "Open on a split frame. The top half is a big side view of a jet with the airline livery, dropping past a tall altimeter ladder marked in feet, and a red '178 FT' arrow grows along it while a big '0\u20135 s' stopwatch ticks. The bottom half is the cabin, where Data, strapped into a seat, has cups, a laptop and an unbelted dummy shoot up to the ceiling in every still. Keep his face below 30% of the frame height and the jet above 14%.",
+   "fix": "Open with Data strapped in a window seat, framed tight, with the window showing the horizon. In still 1 the horizon snaps upward and Data, the passenger, cups, bags and masks all hang in the air at once; Data's head hits the overhead bin. Put a large altimeter dial on the bulkhead behind them that spins from 37,000 to 36,822 with a big '-178 ft' and a 5-second countdown, and keep both in frame through all four stills. Keep Data's face below 28% of the frame height and the dial above 14% or below 28%.",
    "line": "In May 2024, a Singapore Airlines jet fell 178 feet in under five seconds."
   },
   {
    "shot": 2,
-   "sees": "On a hazy runway, a man lies on a blue stretcher that slides into the back of a white ambulance and is gone. Data stands beside a yellow post with a tiny plane far behind.",
+   "sees": "On a grey tarmac under a 'BANGKOK' sign, Data waves orange marshalling wands next to an ambulance and an empty stretcher, while a white jet with a blue tail rolls in behind the ambulance with smoke at its wheels.",
    "props": [
     {
-     "name": "passengers without seatbelts flying up",
+     "name": "passengers without seatbelts flying into the air",
      "visible": false,
-     "reads_as": "nothing; no cabin, no seatbelt",
+     "reads_as": "nothing; there is no cabin or person in the shot",
      "size_reads": null
     },
     {
      "name": "the man who died",
-     "visible": true,
-     "reads_as": "small figure lying on a stretcher, could be just resting",
+     "visible": false,
+     "reads_as": "an empty white stretcher table",
      "size_reads": null
     },
     {
-     "name": "jet / emergency landing",
+     "name": "the jet",
      "visible": true,
-     "reads_as": "tiny parked plane with stairs, far in the background",
+     "reads_as": "white airliner with a blue tail, half hidden behind the ambulance",
+     "size_reads": null
+    },
+    {
+     "name": "emergency landing",
+     "visible": true,
+     "reads_as": "plane rolling along the ground with small puffs at the wheels",
      "size_reads": null
     },
     {
      "name": "Bangkok",
-     "visible": false,
-     "reads_as": "nothing",
+     "visible": true,
+     "reads_as": "white sign reading BANGKOK",
+     "size_reads": null
+    },
+    {
+     "name": "ambulance",
+     "visible": true,
+     "reads_as": "white box van with a red cross",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts with his hand on a yellow post",
+   "he_does": "waves two orange marshalling wands, standing far from the plane",
    "problems": [
-    "'Flew into the air' is not shown at all. There is no cabin, no seatbelt and no body lifting.",
-    "The landing is not shown happening. The plane is a tiny, static, parked shape.",
-    "Bangkok is not indicated anywhere.",
-    "The death reads only as a resting man on a stretcher, and he vanishes by still 3.",
-    "Data only stands beside a yellow post that does nothing.",
-    "The top 40% of the frame is empty grey sky, and stills 3 and 4 are mostly empty tarmac.",
-    "The ambulance is a white box cut off at the right edge of the frame.",
-    "passengers without seatbelts flying up: not visible",
-    "Bangkok: not visible"
+    "'Anyone without a seatbelt flew into the air' is never shown: no cabin, no people, no seatbelt.",
+    "The death has no picture; the stretcher is empty and tiny.",
+    "The jet is a small strip in the background, and the ambulance hides its right half and its landing gear.",
+    "The plane's blue tail covers 'BANGKOK' in stills 3\u20134, cutting it to 'SKOK' and 'KOK'.",
+    "Half the frame is empty grey sky and the bottom third is empty tarmac.",
+    "Data waving wands does nothing to the landing; the plane rolls in on its own.",
+    "The landing is not shown as an emergency: no hard touchdown, no fire trucks or flashing lights.",
+    "passengers without seatbelts flying into the air: not visible",
+    "the man who died: not visible"
    ],
-   "fix": "Start inside the cabin. In stills 1 and 2 a belted Data stays in his seat while an unbelted dummy next to him slams into the ceiling panel, with a big highlighted seatbelt buckle in the foreground. In stills 3 and 4, cut to a large jet with its nose filling half the frame, touching down hard on a runway with a 'BANGKOK' tower sign, smoke puffing from the tyres. Data on the tarmac drapes a sheet over the stretcher.",
+   "fix": "Split the line into two beats. Beat 1, in the cabin: an unbelted passenger and Data's own unbuckled seatbelt flap as they hit the ceiling, while a belted passenger stays seated; a close insert shows the open buckle. Beat 2: a low, wide shot where the jet fills the width of the frame and slams down on the runway with tire smoke and flashing ambulance lights. The ambulance sits beside the jet, not in front of it. Keep the BANGKOK sign high and fully clear of the tail, and have Data run toward the plane with a medical kit.",
    "line": "Anyone without a seatbelt flew into the air. One man died, and the jet made an emergency landing in Bangkok."
   },
   {
    "shot": 3,
-   "sees": "In a dark room, Data presses a yellow button beside a green radar screen with a sweeping line. Grey balls and grey smoke sit in a window behind.",
+   "sees": "In a dark room with storm clouds in the windows, Data taps a grey box with a round screen that lights up as a green radar sweep and shows 'NO WEATHER'.",
    "props": [
     {
      "name": "radar",
      "visible": true,
-     "reads_as": "green radar sweep screen on a black box",
+     "reads_as": "grey box with a round grey screen that turns into a green dotted ring",
      "size_reads": null
     },
     {
      "name": "the storm behind it",
      "visible": true,
-     "reads_as": "grey boulders or planets in a window, then grey smoke",
+     "reads_as": "dark cloud in the window, behind the radar box",
      "size_reads": null
     },
     {
-     "name": "invisible turbulence",
+     "name": "turbulence no radar can see",
      "visible": false,
      "reads_as": "nothing",
      "size_reads": null
     },
     {
-     "name": "turbulence growing",
+     "name": "growing",
      "visible": false,
      "reads_as": "nothing",
      "size_reads": false
-    },
-    {
-     "name": "scientists' finding",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
     }
    ],
-   "he_does": "presses a yellow button on the radar box",
+   "he_does": "taps the screen with one finger, then looks at the camera and frowns",
    "problems": [
-    "The storm reads as grey rocks or planets in a window, not a storm cloud.",
-    "The radar 'missing' it is not shown. The screen is just a sweep with no empty spot versus a storm visible outside.",
-    "'Turbulence no radar can see is growing' has no picture: nothing invisible is made visible and nothing grows.",
-    "The room is very dark, and the frame is mostly black wall.",
-    "Pressing the button changes nothing. It is a hand act with no result.",
-    "In still 4 Data's head covers the radar screen.",
-    "invisible turbulence: not visible",
-    "turbulence growing: not visible",
-    "turbulence growing: its size does not read",
-    "scientists' finding: not visible"
+    "'NO WEATHER' is small green text on a green-dotted screen, the sweep line cuts through it, and Data's hand overlaps the screen edge.",
+    "The radar box is a plain grey cube on a black stand with no dials, buttons or labels; it reads as a speaker or lamp, not a cockpit radar.",
+    "The storm cannot be read as 'behind it' because there is no plane in the shot; it is just a cloud in a window.",
+    "The second half of the line (invisible turbulence is growing) has no picture at all.",
+    "The room is so dark that the top third of the frame is black.",
+    "Data only taps a screen; nothing happens to anyone.",
+    "turbulence no radar can see: not visible",
+    "growing: not visible",
+    "growing: its size does not read"
    ],
-   "fix": "Put Data in a cockpit seat with the radar screen at a third of the frame height, plain green and empty, with a big 'CLEAR' label. Behind the windshield, a dark storm cloud with lightning is visible in every still. Then Data sprays a mist bottle into the 'clear' sky outside, revealing a huge swirling shaped invisible eddy that swells from fist size to window size across stills 3 and 4, while the radar stays empty.",
+   "fix": "Set the shot in a lit cockpit. Data is in the pilot seat, his finger on a large radar screen in the lower half of the frame that shows a clean green sky and bold white 'NO WEATHER' on a black panel. Through the windshield, a storm sits off to the side, and directly ahead the clear sky shimmers with heat-haze ripples, a translucent swirl that grows larger across the four stills. In still 4 the swirl hits and the cockpit shakes, with Data's coffee lifting off the console.",
    "line": "Its radar missed the storm behind it. Worse, scientists found that turbulence no radar can see is growing."
   },
   {
    "shot": 4,
-   "sees": "On a white snowy plain under a blue sky with white streak lines, Data stands by a red box whose bulb lights up. A white puffy squiggle cloud grows overhead and a tiny plane passes.",
+   "sees": "On a snowy white plateau, Data holds up an orange flare that streams white smoke into the sky, where pink streaks race past and a small plane flies, until the smoke billows into a huge coiled cloud.",
    "props": [
     {
      "name": "warming",
-     "visible": true,
-     "reads_as": "red box with a glowing light bulb (heater or lamp)",
+     "visible": false,
+     "reads_as": "nothing",
      "size_reads": null
     },
     {
      "name": "fast winds up high",
      "visible": true,
-     "reads_as": "thin white streak lines",
-     "size_reads": null
+     "reads_as": "thin pink-orange lines across the sky",
+     "size_reads": false
     },
     {
      "name": "slower air around them",
      "visible": false,
-     "reads_as": "nothing, no difference from the fast winds",
-     "size_reads": null
+     "reads_as": "faint thin white lines that look the same as the fast ones",
+     "size_reads": false
     },
     {
-     "name": "torn-up clear sky (turbulence)",
+     "name": "clear blue sky being torn up",
      "visible": true,
-     "reads_as": "white puffy curly worm or cloud squiggle",
+     "reads_as": "smoke from the flare rolling into a big puffy cloud",
      "size_reads": null
     },
     {
      "name": "plane",
      "visible": true,
-     "reads_as": "tiny white plane",
+     "reads_as": "small white jet, cut by the frame edge and hidden in the cloud by still 3",
      "size_reads": null
     }
    ],
-   "he_does": "touches the red box to switch on the bulb, then stands and reacts",
+   "he_does": "holds the flare straight up and lets its smoke drift away",
    "problems": [
-    "The fast versus slow winds are not distinguishable. All the streaks look the same speed, size and colour.",
-    "The 'rip' is not shown happening: the squiggle just appears and there is no tear between two layers.",
-    "The turbulence is shown as a white cloud, which contradicts 'clear' sky.",
-    "The plane is tiny and only in one still, and it never hits the rough air.",
-    "The ground reads as a snowfield, not altitude. The bottom 40% of the frame is empty grey-white ground.",
-    "The red box with a bulb is a vague heater lump. Its link to 'warming' is unclear.",
-    "The lumpy curled cloud tube could read as intestines or a silly worm.",
-    "slower air around them: not visible"
+    "Warming is never shown: no thermometer, no sun, no heat.",
+    "Fast and slow air look the same (thin lines), so the speed difference cannot be read at a glance.",
+    "The line says 'clear blue sky', but the picture fills with a huge white cloud, which shows the opposite of clear-air turbulence.",
+    "The cloud is a smooth, lumpy, sausage-like coil that could read as something silly.",
+    "The ground reads as snow or the moon, not the top of the sky.",
+    "The plane is cut off by the frame edge and swallowed by the cloud.",
+    "Data's flare does not cause or reveal the tearing; he just stands under it.",
+    "warming: not visible",
+    "fast winds up high: its size does not read",
+    "slower air around them: not visible",
+    "slower air around them: its size does not read"
    ],
-   "fix": "Use a side-cut view of the sky. Draw a fat red fast-wind band with big arrows racing right across the middle of the frame, sandwiched between pale slow-blue air layers with small arrows. Data turns a big thermometer from 'COLD' to 'WARM', and the red band visibly speeds up and stretches. Where it rubs the slow layer, clear glassy ripples tear and curl open into big eddies. A jet the size of Data's head flies into the tear and visibly jolts with shake lines in stills 3 and 4.",
+   "fix": "Put Data on a cloud-top ledge in clear blue sky with a large thermometer beside him whose red column rises in still 1. Show two bands of air: a fat, fast band of bright red arrows racing left to right high in the frame, and a slow band of blue arrows drifting just below it, clearly different in speed. Data releases a line of colored smoke puffs across the boundary, and the puffs are sheared and torn into tumbling invisible-air swirls (shown as heat-haze ripples, not white cloud). A plane fully in frame enters the swirls and lurches nose-up in still 4.",
    "line": "Warming makes the fast winds up high rip past the slower air around them, tearing up clear blue sky."
   },
   {
    "shot": 5,
-   "sees": "In a lounge, Data pushes down a plunger while a white chart fills two orange bars for 1979 (17.7) and 2020 (27.4), then '+55%' appears.",
+   "sees": "In a dim room under a sign that reads 'SEVERE CLEAR-AIR BUMPS, NORTH ATLANTIC, HOURS A YEAR', Data presses the top of a red '2020' bar next to a yellow '1979' bar, the red bar shows 27.4 against 17.7, and '+55%' appears on the sign.",
    "props": [
     {
-     "name": "chart of clear-air bumps",
+     "name": "worst clear-sky bumps, 2020",
      "visible": true,
-     "reads_as": "white chart board with two bars",
-     "size_reads": true
+     "reads_as": "red box labelled 2020 and 27.4",
+     "size_reads": false
+    },
+    {
+     "name": "1979",
+     "visible": true,
+     "reads_as": "yellow box labelled 1979 and 17.7",
+     "size_reads": false
     },
     {
      "name": "55% longer",
      "visible": true,
-     "reads_as": "red '+55%' text",
-     "size_reads": true
+     "reads_as": "salmon '+55%' on the white sign",
+     "size_reads": false
     },
     {
      "name": "North Atlantic",
      "visible": true,
-     "reads_as": "tiny grey subtitle text",
+     "reads_as": "small grey subtitle on the sign",
      "size_reads": null
     },
     {
@@ -222,18 +234,21 @@
      "size_reads": null
     }
    ],
-   "he_does": "pushes a detonator-style plunger that makes the bars grow",
+   "he_does": "presses down on the grey lid of the red bar, then stands and looks at the camera",
    "problems": [
-    "The bars are small, at about 15% of the frame width, and the 2020 bar is only about 1.5x the 1979 bar. The difference does not read at a glance.",
-    "'North Atlantic, hours a year' is tiny, thin grey text with low contrast.",
-    "'+55%' only appears in the last still and sits close to the right edge of the board.",
-    "There is no North Atlantic map and no plane, so the chart is abstract.",
-    "The seatbelt question has no seatbelt in frame, so the call to action isn't shown.",
-    "The plunger is a detonator that blows nothing up. It is the same 'Data operates a box' action as shots 1, 3 and 4.",
-    "Still 1 shows two empty bars with the board mostly blank.",
+    "The red bar is only slightly taller than the yellow one (about 1.3x), so the change does not read as big at a glance.",
+    "The red bar is already full height in still 1, so the growth from 1979 is never seen happening.",
+    "Pressing the bar's lid does nothing; it does not grow, so Data's action is empty.",
+    "The white '17.7' and '1979' labels on the yellow bar are low contrast.",
+    "The salmon '+55%' on the white sign is low contrast, and the North Atlantic subtitle is tiny.",
+    "The ending question about seatbelts has no picture: no seatbelt, no seat, no answer.",
+    "Behind the chart, half the frame is empty dark wall and bare floor.",
+    "worst clear-sky bumps, 2020: its size does not read",
+    "1979: its size does not read",
+    "55% longer: its size does not read",
     "seatbelt: not visible"
    ],
-   "fix": "Make the board fill the top 60% of the frame with two tall vertical bars side by side: 1979 at 17.7 h and 2020 at 27.4 h, the 2020 bar clearly towering. Label each in bold black and draw the North Atlantic map behind. Data cranks the 2020 bar up by hand. In the last still, Data sits in a plane seat in the foreground and clicks a giant seatbelt buckle shut, with '+55%' in big red above it.",
+   "fix": "Keep the two bars side by side, both labelled in dark bold text, with the 1979 bar short at the left. In stills 1\u20133, Data cranks a handle and the 2020 bar visibly grows from the 1979 height to 1.55x, with a large black '+55%' on a white tag riding up its top. Behind the bars, put a small North Atlantic map with a plane icon. For still 4, cut to Data in an airplane seat clicking his seatbelt shut with a big close-up of the buckle, looking at the camera.",
    "line": "Over the North Atlantic, the worst clear-sky bumps now last 55% longer a year than in 1979. Do you keep your seatbelt on?"
   }
  ],
@@ -241,42 +256,41 @@
  "worst": 1,
  "repeats": [
   {
-   "what": "Data stands at the left beside a waist-high box and pokes a button or handle on it (gadget box, radar button, heater lamp box, plunger)",
+   "what": "Data stands to one side as a bystander while the event happens without him (holding wands, a flare or a bar that do nothing)",
    "shots": [
     1,
-    3,
+    2,
     4,
     5
    ]
   },
   {
-   "what": "Data stands to the side and reacts while the event happens without him",
+   "what": "Data stops and frowns or gapes at the camera as the reaction beat",
    "shots": [
     1,
-    2,
     3,
-    4
+    5
    ]
   }
  ],
  "dull": [
   {
-   "shot": 2,
-   "why": "A stretcher quietly slides into an ambulance on empty tarmac. Nobody flies into the air and no landing is seen."
-  },
-  {
    "shot": 3,
-   "why": "In a dark room, a button press does nothing and grey balls sit in a window. Nothing invisible is revealed or grows."
+   "why": "In a dark room a finger taps a box and some green text appears; there is no danger, no movement and no turbulence."
   },
   {
-   "shot": 1,
-   "why": "Its first two stills are a calm cabin. The fall is a single still of small floating objects."
+   "shot": 5,
+   "why": "Two static bars, barely different in height, that never grow, plus a sign; the seatbelt payoff is missing."
+  },
+  {
+   "shot": 2,
+   "why": "A small plane rolls slowly behind an ambulance on an empty tarmac; the dramatic part (people thrown to the ceiling, a death) is skipped."
   }
  ],
- "repeat_fix": "Shot 1: Data is strapped into a seat while the unbelted dummy and cups shoot to the ceiling, with no box. Shot 3: Data sprays mist out the cockpit window to reveal the hidden eddy while the radar stays empty, instead of pressing a button. Shot 4: Data turns a big thermometer dial that speeds up the red jet-stream band and makes it tear open the sky, instead of a lamp box. Shot 5: Data clicks his own seatbelt shut under a giant chart, instead of a plunger.",
- "one_line": "Every headline event (the 178 ft drop, people flying up, the landing, the hidden turbulence, the wind shear tearing the sky) happens off-screen or as vague blobs while Data pokes a box at the side in four of five shots. Only the final chart shows real information, and its bars are too small.",
- "shots_hash": "3b916b022014bc69",
- "round": 4,
- "rev": "1",
- "sha": "a9656acdb09c34630f285b821251a03165d3659b"
+ "repeat_fix": "Shot 1: Data himself is thrown up, unbelted, and hits the overhead bin. Shot 2: Data is the one belted passenger who stays down while an unbelted one flies up, then the jet slams down in Bangkok with lights flashing. Shot 3: Data is the pilot, the radar says NO WEATHER, and an invisible swirl hits and launches his coffee. Shot 4: Data releases smoke puffs that get sheared apart by fast red air over slow blue air. Shot 5: Data cranks the 2020 bar up to 1.55x, then clicks his seatbelt shut in close-up.",
+ "one_line": "The scariest facts are never shown (the 178-foot drop, people thrown to the ceiling, the death, invisible turbulence, the seatbelt), Data mostly stands beside things that happen without him, and the final chart's 55% jump barely reads.",
+ "shots_hash": "9be39f19aa778f5c",
+ "round": 5,
+ "rev": "2",
+ "sha": "edcfa579e8ae6c766d7df33b3bd9a5b43cc69065"
 }
