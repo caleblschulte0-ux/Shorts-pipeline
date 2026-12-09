@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r6",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-09T12:22:00Z",
+  "title": "Disaster Displacement Fell, But Hotspots Remain",
+  "hook": "Global displacement eased, yet a few countries still carry millions.",
+  "closing": "Falling totals can hide concentrated crises, so aid still has to follow the hotspots.",
+  "question": "Where should aid go first?",
+  "segments": [
+    {
+      "topic": "World Disaster Displacement",
+      "say": "Disasters caused about 26.4 million displacements in 2023. The global count fell from its 2020 level."
+    },
+    {
+      "topic": "Disaster Displacement Hotspots",
+      "say": "China recorded 4.7 million disaster displacements in 2023. A falling world total still contains huge national hotspots."
+    },
+    {
+      "topic": "China Disaster Displacement",
+      "say": "China recorded 4.7 million cases in 2023. Its burden fell sharply from 2008 but still leads."
+    },
+    {
+      "topic": "US Disaster Displacement",
+      "say": "United States disaster displacement fell to 202,000 cases in 2023. National trends can diverge sharply from the global total."
+    }
+  ]
+}
