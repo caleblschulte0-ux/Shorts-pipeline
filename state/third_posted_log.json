@@ -26151,13 +26151,41 @@
       "ts": "2026-12-09T14:44:00.199908+00:00"
     },
     "clip-20261209-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ohnepixel/clip/OnerousAssiduousVanillaDendiFace-4RzGMLSNSsQEzO_h",
-      "story_key": null,
-      "streamer": "ohnepixel",
+      "url": "https://youtube.com/shorts/ZoWnCHHq2MM",
       "title": "Ohnepixel Gets Off The Motorcycle And Pulls Off The Perfect Escape",
       "kind": "twitch_clip",
-      "ts": "2026-12-09T14:53:43.009800+00:00",
+      "ts": "2026-12-09T14:53:54.401266+00:00",
+      "uploaded_at": "2026-12-09T14:53:54.401283+00:00",
+      "publish_at": "2026-12-10T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261209-ohnepixel-gets-off-the-motorcycle-and-pulls-off--dc2754dc",
+        "tiktok": "queued for 2026-12-10T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/OnerousAssiduousVanillaDendiFace-4RzGMLSNSsQEzO_h",
+      "streamer": "ohnepixel",
+      "series": "chaos",
+      "hook": "Ohnepixel plans the perfect escape \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2546,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 19.0
+      },
+      "director_cut": true
+    },
+    "clip-20261209-5": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-e7c125d09a062b98",
+      "streamer": "lacy",
+      "title": "Lacy: Lucia from GTA 6: hot, 6 stars, no hand",
+      "kind": "story",
+      "ts": "2026-12-09T15:31:53.881568+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
