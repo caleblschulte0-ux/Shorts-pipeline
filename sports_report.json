@@ -6,59 +6,266 @@
  "slots": [
   {
    "sub": "nfl",
-   "who": "Justin Tucker's",
-   "why": "most upvoted",
-   "post_title": "[Highlight] Justin Tucker's 49-yd FG is wide right for his first miss on the night",
-   "upvotes": 7979,
-   "url": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right",
-   "title": "Justin Tucker'S: Justin Tucker Misses Wide Right In His Chiefs Debut With The Lead On The Line",
-   "hook": "Tucker misses in his Chiefs debut \ud83d\ude2c",
+   "who": "Jerry Jones",
+   "why": "Two big-name analysts rip into Jerry Jones and the Cowboys' 25 years of failure, spicy talk about a named star owner.",
+   "post_title": "[Highlight] SVP and Jason McCourty rip into the Dallas Cowboys and specifically Jerry Jones for the franchise\u2019s failures over the past 25 years",
+   "upvotes": 1894,
+   "url": "https://www.reddit.com/r/nfl/comments/1yfxucq/highlight_svp_and_jason_mccourty_rip_into_the/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yfxucq/highlight_svp_and_jason_mccourty_rip_into_the",
+   "title": "SVP And Jason McCourty Rip Into Jerry Jones And The Cowboys After 25 Years Of Failure",
+   "hook": "SVP says Cowboys haven't changed in 25 years \ud83d\udc80",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.703,
+      0.705,
+      0.704,
+      0.704,
+      0.704
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Dallas Cowboys fans@5.01",
+     "Jerry Jones@25.31"
+    ],
+    "cut_in_s": 13.84,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jerry Jones",
+   "why": "Jerry Jones flatly says he won't change coaches and doesn't owe anyone an answer, a candid, defiant moment from a household name.",
+   "post_title": "[Highlight] Jerry Jones says he won't make a coaching change and doesn't owe anyone an answer as to why not",
+   "upvotes": 3072,
+   "url": "https://www.reddit.com/r/nfl/comments/1yfo9tf/highlight_jerry_jones_says_he_wont_make_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yfo9tf/highlight_jerry_jones_says_he_wont_make_a",
+   "title": "Jerry Jones Snaps \"I Don't Owe You An Answer\" When Asked About His Defense",
+   "hook": "Jerry Jones won't explain why \ud83d\ude33",
    "ledger": {
     "moves": [
-     "zoom@11.6"
+     "zoom@9.55"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Dallas Cowboys defense@6.65",
+     "Jerry Jones@13.01"
+    ],
+    "cut_in_s": 12.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The hook interview is strong, but about 12 seconds of unrelated game b-roll, including a college game that has nothing to do with the Cowboys, buries the moment, so his refusal never clearly lands."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The Jones interview hook works, but half the cut is unrelated game B-roll, including a college football game, so the promised moment never lands."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The hook interview is strong, but about 12 seconds of unrelated game b-roll, including a college game that has nothing to do with the Cowboys, buries the moment, so his refusal never clearly lands.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The hook interview is strong, but about 12 seconds of unrelated game b-roll, including a college game that has nothing to do with the Cowboys, buries the moment, so his refusal never clearly lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "Joe Burrow",
+   "why": "Burrow responds with a shrug to Chris Jones calling him 'Burrowhead', a candid, funny reply about another star.",
+   "post_title": "[Highlight] Joe Burrow was told about Chris Jones calling him \u201cBurrowhead\u201d on Thursday night: \u201cWe brought that one on ourselves, so it\u2019s okay.\u201d",
+   "upvotes": 1442,
+   "url": "https://www.reddit.com/r/nfl/comments/1yh1p2h/highlight_joe_burrow_was_told_about_chris_jones/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yh1p2h/highlight_joe_burrow_was_told_about_chris_jones",
+   "title": "Joe Burrow Hears Chris Jones Called Him 'Burrowhead' And Says 'We Brought That One",
+   "hook": "Joe Burrow hears about 'Burrowhead' \ud83d\ude0f",
+   "ledger": {
+    "moves": [
+     "zoom@21.57",
+     "line2@20.67"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
+     "reason": "2 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 6.1,
-       "reason": "the framer: Field goal formation spans columns 2-7: the line, with the holder and kicker below it at columns 3-5. A tall crop would cut off the play. (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 6.1,
-       "t1": 12.9,
-       "reason": "the framer: Wide shot of the uprights and the crowd behind them. The goalposts run from column 3 to column 7, which is too wide for a tall crop. (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 12.9,
-       "t1": 15.0,
-       "reason": "the framer: Close-up of the Chiefs kicker's whole face and helmet in columns 4-7. The blurred player at the left edge isn't needed.",
+       "t1": 16.57,
+       "reason": "the framer: Joe Burrow in the beanie and orange jacket, spanning columns 3-6. The inset TV panel in columns 6-9 is left out. \u2014 overruled: every face in the shot fits a tall crop on them",
        "crop": [
-        540,
-        720,
-        498,
+        172,
+        308,
+        224,
         0
        ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.57,
+       "t1": 23.53,
+       "reason": "the framer: Joe Burrow in the beanie and orange jacket at the mic, centered in columns 3-6. (whole frame)",
+       "crop": null
       }
      ],
      "subtitle_spans": [
       0.0,
       0.0,
-      0.491,
       0.0,
-      0.0
+      0.0,
+      0.148
      ],
      "n_subjects": 0,
-     "face_bands": []
+     "face_bands": [
+      [
+       0.116,
+       0.805
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Chris Jones@1.55",
+     "Arrowhead Stadium@6.17",
+     "Joe Burrow@16.63"
+    ],
+    "cut_in_s": 12.82,
+    "shown": [
+     "Burrowhead@10.27"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 75,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/AlTy2Zlpaoo",
+   "ok": true,
+   "publish_at": "2026-12-10T21:30:00Z",
+   "seconds": 1028,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-joe-burrow-hears-chris-jones-called-him-burrowhe-13548863",
+    "tiktok": "queued for 2026-12-10T21:30:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Tony Parker",
+   "why": "Parker walks into an empty press room and asks 'First question? No questions? OK', a funny, quirky personality moment.",
+   "post_title": "After the 97-81 defeat to Olympiacos in EuroLeague, ASVEL's coach Tony Parker went straight to the press conference room, but no journalists had arrived yet. \u201cFirst question? No questions? OK\u201d Parker ",
+   "upvotes": 1933,
+   "url": "https://streamable.com/nioa8j",
+   "topic": "https://www.reddit.com/r/nba/comments/1ydvtho/after_the_9781_defeat_to_olympiacos_in_euroleague",
+   "skipped": "too short: the post runs 13.6s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Ja Morant",
+   "why": "Ja gets a technical for pretending he'll throw the ball at Filipowski, a live confrontation with a star.",
+   "post_title": "[Highlight] Ja gets a technical for contemplating throwing the ball at Filipowski",
+   "upvotes": 1783,
+   "url": "https://streamable.com/69kcgm",
+   "topic": "https://www.reddit.com/r/nba/comments/1ycfqdb/highlight_ja_gets_a_technical_for_contemplating",
+   "skipped": "too short: the post runs 13.2s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron and the Sixers bench can't believe a player knocked another out of his shoes, funny bench reactions.",
+   "post_title": "Lebron and Sixers bench can't believe Jalen Johnson knocked Jalen Walker out of his shoes",
+   "upvotes": 1388,
+   "url": "https://streamable.com/cu2szs",
+   "topic": "https://www.reddit.com/r/nba/comments/1ydtnd4/lebron_and_sixers_bench_cant_believe_jalen",
+   "title": "Lebron James: Jalen Walker Loses Both Shoes And The Announcers Can't Believe It \ud83d\ude33",
+   "hook": "Walker loses both shoes \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The shoes coming off is real and clearly shown, but the hook starts on a routine dribble, 'MUSIC' junk captions cheapen it, and the promised LeBron/bench reaction never appears."
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The shoe moment is real and lands at the end, but the opening is setup with no shoe, the source's own captions stack on top of ours, and the LeBron reaction the title promises never appears."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The shoe moment is real and lands at the end, but the opening is setup with no shoe, the source's own captions stack on top of ours, and the LeBron reaction the title promises never appears.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The shoe moment is real and lands at the end, but the opening is setup with no shoe, the source's own captions stack on top of ours, and the LeBron reaction the title promises never appears."
+  },
+  {
+   "sub": "nfl",
+   "who": "Keenan Allen",
+   "why": "Mic'd up Keenan Allen proudly hyping his fellow old guys on the 49ers, a candid personality moment.",
+   "post_title": "[Mic'd Up] Keenan Allen proud of his fellow uncs on the 49ers",
+   "upvotes": 1452,
+   "url": "https://www.reddit.com/r/nfl/comments/1yg6dgm/micd_up_keenan_allen_proud_of_his_fellow_uncs_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yg6dgm/micd_up_keenan_allen_proud_of_his_fellow_uncs_on",
+   "title": "Keenan Allen Is Proud Of The 49ers Uncs After They Set A Record",
+   "hook": "Keenan Allen and the 49ers uncs make history",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [],
@@ -68,58 +275,44 @@
     "own_captions": true,
     "talking": false
    },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: The real moment is here (setup, kick, crowd groan, dejected Tucker), but our line is stamped on top of the broadcast scorebug for the whole clip and the ball actually missing is never clearly seen."
-    }
-   ],
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 83
-   },
-   "video_url": "https://youtube.com/shorts/j-f2F4GAh1Y",
-   "ok": true,
-   "publish_at": "2026-12-10T16:30:00Z",
-   "seconds": 272,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-justin-tucker-s-justin-tucker-misses-wide-right--af40a840",
-    "tiktok": "queued for 2026-12-10T16:30:00Z"
-   }
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "nfl",
-   "who": "",
-   "why": "most upvoted",
-   "post_title": "[Highlight] JJ McCarthy throws bad interception but Greenlaw fumbles it back to the Giants",
-   "upvotes": 3373,
-   "url": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "Shedeur Sanders",
-   "why": "most upvoted",
-   "post_title": "[Highlight] Shedeur Sanders high-stepping on the scramble",
-   "upvotes": 2811,
-   "url": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the",
-   "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
-   "hook": "Shedeur high-steps on the scramble \ud83d\ude33",
+   "sub": "nba",
+   "who": "Luka Doncic",
+   "why": "Luka starts to complain to the refs, then the rebound bounces back and he scores, a funny star reaction.",
+   "post_title": "[Highlight] Luka misses a shot trying to draw the foul. He starts to throw his hands up at the refs. Mid complaint, the rebound bounces right back to him and he scores the clutch bucket.",
+   "upvotes": 5841,
+   "url": "https://streamable.com/4ikt46",
+   "topic": "https://www.reddit.com/r/nba/comments/1yev0ro/highlight_luka_misses_a_shot_trying_to_draw_the",
+   "title": "Luka Doncic Starts Complaining To The Refs, Then Sees The Rebound Come Right Back",
+   "hook": "Luka was mid-complaint when it bounced back \ud83d\ude33",
    "ledger": {
-    "moves": [],
+    "moves": [
+     "zoom@11.89"
+    ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
+     "reason": "5 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 0.67,
-       "reason": "the framer: Shedeur in the orange helmet and brown jersey running with the ball, in columns 4-6.",
+       "t1": 5.4,
+       "reason": "the framer: Luka (#77) dribbling with the defender on him, with the Thunder player just right of them",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.4,
+       "t1": 7.5,
+       "reason": "the framer: Luka (#77) at the arc with his arm out, and the free-throw lane action just right of him",
        "crop": [
         404,
         720,
@@ -129,27 +322,34 @@
       },
       {
        "mode": "camera",
-       "t0": 0.67,
-       "t1": 7.3,
-       "reason": "the framer: Close-up of Shedeur's face and helmet in columns 5-6, with the official behind him in column 7.",
+       "t0": 7.5,
+       "t1": 10.6,
+       "reason": "the framer: Luka (#77) beside the Thunder defenders and the lane cluster, which covers the free-throw setup",
        "crop": [
         540,
         720,
-        498,
+        370,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 7.3,
-       "t1": 21.7,
-       "reason": "the framer: Shedeur, number 2, running in columns 3-4. The Bengals defender chasing him is in column 1, which is too far to keep in the crop.",
+       "t0": 10.6,
+       "t1": 13.9,
+       "reason": "the framer: Close-up of Luka's whole face and shoulder, mid-complaint",
        "crop": [
-        404,
+        540,
         720,
-        374,
+        370,
         0
        ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.9,
+       "t1": 15.33,
+       "reason": "the framer: The wide court has players spread from col 1 to col 6 with the ball handler at col 6, so the action runs wider than a tall crop (whole frame)",
+       "crop": null
       }
      ],
      "subtitle_spans": [
@@ -167,33 +367,33 @@
     "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": true,
+    "own_captions": false,
     "talking": false
    },
    "repairs": [
     {
-     "score": 87,
-     "reason": "showrunner BLOCK: The clip shows and lands exactly what the line promises: a clean scramble, then a tight slow-motion high-step at the end. Our line collides with the replay scorebug at about 13s."
+     "score": 79,
+     "reason": ""
     }
    ],
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 87
+    "score": 79
    },
-   "video_url": "https://youtube.com/shorts/PajYZ3dPYRA",
+   "video_url": "https://youtube.com/shorts/K2ZTe8nov58",
    "ok": true,
-   "publish_at": "2026-12-10T19:00:00Z",
-   "seconds": 373,
+   "publish_at": "2026-12-11T00:00:00Z",
+   "seconds": 186,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-shedeur-sanders-high-steps-on-the-run-and-the-bo-e93c26b7",
-    "tiktok": "queued for 2026-12-10T19:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-luka-doncic-starts-complaining-to-the-refs-then--30fdd08f",
+    "tiktok": "queued for 2026-12-11T00:00:00Z"
    }
   }
  ],
- "already_today": 2,
- "pool": 30,
- "already_posted": 5,
+ "already_today": 4,
+ "pool": 76,
+ "already_posted": 9,
  "refused_before": 4,
  "shipped": 2
 }
