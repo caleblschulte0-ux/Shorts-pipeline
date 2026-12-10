@@ -63,7 +63,7 @@ class ARefusedRedditKeepsTheLastPool(unittest.TestCase):
         self.assertIn("state/sports_pool.json", wf)
 
 
-class NotTheSamePersonTwoDaysRunning(unittest.TestCase):
+class TheSamePersonTwoDaysRunningIsAllowed(unittest.TestCase):
     ROONEY_1 = {"title": "Wayne Rooney Is Crowned King Of The Jungle And "
                          "Can't Hold It Together",
                 "topic": "https://www.reddit.com/r/soccer/comments/1yfhw3f/"
@@ -73,16 +73,16 @@ class NotTheSamePersonTwoDaysRunning(unittest.TestCase):
                               "state of Manchester United",
                 "who": "Wayne Rooney", "sub": "soccer"}
 
-    def test_no_brain_clears_it(self):
+    def test_a_different_clip_the_next_day_can_post(self):
+        # operator, 2026-12-10: no hard block on the same person two days
+        # running; a brain that says it is a different clip clears it
         with mock.patch("shared.near_duplicate.brain_says_different",
                         return_value=True), \
                 mock.patch("shared.near_duplicate.brain_duplicate_of",
                            return_value=None):
             why = rs.repeats(self.ROONEY_2, [self.ROONEY_1], now=NOW)
-        self.assertIn("same person", why)
-
-    def test_the_registry_sets_it(self):
-        self.assertGreaterEqual(rs.person_hard_days(), 2)
+        self.assertEqual(why, "")
+        self.assertFalse(hasattr(rs, "person_hard_days"))
 
 
 if __name__ == "__main__":

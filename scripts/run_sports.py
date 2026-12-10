@@ -310,17 +310,6 @@ def repair_notes(v: dict, meta: dict) -> str:
 # Reddit post, and Josh Hokit three times in four days; the permalink was
 # the only dedupe). The guard is the shared one, `shared/near_duplicate`;
 # the person window is the registry's `repeat.same_person_days`.
-def person_hard_days(reg_=None) -> int:
-    """`repeat.same_person_hard_days`: inside it the same person is never
-    back, whatever a brain says. Missing: 2."""
-    try:
-        v = (reg.format_spec(CHANNEL, FORMAT, reg_).get("repeat") or {}) \
-            .get("same_person_hard_days")
-    except Exception:  # noqa: BLE001
-        v = None
-    return int(v) if isinstance(v, int) and v >= 0 else 2
-
-
 def person_days(reg_=None) -> int:
     """`repeat.same_person_days` under trending's sports_moment; a registry
     without it gets the whole no-repeat window (strict, never open)."""
@@ -375,19 +364,11 @@ def repeats(c: dict, corpus: list[dict], *, title: str = "",
                                  else days)).strftime("%Y-%m-%dT%H:%M:%SZ")
         recent = [r for r in rows if r.get("at", "") >= since
                   and nd.person_in(who, f"{r['title']} {r.get('topic', '')}")]
-        hard = (now - timedelta(days=person_hard_days())).strftime(
-            "%Y-%m-%dT%H:%M:%SZ")
-        close = [r for r in recent if r.get("at", "") >= hard]
-        if close:
-            # NOT THE SAME PERSON TWO DAYS RUNNING (operator, 2026-12-09,
-            # of Wayne Rooney's jungle crown on 12-08 and his Man United
-            # month on 12-09, which a brain had called a different story:
-            # "it was like a different clip, but like, that's lazy ...
-            # 50% of the clips today we posted was of the event we posted
-            # yesterday"): inside same_person_hard_days no brain clears it
-            return (f"same person: {who} was already in "
-                    f"{_named(close[-1])} in the last "
-                    f"{person_hard_days()} days")
+        # The same person on two days running is ALLOWED when a brain
+        # says it is a different clip (operator, 2026-12-10, taking back
+        # a two-day hard block: "at the end of the day, 2 different
+        # clips ... an overkill rule where someone can't get posted 2 days
+        # in a row").
         if recent and not (brain and nd.brain_says_different(
                 cand, [r["title"] for r in recent], log=log)):
             return (f"same person: {who} was already in "
