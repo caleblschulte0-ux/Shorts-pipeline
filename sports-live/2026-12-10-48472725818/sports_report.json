@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-10",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Tom Brady",
+   "why": "Brady, a household name, gets louder and more excited with each call, which is funny and candid to watch.",
+   "post_title": "[Highlight] Tom Brady calls from this season but he gets increasingly more excited",
+   "upvotes": 1337,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "MarShawn Lloyd",
+   "why": "A player shaves his head to honor his mother going through chemotherapy, and the emotion carries the clip.",
+   "post_title": "[Highlight] MarShawn Lloyd shaved his head for his mother, who is currently undergoing chemotherapy. He\u2019s honoring her for My Cause My Cleats.",
+   "upvotes": 838,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his",
+   "title": "MarShawn Lloyd Shaves His Head For His Mom's Fight With Cancer",
+   "hook": "MarShawn Lloyd shaved his head for his mom \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "MarShawn Lloyd mother@3.7",
+     "MarShawn Lloyd@6.9"
+    ],
+    "cut_in_s": 12.9,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "A legendary announcer jinxes a kicker live on air and the miss follows, a human moment a stranger gets instantly.",
+   "post_title": "[Highlight] Al Michaels delivers an announcer's jinx on McManus's 43 yard attempt",
+   "upvotes": 1352,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx",
+   "title": "Al Michaels' Announcer Jinx Hits Right After Praising McManus",
+   "hook": "Al Michaels jinxes McManus \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@15.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.17,
+       "reason": "the framer: Kicker #19 in helmet and yellow jersey, head through shoulder, spans columns 4-7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.17,
+       "t1": 8.57,
+       "reason": "the framer: Field goal formation with the line, holder and kicker #19 in the middle of the frame",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.57,
+       "t1": 13.3,
+       "reason": "the framer: Crowd behind the goalposts with the uprights at columns 3 and 6, fans reacting around the kick",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.3,
+       "t1": 16.4,
+       "reason": "the framer: Close-up of the kicker's face in the helmet, centered on columns 4-7",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.095,
+      0.094,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/P1Mhghb3Eks",
+   "ok": true,
+   "publish_at": "2026-12-10T14:00:00Z",
+   "seconds": 180,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-al-michaels-announcer-jinx-hits-right-after-prai-c4ac58b9",
+    "tiktok": "queued for 2026-12-10T14:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Dick Enberg and Dan Dierdorf",
+   "why": "A 337-pound nose tackle picks off a pass and the booth answers with an all-time call, 'the earth is shaking'.",
+   "post_title": "[Highlight] 337-pound nose tackle Keith Traylor intercepts the pass, Dick Enberg & Dan Dierdorf follow with iconic call: \"Watch out. The earth is shaking!\" (Jan. 6, 2002)",
+   "upvotes": 1207,
+   "url": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor",
+   "title": "Dick Enberg And Dan Dierdorf: Keith Traylor Rumbles 71 Yards And Dick Enberg Says 'The Earth",
+   "hook": "337-pound Keith Traylor takes it 71 yards \ud83d\ude02",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  }
+ ],
+ "already_today": 1,
+ "pool": 30,
+ "already_posted": 4,
+ "refused_before": 1,
+ "shipped": 1
+}
