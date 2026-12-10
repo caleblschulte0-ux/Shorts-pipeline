@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "52 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Hook: open on the mountain face already falling into the fjord, framed clear of Data, with the planet 'hum' shown by a ripple or a seismograph line.",
+    "seg1: animate the thinned glacier giving way and the cliff slab dropping into the water with a splash. Have Data cause it with a pick on the thinned ice.",
+    "seg2: keep the wave crest solid and readable against the skyscraper, then show it reflecting between the fjord walls.",
+    "Closing: have Data rock the bathtub so the water sloshes end to end visibly, with a seismograph pen ticking once per slosh to tie it to the 90-second beat.",
+    "Seismograph lab and the rhythm: show the 'every minute and a half' rhythm as regular, evenly spaced spikes on the drum, not random scatter."
+  ],
+  "best_take": {
+    "run": "48499590811",
+    "verdict": "block",
+    "score": 52
+  }
+}

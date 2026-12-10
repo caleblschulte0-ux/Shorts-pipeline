@@ -1,0 +1,123 @@
+{
+  "score": 52,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: Data only presses a button in seg0:start. In seg1:start to seg1:end, seg2:start to seg2:end and payoff@-1.8 to -0.4 he stands and talks beside the event. He never makes the cliff fall, the wave rise or the tub water slosh."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "No stock or AI photos; all 3D scenes match the topic (fjord, seismograph lab, bathtub). The dissolving wave in seg2:mid is smeared and blocky, a render artifact but on-topic."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "Data only presses a button in seg0:start. In seg1:start to seg1:end, seg2:start to seg2:end and payoff@-1.8 to -0.4 he stands and talks beside the event. He never makes the cliff fall, the wave rise or the tub water slosh."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. seg0 is a seismograph drum and a world map lighting up; seg2 is a wave against a skyscraper-like glass tower."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 4. Still, payoff@-1.8 to -0.4 looks visually unchanged: the tub water is flat and Data barely moves."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction is 0.0. The dark cliff walls in seg2:mid and seg2:end take up a lot of the frame but read as rock texture, not void."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "All captions are large white text with a black outline and readable. In hook@0.3 'A FALLING MOUNTAIN' and in seg2:end 'FJORD TRAPPED IT.' overlap Data's head and arm, but the letters stay clear."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 82
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.099,
+    "effective_fps": 21.6,
+    "max_dup_run": 12,
+    "measured": true,
+    "frozen_ratio": 0.005,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.08,
+    "max_dup_at_s": 13.62,
+    "duration_s": 27.46
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "event_not_shown_decorative_mascot",
+    "visible_evidence": "seg1:start to seg1:end show a row of identical boxy ice blocks under a dark rock band cropped at the top, with Data standing at the shore beside a white disc. The cliff collapse only shows as mist rising in seg1:end; the mountain is never seen falling into the water.",
+    "root_cause": "The scene draws a static glacier set and puts the event off-screen as mist. Data has no tool or action that ties him to the cliff giving way, and the glacier reads as stacked crates, not a thinned glacier.",
+    "repair_goal": "Show the cliff visibly breaking off and crashing into the fjord inside the beat, with a thinned, melted glacier as the visible cause. Give Data a part in it, such as chipping at the thinned ice with a pick so the overhanging rock slab gives way. Show the impact splash before seg2."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A seismograph drum ticking out bursts plus a world map of stations lighting up is a real form for this story. Nothing on screen shows the 90-second rhythm."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Fjord and glacier set, but the collapse happens off-camera as mist and the ice reads as crates."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A foam wall running up the cliff beside a glass skyscraper for scale gets 'taller than a skyscraper' across. The wave dissolves into a smeared artifact by seg2:mid, and the trapping is not shown."
+    },
+    {
+      "id": "closing",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "A bathtub next to a globe, but the water stays flat. The slosh that is the whole payoff never happens."
+    }
+  ],
+  "one_line": "Strong premise and on-topic 3D sets, but the key events (the cliff falling, the wave being trapped, the bathtub slosh) are never shown moving, and Data stands beside every one of them.",
+  "problems": [
+    "Hook: the falling mountain is not visible. The hook@0.3 to 2.2 frames show a rubble pile and mist behind Data, who covers the centre of the action.",
+    "seg1: the cliff collapse happens off-screen. The glacier is identical boxy blocks, Data stands idle beside a white disc, and dark rock is cropped at the top of the frame.",
+    "seg2: the wave collapses into a pixelated smear by seg2:mid. The trapped wave bouncing between the walls is not shown, and Data stands in front talking.",
+    "Closing: the bathtub water is flat at payoff@-1.8 and -0.4. The end-to-end slosh, one slosh per beat, never moves, so the payoff does not land.",
+    "Data is the cause of nothing except the button press in seg0."
+  ],
+  "fixes": [
+    "Hook: open on the mountain face already falling into the fjord, framed clear of Data, with the planet 'hum' shown by a ripple or a seismograph line.",
+    "seg1: animate the thinned glacier giving way and the cliff slab dropping into the water with a splash. Have Data cause it with a pick on the thinned ice.",
+    "seg2: keep the wave crest solid and readable against the skyscraper, then show it reflecting between the fjord walls.",
+    "Closing: have Data rock the bathtub so the water sloshes end to end visibly, with a seismograph pen ticking once per slosh to tie it to the 90-second beat.",
+    "Seismograph lab and the rhythm: show the 'every minute and a half' rhythm as regular, evenly spaced spikes on the drum, not random scatter."
+  ],
+  "run": "48499590811",
+  "best_take": {
+    "run": "48499590811",
+    "verdict": "block",
+    "score": 52
+  }
+}

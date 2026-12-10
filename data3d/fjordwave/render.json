@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 820,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 824,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 27.478,
+ "bytes": 22912288,
+ "last_word_s": 26.578,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A falling mountain in Greenland made the whole planet hum for nine days.",
+  "In September 2023, earthquake scientists everywhere picked up the same strange beat, every minute and a half, and nobody knew why.",
+  "It was coming from Dickson Fjord, where a glacier had melted thin and the cliff above it crashed into the water.",
+  "That threw a wave up the far cliff taller than a skyscraper, and the narrow fjord trapped it.",
+  "The water sloshed end to end like bathwater, and every slosh was one beat. Which mountain falls next?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.0035419999999995
+  ],
+  [
+   4.0035419999999995,
+   10.907459
+  ],
+  [
+   10.907459,
+   15.953751
+  ],
+  [
+   15.953751,
+   20.603043
+  ],
+  [
+   20.603043,
+   26.69896
+  ]
+ ]
+}
