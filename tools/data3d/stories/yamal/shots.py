@@ -126,8 +126,12 @@ def moss_mat():
     return FX.ph_mat("rocky_terrain_02", scale=2.5, tint="#8C8E6A", name="tundra moss", bump=1.2)
 
 
-def tundra_ground(s, zfn, area=(-30, 30, -6, 50), tint="#9C9A78", step=0.25):
-    return s.ground("meadow", area=area, zfn=zfn, step=step, tint=tint)
+def tundra_ground(s, zfn, area=(-30, 30, -6, 50), tint="#9C9A78", step=0.25, kind="meadow"):
+    return s.ground(kind, area=area, zfn=zfn, step=step, tint=tint)
+
+
+def snow_mat():
+    return FX.ph_mat("snow_02", scale=1.5, tint="#EEF2F5", name="crusted snow", bump=0.8)
 
 
 def tussocks(n, area, zfn, avoid=lambda x, y: False, seed=0, tint="#8C8052", size=(0.07, 0.2), name="sedge tussocks"):
@@ -159,7 +163,7 @@ def tussocks(n, area, zfn, avoid=lambda x, y: False, seed=0, tint="#8C8052", siz
     return o
 
 
-def crater_z(c, R, depth, lip=0.35, base=None):
+def crater_z(c, R, depth, lip=0.35, base=None, sheer=4):
     """a fresh blast crater at c: a lip of thrown soil, walls that drop almost sheer, a flat floor"""
     base = base or (lambda x, y: 0.05 * FX.fbm(x * 0.4, y * 0.4, 3))
     def z(x, y):
@@ -167,7 +171,7 @@ def crater_z(c, R, depth, lip=0.35, base=None):
         g = base(x, y)
         if r > R * 1.6: return g
         if r > R: return g + lip * (1.0 - (r - R) / (0.6 * R))
-        k = (r / R) ** 4
+        k = (r / R) ** sheer
         return g - depth * (1.0 - k) + lip * k + 0.25 * FX.fbm(x * 0.7, y * 0.7, 9) * (1 - k)
     return z
 
@@ -189,17 +193,32 @@ def shot1():
     s.sky("evening", sun_az=-70)
     s.hero(u=0.22, height=0.24, face_v=0.4, cam_h=1.9, yaw=26)
     rt, fh, yc = basis(s)
-    R = 6.5; Cc = rt * (R * 0.72) + fh * (R * 0.72 + 0.9); Cc.z = 0.0
-    z = crater_z(Cc, R, 8.0, lip=0.12)
-    tundra_ground(s, z, area=(-12, 18, -4, 20), step=0.075, tint="#B9B28C")
-    tundra_ground(s, lambda x, y: 0.05 * FX.fbm(x * 0.4, y * 0.4, 3) - (0.02 if (-12 < x < 18 and -4 < y < 20) else 0.0), area=(-60, 60, 19.9, 80), step=0.8, tint="#B9B28C")
+    R = 8.5; Cc = rt * (R * 0.72) + fh * (R * 0.72 + 0.9); Cc.z = 0.0
+    z = crater_z(Cc, R, 10.0, lip=0.15, sheer=400)
+    tundra_ground(s, z, area=(-14, 24, -4, 24), step=0.09, tint="#E6EBEE", kind="snow")
+    tundra_ground(s, lambda x, y: 0.05 * FX.fbm(x * 0.4, y * 0.4, 3) - (0.02 if (-14 < x < 24 and -4 < y < 24) else 0.0), area=(-70, 70, 23.9, 90), step=0.8, tint="#E6EBEE", kind="snow")
     FX.rocks(n=40, area=(-10, 14, -1, 22), zfn=z, size=(0.08, 0.35), seed=3, avoid=lambda x, y: math.hypot(x, y) < 0.8 or math.hypot(x - Cc.x, y - Cc.y) < R * 1.05, tint="#6B6258")
-    tussocks(2600, (-12, 16, -6, 20), z, avoid=lambda x, y: math.hypot(x, y) < 0.7 or math.hypot(x - Cc.x, y - Cc.y) < R * 1.12, seed=4)
+    tussocks(1400, (-12, 20, -6, 22), z, avoid=lambda x, y: math.hypot(x, y) < 0.7 or math.hypot(x - Cc.x, y - Cc.y) < R * 1.12, seed=4)
+    # the hole is still going off: a burst of gas throws frozen clods up out of it, then the steam climbs
+    burst = Cc + Vector((0, 0, -4.0))
+    clods = s.debris(burst, 30, 0.3, soil_mat("#5E4E3E"), speed=9.0, size=(0.2, 0.55), seed=21, up=2.6, spread=0.45, ground_z=-8.0)
+    clods += s.debris(burst, 14, 0.31, ice_mat(), speed=8.0, size=(0.15, 0.35), seed=22, up=2.8, spread=0.4, ground_z=-8.0)
+    s.dust(burst, 0.3, w=6.0, h=16.0, dur=3.5, col=(0.5, 0.46, 0.42), dens=1.6, seed=23)
+    s.flash(burst + Vector((0, 0, 2.0)), 0.3, power=2500.0, col=(1.0, 0.8, 0.55), dur=0.35, r=1.5)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=R * 0.995, depth=10.2, end_fill_type='NOTHING', location=(Cc.x, Cc.y, 0.05 - 5.1))
+    wall = bpy.context.active_object; wall.name = "crater wall soil"
+    bpy.ops.mesh.primitive_torus_add(major_segments=160, minor_segments=12, major_radius=R * 1.0, minor_radius=0.16, location=(Cc.x, Cc.y, 0.1))
+    lip = bpy.context.active_object; lip.name = "crater rim snow lip"; lip.scale = (1, 1, 0.5); lip.data.materials.append(snow_mat())
+    K.cyl("crater floor pond", (Cc.x, Cc.y, -6.5), R * 0.994, 0.1, _mat("crater pond dark", "#0E1A1F", rough=0.05), v=96)
+    wall.data.materials.append(FX.ph_mat("brown_mud", scale=0.6, tint="#5A4A3C", name="crater wall raw soil", bump=2.0))
+    for k, zb in enumerate((-2.0, -3.4, -5.2)):                # bands of clear ground ice in the raw wall
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=R * 0.99, depth=0.35 - 0.08 * k, end_fill_type='NOTHING', location=(Cc.x, Cc.y, zb))
+        b = bpy.context.active_object; b.name = f"crater wall ice {k}"; b.data.materials.append(ice_mat())
     s.glow(Cc + Vector((0, 0, -3.0)), power=900.0, col=(0.75, 0.85, 1.0), r=2.5, name="crater fill light")
     ice = _mat("ground ice clear", "#BFD6E2", rough=0.15)
     # far off on the flat tundra: a herders' camp of hide tents, for scale and for who lives here
     hide = FX.ph_mat("brown_mud", scale=0.8, tint="#8A7A66", name="tent hide", bump=0.6)
-    for k, (u, dd) in enumerate(((0.12, 34.0), (0.2, 37.0), (0.3, 33.0), (0.85, 40.0))):
+    for k, (u, dd) in enumerate(((0.1, 30.0), (0.18, 32.0), (0.27, 29.0), (0.85, 36.0))):
         q = s.at(u, dd); q.z = z(q.x, q.y)
         bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=1.6, radius2=0.08, depth=3.0, location=(q.x, q.y, q.z + 1.5))
         tn = bpy.context.active_object; tn.name = f"herders tent {k}"; tn.data.materials.append(hide)
@@ -209,7 +228,7 @@ def shot1():
     FX.steam(base=tuple(Cc + Vector((0, 0, -6.0))), w=6.0, h=11.0, dens=3.5, seed=2, name="crater steam")
     # the edge beside him: slabs of frozen soil break off one after another and tumble in
     rnd = random.Random(7); slabs = []
-    sm = soil_mat("#8A7458")
+    sm = soil_mat("#8A7458"); sn = snow_mat()
     for k in range(7):
         a = math.atan2(-Cc.y, -Cc.x) + rnd.uniform(-0.55, 0.55)
         p = Cc + Vector((math.cos(a), math.sin(a), 0)) * (R - 0.15); p.z = z(p.x, p.y) + 0.05
@@ -219,18 +238,19 @@ def shot1():
         s.fall(o, p, e, t0, t0 + 0.32, spin=(rnd.uniform(-200, 200), rnd.uniform(-120, 120), 0))
         s.appear(o, t0 + 0.34, show=False); slabs.append(o)
     near = Vector((0.0, 0.0, 0.0)) + (Cc - Vector((0, 0, 0))).normalized() * 0.55
-    big = FX.block("rim slab big", tuple(near + Vector((0, 0, 0.06))), 0.28, sm, rnd, squash=0.5)
+    big = FX.block("rim slab big", tuple(near + Vector((0, 0, 0.06))), 0.32, sm, rnd, squash=0.5)
+    cap = K.sph("rim slab big snow", tuple(near + Vector((0, 0, 0.17))), 0.26, sn, scale=(1.0, 1.0, 0.22), seg=20, ring=10); _P(cap, big); cap.location = (0, 0, 0.11)
     e = Cc + (near - Cc) * 0.4; e.z = -7.0
     s.fall(big, near + Vector((0, 0, 0.06)), e, 0.5, 0.86, spin=(160, -80, 40)); s.appear(big, 0.88, show=False); slabs.append(big)
     s.dust(near, 0.5, w=0.9, h=0.7, dur=1.2, col=(0.45, 0.4, 0.34), dens=2.0, seed=4)
     s.shake(0.5, amp=0.02, dur=0.5)
     hop(s, [(0.0, 0.0), (0.5, 0.0), (0.55, 0.13), (0.6, 0.14), (0.67, 0.0)])
-    nm = ["rim slab", "meadow ground", "ground", "rock", "crater wall ice", "crater steam"]
+    nm = ["rim slab", "meadow ground", "snow ground", "ground", "rock", "crater wall", "crater rim", "crater steam", "debris"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", Cc + Vector((0, 0, -3.0))), (0.04, "face", "surprised"), (0.3, "look", slabs[1]), (0.48, "look", big, 0.8),
-           (0.5, "face", "alarmed"), (0.52, "whoa"), (0.72, "step", (0.06, -0.14), 1.0), (0.9, "look", Cc + Vector((0, 0, -4.0)), 1.4), (0.88, "face", "worried")])
+           (0.5, "face", "alarmed"), (0.52, "whoa"), (0.72, "step", (0.06, -0.14), 1.0), (0.88, "face", "worried")])
     s.happens("on the flat tundra at dusk Data stands on the rim of a giant fresh crater, its walls striped with ice and steam rising out of it; slabs of frozen ground break off the edge beside him and tumble into the hole and he jumps back",
-              [x for o in slabs for x in _meshes(o)], 0.2, 0.9, moves=slabs)
+              [x for o in slabs + clods for x in _meshes(o)], 0.1, 0.9, moves=slabs + clods)
     return s.done()
 
 
@@ -245,11 +265,11 @@ def shot2():
     s.hero(u=0.24, height=0.34, face_v=0.5, cam_h=0.85, yaw=30)
     rt, fh, yc = basis(s)
     zt = lambda x, y: 0.05 * FX.fbm(x * 0.5, y * 0.5, 11)
-    tundra_ground(s, zt, area=(-20, 26, -5, 40), step=0.2, tint="#A9AE7E")
-    snow = _mat("melting snow", "#F1F4F6", rough=0.55)
+    tundra_ground(s, zt, area=(-20, 26, -5, 40), step=0.2, tint="#E9EDEF", kind="snow")
+    snow = snow_mat()
     rnd = random.Random(21)
     tussocks(2200, (-12, 14, -5, 22), zt, avoid=lambda x, y: math.hypot(x, y) < 0.6, seed=9)
-    for k in range(7):                                    # snow lying in patches, going grey at the edges
+    for k in range(0):                                    # snow lying in patches, going grey at the edges
         q = s.at(rnd.uniform(0.0, 1.0), rnd.uniform(9.0, 24.0)); q.z = zt(q.x, q.y) - 0.03
         r = rnd.uniform(0.3, 0.8)
         K.sph(f"snow patch {k}", (q.x, q.y, q.z), r, snow, scale=(1.0, rnd.uniform(0.5, 1.0), 0.05), seg=20, ring=10)
@@ -270,12 +290,12 @@ def shot2():
     LK.box("frozen bank soil", (0, 0, (top - 0.12) / 2), (2.1, 0.5, top - 0.12), sm, bev=0.02, parent=bank)
     LK.box("frozen bank ice band", (0.1, -0.215, top * 0.42), (1.9, 0.1, 0.035), ice, bev=0.01, parent=bank)
     LK.box("frozen bank ice band low", (0.3, -0.215, top * 0.16), (1.3, 0.1, 0.025), ice, bev=0.01, parent=bank)
-    LK.box("frozen bank moss", (0, 0, top + 0.005), (2.12, 0.52, 0.02), moss_mat(), bev=0.01, parent=bank)
+    LK.box("frozen bank snow cap", (0, 0, top + 0.005), (2.12, 0.52, 0.02), snow_mat(), bev=0.01, parent=bank)
     crack = LK.box("frozen bank crack", (-1.06, 0.0, top + 0.017), (0.025, 0.4, 0.004), _mat("crack dark", "#1A1512", rough=0.9), bev=0.0, parent=bank)
     # the trickle: down the crack and down the face, deeper and deeper
-    wm = _mat("meltwater wet", "#3F6E85", rough=0.02, metal=0.3)
+    wm = _mat("meltwater running", "#2F8FC8", rough=0.02, emit=0.4)
     run = _E("meltwater run", parent=bank, loc=(-1.06, -0.255, top)); run.matrix_parent_inverse.identity()
-    LK.box("meltwater trickle", (0, 0, -0.5), (0.022, 0.01, 1.0), wm, bev=0.004, parent=run)
+    LK.box("meltwater trickle", (0, 0, -0.5), (0.034, 0.012, 1.0), wm, bev=0.004, parent=run)
     _key(run, "scale", [(0.0, Vector((1, 1, 0.001))), (0.5, Vector((1, 1, 0.001))), (0.82, Vector((1, 1, top * 0.95))), (1.0, Vector((1, 1, top * 0.95)))], s)
     caused(s, run)
     pool = LK.box("meltwater on top", (-1.06, -0.05, top + 0.017), (0.14, 0.3, 0.006), wm, bev=0.003, parent=bank)
@@ -289,7 +309,7 @@ def shot2():
     s.handle(blk, [(0.0, "show"), (0.12, "show"), (0.36, set_at)], side="R", both=False, back=1.0)
     _key(blk, "scale", [(0.0, Vector((1, 0.9, 1.6))), (0.4, Vector((1, 0.9, 1.6))), (0.6, Vector((0.85, 0.75, 0.8))), (0.8, Vector((0.45, 0.4, 0.15))), (0.86, Vector((0.01, 0.01, 0.01)))], s)
     s.appear(blk, 0.86, show=False)
-    nm = ["frozen bank", "meltwater", "snow block", "snow drift", "snow patch", "meadow ground", "ground", "rock", "survey"]
+    nm = ["frozen bank", "meltwater", "snow block", "snow drift", "snow patch", "meadow ground", "snow ground", "ground", "sedge", "rock", "survey"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.36, "look", set_at, 1.0), (0.4, "face", "neutral"), (0.58, "look", Vector((bc.x, bc.y, top * 0.4)) - rt * 0.95, 1.2), (0.64, "turn", 5, 1.0),
            (0.62, "face", "surprised")])
@@ -344,8 +364,8 @@ def shot3():
     meltwater comes down into its top with a tap at his hand; he opens the tap and the water drips down a crack through
     the layers into the pocket, and the pocket swells and swells like a balloon"""
     s = D.Shot(globals(), "permafrost_cutaway_meltwater")
-    s.room(floor="concrete_floor_worn_001", wall="concrete_wall_008", tint="#A9BCC6", sky="night", sun_az=-150, lamp=90.0,
-           w=(-1.5, 2.6), d=(-3.4, 1.7), window=None, trim="#5E666C")
+    s.room(floor="snow_02", wall="brown_mud", tint="#D2DEE4", sky="night", sun_az=-150, lamp=90.0,
+           w=(-1.5, 2.6), d=(-3.4, 1.7), window=None, trim="#3E3A36")
     s.hero(u=0.22, height=0.34, face_v=0.5, cam_h=0.95, yaw=32)
     rt, fh, yc = basis(s); s._yc = yc
     rnd = random.Random(31)
@@ -354,28 +374,46 @@ def shot3():
     c = Vector((hp.x, hp.y, 0)) + rt * (W / 2 + 0.05) + fh * 0.18
     root, spans = cutaway(s, c, W, H, Dd, rnd)
     # the pocket, deep down, against the cut face
-    pk = _E("salt pocket", parent=root, loc=(0.06, -Dd / 2 + 0.06, H * 0.2)); pk.matrix_parent_inverse.identity()
-    LK.sph("salt pocket bulge", (0, 0, 0), 0.09, brine_mat(), scale=(1.4, 0.7, 0.8), parent=pk, seg=32, ring=18)
-    _key(pk, "scale", [(0.0, Vector((1, 1, 1))), (0.42, Vector((1, 1, 1))), (0.62, Vector((1.35, 1.2, 1.3))), (0.8, Vector((1.7, 1.35, 1.6))), (1.0, Vector((1.8, 1.4, 1.7)))], s)
+    pk = _E("salt pocket", parent=root, loc=(0.04, -Dd / 2, H * 0.22)); pk.matrix_parent_inverse.identity()
+    LK.sph("salt pocket bulge", (0, 0, 0), 0.13, brine_mat(), scale=(1.25, 1.0, 1.0), parent=pk, seg=40, ring=22)
+    crust = _mat("salt crust", "#F4F1EA", rough=0.6)
+    for k in range(16):                                      # the white salt crust round its rim
+        a = k * 2 * math.pi / 16
+        LK.box(f"salt pocket crust {k}", (0.165 * math.cos(a), -0.02, 0.13 * math.sin(a)), (0.03, 0.03, 0.025), crust, bev=0.005, parent=pk)
+    _key(pk, "scale", [(0.0, Vector((0.4, 0.4, 0.4))), (0.36, Vector((0.4, 0.4, 0.4))), (0.55, Vector((0.65, 0.65, 0.65))), (0.75, Vector((0.9, 0.9, 0.9))), (0.95, Vector((1.05, 1.05, 1.05)))], s)
     caused(s, pk)
+    for ch in root.children:                                 # the frozen layers above it are shoved up as it swells
+        if ch.name.startswith("cutaway layer") and ch.location.z > H * 0.3 or ch.name.startswith("cutaway moss"):
+            z0 = ch.location.z
+            _key(ch, "location", [(0.0, Vector((ch.location.x, ch.location.y, z0))), (0.5, Vector((ch.location.x, ch.location.y, z0))),
+                                  (0.95, Vector((ch.location.x, ch.location.y, z0 + 0.05)))], s)
+            caused(s, ch)
     s.glow(Vector((c.x, c.y, H * 0.2)) - fh * 0.35, power=10.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.4), (0.45, 0.4), (0.85, 1.0)], r=0.2, name="pocket glow")
     # the crack the water runs down, and the meltwater pipe with its tap at his hand
     LK.box("cutaway crack", (0.02, -Dd / 2 - 0.003, H * 0.62), (0.014, 0.008, H * 0.72), crack_mat(), bev=0.0, parent=root)
     steel = _mat("pipe steel", "#7D858C", rough=0.35, metal=0.8)
-    K.cyl("meltwater pipe", (c.x - rt.x * 0.02, c.y - rt.y * 0.02, H + 0.35), 0.018, 0.7, steel, v=16)
     tp = s.hand_point("R", (0.75, 0.45, -0.35), 0.0)
     K.box("tap post", (tp.x, tp.y, (tp.z - 0.08) / 2), (0.026, 0.026, tp.z - 0.08), steel, bev=0.003)
     K.cyl("tap valve body", (tp.x, tp.y, tp.z - 0.06), 0.035, 0.04, steel, v=20)
     tap = K.cyl("tap button", (tp.x, tp.y, tp.z - 0.005), 0.04, 0.025, _mat("tap red", "#C8372D", rough=0.35), v=20)
     s.press(tap, [0.24], side="R", back=1.0, lead=1.0)
-    dm = _mat("meltwater bright", "#9FD3EA", rough=0.03)
+    out = Vector((c.x, c.y, H + 0.09)) + rt * 0.02 - fh * (Dd / 2 - 0.03)          # the pipe runs from the tap to over the crack
+    a0 = Vector((tp.x, tp.y, tp.z - 0.06)); mid = Vector((out.x, out.y, a0.z))
+    for k, (p0, p1) in enumerate(((a0, mid), (mid, out))):
+        ln = (p1 - p0).length
+        if ln < 0.01: continue
+        pc = K.cyl(f"meltwater pipe {k}", tuple((p0 + p1) / 2), 0.012, ln, steel, v=12)
+        pc.rotation_euler = (p1 - p0).normalized().to_track_quat('Z', 'Y').to_euler()
+    jet = _E("meltwater jet", loc=tuple(out)); LK.box("meltwater jet water", (0, 0, -0.05), (0.012, 0.012, 0.1), dm := _mat("meltwater bright", "#9FD3EA", rough=0.03), bev=0.003, parent=jet)
+    _key(jet, "scale", [(0.0, Vector((1, 1, 0.001))), (0.27, Vector((1, 1, 0.001))), (0.3, Vector((1, 1, 1))), (0.8, Vector((1, 1, 1))), (0.84, Vector((1, 1, 0.001)))], s)
+    caused(s, jet)
     drips = []
     for k in range(9):                                      # drops falling down the crack into the pocket
         t = 0.26 + 0.05 * k
         a = Vector((c.x, c.y, H)) + rt * 0.02 - fh * (Dd / 2 + 0.006); b = Vector((c.x, c.y, H * 0.26)) + rt * 0.02 - fh * (Dd / 2 + 0.006)
         d = K.sph(f"melt drip {k}", tuple(a), 0.012, dm, seg=8, ring=6)
         s.appear(d, 0.0, show=False); s.appear(d, t); s.fall(d, a, b, t, t + 0.08); s.appear(d, t + 0.085, show=False); drips.append(d)
-    nm = ["cutaway", "frozen ground", "salt", "melt drip", "meltwater pipe", "tap", "room"]
+    nm = ["cutaway", "frozen ground", "salt", "melt drip", "meltwater", "tap", "room"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", tap), (0.04, "face", "determined"), (0.3, "look", Vector((c.x, c.y, H * 0.5)), 1.0), (0.46, "look", Vector((c.x, c.y, H * 0.2)), 1.0),
            (0.5, "face", "surprised"), (0.62, "step", (0.06, -0.14), 1.0), (0.74, "face", "worried")])
@@ -412,7 +450,9 @@ def shot4():
     s.glow(Vector((c.x, c.y, H * 0.24)) - fh * 0.7 - rt * 0.28, power=40.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.4), (0.5, 1.0), (1.0, 1.0)], r=0.3, name="pocket glow")
     s.glow(Vector((c.x, c.y, H + 0.6)) - fh * 1.6 - rt * 0.6, power=500.0, col=(1.0, 0.35, 0.2), r=0.3, name="work lamp red")
     # cracks: dark seams that grow up from the pocket to the surface
-    cm = crack_mat()
+    cm = _mat("pressure crack light", "#2A2418", rough=0.6)
+    _b = [n for n in cm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    _b.inputs["Emission Color"].default_value = (1.0, 0.85, 0.45, 1); _b.inputs["Emission Strength"].default_value = 5.0
     cracks = []
     for k, (x0, lean) in enumerate(((-0.3, 0.08), (-0.18, -0.12), (-0.42, 0.18), (-0.08, -0.2))):
         cr = _E(f"pressure crack {k}", parent=root, loc=(x0, -Dd / 2 - 0.004, H * 0.24)); cr.matrix_parent_inverse.identity(); cr.rotation_euler = (0, lean, 0)
@@ -437,11 +477,26 @@ def shot4():
     handle = K.cyl("pump handle grip", (hp.x, hp.y, hp.z - 0.005), 0.045, 0.03, _mat("grip black", "#1E1E1E", rough=0.5), v=16)
     rod = K.cyl("pump handle rod", (hp.x, hp.y, hp.z - 0.09), 0.008, 0.16, steel, v=10); _P(rod, handle); rod.location = (0, 0, -0.085)
     s.press(handle, strokes, side="R", depth=0.06, lift=0.09, back=1.0)
+    # a pressure gauge on the barrel, facing the lens: its needle climbs out of the green into the red stroke by stroke
+    gc = Vector((hp.x, hp.y, hp.z * 0.55)) - fh * 0.045
+    dial = _E("pump gauge", loc=tuple(gc)); dial.rotation_euler = (math.radians(90), 0, yc)
+    LK.cyl("pump gauge rim", (0, 0, 0), 0.05, 0.02, steel, v=28, parent=dial)
+    LK.cyl("pump gauge face", (0, 0, 0.011), 0.043, 0.003, _mat("gauge white", "#F2F0EA", rough=0.4), v=28, parent=dial)
+    for k in range(9):                                      # the scale: green, then amber, then red
+        a = math.radians(-120 + 30 * k)
+        col = ("gauge green", "#2E9E48") if k < 4 else (("gauge amber", "#E6A21C") if k < 6 else ("gauge red", "#D2302A"))
+        LK.box(f"pump gauge tick {k}", (0.034 * math.sin(a), 0.034 * math.cos(a), 0.0135), (0.008, 0.014, 0.002), _mat(*col, rough=0.4), bev=0.0, parent=dial).rotation_euler = (0, 0, -a)
+    piv = _E("pump gauge needle pivot", parent=dial, loc=(0, 0, 0.015))
+    LK.box("pump gauge needle", (0, 0.016, 0), (0.004, 0.034, 0.002), _mat("needle black", "#151515", rough=0.4), bev=0.0, parent=piv)
+    nk = [(0.0, math.radians(110))]
+    for k, t in enumerate(strokes): nk += [(t, nk[-1][1]), (t + 0.05, math.radians(110 - 52 * (k + 1)))]
+    _key(piv, "rotation_euler", [(t, Vector((0, 0, a))) for t, a in nk] + [(1.0, Vector((0, 0, nk[-1][1])))], s)
+    caused(s, piv)
     hose = Vector((hp.x, hp.y, 0.05)); ht = Vector((c.x, c.y, H * 0.2)) - fh * (Dd / 2) - rt * 0.4
     hc = (hose + ht) / 2; hl = (ht - hose).length
     ho = K.cyl("pump hose", tuple(hc), 0.012, hl, _mat("hose black", "#202020", rough=0.6), v=10)
     dv = (ht - hose).normalized(); ho.rotation_euler = dv.to_track_quat('Z', 'Y').to_euler()
-    nm = ["cutaway", "frozen ground", "salt", "pressure crack", "pump", "meadow ground", "ground", "river water", "debris", "hose"]
+    nm = ["cutaway", "frozen ground", "salt", "pressure crack", "pump", "meadow ground", "ground", "river water", "debris", "hose", "heaving crust", "sedge"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", Vector((c.x, c.y, H * 0.2))), (0.04, "face", "determined"), (0.56, "look", Vector((c.x, c.y, H * 0.7)), 1.0), (0.6, "face", "surprised"),
            (0.74, "face", "alarmed"), (0.78, "turn", 52, 1.0)])
@@ -460,13 +515,13 @@ def shot5():
     s.sky("overcast", sun_az=-120)
     s.hero(u=0.22, height=0.25, face_v=0.42, cam_h=1.0, yaw=28)
     rt, fh, yc = basis(s)
-    R = 3.2; Cc = rt * 2.2 + fh * 7.5; Cc.z = 0.0
+    R = 2.6; Cc = rt * 2.0 + fh * 5.0; Cc.z = 0.0
     z = crater_z(Cc, R, 4.0, lip=0.45)
-    tundra_ground(s, z, area=(-10, 18, -4, 22), step=0.08, tint="#B4AE88")
-    tundra_ground(s, lambda x, y: 0.05 * FX.fbm(x * 0.4, y * 0.4, 3) - 0.02, area=(-60, 60, 21.9, 90), step=0.8, tint="#B4AE88")
+    tundra_ground(s, z, area=(-10, 18, -4, 22), step=0.08, tint="#E8ECEE", kind="snow")
+    tundra_ground(s, lambda x, y: 0.05 * FX.fbm(x * 0.4, y * 0.4, 3) - 0.02, area=(-60, 60, 21.9, 90), step=0.8, tint="#E8ECEE", kind="snow")
     avoid = lambda x, y: math.hypot(x, y) < 0.8 or math.hypot(x - Cc.x, y - Cc.y) < R * 1.15
     FX.rocks(n=30, area=(-8, 14, -1, 20), zfn=z, size=(0.06, 0.28), seed=17, avoid=avoid, tint="#6D665C")
-    tussocks(3000, (-12, 16, -6, 22), z, avoid=avoid, seed=6)
+    tussocks(1500, (-12, 16, -6, 22), z, avoid=avoid, seed=6)
     hide = FX.ph_mat("brown_mud", scale=0.8, tint="#8A7A66", name="tent hide", bump=0.6)
     for k, (u, dd) in enumerate(((0.06, 34.0), (0.13, 36.0))):
         q = s.at(u, dd); q.z = 0.0
@@ -474,7 +529,7 @@ def shot5():
         tn = bpy.context.active_object; tn.name = f"herders tent {k}"; tn.data.materials.append(hide)
     # the hill over the gas: a dome of tundra, sedge on top, that heaves and is gone
     mound = _E("tundra mound", loc=(Cc.x, Cc.y, 0.0))
-    LK.sph("tundra mound body", (0, 0, 0), R * 1.1, moss_mat(), scale=(1.0, 1.0, 0.5), parent=mound, seg=64, ring=32)
+    LK.sph("tundra mound body", (0, 0, 0), R * 1.1, snow_mat(), scale=(1.0, 1.0, 0.5), parent=mound, seg=64, ring=32)
     tz = lambda x, y: math.sqrt(max(0.0, 1.0 - (x * x + y * y) / (R * 1.1) ** 2)) * R * 0.55 - 0.03
     top = tussocks(140, (-R, R, -R, R), tz, avoid=lambda x, y: math.hypot(x, y) > R * 0.95, seed=7, name="mound sedge")
     _P(top, mound)
@@ -483,10 +538,12 @@ def shot5():
     caused(s, mound)
     FX.steam(base=tuple(Cc + Vector((0, 0, R * 0.5))), w=1.2, h=4.0, dens=4.0, seed=3, name="mound vent steam",
              keys=[(s.T(0.0), 0.2), (s.T(0.3), 0.7), (s.T(0.5), 1.0)])
-    TB = 0.52
+    TB = 0.6
     s.appear(mound, TB, show=False); s.appear(top, TB, show=False)
     core = Vector((Cc.x, Cc.y, 1.0))
     s.flash(core, TB, power=6000.0, col=(1.0, 0.85, 0.6), dur=0.45, r=1.4)
+    FX.fire(base=tuple(Cc + Vector((0, 0, 0.2))), w=2.4, h=3.2, smoke=4.0, seed=4, name="methane flare",
+            keys=[(s.T(0.0), 0.0), (s.T(TB), 0.0), (s.T(TB + 0.03), 1.0), (s.T(TB + 0.2), 0.6), (s.T(TB + 0.35), 0.0)])
     blocks = s.debris(core, 34, TB, soil_mat("#7A6650"), speed=11.0, size=(0.18, 0.6), seed=71, up=2.2, spread=0.9, ground_z=0.0)
     blocks += s.debris(core, 16, TB + 0.005, ice_mat(), speed=9.0, size=(0.15, 0.4), seed=72, up=2.4, spread=0.8, ground_z=0.0)
     blocks += s.debris(core, 40, TB + 0.01, soil_mat("#5E4E3E"), speed=6.0, size=(0.05, 0.14), seed=73, up=1.8, spread=1.2, ground_z=0.0)
@@ -495,8 +552,8 @@ def shot5():
     FX.steam(base=tuple(Cc + Vector((0, 0, -3.0))), w=4.0, h=12.0, dens=3.0, seed=5, name="crater steam",
              keys=[(s.T(0.0), 0.0), (s.T(TB + 0.1), 0.0), (s.T(TB + 0.3), 1.0)])
     s.shake(TB, amp=0.06, dur=1.1)
-    hop(s, [(0.0, 0.0), (TB + 0.02, 0.0), (TB + 0.07, 0.22), (TB + 0.12, 0.25), (TB + 0.19, 0.0), (TB + 0.23, 0.03), (TB + 0.26, 0.0)])
-    nm = ["debris", "meadow ground", "ground", "rock", "tundra mound", "mound sedge", "sedge tussocks", "crater steam", "mound vent steam", "herders tent"]
+    hop(s, [(0.0, 0.0), (TB + 0.02, 0.0), (TB + 0.07, 0.34), (TB + 0.11, 0.38), (TB + 0.17, 0.0), (TB + 0.2, 0.04), (TB + 0.23, 0.0)])
+    nm = ["debris", "meadow ground", "snow ground", "ground", "rock", "tundra mound", "mound sedge", "mound crack", "sedge tussocks", "crater steam", "mound vent steam", "herders tent", "methane flare"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", mound), (0.04, "face", "worried"), (0.3, "face", "surprised"), (TB + 0.01, "whoa"), (TB + 0.02, "face", "alarmed"),
            (TB + 0.3, "look", Cc + Vector((0, 0, -1.0)), 1.0), (TB + 0.34, "face", "worried")])
