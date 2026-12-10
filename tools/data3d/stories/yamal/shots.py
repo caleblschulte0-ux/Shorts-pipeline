@@ -528,7 +528,7 @@ def shot5():
     FX.rocks(n=30, area=(-8, 14, -1, 20), zfn=z, size=(0.06, 0.28), seed=17, avoid=avoid, tint="#6D665C")
     tussocks(1500, (-12, 16, -6, 22), z, avoid=avoid, seed=6)
     hide = FX.ph_mat("brown_mud", scale=0.8, tint="#8A7A66", name="tent hide", bump=0.6)
-    for k, (u, dd) in enumerate(((0.06, 34.0), (0.13, 36.0))):
+    for k, (u, dd) in enumerate(()):                        # (dark cones read as pyramids, look 3)
         q = s.at(u, dd); q.z = 0.0
         bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=1.6, radius2=0.08, depth=3.0, location=(q.x, q.y, 1.5))
         tn = bpy.context.active_object; tn.name = f"herders tent {k}"; tn.data.materials.append(hide)
