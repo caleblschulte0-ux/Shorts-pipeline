@@ -61,6 +61,43 @@ TRIES_PER_SLOT = 5
 # REPAIRS times. Below REPAIR_MIN there is no moment worth repairing.
 REPAIR_MIN = 60
 REPAIRS = 2
+# A run PICKS AGAIN when its picks are spent and the day is still short
+# (2026-12-09: the brain picked eleven of 192 fresh posts, the judge passed
+# one, and the run stopped at "shipped 1/6" with an hour of its job left;
+# caaleb: "I'm only seeing 2 videos from today"). The untried posts go back
+# to the same picker, REPICKS times, never past BUDGET_S, so a run on a bad
+# day stops in time to commit its log instead of being killed mid-render.
+REPICKS = 2
+BUDGET_S = 110 * 60
+
+
+def candidates(first: list[dict], fresh: list[dict], n: int, *,
+               started: float, pick=None, clock=time.time,
+               rounds: int = REPICKS, budget_s: float = BUDGET_S):
+    """The run's picks, then fresh picks from the posts not yet tried,
+    until the caller stops asking, the pool is spent or time is up."""
+    tried: set[str] = set()
+    batch = list(first)
+    for r in range(rounds + 1):
+        for c in batch:
+            if c.get("url") in tried:
+                continue
+            if clock() - started > budget_s:
+                print(f"[sports] out of time after {len(tried)} tries: "
+                      f"stopping so the log is committed", flush=True)
+                return
+            tried.add(c.get("url"))
+            yield c
+        if r == rounds:
+            return
+        left = [c for c in fresh if c.get("url") not in tried]
+        if not left:
+            return
+        print(f"[sports] picks spent, the day is still short: picking "
+              f"again from {len(left)} untried posts", flush=True)
+        batch = (pick or ss.pick)(left, n)
+        if not batch:
+            return
 
 def clip_edit_words(info: dict) -> list[dict]:
     """The downloaded post's transcript (cached by clip_edit)."""
@@ -413,6 +450,9 @@ def judge(mp4: Path, c: dict, meta: dict, hook: str, *,
     return gate
 
 
+STARTED = time.time()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=None,
@@ -485,7 +525,8 @@ def main() -> int:
     work = OUT / "work"
     work.mkdir(parents=True, exist_ok=True)
     shipped = 0
-    for c in picks:
+    for c in candidates(picks, fresh, need * TRIES_PER_SLOT,
+                        started=STARTED):
         if shipped >= need:
             break
         row = {k: c.get(k) for k in ("sub", "who", "why", "post_title",

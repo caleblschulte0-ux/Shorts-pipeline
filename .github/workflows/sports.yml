@@ -39,6 +39,9 @@ on:
     # holds the morning's picks, a fresh pool fills the evening slots.
     # run_sports tops up only what today is still missing.
     - cron: '0 19 * * *'    # 14:00 Central summer / 13:00 winter
+    # A late top-up (2026-12-09: two runs a day passed three posts between
+    # them; a third pool fills the 6:00 and 8:30 PM Central slots).
+    - cron: '0 23 * * *'    # 18:00 Central summer / 17:00 winter
 
 permissions:
   contents: write          # posted log, verdict ledger, ChatGPT review mailbox
