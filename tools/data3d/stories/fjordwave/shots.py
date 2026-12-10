@@ -180,12 +180,19 @@ def shot1():
     rm = FX.ph_mat("gray_rocks", scale=0.6, tint="#9A968F", name="mountain face rock", bump=1.6)
     sn = _mat("slab snow", "#EEF2F4", rough=0.6)
     rnd = random.Random(4)
-    for k, (x, wd, ht) in enumerate(((-5.0, 6.0, 15.0), (0.0, 6.5, 20.0), (5.0, 6.0, 17.0))):
-        o = LK.box(f"mountain face slab {k}", (x, 1.8, ht / 2), (wd, 3.4, ht), rm, bev=0.8, parent=hg)
-        o.rotation_euler = (RAD(rnd.uniform(-4, 4)), RAD(rnd.uniform(-5, 5)), 0)
-        LK.box(f"mountain face snow {k}", (x, 1.9, ht + 0.3), (wd + 0.3, 3.6, 0.8), sn, bev=0.35, parent=hg)
-    for k in range(14):
-        LK.box(f"mountain face ledge {k}", (rnd.uniform(-7, 7), 0.1, rnd.uniform(2, 15)), (rnd.uniform(1.2, 3.5), 0.9, rnd.uniform(0.5, 1.4)), rm, bev=0.3, parent=hg)
+    # built of broken rock: columns of angular boulders, a ragged top, snow on the top blocks (never a box with a lid)
+    for ci, x in enumerate([-7.0 + 1.75 * i for i in range(9)]):
+        top_z = rnd.uniform(7.5, 11.5) - 0.12 * abs(x)
+        z = 0.6
+        while z < top_z:
+            r = rnd.uniform(1.0, 1.6)
+            for y in (0.9, 2.4):
+                o = FX.block(f"mountain face rock {ci}", (0, 0, 0), r, rm, rnd, squash=0.85)
+                o.parent = hg; o.location = (x + rnd.uniform(-0.5, 0.5), y + rnd.uniform(-0.3, 0.3), z)
+            z += r * 1.25
+        for k in range(2):
+            o = FX.block(f"mountain face snow {ci}", (0, 0, 0), rnd.uniform(0.9, 1.3), sn, rnd, squash=0.45)
+            o.parent = hg; o.location = (x + rnd.uniform(-0.6, 0.6), 1.2 + 1.1 * k, z + 0.1)
     _key(hg, "rotation_euler", [(0.0, Euler((0, 0, yc))), (0.1, Euler((0, 0, yc))), (0.22, Euler((RAD(-6), 0, yc))), (0.38, Euler((RAD(-32), 0, yc))),
                                 (0.5, Euler((RAD(-88), 0, yc))), (1.0, Euler((RAD(-92), 0, yc)))], s)
     _key(hg, "location", [(0.0, H), (0.44, H), (0.56, H + Vector((0, 0, -3.5))), (1.0, H + Vector((0, 0, -4.0)))], s)
@@ -193,7 +200,7 @@ def shot1():
     # boulders peeling off its face as it goes
     movers = []
     for k in range(10):
-        u = rnd.uniform(0.52, 0.78); a = s.at(u, 35.5); a.z = rnd.uniform(8, 18)
+        u = rnd.uniform(0.52, 0.78); a = s.at(u, 35.5); a.z = rnd.uniform(5, 11)
         b = s.at(u + rnd.uniform(-0.04, 0.04), rnd.uniform(28.0, 31.0)); b.z = -1.5
         o = FX.block(f"falling cliff rock {k}", tuple(a), rnd.uniform(1.0, 2.0), rm, rnd, squash=0.7)
         t0 = 0.28 + 0.012 * k; t1 = t0 + 0.18
@@ -214,7 +221,7 @@ def shot1():
     hop(s, [(0.0, 0.0), (0.66, 0.0), (0.7, 0.17), (0.75, 0.19), (0.82, 0.0), (0.86, 0.02), (0.89, 0.0)])
     nm = ["falling cliff rock", "mountain face", "mountain", "scree", "ground", "snow", "fjord water", "shore", "fjord swell", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", s.at(0.64, 34.0, 12.0)), (0.04, "face", "neutral"), (0.14, "face", "surprised"), (0.44, "look", swell),
+    s.act([(0.02, "look", s.at(0.64, 34.0, 7.0)), (0.04, "face", "neutral"), (0.14, "face", "surprised"), (0.44, "look", swell),
            (0.46, "face", "alarmed"), (0.72, "whoa"), (0.9, "look", "lens", 0.9), (0.92, "face", "worried")])
     s.happens("across a grey Arctic fjord a whole face of the mountain, snow on its top, tips off the wall and topples into the water, the water bursts up, the swell races across the fjord and the spray at the shore throws Data off his feet",
               _meshes(hg) + [x for o in movers for x in _meshes(o)] + [swell], 0.1, 0.85, moves=[hg, swell] + movers)
@@ -245,39 +252,45 @@ def shot2():
     K.box("start post", (hp.x, hp.y, (top - 0.005) / 2), (0.06, 0.06, top - 0.005), steel, bev=0.004)
     K.box("start pad", (hp.x, hp.y, top + 0.006), (0.09, 0.09, 0.012), _mat("pad black", "#1C1D20", rough=0.4), bev=0.004)
     btn = K.cyl("start button", (hp.x, hp.y, top + 0.022), 0.028, 0.02, _mat("button green", "#2E9A4A", rough=0.35, emit=0.4), v=20)
-    # the drum recorder: a paper drum turning on its axle, a pen arm resting on it from behind
-    R = 0.09; LEN = 0.34
-    dc = Vector((hp.x, hp.y, 0)) + rt * 0.42 + fh * 0.04 + Vector((0, 0, top + 0.12))
-    for sx in (-1, 1):
-        q = dc + rt * (sx * (LEN / 2 + 0.025))
-        K.box("drum stand", (q.x, q.y, top + 0.06), (0.02, 0.06, 0.12), steel, bev=0.004).rotation_euler = (0, 0, yc)
-    spin = _E("drum spin", loc=tuple(dc)); spin.rotation_euler = (0, 0, yc)
+    # the strip-chart recorder: paper facing us, scrolling left, a pen on a rail at its right edge
+    LEN = 0.36; H = 0.26; X0 = LEN / 2 - 0.03; V = 0.13      # paper width, height, pen x, metres a second
+    dc = Vector((hp.x, hp.y, 0)) + rt * 0.36 + fh * 0.04 + Vector((0, 0, top + 0.02 + H / 2))
     paper = _mat("chart paper", "#F3F1E8", rough=0.6); ink = _mat("trace ink", "#1B2230", rough=0.4)
-    LK.cyl("paper drum", (0, 0, 0), R, LEN, paper, rot=(0, RAD(90), 0), v=40, parent=spin)
-    LK.box("drum seam", (0, 0, R), (LEN, 0.004, 0.003), _mat("drum seam blue", "#3F6FA8", rough=0.5), bev=0.0, parent=spin)
-    for sx in (-1, 1):
-        LK.cyl("drum cap", (sx * (LEN / 2 + 0.004), 0, 0), R + 0.006, 0.008, steel, rot=(0, RAD(90), 0), v=40, parent=spin)
-    T0 = 0.14; W = 2.2                                      # the drum starts as he presses; radians a second
+    K.box("recorder case", (dc.x + fh.x * 0.03, dc.y + fh.y * 0.03, top + 0.012 + H / 2), (LEN + 0.06, 0.05, H + 0.03), steel, bev=0.006).rotation_euler = (0, 0, yc)
+    K.box("chart paper", (dc.x, dc.y, dc.z), (LEN, 0.006, H), paper, bev=0.0).rotation_euler = (0, 0, yc)
+    grid = _mat("chart grid", "#B9C4CF", rough=0.6)
+    for k in range(-2, 3):
+        q = dc - fh * 0.004 + Vector((0, 0, k * H / 5))
+        K.box("chart line", (q.x, q.y, q.z), (LEN, 0.002, 0.002), grid, bev=0.0).rotation_euler = (0, 0, yc)
+    T0 = 0.14
     beats = (0.3, 0.5, 0.7, 0.9)
-    def theta(sec): return max(0.0, sec - s.T(T0)) * W
-    def pen_x(sec):
-        x = 0.004 * math.sin(sec * 23.0)
+    def pen_z(sec):
+        z = 0.004 * math.sin(sec * 23.0)
         for b in beats:
             u = sec - s.T(b)
-            if u > 0: x += 0.13 * math.exp(-u * 5.0) * math.sin(u * 2 * math.pi * 6.0)
-        return x
-    _lin_keys(spin, "rotation_euler", lambda sec: Euler((theta(sec), 0, yc)), s)
-    piv = _E("pen pivot", loc=tuple(dc + fh * 0.2 + Vector((0, 0, R + 0.01))))
-    K.cyl("pen post", tuple(dc + fh * 0.2 + Vector((0, 0, (R + 0.01 - 0.1) / 2))), 0.008, R + 0.11, steel, v=12)
-    arm = LK.box("pen arm", (0, -0.1, 0), (0.014, 0.2, 0.01), _mat("pen arm red", "#B8322A", rough=0.4), bev=0.0, parent=piv)
-    LK.sph("pen tip", (0, -0.2, -0.004), 0.007, ink, parent=piv, seg=10, ring=6)
-    _lin_keys(piv, "rotation_euler", lambda sec: Euler((0, 0, yc - math.asin(max(-0.9, min(0.9, pen_x(sec) / 0.2))))), s)
-    # the trace: ink dots laid on the paper where the pen was, carried round with the drum
+            if u > 0: z += 0.105 * math.exp(-u * 4.0) * math.sin(u * 2 * math.pi * 5.0)
+        return z
+    rail = dc + rt * X0 - fh * 0.012
+    K.box("pen rail", (rail.x, rail.y, rail.z), (0.008, 0.008, H + 0.02), steel, bev=0.0).rotation_euler = (0, 0, yc)
+    head = _E("pen head", loc=tuple(rail))
+    LK.box("pen block", (0.035, -0.006, 0), (0.05, 0.016, 0.02), _mat("pen arm red", "#B8322A", rough=0.4), bev=0.0, parent=head)
+    LK.sph("pen tip", (0, 0, 0), 0.007, ink, parent=head, seg=10, ring=6)
+    _lin_keys(head, "location", lambda sec: Vector((rail.x, rail.y, rail.z + pen_z(sec))), s)
+    caused(s, head)
+    scroll = _E("paper scroll", loc=tuple(dc - fh * 0.008)); scroll.rotation_euler = (0, 0, yc)
+    base = Vector(tuple(dc - fh * 0.008))
+    _lin_keys(scroll, "location", lambda sec: base - rt * (V * max(0.0, sec - s.T(T0))), s)
+    caused(s, scroll)
     dots = []
-    for f in range(D._F(s.T(T0)) + 1, s.NF + 1, 1):
-        sec = (f - 1) / D.FPS; ph = -theta(sec)
-        o = LK.sph("trace dot", (pen_x(sec), -R * math.sin(ph) * 1.01, R * math.cos(ph) * 1.01), 0.006, ink, parent=spin, seg=8, ring=5)
-        s.appear(o, 0.0, show=False); s.appear(o, sec / s.DUR); dots.append(o)
+    t0s = s.T(T0)
+    for f2 in range(int(t0s * D.FPS * 2) + 1, s.NF * 2 + 1):
+        sec = f2 / (2.0 * D.FPS)
+        if sec >= s.DUR: break
+        o = LK.sph("trace dot", (X0 + V * (sec - t0s), 0, pen_z(sec)), 0.0045, ink, parent=scroll, seg=8, ring=5)
+        s.appear(o, 0.0, show=False); s.appear(o, sec / s.DUR)
+        gone = sec + (LEN - 0.03) / V
+        if gone < s.DUR: s.appear(o, gone / s.DUR, show=False)
+        dots.append(o)
     s.model("wooden_bookshelf_worn", at=(-0.9, 1.4, 0.0), yaw=0, scale=1.0, name="vault shelf")
     # a world map on the back wall: a light at every station that hears it, flashing on every beat
     mm = K.mat("wall map earth", "#3C6E9E", rough=0.5)
@@ -293,7 +306,7 @@ def shot2():
     pb_ = [n for n in pin.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
     pb_.inputs["Emission Color"].default_value = (1.0, 0.2, 0.12, 1)
     ek = [(0.0, 0.0)]
-    for b in beats: ek += [(b - 0.01, 0.0), (b, 14.0), (b + 0.06, 0.0)]
+    for b in beats: ek += [(b - 0.01, 0.0), (b, 16.0), (b + 0.07, 16.0), (b + 0.13, 0.0)]
     key_emit(s, pb_, ek)
     rp_ = random.Random(5)
     for k in range(14):
@@ -305,12 +318,12 @@ def shot2():
     hk = [(0.0, 0.0)]
     for b in beats: hk += [(b, 0.0), (b + 0.03, 0.07), (b + 0.07, 0.0)]
     hop(s, hk)
-    nm = ["wall map", "station light", "instrument bench", "start post", "start pad", "start button", "drum stand", "paper drum", "drum seam", "drum cap", "pen", "trace dot", "desk lamp", "room"]
+    nm = ["wall map", "station light", "instrument bench", "start post", "start pad", "start button", "recorder case", "chart paper", "chart line", "pen", "trace dot", "desk lamp", "room"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.2, "look", Vector(dc)), (0.36, "face", "surprised"), (0.6, "face", "alarmed"),
            (0.66, "turn", 0, 1.0), (0.72, "look", "lens", 0.8), (0.86, "face", "worried")])
-    s.happens("in a dark seismograph vault Data presses the start button, the paper drum turns and every jolt of the room makes the pen kick the same big zigzag again and again",
-              _meshes(spin) + [arm] + dots[::6], 0.14, 0.95, moves=[spin, piv])
+    s.happens("in a dark seismograph vault Data presses the start button, the chart paper scrolls and every jolt of the room makes the pen kick the same big zigzag again and again",
+              _meshes(head) + dots[::6], 0.14, 0.95, moves=[head, scroll])
     return s.done()
 
 
@@ -322,29 +335,34 @@ def shot3():
     overhang sags down with it, then breaks off and plunges into the fjord in a burst of water"""
     s = D.Shot(globals(), "glacier_toe_ice_cave")
     s.sky("afternoon", sun_az=-40)
-    s.hero(u=0.25, height=0.27, face_v=0.4, cam_h=1.1, yaw=26)
+    s.hero(u=0.25, height=0.21, face_v=0.4, cam_h=1.5, yaw=26)
     rt, fh, yc = basis(s)
     def zs(x, y): return 0.04 * FX.fbm(x * 0.8, y * 0.8, 3) - (0.0 if y < 2.2 else min(0.6, 0.5 * (y - 2.2)))
     s.ground("shore", area=(-14, 14, -6, 3.6), zfn=zs, step=0.2)
     FX.water(area=(-60, 60, 1.8, 60), z=-0.18, col="#1B3E44", wave=0.25, name="fjord water")
-    def zm(x, y): return -0.6 + min(22.0 * (0.55 + 0.45 * abs(math.cos(x * 0.08))), 1.5 * (y - 11.0)) + 2 * FX.fbm(x * 0.1, y * 0.1, 21)
-    s.ground("scree", area=(-80, 80, 11.0, 60), zfn=zm, step=0.6, tint="#B8B3AA")
+    def zm(x, y): return -0.6 + min(22.0 * (0.55 + 0.45 * abs(math.cos(x * 0.08))), 1.5 * (y - 14.0)) + 2 * FX.fbm(x * 0.1, y * 0.1, 21)
+    s.ground("scree", area=(-80, 80, 14.0, 60), zfn=zm, step=0.6, tint="#B8B3AA")
     # the glacier's front: a jumble of big angular ice blocks standing in the water, on a root that sinks as it melts
-    gl = _E("glacier root", loc=tuple(s.at(0.62, 8.0) + Vector((0, 0, -0.2)))); gl.rotation_euler = (0, 0, yc)
+    gl = _E("glacier root", loc=tuple(s.at(0.62, 11.0) + Vector((0, 0, -0.2)))); gl.rotation_euler = (0, 0, yc)
     rnd = random.Random(7); ice = []
-    for k in range(22):
-        x = rnd.uniform(-6.0, 6.5); y = rnd.uniform(-0.8, 1.6); z = rnd.uniform(0.3, 2.0)
-        o = FX.block(f"glacier ice front {k}", (0, 0, 0), rnd.uniform(0.8, 1.4), ice_mat(), rnd, squash=0.85)
+    im = ice_mat()
+    for k, x in enumerate([-6.0 + 1.9 * i for i in range(7)]):          # tall blue seracs: a wall of ice, not a rock pile
+        ht = rnd.uniform(3.4, 4.6)
+        o = LK.box(f"glacier ice front serac {k}", (x + rnd.uniform(-0.3, 0.3), rnd.uniform(0.0, 1.0), ht / 2 - 0.3), (rnd.uniform(1.7, 2.3), 2.2, ht), im, bev=0.35, parent=gl)
+        o.rotation_euler = (RAD(rnd.uniform(-4, 4)), RAD(rnd.uniform(-6, 6)), RAD(rnd.uniform(-8, 8))); ice.append(o)
+    for k in range(10):
+        x = rnd.uniform(-6.0, 6.5); y = rnd.uniform(-1.6, -0.8); z = rnd.uniform(0.0, 0.5)
+        o = FX.block(f"glacier ice front {k}", (0, 0, 0), rnd.uniform(0.5, 0.9), im, rnd, squash=0.85)
         _P(o, gl); o.location = (x, y, z); ice.append(o)
     _key(gl, "scale", [(0.0, Vector((1, 1, 1))), (0.08, Vector((1, 1, 1))), (0.6, Vector((1, 1, 0.5))), (1.0, Vector((1, 1, 0.48)))], s)
     caused(s, gl)
     # the overhang: a great slab of the mountain's rock reaching out over the ice, resting on it, hinged at the mountain
     rm = FX.ph_mat("gray_rocks", scale=0.6, tint="#B8B3AA", name="overhang rock", bump=1.6)
-    Hp = s.at(0.62, 11.0); Hp.z = 2.9
+    Hp = s.at(0.62, 14.0); Hp.z = 3.6
     hg = _E("overhang hinge", loc=tuple(Hp)); hg.rotation_euler = (0, 0, yc)
-    LK.box("rock overhang slab", (0, -2.6, 0.2), (7.0, 5.6, 1.6), rm, bev=0.35, parent=hg)
-    for k in range(6):
-        LK.box(f"rock overhang ledge {k}", (rnd.uniform(-3, 3), rnd.uniform(-5, -0.5), 1.0), (rnd.uniform(1, 2.5), rnd.uniform(1, 2), 0.7), rm, bev=0.2, parent=hg)
+    for k in range(26):                                   # a shelf of broken boulders, lit on top, not one dark lid
+        o = FX.block(f"rock overhang {k}", (0, 0, 0), rnd.uniform(0.8, 1.3), rm, rnd, squash=0.6)
+        o.parent = hg; o.location = (rnd.uniform(-3.4, 3.4), rnd.uniform(-5.0, -0.3), rnd.uniform(0.0, 0.9))
     _key(hg, "rotation_euler", [(0.0, Euler((0, 0, yc))), (0.08, Euler((0, 0, yc))), (0.6, Euler((RAD(-17), 0, yc))), (0.66, Euler((RAD(-24), 0, yc))),
                                 (0.78, Euler((RAD(-70), 0, yc))), (1.0, Euler((RAD(-75), 0, yc)))], s)
     _key(hg, "location", [(0.0, Hp), (0.62, Hp), (0.8, Hp + fh * (-1.0) + Vector((0, 0, -4.5))), (1.0, Hp + fh * (-1.0) + Vector((0, 0, -5.0)))], s)
@@ -370,8 +388,8 @@ def shot3():
     hop(s, [(0.0, 0.0), (0.78, 0.0), (0.86, 0.17), (0.9, 0.18), (0.98, 0.0)])
     nm = ["glacier ice front", "rock overhang", "shore", "scree", "ground", "fjord water", "melt drip", "puddle"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", Vector(Hp) - fh * 3.0), (0.34, "face", "surprised"), (0.66, "face", "alarmed"),
-           (0.92, "look", "lens", 0.8)])
+    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", Vector(Hp) - fh * 3.0, 1.3), (0.34, "face", "surprised"), (0.66, "face", "alarmed"),
+           (0.9, "look", "lens", 1.1)])
     s.happens("at the foot of the glacier the ice block in Data's hand melts away dripping while the ice front behind him sinks into the fjord, the rock overhang resting on it sags down with it, then breaks off and plunges into the water in a burst of spray",
               _meshes(blk) + ice + _meshes(hg) + drips, 0.08, 0.85, moves=[blk, gl, hg])
     return s.done()
@@ -397,25 +415,27 @@ def shot4():
     s.ground("snow", area=(-60, 60, 1.0, FAR + 40), zfn=lambda x, y: zc(x, y) + 0.3 if zc(x, y) > 18.0 else zc(x, y) - 3.0, step=0.6)
     w = FX.water(area=(-60, 60, 0.6, FAR + 2.0), z=-0.22, col="#1A3533", wave=0.6, name="fjord water")
     # a glass tower standing at the far cliff's foot, for scale
-    tq = s.at(0.3, FAR - 1.0); tq.z = -0.5
+    tq = s.at(0.3, FAR - 3.0); tq.z = -0.5
     tw = _E("skyscraper for scale", loc=tuple(tq)); tw.rotation_euler = (0, 0, yc + RAD(20))
     glass = _mat("tower glass", "#8FB3C7", rough=0.12, metal=0.3); band = _mat("tower band", "#3B4652", rough=0.5)
-    LK.box("skyscraper tower", (0, 0, 7.5), (2.4, 2.4, 15.0), glass, bev=0.05, parent=tw)
-    for k in range(14): LK.box(f"skyscraper floor line {k}", (0, 0, 1.0 + k * 1.0), (2.46, 2.46, 0.08), band, bev=0.0, parent=tw)
-    LK.box("skyscraper roof", (0, 0, 15.1), (2.5, 2.5, 0.3), band, bev=0.02, parent=tw)
+    LK.box("skyscraper tower", (0, 0, 4.5), (2.0, 2.0, 9.0), glass, bev=0.05, parent=tw)
+    for k in range(8): LK.box(f"skyscraper floor line {k}", (0, 0, 1.0 + k * 1.0), (2.06, 2.06, 0.08), band, bev=0.0, parent=tw)
+    LK.box("skyscraper roof", (0, 0, 9.1), (2.1, 2.1, 0.3), band, bev=0.02, parent=tw)
     # the run-up: white water climbing the far cliff face, higher than the tower, then pouring back down
     rnd = random.Random(12); white = []
-    ru = _E("run-up root", loc=(C0.x, FAR - 0.6, -0.4)); ru.rotation_euler = (RAD(-32), 0, yc)
-    L = 22.0; green = _mat("wave green water", "#2C6A62", rough=0.2)
+    ru = _E("run-up root", loc=(C0.x, FAR - 0.6, -0.4)); ru.rotation_euler = (RAD(-18), 0, yc)
+    L = 26.0; green = _mat("wave green water", "#2C6A62", rough=0.2)
     sheet = LK.box("run-up white water sheet", (0, -0.25, L / 2), (10.0, 0.5, L), foam_mat(), bev=0.2, parent=ru)
     LK.box("run-up green water sheet", (0, 0.1, L / 2 - 0.5), (11.0, 0.5, L - 1.0), green, bev=0.2, parent=ru)
-    for k in range(18):
-        LK.sph("run-up white water lump", (rnd.uniform(-4.6, 4.6), -0.5, rnd.uniform(1.0, L - 1.0)), rnd.uniform(0.5, 0.9), foam_mat(), scale=(1.6, 0.5, 1.0), parent=ru, seg=12, ring=8)
+    for k in range(110):                                   # churned foam: many small torn lumps, never a stack of pillows
+        sc = (rnd.uniform(0.8, 2.2), rnd.uniform(0.3, 0.6), rnd.uniform(0.5, 1.4))
+        o = LK.sph("run-up white water lump", (rnd.uniform(-5.4, 5.4), -0.4 - rnd.uniform(0, 0.5), rnd.uniform(0.5, L + 0.8)), rnd.uniform(0.25, 0.6), foam_mat(), scale=sc, parent=ru, seg=10, ring=7)
+        o.rotation_euler = (0, RAD(rnd.uniform(-50, 50)), 0)
     _key(ru, "scale", [(0.0, Vector((1, 1, 0.01))), (0.08, Vector((1, 1, 0.01))), (0.34, Vector((1, 1, 1.0))), (0.42, Vector((1, 1, 1.0))), (0.6, Vector((1, 1, 0.01))), (1.0, Vector((1, 1, 0.01)))], s)
     s.appear(sheet, 0.0); caused(s, ru); white = [ru]
     for k in range(5):
         p = Vector((C0.x + rnd.uniform(-3, 3), FAR + 1.0 + 1.6 * k, 2.0 + 3.2 * k))
-        s.dust(p, 0.1 + 0.04 * k, w=6.0, h=5.0, dur=1.4, col=(0.94, 0.96, 0.97), dens=1.0, seed=30 + k)
+        s.dust(p, 0.16 + 0.04 * k, w=6.0, h=5.0, dur=1.6, col=(0.94, 0.96, 0.97), dens=1.0, seed=30 + k)
     for k, (u, t) in enumerate(((0.38, 0.22), (0.55, 0.26), (0.48, 0.44))):
         p = s.at(u, FAR - 0.5); p.z = 10.0 if k < 2 else 2.0
         s.dust(p, t, w=6.0, h=6.0, dur=1.6, col=(0.92, 0.94, 0.95), dens=0.8, seed=10 + k)
@@ -456,8 +476,8 @@ def shot5():
     for sy in (-1, 1): LK.box("bathtub side", (0, sy * (TW / 2 - 0.02), TH / 2), (TL, 0.04, TH), enamel, bev=0.012, parent=tub)
     for sx in (-1, 1): LK.box("bathtub end", (sx * (TL / 2 - 0.02), 0, TH / 2), (0.04, TW, TH), enamel, bev=0.012, parent=tub)
     LK.box("bathtub inside", (0, 0, 0.045), (TL - 0.08, TW - 0.08, 0.01), _mat("tub inside", "#DCE6E8", rough=0.25), bev=0.0, parent=tub)
-    tilt = _E("bathwater tilt", parent=tub, loc=(0, 0, 0.16))
-    wm = _mat("bathwater", "#7FB7C4", rough=0.04)
+    tilt = _E("bathwater tilt", parent=tub, loc=(0, 0, 0.25))
+    wm = _mat("bathwater", "#3F93A8", rough=0.04)
     wb = LK.box("bathwater", (0, 0, 0), (TL - 0.1, TW - 0.1, 0.012), wm, bev=0.0, parent=tilt)
     for sx in (-1, 1): LK.box("bathwater foam", (sx * (TL / 2 - 0.08), 0, 0.008), (0.06, TW - 0.12, 0.01), foam_mat(), bev=0.003, parent=tilt)
     t0 = 0.36
@@ -497,7 +517,7 @@ def shot5():
     # the stone: in his hand, dropped at the near end; its twin falls into the water
     dp = s.hand_point("R", (0.45, 0.85, -0.2), 0.3)
     stone = FX.block("dropped stone", (0, 0, 0), 0.055, rock_mat("#5C5955"), random.Random(2), squash=0.8)
-    s.handle(stone, [(0.0, "low"), (0.14, (0.6, 0.5, -0.3)), (0.3, dp)], side="R", both=False, back=0.45)
+    s.handle(stone, [(0.0, "low"), (0.14, (0.55, 0.7, -0.45)), (0.3, dp)], side="R", both=False, back=0.45)
     s.appear(stone, 0.33, show=False)
     twin = FX.block("falling stone", tuple(dp), 0.055, rock_mat("#5C5955"), random.Random(2), squash=0.8)
     s.appear(twin, 0.0, show=False); s.appear(twin, 0.33)
