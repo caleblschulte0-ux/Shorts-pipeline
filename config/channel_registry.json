@@ -119,6 +119,8 @@
           },
           "repeat": {
             "same_person_days": 3,
+            "same_person_hard_days": 2,
+            "hard_ruled": "Operator 2026-12-09, of Wayne Rooney two days running (the brain had called it a different story): 'that's lazy ... 50% of the clips today we posted was of the event we posted yesterday.' Inside same_person_hard_days the person is refused with no brain escape.",
             "ruled": "2026-12-02: the Luka Doncic fan incident posted twice from two Reddit posts (11-28, 12-01) and Josh Hokit three times in four days, deduped only by permalink. scripts/run_sports.py asks shared/near_duplicate.py before a post is cut: a story already posted or claimed on trending inside no_repeat_subject_days is refused, and so is a post whose person appeared in a trending post inside same_person_days unless a brain says it is clearly a different story."
           }
         },

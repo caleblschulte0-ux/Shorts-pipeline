@@ -519,7 +519,44 @@ def discover(period: str) -> list[dict]:
                 break
         print(f"[sports] r/{sub}: {len(got)} video posts", flush=True)
         pool += got[:30]
-    return pool
+    return remembered(pool, period)
+
+
+#: The last pool Reddit answered with (2026-12-09: every route refused the
+#: runner from 03:59 to 13:57 UTC — the API 403, Arctic Shift "slow down",
+#: the RSS 429/404, PullPush timing out — and two runs found 0 posts and
+#: posted nothing while the week's top posts had not changed). A week's
+#: top posts stay the week's top posts for days.
+POOL_FILE = ROOT / "state" / "sports_pool.json"
+POOL_MAX_H = 72
+
+
+def remembered(pool: list[dict], period: str = "week",
+               path: Path | None = None,
+               now: float | None = None) -> list[dict]:
+    """`pool` saved when Reddit answered; the saved pool when it did not
+    and it is under POOL_MAX_H old. Never raises."""
+    path = path or POOL_FILE
+    now = time.time() if now is None else now
+    if pool:
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"at": now, "period": period,
+                                        "pool": pool}))
+        except OSError:
+            pass
+        return pool
+    try:
+        d = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return pool
+    age_h = (now - float(d.get("at") or 0)) / 3600
+    if d.get("period") != period or age_h > POOL_MAX_H:
+        return pool
+    print(f"::warning::[sports] Reddit answered nothing — the pool it "
+          f"gave {age_h:.0f}h ago ({len(d.get('pool') or [])} posts)",
+          flush=True)
+    return list(d.get("pool") or [])
 
 
 #: The channel's own numbers (operator, 2026-11-05, after the first
