@@ -181,7 +181,7 @@ def shot1():
     spray = s.debris(fh * 1.3 + Vector((0, 0, 0.1)), 14, 0.6, foam_mat(), speed=1.6, size=(0.015, 0.04), seed=3, up=1.4)
     s.shake(0.3, amp=0.035, dur=1.0); s.shake(0.6, amp=0.02, dur=0.4)
     hop(s, [(0.0, 0.0), (0.6, 0.0), (0.64, 0.17), (0.69, 0.19), (0.76, 0.0), (0.8, 0.02), (0.83, 0.0)])
-    nm = ["falling cliff rock", "mountain", "snow", "fjord water", "shore", "fjord swell", "rock"]
+    nm = ["falling cliff rock", "mountain", "scree", "ground", "snow", "fjord water", "shore", "fjord swell", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", s.at(0.64, 38.0, 14.0)), (0.04, "face", "neutral"), (0.12, "face", "surprised"), (0.36, "look", swell),
            (0.4, "face", "alarmed"), (0.66, "whoa"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
@@ -203,7 +203,7 @@ def shot2():
     hp = s.hand_point("R", (0.5, 0.95, -0.42), 0.0)
     out = Vector((hp.x, hp.y, 0)).normalized() if Vector((hp.x, hp.y, 0)).length > 1e-6 else rt
     top = hp.z - 0.035
-    bc = Vector((hp.x, hp.y, 0)) + rt * 0.26 + fh * 0.04
+    bc = Vector((hp.x, hp.y, 0)) + rt * 0.5 + fh * 0.04
     steel = _mat("bench steel grey", "#5B6166", rough=0.45, metal=0.6)
     bench = K.box("instrument bench top", (bc.x, bc.y, top - 0.015), (0.74, 0.42, 0.03), _mat("bench oak", "#7A5A3C", rough=0.6), bev=0.006)
     bench.rotation_euler = (0, 0, yc)
@@ -211,11 +211,12 @@ def shot2():
         for sy in (-1, 1):
             q = bc + rt * (sx * 0.33) + fh * (sy * 0.17)
             K.box("instrument bench leg", (q.x, q.y, (top - 0.03) / 2), (0.03, 0.03, top - 0.03), steel, bev=0.004)
+    K.box("start post", (hp.x, hp.y, (top - 0.005) / 2), (0.06, 0.06, top - 0.005), steel, bev=0.004)
     K.box("start pad", (hp.x, hp.y, top + 0.006), (0.09, 0.09, 0.012), _mat("pad black", "#1C1D20", rough=0.4), bev=0.004)
     btn = K.cyl("start button", (hp.x, hp.y, top + 0.022), 0.028, 0.02, _mat("button green", "#2E9A4A", rough=0.35, emit=0.4), v=20)
     # the drum recorder: a paper drum turning on its axle, a pen arm resting on it from behind
     R = 0.09; LEN = 0.34
-    dc = Vector((hp.x, hp.y, 0)) + rt * 0.3 + fh * 0.04 + Vector((0, 0, top + 0.12))
+    dc = Vector((hp.x, hp.y, 0)) + rt * 0.42 + fh * 0.04 + Vector((0, 0, top + 0.12))
     for sx in (-1, 1):
         q = dc + rt * (sx * (LEN / 2 + 0.025))
         K.box("drum stand", (q.x, q.y, top + 0.06), (0.02, 0.06, 0.12), steel, bev=0.004).rotation_euler = (0, 0, yc)
@@ -248,17 +249,17 @@ def shot2():
         s.appear(o, 0.0, show=False); s.appear(o, sec / s.DUR); dots.append(o)
     s.model("wooden_bookshelf_worn", at=(-0.9, 1.4, 0.0), yaw=0, scale=1.0, name="vault shelf")
     s.model("wall_clock", at=(0.6, 1.56, 1.15), yaw=0, scale=1.0, name="vault clock")
-    s.model("desk_lamp_arm_01", at=tuple(bc + rt * 0.3 + fh * 0.16 + Vector((0, 0, top))), yaw=math.degrees(yc) + 200, scale=0.5, name="desk lamp")
+    s.model("desk_lamp_arm_01", at=tuple(bc + rt * 0.28 + fh * 0.16 + Vector((0, 0, top))), yaw=math.degrees(yc) + 200, scale=0.5, name="desk lamp")
     s.glow(tuple(bc + rt * 0.15 + Vector((0, 0, top + 0.35))), power=25.0, col=(1.0, 0.82, 0.55), r=0.15, name="lamp pool")
     s.press(btn, [0.1], side="R", depth=0.01, hover=0.03, lift=0.06, lead=0.6)
     for b in beats: s.shake(b, amp=0.022, dur=0.35)
     hk = [(0.0, 0.0)]
     for b in beats: hk += [(b, 0.0), (b + 0.03, 0.07), (b + 0.07, 0.0)]
     hop(s, hk)
-    nm = ["instrument bench", "start pad", "start button", "drum stand", "paper drum", "drum seam", "drum cap", "pen", "trace dot", "desk lamp", "room"]
+    nm = ["instrument bench", "start post", "start pad", "start button", "drum stand", "paper drum", "drum seam", "drum cap", "pen", "trace dot", "desk lamp", "room"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.2, "look", Vector(dc)), (0.36, "face", "surprised"), (0.6, "face", "alarmed"),
-           (0.7, "look", "lens", 0.8), (0.86, "face", "worried")])
+           (0.66, "turn", 0, 1.0), (0.72, "look", "lens", 0.8), (0.86, "face", "worried")])
     s.happens("in a dark seismograph vault Data presses the start button, the paper drum turns and every jolt of the room makes the pen kick the same big zigzag again and again",
               _meshes(spin) + [arm] + dots[::6], 0.14, 0.95, moves=[spin, piv])
     return s.done()
@@ -302,25 +303,26 @@ def shot3():
         st = K.cyl(f"meltwater stream {k}", (q.x, q.y, 0.5), 0.02, 1.0, blue, v=8)
     # the ice in his hand melts away
     blk = ice_chunk("melting ice block", (0, 0, 0), 0.065, random.Random(11), squash=0.8)
-    s.handle(blk, [(0.0, "show"), (0.6, "show")], side="R", both=False, back=0.45)
+    HOLD = (0.75, 0.25, -0.32)
+    s.handle(blk, [(0.0, HOLD), (0.6, HOLD)], side="R", both=False, back=1.0)
     b0 = Vector(blk.scale)
     _key(blk, "scale", [(0.0, b0), (0.08, b0), (0.55, b0 * 0.35), (0.58, b0 * 0.05)], s)
     s.appear(blk, 0.59, show=False)
     dm = _mat("drip water", "#BFE0EA", rough=0.05); drips = []
     for k in range(9):
-        t = 0.12 + 0.05 * k; p = s.hand_point("R", "show", t) - Vector((0, 0, 0.05))
+        t = 0.12 + 0.05 * k; p = s.hand_point("R", HOLD, t) - Vector((0, 0, 0.05))
         d = K.sph(f"melt drip {k}", tuple(p), 0.008, dm, seg=8, ring=6)
         s.fall(d, p, Vector((p.x, p.y, 0.0)), t, t + 0.05); s.appear(d, 0.0, show=False); s.appear(d, t); s.appear(d, t + 0.052, show=False); drips.append(d)
-    pq = s.hand_point("R", "show", 0.3)
+    pq = s.hand_point("R", HOLD, 0.3)
     pud = K.cyl("meltwater puddle", (pq.x, pq.y, 0.003), 0.05, 0.004, dm, v=20)
     _key(pud, "scale", [(0.0, Vector((0.1, 0.1, 1))), (0.12, Vector((0.2, 0.2, 1))), (0.6, Vector((1.6, 1.6, 1))), (1.0, Vector((1.6, 1.6, 1)))], s)
     caused(s, pud)
     s.shake(0.8, amp=0.025, dur=0.5)
-    hop(s, [(0.0, 0.0), (0.8, 0.0), (0.84, 0.12), (0.88, 0.13), (0.94, 0.0)])
+    hop(s, [(0.0, 0.0), (0.78, 0.0), (0.86, 0.17), (0.9, 0.18), (0.98, 0.0)])
     nm = ["glacier ice wall", "cliff slab", "scree", "mountain", "fjord water", "meltwater", "melt drip", "puddle"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", cl), (0.34, "face", "surprised"), (0.62, "look", Vector(end)), (0.66, "face", "alarmed"),
-           (0.84, "whoa"), (0.92, "look", "lens", 0.8)])
+    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", cl), (0.34, "face", "surprised"), (0.66, "face", "alarmed"),
+           (0.92, "look", "lens", 0.8)])
     s.happens("at the foot of the glacier the ice block in Data's hand melts away dripping while the ice wall behind him sinks under the dark rock cliff resting on it, until the cliff tips off and slides into the fjord with a crash of spray",
               _meshes(blk) + ice + _meshes(cl) + drips, 0.08, 0.85, moves=[blk, gl, cl])
     return s.done()
@@ -365,7 +367,7 @@ def shot4():
     spray = s.debris(fh * 1.2 + Vector((0, 0, 0.1)), 14, 0.6, foam_mat(), speed=1.7, size=(0.015, 0.04), seed=8, up=1.4)
     s.shake(0.22, amp=0.03, dur=0.9); s.shake(0.6, amp=0.025, dur=0.4)
     hop(s, [(0.0, 0.0), (0.6, 0.0), (0.64, 0.18), (0.69, 0.2), (0.76, 0.0), (0.8, 0.02), (0.83, 0.0)])
-    nm = ["mountain", "snow", "fjord water", "rock", "cliff ledge rock", "research hut", "wave", "fjord swell"]
+    nm = ["mountain", "scree", "ground", "snow", "fjord water", "rock", "cliff ledge rock", "research hut", "wave", "fjord swell"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", s.at(0.5, 21.0, 6.0)), (0.04, "face", "surprised"), (0.3, "face", "alarmed"), (0.4, "look", swell),
            (0.66, "whoa"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
@@ -432,8 +434,8 @@ def shot5():
     spl = s.debris(sp, 8, 0.36, _mat("splash drop", "#CFE6EE", rough=0.05), speed=0.9, size=(0.008, 0.016), seed=6, up=1.5, ground_z=0.0)
     nm = ["bathtub", "bathwater", "falling stone", "bath cabinet", "globe", "room", "debris"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", stone), (0.04, "face", "determined"), (0.34, "look", wb), (0.42, "face", "surprised"), (0.58, "look", globe),
-           (0.6, "surprised"), (0.84, "look", "lens", 0.9), (0.86, "face", "wry")])
+    s.act([(0.02, "look", stone), (0.04, "face", "determined"), (0.34, "look", wb), (0.42, "face", "surprised"), (0.5, "turn", 58, 1.1), (0.58, "look", globe),
+           (0.6, "face", "surprised"), (0.84, "look", "lens", 0.9), (0.86, "face", "wry")])
     s.happens("in a tiled bathroom Data drops a stone into the near end of the full bathtub: the water sloshes up one end, then the other, end to end, and with every slosh the globe on the cabinet rocks",
               [wb, globe, twin] + spl, 0.3, 0.95, moves=[stone, tilt, gp])
     return s.done()
