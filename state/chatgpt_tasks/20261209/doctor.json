@@ -1,17 +1,17 @@
 {
- "checked_at": "2026-12-10T04:06:13+00:00",
+ "checked_at": "2026-12-10T05:02:10+00:00",
  "date": "20261209",
  "deadline_central": 23,
- "deadline_passed": false,
+ "deadline_passed": true,
  "expected": [
   "doctor/reports/20261209.json"
  ],
  "found": [],
- "headline": "doctor: pending",
+ "headline": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261209 (the doctor is a daily read).",
  "ok": false,
  "required": true,
  "schema": "chatgpt-task-outcome/v1",
- "status": "pending",
+ "status": "FAILED_NO_ARTIFACT",
  "task": "doctor",
  "why_required": "the doctor is a daily read"
 }
