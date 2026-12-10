@@ -1,0 +1,115 @@
+{
+  "score": 70,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "unreadable: In seg1:start and seg1:end the second slab's label is cut off at the right edge and reads \"CON\". In seg2:end the gauge labels \"158\u00b0F\" and \"170\u00b0F\" are tiny on small dials and can't be read on a phone. In seg0:start the \"BURN CENTER\" sign is partly covered by Data's head."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every element is on-subject and in the same 3D style: burn center, fallen old man and pavement (hook@0.3), egg frying on asphalt (hook@1.5), asphalt slab under a sun-ray gauge (seg1:mid)."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "In seg1:start through seg1:end Data pushes the thermometer needle up to 170\u00b0F himself. But in seg0 and seg2 he only stands and points: beside the fallen man in seg0:end, and with a pointer at the gauges in seg2:end."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "Every number sits inside a scene: the burns counter on the burn-center wall (seg0:mid), a dial over an asphalt slab (seg1:end), dials over a grey and a black street (seg2:end)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. Smoke, the sun rays, the needle and the counter keep moving through seg0 to seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "The frame is full in every shot: full-bleed lit 3D sets with sky, buildings and ground (seg2:mid, payoff@-1.8). Dark fraction is 0.0."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "In seg1:start and seg1:end the second slab's label is cut off at the right edge and reads \"CON\". In seg2:end the gauge labels \"158\u00b0F\" and \"170\u00b0F\" are tiny on small dials and can't be read on a phone. In seg0:start the \"BURN CENTER\" sign is partly covered by Data's head."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 82
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.15,
+    "effective_fps": 20.4,
+    "max_dup_run": 11,
+    "measured": true,
+    "frozen_ratio": 0.014,
+    "frozen_fps": 23.7,
+    "max_frozen_run": 7,
+    "judder_ratio": 0.005,
+    "judder_fps": 23.9,
+    "held_s": 1.38,
+    "max_dup_at_s": 26.75,
+    "duration_s": 27.21
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "unreadable_payoff",
+    "visible_evidence": "Two small dials sit far back behind the street. Their readings (158\u00b0F against 170\u00b0F) are a few pixels high, and the 'pale grey street' is just a flat white sheet laid on the asphalt (seg2:mid, seg2:end). Data stands to the side with a pointer and never does anything with the coating or the glare.",
+    "root_cause": "The 12-degree difference is shown only by small labels on far-off dials instead of by the street itself. The surprise in the narration, that walkers felt HOTTER from the glare, isn't drawn at all, and Data's only action is pointing.",
+    "repair_goal": "Bring the two street surfaces into the foreground side by side, full width. Have Data roll the pale coating onto one half with a paint roller, so he causes the change. Show the coated half's heat shimmer drop while bright glare bounces up off it onto a walker, so 'cooler but hotter to walk on' reads without any text. If a reading stays on screen, make it one large number, with no label cut off at the frame edge."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "The burn center with a fallen old man is the real story, but a generic wall counter carries the number. It goes from 110 to 136, about a quarter more, while the narration says patients jumped by more than half."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Sun rays striking a black asphalt slab, with Data pushing a dial up to 170\u00b0F, is made of the subject. A generic dial still carries the number, and the comparison slab is cut off at the frame edge."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "Two stock dials beside a white sheet laid on the street. The 12-degree gap and the glare twist can only be read from small labels."
+    }
+  ],
+  "one_line": "A strong burn-center and frying-egg hook in a clean, well-lit 3D look, but the cool-pavement beat comes down to two tiny dials, a label is cut off at the edge, and the burns counter undersells the narration's 'more than half'.",
+  "problems": [
+    "seg1: the second slab's label is cut off at the right edge and reads \"CON\" (seg1:start, seg1:end).",
+    "seg2: the gauge readings 158\u00b0F and 170\u00b0F are too small to read on a phone, and the glare twist ('walkers felt hotter') isn't shown (seg2:end).",
+    "seg0: the counter goes from 110 to 136, about +24%, while the narration says patients 'jumped by more than half', so picture and words disagree (seg0:mid).",
+    "seg0 and seg2: Data stands beside the scene and gestures instead of doing anything in it (seg0:end, seg2:end).",
+    "Closing: the scene is a melted blob on the sidewalk and a man at a bus stop. Nothing in it shows 150 degrees or anyone falling, so the payoff is weak (payoff@-1.8)."
+  ],
+  "fixes": [
+    "Frame both slabs fully, or drop the 'CON' slab and show asphalt alone.",
+    "Rebuild seg2 as two large street surfaces in the foreground. Data rolls the pale coating onto one half, and glare visibly bounces up onto a walker.",
+    "Make the seg0 counter's rise match the narration (more than half), or have patients visibly pile in through the burn-center door.",
+    "Make the closing picture land the stakes: a figure down on a street that is visibly shimmering, or a bare foot hovering over the pavement."
+  ],
+  "run": "48452625688",
+  "best_take": {
+    "run": "48452625688",
+    "verdict": "block",
+    "score": 70
+  }
+}

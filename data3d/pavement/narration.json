@@ -1,0 +1,39 @@
+{
+ "slug": "pavement",
+ "lines": [
+  "Phoenix pavement now gets hot enough to burn your skin in a split second.",
+  "In summer 2023, the burn center's patients jumped by more than half. Most were older men who fell and couldn't get up.",
+  "Black asphalt drinks in almost all the sunlight, so on a summer afternoon it can reach 170 degrees.",
+  "Phoenix tried sealing streets pale grey. Scientists found them 12 degrees cooler, but walkers felt hotter from the glare.",
+  "And at over 150 degrees, those streets still burn anyone who falls. Would you walk there barefoot?"
+ ],
+ "windows": [
+  [
+   0.0,
+   2.9795830000000003
+  ],
+  [
+   2.9795830000000003,
+   9.063416
+  ],
+  [
+   9.063416,
+   14.718041
+  ],
+  [
+   14.718041,
+   20.721041
+  ],
+  [
+   20.721041,
+   26.408458
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

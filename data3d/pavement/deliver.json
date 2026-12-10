@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Frame both slabs fully, or drop the 'CON' slab and show asphalt alone.",
+    "Rebuild seg2 as two large street surfaces in the foreground. Data rolls the pale coating onto one half, and glare visibly bounces up onto a walker.",
+    "Make the seg0 counter's rise match the narration (more than half), or have patients visibly pile in through the burn-center door.",
+    "Make the closing picture land the stakes: a figure down on a street that is visibly shimmering, or a bare foot hovering over the pavement."
+  ],
+  "best_take": {
+    "run": "48452625688",
+    "verdict": "block",
+    "score": 70
+  }
+}
