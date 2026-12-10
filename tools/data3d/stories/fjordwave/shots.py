@@ -352,7 +352,7 @@ def shot3():
     s.dust(Hp - fh * 4.5 + Vector((0, 0, -3.0)), 0.78, w=7.0, h=6.0, dur=1.8, col=(0.93, 0.95, 0.97), dens=1.2, seed=4)
     # the ice in his hand melts away
     blk = ice_chunk("melting ice block", (0, 0, 0), 0.065, random.Random(11), squash=0.8)
-    HOLD = (0.6, 0.55, -0.42)
+    HOLD = (0.75, 0.25, -0.32)
     s.handle(blk, [(0.0, HOLD), (0.6, HOLD)], side="R", both=False, back=1.0)
     b0 = Vector(blk.scale)
     _key(blk, "scale", [(0.0, b0), (0.08, b0), (0.55, b0 * 0.35), (0.58, b0 * 0.05)], s)
@@ -430,7 +430,7 @@ def shot4():
     hop(s, [(0.0, 0.0), (0.64, 0.0), (0.68, 0.18), (0.73, 0.2), (0.8, 0.0), (0.84, 0.02), (0.87, 0.0)])
     nm = ["scree", "ground", "snow", "fjord water", "rock", "skyscraper", "run-up", "fjord swell"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", Vector((C0.x, FAR, 8.0))), (0.04, "face", "surprised"), (0.3, "face", "alarmed"), (0.44, "look", swell),
+    s.act([(0.02, "look", Vector((C0.x, FAR, 8.0))), (0.04, "face", "surprised"), (0.3, "face", "alarmed"), (0.42, "look", swell, 1.2),
            (0.7, "whoa"), (0.88, "look", "lens", 0.9), (0.9, "face", "worried")])
     s.happens("at the far end of the narrow fjord white water races up the cliff face, higher than the roof of a glass tower standing at its foot, and pours back down; the surge runs back up the channel and slams the ledge Data stands on, drenching him in spray",
               _meshes(ru) + _meshes(swell), 0.08, 0.8, moves=[ru, swell])
