@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r8",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-10T12:24:00Z",
+  "title": "China Drove The World's Emissions Surge",
+  "hook": "Global emissions doubled while the United States total barely moved.",
+  "closing": "The climate outcome depends on where new emissions grow, not only where old emissions began.",
+  "question": "What should change first?",
+  "segments": [
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "World emissions reached 53,206 in 2024. The total more than doubled from 1972."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China emitted 15,536 in 2024. It now leads the country ranking by a wide margin."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China reached 15,536 in 2024. Its long rise explains much of the global increase."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "United States emissions were 5,913 in 2024. That is almost unchanged from 1972."
+    }
+  ]
+}
