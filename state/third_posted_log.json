@@ -26367,6 +26367,25 @@
       "kind": "twitch_clip",
       "ts": "2026-12-10T02:49:32.630258+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+    },
+    "rejected-softhedonisticvelociraptorfloof-0zi9y1oeekvdayrl": {
+      "source_url": "https://www.twitch.tv/xqc/clip/SoftHedonisticVelociraptorFloof-0zi9y1OeeKVdAyRl",
+      "streamer": "xqc",
+      "title": "Xqc Rants About Lazy Streamers And Reaction Content",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: Sharp picture is a thin strip (~1/4 of canvas height) showing a full-screen desktop capture; text is unreadable on a pho; vision: Streamer (xqc) is tiny in a small bottom-left webcam corner, not framed close enough to read; vision: Main content is a dark X/Twitter page with tiny text; no cle",
+      "ts": "2026-12-10T11:36:57.755477+00:00"
+    },
+    "clip-20261210-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/vangard/clip/AuspiciousDistinctEggAliens-CiuHi6cBVTpwHzQf",
+      "story_key": null,
+      "streamer": "vangard",
+      "title": "Vangard Asks Where's The Lube While His Dad Is Watching \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-10T11:40:37.906757+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
