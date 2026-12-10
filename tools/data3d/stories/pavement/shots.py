@@ -266,7 +266,7 @@ def shot1():
     s = D.Shot(globals(), "phoenix_blacktop_noon")
     s.sky("noon", sun_az=-35)
     s.ground("sand", area=(-14, 14, -6, 40))
-    s.hero(u=0.32, height=0.36, face_v=0.42, cam_h=0.35, yaw=24)
+    s.hero(u=0.32, height=0.44, face_v=0.36, cam_h=0.35, yaw=24)
     rt, fh, yc = basis(s)
     hm, hb = hot_asphalt_mat("street blacktop hot")
     key_emit(s, hb, [(0.0, 0.0), (0.2, 0.0), (0.45, 0.025), (1.0, 0.03)])
@@ -281,8 +281,12 @@ def shot1():
     # the egg frying on the road beside him, white bubbling
     eq = s.at(0.66, 1.9)
     fr = _E("fried egg", loc=(eq.x, eq.y, 0.012))
-    LK.sph("fried egg white", (0, 0, 0.0), 0.2, _mat("egg white cooked", "#F7F4EC", rough=0.35), scale=(1.0, 0.85, 0.06), parent=fr, seg=28, ring=10)
-    LK.sph("fried egg white edge", (0.045, 0.03, 0.0), 0.17, _mat("egg white brown", "#E9D2A8", rough=0.5), scale=(1.1, 0.9, 0.04), parent=fr, seg=28, ring=10)
+    ew = _mat("egg white cooking", "#F7F4EC", rough=0.35)
+    eb = [n for n in ew.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    for t, c in ((0.0, (0.16, 0.16, 0.15, 1)), (0.12, (0.16, 0.16, 0.15, 1)), (0.6, (0.93, 0.91, 0.86, 1)), (1.0, (0.93, 0.91, 0.86, 1))):
+        eb.inputs["Base Color"].default_value = c; eb.inputs["Base Color"].keyframe_insert("default_value", frame=D._F(s.T(t)))
+    for k, (ox, oy, r_, sx, sy) in enumerate(((0, 0, 0.11, 1.0, 0.8), (0.07, 0.04, 0.08, 1.2, 0.7), (-0.06, 0.05, 0.07, 0.9, 1.1), (0.02, -0.07, 0.06, 1.3, 0.8))):
+        LK.sph(f"fried egg white {k}", (ox, oy, 0.0), r_, ew, scale=(sx, sy, 0.08), parent=fr, seg=24, ring=8)
     yolk = LK.sph("fried egg yolk", (-0.015, -0.015, 0.02), 0.07, _mat("egg yolk", "#F2A31B", rough=0.25), scale=(1.0, 1.0, 0.55), parent=fr, seg=20, ring=12)
     FX.steam(base=(eq.x, eq.y, 0.0), w=0.6, h=1.1, dens=7.0, col=(0.96, 0.96, 0.97), seed=9.0, name="egg steam")
     # his feet: smoke bursts from under them, a hot glow, and he leaps
@@ -331,7 +335,7 @@ def shot2():
     LK.box("burn center doors", (-1.2, -1.01, 0.6), (1.3, 0.02, 1.2), gl, bev=0.01, parent=bld)
     LK.text("burn center name", "BURN CENTER", (-1.2, -1.04, 1.45), 0.34, (RAD(90), 0, 0), _mat("clinic sign red", "#B42318", rough=0.4), extrude=0.02, parent=bld)
     LK.box("burn center counter board", (0.72, -1.03, 1.1), (1.12, 0.04, 1.1), _mat("counter black", "#101214", rough=0.4), bev=0.02, parent=bld)
-    LK.text("burn center counter title", "BURN PATIENTS", (0.72, -1.06, 1.42), 0.1, (RAD(90), 0, 0), _mat("counter white", "#F2F2EE", rough=0.4, emit=1.5), extrude=0.002, parent=bld)
+    LK.text("burn center counter title", "BURNS", (0.72, -1.06, 1.38), 0.22, (RAD(90), 0, 0), _mat("counter white", "#F2F2EE", rough=0.4, emit=1.5), extrude=0.002, parent=bld)
     amber = _mat("counter amber", "#FFB01F", rough=0.3, emit=6.0)
     for k, (n, t0, t1) in enumerate((("85", 0.0, 0.2), ("110", 0.2, 0.4), ("136", 0.4, 1.01))):
         o = LK.text(f"burn center count {n}", n, (0.72, -1.06, 0.8), 0.45, (RAD(90), 0, 0), amber, extrude=0.002, parent=bld)
@@ -427,14 +431,14 @@ def shot3():
     bw = blk.matrix_world.translation.copy(); ww = wht.matrix_world.translation.copy()
     FX.steam(base=(bw.x, bw.y, TZ + 0.06), w=0.55, h=0.9, dens=4.0, col=(0.95, 0.9, 0.85), seed=2.0, name="black slab steam",
              keys=[(0.0, 0.0), (s.T(0.3), 0.0), (s.T(0.8), 1.0), (s.T(1.0), 1.0)])
-    s.glow(tuple(bw + Vector((0, 0, 0.15))), power=30.0, col=(1.0, 0.35, 0.1), keys=[(0.0, 0.0), (0.2, 0.0), (0.8, 1.0), (1.0, 1.0)], r=0.3, name="black slab glow")
-    LK.text("label black", "ASPHALT", tuple(bw - fh * 0.23 + Vector((0, 0, -0.005))), 0.05, (RAD(90), 0, yc), _mat("label ink", "#16181B", rough=0.5), extrude=0.002)
-    LK.text("label white", "CONCRETE", tuple(ww - fh * 0.23 + Vector((0, 0, -0.005))), 0.05, (RAD(90), 0, yc), _mat("label ink", "#16181B", rough=0.5), extrude=0.002)
+    s.glow(tuple(bw + Vector((0, 0, 0.15))), power=8.0, col=(1.0, 0.35, 0.1), keys=[(0.0, 0.0), (0.2, 0.0), (0.8, 1.0), (1.0, 1.0)], r=0.3, name="black slab glow")
+    LK.text("label black", "ASPHALT", tuple(bw - fh * 0.235 + Vector((0, 0, -0.01))), 0.075, (RAD(90), 0, yc), _mat("label chalk", "#F4F2EC", rough=0.5), extrude=0.002)
+    LK.text("label white", "CONCRETE", tuple(ww - fh * 0.235 + Vector((0, 0, -0.01))), 0.075, (RAD(90), 0, yc), _mat("label chalk", "#F4F2EC", rough=0.5), extrude=0.002)
     cactus("bench saguaro", s.at(0.9, 6.0), h=1.7, seed=4)
     for k, u in enumerate((0.35, 0.6, 0.8)):
         s.model("shrub_01", u=u, depth=5.0 + k, scale=0.6, name=f"desert shrub {k}")
     # the sun's shafts, thick
-    bm = _mat("sunbeam", "#FFD25A", rough=0.3, emit=3.0)
+    bm = _mat("sunbeam", "#FFE9A0", rough=0.3, emit=9.0)
     rnd = random.Random(11)
     for k in range(8):
         tgt = bw + rt * rnd.uniform(-0.18, 0.18) + fh * rnd.uniform(-0.15, 0.15); tgt.z = TZ + 0.065
