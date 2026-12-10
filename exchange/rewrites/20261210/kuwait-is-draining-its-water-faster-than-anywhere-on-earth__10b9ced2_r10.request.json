@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r10",
- "filed": "2026-12-10T12:23:01Z",
+ "filed": "2026-12-10T12:25:07Z",
  "status": "open",
  "channel": "explainer",
  "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
@@ -195,8 +195,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg2 ('Freshwater Withdrawal Pressure') does not continue the story of the headline (\"Kuwait's Freshwater Pressure Tops Every Country\") — brain: Switches to a new country without a causal link to beat 1, just another fact.",
-  "still held by the gate: thesis: seg3 ('Freshwater Withdrawal Pressure') does not continue the story of the headline (\"Kuwait's Freshwater Pressure Tops Every Country\") — brain: Adds another country comparison not caused by beat 2, breaking the sequential flow."
+  "still held by the gate: thesis: seg3 ('Freshwater Withdrawal Pressure') does not continue the story of the headline (\"Kuwait's Freshwater Pressure Tops Every Country\") — brain: Introduces a new country without a logical link to the previous US comparison; it's just another fact rather than a cont"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
