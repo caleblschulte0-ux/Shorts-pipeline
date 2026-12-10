@@ -306,6 +306,7 @@ jobs:
           MEASURE_STAGING: '0'
           CLIPPING: report
           CYCLES_DEVICE: OPTIX
+          PYTHONUTF8: '1'   # Windows reads files as cp1252 otherwise
           HQ: '1'
           STORY: ${{ needs.cfg.outputs.story }}
         run: |

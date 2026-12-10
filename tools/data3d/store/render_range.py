@@ -27,7 +27,7 @@ for shot in range(1, len(W) + 1):
     # no frame at all, fails as before.
     path = lambda f: os.path.join(OUT, f"f{G0 + f:04d}.png")
     have = lambda f: os.path.exists(path(f)) and os.path.getsize(path(f)) > 0
-    run = lambda fa, fb, **kw: subprocess.run([py, "-I", os.path.join(here, "shots.py"), OUT, SPP, PCT],
+    run = lambda fa, fb, **kw: subprocess.run([py, "-I", "-X", "utf8", os.path.join(here, "shots.py"), OUT, SPP, PCT],
                                               env=dict(os.environ, SHOT=str(shot), FRAMES=f"{fa}-{fb}", **kw)).returncode
     died, held = {}, []
     while True:
