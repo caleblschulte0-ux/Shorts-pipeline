@@ -26290,13 +26290,54 @@
       "director_cut": true
     },
     "clip-20261210-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/rayasianboy/clip/BillowingOriginalJayLitty-sqIvky6LTuIb2AW-",
-      "story_key": null,
-      "streamer": "rayasianboy",
+      "url": "https://youtube.com/shorts/WqSWkChg0uc",
       "title": "Rayasianboy Gets Slammed By Bilzo And The Crowd Goes Wild",
       "kind": "twitch_clip",
-      "ts": "2026-12-10T02:30:55.879109+00:00",
+      "ts": "2026-12-10T02:31:04.134493+00:00",
+      "uploaded_at": "2026-12-10T02:31:04.134509+00:00",
+      "publish_at": "2026-12-10T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261210-rayasianboy-gets-slammed-by-bilzo-and-the-crowd--37dfea62",
+        "tiktok": "queued for 2026-12-10T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/rayasianboy/clip/BillowingOriginalJayLitty-sqIvky6LTuIb2AW-",
+      "streamer": "rayasianboy",
+      "series": "chaos",
+      "hook": "Bilzo slams Ray \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6066,
+      "banger": 0.55
+    },
+    "rejected-wonderfulimportantdragonflytbtacoright-cwtsc6y6flyr8fmb": {
+      "source_url": "https://www.twitch.tv/zoreee/clip/WonderfulImportantDragonflyTBTacoRight-CWTsC6y6flyr8fMb",
+      "streamer": "zoreee",
+      "title": "My First Bike 360 Attempt",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-10T02:33:10.847470+00:00"
+    },
+    "rejected-grotesqueshinymousephilosoraptor-ds1eaf0ww132o2k2": {
+      "source_url": "https://www.twitch.tv/missmikkaa/clip/GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
+      "streamer": "missmikkaa",
+      "title": "Missmikkaa: Mikkaa Finds The World's Sexiest Mermaid And Gets Shy Instantly \ud83d\ude33",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the 9:16 canvas. The rest is blurred padding and the hook text, so t; vision: The mermaid and the game action are small and far away in the strip, and are hard to read on a phone. The streamer's fac; vision: The 5.5s frame is almost entirel",
+      "ts": "2026-12-10T02:38:53.272346+00:00"
+    },
+    "clip-20261210-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/JoyousCreativeCheesePJSugar-eLrhcHhYQlPHG-mf",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Can't Believe What This Game Is Doing After He Didn't Press That",
+      "kind": "twitch_clip",
+      "ts": "2026-12-10T02:42:43.451864+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
