@@ -2,43 +2,38 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 6,
+   "count": 5,
    "stories": {
-    "sports_cavaliers_fan__shot_to_win": 1,
-    "sports_scottie_barnes_h_rootin_and": 1,
     "sports_shedeur_sanders_nningshedeur": 1,
     "sports_larry_bird__the_celtics": 2,
-    "sports_wayne_rooney_i_am_a_celeb": 1
+    "sports_wayne_rooney_i_am_a_celeb": 1,
+    "sports_don_zimmer_ges_at_pedro": 1
    },
    "timestamps": [
-    "2026-12-08T12:52:22+00:00",
-    "2026-12-08T12:55:26+00:00",
     "2026-12-08T14:06:59+00:00",
     "2026-12-08T16:08:03+00:00",
     "2026-12-08T16:11:38+00:00",
-    "2026-12-08T16:14:02+00:00"
+    "2026-12-08T16:14:02+00:00",
+    "2026-12-09T13:05:25+00:00"
    ],
    "examples": [
-    "junk_imagery: The crop keeps cutting away the people who matter. In hook@0.3 the subject is a dark silhouette half out of frame. In hook@1.5 there is empty hardwood with a head at the bottom edge. In ",
-    "junk_imagery: mid4 (t=14.71s) and payoff@-1.8 (t=17.97s): in the wide shot of the bench, Scottie is pushed off the right edge of the 9:16 crop. Only part of his poncho and a white pant leg show while ",
-    "junk_imagery: hook@1.5: the source's split-screen crop pushes Shedeur, who is speaking, to the right edge with only half his face visible while the interviewer fills the frame. The whole clip is anoth"
+    "junk_imagery: hook@1.5: the source's split-screen crop pushes Shedeur, who is speaking, to the right edge with only half his face visible while the interviewer fills the frame. The whole clip is anoth",
+    "junk_imagery: payoff@-0.4: the crop is on Parish (#00) and two Hawks while a green player, probably Bird, is cut in half at the left edge. The clip ends on a shot where the man it is about is out of f",
+    "junk_imagery: mid4: Bird (#33, green) is half cut off at the left edge while the crop sits on Hawks defenders. mid3: the crop holds a Hawks shooter and a #44 Celtic, not Bird. mid0: a Hawks player dri"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 3,
+   "count": 2,
    "stories": {
-    "sports_cavaliers_fan__shot_to_win": 1,
     "sports_larry_bird__the_celtics": 1,
     "sports_wayne_rooney_i_am_a_celeb": 1
    },
    "timestamps": [
-    "2026-12-08T12:52:22+00:00",
     "2026-12-08T16:05:28+00:00",
     "2026-12-08T16:14:02+00:00"
    ],
    "examples": [
-    "empty_void: mid1 is mostly black around a cropped DAZN logo. mid3 is a dark frame of legs and a white sleeve with no subject. mid2 is mostly black arena with the shooter tiny at the bottom.",
     "empty_void: hook@0.3 to hook@2.2: about the top 40% of the frame is a black arena ceiling, with a tiny podium in the centre of a dark aerial shot.",
     "empty_void: mid4 and payoff@-0.4: the footage shrinks to a small 16:9 band in the middle, and about 65% of the frame is blurred fill."
    ],
@@ -72,32 +67,45 @@
     "dead_air: mid0 to mid2 (2.5s to 9.7s): Rooney stands still in an almost identical wide shot while the result is read out slowly. The measured held_s is 7.54 and max_dup_run is 67 at 6.33s, so about 7s"
    ],
    "recurred_after_fix": false
+  },
+  "temporal_gate": {
+   "count": 1,
+   "stories": {
+    "sports_lebron_james__was_visibly": 1
+   },
+   "timestamps": [
+    "2026-12-09T12:47:10+00:00"
+   ],
+   "examples": [
+    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=22.08s of 56.21s (~2.2s frozen)"
+   ],
+   "recurred_after_fix": false
   }
  },
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 3
   },
   "data_demo": {
    "median": 3,
-   "min": 2,
+   "min": 0,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 0,
    "max": 4
   },
   "craft": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "pace": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -112,11 +120,6 @@
   }
  },
  "scores": [
-  57,
-  62,
-  74,
-  83,
-  74,
   83,
   70,
   70,
@@ -131,6 +134,11 @@
   66,
   79,
   74,
-  70
+  70,
+  14,
+  70,
+  87,
+  79,
+  83
  ]
 }
