@@ -388,8 +388,7 @@ def shot3():
     hop(s, [(0.0, 0.0), (0.78, 0.0), (0.86, 0.17), (0.9, 0.18), (0.98, 0.0)])
     nm = ["glacier ice front", "rock overhang", "shore", "scree", "ground", "fjord water", "melt drip", "puddle"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", Vector(Hp) - fh * 3.0, 1.3), (0.34, "face", "surprised"), (0.66, "face", "alarmed"),
-           (0.9, "look", "lens", 1.1)])
+    s.act([(0.02, "look", blk), (0.04, "face", "worried"), (0.3, "look", Vector(Hp) - fh * 3.0, 1.3), (0.34, "face", "surprised"), (0.66, "face", "alarmed")])
     s.happens("at the foot of the glacier the ice block in Data's hand melts away dripping while the ice front behind him sinks into the fjord, the rock overhang resting on it sags down with it, then breaks off and plunges into the water in a burst of spray",
               _meshes(blk) + ice + _meshes(hg) + drips, 0.08, 0.85, moves=[blk, gl, hg])
     return s.done()
