@@ -279,7 +279,7 @@ def shot2():
         K.box(f"survey flag {k}", (q.x + 0.12, q.y, q.z + 0.92), (0.24, 0.01, 0.15), _mat("flag orange", "#F26A1B", rough=0.5), bev=0.0)
     # the cut bank of frozen ground at his side: its top at his hand, its face toward the lens
     hp = s.hand_point("R", (0.55, 0.9, -0.4), 0.0)
-    job = s.hand_point("R", (0.5, 0.55, -0.35), 0.0)
+    job = s.hand_point("R", (0.45, 0.68, -0.4), 0.0)
     top = job.z - 0.12
     bc = Vector((job.x, job.y, 0)) + rt * 1.13 + fh * 0.06
     bank = _E("frozen bank", loc=(bc.x, bc.y, 0)); bank.rotation_euler = (0, 0, yc)
@@ -306,12 +306,12 @@ def shot2():
     blk = K.sph("snow block", (0, 0, 0), 0.07, snow, scale=(1.0, 0.9, 1.6), seg=16, ring=10)
     set_at = Vector((job.x, job.y, top + 0.12)) + rt * 0.03
     low = s.hand_point("R", (0.35, 0.4, -0.6), 0.0)
-    s.handle(blk, [(0.0, low), (0.12, low), (0.36, set_at)], side="R", both=False, back=1.6)
+    s.handle(blk, [(0.0, low), (0.12, low), (0.36, set_at), (0.5, set_at)], side="R", both=False, back=1.05)
     _key(blk, "scale", [(0.0, Vector((1, 0.9, 1.6))), (0.4, Vector((1, 0.9, 1.6))), (0.6, Vector((0.85, 0.75, 0.8))), (0.8, Vector((0.45, 0.4, 0.15))), (0.86, Vector((0.01, 0.01, 0.01)))], s)
     s.appear(blk, 0.86, show=False)
     nm = ["frozen bank", "meltwater", "snow block", "snow drift", "snow patch", "meadow ground", "snow ground", "ground", "sedge", "rock", "survey"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.36, "look", set_at, 1.0), (0.4, "face", "neutral"), (0.58, "look", Vector((bc.x, bc.y, top * 0.4)) - rt * 0.95, 1.2), (0.64, "turn", 5, 1.0),
+    s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.36, "look", set_at, 1.0), (0.4, "face", "neutral"), (0.58, "look", Vector((bc.x, bc.y, top * 0.4)) - rt * 0.95, 1.2), (0.78, "turn", 5, 1.0),
            (0.62, "face", "surprised")])
     s.happens("on sunny spring tundra Data lifts a block of snow onto a waist-high bank of frozen ground; in the sun it melts, and the meltwater runs into a crack and down the bank's face, seeping deep into the frozen layers",
               [blk, pool] + _meshes(run), 0.1, 0.9, moves=[blk, run, pool])
@@ -396,7 +396,7 @@ def shot3():
     K.box("tap post", (tp.x, tp.y, (tp.z - 0.08) / 2), (0.026, 0.026, tp.z - 0.08), steel, bev=0.003)
     K.cyl("tap valve body", (tp.x, tp.y, tp.z - 0.06), 0.035, 0.04, steel, v=20)
     tap = K.cyl("tap button", (tp.x, tp.y, tp.z - 0.005), 0.04, 0.025, _mat("tap red", "#C8372D", rough=0.35), v=20)
-    s.press(tap, [0.24], side="R", back=1.0, lead=1.0)
+    s.press(tap, [0.3], side="R", back=1.0, lead=0.9)
     out = Vector((c.x, c.y, H + 0.09)) + rt * 0.02 - fh * (Dd / 2 - 0.03)          # the pipe runs from the tap to over the crack
     a0 = Vector((tp.x, tp.y, tp.z - 0.06)); mid = Vector((out.x, out.y, a0.z))
     for k, (p0, p1) in enumerate(((a0, mid), (mid, out))):
@@ -442,9 +442,9 @@ def shot4():
     root, spans = cutaway(s, c, W, H, Dd, rnd, layers=(("#3E342A", 0.1), ("#5E4E3E", 0.28), ("ice", 0.05), ("#4F4235", 0.3), ("ice", 0.04), ("#47392D", 0.32), ("ice", 0.03), ("#3F3328", 0.3)))
     pk = _E("salt pocket", parent=root, loc=(-0.28, -Dd / 2 + 0.05, H * 0.24)); pk.matrix_parent_inverse.identity()
     LK.sph("salt pocket bulge", (0, 0, 0), 0.14, brine_mat(), scale=(1.5, 0.5, 0.75), parent=pk, seg=32, ring=18)
-    strokes = [0.14, 0.26, 0.38, 0.5]
+    strokes = [0.24, 0.48]
     keys = [(0.0, Vector((1, 1, 1)))]
-    for k, t in enumerate(strokes): keys += [(t, Vector((1 + 0.18 * k, 1 + 0.1 * k, 1 + 0.15 * k))), (t + 0.04, Vector((1 + 0.18 * (k + 1), 1 + 0.1 * (k + 1), 1 + 0.15 * (k + 1))))]
+    for k, t in enumerate(strokes): keys += [(t, Vector((1 + 0.36 * k, 1 + 0.2 * k, 1 + 0.3 * k))), (t + 0.06, Vector((1 + 0.36 * (k + 1), 1 + 0.2 * (k + 1), 1 + 0.3 * (k + 1))))]
     keys += [(1.0, keys[-1][1])]
     _key(pk, "scale", keys, s); caused(s, pk)
     s.glow(Vector((c.x, c.y, H * 0.24)) - fh * 0.7 - rt * 0.28, power=40.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.4), (0.5, 1.0), (1.0, 1.0)], r=0.3, name="pocket glow")
@@ -475,13 +475,9 @@ def shot4():
     # the hand pump on the bank, its hose into the cut face
     steel = _mat("pump steel", "#9BA3A8", rough=0.35, metal=0.8)
     hp = s.hand_point("R", (0.75, 0.45, -0.4), 0.0)
-    K.box("pump base", (hp.x, hp.y, 0.03), (0.16, 0.12, 0.06), _mat("pump green", "#2F6B3E", rough=0.5), bev=0.01)
-    K.cyl("pump barrel", (hp.x, hp.y, (hp.z - 0.14) / 2 + 0.06), 0.028, hp.z - 0.2, steel, v=16)
-    handle = K.cyl("pump handle grip", (hp.x, hp.y, hp.z - 0.005), 0.045, 0.03, _mat("grip black", "#1E1E1E", rough=0.5), v=16)
-    rod = K.cyl("pump handle rod", (hp.x, hp.y, hp.z - 0.09), 0.008, 0.16, steel, v=10); _P(rod, handle); rod.location = (0, 0, -0.085)
-    s.press(handle, strokes, side="R", depth=0.09, lift=0.09, back=1.0)
+    # (no pump: the pressure builds by itself, the look said a pump made it his doing; he reads the gauge and recoils)
     # a pressure gauge on the barrel, facing the lens: its needle climbs out of the green into the red stroke by stroke
-    gc = Vector((hp.x, hp.y, hp.z * 0.62)) + rt * 0.2 - fh * 0.06
+    gc = Vector((hp.x, hp.y, hp.z * 0.62)) + rt * 0.12 - fh * 0.06
     K.cyl("pump gauge post", (gc.x, gc.y, gc.z / 2), 0.012, gc.z, steel, v=10)
     dial = _E("pump gauge", loc=tuple(gc)); dial.rotation_euler = (math.radians(90), 0, yc)
     dial.scale = (2.4, 2.4, 2.4)
@@ -494,18 +490,18 @@ def shot4():
     piv = _E("pump gauge needle pivot", parent=dial, loc=(0, 0, 0.015))
     LK.box("pump gauge needle", (0, 0.016, 0), (0.004, 0.034, 0.002), _mat("needle black", "#151515", rough=0.4), bev=0.0, parent=piv)
     nk = [(0.0, math.radians(110))]
-    for k, t in enumerate(strokes): nk += [(t, nk[-1][1]), (t + 0.05, math.radians(110 - 52 * (k + 1)))]
+    for k, t in enumerate(strokes): nk += [(t, nk[-1][1]), (t + 0.07, math.radians(110 - 104 * (k + 1)))]
     _key(piv, "rotation_euler", [(t, Vector((0, 0, a))) for t, a in nk] + [(1.0, Vector((0, 0, nk[-1][1])))], s)
     caused(s, piv)
-    hose = Vector((hp.x, hp.y, 0.05)); ht = Vector((c.x, c.y, H * 0.2)) - fh * (Dd / 2) - rt * 0.4
+    hose = Vector((gc.x, gc.y, 0.05)); ht = Vector((c.x, c.y, H * 0.2)) - fh * (Dd / 2) - rt * 0.4
     hc = (hose + ht) / 2; hl = (ht - hose).length
     ho = K.cyl("pump hose", tuple(hc), 0.012, hl, _mat("hose black", "#202020", rough=0.6), v=10)
     dv = (ht - hose).normalized(); ho.rotation_euler = dv.to_track_quat('Z', 'Y').to_euler()
     nm = ["cutaway", "frozen ground", "salt", "pressure crack", "pump", "meadow ground", "ground", "river water", "debris", "hose", "heaving crust", "sedge"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", Vector((c.x, c.y, H * 0.2))), (0.04, "face", "determined"), (0.56, "look", Vector((c.x, c.y, H * 0.7)), 1.0), (0.6, "face", "surprised"),
-           (0.74, "face", "alarmed"), (0.78, "turn", 52, 1.0)])
-    s.happens("on a river bank at night, beside a tall face of frozen ground cut open in layers, Data works a hand pump; with each stroke the glowing pocket of salt water deep in the face swells, then cracks shoot up from it through the frozen layers and chunks pop off the surface",
+    s.act([(0.02, "look", Vector((c.x, c.y, H * 0.2))), (0.04, "face", "determined"), (0.22, "look", gc, 0.8), (0.4, "face", "surprised"), (0.44, "whoa"),
+           (0.6, "look", Vector((c.x, c.y, H * 0.7)), 1.0), (0.7, "face", "alarmed"), (0.76, "turn", 52, 1.0)])
+    s.happens("on a river bank at night, beside a tall face of frozen ground cut open in layers, a pressure gauge on a post swings into the red as the glowing pocket of salt water deep in the face swells, and Data recoils, then cracks shoot up from it through the frozen layers and chunks pop off the surface",
               _meshes(pk) + [x for cr in cracks for x in _meshes(cr)], 0.12, 0.9, moves=[pk] + cracks)
     return s.done()
 
