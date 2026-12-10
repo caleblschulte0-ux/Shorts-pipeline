@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pakistan-has-more-teachers-than-america__496d1940_r8",
+  "slug": "pakistan-has-more-teachers-than-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-10T12:24:00Z",
+  "title": "Teachers Expanded While Military Budgets Stayed High",
+  "hook": "Teacher ranks grew while military spending kept a large budget share.",
+  "closing": "Budget choices decide whether growing school systems get the people and resources children need.",
+  "question": "Where should budgets grow?",
+  "segments": [
+    {
+      "topic": "Teachers Secondary Education",
+      "say": "China has 7,407,613 secondary teachers. The country ranking shows how unevenly teaching capacity is distributed."
+    },
+    {
+      "topic": "Teachers Primary Education",
+      "say": "Primary teachers reached 34,104,248 in 2024. The global workforce more than doubled from 1972."
+    },
+    {
+      "topic": "Military Expenditure",
+      "say": "Military spending reached 6.63 percent of government expenditure in 2024. That share is higher than in 1995."
+    }
+  ]
+}
