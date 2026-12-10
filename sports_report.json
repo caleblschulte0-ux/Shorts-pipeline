@@ -6,106 +6,42 @@
  "slots": [
   {
    "sub": "nfl",
-   "who": "Tom Brady",
-   "why": "Brady, a household name, gets louder and more excited with each call, which is funny and candid to watch.",
-   "post_title": "[Highlight] Tom Brady calls from this season but he gets increasingly more excited",
-   "upvotes": 1337,
-   "url": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "MarShawn Lloyd",
-   "why": "A player shaves his head to honor his mother going through chemotherapy, and the emotion carries the clip.",
-   "post_title": "[Highlight] MarShawn Lloyd shaved his head for his mother, who is currently undergoing chemotherapy. He\u2019s honoring her for My Cause My Cleats.",
-   "upvotes": 838,
-   "url": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his",
-   "title": "MarShawn Lloyd Shaves His Head For His Mom's Fight With Cancer",
-   "hook": "MarShawn Lloyd shaved his head for his mom \ud83e\udd40",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [
-     "MarShawn Lloyd mother@3.7",
-     "MarShawn Lloyd@6.9"
-    ],
-    "cut_in_s": 12.9,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "nfl",
-   "who": "Al Michaels",
-   "why": "A legendary announcer jinxes a kicker live on air and the miss follows, a human moment a stranger gets instantly.",
-   "post_title": "[Highlight] Al Michaels delivers an announcer's jinx on McManus's 43 yard attempt",
-   "upvotes": 1352,
-   "url": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx",
-   "title": "Al Michaels' Announcer Jinx Hits Right After Praising McManus",
-   "hook": "Al Michaels jinxes McManus \ud83d\ude02",
+   "who": "Justin Tucker's",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Justin Tucker's 49-yd FG is wide right for his first miss on the night",
+   "upvotes": 7979,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right",
+   "title": "Justin Tucker'S: Justin Tucker Misses Wide Right In His Chiefs Debut With The Lead On The Line",
+   "hook": "Tucker misses in his Chiefs debut \ud83d\ude2c",
    "ledger": {
     "moves": [
-     "zoom@15.0"
+     "zoom@11.6"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "4 camera shot(s), each framed by a look at it",
+     "reason": "3 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 4.17,
-       "reason": "the framer: Kicker #19 in helmet and yellow jersey, head through shoulder, spans columns 4-7",
-       "crop": [
-        540,
-        720,
-        498,
-        0
-       ]
+       "t1": 6.1,
+       "reason": "the framer: Field goal formation spans columns 2-7: the line, with the holder and kicker below it at columns 3-5. A tall crop would cut off the play. (whole frame)",
+       "crop": null
       },
       {
        "mode": "camera",
-       "t0": 4.17,
-       "t1": 8.57,
-       "reason": "the framer: Field goal formation with the line, holder and kicker #19 in the middle of the frame",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
+       "t0": 6.1,
+       "t1": 12.9,
+       "reason": "the framer: Wide shot of the uprights and the crowd behind them. The goalposts run from column 3 to column 7, which is too wide for a tall crop. (whole frame)",
+       "crop": null
       },
       {
        "mode": "camera",
-       "t0": 8.57,
-       "t1": 13.3,
-       "reason": "the framer: Crowd behind the goalposts with the uprights at columns 3 and 6, fans reacting around the kick",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 13.3,
-       "t1": 16.4,
-       "reason": "the framer: Close-up of the kicker's face in the helmet, centered on columns 4-7",
+       "t0": 12.9,
+       "t1": 15.0,
+       "reason": "the framer: Close-up of the Chiefs kicker's whole face and helmet in columns 4-7. The blurred player at the left edge isn't needed.",
        "crop": [
         540,
         720,
@@ -117,8 +53,8 @@
      "subtitle_spans": [
       0.0,
       0.0,
-      0.095,
-      0.094,
+      0.491,
+      0.0,
       0.0
      ],
      "n_subjects": 0,
@@ -129,41 +65,102 @@
     "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": false,
+    "own_captions": true,
     "talking": false
    },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The real moment is here (setup, kick, crowd groan, dejected Tucker), but our line is stamped on top of the broadcast scorebug for the whole clip and the ball actually missing is never clearly seen."
+    }
+   ],
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 87
+    "score": 83
    },
-   "video_url": "https://youtube.com/shorts/P1Mhghb3Eks",
+   "video_url": "https://youtube.com/shorts/j-f2F4GAh1Y",
    "ok": true,
-   "publish_at": "2026-12-10T14:00:00Z",
-   "seconds": 180,
+   "publish_at": "2026-12-10T16:30:00Z",
+   "seconds": 272,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-al-michaels-announcer-jinx-hits-right-after-prai-c4ac58b9",
-    "tiktok": "queued for 2026-12-10T14:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-justin-tucker-s-justin-tucker-misses-wide-right--af40a840",
+    "tiktok": "queued for 2026-12-10T16:30:00Z"
    }
   },
   {
    "sub": "nfl",
-   "who": "Dick Enberg and Dan Dierdorf",
-   "why": "A 337-pound nose tackle picks off a pass and the booth answers with an all-time call, 'the earth is shaking'.",
-   "post_title": "[Highlight] 337-pound nose tackle Keith Traylor intercepts the pass, Dick Enberg & Dan Dierdorf follow with iconic call: \"Watch out. The earth is shaking!\" (Jan. 6, 2002)",
-   "upvotes": 1207,
-   "url": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor",
-   "title": "Dick Enberg And Dan Dierdorf: Keith Traylor Rumbles 71 Yards And Dick Enberg Says 'The Earth",
-   "hook": "337-pound Keith Traylor takes it 71 yards \ud83d\ude02",
+   "who": "",
+   "why": "most upvoted",
+   "post_title": "[Highlight] JJ McCarthy throws bad interception but Greenlaw fumbles it back to the Giants",
+   "upvotes": 3373,
+   "url": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "Shedeur Sanders",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Shedeur Sanders high-stepping on the scramble",
+   "upvotes": 2811,
+   "url": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the",
+   "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
+   "hook": "Shedeur high-steps on the scramble \ud83d\ude33",
    "ledger": {
     "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.67,
+       "reason": "the framer: Shedeur in the orange helmet and brown jersey running with the ball, in columns 4-6.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.67,
+       "t1": 7.3,
+       "reason": "the framer: Close-up of Shedeur's face and helmet in columns 5-6, with the official behind him in column 7.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.3,
+       "t1": 21.7,
+       "reason": "the framer: Shedeur, number 2, running in columns 3-4. The Bengals defender chasing him is in column 1, which is too far to keep in the crop.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
     },
     "outro": null,
     "cut_in": [],
@@ -173,12 +170,30 @@
     "own_captions": true,
     "talking": false
    },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "repairs": [
+    {
+     "score": 87,
+     "reason": "showrunner BLOCK: The clip shows and lands exactly what the line promises: a clean scramble, then a tight slow-motion high-step at the end. Our line collides with the replay scorebug at about 13s."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/PajYZ3dPYRA",
+   "ok": true,
+   "publish_at": "2026-12-10T19:00:00Z",
+   "seconds": 373,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-shedeur-sanders-high-steps-on-the-run-and-the-bo-e93c26b7",
+    "tiktok": "queued for 2026-12-10T19:00:00Z"
+   }
   }
  ],
- "already_today": 1,
+ "already_today": 2,
  "pool": 30,
- "already_posted": 4,
- "refused_before": 1,
- "shipped": 1
+ "already_posted": 5,
+ "refused_before": 4,
+ "shipped": 2
 }
