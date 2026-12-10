@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-10",
+ "note": "First 2026-12-10 batch (the 07:17 Central run; caaleb asked for the most spectacular-looking 3D short yet, rendered on his GPU). The 12-09 ranking is used up (turbulence, pavement, fjordwave made; pyrocb is firestorm). Scoreboard: every 3D short STALLED near 930 views. Each candidate has a big moving picture: orange_rivers and yamal_craters most like lightning (STALLED 1045, strange planet-scale why); la_whiplash, helene_mountains and hill_country most like hailstone (STALLED 930, extreme weather with a measured cause, homes at stake); megaflash most like lightning; iceland_mosquito most like dengue; coral_white and days_longer most like brainplastic (a why about the world changing); valencia_cars carried from 12-09.",
+ "candidates": [
+  {
+   "id": "orange_rivers",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "Alaska's clear rivers are turning orange.",
+   "story": "In the last ten years dozens of crystal-clear streams in Alaska's Brooks Range turned rust orange. National Park Service and USGS scientists traced it to thawing permafrost: frozen ground melts, exposes buried rock that rusts, and floods the water with iron and acid. Fish and bugs vanished from the orange streams.",
+   "seen": "a clear mountain stream turning bright rust orange as it flows past a melting bank of frozen ground",
+   "question": "Why are Alaska's rivers turning orange?",
+   "data": {
+    "finding": "75 Brooks Range streams turned orange within the last ten years; one measured pH 2.3 against a normal river's 8",
+    "publisher": "National Park Service / USGS (O'Donnell et al., Communications Earth & Environment 2024)",
+    "url": "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm"
+   },
+   "w5": {
+    "who": "National Park Service ecologist Jon O'Donnell and USGS scientists",
+    "what": "pristine Arctic streams turned rust orange and lost their fish",
+    "when": "the last ten years, published 2024",
+    "where": "Brooks Range, Alaska",
+    "why": "thawing permafrost exposes buried minerals that rust and leak iron and acid into the water"
+   },
+   "sources": [
+    "https://www.nps.gov/articles/000/new-research-shows-why-arctic-streams-are-turning-orange.htm",
+    "https://www.cbsnews.com/news/why-alaska-rivers-are-turning-orange"
+   ],
+   "beats": [
+    "a clear Arctic stream running past fish",
+    "the frozen bank beside it slumps as it thaws",
+    "buried rock in the mud rusts bright orange",
+    "orange water pours into the stream and the fish flee",
+    "a test strip turns red: as acid as vinegar"
+   ]
+  },
+  {
+   "id": "la_whiplash",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Two wet winters helped burn Los Angeles.",
+   "story": "In January 2025 the Palisades and Eaton fires tore through Los Angeles neighborhoods. Two very wet winters had grown thick grass and brush, then the rain stopped and it all dried into fuel before the Santa Ana winds came. A UCLA-led study found this wet-to-dry whiplash has grown 31 to 66 percent worldwide since the mid-1900s.",
+   "seen": "wind-driven embers flying down a street of Los Angeles houses over dry brush that grew huge after the rains",
+   "question": "How did wet winters make LA's fires worse?",
+   "data": {
+    "finding": "hydroclimate whiplash, swings from very wet to very dry, has grown 31-66% worldwide since the mid-20th century",
+    "publisher": "UCLA (Swain et al., Nature Reviews Earth & Environment, Jan 2025)",
+    "url": "https://newsroom.ucla.edu/releases/floods-droughts-fires-hydroclimate-whiplash-speeding-up-globally"
+   },
+   "w5": {
+    "who": "families in Pacific Palisades and Altadena",
+    "what": "wind-driven fires burned thousands of homes",
+    "when": "January 2025",
+    "where": "Los Angeles, California",
+    "why": "wet winters grew extra brush, then a dry spell turned it into fuel"
+   },
+   "sources": [
+    "https://newsroom.ucla.edu/releases/floods-droughts-fires-hydroclimate-whiplash-speeding-up-globally",
+    "https://www.axios.com/2025/01/12/la-fires-climate-change-drought-extreme-weather"
+   ],
+   "beats": [
+    "rain pours on hills that sprout tall green brush",
+    "the rain stops and the brush bakes brown",
+    "Santa Ana winds howl down the canyon",
+    "embers fly over rooftops into a street",
+    "a rain gauge flips from overflowing to bone dry"
+   ]
+  },
+  {
+   "id": "megaflash",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "One lightning bolt stretched across three states.",
+   "story": "In July 2025 the World Meteorological Organization certified a new record: a single lightning flash on 22 October 2017 that ran 515 miles from East Texas to near Kansas City. Nobody noticed it at the time; scientists found it years later in NOAA weather-satellite data. Giant storm complexes over the Great Plains make these megaflashes.",
+   "seen": "one lightning bolt crawling sideways across the sky from Texas to Kansas City",
+   "question": "How can one lightning bolt cross three states?",
+   "data": {
+    "finding": "the longest flash ever measured ran 829 km (515 miles), 61 km more than the old record",
+    "publisher": "World Meteorological Organization",
+    "url": "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa"
+   },
+   "w5": {
+    "who": "WMO experts using NOAA GOES-16 satellite data",
+    "what": "a single lightning flash 515 miles long",
+    "when": "22 October 2017, certified July 2025",
+    "where": "from East Texas to near Kansas City",
+    "why": "huge organized storm complexes over the Plains hold enough charge to feed one flash for hundreds of miles"
+   },
+   "sources": [
+    "https://wmo.int/news/media-centre/wmo-certifies-megaflash-lightning-record-usa",
+    "https://earthsky.org/earth/megaflash-lightning-record-us-texas-kansas-city/"
+   ],
+   "beats": [
+    "a wall of storms lines up over the Plains",
+    "charge builds inside the cloud deck",
+    "one bolt sets off sideways and keeps going",
+    "it crosses Oklahoma and Kansas",
+    "a satellite finds it years later"
+   ]
+  },
+  {
+   "id": "helene_mountains",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A hurricane drowned a mountain town.",
+   "story": "In September 2024 Hurricane Helene came ashore in Florida, then dumped its rain on the mountains of western North Carolina, hundreds of miles inland. In Asheville the French Broad River rose more than a foot and a half above its 1916 record. Texas A&M's John Nielsen-Gammon found warming made the storm's rain nearly 20 percent heavier.",
+   "seen": "a mountain river swelling into a brown flood that swallows a riverside town",
+   "question": "Why are hurricanes flooding mountain towns?",
+   "data": {
+    "finding": "warming made Helene's rainfall nearly 20% heavier",
+    "publisher": "Texas A&M (Nielsen-Gammon, Journal of Applied Meteorology and Climatology); NOAA Climate.gov",
+    "url": "https://artsci.tamu.edu/news/2024/10/texas-aandm-study-reveals-climate-changes-impact-on-hurricane-helenes-heavy-rainfall.html"
+   },
+   "w5": {
+    "who": "people of Asheville and the mountain towns of western North Carolina",
+    "what": "Helene's rain flooded the French Broad River past its 1916 record",
+    "when": "late September 2024",
+    "where": "Asheville, North Carolina",
+    "why": "a warmer Gulf gave the storm more water, and the mountains wrung it out"
+   },
+   "sources": [
+    "https://climate.gov/news-features/event-tracker/hurricane-helenes-extreme-rainfall-and-catastrophic-inland-flooding",
+    "https://artsci.tamu.edu/news/2024/10/texas-aandm-study-reveals-climate-changes-impact-on-hurricane-helenes-heavy-rainfall.html"
+   ],
+   "beats": [
+    "a hot Gulf steams water into a hurricane",
+    "the storm crashes into the mountains",
+    "rain sheets down the slopes",
+    "the river climbs past the old 1916 mark",
+    "a riverside street goes under"
+   ]
+  },
+  {
+   "id": "iceland_mosquito",
+   "stake": "you",
+   "when": 2025,
+   "hook": "The last place with no mosquitoes just lost.",
+   "story": "Iceland was one of the only places on Earth with no mosquitoes. In October 2025 insect fan Björn Hjaltason caught three of them near Reykjavík, and the Natural Science Institute of Iceland confirmed it. The country is warming about four times faster than the rest of the Northern Hemisphere, and mosquitoes can now survive its winters.",
+   "seen": "a mosquito landing on a man's hand in front of a volcanic Icelandic landscape",
+   "question": "How did mosquitoes finally reach Iceland?",
+   "data": {
+    "finding": "three Culiseta annulata mosquitoes were confirmed in Iceland, a first; Iceland warms about four times faster than the Northern Hemisphere average",
+    "publisher": "Natural Science Institute of Iceland via NPR",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "insect enthusiast Björn Hjaltason and entomologist Matthías Alfreðsson",
+    "what": "the first mosquitoes found living in Iceland",
+    "when": "October 2025",
+    "where": "Kjós, north of Reykjavík",
+    "why": "warmer winters let mosquitoes that arrive by freight survive"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://www.opb.org/article/2025/10/23/mosquitoes-appear-in-iceland-for-the-first-time/"
+   ],
+   "beats": [
+    "a cargo ship docks at an icy port",
+    "a crate opens and something buzzes out",
+    "a warmer winter lets the pond stay unfrozen",
+    "a man sets out a wine-soaked rope trap",
+    "three mosquitoes in a jar"
+   ]
+  },
+  {
+   "id": "coral_white",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "Most of the world's coral just turned white.",
+   "story": "Since January 2023 ocean heat has bleached about 84 percent of the world's coral reef area, the worst event on record, reported by the International Coral Reef Initiative and NOAA in April 2025. Hot water makes coral spit out the algae that color and feed it, leaving a ghost-white skeleton that can starve.",
+   "seen": "a bright rainbow reef fading to ghost white as the water around it heats up",
+   "question": "Why is the world's coral turning ghost white?",
+   "data": {
+    "finding": "84% of the world's reef area bleached since 2023, against 68% in the previous record event",
+    "publisher": "International Coral Reef Initiative and NOAA Coral Reef Watch",
+    "url": "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record"
+   },
+   "w5": {
+    "who": "NOAA Coral Reef Watch scientists and reef divers in 83 countries",
+    "what": "the largest coral bleaching on record",
+    "when": "January 2023 to April 2025",
+    "where": "reefs in 83 countries and territories",
+    "why": "hot water makes coral expel the algae that feed it"
+   },
+   "sources": [
+    "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record",
+    "https://www.nbcnews.com/science/climate-change/84-worlds-coral-reefs-hit-worst-bleaching-event-record-rcna202575"
+   ],
+   "beats": [
+    "a rainbow reef full of fish",
+    "the water heats under a blazing sun",
+    "the coral spits out its colored algae",
+    "the reef goes ghost white and the fish leave",
+    "a diver's thermometer past the danger line"
+   ]
+  },
+  {
+   "id": "yamal_craters",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "The ground in Siberia keeps exploding.",
+   "story": "Since 2014 giant craters up to 50 meters deep have blown open in the tundra of Siberia's Yamal Peninsula, throwing blocks of frozen ground hundreds of feet. A 2024 study in Geophysical Research Letters found warming lets meltwater seep into salty pockets under the permafrost, building pressure until methane gas bursts out.",
+   "seen": "a mound in the tundra bursting open into a giant round crater and flinging frozen blocks",
+   "question": "Why is the ground in Siberia exploding?",
+   "data": {
+    "finding": "craters up to 50 metres deep have blown open since 2014; meltwater pressure in salty pockets cracks the permafrost and releases methane",
+    "publisher": "AGU, Geophysical Research Letters 2024",
+    "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/"
+   },
+   "w5": {
+    "who": "reindeer herders and scientists on the Yamal Peninsula",
+    "what": "giant craters blasting open in the tundra",
+    "when": "since 2014, explained in 2024",
+    "where": "Yamal Peninsula, Siberia, Russia",
+    "why": "warming drives meltwater into salty pockets until the pressure blows the gas out"
+   },
+   "sources": [
+    "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+    "https://www.livescience.com/planet-earth/geology/mystery-of-siberias-giant-exploding-craters-may-finally-be-solved"
+   ],
+   "beats": [
+    "a mound swells on the flat tundra",
+    "meltwater seeps down into a salty pocket",
+    "cracks spider across the frozen ground",
+    "the mound blows and flings frozen blocks",
+    "a giant round hole fills with water"
+   ]
+  },
+  {
+   "id": "days_longer",
+   "stake": "you",
+   "when": 2024,
+   "hook": "Melting ice is making your day longer.",
+   "story": "NASA and ETH Zurich scientists found in 2024 that melting ice in Greenland and Antarctica is slowing Earth's spin. Water that leaves the poles spreads toward the equator and makes the planet bulge, like a skater opening her arms. Since 2000 days have stretched by 1.33 milliseconds a century, faster than at any time in 3.6 million years.",
+   "seen": "a spinning globe slowing down as ice from its poles melts into a band of water around its middle",
+   "question": "How is melting ice making days longer?",
+   "data": {
+    "finding": "melting ice is lengthening the day by 1.33 milliseconds per century since 2000, a rate unprecedented in 3.6 million years",
+    "publisher": "ETH Zurich / NASA JPL (PNAS 2024)",
+    "url": "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change"
+   },
+   "w5": {
+    "who": "NASA JPL's Surendra Adhikari and ETH Zurich scientists",
+    "what": "melting polar ice is slowing Earth's rotation",
+    "when": "published July 2024",
+    "where": "the whole planet, from Greenland and Antarctica",
+    "why": "meltwater moves mass toward the equator and slows the spin like a skater opening her arms"
+   },
+   "sources": [
+    "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change",
+    "https://www.scientificamerican.com/article/earths-days-are-getting-longer-climate-change-is-to-blame"
+   ],
+   "beats": [
+    "a figure skater spins fast with arms tucked",
+    "she opens her arms and slows",
+    "Greenland's ice sheet pours meltwater",
+    "the water spreads around the equator",
+    "an atomic clock ticks one extra blink"
+   ]
+  },
+  {
+   "id": "hill_country",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A Texas river rose 26 feet in 45 minutes.",
+   "story": "Before dawn on July 4, 2025, storms fed by the leftover moisture of Tropical Storm Barry stalled over the Texas Hill Country and dropped six and a half inches of rain in three hours. The Guadalupe River at Hunt rose 26 feet in 45 minutes and crested at a record 37.5 feet, sweeping away cabins and camps.",
+   "seen": "a calm green river rising into a brown wall of water that climbs the trunks of cypress trees",
+   "question": "How can a river rise 26 feet in 45 minutes?",
+   "data": {
+    "finding": "the Guadalupe at Hunt rose 26 feet in 45 minutes after 6.5 inches of rain in three hours",
+    "publisher": "NASA Scientific Visualization Studio / USGS",
+    "url": "https://svs.gsfc.nasa.gov/5595"
+   },
+   "w5": {
+    "who": "families and summer camps along the Guadalupe River",
+    "what": "a flash flood that rose 26 feet in 45 minutes",
+    "when": "July 4, 2025",
+    "where": "Hunt, Kerr County, Texas",
+    "why": "a stalled storm full of tropical moisture poured onto thin, dry hill-country soil that sheds water like a roof"
+   },
+   "sources": [
+    "https://svs.gsfc.nasa.gov/5595",
+    "https://www.cbsnews.com/texas/news/why-guadalupe-river-rises-so-fast-texas-hill-country-flash-floods/"
+   ],
+   "beats": [
+    "storm clouds stall over rocky hills",
+    "rain runs off the bare limestone like a roof",
+    "creeks pour into the river",
+    "the river climbs a cypress trunk",
+    "a gauge reads 37 feet"
+   ]
+  },
+  {
+   "id": "valencia_cars",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A year of rain fell on Valencia in eight hours.",
+   "story": "On 29 October 2024 a stalled storm dumped more than 600 mm of rain on towns south of Valencia, more than a normal year, in a few hours. Ravines that are dry most of the year became rivers, and in Paiporta the water stacked cars into piles in the streets. Scientists found today's warmer sea made the downpour about 21% more intense.",
+   "seen": "a flash flood stacking cars on top of each other in a narrow Spanish street",
+   "question": "Why are rainstorms getting heavier?",
+   "data": {
+    "finding": "warming made the Valencia downpour about 21% more intense and spread the area of 180 mm-plus rain by 56%",
+    "publisher": "Nature Communications study via PreventionWeb",
+    "url": "https://www.preventionweb.net/news/study-concludes-climate-change-intensified-flooding-caused-dana-valencia-2024"
+   },
+   "w5": {
+    "who": "people of Paiporta and towns south of Valencia",
+    "what": "a stalled storm dumped a year of rain in hours and the floods stacked cars in the streets",
+    "when": "29 October 2024",
+    "where": "Valencia, Spain",
+    "why": "a warmer Mediterranean puts more water in the air, and a stalled storm wrings it out in one place"
+   },
+   "sources": [
+    "https://www.preventionweb.net/news/study-concludes-climate-change-intensified-flooding-caused-dana-valencia-2024",
+    "https://www.scientificamerican.com/article/how-climate-change-made-deadly-floods-in-spain-even-worse/"
+   ],
+   "beats": [
+    "a hot blue sea steaming water up into a towering cloud",
+    "the cloud stalls and pours over a town for hours",
+    "a dry ravine roars into a brown river",
+    "the river lifts cars and stacks them in a street",
+    "a rain gauge overflows past a whole year's mark"
+   ]
+  }
+ ]
+}
