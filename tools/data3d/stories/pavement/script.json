@@ -1,173 +1,173 @@
 {
- "slug": "pavement",
- "pipeline": "daily",
- "title": "Why Phoenix Pavement Is Burning People",
- "hook_text": "THIS GROUND CAN BURN YOU",
- "cold_open_shot": 1,
- "voice": "am_fenrir",
- "note": "Daily-pipeline 3D short, 2026-12-09 (the 15:17 Central run). The stranger's ranking of the second 2026-12-09 batch put phoenix_pavement second, after turbulence_sq321, which the 07:17 run made. Facts from Scientific American (July 2024), quoting the Arizona Burn Center at Valleywise, and the City of Phoenix's Cool Pavement page reporting ASU's 2021 study.",
- "pick": {
-  "date": "2026-12-09",
-  "id": "phoenix_pavement",
-  "why": "the stranger ranked it second of the batch: with turbulence, the only one that reaches into the viewer's own life (everyday safety, the body)",
-  "why_not_first": "turbulence_sq321, first in the order, was made by the 07:17 Central run the same day"
- },
- "lines": [
-  "In summer 2023, Phoenix pavement got hot enough to burn skin in a split second.",
-  "The city's burn center took in 136 people. Most were older men who fell and couldn't get back up.",
-  "Black asphalt drinks in almost all the sunlight, so on a summer afternoon it can reach 170 degrees.",
-  "Phoenix tried sealing streets pale grey. Scientists found them 12 degrees cooler, but walkers felt hotter from the glare.",
-  "And at over 150 degrees, those streets still burn anyone who falls. Would you walk there barefoot?"
- ],
- "links": [
-  "so",
-  "so",
-  "so",
-  "but"
- ],
- "context": {
-  "who": "older men who fell and couldn't get back up",
-  "what": "pavement got hot enough to burn skin",
-  "when": "In summer 2023",
-  "where": "Phoenix",
-  "why": "Black asphalt drinks in almost all the sunlight"
- },
- "data": {
-  "finding": "Phoenix pavement can reach 160 to 170 F and asphalt absorbs 95 percent of sunlight (Arizona Burn Center, via Scientific American 2024); the burn center admitted 136 severe-burn patients in June-August 2023, up from 85; ASU measured Phoenix's cool pavement coating 10.5 to 12 F cooler than asphalt at midday in 2021, but people's heat exposure at noon 5.5 F higher from the reflection",
-  "source": "https://www.phoenix.gov/streets/coolpavement"
- },
- "sources": [
-  {
-   "claim": "hot enough to burn skin in a fraction of a second",
-   "says": "Really it only takes just a fraction of a second to get a really significant burn with surfaces that are that hot.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
+  "slug": "pavement",
+  "pipeline": "daily",
+  "title": "Why Phoenix Pavement Is Burning People",
+  "hook_text": "THIS GROUND CAN BURN YOU",
+  "cold_open_shot": 1,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-09 (the 15:17 Central run). The stranger's ranking of the second 2026-12-09 batch put phoenix_pavement second, after turbulence_sq321, which the 07:17 run made. Facts from Scientific American (July 2024), quoting the Arizona Burn Center at Valleywise, and the City of Phoenix's Cool Pavement page reporting ASU's 2021 study.",
+  "pick": {
+    "date": "2026-12-09",
+    "id": "phoenix_pavement",
+    "why": "the stranger ranked it second of the batch: with turbulence, the only one that reaches into the viewer's own life (everyday safety, the body)",
+    "why_not_first": "turbulence_sq321, first in the order, was made by the 07:17 Central run the same day"
   },
-  {
-   "claim": "Phoenix sidewalks (pavement) get that hot",
-   "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "the city's burn center took in 136 people (summer 2023)",
-   "says": "The center admitted 136 patients with severe burns in June\u2013August 2023, up from 85 in that period in 2022.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "older people can't get up fast enough",
-   "says": "The risk from pavement burns is highest for babies, young children and the elderly because they are less able to quickly pick themselves up.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "dark asphalt soaks up 95 percent of the sunlight that hits it",
-   "says": "Asphalt's dark color and the nature of its ingredients make it absorb 95 percent of the solar radiation that hits it.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "most were older men who fell and couldn't get back up",
-   "says": "These have mostly been older men 'just taking a walk,' ... and they go down, and they can't get back up again.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "black asphalt drinks in almost all the sunlight",
-   "says": "Asphalt's dark color and the nature of its ingredients make it absorb 95 percent of the solar radiation that hits it.",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "on a summer afternoon it can reach 170 degrees",
-   "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  },
-  {
-   "claim": "Phoenix coated its streets in a pale grey seal",
-   "says": "Since then, more than 200 miles of Cool Pavement been applied Citywide",
-   "url": "https://www.phoenix.gov/streets/coolpavement",
-   "publisher": "City of Phoenix",
-   "year": 2024
-  },
-  {
-   "claim": "Phoenix tried sealing streets pale grey; scientists found them 12 degrees cooler",
-   "says": "Cool pavement had an average surface temperature 10.5 to 12 degrees Fahrenheit lower than traditional asphalt at noon and during the afternoon hours.",
-   "url": "https://www.phoenix.gov/streets/coolpavement",
-   "publisher": "City of Phoenix (ASU study, 2021)",
-   "year": 2021
-  },
-  {
-   "claim": "walkers felt hotter from the glare",
-   "says": "The human experience of heat exposure at noon and the afternoon hours was 5.5 degrees Fahrenheit higher due to surface reflectivity, but similar to walking on a typical concrete sidewalk.",
-   "url": "https://www.phoenix.gov/streets/coolpavement",
-   "publisher": "City of Phoenix (ASU study, 2021)",
-   "year": 2021
-  },
-  {
-   "claim": "at over 150 degrees (170 less 12) those streets still burn anyone who falls",
-   "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
-   "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
-   "publisher": "Scientific American",
-   "year": 2024
-  }
- ],
- "sets": [
-  "phoenix_sidewalk_noon",
-  "burn_ward_curtain",
-  "desert_road_paving",
-  "dawn_street_coating",
-  "bus_stop_glare_noon"
- ],
- "sets_why": "a sun-baked Phoenix sidewalk by a stucco wall at noon, a white hospital burn ward behind a blue curtain, a desert road being paved under a hard afternoon sun, a quiet suburban street at dawn being sealed grey, and a bus stop on a pale street in the white glare of noon: five different floors, skies and lights",
- "world": {
-  "logline": "On a Phoenix sidewalk at noon he drops an egg and it fries in a burst of steam; in a burn ward he pulls back the curtain on a row of bandaged patients; on a desert road he rakes fresh black asphalt while beams of sunlight sink into it and it glows; at dawn he rolls pale grey seal over a black street and the heat shimmer over it dies; at noon at a bus stop on the pale street the sunlight bounces up off it onto him and he hops from foot to foot.",
-  "hero": "Data as a heat investigator: tests the sidewalk, visits the burned, shows the cause, measures the city, and tries the fix.",
-  "goal": "show why Phoenix's pavement is burning people",
-  "place": "Phoenix, Arizona",
-  "time": "summer 2023, and the years since 2021",
-  "weather": "a hard, cloudless desert sun",
-  "path": [
-   "phoenix_sidewalk_noon",
-   "burn_ward_curtain",
-   "desert_road_paving",
-   "dawn_street_coating",
-   "bus_stop_glare_noon"
+  "lines": [
+    "In summer 2023, Phoenix pavement got hot enough to burn skin in a split second.",
+    "That summer, the city's burn center saw its patients jump by more than half. Most were older men who fell and couldn't get back up.",
+    "Black asphalt drinks in almost all the sunlight, so on a summer afternoon it can reach 170 degrees.",
+    "Phoenix tried sealing streets pale grey. Scientists found them 12 degrees cooler, but walkers felt hotter from the glare.",
+    "And at over 150 degrees, those streets still burn anyone who falls. Would you walk there barefoot?"
   ],
-  "continuity": {
-   "the pavement": "the same dark grey asphalt and pale concrete sidewalk"
-  }
- },
- "draft_windows": [
-  [
-   0,
-   5.0
+  "links": [
+    "so",
+    "so",
+    "so",
+    "but"
   ],
-  [
-   5.0,
-   12.0
+  "context": {
+    "who": "older men who fell and couldn't get back up",
+    "what": "pavement got hot enough to burn skin",
+    "when": "In summer 2023",
+    "where": "Phoenix",
+    "why": "Black asphalt drinks in almost all the sunlight"
+  },
+  "data": {
+    "finding": "Phoenix pavement can reach 160 to 170 F and asphalt absorbs 95 percent of sunlight (Arizona Burn Center, via Scientific American 2024); the burn center admitted 136 severe-burn patients in June-August 2023, up from 85; ASU measured Phoenix's cool pavement coating 10.5 to 12 F cooler than asphalt at midday in 2021, but people's heat exposure at noon 5.5 F higher from the reflection",
+    "source": "https://www.phoenix.gov/streets/coolpavement"
+  },
+  "sources": [
+    {
+      "claim": "hot enough to burn skin in a fraction of a second",
+      "says": "Really it only takes just a fraction of a second to get a really significant burn with surfaces that are that hot.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "Phoenix sidewalks (pavement) get that hot",
+      "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "the city's burn center saw its burn patients jump by more than half (summer 2023: 136, up from 85)",
+      "says": "The center admitted 136 patients with severe burns in June–August 2023, up from 85 in that period in 2022.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "older people can't get up fast enough",
+      "says": "The risk from pavement burns is highest for babies, young children and the elderly because they are less able to quickly pick themselves up.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "dark asphalt soaks up 95 percent of the sunlight that hits it",
+      "says": "Asphalt's dark color and the nature of its ingredients make it absorb 95 percent of the solar radiation that hits it.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "most were older men who fell and couldn't get back up",
+      "says": "These have mostly been older men 'just taking a walk,' ... and they go down, and they can't get back up again.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "black asphalt drinks in almost all the sunlight",
+      "says": "Asphalt's dark color and the nature of its ingredients make it absorb 95 percent of the solar radiation that hits it.",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "on a summer afternoon it can reach 170 degrees",
+      "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    },
+    {
+      "claim": "Phoenix coated its streets in a pale grey seal",
+      "says": "Since then, more than 200 miles of Cool Pavement been applied Citywide",
+      "url": "https://www.phoenix.gov/streets/coolpavement",
+      "publisher": "City of Phoenix",
+      "year": 2024
+    },
+    {
+      "claim": "Phoenix tried sealing streets pale grey; scientists found them 12 degrees cooler",
+      "says": "Cool pavement had an average surface temperature 10.5 to 12 degrees Fahrenheit lower than traditional asphalt at noon and during the afternoon hours.",
+      "url": "https://www.phoenix.gov/streets/coolpavement",
+      "publisher": "City of Phoenix (ASU study, 2021)",
+      "year": 2021
+    },
+    {
+      "claim": "walkers felt hotter from the glare",
+      "says": "The human experience of heat exposure at noon and the afternoon hours was 5.5 degrees Fahrenheit higher due to surface reflectivity, but similar to walking on a typical concrete sidewalk.",
+      "url": "https://www.phoenix.gov/streets/coolpavement",
+      "publisher": "City of Phoenix (ASU study, 2021)",
+      "year": 2021
+    },
+    {
+      "claim": "at over 150 degrees (170 less 12) those streets still burn anyone who falls",
+      "says": "Phoenix pavement temperatures can easily reach 160 to 170 degrees F (71 to 77 degrees C).",
+      "url": "https://www.scientificamerican.com/article/new-nasa-heat-map-shows-scorching-streets-that-can-burn-skin-in-seconds/",
+      "publisher": "Scientific American",
+      "year": 2024
+    }
   ],
-  [
-   12.0,
-   18.0
+  "sets": [
+    "phoenix_blacktop_noon",
+    "burn_center_parking_lot",
+    "desert_test_bench",
+    "dawn_street_coating",
+    "bus_stop_glare_noon"
   ],
-  [
-   18.0,
-   24.0
-  ],
-  [
-   24.0,
-   31.0
+  "sets_why": "a glowing black Phoenix street at noon, the parking lot of a burn center in the afternoon, a test bench out in the desert, a quiet suburban street at dawn being sealed grey, and a bus stop on a pale street in the white glare of noon: five different floors, skies and lights",
+  "world": {
+    "logline": "On a black Phoenix street at noon an egg fries beside him and his feet start to smoke, so he leaps clear; outside the burn center, as the patient counter climbs to 136, an old man falls on the hot lot and Data pulls him up; on a desert test bench he pushes a probe into a black slab that soaks up the sun while a white slab bounces it away, and the dial swings to 170; at dawn he sprays pale grey seal over a black street and the thermometer over it drops to 158; at noon at the bus stop on that pale street the glare comes up off the road, his ice cream melts and sizzles, and he hops from foot to foot.",
+    "hero": "Data as a heat investigator: feels the street, helps the fallen, shows the cause, tries the fix, and finds its catch.",
+    "goal": "show why Phoenix's pavement is burning people",
+    "place": "Phoenix, Arizona",
+    "time": "summer 2023, and the years since 2021",
+    "weather": "a hard, cloudless desert sun",
+    "path": [
+      "phoenix_blacktop_noon",
+      "burn_center_parking_lot",
+      "desert_test_bench",
+      "dawn_street_coating",
+      "bus_stop_glare_noon"
+    ],
+    "continuity": {
+      "the pavement": "the same black asphalt, sealed pale grey in the last two places"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      5.0
+    ],
+    [
+      5.0,
+      12.0
+    ],
+    [
+      12.0,
+      18.0
+    ],
+    [
+      18.0,
+      24.0
+    ],
+    [
+      24.0,
+      31.0
+    ]
   ]
- ]
 }

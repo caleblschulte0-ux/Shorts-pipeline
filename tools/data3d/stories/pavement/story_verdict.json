@@ -1,109 +1,109 @@
 {
- "retell": "In Phoenix's 2023 summer, the streets got so hot that 136 people, mostly older men who fell and couldn't get up, ended up in the burn center. The city painted streets pale grey to cool them, but the grey streets were still hot enough to burn anyone who fell, and the glare made walkers feel hotter.",
- "twist": "The pale grey coating that was meant to cool the streets made people walking on them feel hotter, because of the glare, and the pavement was still hot enough to burn.",
- "payoff": "Mostly. The title asks why the pavement burns people. Line 3 answers that: black asphalt soaks up sunlight. Lines 4-5 then show that the fix doesn't solve it, since streets at over 150 degrees still burn anyone who falls. That closes the loop on line 1's 'burn skin in a split second'. It is a downbeat ending rather than a revelation, but it delivers what the title promised.",
- "chain": "1→2 holds: line 2 is who got burned. 2→3 explains why. 3→4 holds: because asphalt soaks up heat, the city tried a lighter coat. 4→5 turns against the fix. The weak link is line 3: it is the 'why' and it comes after the victims, but it does connect. No line is a bare 'and here is another fact'. Line 5 does start with 'And', though logically it is a 'but'.",
+ "retell": "Phoenix pavement got so hot in summer 2023 that burn patients jumped by more than half, mostly older men who fell and couldn't get up. The city painted streets pale grey to cool them, but they still hit over 150 degrees, hot enough to burn anyone who falls.",
+ "twist": "The burns weren't from bare feet but from older men who fell and couldn't get back up. Then the pale-grey fix made walkers feel hotter, and the streets still burn.",
+ "payoff": "Mostly yes. The title promises pavement burning people, and the last line, before its question, says even the 'cooled' streets are still over 150 degrees and still burn anyone who falls. That closes the loop on the fallen men from line 2. It lands as 'the fix didn't fix it' rather than a new revelation, so it echoes line 4 more than it escalates past it.",
+ "chain": "1 sets the threat. 2 follows from it (who got burned). 3 explains WHY, which follows from 1, but it steps back from the people of line 2 and is close to 'here is another fact'. 4 follows (so the city tried a fix). It also turns against itself (cooler, but hotter for walkers). 5 turns against 4 (still burns). Line 3 is the weakest link.",
  "cut": [],
  "physical": [
-  2,
   3,
-  4,
-  5
+  4
  ],
  "pictures": [
-  "A bare hand pressed to cracked black asphalt under a blazing Phoenix sun, with a wisp of steam and the hand jerking back. Saguaros and a city skyline sit behind it.",
-  "A burn-center hallway with gurneys of older men in gowns. The viewer cannot count 136 at a glance, so the count is lost; at best it is a vague crowd.",
-  "Heat shimmer rising off a black street beside a white sidewalk at mid-afternoon. 170 degrees cannot be seen without a thermometer readout, but the absorbing can be shown as dark versus bright under the same sun.",
-  "Two side-by-side streets, one black and one pale grey, with a pedestrian on the grey one squinting and shielding their eyes from the glare. The '12 degrees cooler' can only appear as a readout.",
-  "An older man fallen on a pale grey street, with heat shimmer and an empty sidewalk. '150 degrees' can only be a number on a sign or readout."
+  "A sunlit Phoenix street at midday with heat shimmer. A hand touches the asphalt, and a red mark blooms instantly on the skin.",
+  "The same burn-center ward twice, side by side: last summer, 6 beds filled; summer 2023, 10 beds filled. Each new bed holds an older man.",
+  "A cutaway of a black asphalt street under a blazing sun. Sunlight pours in and none bounces back, while an egg fries on the surface beside a pale sidewalk where nothing happens.",
+  "Two Phoenix streets side by side: one black, one sealed pale grey. Glare off the grey street hits a squinting walker who is sweating harder.",
+  "The pale grey street, where an older man has fallen and is lying on it with heat shimmer rising around him. He can't get up."
  ],
  "unshowable": [
-  2,
   3,
   4,
   5
  ],
  "stiff": [
-  4,
+  2,
   5
  ],
  "context": {
-  "who": "People in Phoenix, mostly older men who fell and couldn't get back up",
-  "what": "Pavement hot enough to burn skin sent 136 people to the city's burn center. A pale grey street coating cooled it a little but not enough.",
+  "who": "Phoenix residents, mostly older men who fell and couldn't get back up",
+  "what": "Pavement got hot enough to burn skin, and burn-center patients rose by more than half; pale-grey sealing cooled streets only slightly",
   "when": "Summer 2023",
   "where": "Phoenix",
-  "why": "Black asphalt absorbs almost all the sunlight and reaches about 170 degrees. Even cooled streets stay above 150, hot enough to burn anyone who falls."
+  "why": "Black asphalt absorbs almost all sunlight and reaches 170 degrees, so a fall onto it burns, and the grey fix still leaves it above 150"
  },
- "learned": "Black asphalt soaks up almost all the sunlight and can reach 170 degrees on a summer afternoon. Coating it pale grey cools it only about 12 degrees, so it stays over 150, which is still hot enough to burn skin.",
- "score": 72,
+ "learned": "Black asphalt absorbs almost all sunlight and can reach 170°F on a summer afternoon. Sealing it pale grey cools it only 12 degrees, so it still burns at over 150°F.",
+ "score": 70,
  "pass": false,
  "problems": [
-  "Line 2: '136 people' is a count too big to show at a glance, so it can only be a vague crowd or a number on a card.",
-  "Lines 3-5 hinge on temperatures (170, 12 degrees cooler, over 150), and temperature can only appear as a thermometer or readout, not as one physical thing shown at two sizes.",
-  "Line 4 is stiff. 'Scientists found them 12 degrees cooler, but walkers felt hotter from the glare' stacks two findings into one breath, and 'Scientists found' is a citation bolted on with no named who or when.",
-  "Line 5 opens with 'And' as a filler connector, even though the logic is a turn ('but even then').",
-  "Line 3 (the cause) comes after the victims. Putting the mechanism before the fallout, or folding it into line 1, would tighten the chain.",
-  "The twist (grey streets feel hotter) is told rather than shown, and it is undercut by being crammed into half a line."
+  "Lines 3, 4 and 5 hang on temperatures (170, 12, 150 degrees) that only a readout can show. No frame shows a count or a familiar size for a degree.",
+  "Line 3 explains how the heat works but steps away from the people. It reads as 'and here is why asphalt is hot' rather than following from the fallen men.",
+  "Line 2: 'the city's burn center saw its patients jump by more than half' is report-speak. A person would say 'twice as many... ' or 'half again as many people showed up burned'.",
+  "Line 5 opens on 'And' as filler, and 'over 150 degrees' is a third temperature in three lines.",
+  "The payoff restates line 4's failure instead of escalating. The strongest image, an older man who can't get up off the street, appears in line 2 and is never shown again until the last line's abstract 'anyone who falls'."
  ],
  "scores": [
+  68,
   70,
-  72,
   72
  ],
  "panel": [
+  {
+   "score": 68,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "unshowable": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "stiff": [
+    4,
+    5
+   ]
+  },
   {
    "score": 70,
    "pass": false,
    "cut": [],
    "physical": [
-    2
-   ],
-   "unshowable": [
-    2,
     3,
-    4,
-    5
-   ],
-   "stiff": [
-    5
-   ]
-  },
-  {
-   "score": 72,
-   "pass": false,
-   "cut": [],
-   "physical": [
-    2,
-    3,
-    4,
-    5
-   ],
-   "unshowable": [
-    2,
-    3,
-    4,
-    5
-   ],
-   "stiff": [
-    4,
-    5
-   ]
-  },
-  {
-   "score": 72,
-   "pass": false,
-   "cut": [],
-   "physical": [
-    2
-   ],
-   "unshowable": [
-    2,
     4
+   ],
+   "unshowable": [
+    3,
+    4,
+    5
+   ],
+   "stiff": [
+    2,
+    5
+   ]
+  },
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    4
+   ],
+   "unshowable": [
+    2,
+    3,
+    4,
+    5
    ],
    "stiff": [
     5
    ]
   }
  ],
- "key": "93a2cab992907c2e"
+ "key": "2affa8954ddb651c"
 }

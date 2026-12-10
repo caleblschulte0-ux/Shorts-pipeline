@@ -236,238 +236,245 @@ def fly(s, o, a, b, t0, t1, hide_after=True):
     caused(s, o)
 
 
+
+def readout(s, name, root, r, text, t, size=None):
+    """the reading printed big on the dial's own face, lit when the needle gets there"""
+    size = size or 0.32 * r
+    o = LK.text(name, text, (0, -0.033, -0.45 * r), size, (RAD(90), 0, 0), _mat("readout ink", "#B3150E", rough=0.4), extrude=0.002, parent=root)
+    s.appear(o, 0.0, show=False); s.appear(o, t)
+    return o
+
+
+def hot_asphalt_mat(name, t_on=0.1, peak=0.35):
+    """black asphalt that heats: its cracks and pores start to glow a dull orange"""
+    m = FX.ph_mat("asphalt_02", scale=0.8, tint="#2E2C2A", name=name, bump=1.6)
+    b = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    b.inputs["Emission Color"].default_value = (1.0, 0.22, 0.03, 1)
+    return m, b
+
+
+def key_emit(s, b, keys):
+    for t, v in keys:
+        b.inputs["Emission Strength"].default_value = v; b.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
+
+
 # ======================================================================================================= shot 1
 def shot1():
-    """a Phoenix sidewalk at noon: pale concrete under a hard sun, the black road beyond with heat shimmering off it, a
-    stucco house and saguaros across the street. He holds out an egg and lets it drop: it hits the sidewalk and fries
-    flat at once in a burst of steam, and he jumps back"""
-    s = D.Shot(globals(), "phoenix_sidewalk_noon")
+    """low on a black Phoenix street at noon, the asphalt filling the bottom of the frame and glowing, heat shimmering
+    off it, an egg already frying on it beside him. He is standing on it: his feet start to smoke, he yelps and
+    leaps clear off the ground, lands and leaps again"""
+    s = D.Shot(globals(), "phoenix_blacktop_noon")
     s.sky("noon", sun_az=-35)
     s.ground("sand", area=(-14, 14, -6, 40))
-    s.hero(u=0.3, height=0.32, face_v=0.4, cam_h=0.62, yaw=24)
+    s.hero(u=0.32, height=0.36, face_v=0.42, cam_h=0.35, yaw=24)
     rt, fh, yc = basis(s)
-    con = FX.ph_mat("concrete_floor_02", scale=1.2, tint="#CFC6B8", name="sidewalk concrete")
-    sc = s.at(0.5, 2.2)
-    K.box("sidewalk", (sc.x, sc.y, -0.03), (12.0, 3.2, 0.06), con, bev=0.0).rotation_euler = (0, 0, yc)
-    jm = _mat("sidewalk joint", "#8E877C", rough=0.8)
-    for k in range(-6, 7):
-        q = sc + rt * (1.0 * k)
-        LK.box(f"sidewalk joint {k}", (q.x, q.y, 0.001), (0.015, 3.2, 0.003), jm, bev=0.0).rotation_euler = (0, 0, yc)
-    rc = sc + fh * 3.4
-    lane(s, "street", rc - Vector((0, 0, 0.06)), rt, 30.0, 3.2, line=True, shoulders=0.0, seed=1)
-    cq = sc + fh * 1.6
-    LK.box("curb", (cq.x, cq.y, -0.01), (30.0, 0.12, 0.08), con, bev=0.01).rotation_euler = (0, 0, yc)
-    for k in range(6):
-        q = rc + rt * (-6 + 2.6 * k)
-        pass
-    hq = s.at(0.72, 9.0)
-    s.kit("house", u=0.72, depth=9.0, wall="#D8B48C", roof="#B5573A", yaw=yc, seed=3, storeys=1, pitch=12)
-    s.kit("house", u=0.15, depth=10.5, wall="#E6CFA8", roof="#9C4B34", yaw=yc, seed=5, storeys=1, pitch=12)
-    s.model("metal_trash_can", u=0.9, depth=3.0, scale=0.9, name="street trash can")
-    s.model("street_lamp_01", u=0.82, depth=4.4, scale=0.75, name="street lamp")
-    for k, u in enumerate((0.35, 0.58, 0.85)):
-        s.model("shrub_03", u=u, depth=8.0, scale=0.7, name=f"yard shrub {k}")
-    cactus("saguaro a", s.at(0.48, 7.0), h=1.6, seed=1); cactus("saguaro b", s.at(0.95, 6.0), h=1.3, seed=2)
-    # the heat off the road: a low shimmer that thickens through the shot
+    hm, hb = hot_asphalt_mat("street blacktop hot")
+    key_emit(s, hb, [(0.0, 0.0), (0.2, 0.0), (0.45, 0.025), (1.0, 0.03)])
+    lane(s, "black street", fh * 1.2 - Vector((0, 0, 0.045)), rt, 30.0, 5.0, mat=hm, line=True, shoulders=0.0, seed=1)
+    for k, (u, wl, rf) in enumerate(((0.75, "#D8B48C", "#B5573A"), (0.18, "#E6CFA8", "#9C4B34"))):
+        s.kit("house", u=u, depth=9.0 + 1.5 * k, wall=wl, roof=rf, yaw=yc, seed=3 + 2 * k, storeys=1, pitch=12)
+    cactus("saguaro a", s.at(0.5, 7.0), h=1.6, seed=1); cactus("saguaro b", s.at(0.95, 6.0), h=1.3, seed=2)
+    s.model("street_lamp_01", u=0.85, depth=4.4, scale=0.75, name="street lamp")
     for k in range(3):
-        q = rc + rt * (-3.0 + 3.0 * k)
-        FX.steam(base=(q.x, q.y, 0.0), w=2.6, h=0.7, dens=1.2, col=(0.95, 0.93, 0.9), seed=3.0 + k, name=f"road steam shimmer {k}")
-    # the egg in his hand; at the drop it hides and its twin falls
-    HOLD = (0.4, 0.85, 0.05)
-    em = _mat("egg shell", "#F2E6D2", rough=0.45)
-    egg = _E("held egg", loc=tuple(s.hand_point("R", HOLD, 0.0)))
-    LK.sph("held egg shell", (0, 0, 0.07), 0.07, em, scale=(0.82, 0.82, 1.05), parent=egg, seg=20, ring=12)
-    TD = 0.34
-    TL = TD + 0.07
-    s.handle(egg, [(0.0, (0.3, 0.7, -0.15)), (0.18, HOLD), (TD, HOLD), (TL, HOLD)], side="R", back=0.44, both=False, lead=0.6)
-    s.sc.frame_set(D._F(s.T(TD))); bpy.context.view_layer.update()
-    p0 = egg.matrix_world.translation.copy() + Vector((0, 0, 0.07)) + rt * 0.12
-    s.sc.frame_set(1)
-    ground = Vector((p0.x, p0.y, 0.07))
-    twin = LK.sph("falling egg", tuple(p0), 0.07, em, scale=(0.82, 0.82, 1.05), seg=20, ring=12)
-    s.appear(twin, 0.0, show=False); s.appear(twin, TD)
-    s.fall(twin, p0, ground, TD, TL)
-    s.appear(twin, TL, show=False); s.appear(egg, TD, show=False)
-    fr = _E("fried egg", loc=(p0.x, p0.y, 0.003))
+        q = fh * 1.5 + rt * (-2.0 + 2.2 * k)
+        FX.steam(base=(q.x, q.y, 0.0), w=2.2, h=0.6, dens=1.4, col=(0.95, 0.93, 0.9), seed=3.0 + k, name=f"road steam shimmer {k}")
+    # the egg frying on the road beside him, white bubbling
+    eq = s.at(0.66, 1.9)
+    fr = _E("fried egg", loc=(eq.x, eq.y, 0.012))
     LK.sph("fried egg white", (0, 0, 0.0), 0.2, _mat("egg white cooked", "#F7F4EC", rough=0.35), scale=(1.0, 0.85, 0.06), parent=fr, seg=28, ring=10)
     LK.sph("fried egg white edge", (0.045, 0.03, 0.0), 0.17, _mat("egg white brown", "#E9D2A8", rough=0.5), scale=(1.1, 0.9, 0.04), parent=fr, seg=28, ring=10)
-    LK.sph("fried egg yolk", (-0.015, -0.015, 0.018), 0.07, _mat("egg yolk", "#F2A31B", rough=0.25), scale=(1.0, 1.0, 0.55), parent=fr, seg=20, ring=12)
-    s.appear(fr, TL)
-    _key(fr, "scale", [(0.0, Vector((0.3, 0.3, 1))), (TL, Vector((0.3, 0.3, 1))), (TL + 0.05, Vector((1.0, 1.0, 1))), (1.0, Vector((1.05, 1.05, 1)))], s)
-    caused(s, fr)
-    FX.steam(base=(p0.x, p0.y, 0.0), w=0.7, h=1.6, dens=10.0, col=(0.96, 0.96, 0.97), seed=9.0, name="egg steam",
-             keys=[(0.0, 0.0), (s.T(TL - 0.01), 0.0), (s.T(TL + 0.04), 1.0), (s.T(TL + 0.3), 0.6), (s.T(1.0), 0.35)])
-    s.glow((p0.x, p0.y, 0.08), power=25.0, col=(1.0, 0.6, 0.25), keys=[(0.0, 0.0), (TL, 0.0), (TL + 0.04, 1.0), (1.0, 0.5)], r=0.1, name="egg sizzle glow")
-    hop(s, [(0.0, 0.0), (0.56, 0.0), (0.61, 0.16), (0.66, 0.18), (0.72, 0.0), (0.75, 0.02), (0.78, 0.0)])
-    s.shake(TL, amp=0.02, dur=0.4)
-    nm = ["sidewalk", "street", "curb", "house", "saguaro", "shimmer", "egg", "fried egg", "hydrant", "trash can", "street lamp", "yard shrub"]
+    yolk = LK.sph("fried egg yolk", (-0.015, -0.015, 0.02), 0.07, _mat("egg yolk", "#F2A31B", rough=0.25), scale=(1.0, 1.0, 0.55), parent=fr, seg=20, ring=12)
+    FX.steam(base=(eq.x, eq.y, 0.0), w=0.6, h=1.1, dens=7.0, col=(0.96, 0.96, 0.97), seed=9.0, name="egg steam")
+    # his feet: smoke bursts from under them, a hot glow, and he leaps
+    TS = 0.2
+    for k, dx in enumerate((-0.07, 0.07)):
+        q = rt * dx
+        FX.steam(base=(q.x, q.y, 0.0), w=0.35, h=0.9, dens=12.0, col=(0.82, 0.8, 0.78), seed=20.0 + k, name=f"foot smoke {k}",
+                 keys=[(0.0, 0.0), (s.T(TS), 0.0), (s.T(TS + 0.05), 1.0), (s.T(0.6), 0.7), (s.T(1.0), 0.3)])
+    s.glow((0, 0, 0.04), power=40.0, col=(1.0, 0.4, 0.1), keys=[(0.0, 0.0), (TS, 0.0), (TS + 0.05, 1.0), (1.0, 0.6)], r=0.12, name="foot sizzle glow")
+    hop(s, [(0.0, 0.0), (TS + 0.04, 0.0), (TS + 0.1, 0.3), (TS + 0.16, 0.32), (TS + 0.24, 0.0), (0.5, 0.0), (0.56, 0.22), (0.6, 0.23), (0.66, 0.0),
+            (0.7, 0.03), (0.74, 0.0)])
+    s.shake(TS + 0.05, amp=0.02, dur=0.4)
+    nm = ["black street", "house", "saguaro", "street lamp", "shimmer", "fried egg", "egg steam", "foot smoke"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", egg), (0.04, "face", "pleased"), (TD + 0.02, "look", fr), (TL + 0.01, "face", "alarmed"), (0.82, "look", "lens", 0.9), (0.84, "face", "worried")])
-    s.happens("on a Phoenix sidewalk at noon he drops an egg and it fries flat on the concrete at once in a burst of steam, and he jumps back off the hot ground",
-              [twin] + _meshes(fr), TD, 0.8, moves=[twin])
+    s.act([(0.02, "look", fr), (0.04, "face", "worried"), (TS + 0.02, "face", "alarmed"), (TS + 0.03, "look", Vector((0, -0.2, 0.0)), 0.4), (0.45, "whoa"),
+           (0.8, "look", "lens", 0.9), (0.82, "face", "worried")])
+    s.happens("on a black Phoenix street at noon, the asphalt glowing and shimmering and an egg frying on it beside him, smoke bursts from under his feet and he leaps clear off the burning road, lands and leaps again",
+              [o for o in bpy.data.objects if o.name.startswith("foot smoke")] + _meshes(fr), TS, 0.8)
     return s.done()
 
 
 # ======================================================================================================= shot 2
 def shot2():
-    """a white hospital burn ward: a blue curtain on a ceiling rail hides the beds. He hauls down on its cord and the
-    curtain runs back along the rail: three beds, each with a patient in bandages, the nearest an old man with grey
-    hair; on the wall a board, BURN PATIENTS SUMMER 2023: 136"""
-    s = D.Shot(globals(), "burn_ward_curtain")
-    room = s.room(floor="concrete_floor_02", wall="white_plaster_02", tint="#E4ECEE", w=(-1.6, 3.4), d=(-3.6, 2.4), h=1.85, window=(2.0, 3.1),
-                  sky="day", sun_az=-150, lamp=170.0, trim="#B9C3C8", floor_tile=0.8)
-    s.hero(u=0.2, height=0.3, face_v=0.4, cam_h=0.85, yaw=28)
+    """the parking lot outside the burn center at noon: a big lit counter on its wall clicks up to 136. An old man with
+    white hair and a cane trips and falls flat on the black asphalt beside him; smoke comes off where he lies. He grabs
+    the old man's raised hand and hauls him up to sitting"""
+    s = D.Shot(globals(), "burn_center_parking_lot")
+    s.sky("noon", sun_az=-120)
+    s.ground("gravel", area=(-14, 14, -6, 40))
+    s.hero(u=0.22, height=0.32, face_v=0.4, cam_h=0.75, yaw=36)
     rt, fh, yc = basis(s)
-    frame = _mat("bed frame", "#C9CED3", rough=0.3, metal=0.8); mat_ = _mat("mattress white", "#F2F3F1", rough=0.8)
-    blanket = _mat("blanket blue", "#7FA3C6", rough=0.9); gauze = _mat("gauze white", "#FBFBF8", rough=0.95)
-    beds = []
-    for j, u in enumerate((0.52, 0.72, 0.92)):
-        q = s.at(u, 2.9 + 0.2 * j)
-        b = _E(f"ward bed {j}", loc=(q.x, q.y, 0)); b.rotation_euler = (0, 0, yc)
-        LK.box(f"ward bed {j} frame", (0, 0, 0.22), (0.55, 1.05, 0.06), frame, bev=0.01, parent=b)
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                LK.cyl(f"ward bed {j} leg", (sx * 0.24, sy * 0.48, 0.1), 0.015, 0.2, frame, v=8, parent=b)
-        LK.box(f"ward bed {j} head", (0, 0.52, 0.38), (0.55, 0.03, 0.34), frame, bev=0.01, parent=b)
-        LK.box(f"ward bed {j} mattress", (0, 0, 0.29), (0.5, 1.0, 0.09), mat_, bev=0.03, parent=b)
-        LK.box(f"ward bed {j} pillow", (0, 0.38, 0.36), (0.36, 0.18, 0.07), mat_, bev=0.03, parent=b)
-        LK.box(f"ward bed {j} blanket", (0, -0.12, 0.37), (0.52, 0.72, 0.06), blanket, bev=0.025, parent=b)
-        # the patient lying in it, head on the pillow, a bandaged arm on the blanket, a bandage round the head
-        hair = "#D9D9D6" if j == 0 else ("#3A2A1E" if j == 1 else "#8A8780")
-        p = person(f"patient {j}", "#9DB7CF", pants="#9DB7CF", skin="#C69C7E" if j != 1 else "#8A5A3E", hair=hair, h=0.8)
-        p.parent = b; p.location = (0, -0.4, 0.42); p.rotation_euler = (RAD(-90), 0, 0)
-        LK.capsule(f"patient {j} bandaged arm", (0.14, -0.05, 0.42), (0.14, -0.4, 0.42), 0.035, gauze, parent=b, seg=10)
-        LK.cyl(f"patient {j} head bandage", (0, 0.34, 0.45), 0.075, 0.05, gauze, rot=(RAD(90), 0, 0), v=20, parent=b)
-        beds.append(b)
-    # the board on the wall over the beds
-    bq = s.at(0.7, 4.3); band_sign(s, "ward board", [("BURN PATIENTS", 0.075, 0.1), ("SUMMER 2023: 136", 0.11, -0.07)],
-                                    Vector((bq.x, bq.y, 1.15)), yc, w=1.2, h=0.42, post=False)
-    # the curtain: a ceiling rail across the room in front of the beds, pleats that gather to the right
-    ry = s.at(0.5, 2.15); RZ = 1.78
-    LK.box("curtain rail", (ry.x + rt.x * 1.0, ry.y + rt.y * 1.0, RZ), (4.2, 0.03, 0.03), frame, bev=0.005).rotation_euler = (0, 0, yc)
-    cm = FX.ph_mat("denim_fabric", scale=0.5, tint="#4F86B8", name="curtain blue")
-    hp0 = Vector(s.hand_point("R", (0.35, 0.8, 0.35), 0.0)); hp1 = Vector(s.hand_point("R", (0.35, 0.8, -0.45), 0.0))
-    cord_x = hp0 - rt * 0.0
-    x_l = (cord_x - ry).dot(rt) + 0.08                # the curtain's left edge, just past the cord
-    x_r = (s.at(1.05, 2.15) - ry).dot(rt)
-    NP = 12; pw = (x_r - x_l) / NP
-    pleats = []
-    for k in range(NP):
-        q = ry + rt * (x_l + pw * (k + 0.5))
-        o = LK.box(f"curtain pleat {k}", (q.x, q.y, (RZ + 0.12) / 2), (pw * 1.05, 0.03 + 0.02 * (k % 2), RZ - 0.12), cm, bev=0.01)
-        o.rotation_euler = (0, 0, yc + RAD(8 if k % 2 else -8)); pleats.append(o)
-    knob = _E("curtain cord pull", loc=tuple(hp0))
-    LK.cyl("curtain cord knob", (0, 0, 0), 0.025, 0.06, _mat("cord knob", "#E6E3DA", rough=0.4), v=12, parent=knob)
-    s.handle(knob, [(0.0, (0.35, 0.8, 0.35)), (0.1, (0.35, 0.8, 0.35)), (0.42, (0.35, 0.8, -0.45)), (0.55, (0.35, 0.8, -0.45))], side="R", back=0.62, both=False, lead=0.6)
-    cord = LK.cyl("curtain cord", (0, 0, 0), 0.0035, 1.0, _mat("cord grey", "#6E7276", rough=0.6), v=6)
-    top = Vector((hp0.x, hp0.y, RZ))
-    def cord_loc(t):
-        s.sc.frame_set(D._F(t)); bpy.context.view_layer.update(); k = knob.matrix_world.translation
-        return (top + k) / 2
-    def cord_sc(t):
-        s.sc.frame_set(D._F(t)); bpy.context.view_layer.update(); k = knob.matrix_world.translation
-        return Vector((1, 1, max(0.05, RZ - k.z)))
-    _lin_keys(cord, "location", cord_loc, s, step=1); _lin_keys(cord, "scale", cord_sc, s, step=1)
-    caused(s, cord)
-    # how far the cord has come down drives the pleats: they bunch up at the right end
-    def frac(t):
-        s.sc.frame_set(D._F(t)); bpy.context.view_layer.update(); z = knob.matrix_world.translation.z
-        return max(0.0, min(1.0, (hp0.z - z) / max(1e-3, hp0.z - hp1.z)))
-    for k, o in enumerate(pleats):
-        x_open = x_r - pw * 0.35 * (NP - k)
-        x_shut = x_l + pw * (k + 0.5)
-        def loc(t, x_open=x_open, x_shut=x_shut):
-            f = frac(t); x = x_shut + (x_open - x_shut) * f
-            q = ry + rt * x; return Vector((q.x, q.y, (RZ + 0.12) / 2))
-        _lin_keys(o, "location", loc, s, step=2)
-    caused(s, *pleats)
-    hop(s, [(0.0, 0.0), (0.3, 0.0), (0.36, 0.08), (0.42, 0.0), (0.64, 0.0), (0.7, 0.17), (0.74, 0.18), (0.8, 0.0), (1.0, 0.0)])
-    nm = ["ward bed", "patient", "ward board", "curtain", "room"]
+    hm, hb = hot_asphalt_mat("lot blacktop hot")
+    key_emit(s, hb, [(0.0, 0.0), (1.0, 0.015)])
+    lane(s, "parking lot", fh * 1.5 - Vector((0, 0, 0.045)), rt, 30.0, 6.0, mat=hm, line=False, seed=2)
+    pm = _mat("bay paint", "#ECE6D2", rough=0.6)
+    for k in range(7):
+        q = fh * 2.6 + rt * (-1.5 + 1.1 * k)
+        LK.box(f"parking lot bay line {k}", (q.x, q.y, 0.004), (0.06, 1.6, 0.004), pm, bev=0.0).rotation_euler = (0, 0, yc)
+    # the burn center behind: a long pale block with its name and the counter
+    bq = s.at(0.62, 7.5)
+    bld = _E("burn center", loc=(bq.x, bq.y, 0)); bld.rotation_euler = (0, 0, yc)
+    LK.box("burn center block", (0, 0, 1.6), (9.0, 2.0, 3.2), FX.ph_mat("white_plaster_02", scale=1.6, tint="#E9E3D6", name="clinic plaster", paint=True), bev=0.03, parent=bld)
+    gl = _mat("clinic glass", "#2E4658", rough=0.1, metal=0.3)
+    for k in range(6):
+        LK.box(f"burn center window {k}", (-3.6 + 1.45 * k, -1.01, 2.3), (0.9, 0.02, 0.7), gl, bev=0.01, parent=bld)
+    LK.box("burn center doors", (-1.2, -1.01, 0.6), (1.3, 0.02, 1.2), gl, bev=0.01, parent=bld)
+    LK.text("burn center name", "BURN CENTER", (-1.2, -1.04, 1.45), 0.34, (RAD(90), 0, 0), _mat("clinic sign red", "#B42318", rough=0.4), extrude=0.02, parent=bld)
+    LK.box("burn center counter board", (0.72, -1.03, 1.1), (1.12, 0.04, 1.1), _mat("counter black", "#101214", rough=0.4), bev=0.02, parent=bld)
+    LK.text("burn center counter title", "BURN PATIENTS", (0.72, -1.06, 1.42), 0.1, (RAD(90), 0, 0), _mat("counter white", "#F2F2EE", rough=0.4, emit=1.5), extrude=0.002, parent=bld)
+    amber = _mat("counter amber", "#FFB01F", rough=0.3, emit=6.0)
+    for k, (n, t0, t1) in enumerate((("85", 0.0, 0.2), ("110", 0.2, 0.4), ("136", 0.4, 1.01))):
+        o = LK.text(f"burn center count {n}", n, (0.72, -1.06, 0.8), 0.45, (RAD(90), 0, 0), amber, extrude=0.002, parent=bld)
+        if t0 > 0: s.appear(o, 0.0, show=False); s.appear(o, t0)
+        if t1 <= 1.0: s.appear(o, t1, show=False)
+    for k, u in enumerate((0.88, 0.95)):
+        s.model("street_lamp_01", u=u, depth=5.0 + k, scale=0.75, name=f"lot lamp {k}")
+    # the old man: he falls flat on his back toward Data and the lens, his shoulder by Data's hand, and lies with one hand up
+    man = person("old man", "#C9B79C", pants="#5D584E", skin="#D2A988", hair="#ECECEA", h=1.0)
+    LK.cyl("old man cane", (0.2, -0.05, 0.25), 0.012, 0.5, _mat("cane brown", "#6B4A2E", rough=0.6), v=8, parent=man)
+    skin = _mat("skin #D2A988", "#D2A988", rough=0.55); shirt = _mat("shirt #C9B79C", "#C9B79C", rough=0.8)
+    piv = _E("old man pivot"); piv.rotation_mode = 'QUATERNION'
+    man.parent = piv; man.location = (0, 0, 0); man.rotation_euler = (0, 0, yc + RAD(90))
+    fall = (-rt - fh * 0.8).normalized(); axis = Vector((0, 0, 1)).cross(fall).normalized()
+    from mathutils import Quaternion
+    def tilt(deg): return Quaternion(axis, RAD(deg))
+    TF = 0.14; TG = 0.42; TU = 0.7
+    sh_local = Vector((0, 0, 0.7))
+    def man_hand(t):
+        s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
+        return (man.matrix_world @ sh_local) + Vector((0, 0, 0.2)) + fall * 0.22
+    REST = (0.35, 0.45, -0.45); GRAB = (0.5, 0.85, -0.35)
+    hop(s, [(0.0, 0.0), (TF + 0.04, 0.0), (TF + 0.09, 0.16), (TF + 0.13, 0.17), (TF + 0.19, 0.0), (1.0, 0.0)])
+    s.sc.frame_set(1); g0 = Vector(s.hand_point("R", GRAB, 0.0))
+    piv.location = (0, 0, 0)
+    for t, dg, z in ((0.0, 0, 0.0), (TF, 0, 0.0), (TF + 0.08, 90, 0.1), (TG, 90, 0.1), (TU, 72, 0.08), (1.0, 72, 0.08)):
+        piv.rotation_quaternion = tilt(dg); piv.keyframe_insert("rotation_quaternion", frame=D._F(s.T(t)))
+        piv.location.z = z; piv.keyframe_insert("location", index=2, frame=D._F(s.T(t)))
+    h = man_hand(TG); d = g0 - h; d.z = 0.0
+    base = Vector((d.x, d.y, 0.0))
+    piv_parent = _E("old man base", loc=tuple(base)); piv.parent = piv_parent
+    caused(s, piv)
+    from mathutils import Vector as _V
+    arm_q = _V((0, 0, -1)).rotation_difference((-(_V((0, 0, 0.2)) + fall * 0.22)).normalized())
+    hand = _E("old man hand lying"); hand.rotation_mode = 'QUATERNION'; hand.rotation_quaternion = arm_q
+    LK.sph("old man hand", (0, 0, 0), 0.035, skin, parent=hand, seg=12, ring=8)
+    LK.capsule("old man raised arm", (0, 0, -0.3), (0, 0, -0.02), 0.032, shirt, parent=hand, seg=10)
+    for t in (0.0, TF, TF + 0.02, TF + 0.04, TF + 0.06, TF + 0.08, TG):
+        hand.location = man_hand(t); hand.keyframe_insert("location", frame=D._F(s.T(t)))
+    s.appear(hand, 0.0, show=False); s.appear(hand, TF + 0.08); s.appear(hand, TG - 0.08, show=False)
+    caused(s, hand)
+    feet = Vector(piv_parent.location)
+    for k in range(2):
+        q = feet + fall * (0.25 + 0.4 * k)
+        FX.steam(base=(q.x, q.y, 0.0), w=0.45, h=0.8, dens=8.0, col=(0.82, 0.8, 0.78), seed=30.0 + k, name=f"old man smoke {k}",
+                 keys=[(0.0, 0.0), (s.T(TF + 0.08), 0.0), (s.T(TF + 0.12), 1.0), (s.T(TU), 0.5), (s.T(1.0), 0.2)])
+    grip = _E("old man grip", loc=tuple(man_hand(TG))); grip.rotation_mode = 'QUATERNION'; grip.rotation_quaternion = arm_q
+    LK.sph("old man grip hand", (0, 0, 0), 0.035, skin, parent=grip, seg=12, ring=8)
+    LK.capsule("old man grip arm", (0, 0, -0.3), (0, 0, -0.02), 0.032, shirt, parent=grip, seg=10)
+    s.appear(grip, 0.0, show=False); s.appear(grip, TG - 0.08)
+    keys = [(0.0, REST), (TF, REST), (TF + 0.04, REST), (TF + 0.09, REST), (TF + 0.13, REST), (TF + 0.19, REST), (TG - 0.06, man_hand(TG)), (TG, man_hand(TG))]
+    keys += [(TG + (TU - TG) * k / 6, man_hand(TG + (TU - TG) * k / 6)) for k in range(1, 7)] + [(0.8, man_hand(TU))]
+    s.handle(grip, keys, side="R", back=None, both=False, lead=0.6)
+    nm = ["parking lot", "burn center", "lot lamp", "old man", "bay line"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", knob), (0.04, "face", "determined"), (0.44, "look", beds[0], 0.8), (0.46, "face", "sad"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
-    s.happens("in a white hospital burn ward he hauls down on the curtain cord and the blue curtain runs back along its rail onto three beds of bandaged burn patients, the nearest an old grey-haired man, under a board that says 136 burn patients in summer 2023",
-              _meshes(knob) + pleats + [cord], 0.1, 0.6, moves=[knob])
-    s.grips = tuple(s.grips) + ("curtain cord knob",)
+    s.act([(0.02, "look", man), (0.04, "face", "worried"), (TF + 0.04, "face", "alarmed"), (TG - 0.05, "look", grip, 0.4), (TG + 0.02, "face", "determined"),
+           (0.74, "look", bld, 0.5), (0.88, "look", "lens", 0.9), (0.9, "face", "sad")])
+    s.happens("outside the burn center at noon an old man with white hair and a cane falls flat on the black parking lot beside him and smoke rises where he lies; he grabs the old man's raised hand and hauls him up, while the counter on the clinic wall clicks up to 136 burn patients",
+              _meshes(man), TF, TU, moves=[grip])
+    s.grips = tuple(s.grips) + ("old man grip hand",)
     return s.done()
 
 
 # ======================================================================================================= shot 3
 def shot3():
-    """a desert road being paved under a hard afternoon sun: beside him a fresh strip of black asphalt, beyond it the
-    old pale concrete lane. He rakes the black asphalt smooth; shafts of sunlight rain down: those that hit the black
-    sink into it and it starts to glow and shimmer, those that hit the pale concrete bounce back up into the sky. The
-    big thermometer stuck in the road swings its needle round to 170"""
-    s = D.Shot(globals(), "desert_road_paving")
+    """a test bench in the desert sun: a slab of black asphalt and a slab of white concrete side by side on it at his
+    hand. Thick shafts of sunlight rain down on both: on the white they bounce straight back up, on the black they
+    sink in and it starts to glow orange and shimmer. He pushes the big thermometer's probe into the black slab and
+    its needle swings round to 170"""
+    s = D.Shot(globals(), "desert_test_bench")
     s.sky("afternoon", sun_az=-60)
     s.ground("rock", area=(-14, 14, -6, 40))
-    s.hero(u=0.22, height=0.3, face_v=0.4, cam_h=0.75, yaw=30)
+    s.hero(u=0.2, height=0.36, face_v=0.42, cam_h=0.8, yaw=36)
     rt, fh, yc = basis(s)
-    sun = Vector((-0.5, 0.35, 1.0)).normalized()
-    # the strips: fresh black beside him, the pale old lane beyond, gravel under his feet
-    hot = FX.ph_mat("asphalt_02", scale=1.0, tint="#3A3734", name="fresh asphalt hot", bump=1.4)
-    bs = [n for n in hot.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]; bs.inputs["Emission Color"].default_value = (0.9, 0.12, 0.02, 1)
-    for t, v in ((0.0, 0.0), (0.15, 0.0), (0.75, 0.12), (1.0, 0.15)):
-        bs.inputs["Emission Strength"].default_value = v; bs.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
-    a0 = rt * 0.3 + fh * 0.05                       # the black strip runs out to frame right from just beside him
-    bc = a0 + rt * 5.0 + fh * 0.25
-    blk = lane(s, "fresh blacktop", bc - Vector((0, 0, 0.03)), rt, 10.0, 0.9, mat=hot, shoulders=0.25, seed=3)["deck"]
-    con = FX.ph_mat("concrete_floor_worn_001", scale=1.4, tint="#E3DCCF", name="old pale lane")
-    pc = bc + fh * 1.3
-    pal = lane(s, "pale lane", pc - Vector((0, 0, 0.03)), rt, 12.0, 1.3, mat=con, seed=4)["deck"]
-    for k in range(4):
-        q = bc + rt * (-3.5 + 2.6 * k)
-        FX.steam(base=(q.x, q.y, 0.0), w=2.2, h=0.9, dens=2.0, col=(0.95, 0.9, 0.85), seed=2.0 + k, name=f"blacktop steam {k}",
-                 keys=[(0.0, 0.0), (s.T(0.25), 0.0), (s.T(0.8), 1.0), (s.T(1.0), 1.0)])
-    s.glow(tuple(bc + Vector((0, 0, 0.3))), power=120.0, col=(1.0, 0.4, 0.12), keys=[(0.0, 0.0), (0.2, 0.0), (0.8, 1.0), (1.0, 1.0)], r=1.5, name="asphalt glow")
-    cactus("roadside saguaro", s.at(0.9, 8.0), h=1.7, seed=4)
-    for k, u in enumerate((0.3, 0.55, 0.75)):
-        s.model("shrub_01", u=u, depth=6.0 + k, scale=0.6, name=f"desert shrub {k}")
-    s.model("concrete_road_barrier", u=0.45, depth=4.6, scale=0.8, name="road barrier")
-    # the sun's shafts
-    bm = _mat("sunbeam", "#FFE38A", rough=0.3, emit=12.0)
+    sun = Vector((-0.45, 0.3, 1.0)).normalized()
+    UPP = (0.45, 0.8, 0.45); DNP = (0.45, 0.8, 0.2); PL = 0.22
+    s.sc.frame_set(1)
+    gu = Vector(s.hand_point("R", UPP, 0.0)); gd = Vector(s.hand_point("R", DNP, 0.0))
+    tip = gd + rt * 0.15 - Vector((0, 0, 0.12 + 0.22))   # the probe's tip when it is pushed down
+    TZ = tip.z - 0.03                                    # the slab's bottom: the tip ends 3 cm into it
+    tc = tip - rt * 0.0; tc.z = 0.0
+    wood = _mat("bench steel", "#7E858C", rough=0.4, metal=0.7)
+    bench = _E("test bench", loc=tuple(tc)); bench.rotation_euler = (0, 0, yc)
+    LK.box("test bench top", (0.36, 0, TZ - 0.02), (1.16, 0.46, 0.04), wood, bev=0.01, parent=bench)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            LK.box("test bench leg", (0.36 + sx * 0.54, sy * 0.19, (TZ - 0.04) / 2), (0.04, 0.04, TZ - 0.04), wood, bev=0.005, parent=bench)
+    hm, hb = hot_asphalt_mat("slab blacktop hot")
+    key_emit(s, hb, [(0.0, 0.0), (0.15, 0.0), (0.7, 0.03), (1.0, 0.04)])
+    blk = LK.box("black test slab", (0.0, 0, TZ + 0.03), (0.4, 0.4, 0.06), hm, bev=0.01, parent=bench)
+    wht = LK.box("white concrete slab", (0.5, 0, TZ + 0.03), (0.4, 0.4, 0.06), FX.ph_mat("concrete_floor_02", scale=0.6, tint="#F1EEE6", name="white slab concrete"), bev=0.01, parent=bench)
+    s.sc.frame_set(1); bpy.context.view_layer.update()
+    bw = blk.matrix_world.translation.copy(); ww = wht.matrix_world.translation.copy()
+    FX.steam(base=(bw.x, bw.y, TZ + 0.06), w=0.55, h=0.9, dens=4.0, col=(0.95, 0.9, 0.85), seed=2.0, name="black slab steam",
+             keys=[(0.0, 0.0), (s.T(0.3), 0.0), (s.T(0.8), 1.0), (s.T(1.0), 1.0)])
+    s.glow(tuple(bw + Vector((0, 0, 0.15))), power=30.0, col=(1.0, 0.35, 0.1), keys=[(0.0, 0.0), (0.2, 0.0), (0.8, 1.0), (1.0, 1.0)], r=0.3, name="black slab glow")
+    LK.text("label black", "ASPHALT", tuple(bw - fh * 0.23 + Vector((0, 0, -0.005))), 0.05, (RAD(90), 0, yc), _mat("label ink", "#16181B", rough=0.5), extrude=0.002)
+    LK.text("label white", "CONCRETE", tuple(ww - fh * 0.23 + Vector((0, 0, -0.005))), 0.05, (RAD(90), 0, yc), _mat("label ink", "#16181B", rough=0.5), extrude=0.002)
+    cactus("bench saguaro", s.at(0.9, 6.0), h=1.7, seed=4)
+    for k, u in enumerate((0.35, 0.6, 0.8)):
+        s.model("shrub_01", u=u, depth=5.0 + k, scale=0.6, name=f"desert shrub {k}")
+    # the sun's shafts, thick
+    bm = _mat("sunbeam", "#FFD25A", rough=0.3, emit=3.0)
     rnd = random.Random(11)
+    for k in range(8):
+        tgt = bw + rt * rnd.uniform(-0.18, 0.18) + fh * rnd.uniform(-0.15, 0.15); tgt.z = TZ + 0.065
+        t0 = 0.08 + 0.08 * k
+        fly(s, beam(f"sunbeam black {k}", bm, r=0.035, L=0.7), tgt + sun * 3.0, tgt - sun * 0.05, t0, t0 + 0.1)
+    for k in range(6):
+        tgt = ww + rt * rnd.uniform(-0.18, 0.18) + fh * rnd.uniform(-0.15, 0.15); tgt.z = TZ + 0.065
+        t0 = 0.1 + 0.1 * k; out = Vector((-sun.x, -sun.y, sun.z)).normalized()
+        fly(s, beam(f"sunbeam white in {k}", bm, r=0.035, L=0.7), tgt + sun * 3.0, tgt, t0, t0 + 0.09)
+        fly(s, beam(f"sunbeam white out {k}", bm, r=0.035, L=0.7), tgt, tgt + out * 3.0, t0 + 0.09, t0 + 0.2)
+    # the thermometer: a dial with a grip on its near side and a probe under it; he pushes it down into the black slab
+    gr = _E("probe thermometer handle", loc=tuple(gu))
+    r = 0.12
+    dc = rt * 0.15                                   # the dial's centre, out from his grip
+    face = _E("probe thermometer face", parent=gr, loc=tuple(dc)); face.rotation_euler = (0, 0, yc)
+    LK.cyl("probe thermometer case", (0, 0.0, 0), r + 0.02, 0.04, _mat("dial case", "#B9BEC4", rough=0.25, metal=0.9), rot=(RAD(90), 0, 0), v=48, parent=face)
+    LK.cyl("probe thermometer dial", (0, -0.022, 0), r, 0.004, _mat("dial face", "#F6F3EA", rough=0.4), rot=(RAD(90), 0, 0), v=48, parent=face)
     for k in range(9):
-        tgt = bc + rt * rnd.uniform(-4.2, 2.5) + fh * rnd.uniform(-0.3, 0.3); tgt.z = 0.016
-        t0 = 0.12 + 0.07 * k
-        b = beam(f"sunbeam black {k}", bm, r=0.03, L=1.1); fly(s, b, tgt + sun * 4.0, tgt - sun * 0.3, t0, t0 + 0.14)
-    for k in range(3):
-        tgt = pc + rt * (-2.5 + 2.2 * k); tgt.z = 0.012
-        t0 = 0.18 + 0.15 * k; out = Vector((sun.x, sun.y, sun.z)); out.z = sun.z; out = Vector((-sun.x * 0.4 + 0.2, -sun.y, sun.z)).normalized()
-        b = beam(f"sunbeam pale in {k}", bm, r=0.03, L=1.1); fly(s, b, tgt + sun * 4.0, tgt, t0, t0 + 0.12)
-        b2 = beam(f"sunbeam pale out {k}", bm, r=0.03, L=1.1); fly(s, b2, tgt, tgt + out * 4.0, t0 + 0.12, t0 + 0.26)
-    # the thermometer stuck in the road
-    dq = s.at(0.74, 3.4); dc = Vector((dq.x, dq.y, 0.95))
-    dial(s, "road thermometer", dc, yc, r=0.24, t0=0.2, t1=0.7)
-    tag = band_sign(s, "road reading", [("170°F", 0.14, 0.0)], dc - Vector((0, 0, 0.42)) - fh * 0.05, yc, w=0.5, h=0.2, post=False)
-    s.appear(tag, 0.0, show=False); s.appear(tag, 0.7)
-    # his rake: the shaft from his hand down to the head on the black
-    rk = _E("rake")
-    SIDE = (0.25, 0.85, -0.35)
-    s.sc.frame_set(1); hp = Vector(s.hand_point("R", SIDE, 0.0)); rk.location = hp
-    wd = _mat("rake handle", "#B98A55", rough=0.6); st_ = _mat("rake steel", "#6A7075", rough=0.4, metal=0.8)
-    foot = rt * 0.22 + fh * 0.18; foot.z = -(hp.z - 0.03)
-    mid = foot / 2; L = foot.length
-    sh = LK.cyl("rake shaft", tuple(mid), 0.012, L, wd, v=10, parent=rk)
-    sh.rotation_mode = 'QUATERNION'; sh.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(foot.normalized())
-    head = LK.box("rake head", tuple(foot + Vector((0, 0, 0.015))), (0.04, 0.26, 0.03), st_, bev=0.004, parent=rk)
-    head.rotation_euler = (0, 0, yc)
-    for j in range(7):
-        q = foot + fh * (-0.11 + 0.037 * j) + Vector((0, 0, -0.005))
-        LK.box(f"rake tine {j}", tuple(q), (0.008, 0.008, 0.02), st_, bev=0.0, parent=rk)
-    hop(s, [(0.0, 0.0), (0.74, 0.0), (0.8, 0.17), (0.86, 0.18), (0.92, 0.0), (1.0, 0.0)])     # first: his hand's keys are read off his body
-    P = lambda a: (0.25, 0.85 + 0.08 * a, -0.35)
-    s.handle(rk, [(0.0, SIDE), (0.12, P(1)), (0.24, P(-0.4)), (0.36, P(1.2)), (0.48, P(-0.4)), (0.6, P(1.0)), (0.72, P(0)), (0.77, P(0)), (0.8, P(0)), (0.83, P(0)), (0.86, P(0)), (0.89, P(0)), (0.92, P(0)), (0.96, P(0)), (1.0, P(0))],
-             side="R", back=None, under=0.0, both=False, lead=0.6)
-    nm = ["fresh blacktop", "pale lane", "blacktop steam", "road thermometer", "road reading", "sunbeam", "desert shrub", "road barrier", "roadside saguaro", "rake"]
+        a_ = RAD(-120 + 230 * k / 8)
+        LK.box(f"probe thermometer tick {k}", (0.85 * r * math.sin(a_), -0.026, 0.85 * r * math.cos(a_)), (0.01, 0.003, 0.03),
+               _mat("dial red zone", "#D8432A", rough=0.4) if k >= 6 else _mat("dial tick", "#22252A", rough=0.5), bev=0.0, parent=face).rotation_euler = (0, -a_, 0)
+    nd = _E("probe thermometer needle pivot", parent=face, loc=(0, -0.03, 0))
+    LK.box("probe thermometer needle", (0, 0, 0.4 * r), (0.01, 0.004, 0.8 * r), _mat("needle red", "#C0221A", rough=0.4), bev=0.0, parent=nd)
+    _key(nd, "rotation_euler", [(0.0, Euler((0, RAD(120), 0))), (0.3, Euler((0, RAD(120), 0))), (0.72, Euler((0, RAD(-110), 0))), (1.0, Euler((0, RAD(-106), 0)))], s)
+    caused(s, nd)
+    readout(s, "probe thermometer reading", face, r, "170°F", 0.72, size=0.055)
+    LK.box("probe thermometer grip", (0.0, 0, 0), (0.04, 0.04, 0.06), _mat("grip black", "#1A1C1F", rough=0.6), bev=0.01, parent=gr)
+    LK.box("probe thermometer arm", tuple(dc * 0.5), (dc.length, 0.02, 0.02), _mat("dial case", "#B9BEC4", rough=0.25, metal=0.9), bev=0.004, parent=gr).rotation_euler = (0, 0, yc)
+    LK.cyl("probe thermometer probe", tuple(dc + Vector((0, 0, -r - PL / 2))), 0.008, PL, _mat("probe steel", "#9AA1A8", rough=0.3, metal=0.9), v=8, parent=gr)
+    hop(s, [(0.0, 0.0), (0.8, 0.0), (0.85, 0.19), (0.9, 0.2), (0.95, 0.0), (1.0, 0.0)])
+    s.handle(gr, [(0.0, UPP), (0.15, UPP), (0.3, DNP), (0.8, DNP), (0.85, UPP), (0.9, UPP), (0.95, UPP), (1.0, UPP)], side="R", back=None, under=-0.02, both=False, lead=0.5)
+    nm = ["test bench", "black test slab", "white concrete slab", "label", "black slab", "sunbeam", "desert shrub", "bench saguaro", "probe thermometer"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.5, "look", tuple(dc), 0.6), (0.62, "face", "surprised"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
-    s.happens("on a desert road he rakes a strip of fresh black asphalt while shafts of sunlight rain down: those that hit the black sink into it and it glows orange and shimmers with heat, those that hit the pale concrete lane bounce back up, and the big road thermometer's needle swings round to 170",
-              _meshes(rk), 0.05, 0.75, moves=[rk])
-    s.grips = tuple(s.grips) + ("rake shaft",)
+    s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.5, "look", face, 0.6), (0.7, "face", "surprised"), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
+    s.happens("on a test bench in the desert sun he pushes a big dial thermometer's probe into a slab of black asphalt beside a slab of white concrete: thick shafts of sunlight bounce straight off the white but sink into the black, which glows orange and shimmers, and the needle swings round to 170°F",
+              _meshes(gr) + [blk], 0.15, 0.75, moves=[gr])
+    s.grips = tuple(s.grips) + ("probe thermometer grip",)
     return s.done()
 
 
-# ======================================================================================================= shot 4
 def shot4():
     """a quiet suburban street at dawn, the road black and shimmering already. He works a spray wand on a hose from the
     sealer tank beside him: a jet of pale grey seal arcs out onto the road and the pale coat runs away from him along
@@ -487,9 +494,9 @@ def shot4():
     for k, u in enumerate((0.3, 0.62, 0.95)):
         s.model("shrub_02", u=u, depth=5.5, scale=0.8, name=f"yard shrub {k}")
     # the pale coat: an empty at its start edge, its length driven by the front of the jet
-    x0 = 0.35; xs = (x0 + 0.05, 5.5)
+    x0 = 0.35; xs = (x0 + 0.05, 1.05)
     pv = _E("pale seal coat", loc=tuple(rt * x0 + r0)); pv.rotation_euler = (0, 0, yc)
-    LK.box("pale seal coat slab", (0.5, 0, 0.012), (1.0, 0.9, 0.006), _mat("seal pale grey", "#B9B6AE", rough=0.75), bev=0.0, parent=pv)
+    LK.box("pale seal coat slab", (0.5, 0, 0.012), (1.0, 0.9, 0.006), _mat("seal pale grey", "#C9C6BE", rough=0.8), bev=0.0, parent=pv)
     T0, T1 = 0.15, 0.78
     def front(t):
         u = max(0.0, min(1.0, (t - s.T(T0)) / (s.T(T1) - s.T(T0))))
@@ -517,8 +524,12 @@ def shot4():
     hop(s, [(0.0, 0.0), (0.8, 0.0), (0.86, 0.16), (0.9, 0.17), (0.96, 0.0), (1.0, 0.0)])
     s.handle(wand, [(0.0, (0.35, 0.75, -0.3)), (T0 - 0.05, HOLD), (0.45, (0.45, 0.85, 0.05)), (T1, (0.45, 0.85, 0.2))] + [(t, (0.45, 0.85, 0.2)) for t in (0.8, 0.83, 0.86, 0.88, 0.9, 0.93, 0.96, 1.0)],
              side="R", back=None, both=False, lead=0.6)
-    jet = LK.cyl("seal jet", (0, 0, 0), 0.008, 1.0, _mat("seal jet grey", "#9D9A92", rough=0.3), v=8); jet.visible_shadow = False
+    jm = _mat("seal jet grey", "#BDB9B0", rough=0.25)
+    jet = LK.cyl("seal jet", (0, 0, 0), 0.022, 1.0, jm, v=10); jet.visible_shadow = False
     jet.rotation_mode = 'QUATERNION'
+    fan = []
+    for k, sp in enumerate((-0.18, 0.18)):
+        f_ = LK.cyl(f"seal jet spray {k}", (0, 0, 0), 0.01, 1.0, jm, v=8); f_.visible_shadow = False; f_.rotation_mode = 'QUATERNION'; fan.append((f_, sp))
     def tip_at(t):
         s.sc.frame_set(D._F(t)); bpy.context.view_layer.update(); return wand.matrix_world @ tip_l
     for f in range(1, s.NF + 1):
@@ -526,19 +537,26 @@ def shot4():
         d = b - a; jet.location = (a + b) / 2; jet.scale = (1, 1, max(0.01, d.length))
         jet.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
         for p in ("location", "scale", "rotation_quaternion"): jet.keyframe_insert(p, frame=f)
-    s.appear(jet, 0.0, show=False); s.appear(jet, T0); s.appear(jet, T1 + 0.02, show=False)
-    caused(s, jet)
+        for f_, sp in fan:
+            b2 = b + fh * sp; d2 = b2 - a
+            f_.location = (a + b2) / 2; f_.scale = (1, 1, max(0.01, d2.length)); f_.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d2.normalized())
+            for p in ("location", "scale", "rotation_quaternion"): f_.keyframe_insert(p, frame=f)
+    for o in [jet] + [f_ for f_, _ in fan]:
+        s.appear(o, 0.0, show=False); s.appear(o, T0); s.appear(o, T1 + 0.02, show=False)
+    caused(s, jet, *[f_ for f_, _ in fan])
     hose = LK.cyl("sealer hose", tuple((tq + Vector((0, 0, 0.3)) + Vector(s.hand_point("R", HOLD, 0.0))) / 2), 0.012, 0.6, _mat("hose black", "#202224", rough=0.7), v=8)
     hose.parent = wand; hose.matrix_parent_inverse = wand.matrix_world.inverted()
     hose.rotation_mode = 'QUATERNION'; hv = Vector(s.hand_point("R", HOLD, 0.0)) - (tq + Vector((0, 0, 0.3)))
     hose.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(hv.normalized()); hose.scale = (1, 1, hv.length / 0.6)
-    bq = s.at(0.78, 3.4)
-    board = band_sign(s, "cooler board", [("SEALED STREET", 0.07, 0.07), ("12°F COOLER", 0.11, -0.07)], Vector((bq.x, bq.y, 0.95)), yc, w=0.95, h=0.36)
-    s.appear(board, 0.0, show=False); s.appear(board, 0.72)
-    nm = ["black street", "kerb", "house", "yard shrub", "pale seal", "street steam", "sealer", "spray wand", "seal jet", "cooler board"]
+    # two road thermometers: over the black, and over the stretch he seals, whose needle drops as the coat goes under it
+    for nmx, xk, a1, txt, ta in (("black road thermometer", 1.3, 110, "170°F", 0.0), ("sealed road thermometer", 0.72, 78, "158°F", 0.62)):
+        q = rt * xk + fh * 2.4; c = Vector((q.x, q.y, 0.78))
+        dr = dial(s, nmx, c, yc, r=0.2, t0=0.0 if ta == 0.0 else 0.45, t1=0.01 if ta == 0.0 else 0.62, a0=110, a1=a1)
+        readout(s, nmx + " reading", dr, 0.2, txt, ta, size=0.06)
+    nm = ["black street", "kerb", "house", "yard shrub", "pale seal", "street steam", "sealer", "spray wand", "seal jet", "road thermometer"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.act([(0.02, "look", wand), (0.04, "face", "determined"), (0.3, "look", pv, 0.6), (0.74, "look", board, 0.6), (0.76, "face", "pleased"), (0.9, "look", "lens", 0.9)])
-    s.happens("on a quiet street at dawn he sprays a jet of pale grey seal from a hose wand and the pale coat runs away from him along the black road; where it lands the heat shimmer dies, and a board says 12°F cooler",
+    s.act([(0.02, "look", wand), (0.04, "face", "determined"), (0.3, "look", pv, 0.6), (0.64, "look", Vector((rt * 0.72 + fh * 2.4).to_tuple())), (0.66, "face", "pleased"), (0.9, "look", "lens", 0.9)])
+    s.happens("on a quiet street at dawn he sprays a thick jet of pale grey seal from a hose wand and the pale coat runs away from him along the black road; where it lands the heat shimmer dies, and the road thermometer over it drops from 170 to 158 while the one over the black road stays at 170",
               _meshes(wand) + [jet] + _meshes(pv), T0, T1, moves=[wand])
     s.grips = tuple(s.grips) + ("spray wand grip",)
     return s.done()
@@ -548,9 +566,9 @@ def shot4():
 def shot5():
     """noon at a bus stop on the pale sealed street: the road is bright in the glare. He holds up a sunshade umbrella,
     but the sunlight comes down onto the pale road and bounces straight back UP at him and at the old man waiting under
-    the shelter; he hops from foot to foot. On the stop's pole a board: STREET 150°F"""
+    the shelter; the ice cream in his hand melts and drips sizzling onto the road; he hops from foot to foot. On the stop's pole a board: STREET 150°F"""
     s = D.Shot(globals(), "bus_stop_glare_noon")
-    s.sky("noon", sun_az=-150)
+    s.sky("noon", sun_az=-20)
     s.ground("gravel", area=(-14, 14, -6, 40))
     s.hero(u=0.26, height=0.3, face_v=0.38, cam_h=0.72, yaw=28)
     rt, fh, yc = basis(s)
@@ -580,30 +598,42 @@ def shot5():
     gb.inputs["Emission Color"].default_value = (1.0, 0.96, 0.85, 1)
     for t, v in ((0.0, 0.2), (0.15, 0.2), (0.35, 2.5), (1.0, 3.0)):
         gb.inputs["Emission Strength"].default_value = v; gb.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t)))
-    for nmx, c in (("glare up light", Vector((0, 0, 0)) - fh * 0.25), ("glare up light man", mq - fh * 0.2)):
-        s.glow((c.x, c.y, 0.06), power=35.0, col=(1.0, 0.95, 0.8), keys=[(0.0, 0.1), (0.15, 0.1), (0.35, 1.0), (1.0, 1.1)], r=0.3, name=nmx)
+    pass
     for k, c in enumerate((Vector((0, 0, 0)) - fh * 0.2 + rt * 0.25, mq - fh * 0.1)):
         FX.steam(base=(c.x, c.y, 0.0), w=0.9, h=1.0, dens=0.7, col=(0.97, 0.95, 0.9), seed=12.0 + k, name=f"road steam shimmer {k}",
                  keys=[(0.0, 0.2), (s.T(0.2), 0.2), (s.T(0.5), 1.0), (s.T(1.0), 1.0)])
-    # his sunshade, held high: it shades him from the sky, not from the road
-    UPP = (0.2, 0.85, 0.45)
-    um = _E("sunshade umbrella", loc=tuple(s.hand_point("R", UPP, 0.0)))
-    LK.cyl("sunshade pole", (0, 0, 0.33), 0.008, 0.66, _mat("pole black", "#202326", rough=0.4), v=8, parent=um)
-    LK.sph("sunshade canopy", (0, 0, 0.66), 0.2, _mat("canopy red", "#C8372D", rough=0.6), scale=(1.0, 1.0, 0.4), parent=um, seg=24, ring=12)
-    LK.sph("sunshade tip", (0, 0, 0.745), 0.012, _mat("pole black", "#202326", rough=0.4), parent=um, seg=8, ring=6)
+    # an ice-cream cone in his hand: in the glare it melts and drips, and each drip sizzles on the road
+    OUTP = (0.5, 0.85, 0.0)
+    cone = _E("ice cream cone", loc=tuple(s.hand_point("R", OUTP, 0.0)))
+    LK.sph("ice cream cone wafer", (0, 0, 0.04), 0.04, _mat("wafer tan", "#C98B47", rough=0.7), scale=(1.0, 1.0, 2.0), parent=cone, seg=16, ring=10)
+    scoop = LK.sph("ice cream scoop", (0, 0, 0.13), 0.055, _mat("ice cream pink", "#F3A6B8", rough=0.5), parent=cone, seg=20, ring=12)
+    _key(scoop, "scale", [(0.0, Vector((1, 1, 1))), (0.2, Vector((1, 1, 1))), (0.8, Vector((0.6, 0.6, 0.35))), (1.0, Vector((0.55, 0.55, 0.3)))], s)
+    caused(s, scoop)
     # the hot-foot hop: he cannot stand still on it
     ks = [(0.0, 0.0)]
     for k in range(3):
         t = 0.2 + 0.2 * k; ks += [(t, 0.0), (t + 0.05, 0.16), (t + 0.08, 0.17), (t + 0.13, 0.0)]
     ks += [(1.0, 0.0)]
     hop(s, ks)
-    s.handle(um, [(0.0, UPP)] + [(t, UPP) for t, _ in ks[1:]], side="R", back=None, both=False, lead=0.6)
-    nm = ["sealed street", "bus shelter", "old man", "street temperature", "glare", "sunshade", "house", "stop saguaro", "verge shrub"]
+    s.handle(cone, [(0.0, OUTP)] + [(t, OUTP) for t, _ in ks[1:]], side="R", back=None, both=False, lead=0.6)
+    pink = _mat("ice cream pink", "#F3A6B8", rough=0.5)
+    for k, t0 in enumerate((0.3, 0.46, 0.62, 0.76)):
+        s.sc.frame_set(D._F(s.T(t0))); bpy.context.view_layer.update()
+        p = scoop.matrix_world.translation + rt * 0.05 - Vector((0, 0, 0.05))
+        g = Vector((p.x, p.y, 0.005))
+        dr = LK.sph(f"ice cream drip {k}", tuple(p), 0.015, pink, scale=(1, 1, 1.4), seg=10, ring=8)
+        s.appear(dr, 0.0, show=False); s.appear(dr, t0); t1 = t0 + 0.05
+        s.fall(dr, p, g, t0, t1); s.appear(dr, t1, show=False)
+        pu = LK.sph(f"ice cream puddle {k}", (g.x + 0.02 * k, g.y, 0.002), 0.045 + 0.01 * k, pink, scale=(1.0, 1.0, 0.12), seg=20, ring=8)
+        s.appear(pu, 0.0, show=False); s.appear(pu, t1)
+        FX.steam(base=(g.x, g.y, 0.0), w=0.25, h=0.5, dens=6.0, col=(0.95, 0.94, 0.93), seed=40.0 + k, name=f"drip sizzle steam {k}",
+                 keys=[(0.0, 0.0), (s.T(t1 - 0.01), 0.0), (s.T(t1 + 0.03), 1.0), (s.T(min(1.0, t1 + 0.2)), 0.2), (s.T(1.0), 0.1)])
+    nm = ["sealed street", "bus shelter", "old man", "street temperature", "glare", "ice cream", "house", "stop saguaro", "verge shrub", "drip sizzle", "road steam"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.act([(0.02, "look", "lens", 0.5), (0.04, "face", "worried"), (0.2, "look", Vector((0.3, 0.6, 0.0)), 0.5), (0.22, "face", "alarmed"), (0.55, "look", man, 0.6),
            (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
-    s.happens("at a noon bus stop on the pale sealed street he holds up a red sunshade, but the pale road under him glares white and throws the sun straight back up into him and into the old man waiting in the shelter, and he hops from foot to foot on the hot ground",
-              [man], 0.15, 0.9)
+    s.happens("at a noon bus stop on the pale sealed street the road glares up into him and the old man waiting in the shelter: the ice-cream cone in his hand melts and drips, each drip sizzling on the road, and he hops from foot to foot on the hot ground",
+              [scoop], 0.2, 0.9, moves=[cone])
     return s.done()
 
 
