@@ -26262,13 +26262,41 @@
       "ts": "2026-12-10T02:20:02.945444+00:00"
     },
     "clip-20261210-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/VainSweetTubersMrDestructoid-KYWQuYucmOAfzU0g",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/uVGItuBSLZ0",
       "title": "Ishowspeed Is Traumatized After This Moment",
       "kind": "twitch_clip",
-      "ts": "2026-12-10T02:26:15.041589+00:00",
+      "ts": "2026-12-10T02:26:23.652005+00:00",
+      "uploaded_at": "2026-12-10T02:26:23.652021+00:00",
+      "publish_at": "2026-12-10T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261210-ishowspeed-is-traumatized-after-this-moment-cae737f7",
+        "tiktok": "queued for 2026-12-10T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/VainSweetTubersMrDestructoid-KYWQuYucmOAfzU0g",
+      "streamer": "ishowspeed",
+      "series": "chaos",
+      "hook": "Speed is traumatized \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2424,
+      "banger": 0.62,
+      "cut": {
+        "start": 0.0,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "clip-20261210-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/rayasianboy/clip/BillowingOriginalJayLitty-sqIvky6LTuIb2AW-",
+      "story_key": null,
+      "streamer": "rayasianboy",
+      "title": "Rayasianboy Gets Slammed By Bilzo And The Crowd Goes Wild",
+      "kind": "twitch_clip",
+      "ts": "2026-12-10T02:30:55.879109+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
