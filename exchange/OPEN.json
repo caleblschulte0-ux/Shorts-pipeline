@@ -1,7 +1,7 @@
 {
  "schema": "shorts-exchange-index/v1",
- "updated": "2026-12-10T12:20:29Z",
- "open_total": 92,
+ "updated": "2026-12-10T12:23:02Z",
+ "open_total": 91,
  "mailboxes": {
   "reviews": {
    "open": 0,
@@ -12,7 +12,7 @@
    "index": "exchange/asks/OPEN.json"
   },
   "rewrites": {
-   "open": 90,
+   "open": 89,
    "index": "exchange/rewrites/OPEN.json"
   }
  },
