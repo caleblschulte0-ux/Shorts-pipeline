@@ -222,17 +222,36 @@ def gh_dispatch(wf: str, inputs: dict) -> None:
     _gh(*args)
 
 
-def other_clock_alive(own_run_id: str) -> bool:
-    """Another clock run queued or running? Then this one must not spawn."""
+#: A clock run older than this is WEDGED, not alive (2026-12-07: one sat
+#: "queued" for two days with no job ever starting, and every tick after it
+#: saw it and refused to spawn; Baller Bro's afternoon top-up never fired
+#: and 12-09 posted two videos). A live tick sleeps at most TICK_MIN.
+WEDGED_MIN = 60
+
+
+def other_clock_alive(own_run_id: str, now: datetime | None = None) -> bool:
+    """Another clock run queued or running, and young enough to be real?
+    Then this one must not spawn."""
+    now = now or datetime.now(timezone.utc)
     for status in ("in_progress", "queued", "waiting", "requested"):
         try:
             raw = _gh("run", "list", "--workflow", SELF, "--status", status,
-                      "--limit", "10", "--json", "databaseId")
+                      "--limit", "10", "--json", "databaseId,createdAt")
         except RuntimeError:
             continue
         for r in json.loads(raw or "[]"):
-            if str(r.get("databaseId")) != str(own_run_id):
+            if str(r.get("databaseId")) == str(own_run_id):
+                continue
+            try:
+                born = datetime.fromisoformat(
+                    str(r.get("createdAt")).replace("Z", "+00:00"))
+            except ValueError:
                 return True
+            if now - born > timedelta(minutes=WEDGED_MIN):
+                print(f"[clock] run {r.get('databaseId')} has sat {status} "
+                      f"since {r.get('createdAt')} — wedged, ignored")
+                continue
+            return True
     return False
 
 

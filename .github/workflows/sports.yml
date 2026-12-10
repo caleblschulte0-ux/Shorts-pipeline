@@ -175,7 +175,7 @@ jobs:
           bash scripts/ci_commit_state.sh \
             "sports: $(date -u +%Y-%m-%d) posted log + verdicts [skip ci]" \
             state/posted_log.json state/showrunner_verdicts.jsonl sports_report.json \
-            state/sports_refused.json state/sports_kinds.json \
+            state/sports_refused.json state/sports_kinds.json state/sports_pool.json \
             exchange/reviews exchange/OPEN.json
 
       # When discovery finds nothing, say which route still answers this
