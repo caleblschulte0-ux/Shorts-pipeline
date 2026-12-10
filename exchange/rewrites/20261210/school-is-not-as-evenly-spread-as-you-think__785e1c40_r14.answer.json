@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r14",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-10T12:22:31.021Z",
+  "title": "School Grew At Both Ends While India Dominates The Middle",
+  "hook": "School spread to more ages, but India packed the middle.",
+  "closing": "Longer schooling shapes who gets skills, opportunities, and a fair start.",
+  "question": "Which level changed your life most?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school reached about 780 million pupils, nearly doubling since the seventies. That wider base feeds every level above it."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India alone has about 133 million secondary students, more than any country. That makes one nation unusually powerful in education's middle."
+    },
+    {
+      "topic": "Tertiary School",
+      "say": "Tertiary enrollment reached 43.6 percent, quadrupling since the seventies. The expansion did not stop after secondary school."
+    },
+    {
+      "topic": "Youth School Literacy",
+      "say": "Youth literacy reached 93.1 percent, rising from roughly three in four. Wider schooling now leaves far fewer young people behind."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary enrollment reached 60.9 percent, up from under one in six. School now starts earlier as well as lasting longer."
+    }
+  ]
+}
