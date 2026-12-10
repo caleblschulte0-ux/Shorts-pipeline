@@ -1,11 +1,544 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "format": "sports_moment",
  "want": 6,
  "dry_run": false,
- "slots": [],
- "already_today": 2,
- "pool": 0,
- "already_posted": 0,
- "refused_before": 0
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "Haywood tells how LeBron came back to the plane visibly shaken after meeting a young fan with cancer.",
+   "post_title": "Brendan Haywood recalls how LeBron was visibly shaken after meeting a young fan with cancer:\u201cHe comes back on the plane, and he looks visibly shaken. I\u2019m like, \u2018You good?\u2019 He said, \u2018Man, that kid had ",
+   "upvotes": 9647,
+   "url": "https://streamable.com/qxojdf",
+   "topic": "https://www.reddit.com/r/nba/comments/1yg4iwb/brendan_haywood_recalls_how_lebron_was_visibly",
+   "title": "LeBron James Comes Back On The Plane Visibly Shaken After Meeting One Young Fan",
+   "hook": "LeBron walks to the gate in the cold \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "small moving subject \u2014 whole frame is safest \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "small moving subject \u2014 whole frame is safest \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.022,
+      0.0,
+      0.034,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "crop": [
+      540,
+      720,
+      360,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "LeBron James@41.01"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=41.04s of 63.92s (~2.2s frozen)",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=41.04s of 63.92s (~2.2s frozen)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Joe Burrow",
+   "why": "Burrow laughs off Chris Jones calling him 'Burrowhead' and admits they brought it on themselves.",
+   "post_title": "[Highlight] Joe Burrow was told about Chris Jones calling him \u201cBurrowhead\u201d on Thursday night: \u201cWe brought that one on ourselves, so it\u2019s okay.\u201d",
+   "upvotes": 993,
+   "url": "https://www.reddit.com/r/nfl/comments/1yh1p2h/highlight_joe_burrow_was_told_about_chris_jones/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yh1p2h/highlight_joe_burrow_was_told_about_chris_jones",
+   "title": "Joe Burrow Reacts To Chris Jones Calling Him 'Burrowhead' And Owns It",
+   "hook": "Joe Burrow hears about 'Burrowhead' \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@21.57"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 16.57,
+       "reason": "the framer: Joe Burrow in the beanie, face in columns 4-5, with his shoulders and the mic. The TNF Nightcap inset in columns 6-9 is left out.",
+       "crop": [
+        230,
+        308,
+        172,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.57,
+       "t1": 23.53,
+       "reason": "the framer: Burrow speaking at the mic, face and beanie in columns 4-5, with his shoulders in 3-5. The sides are only backdrop.",
+       "crop": [
+        230,
+        308,
+        172,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.148
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Chris Jones Chiefs@1.77",
+     "Chris Jones@6.17",
+     "Arrowhead Stadium@10.47",
+     "Joe Burrow@14.31"
+    ],
+    "cut_in_s": 18.54,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The hook is a real Burrow presser, but most of the clip cuts away to an unrelated game montage (including a Jets QB), so his 'we brought that on ourselves' answer is never seen landing."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "nba",
+   "who": "Victor Wembanyama",
+   "why": "A rival coach says Wemby has the runway to be the best player ever.",
+   "post_title": "Memphis Grizzlies coach Tuomas Lisalo on Wemby \"Generational talent is not the right word, he has the runway to be the best player ever.\"",
+   "upvotes": 1537,
+   "url": "https://streamable.com/y7g18y",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygy7w1/memphis_grizzlies_coach_tuomas_lisalo_on_wemby",
+   "title": "Victor Wembanyama Has Every NBA Coach Stumped, Says Grizzlies' Lisalo",
+   "hook": "Coach says no one has found an answer for Wemby",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 23.93,
+       "reason": "the framer: The coach is speaking alone at the podium. His whole face is in columns 4-5, and his shoulders and torso run across columns 3-6.",
+       "crop": [
+        536,
+        716,
+        372,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "NBA head coaches@3.65",
+     "Victor Wembanyama@8.99"
+    ],
+    "cut_in_s": 11.04,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A flat 30-second press-conference talking head with an unrelated Spurs bench clip spliced in at 2.5s. Wembanyama himself never appears, so the claim is told and never shown."
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/hJTlJs7oOmc",
+   "ok": true,
+   "publish_at": "2026-12-10T02:30:00Z",
+   "seconds": 1351,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-victor-wembanyama-has-every-nba-coach-stumped-sa-5136c0b2",
+    "tiktok": "queued for 2026-12-10T02:30:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Isiah Stewart",
+   "why": "Stewart goes right at ref Tony Brothers and gets ejected on the spot.",
+   "post_title": "[Highlight] Isiah Stewart is ejected after going at Tony Brothers",
+   "upvotes": 4495,
+   "url": "https://streamable.com/c1adwk",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygi64f/highlight_isiah_stewart_is_ejected_after_going_at",
+   "title": "Isiah Stewart Gets Ejected After Going Straight At Tony Brothers",
+   "hook": "Isiah Stewart goes at Tony Brothers \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 12.42,
+       "reason": "the framer: Referee #25 (cols 2-3), Wembanyama (1-2) and Stewart #28 (5-7) are too far apart for a tall crop, so the shot stays uncropped. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 12.42,
+       "t1": 17.08,
+       "reason": "the framer: The referee (cols 3-4) stands beside the Spurs players, with Castle #5 at cols 6-7. The crop keeps the ref's face and the group.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The confrontation is barely shown: Stewart gestures in a tiny letterboxed strip, then the crop leaves him for an ad board and the ref's stare, so 'things escalate fast' never lands."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
+  },
+  {
+   "sub": "nba",
+   "who": "Kevin Harlan",
+   "why": "The famous announcer makes chicken noises as the crowd waits on free chicken.",
+   "post_title": "[Highlight] Kevin Harlan makes chicken noises as he gets exciting for the Memphis crowd getting free chicken after Harrison Barnes missed both free throws",
+   "upvotes": 1244,
+   "url": "https://streamable.com/636w7x",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygu60h/highlight_kevin_harlan_makes_chicken_noises_as_he",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Dana White",
+   "why": "Dana gets humbled by Eddie Hearn and walks out mid-interview.",
+   "post_title": "Dana humbled by Hearn, dips out mid interview.",
+   "upvotes": 819,
+   "url": "https://x.com/HappyPunch/status/2130754566186782811?s=20",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "baseball",
+   "who": "Amir Garrett",
+   "why": "A pitcher throws batting practice to his wife during the lockout, and the clip doesn't say what happens.",
+   "post_title": "Amir Garrett stays sharp in lockout by throwing BP to his wife. Nothing goes wrong at all",
+   "upvotes": 3078,
+   "url": "https://www.reddit.com/r/baseball/comments/1ygq32v/amir_garrett_stays_sharp_in_lockout_by_throwing/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ygq32v/amir_garrett_stays_sharp_in_lockout_by_throwing",
+   "title": "Amir Garrett Throws BP To His Wife In The Lockout And It Goes Sideways",
+   "hook": "Amir Garrett throws BP to his wife \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@13.56"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The footage is real and on topic, but the batter is tiny in the background and the swing that makes it 'go sideways' never clearly lands, so the payoff is talk instead of the moment."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The footage is real and on topic, but the batter is tiny in the background and the swing that makes it 'go sideways' never clearly lands, so the payoff is talk instead of the moment.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The footage is real and on topic, but the batter is tiny in the background and the swing that makes it 'go sideways' never clearly lands, so the payoff is talk instead of the moment."
+  },
+  {
+   "sub": "soccer",
+   "who": "Cristiano Ronaldo",
+   "why": "Ronaldo reacts when a teammate scores and then apologises to him.",
+   "post_title": "Cristiano Ronaldo\u2019s reaction after his teammate scored and apologised to him during their win against Al Gharafa.",
+   "upvotes": 7045,
+   "url": "https://www.reddit.com/r/soccer/comments/1ygnle9/cristiano_ronaldos_reaction_after_his_teammate/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ygnle9/cristiano_ronaldos_reaction_after_his_teammate",
+   "skipped": "no sound: the post has no audio track"
+  },
+  {
+   "sub": "baseball",
+   "who": "Don Zimmer",
+   "why": "A 72-year-old Zimmer charges at Pedro Martinez.",
+   "post_title": "[Highlight] 72 year old Don Zimmer charges at Pedro Martinez",
+   "upvotes": 4441,
+   "url": "https://www.reddit.com/r/baseball/comments/1yg1kk8/highlight_72_year_old_don_zimmer_charges_at_pedro/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yg1kk8/highlight_72_year_old_don_zimmer_charges_at_pedro",
+   "title": "Don Zimmer, 72, Goes At Pedro Martinez And Gets Thrown Down",
+   "hook": "Zimmer, 72, goes at Pedro Martinez \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@16.67"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 6.23,
+       "reason": "the framer: Brawl spread across the field: the player in white no. 34, the 24 player and the red-jacketed coaches in columns 4-8, so a tall crop would cut the confrontation. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 6.23,
+       "t1": 9.87,
+       "reason": "the framer: Crowd scrum in the dugout; faces in caps and the red-hoodie coach cluster in columns 5-8.",
+       "crop": [
+        202,
+        360,
+        236,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.87,
+       "t1": 20.87,
+       "reason": "the framer: Close-up of the bald older man (Zimmer) with his face in columns 2-5, plus the NY logo and the cap beside him.",
+       "crop": [
+        202,
+        360,
+        92,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.87,
+       "t1": 30.17,
+       "reason": "the framer: Pedro Martinez, centered in a red jacket and Red Sox jersey, face at columns 5-6.",
+       "crop": [
+        202,
+        360,
+        188,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.14,
+       0.685
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A famous moment with a strong line, but the crop never shows Zimmer charging or going down, so the payoff happens off-screen."
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The moment is real and the line is clear, but the edit opens on the aftermath, punches into unreadable low-res smears (mid3), and ends on Ortiz walking away, so the throw-down never lands cleanly."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment is real and the line is clear, but the edit opens on the aftermath, punches into unreadable low-res smears (mid3), and ends on Ortiz walking away, so the throw-down never lands cleanly.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is real and the line is clear, but the edit opens on the aftermath, punches into unreadable low-res smears (mid3), and ends on Ortiz walking away, so the throw-down never lands cleanly."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins tells Bryce Young and Devin Lloyd 'We'll see you in the playoffs' after the game.",
+   "post_title": "[Highlight] Victorious Vikings QB Kirk Cousins greets Bryce Young and Devin Lloyd after the game: \u201cWe'll see you in the playoffs.\u201d",
+   "upvotes": 566,
+   "url": "https://www.reddit.com/r/nfl/comments/1ygboz3/highlight_victorious_vikings_qb_kirk_cousins/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ygboz3/highlight_victorious_vikings_qb_kirk_cousins",
+   "title": "Kirk Cousins Tells Bryce Young and Devin Lloyd \"See You in the Playoffs\" After the Game",
+   "hook": "Kirk Cousins to Bryce Young: see you in the playoffs",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "baseball",
+   "who": "Kyle Farnsworth",
+   "why": "Tensions boil over after a hit to Carlos Guillen's helmet, and Farnsworth tackles an opponent.",
+   "post_title": "Tensions finally boil over after Carlos Guillen gets hit in the helmet so Kyle Farnsworth tackles an opponent (2005)",
+   "upvotes": 660,
+   "url": "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen",
+   "title": "Kyle Farnsworth Tackles An Opponent After Carlos Guillen Gets Hit In The Helmet",
+   "hook": "Guillen gets hit in the helmet \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@37.11"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook opens on garbled overlapping captions."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook opens on garbled overlapping captions.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook opens on garbled overlapping captions."
+  }
+ ],
+ "already_today": 0,
+ "pool": 202,
+ "already_posted": 6,
+ "refused_before": 4,
+ "shipped": 1
 }

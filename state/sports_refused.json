@@ -127,6 +127,10 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK:"
  },
+ "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
   "why": "too short: the post runs 12.1s (< 15s)"
@@ -200,8 +204,16 @@
   "why": "showrunner_block: showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real"
  },
  "https://www.reddit.com/r/baseball/comments/1yg1kk8/highlight_72_year_old_don_zimmer_charges_at_pedro": {
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The moment is real and the line is clear, but the edit opens on the aftermath, punches into unreadable low-res smears (mid3)"
+ },
+ "https://www.reddit.com/r/baseball/comments/1ygq32v/amir_garrett_stays_sharp_in_lockout_by_throwing": {
   "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A real, famous moment, but the clip opens on the aftermath and crops the actual takedown into a blurry close-up where Zimmer"
+  "why": "showrunner_block: showrunner BLOCK: The footage is real and on topic, but the batter is tiny in the background and the swing that makes it 'go sideways' never c"
+ },
+ "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook open"
  },
  "https://www.reddit.com/r/hockey/comments/1xse0o6/celebrini_showing_off_his_soccer_moves": {
   "n": 2,
@@ -448,12 +460,16 @@
   "why": "no sound: the post has no audio track"
  },
  "https://www.reddit.com/r/nba/comments/1yg4iwb/brendan_haywood_recalls_how_lebron_was_visibly": {
-  "n": 1,
+  "n": 2,
   "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/nba/comments/1ygj8jv/victor_wembanyama_breaks_down_his_highlight_this": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1ygu60h/highlight_kevin_harlan_makes_chicken_noises_as_he": {
+  "n": 1,
+  "why": "download failed"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -754,6 +770,10 @@
  "https://www.reddit.com/r/soccer/comments/1yfhjc7/lionel_messi_on_how_the_death_of_his_father": {
   "n": 2,
   "why": "not English (English p=0.01, 55% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ygnle9/cristiano_ronaldos_reaction_after_his_teammate": {
+  "n": 2,
+  "why": "no sound: the post has no audio track"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
