@@ -1,0 +1,64 @@
+{
+ "retell": "Alaska's clear mountain rivers are turning rust-orange because warming thaws the frozen riverbanks, which slump in and expose iron-rich rock that rusts in the air, and the rusty water drives the fish out and flows toward villages that drink it.",
+ "twist": "The orange isn't pollution from a mine or a spill. It's rust: thawing ground exposes buried iron rock that rusts like a nail left in the rain.",
+ "payoff": "Yes. The title asks why the rivers are turning orange, and line 4 answers it with a concrete image (rusting iron, like a nail in the rain). Line 5 then explains line 2's empty fish trap (the rust drove the fish out) and raises the stakes to people's drinking water before the comment question.",
+ "chain": "Mostly a chain. Line 2 is a mystery set up from line 1 (the river changed, the fish are gone). Line 3 opens the explanation rather than following from line 2 by 'so' or 'but', but it answers line 2's question, so it isn't just another fact. Line 4 follows from line 3 (the slumping uncovers the rock). Line 5 follows from line 4 (the rusty water drove the fish out) and closes line 2's thread. No line is 'and here's another fact'.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "One mountain river split down the middle: the left half is clear water over grey stones, the right half is the same bend running bright orange.",
+  "A scientist in waders on an orange riverbank lifts a dripping wire fish trap, which is visibly empty, with orange water pouring through its mesh.",
+  "A cutaway of a riverbank: white ice-laced frozen ground under the grass softens and drips, then a whole slab of bank slumps into the river in a brown splash.",
+  "The slumped bank shows a cutaway of dark rock flecked with iron. Where water and air touch it, rust blooms orange and bleeds into the current, with a rusty nail lying on a rock beside it for comparison.",
+  "Fish turn and swim upstream away from an orange plume. Downstream, the orange river curves past a small village of houses, where a person at the water's edge holds a cup of it."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Park scientist Jon O'Donnell, and the villages downstream",
+  "what": "Clear mountain rivers turned bright orange, and the fish left them",
+  "when": "Noticed in 2018, happening now",
+  "where": "Alaska's Arctic mountain rivers",
+  "why": "Warming thaws the frozen riverbanks, which collapse and expose iron-rich rock. The rock rusts, the rust drives out the fish and reaches drinking water."
+ },
+ "learned": "When the Arctic's frozen ground thaws, it can expose buried iron rock that rusts and turns whole rivers orange, enough to drive out the fish.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "There is no number or scale anywhere: nothing says how many rivers have turned or how fast. Something like 'more than seventy rivers' would make the threat feel big and give 'learned' its number.",
+  "'Villages that drink it' is the biggest stake but it's only stated in passing. One concrete detail (which village, or whether the water is already unsafe) would hit harder.",
+  "Line 3 says 'banks' twice ('along the banks ... whole banks slump'), which reads a little clunky aloud. It's minor, not stiff."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": []
+  }
+ ],
+ "key": "a54c1f2d2c0b5289"
+}
