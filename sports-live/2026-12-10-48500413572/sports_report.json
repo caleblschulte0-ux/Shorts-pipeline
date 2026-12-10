@@ -1,0 +1,199 @@
+{
+ "date": "2026-12-10",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Justin Tucker's",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Justin Tucker's 49-yd FG is wide right for his first miss on the night",
+   "upvotes": 7979,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycdqti/highlight_justin_tuckers_49yd_fg_is_wide_right",
+   "title": "Justin Tucker'S: Justin Tucker Misses Wide Right In His Chiefs Debut With The Lead On The Line",
+   "hook": "Tucker misses in his Chiefs debut \ud83d\ude2c",
+   "ledger": {
+    "moves": [
+     "zoom@11.6"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 6.1,
+       "reason": "the framer: Field goal formation spans columns 2-7: the line, with the holder and kicker below it at columns 3-5. A tall crop would cut off the play. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 6.1,
+       "t1": 12.9,
+       "reason": "the framer: Wide shot of the uprights and the crowd behind them. The goalposts run from column 3 to column 7, which is too wide for a tall crop. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 12.9,
+       "t1": 15.0,
+       "reason": "the framer: Close-up of the Chiefs kicker's whole face and helmet in columns 4-7. The blurred player at the left edge isn't needed.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.491,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The real moment is here (setup, kick, crowd groan, dejected Tucker), but our line is stamped on top of the broadcast scorebug for the whole clip and the ball actually missing is never clearly seen."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/j-f2F4GAh1Y",
+   "ok": true,
+   "publish_at": "2026-12-10T16:30:00Z",
+   "seconds": 272,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-justin-tucker-s-justin-tucker-misses-wide-right--af40a840",
+    "tiktok": "queued for 2026-12-10T16:30:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "",
+   "why": "most upvoted",
+   "post_title": "[Highlight] JJ McCarthy throws bad interception but Greenlaw fumbles it back to the Giants",
+   "upvotes": 3373,
+   "url": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yeh0b8/highlight_jj_mccarthy_throws_bad_interception_but",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "Shedeur Sanders",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Shedeur Sanders high-stepping on the scramble",
+   "upvotes": 2811,
+   "url": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yei248/highlight_shedeur_sanders_highstepping_on_the",
+   "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
+   "hook": "Shedeur high-steps on the scramble \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.67,
+       "reason": "the framer: Shedeur in the orange helmet and brown jersey running with the ball, in columns 4-6.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.67,
+       "t1": 7.3,
+       "reason": "the framer: Close-up of Shedeur's face and helmet in columns 5-6, with the official behind him in column 7.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.3,
+       "t1": 21.7,
+       "reason": "the framer: Shedeur, number 2, running in columns 3-4. The Bengals defender chasing him is in column 1, which is too far to keep in the crop.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 87,
+     "reason": "showrunner BLOCK: The clip shows and lands exactly what the line promises: a clean scramble, then a tight slow-motion high-step at the end. Our line collides with the replay scorebug at about 13s."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/PajYZ3dPYRA",
+   "ok": true,
+   "publish_at": "2026-12-10T19:00:00Z",
+   "seconds": 373,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-shedeur-sanders-high-steps-on-the-run-and-the-bo-e93c26b7",
+    "tiktok": "queued for 2026-12-10T19:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 30,
+ "already_posted": 5,
+ "refused_before": 4,
+ "shipped": 2
+}
