@@ -26218,13 +26218,57 @@
       "replay_count": 0
     },
     "clip-20261210-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-fc9ae294389bedcb",
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/dYoTKm3AdxE",
       "title": "Jynxzi friend finds a vape in his pocket in Vegas",
       "kind": "story",
-      "ts": "2026-12-10T02:19:05.480331+00:00",
+      "ts": "2026-12-10T02:19:16.066462+00:00",
+      "uploaded_at": "2026-12-10T02:19:16.066477+00:00",
+      "publish_at": "2026-12-10T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261210-jynxzi-friend-finds-a-vape-in-his-pocket-in-vega-32003ce1",
+        "tiktok": "queued for 2026-12-10T17:00:00Z"
+      },
+      "story_key": "story-fc9ae294389bedcb",
+      "member_keys": [
+        "vodmine://2949384961/1212-1452",
+        "https://www.twitch.tv/jynxzi/clip/FancyDeafGrassFeelsBadMan-q5T4GL2G5W-61iY6"
+      ],
+      "streamer": "jynxzi",
+      "who": [
+        "jynxzi"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 2,
+      "story_structure": "chronological",
+      "duration_s": 25.9,
+      "narrative_score": 0,
+      "narrative_summary": "On Jynxzi's Las Vegas IRL stream, a pocket check turns up a vape, and the man whose pocket it was in says Ron planted it and that it has been going on for six years.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-busyevilllamabudblast-2iufekcus4wmfbeu": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BusyEvilLlamaBudBlast-2Iufekcus4wmFbEu",
+      "streamer": "jynxzi",
+      "title": "editors blur that",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Xbox menu browsing, no clear event)",
+      "ts": "2026-12-10T02:20:02.945444+00:00"
+    },
+    "clip-20261210-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/VainSweetTubersMrDestructoid-KYWQuYucmOAfzU0g",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Is Traumatized After This Moment",
+      "kind": "twitch_clip",
+      "ts": "2026-12-10T02:26:15.041589+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
