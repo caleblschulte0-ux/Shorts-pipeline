@@ -202,12 +202,35 @@ def follow_key(key, data, f0, f1):
         aim = p + Vector((0, 0, 0.7)); key.rotation_euler = (aim - loc).to_track_quat('-Z', 'Y').to_euler(); key.keyframe_insert("rotation_euler", frame=f)
 
 
+def gpu(sc):
+    """CYCLES_DEVICE=OPTIX|CUDA renders on the graphics card (caaleb's PC, 2026-12-10); unset or no card stays CPU."""
+    want = os.environ.get('CYCLES_DEVICE', '').upper()
+    if want not in ('OPTIX', 'CUDA', 'HIP', 'METAL', 'ONEAPI'): return False
+    import bpy
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for kind in (want, 'CUDA'):
+        try:
+            prefs.compute_device_type = kind; prefs.get_devices()
+        except Exception:
+            continue
+        cards = [d for d in prefs.devices if d.type == kind]
+        if not cards: continue
+        for d in prefs.devices: d.use = d.type == kind
+        sc.cycles.device = 'GPU'
+        print("GPU", kind, [d.name for d in cards], flush=True); return True
+    print("GPU", want, "asked for, none found: rendering on the CPU", flush=True); return False
+
+
 def render_settings(sc, spp=24, pct=60, out=None):
     sc.render.engine = 'CYCLES'; cy = sc.cycles
     cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.05
     cy.use_denoising = True; cy.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; cy.seed = 7; cy.use_animated_seed = False
     cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 3; cy.transparent_max_bounces = 16; cy.caustics_reflective = False; cy.caustics_refractive = False
     cy.filter_width = 1.05
+    gpu(sc)
+    if os.environ.get('HQ'):   # the PC's graphics card makes the finer settings affordable (data3d_ship.yml where=pc)
+        cy.adaptive_threshold = 0.01; cy.max_bounces = 12; cy.diffuse_bounces = 4; cy.glossy_bounces = 6
+        cy.volume_bounces = 2; cy.transmission_bounces = 8
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = pct; sc.render.fps = FPS
     sc.render.film_transparent = False

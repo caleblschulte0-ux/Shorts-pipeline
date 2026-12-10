@@ -130,6 +130,28 @@ PROP_DEPTH = 0.015     # metres: a prop resting on another grazes it; one passin
 PROP_GRACE = 1         # sampled frames: one sampled frame is a contact, two is a thing going through a thing
 
 
+def _shrunk(ws, d=PROP_DEPTH):
+    """the mesh pulled in by d on every side (about its own box centre), so a thing RESTING on another (a cup on a
+    table, still water against a tub's wall) no longer touches it, and one passing through it still does."""
+    vs, fs = ws
+    lo = [min(v[i] for v in vs) for i in range(3)]; hi = [max(v[i] for v in vs) for i in range(3)]
+    c = [(lo[i] + hi[i]) / 2 for i in range(3)]
+    k = [max(0.0, (hi[i] - lo[i] - 2 * d) / (hi[i] - lo[i])) if hi[i] - lo[i] > 1e-9 else 1.0 for i in range(3)]
+    return [Vector([c[i] + (v[i] - c[i]) * k[i] for i in range(3)]) for v in vs], fs
+
+
+def _crossing(wa, wb):
+    """two SURFACES that cross, whatever either is made of (2026-12-10, caaleb: "props were glitching into each other"
+    in fjordwave, where a tilted sheet of bathwater cut through the tub's walls with PROPS=OK: the test above asks
+    whether points sit INSIDE a closed body, and a sheet of water has no inside and its corners stood outside the
+    tub). A crossing counts only when it survives pulling EACH of them in by PROP_DEPTH in turn: contact is not a
+    crossing, a thing through a thing is."""
+    if not wa[1] or not wb[1]: return False
+    def ov(x, y):
+        return bool(BVHTree.FromPolygons(*x, all_triangles=False).overlap(BVHTree.FromPolygons(*y, all_triangles=False)))
+    return ov(_shrunk(wa), wb) and ov(wa, _shrunk(wb))
+
+
 def _root(o):
     while o.parent is not None: o = o.parent
     return o
@@ -152,6 +174,12 @@ def props(data, nf, step=4, name="shot", allow=()):
         sc.frame_set(f); bpy.context.view_layer.update()
         for o in cand: pose.setdefault(o, []).append(o.matrix_world.copy())
     moving = [o for o in cand if any(max(abs(a - b) for ra, rb in zip(m, pose[o][0]) for a, b in zip(ra, rb)) > 1e-4 for m in pose[o][1:])]
+    # parts of one assembly skip each other only while they stay put on each other: a wheel on a car, yes; water
+    # tilting INSIDE its tub, no (fjordwave, 2026-12-10: the sloshing water was a child of the tub and cut through its
+    # walls with PROPS=OK, because one root was read as one rigid thing)
+    def rigid(a, b):
+        rel = [pa.inverted_safe() @ pb for pa, pb in zip(pose[a], pose[b])]
+        return all(max(abs(x - y) for rx, ry in zip(r, rel[0]) for x, y in zip(rx, ry)) <= 1e-4 for r in rel[1:])
     pairs = [tuple(p.split(":")) for p in allow if all(x.strip() for x in p.split(":")[:2]) and ":" in p]
     # an entry with an empty side ("stump:") used to match EVERY name ("" is in any string), so a story's touch list of
     # bare names switched this check off for each of them: tickmeat's plate fell through its stump with PROPS=OK
@@ -178,7 +206,7 @@ def props(data, nf, step=4, name="shot", allow=()):
         for m in moving:
             mlo, mhi = box(m); rm = _root(m)
             for s in cand:
-                if s is m or _root(s) is rm: continue
+                if s is m or (_root(s) is rm and rigid(m, s)): continue
                 if s in moving and s.name < m.name: continue          # each moving pair once
                 slo, shi = box(s)
                 if any(slo[i] > mhi[i] or shi[i] < mlo[i] for i in range(3)): continue
@@ -191,6 +219,8 @@ def props(data, nf, step=4, name="shot", allow=()):
                 for a, b, (k, dd) in hits:
                     if k >= 3:                                  # three points deep inside, not one stray vertex at a seam
                         key = f"{a.name} into {b.name}"; bad.setdefault(key, set()).add(f); worst[key] = max(worst.get(key, 0), dd)
+                if not any(k >= 3 for _, _, (k, _) in hits) and _crossing(mesh(m)[0], mesh(s)[0]):
+                    key = f"{m.name} through {s.name}"; bad.setdefault(key, set()).add(f); worst[key] = max(worst.get(key, 0), PROP_DEPTH)
     fails = {r for r, fr in bad.items() if len(fr) > PROP_GRACE}
     if not bad: print(f"PROPS {name}: {len(moving)} moving things, none passes through anything -> OK", flush=True)
     for r, fr in sorted(bad.items()):

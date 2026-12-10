@@ -16,7 +16,8 @@ name: Data 3D short - SHIP at the deadline (render the best take in full, assemb
 #
 # .github/triggers/data3d_ship:  story=<folder>
 #   narration_run=<run id>   reuse that run's voice (omit to voice it here)
-#   spp=<n>  pct=<n>         render quality (default 32 spp, 100%)
+#   spp=<n>  pct=<n>         render quality (default 32 spp, 100%; on the PC 512 spp)
+#   where=pc                 render every frame on caaleb's PC graphics card (self-hosted runner data3d-gpu, finer light)
 #   fresh=1 | reshoot=3 4    as data3d_render.yml: copy nothing / render these shots whatever their key
 on:
   push:
@@ -42,6 +43,7 @@ jobs:
       story: ${{ steps.c.outputs.story }}
       shots: ${{ steps.c.outputs.shots }}
       narr_run: ${{ steps.c.outputs.narr_run }}
+      pc: ${{ steps.c.outputs.pc }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {fetch-depth: 1}
@@ -56,6 +58,9 @@ jobs:
           python3 tools/data3d/daily/opening.py check tools/data3d/stories/$story/script.json || { echo "::error::$story's opening: a short hook_text on screen and a short first line (tools/data3d/daily/opening.py)"; exit 1; }
           python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): a daily story needs its stranger's look (data3d_look.yml, copied to look.json); a legacy one its panel rounds (data3d_board.yml / data3d_render.yml)"; exit 1; }
           echo "story=$story" >> $GITHUB_OUTPUT
+          # where=pc: every frame renders on caaleb's PC (RTX 5070 Ti, self-hosted runner `data3d-gpu`, 2026-12-10:
+          # "move ... the rendering over to my computer"), in one job, on the graphics card, at the finer settings.
+          [ "$(sed -n 's/^where=//p' $cfg | tr -cd 'a-z')" = pc ] && echo "pc=1" >> $GITHUB_OUTPUT || echo "pc=" >> $GITHUB_OUTPUT
           echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
           run=$(sed -n 's/^narration_run=//p' $cfg | tr -cd '0-9')
           # A run that itself reused a voice holds no narration artifact: follow
@@ -209,7 +214,7 @@ jobs:
 
   frames:
     needs: [cfg, plan, physical]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.physical.result == 'success' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.physical.result == 'success' && needs.cfg.outputs.pc != '1' }}
     name: frames s${{ matrix.shot }} ${{ matrix.part }}/${{ matrix.parts }}${{ matrix.reuse_run != '' && ' (copied)' || '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
@@ -267,12 +272,62 @@ jobs:
           path: frames/*.png
           retention-days: 3
 
+  frames_pc:
+    # where=pc: the whole short on caaleb's PC. Only a push to this repo's own branches reaches it (the workflow's only
+    # trigger), and the job refuses anything else, so no fork's code ever runs on that machine.
+    needs: [cfg, plan, physical]
+    if: ${{ !cancelled() && github.event_name == 'push' && github.repository == 'caleblschulte0-ux/Shorts-pipeline' && needs.plan.result == 'success' && needs.physical.result == 'success' && needs.cfg.outputs.pc == '1' }}
+    name: frames on the PC (GPU)
+    runs-on: [self-hosted, data3d-gpu]
+    timeout-minutes: 600
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Assets (kept on the PC between runs, one folder per asset commit)
+        env:
+          ASSETS_SHA: ${{ needs.plan.outputs.assets_sha }}
+        run: |
+          keep="$HOME/data3d-cache/$ASSETS_SHA"
+          if [ ! -d "$keep/polyhaven" ]; then
+            mkdir -p "$keep"
+            git fetch -q --depth 1 origin "$ASSETS_SHA" && git archive FETCH_HEAD polyhaven | tar -x -C "$keep"
+          fi
+          echo "POLYHAVEN_DIR=$keep/polyhaven" >> "$GITHUB_ENV"
+          python -c "import bpy, numpy; print('bpy', bpy.app.version_string)"
+      - name: Render every frame on the graphics card
+        env:
+          LOOK: NYC
+          STAGING: 'on'
+          MEASURE_STAGING: '0'
+          CLIPPING: report
+          CYCLES_DEVICE: OPTIX
+          HQ: '1'
+          STORY: ${{ needs.cfg.outputs.story }}
+        run: |
+          cfg=.github/triggers/data3d_ship
+          SPP=$(sed -n 's/^spp=//p' $cfg); PCT=$(sed -n 's/^pct=//p' $cfg); SPP=${SPP:-512}; PCT=${PCT:-100}   # native 1080x1920 (assemble.py refuses any other size)
+          echo "all ${{ needs.plan.outputs.total }} frames at ${SPP}spp ${PCT}% on the GPU"
+          cd tools/data3d/store
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed '/^Fra:/d'
+          n=$(ls "$GITHUB_WORKSPACE"/frames/f*.png | wc -l)
+          [ "$n" = "${{ needs.plan.outputs.total }}" ] || { echo "::error::$n frames, the video has ${{ needs.plan.outputs.total }}"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frames-pc
+          path: frames/*.png
+          retention-days: 3
+
   assemble:
-    needs: [cfg, frames]
+    needs: [cfg, frames, frames_pc]
     # caaleb 2026-11-12 ("What the fuck were you doing for the past 10 hours"): a judge that re-rolls +-10 a run held
     # the video all night. The video is always assembled once its frames exist; the panel's verdict ships BESIDE it
     # (data3d/proof_verdict.json) so the review sees the scores. Nothing here posts anywhere.
-    if: ${{ !cancelled() && needs.frames.result == 'success' }}
+    if: ${{ !cancelled() && (needs.frames.result == 'success' || needs.frames_pc.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
