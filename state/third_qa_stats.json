@@ -3,222 +3,6 @@
     {
       "date": "20261202",
       "dry_run": false,
-      "ts": "2026-12-02T10:17:21+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 136,
-        "with_retention": 87,
-        "with_curve": 15,
-        "fetched_at": "2026-12-02T08:46:32.995852+00:00"
-      },
-      "brain": {
-        "ok": 9,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261202-1",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height, with the blurred padding filling the rest. It sho; vision: The car and the ghost are small and far away in the strip. The",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 147,
-                "refused_shown": 13,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat shuts down Rakai's Halloween party invite, then weeks later a McDonald's drive-thru worker is asked about Raka",
-                    "shape": "multi_stream",
-                    "n": 5
-                  },
-                  {
-                    "premise": "A Cinna roleplay scene turns ugly after a shooting, then the Kalita fallout escalates into accusations over several days",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Jynxzi grinds through Elden Ring bosses over three days, pleading for no third phase, then finally beating the Putrescen",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "xQc spends days picking apart Hasan, calling him a liar and a gambler who can lie about anything because chat conditions",
-                    "shape": "multi_stream",
-                    "n": 6
-                  },
-                  {
-                    "premise": "Ohnepixel's GTA 6 binge: he is addicted at the start, then a 'Meow' moment, then a '60-second break' goes wrong when cha",
-                    "shape": "multi_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 303,
-                "moments": 40,
-                "candidates": 506,
-                "pool": 2914,
-                "pool_with_vod": 2013,
-                "arc_sizes": [
-                  2,
-                  3,
-                  5,
-                  4,
-                  3,
-                  2,
-                  5,
-                  4,
-                  2,
-                  6
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:celebritydramafiles+espeaksofficial+kaicenat+succesful",
-                  "outcome": "table_read_failed",
-                  "why": "table read 38 < 50 \u2014 not rendered; confusing: The cut jumps from the drive-thru to a call with no setup. A stranger doesn't know who Rakai is or why the call matters. Add a line of context that says who Rakai is and why the worker knows about him; missing_context: The opening is mid-conversation ('d"
-                },
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "kaicenat@vod2922436506/kaicenat-drive-numb-2026w45",
-                  "outcome": "narrative_failed",
-                  "why": "scores [58, 56, 64] after 2 revision(s) \u2014 @37s confusing: The last clip opens mid-conversation with 'didn't they that one kid? What's his name?' and nobody has introduced the kid or why his name matters. Add a context line, or cut this clip and end on the st; @44s misleading: The cut ends on 'That y"
-                },
-                {
-                  "cluster": "scout:cinna/cinna-charact-cinna-2026w43",
-                  "outcome": "narrative_failed",
-                  "why": "scores [66, 68, 72] after 2 revision(s) \u2014 @29s missing_context: Add a bridging overlay such as 'Six days later' at the jump to the night-time scene, and name the rival being hunted. The cut currently moves from day to night with no indication of who or why.; @41s confusing: The final clip's accusati"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.68,
-              "why": "Searched streamer, GTA 6 spooky moment",
-              "blind": false
-            },
-            "content": {
-              "score": 0.82,
-              "why": "GTA 6 ghost jump scare, real fear",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ironmouse Gets Spooked By A Creepy Ghost In GTA 6"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.7,
-              "problems": [
-                "The sharp picture is a thin strip, about a third of the canvas height, with the blurred padding filling the rest. It sho",
-                "The car and the ghost are small and far away in the strip. They are hard to read on a phone.",
-                "The stream's chat overlay and a tiny facecam are baked into the strip. Nothing was cropped toward the action, so the cli",
-                "Most frames are very dark, and the ghost is barely visible at 37-42s.",
-                "The hook card sits in the blurred area below the strip, so the framing looks unintentional."
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "render_qa: freeze: 2.7s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            }
-          },
-          "took_s": 408.5
-        },
-        {
-          "slug": "clip-20261202-2",
-          "ok": false,
-          "skipped": "run budget reached"
-        },
-        {
-          "slug": "clip-20261202-3",
-          "ok": false,
-          "skipped": "run budget reached"
-        },
-        {
-          "slug": "clip-20261202-4",
-          "ok": false,
-          "skipped": "run budget reached"
-        },
-        {
-          "slug": "clip-20261202-5",
-          "ok": false,
-          "skipped": "run budget reached"
-        },
-        {
-          "slug": "clip-20261202-6",
-          "ok": false,
-          "skipped": "run budget reached"
-        }
-      ]
-    },
-    {
-      "date": "20261202",
-      "dry_run": false,
       "ts": "2026-12-02T13:01:22+00:00",
       "feedback": {
         "snapshot": true,
@@ -6859,6 +6643,58 @@
             }
           },
           "took_s": 230.0
+        },
+        {
+          "slug": "clip-20261210-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261210-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261210",
+      "dry_run": false,
+      "ts": "2026-12-10T12:36:59+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 159,
+        "with_retention": 101,
+        "with_curve": 15,
+        "fetched_at": "2026-12-10T11:40:56.470553+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261210-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261210-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261210-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261210-4",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261210-5",
