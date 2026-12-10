@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _posts(n, tag="p"):
-    return [{"url": f"https://x/{tag}{i}", "sub": "nba"} for i in range(n)]
+    return [{"url": f"https://x/{tag}{i}", "sub": f"s{i}"} for i in range(n)]
 
 
 def test_spent_picks_pick_again_from_untried_posts():
@@ -65,3 +65,14 @@ def test_the_main_loop_uses_it():
 def test_three_runs_a_day():
     wf = (ROOT / ".github" / "workflows" / "sports.yml").read_text()
     assert len(re.findall(r"- cron: '", wf)) >= 3
+
+
+def test_the_per_sub_cap_holds_across_picks():
+    from scripts import sports_samples as ss
+    mma = [{"url": f"https://x/m{i}", "sub": "MMA"} for i in range(20)]
+    nba = [{"url": f"https://x/n{i}", "sub": "nba"} for i in range(20)]
+    first = mma[:ss.PER_SUB]
+    got = list(rs.candidates(first, mma + nba, 5, started=0.0,
+                             pick=lambda l, n: l[:6], clock=lambda: 0.0))
+    assert sum(c["sub"] == "MMA" for c in got) == ss.PER_SUB
+    assert any(c["sub"] == "nba" for c in got)
