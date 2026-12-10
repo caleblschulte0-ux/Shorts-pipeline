@@ -356,7 +356,7 @@ def shot2():
     sh_local = Vector((0, 0, 0.7))
     def man_hand(t):
         s.sc.frame_set(D._F(s.T(t))); bpy.context.view_layer.update()
-        return (man.matrix_world @ sh_local) + Vector((0, 0, 0.2)) + fall * 0.22
+        return (man.matrix_world @ sh_local) + Vector((0, 0, 0.2)) + fall * 0.17
     REST = (0.35, 0.45, -0.45); GRAB = (0.5, 0.85, -0.35)
     hop(s, [(0.0, 0.0), (TF + 0.04, 0.0), (TF + 0.09, 0.16), (TF + 0.13, 0.17), (TF + 0.19, 0.0), (1.0, 0.0)])
     s.sc.frame_set(1); g0 = Vector(s.hand_point("R", GRAB, 0.0))
@@ -369,7 +369,7 @@ def shot2():
     piv_parent = _E("old man base", loc=tuple(base)); piv.parent = piv_parent
     caused(s, piv)
     from mathutils import Vector as _V
-    arm_q = _V((0, 0, -1)).rotation_difference((-(_V((0, 0, 0.2)) + fall * 0.22)).normalized())
+    arm_q = _V((0, 0, -1)).rotation_difference((-(_V((0, 0, 0.2)) + fall * 0.17)).normalized())
     hand = _E("old man hand lying"); hand.rotation_mode = 'QUATERNION'; hand.rotation_quaternion = arm_q
     LK.sph("old man hand", (0, 0, 0), 0.035, skin, parent=hand, seg=12, ring=8)
     LK.capsule("old man raised arm", (0, 0, -0.3), (0, 0, -0.02), 0.032, shirt, parent=hand, seg=10)
@@ -386,7 +386,7 @@ def shot2():
     LK.sph("old man grip hand", (0, 0, 0), 0.035, skin, parent=grip, seg=12, ring=8)
     LK.capsule("old man grip arm", (0, 0, -0.3), (0, 0, -0.02), 0.032, shirt, parent=grip, seg=10)
     s.appear(grip, 0.0, show=False); s.appear(grip, TG - 0.08)
-    keys = [(0.0, REST), (TF, REST), (TF + 0.04, REST), (TF + 0.09, REST), (TF + 0.13, REST), (TF + 0.19, REST), (TG - 0.06, man_hand(TG)), (TG, man_hand(TG))]
+    keys = [(0.0, REST), (TF, REST), (TF + 0.04, REST), (TF + 0.09, REST), (TF + 0.13, REST), (TF + 0.19, REST), (TG - 0.06, GRAB), (TG, man_hand(TG))]
     keys += [(TG + (TU - TG) * k / 6, man_hand(TG + (TU - TG) * k / 6)) for k in range(1, 7)] + [(0.8, man_hand(TU))]
     s.handle(grip, keys, side="R", back=None, both=False, lead=0.6)
     nm = ["parking lot", "burn center", "lot lamp", "old man", "bay line"]
