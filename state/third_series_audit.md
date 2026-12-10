@@ -2,7 +2,7 @@
 
 | series | n | median VPH |
 |---|---|---|
-| chaos | 63 | 0.01 |
+| chaos | 67 | 0.01 |
 | fail | 17 | 0.01 |
 | extended | 13 | 0.0 |
 | drama | 11 | 0.0 |
