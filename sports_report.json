@@ -5,378 +5,27 @@
  "dry_run": false,
  "slots": [
   {
-   "sub": "MMA",
-   "who": "Ian Garry",
-   "why": "A UFC star makes a candid, opinionated call to overhaul how fights are scored, a spicy take fans argue over.",
-   "post_title": "Ian Garry calls for an overhaul of MMA\u2019s scoring system: \"Holding onto someone shouldn't be scored anymore, it's just stalling the clock, it is not fighting at the highest level. I believe damage is t",
-   "upvotes": 1127,
-   "url": "https://x.com/arielhelwani/status/2130044035666681924",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yfxu0p/ian_garry_calls_for_an_overhaul_of_mmas_scoring",
-   "skipped": "download failed"
+   "sub": "nfl",
+   "who": "Tom Brady",
+   "why": "Brady, a household name, gets louder and more excited with each call, which is funny and candid to watch.",
+   "post_title": "[Highlight] Tom Brady calls from this season but he gets increasingly more excited",
+   "upvotes": 1337,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydqutr/highlight_tom_brady_calls_from_this_season_but_he",
+   "skipped": "author: no setup or no payoff in the clip"
   },
   {
-   "sub": "MMA",
-   "who": "Sean O'Malley",
-   "why": "A well-known UFC star breaks down his pick for Lopes against Oliveira with candid, blunt analysis.",
-   "post_title": "Sean O'Malley picks Diego Lopes to defeat Charles Oliveira urging Lopes to stay disciplined with defensive wrestling and capitalize on Oliveira\u2019s chin: \"Charles Oliveira gets hit a lot, he gets droppe",
-   "upvotes": 273,
-   "url": "https://x.com/RedCorner_MMA/status/2130370682043384096?s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yg54yw/sean_omalley_picks_diego_lopes_to_defeat_charles",
-   "title": "Sean O'Malley Picks Diego Lopes To Beat Oliveira, But Only If He Does This",
-   "hook": "O'Malley says Lopes must stay disciplined",
+   "sub": "nfl",
+   "who": "MarShawn Lloyd",
+   "why": "A player shaves his head to honor his mother going through chemotherapy, and the emotion carries the clip.",
+   "post_title": "[Highlight] MarShawn Lloyd shaved his head for his mother, who is currently undergoing chemotherapy. He\u2019s honoring her for My Cause My Cleats.",
+   "upvotes": 838,
+   "url": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ydfa1k/highlight_marshawn_lloyd_shaved_his_head_for_his",
+   "title": "MarShawn Lloyd Shaves His Head For His Mom's Fight With Cancer",
+   "hook": "MarShawn Lloyd shaved his head for his mom \ud83e\udd40",
    "ledger": {
     "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "6 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 5.6,
-       "reason": "the framer: Speaker's face with beanie and white sunglasses sits in cols 2-3, with his shoulders and gesturing hand around it.",
-       "crop": [
-        810,
-        1080,
-        170,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.6,
-       "t1": 14.28,
-       "reason": "the framer: Speaker's face and hat fill cols 2-4, with his shoulders and mic hand beside them.",
-       "crop": [
-        810,
-        1080,
-        170,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 14.28,
-       "t1": 18.58,
-       "reason": "the framer: Close-up of the speaker's whole face in cols 1-4, with a raised finger at cols 1-2. (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 18.58,
-       "t1": 23.92,
-       "reason": "the framer: Composite layout. The speaker is a small inset at the bottom left, and the Diego Lopes stat card fills cols 3-9, so the shot is too wide to crop. (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 23.92,
-       "t1": 33.18,
-       "reason": "the framer: Speaker's face and gesturing hands at cols 2-5, with his head centred around cols 2-3.",
-       "crop": [
-        810,
-        1080,
-        170,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 33.18,
-       "t1": 41.85,
-       "reason": "the framer: Composite layout. The speaker is a small inset at the bottom left, and the Diego Lopes fight card and ad fill cols 3-9, so the shot is too wide to crop. (whole frame)",
-       "crop": null
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.287,
-      0.03,
-      0.486
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Diego Lopes@1.39",
-     "Charles Oliveira@9.4"
-    ],
-    "cut_in_s": 12.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: This is a podcast-style talking-head prediction with no real moment. It contains a screen-share with an ad, letterboxed shots with blurred bars, and no payoff a stranger could follow.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: This is a podcast-style talking-head prediction with no real moment. It contains a screen-share with an ad, letterboxed shots with blurred bars, and no payoff a stranger could follow."
-  },
-  {
-   "sub": "MMA",
-   "who": "Demetrious Johnson",
-   "why": "A UFC legend says one fight was more entertaining than another, a spicy comparison fans will weigh in on.",
-   "post_title": "Demetrious Johnson says Charles Oliveira vs Max Holloway 2 was more entertaining than Ciryl Gane vs Josh Hokit",
-   "upvotes": 271,
-   "url": "https://streamable.com/lm6j9w",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ybj6ix/demetrious_johnson_says_charles_oliveira_vs_max",
-   "title": "Demetrious Johnson Says Oliveira vs Holloway 2 Beat Gane vs Hokit",
-   "hook": "DJ rates Oliveira vs Holloway 2 \ud83e\udd4b",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
-     "shots": [
-      {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 2,
-     "face_bands": [
-      [
-       0.068,
-       0.36
-      ],
-      [
-       0.54,
-       0.818
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Max Holloway@1.5",
-     "Max Holloway Charles Oliveira@11.08",
-     "Ciryl Gane@20.72"
-    ],
-    "cut_in_s": 20.5,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 61,
-     "reason": "showrunner BLOCK: The line says Gane vs Hokit, but every fight shown is Holloway vs Oliveira or an unrelated bout, and our caption stacks on top of the source's burned-in captions."
-    },
-    {
-     "score": 74,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
-  },
-  {
-   "sub": "MMA",
-   "who": "Josh Hokit",
-   "why": "He agrees to a peace deal with Alex Pereira in his own words, a rivalry ending with a memorable line.",
-   "post_title": "Josh Hokit agrees to a peace deal with Alex Pereira: \u201cThere's a time for love, there's a time for hate, there's a time for peace, there's a time for war. Yeah, we could have some peace right now. He h",
-   "upvotes": 207,
-   "url": "https://x.com/DovySimuMMA/status/2128987840440938702?a=jt0jFRmqKTfbYwr8nyE&s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yd3dzc/josh_hokit_agrees_to_a_peace_deal_with_alex",
-   "title": "Josh Hokit Offers Alex Pereira Peace, But Warns Him What Happens If They Fight",
-   "hook": "Hokit gives Pereira peace for now",
-   "ledger": {
-    "moves": [
-     "whoa@19.11"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "two_shot",
-     "reason": "two conversation faces fit one deliberate wide crop",
-     "shots": [
-      {
-       "mode": "two_shot",
-       "reason": "two conversation faces fit one deliberate wide crop"
-      }
-     ],
-     "n_subjects": 2,
-     "face_bands": [
-      [
-       0.145,
-       0.957
-      ],
-      [
-       0.143,
-       0.941
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Alex Pereira@11.55",
-     "Josh Hokit@19.41"
-    ],
-    "cut_in_s": 14.0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The moment matches the line, but it is a minute of one selfie talking head, and the opening is a cropped repost graphic with our line printed over it."
-    },
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The moment is a talking-head callout, cut with a pasted news graphic and badly cropped letterboxed UFC b-roll, and our line sits on the graphic's text."
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
-  },
-  {
-   "sub": "nba",
-   "who": "Tacko Fall",
-   "why": "A fan-favorite big man gets emotional talking about finally earning his NBA chance after all the years of work.",
-   "post_title": "Tacko Fall: \"I put in the work to get here. After all these years God gave me the opportunity and all the work that I put in away is just showing and I'm just very grateful.\u201d",
-   "upvotes": 674,
-   "url": "https://streamable.com/azxhit",
-   "topic": "https://www.reddit.com/r/nba/comments/1ybiz86/tacko_fall_i_put_in_the_work_to_get_here_after",
-   "title": "Tacko Fall Opens Up On His Road Back To The NBA After Almost 5 Years Away",
-   "hook": "Tacko Fall blocks the MVP after years away",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 3.03,
-       "reason": "the framer: Tacko Fall's head and face, looking down, spanning roughly columns 3-5 (head from about x=290 to x=570).",
-       "crop": [
-        288,
-        512,
-        274,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.03,
-       "t1": 15.07,
-       "reason": "the framer: Tacko Fall speaking, with his face spanning columns 3-6 (x=315 to x=580), and the microphone below.",
-       "crop": [
-        384,
-        512,
-        272,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 15.07,
-       "t1": 17.77,
-       "reason": "the framer: Tacko Fall's face and head, speaking into the mic, spanning columns 3-5 (x=285 to x=550).",
-       "crop": [
-        288,
-        512,
-        274,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.09,
-      0.024,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Tacko Fall@6.03"
-    ],
-    "cut_in_s": 4.5,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Tacko blocking the MVP, but the clip never shows the block. It opens on an unreadable close-up of his scalp and an unrelated practice clip.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Tacko blocking the MVP, but the clip never shows the block. It opens on an unreadable close-up of his scalp and an unrelated practice clip."
-  },
-  {
-   "sub": "MMA",
-   "who": "Dana White",
-   "why": "Dana White says he thought Adesanya would retire in the Octagon after the loss, a candid take on a star's future.",
-   "post_title": "Dana White thought Israel Adesanya would retire in the Octagon after losing to Roman Kopylov. He says Kopylov was a tough late replacement and wants to see what Izzy decides. \u201cI actually thought he wa",
-   "upvotes": 516,
-   "url": "https://x.com/RedCorner_MMA/status/2130340784625025299?s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yg2znw/dana_white_thought_israel_adesanya_would_retire",
-   "title": "Dana White Says Fans Are Begging Israel Adesanya To Hang It Up After This Loss",
-   "hook": "Dana thought Izzy would retire \ud83e\udd40",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
-     "shots": [],
-     "subtitle_spans": [
-      0.957,
-      0.939,
-      0.957,
-      0.973,
-      0.957
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Israel Adesanya fans@17.35"
-    ],
-    "cut_in_s": 4.5,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "MMA",
-   "who": "Israel Adesanya",
-   "why": "Adesanya shrugs off the late opponent swap with a cold, confident line.",
-   "post_title": "Israel Adesanya on fighting Kopylov instead of Shara Bullet \u2014 \"It doesn't really change much because the opponent doesn't matter\"",
-   "upvotes": 265,
-   "url": "https://streamable.com/a1nmfy",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ybytrw/israel_adesanya_on_fighting_kopylov_instead_of",
-   "title": "Israel Adesanya Says The Opponent Doesn't Matter After A Last-Minute Switch",
-   "hook": "Adesanya's opponent changed overnight",
-   "ledger": {
-    "moves": [
-     "zoom@10.6"
-    ],
     "mood": null,
     "shot_plan": {
      "layout": "wide",
@@ -386,10 +35,10 @@
     },
     "outro": null,
     "cut_in": [
-     "Shara Bullet@5.42",
-     "Israel Adesanya@19.02"
+     "MarShawn Lloyd mother@3.7",
+     "MarShawn Lloyd@6.9"
     ],
-    "cut_in_s": 9.5,
+    "cut_in_s": 12.9,
     "shown": [],
     "music": [],
     "own_captions": true,
@@ -398,211 +47,138 @@
    "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "MMA",
-   "who": "Mairon Santos",
-   "why": "He called his wife after his KO and was still standing in the cage because of the broadcast delay.",
-   "post_title": "Mairon Santos called his wife after his KO, but she was still watching him in the cage due to the broadcast delay: \u201cIt was crazy because I fought, I called my wife, and then I was still in the cage. S",
-   "upvotes": 353,
-   "url": "https://x.com/arielhelwani/status/2130378456005493022?a=ESkhlADI2M0UDbuWAC8&s=20",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yg5zry/mairon_santos_called_his_wife_after_his_ko_but",
-   "title": "Mairon Santos Called His Wife After His KO And She Was Still Watching The Fight",
-   "hook": "Mairon Santos called his wife mid-broadcast \ud83d\ude33",
+   "sub": "nfl",
+   "who": "Al Michaels",
+   "why": "A legendary announcer jinxes a kicker live on air and the miss follows, a human moment a stranger gets instantly.",
+   "post_title": "[Highlight] Al Michaels delivers an announcer's jinx on McManus's 43 yard attempt",
+   "upvotes": 1352,
+   "url": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ycbve5/highlight_al_michaels_delivers_an_announcers_jinx",
+   "title": "Al Michaels' Announcer Jinx Hits Right After Praising McManus",
+   "hook": "Al Michaels jinxes McManus \ud83d\ude02",
    "ledger": {
     "moves": [
-     "zoom@22.92"
+     "zoom@15.0"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "7 camera shot(s), each framed by a look at it",
+     "reason": "4 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 1.43,
-       "reason": "the framer: Mairon Santos smiling on the wall video screen (cols 2-4); the host sits far right, too far away to keep",
+       "t1": 4.17,
+       "reason": "the framer: Kicker #19 in helmet and yellow jersey, head through shoulder, spans columns 4-7",
        "crop": [
-        608,
-        1080,
-        368,
+        540,
+        720,
+        498,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 1.43,
-       "t1": 2.27,
-       "reason": "the framer: Close-up of Mairon's face in the car, spanning about cols 2.5-5.3",
+       "t0": 4.17,
+       "t1": 8.57,
+       "reason": "the framer: Field goal formation with the line, holder and kicker #19 in the middle of the frame",
        "crop": [
-        810,
-        1080,
-        362,
+        540,
+        720,
+        370,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 2.27,
-       "t1": 9.37,
-       "reason": "the framer: Mairon talking on the wall screen (cols 2-4); the host's raised arm at cols 7-8 is too far to include",
+       "t0": 8.57,
+       "t1": 13.3,
+       "reason": "the framer: Crowd behind the goalposts with the uprights at columns 3 and 6, fans reacting around the kick",
        "crop": [
-        608,
-        1080,
-        368,
+        540,
+        720,
+        370,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 9.37,
-       "t1": 19.57,
-       "reason": "the framer: Close-up of Mairon talking, face at cols 2.8-5.6",
+       "t0": 13.3,
+       "t1": 16.4,
+       "reason": "the framer: Close-up of the kicker's face in the helmet, centered on columns 4-7",
        "crop": [
-        810,
-        1080,
-        362,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 19.57,
-       "t1": 27.17,
-       "reason": "the framer: Close-up of Mairon with a smirk, face at cols 2.8-5.5",
-       "crop": [
-        810,
-        1080,
-        362,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 27.17,
-       "t1": 36.13,
-       "reason": "the framer: Close-up of Mairon talking, face at cols 2.8-5.7",
-       "crop": [
-        810,
-        1080,
-        362,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 36.13,
-       "t1": 40.63,
-       "reason": "the framer: Mairon smiling on the wall screen (cols 2-4); the host at cols 7-8 is too far away",
-       "crop": [
-        608,
-        1080,
-        368,
+        540,
+        720,
+        498,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.047,
-      0.07,
-      0.069,
-      0.07,
-      0.084
+      0.0,
+      0.0,
+      0.095,
+      0.094,
+      0.0
      ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.177,
-       0.509
-      ],
-      [
-       0.043,
-       0.408
-      ],
-      [
-       0.056,
-       0.397
-      ]
-     ]
+     "n_subjects": 0,
+     "face_bands": []
     },
     "outro": null,
-    "cut_in": [
-     "UFC broadcast delay@5.4",
-     "Mairon Santos@13.74",
-     "Mairon Santos@21.02",
-     "UFC post-fight interview@31.16"
-    ],
-    "cut_in_s": 27.48,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": true
+    "talking": false
    },
    "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: Over half the runtime is unrelated college football footage, and the interview itself is restreamed inside a TV-studio set, so the Mairon Santos broadcast-delay story never lands.",
-    "score": 57
+    "blocked": false,
+    "reason": "",
+    "score": 87
    },
-   "skipped": "showrunner_block: showrunner BLOCK: Over half the runtime is unrelated college football footage, and the interview itself is restreamed inside a TV-studio set, so the Mairon Santos broadcast-delay story never lands."
+   "video_url": "https://youtube.com/shorts/P1Mhghb3Eks",
+   "ok": true,
+   "publish_at": "2026-12-10T14:00:00Z",
+   "seconds": 180,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261210-al-michaels-announcer-jinx-hits-right-after-prai-c4ac58b9",
+    "tiktok": "queued for 2026-12-10T14:00:00Z"
+   }
   },
   {
-   "sub": "MMA",
-   "who": "Jiri Prochazka",
-   "why": "Prochazka turns down a callout and says he deserves to fight the best in the division.",
-   "post_title": "Jiri Prochazka rejects Jan Blachowicz callout, says he deserves to fight the best fighters in his division and considers a move to 185 or 265",
-   "upvotes": 340,
-   "url": "https://streamable.com/no520u",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ycbnud/jiri_prochazka_rejects_jan_blachowicz_callout",
-   "title": "Jiri Prochazka Turns Down Blachowicz's Callout And Names His Next Move",
-   "hook": "Jiri rejects Blachowicz's callout",
+   "sub": "nfl",
+   "who": "Dick Enberg and Dan Dierdorf",
+   "why": "A 337-pound nose tackle picks off a pass and the booth answers with an all-time call, 'the earth is shaking'.",
+   "post_title": "[Highlight] 337-pound nose tackle Keith Traylor intercepts the pass, Dick Enberg & Dan Dierdorf follow with iconic call: \"Watch out. The earth is shaking!\" (Jan. 6, 2002)",
+   "upvotes": 1207,
+   "url": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yc1hop/highlight_337pound_nose_tackle_keith_traylor",
+   "title": "Dick Enberg And Dan Dierdorf: Keith Traylor Rumbles 71 Yards And Dick Enberg Says 'The Earth",
+   "hook": "337-pound Keith Traylor takes it 71 yards \ud83d\ude02",
    "ledger": {
     "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "closeup",
-     "reason": "one large persistent face \u2014 the face is the content",
-     "shots": [
-      {
-       "mode": "closeup",
-       "reason": "one large persistent face \u2014 the face is the content"
-      }
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.066,
-       0.791
-      ]
-     ]
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
-    "cut_in": [
-     "Jan Blachowicz@4.2",
-     "Jiri Prochazka@11.1",
-     "UFC middleweight division@14.54",
-     "Jiri Prochazka@23.92"
-    ],
-    "cut_in_s": 19.64,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": false,
-    "talking": true
+    "own_captions": true,
+    "talking": false
    },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": ""
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   }
  ],
  "already_today": 1,
- "pool": 135,
- "already_posted": 3,
- "refused_before": 0,
- "shipped": 0
+ "pool": 30,
+ "already_posted": 4,
+ "refused_before": 1,
+ "shipped": 1
 }
