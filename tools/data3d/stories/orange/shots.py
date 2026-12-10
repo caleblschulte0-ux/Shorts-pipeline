@@ -185,7 +185,7 @@ def ice_band(name, a, b, z, th, m, parent=None):
 
 # ======================================================================================================= shot 1
 
-ORANGE = "#A9521F"          # iron-stained stream: the rust the story is about
+ORANGE = "#8E4A22"          # iron-stained stream: the rust the story is about
 
 
 def _val(nt, s, keys, name):
@@ -204,7 +204,7 @@ def _math(nt, op, a, b, clamp=False):
     return m.outputs[0]
 
 
-def stream_mat(w, s, keys, axis=None, point=None, soft=1.2, clear="#3E5A4E", tone=("#7E3A16", "#C8702E"), clear_tr=0.75):
+def stream_mat(w, s, keys, axis=None, point=None, soft=1.2, clear="#3E5A4E", tone=("#5E3016", "#9A5A2E"), clear_tr=0.75):
     """the stream's own colour: clear (you see the gravel bed through it) where the rust has not reached, opaque rust
     orange where it has. axis: the front runs along this direction (orange where pos.axis > F); point: it spreads out
     from here (orange within R). keys: [(t, F or R)]"""
@@ -239,7 +239,7 @@ def stream_mat(w, s, keys, axis=None, point=None, soft=1.2, clear="#3E5A4E", ton
     L.new(mix.outputs[2], bs.inputs["Base Color"])
     if "Transmission Weight" in bs.inputs:
         L.new(_math(nt, 'MULTIPLY', _math(nt, 'SUBTRACT', 1.0, fac), clear_tr), bs.inputs["Transmission Weight"])
-    L.new(_math(nt, 'ADD', _math(nt, 'MULTIPLY', fac, 0.2), 0.04), bs.inputs["Roughness"])
+    L.new(_math(nt, 'ADD', _math(nt, 'MULTIPLY', fac, 0.5), 0.04), bs.inputs["Roughness"])
     return m
 
 
@@ -267,7 +267,7 @@ def rust_mat(name, base_hex, s, keys, scale=3.0, tex=None, metal=0.0):
 
 
 def orange_mat():
-    return _mat("rust stained run", ORANGE, rough=0.15)
+    return _mat("rust stained run", ORANGE, rough=0.45)
 
 
 def channel(O, u, W, wiggle=0.25, depth=0.34, relief=0.05, seed=1):
@@ -347,7 +347,7 @@ def shot1():
     FX.rocks(n=150, area=(-14, 12, -2, 30), zfn=bank, size=(0.12, 0.6), seed=5, avoid=lambda x, y: math.hypot(x, y) < 0.8 or inside(x, y), tint="#77736A")
     tussocks(5000, (-20, 16, -5, 40), bank, avoid=lambda x, y: math.hypot(x, y) < 0.6 or inside(x, y), seed=7, tint="#A39A55", size=(0.1, 0.32))
     willows(s, 30, (-14, 12, 2.5, 16), bank, lambda x, y: math.hypot(x, y) < 1.6 or inside(x, y), seed=3)
-    fk = [(0.0, 26.0), (0.12, 20.0), (0.4, 8.0), (0.7, 1.0), (1.0, -6.0)]
+    fk = [(0.0, 13.0), (0.12, 11.0), (0.4, 6.0), (0.7, 1.0), (1.0, -6.0)]
     stream_mat(w, s, fk, axis=fh, soft=0.7, clear="#8FB2A6", clear_tr=0.85)
     ridge = _E("rust front ridge", loc=tuple(O + fh * fk[0][1]))
     ridge.rotation_euler = (0, 0, yc)
@@ -412,25 +412,25 @@ def shot2():
     stream_mat(w, s, [(0.0, -40.0), (1.0, -40.0)], axis=fh, soft=0.5)
     FX.rocks(n=140, area=(-12, 14, -4, 22), zfn=bank, size=(0.08, 0.3), seed=11, avoid=lambda x, y: math.hypot(x, y) < 1.5 or inside(x, y), tint="#5E5A52")
     tussocks(6000, (-14, 16, -6, 24), bank, avoid=lambda x, y: inside(x, y) or math.hypot(x, y) < 1.4, seed=12, tint="#8A8A4E", size=(0.1, 0.28))
-    mountains(area=(-160, 160, 48, 190), tint="#6B6C60", seed=4, h=16.0)
-    wood = FX.ph_mat("weathered_planks", scale=0.8, tint="#9A7A5A", name="dock planks", bump=1.2)
+    mountains(area=(-160, 160, 48, 190), tint="#6B6C60", seed=4, h=30.0)
+    wood = FX.ph_mat("weathered_planks", scale=1.6, tint="#B8946A", name="dock planks", bump=2.0)
     dock = _E("plank dock", loc=(0, 0, 0)); dock.rotation_euler = (0, 0, yc)
     for k in range(9):
-        LK.box(f"plank dock board {k}", (-0.6 + 0.22 * k, 0.1, -0.025), (0.2, 1.6, 0.05), wood, bev=0.01, parent=dock)
+        LK.box(f"plank dock board {k}", (-0.6 + 0.22 * k, 0.1, -0.025), (0.18, 1.6, 0.05), wood, bev=0.01, parent=dock)
     for y in (-0.55, 0.75):
         LK.box(f"plank dock stringer {y}", (0.3, y, -0.08), (2.0, 0.08, 0.08), _mat("dock stringer", "#4F3A26", rough=0.85), bev=0.01, parent=dock)
         for x in (-0.6, 1.2):
             LK.cyl(f"plank dock pile {x} {y}", (x, y, -0.45), 0.05, 0.8, _mat("dock pile", "#3F2E20", rough=0.9), v=10, parent=dock)
     # the A-frame hoist at the dock's end, leaning out over the water, its pulley above the trap
-    hang = rt * 0.75 + fh * 0.75; apex = Vector((hang.x, hang.y, 1.45))
+    hang = rt * 0.62 + fh * 1.0; apex = Vector((hang.x, hang.y, 1.45))
     pw = _mat("hoist pole wood", "#6A4E34", rough=0.8)
-    for k, foot in enumerate((rt * 0.55 + fh * 0.35, rt * 0.55 + fh * 1.25)):
+    for k, foot in enumerate((rt * 0.4 + fh * 0.55, rt * 0.4 + fh * 1.5)):
         pl = K.cyl(f"hoist pole {k}", (0, 0, 0), 0.03, 1.0, pw, v=10); _span(pl, Vector((foot.x, foot.y, 0.0)), apex + Vector((0, 0, 0.05)))
     pul = K.cyl("hoist pulley", tuple(apex), 0.06, 0.03, _mat("hoist pulley steel", "#5E666C", rough=0.35, metal=0.8), v=18); pul.rotation_euler = (math.radians(90), 0, yc)
     trap = wire_trap("fish trap", r=0.22, L_=0.7); trap.rotation_euler = (0, 0, yc + math.radians(15))
     rope_m = _mat("rope tan", "#B89C6A", rough=0.9)
-    rope_t = K.cyl("trap rope down", (0, 0, 0), 0.012, 1.0, rope_m, v=8)
-    rope_h = K.cyl("trap rope to hand", (0, 0, 0), 0.012, 1.0, rope_m, v=8)
+    rope_t = K.cyl("trap rope down", (0, 0, 0), 0.009, 1.0, rope_m, v=8)
+    rope_h = K.cyl("trap rope to hand", (0, 0, 0), 0.009, 1.0, rope_m, v=8)
     grip = K.cyl("rope toggle", (0, 0, 0), 0.016, 0.09, _mat("toggle wood", "#7A5A3C", rough=0.7), v=10)
     grip.rotation_euler = (0, math.radians(90), yc)
     A = (0.6, 0.55, 0.02); B = (0.45, 0.5, -0.45)
@@ -450,6 +450,9 @@ def shot2():
         _span(rope_h, apex - Vector((0, 0, 0.05)), g)
         for o in (rope_t, rope_h):
             for pth in ("location", "rotation_euler", "scale"): o.keyframe_insert(pth, frame=f)
+    for f in range(1, s.NF + 1):
+        t = (f - 1) / D.FPS / s.DUR; k = max(0.0, min(1.0, (t - 0.6) / 0.25)); k = k * k * (3 - 2 * k)
+        trap.rotation_euler = (0, 0, yc + math.radians(15 + 75 * k)); trap.keyframe_insert("rotation_euler", frame=f)
     caused(s, trap, rope_t, rope_h)
     fb = next((f for f in range(1, s.NF + 1) if z0 + (z1 - z0) * zs[f - 1] / tot + 0.22 > -0.17), s.NF)
     tb = min(0.9, (fb - 1) / D.FPS / s.DUR)
@@ -475,11 +478,11 @@ def shot3():
     s.sky("afternoon", sun_az=155)
     s.hero(u=0.2, height=0.28, face_v=0.66, cam_h=1.15, yaw=24)
     rt, fh, yc = basis(s)
-    O = fh * 1.55; O.z = 0
-    w, bank, inside = build_stream(s, O, rt, 1.5, (-16, 20, -5, 30), tint="#8E8A78", kind="gravel", bed_kind="gravel", seed=9, wave=0.35, wiggle=0.1, col="#3E5446")
+    O = fh * 1.3; O.z = 0
+    w, bank, inside = build_stream(s, O, rt, 1.2, (-16, 20, -5, 30), tint="#8E8A78", kind="gravel", bed_kind="gravel", seed=9, wave=0.35, wiggle=0.1, col="#3E5446")
     mountains(area=(-160, 160, 45, 190), tint="#857F70", seed=6, h=26.0)
     FX.rocks(n=160, area=(-8, 12, -3, 3), zfn=bank, size=(0.08, 0.4), seed=13, avoid=lambda x, y: math.hypot(x, y) < 0.7 or inside(x, y) or Vector((x, y, 0)).dot(fh) > 1.2, tint="#8A847A")
-    H = 1.4; Y0 = 3.0
+    H = 1.9; Y0 = 2.5
     ice = ice_mat()
     def cliff(x, y):
         p = Vector((x, y, 0)); al = p.dot(rt); d = p.dot(fh) - (Y0 + 0.7 * FX.fbm(al * 0.45, 0.0, 5) - (0.3 if 0.3 < al < 3.0 else 0.0))
@@ -495,9 +498,9 @@ def shot3():
         return Vector((q.x, q.y, z))
     rw = random.Random(4); runs = []
     melt = _mat("meltwater sheen", "#9FCBE0", rough=0.03, emit=0.3)
-    for k in range(16):                                          # wedges of ground ice in the face, wide at the top
+    for k in range(20):                                          # wedges of ground ice in the face, wide at the top
         al = -5.0 + 0.75 * k + rw.uniform(-0.2, 0.2)
-        if -1.8 < al < 3.2: continue
+        if -1.8 < al < 3.2 and not al > 2.9: continue
         hh = H * rw.uniform(0.45, 0.65); ww = rw.uniform(0.4, 0.7)
         for j in range(7):                                       # a vein of ice lumps in the mud, wide at the top
             fz = H - 0.25 - hh * j / 7; rr = (ww / 2) * (1 - j / 8) * 0.55
@@ -515,6 +518,11 @@ def shot3():
     slab = _E("slump slab", loc=tuple(face_at(1.65, 0.0) - fh * 0.05)); slab.rotation_euler = (0, 0, yc)
     LK.box("slump slab mud", (0, 0.35, H / 2 + 0.05), (2.6, 0.7, H - 0.1), sm, bev=0.06, parent=slab)
     LK.box("slump slab turf", (0, 0.4, H + 0.02), (2.66, 0.78, 0.16), peat, bev=0.04, parent=slab)
+    rv = random.Random(19)
+    for v_ in (-0.9, -0.15, 0.7):                                # the frozen ground in it: ice lenses set into its face
+        for j in range(9):
+            ch = ice_chunk(f"slump slab ice lens {v_} {j}", (0, 0, 0), rv.uniform(0.07, 0.11) * (1 - j / 14), rv, squash=0.5); _P(ch, slab)
+            ch.location = (v_ + 0.05 * math.sin(j * 1.7) + (0.3 - j * 0.03) * rv.uniform(-0.5, 0.5), 0.04, H - 0.18 - j * (H - 0.4) / 9)
     tussocks(300, (-30, 30, -30, 30), lambda x, y: 0.0, avoid=lambda x, y: not (abs(x) < 1.25 and 0.1 < y < 0.75), seed=16, tint="#9A9552", size=(0.1, 0.26), name="slump slab sedge")
     sg = bpy.data.objects.get("slump slab sedge")
     if sg: _P(sg, slab); sg.location = (0, 0, H + 0.1)
@@ -534,7 +542,7 @@ def shot3():
         slab.keyframe_insert("location", frame=f); slab.keyframe_insert("rotation_euler", frame=f)
     caused(s, slab)
     hit = face_at(1.65, 0.0) - fh * 0.9; hit.z = -0.12
-    sp = s.debris(hit + Vector((0, 0, 0.05)), 70, 0.62, _mat("muddy splash", "#6E5034", rough=0.15), speed=2.8, size=(0.025, 0.07), seed=31, up=2.0, spread=1.3, ground_z=-0.12)
+    sp = s.debris(hit + Vector((0, 0, 0.05)), 90, 0.62, _mat("muddy splash", "#6E5034", rough=0.15), speed=2.8, size=(0.025, 0.07), seed=31, up=2.0, spread=1.3, ground_z=-0.12)
     stream_mat(w, s, [(0.0, 0.0), (0.55, 0.0), (0.7, 1.6), (1.0, 4.0)], point=hit, soft=1.0, clear="#3E5446", tone=("#4A3A2A", "#6E5640"), clear_tr=0.4)
     s.shake(0.62, amp=0.035, dur=0.6)
     hop(s, [(0.0, 0.0), (0.56, 0.0), (0.6, 0.11), (0.64, 0.12), (0.7, 0.0)])
@@ -581,11 +589,11 @@ def shot4():
         q = sc + rt * rp.uniform(-0.13, 0.13) + fh * rp.uniform(-0.11, 0.11)
         c = K.box(f"ore speck {k}", (q.x, q.y, top + 0.0135), (0.012, 0.012, 0.006), spk, bev=0.001); c.rotation_euler = (0, 0, rp.uniform(0, 6.3))
     # the nail: a big steel nail lying in a puddle on the shelf behind the seam, rusting the same way
-    nl = sc + fh * 0.22 + rt * 0.05
-    K.sph("nail puddle", (nl.x, nl.y, top + 0.004), 0.17, _mat("rain puddle", "#5C6E78", rough=0.02), scale=(1.0, 0.55, 0.02), seg=24, ring=8)
+    nl = sc + rt * 0.27 + fh * 0.02
+    K.sph("nail puddle", (nl.x, nl.y, top + 0.004), 0.17, _mat("rain puddle", "#5C6E78", rough=0.02), scale=(0.55, 1.0, 0.02), seg=24, ring=8)
     steel = rust_mat("steel nail", "#B9BFC5", s, keys, scale=6.0, metal=0.9)
-    nail = _E("steel nail", loc=(nl.x, nl.y, top + 0.022)); nail.rotation_euler = (0, 0, yc)
-    LK.cyl("steel nail shaft", (0, 0, 0), 0.022, 0.3, steel, v=12, parent=nail).rotation_euler = (0, math.radians(90), 0)
+    nail = _E("steel nail", loc=(nl.x, nl.y, top + 0.03)); nail.rotation_euler = (0, 0, yc + math.radians(90))
+    LK.cyl("steel nail shaft", (0, 0, 0), 0.03, 0.3, steel, v=12, parent=nail).rotation_euler = (0, math.radians(90), 0)
     LK.cyl("steel nail head", (-0.155, 0, 0), 0.06, 0.016, steel, v=20, parent=nail).rotation_euler = (0, math.radians(90), 0)
     bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.022, radius2=0.0, depth=0.07, location=(0, 0, 0))
     tip = bpy.context.active_object; tip.name = "steel nail tip"; tip.data.materials.append(steel); _P(tip, nail); tip.location = (0.185, 0, 0); tip.rotation_euler = (0, math.radians(90), 0)
@@ -593,8 +601,8 @@ def shot4():
     drop_m = _mat("rain drop", "#DCE8EE", rough=0.05)
     rr = random.Random(45); drops = []
     for k in range(16):
-        dq = nl + rt * rr.uniform(-0.15, 0.15) + fh * rr.uniform(-0.06, 0.06)
-        dr = K.cyl(f"rain drop {k}", (dq.x, dq.y, top + 0.9), 0.003, 0.05, drop_m, v=6); ph = rr.uniform(0.0, 0.2)
+        dq = nl + rt * rr.uniform(-0.05, 0.05) + fh * rr.uniform(-0.15, 0.15)
+        dr = K.cyl(f"rain drop {k}", (dq.x, dq.y, top + 0.9), 0.006, 0.09, drop_m, v=6); ph = rr.uniform(0.0, 0.2)
         ks = []
         for c in range(5):
             a = ph + 0.2 * c
@@ -649,20 +657,20 @@ def shot5():
     fr = random.Random(57); fish = []
     for k in range(4):
         fo = _E(f"fleeing fish {k}")
-        LK.sph(f"fleeing fish body {k}", (0, 0, 0), 0.17, fm, scale=(1.0, 0.32, 0.4), parent=fo, seg=16, ring=10)
-        LK.sph(f"fleeing fish back {k}", (0, 0, 0.026), 0.15, fd, scale=(0.9, 0.2, 0.25), parent=fo, seg=12, ring=8)
-        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.085, radius2=0.0, depth=0.1, location=(0, 0, 0))
-        tl = bpy.context.active_object; tl.name = f"fleeing fish tail {k}"; tl.data.materials.append(fm); _P(tl, fo); tl.location = (-0.2, 0, 0); tl.rotation_euler = (0, math.radians(-90), 0); tl.scale = (0.3, 1, 1)
-        d0 = fr.uniform(2.9, 3.8); a0 = fr.uniform(-1.2, 0.4); t0 = 0.03 + 0.07 * k
+        LK.sph(f"fleeing fish body {k}", (0, 0, 0), 0.26, fm, scale=(1.0, 0.32, 0.4), parent=fo, seg=16, ring=10)
+        LK.sph(f"fleeing fish back {k}", (0, 0, 0.04), 0.23, fd, scale=(0.9, 0.2, 0.25), parent=fo, seg=12, ring=8)
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.13, radius2=0.0, depth=0.15, location=(0, 0, 0))
+        tl = bpy.context.active_object; tl.name = f"fleeing fish tail {k}"; tl.data.materials.append(fm); _P(tl, fo); tl.location = (-0.3, 0, 0); tl.rotation_euler = (0, math.radians(-90), 0); tl.scale = (0.3, 1, 1)
+        d0 = fr.uniform(2.8, 3.3); a0 = fr.uniform(-0.9, 0.2); t0 = 0.02 + 0.08 * k
         p0 = rt * a0 + fh * d0 + Vector((0, 0, -0.15)); p1 = p0 + rt * fr.uniform(1.0, 1.6)
         fo.rotation_euler = (0, 0, yc)
         s.appear(fo, 0.0, show=False); s.appear(fo, t0)
         for j in range(9):
-            x = j / 8; t = t0 + 0.2 * x
-            q = p0.lerp(p1, x) + Vector((0, 0, 0.6 * math.sin(math.pi * x)))
+            x = j / 8; t = t0 + 0.26 * x
+            q = p0.lerp(p1, x) + Vector((0, 0, 0.85 * math.sin(math.pi * x)))
             fo.location = q; fo.keyframe_insert("location", frame=D._F(s.T(t)))
             fo.rotation_euler = (0, math.radians(-50 * math.cos(math.pi * x)), yc); fo.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-        s.appear(fo, t0 + 0.205, show=False); fish.append(fo)
+        s.appear(fo, t0 + 0.265, show=False); fish.append(fo)
     caused(s, *fish)
     iron = _mat("pump cast iron", "#2C3A34", rough=0.45, metal=0.7)
     tp = s.hand_point("R", (0.75, 0.45, -0.35), 0.0)
@@ -692,7 +700,7 @@ def shot5():
     if "Transmission Weight" in gb.inputs: gb.inputs["Transmission Weight"].default_value = 1.0
     gb.inputs["IOR"].default_value = 1.45
     jar.data.materials.append(gm)
-    cloudy = _mat("rusty cloudy fill", "#E2782A", rough=0.12, emit=0.45)
+    cloudy = _mat("rusty cloudy fill", "#B8622A", rough=0.3, emit=0.15)
     fill = _E("jar fill level", loc=(bk.x, bk.y, crt + 0.008))
     LK.cyl("jar fill body", (0, 0, 0.5), JR - 0.008, 1.0, cloudy, v=32, parent=fill)
     fl = random.Random(58)
