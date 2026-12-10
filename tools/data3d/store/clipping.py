@@ -15,6 +15,8 @@ from mathutils.bvhtree import BVHTree
 DEPTH = 0.012          # metres: a graze is not a clip; this is deep enough to see on a phone
 DEPTH_SELF = 0.02      # a hand resting on his own coat dents its soft flare a little; a sunk hand is deeper
 GRACE = 2              # frames
+SINK = 0.02            # metres: a hand this deep in anything is seen at full quality even on one frame (2026-12-10,
+                       # fjordwave: a mitten 3.9 cm inside his coat for one sample passed on GRACE)
 FX = ("dust", "ember", "debris", "smoke", "spark", "splash", "beam", "glow", "mist", "haze", "fog", "rain", "snow", "flame",
       "steam", "puff", "spray", "light cone", "shaft")   # effects, not things: nothing solid to pass through
 HANDS = ("Mitten", "Thumb", "Forearm")
@@ -115,7 +117,7 @@ def check(data, nf, step=3, name="shot", grips=()):
             for o, otr in trees.items():
                 k, dd = _inside(ws[0][::2], otr, DEPTH)
                 if k: key = f"{s.name} into {o.name}"; bad.setdefault(key, set()).add(f); worst[key] = max(worst.get(key, 0), dd)
-    fails = {r for r, fr in bad.items() if len(fr) > GRACE}
+    fails = {r for r, fr in bad.items() if len(fr) > GRACE or worst[r] >= SINK}
     if not bad: print(f"CLIPPING {name}: nothing of him passes through anything -> OK", flush=True)
     for r, fr in sorted(bad.items()):
         fr = sorted(fr)
