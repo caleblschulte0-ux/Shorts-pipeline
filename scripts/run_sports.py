@@ -68,7 +68,10 @@ REPAIRS = 2
 # to the same picker, REPICKS times, never past BUDGET_S, so a run on a bad
 # day stops in time to commit its log instead of being killed mid-render.
 REPICKS = 2
-BUDGET_S = 110 * 60
+BUDGET_S = 90 * 60
+# The picker's per-subreddit caps hold for the RUN, not for each pick
+# (2026-12-10: the second pick started its counts at zero and the run cut
+# eight MMA interviews out of nine, none of which passed).
 
 
 def candidates(first: list[dict], fresh: list[dict], n: int, *,
@@ -77,6 +80,8 @@ def candidates(first: list[dict], fresh: list[dict], n: int, *,
     """The run's picks, then fresh picks from the posts not yet tried,
     until the caller stops asking, the pool is spent or time is up."""
     tried: set[str] = set()
+    per: dict[str, int] = {}
+    caps = ss.sub_caps() if pick is None else {}
     batch = list(first)
     for r in range(rounds + 1):
         for c in batch:
@@ -86,11 +91,17 @@ def candidates(first: list[dict], fresh: list[dict], n: int, *,
                 print(f"[sports] out of time after {len(tried)} tries: "
                       f"stopping so the log is committed", flush=True)
                 return
+            sub = c.get("sub")
+            if r and per.get(sub, 0) >= caps.get(sub, ss.PER_SUB):
+                continue
+            per[sub] = per.get(sub, 0) + 1
             tried.add(c.get("url"))
             yield c
         if r == rounds:
             return
-        left = [c for c in fresh if c.get("url") not in tried]
+        left = [c for c in fresh if c.get("url") not in tried
+                and per.get(c.get("sub"), 0) < caps.get(c.get("sub"),
+                                                        ss.PER_SUB)]
         if not left:
             return
         print(f"[sports] picks spent, the day is still short: picking "
