@@ -3,249 +3,274 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands on a sunny desert-town street holding a thin white pole, steam rises, and a fried egg appears on the pavement at his feet.",
+   "sees": "On a sunny small-town street with a cactus, Data stands next to a fried egg on a white plate on the asphalt while smoke drifts by; in one still he hops up with his feet glowing orange, then lands and looks unsure.",
    "props": [
     {
      "name": "Phoenix pavement",
      "visible": true,
-     "reads_as": "grey concrete street with houses and cactus",
+     "reads_as": "dark grey road with a white lane line",
      "size_reads": null
     },
     {
-     "name": "skin burning in a split second",
-     "visible": false,
-     "reads_as": "a fried egg on the ground stands in for it",
-     "size_reads": null
-    },
-    {
-     "name": "heat (how hot)",
+     "name": "skin burning (the burn)",
      "visible": true,
-     "reads_as": "faint steam puff over an egg",
+     "reads_as": "orange glow under Data's feet in stills 2-4, more like rocket thrusters or a lamp than burnt skin",
+     "size_reads": null
+    },
+    {
+     "name": "how hot / split second (the temperature or time)",
+     "visible": false,
+     "reads_as": "nothing: no thermometer, number or timer",
      "size_reads": false
+    },
+    {
+     "name": "fried egg on plate (the stand-in proof)",
+     "visible": true,
+     "reads_as": "fried egg on a white plate",
+     "size_reads": null
     }
    ],
-   "he_does": "Holds a thin white pole that does nothing, then stands and reacts as an egg appears by his foot.",
+   "he_does": "Hops once off the road with glowing feet, then stands beside the egg and looks surprised.",
    "problems": [
-    "The line is about burning skin, but no skin, hand or foot ever touches the pavement; a fried egg is a different, familiar gag.",
-    "The egg is never seen landing or sizzling. It just appears in still 3, so there's no split-second event.",
-    "Data holds a white pole that does nothing while the event happens without him.",
-    "The top 40% of the frame is empty sky, and the egg is small in the bottom corner.",
-    "It would not stop a scrolling thumb: a calm street scene with a small egg.",
-    "Nothing says 2023 or Phoenix in a way a stranger could read.",
-    "skin burning in a split second: not visible",
-    "heat (how hot): its size does not read"
+    "The egg sits on a plate, so a viewer sees breakfast served on a plate, not pavement cooking it; it is already fully fried in still 1, so no cooking is ever seen.",
+    "The burn to skin is shown only as an orange glow under his shoes, which reads as jet boots, not as skin burning; no bare skin touches the road.",
+    "'Split second' and 'hot enough' have no clock, thermometer or number on screen.",
+    "The top ~40% of the frame is empty sky, and Data and the egg are small and low in the frame; it would not stop a scrolling thumb in one second.",
+    "Still 2 is motion-blurred so badly that the jump does not read.",
+    "how hot / split second (the temperature or time): not visible",
+    "how hot / split second (the temperature or time): its size does not read"
    ],
-   "fix": "Tight low shot on glowing, shimmering black asphalt filling the bottom half. Data drops the pole, taps the pavement with a bare cartoon fingertip in still 2, yanks it back with a smoke puff and a red blister in still 3, and blows on it in still 4. A 'PHOENIX 2023' street sign sits upper right, below the 28% band, and his face stays below 30% of frame height.",
+   "fix": "Go low and tight: the road surface fills the bottom half, with a big thermometer stuck in the asphalt reading 180\u00b0F. Data's bare teal hand (glove off) taps the road. In still 2 his fingertip touches; in still 3 he yanks it back with a red mark and smoke puffing off, and a big '0.5 s' stopwatch pops beside it. Crack a raw egg straight onto the road (no plate) in still 1 and show it going from clear to white by still 4. Keep his face below 28% down the frame and cut the empty sky to a sliver.",
    "line": "In summer 2023, Phoenix pavement got hot enough to burn skin in a split second."
   },
   {
    "shot": 2,
-   "sees": "In a grey ward, Data stands by a tall drip pole as a blue curtain slides open to show two figures lying in hospital beds.",
+   "sees": "Outside a grey building labelled BURN CENTER, a counter board climbs 85, 110, 136 while a stiff old man in beige topples flat onto the parking lot and Data bends over and pats his head.",
    "props": [
     {
-     "name": "burn center",
+     "name": "city burn center",
      "visible": true,
-     "reads_as": "plain ward with a blue curtain and two beds",
+     "reads_as": "grey building with red BURN CENTER sign",
      "size_reads": null
     },
     {
-     "name": "136 people",
-     "visible": false,
-     "reads_as": "two small patients",
+     "name": "patient count jumping by more than half",
+     "visible": true,
+     "reads_as": "black scoreboard with orange digits 85\u2192110\u2192136; its heading text is unreadable",
      "size_reads": false
     },
     {
-     "name": "older men who fell and couldn't get up",
+     "name": "older man who fell",
+     "visible": true,
+     "reads_as": "beige wooden mannequin with white hair",
+     "size_reads": null
+    },
+    {
+     "name": "couldn't get back up / burned on the ground",
      "visible": false,
-     "reads_as": "two lying figures, age not readable",
+     "reads_as": "man lying still with a faint wisp of smoke; no struggle and no burn",
      "size_reads": null
     }
    ],
-   "he_does": "Stands next to a drip pole and makes a sad face.",
+   "he_does": "Leans over and rests his hand on the fallen man's head.",
    "problems": [
-    "The number 136 is never shown; two beds read as 'two people'.",
-    "No fall happens. 'Fell and couldn't get back up' is the story, and it isn't in any still.",
-    "The patients are tiny and their age or gender can't be read; no white hair, cane or burn bandages.",
-    "Data only stands beside the reveal and does nothing.",
-    "Still 3 and still 4 are almost identical, so half the shot is static.",
-    "The hospital isn't marked as a burn center (no sign, no bandages).",
-    "136 people: not visible",
-    "136 people: its size does not read",
-    "older men who fell and couldn't get up: not visible"
+    "The counter has no readable label (the small heading is illegible), so 85\u2192136 is just numbers; 'more than half' is never shown as a before-vs-after comparison in one still, side by side.",
+    "The man reads as an artist's wooden mannequin, not an older person.",
+    "'Couldn't get back up' is not shown: he just lies still, with no attempt to rise.",
+    "No burn is visible: nothing red, no steam off skin on hot asphalt, so the link to the pavement is lost.",
+    "Data patting his head looks comic or condescending rather than like helping; he never tries to lift him.",
+    "Stills 3 and 4 are almost identical, so nothing happens in the back half of the shot.",
+    "patient count jumping by more than half: its size does not read",
+    "couldn't get back up / burned on the ground: not visible"
    ],
-   "fix": "Open on an old man with white hair and a cane, mid-frame and large, tripping on the street and sprawling flat on the black asphalt while steam rises from where his arms touch it. Data rushes in from the left and pulls him up by the arm. Cut to a wall counter or tally board reading '136 BURN PATIENTS', with a row of many small bandaged figures filling the width.",
-   "line": "The city's burn center took in 136 people. Most were older men who fell and couldn't get back up."
+   "fix": "Put two labelled bars side by side on the building wall, '2022' short and '2023' plainly half again taller, growing in still 1-2. Make the faller a clearly elderly man (cane, hat, wrinkles) who trips in still 1, lands on the road in still 2, pushes up and fails with his arm shaking in still 3, while steam rises from his arm on the road. In still 4 Data grabs him under the arms and hauls him onto a cool stretcher. Keep the counter label big and high-contrast.",
+   "line": "That summer, the city's burn center saw its patients jump by more than half. Most were older men who fell and couldn't get back up."
   },
   {
    "shot": 3,
-   "sees": "On a desert test strip, Data drags a broom-like tool over a dark slab while a sunbeam strikes it, the slab turns red-brown, a dial's needle swings, and a '170\u00b0F' sign appears.",
+   "sees": "In a desert, Data stands at a table holding a round dial gauge stuck in a dark brown slab next to a pale stone slab while two pale beams slant down from the sky, and the dial needle ends at 170\u00b0F.",
    "props": [
     {
      "name": "black asphalt",
      "visible": true,
-     "reads_as": "dark slab that turns rust red, like paint",
+     "reads_as": "brown chocolate-cake slab on a table; the 'ASPHALT' label is dark on dark and cut by the table edge",
      "size_reads": null
     },
     {
-     "name": "sunlight being absorbed",
+     "name": "sunlight being drunk in",
      "visible": true,
-     "reads_as": "white streak in the top corner (still 2 only)",
+     "reads_as": "two cream-coloured planks or sticks falling from the sky",
      "size_reads": null
     },
     {
-     "name": "170 degrees",
+     "name": "thermometer reading 170 degrees",
      "visible": true,
-     "reads_as": "round dial plus a small '170\u00b0F' label",
+     "reads_as": "round dial gauge, number readable only in still 4",
      "size_reads": true
+    },
+    {
+     "name": "comparison slab (concrete)",
+     "visible": true,
+     "reads_as": "grey stone slab with its label 'CO' cut off by the right frame edge",
+     "size_reads": null
     }
    ],
-   "he_does": "Pushes a long-handled squeegee or broom across the slab.",
+   "he_does": "Holds the gauge face with one hand, in still 1 right up against his face, and looks at it.",
    "problems": [
-    "The squeegee does nothing to the event; it reads as him painting the slab red.",
-    "The slab turns rust-brown, which reads as paint, not heat; there's no glow or shimmer.",
-    "The sunbeam is a thin streak in the corner of one still, so 'drinks in sunlight' isn't seen.",
-    "'170\u00b0F' only shows in still 4, and the label is small, about thumbnail size at the far edge.",
-    "There's no comparison showing that black absorbs more than a light surface.",
-    "The top half of the frame is empty sky."
+    "The asphalt reads as a brown block or cake, not black road surface.",
+    "The sunbeams read as solid wooden planks or sticks, and one only clips the edge of frame; 'drinks in sunlight' (light going in, none bouncing back) is not shown.",
+    "In still 1 the gauge is pressed against Data's face and hides his glasses and mouth, so it looks like he is sniffing or eating it.",
+    "The ASPHALT label has little contrast on the dark slab, and the second slab's label is cut off ('CO').",
+    "The pale slab has no gauge, so the 'almost all' comparison (dark absorbs, light reflects) is set up and then dropped.",
+    "Empty desert ground and sky fill most of the frame; the shot leaves the city story for a lab table in nowhere."
    ],
-   "fix": "Big sun upper right with thick yellow rays falling on two slabs side by side: a black asphalt slab and a white one, each labelled. The rays bounce off the white slab and sink into the black one, which starts to glow orange with heat shimmer. Data holds a large thermometer stuck in the black slab, and its red column climbs to a big '170\u00b0F' readout in still 4.",
+   "fix": "Set the scene on a Phoenix street: a slice of real black, gravelly asphalt beside a white concrete slab, each with a big white-on-black label fully in frame. Yellow sun arrows hit both. On the concrete they bounce back up; on the asphalt they sink in and the surface glows red. Two tall thermometers, one in each slab: the asphalt one climbs to a big '170\u00b0F', the concrete one stalls low. Data holds his hand flat over the asphalt and jerks it back from the heat. Keep the gauges at chest height, away from his face.",
    "line": "Black asphalt drinks in almost all the sunlight, so on a summer afternoon it can reach 170 degrees."
   },
   {
    "shot": 4,
-   "sees": "On a suburban street, Data points with a stick as a pale grey rectangle appears on the road and a sign reading 'SEALED STREET 12\u00b0F COOLER' pops up.",
+   "sees": "On a suburban street, Data points a long stick at two dial gauges on posts while a flat white rectangle appears on the road and a smoky haze fades away.",
    "props": [
     {
-     "name": "pale grey sealed street",
+     "name": "street sealed pale grey",
      "visible": true,
-     "reads_as": "flat grey mat on the road",
+     "reads_as": "white sheet or board lying on the road",
      "size_reads": null
     },
     {
-     "name": "12 degrees cooler",
+     "name": "12 degrees cooler (thermometers)",
      "visible": true,
-     "reads_as": "sign text",
+     "reads_as": "two round dials with tiny, unreadable red numbers",
      "size_reads": false
     },
     {
-     "name": "walkers",
+     "name": "walkers feeling hotter from glare",
      "visible": false,
-     "reads_as": "none",
+     "reads_as": "nothing: no walker and no glare",
      "size_reads": null
     },
     {
-     "name": "glare",
+     "name": "scientists",
      "visible": false,
-     "reads_as": "none",
+     "reads_as": "nothing",
      "size_reads": null
     }
    ],
-   "he_does": "Points a stick at the grey mat; it doesn't touch anything.",
+   "he_does": "Holds a long pointer stick out toward the gauges and does nothing else.",
    "problems": [
-    "The sealing never happens; the grey mat just appears, with no sprayer or roller.",
-    "There's no dark street next to the grey one, so '12 degrees cooler' is a sign, not a seen comparison.",
-    "The twist, that walkers felt hotter from the glare, is missing: no walker, no glare bounce.",
-    "Data holds a stick that does nothing.",
-    "The sign is a small white box with thin text, and it only appears in still 4.",
-    "Grass and houses fill the frame, and it reads as a suburb, not Phoenix.",
-    "12 degrees cooler: its size does not read",
-    "walkers: not visible",
-    "glare: not visible"
+    "Data holds a pole that does nothing while the white patch appears on its own.",
+    "The 'sealed street' is a white sheet lying on top of the road; no one is seen coating or painting it, and it reads as paper.",
+    "Both gauge faces are too small and their numbers unreadable, so '12 degrees cooler' is invisible, and the two readings are not labelled dark vs grey.",
+    "The twist, walkers feeling hotter from glare, is completely missing: no person, no glare, no squinting.",
+    "A white panel sits on its own in stills 2-3, which reads as a sign or board.",
+    "Low energy: a man pointing at dials in front of a house.",
+    "12 degrees cooler (thermometers): its size does not read",
+    "walkers feeling hotter from glare: not visible",
+    "scientists: not visible"
    ],
-   "fix": "A split road: black on the left, with Data rolling pale grey sealant onto the right half using a big paint roller that touches the road. Two big thermometers stand over each half, one at 170 and one at 158. Then a walker steps onto the grey half and bright glare rays bounce up from the road into their face; they sweat and shield their eyes, while Data, wearing sunglasses, flinches.",
+   "fix": "Data drives a paint roller (contact visible) down half the street, laying a pale grey coat while the other half stays black. Two big labelled thermometers stand on each half: 'DARK 150\u00b0F' and 'GREY 138\u00b0F', with a '\u221212\u00b0' badge popping between them. Then a pedestrian walks onto the grey half and harsh white glare rays bounce up off it into their face; they squint and sweat, and a heat wavy-lines icon over their head goes red. Data shields his eyes.",
    "line": "Phoenix tried sealing streets pale grey. Scientists found them 12 degrees cooler, but walkers felt hotter from the glare."
   },
   {
    "shot": 5,
-   "sees": "Data stands worried by a bus stop at dusk, next to a red disc on a pole, while an old man stands by the shelter bench with a faint glow on the ground.",
+   "sees": "At a bus stop where an old man stands, Data holds an ice-cream cone whose pink scoop falls onto the road and spreads into a puddle.",
    "props": [
     {
-     "name": "street over 150 degrees",
-     "visible": true,
-     "reads_as": "plain grey road with a faint pale glow",
+     "name": "streets over 150 degrees",
+     "visible": false,
+     "reads_as": "plain grey road; no number or thermometer",
      "size_reads": false
     },
     {
      "name": "anyone who falls",
      "visible": true,
-     "reads_as": "old man standing upright by a bench",
+     "reads_as": "old man standing at bus shelter, never falls",
+     "size_reads": null
+    },
+    {
+     "name": "ice cream scoop (stand-in)",
+     "visible": true,
+     "reads_as": "pink ball on a cone, then a pink disc on the road",
      "size_reads": null
     },
     {
      "name": "bare feet",
      "visible": false,
-     "reads_as": "none",
-     "size_reads": null
-    },
-    {
-     "name": "red disc on pole",
-     "visible": true,
-     "reads_as": "red flying saucer or mushroom cap",
+     "reads_as": "nothing",
      "size_reads": null
     }
    ],
-   "he_does": "Stands and reacts, wincing.",
+   "he_does": "Holds the cone up at his chest; the scoop drops and he looks down at it glumly.",
    "problems": [
-    "Nobody falls; the man just stands.",
-    "The number 150 is not shown anywhere.",
-    "There are no bare feet, so the closing question has no picture.",
-    "The red disc on a pole reads as a flying saucer or mushroom and has no purpose.",
-    "The dark-blue sky says evening, which goes against 'blazing hot street'.",
-    "All four stills are nearly identical, with no change or event.",
-    "The last shot gives no answer or payoff.",
-    "street over 150 degrees: its size does not read",
+    "The line is about streets burning people who fall and walking barefoot, but the picture is a melting ice cream: no person falls, no bare feet, no burn.",
+    "'Over 150 degrees' has no thermometer or number on screen.",
+    "The old man stands in the background doing nothing; he is filler.",
+    "As the last shot it does not show the answer (that even the 'cool' grey street still burns): grey vs dark is never revisited.",
+    "Melting food on hot pavement repeats the egg gag from shot 1.",
+    "The ice-cream scoop is tiny; the puddle is thumbnail-small at the bottom of frame.",
+    "streets over 150 degrees: not visible",
+    "streets over 150 degrees: its size does not read",
     "bare feet: not visible"
    ],
-   "fix": "A bright noon street with the road glowing orange and a big '150\u00b0F+' readout on a roadside thermometer. A bare cartoon foot steps toward the asphalt in still 1 and hovers just above it in still 2. Data dives in from the left and slides a pair of sandals under it in still 3, then turns to camera, pointing at the shoes, in still 4.",
+   "fix": "Return to the pale grey sealed street with a big thermometer in it reading '150\u00b0F'. A bare foot (a mannequin foot or Data's own bare teal foot) steps down in still 2, sizzles with a steam burst and red mark in still 3, and in still 4 Data hops back holding his foot, turning to camera with a big '?' over a barefoot icon. Drop the bus stop and the ice cream.",
    "line": "And at over 150 degrees, those streets still burn anyone who falls. Would you walk there barefoot?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 4,
  "repeats": [
   {
-   "what": "Data holds a stick or pole that does nothing while the event happens without him",
+   "what": "Something lands on or lies on the hot road and gives off a little steam/smoke (egg on plate, fallen man, dropped ice cream)",
    "shots": [
     1,
     2,
-    3,
-    4
+    5
    ]
   },
   {
-   "what": "A reading appears as a small text sign or label that pops in at the end",
-   "shots": [
-    3,
-    4
-   ]
-  },
-  {
-   "what": "Data stands beside a static outdoor street scene with sky filling the top half",
+   "what": "Food cooking or melting on pavement as the heat proof (egg, then ice cream)",
    "shots": [
     1,
-    4,
+    5
+   ]
+  },
+  {
+   "what": "Round dial gauge as the only proof of temperature",
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "what": "Elderly beige-clothed man as a background figure",
+   "shots": [
+    2,
     5
    ]
   }
  ],
  "dull": [
   {
-   "shot": 2,
-   "why": "A curtain opens on two small still patients; nobody falls and no number appears."
+   "shot": 4,
+   "why": "Data points a stick at two unreadable dials while a white sheet appears; no one walks, nothing glares, nothing hot or funny happens."
   },
   {
-   "shot": 4,
-   "why": "A grey mat and a sign appear; no sealing, no walker, no glare."
+   "shot": 3,
+   "why": "A lab-table demo in an empty desert with a needle moving; the 'sunbeams' look like falling planks and there is no payoff until the last still."
   },
   {
    "shot": 5,
-   "why": "Four nearly identical stills of a man standing at a bus stop; nothing falls and nothing burns."
+   "why": "An ice-cream scoop drops and melts; it is mild, already-seen food-on-pavement, and nobody is burned in the payoff shot."
+  },
+  {
+   "shot": 1,
+   "why": "The egg is already cooked on a plate in still 1, and Data mostly just stands; the one hop is blurred."
   }
  ],
- "repeat_fix": "Shots 1\u20134: take the useless pole away. In shot 1 Data's fingertip touches the asphalt and gets burned; in shot 2 he helps a fallen man up; in shot 3 he holds a thermometer stuck into the slab; in shot 4 he rolls on the sealant. Shots 3\u20134: replace the end-of-shot signs with seen comparisons: a black and a white slab under sun rays in shot 3, and a black and a grey road half with twin thermometers and a glare-blinded walker in shot 4. Shots 1, 4, 5: vary the setting with a low macro on glowing asphalt (1), a split road from above (4), and a bare-foot close-up (5).",
- "one_line": "The stills never show the story: no skin burns, nobody falls, no glare hits a walker, and no foot nears the asphalt. Data mostly holds a pole that does nothing while numbers pop up on small signs, and the ending has no payoff.",
- "shots_hash": "8f847e48ce6ea346",
- "round": 1,
- "rev": "1",
- "sha": "be333759dd3a75171a218c1d6a4cfffeec5e887a"
+ "repeat_fix": "Shot 1 keeps the food gag but shows it properly: a raw egg cracked straight onto the road turns white, plus a fingertip burn timed with a stopwatch. Shot 2 becomes the only fall: an old man trips, can't push up, and steam comes off his arm while Data hauls him onto a stretcher, with labelled 2022 vs 2023 bars. Shot 3 uses tall stick thermometers with arrows absorbed vs bounced, not a dial. Shot 4 swaps the dials for a paint-roller sealing and a walker squinting in white glare with labelled side-by-side readings. Shot 5 drops the ice cream and old man for a bare foot sizzling on the grey street under a '150\u00b0F' thermometer.",
+ "one_line": "The stills keep swapping the story for stand-ins: an egg on a plate, a mannequin, desert lab dials, a white sheet, an ice cream. So the hook doesn't hit, the cooler-but-glarier twist is never shown, and the ending never shows a person getting burned on the pale street.",
+ "shots_hash": "c6a7fa0b5b713b0f",
+ "round": 2,
+ "rev": "2",
+ "sha": "00794e635be9e41d1999c6292f6f77bd3fd9f5c9"
 }
