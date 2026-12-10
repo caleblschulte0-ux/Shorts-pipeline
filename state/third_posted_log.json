@@ -26378,14 +26378,32 @@
       "ts": "2026-12-10T11:36:57.755477+00:00"
     },
     "clip-20261210-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/vangard/clip/AuspiciousDistinctEggAliens-CiuHi6cBVTpwHzQf",
-      "story_key": null,
-      "streamer": "vangard",
+      "url": "https://youtube.com/shorts/23am5DA0auc",
       "title": "Vangard Asks Where's The Lube While His Dad Is Watching \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-10T11:40:37.906757+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-10T11:40:47.749730+00:00",
+      "uploaded_at": "2026-12-10T11:40:47.749744+00:00",
+      "publish_at": "2026-12-11T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261210-vangard-asks-where-s-the-lube-while-his-dad-is-w-70d8f40e",
+        "tiktok": "queued for 2026-12-11T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/vangard/clip/AuspiciousDistinctEggAliens-CiuHi6cBVTpwHzQf",
+      "streamer": "vangard",
+      "series": "chaos",
+      "hook": "Vangard's dad is watching \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3464,
+      "banger": 0.55,
+      "cut": {
+        "start": 18.5,
+        "end": 46.87
+      },
+      "director_cut": true
     }
   }
 }
