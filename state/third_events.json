@@ -6832,7 +6832,7 @@
       "published_versions": [
         "story-76559586d70da0ac"
       ],
-      "last_updated": "2026-12-09"
+      "last_updated": "2026-12-10"
     },
     "kaicenat-asks-cenat-2026w47": {
       "event_id": "kaicenat-asks-cenat-2026w47",
@@ -7004,6 +7004,74 @@
         "story-e7c125d09a062b98"
       ],
       "last_updated": "2026-12-09"
+    },
+    "sypherpk-charact-hand-2026w49": {
+      "event_id": "sypherpk-charact-hand-2026w49",
+      "people": [
+        "sypherpk"
+      ],
+      "actions": [
+        "charact",
+        "hand",
+        "lucia",
+        "sypherpk"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-10",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2947660727/340-580",
+        "https://www.twitch.tv/sypherpk/clip/ExuberantAgileLadiesSoBayed-hpLCAOhuqCbYE8dl",
+        "vodmine://2947660727/619-859"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-10"
+    },
+    "shroud-about-sett-2026w37": {
+      "event_id": "shroud-about-sett-2026w37",
+      "people": [
+        "shroud"
+      ],
+      "actions": [
+        "about",
+        "sett",
+        "shroud",
+        "wardog"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-10",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2870437527/1849-2089",
+        "https://www.twitch.tv/shroud/clip/PiercingRealMosquitoHotPokket-zJo00ZiWNByiM5bw",
+        "vodmine://2870437527/2130-2370"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-10"
+    },
+    "jynxzi-about-cought-2026w49": {
+      "event_id": "jynxzi-about-cought-2026w49",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "about",
+        "cought",
+        "jynxzi",
+        "vape"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-10",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2949384961/1212-1452",
+        "https://www.twitch.tv/jynxzi/clip/FancyDeafGrassFeelsBadMan-q5T4GL2G5W-61iY6",
+        "vodmine://2949384961/1482-1722"
+      ],
+      "published_versions": [
+        "story-fc9ae294389bedcb"
+      ],
+      "last_updated": "2026-12-10"
     }
   }
 }
