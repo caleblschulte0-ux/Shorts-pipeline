@@ -1,0 +1,313 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a rocky shore by dark water. Behind him a dark rock pile at the foot of a cliff disappears into a white cloud of dust and mist that fills the frame, then clears to an empty cliff while a few white pebbles lie by his feet.",
+   "props": [
+    {
+     "name": "falling mountain",
+     "visible": true,
+     "reads_as": "a small pile of dark boulders at the base of a flat grey wall, then a puff of smoke",
+     "size_reads": false
+    },
+    {
+     "name": "the whole planet / Earth",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "the hum (vibration of the planet)",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "nine days",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    }
+   ],
+   "he_does": "stands with his back half-turned, watches, and reacts with an open mouth",
+   "problems": [
+    "The 'mountain' is a small rock pile at the foot of the cliff, not a mountain, and it is never seen falling. It is just swallowed by a cloud and is gone afterward.",
+    "The Earth is never shown, so 'the whole planet hum' has no picture.",
+    "Nothing shows a hum or vibration: no shaking, no waves, no rings.",
+    "'Nine days' is not shown anywhere: no counter, no calendar, no clock.",
+    "The cliff is a flat, textureless grey wall with a smooth white cap. It reads as a stage set, not Greenland rock and ice.",
+    "The hook is weak. A distant grey puff behind a small standing figure would not stop a scrolling thumb in one second.",
+    "Data only stands beside the event.",
+    "The bottom third of the frame is empty rocky ground.",
+    "falling mountain: its size does not read",
+    "the whole planet / Earth: not visible",
+    "the hum (vibration of the planet): not visible",
+    "nine days: not visible",
+    "nine days: its size does not read"
+   ],
+   "fix": "Open on a big snowy rock peak filling the top half of the frame, kept clear of the 14\u201328% band by framing the peak below it or cropping its top into the sky. Over the four stills the whole peak tips, slides and smashes into the water. Bring a small spinning Earth globe into the lower third beside Data. As the mountain hits, the globe visibly vibrates with concentric rings spreading across it, and Data grabs it with both hands while it buzzes. Show a '9 DAYS' tally ticking on a high-contrast badge.",
+   "line": "A falling mountain in Greenland made the whole planet hum for nine days."
+  },
+  {
+   "shot": 2,
+   "sees": "In a plain grey lab, Data stands by a table with a white drum recorder. A black pen line on the drum scribbles from flat to jagged while he looks worried. A wall clock hangs high up.",
+   "props": [
+    {
+     "name": "earthquake recorder (seismograph)",
+     "visible": true,
+     "reads_as": "a white paper roll on a stand with a black squiggle",
+     "size_reads": null
+    },
+    {
+     "name": "the strange beat (repeating signal)",
+     "visible": true,
+     "reads_as": "one messy vertical scribble, not a repeating pattern",
+     "size_reads": false
+    },
+    {
+     "name": "every minute and a half",
+     "visible": true,
+     "reads_as": "a small wall clock, thumbnail-sized, with no visible link to the signal",
+     "size_reads": false
+    },
+    {
+     "name": "scientists everywhere (many stations)",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "September 2023",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "rests a hand on the table near the drum, then stands and frowns at the camera",
+   "problems": [
+    "The trace is a single random scribble, not a regular beat. No evenly spaced spikes are visible.",
+    "'Every minute and a half' is not shown. The wall clock is tiny and never tied to the spikes.",
+    "'Everywhere' is not shown: one machine in one room, with no map or multiple stations.",
+    "Data stands and frowns while the needle does the work; he never touches or reads the paper.",
+    "The drum is a smooth white cylinder with no visible pen arm, paper edge or gridlines. It barely reads as a seismograph.",
+    "The upper half of the frame is a blank grey wall and ceiling.",
+    "the strange beat (repeating signal): its size does not read",
+    "every minute and a half: its size does not read",
+    "scientists everywhere (many stations): not visible",
+    "scientists everywhere (many stations): its size does not read",
+    "September 2023: not visible"
+   ],
+   "fix": "Lay a long strip of seismograph paper across the table toward the camera, pulled out by Data with both hands. It shows a row of identical, evenly spaced spikes, each marked '90 s' in bold black on white. On the wall behind him, replace the clock with a big world map where five red dots light up one after another, each pulsing in time with a new spike. Data scratches his head and points from spike to spike.",
+   "line": "In September 2023, earthquake scientists everywhere picked up the same strange beat, every minute and a half, and nobody knew why."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands on cobblestones in front of a wall of pale blue-white slabs, with a huge black rock lump looming above. He holds a small white object at his mouth and then drops it. The black lump vanishes, leaving a faint puff of dust behind the slabs.",
+   "props": [
+    {
+     "name": "Dickson Fjord",
+     "visible": false,
+     "reads_as": "a cobbled plaza; no water at all",
+     "size_reads": null
+    },
+    {
+     "name": "glacier",
+     "visible": true,
+     "reads_as": "a row of white concrete slabs or ice-cube blocks",
+     "size_reads": false
+    },
+    {
+     "name": "melted thin",
+     "visible": false,
+     "reads_as": "not shown; the slabs never shrink",
+     "size_reads": false
+    },
+    {
+     "name": "cliff above",
+     "visible": true,
+     "reads_as": "a giant black mushroom cap or floating boulder",
+     "size_reads": null
+    },
+    {
+     "name": "crashing into the water",
+     "visible": false,
+     "reads_as": "the black lump simply disappears; there is no water",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a small white thing at his mouth, drops it on the ground, then shrugs with arms out",
+   "problems": [
+    "There is no water anywhere in the frame, so the crash into the water and the fjord are missing.",
+    "The glacier reads as a wall of white concrete slabs, not ice holding up a cliff.",
+    "'Melted thin' is not shown; the slabs never shrink or drip.",
+    "The cliff never falls. It vanishes between stills, leaving a faint puff.",
+    "The black overhang reads as a floating mushroom cap or UFO, not a cliff.",
+    "Data holds a white object at his mouth, which reads as him eating something.",
+    "Data's prop does nothing, and he does nothing with the event.",
+    "The cobblestone ground fills the lower half of the frame; the location is unreadable.",
+    "Dickson Fjord: not visible",
+    "glacier: its size does not read",
+    "melted thin: not visible",
+    "melted thin: its size does not read",
+    "crashing into the water: not visible"
+   ],
+   "fix": "Put Data on a rock ledge at the left edge with the fjord water filling the bottom third. Across the water, a thick glacier tongue with a blue cracked face holds up a tall rock cliff. Over the stills, the glacier visibly shrinks and drips until it is thin, then the cliff tilts, breaks and plunges into the water with a white splash. Data points at the glacier with one hand at chest height, nothing at his mouth.",
+   "line": "It was coming from Dickson Fjord, where a glacier had melted thin and the cliff above it crashed into the water."
+  },
+  {
+   "shot": 4,
+   "sees": "On the same rocky shore, a small red cabin sits on the water below a dark cliff. A giant teal dome with a white rim rises over everything, then mist covers the scene and the cabin is gone. Data stares with his mouth open.",
+   "props": [
+    {
+     "name": "wave",
+     "visible": true,
+     "reads_as": "a huge teal glass dome or flying saucer with a white rim",
+     "size_reads": false
+    },
+    {
+     "name": "far cliff",
+     "visible": true,
+     "reads_as": "a flat dark wall with a snowy cap",
+     "size_reads": null
+    },
+    {
+     "name": "skyscraper (size comparison)",
+     "visible": false,
+     "reads_as": "not shown; a small red cabin stands in instead",
+     "size_reads": false
+    },
+    {
+     "name": "narrow fjord trapping the wave",
+     "visible": false,
+     "reads_as": "wide open water, not narrow; nothing is trapped",
+     "size_reads": false
+    }
+   ],
+   "he_does": "stands and reacts with an open mouth",
+   "problems": [
+    "The wave reads as a teal dome or UFO, not a wave. It has no curl, foam or slope.",
+    "The wave never runs up the far cliff; it swells in the middle of the water.",
+    "'Taller than a skyscraper' has no skyscraper. A small red cabin is the only scale object, and it vanishes.",
+    "The fjord looks wide and open, not narrow, and nothing shows the wave being trapped or bouncing back.",
+    "Data only stands beside the event.",
+    "The red cabin reads as a house on a raft. The story never names it, and it disappears unexplained.",
+    "wave: its size does not read",
+    "skyscraper (size comparison): not visible",
+    "skyscraper (size comparison): its size does not read",
+    "narrow fjord trapping the wave: not visible",
+    "narrow fjord trapping the wave: its size does not read"
+   ],
+   "fix": "Use a tall, narrow canyon of water between two high rock walls, seen down its length, with Data small on a ledge in the foreground left. Stand a grey skyscraper with lit windows on the far wall's shore. Over the stills, a white-capped wave runs up the far cliff past the skyscraper's roof, then rebounds off the walls and rushes back toward the camera. Data clutches the rock ledge as spray hits him.",
+   "line": "That threw a wave up the far cliff taller than a skyscraper, and the narrow fjord trapped it."
+  },
+  {
+   "shot": 5,
+   "sees": "In a pale lab, Data stands next to a white bathtub-like tank of still blue water, with a small Earth globe on a plinth behind it. He looks down, gestures at the tank, and frowns at the camera.",
+   "props": [
+    {
+     "name": "bathwater / tank (model fjord)",
+     "visible": true,
+     "reads_as": "a white bathtub or tank of flat blue water",
+     "size_reads": null
+    },
+    {
+     "name": "slosh end to end",
+     "visible": false,
+     "reads_as": "the water stays flat in all four stills",
+     "size_reads": false
+    },
+    {
+     "name": "beat (one beat per slosh)",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "next mountain to fall",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "Earth globe",
+     "visible": true,
+     "reads_as": "a small desk globe on a stand",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a small dark object at his mouth, then points an open hand at the tank and stands",
+   "problems": [
+    "The water is flat in every still; the slosh, which is the whole answer, is never shown.",
+    "No beat is shown: nothing links each slosh to a spike, sound or count.",
+    "The last shot does not show the answer; it ends on a still tub.",
+    "'Which mountain falls next?' has no picture: no new cliff, map or warning.",
+    "Data holds a dark object at his mouth in the first still, which reads as him eating.",
+    "Data only gestures at the tub; he never makes the water move.",
+    "The globe is small, off to the side, and does nothing.",
+    "slosh end to end: not visible",
+    "slosh end to end: its size does not read",
+    "beat (one beat per slosh): not visible",
+    "beat (one beat per slosh): its size does not read",
+    "next mountain to fall: not visible"
+   ],
+   "fix": "Turn the tub into a long, narrow glass tank seen side-on across the frame, with tiny rock walls at each end and a little paper mountain on one end. Data shoves a block in at one end and the water visibly sloshes to the far end and back. Each time it hits an end, a red spike pops up on a seismograph strip taped above the tank, with a big '1\u2026 2\u2026 3' counter. End with Data turning to a large map of Greenland where three cracked cliffs glow red with question marks.",
+   "line": "The water sloshed end to end like bathwater, and every slosh was one beat. Which mountain falls next?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "repeats": [
+  {
+   "what": "A white mist or dust cloud swallows the scene and something just vanishes (mountain, cliff, cabin) instead of being seen falling or crashing",
+   "shots": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "what": "Small white pebbles or flakes appear scattered at Data's feet after the event",
+   "shots": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data stands to one side, mouth open, while an event happens behind him",
+   "shots": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "what": "A stranger could not tell these two apart at a glance: the same rocky shore, dark flat cliff with a snowy cap, grey water, and Data standing in front",
+   "shots": [
+    1,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "A pen scribbles a small line on a white drum while Data frowns; nothing moves in the room and the 'beat' is not visible."
+  },
+  {
+   "shot": 3,
+   "why": "Cobblestones and white slabs; the black cliff just disappears behind the wall with a faint puff, with no water and no splash."
+  },
+  {
+   "shot": 5,
+   "why": "A flat, still tub of water and a small globe; the payoff slosh never happens."
+  }
+ ],
+ "repeat_fix": "Shot 1: show the whole mountain tipping and sliding into the water, with a globe in the foreground buzzing with rings. Show no cloud. Shot 3: make it a close-up of the glacier shrinking and cracking, then the cliff splitting off with its hinge break visible, a different event from shot 1's distant collapse. Shot 4: drop the mist. Show a white-capped wave climbing a cliff past a skyscraper and rebounding between narrow walls, with Data drenched by spray. Shot 5: show the tank water sloshing end to end, with a counter and spikes ticking. Swap shot 4's setting to a narrow canyon view so it no longer matches shot 1's shore.",
+ "one_line": "Every key event (the mountain falling, the cliff crashing, the wave, the slosh, the beat) is either hidden in mist, vanishes between stills, or never moves. The wave reads as a UFO dome, shot 3 has no water, Data eats props in shots 3 and 5, and the finale is a still bathtub, so the viewer never sees why the Earth hummed.",
+ "shots_hash": "abf84f17240e170e",
+ "round": 1,
+ "rev": "1",
+ "sha": "d0a45d87dca401b6bcaed5729d2ec4ce90545c2a"
+}
