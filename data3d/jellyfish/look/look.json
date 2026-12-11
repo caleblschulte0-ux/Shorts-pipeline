@@ -3,190 +3,200 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "At night, Data stands on a concrete walkway beside a railed water channel full of pink blobs. Four lit domed buildings sit behind him. The dome lights dim, and one pink blob floats up to his mouth.",
+   "sees": "A teal cartoon character in glasses and a lab coat stands at night on a concrete walkway beside a railed channel packed with pink blobs, with four lit cylindrical towers behind; the towers' red tops and lights glow red, and a large pink spiky blob slides into the bottom-right corner.",
    "props": [
     {
      "name": "jellyfish",
      "visible": true,
-     "reads_as": "pink petals or bubblegum blobs; the close one is a pink translucent dome with tiny stubs",
+     "reads_as": "pile of pink pebbles or candy in a trough; one large pink spiky ball in the corner",
      "size_reads": null
     },
     {
      "name": "four nuclear reactors",
      "visible": true,
-     "reads_as": "four squat lit silos or storage tanks",
+     "reads_as": "four squat beige drums or silos with red beacons",
      "size_reads": null
     },
     {
      "name": "shutting down",
-     "visible": false,
-     "reads_as": "the dome lights dim slightly between stills 2 and 3",
-     "size_reads": "no, the 'four' and the 'off' don't read; one dome's light stays on and the dimming is faint"
+     "visible": true,
+     "reads_as": "towers' lights shift from white to red, then dim",
+     "size_reads": null
     }
    ],
-   "he_does": "stands and reacts; a jellyfish drifts into his mouth",
+   "he_does": "stands and reacts, looking at the trough and then at the camera with his mouth open",
    "problems": [
-    "In still 4 the jellyfish sits at Data's mouth, so he looks like he is eating or kissing it.",
-    "The four reactor domes sit right in the 14\u201328% hook-text band, so the hook caption will cover them.",
-    "The jellyfish are smooth pink lumps with no bell rim and no trailing tentacles, so they read as petals or candy, not jellyfish.",
-    "The reactors 'shutting down' is only a faint dimming of distant lights. No alarm, no blackout, and no count of four going off.",
-    "It's a dark, muddy night frame where half the picture is empty walkway. It wouldn't stop a scrolling thumb in one second.",
-    "The domes read as silos, not reactors; there are no cooling towers, steam or radiation signs.",
-    "shutting down: not visible"
+    "The four reactor domes sit right in the 14-28% hook-text band (about y 85-160 px), so the hook text will cover the reactors the line is about.",
+    "The jellyfish in the trough read as pink gravel or candy. There are no bells or tentacles until a single cropped blob appears in the corner.",
+    "The shutdown reads only as a lighting change, from white to red to dim. No reactor visibly stops: no steam cuts off and no SHUTDOWN light comes on.",
+    "The jellyfish and the reactors are far apart in depth, so nothing shows jellyfish causing the shutdown.",
+    "The large jellyfish in the corner is cut off by the frame edge, and its spikes read as a sea urchin.",
+    "Data only stands beside the event.",
+    "This frame would not stop a scrolling thumb in one second. It is a dim, mostly empty walkway with tiny props far away."
    ],
-   "fix": "Put the reactors low in the frame, below 30%: four cooling towers with steam, each lit by a bright light. A huge glowing translucent jellyfish with long tentacles wraps around the intake in the foreground. Across the four stills the towers go dark one by one, with a big red OFF light on each. Data, side-on, leaps back in shock, and no jelly comes near his face.",
+   "fix": "Move the camera low over the intake, with a wall of big, translucent pink jellyfish (bells plus trailing tentacles) filling the bottom 60% of the frame and pushing against a grate. Put the four cooling towers or domes at about 30-45% down, below the text band, each with steam plumes that cut off one by one in the four stills and a big red light coming on. Data stands knee-deep at the grate, shoving at a jellyfish with both hands while the lights die behind him.",
    "line": "Jellyfish shut down four nuclear reactors in France."
   },
   {
    "shot": 2,
-   "sees": "In daylight, Data stands on a grey ledge in front of a harbour scattered with pink ovals. Two hard-hat workers stand on a pier and the domed plant sits behind them; nothing moves between stills.",
+   "sees": "Data stands in the foreground on a concrete ledge while two tiny hard-hat workers stand on a far bank in front of water dotted with pink domes, with the plant's drums cut off at the top of the frame.",
    "props": [
     {
      "name": "pink swarm",
      "visible": true,
-     "reads_as": "pink lily pads or rose petals floating flat",
-     "size_reads": "no, the density hardly changes; nothing pours in"
+     "reads_as": "scattered pink domes or bubbles floating on grey water",
+     "size_reads": false
     },
     {
      "name": "engineers",
      "visible": true,
-     "reads_as": "two small construction workers in hi-vis vests",
+     "reads_as": "two tiny workers in hard hats and safety vests",
      "size_reads": null
     },
     {
-     "name": "Gravelines plant / cooling water intake",
+     "name": "cooling water / intake",
      "visible": true,
-     "reads_as": "three brown tanks on a dark box",
+     "reads_as": "grey pond and a dark channel in front of a concrete ledge",
      "size_reads": null
     },
     {
-     "name": "August 2025",
+     "name": "Gravelines nuclear plant",
      "visible": false,
-     "reads_as": "not shown",
+     "reads_as": "dark drums cut off by the top edge",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts",
+   "he_does": "stands with his back half-turned, then faces the camera looking glum",
    "problems": [
-    "The swarm doesn't 'pour into' anything: the same flat pink discs sit still in all four stills.",
-    "There is no cooling-water intake, so we can't see where the jellies are going.",
-    "The jellyfish are flat pink ovals that read as petals or lily pads.",
-    "The engineers stand motionless and never look at, point at or react to the swarm.",
-    "The bottom 40% of the frame is empty grey ledge.",
-    "Data's head blocks the middle of the swarm and the pier.",
-    "The 'August 2025' date isn't anywhere in the picture.",
-    "August 2025: not visible"
+    "The swarm does not 'pour' in. All four stills show the same sparse, scattered pink dots, with no movement or growing density.",
+    "A few dozen small domes do not read as a swarm, and nothing in frame shows scale.",
+    "The engineers are tiny and stand still. They are not watching in alarm, pointing or reacting.",
+    "The plant is cropped off at the top, so nothing says 'nuclear plant'.",
+    "Data's big head blocks the middle of the scene, and he only stands there.",
+    "The four stills are nearly identical: no event.",
+    "Nothing shows August 2025, such as a date card or calendar.",
+    "pink swarm: its size does not read",
+    "Gravelines nuclear plant: not visible"
    ],
-   "fix": "Frame from above a big concrete intake mouth with a 'GRAVELINES' sign in the lower half. Across the stills, a river of glowing pink jellyfish with tentacles is sucked in, from a trickle to a flood. Engineers in hard hats lean over the rail pointing and shouting while Data, off to one side, grabs one by the arm. A calendar board on the wall reads 'AUG 2025'.",
+   "fix": "Put the camera at the intake mouth, with a large culvert opening in the upper-middle of the frame and a thick river of pink jellyfish gushing out of it into the channel, the jellyfish filling more of the frame in each still. Put the engineers in the mid-ground at waist size, pointing and recoiling, with the reactor domes and a 'GRAVELINES' sign readable behind them. Data stands beside the engineers holding a clipboard showing 'AUG 2025' and drops it as the wave hits.",
    "line": "In August 2025, engineers at the Gravelines nuclear plant watched a pink swarm pour into its cooling water."
   },
   {
    "shot": 3,
-   "sees": "Inside a plant, Data presses a big red button beside a large spoked drum. Pink blobs float in the air around the drum, and the room turns red with an alarm light.",
+   "sees": "In an industrial hall, Data holds a red pole whose white spray shoots at a big dark mesh drum dotted with pink blobs, then he lowers it as the room turns red and debris scatters on the floor; a small panel of four green lights at the left goes white or off.",
    "props": [
     {
-     "name": "giant filter drums",
+     "name": "jellyfish",
      "visible": true,
-     "reads_as": "a big dark wagon wheel or water wheel",
-     "size_reads": "partly; it's taller than Data but cropped, and only one drum is shown"
+     "reads_as": "pink petals or bubbles stuck to a dark screen",
+     "size_reads": null
     },
     {
-     "name": "jellyfish jamming the drum",
+     "name": "giant filter drum",
      "visible": true,
-     "reads_as": "pink blobs floating in the air",
-     "size_reads": "no, the blobs hover beside the drum and are never stuck in its mesh"
+     "reads_as": "dark mesh wall or screen, with no visible drum shape",
+     "size_reads": false
     },
     {
      "name": "four reactors switching off",
-     "visible": false,
-     "reads_as": "only a red room light",
-     "size_reads": "no, 'four' is never shown"
+     "visible": true,
+     "reads_as": "tiny panel of four dots labelled 1-4 at the frame's left edge",
+     "size_reads": null
     }
    ],
-   "he_does": "presses a red button",
+   "he_does": "aims a red pole or hose that sprays white at the drum, then lets it hang and looks worried",
    "problems": [
-    "Data pressing the button says HE shut the plant down, but the line says the reactors switched themselves off.",
-    "The jamming is never shown: the blobs float in the air beside the drum, and the drum doesn't clog, slow or grind.",
-    "The drum reads as a wagon or water wheel, not a mesh filter; it has spokes and no screen.",
-    "The reactors switching off isn't pictured; a red room light is all we get.",
-    "The drum is cropped by the right edge, and its 'giant' size has nothing in the frame to compare against except Data in the foreground.",
-    "four reactors switching off: not visible"
+    "Data's spraying pole does nothing the line describes. He seems to be causing the mess instead of watching the jellyfish jam the drum, and it is unclear what the tool is (a hose? a broom? a hammer?).",
+    "The filter drum reads as a flat dark screen. It has no round drum shape, no rotation, and no visible 'giant' scale.",
+    "The jellyfish look like scattered pink petals, not a jam. The drum never visibly clogs or stops turning.",
+    "The four reactors switching off is a thumbnail-sized light panel cut by the left frame edge, and the '1' is cut off.",
+    "The 'four switch off' payoff shows only as lights changing colour (green, then white) in a small corner, which is easy to miss.",
+    "The white spray stream hides part of the drum.",
+    "giant filter drum: its size does not read"
    ],
-   "fix": "Show a mesh-covered rotating screen drum, three times Data's height and fully in frame. Across the four stills pink jellyfish with tentacles pack its mesh until it bulges, the drum stalls and water overflows the channel. Data tugs at a jelly stuck in the mesh and gets sprayed. A wall panel of four reactor lights flips from green to red one at a time, labelled 1 to 4, with no one touching it.",
+   "fix": "Show a huge rotating drum screen side-on, filling the upper two-thirds of the frame, with Data at its base for scale (the drum is five times his height). Across the stills, jellyfish pile onto the mesh until it is solid pink and the drum grinds to a stop with sparks. In the foreground, a big control panel shows four large labelled reactor lights flipping from green to red one at a time. Data slams an emergency button, or tugs at a jellyfish stuck in the mesh with both hands.",
    "line": "The jellyfish jammed the plant's giant filter drums until four reactors switched themselves off."
   },
   {
    "shot": 4,
-   "sees": "Data stands in a long blue-and-yellow hall of green humped machines, two of them marked with number cards. In the last still the whole hall goes dark.",
+   "sees": "Data stands in a long hall of green rounded machines with hanging numbered signs 1-5, looking up, and nothing changes.",
    "props": [
     {
      "name": "six reactors",
      "visible": true,
-     "reads_as": "a row of green bus-shaped machines or train cars",
-     "size_reads": "no, you can't count six; only cards '1' and '2' are legible"
+     "reads_as": "row of green rounded tanks or turbines with number signs",
+     "size_reads": false
     },
     {
-     "name": "three of six knocked out",
+     "name": "three knocked out",
      "visible": false,
-     "reads_as": "the whole hall dims",
-     "size_reads": "no, everything goes dark at once rather than three of six"
+     "reads_as": "nothing; all units look the same",
+     "size_reads": false
     },
     {
      "name": "new swarm",
      "visible": false,
-     "reads_as": "not shown",
+     "reads_as": "absent",
      "size_reads": null
     },
     {
      "name": "one year later",
      "visible": false,
-     "reads_as": "not shown",
+     "reads_as": "absent",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts",
+   "he_does": "stands and looks up at the signs",
    "problems": [
-    "The line's '3 of 6' isn't visible: the whole hall goes dark at once, and six units can't be counted.",
-    "The '1' card is cut by the right frame edge.",
-    "The new swarm, the cause, is nowhere in the shot, with no jellyfish at all.",
-    "There's no sign of 'one year later'.",
-    "Data stands still for all four stills.",
-    "The green humps read as buses or train carriages, not reactors.",
-    "Still 4 is so dark that Data and the machines go murky.",
-    "three of six knocked out: not visible",
+    "The new swarm is missing entirely.",
+    "No reactor visibly goes out. Three of six knocked out is never shown, since all units look identical in all four stills.",
+    "Only signs 1-5 are visible, not 6. Sign '2' is cut off by the top frame edge, and '5' is tiny and blurred.",
+    "'One year later' is not shown.",
+    "This is the dullest shot: nothing happens in any still.",
+    "Data only stands there; in still 4 he covers part of the hall.",
+    "six reactors: its size does not read",
+    "three knocked out: not visible",
+    "three knocked out: its size does not read",
     "new swarm: not visible",
     "one year later: not visible"
    ],
-   "fix": "Put six reactor control panels in a row, filling the width, each with a big number 1\u20136 on high-contrast white. A calendar flips from '2025' to '2026' and a pink jelly smacks onto the window behind. Across the stills panels 2, 4 and 6 flash red and go dark one at a time while 1, 3 and 5 stay green. Data stands between them holding up three fingers, and a '3/6' readout appears.",
+   "fix": "Frame six big reactor domes in a row across the middle of the frame, each with a large lit '1'-'6' and a green status light. Over the four stills, a pink wave surges in at the bottom, and domes 2, 4 and 6 go dark with red Xs and their steam stops while 1, 3 and 5 stay lit. A '2026' calendar page flips in the corner. Data pulls three big levers marked OFF, or ticks them on a board.",
    "line": "It wasn't a fluke: one year later, a new swarm knocked out three of its six reactors."
   },
   {
    "shot": 5,
-   "sees": "Data stands on a seawall in front of turquoise water with a giant thermometer. As the red line rises, a few pink blobs in the sea multiply until the water is carpeted, and Data gestures at them.",
+   "sees": "Data stands on a seawall in front of open sea with a pier and a big thermometer post; a few pink domes on the water multiply until the sea is carpeted with them, and one floats right up to the wall.",
    "props": [
     {
      "name": "warming North Sea",
      "visible": true,
-     "reads_as": "turquoise tropical lagoon with a giant thermometer",
-     "size_reads": "partly; the red column visibly rises, but the top is cut off and there are no numbers"
+     "reads_as": "green-grey sea with a large thermometer sign",
+     "size_reads": false
     },
     {
-     "name": "few jellyfish to giant swarm",
+     "name": "a few jellyfish turning into giant swarms",
      "visible": true,
-     "reads_as": "pink bubbles or blobs multiplying",
-     "size_reads": "yes, from about six to hundreds across the stills"
+     "reads_as": "pink domes or bubbles multiplying on the water",
+     "size_reads": true
+    },
+    {
+     "name": "thermometer",
+     "visible": true,
+     "reads_as": "big thermometer with an unnumbered scale",
+     "size_reads": false
     }
    ],
-   "he_does": "stands and reacts, then gestures at the water",
+   "he_does": "stands at the edge, looks at the jellyfish, and gestures toward one with his hand",
    "problems": [
-    "The thermometer is cut by the top frame edge and its scale has no numbers, so the warming has no figure.",
-    "The jellyfish are still smooth pink bubbles with no tentacles; they read as foam or balloons.",
-    "In stills 3\u20134 Data's big head covers the middle of the swarm he is presenting.",
-    "The turquoise water reads as a tropical lagoon, not the cold grey North Sea.",
-    "Nobody is in or near the water, so 'Would you swim in it?' has no picture.",
-    "Data, with his arms down and only gesturing, adds nothing to the event."
+    "The thermometer's red level stays the same in all four stills. 'Warming' is not seen happening, and the scale has no numbers.",
+    "The jellyfish are smooth pink domes with no tentacles or translucency. They read as inflatables or bubbles, not jellyfish.",
+    "The pink domes, bloated and cleft (especially the one near Data's hand in still 4), could read as butts.",
+    "'Would you swim in it?' is not staged: no swimmer, ladder or diving board, and Data does not move toward the water.",
+    "Data mostly stands while the swarm grows without him.",
+    "warming North Sea: its size does not read",
+    "thermometer: its size does not read"
    ],
-   "fix": "Pull Data to the lower left at 25% of the frame height, in swim trunks and goggles, holding a rubber ring. Put the whole thermometer on the right, labelled '14\u00b0C' rising to '19\u00b0C'. Start with a grey-green sea with 'NORTH SEA' on a buoy. Across the stills, the few tentacled glowing jellies on the centre-left multiply into a solid pink mass. In still 4 Data dips a toe, and a jelly rises to meet it; he yanks the foot back.",
+   "fix": "Keep the sea and thermometer, but give the thermometer big numbered marks and have its red rise visibly from '15' to '20' across the stills as the jellyfish multiply. Make the jellyfish translucent with dangling tentacles and visible bells. End with Data in a swim ring and goggles on a diving board over the packed pink sea: he dips a toe, recoils, and turns to camera with a shrug.",
    "line": "Scientists say the warming North Sea turns a few jellyfish into giant swarms. Would you swim in it?"
   }
  ],
@@ -194,7 +204,7 @@
  "worst": 4,
  "repeats": [
   {
-   "what": "The same reveal of pink blobs floating flat on water, watched by Data from a ledge.",
+   "what": "Data stands at a railing or ledge looking at pink blobs floating in water (the same event: jellyfish in water beside a concrete edge)",
    "shots": [
     1,
     2,
@@ -202,37 +212,31 @@
    ]
   },
   {
-   "what": "Shutdown shown only as lights dimming or going red or dark in a room.",
+   "what": "Reactors 'shutting off' shown only as lights changing colour in the background",
    "shots": [
     1,
-    3,
-    4
-   ]
-  },
-  {
-   "what": "Data standing in the left foreground, facing the scene and reacting.",
-   "shots": [
-    1,
-    2,
-    4,
-    5
+    3
    ]
   }
  ],
  "dull": [
   {
    "shot": 2,
-   "why": "Static pink discs on water and two motionless workers; nothing pours, moves or threatens."
+   "why": "All four stills are almost identical: sparse pink dots, two motionless tiny workers, and nothing pours in."
   },
   {
    "shot": 4,
-   "why": "Data stands in an empty machine hall and the lights go out. There are no jellyfish, no count and no action."
+   "why": "An empty hall of identical green machines with no swarm, no reactors going out and no motion; Data just looks up."
+  },
+  {
+   "shot": 1,
+   "why": "A dim, distant walkway where the only change is a lighting shift; the jellyfish read as gravel."
   }
  ],
- "repeat_fix": "Shot 1: the hook should show an action instead: one giant tentacled jelly slaps over a reactor intake and the towers die. Shot 2: shift the camera underwater or into the intake mouth so the jellies are sucked in, instead of floating flat. Shot 3: show the shutdown as a mechanical event, with the drum clogging, stalling and overflowing, rather than lights. Shot 4: show the count as a labelled panel with 3 of 6 lights flipping red, plus a jelly at the window and a calendar flip. Shot 5: move from the watch-from-a-ledge view to a beach with Data about to swim, so the swarm reads as a threat to the viewer.",
- "one_line": "The facts are all there, but the jellies read as pink petals and the shutdowns as dimming lights, Data mostly stands and watches (and presses the button that implies he caused it), and the three-of-six count is never shown.",
- "shots_hash": "6780568b66462c0c",
- "round": 1,
- "rev": "1",
- "sha": "542bba5bbe44c6500814104deea842e3fcfc0e1f"
+ "repeat_fix": "Shot 1: open on the climax instead: a towering pink wave of jellyfish slams into the reactor intake grate while cooling-tower steam cuts off. Shot 2: show the swarm gushing out of an intake pipe in a fast, dense stream that engineers run from, not the same floating-dots pond. Shot 5: show the cause instead: a sea-temperature dial rises while one jellyfish visibly splits into two, then four, then a carpet, ending on Data on a diving board. Shot 3: put the four-reactor shutdown on a big foreground control panel, not a corner light strip, and in shot 4 show three of six numbered domes going dark so the shutdowns don't look alike.",
+ "one_line": "Nearly every shot shows Data standing beside pink dots floating on water, and the swarm never visibly pours, jams or knocks out a reactor. Restage it around big, readable cause-and-effect events: the swarm gushing in, the drum clogging, numbered reactors going dark, and the thermometer climbing.",
+ "shots_hash": "a7b0790062b830dd",
+ "round": 2,
+ "rev": "2",
+ "sha": "5300a9117618f740d61d4b51452f6cfdea8ea051"
 }
