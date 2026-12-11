@@ -8,6 +8,7 @@ A point of one mesh counts as inside another when the nearest surface of the oth
 deeper than DEPTH. A shot with more than GRACE clipped frames for any pair is refused before it renders, with the
 frames and the pair named. The hand that GRIPS a thing may touch it; that is what a grip is.
 """
+import numpy as _np
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -176,6 +177,7 @@ def props(data, nf, step=4, name="shot", allow=()):
         sc.frame_set(f); bpy.context.view_layer.update()
         for o in cand: pose.setdefault(o, []).append(o.matrix_world.copy())
     moving = [o for o in cand if any(max(abs(a - b) for ra, rb in zip(m, pose[o][0]) for a, b in zip(ra, rb)) > 1e-4 for m in pose[o][1:])]
+    moving_set = set(moving)
     # parts of one assembly skip each other only while they stay put on each other: a wheel on a car, yes; water
     # tilting INSIDE its tub, no (fjordwave, 2026-12-10: the sloshing water was a child of the tub and cut through its
     # walls with PROPS=OK, because one root was read as one rigid thing)
@@ -205,13 +207,17 @@ def props(data, nf, step=4, name="shot", allow=()):
             bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
             return [min(c[i] for c in bb) for i in range(3)], [max(c[i] for c in bb) for i in range(3)]
 
+        # every box once a frame, and the box test for a moving thing against all of them in one array step: the same
+        # pairs as testing them one by one, without the moving x candidates Python loop (jellyfish, 2026-12-11: 1824
+        # moving jellies ran this check past the 40-minute physical job and the whole ship run was cancelled)
+        bx = _np.array([sum(box(o), []) for o in cand], dtype=_np.float64).reshape(len(cand), 6)
         for m in moving:
             mlo, mhi = box(m); rm = _root(m)
-            for s in cand:
+            near = _np.nonzero(~((bx[:, 0:3] > _np.array(mhi)) | (bx[:, 3:6] < _np.array(mlo))).any(axis=1))[0]
+            for j in near:
+                s = cand[j]
                 if s is m or (_root(s) is rm and rigid(m, s)): continue
-                if s in moving and s.name < m.name: continue          # each moving pair once
-                slo, shi = box(s)
-                if any(slo[i] > mhi[i] or shi[i] < mlo[i] for i in range(3)): continue
+                if s in moving_set and s.name < m.name: continue      # each moving pair once
                 if any((a in m.name and b in s.name) or (a in s.name and b in m.name) for a, b in pairs): continue
                 hits = []
                 st = tree(s)
