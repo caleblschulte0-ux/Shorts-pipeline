@@ -1,0 +1,11 @@
+{
+ "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r14",
+ "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+ "settled": "2026-12-11T12:18:46Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg1 ('Rail Transport') does not continue the story of the headline ('Global Transport Boomed While Tourism’s Export Share Slipped') — brain: Adds a new transport fact without causal link to previous beat",
+  "still held by the gate: thesis: seg2 ('Port Transport') does not continue the story of the headline ('Global Transport Boomed While Tourism’s Export Share Slipped') — brain: Another separate transport fact, not caused by beat 1",
+  "still held by the gate: thesis: seg3 ('Tourism Transport') does not continue the story of the headline ('Global Transport Boomed While Tourism’s Export Share Slipped') — brain: Switches to tourism data without a direct transition from port transport"
+ ]
+}

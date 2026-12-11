@@ -41659,16 +41659,16 @@
   },
   {
    "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
-   "title": "Kuwait Is Draining Its Water Faster Than Anywhere On Earth",
-   "hook": "Kuwait is draining its water faster than any country on Earth.",
-   "closing": "Big populations aren't the problem. Tiny desert nations run short first, and that can push up food prices.",
+   "title": "Kuwait’s Freshwater Pressure Tops Every Listed Country",
+   "hook": "Kuwait’s water-use pressure towers over every country in the ranking.",
+   "closing": "Water pressure depends on local supply and demand, not simply a country’s size.",
    "hashtags": [
     "water",
     "kuwait",
     "dataexplained",
     "shorts"
    ],
-   "question": "",
+   "question": "Which water gap surprised you most?",
    "segments": [
     {
      "source": "offline",
@@ -41678,8 +41678,8 @@
      },
      "insight_type": "rank",
      "role": "1 · FRESHWATER WITHDRA",
-     "topic": "Freshwater withdrawal: top five",
-     "say": "Kuwait's water pressure hits 3850, more than double the next country. Tiny desert nations are taking far more than nature gives back."
+     "topic": "Freshwater Pressure",
+     "say": "Kuwait’s freshwater withdrawal pressure is 3,850, highest among the listed countries. Desert water demand is intensely concentrated."
     },
     {
      "source": "offline",
@@ -41689,8 +41689,8 @@
      },
      "insight_type": "trend",
      "role": "2 · FRESHWATER WITHDRA",
-     "topic": "Freshwater withdrawal pressure: Kuwait",
-     "say": "Kuwait began 1993 at 1535. By 2022 it had more than doubled, so the squeeze keeps tightening."
+     "topic": "Kuwait Freshwater Pressure",
+     "say": "Kuwait’s pressure reached 3,850 after more than doubling since the early nineties. Its strain moved steadily upward."
     },
     {
      "source": "offline",
@@ -41700,8 +41700,8 @@
      },
      "insight_type": "trend",
      "role": "3 · FRESHWATER WITHDRA",
-     "topic": "Freshwater withdrawal: United States",
-     "say": "Now home. The United States sits at just 28.2, a sliver of Kuwait's level, and a bit lower than in 1980."
+     "topic": "US Freshwater Pressure",
+     "say": "United States pressure is 28.2, far below Kuwait’s. National water stress can differ dramatically."
     },
     {
      "source": "offline",
@@ -41711,8 +41711,8 @@
      },
      "insight_type": "rank",
      "role": "4 · FRESHWATER WITHDRA",
-     "topic": "Freshwater withdrawal: bottom five",
-     "say": "At the very bottom, Congo sits at 0.03, barely touching its water. The gap between countries is enormous."
+     "topic": "Congo Freshwater Pressure",
+     "say": "Congo, Rep. sits at 0.03, showing the opposite end of the same freshwater-pressure scale."
     }
    ],
    "brief": {
@@ -41747,9 +41747,9 @@
      }
     ]
    },
-   "words_by": "brain(attempt 1)",
+   "words_by": "chatgpt-rewrite",
    "editorial": {
-    "fp": "f0eb1d64c33a",
+    "fp": "eb41606e79ab",
     "judged": "editorial/v1",
     "ok": true,
     "reasons": [],
@@ -41765,7 +41765,7 @@
       "judge": "llm"
      }
     },
-    "at": "2026-12-02T09:29:51Z"
+    "at": "2026-12-11T12:18:44Z"
    },
    "scorecard": {
     "scores": {
@@ -41784,7 +41784,8 @@
     "weakest": "factual",
     "note": "Provide verifiable sources for the withdrawal figures and clarify the metric (e.g., cubic meters per capita) to avoid invented facts.",
     "fp": "1e3e065a1c8ac3f0"
-   }
+   },
+   "rewritten_at": "2026-12-11T12:18:44Z"
   },
   {
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
