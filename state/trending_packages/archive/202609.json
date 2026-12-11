@@ -4379,5 +4379,602 @@
       "music_vibe": "tense standoff into vindication",
       "bottom_theme": "auto"
     }
+  },
+  "20260911": {
+    "01_graph-glp1-passed-bariatric-surgery.json": {
+      "format": "graph_race",
+      "slug": "graph-glp1-passed-bariatric-surgery",
+      "title": "Ozempic Passed Weight-Loss Surgery In 5 Years",
+      "hook": "One shot beat the scalpel.",
+      "y_label": "Americans starting each treatment per year (thousands)",
+      "duration": 13,
+      "source": "GLP-1 weight-loss drug patient counts: Gallup, RAND Corporation and Forbes Health estimates of Americans on GLP-1 therapy for obesity/weight loss, 2019-2025. Bariatric surgery: American Society for Metabolic and Bariatric Surgery annual U.S. procedure estimates. Approximate.",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "GLP-1 weight-loss drugs",
+          "color": "#2E7D32",
+          "values": [
+            290,
+            450,
+            900,
+            2000,
+            3800,
+            6000,
+            10000
+          ]
+        },
+        {
+          "name": "Bariatric surgery",
+          "color": "#8B5E3C",
+          "values": [
+            256,
+            198,
+            262,
+            280,
+            273,
+            198,
+            175
+          ]
+        }
+      ],
+      "hashtags": [
+        "ozempic",
+        "glp1",
+        "weightloss",
+        "bariatricsurgery",
+        "wegovy",
+        "obesity",
+        "health",
+        "medicine",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-online-shopping-buried-department-stores.json": {
+      "format": "graph_race",
+      "slug": "graph-online-shopping-buried-department-stores",
+      "title": "Online Shopping Buried The Department Store",
+      "hook": "It never came back.",
+      "y_label": "U.S. retail sales per year (billion dollars)",
+      "duration": 13,
+      "source": "U.S. Census Bureau retail trade estimates: non-store (mostly online) retail sales vs. department store sales, annual totals, 2000-2024. Approximate.",
+      "years": [
+        2000,
+        2005,
+        2010,
+        2013,
+        2015,
+        2019,
+        2022,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Online / non-store retail",
+          "color": "#1E88E5",
+          "values": [
+            27,
+            86,
+            169,
+            231,
+            340,
+            598,
+            870,
+            1193
+          ]
+        },
+        {
+          "name": "Department stores",
+          "color": "#B71C1C",
+          "values": [
+            140,
+            128,
+            120,
+            110,
+            100,
+            85,
+            52,
+            39.6
+          ]
+        }
+      ],
+      "hashtags": [
+        "ecommerce",
+        "onlineshopping",
+        "departmentstores",
+        "retail",
+        "mallcore",
+        "amazon",
+        "economy",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "03_graph-suvs-buried-the-sedan.json": {
+      "format": "graph_race",
+      "slug": "graph-suvs-buried-the-sedan",
+      "title": "SUVs And Trucks Buried The Sedan",
+      "hook": "Cars aren't cars anymore.",
+      "y_label": "Share of new U.S. vehicle sales (percent)",
+      "duration": 13,
+      "source": "WardsAuto / Motor Intelligence U.S. light-vehicle sales by body style: passenger cars vs. light trucks (SUVs, crossovers, pickups, vans), share of new sales, 1990-2024. Approximate.",
+      "years": [
+        1990,
+        1998,
+        2004,
+        2009,
+        2013,
+        2018,
+        2024
+      ],
+      "series": [
+        {
+          "name": "SUVs & trucks",
+          "color": "#616161",
+          "values": [
+            30,
+            45,
+            55,
+            48,
+            52.1,
+            67,
+            80
+          ]
+        },
+        {
+          "name": "Sedans & cars",
+          "color": "#C62828",
+          "values": [
+            70,
+            55,
+            45,
+            52,
+            47.9,
+            33,
+            20
+          ]
+        }
+      ],
+      "hashtags": [
+        "suv",
+        "trucks",
+        "sedan",
+        "cars",
+        "automotive",
+        "carsales",
+        "wardsauto",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "04_graph-digital-ads-passed-newspaper-ads.json": {
+      "format": "graph_race",
+      "slug": "graph-digital-ads-passed-newspaper-ads",
+      "title": "Digital Ads Buried Newspaper Ads In A Decade",
+      "hook": "Print never caught up.",
+      "y_label": "U.S. advertising revenue per year (billion dollars)",
+      "duration": 13,
+      "source": "Newspaper advertising revenue: Pew Research Center State of the News Media. Digital/internet advertising revenue: IAB/PwC Internet Advertising Revenue Report, U.S. totals. Approximate.",
+      "years": [
+        2000,
+        2005,
+        2008,
+        2010,
+        2013,
+        2016,
+        2019,
+        2022
+      ],
+      "series": [
+        {
+          "name": "Newspaper ads",
+          "color": "#5D4037",
+          "values": [
+            46,
+            49.4,
+            34.7,
+            22.8,
+            17.3,
+            14.3,
+            13,
+            9.8
+          ]
+        },
+        {
+          "name": "Digital ads",
+          "color": "#0288D1",
+          "values": [
+            8.2,
+            12.5,
+            23.4,
+            26,
+            42.8,
+            72.5,
+            129.3,
+            209.7
+          ]
+        }
+      ],
+      "hashtags": [
+        "digitalads",
+        "advertising",
+        "newspapers",
+        "media",
+        "journalism",
+        "adrevenue",
+        "internet",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-email-everything-policy.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "reddit-email-everything-policy",
+      "title": "He Banned Verbal Approvals. I Emailed Everything.",
+      "script": "Our new regional manager got tired of people misquoting him, so he sent one email: no verbal approvals count anymore, every request needs a written reply with him cc'd, no exceptions, effective immediately. Fine by me. That week I emailed him for approval to restock printer paper. I emailed him for approval to use the last stapler. I emailed him for approval to swap my lunch break by ten minutes, cc'ing the whole regional distribution list like the policy said. Within a week his inbox had two hundred and eleven threads about paper clips and break schedules, and corporate started asking why a district manager was drowning in office-supply emails instead of running stores. He called me into his office to say I was taking it too literally. I read his original email back to him out loud, word for word, no exceptions. He rewrote the policy within the hour. I still have that first email saved, just in case he forgets again.",
+      "shots": [
+        {
+          "phrase": "no verbal approvals count anymore",
+          "query": "office email inbox",
+          "image_url": "https://live.staticflickr.com/3253/2602415335_557c710294_b.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/3253/2602415335_557c710294_b.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "approval to restock printer paper",
+          "query": "printer paper office supply",
+          "image_url": "https://pixabay.com/get/gd6551b32e5e69b0da53ce360aeace5dae306cb48831bfe0ca0a4d216221eee4a159ad75ca41f32f0415091fe7b7961f8b08e28ed37aaae8f38edb1a4a808b58e_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gd6551b32e5e69b0da53ce360aeace5dae306cb48831bfe0ca0a4d216221eee4a159ad75ca41f32f0415091fe7b7961f8b08e28ed37aaae8f38edb1a4a808b58e_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "use the last stapler",
+          "query": "stapler desk",
+          "image_url": "https://pixabay.com/get/g673b392a1dd27eef8d107389e093f06ac9d6ab6363f5fccaed1b3d2c5923d9f442d933ee2a1cf1ca5042ea199488c8a87255a2e496a929ef99c36d25da737da0_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g673b392a1dd27eef8d107389e093f06ac9d6ab6363f5fccaed1b3d2c5923d9f442d933ee2a1cf1ca5042ea199488c8a87255a2e496a929ef99c36d25da737da0_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "swap my lunch break by ten minutes",
+          "query": "office clock lunch break",
+          "image_url": "https://pixabay.com/get/g21fa5f1b1365dcceb2571e4bb29803529aa56282560239fc66ef1eaaf5798668b8e80fef82c9550bf8d6f387fe617246f7bb8a8fee32726e1f22e1a1f1f62746_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g21fa5f1b1365dcceb2571e4bb29803529aa56282560239fc66ef1eaaf5798668b8e80fef82c9550bf8d6f387fe617246f7bb8a8fee32726e1f22e1a1f1f62746_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "two hundred and eleven threads",
+          "query": "overflowing email inbox",
+          "image_url": "https://pixabay.com/get/g23f97defbd9f1e31be5318937b868788762292808875d93cb5783d2af5572fd1b79da13c3b2e78d863222d9260770db5a256295dca52f29c785d39ec0d080a01_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g23f97defbd9f1e31be5318937b868788762292808875d93cb5783d2af5572fd1b79da13c3b2e78d863222d9260770db5a256295dca52f29c785d39ec0d080a01_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "drowning in office-supply emails",
+          "query": "stressed office worker desk",
+          "image_url": "https://pixabay.com/get/ge6641b056b14c4b51d9ba8d921be84caf9cf7f445960b63cce0c0971db66c7a285eea64e32afc28cef3e69198cd5771c7d730ba51b954b1e570d85f26596a2e5_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/ge6641b056b14c4b51d9ba8d921be84caf9cf7f445960b63cce0c0971db66c7a285eea64e32afc28cef3e69198cd5771c7d730ba51b954b1e570d85f26596a2e5_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "I read his original email back to him",
+          "query": "manager office meeting",
+          "image_url": "https://pixabay.com/get/gcbd0ea7272f2cb3e12672cc38bd02272c12e013e02a1382e583283ce1b18c68331bba1e1073311b2a019a615cbfa46ea297f2203e4283adb6f239253d9100b75_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gcbd0ea7272f2cb3e12672cc38bd02272c12e013e02a1382e583283ce1b18c68331bba1e1073311b2a019a615cbfa46ea297f2203e4283adb6f239253d9100b75_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "He rewrote the policy within the hour",
+          "query": "typing computer keyboard",
+          "image_url": "https://pixabay.com/get/g839d91392c64f31fb88ae8305c117ba379871f139012cd6500499cba5f8ee1e8816f5ec59541bf257aeab68a259c504b1d61d8c2340baae2eeb059c3bf12c33b_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g839d91392c64f31fb88ae8305c117ba379871f139012cd6500499cba5f8ee1e8816f5ec59541bf257aeab68a259c504b1d61d8c2340baae2eeb059c3bf12c33b_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "no verbal approvals count anymore",
+          "text": "NEW RULE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "two hundred and eleven threads",
+          "text": "211 EMAILS",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "drowning in office-supply emails",
+          "text": "CORPORATE NOTICED",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "He rewrote the policy within the hour",
+          "text": "RULE REVERSED",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "maliciouscompliance",
+        "reddit",
+        "storytime",
+        "karma",
+        "office",
+        "corporate",
+        "management",
+        "workplace",
+        "caught",
+        "viral",
+        "shorts",
+        "fyp"
+      ],
+      "music_vibe": "petty compliance escalating into vindication",
+      "bottom_theme": "auto"
+    },
+    "06_reddit-store-owner-mistaken-employee.json": {
+      "subreddit": "IDontWorkHereLady",
+      "slug": "reddit-store-owner-mistaken-employee",
+      "title": "She Ordered Me To Restock Shelves. I Own The Store.",
+      "script": "I stopped by my own hardware store one quiet morning in old jeans and a faded work shirt to grab a rake before opening hours, planning to duck in and out. A woman cornered me in aisle six holding a broken hose nozzle, demanding I find her the exact replacement RIGHT NOW because she had a lawn appointment in twenty minutes, ignoring me twice when I said I didn't work there. She followed me to the paint counter, insisting my uniform matched the staff and I was clearly avoiding my job, then threatened to report me to the manager by name, a name she got wrong. I finally set down my rake, walked behind the register, and pulled up the store's ownership paperwork on the office monitor, still turned toward the counter. She went quiet reading my name on the deed. She apologized and asked, very politely this time, if I could maybe still help her find that nozzle. I did. I also comped it.",
+      "shots": [
+        {
+          "phrase": "old jeans and a faded work shirt",
+          "query": "hardware store work clothes",
+          "image_url": "https://pixabay.com/get/g1821c8d9a967949a0c5e0b0bcc76055a40968fd7272a88eafc85477633fb24939fbfd72267f0575a431d8494c337c8639ce4ca8a51b6ea50fdca5b51e2024bf0_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g1821c8d9a967949a0c5e0b0bcc76055a40968fd7272a88eafc85477633fb24939fbfd72267f0575a431d8494c337c8639ce4ca8a51b6ea50fdca5b51e2024bf0_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:43Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "cornered me in aisle six",
+          "query": "hardware store aisle shelves",
+          "image_url": "https://pixabay.com/get/g1c5843327cb949d7eb2d004bde285ecc263df6c1c15b1d54ec4eafa83212fdf99811218da26d5acd8a5c6dfe96b4b84803a73789e619621e412b142ee6c64d09_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g1c5843327cb949d7eb2d004bde285ecc263df6c1c15b1d54ec4eafa83212fdf99811218da26d5acd8a5c6dfe96b4b84803a73789e619621e412b142ee6c64d09_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:43Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a broken hose nozzle",
+          "query": "garden hose nozzle",
+          "image_url": "https://pixabay.com/get/gb6ae99fa1e573b3d235b1ba60cc8809bd1e7724eef5087751431cf31bdc8bb6077ca1b0d735a68e7f6eeb711590ea22505c51e77791098d72886872a14356cc1_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/gb6ae99fa1e573b3d235b1ba60cc8809bd1e7724eef5087751431cf31bdc8bb6077ca1b0d735a68e7f6eeb711590ea22505c51e77791098d72886872a14356cc1_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:43Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "followed me to the paint counter",
+          "query": "paint counter hardware store",
+          "image_url": "https://pixabay.com/get/g9144f95cc4f1db9b1aa797674f53b7044ec8acb2ee8cf33d30367806c4fd42d4bdf1b288ae0777ebbdfade004f2de600b8c3ddfffd7aae0721dcfa9ad02bdeed_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g9144f95cc4f1db9b1aa797674f53b7044ec8acb2ee8cf33d30367806c4fd42d4bdf1b288ae0777ebbdfade004f2de600b8c3ddfffd7aae0721dcfa9ad02bdeed_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:43Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "threatened to report me to the manager",
+          "query": "angry customer pointing",
+          "image_url": "https://pixabay.com/get/g1da8593a879b4fab1d62e0389ac6b20e0096624ddcccce2cffefd2103ce612b950f108002608355edc35a27e370b635f7c39fe48a0386296fcb8e227dbcc6f44_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g1da8593a879b4fab1d62e0389ac6b20e0096624ddcccce2cffefd2103ce612b950f108002608355edc35a27e370b635f7c39fe48a0386296fcb8e227dbcc6f44_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:43Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "pulled up the store's ownership paperwork",
+          "query": "computer monitor office desk",
+          "image_url": "https://pixabay.com/get/ge9f4e5ed4700d31e581027d4d69451d3adfe843a0635d5f631bb52d7444530c5e2bd51b5daa85162e1592b059751d571beff2ac00d2c69b521501f130deec9aa_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/ge9f4e5ed4700d31e581027d4d69451d3adfe843a0635d5f631bb52d7444530c5e2bd51b5daa85162e1592b059751d571beff2ac00d2c69b521501f130deec9aa_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:44Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "reading my name on the deed",
+          "query": "property deed document",
+          "image_url": "https://pixabay.com/get/g79e617608167def24d3d775c758cc7c0d2fc1b6508e827c3a782145d88547c4c2dec03c9da0ae56886249e8c722cc8e61882b37af599fb4c1cbbf550f4c50d44_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g79e617608167def24d3d775c758cc7c0d2fc1b6508e827c3a782145d88547c4c2dec03c9da0ae56886249e8c722cc8e61882b37af599fb4c1cbbf550f4c50d44_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:44Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "I also comped it",
+          "query": "cash register receipt",
+          "image_url": "https://pixabay.com/get/g7827961e3da7861c596e581de404e71a3f0e1c12798581f19770921cab584e2607982d6656e97abde0c73e098a871333d5a2d654dc48289d439c39747f3b295c_1280.jpg",
+          "media_origin": "self_fill",
+          "media_evidence": {
+            "url": "https://pixabay.com/get/g7827961e3da7861c596e581de404e71a3f0e1c12798581f19770921cab584e2607982d6656e97abde0c73e098a871333d5a2d654dc48289d439c39747f3b295c_1280.jpg",
+            "source_class": "unverified",
+            "provider": "pixabay.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-11T21:36:44Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "find her the exact replacement RIGHT NOW",
+          "text": "DEMANDING",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "threatened to report me to the manager",
+          "text": "WRONG GUY",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "reading my name on the deed",
+          "text": "HE OWNS IT",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "I also comped it",
+          "text": "FREE NOZZLE",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "idontworkherelady",
+        "hardwarestore",
+        "reddit",
+        "storytime",
+        "karma",
+        "customerservice",
+        "entitled",
+        "storeowner",
+        "caught",
+        "viral",
+        "shorts",
+        "fyp"
+      ],
+      "music_vibe": "entitled demands curdling into a quiet reveal",
+      "bottom_theme": "auto"
+    }
   }
 }
