@@ -1,256 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261202",
-      "dry_run": false,
-      "ts": "2026-12-02T13:42:24+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 136,
-        "with_retention": 87,
-        "with_curve": 15,
-        "fetched_at": "2026-12-02T10:17:34.744038+00:00"
-      },
-      "brain": {
-        "ok": 12,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261202-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261202-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261202-3",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height, and the subject is tiny and far away, so it's har; vision: The frame still carries the source's stream overlays (purple b",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "unclear, polar bear vibing, searched nam",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "Unclear polar bear bit, needs context",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Hasanabi Says You Can't Vibe With A Polar Bear After This"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin strip, about a third of the canvas height, and the subject is tiny and far away, so it's har",
-                "The frame still carries the source's stream overlays (purple banner, side panels, facecam box, HUD). These take up much ",
-                "Our word captions land on top of the source's own subtitles in several frames (e.g. 5.1s, 7.1s, 23.5s), which makes the ",
-                "The hook card sits in the blurred bottom area, but the picture above it is too small to hold attention."
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "vision: The game footage, which is the main action, is a thin strip in the middle of the frame. The polar bear and protesters ar",
-                "vision: The hook card text sits over Hasan's lower face and chin in every frame, partly covering the facecam.",
-                "vision: The embedded stream captions and HUD in the footage are too small to read.",
-                "vision: Most of the canvas is blurred padding or facecam, so the clip looks reposted rather than cropped toward the action."
-              ]
-            }
-          },
-          "took_s": 215.0
-        },
-        {
-          "slug": "clip-20261202-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261202-5",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 141,
-                "refused_shown": 16,
-                "scouted": [],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2909,
-                "pool_with_vod": 2011,
-                "arc_sizes": [
-                  2,
-                  3,
-                  5,
-                  4,
-                  3,
-                  2,
-                  5,
-                  4,
-                  2,
-                  6
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
-                  "outcome": "already_refused",
-                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "gadjiev57@momentthirstypreciouseaglehassanchop-1rd1xcpyajv6e",
-                  "outcome": "already_refused",
-                  "why": "2026-12-01: extended clip failed its checks: 21.6s of dead air at 7s"
-                },
-                {
-                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
-                  "outcome": "already_refused",
-                  "why": "2026-12-01: director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pix"
-                },
-                {
-                  "cluster": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (0) \u2014 preflight:source only 5.2s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "marlon@momentartsyyawningcrocodilemorecowbell-wp7s3g75wltbwd",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                },
-                {
-                  "cluster": "marlon@momentartsyyawningcrocodilemorecowbell-wp7s3g75wltbwd",
-                  "outcome": "qa_failed",
-                  "why": "vision: The top crop of the face-and-content split is often badly framed. At 2.1s, 6.2s, 10.4s and 14.5s the face is cut off at ; vision: At"
-                },
-                {
-                  "cluster": "caseoh@momentamazonianmilddelicataresidentsleeper-rm42imfiwj",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 1692.7
-        },
-        {
-          "slug": "clip-20261202-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "unclear Japanese title, maybe stunt",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "Visible car flip, lands upright; VTuber",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "\u304b\u3057\u308f\u306d\u3053 Nails A Spin You Won't Believe Was Real"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.55,
-              "problems": [
-                "The car, which is the subject of the 'spin', is visible in only 2 of 12 frames (0.7s and 7.5s). The other frames show an",
-                "Framing is inconsistent. The first and 7.5s frames show the full game view with blurred bars, while the rest are a tight",
-                "The caption 'and that one spin' sits over the avatar's chin and neck for the whole clip.",
-                "From 8.9s to the end the picture is very dark and murky, so little action can be read on a phone."
-              ]
-            }
-          },
-          "took_s": 159.0
-        }
-      ]
-    },
-    {
       "date": "20261203",
       "dry_run": false,
       "ts": "2026-12-03T12:46:50+00:00",
@@ -6656,6 +6406,344 @@
             }
           },
           "took_s": 24.6
+        }
+      ]
+    },
+    {
+      "date": "20261211",
+      "dry_run": false,
+      "ts": "2026-12-11T12:24:59+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 161,
+        "with_retention": 105,
+        "with_curve": 14,
+        "fetched_at": "2026-12-11T09:11:54.980382+00:00"
+      },
+      "brain": {
+        "ok": 30,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261211-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261211-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.72,
+              "why": "Searched name, visible lookalike reactio",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "GTA 6 IShowSpeed lookalike NPC reaction",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Finds His Look Alike In A Grocery Store And Can't Believe It"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.55,
+              "problems": [
+                "The game footage is a fairly thin strip in the middle, with a lot of blurred padding below it",
+                "The first ~30s show a phone screen instead of the look-alike the hook promises, which only appears at ~35s",
+                "The hook caption sits over the facecam's shirt and chin area, but it does not cover the face"
+              ]
+            }
+          },
+          "took_s": 261.8
+        },
+        {
+          "slug": "clip-20261211-3",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin 16:9 strip, about a third of the canvas height. The blurred padding takes up roughly two thi; vision: The subject is small and hard to read on a phone. Ludwig's fac",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "unclear reaction, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA6 paraglide lands in pool, funny",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ludwig Reacts With a Hard NOPE And You Need To See Why"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin 16:9 strip, about a third of the canvas height. The blurred padding takes up roughly two thi",
+                "The subject is small and hard to read on a phone. Ludwig's facecam is a tiny corner inset, and the swimmer or paraglider",
+                "The in-video captions (\"please don't do\", \"does that count\") are tiny inside the strip and hard to read on a phone.",
+                "No crop toward the action or the face. The full-width framing stays the same for the whole clip."
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 95.0
+        },
+        {
+          "slug": "clip-20261211-4",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 148,
+                "refused_shown": 10,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's first GTA 6 session: stunned watching the gameplay, then playing first, then hitting 6 stars as Lucia.",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Stableronaldo's Streamer Awards weekend, from his stream-long antics to losing it laughing.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Streamers' first GTA 6 chaos: xQc's police chase and first crime, then Kai going to 6 stars.",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Lacy's GTA 6 week: the release hype, gushing over Lucia, then asking for the whole marathon to restart.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Jynxzi's boss-fight grind, from beating Rellana to finally beating the Putrescent Knight after four hours.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 340,
+                "moments": 40,
+                "candidates": 538,
+                "pool": 2965,
+                "pool_with_vod": 2062,
+                "arc_sizes": [
+                  4,
+                  6,
+                  2,
+                  3,
+                  6,
+                  2,
+                  3,
+                  2,
+                  2,
+                  4
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "already_refused",
+                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
+                },
+                {
+                  "cluster": "kaicenat@vod2872697283",
+                  "outcome": "already_refused",
+                  "why": "2026-12-09: director judged: not a story \u2014 All four clips are silent runway footage from the same stream, 'VIVET 2026 Debut Show'. They share one subject but nothing happen"
+                },
+                {
+                  "cluster": "scout:stableronaldo/stableronaldo-about-carpet-2026w46",
+                  "outcome": "narrative_failed",
+                  "why": "scores [62, 66, 70] after 2 revision(s) \u2014 @2s missing_context: Airwong is never explained, and the opening dialogue is a muddle of half-heard lines ('Full Airwong McBain?'). Trim the setup to the clearest 'we're going to Airwong' exchange, or add an overlay sayin; @12s confusing: The scooter clip st"
+                },
+                {
+                  "cluster": "jynxzi@momentfancydeafgrassfeelsbadman-q5t4gl2g5w-61iy6/jynx",
+                  "outcome": "not_a_story",
+                  "why": "take 0: last beat ended mid-sentence: cut back to the last finished sentence, end 239.7s -> 239.5s (repaired); take 0: every beat is from one source \u2014 a clip, not a story; take 1: last beat ended mid-sentence: cut back to the last finished sentence, end 239.7s -> 239.5s (repaired); take 1: mystery_r"
+                }
+              ]
+            }
+          },
+          "took_s": 2498.4
+        },
+        {
+          "slug": "clip-20261211-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "cute explainer, no real event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "funny bit, but only talking, no event",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Mandamireu Explains Why She Wants A Hairless Cat \ud83d\ude02"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.85,
+              "problems": [
+                "The Sphynx cat inset at 2.3s covers most of the subject for a moment. This is brief and intentional, so it is minor."
+              ]
+            }
+          },
+          "took_s": 271.3
+        },
+        {
+          "slug": "clip-20261211-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, big name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Gift of gauntlet, slow, little visible e",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kaicenat: Kai Cenat Gets Emotional Seeing His V1 Thumbnail And Helmet"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Main stream picture is fairly small, with Kai and the guest small in frame, but still readable",
+                "The bottom blurred area is a heavy zoom of Kai's shirt. This looks like deliberate padding, so it is only a minor concer"
+              ]
+            }
+          },
+          "took_s": 180.4
         }
       ]
     }

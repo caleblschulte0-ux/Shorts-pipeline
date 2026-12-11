@@ -26642,14 +26642,32 @@
       "director_cut": true
     },
     "clip-20261211-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/RichVenomousTaroBCouch-QggMHMJqbO1bVWvV",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/X-v71ZnG_J0",
       "title": "Kaicenat: Kai Cenat Gets Emotional Seeing His V1 Thumbnail And Helmet",
       "kind": "twitch_clip",
-      "ts": "2026-12-11T12:24:48.728466+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-11T12:24:59.070429+00:00",
+      "uploaded_at": "2026-12-11T12:24:59.070445+00:00",
+      "publish_at": "2026-12-12T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261211-kaicenat-kai-cenat-gets-emotional-seeing-his-v1--1356041d",
+        "tiktok": "queued for 2026-12-12T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/RichVenomousTaroBCouch-QggMHMJqbO1bVWvV",
+      "streamer": "kaicenat",
+      "series": "wholesome",
+      "hook": "Kai sees his V1 thumbnail \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 7740,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }
