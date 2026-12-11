@@ -1,38 +1,28 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261210",
-  "judged_date": "20261209",
+  "date": "20261211",
+  "judged_date": "20261210",
   "alarm": {
-    "date": "20261209",
+    "date": "20261210",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
+        "code": "sports_source_dead",
         "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261209 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261209.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 5/6 posted for 20261209.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
-      },
-      {
-        "code": "short_slate_trending",
-        "severity": "warning",
-        "detail": "trending: 2/6 posted for 20261209.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
+        "detail": "trending: the sports run found ZERO Reddit video posts for 20261210 (sports_report.json pool=0) \u2014 every route (API, PullPush, RSS) refused the runner, so nothing was cut or judged.",
+        "fix": "Authenticate the Reddit reads: create a 'script' app at reddit.com/prefs/apps and set the repository secrets REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET \u2014 the OAuth path (funnel/media_funnel._reddit_token) is already built and sports.yml already passes both. Until then the channel posts nothing, however healthy every brain is."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (92 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (93 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
-      "chatgpt finalizer: artifact present"
+      "chatgpt finalizer: artifact present",
+      "third: 8/6 posted",
+      "trending: 6/6 posted"
     ],
     "deferred": false
   },
@@ -4449,13 +4439,12 @@
     }
   },
   "recent_commits": [
-    "290eee8 2026-12-10 sports: 2026-12-10 posted log + verdicts [skip ci]",
-    "3017ae5 2026-12-10 claim: mailbox verdicts 2026-12-10T20:13Z [skip ci]"
+    "b0b1601 2026-12-11 trending: posted dejounte_murray_says_rumors_of_a_bad_cha [skip ci]",
+    "9fb4a9c 2026-12-11 trending: claim upload slot dejounte_murray_says_rumors_of_a_bad_cha [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-26": 5,
         "2026-11-27": 5,
         "2026-11-28": 5,
         "2026-11-29": 5,
@@ -4469,15 +4458,15 @@
         "2026-12-07": 6,
         "2026-12-08": 6,
         "2026-12-09": 2,
-        "2026-12-10": 6
+        "2026-12-10": 6,
+        "2026-12-11": 1
       },
-      "total_posted": 658,
-      "attempted": 658,
+      "total_posted": 659,
+      "attempted": 659,
       "rejected_or_pending": 0
     },
     "explainer": {
       "posted_by_day_14d": {
-        "2026-11-26": 1,
         "2026-11-30": 3,
         "2026-12-01": 1,
         "2026-12-02": 2,
@@ -4491,7 +4480,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-26": 4,
         "2026-11-27": 6,
         "2026-11-28": 4,
         "2026-11-29": 9,
@@ -4509,8 +4497,8 @@
         "2026-12-11": 1
       },
       "total_posted": 692,
-      "attempted": 1800,
-      "rejected_or_pending": 1108
+      "attempted": 1801,
+      "rejected_or_pending": 1109
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4555,40 +4543,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 159,
+      "videos": 161,
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.53,
+          "vph": 1.49,
           "views": 746
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 1.08,
-          "views": 173
+          "vph": 1.0,
+          "views": 174
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.53,
-          "views": 82
-        },
-        {
-          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.47,
-          "views": 119
+          "vph": 0.51,
+          "views": 86
         },
         {
           "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will ",
+          "vph": 0.47,
+          "views": 38
+        },
+        {
+          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
           "vph": 0.46,
-          "views": 31
+          "views": 122
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261207/brief.json",
       "retro/20261208/brief.json",
-      "retro/20261209/brief.json"
+      "retro/20261209/brief.json",
+      "retro/20261210/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
