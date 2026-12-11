@@ -26569,13 +26569,58 @@
       "ts": "2026-12-11T11:32:54.444991+00:00"
     },
     "clip-20261211-4": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-76699108cbf04d24",
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/ImSjiPJsjiI",
       "title": "Kaicenat: Kai Cenat's GTA 6 first look: the stranger said run, then 6 stars",
       "kind": "story",
-      "ts": "2026-12-11T12:14:12.441704+00:00",
+      "ts": "2026-12-11T12:14:32.846592+00:00",
+      "uploaded_at": "2026-12-11T12:14:32.846608+00:00",
+      "publish_at": "2026-12-11T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261211-kaicenat-kai-cenat-s-gta-6-first-look-the-strang-c41dc709",
+        "tiktok": "queued for 2026-12-11T21:30:00Z"
+      },
+      "story_key": "story-76699108cbf04d24",
+      "member_keys": [
+        "https://www.twitch.tv/kaicenat/clip/SpikyAlertCookieDuDudu-o9wrV5cBrwlNKB_5",
+        "https://www.twitch.tv/kaicenat/clip/SpikyAlertCookieDuDudu-o9wrV5cBrwlNKB_5",
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel"
+      ],
+      "streamer": "kaicenat",
+      "who": [
+        "kaicenat"
+      ],
+      "series": "story",
+      "experiment_arm": "story",
+      "structure": "story",
+      "actual_structure": "story",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 41.0,
+      "narrative_score": 80,
+      "narrative_summary": "Kai watches the first look at GTA 6 as Jason and Lucia argue about trusting the stranger they're driving to meet, the stranger orders them to leave right now, and Kai freaks out as the chase starts and he hits 6 stars.",
+      "revision_count": 0,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "rejected-fantasticpreciouskangarooredcoat-gbssgjd0rm0bxslw": {
+      "source_url": "https://www.twitch.tv/lospollostv/clip/FantasticPreciousKangarooRedCoat-GbssgJd0rm0BxslW",
+      "streamer": "lospollostv",
+      "title": "LOS,RON,JOE AND JYNXI GET STREAM SNIPED IN VEGAS!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (talking, no visible event, insider)",
+      "ts": "2026-12-11T12:16:00.756978+00:00"
+    },
+    "clip-20261211-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/mandamireu/clip/PlainHeartlessFishRedCoat-akx7_SVvPq8JUqy5",
+      "story_key": null,
+      "streamer": "mandamireu",
+      "title": "Mandamireu Explains Why She Wants A Hairless Cat \ud83d\ude02",
+      "kind": "twitch_clip",
+      "ts": "2026-12-11T12:20:20.206312+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
