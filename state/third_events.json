@@ -6832,7 +6832,7 @@
       "published_versions": [
         "story-76559586d70da0ac"
       ],
-      "last_updated": "2026-12-10"
+      "last_updated": "2026-12-11"
     },
     "kaicenat-asks-cenat-2026w47": {
       "event_id": "kaicenat-asks-cenat-2026w47",
@@ -7071,7 +7071,97 @@
       "published_versions": [
         "story-fc9ae294389bedcb"
       ],
-      "last_updated": "2026-12-10"
+      "last_updated": "2026-12-11"
+    },
+    "kaicenat-cenat-fortnite-2026w49": {
+      "event_id": "kaicenat-cenat-fortnite-2026w49",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "cenat",
+        "fortnite",
+        "random",
+        "through"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-11",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2950148853/3812-4052",
+        "https://www.twitch.tv/kaicenat/clip/RefinedObliquePresidentAMPEnergy-eZFGFdooIrPPviDS",
+        "vodmine://2950148853/4101-4341"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-11"
+    },
+    "dirubens-camera-cook-2026w49": {
+      "event_id": "dirubens-camera-cook-2026w49",
+      "people": [
+        "dirubens"
+      ],
+      "actions": [
+        "camera",
+        "cook",
+        "overlay",
+        "task"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-11",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2950823986/14975-15215",
+        "https://www.twitch.tv/di_rubens/clip/TolerantSwissBoarNotATK-NSc31_BbxJwD6euF",
+        "vodmine://2950823986/15253-15493"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-11"
+    },
+    "jynxzi-asks-blaz-2026w46": {
+      "event_id": "jynxzi-asks-blaz-2026w46",
+      "people": [
+        "jynxzi"
+      ],
+      "actions": [
+        "asks",
+        "blaz",
+        "caught",
+        "wear"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-11",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2926972985/8107-8347",
+        "https://www.twitch.tv/jynxzi/clip/RacyBoxyCardTriHard-kPVB9IJvWa8YehLC",
+        "vodmine://2926972985/8353-8593"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-11"
+    },
+    "2xrakai-about-iron-2026w49": {
+      "event_id": "2xrakai-about-iron-2026w49",
+      "people": [
+        "2xrakai"
+      ],
+      "actions": [
+        "about",
+        "iron",
+        "mask",
+        "work"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-11",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2949407048/5739-5979",
+        "https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+        "vodmine://2949407048/5999-6239"
+      ],
+      "published_versions": [
+        "story-66acda546706a009"
+      ],
+      "last_updated": "2026-12-11"
     }
   }
 }
