@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261210",
-  "generated_at": "2026-12-10T23:31:02Z",
+  "generated_at": "2026-12-11T00:31:07Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 77.76,
+          "days": 77.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1617,10 +1617,13 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "9314604",
-    "commits_since": "2026-12-09",
+    "head": "618ccf1",
+    "commits_since": "2026-12-10",
     "commit_count": 50,
     "commits": [
+      "618ccf1 claim: mailbox verdicts 2026-12-11T00:30Z [skip ci]",
+      "76a9872 claim: mailbox verdicts 2026-12-10T23:48Z [skip ci]",
+      "015170c retro: brief + triage for 20261210 [skip ci]",
       "9314604 claim: mailbox verdicts 2026-12-10T22:47Z [skip ci]",
       "db93939 claim: mailbox verdicts 2026-12-10T21:48Z [skip ci]",
       "464fc1c claim: mailbox verdicts 2026-12-10T20:48Z [skip ci]",
@@ -1657,10 +1660,7 @@
       "565e49f exchange: mailbox round 20261210",
       "b77ff3f exchange: mailbox round 20261210",
       "2d370c7 exchange: mailbox round 20261210",
-      "ef965f3 exchange: mailbox round 20261210",
-      "941610e exchange: mailbox round 20261210",
-      "95454a3 sports: 2026-12-10 posted log + verdicts [skip ci]",
-      "8a8d024 trending: posted luka_doncic_starts_complaining_to_the_re [skip ci]"
+      "ef965f3 exchange: mailbox round 20261210"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
@@ -2015,8 +2015,8 @@
       "test_youtube_duplicates.py"
     ],
     "open_ticket_docs": [
-      "MEDIA_ACQUISITION.md",
-      "ENGINE_REGISTRY.md"
+      "ENGINE_REGISTRY.md",
+      "MEDIA_ACQUISITION.md"
     ]
   },
   "channel_contract": {
