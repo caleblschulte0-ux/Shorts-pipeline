@@ -540,13 +540,13 @@ def shot4():
     xs = hp.dot(rt)
     steel = _mat("pump steel", "#9BA3A8", rough=0.35, metal=0.8)
     green = _mat("pump body green", "#3E5E44", rough=0.45, metal=0.3)
-    K.cyl("pump barrel", (hp.x, hp.y, (hp.z - 0.12) / 2), 0.05, hp.z - 0.12, green, v=28)
+    K.cyl("pump barrel", (hp.x, hp.y, (hp.z - 0.3) / 2), 0.05, hp.z - 0.3, green, v=28)
     K.cyl("pump foot plate", (hp.x, hp.y, 0.01), 0.11, 0.02, steel, v=28)
     handle = _E("pump handle", loc=(hp.x, hp.y, hp.z)); handle.rotation_euler = (0, 0, yc)
-    LK.cyl("pump rod", (0, 0, -0.07), 0.01, 0.14, steel, v=12, parent=handle)
+    LK.cyl("pump rod", (0, 0, -0.16), 0.012, 0.32, steel, v=12, parent=handle)
     LK.cyl("pump T bar", (0, 0, 0.0), 0.016, 0.16, _mat("pump grip black", "#1E1E1E", rough=0.6), rot=(0, math.radians(90), 0), v=14, parent=handle)
     strokes = [0.12, 0.22, 0.32, 0.42]
-    s.press(handle, strokes, side="R", depth=0.09, lift=0.06, dur=0.06, back=0.9, lead=0.6)
+    s.press(handle, strokes, side="R", depth=0.09, lift=0.06, dur=0.06, back=1.2, lead=0.6)
     # the pocket deep in the face, swelling a step with each stroke
     pz = -0.8
     pk = _E("salt pocket", loc=tuple(on_face(xs - 0.1, pz) + fh * 0.02)); pk.rotation_euler = (0, 0, yc)
@@ -614,7 +614,7 @@ def shot4():
     nm = ["frozen ground", "cutaway", "cut face", "salt", "pressure crack", "pump", "hose", "snow ground", "ground", "debris", "sedge", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", handle), (0.04, "face", "determined"), (0.3, "look", gc, 0.8), (0.46, "look", on_face(xs, pz), 1.0), (0.52, "face", "surprised"),
-           (0.7, "step", (0.0, -0.14), 1.0), (0.84, "face", "alarmed")])
+           (0.8, "step", (0.0, -0.14), 1.0), (0.9, "face", "alarmed")])
     s.happens("at dusk on snowy tundra at the lip of a cut in the frozen ground, Data drives the handle of a hand pump down again and again; its hose runs down the layered cut face into a glowing pocket of salt water that swells with each stroke while a gauge on the pump climbs into the red, then glowing cracks shoot up from the pocket to the surface and the snow at the lip pops",
               _meshes(pk) + [x for cr in cracks for x in _meshes(cr)] + _meshes(piv), 0.12, 0.92, moves=[pk, piv] + cracks)
     return s.done()
