@@ -405,6 +405,10 @@ def shot2():
     drift = K.sph("old snow drift", (land.x, land.y, land.z), 0.24, snow, scale=(1.3, 1.0, 0.6), seg=24, ring=12)
     _key(drift, "scale", [(0.0, Vector((1.3, 1.0, 0.55))), (0.22, Vector((1.3, 1.0, 0.55))), (0.36, Vector((1.15, 0.9, 0.35))), (0.5, Vector((0.8, 0.65, 0.14))), (0.6, Vector((0.45, 0.35, 0.03)))], s)
     caused(s, drift)
+    rl = random.Random(12)
+    for k in range(7):                                    # crusted lumps on it that sink with it
+        a_ = rl.uniform(0, 2 * math.pi); rr = rl.uniform(0.2, 0.75)
+        LK.sph(f"old snow drift lump {k}", (math.cos(a_) * 0.24 * rr, math.sin(a_) * 0.24 * rr, 0.24 * math.sqrt(1 - rr * rr) - 0.01), rl.uniform(0.05, 0.09), snow, scale=(1.0, 1.0, 0.7), seg=12, ring=8, parent=drift)
     lamp = _E("heat lamp", loc=(0, 0, 0))
     metal = _mat("lamp steel", "#8E949A", rough=0.3, metal=0.85)
     LK.cyl("heat lamp grip", (0, 0, 0), 0.016, 0.1, _mat("lamp grip black", "#1C1C1C", rough=0.6), v=12, parent=lamp)
@@ -484,8 +488,8 @@ def shot3():
     for k in range(40):                                    # a crust of salt crystals round its rim and drifting inside
         a_ = rs.uniform(0, 2 * math.pi); rr = rs.uniform(0.6, 1.02)
         LK.box(f"salt pocket crystal {k}", (math.cos(a_) * 0.19 * rr, -0.05 * rs.random(), math.sin(a_) * 0.15 * rr), (0.014, 0.014, 0.014), salt, bev=0.002, parent=pk).rotation_euler = (rs.random(), rs.random(), rs.random())
-    sw = [(0.0, Vector((0.45, 0.45, 0.45))), (0.34, Vector((0.45, 0.45, 0.45))), (0.48, Vector((0.75, 0.9, 0.75))), (0.62, Vector((1.05, 1.4, 1.05))), (0.7, Vector((1.12, 1.6, 1.12)))]
-    sw += [(0.74, Vector((1.02, 1.25, 1.02))), (0.8, Vector((1.16, 1.7, 1.16))), (0.95, Vector((1.25, 1.85, 1.25)))]
+    sw = [(0.0, Vector((0.38, 0.38, 0.38))), (0.34, Vector((0.38, 0.38, 0.38))), (0.48, Vector((0.75, 0.9, 0.75))), (0.62, Vector((1.05, 1.4, 1.05))), (0.7, Vector((1.12, 1.6, 1.12)))]
+    sw += [(0.74, Vector((1.02, 1.25, 1.02))), (0.8, Vector((1.25, 1.75, 1.25))), (0.95, Vector((1.4, 1.95, 1.4)))]
     _key(pk, "scale", sw, s); caused(s, pk)
     s.glow(on_wall(xs, pz) - fh * 0.35, power=6.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.3), (0.34, 0.3), (0.8, 1.0)], r=0.2, name="pocket glow")
     # the ice band over it heaves up into a hump as it swells
@@ -585,7 +589,7 @@ def shot4():
     cm = _mat("pressure crack torn", "#0D0A08", rough=0.9)
     hot = _mat("pressure crack light", "#2A2418", rough=0.6)
     _b = [n for n in hot.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
-    _b.inputs["Emission Color"].default_value = (0.85, 0.95, 1.0, 1); _b.inputs["Emission Strength"].default_value = 7.0
+    _b.inputs["Emission Color"].default_value = (0.55, 0.8, 1.0, 1); _b.inputs["Emission Strength"].default_value = 1.2
     cracks = []
     for k, (x0, drift) in enumerate(((-0.25, -0.2), (0.05, 0.15), (-0.45, -0.35), (0.25, 0.3))):
         base = on_face(xs - 0.1 + x0 * 0.5, pz + 0.08) - fh * 0.004
@@ -593,8 +597,8 @@ def shot4():
         rc = random.Random(70 + k); prev = Vector((0, 0, 0)); L = -pz - 0.08
         for j in range(8):                                   # a jagged seam, every kink joined to the next
             nxt = Vector((drift * (j + 1) / 8 + rc.uniform(-0.035, 0.035), 0, L * (j + 1) / 8))
-            _P(K.capsule(f"pressure crack seg {k} {j}", prev, nxt, 0.016, cm, seg=8), cr)
-            _P(K.capsule(f"pressure crack core {k} {j}", prev - Vector((0, 0.01, 0)), nxt - Vector((0, 0.01, 0)), 0.007, hot, seg=6), cr)
+            _P(K.capsule(f"pressure crack seg {k} {j}", prev, nxt, 0.02, cm, seg=8), cr)
+            _P(K.capsule(f"pressure crack edge {k} {j}", prev - Vector((0.012, -0.004, 0)), nxt - Vector((0.012, -0.004, 0)), 0.006, hot, seg=6), cr)
             prev = nxt
         t0 = 0.46 + 0.05 * k
         _key(cr, "scale", [(0.0, Vector((1, 1, 0.001))), (t0, Vector((1, 1, 0.001))), (t0 + 0.2, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
@@ -603,9 +607,9 @@ def shot4():
         p = on_face(xs - 0.35 + 0.22 * k, 0.02) + fh * 0.05
         s.debris(p, 5, tt, snow_mat(), speed=1.1, size=(0.025, 0.06), seed=50 + k, up=1.3, ground_z=-1.1)
     s.shake(0.76, amp=0.012, dur=0.45)
-    hq = on_face(xs - 0.42, 0.0) + fh * 0.2; hq.z = 0.0                # the snow humps up where the cracks come out
+    hq = on_face(xs + 0.2, 0.0) + fh * 0.45; hq.z = 0.0                # the snow humps up where the cracks come out
     hump = K.sph("heaving snow hump", tuple(hq), 0.26, snow_mat(), scale=(1.3, 1.0, 0.5), seg=32, ring=16)
-    _key(hump, "scale", [(0.0, Vector((1.3, 1.0, 0.02))), (0.62, Vector((1.3, 1.0, 0.02))), (0.82, Vector((1.3, 1.0, 0.5))), (1.0, Vector((1.35, 1.05, 0.6)))], s)
+    _key(hump, "scale", [(0.0, Vector((1.3, 1.0, 0.02))), (0.5, Vector((1.3, 1.0, 0.02))), (0.78, Vector((1.3, 1.0, 0.5))), (1.0, Vector((1.35, 1.05, 0.6)))], s)
     caused(s, hump)
     nm = ["frozen ground", "cutaway", "cut face", "salt", "pressure crack", "pump", "hose", "snow ground", "ground", "debris", "sedge", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
