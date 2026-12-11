@@ -229,7 +229,7 @@ def shot1():
     runs under the boardwalk and throws spray over him"""
     s = D.Shot(globals(), "kipnuk_flooded_boardwalk_house_afloat")
     s.sky("overcast", sun_az=-50)
-    s.hero(u=0.7, height=0.3, face_v=0.5, cam_h=1.35, yaw=-30)
+    s.hero(u=0.7, height=0.3, face_v=0.62, cam_h=1.35, yaw=-30)
     rt, fh, yc = basis(s)
     GZ = -0.75
     s.ground("mud", area=(-40, 40, -6, 80), zfn=lambda x, y: GZ + 0.06 * FX.fbm(x * 0.3, y * 0.3, 4), step=0.5, tint="#6A5A44")
@@ -238,7 +238,7 @@ def shot1():
     caused(s, w["water"])
     boardwalk(s, -fh * 1.4 + rt * 0.1, fh * 3.0 + rt * 0.3, z=0.0, post_to=GZ)
     # the village, far off across the flood: houses on posts, low on the horizon
-    for k, (u, dp) in enumerate(((0.12, 22.0), (0.4, 25.0), (0.66, 21.0), (0.92, 24.0), (0.26, 30.0), (0.8, 31.0))):
+    for k, (u, dp) in enumerate(((0.12, 22.0), (0.4, 25.0), (0.66, 21.0), (0.92, 24.0), (0.26, 30.0), (0.8, 31.0), (0.52, 16.0), (0.82, 15.0), (0.3, 17.5), (1.0, 17.0))):
         q = s.at(u, dp); q.z = 0.35
         stilt_house(f"village house {k}", q, yc + math.radians(180 + 12 * (k - 2)), 70 + k, GZ, lit=(0,) if k % 2 else ())
     # a second house already knocked off its posts, tilted in the water
@@ -247,27 +247,33 @@ def shot1():
     r2 = hs2["root"]; _key(r2, "rotation_euler", [(0.0, Euler((0.16, -0.1, r2.rotation_euler.z))), (1.0, Euler((0.24, -0.16, r2.rotation_euler.z + 0.12)))], s)
     _key(r2, "location", [(0.0, Vector(r2.location)), (1.0, Vector(r2.location) - rt * 0.6)], s); caused(s, r2)
     # THE house: torn off its posts by the flood, it sails right across the frame with a family on its porch
-    a0 = s.at(0.95, 7.0); a0.z = 0.25; a1 = s.at(0.05, 8.0); a1.z = 0.42
+    a0 = s.at(1.0, 6.4); a0.z = -0.12; a1 = s.at(-0.05, 7.2); a1.z = -0.2
     hs = stilt_house("floating house", a0, yc + math.radians(200), 81, GZ, wall="#B8402E", roof="#3A3430", lit=(0,))
     r = hs["root"]; p0 = Vector(r.location)
     porch = LK.box("floating porch deck", (0.0, 1.45, 0.02), (2.2, 0.7, 0.08), plank_mat("#7A6450", "porch planks"), bev=0.01, parent=r)
     for nm_, sh_, h_, x_ in (("floating house dad", "#2E4A6A", 1.05, -0.45), ("floating house mum", "#8A3A4A", 0.98, 0.1), ("floating house kid", "#D8A030", 0.66, 0.5)):
         pp = person(nm_, sh_, h=h_); _P(pp, r); pp.location = (x_, 1.45, 0.06); pp.rotation_euler = (0, 0, math.pi)
-    pts = [(0.0, p0), (0.12, p0 + Vector((0, 0, 0.12))), (1.0, a1)]
+    am = s.at(0.32, 6.8); am.z = -0.16
+    pts = [(0.0, p0), (0.06, p0 + Vector((0, 0, 0.06))), (0.42, am), (1.0, a1)]
     for k in range(0, s.NF + 1, 2):
         t = k / max(1, s.NF)
         for (ta, pa), (tb, pb) in zip(pts, pts[1:]):
             if ta <= t <= tb:
-                u_ = (t - ta) / max(1e-6, tb - ta); u_ = u_ if tb == 1.0 else u_ * u_ * (3 - 2 * u_)
+                u_ = (t - ta) / max(1e-6, tb - ta); u_ = u_ if tb >= 0.42 else u_ * u_ * (3 - 2 * u_)
                 p = pa.lerp(pb, u_); break
         bob = 0.05 * math.sin(t * 11.0) if t > 0.12 else 0.0
         r.location = p + Vector((0, 0, bob)); r.keyframe_insert("location", frame=max(1, k))
-        r.rotation_euler = (0.07 * math.sin(t * 7.0) * min(1.0, t * 4), 0.05 * math.sin(t * 5.0 + 1.0) * min(1.0, t * 4), yc + math.radians(200 + 35 * t))
+        r.rotation_euler = (0.16 * min(1.0, t * 3) + 0.05 * math.sin(t * 7.0), -0.1 * min(1.0, t * 3) + 0.04 * math.sin(t * 5.0 + 1.0), yc + math.radians(200 + 40 * t))
         r.keyframe_insert("rotation_euler", frame=max(1, k))
     caused(s, r)
+    # its snapped posts still hang under it, dragging in the current
+    for i in (-1, 1):
+        for j in (-1, 1):
+            o = LK.cyl(f"floating stilt stub {i} {j}", (i * 1.15, j * 0.95, -0.25), 0.06, 0.5, _mat("house post", "#3E3228", rough=0.85), v=10, parent=r)
+            o.rotation_euler = (0.25 * j, -0.2 * i, 0)
     # the posts it tore off, left standing in the flood
     for i in (-1, 0, 1):
-        q = p0 + rt * (i * 1.1); K.cyl(f"torn house post {i}", (q.x, q.y, (p0.z - 0.3 + GZ) / 2), 0.06, p0.z - 0.3 - GZ, _mat("house post", "#3E3228", rough=0.85), v=10)
+        q = p0 + rt * (i * 1.1) - fh * 0.3; K.cyl(f"torn house post {i}", (q.x, q.y, (0.1 + GZ) / 2), 0.06, 0.1 - GZ, _mat("house post", "#3E3228", rough=0.85), v=10)
     # a fuel drum drifting past on the flood
     drum = _E("drifting fuel drum")
     LK.cyl("drifting fuel drum body", (0, 0, 0), 0.2, 0.55, _mat("drum blue", "#2C4E7A", rough=0.5, metal=0.4), v=24, parent=drum)
@@ -280,7 +286,7 @@ def shot1():
     for k in range(26):
         o = _E(f"drifting wreck {k}")
         kind = k % 4
-        if kind == 3: LK.box(f"drifting wreck cooler {k}", (0, 0, 0), (0.35, 0.22, 0.2), _mat("cooler white", "#D8D4CA", rough=0.5), bev=0.02, parent=o)
+        if kind == 3: LK.box(f"drifting wreck cooler {k}", (0, 0, 0), (0.35, 0.22, 0.2), _mat("cooler blue", "#3A6A8A", rough=0.5), bev=0.02, parent=o)
         elif kind == 2: LK.box(f"drifting wreck door {k}", (0, 0, 0), (0.45, 0.9, 0.04), _mat("door green", "#3E5A44", rough=0.6), bev=0.01, parent=o)
         else: LK.box(f"drifting wreck plank {k}", (0, 0, 0), (rw.uniform(0.6, 1.4), 0.12, 0.03), pm, bev=0.005, parent=o)
         u = rw.uniform(0.0, 1.0); dp = rw.uniform(2.2, 5.6) if k % 2 else rw.uniform(9.0, 16.0)
@@ -292,11 +298,11 @@ def shot1():
             continue
         _key(o, "location", [(0.0, a), (1.0, b)], s); _key(o, "rotation_euler", [(0.0, Euler((0, 0, rw.uniform(0, 6)))), (1.0, Euler((0.05, -0.04, rw.uniform(0, 6))))], s)
         caused(s, o)
-    for k, dp in enumerate((5.0, 12.0)): rain_sheet(s, f"rain sheet {k}", dp, tilt=24.0, dens=0.69, alpha=0.5)
+    for k, dp in enumerate((5.0, 12.0, 20.0)): rain_sheet(s, f"rain sheet {k}", dp, tilt=24.0, dens=0.66, alpha=0.6)
     # the flood's skin: churned foam and drifting sedge clumps all over the water, riding it up and along
     fm = _mat("dirty foam", "#9A9282", rough=0.7); sg = _mat("drift sedge", "#6A6040", rough=0.9); rf = random.Random(41)
-    for k in range(150):
-        u = rf.uniform(-0.1, 1.1); dp = rf.uniform(2.0, 18.0)
+    for k in range(240):
+        u = rf.uniform(-0.1, 1.1); dp = rf.uniform(1.4, 18.0) if k < 150 else rf.uniform(1.2, 6.0)
         if 0.55 < u < 0.85 and dp < 3.5: continue
         a = s.at(u, dp)
         if math.hypot(a.x, a.y) < 1.2: continue
@@ -305,7 +311,7 @@ def shot1():
         o.rotation_euler = (0, 0, rf.uniform(0, 6))
         b = a - rt * rf.uniform(0.5, 1.0); b.z = GZ + 0.6 + 0.01; a2 = Vector(a)
         _key(o, "location", [(0.0, a2), (0.45, a2.lerp(b, 0.5) + Vector((0, 0, 0.22 - 0.15))), (1.0, b)], s); caused(s, o)
-    nm = ["floodwater", "mud", "ground", "boardwalk", "village house", "floating house", "floating porch", "tilted house", "torn house post", "house post", "sedge", "drifting fuel drum", "fx ", "drifting wreck", "rain sheet", "flood foam"]
+    nm = ["floodwater", "mud", "ground", "boardwalk", "village house", "floating house", "floating porch", "floating stilt", "tilted house", "torn house post", "house post", "sedge", "drifting fuel drum", "fx ", "drifting wreck", "rain sheet", "flood foam"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", r), (0.04, "face", "surprised"), (0.4, "look", a1 + Vector((0, 0, 0.6)), 1.0), (0.5, "face", "alarmed"),
            (0.64, "whoa"), (0.8, "step", (-0.1, -0.14), 1.0)])
@@ -324,7 +330,7 @@ def shot2():
     rt, fh, yc = basis(s)
     gz = lambda x, y: 0.04 * FX.fbm(x * 0.4, y * 0.4, 8)
     s.ground("mud", area=(-30, 30, -6, 60), zfn=gz, step=0.3, tint="#9A8A70")
-    L0 = s.at(0.6, 2.5); ra = s.at(1.1, 7.6); ra.z = 0.2; rb = s.at(-0.15, 7.0); rb.z = 0.2
+    L0 = s.at(0.55, 2.0); ra = s.at(1.1, 7.6); ra.z = 0.2; rb = s.at(-0.15, 7.0); rb.z = 0.2
     def lane(x, y):                # the drum's path down the street, kept clear of sedge
         d_ = rb - ra; t_ = max(0.0, min(1.0, ((x - ra.x) * d_.x + (y - ra.y) * d_.y) / d_.length_squared))
         return math.hypot(x - (ra.x + d_.x * t_), y - (ra.y + d_.y * t_)) < 0.55
@@ -359,6 +365,13 @@ def shot2():
     q = s.at(0.78, 5.6); q.z = 0.6
     hs = stilt_house("windward house", q, yc + math.radians(160), 97, 0.0, lit=(0, 1), wall="#8A5A3A", roof="#5E6A70")
     rp = q + Vector((0, 0, hs["top"] + 0.35))
+    # where this is: the village sign on the windward house's posts
+    sgn = q - Vector((0, 0, 0.35)) - fh * 1.3 - rt * 0.2; sgn.z = 0.0
+    sw = _mat("village sign white", "#ECEAE2", rough=0.5); sk = _mat("village sign ink", "#1E3A5A", rough=0.5)
+    for dx in (-0.55, 0.55): K.cyl(f"village sign post {dx}", tuple(sgn + rt * dx + Vector((0, 0, 0.55))), 0.03, 1.1, _mat("sign post", "#4A3C30", rough=0.8), v=10)
+    pl = K.box("village sign board", tuple(sgn + Vector((0, 0, 0.95))), (1.4, 0.03, 0.42), sw, bev=0.01); pl.rotation_euler = (0, 0, yc)
+    for txt, dz, sz in (("KIPNUK", 1.02, 0.17), ("ALASKA", 0.85, 0.11)):
+        K.text(f"village sign label {txt}", txt, tuple(sgn - fh * 0.02 + Vector((0, 0, dz))), sz, (math.pi / 2, 0, yc), sk, extrude=0.003)
     zinc = FX.ph_mat("corrugated_iron_03", scale=0.5, tint="#9AA2A8", name="torn roof tin", bump=0.6)
     sheet = _E("torn tin roof sheet", loc=tuple(rp))
     LK.box("torn tin roof sheet panel", (0, 0, 0), (1.5, 0.8, 0.012), zinc, bev=0.002, parent=sheet)
@@ -406,10 +419,10 @@ def shot2():
     top = Vector((hp.x, hp.y, hp.z - 0.054 + HB)) + ob * 0.06
     lan.location = s.hand_point("R", (0.35, 0.65, -0.4), 0.0)
     s.handle(lan, [(0.0, (0.35, 0.65, -0.4)), (0.14, (0.45, 0.7, -0.15)), (0.3, top)], side="R", both=False, under=0.0, back=1.6, lead=0.5)
-    nm = ["mud", "ground", "puddled street", "street boardwalk", "village house", "windward house", "house post", "debris", "fx ", "fuel drum", "torn tin", "storm lantern", "rain sheet", "rolling drum", "rain puddle", "plank heap", "near sedge"]
+    nm = ["mud", "ground", "puddled street", "street boardwalk", "village house", "windward house", "house post", "debris", "fx ", "fuel drum", "torn tin", "storm lantern", "rain sheet", "rolling drum", "rain puddle", "plank heap", "near sedge", "village sign", "sign post"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", lan), (0.04, "face", "determined"), (0.34, "look", rp, 1.0), (0.4, "face", "alarmed"),
-           (0.58, "look", land, 1.3), (0.86, "step", (0.1, -0.14), 1.0)])
+           (0.58, "look", land, 1.3), (0.7, "whoa"), (0.86, "step", (0.1, -0.14), 1.0)])
     s.happens("blue hour in a village street of small houses on posts with lit windows as a storm hits, rain driving sideways and an empty drum bowling down the street; Data lifts a lit storm lantern onto a fuel drum; the wind flaps then rips a corrugated tin sheet off the roof of the house beside him and it cartwheels through the air past him and slams into the mud",
               [sheet, lan] + sp, 0.05, 0.9, moves=[sheet, lan] + sp)
     return s.done()
