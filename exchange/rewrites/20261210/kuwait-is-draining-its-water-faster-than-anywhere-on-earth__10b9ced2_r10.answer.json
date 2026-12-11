@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth__10b9ced2_r10",
+  "slug": "kuwait-is-draining-its-water-faster-than-anywhere-on-earth",
+  "by": "chatgpt",
+  "written_at": "2026-12-11T12:14:08.875Z",
+  "title": "Kuwait’s Freshwater Pressure Tops Every Listed Country",
+  "hook": "Kuwait’s water-use pressure towers over every country in the ranking.",
+  "closing": "Water pressure depends on local supply and demand, not simply a country’s size.",
+  "question": "Which water gap surprised you most?",
+  "segments": [
+    {
+      "topic": "Freshwater Pressure",
+      "say": "Kuwait’s freshwater withdrawal pressure is 3,850, highest among the listed countries. Desert water demand is intensely concentrated."
+    },
+    {
+      "topic": "Kuwait Freshwater Pressure",
+      "say": "Kuwait’s pressure reached 3,850 after more than doubling since the early nineties. Its strain moved steadily upward."
+    },
+    {
+      "topic": "US Freshwater Pressure",
+      "say": "United States pressure is 28.2, far below Kuwait’s. National water stress can differ dramatically."
+    },
+    {
+      "topic": "Congo Freshwater Pressure",
+      "say": "Congo, Rep. sits at 0.03, showing the opposite end of the same freshwater-pressure scale."
+    }
+  ]
+}
