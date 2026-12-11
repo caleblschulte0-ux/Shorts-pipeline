@@ -20,7 +20,9 @@ THE KEY of a shot is a hash of everything its pixels can be made from: the harne
 (found by following the imports and the .py files named in shots.py and the story, never from a list), the story's shots.py with the OTHER shots' functions blanked (judged.py's rule, and only for a shot
 nothing else calls), its script.json, any data file beside them, the narration windows, spp, pct, the asset branch's
 commit and the render environment. Change one character of any of it and the shot renders again. The judge's records
-(judge_rounds.md, notes_ledger.json, preflight.json, judged.json) are not pixels and are not in it. A frames artifact
+(judge_rounds.md, notes_ledger.json, preflight.json, judged.json) are not pixels and are not in it, and neither is
+daily/ (yamal 2026-12-11: the next story's pick records landed mid-render, changed every key of a run that had lost
+its slowest parts, and the resume found none of the 70 parts it had finished). A frames artifact
 carries the key in its name (frames-s<shot>-<key>-p<i>of<n>); a run holds a shot when it holds every part under that
 key, which only happens after each job counted its frames. No lookup, an API error or `fresh=1` in the trigger:
 render it.
@@ -35,6 +37,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 D3 = HERE.parent
 STORIES = D3 / "stories"
+DAILY = D3 / "daily"     # the day's paperwork (picks/, used.json, the scoreboard): records of what was chosen, never pixels
 sys.path.insert(0, str(D3))
 import clock
 
@@ -138,7 +141,7 @@ def shot_key(story, n, windows, spp, pct, assets="", env=""):
     src = (sd / "shots.py").read_text()
     code = [(str(p.relative_to(D3)), _sha(p.read_bytes())) for p in render_modules(src)]
     data = [(str(p.relative_to(D3)), _sha(_pixels(p))) for p in sorted(D3.rglob("*"))
-            if p.is_file() and p.suffix not in (".py", ".pyc", ".md", ".sh") and "__pycache__" not in p.parts
+            if p.is_file() and p.suffix not in (".py", ".pyc", ".md", ".sh") and "__pycache__" not in p.parts and DAILY not in p.parents
             and (STORIES not in p.parents or (p.parent == sd and p.name not in RECORDS))]
     return _sha(json.dumps({"v": VERSION, "story": story, "shot": n, "code": code, "data": data,
                             "own": _sha(own_source(src, n)), "windows": windows, "spp": str(spp), "pct": str(pct),

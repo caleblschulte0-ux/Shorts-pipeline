@@ -157,6 +157,7 @@ def test_a_shot_is_copied_only_from_a_run_that_holds_all_of_it_under_its_key():
 def story(tmp_path, monkeypatch):
     d3 = tmp_path / "data3d"; store = d3 / "store"; sd = d3 / "stories" / "s"
     store.mkdir(parents=True); sd.mkdir(parents=True); (d3 / "stories" / "other").mkdir()
+    (d3 / "daily" / "picks").mkdir(parents=True)
     (store / "shots.py").write_text("import scene_kit as K, clock\nimport subprocess\nsubprocess.run(['python3', 'labels.py'])\n")
     (store / "scene_kit.py").write_text("import style\nU = 1\n")
     (store / "style.py").write_text("X = 1\n")
@@ -169,6 +170,7 @@ def story(tmp_path, monkeypatch):
                                  "def shot2():\n    return 2\n\n\nSHOTS = {1: shot1, 2: shot2}\n")
     (store / "locations.py").write_text("P = 1\n")
     monkeypatch.setattr(rp, "HERE", store); monkeypatch.setattr(rp, "D3", d3); monkeypatch.setattr(rp, "STORIES", d3 / "stories")
+    monkeypatch.setattr(rp, "DAILY", d3 / "daily")
     key = lambda n, **kw: rp.shot_key("s", n, kw.pop("w", W[:2]), kw.pop("spp", 16), kw.pop("pct", 100), **kw)
     return d3, key
 
@@ -199,6 +201,8 @@ def test_a_key_changes_with_anything_the_pixels_are_made_from(story):
         assert changed(f"stories/s/{rec}", "x") == set(), rec
     assert changed("stories/other/shots.py", "# x\n") == set()
     assert changed("store/judge3d.py", "# x\n") == set()
+    assert changed("daily/picks/2026-12-11.pick.json", "{}") == set(), "the next story's pick is not this one's pixels"
+    assert changed("daily/used.json", "{}") == set(), "delivering a story never re-renders another"
     # the settings and the voice
     assert key(1, spp=24) != base[1] and key(1, pct=60) != base[1]
     assert key(1, assets="abc") != base[1] and key(1, env="bpy==5.1") != base[1]
