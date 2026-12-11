@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-11",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Kirk Cousins and Justin Jefferson connect for the 64-YD TD",
+   "upvotes": 6706,
+   "url": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson",
+   "skipped": "same story (brain): repeats 'Nfl: Kirk Cousins Holds Back Tears After Win, Thanks Lindsey Thiry' (2026-11-16, https://youtube.com/shorts/AT1eszAhZfY)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jahmyr Gibbs Is Carted Off",
+   "why": "most upvoted",
+   "post_title": "[Injury] Jahmyr Gibbs Is Carted Off the Field",
+   "upvotes": 5596,
+   "url": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field",
+   "skipped": "same story (brain): repeats 'Nfl: Aidan Hutchinson Gets HURT Celebrating a Play' (2026-11-16, https://youtube.com/shorts/wjC-W2c79dY)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Penei Sewell Suffers",
+   "why": "most upvoted",
+   "post_title": "[Injury] Star OT Penei Sewell Suffers a Seemingly Brutal Leg Injury.",
+   "upvotes": 2674,
+   "url": "https://www.reddit.com/r/nfl/comments/1yegybc/injury_star_ot_penei_sewell_suffers_a_seemingly/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yegybc/injury_star_ot_penei_sewell_suffers_a_seemingly",
+   "title": "Penei Sewell Suffers: Penei Sewell Goes Down In Pain And It's A Scary Sight For The Lions",
+   "hook": "Penei Sewell goes down hurt \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.13,
+       "reason": "the framer: Lions player in the silver helmet with a worried look, face fully in columns 3-5",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.13,
+       "t1": 8.27,
+       "reason": "the framer: Player down on the turf, helmet at col 3 and body and legs stretching to col 7; cols 3-6 hold most of him",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.27,
+       "t1": 12.83,
+       "reason": "the framer: Sewell #58 lying hurt, jersey name and number and helmet in cols 3-6, trainer's hand at col 4",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.83,
+       "t1": 19.13,
+       "reason": "the framer: Coach in a black Lions pullover walking, face and torso in cols 3-6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.062,
+      0.061,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/bKIX_8NXvDY",
+   "ok": true,
+   "publish_at": "2026-12-12T02:30:00Z",
+   "seconds": 643,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-penei-sewell-suffers-penei-sewell-goes-down-in-p-d1fbc6f6",
+    "tiktok": "queued for 2026-12-12T02:30:00Z"
+   }
+  }
+ ],
+ "already_today": 5,
+ "pool": 30,
+ "already_posted": 5,
+ "refused_before": 3,
+ "shipped": 1
+}
