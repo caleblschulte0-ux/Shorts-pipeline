@@ -1,11 +1,11 @@
 {
   "deliver": false,
-  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Draw a payoff of its own: the swollen pocket from seg2 bursts, methane vents up the cracks, the dome heaves and blows, and the crater it leaves is set against the truck for the 70 m scale.",
-    "Make Data the cause in seg1: he feeds the meltwater that makes the brine pocket balloon and bend the ice above it.",
-    "Replace the box truck with a built vehicle (cab, wheels, trim) so the scale reference reads as real.",
-    "Light and texture the strata so they read as ice and frozen soil, not stripes."
+    "seg1: Have Data pump or pour meltwater into the brine pocket so his action makes it swell.",
+    "seg0: Have Data pour the snowmelt from his flask so the seep starts from his hands.",
+    "Give the closing its own shot: the methane bursts up from the pressurised pocket in the cross-section and blows the surface open, then cut to the crater.",
+    "Keep the surface and sky strip visible in seg1 for continuity with seg0 and seg2."
   ],
   "best_take": {
     "run": "48773109427",

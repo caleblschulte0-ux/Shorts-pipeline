@@ -1,40 +1,42 @@
 {
-  "score": 74,
-  "verdict": "ship",
+  "score": 70,
+  "verdict": "block",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
-    "mascot": 3,
+    "mascot": 2,
     "craft": 2,
     "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [],
+  "auto_fails": [
+    "decorative_mascot: Data only causes the motion in seg2, where he works the plunger and the gauge climbs (seg2:start\u2192seg2:mid). In seg0 he stands holding a flask while the meltwater seeps down by itself (seg0:start\u2192seg0:end). In seg1 he stands beside the brine balloon while it swells (seg1:mid\u2192seg1:end). In the hook and closing he just reacts with his arms out (hook@0.3, payoff@-1.8)."
+  ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is consistent rendered 3D tundra, cross-section and crater art; nothing off-topic (hook@0.3, seg1:mid, payoff@-0.4)."
+      "evidence": "Every frame is coherent 3D Siberian tundra: an explosion crater (hook@0.3), a soil cross-section (seg0-seg2) and a truck for scale at the rim (hook@1.5). No stray stock or AI pictures."
     },
     "decorative_mascot": {
-      "present": false,
-      "evidence": "Data drives the pressure plunger and the gauge climbs in seg2:start to seg2:end, and he holds the meltwater flask in seg0:start. But in seg1:start to seg1:end he only stands beside the swelling pocket and watches."
+      "present": true,
+      "evidence": "Data only causes the motion in seg2, where he works the plunger and the gauge climbs (seg2:start\u2192seg2:mid). In seg0 he stands holding a flask while the meltwater seeps down by itself (seg0:start\u2192seg0:end). In seg1 he stands beside the brine balloon while it swells (seg1:mid\u2192seg1:end). In the hook and closing he just reacts with his arms out (hook@0.3, payoff@-1.8)."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The only number on screen is the 2014 signpost inside a staged scene (seg0:start). No beat is a bare stat card."
+      "evidence": "No beat is a number on a background. The 2014 sign in seg0:start is a prop in the scene, and every beat shows a process."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s 0.0 and max_frozen_run 4. The water seeps, the pocket swells and the gauge sweeps across seg0 to seg2."
+      "evidence": "Something visibly changes in every window: debris (hook), the seeping water (seg0), the balloon growing (seg1), cracks and the gauge (seg2). Measured longest_static_s is 0.0."
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction 0.0. The large black area in hook@1.5 is the crater itself, which is the subject, not wasted space."
+      "evidence": "Each frame is full: tundra, sky and crater, or a layered soil section that fills the whole height (seg1:mid). dark_fraction is 0.0."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are white with a dark outline and sit clear of the mascot. The hook title and the 2014 sign read at phone size (hook@1.5, seg0:mid)."
+      "evidence": "All captions are large white text with black outlines. In seg1:start, 'WATER HITS HIDDEN' sits partly over Data's arm, but it can still be read at phone size."
     }
   },
   "motion": {
@@ -45,27 +47,27 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.181,
-    "effective_fps": 19.7,
-    "max_dup_run": 13,
+    "duplicate_ratio": 0.184,
+    "effective_fps": 19.6,
+    "max_dup_run": 19,
     "measured": true,
-    "frozen_ratio": 0.015,
-    "frozen_fps": 23.6,
+    "frozen_ratio": 0.022,
+    "frozen_fps": 23.5,
     "max_frozen_run": 4,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 3.04,
-    "max_dup_at_s": 23.04,
+    "held_s": 3.33,
+    "max_dup_at_s": 6.62,
     "duration_s": 28.12
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg1",
     "index": 1,
-    "failure_class": "passive_mascot",
-    "visible_evidence": "seg1:start to seg1:end: the blue pocket swells inside a flat striped cross-section while Data stands still in the foreground, looking down, hands at his sides. Nothing he does makes it swell.",
-    "root_cause": "The beat was staged as a diagram with the mascot as an onlooker, not as the cause of the swelling. The stripes are flat bands with no sense of ice or salt.",
-    "repair_goal": "Make Data the cause. For example, he works a hand pump or a funnel that feeds meltwater down the crack, so the salty pocket visibly balloons against the ice layers above it, bulging and bending them. Give the brine pocket a distinct salty look and make the ice layers read as ice."
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg1:start\u2192seg1:end: the brine pocket swells into a balloon next to Data while he stands still with his hands at his sides. This beat also cuts to a flat, front-on wall of soil layers that loses the surface and sky context the other beats keep.",
+    "root_cause": "No agent act was assigned to the 'swell' verb, so the balloon inflates on its own and Data is just a bystander.",
+    "repair_goal": "Have Data cause the swelling. He holds the valve or a hand pump on the brine pocket, and each stroke pushes meltwater in so the bulge grows against the frozen layer above. Keep the surface strip visible at the top of the frame so the viewer can see the pocket pressing up toward the tundra."
   },
   "depictions": [
     {
@@ -73,38 +75,37 @@
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Snowmelt traces a blue crack down through a permafrost cross-section. Reads clearly, but the 2014 signpost is a generic marker."
+      "note": "The soil cross-section with a blue thread of meltwater seeping down through the layers is made of the subject. The 2014 sign is just a label and Data does not drive the seepage."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "A brine pocket swells like a balloon under the ice layer, which matches the line. The layers are flat stripes, and the pocket has no visible pressure on the ice around it."
+      "note": "A brine pocket swelling inside the ice layer shows the idea of 'nowhere to go'. But it reads as a generic water balloon with a valve, and the flat front-on angle is weak."
     },
     {
       "id": "seg2",
-      "kind": "machine",
+      "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 3,
-      "note": "Data pumps a plunger, a dial gauge climbs into the red and cracks shoot up toward the surface. The cause and effect is strong, but a generic gauge carries the pressure."
+      "note": "Data pumping the plunger, the gauge swinging into the red and cracks running up through the frozen ground together show the pressure building. The gauge is a generic element, but the cracking ground is the subject's own physics."
     }
   ],
-  "one_line": "A clear cause-and-effect chain with strong opening and pump beats, but the ending reuses the hook's explosion shot, the methane in the closing line is never shown, and Data is idle in seg1.",
+  "one_line": "The hook is a strong real explosion with a truck for scale, and the cross-section beats tell the cause clearly. But Data only causes the motion in one beat, and the closing reuses the hook's explosion shot instead of paying off.",
   "problems": [
-    "Payoff at payoff@-1.8 is the same explosion shot as hook@0.8, so the ending repeats the opening instead of paying it off.",
-    "The closing line says frozen methane lets go, but no methane release is drawn. The fire just reappears.",
-    "In seg1 Data stands and watches the pocket swell, a bystander with no part in it.",
-    "The hook truck (hook@1.5) is blocky green and orange boxes on a flatbed, closer to a placeholder than a built vehicle.",
-    "The cross-section layers in seg0 to seg2 are flat grey and black stripes, more diagram than shot."
+    "seg1: Data stands beside the swelling brine pocket and does nothing to it, so he is decoration in that beat.",
+    "seg0: The meltwater seeps down on its own while Data holds a flask that is never used.",
+    "The closing (payoff@-1.8) repeats the hook's explosion frame (hook@0.8) almost exactly, so the methane release is never shown as a payoff of its own.",
+    "The hook and closing show Data only reacting with his arms out."
   ],
   "fixes": [
-    "Draw a payoff of its own: the swollen pocket from seg2 bursts, methane vents up the cracks, the dome heaves and blows, and the crater it leaves is set against the truck for the 70 m scale.",
-    "Make Data the cause in seg1: he feeds the meltwater that makes the brine pocket balloon and bend the ice above it.",
-    "Replace the box truck with a built vehicle (cab, wheels, trim) so the scale reference reads as real.",
-    "Light and texture the strata so they read as ice and frozen soil, not stripes."
+    "seg1: Have Data pump or pour meltwater into the brine pocket so his action makes it swell.",
+    "seg0: Have Data pour the snowmelt from his flask so the seep starts from his hands.",
+    "Give the closing its own shot: the methane bursts up from the pressurised pocket in the cross-section and blows the surface open, then cut to the crater.",
+    "Keep the surface and sky strip visible in seg1 for continuity with seg0 and seg2."
   ],
-  "run": "48773109427",
+  "run": "48839000886",
   "best_take": {
     "run": "48773109427",
     "verdict": "ship",
