@@ -26532,13 +26532,50 @@
       "ts": "2026-12-11T05:38:59.432296+00:00"
     },
     "clip-20261211-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/b72dXZQ-Ebw",
       "title": "Ishowspeed Finds His Look Alike In A Grocery Store And Can't Believe It",
       "kind": "twitch_clip",
-      "ts": "2026-12-11T11:29:34.470198+00:00",
+      "ts": "2026-12-11T11:29:44.973402+00:00",
+      "uploaded_at": "2026-12-11T11:29:44.973418+00:00",
+      "publish_at": "2026-12-11T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261211-ishowspeed-finds-his-look-alike-in-a-grocery-sto-ae4484b9",
+        "tiktok": "queued for 2026-12-11T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU",
+      "streamer": "ishowspeed",
+      "series": "chaos",
+      "hook": "Speed finds his look alike at the store \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2104,
+      "banger": 0.72,
+      "cut": {
+        "start": 0.0,
+        "end": 56.0
+      },
+      "director_cut": true
+    },
+    "rejected-affluentsavagesagefloof-4byi3a1d495j_aoo": {
+      "source_url": "https://www.twitch.tv/ludwig/clip/AffluentSavageSageFloof-4bYi3a1D495j_Aoo",
+      "streamer": "ludwig",
+      "title": "Ludwig Reacts With a Hard NOPE And You Need To See Why",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about a third of the canvas height. The blurred padding takes up roughly two thi; vision: The subject is small and hard to read on a phone. Ludwig's facecam is a tiny corner inset, and the swimmer or paraglider; vision: The in-video captions (\"please d",
+      "ts": "2026-12-11T11:32:54.444991+00:00"
+    },
+    "clip-20261211-4": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-76699108cbf04d24",
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat's GTA 6 first look: the stranger said run, then 6 stars",
+      "kind": "story",
+      "ts": "2026-12-11T12:14:12.441704+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
