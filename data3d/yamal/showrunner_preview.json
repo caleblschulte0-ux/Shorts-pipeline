@@ -1,10 +1,10 @@
 {
-  "score": 70,
+  "score": 74,
   "verdict": "ship",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
-    "mascot": 2,
+    "mascot": 3,
     "craft": 2,
     "pace": 2,
     "payoff": 1,
@@ -14,27 +14,27 @@
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "Every frame is one consistent 3D tundra world. hook@0.3 shows a crater blast and hook@1.5 shows a crater with a truck on its rim for scale. Nothing is stock or off-topic."
+      "evidence": "Every frame is consistent rendered 3D tundra, cross-section and crater art; nothing off-topic (hook@0.3, seg1:mid, payoff@-0.4)."
     },
     "decorative_mascot": {
       "present": false,
-      "evidence": "Data does cause the action in seg1: at seg1:start and seg1:mid he turns a red valve and the water drops into the salt-water pocket. He is weaker in seg2, where he only stands beside the gauge (seg2:mid), and in the closing (payoff@-0.4) he just watches."
+      "evidence": "Data drives the pressure plunger and the gauge climbs in seg2:start to seg2:end, and he holds the meltwater flask in seg0:start. But in seg1:start to seg1:end he only stands beside the swelling pocket and watches."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number on a background. The 70 m width is shown as a crater with a truck for scale (hook@1.5), and 2014 appears only in the caption (seg0:start)."
+      "evidence": "The only number on screen is the 2014 signpost inside a staged scene (seg0:start). No beat is a bare stat card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0. Each segment changes from start to end, e.g. seg1 start to end the pocket swells and seg2 mid to end cracks shoot up."
+      "evidence": "Measured longest_static_s 0.0 and max_frozen_run 4. The water seeps, the pocket swells and the gauge sweeps across seg0 to seg2."
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0. The black crater mouth at hook@1.5 is the subject, not dead space. The top third of the frame is empty sky in seg2:start, but that is not a void."
+      "evidence": "dark_fraction 0.0. The large black area in hook@1.5 is the crater itself, which is the subject, not wasted space."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are white with a dark outline and stay inside the frame. At seg0:mid the caption sits on top of the box edge but can still be read."
+      "evidence": "Captions are white with a dark outline and sit clear of the mascot. The hook title and the 2014 sign read at phone size (hook@1.5, seg0:mid)."
     }
   },
   "motion": {
@@ -45,68 +45,69 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.237,
-    "effective_fps": 18.3,
-    "max_dup_run": 28,
+    "duplicate_ratio": 0.181,
+    "effective_fps": 19.7,
+    "max_dup_run": 13,
     "measured": true,
-    "frozen_ratio": 0.04,
-    "frozen_fps": 23.0,
-    "max_frozen_run": 5,
-    "judder_ratio": 0.007,
-    "judder_fps": 23.8,
-    "held_s": 4.25,
-    "max_dup_at_s": 7.25,
+    "frozen_ratio": 0.015,
+    "frozen_fps": 23.6,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.04,
+    "max_dup_at_s": 23.04,
     "duration_s": 28.12
   },
   "judge": "headless-claude",
   "weakest_scene": {
-    "id": "seg0",
+    "id": "seg1",
     "index": 1,
-    "failure_class": "unclear_depiction",
-    "visible_evidence": "At seg0:start through seg0:end Data holds a grey snowball over a dark box with a white handle that looks like a briefcase or cooler. A thin blue strip appears on its edge. Nothing reads as snowmelt seeping into frozen ground, and 'since 2014' has no visual at all.",
-    "root_cause": "The ground cross-section is drawn as a closed box seen from the front, so the water seeping down into the ice can't be seen. The scene shows an object rather than ground.",
-    "repair_goal": "Show a cut-open slice of permafrost under the snow surface. Data squeezes or melts the snowball and the meltwater visibly trickles down through cracks into the ice layer, with dark veins spreading downward. Optionally, small crater markers popping up on the horizon flags could carry the 'since 2014' line."
+    "failure_class": "passive_mascot",
+    "visible_evidence": "seg1:start to seg1:end: the blue pocket swells inside a flat striped cross-section while Data stands still in the foreground, looking down, hands at his sides. Nothing he does makes it swell.",
+    "root_cause": "The beat was staged as a diagram with the mascot as an onlooker, not as the cause of the swelling. The stripes are flat bands with no sense of ice or salt.",
+    "repair_goal": "Make Data the cause. For example, he works a hand pump or a funnel that feeds meltwater down the crack, so the salty pocket visibly balloons against the ice layers above it, bulging and bending them. Give the brine pocket a distinct salty look and make the ice layers read as ice."
   },
   "depictions": [
     {
       "id": "seg0",
-      "kind": "machine",
-      "bespoke": 1,
-      "proves_claim": 1,
-      "note": "A snowball over a box that looks like a briefcase. The meltwater seeping into the ice can't be read."
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Snowmelt traces a blue crack down through a permafrost cross-section. Reads clearly, but the 2014 signpost is a generic marker."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "A permafrost cross-section where Data's valve feeds a swelling salt-water pocket. The balloon swell reads, but the valve is a generic plumbing element."
+      "note": "A brine pocket swells like a balloon under the ice layer, which matches the line. The layers are flat stripes, and the pocket has no visible pressure on the ice around it."
     },
     {
       "id": "seg2",
-      "kind": "bespoke",
+      "kind": "machine",
       "bespoke": 2,
-      "proves_claim": 2,
-      "note": "The pressure gauge climbs, the pocket bulges and cracks shoot up through the strata, which shows the cause clearly. Data watches instead of driving the pressure."
+      "proves_claim": 3,
+      "note": "Data pumps a plunger, a dial gauge climbs into the red and cracks shoot up toward the surface. The cause and effect is strong, but a generic gauge carries the pressure."
     }
   ],
-  "one_line": "A strong explosion hook and a clear cause-and-effect cutaway, but seg0's 'snowmelt' box reads as a briefcase and the closing just replays the hook blast.",
+  "one_line": "A clear cause-and-effect chain with strong opening and pump beats, but the ending reuses the hook's explosion shot, the methane in the closing line is never shown, and Data is idle in seg1.",
   "problems": [
-    "seg0: the dark box with a white handle reads as a briefcase, not frozen ground, so 'seeping into the ice' is never shown",
-    "seg2: Data stands beside the pressure gauge and only reacts; he doesn't build the pressure",
-    "closing: payoff@-1.8 replays the hook explosion almost frame for frame (compare hook@0.8), so there is no new reveal at the payoff",
-    "The setting changes every beat (sunny tundra, a brown-walled room, a night field), so the cutaways feel like three different sets rather than one place"
+    "Payoff at payoff@-1.8 is the same explosion shot as hook@0.8, so the ending repeats the opening instead of paying it off.",
+    "The closing line says frozen methane lets go, but no methane release is drawn. The fire just reappears.",
+    "In seg1 Data stands and watches the pocket swell, a bystander with no part in it.",
+    "The hook truck (hook@1.5) is blocky green and orange boxes on a flatbed, closer to a placeholder than a built vehicle.",
+    "The cross-section layers in seg0 to seg2 are flat grey and black stripes, more diagram than shot."
   ],
   "fixes": [
-    "Redraw seg0 as a permafrost slice under a snow surface, with meltwater visibly trickling down through cracks into the ice",
-    "In seg2, have Data work a pump or keep turning the valve so the gauge needle climbs because of him",
-    "Give the closing a new shot: the cutaway's pocket ruptures upward into the crater from the hook, connecting the mechanism to the blast, then pull back to the crater with the truck for scale",
-    "Keep one consistent outdoor tundra setting for the cutaway beats"
+    "Draw a payoff of its own: the swollen pocket from seg2 bursts, methane vents up the cracks, the dome heaves and blows, and the crater it leaves is set against the truck for the 70 m scale.",
+    "Make Data the cause in seg1: he feeds the meltwater that makes the brine pocket balloon and bend the ice above it.",
+    "Replace the box truck with a built vehicle (cab, wheels, trim) so the scale reference reads as real.",
+    "Light and texture the strata so they read as ice and frozen soil, not stripes."
   ],
-  "run": "48671289467",
+  "run": "48773109427",
   "best_take": {
-    "run": "48671289467",
+    "run": "48773109427",
     "verdict": "ship",
-    "score": 70
+    "score": 74
   }
 }

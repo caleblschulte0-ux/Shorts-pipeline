@@ -1,15 +1,15 @@
 {
   "deliver": false,
-  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
   "fixes": [
-    "Redraw seg0 as a permafrost slice under a snow surface, with meltwater visibly trickling down through cracks into the ice",
-    "In seg2, have Data work a pump or keep turning the valve so the gauge needle climbs because of him",
-    "Give the closing a new shot: the cutaway's pocket ruptures upward into the crater from the hook, connecting the mechanism to the blast, then pull back to the crater with the truck for scale",
-    "Keep one consistent outdoor tundra setting for the cutaway beats"
+    "Draw a payoff of its own: the swollen pocket from seg2 bursts, methane vents up the cracks, the dome heaves and blows, and the crater it leaves is set against the truck for the 70 m scale.",
+    "Make Data the cause in seg1: he feeds the meltwater that makes the brine pocket balloon and bend the ice above it.",
+    "Replace the box truck with a built vehicle (cab, wheels, trim) so the scale reference reads as real.",
+    "Light and texture the strata so they read as ice and frozen soil, not stripes."
   ],
   "best_take": {
-    "run": "48671289467",
+    "run": "48773109427",
     "verdict": "ship",
-    "score": 70
+    "score": 74
   }
 }
