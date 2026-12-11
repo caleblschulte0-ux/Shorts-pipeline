@@ -285,76 +285,6 @@ def section_ground(s, Hd=1.1, face=-0.34, W=9.0, D_=0.6, seed=21, layers=None, t
     return root, spans, zg, rt, fh, yc
 
 
-# ======================================================================================================= shot 2
-def shot2():
-    """bright spring sun on the snowy tundra, seen from a trench dug into it: Data stands on the snow at the top, and
-    under his feet the cut face of the frozen ground goes down in layers of peat, soil and clear ice. He holds up a block
-    of snow; in the sun it melts in his hands, the water drips at his feet, runs to the lip and trickles down a crack in
-    the cut face, deeper and deeper, until it reaches the ice and spreads along it, darkening it"""
-    s = D.Shot(globals(), "survey_flags_second_crater")
-    s.sky("day", sun_az=-35)
-    s.hero(u=0.3, height=0.26, face_v=0.8, cam_h=0.45, yaw=24)
-    root, spans, zg, rt, fh, yc = section_ground(s)
-    FACE = -0.34
-    snow = snow_mat()
-    tussocks(2600, (-12, 14, -1, 14), zg, avoid=lambda x, y: math.hypot(x, y) < 0.6 or Vector((x, y, 0)).dot(fh) < FACE + 0.08, seed=9)
-    FX.rocks(n=24, area=(-8, 12, 1.5, 14), zfn=zg, size=(0.06, 0.25), seed=8, avoid=lambda x, y: math.hypot(x, y) < 1.2, tint="#706A60")
-    for k in range(6):                                     # survey stakes with orange flags round another fresh hole, far off
-        q = s.at(0.55 + 0.07 * k, 12.0 + 1.0 * (k % 3)); q.z = zg(q.x, q.y)
-        K.cyl(f"survey stake {k}", (q.x, q.y, q.z + 0.5), 0.02, 1.0, _mat("stake wood", "#8B6B45", rough=0.7), v=6)
-        K.box(f"survey flag {k}", (q.x + 0.12, q.y, q.z + 0.92), (0.24, 0.01, 0.15), _mat("flag orange", "#F26A1B", rough=0.5), bev=0.0)
-    # the snow block he holds up into the sun: it melts away in his hands
-    hold = s.hand_point("R", (0.55, 0.55, -0.25), 0.0)
-    low = s.hand_point("R", (0.3, 0.65, -0.55), 0.0)
-    blk = K.sph("snow block", (0, 0, 0), 0.075, snow, scale=(1.0, 0.9, 1.4), seg=16, ring=10)
-    s.handle(blk, [(0.0, low), (0.1, low), (0.24, hold), (0.5, hold)], side="R", both=False, back=1.2)
-    _key(blk, "scale", [(0.0, Vector((1, 0.9, 1.4))), (0.26, Vector((1, 0.9, 1.4))), (0.36, Vector((0.85, 0.8, 1.0))), (0.45, Vector((0.45, 0.4, 0.45))), (0.5, Vector((0.28, 0.25, 0.28)))], s)
-    s.appear(blk, 0.51, show=False)
-    # where the drips land: below his hand, on the snow; from there the water runs to the lip
-    land = Vector((hold.x, hold.y, 0.0))
-    lip = land + fh * ((FACE - land.dot(fh)) + 0.01); lip.z = 0.0
-    wm = _mat("meltwater running", "#2F8FC8", rough=0.02, emit=0.4)
-    dm = _mat("meltwater drop", "#9FD3EA", rough=0.03)
-    drips = []
-    for k in range(9):
-        t = 0.28 + 0.026 * k
-        d = K.sph(f"melt drip {k}", tuple(hold), 0.014, dm, seg=10, ring=8)
-        a = Vector(hold) - Vector((0, 0, 0.06)); b = Vector((land.x, land.y, zg(land.x, land.y) + 0.01))
-        s.appear(d, 0.0, show=False); s.appear(d, t); s.fall(d, a, b, t, t + 0.06); s.appear(d, t + 0.065, show=False); drips.append(d)
-    caused(s, *drips)
-    puddle = K.sph("meltwater puddle", (land.x, land.y, zg(land.x, land.y) + 0.004), 0.09, wm, scale=(1.0, 1.0, 0.04), seg=20, ring=8)
-    _key(puddle, "scale", [(0.0, Vector((0.01, 0.01, 0.04))), (0.36, Vector((0.01, 0.01, 0.04))), (0.55, Vector((1.0, 1.0, 0.04))), (1.0, Vector((1.0, 1.0, 0.04)))], s)
-    caused(s, puddle)
-    rn = _E("meltwater surface run", loc=(land.x, land.y, 0.012)); rn.rotation_euler = (0, 0, yc + math.radians(90))
-    sl = (land - lip).length
-    LK.box("meltwater surface run strip", (-sl / 2, 0, 0), (sl, 0.03, 0.006), wm, bev=0.002, parent=rn)
-    _key(rn, "scale", [(0.0, Vector((0.001, 1, 1))), (0.5, Vector((0.001, 1, 1))), (0.58, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
-    caused(s, rn)
-    # down the face: a dark crack, lit by the water running in it, to the first ice band and along it
-    face_pt = lambda z: Vector((lip.x, lip.y, z)) - fh * 0.005
-    for k, (x_, l_) in enumerate(((0.0, 0.0), (0.12, 0.3), (-0.1, -0.25))):
-        q = face_pt(-0.32) + rt * x_
-        cr = K.box(f"cut face crack {k}", (q.x, q.y, q.z), (0.012, 0.006, 0.6), crack_mat(), bev=0.0); cr.rotation_euler = (0, l_ * 0.3, yc)
-    ice_top = spans[2][1]
-    tr = _E("meltwater trickle", loc=tuple(face_pt(0.0))); tr.rotation_euler = (0, 0, yc)
-    LK.box("meltwater trickle strip", (0, 0, -0.5), (0.05, 0.014, 1.0), wm, bev=0.002, parent=tr)
-    _key(tr, "scale", [(0.0, Vector((1, 1, 0.001))), (0.58, Vector((1, 1, 0.001))), (0.76, Vector((1, 1, -ice_top))), (1.0, Vector((1, 1, -ice_top)))], s)
-    caused(s, tr)
-    for k, sg in enumerate((1, -1)):
-        sp_ = _E(f"meltwater seep {k}", loc=tuple(face_pt(ice_top - 0.02))); sp_.rotation_euler = (0, 0, yc)
-        LK.box(f"meltwater seep band {k}", (sg * 0.35, 0, 0), (0.7, 0.008, 0.025), wm, bev=0.002, parent=sp_)
-        _key(sp_, "scale", [(0.0, Vector((0.001, 1, 1))), (0.76, Vector((0.001, 1, 1))), (0.95, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
-        caused(s, sp_)
-    s.glow(face_pt(ice_top) - fh * 0.3, power=2.0, col=(0.6, 0.85, 1.0), keys=[(0.0, 0.0), (0.7, 0.0), (0.95, 1.0)], r=0.2, name="meltwater glint")
-    nm = ["frozen ground", "cutaway", "cut face", "meltwater", "melt drip", "snow block", "snow ground", "meadow ground", "ground", "sedge", "rock", "survey"]
-    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", blk), (0.04, "face", "determined"), (0.3, "look", hold, 1.0), (0.4, "face", "neutral"), (0.44, "look", lip, 1.0),
-           (0.52, "look", face_pt(ice_top), 1.0), (0.56, "face", "surprised"), (0.8, "step", (0.12, -0.12), 1.0)])
-    s.happens("on sunny spring tundra, seen from a trench cut into it, Data holds up a block of snow that melts in his hands; the water drips at his feet, runs to the lip and trickles down a crack in the cut face of the frozen ground below him, down to a band of ice where it spreads",
-              drips + [blk, puddle] + _meshes(rn) + _meshes(tr), 0.1, 0.95, moves=[blk, rn, tr, puddle] + drips)
-    return s.done()
-
-
 def cutaway(s, c, W, H, D_, rnd, wedges=((-0.5, 0.2), (0.85, 0.24), (2.2, 0.2), (-1.9, 0.22)), layers=(("#4A3D30", 0.12), ("#6E5A46", 0.3), ("ice", 0.1), ("#5E4E3E", 0.28), ("ice", 0.08), ("#54473A", 0.4))):
     """a block of frozen ground cut open like a cake, its face to the lens: peat, soil, bands of clear ground ice,
     from the surface at H down to 0. Returns (root, list of (z0, z1) of each layer)"""
@@ -386,17 +316,36 @@ def cutaway(s, c, W, H, D_, rnd, wedges=((-0.5, 0.2), (0.85, 0.24), (2.2, 0.2), 
 
 
 def ground_ice_mat():
-    """the ice IN frozen ground: grey and cloudy with silt, not white, its face streaked and bumped where it was cut"""
+    """the ice IN frozen ground, as it looks in a fresh cut: clear blue-white and glassy, clouded with silt in streaks,
+    glinting where it was cut (grey planks read as boards, look 4)"""
     m = bpy.data.materials.get("ground ice")
     if m: return m
-    m = K.mat("ground ice", "#7F949C", rough=0.28)
+    m = K.mat("ground ice", "#B9D3DC", rough=0.1)
     nt = m.node_tree; N = nt.nodes; L = nt.links; b = N.get("Principled BSDF")
-    tx = N.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = 14.0; tx.inputs["Detail"].default_value = 8.0
-    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.13, 0.17, 0.19, 1); ramp.color_ramp.elements[1].color = (0.42, 0.5, 0.53, 1)
+    if "Transmission Weight" in b.inputs: b.inputs["Transmission Weight"].default_value = 0.45
+    b.inputs["IOR"].default_value = 1.31
+    tx = N.new("ShaderNodeTexNoise"); tx.inputs["Scale"].default_value = 9.0; tx.inputs["Detail"].default_value = 8.0
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (0.32, 0.45, 0.52, 1); ramp.color_ramp.elements[1].color = (0.78, 0.9, 0.96, 1)
     L.new(tx.outputs["Fac"], ramp.inputs["Fac"]); L.new(ramp.outputs["Color"], b.inputs["Base Color"])
-    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4
+    gl = N.new("ShaderNodeTexVoronoi"); gl.inputs["Scale"].default_value = 90.0
+    gr = N.new("ShaderNodeMapRange"); gr.inputs["From Min"].default_value = 0.0; gr.inputs["From Max"].default_value = 0.25
+    gr.inputs["To Min"].default_value = 0.02; gr.inputs["To Max"].default_value = 0.3
+    L.new(gl.outputs["Distance"], gr.inputs["Value"]); L.new(gr.outputs["Result"], b.inputs["Roughness"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3
     L.new(tx.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     return m
+
+
+def water_run(name, top, pts, mat, s, t0, t1, r=0.012):
+    """running water that finds its way down: a wavy line of joined beads from `top` through `pts` (offsets below it),
+    growing down from the top between shares t0 and t1"""
+    e = _E(name, loc=tuple(top))
+    prev = Vector((0, 0, 0))
+    for j, q in enumerate(pts):
+        q = Vector(q); _P(K.capsule(f"{name} bead {j}", prev, q, r * (1.0 - 0.25 * j / len(pts)), mat, seg=8), e); prev = q
+    _key(e, "scale", [(0.0, Vector((1, 1, 0.001))), (t0, Vector((1, 1, 0.001))), (t1, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
+    caused(s, e)
+    return e
 
 
 def crack_mat():
@@ -421,73 +370,146 @@ def brine_mat():
     return m
 
 
-# ======================================================================================================= shot 3
+# ======================================================================================================= shot 2
+def shot2():
+    """bright spring sun on the snowy tundra, seen from a trench dug into it, a survey sign from 2014 behind: Data
+    stands on the snow at the top with a drift of old snow at his feet by the lip. He aims a heat lamp at it and the
+    drift slumps into a puddle; the water runs to the lip and trickles, wavy and bright, down cracks in the cut face,
+    through the clear ice and on down, and spreads along the ice"""
+    s = D.Shot(globals(), "survey_flags_second_crater")
+    s.sky("day", sun_az=-35)
+    s.hero(u=0.3, height=0.26, face_v=0.8, cam_h=0.9, yaw=24)
+    root, spans, zg, rt, fh, yc = section_ground(s)
+    FACE = -0.34
+    tussocks(3200, (-12, 14, -1, 14), zg, avoid=lambda x, y: math.hypot(x, y) < 0.6 or Vector((x, y, 0)).dot(fh) < FACE + 0.08, seed=9)
+    FX.rocks(n=50, area=(-8, 12, 1.5, 14), zfn=zg, size=(0.06, 0.25), seed=8, avoid=lambda x, y: math.hypot(x, y) < 1.2, tint="#706A60")
+    for k in range(6):                                     # survey stakes with orange flags round another fresh hole, off behind
+        q = s.at(0.55 + 0.07 * k, 7.0 + 1.0 * (k % 3)); q.z = zg(q.x, q.y)
+        K.cyl(f"survey stake {k}", (q.x, q.y, q.z + 0.5), 0.02, 1.0, _mat("stake wood", "#8B6B45", rough=0.7), v=6)
+        K.box(f"survey flag {k}", (q.x + 0.12, q.y, q.z + 0.92), (0.24, 0.01, 0.15), _mat("flag orange", "#F26A1B", rough=0.5), bev=0.0)
+    # the survey team's sign and their tent: they have been out here since 2014
+    sg = s.at(0.8, 2.6); sg.z = zg(sg.x, sg.y); wood = _mat("sign wood", "#7A5A3A", rough=0.8)
+    K.box("survey sign post", (sg.x, sg.y, sg.z + 0.45), (0.05, 0.05, 0.9), wood, bev=0.006)
+    bd = K.box("survey sign board", (sg.x, sg.y, sg.z + 0.82), (0.62, 0.04, 0.32), _mat("sign board white", "#E9E4D6", rough=0.7), bev=0.01); bd.rotation_euler = (0, 0, yc)
+    fr = Vector((sg.x, sg.y, sg.z + 0.82)) - fh * 0.025
+    K.text("survey sign year", "2014", (fr.x, fr.y, fr.z), 0.2, (math.radians(90), 0, yc), _mat("sign paint red", "#B3261E", rough=0.6))
+    tc = s.at(0.18, 6.5); tc.z = zg(tc.x, tc.y)
+    K.sph("survey tent", (tc.x, tc.y, tc.z), 0.9, _mat("tent orange", "#D9682A", rough=0.75), scale=(1.4, 1.0, 0.75), seg=24, ring=12)
+    # the drift by the lip, and the heat lamp he melts it with
+    aim = s.hand_point("R", (0.55, 0.55, -0.3), 0.0)
+    low = s.hand_point("R", (0.3, 0.75, -0.5), 0.0)
+    land = Vector((aim.x, aim.y, 0.0))
+    if land.dot(fh) < FACE + 0.14: land += fh * (FACE + 0.14 - land.dot(fh))
+    land.z = zg(land.x, land.y)
+    snow = snow_mat()
+    drift = K.sph("old snow drift", (land.x, land.y, land.z), 0.24, snow, scale=(1.3, 1.0, 0.6), seg=24, ring=12)
+    _key(drift, "scale", [(0.0, Vector((1.3, 1.0, 0.55))), (0.22, Vector((1.3, 1.0, 0.55))), (0.36, Vector((1.15, 0.9, 0.35))), (0.5, Vector((0.8, 0.65, 0.14))), (0.6, Vector((0.45, 0.35, 0.03)))], s)
+    caused(s, drift)
+    lamp = _E("heat lamp", loc=(0, 0, 0))
+    metal = _mat("lamp steel", "#8E949A", rough=0.3, metal=0.85)
+    LK.cyl("heat lamp grip", (0, 0, 0), 0.016, 0.1, _mat("lamp grip black", "#1C1C1C", rough=0.6), v=12, parent=lamp)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.075, radius2=0.025, depth=0.07, end_fill_type='NOTHING')
+    dish = bpy.context.active_object; dish.name = "heat lamp reflector"; dish.data.materials.append(metal); _P(dish, lamp); dish.location = (0, 0, -0.08)
+    LK.cyl("heat lamp element", (0, 0, -0.1), 0.05, 0.008, _mat("lamp element orange", "#FF7A2A", rough=0.4, emit=6.0), v=20, parent=lamp)
+    s.handle(lamp, [(0.0, low), (0.1, low), (0.22, aim), (0.56, aim)], side="R", both=False, back=1.1)
+    out_ = Vector((aim.x, aim.y, 0.0)); out_ = (out_ - out_.dot(fh) * fh).normalized()     # done, he lets it drop on the snow
+    put = Vector((aim.x, aim.y, 0.0)) + out_ * 0.22 + fh * 0.12; put.z = zg(put.x, put.y) + 0.05
+    s.fall(lamp, Vector(aim), put, 0.57, 0.63, spin=(70, 0, 30))
+    caused(s, lamp)
+    s.glow(Vector((land.x, land.y, land.z + 0.22)), power=8.0, col=(1.0, 0.45, 0.15), keys=[(0.0, 0.0), (0.2, 0.0), (0.24, 1.0), (0.56, 1.0), (0.6, 0.0)], r=0.06, name="heat lamp glow")
+    lip = land + fh * ((FACE - land.dot(fh)) + 0.01); lip.z = 0.0
+    wm = _mat("meltwater running", "#2F8FC8", rough=0.02, emit=0.6)
+    puddle = K.sph("meltwater puddle", (land.x, land.y, land.z + 0.004), 0.14, wm, scale=(1.0, 1.0, 0.04), seg=20, ring=8)
+    _key(puddle, "scale", [(0.0, Vector((0.01, 0.01, 0.04))), (0.3, Vector((0.01, 0.01, 0.04))), (0.55, Vector((1.0, 1.0, 0.04))), (1.0, Vector((1.0, 1.0, 0.04)))], s)
+    caused(s, puddle)
+    rn = _E("meltwater surface run", loc=(land.x, land.y, 0.012)); rn.rotation_euler = (0, 0, yc + math.radians(90))
+    sl = (land - lip).length
+    LK.box("meltwater surface run strip", (-sl / 2, 0, 0), (sl, 0.03, 0.006), wm, bev=0.002, parent=rn)
+    _key(rn, "scale", [(0.0, Vector((0.001, 1, 1))), (0.46, Vector((0.001, 1, 1))), (0.54, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
+    caused(s, rn)
+    # down the face: jagged cracks, and the water finding its way down them, wavy, to the ice and through it
+    face_pt = lambda z: Vector((lip.x, lip.y, z)) - fh * 0.006
+    rc = random.Random(4)
+    ice_top = spans[2][1]; ice2 = spans[4][1]
+    runs = []
+    for k, (dx, depth, t0) in enumerate(((0.0, ice2 - 0.02, 0.54), (0.1, ice_top - 0.02, 0.6), (-0.09, ice_top + 0.05, 0.64))):
+        pts = []; x = 0.0
+        for j in range(9):
+            x += rc.uniform(-0.035, 0.035); pts.append(Vector((0, 0, 0)) + rt * (x + dx * (j + 1) / 9) + Vector((0, 0, depth * (j + 1) / 9)))
+        cprev = face_pt(0.0) + fh * 0.002
+        for j, q in enumerate(pts):
+            nq = face_pt(0.0) + q + fh * 0.002
+            K.capsule(f"cut face crack {k} {j}", cprev, nq, 0.007, _mat("cut crack dark", "#0E0B09", rough=0.9), seg=6); cprev = nq
+        runs.append(water_run(f"meltwater trickle {k}", face_pt(0.0) - fh * 0.004, pts, wm, s, t0, t0 + 0.2, r=0.011))
+    for k, sg_ in enumerate((1, -1)):
+        sp_ = _E(f"meltwater seep {k}", loc=tuple(face_pt(ice_top - 0.02))); sp_.rotation_euler = (0, 0, yc)
+        LK.box(f"meltwater seep band {k}", (sg_ * 0.35, 0, 0), (0.7, 0.008, 0.025), wm, bev=0.002, parent=sp_)
+        _key(sp_, "scale", [(0.0, Vector((0.001, 1, 1))), (0.76, Vector((0.001, 1, 1))), (0.95, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
+        caused(s, sp_)
+    s.glow(face_pt(ice_top) - fh * 0.3, power=2.0, col=(0.6, 0.85, 1.0), keys=[(0.0, 0.0), (0.7, 0.0), (0.95, 1.0)], r=0.2, name="meltwater glint")
+    nm = ["frozen ground", "cutaway", "cut face", "meltwater", "old snow drift", "heat lamp", "snow ground", "meadow ground", "ground", "sedge", "rock", "survey"]
+    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
+    s.act([(0.02, "look", drift), (0.04, "face", "determined"), (0.4, "face", "neutral"), (0.44, "look", lip, 1.0),
+           (0.56, "look", face_pt(ice_top), 1.0), (0.6, "face", "surprised"), (0.8, "step", (0.12, -0.12), 1.0)])
+    s.happens("on sunny spring tundra, seen from a trench cut into it, Data aims a glowing heat lamp at a drift of old snow by the lip; it slumps into a puddle, and the water runs to the lip and trickles, wavy and bright, down cracks in the layered cut face of the frozen ground, through clear ice bands, and spreads along the ice",
+              [drift, puddle] + _meshes(rn) + [x for r_ in runs for x in _meshes(r_)], 0.1, 0.95, moves=[drift, rn, puddle] + runs)
+    return s.done()
+
+
 def shot3():
-    """later the same day, the same cut in the tundra, the sun lower: a field barrel of meltwater stands on the snow at
-    the lip. Data opens its tap and the water spills over the lip and runs down a crack in the cut face, deep down, to a
-    pocket of salt water held in the ice, which glows blue and swells and swells like a balloon"""
+    """down in the trench, close on the cut wall: the frozen layers rise behind Data like a cliff, and set in the
+    clear ice beside his shoulder is a pocket of salt water, crusted with salt crystals. Meltwater trickles down a
+    crack from above into it, and it swells out of the wall like a balloon, glossy and stretching, heaving the ice
+    band over it up into a bulge; Data reaches out and pokes it, and it gives and springs back, tight as a drum"""
     s = D.Shot(globals(), "permafrost_cutaway_meltwater")
     s.sky("day", sun_az=60)
-    s.hero(u=0.32, height=0.26, face_v=0.8, cam_h=0.7, yaw=-20)
-    root, spans, zg, rt, fh, yc = section_ground(s, seed=21)
-    FACE = -0.34
-    tussocks(2600, (-12, 14, -1, 14), zg, avoid=lambda x, y: math.hypot(x, y) < 0.6 or Vector((x, y, 0)).dot(fh) < FACE + 0.08, seed=19)
-    FX.rocks(n=24, area=(-8, 12, 1.5, 14), zfn=zg, size=(0.06, 0.25), seed=18, avoid=lambda x, y: math.hypot(x, y) < 1.2, tint="#706A60")
-    on_face = lambda x, z: rt * x + fh * (FACE - 0.008) + Vector((0, 0, z))
-    # the barrel and its tap, at his hand on the snow beside him
-    tp = s.hand_point("R", (0.45, 0.8, -0.38), 0.0)
-    xs = tp.dot(rt)
-    blue = _mat("field barrel blue", "#2F5E8E", rough=0.45)
-    side = Vector((tp.x, tp.y, 0.0)); side = (side - side.dot(fh) * fh).normalized()
-    bc = Vector((tp.x, tp.y, 0.0)) + side * 0.2 + fh * 0.12
-    K.cyl("meltwater barrel", (bc.x, bc.y, tp.z * 0.5), 0.13, tp.z, blue, v=32)
-    K.cyl("meltwater barrel rim", (bc.x, bc.y, tp.z + 0.005), 0.135, 0.012, _mat("barrel rim", "#24486E", rough=0.4), v=32)
-    steel = _mat("pipe steel", "#7D858C", rough=0.35, metal=0.8)
-    K.cyl("tap valve body", (tp.x, tp.y, tp.z - 0.06), 0.03, 0.04, steel, v=20)
-    fb = Vector((bc.x, bc.y, tp.z - 0.06)); fb = fb + (Vector((tp.x, tp.y, fb.z)) - fb).normalized() * 0.12
-    bp_ = K.cyl("barrel feed pipe", tuple((fb + Vector((tp.x, tp.y, tp.z - 0.06))) / 2), 0.012, (Vector((tp.x, tp.y, tp.z - 0.06)) - fb).length, steel, v=12)
-    bp_.rotation_euler = (Vector((tp.x, tp.y, tp.z - 0.06)) - fb).normalized().to_track_quat('Z', 'Y').to_euler()
-    tap = K.cyl("tap button", (tp.x, tp.y, tp.z - 0.005), 0.035, 0.025, _mat("tap red", "#C8372D", rough=0.35), v=20)
-    s.press(tap, [0.24], side="R", back=1.0, lead=0.9)
-    a0 = Vector((tp.x, tp.y, tp.z - 0.06)); out = on_face(xs, a0.z) - fh * 0.04
-    ln = (out - a0).length
-    pc = K.cyl("meltwater spout pipe", tuple((a0 + out) / 2), 0.012, ln, steel, v=12)
-    pc.rotation_euler = (out - a0).normalized().to_track_quat('Z', 'Y').to_euler()
-    wm = _mat("meltwater running", "#2F8FC8", rough=0.02, emit=0.4)
-    dm = _mat("meltwater drop", "#9FD3EA", rough=0.03)
-    # the pocket, deep in the face, below where the water goes in
-    pz = -0.8
-    pk = _E("salt pocket", loc=tuple(on_face(xs, pz) + fh * 0.02)); pk.rotation_euler = (0, 0, yc)
-    LK.sph("salt pocket bulge", (0, 0, 0), 0.15, brine_mat(), scale=(1.4, 0.4, 0.8), parent=pk, seg=40, ring=22)
-    salt = _mat("salt grains", "#F4F1EA", rough=0.6); rs = random.Random(5)
-    for k in range(14):
-        LK.box(f"salt pocket grain {k}", (rs.uniform(-0.15, 0.15), -0.05, rs.uniform(-0.07, 0.07)), (0.012, 0.012, 0.012), salt, bev=0.002, parent=pk).rotation_euler = (rs.random(), rs.random(), rs.random())
-    _key(pk, "scale", [(0.0, Vector((0.4, 1, 0.4))), (0.42, Vector((0.4, 1, 0.4))), (0.6, Vector((0.75, 1, 0.75))), (0.78, Vector((1.05, 1, 1.05))), (0.95, Vector((1.3, 1, 1.3)))], s)
-    caused(s, pk)
-    s.glow(on_face(xs, pz) - fh * 0.3, power=6.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.3), (0.42, 0.3), (0.9, 1.0)], r=0.2, name="pocket glow")
-    # the crack it runs down, and the water running in it, from the spout to the pocket
-    rc = random.Random(3); prev = on_face(xs, 0.0) - fh * 0.002
-    for j in range(7):                                       # one dark jagged crack from the lip down to the pocket
-        nxt = on_face(xs + (rc.uniform(-0.03, 0.03) if j < 6 else 0.0), pz * (j + 1) / 7) - fh * 0.002
-        K.capsule(f"cut face crack {j}", prev, nxt, 0.009, _mat("cut crack dark", "#0E0B09", rough=0.9), seg=8); prev = nxt
-    tr = _E("meltwater trickle", loc=tuple(on_face(xs, a0.z) - fh * 0.012)); tr.rotation_euler = (0, 0, yc)
-    LK.box("meltwater trickle strip", (0, 0, -0.5), (0.05, 0.014, 1.0), wm, bev=0.002, parent=tr)
-    full = a0.z - (pz + 0.1)
-    _key(tr, "scale", [(0.0, Vector((1, 1, 0.001))), (0.27, Vector((1, 1, 0.001))), (0.42, Vector((1, 1, full))), (1.0, Vector((1, 1, full)))], s)
-    caused(s, tr)
-    drips = []
-    for k in range(9):                                      # bright drops sliding down the crack into the pocket
-        tt = 0.3 + 0.06 * k
-        da = on_face(xs, a0.z) - fh * 0.02; db = on_face(xs, pz + 0.08) - fh * 0.02
-        d = K.sph(f"melt drip {k}", tuple(da), 0.018, dm, seg=10, ring=8)
-        s.appear(d, 0.0, show=False); s.appear(d, tt); s.fall(d, da, db, tt, tt + 0.1); s.appear(d, tt + 0.105, show=False); drips.append(d)
-    caused(s, *drips)
-    nm = ["frozen ground", "cutaway", "cut face", "meltwater", "melt drip", "salt", "tap", "barrel", "snow ground", "ground", "sedge", "rock"]
+    s.hero(u=0.62, height=0.3, face_v=0.42, cam_h=0.55, yaw=-14)
+    rt, fh, yc = basis(s); s._yc = yc
+    rnd = random.Random(31)
+    WALL = 0.26                                            # the cut wall stands just behind him
+    H = 1.9; W = 7.0; D_ = 0.6
+    c = fh * (WALL + D_ / 2); c.z = 0.0
+    lay = (("#4A3D30", 0.14), ("#6E5A46", 0.2), ("ice", 0.16), ("#5E4E3E", 0.22), ("ice", 0.22), ("#54473A", 0.3))
+    root, spans = cutaway(s, c, W, H, D_, rnd, wedges=((-0.9, 0.26), (1.3, 0.3), (-2.6, 0.24)), layers=lay)
+    zf = lambda x, y: 0.03 * FX.fbm(x * 0.9, y * 0.9, 33)
+    tundra_ground(s, zf, area=(-6, 6, -5, 2), step=0.06, tint="#C9CCC8", kind="snow")
+    FX.rocks(n=90, area=(-4, 4, -4, 0.9), zfn=zf, size=(0.03, 0.14), seed=34, avoid=lambda x, y: math.hypot(x, y) < 0.45 or Vector((x, y, 0)).dot(fh) > WALL - 0.03, tint="#6E675C")
+    on_wall = lambda x, z: rt * x + fh * (WALL - 0.008) + Vector((0, 0, z))
+    # the pocket, set in the lower ice band at his shoulder height, beside him
+    hp = s.hand_point("L", (0.1, 0.95, 0.0), 0.0)
+    xs = hp.dot(rt) - 0.2; pz = hp.z - 0.04
+    pk = _E("salt pocket", loc=tuple(on_wall(xs, pz))); pk.rotation_euler = (0, 0, yc)
+    LK.sph("salt pocket bulge", (0, 0, 0), 0.16, brine_mat(), scale=(1.25, 0.55, 1.0), parent=pk, seg=48, ring=24)
+    salt = _mat("salt crystals", "#F7F4EC", rough=0.35); rs = random.Random(5)
+    for k in range(40):                                    # a crust of salt crystals round its rim and drifting inside
+        a_ = rs.uniform(0, 2 * math.pi); rr = rs.uniform(0.6, 1.02)
+        LK.box(f"salt pocket crystal {k}", (math.cos(a_) * 0.19 * rr, -0.05 * rs.random(), math.sin(a_) * 0.15 * rr), (0.014, 0.014, 0.014), salt, bev=0.002, parent=pk).rotation_euler = (rs.random(), rs.random(), rs.random())
+    sw = [(0.0, Vector((0.45, 0.45, 0.45))), (0.34, Vector((0.45, 0.45, 0.45))), (0.48, Vector((0.75, 0.9, 0.75))), (0.62, Vector((1.05, 1.4, 1.05))), (0.7, Vector((1.12, 1.6, 1.12)))]
+    sw += [(0.74, Vector((1.02, 1.25, 1.02))), (0.8, Vector((1.16, 1.7, 1.16))), (0.95, Vector((1.25, 1.85, 1.25)))]
+    _key(pk, "scale", sw, s); caused(s, pk)
+    s.glow(on_wall(xs, pz) - fh * 0.35, power=6.0, col=(0.3, 0.75, 1.0), keys=[(0.0, 0.3), (0.34, 0.3), (0.8, 1.0)], r=0.2, name="pocket glow")
+    # the ice band over it heaves up into a hump as it swells
+    hb = _E("heaved ice band", loc=tuple(on_wall(xs, pz + 0.2))); hb.rotation_euler = (0, 0, yc)
+    LK.sph("heaved ice hump", (0, 0.03, 0), 0.22, ground_ice_mat(), scale=(1.6, 0.35, 0.5), parent=hb, seg=32, ring=16)
+    _key(hb, "scale", [(0.0, Vector((1, 1, 0.05))), (0.48, Vector((1, 1, 0.05))), (0.8, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1.1)))], s)
+    caused(s, hb)
+    # the crack from the top of the wall, and meltwater finding its way down it into the pocket
+    wm = _mat("meltwater running", "#2F8FC8", rough=0.02, emit=0.6)
+    rc = random.Random(3); pts = []; x = 0.0; top = on_wall(xs + 0.05, H) - fh * 0.004; L = H - pz - 0.12
+    for j in range(12):
+        x += rc.uniform(-0.03, 0.03); pts.append(rt * (x - 0.05 * (j + 1) / 12) + Vector((0, 0, -L * (j + 1) / 12)))
+    cprev = top + fh * 0.002
+    for j, q in enumerate(pts):
+        nq = top + q + fh * 0.002
+        K.capsule(f"cut face crack {j}", cprev, nq, 0.008, _mat("cut crack dark", "#0E0B09", rough=0.9), seg=6); cprev = nq
+    run = water_run("meltwater trickle", top - fh * 0.004, pts, wm, s, 0.06, 0.34, r=0.012)
+    # he reaches out and pokes it: it gives and springs back
+    nm = ["frozen ground", "cutaway", "cut face", "meltwater", "salt", "heaved ice", "snow ground", "ground", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", tap), (0.04, "face", "determined"), (0.3, "look", on_face(xs, -0.3), 1.0), (0.46, "look", on_face(xs, pz), 1.0),
-           (0.52, "face", "surprised"), (0.62, "step", (-0.12, -0.12), 1.0), (0.78, "face", "worried")])
-    s.happens("on sunny snowy tundra at the lip of a cut in the frozen ground, Data opens the tap of a barrel of meltwater; the water spills over the lip and runs down a crack in the layered cut face to a glowing blue pocket of salt water deep in the ice, which swells like a balloon",
-              drips + _meshes(pk) + _meshes(tr), 0.22, 0.95, moves=[pk, tr] + drips)
+    s.act([(0.02, "look", Vector(top) - Vector((0, 0, 0.6))), (0.04, "face", "determined"), (0.3, "look", pk, 1.0), (0.46, "face", "surprised"),
+           (0.66, "step", (0.0, -0.18), 1.0), (0.86, "face", "worried")])
+    s.happens("down in a trench, close on a cut wall of frozen ground in layers of soil and clear ice, meltwater trickles down a crack into a pocket of salt water crusted with salt crystals set in the ice beside Data; it swells out of the wall like a glossy balloon and heaves the ice above it into a hump, and Data backs away from it",
+              _meshes(pk) + _meshes(run) + _meshes(hb), 0.1, 0.95, moves=[pk, run, hb])
     return s.done()
 
 
@@ -520,7 +542,7 @@ def shot4():
     LK.cyl("pump rod", (0, 0, -0.07), 0.01, 0.14, steel, v=12, parent=handle)
     LK.cyl("pump T bar", (0, 0, 0.0), 0.016, 0.16, _mat("pump grip black", "#1E1E1E", rough=0.6), rot=(0, math.radians(90), 0), v=14, parent=handle)
     strokes = [0.12, 0.22, 0.32, 0.42]
-    s.press(handle, strokes, side="R", depth=0.08, lift=0.06, dur=0.06, back=0.9, lead=0.6)
+    s.press(handle, strokes, side="R", depth=0.09, lift=0.06, dur=0.06, back=0.9, lead=0.6)
     # the pocket deep in the face, swelling a step with each stroke
     pz = -0.8
     pk = _E("salt pocket", loc=tuple(on_face(xs - 0.1, pz) + fh * 0.02)); pk.rotation_euler = (0, 0, yc)
@@ -541,9 +563,12 @@ def shot4():
         h_.rotation_euler = (b_ - a_).normalized().to_track_quat('Z', 'Y').to_euler()
     # a pressure gauge on the barrel, facing the lens: its needle climbs out of the green into the red stroke by stroke
     side = Vector((hp.x, hp.y, 0.0)); side = (side - side.dot(fh) * fh).normalized()
-    gc = Vector((hp.x, hp.y, hp.z * 0.42)) + side * 0.075 - fh * 0.03
-    K.cyl("pump gauge stem", tuple((gc + Vector((hp.x, hp.y, gc.z))) / 2), 0.008, 0.075, steel, rot=(0, math.radians(90), math.atan2(side.y, side.x)), v=8)
-    dial = _E("pump gauge", loc=tuple(gc)); dial.rotation_euler = (math.radians(90), 0, yc); dial.scale = (2.0, 2.0, 2.0)
+    gc = Vector((hp.x, hp.y, 0.0)) + side * 0.42 - fh * 0.05; gc.z = 0.42
+    K.cyl("pump gauge stand", (gc.x, gc.y, 0.2), 0.02, 0.4, steel, v=10)
+    K.cyl("pump gauge foot", (gc.x, gc.y, 0.01), 0.09, 0.02, steel, v=20)
+    gh_ = K.cyl("pump gauge line", tuple((Vector((hp.x, hp.y, 0.05)) + Vector((gc.x, gc.y, 0.05))) / 2), 0.008, (Vector((hp.x, hp.y, 0)) - Vector((gc.x, gc.y, 0))).length, _mat("hose black", "#202020", rough=0.6), v=8)
+    gh_.rotation_euler = (Vector((gc.x, gc.y, 0)) - Vector((hp.x, hp.y, 0))).normalized().to_track_quat('Z', 'Y').to_euler()
+    dial = _E("pump gauge", loc=tuple(gc)); dial.rotation_euler = (math.radians(90), 0, yc); dial.scale = (4.2, 4.2, 4.2)
     LK.cyl("pump gauge rim", (0, 0, 0), 0.05, 0.02, steel, v=28, parent=dial)
     LK.cyl("pump gauge face", (0, 0, 0.011), 0.043, 0.003, _mat("gauge white", "#F2F0EA", rough=0.4), v=28, parent=dial)
     for k in range(9):
@@ -560,7 +585,7 @@ def shot4():
     cm = _mat("pressure crack torn", "#0D0A08", rough=0.9)
     hot = _mat("pressure crack light", "#2A2418", rough=0.6)
     _b = [n for n in hot.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
-    _b.inputs["Emission Color"].default_value = (0.35, 0.8, 1.0, 1); _b.inputs["Emission Strength"].default_value = 2.5
+    _b.inputs["Emission Color"].default_value = (0.85, 0.95, 1.0, 1); _b.inputs["Emission Strength"].default_value = 7.0
     cracks = []
     for k, (x0, drift) in enumerate(((-0.25, -0.2), (0.05, 0.15), (-0.45, -0.35), (0.25, 0.3))):
         base = on_face(xs - 0.1 + x0 * 0.5, pz + 0.08) - fh * 0.004
@@ -568,16 +593,20 @@ def shot4():
         rc = random.Random(70 + k); prev = Vector((0, 0, 0)); L = -pz - 0.08
         for j in range(8):                                   # a jagged seam, every kink joined to the next
             nxt = Vector((drift * (j + 1) / 8 + rc.uniform(-0.035, 0.035), 0, L * (j + 1) / 8))
-            _P(K.capsule(f"pressure crack seg {k} {j}", prev, nxt, 0.011, cm, seg=8), cr)
-            _P(K.capsule(f"pressure crack core {k} {j}", prev - Vector((0, 0.006, 0)), nxt - Vector((0, 0.006, 0)), 0.004, hot, seg=6), cr)
+            _P(K.capsule(f"pressure crack seg {k} {j}", prev, nxt, 0.016, cm, seg=8), cr)
+            _P(K.capsule(f"pressure crack core {k} {j}", prev - Vector((0, 0.01, 0)), nxt - Vector((0, 0.01, 0)), 0.007, hot, seg=6), cr)
             prev = nxt
-        t0 = 0.62 + 0.04 * k
-        _key(cr, "scale", [(0.0, Vector((1, 1, 0.001))), (t0, Vector((1, 1, 0.001))), (t0 + 0.12, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
+        t0 = 0.46 + 0.05 * k
+        _key(cr, "scale", [(0.0, Vector((1, 1, 0.001))), (t0, Vector((1, 1, 0.001))), (t0 + 0.2, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
         caused(s, cr); cracks.append(cr)
     for k, tt in enumerate((0.76, 0.8, 0.84)):            # the snow at the lip pops where the cracks reach it
         p = on_face(xs - 0.35 + 0.22 * k, 0.02) + fh * 0.05
         s.debris(p, 5, tt, snow_mat(), speed=1.1, size=(0.025, 0.06), seed=50 + k, up=1.3, ground_z=-1.1)
     s.shake(0.76, amp=0.012, dur=0.45)
+    hq = on_face(xs - 0.42, 0.0) + fh * 0.2; hq.z = 0.0                # the snow humps up where the cracks come out
+    hump = K.sph("heaving snow hump", tuple(hq), 0.26, snow_mat(), scale=(1.3, 1.0, 0.5), seg=32, ring=16)
+    _key(hump, "scale", [(0.0, Vector((1.3, 1.0, 0.02))), (0.62, Vector((1.3, 1.0, 0.02))), (0.82, Vector((1.3, 1.0, 0.5))), (1.0, Vector((1.35, 1.05, 0.6)))], s)
+    caused(s, hump)
     nm = ["frozen ground", "cutaway", "cut face", "salt", "pressure crack", "pump", "hose", "snow ground", "ground", "debris", "sedge", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", handle), (0.04, "face", "determined"), (0.3, "look", gc, 0.8), (0.46, "look", on_face(xs, pz), 1.0), (0.52, "face", "surprised"),
