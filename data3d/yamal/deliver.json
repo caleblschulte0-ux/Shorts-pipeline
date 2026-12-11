@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Redraw seg0 as a permafrost slice under a snow surface, with meltwater visibly trickling down through cracks into the ice",
+    "In seg2, have Data work a pump or keep turning the valve so the gauge needle climbs because of him",
+    "Give the closing a new shot: the cutaway's pocket ruptures upward into the crater from the hook, connecting the mechanism to the blast, then pull back to the crater with the truck for scale",
+    "Keep one consistent outdoor tundra setting for the cutaway beats"
+  ],
+  "best_take": {
+    "run": "48671289467",
+    "verdict": "ship",
+    "score": 70
+  }
+}

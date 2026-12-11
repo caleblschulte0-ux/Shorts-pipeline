@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 840,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 844,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 28.133,
+ "bytes": 16895774,
+ "last_word_s": 27.23,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "In Siberia the frozen ground is blowing up, leaving holes seventy meters wide.",
+  "Scientists have chased these since 2014. The cause? Plain snowmelt, seeping into the ice.",
+  "Down there that water hits hidden pockets of salt water, and they swell like balloons with nowhere to go.",
+  "The pressure keeps building and building, until cracks shoot up through the frozen ground toward the surface.",
+  "Then the methane frozen down there lets go and blows the ground wide open. Would you walk out there?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.414208
+  ],
+  [
+   5.414208,
+   11.458125
+  ],
+  [
+   11.458125,
+   16.276458
+  ],
+  [
+   16.276458,
+   21.821458
+  ],
+  [
+   21.821458,
+   27.371707999999998
+  ]
+ ]
+}
