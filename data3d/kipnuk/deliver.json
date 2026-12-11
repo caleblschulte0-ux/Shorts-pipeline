@@ -1,15 +1,15 @@
 {
-  "deliver": false,
-  "why": "65 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
+  "deliver": true,
+  "why": "74 after 2 polish rounds: the best take is brought, with its score said plainly",
   "fixes": [
-    "Give Data a grip or tool act in each beat: brace a door against the wind (seg0), haul a family's crate up the pier ahead of the water (seg1), drive a mile stake as the shoreline races past him (seg2)",
-    "Show visible wind force in seg0: debris flying, grass flattened, a roof edge peeling",
-    "In seg2, show the ground slab visibly dropping so the water spills over it toward the mile posts",
-    "Frame the closing with the helicopter large and lifting off with people aboard, and Data handing up the suitcase"
+    "seg0: Make the storm the action: surf and wind hit the stilt houses and Data struggles against it.",
+    "seg1: Have Data wade, or haul a family up onto the dock, as the water passes the door mark.",
+    "seg2: Make the ground visibly crack and sag where Data strikes, with the sea pouring into the dip and running toward the mile posts.",
+    "Closing: Show a drifting house with people being lifted out, then the helicopter leaving over the empty village."
   ],
   "best_take": {
-    "run": "48781207584",
-    "verdict": "block",
-    "score": 65
+    "run": "48864959255",
+    "verdict": "ship",
+    "score": 74
   }
 }

@@ -1,42 +1,40 @@
 {
-  "score": 65,
-  "verdict": "block",
+  "score": 74,
+  "verdict": "ship",
   "dimensions": {
     "hook": 3,
     "data_demo": 3,
-    "mascot": 1,
-    "craft": 2,
+    "mascot": 2,
+    "craft": 3,
     "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
-  "auto_fails": [
-    "decorative_mascot: Data mostly stands and reacts. In seg0:start to seg0:end he stands beside a lantern while rain falls. In seg1 he stands on a pier while the water rises past the 6.5 FT door mark. In seg2 he stands as the tundra floods. He causes none of the change; his only bit is carrying a suitcase at payoff@-1.8."
-  ],
+  "auto_fails": [],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All imagery is bespoke 3D: stilt houses, flooded boardwalk, mile posts and helicopter all match a coastal Alaska flood (hook@1.5, seg2:end, payoff@-1.8)."
+      "evidence": "Every frame is a coherent 3D scene of the stilt village, flood water, mile markers and an evac helicopter, all on topic (hook@1.5, seg1:mid, payoff@-1.8)."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "Data mostly stands and reacts. In seg0:start to seg0:end he stands beside a lantern while rain falls. In seg1 he stands on a pier while the water rises past the 6.5 FT door mark. In seg2 he stands as the tundra floods. He causes none of the change; his only bit is carrying a suitcase at payoff@-1.8."
+      "present": false,
+      "evidence": "Data swings a hammer at the thawing ground in seg2:mid and carries a suitcase to the helicopter in payoff@-1.8. He is only a bystander beside the lantern in seg0 and watching from the dock in seg1."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "The 6.5 FT is marked on a house door and the water covers it (seg1:start to seg1:end). Mile posts are flooded in seg2. Neither is a bare number card."
+      "evidence": "6.5 FT is drawn as a gauge on a house wall that the water rises over, covering the door (seg1:start to seg1:end), not as a number card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest static stretch is 0.0s. Rain, rising water and floating debris keep moving in every segment."
+      "evidence": "Measured longest_static_s is 0.0. Rain, drifting debris and rising water keep moving throughout."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full-bleed scene. The closing tarmac (payoff@-0.4) is a large plain area but is lit and holds houses and a helicopter."
+      "evidence": "No black voids (dark_fraction 0). The closing's lower half is plain helipad asphalt (payoff@-0.4), but the frame is lit and textured."
     },
     "unreadable": {
       "present": false,
-      "evidence": "Captions are white with a dark outline and readable. The 6.5 FT label is legible in seg1:start/mid before the water covers it at seg1:end, which is intentional. KIPNUK ALASKA sign is clear in seg0."
+      "evidence": "Title, captions, the KIPNUK ALASKA sign and the 1/2/3 MI markers are all legible. The 6.5 FT gauge going under water in seg1:end is the point of the beat."
     }
   },
   "motion": {
@@ -47,68 +45,68 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.031,
-    "effective_fps": 23.3,
-    "max_dup_run": 8,
+    "duplicate_ratio": 0.012,
+    "effective_fps": 23.7,
+    "max_dup_run": 5,
     "measured": true,
     "frozen_ratio": 0.006,
     "frozen_fps": 23.9,
     "max_frozen_run": 5,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.46,
-    "max_dup_at_s": 17.08,
+    "held_s": 0.17,
+    "max_dup_at_s": 26.71,
     "duration_s": 26.92
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg0",
-    "index": 1,
-    "failure_class": "decorative_mascot",
-    "visible_evidence": "seg0:start to seg0:end: Data stands beside a red drum with a lantern in front of a KIPNUK ALASKA sign. Rain falls and puddles spread, but he does nothing for about 6s except turn his head.",
-    "root_cause": "The establishing beat (typhoon slams into Kipnuk) gives Data no action. He is placed as an observer instead of fighting the storm's force.",
-    "repair_goal": "Make the typhoon's arrival physical and give Data a tool act tied to it: for example, bracing his weight against a house door as the wind shoves it, or hammering boards over a window while the gust bends the grass and tears at the roof. The wind's force should visibly hit within the first 2s."
+    "index": 0,
+    "failure_class": "static_establishing_shot",
+    "visible_evidence": "seg0:start to seg0:end: Data stands next to a red drum and lantern under the KIPNUK ALASKA sign while the water rises slightly. He does nothing and the storm hitting the village is never shown.",
+    "root_cause": "The beat only sets the place and date, so the scene became a village backdrop with the mascot parked in front instead of showing the typhoon arriving.",
+    "repair_goal": "Show the storm hitting: a wall of wind and surf driving across the tundra into the stilt houses, shaking them, with Data bracing against the wind or holding down a door that is being torn open, so the slam is visible."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 2,
+      "bespoke": 1,
       "proves_claim": 1,
-      "note": "A rainy village with a name sign sets the place, but nothing shows the storm 'slamming' in. It reads as a drizzle."
+      "note": "A village establishing shot with a little standing water. The storm's force is not shown."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 3,
-      "note": "Water rises up a house's front door past a 6.5 FT mark until the door is underwater. The house itself carries the number."
+      "note": "Sea level rises up a 6.5 FT gauge on a house until the front door is under water. The water itself carries the number."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "The sea floods the tundra out to 1/2/3 MI posts, which works. The dark slab at frame left is unclear, and the sinking ground is never visibly shown."
+      "note": "Water spreads across tundra past 1/2/3 MI posts, which works. Data's hammer on a dark block reads as unclear rather than as ground thawing and sinking."
     }
   ],
-  "one_line": "Strong flood shots, especially the water swallowing the 6.5 ft door, but Data stands and watches in every beat instead of doing anything.",
+  "one_line": "The 6.5 FT water rising past the door and the flood running out past the mile posts are strong, but the opening beat is a static postcard and Data mostly watches.",
   "problems": [
-    "Data is a spectator in seg0, seg1 and seg2; he causes or fights none of the change",
-    "seg0 shows light rain, not a typhoon slamming in, so the beat has no force",
-    "seg2's dark slab at frame left is unclear, and the thawing/sinking ground is never shown sinking",
-    "The payoff is a calm helipad with a small helicopter at the edge of frame; the evacuation does not land as a 'whoa'"
+    "seg0: Data stands by a lantern and the typhoon's arrival is never shown.",
+    "seg1: Data watches from the dock while the water rises, with no bit of his own.",
+    "seg2: The hammer strike on a black slab does not read as permafrost thawing and sinking.",
+    "Closing: the helicopter is already in the air and Data holds a suitcase, but no one is pulled from a drifting home and the 'would you go back' ending lands flat."
   ],
   "fixes": [
-    "Give Data a grip or tool act in each beat: brace a door against the wind (seg0), haul a family's crate up the pier ahead of the water (seg1), drive a mile stake as the shoreline races past him (seg2)",
-    "Show visible wind force in seg0: debris flying, grass flattened, a roof edge peeling",
-    "In seg2, show the ground slab visibly dropping so the water spills over it toward the mile posts",
-    "Frame the closing with the helicopter large and lifting off with people aboard, and Data handing up the suitcase"
+    "seg0: Make the storm the action: surf and wind hit the stilt houses and Data struggles against it.",
+    "seg1: Have Data wade, or haul a family up onto the dock, as the water passes the door mark.",
+    "seg2: Make the ground visibly crack and sag where Data strikes, with the sea pouring into the dip and running toward the mile posts.",
+    "Closing: Show a drifting house with people being lifted out, then the helicopter leaving over the empty village."
   ],
-  "run": "48781207584",
+  "run": "48864959255",
   "best_take": {
-    "run": "48781207584",
-    "verdict": "block",
-    "score": 65
+    "run": "48864959255",
+    "verdict": "ship",
+    "score": 74
   }
 }
