@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r9",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-11T12:14:08.875Z",
+  "title": "Global Emissions More Than Doubled While China Surged Past America",
+  "hook": "China surged while America stayed nearly flat—and the world total kept climbing.",
+  "closing": "Climate progress requires cutting the growing global total, not celebrating one country’s flat line.",
+  "question": "Which country should cut fastest?",
+  "segments": [
+    {
+      "topic": "Global Emissions",
+      "say": "Global emissions reached 53,206 million tons of carbon-equivalent, more than double their early-seventies level. The latest point is the highest shown."
+    },
+    {
+      "topic": "Emissions Ranking",
+      "say": "China emits 15,536 million tons, the largest listed total and far above the United States."
+    },
+    {
+      "topic": "China Emissions",
+      "say": "China reached 15,536 million tons after rising more than eightfold. Its surge reshaped the global ranking."
+    },
+    {
+      "topic": "America Emissions",
+      "say": "United States emissions are 5,913 million tons, nearly unchanged from their early-seventies level. That contrast explains today’s gap."
+    }
+  ]
+}
