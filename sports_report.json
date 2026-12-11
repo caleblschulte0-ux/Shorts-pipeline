@@ -6,40 +6,58 @@
  "slots": [
   {
    "sub": "nfl",
-   "who": "Logan Ryan",
-   "why": "Logan Ryan cracks a Steph Curry joke on Amon-Ra St. Brown's rare drop, a candid, funny personality moment about a named star.",
-   "post_title": "[Highlight] Amon-Ra St. Brown Has a Rare Drop, & Logan Ryan Says, \"Even Steph Curry misses free throws sometimes\"",
-   "upvotes": 796,
-   "url": "https://www.reddit.com/r/nfl/comments/1yehf2y/highlight_amonra_st_brown_has_a_rare_drop_logan/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yehf2y/highlight_amonra_st_brown_has_a_rare_drop_logan",
-   "title": "Amon-Ra St. Brown Takes His Eye Off The Ball On A Rare Drop And Logan Ryan Can't Believe It",
-   "hook": "Amon-Ra's rare drop shocks everyone \ud83d\ude33",
+   "who": "Kirk Cousins",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Kirk Cousins and Justin Jefferson connect for the 64-YD TD",
+   "upvotes": 6706,
+   "url": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson",
+   "skipped": "same story (brain): repeats 'Nfl: Kirk Cousins Holds Back Tears After Win, Thanks Lindsey Thiry' (2026-11-16, https://youtube.com/shorts/AT1eszAhZfY)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jahmyr Gibbs Is Carted Off",
+   "why": "most upvoted",
+   "post_title": "[Injury] Jahmyr Gibbs Is Carted Off the Field",
+   "upvotes": 5596,
+   "url": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field",
+   "skipped": "same story (brain): repeats 'Nfl: Aidan Hutchinson Gets HURT Celebrating a Play' (2026-11-16, https://youtube.com/shorts/wjC-W2c79dY)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Penei Sewell Suffers",
+   "why": "most upvoted",
+   "post_title": "[Injury] Star OT Penei Sewell Suffers a Seemingly Brutal Leg Injury.",
+   "upvotes": 2674,
+   "url": "https://www.reddit.com/r/nfl/comments/1yegybc/injury_star_ot_penei_sewell_suffers_a_seemingly/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yegybc/injury_star_ot_penei_sewell_suffers_a_seemingly",
+   "title": "Penei Sewell Suffers: Penei Sewell Goes Down In Pain And It's A Scary Sight For The Lions",
+   "hook": "Penei Sewell goes down hurt \ud83d\ude33",
    "ledger": {
-    "moves": [
-     "zoom@3.53"
-    ],
+    "moves": [],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "6 camera shot(s), each framed by a look at it",
+     "reason": "4 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
        "t1": 2.13,
-       "reason": "the framer: Pile at the line of scrimmage in columns 4-6; the QB is at column 8 and is partly left out.",
+       "reason": "the framer: Lions player in the silver helmet with a worried look, face fully in columns 3-5",
        "crop": [
-        540,
+        404,
         720,
-        498,
+        374,
         0
        ]
       },
       {
        "mode": "camera",
        "t0": 2.13,
-       "t1": 7.8,
-       "reason": "the framer: Number 14 St. Brown is in columns 4-5, with the receiver at column 3 and the defender at column 6.",
+       "t1": 8.27,
+       "reason": "the framer: Player down on the turf, helmet at col 3 and body and legs stretching to col 7; cols 3-6 hold most of him",
        "crop": [
         540,
         720,
@@ -49,33 +67,9 @@
       },
       {
        "mode": "camera",
-       "t0": 7.8,
-       "t1": 12.2,
-       "reason": "the framer: St. Brown's helmet and number 14 are in columns 5-7, with the defender's shoulder beside him.",
-       "crop": [
-        540,
-        720,
-        498,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 12.2,
-       "t1": 15.47,
-       "reason": "the framer: Close-up of St. Brown's face and number 14 in columns 4.5-7.",
-       "crop": [
-        540,
-        720,
-        498,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 15.47,
-       "t1": 32.8,
-       "reason": "the framer: St. Brown in white is running at columns 4-5, with the defender at column 3 and open field around him.",
+       "t0": 8.27,
+       "t1": 12.83,
+       "reason": "the framer: Sewell #58 lying hurt, jersey name and number and helmet in cols 3-6, trainer's hand at col 4",
        "crop": [
         540,
         720,
@@ -85,20 +79,20 @@
       },
       {
        "mode": "camera",
-       "t0": 32.8,
-       "t1": 35.07,
-       "reason": "the framer: Pre-snap line of scrimmage with the offensive and defensive lines in columns 5-8.",
+       "t0": 12.83,
+       "t1": 19.13,
+       "reason": "the framer: Coach in a black Lions pullover walking, face and torso in cols 3-6",
        "crop": [
         540,
         720,
-        626,
+        370,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.0,
-      0.0,
+      0.062,
+      0.061,
       0.0,
       0.0,
       0.0
@@ -116,119 +110,36 @@
    },
    "repairs": [
     {
-     "score": 70,
-     "reason": "showrunner BLOCK: The footage is real and on-topic, but our hook line sits on top of the CBS scorebug for most of the video, and the clip ends on a new snap instead of the reaction."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The footage is real and on-topic, but our hook line sits on top of the CBS scorebug for most of the video, and the clip ends on a new snap instead of the reaction.",
-    "score": 70
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The footage is real and on-topic, but our hook line sits on top of the CBS scorebug for most of the video, and the clip ends on a new snap instead of the reaction."
-  },
-  {
-   "sub": "nfl",
-   "who": "Muhsin Muhammad",
-   "why": "Muhsin Muhammad's running plan to vote Rex Grossman into the Pro Bowl 692 times is a quirky bit a stranger will laugh at.",
-   "post_title": "[Highlight] The Pro Bowl Vote opens today, which means you can now fulfill Muhsin Muhammad's plan of voting for Rex Grossman 692 times",
-   "upvotes": 766,
-   "url": "https://www.reddit.com/r/nfl/comments/1yeec27/highlight_the_pro_bowl_vote_opens_today_which/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yeec27/highlight_the_pro_bowl_vote_opens_today_which",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "James Thompson Jr.",
-   "why": "A 49ers lineman trips himself up mid-celebration, a classic celebration gone wrong.",
-   "post_title": "[Highlight] 49ers DL James Thompson Jr. gets tripped up celebrating",
-   "upvotes": 705,
-   "url": "https://www.reddit.com/r/nfl/comments/1yej2qw/highlight_49ers_dl_james_thompson_jr_gets_tripped/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yej2qw/highlight_49ers_dl_james_thompson_jr_gets_tripped",
-   "skipped": "same story (brain): repeats 'Nfl: Aidan Hutchinson Gets HURT Celebrating a Play' (2026-11-16, https://youtube.com/shorts/wjC-W2c79dY)"
-  },
-  {
-   "sub": "nfl",
-   "who": "Caleb Williams",
-   "why": "most upvoted",
-   "post_title": "[Highlight] Caleb Williams scrambles and finds Rome Odunze for 49-yard touchdown",
-   "upvotes": 5160,
-   "url": "https://www.reddit.com/r/nfl/comments/1yeifcg/highlight_caleb_williams_scrambles_and_finds_rome/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yeifcg/highlight_caleb_williams_scrambles_and_finds_rome",
-   "title": "Caleb Williams Ignores The Check Down And Launches It Deep To Rome Odunze",
-   "hook": "Caleb Williams skips the check down",
-   "ledger": {
-    "moves": [
-     "zoom@1.0",
-     "whoa@9.5",
-     "hype@8.7(silent)"
-    ],
-    "mood": "hype",
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 12.7,
-       "reason": "the framer: Wide shot of the play with players scattered across the whole field, from left to right. No group of three columns holds the action. (whole frame)",
-       "crop": null
-      },
-      {
-       "mode": "camera",
-       "t0": 12.7,
-       "t1": 15.0,
-       "reason": "the framer: Close-up of the Bears player in a helmet, shouting after the touchdown. His face and helmet fill columns 4-8. (whole frame)",
-       "crop": null
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.084,
-      0.0,
-      0.084,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
+     "score": 79,
+     "reason": ""
     },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false
-   },
-   "repairs": [
     {
      "score": 74,
-     "reason": "showrunner BLOCK: The play and its payoff (Odunze TD, Williams fired up, the TOUCHDOWN graphic) are real and land. But the letterboxed thin broadcast strip wastes most of the frame, and our word captions sit on, and at mid1 garble over, the FOX score bug."
+     "reason": ""
     },
     {
-     "score": 78,
+     "score": 70,
      "reason": ""
     }
    ],
    "showrunner": {
     "blocked": false,
     "reason": "",
-    "score": 87
+    "score": 79
    },
-   "video_url": "https://youtube.com/shorts/mp3QxVAaI5Q",
+   "video_url": "https://youtube.com/shorts/bKIX_8NXvDY",
    "ok": true,
-   "publish_at": "2026-12-12T00:00:00Z",
-   "seconds": 350,
+   "publish_at": "2026-12-12T02:30:00Z",
+   "seconds": 643,
    "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-caleb-williams-ignores-the-check-down-and-launch-fb41c6c9",
-    "tiktok": "queued for 2026-12-12T00:00:00Z"
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-penei-sewell-suffers-penei-sewell-goes-down-in-p-d1fbc6f6",
+    "tiktok": "queued for 2026-12-12T02:30:00Z"
    }
   }
  ],
- "already_today": 4,
+ "already_today": 5,
  "pool": 30,
- "already_posted": 4,
- "refused_before": 4,
+ "already_posted": 5,
+ "refused_before": 3,
  "shipped": 1
 }
