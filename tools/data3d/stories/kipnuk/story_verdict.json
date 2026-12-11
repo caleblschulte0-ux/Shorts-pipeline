@@ -1,0 +1,72 @@
+{
+ "retell": "A typhoon remnant pushed the sea six and a half feet above high tide into a tiny Alaska village whose thawing ground had already sunk, so the water ran for miles and carried houses off with families inside, until helicopters flew everyone out.",
+ "twist": "The storm alone isn't the whole story: the village's frozen ground is thawing and sinking, so the land sits lower and the sea could run inland for miles.",
+ "payoff": "Yes. The title and line 1 promise houses floating away with families inside. Line 5 shows rescuers pulling people out of drifting homes and the whole village being flown out. The closing question is the required prompt and is not counted.",
+ "chain": "Line 2 sets up the storm. Line 3 follows from it, because the winds pushed the sea up. Line 4 opens with 'But', yet it doesn't turn against line 3. It makes things worse ('and on top of that'), so the connector is wrong even though the content explains why the water went so far. Line 5 follows from 3 and 4 because the flood carried the houses. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A small wooden house lifted off its pilings and floating on grey storm water, with a family visible at the window and other houses drifting behind it.",
+  "Huge typhoon clouds and wind-whipped surf slamming into a cluster of low houses on flat tundra at the edge of the Bering Sea coast, in autumn light.",
+  "Seawater standing above the top of a village front door, with a high-tide line on the pilings well below it to show the six-and-a-half-foot rise.",
+  "A cutaway through the tundra: ice in the ground melting and the surface slumping lower, with the sea pouring over the low land and stretching flat to the horizon for miles.",
+  "A rescuer in a boat hauling a person out of a drifting house's window while military helicopters lift off over the flooded village."
+ ],
+ "unshowable": [],
+ "stiff": [
+  4
+ ],
+ "context": {
+  "who": "The families of Kipnuk, a tiny village, plus rescuers and military helicopter crews",
+  "what": "The tail end of Typhoon Halong pushed the sea six and a half feet above high tide, houses floated away with people inside, and the village was flown out",
+  "when": "October 2025",
+  "where": "Kipnuk, western Alaska",
+  "why": "The frozen ground is thawing and sinking, so the land sits lower and the storm surge ran inland for miles"
+ },
+ "learned": "When the frozen ground under an Alaska village thaws, the land sinks, so a storm surge six and a half feet above high tide can run on for miles and float whole houses away.",
+ "score": 74,
+ "pass": false,
+ "problems": [
+  "Line 4 is stiff. It opens with a filler 'But' that doesn't turn against anything, and it stacks three clauses ('thawing and sinking, so the land sits lower and the sea ran on for miles'). Spoken, it would be closer to: 'And the ground there is thawing and sinking, so the sea just kept going, for miles.'",
+  "The twist (thawing ground) is the most interesting idea in the short but arrives late and is rushed in one crowded line. It could carry more weight, for example by showing how far 'miles' is against the village.",
+  "Score is just under 75. The story is clear and physical, but the middle explains more than it builds tension."
+ ],
+ "scores": [
+  72,
+  74,
+  77
+ ],
+ "panel": [
+  {
+   "score": 72,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [
+    4
+   ]
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [
+    4
+   ]
+  },
+  {
+   "score": 77,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [
+    4
+   ]
+  }
+ ],
+ "key": "1ceaf387ff5f9ee9"
+}
