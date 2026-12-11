@@ -26668,6 +26668,24 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-glutenfreeenjoyablecucumberdoritoschip-ucj40vhmf_pgqrjg": {
+      "source_url": "https://www.twitch.tv/relickris/clip/GlutenFreeEnjoyableCucumberDoritosChip-UcJ40VHMF_PgqRJg",
+      "streamer": "relickris",
+      "title": "walked right in swedish pole",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (IRL walk, bumps pole, little payoff)",
+      "ts": "2026-12-11T12:33:57.340874+00:00"
+    },
+    "rejected-sparklingcarefulgrassderp-gbezxvozxyowd52o": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/SparklingCarefulGrassDerp-GbEZxVOzXyowd52O",
+      "streamer": "jynxzi",
+      "title": ".",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Casino bar toasts, no clear event)",
+      "ts": "2026-12-11T12:35:20.949707+00:00"
     }
   }
 }

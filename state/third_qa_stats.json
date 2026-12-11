@@ -3,369 +3,6 @@
     {
       "date": "20261203",
       "dry_run": false,
-      "ts": "2026-12-03T12:46:50+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 141,
-        "with_retention": 89,
-        "with_curve": 15,
-        "fetched_at": "2026-12-03T10:31:57.933712+00:00"
-      },
-      "brain": {
-        "ok": 40,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261203-1",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 137,
-                "refused_shown": 16,
-                "scouted": [],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2895,
-                "pool_with_vod": 2032,
-                "arc_sizes": [
-                  2,
-                  3,
-                  4,
-                  3,
-                  5,
-                  2,
-                  6,
-                  4,
-                  2,
-                  3
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
-                  "outcome": "already_refused",
-                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
-                  "outcome": "already_refused",
-                  "why": "2026-12-01: director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pix"
-                },
-                {
-                  "cluster": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
-                  "outcome": "already_refused",
-                  "why": "2026-12-02: its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "marlon@momentartsyyawningcrocodilemorecowbell-wp7s3g75wltbwd",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 903.6
-        },
-        {
-          "slug": "clip-20261203-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "funny gym mishap, strangers get it",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA6 gym bit, mild, repetitive",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Tminnzy Hits The Bench Press And Won't Stop Yelling \"Squeeze\" \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "Game's own burned-in subtitles overlap with the added captions in a few frames (e.g. 1.3s, 17.2s), which is slightly clu",
-                "Hook text sits at the top of the sharp region and touches the weight rack, but it doesn't cover the main action or any f"
-              ]
-            }
-          },
-          "took_s": 229.5
-        },
-        {
-          "slug": "clip-20261203-3",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "GTA 6 reaction, searched topic",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "GTA cutscene, streamer reaction small",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Sharp picture is a fairly short strip (~30% of canvas height) with a lot of dark blurred padding; the subject is small b",
-                "Dark footage with a streamer facecam overlay in the corner; the facecam occasionally covers a bit of the scene edge",
-                "Captions sit low on the picture and slightly overlap the in-game subtitles, though no faces are covered"
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "vision: The game footage, which is the main action, is a thin strip in the middle third of the canvas and is small on a phone. A",
-                "vision: The hook caption 'Rubius watches Niko Bellic beg' sits over the streamer's face and chin in the top panel for the whole ",
-                "vision: The streamer facecam appears twice: enlarged in the top panel and again as a small inset in the game strip. The top crop",
-                "vision: The sharp region fills well under three quarters of the canvas, and the game's burned-in Spanish subtitles are too small"
-              ]
-            }
-          },
-          "took_s": 404.5
-        },
-        {
-          "slug": "clip-20261203-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 141,
-                "refused_shown": 16,
-                "scouted": [
-                  {
-                    "premise": "Jynxzi grinds through Elden Ring bosses over one weekend: swearing he can't take a third phase, then four hours on the P",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Ohnepixel's first GTA 6 hours go from chat screaming at him not to let go, to a shocked zap, to wrecking his car and ref",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Joe Bartolozzi's GTA 6 city turns on him: a heated argument, then getting run over, then total shock.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 509,
-                "pool": 2895,
-                "pool_with_vod": 2032,
-                "arc_sizes": [
-                  2,
-                  3,
-                  4,
-                  3,
-                  5,
-                  2,
-                  6,
-                  4,
-                  2,
-                  3
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "kaicenat@vod2922436506",
-                  "outcome": "already_refused",
-                  "why": "2026-12-02: rendered; critic scored 64 after 2 revision(s) \u2014 @37s confusing: The last clip opens mid-conversation with 'didn't they that one kid? What's his name?' and nobo"
-                },
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-name-ohnepixel-2026w49",
-                  "outcome": "narrative_failed",
-                  "why": "scores [73, 74, 74] after 2 revision(s) \u2014 @27s pacing: The lawyer-office scene runs about 45s and is mostly NPC dialogue a stranger has to read or listen to. Trim the lawyer's setup lines ('as your attorney I need to know...', 'surveillance proof') and ke; @3s missing_context: The heist opener is on"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "GTA6 leap of faith, unclear outcome",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA6 car jump, Russian, unclear payoff",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Bratishkinoff GTA 6 Leap of Faith Has Chat Screaming"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "gameplay panel is fairly small, but the car stays readable and the facecam is clear",
-                "no actual 'leap of faith' moment is visible in the sampled frames (minor)"
-              ]
-            }
-          },
-          "took_s": 261.2
-        },
-        {
-          "slug": "clip-20261203-5",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Q&A talk, no visible event)",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "Vague title, searchable name, unclear ev",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "Q&A talk, no visible event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 32.6
-        },
-        {
-          "slug": "clip-20261203-6",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.22 < 0.35 (Chat scrolling, streamer talking, no cle)",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, unknown reaction, searchabl",
-              "blind": false
-            },
-            "content": {
-              "score": 0.22,
-              "why": "Chat scrolling, streamer talking, no cle",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 59.9
-        }
-      ]
-    },
-    {
-      "date": "20261203",
-      "dry_run": false,
       "ts": "2026-12-03T13:02:07+00:00",
       "feedback": {
         "snapshot": true,
@@ -6744,6 +6381,130 @@
             }
           },
           "took_s": 180.4
+        }
+      ]
+    },
+    {
+      "date": "20261211",
+      "dry_run": false,
+      "ts": "2026-12-11T12:35:20+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 161,
+        "with_retention": 105,
+        "with_curve": 14,
+        "fetched_at": "2026-12-11T09:11:54.980382+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261211-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261211-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261211-3",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Casino bar toasts, no clear event)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "no title, searched name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Casino bar toasts, no clear event",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 25.1
+        },
+        {
+          "slug": "clip-20261211-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261211-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261211-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
