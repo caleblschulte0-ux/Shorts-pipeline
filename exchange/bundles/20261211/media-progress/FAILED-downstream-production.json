@@ -1,0 +1,123 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261211",
+  "bundle": {
+    "identity": "56012d366e2abc155622fc3741f94c19a2df4e2f843eceb8478f9cd0dea13a6c",
+    "path": "exchange/bundles/20261211/bundle.json"
+  },
+  "status": "blocked",
+  "failed_step": "Verify all six required Third channel uploads against accepted posted URLs.",
+  "attempts": [
+    {
+      "step": "posted_log_readback",
+      "result": "state/third_posted_log.json contains 3 unique URLs with publish_at on 2026-12-11; 3 of 6 required verified."
+    },
+    {
+      "step": "initial_registered_worker",
+      "workflow_run_id": 48778046206,
+      "result": "completed cancelled after the posted log reached 3 verified outputs."
+    },
+    {
+      "step": "deadman_retry",
+      "workflow_run_id": 48780852885,
+      "result": "pending after the existing controller dispatched a replacement Third run."
+    },
+    {
+      "step": "mailbox_round_1",
+      "result": "0 reviews; newest 20 ask keys already answered; 10 rewrite requests answered and read back."
+    },
+    {
+      "step": "mailbox_round_2",
+      "result": "0 reviews; newest 20 ask keys reused; top 10 rewrite answers reused; no unanswered capped mailbox task remained."
+    }
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7,
+      "editorial_rejected": 0
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3,
+      "verified_urls": [
+        "https://youtube.com/shorts/23am5DA0auc",
+        "https://youtube.com/shorts/-G8c7dBJXnQ",
+        "https://youtube.com/shorts/b72dXZQ-Ebw"
+      ]
+    },
+    "trending": {
+      "required": 6,
+      "verified_posted": 6,
+      "pending": 0,
+      "dated_posted_log": 5,
+      "accepted_next_slot_url": "https://youtube.com/shorts/mp3QxVAaI5Q",
+      "report": {
+        "date": "2026-12-11",
+        "already_today": 4,
+        "shipped": 1
+      }
+    }
+  },
+  "mailboxes": {
+    "reviews": {
+      "open": 0,
+      "answered": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "index_open": 56,
+      "processed_per_round": 20,
+      "answered_new": 0,
+      "skipped_reason": "The capped newest 20 keys were already present in valid answer files."
+    },
+    "rewrites": {
+      "index_open": 90,
+      "answered_new": 10,
+      "second_round_reused": 10,
+      "remaining_outside_cap": 80
+    }
+  },
+  "commits": {
+    "started": "e9bf1507dce0a91459f8d972202ae558def10943",
+    "answers": [
+      "890998c0d1e4b9a1766d909190b13a4d51219b92",
+      "e3360895519c7cf3a0c626ae6f7686935cff7a9c",
+      "a1ed75d9c8436e8c986d93bd8da6239f51bd0a74",
+      "d6d3e1402a09a278aa9f1a00bf9f23d5926c08b8",
+      "c2cc05a363e517cee39a50375a426963da461e5d",
+      "f68359f524e497eddfdbc195eaf04bcb8058a15e",
+      "df1800fe3b018f2c324547ef71e8a9a4b395d771",
+      "1410e884d72b2b0ac8537a6d69155af3336e8125",
+      "3b09c2407110fe5bb2def4a5ddd76f7b6a9307e4",
+      "2bf517379bc1685059bd0fa1be66259009cec1a3"
+    ],
+    "response": "fbb8368def1493b19000ab8a708c50e9712ea77b",
+    "done": "fbef3c4a34c6a76758c4840e559f742b698ef6e0"
+  },
+  "downstream": {
+    "phase_b": {
+      "workflow_run_id": 48780632682,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "third_retry": {
+      "workflow_run_id": 48780852885,
+      "status": "pending",
+      "conclusion": null
+    },
+    "transient_workers_left_enabled": true
+  },
+  "remaining_shortfall": {
+    "third": 3,
+    "trending": 0,
+    "explainer": 0,
+    "total": 3
+  },
+  "retryable": true,
+  "day_closed": false,
+  "recorded_at": "2026-12-11T12:18:58.641Z"
+}
