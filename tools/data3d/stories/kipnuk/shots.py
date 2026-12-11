@@ -561,13 +561,47 @@ def shot4():
         stilt_house(f"far village house {n_}", q, by + math.radians(170 + 15 * n_), 130 + n_, 0.0, lit=(0,))
     sp = s.debris(Vector((0, 0, 0.05)) + fh * 0.6 - rt * 0.4, 70, 0.8, froth, speed=2.4, size=(0.012, 0.035), seed=46, up=1.9, spread=1.0, ground_z=0.05)
     sp += s.debris(Vector((0, 0, 0.05)) + fh * 1.2 + rt * 1.2, 40, 0.76, froth, speed=2.0, size=(0.012, 0.035), seed=47, up=1.6, spread=1.0, ground_z=0.05)
-    hop(s, [(0.0, 0.0), (0.8, 0.0), (0.84, 0.1), (0.88, 0.11), (0.94, 0.0)])
-    nm = ["surging sea", "surge froth", "meadow", "ground", "sedge", "thaw pond", "debris", "permafrost bank", "meltwater pond", "mile post", "far village house", "house post", "fx ", "near sedge"]
-    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.0, "step", (-0.12, -0.12), 0.9), (0.3, "look", bc + Vector((0, 0, 0.4)), 1.0), (0.32, "face", "worried"),
+    # HE drives a survey stake to mark where the shore is, and the thawed ground swallows it under the mallet:
+    # two blows, and each one sinks it a hand's width into the mush (judge, 2026-12-11: "drive a mile stake")
+    STEP = Vector((-0.12, -0.12, 0.0))                     # his opening step: hand points are read before it
+    rest = s.hand_point("R", (0.45, 0.9, -0.45), 0.0) + STEP
+    rest0 = s.hand_point("R", (0.45, 0.9, -0.45), 0.0)       # he walks in with the mallet already in his hand
+    STEP_T = 2.0 / s.DUR                                     # the step's share of the shot
+    upp = s.hand_point("R", (0.45, 0.95, 0.05), 0.0) + STEP
+    S = s.hand_point("R", (0.55, 0.85, -0.3), 0.0) + STEP
+    from mathutils import Quaternion
+    rr_ = (S - (s.hand_point("L", (0.55, 0.85, -0.3), 0.0) + STEP)); rr_.z = 0.0; rr_.normalize()   # out to his right
+    kax = Vector((0, 0, 1)).cross(rr_).normalized()
+    sx, sy = S.x + rr_.x * 0.2, S.y + rr_.y * 0.2; SK = 0.05
+    stake = _E("survey stake", loc=(sx, sy, S.z - 0.015))
+    LK.cyl("survey stake post", (0, 0, -0.3), 0.022, 0.6, _mat("stake wood", "#B89A6A", rough=0.7), v=10, parent=stake)
+    LK.cyl("survey stake paint", (0, 0, -0.04), 0.023, 0.08, _mat("stake red", "#C8281E", rough=0.45), v=10, parent=stake)
+    LK.box("survey stake flag", (0.06, 0, -0.06), (0.1, 0.004, 0.06), _mat("flag orange", "#F07A1A", rough=0.6), bev=0.0, parent=stake)
+    t1h, t2h = 0.62, 0.78
+    _key(stake, "location", [(0.0, Vector((sx, sy, S.z - 0.015))), (t1h, Vector((sx, sy, S.z - 0.015))), (t1h + 0.02, Vector((sx, sy, S.z - 0.015 - SK))),
+                             (t2h, Vector((sx, sy, S.z - 0.015 - SK))), (t2h + 0.02, Vector((sx, sy, S.z - 0.015 - 2 * SK))), (1.0, Vector((sx, sy, S.z - 0.015 - 2 * SK)))], s)
+    caused(s, stake)
+    hm = _E("mallet")
+    LK.cyl("mallet handle", (0, 0, 0.08), 0.012, 0.22, _mat("hammer wood", "#9A6B3E", rough=0.6), v=12, parent=hm)
+    LK.box("mallet head", (0, 0, 0.2), (0.11, 0.045, 0.045), _mat("mallet head steel", "#5E6368", rough=0.35, metal=0.9), bev=0.006, parent=hm)
+    S2 = S - Vector((0, 0, SK))
+    s.act([(0.0, "step", (-0.12, -0.12), 2.0), (0.02, "look", Vector((sx, sy, S.z)), 1.0), (0.3, "face", "determined"),
            (0.72, "look", fh * 6, 1.0), (0.76, "face", "alarmed")])
+    # his performance goes on FIRST, so the mallet rides his real walk: the hand point is read on every key of the step
+    carry = [(0.43 * i / 12, s.hand_point("R", (0.45, 0.9, -0.45), 0.43 * i / 12)) for i in range(13)]
+    s.handle(hm, carry + [(0.47, s.hand_point("R", (0.45, 0.9, -0.45), 0.47)), (0.55, upp), (t1h, S), (0.7, upp - Vector((0, 0, 0.03))), (t2h, S2), (0.88, S2 + Vector((-0.02, 0, 0.05))), (1.0, S2 + Vector((-0.02, 0, 0.05)))],
+             side="R", back=None, both=False, under=0.0, lead=0.5)
+    hm.rotation_mode = 'XYZ'
+    for t_, a_ in ((0.0, 0), (0.47, 0), (0.55, 20), (t1h, 85), (0.7, 25), (t2h, 85), (0.88, 70), (1.0, 70)):
+        hm.rotation_euler = Quaternion(kax, RAD(a_)).to_euler(); hm.keyframe_insert("rotation_euler", frame=D._F(s.T(t_)))
+    mud = FX.ph_mat("brown_mud", scale=0.8, tint="#3E3226", name="bank mud", bump=1.0)
+    for k_, th in enumerate((t1h, t2h)):
+        sp += s.debris(Vector((sx, sy, 0.03)), 18, th, mud, speed=0.8, size=(0.01, 0.025), seed=60 + k_, up=0.8, spread=0.8, ground_z=0.0)
+    nm = ["surging sea", "surge froth", "meadow", "ground", "sedge", "thaw pond", "debris", "permafrost bank", "meltwater pond", "mile post", "far village house", "house post", "fx ", "near sedge", "survey stake", "mallet"]
+    s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("sunset on dead-flat tundra pocked with thaw ponds: beside Data a bank of frozen ground cut open shows a thick band of white ice that melts away while the sod on top slumps down into the mud; then a sheet of sea races across the plain past mile posts marked 1 MI, 2 MI, 3 MI from the tiny village on the horizon, foaming at its edge, and runs over his feet in a burst of spray",
               [so, ice, lid] + sp, 0.05, 0.9, moves=[so, lid] + sp)
+    s.happens("Data drives a survey stake into the thawed ground with a mallet, and each blow sinks it deeper into the mush", _meshes(stake), t1h - 0.02, t2h + 0.04, moves=[hm])
     return s.done()
 
 
