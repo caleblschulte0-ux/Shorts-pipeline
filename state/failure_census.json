@@ -2,89 +2,79 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 8,
+   "count": 6,
    "stories": {
-    "sports_josh_hokit_al_with_alex": 1,
-    "sports_tacko_fall_t_here_after": 1,
-    "sports_mairon_santos_r_his_ko_but": 1,
-    "sports_jiri_prochazka_wicz_callout": 1,
-    "sports_jerry_jones__wont_make_a": 3,
-    "sports_lebron_james_elieve_jalen": 1
+    "sports_ted_williams_take_batting": 2,
+    "sports_kenny_atkinson__loss_were_a": 3,
+    "sports_logan_ryan_e_drop_logan": 1
    },
    "timestamps": [
-    "2026-12-10T03:13:33+00:00",
-    "2026-12-10T03:20:19+00:00",
-    "2026-12-10T03:45:44+00:00",
-    "2026-12-10T04:21:33+00:00",
-    "2026-12-10T11:39:12+00:00",
-    "2026-12-10T11:45:06+00:00",
-    "2026-12-10T11:50:52+00:00",
-    "2026-12-10T12:12:32+00:00"
+    "2026-12-11T10:37:28+00:00",
+    "2026-12-11T10:40:51+00:00",
+    "2026-12-11T11:22:30+00:00",
+    "2026-12-11T11:29:30+00:00",
+    "2026-12-11T11:35:14+00:00",
+    "2026-12-11T12:02:18+00:00"
    ],
    "examples": [
-    "junk_imagery: hook@1.5 and mid0: a Fighters Only post graphic is laid in as a picture inside the video. It is shifted left with a black strip on the right, the Pereira inset is cut in half and its quo",
-    "junk_imagery: The line says 'Tacko Fall blocks the MVP', but no block of Jokic appears in any frame. hook@0.3 to mid0 are an extreme close-up of the top of his bowed head, mid1 is unrelated practice f",
-    "junk_imagery: mid1 (9.73s), mid3 (24.18s) and mid4 (31.41s) are college football plays (Wake Forest, #8, #43, #22) that have nothing to do with Mairon Santos, his KO or the phone call to his wife. mid"
+    "junk_imagery: payoff@-0.4 frames a blurry orange jacket shoulder at the right edge with Ted's face cut away, so the closing moment shows a jacket, not the speaker. mid5 shows him from behind, his face",
+    "junk_imagery: mid3/mid4/mid5 cut to black-and-white archival footage of a 1940s-50s player jogging and an empty gray field, not teenage Piazza batting. The teen hitter the line promises is never shown",
+    "junk_imagery: mid1-mid3 (t=4.9-9.7s) cut to old Warriors-vs-Cavaliers Finals footage at Oracle Arena, a different game from a different era. It does not show the 50-point loss the line claims. mid4-mi"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 4,
+   "count": 3,
    "stories": {
-    "sports_josh_hokit_al_with_alex": 1,
-    "sports_justin_tucker_s_s_wide_right": 1,
-    "sports_shedeur_sanders_pping_on_the": 1,
-    "sports_lebron_james_elieve_jalen": 1
+    "sports_hansi_flick_6_cmon_im_61": 1,
+    "sports_logan_ryan_e_drop_logan": 1,
+    "sports_caleb_williams_d_finds_rome": 1
    },
    "timestamps": [
-    "2026-12-10T03:13:33+00:00",
-    "2026-12-10T08:12:32+00:00",
-    "2026-12-10T08:18:34+00:00",
-    "2026-12-10T12:12:32+00:00"
+    "2026-12-11T11:14:26+00:00",
+    "2026-12-11T11:58:17+00:00",
+    "2026-12-11T12:04:44+00:00"
    ],
    "examples": [
-    "unreadable: hook@1.5 and mid0: our line sits right on top of the post graphic. Its 'peace' runs over the red inset ring, and directly below it the graphic's own quote is cut off at both edges ('LY DID",
-    "unreadable: In every frame (hook@0.3, mid1, mid4, payoff@-0.4) the second half of our line, \"kick goes wide \ud83d\ude2c\", is printed directly over the broadcast scorebug (KC 9 / 3RD 1:30 / LAR 10). The white te",
-    "unreadable: In mid2 (t=12.91s), our line 'on the scramble' is printed over the top edge of the broadcast scorebug ('1ST & 10 / 2ND 8:45'), so the two collide. In the hook frames the line sits just abo"
+    "unreadable: In every frame (hook@0.3, mid0, mid3, payoff@-0.4) our line 'Hansi Flick gets asked about GTA 6' is printed straight over the source edit's 'Grand Theft Auto VI' logo, so the white letters",
+    "unreadable: Our line 'Amon-Ra's rare drop shocks everyone' sits directly on the CBS scorebug (team logos, '2ND & 10', '0:23') in hook@0.3 through mid2 and again in mid4 and payoff@-0.4, so the two tex",
+    "unreadable: Our burned-in word captions sit on top of the FOX score bug in every frame. At mid1 two captions overlap and read as garbled 'I'IT STANDS AND).' printed over the scorebug. The hook line it"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 3,
+   "count": 2,
    "stories": {
-    "sports_tacko_fall_t_here_after": 1,
-    "sports_jiri_prochazka_wicz_callout": 1,
-    "sports_jerry_jones__wont_make_a": 1
+    "sports_ted_williams_take_batting": 1,
+    "sports_caleb_williams_d_finds_rome": 1
    },
    "timestamps": [
-    "2026-12-10T03:20:19+00:00",
-    "2026-12-10T04:21:33+00:00",
-    "2026-12-10T11:50:52+00:00"
+    "2026-12-11T10:40:51+00:00",
+    "2026-12-11T12:04:44+00:00"
    ],
    "examples": [
-    "empty_void: In mid1, mid2 and mid3 the footage is letterboxed, with blurred black/green bands about 90px deep at the top and bottom of the frame. mid1's practice clip is also a smaller, cropped pictur",
-    "empty_void: mid0-mid4: horizontal footage letterboxed into 9:16 with blurred bands about 95px top and about 100px bottom. Roughly a quarter of the frame is wasted smear.",
-    "empty_void: mid0-mid5 letterbox the footage with blurred bands top and bottom, about 25% of the frame, e.g. mid1 has a blurred green strip under the field."
+    "empty_void: mid4 is roughly 95% featureless gray noise with one tiny white speck at the left edge.",
+    "empty_void: In every frame, from hook@0.3 to payoff@-0.4, the 16:9 broadcast is a thin band in the middle of the 9:16 frame. Roughly 65% of the screen is blurred copy, and the players in the wide shot"
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
    "count": 1,
    "stories": {
-    "sports_jerry_jones__wont_make_a": 1
+    "sports_ted_williams_take_batting": 1
    },
    "timestamps": [
-    "2026-12-10T11:50:52+00:00"
+    "2026-12-11T10:40:51+00:00"
    ],
    "examples": [
-    "dead_air: mid0-mid5 (t=2.5-13.3s) is b-roll with no visible speaker and the burned-in speech captions stop, so about 10s passes where the subject of the line says nothing on screen."
+    "dead_air: mid4 (t=7.16s) is an almost blank gray field with nothing happening and no caption, and it sits in an archival B-roll stretch from mid3 to mid5 where the speaker and the hitter are both abse"
    ],
    "recurred_after_fix": false
   }
  },
  "weak_dims": {
   "hook": {
-   "median": 3,
+   "median": 2,
    "min": 1,
    "max": 3
   },
@@ -99,7 +89,7 @@
    "max": 4
   },
   "craft": {
-   "median": 1,
+   "median": 2,
    "min": 1,
    "max": 2
   },
@@ -110,7 +100,7 @@
   },
   "payoff": {
    "median": 1,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "temporal_craft": {
@@ -120,24 +110,24 @@
   }
  },
  "scores": [
-  57,
-  53,
-  57,
-  70,
-  70,
-  62,
-  87,
-  70,
-  83,
-  87,
-  87,
-  66,
-  62,
-  62,
-  79,
+  61,
+  48,
   75,
-  83,
+  74,
+  70,
+  70,
+  87,
   66,
+  62,
+  62,
+  49,
+  70,
+  58,
+  74,
+  78,
+  87,
+  79,
+  74,
   70,
   79
  ]

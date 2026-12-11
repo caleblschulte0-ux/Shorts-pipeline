@@ -1,0 +1,1964 @@
+{
+  "schema": "shorts-retro-brief/v1",
+  "date": "20261211",
+  "generated_at": "2026-12-11T23:37:18Z",
+  "problem_classes": {
+    "audience_performance": "real viewers saw it and did not stay",
+    "editorial_quality": "the idea or the writing was weak",
+    "packaging": "title, thumbnail or hook did not earn the click",
+    "media_quality": "the visuals were wrong, generic or repeated",
+    "pipeline_failure": "render, upload or gate failed \u2014 viewers never judged this at all",
+    "insufficient_data": "too young, too few samples, or the metric was not reported"
+  },
+  "how_to_read_this": {
+    "classify_before_you_propose": "Pick a `problem_class` first. A render that failed or an upload that never went public is a pipeline_failure \u2014 NOT evidence that viewers rejected the idea. A null metric is insufficient_data, not a zero.",
+    "compare_like_with_like": "Use `channels.<n>.maturity` \u2014 cohorts at ~24h, ~72h and ~7d, and within a format. A graph_race baseline does not judge a reddit_story unless you argue why it does.",
+    "age_matters": "Every video is compared ONLY against videos of the same age band. `percentile_vs_same_age` is the honest signal; raw `views` is not, because a 2-hour-old short and a 3-week-old short are not comparable.",
+    "sample_size": "Bands listed in `thin_bands` have fewer than 5 samples. Do not build a theory on them \u2014 say the data is thin instead.",
+    "channel_scale": "This channel is small. Single-digit view counts are normal and mostly noise. Prefer explanations that survive that fact over ones that require a 9-view video to mean something."
+  },
+  "posted_today": 2,
+  "continuity": {
+    "my_verdicts_on_your_last_proposals": [],
+    "decision_history": {
+      "total": 0,
+      "adopted": 0,
+      "declined": 0
+    },
+    "open_agenda": [],
+    "experiments": {
+      "total": 2,
+      "by_status": {
+        "running": 1,
+        "abandoned": 1
+      },
+      "running": [
+        {
+          "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
+          "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
+          "days": 78.77,
+          "samples": 4,
+          "needs": "28d / 25 samples",
+          "status": "running",
+          "blocked_by": "4/25 samples \u2014 not enough videos have run under this change"
+        }
+      ],
+      "concluded": []
+    },
+    "readouts_due": []
+  },
+  "what_you_owe_today": {
+    "count": 1,
+    "must_do": 0,
+    "items": [
+      {
+        "kind": "coverage",
+        "ref": "explainer,curiosity",
+        "must": false,
+        "what": "Some age bands are too thin to judge. Worth a `watch` note on what would give us signal."
+      }
+    ],
+    "an_empty_retro_is_only_ok_if": "must_do is 0. Otherwise 'nothing needs changing' means the loop stopped working, not that the channel is finished."
+  },
+  "standing_directive": "You are not a helper that comments on a dashboard \u2014 you are the channel's editor-in-residence, and the job is that it gets better every week without anyone asking. Continue yesterday's work: read out what is due, answer what I asked for, and always have something running. A day with nothing to change is a real outcome ONLY when `what_you_owe_today.must_do` is 0.",
+  "channels": {
+    "trending": {
+      "channel": "trending",
+      "available": true,
+      "fetched_at": "2026-12-11T07:14:27.437776+00:00",
+      "today": [
+        {
+          "title": "Luka Doncic Starts Complaining To The Refs, Then Sees The Rebound Come Right Back",
+          "url": "https://youtube.com/shorts/K2ZTe8nov58",
+          "published_at": "2026-12-11T00:00:04Z",
+          "age_hours": 7.2,
+          "age_band": "6-24h",
+          "views": 2,
+          "engaged_views": 2,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.2778,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        }
+      ],
+      "last_7d": {
+        "videos": 37,
+        "total_views": 90876,
+        "median_views": 1054.0,
+        "median_vph": 8.2592,
+        "best": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
+        "worst": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion"
+      },
+      "last_30d": {
+        "videos": 116,
+        "total_views": 215438,
+        "median_views": 1042.0,
+        "median_vph": 2.3128,
+        "best": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
+        "worst": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him"
+      },
+      "all_time_summary": {
+        "total_videos": 116,
+        "total_views": 215438,
+        "avg_views_per_video": 1857.2,
+        "median_views_per_hour": 2.36,
+        "top_5_by_vph": [
+          {
+            "title": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
+            "views_per_hour": 297.67,
+            "views": 46506,
+            "age_hours": 156.2,
+            "url": "https://youtube.com/shorts/O0W1NutleO4"
+          },
+          {
+            "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
+            "views_per_hour": 107.29,
+            "views": 26527,
+            "age_hours": 247.2,
+            "url": "https://youtube.com/shorts/gUh914MGl5U"
+          },
+          {
+            "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
+            "views_per_hour": 94.74,
+            "views": 8454,
+            "age_hours": 89.2,
+            "url": "https://youtube.com/shorts/1WpMjSkBbNM"
+          },
+          {
+            "title": "Kyle Juszczyk Reveals What Emmanwori Said About His Wife",
+            "views_per_hour": 82.62,
+            "views": 21171,
+            "age_hours": 256.2,
+            "url": "https://youtube.com/shorts/WGzjTh7BhAo"
+          },
+          {
+            "title": "Dusty Baker And Tony La Russa Have A \"Friendly\" Chat That Looks Anything But",
+            "views_per_hour": 36.34,
+            "views": 2970,
+            "age_hours": 81.7,
+            "url": "https://youtube.com/shorts/lX_ddwprUdI"
+          }
+        ],
+        "bottom_5_by_vph": [
+          {
+            "title": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him",
+            "views_per_hour": 0.05,
+            "views": 12,
+            "age_hours": 253.2,
+            "url": "https://youtube.com/shorts/0rIHOA9I4Ks"
+          },
+          {
+            "title": "Dawson Mercer Scores Against Former Team After Long Shot",
+            "views_per_hour": 0.15,
+            "views": 86,
+            "age_hours": 556.2,
+            "url": "https://youtube.com/shorts/dtXDWf3Tdy0"
+          },
+          {
+            "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
+            "views_per_hour": 0.16,
+            "views": 2,
+            "age_hours": 12.2,
+            "url": "https://youtube.com/shorts/PajYZ3dPYRA"
+          },
+          {
+            "title": "Victor Wembanyama Has Every NBA Coach Stumped, Says Grizzlies' Lisalo",
+            "views_per_hour": 0.17,
+            "views": 5,
+            "age_hours": 28.7,
+            "url": "https://youtube.com/shorts/hJTlJs7oOmc"
+          },
+          {
+            "title": "Connor McDavid Says Hockey Night In Canada Will Always Be Special",
+            "views_per_hour": 0.18,
+            "views": 103,
+            "age_hours": 568.2,
+            "url": "https://youtube.com/shorts/ag6JoWGgzxo"
+          }
+        ],
+        "opening": {
+          "median_early_retention": 0.817,
+          "videos_with_curve": 15,
+          "worst": 0.71,
+          "best": 0.887
+        },
+        "videos_with_retention": 107,
+        "avg_view_percentage": 76.8,
+        "top_5_by_retention": [
+          {
+            "title": "Josh Allen Can't Believe What Tyler Bass Just Pulled Off On Thanksgiving",
+            "average_view_percentage": 163.6,
+            "average_view_duration_s": 26.0,
+            "views": 1599,
+            "url": "https://youtube.com/shorts/8aCTL4iv5IA"
+          },
+          {
+            "title": "Jordan Davis Was Near Tears On The Way To The Airport After Eagles Trade",
+            "average_view_percentage": 162.9,
+            "average_view_duration_s": 30.0,
+            "views": 1368,
+            "url": "https://youtube.com/shorts/T31y5vOhz64"
+          },
+          {
+            "title": "Jimmy Butler Plays Coach And Gives The Warriors His Advice",
+            "average_view_percentage": 132.3,
+            "average_view_duration_s": 27.0,
+            "views": 896,
+            "url": "https://youtube.com/shorts/Fmm_mXlZQJw"
+          },
+          {
+            "title": "Tyler Herro Says He Hasn't Talked To Bam: \"I'm Not Sure\"",
+            "average_view_percentage": 116.2,
+            "average_view_duration_s": 27.0,
+            "views": 224,
+            "url": "https://youtube.com/shorts/J7wvuZeYals"
+          },
+          {
+            "title": "LeBron James Admits He Wasn't Ready For The Finals Loss That Changed His Career",
+            "average_view_percentage": 107.7,
+            "average_view_duration_s": 22.0,
+            "views": 2748,
+            "url": "https://youtube.com/shorts/H2rvZUtzyYQ"
+          }
+        ],
+        "bottom_5_by_retention": [
+          {
+            "title": "Amon-Ra St. Brown Catches The Game-Winner And The 0-10-1 Lions Go Nuts",
+            "average_view_percentage": 36.0,
+            "average_view_duration_s": 19.0,
+            "views": 1075,
+            "url": "https://youtube.com/shorts/-r6BDG1Ci4k"
+          },
+          {
+            "title": "John Calipari Steps In To Shoo Pigeons Off The Court Mid-Game",
+            "average_view_percentage": 38.5,
+            "average_view_duration_s": 15.0,
+            "views": 230,
+            "url": "https://youtube.com/shorts/gaMY72qHneE"
+          },
+          {
+            "title": "Team Venezuela Waited Years For This WBC Title, Then Dedicated It To Home",
+            "average_view_percentage": 39.4,
+            "average_view_duration_s": 14.0,
+            "views": 231,
+            "url": "https://youtube.com/shorts/JRfbu7PEhr0"
+          },
+          {
+            "title": "Sarrah Strimel Bentley Gets Invited To Sing The Canadian Anthem And Nails It",
+            "average_view_percentage": 40.1,
+            "average_view_duration_s": 13.0,
+            "views": 407,
+            "url": "https://youtube.com/shorts/0EHF2Y0566U"
+          },
+          {
+            "title": "Lauren Shehadi Tells Sarah Langs \"You Are Light\" At The MLB Awards",
+            "average_view_percentage": 41.6,
+            "average_view_duration_s": 12.0,
+            "views": 193,
+            "url": "https://youtube.com/shorts/eoI9taKh3jk"
+          }
+        ],
+        "ab_experiment": {
+          "edit": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "story": {
+            "n": 0
+          },
+          "simple_fallback": {
+            "n": 0
+          },
+          "note": "compare only when each arm's n_mature_24h >= 25"
+        },
+        "story_structures": {
+          "structures": {},
+          "n_mature_total": 0,
+          "enough_data": false
+        },
+        "pending_scheduled": 1,
+        "format_coverage": {
+          "with_format": 116,
+          "total": 116,
+          "fraction": 1.0
+        }
+      },
+      "band_sample_sizes": {
+        "1-3d": 9,
+        "1-4w": 72,
+        "3-7d": 23,
+        "4w+": 7,
+        "6-24h": 5
+      },
+      "thin_bands": [],
+      "maturity": {
+        "24h": {
+          "all_formats": {
+            "n": 1,
+            "median_vph": 0.1742,
+            "median_views": 5.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/1",
+            "enough_to_judge": false
+          },
+          "by_format": {
+            "sports_moment": {
+              "n": 1,
+              "median_vph": 0.1742,
+              "median_views": 5.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/1",
+              "enough_to_judge": false
+            }
+          }
+        },
+        "72h": {
+          "all_formats": {
+            "n": 6,
+            "median_vph": 17.004,
+            "median_views": 1180.5,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/6",
+            "enough_to_judge": true
+          },
+          "by_format": {
+            "sports_moment": {
+              "n": 6,
+              "median_vph": 17.004,
+              "median_views": 1180.5,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/6",
+              "enough_to_judge": true
+            }
+          }
+        },
+        "7d": {
+          "all_formats": {
+            "n": 8,
+            "median_vph": 7.5743,
+            "median_views": 1261.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/8",
+            "enough_to_judge": true
+          },
+          "by_format": {
+            "sports_moment": {
+              "n": 8,
+              "median_vph": 7.5743,
+              "median_views": 1261.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/8",
+              "enough_to_judge": true
+            }
+          }
+        }
+      },
+      "mature_enough_to_judge": [
+        {
+          "title": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
+          "vph": 297.7337,
+          "fmt": "sports_moment",
+          "age_hours": 156.2
+        },
+        {
+          "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
+          "vph": 107.3099,
+          "fmt": "sports_moment",
+          "age_hours": 247.2
+        },
+        {
+          "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
+          "vph": 94.7758,
+          "fmt": "sports_moment",
+          "age_hours": 89.2
+        },
+        {
+          "title": "Kyle Juszczyk Reveals What Emmanwori Said About His Wife",
+          "vph": 82.6347,
+          "fmt": "sports_moment",
+          "age_hours": 256.2
+        },
+        {
+          "title": "Dusty Baker And Tony La Russa Have A \"Friendly\" Chat That Looks Anything But",
+          "vph": 36.3525,
+          "fmt": "sports_moment",
+          "age_hours": 81.7
+        }
+      ],
+      "worst_mature": [
+        {
+          "title": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him",
+          "vph": 0.0474,
+          "fmt": "sports_moment",
+          "age_hours": 253.2
+        },
+        {
+          "title": "Dawson Mercer Scores Against Former Team After Long Shot",
+          "vph": 0.1546,
+          "fmt": "sports_moment",
+          "age_hours": 556.2
+        },
+        {
+          "title": "Victor Wembanyama Has Every NBA Coach Stumped, Says Grizzlies' Lisalo",
+          "vph": 0.1742,
+          "fmt": "sports_moment",
+          "age_hours": 28.7
+        },
+        {
+          "title": "Connor McDavid Says Hockey Night In Canada Will Always Be Special",
+          "vph": 0.1813,
+          "fmt": "sports_moment",
+          "age_hours": 568.2
+        },
+        {
+          "title": "Dirk Nowitzki Looked At Jalen Brunson And Thought 'This Isn't Gonna Work'",
+          "vph": 0.2075,
+          "fmt": "sports_moment",
+          "age_hours": 631.2
+        }
+      ]
+    },
+    "explainer": {
+      "channel": "explainer",
+      "available": true,
+      "fetched_at": "2026-12-03T17:54:52.904353+00:00",
+      "today": [],
+      "last_7d": {
+        "videos": 7,
+        "total_views": 3717,
+        "median_views": 719.0,
+        "median_vph": 9.3377,
+        "best": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+        "worst": "This Jet Flipped Upside Down on Landing and Everyone Walked Out"
+      },
+      "last_30d": {
+        "videos": 48,
+        "total_views": 18886,
+        "median_views": 189.0,
+        "median_vph": 0.4749,
+        "best": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+        "worst": "Governments Shut Down The Internet 283 Times Last Year"
+      },
+      "all_time_summary": {
+        "total_videos": 130,
+        "total_views": 44134,
+        "avg_views_per_video": 339.5,
+        "median_views_per_hour": 0.19,
+        "top_5_by_vph": [
+          {
+            "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+            "views_per_hour": 39.0,
+            "views": 878,
+            "age_hours": 22.5,
+            "url": "https://youtube.com/shorts/Tu60YIh0N1o"
+          },
+          {
+            "title": "He Sent $25 Million After a Video Call Where Everyone Was Fake",
+            "views_per_hour": 35.87,
+            "views": 1042,
+            "age_hours": 29.1,
+            "url": "https://youtube.com/shorts/dyGj9aSUjJg"
+          },
+          {
+            "title": "The Biggest Hailstone in Texas History Got Thrown Away",
+            "views_per_hour": 10.76,
+            "views": 930,
+            "age_hours": 86.5,
+            "url": "https://youtube.com/shorts/FNDrvbcns58"
+          },
+          {
+            "title": "Tumbleweeds Buried a Whole Utah Neighborhood Ten Feet Deep",
+            "views_per_hour": 9.34,
+            "views": 719,
+            "age_hours": 77.0,
+            "url": "https://youtube.com/shorts/nMLmvkkjD1g"
+          },
+          {
+            "title": "Why America Basically Killed The Landline",
+            "views_per_hour": 5.18,
+            "views": 1008,
+            "age_hours": 194.5,
+            "url": "https://youtube.com/shorts/9451M-IZojo"
+          }
+        ],
+        "bottom_5_by_vph": [
+          {
+            "title": "Early Peanut Eating Cut Allergies To 1.9%",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 767.7,
+            "url": "https://youtube.com/shorts/YfhcpGsV-AE"
+          },
+          {
+            "title": "Airlines Need 649,000 New Pilots By 2042",
+            "views_per_hour": 0.0,
+            "views": 3,
+            "age_hours": 810.7,
+            "url": "https://youtube.com/shorts/Ps_nqBfSQM0"
+          },
+          {
+            "title": "Fewer Than 2% Of Federal Criminal Cases Go To Trial",
+            "views_per_hour": 0.0,
+            "views": 1,
+            "age_hours": 834.5,
+            "url": "https://youtube.com/shorts/qERI9Ut_q-U"
+          },
+          {
+            "title": "The $210 Billion Chip Shortage Nobody Saw Coming",
+            "views_per_hour": 0.0,
+            "views": 4,
+            "age_hours": 960.9,
+            "url": "https://youtube.com/shorts/OpoIpGVIVNc"
+          },
+          {
+            "title": "A Big Mac Costs 9 Dollars In Switzerland. 2 In Taiwan.",
+            "views_per_hour": 0.0,
+            "views": 4,
+            "age_hours": 1148.1,
+            "url": "https://youtube.com/shorts/setNAr0rXII"
+          }
+        ],
+        "opening": {
+          "median_early_retention": 0.911,
+          "videos_with_curve": 14,
+          "worst": 0.802,
+          "best": 0.97
+        },
+        "videos_with_retention": 89,
+        "avg_view_percentage": 64.9,
+        "top_5_by_retention": [
+          {
+            "title": "One Rule Change Fixed 16 Million Credit Scores For Free",
+            "average_view_percentage": 165.9,
+            "average_view_duration_s": 33.0,
+            "views": 187,
+            "url": "https://youtube.com/shorts/RITO4fF3tqY"
+          },
+          {
+            "title": "20 States Now Let You Use A Digital ID At The Airport",
+            "average_view_percentage": 130.9,
+            "average_view_duration_s": 34.0,
+            "views": 1148,
+            "url": "https://youtube.com/shorts/7Zd2kuA7guE"
+          },
+          {
+            "title": "Why Grandparents Now Outnumber Toddlers Worldwide",
+            "average_view_percentage": 103.5,
+            "average_view_duration_s": 30.0,
+            "views": 966,
+            "url": "https://youtube.com/shorts/e8bZbjiBnrg"
+          },
+          {
+            "title": "NASA's Mars Helicopter Was Built For 5 Flights. It Flew 72.",
+            "average_view_percentage": 100.7,
+            "average_view_duration_s": 17.0,
+            "views": 633,
+            "url": "https://youtube.com/shorts/LrMy6Z8J9Ug"
+          },
+          {
+            "title": "9 Pitch Drops Took 84 Years To Fall",
+            "average_view_percentage": 90.2,
+            "average_view_duration_s": 22.0,
+            "views": 1394,
+            "url": "https://youtube.com/shorts/CpenBcYEUHU"
+          }
+        ],
+        "bottom_5_by_retention": [
+          {
+            "title": "Super Shoes Just Broke The Marathon World Record Again",
+            "average_view_percentage": 37.7,
+            "average_view_duration_s": 10.0,
+            "views": 341,
+            "url": "https://youtube.com/shorts/InVYGU9plr0"
+          },
+          {
+            "title": "Lab-Grown Meat Is About To Scale Up 8 Times",
+            "average_view_percentage": 38.3,
+            "average_view_duration_s": 15.0,
+            "views": 209,
+            "url": "https://youtube.com/shorts/OS2L_MIJP6k"
+          },
+          {
+            "title": "Secondhand Clothes Are Growing 5 Times Faster Than New",
+            "average_view_percentage": 41.0,
+            "average_view_duration_s": 11.0,
+            "views": 55,
+            "url": "https://youtube.com/shorts/3N-U_I3N2_g"
+          },
+          {
+            "title": "Smartphones Just Got a Lot Younger",
+            "average_view_percentage": 45.4,
+            "average_view_duration_s": 14.0,
+            "views": 569,
+            "url": "https://youtube.com/shorts/l5bZZPuFpzU"
+          },
+          {
+            "title": "The Average US Household Shrank From 3.3 To 2.5",
+            "average_view_percentage": 46.2,
+            "average_view_duration_s": 18.0,
+            "views": 178,
+            "url": "https://youtube.com/shorts/oIV_9YsLSoo"
+          }
+        ],
+        "ab_experiment": {
+          "edit": {
+            "n": 0
+          },
+          "clip": {
+            "n": 0
+          },
+          "story": {
+            "n": 0
+          },
+          "simple_fallback": {
+            "n": 0
+          },
+          "note": "compare only when each arm's n_mature_24h >= 25"
+        },
+        "story_structures": {
+          "structures": {},
+          "n_mature_total": 0,
+          "enough_data": false
+        },
+        "pending_scheduled": 6,
+        "format_coverage": {
+          "with_format": 0,
+          "total": 130,
+          "fraction": 0.0
+        }
+      },
+      "band_sample_sizes": {
+        "0-6h": 1,
+        "1-3d": 2,
+        "1-4w": 37,
+        "3-7d": 3,
+        "4w+": 86,
+        "6-24h": 1
+      },
+      "thin_bands": [
+        "6-24h",
+        "1-3d",
+        "3-7d",
+        "0-6h"
+      ],
+      "maturity": {
+        "24h": {
+          "all_formats": {
+            "n": 2,
+            "median_vph": 37.4149,
+            "median_views": 960.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/2",
+            "enough_to_judge": false
+          },
+          "by_format": {
+            "other_topic": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "superlative_topic": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "unknown": {
+              "n": 2,
+              "median_vph": 37.4149,
+              "median_views": 960.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/2",
+              "enough_to_judge": false
+            }
+          }
+        },
+        "72h": {
+          "all_formats": {
+            "n": 2,
+            "median_vph": 4.6765,
+            "median_views": 360.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/2",
+            "enough_to_judge": false
+          },
+          "by_format": {
+            "other_topic": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "superlative_topic": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "unknown": {
+              "n": 2,
+              "median_vph": 4.6765,
+              "median_views": 360.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/2",
+              "enough_to_judge": false
+            }
+          }
+        },
+        "7d": {
+          "all_formats": {
+            "n": 1,
+            "median_vph": 2.0897,
+            "median_views": 354.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/1",
+            "enough_to_judge": false
+          },
+          "by_format": {
+            "other_topic": {
+              "n": 1,
+              "median_vph": 2.0897,
+              "median_views": 354.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/1",
+              "enough_to_judge": false
+            },
+            "superlative_topic": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "unknown": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        }
+      },
+      "mature_enough_to_judge": [
+        {
+          "title": "A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up",
+          "vph": 39.0222,
+          "fmt": "unknown",
+          "age_hours": 22.5
+        },
+        {
+          "title": "He Sent $25 Million After a Video Call Where Everyone Was Fake",
+          "vph": 35.8076,
+          "fmt": "unknown",
+          "age_hours": 29.1
+        },
+        {
+          "title": "The Biggest Hailstone in Texas History Got Thrown Away",
+          "vph": 10.7514,
+          "fmt": "unknown",
+          "age_hours": 86.5
+        },
+        {
+          "title": "Tumbleweeds Buried a Whole Utah Neighborhood Ten Feet Deep",
+          "vph": 9.3377,
+          "fmt": "unknown",
+          "age_hours": 77.0
+        },
+        {
+          "title": "Why America Basically Killed The Landline",
+          "vph": 5.1825,
+          "fmt": "other_topic",
+          "age_hours": 194.5
+        }
+      ],
+      "worst_mature": [
+        {
+          "title": "Early Peanut Eating Cut Allergies To 1.9%",
+          "vph": 0.0,
+          "fmt": "other_topic",
+          "age_hours": 767.7
+        },
+        {
+          "title": "Kids Are Being Diagnosed With ADHD Way More Than Before",
+          "vph": 0.0007,
+          "fmt": "other_topic",
+          "age_hours": 1341.1
+        },
+        {
+          "title": "Fewer Than 2% Of Federal Criminal Cases Go To Trial",
+          "vph": 0.0012,
+          "fmt": "other_topic",
+          "age_hours": 834.5
+        },
+        {
+          "title": "A Big Mac Costs 9 Dollars In Switzerland. 2 In Taiwan.",
+          "vph": 0.0035,
+          "fmt": "other_topic",
+          "age_hours": 1148.1
+        },
+        {
+          "title": "Airlines Need 649,000 New Pilots By 2042",
+          "vph": 0.0037,
+          "fmt": "other_topic",
+          "age_hours": 810.7
+        }
+      ]
+    },
+    "curiosity": {
+      "channel": "curiosity",
+      "available": true,
+      "fetched_at": "2026-07-08T18:27:01.431310+00:00",
+      "today": [],
+      "last_7d": {
+        "videos": 1,
+        "total_views": 0,
+        "median_views": 0.0,
+        "median_vph": 0.0,
+        "best": "The Deepest Hole on Earth Is Welded Shut",
+        "worst": "The Deepest Hole on Earth Is Welded Shut"
+      },
+      "last_30d": {
+        "videos": 1,
+        "total_views": 0,
+        "median_views": 0.0,
+        "median_vph": 0.0,
+        "best": "The Deepest Hole on Earth Is Welded Shut",
+        "worst": "The Deepest Hole on Earth Is Welded Shut"
+      },
+      "all_time_summary": {
+        "total_videos": 1,
+        "total_views": 0,
+        "avg_views_per_video": 0.0,
+        "median_views_per_hour": 0.0,
+        "top_5_by_vph": [
+          {
+            "title": "The Deepest Hole on Earth Is Welded Shut",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 0.0,
+            "url": "https://www.youtube.com/watch?v=JzMogQCJFE8"
+          }
+        ],
+        "bottom_5_by_vph": [
+          {
+            "title": "The Deepest Hole on Earth Is Welded Shut",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 0.0,
+            "url": "https://www.youtube.com/watch?v=JzMogQCJFE8"
+          }
+        ]
+      },
+      "band_sample_sizes": {
+        "0-6h": 1
+      },
+      "thin_bands": [
+        "0-6h"
+      ],
+      "maturity": {
+        "24h": {
+          "all_formats": {
+            "n": 0,
+            "note": "no videos in this age window"
+          },
+          "by_format": {
+            "unknown": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        },
+        "72h": {
+          "all_formats": {
+            "n": 0,
+            "note": "no videos in this age window"
+          },
+          "by_format": {
+            "unknown": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        },
+        "7d": {
+          "all_formats": {
+            "n": 0,
+            "note": "no videos in this age window"
+          },
+          "by_format": {
+            "unknown": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        }
+      },
+      "mature_enough_to_judge": [],
+      "worst_mature": []
+    },
+    "third": {
+      "channel": "third",
+      "available": true,
+      "fetched_at": "2026-12-11T12:35:31.161868+00:00",
+      "today": [
+        {
+          "title": "Vangard Asks Where's The Lube While His Dad Is Watching \ud83d\ude2d",
+          "url": "https://youtube.com/shorts/23am5DA0auc",
+          "published_at": "2026-12-11T00:30:02Z",
+          "age_hours": 12.1,
+          "age_band": "6-24h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        }
+      ],
+      "last_7d": {
+        "videos": 41,
+        "total_views": 158,
+        "median_views": 1.0,
+        "median_vph": 0.018,
+        "best": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
+        "worst": "Kaicenat: Kai Cenat shows off a wall of PS5s, then his sub count drops"
+      },
+      "last_30d": {
+        "videos": 161,
+        "total_views": 3076,
+        "median_views": 2.0,
+        "median_vph": 0.0087,
+        "best": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
+        "worst": "Gotta love him"
+      },
+      "all_time_summary": {
+        "total_videos": 161,
+        "total_views": 3076,
+        "avg_views_per_video": 19.1,
+        "median_views_per_hour": 0.01,
+        "top_5_by_vph": [
+          {
+            "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
+            "views_per_hour": 1.45,
+            "views": 746,
+            "age_hours": 513.1,
+            "url": "https://youtube.com/shorts/CQpMuXedtow"
+          },
+          {
+            "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
+            "views_per_hour": 0.94,
+            "views": 174,
+            "age_hours": 184.6,
+            "url": "https://youtube.com/shorts/-8i9ykhhBWE"
+          },
+          {
+            "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+            "views_per_hour": 0.51,
+            "views": 91,
+            "age_hours": 180.1,
+            "url": "https://youtube.com/shorts/wisRZf2i4h0"
+          },
+          {
+            "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
+            "views_per_hour": 0.45,
+            "views": 41,
+            "age_hours": 91.6,
+            "url": "https://youtube.com/shorts/R4hde9XBYlo"
+          },
+          {
+            "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
+            "views_per_hour": 0.44,
+            "views": 122,
+            "age_hours": 276.1,
+            "url": "https://youtube.com/shorts/ZdFCO0O78jk"
+          }
+        ],
+        "bottom_5_by_vph": [
+          {
+            "title": "Vangard Asks Where's The Lube While His Dad Is Watching \ud83d\ude2d",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 12.1,
+            "url": "https://youtube.com/shorts/23am5DA0auc"
+          },
+          {
+            "title": "Ishowspeed Can't Believe What This Game Is Doing After He Didn't Press That",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 13.6,
+            "url": "https://youtube.com/shorts/tt6aLFtkGPc"
+          },
+          {
+            "title": "Ishowspeed Is Traumatized After This Moment",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 18.1,
+            "url": "https://youtube.com/shorts/uVGItuBSLZ0"
+          },
+          {
+            "title": "Lacy: Lucia from GTA 6: hot, 6 stars, no hand",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 30.1,
+            "url": "https://youtube.com/shorts/oJKySJM2YuM"
+          },
+          {
+            "title": "Ohnepixel Gets Off The Motorcycle And Pulls Off The Perfect Escape",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 31.6,
+            "url": "https://youtube.com/shorts/ZoWnCHHq2MM"
+          }
+        ],
+        "opening": {
+          "median_early_retention": 0.809,
+          "videos_with_curve": 14,
+          "worst": 0.427,
+          "best": 0.949
+        },
+        "videos_with_retention": 14,
+        "avg_view_percentage": 96.3,
+        "top_5_by_retention": [
+          {
+            "title": "Pikabooirl Hits His Nuts After His Headset Cord Spooks Him",
+            "average_view_percentage": 397.8,
+            "average_view_duration_s": 87.0,
+            "views": 56,
+            "url": "https://youtube.com/shorts/6sxJGoayIdI"
+          },
+          {
+            "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+            "average_view_percentage": 148.2,
+            "average_view_duration_s": 23.0,
+            "views": 91,
+            "url": "https://youtube.com/shorts/wisRZf2i4h0"
+          },
+          {
+            "title": "Jynxzi Screams Ahhh As Crowd Goes Wild",
+            "average_view_percentage": 95.3,
+            "average_view_duration_s": 10.0,
+            "views": 135,
+            "url": "https://youtube.com/shorts/I85Oh9Najbo"
+          },
+          {
+            "title": "Pokimane Tears Up Talking About Her Cat That's Gone",
+            "average_view_percentage": 91.2,
+            "average_view_duration_s": 9.0,
+            "views": 105,
+            "url": "https://youtube.com/shorts/o3X0CLoY7IU"
+          },
+          {
+            "title": "Deadblossomjesse Jumps Up And Down Screaming \"I'm Dumping\" And Gets Weird",
+            "average_view_percentage": 81.9,
+            "average_view_duration_s": 18.0,
+            "views": 54,
+            "url": "https://youtube.com/shorts/eWvH8_CYN2Y"
+          }
+        ],
+        "bottom_5_by_retention": [
+          {
+            "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
+            "average_view_percentage": 26.2,
+            "average_view_duration_s": 12.0,
+            "views": 122,
+            "url": "https://youtube.com/shorts/ZdFCO0O78jk"
+          },
+          {
+            "title": "Qtcinderella Cries As Speed Wins 2026 Streamer Of The Year",
+            "average_view_percentage": 35.7,
+            "average_view_duration_s": 17.0,
+            "views": 53,
+            "url": "https://youtube.com/shorts/mA3ZIvAizlw"
+          },
+          {
+            "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
+            "average_view_percentage": 50.7,
+            "average_view_duration_s": 15.0,
+            "views": 746,
+            "url": "https://youtube.com/shorts/CQpMuXedtow"
+          },
+          {
+            "title": "Kyedae Can't Believe He Said She Was Toxic To Him 3 Years Ago",
+            "average_view_percentage": 58.5,
+            "average_view_duration_s": 12.0,
+            "views": 114,
+            "url": "https://youtube.com/shorts/xOx62U7Jz4U"
+          },
+          {
+            "title": "Moistcr1Tikal Says 'I Do Not Negotiate With Terrorists' And Instantly Regrets It \ud83d\ude2d",
+            "average_view_percentage": 64.1,
+            "average_view_duration_s": 17.0,
+            "views": 59,
+            "url": "https://youtube.com/shorts/9cOXRHGTNgo"
+          }
+        ],
+        "ab_experiment": {
+          "edit": {
+            "n": 0
+          },
+          "clip": {
+            "n": 131,
+            "n_mature_24h": 127,
+            "median_vph": 0.01,
+            "avg_views": 20.9,
+            "enough_data": true
+          },
+          "story": {
+            "n": 4,
+            "n_mature_24h": 4,
+            "median_vph": 0.0,
+            "avg_views": 0.2,
+            "enough_data": false
+          },
+          "simple_fallback": {
+            "n": 11,
+            "n_mature_24h": 11,
+            "median_vph": 0.02,
+            "avg_views": 26.1,
+            "enough_data": false
+          },
+          "note": "compare only when each arm's n_mature_24h >= 25"
+        },
+        "story_structures": {
+          "structures": {
+            "before_after": {
+              "n_mature": 2,
+              "median_vph": 0.0,
+              "median_duration": 34.3,
+              "avg_retention": null
+            },
+            "escalation": {
+              "n_mature": 2,
+              "median_vph": 0.0,
+              "median_duration": 55.0,
+              "avg_retention": null
+            }
+          },
+          "n_mature_total": 4,
+          "enough_data": false
+        },
+        "pending_scheduled": 5,
+        "format_coverage": {
+          "with_format": 0,
+          "total": 161,
+          "fraction": 0.0
+        }
+      },
+      "band_sample_sizes": {
+        "1-3d": 12,
+        "1-4w": 109,
+        "3-7d": 24,
+        "4w+": 11,
+        "6-24h": 5
+      },
+      "thin_bands": [],
+      "maturity": {
+        "24h": {
+          "all_formats": {
+            "n": 0,
+            "note": "no videos in this age window"
+          },
+          "by_format": {
+            "clip": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "extended": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "story": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        },
+        "72h": {
+          "all_formats": {
+            "n": 5,
+            "median_vph": 0.0166,
+            "median_views": 1.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/5",
+            "enough_to_judge": true
+          },
+          "by_format": {
+            "clip": {
+              "n": 4,
+              "median_vph": 0.0265,
+              "median_views": 2.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/4",
+              "enough_to_judge": false
+            },
+            "extended": {
+              "n": 0,
+              "note": "no videos in this age window"
+            },
+            "story": {
+              "n": 1,
+              "median_vph": 0.0,
+              "median_views": 0.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/1",
+              "enough_to_judge": false
+            }
+          }
+        },
+        "7d": {
+          "all_formats": {
+            "n": 11,
+            "median_vph": 0.0,
+            "median_views": 0.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/11",
+            "enough_to_judge": true
+          },
+          "by_format": {
+            "clip": {
+              "n": 9,
+              "median_vph": 0.0165,
+              "median_views": 3.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/9",
+              "enough_to_judge": true
+            },
+            "extended": {
+              "n": 2,
+              "median_vph": 0.0,
+              "median_views": 0.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/2",
+              "enough_to_judge": false
+            },
+            "story": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        }
+      },
+      "mature_enough_to_judge": [
+        {
+          "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
+          "vph": 1.4539,
+          "fmt": "clip",
+          "age_hours": 513.1
+        },
+        {
+          "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
+          "vph": 0.9426,
+          "fmt": "clip",
+          "age_hours": 184.6
+        },
+        {
+          "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+          "vph": 0.5053,
+          "fmt": "clip",
+          "age_hours": 180.1
+        },
+        {
+          "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
+          "vph": 0.4476,
+          "fmt": "clip",
+          "age_hours": 91.6
+        },
+        {
+          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
+          "vph": 0.4419,
+          "fmt": "clip",
+          "age_hours": 276.1
+        }
+      ],
+      "worst_mature": [
+        {
+          "title": "Gotta love him",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 589.6
+        },
+        {
+          "title": "Kaicenat: Kai Cenat's Crazy Reaction to GTA VI Has Everyone Talking",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 544.6
+        },
+        {
+          "title": "Lacy Can't Stop Gushing Over Lucia After She Walks In",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 510.1
+        },
+        {
+          "title": "Lacy Calls Over An Innocent Dog And Then This Happens",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 499.6
+        },
+        {
+          "title": "Kaicenat: Kai Cenat's New Girlfriend Confronts Him About Her Ex And It Goes Off The Rails",
+          "vph": 0.0,
+          "fmt": "clip",
+          "age_hours": 495.1
+        }
+      ]
+    }
+  },
+  "pipeline_health": {
+    "consecutive_failures": "0",
+    "exchange": {
+      "media": {
+        "fulfilled": 0,
+        "self_filled": 0,
+        "unfilled": 0,
+        "refused": 0
+      },
+      "punchup": {
+        "applied": 0,
+        "kept": 0,
+        "rejected": 0,
+        "absent": 0
+      },
+      "done_marker": true,
+      "authored": {
+        "promoted": 0,
+        "rejected": 0,
+        "other_channels": {
+          "explainer": {
+            "applied": 7,
+            "rejected": 0
+          },
+          "curiosity": {
+            "applied": 0,
+            "rejected": 0
+          }
+        }
+      }
+    },
+    "slots": {
+      "note": "no daily_report.json \u2014 the trending run has not reported since this clone was made"
+    },
+    "showrunner": {
+      "recent": 40,
+      "blocks": 24,
+      "avg_score": 67.2
+    },
+    "failure_census": {
+      "n_verdicts": 20,
+      "classes": {
+        "junk_imagery": {
+          "count": 6,
+          "stories": {
+            "sports_ted_williams_take_batting": 2,
+            "sports_kenny_atkinson__loss_were_a": 3,
+            "sports_logan_ryan_e_drop_logan": 1
+          },
+          "timestamps": [
+            "2026-12-11T10:37:28+00:00",
+            "2026-12-11T10:40:51+00:00",
+            "2026-12-11T11:22:30+00:00",
+            "2026-12-11T11:29:30+00:00",
+            "2026-12-11T11:35:14+00:00",
+            "2026-12-11T12:02:18+00:00"
+          ],
+          "examples": [
+            "junk_imagery: payoff@-0.4 frames a blurry orange jacket shoulder at the right edge with Ted's face cut away, so the closing moment shows a jacket, not the speaker. mid5 shows him from behind, his face",
+            "junk_imagery: mid3/mid4/mid5 cut to black-and-white archival footage of a 1940s-50s player jogging and an empty gray field, not teenage Piazza batting. The teen hitter the line promises is never shown",
+            "junk_imagery: mid1-mid3 (t=4.9-9.7s) cut to old Warriors-vs-Cavaliers Finals footage at Oracle Arena, a different game from a different era. It does not show the 50-point loss the line claims. mid4-mi"
+          ],
+          "recurred_after_fix": false
+        },
+        "other": {
+          "count": 3,
+          "stories": {
+            "sports_hansi_flick_6_cmon_im_61": 1,
+            "sports_logan_ryan_e_drop_logan": 1,
+            "sports_caleb_williams_d_finds_rome": 1
+          },
+          "timestamps": [
+            "2026-12-11T11:14:26+00:00",
+            "2026-12-11T11:58:17+00:00",
+            "2026-12-11T12:04:44+00:00"
+          ],
+          "examples": [
+            "unreadable: In every frame (hook@0.3, mid0, mid3, payoff@-0.4) our line 'Hansi Flick gets asked about GTA 6' is printed straight over the source edit's 'Grand Theft Auto VI' logo, so the white letters",
+            "unreadable: Our line 'Amon-Ra's rare drop shocks everyone' sits directly on the CBS scorebug (team logos, '2ND & 10', '0:23') in hook@0.3 through mid2 and again in mid4 and payoff@-0.4, so the two tex",
+            "unreadable: Our burned-in word captions sit on top of the FOX score bug in every frame. At mid1 two captions overlap and read as garbled 'I'IT STANDS AND).' printed over the scorebug. The hook line it"
+          ],
+          "recurred_after_fix": false
+        },
+        "empty_void": {
+          "count": 2,
+          "stories": {
+            "sports_ted_williams_take_batting": 1,
+            "sports_caleb_williams_d_finds_rome": 1
+          },
+          "timestamps": [
+            "2026-12-11T10:40:51+00:00",
+            "2026-12-11T12:04:44+00:00"
+          ],
+          "examples": [
+            "empty_void: mid4 is roughly 95% featureless gray noise with one tiny white speck at the left edge.",
+            "empty_void: In every frame, from hook@0.3 to payoff@-0.4, the 16:9 broadcast is a thin band in the middle of the 9:16 frame. Roughly 65% of the screen is blurred copy, and the players in the wide shot"
+          ],
+          "recurred_after_fix": false
+        },
+        "dead_air": {
+          "count": 1,
+          "stories": {
+            "sports_ted_williams_take_batting": 1
+          },
+          "timestamps": [
+            "2026-12-11T10:40:51+00:00"
+          ],
+          "examples": [
+            "dead_air: mid4 (t=7.16s) is an almost blank gray field with nothing happening and no caption, and it sits in an archival B-roll stretch from mid3 to mid5 where the speaker and the hitter are both abse"
+          ],
+          "recurred_after_fix": false
+        }
+      },
+      "weak_dims": {
+        "hook": {
+          "median": 2,
+          "min": 1,
+          "max": 3
+        },
+        "data_demo": {
+          "median": 3,
+          "min": 1,
+          "max": 4
+        },
+        "mascot": {
+          "median": 4,
+          "min": 4,
+          "max": 4
+        },
+        "craft": {
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "pace": {
+          "median": 2,
+          "min": 1,
+          "max": 2
+        },
+        "payoff": {
+          "median": 1,
+          "min": 0,
+          "max": 2
+        },
+        "temporal_craft": {
+          "median": 3,
+          "min": 2,
+          "max": 3
+        }
+      },
+      "scores": [
+        61,
+        48,
+        75,
+        74,
+        70,
+        70,
+        87,
+        66,
+        62,
+        62,
+        49,
+        70,
+        58,
+        74,
+        78,
+        87,
+        79,
+        74,
+        70,
+        79
+      ]
+    }
+  },
+  "depictions": {
+    "note": "best judge `bespoke` grade per video vs views-per-hour at >= 24h",
+    "buckets": {},
+    "ungraded": 128,
+    "thin": []
+  },
+  "style_arms": {
+    "note": "views-per-hour percentile vs same-age explainer videos, by style arm, videos >= 24h old posted since the first illustrated upload",
+    "arms": {
+      "3d": {
+        "n": 4,
+        "median_percentile": 83.8,
+        "thin": true
+      },
+      "current": {
+        "n": 10,
+        "median_percentile": 33.1,
+        "thin": true
+      },
+      "illustrated": {
+        "n": 109,
+        "median_percentile": 51.7,
+        "thin": false
+      }
+    },
+    "enough_to_judge": false,
+    "caution": "fewer than 30 mature videos in at least one arm: this is noise, not a result"
+  },
+  "levity": {
+    "eligible_scripts": 19,
+    "with_levity": 10,
+    "pct": 52.6,
+    "kept_straight_by_the_gate": 1,
+    "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
+  },
+  "repo": {
+    "head": "532b72d",
+    "commits_since": "2026-12-10",
+    "commit_count": 50,
+    "commits": [
+      "532b72d claim: mailbox verdicts 2026-12-11T22:59Z [skip ci]",
+      "08133c0 doctor: evidence pack + backlog 2026-12-11 [skip ci]",
+      "203c489 claim: mailbox verdicts 2026-12-11T21:48Z [skip ci]",
+      "2703ba8 claim: mailbox verdicts 2026-12-11T20:44Z [skip ci]",
+      "4829a29 claim: mailbox verdicts 2026-12-11T19:47Z [skip ci]",
+      "96ace5a claim: mailbox verdicts 2026-12-11T18:48Z [skip ci]",
+      "da65af3 claim: mailbox verdicts 2026-12-11T17:47Z [skip ci]",
+      "14d9f12 claim: mailbox verdicts 2026-12-11T16:51Z [skip ci]",
+      "5497db8 claim: mailbox verdicts 2026-12-11T16:48Z [skip ci]",
+      "5dd8dd1 comments: saved viewer comments [skip ci]",
+      "e740615 claim: mailbox verdicts 2026-12-11T15:48Z [skip ci]",
+      "c119aac watchdog: chatgpt task verdicts 20261211 [skip ci]",
+      "bfc4567 claim: mailbox verdicts 2026-12-11T14:50Z [skip ci]",
+      "302faaa watchdog: chatgpt task verdicts 20261211 [skip ci]",
+      "36513c9 claim: mailbox verdicts 2026-12-11T13:48Z [skip ci]",
+      "1e10feb watchdog: chatgpt task verdicts 20261211 [skip ci]",
+      "0292aaf credentials: heartbeat [skip ci]",
+      "21d539c watchdog: chatgpt task verdicts 20261211 [skip ci]",
+      "2beb882 claim: mailbox verdicts 2026-12-11T12:49Z [skip ci]",
+      "88571a3 sports: 2026-12-11 posted log + verdicts [skip ci]",
+      "6fa360a sports: 2026-12-11 posted log + verdicts [skip ci]",
+      "5f8badb trending: posted penei_sewell_suffers__penei_sewell_goes_ [skip ci]",
+      "563260e trending: claim upload slot penei_sewell_suffers__penei_sewell_goes_ [skip ci]",
+      "1790ef4 third: analytics [skip ci]",
+      "6aaa0e3 third: update posted log + analytics [skip ci]",
+      "b64df5a claim: mailbox verdicts 2026-12-11T12:26Z [skip ci]",
+      "57f789b third: analytics [skip ci]",
+      "d0d2c13 third: update posted log + analytics [skip ci]",
+      "c0c1fdb third: checkpoint posted log (claim upload slot) [skip ci]",
+      "fafdd95 claim: mailbox verdicts 2026-12-11T12:23Z [skip ci]",
+      "d211d90 Update 20261211 downstream blocker",
+      "cd546eb Answer rewrite 287673a5_r5",
+      "45b370c Answer rewrite 24b8beab_r4",
+      "835dfb0 Answer rewrite 3e2ccecc_r7",
+      "43a2eaa Answer rewrite dd3096f6_r9",
+      "db09aef Answer rewrite 6beba52d_r10",
+      "7f0fb95 Answer rewrite 09bb49c4_r9",
+      "285a2c9 Answer rewrite 29482786_r10",
+      "1cd7578 Answer rewrite 496d1940_r10",
+      "cfe5346 Answer rewrite 785e1c40_r16"
+    ],
+    "test_files": [
+      "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
+      "test_a_banned_song_never_plays.py",
+      "test_a_beat_always_has_a_picture.py",
+      "test_a_block_costs_a_story_not_the_day.py",
+      "test_a_clip_ends_on_a_whole_thought.py",
+      "test_a_clip_is_edited_like_the_reposts.py",
+      "test_a_clip_is_whole_and_shown_once.py",
+      "test_a_clip_opens_on_its_setup.py",
+      "test_a_clip_shows_the_plays_it_talks_about.py",
+      "test_a_comparison_is_checked_not_invented.py",
+      "test_a_cut_in_lands_inside_what_plays.py",
+      "test_a_cut_in_lands_on_its_word.py",
+      "test_a_cut_in_shows_the_thing_not_the_speaker_playing.py",
+      "test_a_cut_in_shows_what_they_talk_about.py",
+      "test_a_cut_never_ends_on_the_networks_card.py",
+      "test_a_dial_needs_a_scale.py",
+      "test_a_face_beside_what_it_shows_gets_both.py",
+      "test_a_failed_fetch_is_not_a_dry_well.py",
+      "test_a_flat_pass_is_polished_or_held.py",
+      "test_a_framing_failure_is_reframed.py",
+      "test_a_gauge_and_a_timeline_keep_moving.py",
+      "test_a_held_render_waits_for_a_judge_it_is_never_lost.py",
+      "test_a_held_story_is_reauthored_not_parked.py",
+      "test_a_judge_that_is_out_is_not_asked_again.py",
+      "test_a_label_never_leaves_the_frame.py",
+      "test_a_line_is_paid_for_once.py",
+      "test_a_long_row_name_goes_above_its_bar.py",
+      "test_a_look_back_ends_on_a_tribute.py",
+      "test_a_losing_repair_leaves_no_plan_behind.py",
+      "test_a_machine_that_crashes_is_invisible.py",
+      "test_a_mechanic_is_measured_at_the_length_it_plays.py",
+      "test_a_named_player_is_shown.py",
+      "test_a_near_miss_is_retried_by_a_better_edit.py",
+      "test_a_near_miss_keeps_its_edit.py",
+      "test_a_pair_is_drawn_as_the_thing.py",
+      "test_a_pile_is_a_count.py",
+      "test_a_plan_is_read_before_it_is_rendered.py",
+      "test_a_queue_of_held_stories_is_not_full.py",
+      "test_a_queued_run_starts_on_todays_main.py",
+      "test_a_race_keeps_the_drawn_scenes.py",
+      "test_a_race_label_never_sits_on_the_pass.py",
+      "test_a_race_never_resurrects_a_nulled_scene.py",
+      "test_a_refused_backend_is_not_asked_again.py",
+      "test_a_refused_post_is_not_picked_again.py",
+      "test_a_refused_scene_stays_refused.py",
+      "test_a_rendered_mechanic_is_never_lost.py",
+      "test_a_repair_lands_where_the_critic_pointed.py",
+      "test_a_repeat_is_retitled_not_parked.py",
+      "test_a_run_never_writes_another_out_of_the_ledger.py",
+      "test_a_run_says_where_it_is.py",
+      "test_a_sad_turn_gets_a_real_song_and_the_footage.py",
+      "test_a_scene_draws_until_the_clock.py",
+      "test_a_scene_that_never_moves_is_refused.py",
+      "test_a_short_day_picks_again.py",
+      "test_a_source_credit_is_read_at_full_size.py",
+      "test_a_sports_cut_is_cut_clean.py",
+      "test_a_story_beat_is_framed_like_a_clip.py",
+      "test_a_story_can_be_one_moment_and_the_stream_around_it.py",
+      "test_a_story_cuts_between_lines.py",
+      "test_a_story_has_a_narrator_per_beat.py",
+      "test_a_story_has_no_narrator_only_a_line_of_text.py",
+      "test_a_story_hears_its_streamer.py",
+      "test_a_story_is_a_chain_and_shows_what_it_talks_about.py",
+      "test_a_story_is_a_saga.py",
+      "test_a_story_is_good_clips_that_make_sense_together.py",
+      "test_a_story_is_long_enough_to_mean_something.py",
+      "test_a_story_is_planned_in_several_takes.py",
+      "test_a_story_is_repaired_before_it_is_dropped.py",
+      "test_a_story_knows_what_the_stream_was.py",
+      "test_a_story_line_is_not_laid_over_the_footages_own_text.py",
+      "test_a_story_says_each_line_once.py",
+      "test_a_story_says_whose_stream_it_cuts_to.py",
+      "test_a_story_that_passes_a_search_reaches_the_channel.py",
+      "test_a_stranger_is_told_the_streamer_and_the_game.py",
+      "test_a_style_is_readable.py",
+      "test_a_talking_clip_leans_on_b_roll.py",
+      "test_a_time_jump_is_seen_not_just_read.py",
+      "test_a_title_is_cut_at_a_word.py",
+      "test_a_turn_is_not_a_zigzag.py",
+      "test_a_twitch_story_ends_on_what_it_is_about.py",
+      "test_a_year_series_is_a_trend.py",
+      "test_aletheia_answers_the_mailbox.py",
+      "test_an_orbit_needs_a_centre.py",
+      "test_authoring_takeover.py",
+      "test_automerge_gate.py",
+      "test_backfill.py",
+      "test_baller_bro_health_check.py",
+      "test_baller_bro_is_american_and_english.py",
+      "test_baller_bro_is_sports_moments.py",
+      "test_baller_bro_never_goes_silent.py",
+      "test_baller_bro_reads_its_numbers.py",
+      "test_beats_match_the_words.py",
+      "test_blocked_slug_churn.py",
+      "test_bubbles_use_the_frame.py",
+      "test_built_not_a_toy.py",
+      "test_camera_float.py",
+      "test_capabilities.py",
+      "test_captions.py",
+      "test_channel_mascot_separation.py",
+      "test_channel_registry.py",
+      "test_chart_race.py",
+      "test_charts_are_readable.py",
+      "test_chatgpt_watchdog.py",
+      "test_checkpoint_recovery.py",
+      "test_ci_persist_merges_the_library.py",
+      "test_clip_qa_fail_closed.py",
+      "test_contact_set_is_honest.py",
+      "test_contract_isolation.py",
+      "test_credential_check.py",
+      "test_daily_alarm.py",
+      "test_data_does_it_with_his_own_hands.py",
+      "test_data_does_not_cheer_the_damage.py",
+      "test_data_has_a_tool_in_his_hands.py",
+      "test_data_has_physics.py",
+      "test_data_is_in_every_beat.py",
+      "test_data_is_the_cause.py",
+      "test_data_learning_tests_run.py",
+      "test_data_pulls_the_lever_himself.py",
+      "test_disabled_channels_stay_off.py",
+      "test_dispatch_render.py",
+      "test_docs_state_the_live_schedule.py",
+      "test_doctor.py",
+      "test_doctor_managing_editor.py",
+      "test_doctor_reviewer_silence.py",
+      "test_draw_first_render_second.py",
+      "test_edit_pacing.py",
+      "test_editorial_gate.py",
+      "test_elevenlabs_first.py",
+      "test_engine_registry_honesty.py",
+      "test_every_camera_gets_its_own_crop.py",
+      "test_every_kind_has_a_shape.py",
+      "test_every_scene_is_its_own_place.py",
+      "test_every_trending_upload_is_claimed_and_recorded.py",
+      "test_exchange.py",
+      "test_explainer_actually_ships.py",
+      "test_explainer_health_check.py",
+      "test_expression_gate_blocks_merge.py",
+      "test_fifteen_seconds_a_beat_is_too_long.py",
+      "test_fit_title.py",
+      "test_footage_downloads_run_side_by_side.py",
+      "test_footage_fills_the_frame.py",
+      "test_format_is_not_a_template.py",
+      "test_format_scoreboard.py",
+      "test_fsutil_writes.py",
+      "test_gap_coverage.py",
+      "test_generate_one_shot_note.py",
+      "test_generate_quarantine.py",
+      "test_grip_and_variety.py",
+      "test_isotype_scene.py",
+      "test_it_is_a_shot_not_a_diagram.py",
+      "test_judge_policy_schema.py",
+      "test_lean_toward_what_works.py",
+      "test_levity.py",
+      "test_llm_falls_through.py",
+      "test_longform_gated.py",
+      "test_longform_ready.py",
+      "test_longform_renders.py",
+      "test_longform_sourced.py",
+      "test_machines_are_pliable.py",
+      "test_machines_never_crash.py",
+      "test_main_pushes_run_the_suite.py",
+      "test_mascot_anchoring.py",
+      "test_mascot_performs.py",
+      "test_measure_what_ships.py",
+      "test_media_cache_attestation.py",
+      "test_media_checkpoint.py",
+      "test_media_evidence.py",
+      "test_media_funnel_cache.py",
+      "test_media_funnel_outcomes.py",
+      "test_media_funnel_prefilter.py",
+      "test_meta_reels.py",
+      "test_missing_data_is_not_a_finding.py",
+      "test_model_replies_parse.py",
+      "test_multichannel_takeover.py",
+      "test_near_duplicate.py",
+      "test_no_channel_drops_three_in_two_hours.py",
+      "test_no_coloured_dots.py",
+      "test_no_duplicate_upload_ever.py",
+      "test_no_duplicate_uploads.py",
+      "test_no_more_2d_videos.py",
+      "test_no_music_under_a_voice.py",
+      "test_no_noise_between_scenes.py",
+      "test_no_second_source_of_truth.py",
+      "test_no_single_provider_dependency.py",
+      "test_no_undefined_names.py",
+      "test_no_ungated_publish.py",
+      "test_no_window_is_left_empty.py",
+      "test_not_everything_is_a_pile.py",
+      "test_nothing_out_of_date_posts.py",
+      "test_novelty_fail_closed.py",
+      "test_one_blip_does_not_kill_the_converter.py",
+      "test_one_fact_one_beat.py",
+      "test_one_icon_one_thing.py",
+      "test_one_number_and_a_big_change.py",
+      "test_one_palette_reaches_the_frame.py",
+      "test_one_thing_repeated_is_rare.py",
+      "test_only_the_new_look_posts.py",
+      "test_only_the_newest_cut_is_judged.py",
+      "test_overcap_replay_drops_its_whoosh.py",
+      "test_package_schema.py",
+      "test_palette.py",
+      "test_phase_a_readiness.py",
+      "test_phase_a_ready_signal.py",
+      "test_phase_a_sees_third.py",
+      "test_phase_a_topology.py",
+      "test_phase_b_render_handoff.py",
+      "test_placement_gate.py",
+      "test_pollinations_is_paced.py",
+      "test_post_outcome.py",
+      "test_post_stories_superlative_experiment.py",
+      "test_posted_log_durability.py",
+      "test_production_outcome.py",
+      "test_publish_slots.py",
+      "test_punchup_fields.py",
+      "test_punchup_multiplicity.py",
+      "test_real_footage_is_not_held_for_standing_still.py",
+      "test_rebuild_policy.py",
+      "test_reddit_story_attestation.py",
+      "test_reddit_story_timing.py",
+      "test_release_video.py",
+      "test_render_motion_floor.py",
+      "test_render_seed.py",
+      "test_repair_targets_the_failure.py",
+      "test_repo_layout.py",
+      "test_research_intake.py",
+      "test_response_envelope.py",
+      "test_retro.py",
+      "test_retro_gate.py",
+      "test_retro_loop.py",
+      "test_retro_workflow.py",
+      "test_say_a_number_the_picture_shows.py",
+      "test_shots_are_about_their_line.py",
+      "test_showrunner_gate.py",
+      "test_showrunner_judge_schema.py",
+      "test_split_worker.py",
+      "test_sports_compilation.py",
+      "test_sports_moments_sources.py",
+      "test_stock_cache_freshness.py",
+      "test_story_first.py",
+      "test_story_scout.py",
+      "test_study_clippers.py",
+      "test_subject_scenes.py",
+      "test_superseded_contracts_are_marked.py",
+      "test_temporal_probe_is_measured.py",
+      "test_the_alarm_can_reach_you.py",
+      "test_the_art_is_lit.py",
+      "test_the_audience_picks_the_moment.py",
+      "test_the_beat_does_not_freeze_at_eighty_percent.py",
+      "test_the_brain_draws_the_scene.py",
+      "test_the_brain_has_tier_one_teachers.py",
+      "test_the_brain_names_the_subject.py",
+      "test_the_build_fills_the_beat.py",
+      "test_the_channel_aims_at_90.py",
+      "test_the_channel_answers_its_comments.py",
+      "test_the_channel_has_a_look.py",
+      "test_the_chart_is_a_shot_not_a_widget.py",
+      "test_the_chart_reads_left_to_right.py",
+      "test_the_clock_does_not_trust_cron.py",
+      "test_the_closing_never_freezes.py",
+      "test_the_day_renders_when_the_day_lands.py",
+      "test_the_day_ships_or_someone_is_told.py",
+      "test_the_explainer_tells_its_numbers_true.py",
+      "test_the_finish_keeps_moving.py",
+      "test_the_finished_cuts_are_shown_not_a_zip.py",
+      "test_the_first_frame_is_the_shock.py",
+      "test_the_first_live_mailbox_run.py",
+      "test_the_first_shot_reads_and_nothing_is_cropped.py",
+      "test_the_forge_does_not_retry_a_dry_well.py",
+      "test_the_forge_has_its_brain.py",
+      "test_the_forge_reads_the_whole_catalogue.py",
+      "test_the_forge_writes_one_story_not_an_anthology.py",
+      "test_the_forge_writes_what_posts.py",
+      "test_the_frame_is_used.py",
+      "test_the_frame_reads_on_a_phone.py",
+      "test_the_gate_can_see_illegibility.py",
+      "test_the_groq_model_is_alive.py",
+      "test_the_hero_number_never_drew.py",
+      "test_the_hook_gets_its_own_chart.py",
+      "test_the_hook_is_an_ad.py",
+      "test_the_hook_is_the_threat_not_beat_one.py",
+      "test_the_host_never_hides_a_word.py",
+      "test_the_icon_must_be_about_the_label.py",
+      "test_the_illustrated_arm.py",
+      "test_the_judge_grades_each_depiction.py",
+      "test_the_judge_is_reachable.py",
+      "test_the_judge_of_last_resort_is_chatgpt.py",
+      "test_the_line_is_never_on_the_footages_own_text.py",
+      "test_the_mailbox_asks_todays_question.py",
+      "test_the_mailbox_judges_like_the_run.py",
+      "test_the_mailbox_round_needs_no_paste.py",
+      "test_the_mascot_is_actually_directed.py",
+      "test_the_music_has_no_lyrics.py",
+      "test_the_music_sits_under_the_voice.py",
+      "test_the_narration_tells_a_story.py",
+      "test_the_new_look_actually_renders.py",
+      "test_the_opening_is_its_own_shot.py",
+      "test_the_payoff_is_a_new_picture.py",
+      "test_the_payoff_lands_in_time_to_read.py",
+      "test_the_picture_is_made_of_the_thing.py",
+      "test_the_picture_is_of_the_subject.py",
+      "test_the_post_card_arrives.py",
+      "test_the_posts_own_picture_not_its_padding.py",
+      "test_the_race_is_not_mostly_black.py",
+      "test_the_real_thing_at_its_real_size.py",
+      "test_the_retell_fits_the_pace.py",
+      "test_the_retro_measures_bespoke.py",
+      "test_the_ring_circles_the_whole_number.py",
+      "test_the_ring_lands_on_the_number.py",
+      "test_the_run_finishes_what_it_started.py",
+      "test_the_same_story_from_another_post_is_a_repeat.py",
+      "test_the_scale_is_on_screen.py",
+      "test_the_scout_reads_footage.py",
+      "test_the_sources_strip_is_one_line.py",
+      "test_the_story_backtest_shows_its_work.py",
+      "test_the_story_critic_sees_the_whole_edit.py",
+      "test_the_stream_around_a_clip_arrives_in_time.py",
+      "test_the_twitch_channel_picks_what_strangers_loved.py",
+      "test_the_video_ends_on_its_picture.py",
+      "test_the_voice_is_a_real_narrator.py",
+      "test_the_voice_is_directed.py",
+      "test_the_voice_reads_words.py",
+      "test_the_week_s_most_watched_moments_are_in_the_pool.py",
+      "test_third_fallback_count.py",
+      "test_third_has_three_judges.py",
+      "test_third_rejections_say_why.py",
+      "test_third_search_demand.py",
+      "test_third_series_labels.py",
+      "test_third_story_is_findable_and_recorded.py",
+      "test_third_streamer_prior.py",
+      "test_tiktok_channels.py",
+      "test_tiktok_site.py",
+      "test_topic_video_cache.py",
+      "test_trending_analytics_keeps_format.py",
+      "test_trending_is_readable.py",
+      "test_twitch_channel_health_check.py",
+      "test_twitch_roster_scout.py",
+      "test_two_videos_a_day_never_again.py",
+      "test_upload_metadata.py",
+      "test_uploaders.py",
+      "test_video_qa.py",
+      "test_vision_layout.py",
+      "test_vod_arcs.py",
+      "test_we_can_read_what_viewers_say.py",
+      "test_what_is_worn_wraps_the_body.py",
+      "test_what_keeps_flopping_is_dropped.py",
+      "test_what_the_judge_named_on_run_457.py",
+      "test_what_the_judge_named_on_run_461.py",
+      "test_what_works.py",
+      "test_workflow_actions_are_pinned.py",
+      "test_youtube_duplicates.py"
+    ],
+    "open_ticket_docs": [
+      "MEDIA_ACQUISITION.md",
+      "ENGINE_REGISTRY.md"
+    ]
+  },
+  "channel_contract": {
+    "registry_revision": 11,
+    "registry_sha256": "b468375d719c14f65e15140eeb82d1f6d94bee23867b1db51dc37e263d34fad3",
+    "channels": {
+      "explainer": {
+        "target_count": 0,
+        "target_mix": {},
+        "retired": [
+          "data_story"
+        ]
+      },
+      "third": {
+        "target_count": 6,
+        "target_mix": {
+          "clip": 6
+        },
+        "retired": []
+      },
+      "trending": {
+        "target_count": 6,
+        "target_mix": {
+          "sports_moment": 6
+        },
+        "retired": [
+          "graph_race",
+          "reddit_story",
+          "text_card"
+        ]
+      }
+    },
+    "note": "Proposals are judged against THIS ruling. A change to the mix is a change to what the numbers mean \u2014 compare revisions before comparing performance."
+  },
+  "your_job": "retro/README.md"
+}
