@@ -616,7 +616,7 @@ def shot4():
     LK.box("mud clod moss", (0, 0, 0.03), (0.18, 0.21, 0.014), FX.ph_mat("rocky_terrain_02", scale=2.5, tint="#9C9A62", name="clod moss", bump=1.2), bev=0.005, parent=slab)
     slab.rotation_euler = (0, 0, yc)
     rest = Vector((job.x, job.y, top + 0.055))
-    s.handle(slab, [(0.0, rest), (0.12, rest), (0.32, (0.75, 0.6, -0.12))], side="R", both=False, back=1.4)
+    s.handle(slab, [(0.0, rest), (0.12, rest), (0.32, (0.8, 0.85, -0.12))], side="R", both=False, back=1.8)
     s.sc.frame_set(D._F(s.T(0.32))); bpy.context.view_layer.update()
     p0 = slab.matrix_world.translation.copy()
     over = rc + rt * 0.42 + fh * 0.1; over.z = top + 0.16
