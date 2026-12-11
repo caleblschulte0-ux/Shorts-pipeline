@@ -29,6 +29,15 @@
     {
       "step": "mailbox_round_2",
       "result": "0 reviews; newest 20 ask keys reused; top 10 rewrite answers reused; no unanswered capped mailbox task remained."
+    },
+    {
+      "step": "post_worker_mailbox_round",
+      "result": "Claim workflow success filed follow-up revisions; 10 capped rewrite requests were answered and read back."
+    },
+    {
+      "step": "third_retry_progress",
+      "workflow_run_id": 48780852885,
+      "result": "Worker remains pending, but posted log advanced to 4 of 6 verified URLs."
     }
   ],
   "channels": {
@@ -41,12 +50,13 @@
     },
     "third": {
       "required": 6,
-      "verified_posted": 3,
-      "pending": 3,
+      "verified_posted": 4,
+      "pending": 2,
       "verified_urls": [
         "https://youtube.com/shorts/23am5DA0auc",
         "https://youtube.com/shorts/-G8c7dBJXnQ",
-        "https://youtube.com/shorts/b72dXZQ-Ebw"
+        "https://youtube.com/shorts/b72dXZQ-Ebw",
+        "https://youtube.com/shorts/ImSjiPJsjiI"
       ]
     },
     "trending": {
@@ -75,10 +85,11 @@
       "skipped_reason": "The capped newest 20 keys were already present in valid answer files."
     },
     "rewrites": {
-      "index_open": 90,
-      "answered_new": 10,
+      "index_open": 88,
+      "answered_new": 20,
       "second_round_reused": 10,
-      "remaining_outside_cap": 80
+      "remaining_outside_cap": 78,
+      "post_worker_round_answered": 10
     }
   },
   "commits": {
@@ -93,7 +104,17 @@
       "df1800fe3b018f2c324547ef71e8a9a4b395d771",
       "1410e884d72b2b0ac8537a6d69155af3336e8125",
       "3b09c2407110fe5bb2def4a5ddd76f7b6a9307e4",
-      "2bf517379bc1685059bd0fa1be66259009cec1a3"
+      "2bf517379bc1685059bd0fa1be66259009cec1a3",
+      "95edcc42b3bd6fdd01b1e09ffb7ac03940b700b5",
+      "cfe534612ae64167ff15bfcd57c9c876709173d4",
+      "1cd7578b66428fbb5da4f2d2ac3514fb2e7ae375",
+      "285a2c9c43eca6d8f72919d477f916634d48c185",
+      "7f0fb95ee554948237fe389631269d3c9b810251",
+      "db09aefdc09b6d44fddd366b17600c09589af5ff",
+      "43a2eaaa74d8626b9239ddcc6d09a7a436add243",
+      "835dfb043c5f729abcdb09b9a259248e4b8f8a97",
+      "45b370cabf5f1761b4eda108a1caecd916ec0725",
+      "cd546eb8bf6f20c185b46966f2673b957dbbf762"
     ],
     "response": "fbb8368def1493b19000ab8a708c50e9712ea77b",
     "done": "fbef3c4a34c6a76758c4840e559f742b698ef6e0"
@@ -112,12 +133,12 @@
     "transient_workers_left_enabled": true
   },
   "remaining_shortfall": {
-    "third": 3,
+    "third": 2,
     "trending": 0,
     "explainer": 0,
-    "total": 3
+    "total": 2
   },
   "retryable": true,
   "day_closed": false,
-  "recorded_at": "2026-12-11T12:18:58.641Z"
+  "recorded_at": "2026-12-11T12:21:55.257Z"
 }
