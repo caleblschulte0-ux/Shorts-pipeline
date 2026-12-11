@@ -5,452 +5,19 @@
  "dry_run": false,
  "slots": [
   {
-   "sub": "soccer",
-   "who": "Kylian Mbapp\u00e9",
-   "why": "Mbapp\u00e9 calmly shrugs off missing the Ballon d'Or and says he'll go for the next one, in English with Micah Richards.",
-   "post_title": "Mbapp\u00e9 responding to Micah about missing the Ballon d'Or: \"Harry Kane deserved it, I deserved it, Lamine deserved it. It's okay, it was close. I will go for the next one\"",
-   "upvotes": 6980,
-   "url": "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the",
-   "title": "Kylian Mbapp\u00e9 Admits He Was Sad The Night After Missing The Ballon d'Or \ud83e\udd40",
-   "hook": "Mbapp\u00e9 on missing the Ballon d'Or \ud83e\udd40",
-   "ledger": {
-    "moves": [
-     "zoom@17.67"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 7.64,
-       "reason": "the framer: Mbapp\u00e9 (cols 3-4) is the speaker, with Thierry Henry beside him in cols 4-5. The crop keeps both faces whole and leaves out the host and the other pundits.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 7.64,
-       "t1": 22.03,
-       "reason": "the framer: Close-up of Mbapp\u00e9 talking. His whole face is in cols 3-5 and the CBS mic is in cols 4-5.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.115,
-      0.114,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.0,
-       0.792
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Ballon d'Or 2025 ceremony@1.2",
-     "Harry Kane@7.71",
-     "Kylian Mbapp\u00e9@17.63"
-    ],
-    "cut_in_s": 11.5,
-    "shown": [
-     "The Ballon d'Or trophy@10.67"
-    ],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 61,
-     "reason": "showrunner BLOCK: The Mbapp\u00e9 answer only lands in the last 9 seconds. The hook and the first half are unrelated old match B-roll, so a stranger never sees the person the line is about."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The Mbapp\u00e9 answer only lands in the last 9 seconds. The hook and the first half are unrelated old match B-roll, so a stranger never sees the person the line is about.",
-    "score": 61
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The Mbapp\u00e9 answer only lands in the last 9 seconds. The hook and the first half are unrelated old match B-roll, so a stranger never sees the person the line is about."
-  },
-  {
    "sub": "nba",
-   "who": "Klay Thompson",
-   "why": "Klay says Ray Allen's Instagram post meant more to him than any trophy.",
-   "post_title": "Klay on best message he's received after becoming 3rd in 3PMs: \"Ray's IG post...it was like better than any trophy or any individual accomplishment I could ever have had bc when you get respect from y",
-   "upvotes": 689,
-   "url": "https://streamable.com/4d2klq",
-   "topic": "https://www.reddit.com/r/nba/comments/1yd0c9c/klay_on_best_message_hes_received_after_becoming",
-   "skipped": "same story (brain): repeats 'Klay Thompson Passes Ray Allen And Admits He Was Shaking Before It' (2026-12-07, https://youtube.com/shorts/TgizsBFlPbA)"
-  },
-  {
-   "sub": "nba",
-   "who": "Dejounte Murray",
-   "why": "Murray gets emotional saying the character rumors hurt him and his whole family.",
-   "post_title": "Dejounte Murray on the rumors about his bad character: \"I ain't gonna lie to you guys. Man, that hurt me. That hurt me, that hurt my whole family, because people couldn't even speak out on my behalf\u2026 ",
-   "upvotes": 1502,
-   "url": "https://streamable.com/znveqh",
-   "topic": "https://www.reddit.com/r/nba/comments/1ydrq7b/dejounte_murray_on_the_rumors_about_his_bad",
-   "title": "Dejounte Murray Says Rumors Of A Bad Character Hurt His Whole Family",
-   "hook": "Dejounte on the rumors that hurt \ud83e\udd40",
+   "who": "Giannis Antetokounmpo",
+   "why": "Giannis takes a straight-faced jab at Kenny Atkinson and the Cavs' analytics group after a 50-point blowout.",
+   "post_title": "Giannis throws a jab at Kenny Atkinson after beating the Cavs by 50: \u201cA win is a win. Doesn't matter if you win by two or by 50. You know, probably the analytics group had a field day today\u201d",
+   "upvotes": 672,
+   "url": "https://streamable.com/nqs5cx",
+   "topic": "https://www.reddit.com/r/nba/comments/1yi39mm/giannis_throws_a_jab_at_kenny_atkinson_after",
+   "title": "Giannis Antetokounmpo: Giannis Takes A Shot At His Old Coach After A 50-Point Blowout",
+   "hook": "Giannis jabs Kenny Atkinson after the blowout \ud83d\ude33",
    "ledger": {
     "moves": [
-     "sad@13.49(silent)"
+     "zoom@9.6"
     ],
-    "mood": "sad",
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 36.62,
-       "reason": "the framer: Dejounte, the speaker, with his face, towel and shoulders in columns 3-5. Columns 0-2 hold reporters and column 9 holds a blurry foreground blob.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.0,
-       0.653
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Dejounte Murray@6.85",
-     "New Orleans Pelicans@24.57",
-     "Dejounte Murray@33.29"
-    ],
-    "cut_in_s": 9.02,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 83
-   },
-   "video_url": "https://youtube.com/shorts/8ARdgULpqGo",
-   "ok": true,
-   "publish_at": "2026-12-11T14:00:00Z",
-   "seconds": 363,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-dejounte-murray-says-rumors-of-a-bad-character-h-26c189d3",
-    "tiktok": "queued for 2026-12-11T14:00:00Z"
-   }
-  },
-  {
-   "sub": "nba",
-   "who": "LeBron James",
-   "why": "LeBron and the Sixers bench can't believe a shoe-popping move, and the reactions are priceless.",
-   "post_title": "Lebron and Sixers bench can't believe Jalen Johnson knocked Jalen Walker out of his shoes",
-   "upvotes": 1388,
-   "url": "https://streamable.com/cu2szs",
-   "topic": "https://www.reddit.com/r/nba/comments/1ydtnd4/lebron_and_sixers_bench_cant_believe_jalen",
-   "title": "Lebron James: Jalen Johnson Knocks Jalen Walker Out Of Both Shoes And LeBron's Bench Loses It",
-   "hook": "Walker loses both shoes \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "zoom@9.0"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false
-   },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The shoes coming off is real and lands, but the promised LeBron and bench reaction never appears, and this is a re-upload of another edit with its junk auto-captions burned in under our line."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The shoes coming off is real and lands, but the promised LeBron and bench reaction never appears, and this is a re-upload of another edit with its junk auto-captions burned in under our line.",
-    "score": 66
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The shoes coming off is real and lands, but the promised LeBron and bench reaction never appears, and this is a re-upload of another edit with its junk auto-captions burned in under our line."
-  },
-  {
-   "sub": "soccer",
-   "who": "Mauricio Pochettino",
-   "why": "Pochettino jokes with reporters about his new Premier League style haircut.",
-   "post_title": "\"Before it was USA, and now it\u2019s Premier League style.\" Mauricio Pochettino joked with reporters about his new hairstyle.",
-   "upvotes": 1285,
-   "url": "https://www.reddit.com/r/soccer/comments/1yftiy5/before_it_was_usa_and_now_its_premier_league/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yftiy5/before_it_was_usa_and_now_its_premier_league",
-   "title": "Mauricio Pochettino Jokes About His New Hairstyle: 'Now It's Premier League Style'",
-   "hook": "Pochettino explains his new hairstyle \ud83d\ude02",
-   "ledger": {
-    "moves": [
-     "zoom@13.6"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 10.13,
-       "reason": "the framer: Pochettino's face and navy top are at the center-right, columns 4-6, partly behind a foreground head. Columns 4-6 keep his face.",
-       "crop": [
-        404,
-        720,
-        502,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 10.13,
-       "t1": 17.27,
-       "reason": "the framer: Pochettino is gesturing and looking down, with his head and torso in columns 4-7. The blurred head in columns 0-3 is left out.",
-       "crop": [
-        540,
-        720,
-        498,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.014,
-       0.622
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [
-     "Pochettino's new hairstyle@13.58"
-    ],
-    "music": [],
-    "own_captions": false,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The press-conference joke is a good moment, but a 5-second TNT cutaway in the middle crops Pochettino half out of frame and drops our line. The haircut payoff ('Premier League style') arrives only in the last second."
-    },
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The joke is never delivered on screen: the crop drifts onto reporters' heads and an empty backdrop, and the punchline caption is garbled to 'IT'S KEITH NOW.'"
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The joke is never delivered on screen: the crop drifts onto reporters' heads and an empty backdrop, and the punchline caption is garbled to 'IT'S KEITH NOW.'",
-    "score": 66
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The joke is never delivered on screen: the crop drifts onto reporters' heads and an empty backdrop, and the punchline caption is garbled to 'IT'S KEITH NOW.'"
-  },
-  {
-   "sub": "nfl",
-   "who": "DK Metcalf",
-   "why": "Metcalf dodges the question about Mason Rudolph with a deadpan line.",
-   "post_title": "[Highlight] DK Metcalf asked about having Mason Rudolph as his QB: I ain\u2019t no QB coach so I\u2019m gonna go out there and run my routes",
-   "upvotes": 354,
-   "url": "https://www.reddit.com/r/nfl/comments/1yco5qr/highlight_dk_metcalf_asked_about_having_mason/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yco5qr/highlight_dk_metcalf_asked_about_having_mason",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "nba",
-   "who": "Kevin Durant",
-   "why": "Turkish broadcasters crown Durant the best passer in the NBA after he asked for English subtitles.",
-   "post_title": "The Turkish broadcasters whom Kevin Durant asked to add English subtitles -which they included in their latest video - jokingly agreed that he is the greatest passer in the NBA after receiving a huge ",
-   "upvotes": 869,
-   "url": "https://streamable.com/rxxvi5",
-   "topic": "https://www.reddit.com/r/nba/comments/1yczo1j/the_turkish_broadcasters_whom_kevin_durant_asked",
-   "skipped": "same story (brain): repeats 'Kevin Durant Spots A Commentator From Istanbul And Says He Watches His Show' (2026-12-04, https://youtube.com/shorts/eG-H_chRecc)"
-  },
-  {
-   "sub": "nfl",
-   "who": "Myles Garrett",
-   "why": "Mic'd-up players gush about how much they respect Myles Garrett.",
-   "post_title": "[Mic\u2019d Up] George Karlaftis and Nohl Williams have immense respect for Myles Garrett",
-   "upvotes": 133,
-   "url": "https://www.reddit.com/r/nfl/comments/1ycuf3a/micd_up_george_karlaftis_and_nohl_williams_have/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ycuf3a/micd_up_george_karlaftis_and_nohl_williams_have",
-   "title": "Myles Garrett Gets Nothing But Respect From Two Browns Teammates Mic'd Up",
-   "hook": "Everyone wants to dap up Myles Garrett",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "MMA",
-   "who": "Josh Hokit",
-   "why": "Hokit offers Alex Pereira a peace deal after their feud.",
-   "post_title": "Josh Hokit agrees to a peace deal with Alex Pereira: \u201cThere's a time for love, there's a time for hate, there's a time for peace, there's a time for war. Yeah, we could have some peace right now. He h",
-   "upvotes": 207,
-   "url": "https://x.com/DovySimuMMA/status/2128987840440938702?a=jt0jFRmqKTfbYwr8nyE&s=19",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yd3dzc/josh_hokit_agrees_to_a_peace_deal_with_alex",
-   "title": "Josh Hokit Offers Alex Pereira Peace, But Only Until The Contract Is Signed",
-   "hook": "Hokit offers Pereira peace, for now",
-   "ledger": {
-    "moves": [
-     "whoa@20.35"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "closeup",
-     "reason": "one large persistent face \u2014 the face is the content",
-     "shots": [
-      {
-       "mode": "closeup",
-       "reason": "one large persistent face \u2014 the face is the content"
-      }
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.158,
-       0.967
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Alex Pereira@12.51"
-    ],
-    "cut_in_s": 8.86,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The Hokit peace-then-threat selfie is the real moment, but the cut opens on a tilted screenshot of a post and splices an unrelated soccer clip in before the end."
-    },
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The selfie moment is real and on-topic, but the cut is a repost of a repost: a cropped quote card in the hook and letterboxed B-roll waste the frame, and the 'rob him later' turn is never shown landing."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The selfie moment is real and on-topic, but the cut is a repost of a repost: a cropped quote card in the hook and letterboxed B-roll waste the frame, and the 'rob him later' turn is never shown landing.",
-    "score": 66
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The selfie moment is real and on-topic, but the cut is a repost of a repost: a cropped quote card in the hook and letterboxed B-roll waste the frame, and the 'rob him later' turn is never shown landing."
-  },
-  {
-   "sub": "soccer",
-   "who": "Jose Mourinho",
-   "why": "Mourinho reminds everyone of Chelsea 6-0 Arsenal on Wenger's 1000th game.",
-   "post_title": "Jose Mourinho: \u201cRemember Arsene Wenger's 1000th game at Arsenal: Chelsea 6-0 Arsenal\u201d",
-   "upvotes": 4667,
-   "url": "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game",
-   "skipped": "not English (English p=0.20, 25% English words)"
-  },
-  {
-   "sub": "nfl",
-   "who": "Patrick Mahomes",
-   "why": "Herbstreit praises Mahomes for a 26-yard arm punt after an interception.",
-   "post_title": "[Highlight] Mahomes throws a pick and Kirk Herbstreit gives him props for 26 yard arm punt from his own 45.",
-   "upvotes": 709,
-   "url": "https://www.reddit.com/r/nfl/comments/1ycmmar/highlight_mahomes_throws_a_pick_and_kirk/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ycmmar/highlight_mahomes_throws_a_pick_and_kirk",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "baseball",
-   "who": "Jurickson Profar",
-   "why": "Benches clear after a shortstop takes exception to Profar's slide.",
-   "post_title": "[Talkin\u2019 Baseball] Benches clear in Venezuela after the shortstop takes exception to Jurickson Profar's slide into second base",
-   "upvotes": 243,
-   "url": "https://www.reddit.com/r/baseball/comments/1ycht9h/talkin_baseball_benches_clear_in_venezuela_after/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1ycht9h/talkin_baseball_benches_clear_in_venezuela_after",
-   "skipped": "not English (English p=0.01, 43% English words)"
-  },
-  {
-   "sub": "CFB",
-   "who": "Kirby Smart",
-   "why": "Smart gets emotional saying goodbye to the SEC title game and thanks Spurrier, Richt and Saban.",
-   "post_title": "[Zach Klein] Bulldogs head coach Kirby Smart\u2026 With an emotional goodbye to the SEC championship game\u2026 Thanks those before him\u2026 Steve Spurrier\u2026 Mark Richt\u2026 And Nick Saban \u201cSpurrier would tell me \u2018Kirby",
-   "upvotes": 714,
-   "url": "https://x.com/zachkleinwsb/status/2129394120779026922?a=8Fo6kkKSmQgqnPhVRg0&s=46",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ydyqos/zach_klein_bulldogs_head_coach_kirby_smart_with",
-   "title": "Kirby Smart Gets Emotional Honoring Spurrier, Richt And Saban In His SEC Goodbye",
-   "hook": "Kirby Smart says goodbye to the SEC title game \ud83e\udd40",
-   "ledger": {
-    "moves": [],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
@@ -459,12 +26,12 @@
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 25.59,
-       "reason": "the framer: Kirby Smart's whole face, visor and shoulders are in columns 3-6, with the SEC mic in front of him.",
+       "t1": 15.73,
+       "reason": "the framer: Giannis's whole head and face, in profile, are in columns 3-7. His hair starts at about column 3.8 and his nose and mouth reach about column 7.2.",
        "crop": [
         540,
         720,
-        370,
+        250,
         0
        ]
       }
@@ -481,9 +48,99 @@
     },
     "outro": null,
     "cut_in": [
-     "Steve Spurrier@2.64"
+     "Giannis Antetokounmpo@2.32",
+     "Kenny Atkinson@9.38"
     ],
-    "cut_in_s": 4.0,
+    "cut_in_s": 11.76,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The jab never lands: the cut ends mid-sentence at 'BUT FOR' before the analytics line, and the b-roll is from a Bucks-OKC game, not the Cavs blowout.",
+    "score": 58
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The jab never lands: the cut ends mid-sentence at 'BUT FOR' before the analytics line, and the b-roll is from a Bucks-OKC game, not the Cavs blowout."
+  },
+  {
+   "sub": "nfl",
+   "who": "Ja'Marr Chase",
+   "why": "Chase, who once refused to say Mahomes' name, now calls him one of the best, and we can show the old feud.",
+   "post_title": "[Highlight] A few years ago, Ja'Marr Chase famously refused to say Patrick Mahomes' name. It appears Chase has since let that go: \"It is what it is. He is one of the best in the league. You have to re",
+   "upvotes": 523,
+   "url": "https://www.reddit.com/r/nfl/comments/1yhvkm1/highlight_a_few_years_ago_jamarr_chase_famously/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yhvkm1/highlight_a_few_years_ago_jamarr_chase_famously",
+   "title": "Ja'Marr Chase Says He Has Let Go Of Refusing To Say Mahomes' Name",
+   "hook": "Chase explains why he stopped the trash talk",
+   "ledger": {
+    "moves": [
+     "zoom@12.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.0,
+       "reason": "the framer: Chase's whole face and beanie sit in columns 5-7, with his shoulders in 4 and 7.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.0,
+       "t1": 12.73,
+       "reason": "the framer: Chase's face, beanie and the hand at his chin sit in columns 5-7.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.73,
+       "t1": 21.93,
+       "reason": "the framer: Chase's head and beanie, with his hand over his face, sit in columns 5-7.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.088,
+       0.649
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Ja'Marr Chase@6.62",
+     "Patrick Mahomes@14.98"
+    ],
+    "cut_in_s": 14.23,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -491,114 +148,329 @@
    },
    "repairs": [
     {
-     "score": 70,
-     "reason": "showrunner BLOCK: This is the right person and a real moment, but it plays as an undifferentiated talking-head press-conference clip: the opening has no hook, the emotional or funny peak is never put forward, and the captions collide with the mic logos."
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
     }
    ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: This is the right person and a real moment, but it plays as an undifferentiated talking-head press-conference clip: the opening has no hook, the emotional or funny peak is never put forward, and the captions collide with the mic logos.",
-    "score": 70
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: This is the right person and a real moment, but it plays as an undifferentiated talking-head press-conference clip: the opening has no hook, the emotional or funny peak is never put forward, and the captions collide with the mic logos."
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
   },
   {
-   "sub": "MMA",
-   "who": "Conor McGregor",
-   "why": "Conor's high-pitched laugh when Helwani calls him 'a good catch' in their first-ever conversation.",
-   "post_title": "On Conor McGregor's first conversation with Ariel Helwani in 2013, Ariel says that \"You seem like a good catch.\" Conor reacts with a high-pitched laugh.",
-   "upvotes": 73,
-   "url": "https://www.youtube.com/watch?v=Ka_av2atuls",
-   "topic": "https://www.reddit.com/r/MMA/comments/1ydaoad/on_conor_mcgregors_first_conversation_with_ariel",
-   "title": "Conor McGregor's Reaction To Ariel Helwani Calling Him A \"Good Catch\" in 2013",
-   "hook": "Conor's reaction to Ariel calling him a good catch \ud83d\udc80",
+   "sub": "nba",
+   "who": "Blake Griffin",
+   "why": "Griffin says he knew it was time to retire after seeing Wembanyama highlights and called his agent.",
+   "post_title": "Blake Griffin reveals that he knew it was time for him to RETIRE after seeing Wembanyama before the draft \"I saw Wemby highlights of him before he got drafted and I called my agent and I was like, 'Ye",
+   "upvotes": 245,
+   "url": "https://streamable.com/682tyd",
+   "topic": "https://www.reddit.com/r/nba/comments/1yi3lt1/blake_griffin_reveals_that_he_knew_it_was_time",
+   "title": "Blake Griffin Saw Wembanyama Highlights And Called His Agent",
+   "hook": "Blake saw Wemby and called his agent \ud83d\ude33",
    "ledger": {
     "moves": [
-     "whoa@10.68"
+     "whoa@18.78"
     ],
     "mood": null,
     "shot_plan": {
      "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
+     "reason": "4 camera shot(s), each framed by a look at it",
      "shots": [
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 18.69,
-       "reason": "the framer: Conor McGregor's face on the video-call TV screen (cols 5-7); he is the one reacting, so the host on the left is left out",
+       "t1": 9.85,
+       "reason": "the framer: Blake Griffin close-up, face at cols 4-5 and torso in cardigan, set backdrop either side left out",
        "crop": [
-        198,
-        352,
-        316,
+        570,
+        1014,
+        254,
         0
        ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.85,
+       "t1": 11.55,
+       "reason": "the framer: Wide studio shot with Blake at cols 1-3 and Pat McAfee at cols 6-8, too far apart to crop (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 11.55,
+       "t1": 18.86,
+       "reason": "the framer: Blake talking in close-up, whole face at cols 4.5-6 with the mic edge",
+       "crop": [
+        570,
+        1014,
+        308,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 18.86,
+       "t1": 21.27,
+       "reason": "the framer: Wide studio shot with Blake laughing at cols 1-3 and Pat McAfee at cols 6-8, too far apart to crop (whole frame)",
+       "crop": null
       }
      ],
      "subtitle_spans": [
-      0.481,
-      0.303,
-      0.472,
-      0.269,
-      0.316
+      0.0,
+      0.0,
+      0.071,
+      0.0,
+      0.0
      ],
-     "n_subjects": 1,
+     "n_subjects": 2,
      "face_bands": [
       [
-       0.032,
-       0.407
+       0.0,
+       0.343
+      ],
+      [
+       0.0,
+       0.33
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "Conor McGregor@11.82"
+     "Blake Griffin@5.16",
+     "Victor Wembanyama@12.16"
     ],
-    "cut_in_s": 2.2,
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The clip has a strong premise and real footage of Blake, but our text sits on the broadcast's own TV graphic, and the ending cuts to a tiny letterboxed wide shot just as the punchline lands."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 79
+   },
+   "video_url": "https://youtube.com/shorts/mGMfUgDfU58",
+   "ok": true,
+   "publish_at": "2026-12-11T16:30:00Z",
+   "seconds": 1063,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-blake-griffin-saw-wembanyama-highlights-and-call-c5f8c1c7",
+    "tiktok": "queued for 2026-12-11T16:30:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Ted Williams",
+   "why": "Ted Williams watches a teenage Mike Piazza take batting practice, and we can show what Piazza became.",
+   "post_title": "Ted Williams watching Mike Piazza take batting practice as a teenager",
+   "upvotes": 1425,
+   "url": "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting",
+   "title": "Ted Williams Watches Teenage Mike Piazza Hit And Can't Believe It",
+   "hook": "Ted Williams sees teen Piazza hit \ud83d\udc40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.53,
+       "reason": "the framer: Two men stand side by side: the hatted man in columns 2-3 and the speaker in the tan jacket in columns 5-8. Together they run wider than a tall crop, so the shot stays uncropped. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        270,
+        480,
+        438,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.53,
+       "t1": 9.13,
+       "reason": "the framer: The teen batter, seen through the cage netting, stands in columns 5-6 with the bat reaching into column 7.",
+       "crop": [
+        360,
+        480,
+        284,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.13,
+       "t1": 11.6,
+       "reason": "the framer: The batter swings in columns 6-8 with the bat running out to column 8. Column 5 is a pole and adds nothing.",
+       "crop": [
+        360,
+        480,
+        362,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.6,
+       "t1": 19.13,
+       "reason": "the framer: The small blurry batter with his bat is in columns 5-7.",
+       "crop": [
+        360,
+        480,
+        284,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.13,
+       "t1": 23.23,
+       "reason": "the framer: The man in the orange jacket, with his head and face in columns 3-4 and his body in columns 2-4.",
+       "crop": [
+        360,
+        480,
+        130,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.03,
+       0.539
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": true
+    "talking": false
    },
+   "repairs": [
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK: A genuine legend-meets-teen moment, but the blurry VHS, a smeared first frame, garbled auto-captions and an ending on Ted's shoulder keep it from landing."
+    }
+   ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.04s of 18.67s (~2.0s frozen)",
-    "score": 9
+    "reason": "showrunner BLOCK: A genuine legend-meets-teen moment, but the blurry VHS, a smeared first frame, garbled auto-captions and an ending on Ted's shoulder keep it from landing.",
+    "score": 61
    },
-   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.04s of 18.67s (~2.0s frozen)"
+   "skipped": "showrunner_block: showrunner BLOCK: A genuine legend-meets-teen moment, but the blurry VHS, a smeared first frame, garbled auto-captions and an ending on Ted's shoulder keep it from landing."
   },
   {
-   "sub": "CollegeBasketball",
-   "who": "Dallas Mavericks",
-   "why": "Players react to being handed their own faces photoshopped into cursed college uniforms to sign.",
-   "post_title": "The Dallas Mavericks social media team attempt to get their players to sign pictures of themselves photoshopped in cursed college uniforms",
-   "upvotes": 142,
-   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1yhugl4/the_dallas_mavericks_social_media_team_attempt_to/",
-   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yhugl4/the_dallas_mavericks_social_media_team_attempt_to",
-   "skipped": "download failed"
-  },
-  {
-   "sub": "soccer",
-   "who": "Okan Buruk",
-   "why": "A coach's over-the-top theatrical fall on the touchline sets off the whole stadium.",
-   "post_title": "Okan Buruk Fallon d'Floor vs AEK Athens",
-   "upvotes": 10183,
-   "url": "https://www.reddit.com/r/soccer/comments/1yg9mqd/okan_buruk_fallon_dfloor_vs_aek_athens/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yg9mqd/okan_buruk_fallon_dfloor_vs_aek_athens",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "MMA",
-   "who": "Charles Oliveira",
-   "why": "Oliveira pushes back on critics who say he violated the spirit of BMF.",
-   "post_title": "Charles Oliveira on critics who say he \"violated the spirit\" of BMF \u2014 \"That's not what the BMF is about. If they wanted two guys to go in there, point to the ground and have an insane brawl, they got ",
-   "upvotes": 1,
-   "url": "https://streamable.com/ti7c8o",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yd3xhs/charles_oliveira_on_critics_who_say_he_violated",
-   "title": "Charles Oliveira Fires Back At Critics Who Say He Ruined The BMF Fight",
-   "hook": "Oliveira answers the BMF critics",
+   "sub": "nfl",
+   "who": "Boomer Esiason",
+   "why": "A household-name NFL voice fires back at Kayvon Thibodeaux on camera.",
+   "post_title": "[Highlight] Boomer Esiason responds to Kayvon Thibodeaux",
+   "upvotes": 734,
+   "url": "https://www.reddit.com/r/nfl/comments/1yhgjdg/highlight_boomer_esiason_responds_to_kayvon/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yhgjdg/highlight_boomer_esiason_responds_to_kayvon",
+   "title": "Boomer Esiason Fires Back At Kayvon Thibodeaux: 'I've Spoken To Him Face-To-Face'",
+   "hook": "Boomer answers Kayvon's rant \ud83c\udf7f",
    "ledger": {
     "moves": [
-     "zoom@18.8"
+     "zoom@21.06"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.853,
+      0.853,
+      0.842,
+      0.825,
+      0.854
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Boomer Esiason@8.36",
+     "Boomer and Gio WFAN radio show@24.36",
+     "Kayvon Thibodeaux@29.42"
+    ],
+    "cut_in_s": 15.96,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Courtland Sutton",
+   "why": "Sutton explains why his teammates voted him captain after a zero-catch game.",
+   "post_title": "[Highlight] Courtland Sutton after zero target performance vs. Miami: \"Those guys in the locker room voted me to be a captain and it wasn\u2019t just for me to go out there and catch passes. It\u2019s the day-t",
+   "upvotes": 1919,
+   "url": "https://www.reddit.com/r/nfl/comments/1yhqyj7/highlight_courtland_sutton_after_zero_target/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yhqyj7/highlight_courtland_sutton_after_zero_target",
+   "title": "Courtland Sutton Won't Pitch A Fit After Getting Zero Targets",
+   "hook": "Sutton got zero targets and stayed cool",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Courtland Sutton@2.27",
+     "Denver Broncos@13.09"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "baseball",
+   "who": "Amir Garrett",
+   "why": "A pitcher throws batting practice to his wife during the lockout and the whole thing goes sideways.",
+   "post_title": "Amir Garrett stays sharp in lockout by throwing BP to his wife. Nothing goes wrong at all",
+   "upvotes": 4262,
+   "url": "https://www.reddit.com/r/baseball/comments/1ygq32v/amir_garrett_stays_sharp_in_lockout_by_throwing/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ygq32v/amir_garrett_stays_sharp_in_lockout_by_throwing",
+   "title": "Amir Garrett Throws Live BP At His Wife During The Lockout And It Gets Wild",
+   "hook": "Amir Garrett throws BP to his wife \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "zoom@27.03",
+     "whoa@46.83"
     ],
     "mood": null,
     "shot_plan": {
@@ -608,42 +480,220 @@
      "n_subjects": 0
     },
     "outro": null,
-    "cut_in": [
-     "Charles Oliveira@5.06",
-     "UFC brawl@14.7"
-    ],
-    "cut_in_s": 11.84,
+    "cut_in": [],
+    "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": true,
-    "talking": true
+    "own_captions": false,
+    "talking": false
    },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "repairs": [
+    {
+     "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 75
+   },
+   "video_url": "https://youtube.com/shorts/we2sHO-lXOk",
+   "ok": true,
+   "publish_at": "2026-12-11T19:00:00Z",
+   "seconds": 681,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-amir-garrett-throws-live-bp-at-his-wife-during-t-d2477adb",
+    "tiktok": "queued for 2026-12-11T19:00:00Z"
+   }
   },
   {
-   "sub": "sports",
-   "who": "New England Patriots",
-   "why": "Fans and players erupt as the Patriots stop Buffalo on 4th and goal to seal the win.",
-   "post_title": "The New England Patriots get the stop on 4th and goal to seal the victory over the Buffalo Bills",
-   "upvotes": 4207,
-   "url": "https://www.reddit.com/r/sports/comments/1yepejp/the_new_england_patriots_get_the_stop_on_4th_and/",
-   "topic": "https://www.reddit.com/r/sports/comments/1yepejp/the_new_england_patriots_get_the_stop_on_4th_and",
+   "sub": "baseball",
+   "who": "Kyle Farnsworth",
+   "why": "A bench-clearing brawl starts when Farnsworth tackles a player after Carlos Guillen is hit in the helmet.",
+   "post_title": "Tensions finally boil over after Carlos Guillen gets hit in the helmet so Kyle Farnsworth tackles an opponent (2005)",
+   "upvotes": 1091,
+   "url": "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen",
+   "title": "Kyle Farnsworth Charges Off The Bench And Tackles A Player After Carlos Guillen Is Hit",
+   "hook": "Farnsworth tackles him after the helmet shot \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@36.07"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/enXR7cadDCo",
+   "ok": true,
+   "publish_at": "2026-12-11T21:30:00Z",
+   "seconds": 239,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261211-kyle-farnsworth-charges-off-the-bench-and-tackle-59e774c9",
+    "tiktok": "queued for 2026-12-11T21:30:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "MLB mic'd up",
+   "why": "A mic'd-up clip where a player shouts \"Our a** is in the jackpot!\"",
+   "post_title": "MLB can\u2019t lock us out from enjoying this all time mic\u2019d up clip \u201cOur a** is in the jackpot!",
+   "upvotes": 930,
+   "url": "https://www.reddit.com/r/baseball/comments/1yhy8ac/mlb_cant_lock_us_out_from_enjoying_this_all_time/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yhy8ac/mlb_cant_lock_us_out_from_enjoying_this_all_time",
    "skipped": "author: no setup or no payoff in the clip"
   },
   {
-   "sub": "sports",
-   "who": "Kylian Mbapp\u00e9",
-   "why": "Mbapp\u00e9 shakes Konsa out of his shoes on a run to goal, and the defender's reaction is the whole moment.",
-   "post_title": "Mbappe absolutely breaking Konsa\u2019s ankles un his run to goal against Arsenal",
-   "upvotes": 2446,
-   "url": "https://www.reddit.com/r/sports/comments/1yh5bgr/mbappe_absolutely_breaking_konsas_ankles_un_his/",
-   "topic": "https://www.reddit.com/r/sports/comments/1yh5bgr/mbappe_absolutely_breaking_konsas_ankles_un_his",
-   "skipped": "not English (English p=0.01, 51% English words)"
+   "sub": "soccer",
+   "who": "Hansi Flick",
+   "why": "Flick shuts down a GTA 6 question by saying his grandson is better at it than he is.",
+   "post_title": "Hansi Flick when asked about GTA 6: \"C'mon Im 61 years old... My grandson is better than me. I dont use this.\"",
+   "upvotes": 345,
+   "url": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ycpcm7/hansi_flick_when_asked_about_gta_6_cmon_im_61",
+   "title": "Hansi Flick, 61, Says His Grandson Is Better Than Him After GTA 6 Question",
+   "hook": "Hansi Flick gets asked about GTA 6 \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@13.42"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Hansi Flick grandson@12.06"
+    ],
+    "cut_in_s": 2.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Our line sits on top of another creator's GTA VI logo and captions, and the cut opens on silent Catalan before the joke."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Our line sits on top of another creator's GTA VI logo and captions, and the cut opens on silent Catalan before the joke.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Our line sits on top of another creator's GTA VI logo and captions, and the cut opens on silent Catalan before the joke."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "Cousins tells Bryce Young and Devin Lloyd \"we'll see you in the playoffs\" right after the game.",
+   "post_title": "[Highlight] Victorious Vikings QB Kirk Cousins greets Bryce Young and Devin Lloyd after the game: \u201cWe'll see you in the playoffs.\u201d",
+   "upvotes": 587,
+   "url": "https://www.reddit.com/r/nfl/comments/1ygboz3/highlight_victorious_vikings_qb_kirk_cousins/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ygboz3/highlight_victorious_vikings_qb_kirk_cousins",
+   "skipped": "same story (brain): repeats 'Nfl: Kirk Cousins Holds Back Tears After Win, Thanks Lindsey Thiry' (2026-11-16, https://youtube.com/shorts/AT1eszAhZfY)"
+  },
+  {
+   "sub": "nba",
+   "who": "Kenny Atkinson",
+   "why": "A coach asked about a 50-point loss calls his team 'player led', a candid and awkward answer people will react to.",
+   "post_title": "Head coach Kenny Atkinson after 50pt loss: \"we're a player led group\"",
+   "upvotes": 351,
+   "url": "https://streamable.com/5ogt4n",
+   "topic": "https://www.reddit.com/r/nba/comments/1yi387t/head_coach_kenny_atkinson_after_50pt_loss_were_a",
+   "title": "Kenny Atkinson Says Players Have To Talk Among Themselves After 50pt Loss",
+   "hook": "Atkinson after a 50 point loss",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 16.48,
+       "reason": "the framer: Kenny Atkinson's whole face and head sit in columns 3-6, with his shoulders and the microphone below him.",
+       "crop": [
+        540,
+        720,
+        368,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.177,
+      0.177,
+      0.345,
+      0.177,
+      0.345
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Kenny Atkinson Cavaliers@2.67",
+     "Cleveland Cavaliers players@13.09"
+    ],
+    "cut_in_s": 10.06,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The presser itself is a decent moment, but almost half the cut is unrelated b-roll (old Warriors-Cavs Finals, then a tied 23-23 game), and the promised 'player-led group' line never visibly lands."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The coach's quote is the whole story, but almost half the clip is unrelated 2018 Finals and Magic-game footage, and the 'player led group' payoff never lands clearly."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The presser itself is a decent moment, but almost half the cut is unrelated b-roll (old Warriors-Cavs Finals, then a tied 23-23 game), and the promised 'player-led group' line never visibly lands.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The presser itself is a decent moment, but almost half the cut is unrelated b-roll (old Warriors-Cavs Finals, then a tied 23-23 game), and the promised 'player-led group' line never visibly lands."
   }
  ],
- "already_today": 0,
- "pool": 186,
- "already_posted": 13,
- "refused_before": 11,
- "shipped": 1
+ "already_today": 1,
+ "pool": 202,
+ "already_posted": 3,
+ "refused_before": 8,
+ "shipped": 3
 }
