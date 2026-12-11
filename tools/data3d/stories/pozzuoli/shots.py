@@ -232,9 +232,9 @@ def shot1():
     the water, streaming, with two boats on it, and the near one keels over toward him"""
     s = D.Shot(globals(), "pozzuoli_dry_harbour_boats_in_grass")
     s.sky("day", sun_az=60)
-    s.hero(u=0.8, height=0.19, face_v=0.36, cam_h=1.9, yaw=-42)
+    s.hero(u=0.62, height=0.22, face_v=0.6, cam_h=1.15, yaw=-30)
     rt, fh, yc = basis(s)
-    c0 = s.at(0.4, 4.6)
+    c0 = rt * -0.7 + fh * 0.95; c0.z = 0.0                # the slab is under HIM: he stands on the seabed, ankle-deep
     hole = lambda x, y, m=0.0: abs(x - c0.x) < 2.45 + m and abs(y - c0.y) < 1.65 + m
     gz0 = lambda x, y: 0.03 * FX.fbm(x * 0.6, y * 0.6, 3) - 0.04 * max(0.0, (y - 6.0) * 0.3)
     gz = lambda x, y: -0.8 if hole(x, y, 0.05) else gz0(x, y)
@@ -242,15 +242,14 @@ def shot1():
     sea = FX.water(area=(-60, 60, 9.0, 140), z=-0.35, col="#1E4A58", wave=0.5, rough=0.05, drift=(0.2, 0.06), name="harbour sea")
     FX.water(area=(c0.x - 2.6, c0.x + 2.6, c0.y - 1.8, c0.y + 1.8), z=-0.3, col="#1E4A58", wave=0.4, rough=0.05, drift=(0.1, 0.04), name="harbour sea pool")
     near = lambda x, y: math.hypot(x, y) < 0.42 or hole(x, y, 0.3)
+    onme = lambda x, y: math.hypot(x, y) < 0.45
     gr = tussocks(900, (-9, 9, -2, 8.5), gz, avoid=near, seed=3, tint="#8E9A4E", size=(0.12, 0.32), name="harbour long grass")
     # the boats already stranded in the grass, where the water used to float them
-    for k, (u, dp, rl, col) in enumerate(((0.95, 3.4, 16, "#2A5C9A"), (0.12, 2.3, -14, "#2E7A5A"))):
+    for k, (u, dp, rl, col) in enumerate(((1.1, 5.2, 16, "#2A5C9A"), (0.05, 6.0, -14, "#2E7A5A"))):
         q = s.at(u, dp); q.z = gz(q.x, q.y) + 0.02
         b = fishing_boat(f"stranded boat {k}", q, yc + math.radians(20 + 35 * k), col=col, seed=k); b.rotation_euler = (RAD(rl), 0, b.rotation_euler.z)
     # the harbour floor's own clutter: a lifebuoy, a buoy, crates of nets, puddles left by the sea
-    s.model("lifebuoy", u=0.93, depth=2.5, yaw=30, scale=1.0)
-    s.model("wooden_crate_01", u=0.98, depth=4.2, yaw=25, scale=0.9)
-    s.model("wooden_crate_01", u=0.45, depth=2.6, yaw=-15, scale=0.8)
+    s.model("wooden_crate_01", u=1.05, depth=4.4, yaw=25, scale=0.9)
     pud = _mat("harbour puddle", "#5A7A86", rough=0.04)
     rp = random.Random(9)
     for k in range(9):
@@ -258,7 +257,7 @@ def shot1():
         if hole(q.x, q.y, 0.4) or math.hypot(q.x, q.y) < 0.8: continue
         o = K.sph(f"harbour puddle {k}", (q.x, q.y, gz(q.x, q.y) + 0.005), rp.uniform(0.25, 0.6), pud, scale=(1.0, rp.uniform(0.5, 0.9), 0.01), seg=20, ring=6)
         o.rotation_euler = (0, 0, rp.uniform(0, 3))
-    gr2 = tussocks(1400, (-5, 5, -2.5, 4.0), gz, avoid=near, seed=4, tint="#7E8A44", size=(0.12, 0.34), name="harbour near grass")
+    gr2 = tussocks(1400, (-5, 5, -2.5, 4.0), gz, avoid=near, seed=4, tint="#7E8A44", size=(0.08, 0.22), name="harbour near grass")
     # the old port's stone mole and the town stepping up the hill behind it
     rs = random.Random(5); rk = FX.ph_mat("rocky_terrain_02", scale=1.2, tint="#8A8278", name="mole stone", bump=1.4)
     for k in range(34):
@@ -267,16 +266,16 @@ def shot1():
     town_row(s, "port house", -0.1, 1.1, 22.0, 0.2, 9, 11, hill=0.6)
     town_row(s, "hill house", -0.05, 1.05, 30.0, 2.2, 8, 12, hill=1.2)
     # THE seabed: a slab of the harbour floor, under the sea at first, that heaves up out of the water streaming
-    SZ0, SZ1 = -0.85, 0.42
+    SZ0, SZ1 = -0.33, 0.5
     sl = _E("seabed slab", loc=(0, 0, SZ0))
     g = FX.grid("seabed slab mud", c0.x - 2.4, c0.x + 2.4, c0.y - 1.6, c0.y + 1.6, lambda x, y: 0.04 * FX.fbm(x * 0.8, y * 0.8, 9), FX.ph_mat("brown_mud", scale=0.9, tint="#5A5038", name="wet seabed", bump=1.2), step=0.2)
     _P(g, sl); g.location = (0, 0, 0)
-    side = LK.box("seabed slab side", (c0.x, c0.y, -0.62), (4.8, 3.2, 1.24), FX.ph_mat("brown_mud", scale=0.7, tint="#4A4030", name="wet seabed side", bump=1.4), bev=0.02, parent=sl)
-    wg = tussocks(180, (c0.x - 2.2, c0.x + 2.2, c0.y - 1.4, c0.y + 1.4), lambda x, y: 0.0, seed=8, tint="#5E7A3A", size=(0.1, 0.26), name="seabed weed")
+    side = LK.box("seabed slab side", (c0.x, c0.y, -0.62), (4.8, 3.2, 1.24), FX.ph_mat("rock_face", scale=0.45, tint="#8A7A62", name="wet seabed side", bump=2.0), bev=0.02, parent=sl)
+    wg = tussocks(180, (c0.x - 2.2, c0.x + 2.2, c0.y - 1.4, c0.y + 1.4), lambda x, y: 0.0, avoid=onme, seed=8, tint="#5E7A3A", size=(0.1, 0.26), name="seabed weed")
     _P(wg, sl)
     # the slab's own boats: the near one sits on its edge and keels over toward him as the ground lifts it
-    bA = fishing_boat("lifted boat near", Vector((c0.x + 1.1, c0.y - 0.9, 0.02)), yc + RAD(70), col="#2A5C9A", seed=21); _P(bA, sl)
-    bA.location = (c0.x + 1.1, c0.y - 0.9, 0.02)
+    bA = fishing_boat("lifted boat near", Vector((0, 0, 0.02)) + rt * -1.05 + fh * 0.55, yc + RAD(78), col="#2A5C9A", seed=21); _P(bA, sl)
+    bA.location = tuple(Vector((0, 0, 0.02)) + rt * -1.05 + fh * 0.55)
     bB = fishing_boat("lifted boat far", Vector((c0.x - 1.0, c0.y + 0.3, 0.02)), yc + RAD(-20), col="#C88A2A", seed=22); _P(bB, sl)
     bB.location = (c0.x - 1.0, c0.y + 0.3, 0.02)
     # the old quay wall behind the slab does NOT move: the sea's old line is painted bright along it at the water,
@@ -291,13 +290,19 @@ def shot1():
         bpy.ops.mesh.primitive_torus_add(major_segments=24, minor_segments=8, major_radius=0.06, minor_radius=0.012, location=tuple(q), rotation=(RAD(90), 0, 0))
         rg = bpy.context.active_object; rg.name = f"old quay ring {k}"; rg.data.materials.append(_mat("ring iron", "#3A3430", rough=0.5, metal=0.7))
     TR0, TR1 = 0.08, 0.62
-    _key(sl, "location", [(0.0, Vector((0, 0, SZ0))), (TR0, Vector((0, 0, SZ0))), (0.32, Vector((0, 0, -0.3))), (TR1, Vector((0, 0, SZ1))), (1.0, Vector((0, 0, SZ1 + 0.02)))], s)
-    _key(sl, "rotation_euler", [(0.0, Euler((0, 0, 0))), (TR1, Euler((0.03, -0.04, 0))), (1.0, Euler((0.03, -0.04, 0)))], s)
+    def rise(t):
+        u = min(1.0, max(0.0, (t - TR0) / (TR1 - TR0))); u = u * u * (3 - 2 * u)
+        return SZ0 + (SZ1 - SZ0) * u + (0.02 * min(1.0, max(0.0, (t - TR1) / (1 - TR1))) if t > TR1 else 0.0)
+    arm_ = s.data.arm
+    for f in range(1, s.NF + 1):
+        t = (f - 1) / max(1, s.NF - 1)
+        sl.location = (0, 0, rise(t)); sl.keyframe_insert("location", index=2, frame=f)
+        arm_.location.z = rise(t); arm_.keyframe_insert("location", index=2, frame=f)   # the ground lifts HIM with it
     caused(s, sl)
     zA = bA.rotation_euler.z
-    _key(bA, "rotation_euler", [(0.0, Euler((0, 0, zA))), (0.5, Euler((RAD(4), 0, zA))), (0.66, Euler((RAD(-38), 0, zA))), (0.74, Euler((RAD(-33), 0, zA))), (1.0, Euler((RAD(-34), 0, zA)))], s)
+    _key(bA, "rotation_euler", [(0.0, Euler((0, 0, zA))), (0.5, Euler((RAD(3), 0, zA))), (0.7, Euler((RAD(-9), 0, zA))), (1.0, Euler((RAD(-8), 0, zA)))], s)
     zB = bB.rotation_euler.z
-    _key(bB, "rotation_euler", [(0.0, Euler((0, 0, zB))), (0.55, Euler((RAD(-3), 0, zB))), (0.8, Euler((RAD(22), 0, zB))), (1.0, Euler((RAD(20), 0, zB)))], s)
+    _key(bB, "rotation_euler", [(0.0, Euler((0, 0, zB))), (0.55, Euler((RAD(-3), 0, zB))), (0.8, Euler((RAD(12), 0, zB))), (1.0, Euler((RAD(11), 0, zB)))], s)
     caused(s, bA, bB)
     # the sea pours off it as it comes up: sheets of spray off each edge, and puddles left shining on the mud
     foam = _mat("harbour spray", "#EAF0F0", rough=0.3)
@@ -308,9 +313,8 @@ def shot1():
         s.dust(Vector((c0.x + (k - 1.5) * 1.3, c0.y - 1.5, -0.25)), 0.3 + 0.05 * k, w=0.8, h=0.9, dur=1.2, col=(0.9, 0.93, 0.95), dens=0.8, seed=40 + k)
     nm = ["old quay", "old sea line", "harbour sea", "mud", "ground", "harbour long grass", "harbour near grass", "harbour puddle", "lifebuoy", "ocean_buoy", "wooden_crate", "stranded boat", "mole rock", "port house", "hill house", "seabed", "lifted boat", "debris", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", bA), (0.04, "face", "surprised"), (0.4, "face", "alarmed"), (0.56, "whoa"), (0.72, "step", (-0.12, -0.06), 1.0)])
-    hop(s, [(0.0, 0.0), (0.58, 0.0), (0.61, 0.12), (0.64, 0.13), (0.68, 0.0)])          # the keeling boat makes him jump
-    s.happens("a sunny old fishing port where the harbour floor has risen out of the sea: mud and long grass where water was, fishing boats lying in it; beside Data a slab of seabed heaves up out of the water streaming spray, with two boats on it, and the near blue-and-white boat keels over toward him",
+    s.act([(0.02, "look", bA), (0.04, "face", "surprised"), (0.3, "whoa"), (0.42, "face", "alarmed"), (0.6, "look", Vector((0, 0, -0.3)) + fh * -1.2, 1.2)])
+    s.happens("a sunny old fishing port where the harbour floor has risen out of the sea: mud and long grass where water was, fishing boats lying in it; Data stands ankle-deep on the seabed beside a big blue-and-white fishing boat, and the ground under him and the boats heaves up out of the water, streaming spray, lifting them all far above the sea",
               [sl, bA, bB] + sp, 0.05, 0.9, moves=[sl, bA, bB] + sp)
     return s.done()
 
@@ -393,6 +397,9 @@ def shot2():
         K.box(f"quay litter stone {k}", (p.x, p.y, 0.005), (rs_.uniform(0.03, 0.08), rs_.uniform(0.03, 0.06), 0.01), _mat("paving chip", rs_.choice(("#6A6660", "#9A948A", "#4A4642")), rough=0.8), bev=0.003)
     town_row(s, "quay house", 0.55, 1.2, 13.0, 0.0, 6, 21, hill=0.0)
     town_row(s, "far shore house", -0.15, 0.5, 34.0, 1.0, 8, 22, hill=2.0)
+    vq = s.at(0.25, 90.0)                                 # Vesuvius across the bay, over Naples
+    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=34.0, radius2=3.0, depth=16.0, location=(vq.x, vq.y, 7.0))
+    ve = bpy.context.active_object; ve.name = "far shore vesuvius"; ve.data.materials.append(_mat("vesuvius haze", "#7E8C9C", rough=0.9))
     # HIS tape: a reel in his hand out over the edge; the weight drops from the old sea line to the water far below
     reel = _E("tape reel", loc=tuple(hp))
     LK.cyl("tape reel case", (0, 0, 0.0), 0.06, 0.035, _mat("reel orange", "#E06A1A", rough=0.45), rot=(RAD(90), 0, yc), v=20, parent=reel)
@@ -420,11 +427,13 @@ def shot2():
         K.box(f"tide gauge mark {k}", tuple(q), (0.006, 0.12 if k % 5 == 0 else 0.07, 0.012), gm, bev=0.0).rotation_euler = (0, 0, yb)
     ink = _mat("gauge ink red", "#C81E1A", rough=0.45)
     q = Q(E + 0.022, 0.0) + e * (gb + 0.02); q.z = zt - 0.06
-    K.text("tide gauge 2005", "2005", tuple(q), 0.09, (math.pi / 2, 0, zrot), gm)
+    K.text("tide gauge 2005", "2005", tuple(q), 0.12, (math.pi / 2, 0, zrot), gm)
     hl = K.box("tide gauge rise band", tuple(Q(E + 0.016, 0.0) + e * gb + Vector((0, 0, (zt + zw) / 2))), (0.006, 0.2, zt - zw - 0.02), _mat("gauge rise yellow", "#FFD21A", rough=0.4, emit=0.5), bev=0.0)
     hl.rotation_euler = (0, 0, yb)
     q = Q(E + 0.024, 0.0) + e * (gb - 0.42); q.z = (zt + zw) / 2
-    big = K.text("tide gauge 4.5 FT", "4.5 FT", tuple(q), 0.2, (math.pi / 2, 0, zrot), _mat("gauge paint white", "#FFFFFF", rough=0.4, emit=0.6))
+    big = K.text("tide gauge 4.5 FT", "4.5 FT", tuple(q), 0.2, (math.pi / 2, 0, zrot), _mat("gauge paint black", "#101010", rough=0.4))
+    pl_ = K.box("tide gauge label plate", tuple(Q(E + 0.016, 0.0) + e * (gb - 0.42) + Vector((0, 0, (zt + zw) / 2 + 0.07))), (0.006, 0.78, 0.3), _mat("gauge rise yellow", "#FFD21A", rough=0.4, emit=0.5), bev=0.0)
+    pl_.rotation_euler = (0, 0, yb); s.appear(pl_, 0.0, show=False); s.appear(pl_, T1 + 0.02)
     s.appear(hl, 0.0, show=False); s.appear(hl, T1 + 0.02); s.appear(big, 0.0, show=False); s.appear(big, T1 + 0.02)
     _key(wt, "location", [(0.0, x0), (T0, x0), (T1, Vector((x0.x, x0.y, zb))), (0.74, Vector((x0.x, x0.y, zb + 0.04))), (1.0, Vector((x0.x, x0.y, zb + 0.03)))], s)
     caused(s, wt)
@@ -438,7 +447,7 @@ def shot2():
         for path in ("location", "scale", "rotation_euler"): tp.keyframe_insert(path, frame=f)
     caused(s, tp)
     s.debris(Vector((x0.x, x0.y, -QH + 0.02)), 24, T1, _mat("port splash", "#E8EEF0", rough=0.3), speed=0.9, size=(0.008, 0.02), seed=12, up=1.2, spread=0.6, ground_z=-QH)
-    nm = ["tide gauge", "quay", "old sea line", "port water", "moored boat", "mooring", "quay ladder", "quay bollard", "quay house", "far shore house", "tape", "lead weight", "measuring tape", "debris", "fx ", "wooden_crate", "net heap", "rope coil", "lifebuoy", "quay litter", "wet stone", "wall mussel", "wall stain", "floating weed"]
+    nm = ["tide gauge", "far shore", "quay", "old sea line", "port water", "moored boat", "mooring", "quay ladder", "quay bollard", "quay house", "far shore house", "tape", "lead weight", "measuring tape", "debris", "fx ", "wooden_crate", "net heap", "rope coil", "lifebuoy", "quay litter", "wet stone", "wall mussel", "wall stain", "floating weed"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("noon on an old stone quay: the wall drops far down to the water, a green band of old sea-slime runs along it just under the top where the sea used to be; Data at the edge lowers a weighted yellow measuring tape from that old sea line, and the weight sinks all the way down to today's water, its tag reading 4.5 FT",
               [wt, tp], T0, T1 + 0.05, moves=[wt, tp, reel])
@@ -475,7 +484,7 @@ def shot3():
     for nm_, a0, a1 in (("left", W0, LA), ("far", LB, W1)):
         slab(f"crater ground {nm_}", -0.06, 0.0, sulfur, a0, a1); slab(f"tuff {nm_}", -0.42, -0.06, tuff, a0, a1); slab(f"cap rock {nm_}", -0.66, -0.42, cap, a0, a1)
     lid = []
-    for k, (a0, a1) in enumerate(((LA, 1.8), (1.8, 3.2), (3.2, LB))):
+    for k, (a0, a1) in enumerate([(LA + (LB - LA) * i / 7, LA + (LB - LA) * (i + 1) / 7) for i in range(7)]):
         root = _E(f"rock lid {k}", loc=tuple(rt * ((a0 + a1) / 2) + fh * 1.0 + Vector((0, 0, -0.66))))
         slab(f"rock lid ground {k}", -0.06, 0.0, sulfur, a0 + 0.004, a1 - 0.004, root); slab(f"rock lid tuff {k}", -0.42, -0.06, tuff, a0 + 0.004, a1 - 0.004, root)
         slab(f"rock lid cap {k}", -0.66, -0.42, cap, a0 + 0.004, a1 - 0.004, root)
@@ -483,7 +492,7 @@ def shot3():
     walls = ["#D9A86A", "#E2B7A0", "#EAD9B8", "#C97E5A", "#E8C88A"]
     for k in range(14):
         a = LA + 0.25 + (LB - LA - 0.5) * (k % 7) / 6; dd = 1.6 + (k // 7) * 1.0
-        seg = 0 if a < 1.8 else (1 if a < 3.2 else 2)
+        seg = min(6, max(0, int((a - LA) / ((LB - LA) / 7))))
         hz = italian_house(f"lid town house {k}", rt * a + fh * dd, yc, w=0.34, d=0.3, storeys=2 + k % 2, wall=walls[k % 5], seed=60 + k, st_h=0.15)
         wp = Vector(hz.location); _P(hz, lid[seg]); hz.location = tuple(wp - lid[seg].location)
     wc = slab("hot water chamber", -1.1, -0.66, hotw, W0, W1)
@@ -513,7 +522,7 @@ def shot3():
             p0 = rt * a + fh * (CF - 0.004); p1 = rt * a2 + fh * (CF - 0.004)
             K.capsule(f"rock crack {k}", (p0.x, p0.y, z), (p1.x, p1.y, z2), 0.016, crk, seg=6); pts.append((a2, z2)); a, z = a2, z2
         paths.append(pts)
-    G0, G1 = 0.32, 0.5
+    G0, G1 = 0.12, 0.3
     # the gas cooks the water: it turns from blue to a boiling orange as the gas pours in
     bsdf = hotw.node_tree.nodes["Principled BSDF"]
     for t_, col_, em_ in ((0.0, (0.012, 0.1, 0.25, 1), 0.25), (G1, (0.012, 0.1, 0.25, 1), 0.25), (0.82, (0.75, 0.16, 0.02, 1), 0.7), (1.0, (0.8, 0.18, 0.02, 1), 0.8)):
@@ -534,12 +543,14 @@ def shot3():
     _key(wc, "scale", [(0.0, Vector((1, 1, 1))), (G1 + 0.05, Vector((1, 1, 1))), (0.9, Vector((1, 1, 1.55))), (1.0, Vector((1, 1, 1.56)))], s)
     _key(wc, "location", [(0.0, W_0), (G1 + 0.05, W_0), (0.9, W_0 + Vector((0, 0, 0.12))), (1.0, W_0 + Vector((0, 0, 0.122)))], s)
     caused(s, wc)
-    for k, rise in enumerate((0.22, 0.4, 0.22)):
+    for k, rise in enumerate([0.46 * math.sin(math.pi * (i + 0.5) / 7) for i in range(7)]):
         L0 = Vector(lid[k].location)
         _key(lid[k], "location", [(0.0, L0), (G1 + 0.08, L0), (0.9, L0 + Vector((0, 0, rise))), (1.0, L0 + Vector((0, 0, rise + 0.004)))], s)
         caused(s, lid[k])
-    _key(lid[2], "rotation_euler", [(0.0, Euler((0, 0, 0))), (G1 + 0.08, Euler((0, 0, 0))), (0.9, Euler(fh * RAD(-6))), (1.0, Euler(fh * RAD(-6)))], s)
-    s.act([(0.04, "look", Vector(rt * MX + Vector((0, 0, MZ))), 1.0), (0.05, "face", "worried"), (0.3, "turn", 70, 1.6), (0.34, "look", lid[1], 1.4), (G1 + 0.06, "face", "alarmed")])
+    for k in range(7):                                    # each strip tips with the dome's slope, so it swells instead of stepping
+        tl = -math.cos(math.pi * (k + 0.5) / 7) * 9
+        _key(lid[k], "rotation_euler", [(0.0, Euler((0, 0, 0))), (G1 + 0.08, Euler((0, 0, 0))), (0.9, Euler(fh * RAD(tl))), (1.0, Euler(fh * RAD(tl)))], s)
+    s.act([(0.04, "look", Vector(rt * MX + Vector((0, 0, MZ))), 1.0), (0.05, "face", "worried"), (0.3, "turn", 70, 1.6), (0.34, "look", lid[3], 1.4), (G1 + 0.06, "face", "alarmed")])
     for k, a in enumerate((1.4, 2.7, 3.9)):
         p = rt * a + fh * 0.9; FX.steam(base=(p.x, p.y, 0.25), w=0.3, h=1.4, keys=[(0.0, 0.0), (s.T(0.64), 0.0), (s.T(0.74), 1.0), (s.DUR, 1.0)], seed=k, name=f"vent steam {k}")
     rs_ = random.Random(3)
@@ -592,7 +603,7 @@ def shot4():
     for k, bb in enumerate((1.4, 4.6)):
         p = rt * (XR - 0.25) + fh * bb; s.model("potted_plant_02", at=(p.x, p.y, 0.0), scale=0.9)
     FX.glow_light(tuple(rt * 0.4 + fh * -1.2 + Vector((0, 0, 1.6))), power=70.0, col=(1.0, 0.85, 0.7), name="lane fill")
-    TQ, TS = 0.1, 0.26                                  # the quake starts, and the wall rips open
+    TQ, TS = 0.1, 0.3                                   # the quake starts, and the wall rips open
     s.shake(TQ, amp=0.06, dur=2.6)
     # the near house front rips open: a dark gap from the ground to the roof, its jagged edges pulling apart
     p0, w0 = near; gc = p0 + fh * 0.2 + rt * 0.012; GH = 3.0; GW = 1.0
@@ -619,7 +630,7 @@ def shot4():
     falls = []
     for j in range(12):                                  # bricks and plaster tumble out of the gap onto the paving
         zz = rc.uniform(0.9, 2.8); q = gc + rt * 0.05 + fh * rc.uniform(-0.15, 0.15)
-        o = FX.block(f"falling brick {j}", (q.x, q.y, zz), rc.uniform(0.08, 0.15), brick if j % 3 else pl, rc, squash=0.6)
+        o = K.box(f"falling brick {j}", (q.x, q.y, zz), (rc.uniform(0.16, 0.24), rc.uniform(0.08, 0.11), rc.uniform(0.06, 0.08)), brick if j % 3 else pl, bev=0.006)
         t0 = TS + 0.04 + 0.035 * j; e = q + rt * rc.uniform(0.25, 0.7) + fh * rc.uniform(-0.3, 0.3)
         s.fall(o, (q.x, q.y, zz), (e.x, e.y, 0.05), t0, t0 + 0.1, spin=(rc.uniform(-300, 300), rc.uniform(-300, 300), 0), bounce=0.04)
         falls.append(o)
@@ -627,7 +638,7 @@ def shot4():
         s.dust(gc + rt * 0.4 + Vector((0, 0, 0.0)), TS + 0.05 + 0.08 * k, w=0.9, h=1.2, dur=1.4, col=(0.78, 0.72, 0.64), dens=1.0, seed=30 + k)
     # a family bursts out of a door down the lane and runs past him, toward the lens
     fam = []
-    for k, (shirt, h, dx, d0) in enumerate((("#3A6AA0", 1.25, 0.98, 5.0), ("#C84A3A", 1.12, 1.25, 5.6), ("#E8C84A", 0.72, 1.1, 5.25))):
+    for k, (shirt, h, dx, d0) in enumerate((("#3A6AA0", 1.25, 0.98, 3.0), ("#C84A3A", 0.82, 1.25, 3.5), ("#E8C84A", 0.7, 1.1, 3.25))):
         pr = person(f"running family {k}", shirt, h=h); pr.rotation_euler = (0, 0, yc)
         t0 = TQ + 0.06 + 0.03 * k; t1 = 0.95
         def pos(t, dx=dx, d0=d0, t0=t0, t1=t1, h=h):
@@ -638,16 +649,24 @@ def shot4():
         _key(pr, "rotation_euler", [(0.0, Euler((0, 0, yc))), (t0, Euler((0, 0, yc))), (t0 + 0.04, Euler((RAD(12), 0, yc)) if False else Euler((0, 0, yc)))], s)
         caused(s, pr); fam.append(pr)
     for k, o in enumerate(cloth):
+        if k == 2: continue
         z0 = o.rotation_euler.copy()
         _lin_keys(o, "rotation_euler", lambda t, k=k, z0=z0: Euler((z0.x + (0.3 * math.sin(t * 9 + k) * min(1.0, max(0.0, t - s.T(TQ)) * 2) * math.exp(-max(0.0, t - s.T(TQ)) * 0.35)), z0.y, z0.z)), s, step=2)
         caused(s, o)
+    s.fall(cloth[2], tuple(cloth[2].location), (cloth[2].location.x + rt.x * 0.3, cloth[2].location.y + rt.y * 0.3, 0.01), TS + 0.06, TS + 0.18, spin=(120, 40, 0))   # a cloth snaps loose
+    cam = s.cam; R0 = cam.rotation_euler.to_matrix()                # the lens tips into a shuddering Dutch angle with the quake
+    for f in range(1, s.NF + 1):
+        x = (f - 1) / max(1, s.NF - 1)
+        rl = 0.0 if x < TQ else RAD(4.0) * (1 - math.exp(-(x - TQ) * 12)) + RAD(2.2) * math.sin((x - TQ) * 70) * math.exp(-(x - TQ) * 4)
+        cam.rotation_euler = (R0 @ Matrix.Rotation(rl, 3, 'Z')).to_euler(cam.rotation_mode if cam.rotation_mode in ('XYZ', 'XZY', 'YXZ', 'YZX', 'ZXY', 'ZYX') else 'XYZ')
+        cam.keyframe_insert("rotation_euler", frame=f)
     # the quake throws him off his feet, away from the wall
     hop(s, [(0.0, 0.0), (TS + 0.02, 0.0), (TS + 0.06, 0.16), (TS + 0.1, 0.18), (TS + 0.15, 0.0), (TS + 0.18, 0.03), (TS + 0.21, 0.0)])
     arm_ = s.data.arm; a0_ = Vector(arm_.location)
     for t_, u_ in ((0.0, 0.0), (TS + 0.02, 0.0), (TS + 0.1, 0.14), (TS + 0.15, 0.22), (TS + 0.21, 0.24), (1.0, 0.24)):
         f_ = D._F(s.T(t_)); arm_.location.x = a0_.x + rt.x * u_; arm_.location.y = a0_.y + rt.y * u_
         arm_.keyframe_insert("location", index=0, frame=f_); arm_.keyframe_insert("location", index=1, frame=f_)
-    nm = ["lane", "lane house", "washing", "street_lamp", "potted_plant", "debris", "wall crack", "wall split", "falling brick", "running family", "fx "]
+    nm = ["lane", "lane house", "washing", "street_lamp", "potted_plant", "debris", "wall crack", "wall split", "falling brick", "running family", "fx ", "washing cloth"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", fh * 5 + Vector((0, 0, 0.8))), (0.04, "face", "worried"), (TQ + 0.02, "face", "alarmed"), (TQ + 0.03, "whoa"),
            (TS + 0.04, "look", gc + Vector((0, 0, 1.4)), 0.8), (0.62, "look", fam[0], 1.2)])
@@ -727,16 +746,25 @@ def shot5():
     for j in range(10):
         q = pz + rt * rh.uniform(-0.12, 0.12) + Vector((0, 0, 0.26))
         LK.capsule(f"their home crack {j}", tuple(pz), tuple(q), 0.022, crk, seg=6, parent=home); pz = q
-    _key(home, "location", [(0.0, Vector(hq)), (0.12, Vector(hq)), (0.85, Vector(hq) + Vector((0, 0, 0.36))), (1.0, Vector(hq) + Vector((0, 0, 0.4)))], s)
+    _key(home, "location", [(0.0, Vector(hq)), (0.1, Vector(hq)), (0.8, Vector(hq) + Vector((0, 0, 0.62))), (1.0, Vector(hq) + Vector((0, 0, 0.68)))], s)
+    lc = _mat("lawn crack dark", "#100A06", rough=0.9); rl_ = random.Random(31); cp = hq - fh * 1.3 + rt * 0.6   # a fresh crack runs across the lawn toward the camp
+    for j in range(9):
+        cq = cp - fh * 0.22 + rt * rl_.uniform(-0.12, 0.12)
+        o = K.capsule(f"lawn crack {j}", (cp.x, cp.y, 0.012), (cq.x, cq.y, 0.012), 0.022, lc, seg=6); s.appear(o, 0.18 + 0.06 * j); cp = cq
     caused(s, home)
     bp = hq - fh * 1.55 - rt * 0.95                       # the post with the old ground line painted on it, fixed
     K.cyl("ground mark post", (bp.x, bp.y, 0.6), 0.03, 1.2, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=12)
     K.cyl("ground mark post band", (bp.x, bp.y, 0.04), 0.034, 0.06, _mat("mark yellow", "#FFD21A", rough=0.4, emit=0.6), v=12)
-    sq = hq - fh * 1.75 + rt * 0.55
+    sq = hq - fh * 1.75 + rt * 0.05
     K.cyl("no entry sign post", (sq.x, sq.y, 0.45), 0.02, 0.9, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=8)
     sb = K.box("no entry sign board", (sq.x, sq.y, 0.95), (0.62, 0.02, 0.26), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); sb.rotation_euler = (0, 0, yc)
     fr = Vector((sq.x, sq.y, 0.9)) - fh * 0.014
-    K.text("no entry sign words", "NO ENTRY", (fr.x, fr.y, fr.z), 0.11, (math.pi / 2, 0, yc), _mat("sign red", "#C81E1A", rough=0.5))
+    K.text("no entry sign words", "NO ENTRY", (fr.x, fr.y, fr.z), 0.13, (math.pi / 2, 0, yc), _mat("sign red", "#C81E1A", rough=0.5))
+    wq = s.at(0.95, 2.6)                                  # the question, on a picket the camp put up
+    K.cyl("question picket", (wq.x, wq.y, 0.5), 0.02, 1.0, _mat("picket wood", "#8A6A45", rough=0.7), v=8)
+    wb = K.box("question board", (wq.x, wq.y, 1.02), (0.6, 0.02, 0.28), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); wb.rotation_euler = (0, 0, yc)
+    wf = Vector((wq.x, wq.y, 1.0)) - fh * 0.014
+    K.text("question board words", "WOULD YOU STAY?", (wf.x, wf.y, wf.z), 0.075, (math.pi / 2, 0, yc), _mat("board ink", "#141414", rough=0.5))
     FX.glow_light(tuple(hq - fh * 1.6 + Vector((0, 0, 1.8))), power=160.0, col=(1.0, 0.72, 0.45), name="home front light")
     tussocks(1600, (-4, 4, -2, 4), gz, avoid=lambda x, y: math.hypot(x, y) < 0.45, seed=5, tint="#3E5A2E", size=(0.06, 0.14), name="park near tufts")
     # THE tent: the family's tent sags half down in front of him, and he hauls it up by its guy rope
@@ -749,13 +777,13 @@ def shot5():
            (0.66, "look", "lens", 1.4), (0.7, "face", "sad")])
     CW = (0.1, 0.8, -0.7)
     case = _E("family suitcase")
-    LK.box("family suitcase body", (0, 0, -0.13), (0.2, 0.07, 0.16), _mat("suitcase red", "#A8322A", rough=0.5), bev=0.02, parent=case)
+    LK.box("family suitcase body", (0, 0, -0.16), (0.17, 0.07, 0.24), _mat("suitcase red", "#A8322A", rough=0.5), bev=0.02, parent=case)
     LK.box("family suitcase handle", (0, 0, -0.035), (0.1, 0.02, 0.025), _mat("handle black", "#1A1A1A", rough=0.5), bev=0.006, parent=case)
-    LK.box("family suitcase strap", (0, 0, -0.13), (0.205, 0.075, 0.022), _mat("strap tan", "#B8905A", rough=0.6), bev=0.004, parent=case)
+    LK.box("family suitcase strap", (0, 0, -0.16), (0.175, 0.075, 0.02), _mat("strap tan", "#B8905A", rough=0.6), bev=0.004, parent=case)
     ck = [(i / s.NF, s.hand_point("R", CW, i / s.NF)) for i in range(0, s.NF + 1)]
     s.handle(case, ck, side="R", both=False, back=None, under=0.0, lead=0.5)
     caused(s, case)
-    nm = ["their home", "ground mark", "no entry", "grass", "ground", "park lawn", "park near tufts", "camp cool box", "camp sleeping mat", "camp water bottle", "family lantern", "camp tent", "camp person", "camp lantern", "street_lamp", "dark apartment", "crater rim", "family tent", "tent family", "family suitcase", "fx "]
+    nm = ["their home", "ground mark", "no entry", "question", "lawn crack", "grass", "ground", "park lawn", "park near tufts", "camp cool box", "camp sleeping mat", "camp water bottle", "family lantern", "camp tent", "camp person", "camp lantern", "street_lamp", "dark apartment", "crater rim", "family tent", "tent family", "family suitcase", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("behind the camp the family's own cracked, taped-off house with a NO ENTRY sign keeps rising on its patch of ground, lifting up out of the park lawn past a fixed post with the old ground line painted on it",
               _meshes(home), 0.12, 0.9, moves=[home])
