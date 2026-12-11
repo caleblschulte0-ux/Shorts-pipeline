@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r16",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-11T12:21:06.559Z",
+  "title": "School Now Reaches From Preschool Through College",
+  "hook": "A modern school ladder reaches preschool, college, and almost every young reader.",
+  "closing": "Longer schooling can widen skills and opportunity across an entire lifetime.",
+  "question": "Which school level changed your life?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school reached about 780 million pupils, nearly doubling since the early seventies. That wider base feeds every level above it."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India has about 133 million secondary pupils, the largest listed count. One country now anchors the school ladder’s middle."
+    },
+    {
+      "topic": "Tertiary School",
+      "say": "Tertiary enrollment reached 43.6 percent, roughly quadrupling from its early-seventies level. School expansion continued beyond childhood."
+    },
+    {
+      "topic": "Youth School Literacy",
+      "say": "Youth literacy reached 93.1 percent, rising from roughly three in four. Wider schooling now leaves fewer young people behind."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary enrollment reached 60.9 percent, up from under one in six. The school ladder now starts earlier too."
+    }
+  ]
+}
