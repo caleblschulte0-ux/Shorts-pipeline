@@ -417,14 +417,13 @@ def shot2():
         LK.cyl(f"storm lantern guard {a}", (0.04 * math.cos(a * 1.57), 0.04 * math.sin(a * 1.57), 0.075 - HB), 0.004, 0.1, brass, v=6, parent=lan)
     lamp = s.glow(Vector((0, 0, 0)), power=40.0, col=(1.0, 0.72, 0.4), r=0.05, name="storm lantern light"); _P(lamp, lan); lamp.location = (0, 0, 0.075 - HB)
     top = Vector((hp.x, hp.y, hp.z - 0.054 + HB)) + ob * 0.06
-    lan.location = s.hand_point("R", (0.35, 0.65, -0.4), 0.0)
-    s.handle(lan, [(0.0, (0.35, 0.65, -0.4)), (0.14, (0.45, 0.7, -0.15)), (0.3, top)], side="R", both=False, under=0.0, back=1.6, lead=0.5)
+    lan.location = top                 # the storm lantern already lit on the drum
     nm = ["mud", "ground", "puddled street", "street boardwalk", "village house", "windward house", "house post", "debris", "fx ", "fuel drum", "torn tin", "storm lantern", "rain sheet", "rolling drum", "rain puddle", "plank heap", "near sedge", "village sign", "sign post"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", lan), (0.04, "face", "determined"), (0.34, "look", rp, 1.0), (0.4, "face", "alarmed"),
            (0.58, "look", land, 1.3), (0.7, "whoa"), (0.86, "step", (0.1, -0.14), 1.0)])
-    s.happens("blue hour in a village street of small houses on posts with lit windows as a storm hits, rain driving sideways and an empty drum bowling down the street; Data lifts a lit storm lantern onto a fuel drum; the wind flaps then rips a corrugated tin sheet off the roof of the house beside him and it cartwheels through the air past him and slams into the mud",
-              [sheet, lan] + sp, 0.05, 0.9, moves=[sheet, lan] + sp)
+    s.happens("blue hour in a village street of small houses on posts with lit windows as a storm hits, rain driving sideways and an empty drum bowling down the street; a lit storm lantern sits on a fuel drum beside Data; the wind flaps then rips a corrugated tin sheet off the roof of the house beside him and it cartwheels through the air past him and slams into the mud",
+              [sheet] + sp, 0.05, 0.9, moves=[sheet] + sp)
     return s.done()
 
 
@@ -488,8 +487,8 @@ def shot3():
     nm = ["rising sea", "shore", "ground", "pier", "tide staff", "fish shed", "rock", "old pier pile", "fx ", "pile wood", "debris", "shore shed", "rain sheet", "floating"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     kn = Vector((sh.x, sh.y, sh.z + 0.6))
-    s.act([(0.02, "look", kn, 1.0), (0.04, "face", "worried"), (0.36, "look", Vector((st.x, st.y, TOP)), 1.0),
-           (0.5, "face", "alarmed"), (0.62, "whoa"), (0.84, "step", (-0.1, -0.12), 1.0)])
+    s.act([(0.02, "look", kn, 1.0), (0.04, "face", "worried"), (0.28, "look", Vector((st.x, st.y, TOP)), 1.0),
+           (0.5, "step", (-0.1, -0.12), 1.0), (0.56, "face", "alarmed"), (0.76, "whoa")])
     s.happens("a grey evening on the Bering Sea shore: right below Data's plank pier the sea climbs the front of a fish shed, past its doorknob and over the whole red door, up the tide staff from the HIGH TIDE mark to the 6.5 FT mark; the surge slaps the pier and throws spray over him",
               [w["water"]] + sp, 0.05, 0.9, moves=[w["water"]] + sp)
     return s.done()
