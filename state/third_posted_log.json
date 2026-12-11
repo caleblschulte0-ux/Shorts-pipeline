@@ -26406,14 +26406,130 @@
       "director_cut": true
     },
     "clip-20261211-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-66acda546706a009",
-      "streamer": "2xrakai",
+      "url": "https://youtube.com/shorts/-G8c7dBJXnQ",
       "title": "2Xrakai roasts the $50,000 iron mask that doesn't work",
       "kind": "story",
-      "ts": "2026-12-11T05:14:35.642280+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-11T05:14:47.762523+00:00",
+      "uploaded_at": "2026-12-11T05:14:47.762551+00:00",
+      "publish_at": "2026-12-11T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261211-2xrakai-roasts-the-50-000-iron-mask-that-doesn-t-b8c008d4",
+        "tiktok": "queued for 2026-12-11T17:00:00Z"
+      },
+      "story_key": "story-66acda546706a009",
+      "member_keys": [
+        "vodmine://2949407048/5739-5979",
+        "https://www.twitch.tv/2xrakai/clip/FrigidWealthyMallardM4xHeh-UnvQWcdhzjtRH5rY",
+        "vodmine://2949407048/5999-6239"
+      ],
+      "streamer": "2xrakai",
+      "who": [
+        "2xrakai"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 47.2,
+      "narrative_score": 0,
+      "narrative_summary": "2xRakai roasts a $20,000 iron mask that he says doesn't work, then complains Kai Cenat called him out on another stream and leaked his number.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 0,
+      "replay_count": 0
+    },
+    "rejected-hungrylaconicpoultryhotpokket-hyh1nqxpgofuma6q": {
+      "source_url": "https://www.twitch.tv/studytme/clip/HungryLaconicPoultryHotPokket-hyh1NQXPgofumA6Q",
+      "streamer": "studytme",
+      "title": "Studytme Gets Stopped By Police After A Viewer Calls The Cops On Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height. The rest is blurred padding, well short of the ro; vision: The streamer appears only in a tiny facecam in the corner of the strip. It is too small to read on a phone.; vision: From about 24s to the end, the main picture i",
+      "ts": "2026-12-11T05:22:34.647686+00:00"
+    },
+    "rejected-successfulfunreubenhassaanchop-lrmspw7jf0valhqu": {
+      "source_url": "https://www.twitch.tv/xqc/clip/SuccessfulFunReubenHassaanChop-lRmspw7Jf0Valhqu",
+      "streamer": "xqc",
+      "title": "xqc rakai",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (xQc talking, no visible event)",
+      "ts": "2026-12-11T05:23:49.318373+00:00"
+    },
+    "rejected-badhelpfulthymeklappa-eek5zh_gipfynnog": {
+      "source_url": "https://www.twitch.tv/xqc/clip/BadHelpfulThymeKlappa-eEK5zh_gipfyNNOG",
+      "streamer": "xqc",
+      "title": "Xqc Reacts As Xbox Announces A Surprise Project Live On Stage",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip across the middle, roughly a sixth to a quarter of the canvas height. The rest is blur; vision: The subjects (stage speaker, hosts) are small and far away. The xQc facecam is a tiny corner inset. Hard to read on a ph; vision: The framing was not cropped towa",
+      "ts": "2026-12-11T05:28:56.363294+00:00"
+    },
+    "rejected-benevolentincredulouselkphilosoraptor-gcwvbbbdoa_le-p6": {
+      "source_url": "https://www.twitch.tv/quin69/clip/BenevolentIncredulousElkPhilosoraptor-gCwvbbBdOA_Le-p6",
+      "streamer": "quin69",
+      "title": "HOLY",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.25 < 0.35 (menu/game UI talk, insider joke)",
+      "ts": "2026-12-11T05:29:42.165113+00:00"
+    },
+    "rejected-acceptablebusycocoatwitchraid-imuf4oxxgmhlu9q2": {
+      "source_url": "https://www.twitch.tv/woolieversus/clip/AcceptableBusyCocoaTwitchRaid-IMUF4oXxgmHLU9Q2",
+      "streamer": "woolieversus",
+      "title": "reggie dealing direct psychic damage to woolie",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA 6 walking, menus; no visible event)",
+      "ts": "2026-12-11T05:30:44.017791+00:00"
+    },
+    "rejected-scrumptiousanimateddunlinsobayed-6o72cpjhoyvc0dof": {
+      "source_url": "https://www.twitch.tv/forsen/clip/ScrumptiousAnimatedDunlinSoBayed-6O72CPjhOyVc0dof",
+      "streamer": "forsen",
+      "title": "forsen calls out soda",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (WoW raid talk, insider, no visible event)",
+      "ts": "2026-12-11T05:32:02.996978+00:00"
+    },
+    "rejected-plausiblelitigiousgnatnerfredblaster-ni5ox-ggsbx569ej": {
+      "source_url": "https://www.twitch.tv/ddg/clip/PlausibleLitigiousGnatNerfRedBlaster-Ni5OX-GGsBX569EJ",
+      "streamer": "ddg",
+      "title": "racism?",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Talking, no visible event, needs context)",
+      "ts": "2026-12-11T05:32:54.200259+00:00"
+    },
+    "rejected-luckybrainymoonpastathat-c67gdrcs1yytnei0": {
+      "source_url": "https://www.twitch.tv/coconutb/clip/LuckyBrainyMoonPastaThat-C67gDrcS1YYTNeI0",
+      "streamer": "coconutb",
+      "title": "Coconutb Gets Instant Karma For Camping In This Game",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 2.8s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, and no frame is cropped toward the action. T; vision: The players are tiny and hard to see in a dark parking garage. The action is har",
+      "ts": "2026-12-11T05:36:44.651918+00:00"
+    },
+    "rejected-shortimpossiblewolverinekeyboardcat-en7efjbcwlmm6dij": {
+      "source_url": "https://www.twitch.tv/cohhcarnage/clip/ShortImpossibleWolverineKeyboardCat-en7eFJbCWLmm6DiJ",
+      "streamer": "cohhcarnage",
+      "title": "It is worth it?",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-11T05:38:34.846708+00:00"
+    },
+    "rejected-bravefairlettucefloof-wnggissuktaimhlt": {
+      "source_url": "https://www.twitch.tv/jinnytty/clip/BraveFairLettuceFloof-WnGGissuKtaImhLT",
+      "streamer": "jinnytty",
+      "title": "o7",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Boxes tipping in store, little payoff)",
+      "ts": "2026-12-11T05:38:59.432296+00:00"
     }
   }
 }

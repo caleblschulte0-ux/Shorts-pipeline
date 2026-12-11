@@ -3,352 +3,6 @@
     {
       "date": "20261202",
       "dry_run": false,
-      "ts": "2026-12-02T13:01:22+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 136,
-        "with_retention": 87,
-        "with_curve": 15,
-        "fetched_at": "2026-12-02T10:17:34.744038+00:00"
-      },
-      "brain": {
-        "ok": 28,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261202-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 143,
-                "refused_shown": 16,
-                "scouted": [
-                  {
-                    "premise": "Jynxzi's Elden Ring boss grind: he dreads a third boss phase, spends four hours on the Putrescent Knight, then finally b",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "xQc spends a day on stream picking apart Hasan, saying Hasan can lie about anything and that live chat shapes how he beh",
-                    "shape": "multi_stream",
-                    "n": 6
-                  },
-                  {
-                    "premise": "CaseOh's Minecraft stream: a joke moment, a near miss, then a creepy encounter.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Jynxzi plays chess on stream: he starts as 'Mini Magnus' and later lands a checkmate.",
-                    "shape": "multi_stream",
-                    "n": 2
-                  },
-                  {
-                    "premise": "ohnePixel's long GTA 6 stream: he starts out admitting he's addicted, then, seven hours in, he's meowing at the game.",
-                    "shape": "one_stream",
-                    "n": 2
-                  }
-                ],
-                "vod_arcs": 302,
-                "moments": 40,
-                "candidates": 505,
-                "pool": 2915,
-                "pool_with_vod": 2012,
-                "arc_sizes": [
-                  2,
-                  3,
-                  5,
-                  4,
-                  3,
-                  2,
-                  5,
-                  4,
-                  2,
-                  6
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "kaicenat@vod2922436506",
-                  "outcome": "already_refused",
-                  "why": "2026-12-02: rendered; critic scored 64 after 2 revision(s) \u2014 @37s confusing: The last clip opens mid-conversation with 'didn't they that one kid? What's his name?' and nobo"
-                },
-                {
-                  "cluster": "scout:xqc+xqcclips/xqc-xqcclips-about-hasan-2026w49",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.6s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
-                  "outcome": "already_refused",
-                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "rayasianboy@vod2919219781",
-                  "outcome": "already_refused",
-                  "why": "2026-11-30: director judged: not a story \u2014 Both clips are IRL walk-throughs of the same Taiwan car meet, but neither one gives a stranger anything to follow or enjoy. The t"
-                },
-                {
-                  "cluster": "scout:caseoh/caseoh-about-absurd-2026w45",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 Only two of the scout's three clips are in the reports, and they don't belong together. One is CaseOh arguing over Absurd Trolley Problems at 1h05m in Just Chatting. It opens mid-sentence, and its Mon"
-                },
-                {
-                  "cluster": "gadjiev57@momentthirstypreciouseaglehassanchop-1rd1xcpyajv6e",
-                  "outcome": "already_refused",
-                  "why": "2026-12-01: extended clip failed its checks: 21.6s of dead air at 7s"
-                },
-                {
-                  "cluster": "sypherpk@vod2940627025/sypherpk-charact-open-2026w48",
-                  "outcome": "narrative_failed",
-                  "why": "scores [74, 68, 76] after 2 revision(s) \u2014 @27s confusing: 'Was just sinking now, Gator's not eating him' starts mid-thought and it is unclear whose body is sinking. Start the line a beat earlier or add a short context line so the deadpan twist reads.; @31s missing_context: Add a short overlay such a"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.62,
-              "why": "visible hard fall, real flinch",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "Fall visible, then mostly lying in snow",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Qoqsik Takes A Hard Fall And Can't Breathe After This"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Word captions sit directly over the snowboarder's face or goggles in several frames (e.g. 'EDGE', 'YOU'RE GOOD?', 'ON TH",
-                "Frame at 7.4s has a black band and a partly cropped subject",
-                "About 40 seconds are the same static lying-in-snow shot, so the clip is slow and low in action"
-              ]
-            }
-          },
-          "took_s": 483.8
-        },
-        {
-          "slug": "clip-20261202-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "vague title, insider",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA 6 wrecked supercar, refuses repair",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ohnepixel Wrecks His Car And Refuses To Pay 6K For Repairs"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": []
-            }
-          },
-          "took_s": 226.8
-        },
-        {
-          "slug": "clip-20261202-3",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin landscape strip, about a third of the 9:16 canvas, not roughly three quarters. The renderer ; vision: The streamer and the game action are small and hard to read on",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, searchable streamer, unclea",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA6 bikini NPC, confusing menu aftermat",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Thinks The Guy Is Naked And Loses It After This"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin landscape strip, about a third of the 9:16 canvas, not roughly three quarters. The renderer ",
-                "The streamer and the game action are small and hard to read on a phone.",
-                "From about 14s to the end (about 12 of 26s) the frame is a mostly dark Xbox dashboard with tiny tiles, and no clear subj",
-                "The payoff (the 'naked' reveal) is tiny, and the dashboard footage does not show it.",
-                "The embedded captions are small and sit over the dashboard UI, so they are hard to read."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 157.5
-        },
-        {
-          "slug": "clip-20261202-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, Bigfoot gameplay unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.6,
-              "why": "Chaotic game moment, funny reactions",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Sypherpk Sees Bigfoot Then Loses Control Of His Car And Gets Eaten By An Alligator"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The gameplay panel is fairly small, so the action reads smaller than ideal on a phone.",
-                "The facecam is stacked on top, and the stream's own webcam overlay also shows inside the gameplay.",
-                "The caption words are small."
-              ]
-            }
-          },
-          "took_s": 573.6
-        },
-        {
-          "slug": "clip-20261202-5",
-          "ok": false,
-          "skipped": "run budget reached"
-        },
-        {
-          "slug": "clip-20261202-6",
-          "ok": false,
-          "skipped": "run budget reached"
-        }
-      ]
-    },
-    {
-      "date": "20261202",
-      "dry_run": false,
       "ts": "2026-12-02T13:42:24+00:00",
       "feedback": {
         "snapshot": true,
@@ -6705,6 +6359,303 @@
           "slug": "clip-20261210-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261211",
+      "dry_run": false,
+      "ts": "2026-12-11T05:38:59+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 161,
+        "with_retention": 105,
+        "with_curve": 14,
+        "fetched_at": "2026-12-11T01:49:36.477099+00:00"
+      },
+      "brain": {
+        "ok": 41,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261211-1",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 139,
+                "refused_shown": 9,
+                "scouted": [],
+                "vod_arcs": 336,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2959,
+                "pool_with_vod": 2061,
+                "arc_sizes": [
+                  5,
+                  6,
+                  2,
+                  5,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
+                  "outcome": "already_refused",
+                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
+                  "outcome": "qa_failed",
+                  "why": "vision: A garbled, duplicated scrolling text strip runs across the lower part of the picture in many frames (1.4s, 7.2s, 10.1s, ; vision: At"
+                },
+                {
+                  "cluster": "@momenttemperedbashfulaardvarkraccattack--dnup8nm0ti_b6fi",
+                  "outcome": "already_refused",
+                  "why": "2026-12-10: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "dirubens@momenttolerantswissboarnotatk-nsc31_bbxjwd6euf/diru",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The sources show a streamer ranting at critics of his movies ('morons', 'who is writing all this shit about my movies') during an IRL cooking-challenge stream. Nothing shows who is criticizing him, wh"
+                },
+                {
+                  "cluster": "jynxzi@momentracyboxycardtrihard-kpvb9ijvwa8yehlc/jynxzi-ask",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The sources show Jynxzi getting dressed on stream, with no change or conflict. The clip is a 6.7s 'Where's the bomb?' while he searches for a shirt. The transcript says 'bomb', the subtitle says 'ball"
+                },
+                {
+                  "cluster": "2xrakai@momentfrigidwealthymallardm4xheh-unvqwcdhzjtrh5ry/2x",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                }
+              ]
+            }
+          },
+          "took_s": 3263.2
+        },
+        {
+          "slug": "clip-20261211-2",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (xQc talking, no visible event)",
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Searched name, Twitch drama reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "xQc talking, no visible event",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 15.9
+        },
+        {
+          "slug": "clip-20261211-3",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (GTA 6 walking, menus; no visible event)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "Insider banter, vague",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "GTA 6 walking, menus; no visible event",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 61.7
+        },
+        {
+          "slug": "clip-20261211-4",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Talking, no visible event, needs context)",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261211-4",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.72,
+              "why": "DDG red carpet racism claim, named strea",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Talking, no visible event, needs context",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 51.2
+        },
+        {
+          "slug": "clip-20261211-5",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.8s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, and no frame is cropped toward the",
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "Visible camping karma fail, searchable-i",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Gets killed looting; unclear, generic ga",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Coconutb Gets Instant Karma For Camping In This Game"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "render_qa: freeze: 2.8s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, and no frame is cropped toward the action. T",
+                "The players are tiny and hard to see in a dark parking garage. The action is hard to read on a phone.",
+                "A partly cropped face or head sits in the bottom-left corner of the sharp strip in every frame. It looks like a cut-off ",
+                "The captions are small and sit at the very bottom edge of the strip.",
+                "The hook card sits in the blurred top area for the whole clip, which is fine. But the framing as a whole reads as a repo"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 124.3
+        },
+        {
+          "slug": "clip-20261211-6",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Boxes tipping in store, little payoff)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Boxes tipping in store, little payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 24.6
         }
       ]
     }
