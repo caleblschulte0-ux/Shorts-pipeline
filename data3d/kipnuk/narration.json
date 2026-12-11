@@ -1,0 +1,39 @@
+{
+ "slug": "kipnuk",
+ "lines": [
+  "A storm in Alaska floated whole houses away, some with families still inside.",
+  "In October 2025, the tail end of Typhoon Halong slammed into Kipnuk, a tiny village in western Alaska.",
+  "Its winds shoved the sea six and a half feet above high tide, higher than a front door.",
+  "And the frozen ground there is thawing and sinking, so the sea just kept going, for miles.",
+  "Rescuers pulled people out of drifting homes, and military helicopters flew the village out. Would you go back?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.046417
+  ],
+  [
+   4.046417,
+   10.6795
+  ],
+  [
+   10.6795,
+   14.924000000000001
+  ],
+  [
+   14.924000000000001,
+   19.411625
+  ],
+  [
+   19.411625,
+   26.107333
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

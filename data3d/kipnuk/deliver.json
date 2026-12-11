@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "52 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on a house lifting off its stilts and drifting, with the title placed clear of Data's head",
+    "Remove the seg0 slab and show the surge hitting the stilt village, with Data bracing against it",
+    "Give Data an agent act: pump or pour the surge up the door gauge in seg1, and dig or stamp the ground so it sinks in seg2",
+    "Make the 6.5 FT mark large, at the top of a front door, as the single headline number",
+    "In the closing, show the helicopter lifting families off a floating roof, with Data helping them aboard"
+  ],
+  "best_take": {
+    "run": "48739002279",
+    "verdict": "block",
+    "score": 52
+  }
+}
