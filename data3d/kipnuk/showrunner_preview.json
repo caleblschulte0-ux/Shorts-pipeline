@@ -1,44 +1,42 @@
 {
-  "score": 52,
+  "score": 65,
   "verdict": "block",
   "dimensions": {
-    "hook": 2,
-    "data_demo": 2,
+    "hook": 3,
+    "data_demo": 3,
     "mascot": 1,
     "craft": 2,
-    "pace": 1,
+    "pace": 2,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "junk_imagery: seg0:mid \u2014 a blank dark-gray slab drops in front of the house and covers the KIPNUK ALASKA sign; it means nothing and reads as a broken asset",
-    "decorative_mascot: In every frame from hook@0.3 to seg2:end, Data stands in place and talks. He never pushes the sea, lifts a house or causes anything. At seg1:end white flakes fly from his mouth, which is not a bit tied to the stat",
-    "unreadable: hook@0.3\u20132.2: the big title sits on top of Data's head and glasses. seg0:mid: the slab cuts the sign to 'NUK / SKA'. seg1:start: the '6.5 FT' and 'HIGH TIDE' gauge labels are too small to read at arm's length"
+    "decorative_mascot: Data mostly stands and reacts. In seg0:start to seg0:end he stands beside a lantern while rain falls. In seg1 he stands on a pier while the water rises past the 6.5 FT door mark. In seg2 he stands as the tundra floods. He causes none of the change; his only bit is carrying a suitcase at payoff@-1.8."
   ],
   "checks": {
     "junk_imagery": {
-      "present": true,
-      "evidence": "seg0:mid \u2014 a blank dark-gray slab drops in front of the house and covers the KIPNUK ALASKA sign; it means nothing and reads as a broken asset"
+      "present": false,
+      "evidence": "All imagery is bespoke 3D: stilt houses, flooded boardwalk, mile posts and helicopter all match a coastal Alaska flood (hook@1.5, seg2:end, payoff@-1.8)."
     },
     "decorative_mascot": {
       "present": true,
-      "evidence": "In every frame from hook@0.3 to seg2:end, Data stands in place and talks. He never pushes the sea, lifts a house or causes anything. At seg1:end white flakes fly from his mouth, which is not a bit tied to the stat"
+      "evidence": "Data mostly stands and reacts. In seg0:start to seg0:end he stands beside a lantern while rain falls. In seg1 he stands on a pier while the water rises past the 6.5 FT door mark. In seg2 he stands as the tundra floods. He causes none of the change; his only bit is carrying a suitcase at payoff@-1.8."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is just a number on a background. The 6.5 FT figure is a gauge on a flooding house at seg1:start"
+      "evidence": "The 6.5 FT is marked on a house door and the water covers it (seg1:start to seg1:end). Mile posts are flooded in seg2. Neither is a bare number card."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Code measured longest_static_s 0.0. Rain and water move in every segment"
+      "evidence": "Measured longest static stretch is 0.0s. Rain, rising water and floating debris keep moving in every segment."
     },
     "empty_void": {
       "present": false,
-      "evidence": "Every frame is a full 3D scene: village, boardwalk, tundra, helipad"
+      "evidence": "Every frame is a full-bleed scene. The closing tarmac (payoff@-0.4) is a large plain area but is lit and holds houses and a helicopter."
     },
     "unreadable": {
-      "present": true,
-      "evidence": "hook@0.3\u20132.2: the big title sits on top of Data's head and glasses. seg0:mid: the slab cuts the sign to 'NUK / SKA'. seg1:start: the '6.5 FT' and 'HIGH TIDE' gauge labels are too small to read at arm's length"
+      "present": false,
+      "evidence": "Captions are white with a dark outline and readable. The 6.5 FT label is legible in seg1:start/mid before the water covers it at seg1:end, which is intentional. KIPNUK ALASKA sign is clear in seg0."
     }
   },
   "motion": {
@@ -49,8 +47,8 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.033,
-    "effective_fps": 23.2,
+    "duplicate_ratio": 0.031,
+    "effective_fps": 23.3,
     "max_dup_run": 8,
     "measured": true,
     "frozen_ratio": 0.006,
@@ -58,62 +56,59 @@
     "max_frozen_run": 5,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.5,
+    "held_s": 0.46,
     "max_dup_at_s": 17.08,
     "duration_s": 26.92
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg0",
-    "index": 0,
-    "failure_class": "junk_imagery",
-    "visible_evidence": "seg0:start\u2013end: Data stands beside a red barrel with a lantern under rain. At seg0:mid a blank gray slab drops over the Kipnuk sign, then disappears by seg0:end. Nothing shows a typhoon slamming into the village",
-    "root_cause": "The beat is establishing narration (date and place) with no physical event to show, so the scene fills with a placeholder prop. Data has no action tied to the storm hitting",
-    "repair_goal": "Redraw seg0 so the storm visibly hits Kipnuk: a wall of wind-driven surge hits the stilt houses. Data braces a shutter or hauls a boat as the wave arrives. Remove the gray slab and keep the KIPNUK sign uncovered"
+    "index": 1,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg0:start to seg0:end: Data stands beside a red drum with a lantern in front of a KIPNUK ALASKA sign. Rain falls and puddles spread, but he does nothing for about 6s except turn his head.",
+    "root_cause": "The establishing beat (typhoon slams into Kipnuk) gives Data no action. He is placed as an observer instead of fighting the storm's force.",
+    "repair_goal": "Make the typhoon's arrival physical and give Data a tool act tied to it: for example, bracing his weight against a house door as the wind shoves it, or hammering boards over a window while the gust bends the grass and tears at the roof. The wind's force should visibly hit within the first 2s."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
-      "bespoke": 1,
-      "proves_claim": 0,
-      "note": "A rainy village with a name sign and a meaningless gray slab. The typhoon's impact is never shown"
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A rainy village with a name sign sets the place, but nothing shows the storm 'slamming' in. It reads as a drizzle."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
-      "bespoke": 2,
-      "proves_claim": 2,
-      "note": "Water rises up a house's door to a 6.5 FT tide gauge, which is the right idea. The gauge is tiny, and Data watches instead of causing it"
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Water rises up a house's front door past a 6.5 FT mark until the door is underwater. The house itself carries the number."
     },
     {
       "id": "seg2",
       "kind": "bespoke",
       "bespoke": 2,
       "proves_claim": 2,
-      "note": "Sea spreads across the tundra past 1/2/3 MI posts, which is good subject physics. The thawing and sinking ground is not shown"
+      "note": "The sea floods the tundra out to 1/2/3 MI posts, which works. The dark slab at frame left is unclear, and the sinking ground is never visibly shown."
     }
   ],
-  "one_line": "The 3D world is good and the spreading sea reads well, but Data is a bystander in every beat, the opening covers him with the title, and a blank slab glitches into seg0.",
+  "one_line": "Strong flood shots, especially the water swallowing the 6.5 ft door, but Data stands and watches in every beat instead of doing anything.",
   "problems": [
-    "The hook title covers Data's face for the first 2s, and no house is seen floating away even though the hook promises it",
-    "seg0: a blank gray slab drops in front of the Kipnuk sign, and the storm never visibly hits the village",
-    "Data never causes the water's motion. He stands and talks in every scene, and spits flakes at seg1:end",
-    "seg1: the 6.5 FT gauge is too small to read on a phone",
-    "seg2: thawing and sinking ground is said but not shown",
-    "The payoff helicopter evacuation is static. Data holds a briefcase, and the frames leave no 'whoa' moment"
+    "Data is a spectator in seg0, seg1 and seg2; he causes or fights none of the change",
+    "seg0 shows light rain, not a typhoon slamming in, so the beat has no force",
+    "seg2's dark slab at frame left is unclear, and the thawing/sinking ground is never shown sinking",
+    "The payoff is a calm helipad with a small helicopter at the edge of frame; the evacuation does not land as a 'whoa'"
   ],
   "fixes": [
-    "Open on a house lifting off its stilts and drifting, with the title placed clear of Data's head",
-    "Remove the seg0 slab and show the surge hitting the stilt village, with Data bracing against it",
-    "Give Data an agent act: pump or pour the surge up the door gauge in seg1, and dig or stamp the ground so it sinks in seg2",
-    "Make the 6.5 FT mark large, at the top of a front door, as the single headline number",
-    "In the closing, show the helicopter lifting families off a floating roof, with Data helping them aboard"
+    "Give Data a grip or tool act in each beat: brace a door against the wind (seg0), haul a family's crate up the pier ahead of the water (seg1), drive a mile stake as the shoreline races past him (seg2)",
+    "Show visible wind force in seg0: debris flying, grass flattened, a roof edge peeling",
+    "In seg2, show the ground slab visibly dropping so the water spills over it toward the mile posts",
+    "Frame the closing with the helicopter large and lifting off with people aboard, and Data handing up the suitcase"
   ],
-  "run": "48739002279",
+  "run": "48781207584",
   "best_take": {
-    "run": "48739002279",
+    "run": "48781207584",
     "verdict": "block",
-    "score": 52
+    "score": 65
   }
 }
