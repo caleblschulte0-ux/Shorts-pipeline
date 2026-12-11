@@ -26530,6 +26530,16 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (Boxes tipping in store, little payoff)",
       "ts": "2026-12-11T05:38:59.432296+00:00"
+    },
+    "clip-20261211-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/SmokyNaiveSalmonRuleFive-ynbzmGeHby9DpQqU",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Finds His Look Alike In A Grocery Store And Can't Believe It",
+      "kind": "twitch_clip",
+      "ts": "2026-12-11T11:29:34.470198+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
