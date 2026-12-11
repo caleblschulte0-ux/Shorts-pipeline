@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 873,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 876,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 29.213,
+ "bytes": 22921683,
+ "last_word_s": 28.313,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Alaska's mountain rivers ran clear for centuries. Now they're turning bright orange.",
+  "In 2018 park scientist Jon O'Donnell hauled his fish trap out of one, and it came up empty.",
+  "As the Arctic warms, the frozen ground along the banks thaws, and whole banks slump into the water.",
+  "That uncovers buried rock full of iron, and the air rusts it bright orange, like a nail left in the rain.",
+  "That rusty water drove the fish out, and it flows on toward villages that drink it. Would you?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.596375
+  ],
+  [
+   5.596375,
+   11.295917
+  ],
+  [
+   11.295917,
+   16.974792
+  ],
+  [
+   16.974792,
+   23.056042
+  ],
+  [
+   23.056042,
+   28.4505
+  ]
+ ]
+}

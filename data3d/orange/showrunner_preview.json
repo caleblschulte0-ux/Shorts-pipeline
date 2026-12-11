@@ -1,0 +1,114 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg1:start/mid/end: Data stands still at the left edge with his hands at his sides while the bank slumps behind him. In payoff@-1.8 and payoff@-0.4 he stands next to the jug of orange water and does nothing with it."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are consistent in-style 3D scenes of riverbanks, a fish trap, rock and a village; nothing is stock or off-topic."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg1:start/mid/end: Data stands still at the left edge with his hands at his sides while the bank slumps behind him. In payoff@-1.8 and payoff@-0.4 he stands next to the jug of orange water and does nothing with it."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background; every beat is a staged scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0 and the most-repeated frame run is 20 frames (under a second), so nothing holds 4s. seg1 changes only subtly, though."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "No black space. In hook@0.3 and seg1, though, the bottom ~40% of the frame is flat gravel with two pebbles."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "All caption and title text is high-contrast and inside the frame. In hook@1.5 the title runs into Data's glasses but can still be read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 88
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.154,
+    "effective_fps": 20.3,
+    "max_dup_run": 20,
+    "measured": true,
+    "frozen_ratio": 0.016,
+    "frozen_fps": 23.6,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.04,
+    "max_dup_at_s": 1.92,
+    "duration_s": 29.21
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg1:start to seg1:end: Data stands still at the left edge of the frame. The far bank changes only slightly, from a few white specks to a band of brown clumps in the water. The water is dark green and never orange. The bottom half of the frame is empty gravel.",
+    "root_cause": "The thaw-and-slump has no cause in the picture. Data stands watching instead of making the bank give way, and the bank collapse is small and far from the camera, so the frozen-ground \u2192 slump chain can't be read.",
+    "repair_goal": "Bring the bank close to the camera and make the slump big and visible: a frozen bank with visible ice lenses melts and a whole slab collapses into the river. Data should cause it with a tool (for example, he chips at the ice face with a pick, or holds a heat lamp/sun reflector on it) until the slab drops and splashes muddy into the water. Fill the empty gravel foreground."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A real fish trap is hauled out of a rust-colored channel and comes up empty. This is made of the subject, but the river's orange is subtle and the trap moves slowly."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "The bank slump is small, distant and barely visible. The water stays green, and the frozen ground is never shown as ice."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "Data sets down iron rock, and the rock and the nail visibly turn orange. This is the subject's own chemistry, but the link back to the river is never shown."
+    }
+  ],
+  "one_line": "The story is clear and seg0 and seg2 are real bespoke scenes, but the hook never shows a bright orange river, and in seg1 and the closing Data just stands beside a weak, distant bank slump.",
+  "problems": [
+    "The hook promises bright orange rivers, but hook@0.3 to hook@2.2 show dark green water with only a small orange patch in the distance. The shock image never appears.",
+    "seg1: Data is passive, and the thaw/slump is small, far away and hard to read. The water never turns orange.",
+    "Payoff: Data stands still next to a jug of orange water. He has no drinking or refusing bit, so the closing question has nothing visual behind it.",
+    "Large empty gravel foreground in the hook and seg1."
+  ],
+  "fixes": [
+    "Open on the finished state, a vivid bright-orange river filling the frame next to a clear blue one, using flash-forward.",
+    "Rebuild seg1 as a close-up frozen bank that Data breaks open with a pick, so a whole slab slumps into the river and turns it muddy.",
+    "In the closing, have Data raise the glass of orange water toward his mouth, then stop and recoil, to deliver the 'Would you?' line.",
+    "Pull the camera in so the subject fills the lower half instead of empty gravel."
+  ],
+  "run": "48698282381",
+  "best_take": {
+    "run": "48698282381",
+    "verdict": "block",
+    "score": 61
+  }
+}

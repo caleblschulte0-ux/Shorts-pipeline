@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the finished state, a vivid bright-orange river filling the frame next to a clear blue one, using flash-forward.",
+    "Rebuild seg1 as a close-up frozen bank that Data breaks open with a pick, so a whole slab slumps into the river and turns it muddy.",
+    "In the closing, have Data raise the glass of orange water toward his mouth, then stop and recoil, to deliver the 'Would you?' line.",
+    "Pull the camera in so the subject fills the lower half instead of empty gravel."
+  ],
+  "best_take": {
+    "run": "48698282381",
+    "verdict": "block",
+    "score": 61
+  }
+}
