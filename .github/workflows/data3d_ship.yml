@@ -17,7 +17,8 @@ name: Data 3D short - SHIP at the deadline (render the best take in full, assemb
 # .github/triggers/data3d_ship:  story=<folder>
 #   narration_run=<run id>   reuse that run's voice (omit to voice it here)
 #   spp=<n>  pct=<n>         render quality (default 32 spp, 100%; on the PC 512 spp)
-#   where=pc                 render every frame on caaleb's PC graphics card (self-hosted runner data3d-gpu, finer light)
+#   where=pc | where=cloud   where every frame renders; omitted, the repo variable DATA3D_WHERE decides (pc = caaleb's
+#                            graphics card, self-hosted runner data3d-gpu, finer light; set by the PC's Pause/Resume icons)
 #   fresh=1 | reshoot=3 4    as data3d_render.yml: copy nothing / render these shots whatever their key
 on:
   push:
@@ -60,7 +61,11 @@ jobs:
           echo "story=$story" >> $GITHUB_OUTPUT
           # where=pc: every frame renders on caaleb's PC (RTX 5070 Ti, self-hosted runner `data3d-gpu`, 2026-12-10:
           # "move ... the rendering over to my computer"), in one job, on the graphics card, at the finer settings.
-          [ "$(sed -n 's/^where=//p' $cfg | tr -cd 'a-z')" = pc ] && echo "pc=1" >> $GITHUB_OUTPUT || echo "pc=" >> $GITHUB_OUTPUT
+          # No where= in the trigger: the repo variable DATA3D_WHERE decides (caaleb 2026-12-11: every final render
+          # goes to his PC). The PC's own Pause/Resume icons set it to cloud/pc, so a paused PC never strands a short.
+          where=$(sed -n 's/^where=//p' $cfg | tr -cd 'a-z'); [ -n "$where" ] || where=$(printf %s "${{ vars.DATA3D_WHERE }}" | tr -cd 'a-z')
+          echo "where=${where:-cloud}"
+          [ "$where" = pc ] && echo "pc=1" >> $GITHUB_OUTPUT || echo "pc=" >> $GITHUB_OUTPUT
           echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
           run=$(sed -n 's/^narration_run=//p' $cfg | tr -cd '0-9')
           # A run that itself reused a voice holds no narration artifact: follow
