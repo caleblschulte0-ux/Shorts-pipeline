@@ -229,7 +229,7 @@ def shot1():
     runs under the boardwalk and throws spray over him"""
     s = D.Shot(globals(), "kipnuk_flooded_boardwalk_house_afloat")
     s.sky("overcast", sun_az=-50)
-    s.hero(u=0.7, height=0.3, face_v=0.62, cam_h=1.35, yaw=-30)
+    s.hero(u=0.7, height=0.3, face_v=0.5, cam_h=1.75, yaw=-30)
     rt, fh, yc = basis(s)
     GZ = -0.75
     s.ground("mud", area=(-40, 40, -6, 80), zfn=lambda x, y: GZ + 0.06 * FX.fbm(x * 0.3, y * 0.3, 4), step=0.5, tint="#6A5A44")
@@ -322,8 +322,8 @@ def shot1():
 # ======================================================================================================= shot 2
 def shot2():
     """blue hour in the village street as the storm comes in: houses on posts with lit windows, puddles on the mud.
-    Data lifts a lit storm lantern and sets it on a fuel drum; the wind flaps then rips a corrugated tin sheet off the roof of the house
-    beside him and it cartwheels through the air past him and slams into the mud"""
+    A lit storm lantern sits on a fuel drum beside Data; the sea comes up the street as a foaming wall under the stilt
+    houses and slams over his boots, and he staggers back"""
     s = D.Shot(globals(), "storm_porch_boarding_window")
     s.sky("dusk", sun_az=120)
     s.hero(u=0.3, height=0.3, face_v=0.5, cam_h=1.2, yaw=26)
@@ -358,7 +358,6 @@ def shot2():
         if math.hypot(x, y) < 0.6 or math.hypot(x - L0.x, y - L0.y) < 1.3: continue
         o = K.sph(f"rain puddle near {j}", (x, y, gz(x, y) + 0.03), rq.uniform(0.12, 0.3), pud, scale=(1.0, rq.uniform(0.4, 0.8), 0.02), seg=16, ring=6)
     FX.water(area=(-30, 30, 9, 60), z=0.02, col="#2A3036", wave=0.3, rough=0.1, name="puddled street")
-    boardwalk(s, -rt * 2.0 + fh * 2.2, rt * 3.5 + fh * 2.2, z=0.25, post_to=0.0, name="street boardwalk")
     for k, (u, dp) in enumerate(((0.05, 9.0), (0.35, 12.0), (0.95, 11.0), (0.6, 16.0), (0.2, 17.0))):
         q = s.at(u, dp); q.z = 0.7
         stilt_house(f"village house {k}", q, yc + math.radians(180 + 10 * (k - 2)), 90 + k, 0.0, lit=(0, 1))
@@ -372,26 +371,25 @@ def shot2():
     pl = K.box("village sign board", tuple(sgn + Vector((0, 0, 0.95))), (1.4, 0.03, 0.42), sw, bev=0.01); pl.rotation_euler = (0, 0, yc)
     for txt, dz, sz in (("KIPNUK", 1.02, 0.17), ("ALASKA", 0.85, 0.11)):
         K.text(f"village sign label {txt}", txt, tuple(sgn - fh * 0.02 + Vector((0, 0, dz))), sz, (math.pi / 2, 0, yc), sk, extrude=0.003)
-    zinc = FX.ph_mat("corrugated_iron_03", scale=0.5, tint="#9AA2A8", name="torn roof tin", bump=0.6)
-    sheet = _E("torn tin roof sheet", loc=tuple(rp))
-    LK.box("torn tin roof sheet panel", (0, 0, 0), (1.5, 0.8, 0.012), zinc, bev=0.002, parent=sheet)
-    for j in range(9):      # its corrugations, so it reads as tin and not a board
-        LK.capsule(f"torn tin roof sheet rib {j}", (-0.72, -0.36 + j * 0.09, 0.008), (0.72, -0.36 + j * 0.09, 0.008), 0.012, zinc, parent=sheet, seg=8)
-    LK.box("torn tin roof sheet rust edge", (0.74, 0, 0.0), (0.03, 0.8, 0.016), _mat("tin rust", "#7A3E1E", rough=0.8), bev=0.002, parent=sheet)
-    land = L0.copy(); land.z = 0.05
-    m1 = s.at(0.9, 4.2); m1.z = 2.0; m2 = s.at(0.66, 3.1); m2.z = 1.2
-    path = [(0.0, rp, (0.0, math.radians(30), yc)), (0.06, rp, (0.0, math.radians(40), yc)), (0.12, rp, (0.0, math.radians(24), yc)),
-            (0.18, rp, (0.0, math.radians(48), yc)), (0.24, rp, (0.0, math.radians(26), yc)), (0.3, rp, (0.0, math.radians(56), yc)),
-            (0.42, m1, (math.radians(70), math.radians(140), yc + 0.6)),
-            (0.56, m2, (math.radians(200), math.radians(260), yc + 1.4)),
-            (0.68, land.lerp(m2, 0.4), (math.radians(300), math.radians(330), yc + 2.0)),
-            (0.76, land, (math.radians(360), math.radians(360), yc + 2.2)), (1.0, land, (math.radians(360), math.radians(360), yc + 2.2))]
-    for tt, pp, rr in path:
-        sheet.location = pp; sheet.keyframe_insert("location", frame=D._F(s.T(tt)))
-        sheet.rotation_euler = rr; sheet.keyframe_insert("rotation_euler", frame=D._F(s.T(tt)))
-    caused(s, sheet)
-    sp = s.debris(land + Vector((0, 0, 0.05)), 30, 0.76, _mat("street mud spray", "#4A3E30", rough=0.4), speed=1.6, size=(0.01, 0.03), seed=21, up=1.2, spread=0.6, ground_z=0.02)
-    s.shake(0.76, amp=0.015, dur=0.4)
+    # THE SURGE: the sea comes up the street as a foaming brown wall, under the stilt houses, and over his boots
+    sw = FX.water(area=(-30, 30, 0, 50), z=0.0, col="#4A4232", wave=1.5, rough=0.08, drift=(0.0, -1.8), name="fx surge flood")["water"]
+    far = fh * 9.0; near = -fh * 1.2
+    _key(sw, "location", [(0.0, far + Vector((0, 0, -0.04))), (0.22, far + Vector((0, 0, 0.0))), (0.56, near + Vector((0, 0, 0.12))), (1.0, near - fh * 0.6 + Vector((0, 0, 0.2)))], s)
+    caused(s, sw)
+    fw = foam_mat(); rs = random.Random(43)
+    swm = sw.data.materials[0] if sw.data.materials else fw
+    crest = _E("fx surge crest"); _P(crest, sw); crest.location = (0, 0, 0)
+    LK.capsule("fx surge wave body", (-30, 0.3, 0.06), (30, 0.3, 0.06), 0.34, swm, parent=crest, seg=12)    # the wall itself, the sea's own skin
+    LK.capsule("fx surge foam lip", (-30, 0.16, 0.34), (30, 0.16, 0.34), 0.14, fw, parent=crest, seg=10)     # breaking white along its crest
+    for k in range(90):                                                                                    # spume torn off the crest
+        LK.sph(f"fx surge spume {k}", (rs.uniform(-14, 14), rs.uniform(0.0, 0.35), 0.42 + rs.uniform(0, 0.12)), rs.uniform(0.06, 0.14), fw, scale=(1.0, 0.6, 0.5), parent=crest, seg=10, ring=5)
+    _key(crest, "location", [(0.0, Vector((0, 0, 0))), (0.43, Vector((0, 0, 0))), (0.52, Vector((0, 0, -0.75))), (1.0, Vector((0, 0, -0.75)))], s)   # it breaks into the flood before it reaches him
+    for k in range(260):
+        fx_, fy_ = rs.uniform(-14, 14), (rs.uniform(-0.1, 1.6) if k % 3 else rs.uniform(1.6, 6.0))
+        if any(math.hypot(fx_ + e.x, fy_ + e.y) < 1.0 for e in (near, near - fh * 0.6)): continue    # no fleck ends up at his legs
+        LK.sph(f"fx surge foam {k}", (fx_, fy_, 0.02), rs.uniform(0.05, 0.18), fw, scale=(1.0, rs.uniform(0.2, 0.45), 0.08), parent=sw, seg=10, ring=5).rotation_euler = (0, 0, rs.uniform(0, 6))
+    sp = s.debris(Vector((0, 0, 0.12)) + fh * 0.5, 50, 0.56, _mat("surge spray", "#E4ECEC", rough=0.3), speed=1.8, size=(0.01, 0.03), seed=21, up=1.2, spread=0.8, ground_z=0.12)
+    s.shake(0.56, amp=0.015, dur=0.4)
     # the storm: driving rain, and an empty drum bowled down the street by the wind
     for j, dp in enumerate((3.6, 7.0, 13.0)): rain_sheet(s, f"rain sheet {j}", dp, tilt=30.0, dens=0.64, alpha=0.6)
     rd = _E("rolling drum")
@@ -418,12 +416,12 @@ def shot2():
     lamp = s.glow(Vector((0, 0, 0)), power=40.0, col=(1.0, 0.72, 0.4), r=0.05, name="storm lantern light"); _P(lamp, lan); lamp.location = (0, 0, 0.075 - HB)
     top = Vector((hp.x, hp.y, hp.z - 0.054 + HB)) + ob * 0.06
     lan.location = top                 # the storm lantern already lit on the drum
-    nm = ["mud", "ground", "puddled street", "street boardwalk", "village house", "windward house", "house post", "debris", "fx ", "fuel drum", "torn tin", "storm lantern", "rain sheet", "rolling drum", "rain puddle", "plank heap", "near sedge", "village sign", "sign post"]
+    nm = ["mud", "ground", "puddled street", "street boardwalk", "village house", "windward house", "house post", "debris", "fx ", "fuel drum", "storm lantern", "rain sheet", "rolling drum", "rain puddle", "plank heap", "sedge", "village sign", "sign post", "rock"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", lan), (0.04, "face", "determined"), (0.34, "look", rp, 1.0), (0.4, "face", "alarmed"),
-           (0.58, "look", land, 1.3), (0.7, "whoa"), (0.86, "step", (0.1, -0.14), 1.0)])
-    s.happens("blue hour in a village street of small houses on posts with lit windows as a storm hits, rain driving sideways and an empty drum bowling down the street; a lit storm lantern sits on a fuel drum beside Data; the wind flaps then rips a corrugated tin sheet off the roof of the house beside him and it cartwheels through the air past him and slams into the mud",
-              [sheet] + sp, 0.05, 0.9, moves=[sheet] + sp)
+    s.act([(0.02, "look", lan), (0.04, "face", "determined"), (0.26, "look", fh * 4.0 + Vector((0, 0, 0.2)), 1.0), (0.32, "face", "alarmed"),
+           (0.5, "step", (0.0, -0.3), 0.9), (0.62, "whoa"), (0.82, "look", Vector((0, 0, 0.1)) + fh * 0.6, 1.0)])
+    s.happens("blue hour in a village street of small houses on posts with lit windows as the typhoon hits, rain driving sideways and an empty drum bowling down the street; the sea comes up the street as a foaming brown wall, under the stilt houses past the KIPNUK sign, and slams over Data's boots in a burst of spray; he staggers back from it",
+              [sw] + sp, 0.05, 0.9, moves=[sw] + sp)
     return s.done()
 
 
@@ -456,11 +454,12 @@ def shot3():
     LK.box("tide staff board", (sx, fy, 0.5), (0.16, 0.02, 0.92), white, bev=0.004, parent=sr)
     for j_ in range(9):
         LK.box(f"tide staff tick {j_}", (sx - (0.0 if j_ % 2 else 0.03), fy - 0.012, 0.1 + 0.1 * j_), (0.07 if j_ % 2 else 0.12, 0.006, 0.022), ink, bev=0.0, parent=sr)
-    for zz, txt in ((HT, "HIGH TIDE"), (TOP, "6.5 FT")):
-        lz = zz - sh.z
-        LK.box(f"tide staff band {txt}", (sx, fy - 0.014, lz), (0.2, 0.006, 0.04), red, bev=0.0, parent=sr)
-        LK.box(f"tide staff plate {txt}", (sx + 0.34, fy - 0.01, lz), (0.5, 0.012, 0.13), white, bev=0.005, parent=sr)
-        t_ = K.text(f"tide staff label {txt}", txt, (0, 0, 0), 0.085, (math.pi / 2, 0, 0), red, extrude=0.002); _P(t_, sr); t_.location = (sx + 0.34, fy - 0.018, lz); t_.rotation_euler = (math.pi / 2, 0, 0)
+    LK.box("tide staff band high tide", (sx, fy - 0.014, HT - sh.z), (0.2, 0.006, 0.04), red, bev=0.0, parent=sr)
+    # ONE headline: 6.5 FT, big, on a white board across the front at the height the sea reaches
+    lz = TOP - sh.z - 0.08
+    LK.box("tide staff band 6.5 FT", (sx + 0.4, fy - 0.014, lz - 0.17), (1.0, 0.006, 0.05), red, bev=0.0, parent=sr)
+    LK.box("tide staff plate 6.5 FT", (sx + 0.48, fy - 0.01, lz), (0.98, 0.012, 0.3), white, bev=0.006, parent=sr)
+    t_ = K.text("tide staff label 6.5 FT", "6.5 FT", (0, 0, 0), 0.25, (math.pi / 2, 0, 0), red, extrude=0.003); _P(t_, sr); t_.location = (sx + 0.48, fy - 0.019, lz); t_.rotation_euler = (math.pi / 2, 0, 0)
     st = Vector((sh.x, sh.y, 0))
     FX.rocks(n=60, area=(-10, 6, 2, 14), zfn=lambda x, y: BZ - 0.3, size=(0.1, 0.4), seed=41, avoid=lambda x, y: math.hypot(x - sh.x, y - sh.y) < 2.0, tint="#5E5A54")
     for j in range(10):
@@ -483,12 +482,12 @@ def shot3():
         FX.house(f"shore shed {j}", loc=(q.x, q.y, q.z), yaw=ff + math.radians(10 * j - 10), w=1.8, d=1.5, h=1.2, storeys=1, base=0.1, seed=120 + j, pitch=24)
     for j, dp in enumerate((3.4, 9.0)): rain_sheet(s, f"rain sheet {j}", dp, tilt=24.0, dens=0.66, alpha=0.6)
     # the sea's last surge slaps the pier and throws spray over him
-    sp = s.debris(Vector((0, 0, -0.05)) + fh * 0.5 - rt * 0.3, 60, 0.82, _mat("sea spray", "#C8D0D0", rough=0.2), speed=2.2, size=(0.008, 0.02), seed=13, up=2.0, spread=0.7, ground_z=-0.05)
+    sp = s.debris(Vector((0, 0, -0.3)) + fh * 1.3 - rt * 0.4, 70, 0.74, _mat("sea spray", "#C8D0D0", rough=0.2), speed=2.0, size=(0.01, 0.026), seed=13, up=1.3, spread=0.9, ground_z=-0.05)
     nm = ["rising sea", "shore", "ground", "pier", "tide staff", "fish shed", "rock", "old pier pile", "fx ", "pile wood", "debris", "shore shed", "rain sheet", "floating"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     kn = Vector((sh.x, sh.y, sh.z + 0.6))
     s.act([(0.02, "look", kn, 1.0), (0.04, "face", "worried"), (0.28, "look", Vector((st.x, st.y, TOP)), 1.0),
-           (0.5, "step", (-0.1, -0.12), 1.0), (0.56, "face", "alarmed"), (0.76, "whoa")])
+           (0.5, "step", (-0.1, -0.12), 1.0), (0.56, "face", "alarmed"), (0.74, "whoa")])
     s.happens("a grey evening on the Bering Sea shore: right below Data's plank pier the sea climbs the front of a fish shed, past its doorknob and over the whole red door, up the tide staff from the HIGH TIDE mark to the 6.5 FT mark; the surge slaps the pier and throws spray over him",
               [w["water"]] + sp, 0.05, 0.9, moves=[w["water"]] + sp)
     return s.done()
