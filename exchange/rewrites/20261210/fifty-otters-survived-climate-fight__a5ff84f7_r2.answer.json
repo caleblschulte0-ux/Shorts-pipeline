@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "fifty-otters-survived-climate-fight__a5ff84f7_r2",
+  "slug": "fifty-otters-survived-climate-fight",
+  "by": "chatgpt",
+  "written_at": "2026-12-11T12:14:08.875Z",
+  "title": "California’s Sea Otter Comeback Could Strengthen Kelp Carbon Storage",
+  "hook": "A remnant sea otter population rebounded—and kelp could benefit.",
+  "closing": "Protecting sea otters can support both wildlife recovery and kelp carbon storage.",
+  "question": "Should sea otter recovery expand?",
+  "segments": [
+    {
+      "topic": "Sea Otter Collapse",
+      "say": "California sea otters fell to 50, leaving the population dependent on a tiny remnant."
+    },
+    {
+      "topic": "Sea Otter Recovery",
+      "say": "California sea otters recovered to 3,000. The remnant grew into a much larger population."
+    },
+    {
+      "topic": "Sea Otter Kelp",
+      "say": "Otter-protected kelp could store 8.7 million metric tons of carbon dioxide yearly. Recovery could benefit kelp carbon storage."
+    }
+  ]
+}
