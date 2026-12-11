@@ -3,7 +3,7 @@ cooled from a canal connected to the North Sea, shut down automatically on 10-11
 unpredictable presence of jellyfish in the filter drums of the pumping stations"; Euronews, 11 Aug 2026: three of its
 six 900-megawatt reactors taken offline by jellyfish again a year later; scientists: warmer North Sea water lets
 jellyfish thrive and reproduce). Five built places, one locked lens each: a pink swarm piles against the intake grate
-at night while the reactors behind go dark one by one and one jellyfish is flung onto the quay at his feet; at dusk
+at night while the reactors behind go dark one by one and one jellyfish is flung out and he catches it at his feet; at dusk
 the bloom pours into the intake mouth while two engineers stare from the seawall; in the pump house the giant filter
 drum clogs with jellyfish while he blasts them off with a fire hose, and it grinds to a stop; a year later in the turbine hall three of six
 turbines spin down and their lights die over him; on a summer slipway a few jellyfish become a solid pink mass in
@@ -131,10 +131,10 @@ def jelly(name, loc, r, seed=0, detail=1, parent=None):
         fr = jelly_mat("moon jelly tentacle", "#F6C2D8", glow=0.3, trans=0.5); rr = random.Random(seed)
         for k in range(16):
             a = 2 * math.pi * k / 16; c, sn = math.cos(a), math.sin(a)
-            LK.capsule(f"{name} tentacle {k}", (c * r * 1.0, sn * r * 1.0, -0.005), (c * r * (1.6 + rr.uniform(0, 0.6)), sn * r * (1.6 + rr.uniform(0, 0.6)), -0.02), r * 0.025, fr, parent=root, seg=6)
+            LK.capsule(f"{name} tentacle {k}", (c * r * 0.98, sn * r * 0.98, -0.005), (c * r * 1.08, sn * r * 1.08, -r * (1.1 + rr.uniform(0, 0.7))), r * 0.022, fr, parent=root, seg=6)
         for k in range(4):
             a = k * math.pi / 2; c, sn = math.cos(a), math.sin(a)
-            LK.capsule(f"{name} arm {k}", (c * r * 0.12, sn * r * 0.12, -0.01), (c * r * 0.95, sn * r * 0.95, -0.02), r * 0.08, fr, parent=root, seg=8)
+            LK.capsule(f"{name} arm {k}", (c * r * 0.12, sn * r * 0.12, -0.01), (c * r * 0.3, sn * r * 0.3, -r * 1.3), r * 0.07, fr, parent=root, seg=8)
     return root
 
 
@@ -365,9 +365,9 @@ def shot2():
     bpy.data.objects["coast turbine hall"].rotation_euler = (0, 0, yc)
     # THE BLOOM: the open sea thick with them, and a river of them streaming down the channel into the mouth
     rj = random.Random(21); jl = []
-    for n in range(380):
-        if n < 230:
-            y = rj.uniform(Y0 + 0.3, Y1 - 0.3); x0 = rj.uniform(-30.0, MX - 0.4); sp_ = rj.uniform(2.2, 3.4) * (1.0 + 0.5 * (n % 3))
+    for n in range(350):
+        if n < 200:
+            y = rj.uniform(Y0 + 0.3, Y1 - 0.3); x0 = rj.uniform(-26.0, MX - 0.4); sp_ = rj.uniform(2.2, 3.4) * (1.0 + 0.5 * (n % 3))
             o = jelly(f"bloom jelly {n}", W(x0, y, WZ), rj.uniform(0.16, 0.22), seed=n, detail=1)
             for f in range(1, s.NF + 1, 2):
                 tt = (f - 1) / D.FPS; x = x0 + sp_ * tt * (0.6 + 0.4 * min(1.0, tt / 3.0)); z = WZ
@@ -377,11 +377,11 @@ def shot2():
                 o.location = W(x, y, z); o.keyframe_insert("location", frame=f)
         else:
             x = rj.uniform(-12.0, 8.0); y = Y1 + 1.0 + 11.0 * rj.random() ** 1.6
-            a = W(x, y, WZ); b = a + rt * rj.uniform(0.6, 1.4) - fh * rj.uniform(0.3, 0.9)
+            a = W(x, y, WZ)                                  # the open sea's bloom rides the swell (the water moves; they sit in it)
             o = jelly(f"bloom jelly {n}", a, rj.uniform(0.18, 0.26), seed=n, detail=1 if y < 8.0 else 0)
-            _key(o, "location", [(0.0, a), (1.0, b)], s)
         o.rotation_euler = (rj.uniform(-0.25, 0.25), rj.uniform(-0.25, 0.25), rj.uniform(0, 6))
-        pulse(s, o, seed=rj.random(), step=3 if n < 230 else 6); caused(s, o); jl.append(o)
+        if n < 200:
+            pulse(s, o, seed=rj.random(), step=3); caused(s, o); jl.append(o)
     # the two engineers on the jetty: they turn to follow the river into the mouth, one sweeping his torch over it
     e1 = worker("engineer one", W(0.6, Y1 + 0.35, -0.4), facing(-fh) + 0.4, vest="#E8781E")
     e2 = worker("engineer two", W(1.8, Y1 + 0.35, -0.4), facing(-fh) + 0.1, vest="#D8D22A", helmet="#E8E4DA", h=1.15)
@@ -517,7 +517,7 @@ def shot3():
     nm = ["room", "wall pipe", "electrical cabinet", "floor hatch", "basin", "filter drum", "stuck jelly", "basin jelly", "fx ", "alarm", "reactor panel", "reactor lamp", "debris", "white foam", "hose"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     # HE fights it: a fire-hose nozzle in his hand, a jet of water blasting jellies off the drum face, and they keep coming
-    HT = 0.45
+    HT = 0.38
     hp = s.hand_point("R", (0.62, 0.42, 0.12), 0.0)
     aim = W(BX - 0.35, BY - 1.25, BZ + 0.95); dv = (aim - hp); dl = dv.length; dn = dv.normalized()
     noz = _E("hose nozzle", loc=tuple(hp))
@@ -542,13 +542,13 @@ def shot3():
     # the jet: a stream of droplets racing out of the tip to the drum face
     drops = []; dm = foam_mat(); L_ = dl - 0.22; rnd = random.Random(7)
     for j in range(64):
-        dp = LK.sph(f"hose jet drop {j}", (0, 0, 0.22), 0.013 + 0.007 * rnd.random(), dm, seg=8, ring=6, parent=noz)
+        dp = LK.sph(f"hose jet splash {j}", (0, 0, 0.22), 0.013 + 0.007 * rnd.random(), dm, seg=8, ring=6, parent=noz)
         ph = rnd.random(); jx, jy = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
         for f in range(1, s.NF + 1):
             t = (f - 1) / s.NF; u = (ph + (f - 1) * 0.11) % 1.0
             dp.location = (jx * 0.04 * u, jy * 0.04 * u, 0.22 + L_ * u); dp.keyframe_insert("location", frame=f)
         s.appear(dp, 0.0, False); s.appear(dp, 0.06, True); s.appear(dp, HT, False); drops.append(dp)
-    s.handle(noz, [(0.0, (0.62, 0.42, 0.12)), (HT, (0.62, 0.42, 0.12))], side="R", back=0.4, both=False, under=0.0, lead=0.5)
+    s.handle(noz, [(0.0, (0.62, 0.42, 0.12)), (HT, (0.62, 0.42, 0.12))], side="R", back=0.9, both=False, under=0.0, lead=0.5)
     # the drum stops winning: he lets the hose drop and it lands on the floor at his feet
     for o_ in hose_parts: s.appear(o_, HT, False)
     # and along the floor, back to the hydrant on the basin wall
@@ -567,7 +567,7 @@ def shot3():
     # the jet knocks them off the screen, one after another, into the basin; more keep riding up
     rk = random.Random(19)
     for j in range(9):
-        tk_ = 0.08 + 0.038 * j; st = aim + rt * rk.uniform(-0.25, 0.25) + Vector((0, 0, rk.uniform(-0.15, 0.2)))
+        tk_ = 0.08 + 0.033 * j; st = aim + rt * rk.uniform(-0.25, 0.25) + Vector((0, 0, rk.uniform(-0.15, 0.2)))
         kj = jelly(f"stuck jelly knocked {j}", st, rk.uniform(0.09, 0.12), seed=200 + j, detail=1)
         kj.rotation_euler = (math.pi / 2 + rk.uniform(-0.3, 0.3), 0, yc)
         en = Vector((st.x, st.y, BZ - 0.1)) - fh * rk.uniform(0.2, 0.5)
@@ -576,9 +576,9 @@ def shot3():
         caused(s, kj)
     jets = []
     for j in range(5):
-        jets += s.debris(aim, 30, 0.07 + 0.075 * j, foam_mat(), speed=1.6, size=(0.012, 0.03), seed=40 + j, up=0.6, spread=0.8, ground_z=BZ)
+        jets += s.debris(aim, 30, 0.07 + 0.06 * j, foam_mat(), speed=1.6, size=(0.012, 0.03), seed=40 + j, up=0.6, spread=0.8, ground_z=BZ)
     s.act([(0.02, "look", aim), (0.04, "face", "worried"), (0.36, "look", W(BX - 0.6, BY - 1.6, BZ + 0.8)),
-           (0.56, "face", "alarmed"), (0.75, "step", (0.08, -0.14), 1.0), (0.8, "look", W(-1.4, 7.3, 2.2))])
+           (0.56, "face", "alarmed"), (0.78, "step", (0.08, -0.14), 0.95), (0.84, "look", W(-1.4, 7.3, 2.2))])
     s.happens("in the pumping station a giant filter drum screen turning in the cooling water clogs with pink jellyfish riding up on its mesh until it grinds to a stop; the plant trips by itself: the hall goes red, the water surges over the basin wall onto Data, and four numbered reactor lamps on the wall switch from green to red one after another",
               jl + [spin] + sp, 0.05, 0.9, moves=[spin])
     s.happens("Data blasts the jellyfish off the drum face with a fire hose, and more keep riding up", drops + jets, 0.06, HT, moves=[noz])
