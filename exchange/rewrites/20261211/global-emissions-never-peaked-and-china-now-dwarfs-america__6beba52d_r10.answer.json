@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r10",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-11T12:21:06.559Z",
+  "title": "Greenhouse Gas Emissions Doubled While China Surged Past America",
+  "hook": "China surged while America stayed nearly flat—and world emissions kept climbing.",
+  "closing": "Climate progress requires cutting the total, not celebrating one country’s flat line.",
+  "question": "Which country should cut fastest?",
+  "segments": [
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "Greenhouse gas emissions reached 53,206 Mt CO2e, more than double their early-seventies level. The latest point is the highest shown."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China emits 15,536 Mt CO2e, the largest listed total and far above the United States."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China reached 15,536 Mt CO2e after rising more than eightfold. Its surge reshaped the ranking."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "United States emissions are 5,913 Mt CO2e, nearly unchanged from their early-seventies level. That contrast explains today’s gap."
+    }
+  ]
+}
