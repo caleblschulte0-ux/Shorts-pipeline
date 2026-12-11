@@ -3,218 +3,185 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal cartoon scientist stands on snowy ground at the edge of a huge black round pit with steam rising from one side and a green-and-orange truck parked on the far rim.",
+   "sees": "A teal cartoon scientist stands on snowy ground at the edge of a huge black round pit with smoke rising from it, and a green-and-orange truck is parked on the far rim.",
    "props": [
-    {
-     "name": "hole seventy meters wide",
-     "visible": true,
-     "reads_as": "giant black round pit / dark pond",
-     "size_reads": false
-    },
     {
      "name": "frozen ground",
      "visible": true,
-     "reads_as": "snowy flat ground",
+     "reads_as": "snowy ground",
      "size_reads": null
     },
     {
-     "name": "blowing up (explosion)",
+     "name": "hole seventy meters wide",
+     "visible": true,
+     "reads_as": "big black round pit with smoke",
+     "size_reads": true
+    },
+    {
+     "name": "the blow-up (explosion)",
      "visible": false,
-     "reads_as": "thin grey steam wisps on the right edge",
+     "reads_as": "thin grey smoke drifting at the right edge",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, gestures once at the hole",
+   "he_does": "stands and reacts, turning to the camera, then looking up",
    "problems": [
-    "Nothing blows up: the line says the ground is exploding, but all four stills show a hole that is already there and some steam, so the hook has no action.",
-    "The 70 m size does not read. The truck is the only size cue, but it is cropped by the top edge and looks like a toy, so the pit could be a pond.",
-    "The pit is a flat black disc with a smooth curb, with no torn earth, no thrown debris and no visible depth, so it reads as a pond or a pool.",
-    "The truck's cab and the pit's far rim sit in the 14\u201328% hook-text band and will be covered, which removes the only size cue.",
-    "Data stands and reacts. The same pose and framing in all four stills would not stop a scrolling thumb in one second.",
-    "Data's head is cropped by the left frame edge in still 1.",
-    "hole seventy meters wide: its size does not read",
-    "blowing up (explosion): not visible"
+    "The line says the ground is blowing up, but the stills only show a hole that is already there with some lazy smoke. Nothing blows up.",
+    "The truck's wheels and the hole's far rim sit right in the 14\u201328% hook-text band, so the one thing that gives the scale will be covered.",
+    "The top edge of the frame cuts off the top of the truck.",
+    "There is no '70 m' label or measuring line, so the truck gives a rough scale but the number never shows.",
+    "The hole is mostly a flat black area and the right edge cuts it off, so as a thumbnail it reads as a dark wall more than a crater.",
+    "In one second there is no event to stop a scrolling thumb, just a calm, still scene.",
+    "the blow-up (explosion): not visible"
    ],
-   "fix": "Open mid-blast: in still 1 the ground bulges, in still 2 it erupts with dirt clods and ice chunks flying, and in stills 3\u20134 the smoke clears to show a ragged crater with torn, layered walls. Put a full-size truck and tiny people on the far rim in the lower half of the frame, with a '70 m' measuring tape across the crater. Data stands in the foreground lower third, ducking flying debris, with his face below 30%.",
+   "fix": "Open on the blast itself: a dirt-and-fire burst blowing out of the snow in still 1, rocks flying, and Data blown back holding his glasses. By still 3, frame the whole crater with its rim fully inside the frame and sitting below the 28% line. Put the truck on the near rim at the lower third, and run a bold yellow '70 m' measuring arrow across the crater with high-contrast text.",
    "line": "In Siberia the frozen ground is blowing up, leaving holes seventy meters wide."
   },
   {
    "shot": 2,
-   "sees": "Data stands on top of a cutaway slice of dark soil striped with grey bands while a thin blue bar slowly grows down into the dirt under his feet.",
+   "sees": "A cut-away of the ground: Data stands on top with a flashlight next to a white mound and a '2014' sign. A blue squiggly line runs down from the mound into the striped dirt below.",
    "props": [
+    {
+     "name": "2014 (scientists chasing since)",
+     "visible": true,
+     "reads_as": "wooden sign reading 2014",
+     "size_reads": null
+    },
     {
      "name": "snowmelt",
      "visible": true,
-     "reads_as": "thin blue stick / blue bar",
+     "reads_as": "white lump that turns into a blue squiggle",
      "size_reads": null
     },
     {
-     "name": "the ice (frozen ground)",
+     "name": "the ice",
      "visible": true,
-     "reads_as": "grey wooden planks in brown dirt",
-     "size_reads": null
-    },
-    {
-     "name": "snow melting",
-     "visible": false,
-     "reads_as": "there is no snow on the surface, only dry grass",
-     "size_reads": null
-    },
-    {
-     "name": "since 2014 / scientists chasing",
-     "visible": false,
-     "reads_as": "tiny orange survey flags far away",
-     "size_reads": null
-    },
-    {
-     "name": "grey ball he holds",
-     "visible": true,
-     "reads_as": "grey rock or ball",
+     "reads_as": "pale grey-blue horizontal stripes like planks",
      "size_reads": null
     }
    ],
-   "he_does": "holds a grey ball, then drops it and stands while the blue bar grows by itself",
+   "he_does": "holds a flashlight, then drops it on the ground and stands and reacts",
    "problems": [
-    "No snow is shown melting: the surface is dry grass and summer sky, so 'snowmelt' never appears.",
-    "The seeping water is a hard rectangular blue stick, not water trickling through cracks.",
-    "The ice layers read as grey planks or boards, not ice.",
-    "'Since 2014' and the scientists chasing are not shown. The flags are tiny.",
-    "Data holds a grey ball that does nothing and then vanishes.",
-    "Data only stands while the event happens beside him.",
-    "The top half is empty sky.",
-    "snow melting: not visible",
-    "since 2014 / scientists chasing: not visible"
+    "Nobody is chasing anything. The words 'scientists have chased these' show only one figure standing still beside a sign.",
+    "The snow pile is a smooth, featureless white blob, and you cannot see it melting. It just disappears between still 2 and still 3.",
+    "The ice layers read as wooden planks or stripes, not ice.",
+    "The flashlight does nothing, and he drops it while the water seeps without him.",
+    "Data's head and the sign are high in the frame, while the bottom half is a static striped diagram, so the image is mostly a flat chart.",
+    "The seeping water is a thin cartoon line, small against the frame."
    ],
-   "fix": "Put a snow drift on the surface by Data's feet. He shines a heat lamp on it, the snow visibly shrinks into puddles, and wavy blue water drips down jagged cracks into glittering, translucent blue-white ice layers. Make the cutaway fill 70% of the frame. Put a weathered sign reading '2014' with a chasing researcher's camp, large and in frame, behind him.",
+   "fix": "Show Data in still 1 running across the tundra with a notebook and net, chasing a sinkhole marker labelled '2014'. Then cut to a close-up of a chunky, textured snowbank on the surface visibly slumping into dripping water under the sun, with fat blue drops trickling down glossy, cracked, translucent ice blocks. Data should hold a dropper under a drip so you see it land.",
    "line": "Scientists have chased these since 2014. The cause? Plain snowmelt, seeping into the ice."
   },
   {
    "shot": 3,
-   "sees": "Data turns a tap on a blue barrel and a blue pipe carries water underground into a pale-blue puddle that spreads wider between grey layers.",
+   "sees": "Underground, Data stands in front of striped dirt while a blue line runs down to a pale blue bubble that grows a little.",
    "props": [
     {
-     "name": "water (snowmelt)",
+     "name": "water seeping",
      "visible": true,
-     "reads_as": "blue pipe from a blue water barrel",
+     "reads_as": "blue squiggly line",
      "size_reads": null
     },
     {
      "name": "hidden pocket of salt water",
      "visible": true,
-     "reads_as": "pale blue flat puddle",
+     "reads_as": "pale blue bubble or blob",
      "size_reads": true
     },
     {
      "name": "swelling like balloons",
      "visible": true,
-     "reads_as": "puddle getting wider",
-     "size_reads": true
-    },
-    {
-     "name": "nowhere to go (trapped)",
-     "visible": false,
-     "reads_as": "nothing shows confinement",
-     "size_reads": null
+     "reads_as": "bubble growing from small to medium",
+     "size_reads": false
     }
    ],
-   "he_does": "turns the barrel tap once, then stands and reacts",
+   "he_does": "stands and reacts beside it",
    "problems": [
-    "The barrel and pipe read as plumbing or irrigation, not as natural snowmelt, and they contradict shot 2's seeping water.",
-    "The salt-water pocket is a flat pale disc. Nothing says 'salt' (no crystals, no label) and it does not look like a balloon.",
-    "It spreads sideways like a puddle instead of swelling up against the ice above, so the trapped 'nowhere to go' pressure is not shown.",
-    "There is no pocket in still 1 before the water hits, so the meeting of the water and the hidden pocket is not seen.",
-    "This is the third shot in the same cutaway set with the same layers. It looks almost like shot 2.",
-    "nowhere to go (trapped): not visible"
+    "The swell is small, from about head-size to about torso-size, so it does not read as 'balloons' or 'nowhere to go'.",
+    "Nothing shows the pocket is salt water: no salt crystals and no label.",
+    "'Nowhere to go' is not shown, because the bubble is not pressing on anything or bulging the layers.",
+    "Data only stands beside the event.",
+    "This is the same cut-away set and the same blue-line seep as shot 2, so it is hard to tell the two apart.",
+    "Data is standing underground inside the cross-section, which a stranger cannot make sense of.",
+    "swelling like balloons: its size does not read"
    ],
-   "fix": "Cut closer underground with no surface in frame. A glinting, labelled 'SALT WATER' pocket with salt crystals sits between ice layers. Wavy melt water trickles into it, and the pocket inflates like a balloon, domed, glossy and stretching, pushing the ice layers above it into a bulge. Data, small at frame right in a hard hat, pokes it with a finger and it bounces back.",
+   "fix": "Make the pocket a translucent pocket of water with white salt crystals floating in it, labelled 'SALT WATER'. When the blue drip hits it, have it balloon to three times its size until it presses the ice layers above into a visible upward bulge. Data, shown in a small cut-away window, pokes it with a finger and the skin wobbles, then he jumps back.",
    "line": "Down there that water hits hidden pockets of salt water, and they swell like balloons with nowhere to go."
   },
   {
    "shot": 4,
-   "sees": "Data stands at a pump with a dial gauge whose needle swings toward red, the blue pocket below grows, and black cracks spread up through the soil in the last still.",
+   "sees": "Data pushes a bicycle pump on the surface while a dial gauge swings from green to red, a blue pocket underground swells, and white lightning-like cracks shoot up toward a lifting mound.",
    "props": [
     {
      "name": "pressure",
      "visible": true,
-     "reads_as": "small dial gauge with a color arc",
-     "size_reads": false
+     "reads_as": "round dial gauge going into the red",
+     "size_reads": true
     },
     {
-     "name": "pump",
+     "name": "cracks",
      "visible": true,
-     "reads_as": "bicycle tire pump",
+     "reads_as": "white zigzag lightning lines",
      "size_reads": null
     },
     {
-     "name": "cracks shooting up",
+     "name": "frozen ground / surface",
      "visible": true,
-     "reads_as": "black wiggly lines / roots",
-     "size_reads": null
-    },
-    {
-     "name": "frozen ground",
-     "visible": true,
-     "reads_as": "dirt with grey planks",
+     "reads_as": "striped cut-away with a white mound lifting",
      "size_reads": null
     }
    ],
-   "he_does": "rests his hand on the pump handle but never pushes it down, then lets go",
+   "he_does": "pumps a bicycle pump whose hose runs to the pocket",
    "problems": [
-    "The pump handle is never seen pushed down. Data's hand rests on top while the pressure rises by itself, so the tool's contact and action are missing.",
-    "The gauge is thumbnail-small with no readable number or 'PRESSURE' label, so 'building and building' does not read.",
-    "The cracks appear only in the last still and look like black roots or cables, not cracks in ice.",
-    "The cracks stop below the surface and nothing on the surface responds (no bulge).",
-    "The pocket looks the same as in shot 3, a repeat of the pocket swelling.",
-    "Data has his mouth open at the sky and otherwise only reacts.",
-    "pressure: its size does not read"
+    "Data pumping the pocket makes it look like he is causing the explosion, which tells the wrong story about a natural process.",
+    "The cracks are flat white zigzag lines that read as electricity, not cracks in ice.",
+    "The surface bulge only appears in still 4, at the left edge, where the frame and Data's feet cut into it.",
+    "It is the same cut-away set used for the third shot in a row."
    ],
-   "fix": "Make the gauge huge, a third of the frame width, labelled 'PRESSURE', with the needle sweeping into a flashing red zone across the stills. Data pumps hard, with the handle down in stills 2 and 4. Bright white zig-zag cracks race upward through the ice, still by still, and in still 4 the surface under Data's feet humps up into a visible mound.",
+   "fix": "Drop the pump. Keep the gauge, but have Data hold it as a handheld meter pressed against the ground, needle swinging into the red. Below, the pocket pulses bigger, and dark jagged fractures with white edges split upward through translucent ice blocks. Mid-frame, the snowy surface swells into a dome that cracks open at the top, with the whole dome in frame.",
    "line": "The pressure keeps building and building, until cracks shoot up through the frozen ground toward the surface."
   },
   {
    "shot": 5,
-   "sees": "Data stands on a snowy plain, a hump behind him erupts in a fireball with flying rocks, and smoke clears to a black round hole.",
+   "sees": "Data stands on an empty snowy plain, smoke rises, a fireball and rocks burst from a crater behind him, and then a smoking black hole is left.",
    "props": [
     {
      "name": "methane",
      "visible": false,
-     "reads_as": "orange fire / bonfire",
+     "reads_as": "invisible / just smoke and fire",
      "size_reads": null
     },
     {
-     "name": "ground blown wide open",
+     "name": "blast blowing the ground open",
      "visible": true,
-     "reads_as": "fireball with rocks, then a black round pit",
-     "size_reads": false
+     "reads_as": "orange fire burst with flying rocks",
+     "size_reads": null
     },
     {
-     "name": "the swelling mound before the blast",
-     "visible": false,
-     "reads_as": "a gentle snowy slope",
+     "name": "the hole (answer)",
+     "visible": true,
+     "reads_as": "dark round pit with smoke",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, arms out, then turns away",
+   "he_does": "stands and reacts, turning to look",
    "problems": [
-    "The first two stills are an empty snow field with mostly sky and ground. The mound does not visibly swell.",
-    "The methane is never shown as a gas (no bubbles, no label). It appears only as fire, so the cause is not readable.",
-    "The crater size does not read: no truck or person by it.",
-    "The final hole is the same smooth black disc as shot 1, with no torn walls, so the payoff repeats the opening rather than showing the answer.",
-    "Data only stands beside the event, and in still 4 he faces away from the camera.",
-    "The 'Would you walk out there?' question has no visual (no one stepping toward the edge).",
-    "methane: not visible",
-    "ground blown wide open: its size does not read",
-    "the swelling mound before the blast: not visible"
+    "Still 1 is mostly empty snow and grey sky, with nothing happening.",
+    "The methane is never shown as a thing (no gas bubbles, no label). The fire just appears.",
+    "The blast is cut off by the right edge and sits behind Data. He only stands beside it.",
+    "'Would you walk out there?' has no picture: nobody steps toward the edge.",
+    "The ending, a smoking hole beside Data, repeats the opening frame of shot 1.",
+    "methane: not visible"
    ],
-   "fix": "Still 1: a big, cracked, bulging mound with frost-bubble methane labelled 'CH\u2084' visible in the cutaway. Still 2: the dome splits. Still 3: an eruption of ice slabs and dirt, with Data diving flat in the foreground. Still 4: a ragged steaming crater, large and filling the mid-frame, with Data at the rim lifting one foot out toward it and looking at the camera.",
+   "fix": "Start in the cut-away with fizzy yellow-green bubbles labelled 'METHANE' rushing up the fresh cracks. Then go to the surface, where the dome Data is standing near erupts dead-centre in frame, with clods and ice chunks flying and a fireball. Data is thrown backward onto his back, glasses flying. Final still: Data peeks over the steaming rim with one foot hovering over the edge, then pulls it back to the camera with a nervous shake of the head.",
    "line": "Then the methane frozen down there lets go and blows the ground wide open. Would you walk out there?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 1,
  "repeats": [
   {
-   "what": "The same soil cutaway set (dirt with grey bands, dry grass surface, Data standing on top) is used for three shots in a row, so 2, 3 and 4 look like one static diorama.",
+   "what": "Ground cut-away diagram set (striped dirt and ice layers with Data on top or inside) reused",
    "shots": [
     2,
     3,
@@ -222,45 +189,38 @@
    ]
   },
   {
-   "what": "The same pale-blue pocket spreading wider underground is shown in two shots back to back.",
-   "shots": [
-    3,
-    4
-   ]
-  },
-  {
-   "what": "The same smooth black round hole on a snow field is used as both the hook and the ending, so the ending adds nothing new.",
-   "shots": [
-    1,
-    5
-   ]
-  },
-  {
-   "what": "Shots 2 and 3 cannot be told apart at a glance: the same cutaway, Data on the left, and a blue vertical bar going down.",
+   "what": "Blue seep line running down through the layers shown twice",
    "shots": [
     2,
     3
+   ]
+  },
+  {
+   "what": "Smoking black crater beside Data as the reveal (pair a stranger could confuse)",
+   "shots": [
+    1,
+    5
    ]
   }
  ],
  "dull": [
   {
    "shot": 2,
-   "why": "A blue stick slowly lengthens under a standing Data, with no snow, no melting and no surprise."
+   "why": "A white blob vanishes and a thin blue line creeps down while Data stands by a sign. Nothing exciting happens."
   },
   {
    "shot": 3,
-   "why": "Water runs from a barrel into a puddle that gets wider; it reads as plumbing, not something alarming."
+   "why": "A pale bubble grows a little while Data stands still. There is no pressure, no danger and no gag."
   },
   {
-   "shot": 1,
-   "why": "The hole is already there and nothing moves except faint steam, so there is no explosion in the explosion hook."
+   "shot": 5,
+   "why": "The first two stills are an empty snow plain with faint smoke. The blast only arrives in still 3, and the ending is a quiet hole."
   }
  ],
- "repeat_fix": "Shot 2: on the surface, snow melts under a heat lamp and drips into cracks (surface close-up, not the cutaway). Shot 3: a close-up inside the ice, where a labelled salt-water pocket inflates like a balloon and Data pokes it and it bounces. Shot 4: keep the cutaway, but with a giant gauge, Data pumping, and white cracks racing up to a surface bulge. Shot 5: an eruption from that bulge ending in a ragged, debris-ringed crater with a truck for scale, instead of shot 1's smooth disc.",
- "one_line": "The science chain is staged, but the hook has no explosion, the 70 m never reads, three middle shots share one static cutaway with Data standing beside it, and the ending repeats the opening's smooth black hole.",
- "shots_hash": "8ccbf1b6ee44786b",
- "round": 4,
- "rev": "11",
- "sha": "1f24370b735433999f9c592f682d4a589ca7ca18"
+ "repeat_fix": "Shot 2: put it on the surface, with Data chasing a marker across the tundra and a close-up of a textured snowbank collapsing into drips on glossy ice, with no cut-away. Shot 3: one tight close-up inside a single ice pocket full of salt crystals, ballooning until it bulges the ice above it. Shot 4: keep the cut-away, but this is the only shot where it is the whole frame, showing dark fractures racing up and the surface dome rising. Shot 1: open on the eruption itself with a 70 m measure. Shot 5: the methane bubbles rushing up, then Data blown off his feet and a foot hovering over the rim, so the ending is not shot 1's crater again.",
+ "one_line": "The process steps 2\u20134 are clear but reuse the same diagram set three times, and the explosion never shows when it counts: shot 1 opens on a calm hole under the hook text, methane is never shown, and Data mostly stands beside events or, in shot 4, wrongly looks like the one pumping up the pressure.",
+ "shots_hash": "c32953073a3724a3",
+ "round": 5,
+ "rev": "12",
+ "sha": "f1600c4e41d9a0e2f55a543ab4ea45a53d6f1af0"
 }
