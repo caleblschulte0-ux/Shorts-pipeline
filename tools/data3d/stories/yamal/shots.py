@@ -442,9 +442,9 @@ def shot2():
     lamp = _E("heat lamp", loc=(0, 0, 0))
     metal = _mat("lamp steel", "#8E949A", rough=0.3, metal=0.85)
     LK.cyl("heat lamp grip", (0, 0, 0), 0.016, 0.1, _mat("lamp grip black", "#1C1C1C", rough=0.6), v=12, parent=lamp)
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.09, radius2=0.026, depth=0.075, end_fill_type='NOTHING')
-    dish = bpy.context.active_object; dish.name = "heat lamp reflector"; dish.data.materials.append(metal); _P(dish, lamp); dish.location = (0, 0, -0.085)
-    LK.cyl("heat lamp element", (0, 0, -0.112), 0.066, 0.008, _mat("lamp element orange", "#FF5A1A", rough=0.4, emit=14.0), v=20, parent=lamp)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.075, radius2=0.025, depth=0.07, end_fill_type='NOTHING')
+    dish = bpy.context.active_object; dish.name = "heat lamp reflector"; dish.data.materials.append(metal); _P(dish, lamp); dish.location = (0, 0, -0.08)
+    LK.cyl("heat lamp element", (0, 0, -0.1), 0.05, 0.008, _mat("lamp element orange", "#FF5A1A", rough=0.4, emit=14.0), v=20, parent=lamp)
     s.handle(lamp, [(0.0, low), (0.1, low), (0.22, aim), (0.56, aim)], side="R", both=False, back=1.1)
     out_ = Vector((aim.x, aim.y, 0.0)); out_ = (out_ - out_.dot(fh) * fh).normalized()     # done, he lets it drop on the snow
     put = Vector((aim.x, aim.y, 0.0)) + out_ * 0.22 + fh * 0.12; put.z = zg(put.x, put.y) + 0.05
@@ -536,9 +536,9 @@ def shot3():
     fp = s.hand_point("L", FW, 0.0)
     fl = _E("melt flask", loc=tuple(fp))
     steelm = _mat("flask steel", "#9AA4AA", rough=0.3, metal=0.8)
-    LK.cyl("melt flask body", (0, 0, 0.07), 0.055, 0.15, steelm, v=20, parent=fl)
+    LK.cyl("melt flask body", (0, 0, 0.07), 0.045, 0.14, steelm, v=20, parent=fl)
     LK.cyl("melt flask neck", (0, 0, 0.155), 0.018, 0.03, steelm, v=12, parent=fl)
-    LK.cyl("melt flask band", (0, 0, 0.07), 0.057, 0.035, _mat("flask band blue", "#2A5A8A", rough=0.5), v=20, parent=fl)
+    LK.cyl("melt flask band", (0, 0, 0.07), 0.047, 0.03, _mat("flask band blue", "#2A5A8A", rough=0.5), v=20, parent=fl)
     ang = math.radians(105)
     q = Quaternion(rt, ang)
     if (q @ Vector((0, 0, 1))).dot(fh) < 0: q = Quaternion(rt, -ang)
@@ -740,7 +740,7 @@ def shot5():
     s.shake(TB, amp=0.06, dur=1.1)
     hop(s, [(0.0, 0.0), (TB + 0.02, 0.0), (TB + 0.07, 0.34), (TB + 0.11, 0.38), (TB + 0.17, 0.0), (TB + 0.2, 0.04), (TB + 0.23, 0.0)])
     away = Vector((Cc.x, Cc.y, 0.0)); away = -away.normalized(); arm_ = s.data.arm; a0_ = Vector(arm_.location)
-    for t_, u_ in ((0.0, 0.0), (TB + 0.02, 0.0), (TB + 0.11, 0.3), (TB + 0.17, 0.46), (TB + 0.23, 0.5), (1.0, 0.5)):   # the blast throws him back
+    for t_, u_ in ((0.0, 0.0), (TB + 0.02, 0.0), (TB + 0.11, 0.17), (TB + 0.17, 0.26), (TB + 0.23, 0.28), (1.0, 0.28)):   # the blast throws him back
         f_ = D._F(s.T(t_)); arm_.location.x = a0_.x + away.x * u_; arm_.location.y = a0_.y + away.y * u_
         arm_.keyframe_insert("location", index=0, frame=f_); arm_.keyframe_insert("location", index=1, frame=f_)
     nm = ["debris", "meadow ground", "snow ground", "ground", "rock", "blast hole", "tundra mound", "mound sedge", "mound crack", "sedge tussocks", "crater steam", "mound vent steam", "herders tent", "methane flare"]
