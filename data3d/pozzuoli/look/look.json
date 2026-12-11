@@ -3,208 +3,221 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A harbour drains away around Data as he stands in tall grass, and painted rowboats end up beached on grassy mud with old town houses behind.",
+   "sees": "A teal cartoon scientist stands in the lower right of a grassy field. Behind him, a canal of blue water drains away, leaving white rowboats sitting on grass, and one blue-and-white boat tilts up on a bank, with pastel Italian houses at the top.",
    "props": [
     {
      "name": "fishermen's boats",
      "visible": true,
-     "reads_as": "painted wooden rowboats",
+     "reads_as": "white wooden rowboats with oars",
      "size_reads": null
     },
     {
-     "name": "grass where the water was",
+     "name": "grass under the boats",
      "visible": true,
-     "reads_as": "tall green grass on dark mud",
+     "reads_as": "tufts of green grass on dark soil",
      "size_reads": null
     },
     {
      "name": "the ground rising",
-     "visible": false,
-     "reads_as": "water level dropping, not ground lifting",
+     "visible": true,
+     "reads_as": "a dark earth bank that lifts behind the boats",
      "size_reads": false
     },
     {
      "name": "Italian town",
      "visible": true,
-     "reads_as": "colourful old apartment blocks",
+     "reads_as": "row of pastel apartment blocks",
      "size_reads": null
     }
    ],
-   "he_does": "stands at the bottom right in the grass and turns his head; he never touches a boat",
+   "he_does": "stands and reacts, lifting one hand a little",
    "problems": [
-    "The two back boats and the red buoy sit at about 20\u201327% down the frame, inside the hook-text band, so the hook text will cover them.",
-    "What we see is water draining, not ground rising: the boats and grass never move up against anything fixed, like a quay wall or a waterline mark.",
-    "Data only stands beside the event.",
-    "The bottom third of the frame is empty grass and mud.",
-    "Still 1 shows a muddy pond with half-sunk boats, which reads as an ordinary low tide and would not stop a thumb in one second.",
-    "the ground rising: not visible",
+    "The boats, the story's prop, sit in the 14% to 28% hook-text band in stills 2 to 4, so the hook text will cover the reveal.",
+    "The ground rising is not shown: the water drains and one boat tips up, but you never see the ground itself lift the boats out of the water.",
+    "Data only stands in the bottom corner beside the event.",
+    "The bottom third of the frame is empty grass and soil.",
+    "The water draining reads as low tide, not as 'the ground rose'.",
     "the ground rising: its size does not read"
    ],
-   "fix": "Frame tighter and lower: put a big rowboat across the middle third (35\u201365% down) on grass, with a quay wall beside it. Mark the old waterline on the wall with a bright blue stripe now far above the grass. Have Data climb into the stranded boat and rock it, puzzled. Keep the 14\u201328% band as sky or building tops only.",
+   "fix": "Frame low and close. Put one big boat in the middle of the frame at 40% to 65% down, half in water. Have the ground swell up under it across the four stills, so the water pours off and the boat ends up stranded in grass with water dripping from the hull. Data leans on the bow at the same height and stares at the grass inside the boat. Keep the 14% to 28% band for town and sky only.",
    "line": "Fishermen's boats in an Italian town now sit in grass. The ground rose."
   },
   {
    "shot": 2,
-   "sees": "Data stands on a stone quay above a boat and lets a yellow tape measure drop down the wall, and a '4.5 F' tag appears on it near the water.",
+   "sees": "Data stands on a stone harbour quay above a canal and lowers a yellow tape measure past a white gauge marked '2005' on the brick wall. The gauge turns yellow and a '4.5 FT' label appears.",
    "props": [
     {
      "name": "Pozzuoli port",
      "visible": true,
-     "reads_as": "generic stone quay with apartment blocks",
+     "reads_as": "stone quay with brick wall, canal, and apartment blocks",
      "size_reads": null
     },
     {
-     "name": "four and a half feet of rise",
+     "name": "height gauge / 2005 mark",
      "visible": true,
-     "reads_as": "yellow string with a small white '4.5 F' tag",
+     "reads_as": "white ruler stuck to a brick wall",
+     "size_reads": null
+    },
+    {
+     "name": "tape measure",
+     "visible": true,
+     "reads_as": "thin yellow line hanging from his hand",
      "size_reads": false
     },
     {
-     "name": "since 2005 (then versus now)",
-     "visible": false,
-     "reads_as": "nothing",
+     "name": "4.5 feet of rise",
+     "visible": true,
+     "reads_as": "'4.5 FT' text beside a yellow ruler",
      "size_reads": false
     }
    ],
-   "he_does": "drops a tape measure off the quay edge and holds the top of it",
+   "he_does": "drops a tape measure from the quay edge down to the water",
    "problems": [
-    "The '4.5 F' tag is small, the frame cuts it to '4.5 F' instead of '4.5 FT', and it sits low beside the boat clutter.",
-    "The rise never happens: the quay does not move, so the tape just measures a wall, not a change.",
-    "There is no 2005-versus-now comparison: no old waterline or before marker side by side with now.",
-    "The tape gives no human-scale sense of 4.5 feet; Data is far away and there is no person next to the drop.",
-    "The bottom quarter is blocked by a cut-off boat hull.",
-    "four and a half feet of rise: its size does not read",
-    "since 2005 (then versus now): not visible",
-    "since 2005 (then versus now): its size does not read"
+    "The 4.5 feet of rise is never seen happening: the quay does not move up, and only a label appears.",
+    "Nothing of known size stands next to the gauge (no person or door at the waterline), so 4.5 feet does not read as more than a little ruler.",
+    "The '2005' text is tiny, and the white '4.5 FT' text sits on mid-tone brick with weak contrast.",
+    "The tape is a thin line that barely reads, and the splash at its end is tiny.",
+    "Naples is named but never shown.",
+    "tape measure: its size does not read",
+    "4.5 feet of rise: its size does not read"
    ],
-   "fix": "Put Data at water level beside the quay wall. Show a painted '2005' waterline stripe at his feet, then rise the whole quay and street up out of the water past him, until a fresh 'NOW' waterline sits 4.5 ft below the old one, about one Data-and-a-half tall. Use a big bold '4.5 FT' label in high contrast between the two stripes, fully inside the frame.",
+   "fix": "Show the quay wall side-on, filling the frame. Mark an old waterline stripe labelled '2005' at the water, and have the whole quay rise up out of the water across the stills, so a wet band of fresh algae as tall as Data appears. Data stands against it at its base and holds a big yellow tape from the old line to the new one, ending on a bold black-on-yellow '4.5 FT'. Put Vesuvius or a 'Naples' sign in the background.",
    "line": "Since 2005, Pozzuoli, a port beside Naples, has risen four and a half feet."
   },
   {
    "shot": 3,
-   "sees": "A cutaway of the ground shows Data on the surface with a probe stuck down into a blue layer over a red layer; white bubbles rise through the blue, and the right-hand block of ground with houses steps up a little.",
+   "sees": "In a cutaway of the ground, Data and a row of houses stand on a layered crust. A wide red-orange magma pool sits below, a blue layer above it turns pink with glowing bubbles, and one block of ground and houses steps upward.",
    "props": [
     {
      "name": "supervolcano",
      "visible": true,
-     "reads_as": "flat red slab with black specks",
+     "reads_as": "flat red oval with brown rocks in it",
      "size_reads": null
     },
     {
      "name": "gas",
      "visible": true,
-     "reads_as": "small white glowing dots",
+     "reads_as": "glowing white balls",
      "size_reads": null
     },
     {
-     "name": "water being heated",
+     "name": "water heated",
      "visible": true,
-     "reads_as": "flat blue band",
+     "reads_as": "blue band that turns pink",
      "size_reads": null
     },
     {
-     "name": "ground swelling",
+     "name": "ground swells",
      "visible": true,
-     "reads_as": "right block jumping up one small step",
-     "size_reads": false
+     "reads_as": "block of crust and houses lifts as a step",
+     "size_reads": true
     }
    ],
-   "he_does": "holds a long probe pole stuck into the ground and gapes",
+   "he_does": "stands on the crust at the left and looks at the houses",
    "problems": [
-    "The supervolcano reads as a flat red layer, not a volcano or magma chamber.",
-    "The heating is not shown: the water never changes colour, boils or steams.",
-    "The 'shove up' is a small step on the right edge that a stranger may miss, and it lifts flat rather than swelling into a dome.",
-    "Data holds a pole that does nothing while the event happens without him.",
-    "The lower half is a big flat block of red with little happening.",
-    "ground swelling: its size does not read"
+    "The supervolcano reads as a flat red pool, not a volcano: there is no cone and no scale cue saying 'super'.",
+    "The gas balls never visibly rise from the magma into the water, so they read as floating lights.",
+    "The water 'shoving up' is not shown as pressure. The ground jumps up as a hard-edged block, not a swell.",
+    "Data stands at the edge doing nothing while the event happens without him.",
+    "Stills 1 and 2 are identical, so a full second has no change.",
+    "The houses' bases are flat featureless grey and white boxes."
    ],
-   "fix": "Use a domed cutaway. At the bottom, a glowing magma chamber with a volcano-shaped outline. Big gas bubbles rise into the blue water, which turns to orange steam that boils and pushes up. The houses above bulge up visibly on a dome. Data stands on top and gets lifted with it, arms flailing; drop the pole.",
+   "fix": "Make the cutaway deeper and show a huge magma chamber under a caldera rim with a mini Vesuvius for scale. Gas bubbles rise from the magma into a blue water layer that turns orange and steams. The water layer visibly bulges up, pushing the crust into a smooth dome, and the houses tilt apart on it. Data stands on top of the dome and wobbles as it lifts him, pointing down at the bubbles.",
    "line": "Under it sits a supervolcano. Its gas heats water and shoves it up, so the ground swells."
   },
   {
    "shot": 4,
-   "sees": "Data walks down a narrow old street under bunting; dark cracks spread up the house walls, chunks of plaster fall, and he stops looking shocked.",
+   "sees": "Data stands in a narrow Italian alley under colourful bunting. A crack runs down the left wall and stones fall to a pile on the ground, while a small figure in the distance leaves.",
    "props": [
     {
      "name": "rock cracking",
+     "visible": false,
+     "reads_as": "nothing: only a dark stripe on a wall",
+     "size_reads": null
+    },
+    {
+     "name": "split walls",
      "visible": true,
-     "reads_as": "dark crack lines on walls and a dark trench in the road",
+     "reads_as": "dark vertical strip on an orange wall with stones falling off",
      "size_reads": null
     },
     {
      "name": "record quake",
      "visible": false,
-     "reads_as": "nothing shaking; a still scene with falling crumbs",
-     "size_reads": false
-    },
-    {
-     "name": "split walls",
-     "visible": true,
-     "reads_as": "thin black lines on building facades",
+     "reads_as": "nothing shakes",
      "size_reads": null
     },
     {
      "name": "families running",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "one tiny figure far off, then gone",
      "size_reads": null
     },
     {
-     "name": "June 2025",
+     "name": "June 2025 date",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "not shown",
      "size_reads": null
     }
    ],
-   "he_does": "walks, stumbles a little and stands and reacts",
+   "he_does": "stands and reacts with a worried face",
    "problems": [
-    "No families are anywhere in frame, so 'sent families running' is not shown.",
-    "The wall cracks are thin, far-away lines; no wall actually splits open.",
-    "There is no sign of a record quake: no shaking, tilt, seismograph spike or big falling pieces.",
-    "The road trench is there from still 1, so the rock cracking is not seen happening.",
-    "Data only stands beside the event.",
+    "No quake is shown: nothing shakes, tilts or blurs, and the bunting hangs still.",
+    "The wall split reads as a dark stripe that was always there, and the opening of the crack is never caught.",
+    "Families running is one tiny figure in the background, not families.",
+    "The rock cracking underground is not shown.",
+    "Data only stands in the middle of the alley, and his body covers the street.",
+    "The rubble pile is small and its stones are smooth lumps.",
+    "June 2025 and 'record' never appear.",
+    "rock cracking: not visible",
     "record quake: not visible",
-    "record quake: its size does not read",
     "families running: not visible",
-    "June 2025: not visible"
+    "June 2025 date: not visible"
    ],
-   "fix": "Use a close street shot with a house wall filling the left half. A jagged crack rips open from ground to roof until you can see a gap, and bricks tumble. A family of three bursts out of a doorway and runs past the camera. A seismograph in Data's hands scribbles off the page, labelled 'JUNE 2025 \u2013 RECORD'. Tilt the whole frame with the shake.",
+   "fix": "Shoot the alley at a Dutch angle that shakes across the stills. A jagged crack zips up the wall beside Data, plaster bursts out, and bunting snaps loose. A family of three (parent, two kids) runs at the camera past Data. Data grabs a doorframe and staggers. Put a seismograph needle slamming off a paper strip labelled 'JUNE 2025 \u2013 RECORD' in an inset at the top right.",
    "line": "Then in June 2025 the rock cracked. A record quake split walls and sent families running."
   },
   {
    "shot": 5,
-   "sees": "At dusk, Data stands in a field of dome tents with people standing around and dark apartment blocks behind, and he points a red stick at a blue tent.",
+   "sees": "Data holds a red suitcase in a grassy field with tents and a crowd of people. Behind them is a 'NO ENTRY' sign with red tape across a pink apartment building.",
    "props": [
     {
      "name": "families who can't go home",
      "visible": true,
-     "reads_as": "people standing among camping tents",
+     "reads_as": "crowd of cartoon people by blue and orange tents",
      "size_reads": null
     },
     {
      "name": "home",
      "visible": true,
-     "reads_as": "dark distant apartment blocks",
+     "reads_as": "pink apartment block with a 'NO ENTRY' sign",
      "size_reads": null
     },
     {
      "name": "ground still rising",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "nothing moves",
      "size_reads": false
+    },
+    {
+     "name": "suitcase",
+     "visible": true,
+     "reads_as": "red toolbox or suitcase",
+     "size_reads": null
     }
    ],
-   "he_does": "points a red pointer stick at a tent",
+   "he_does": "holds a red suitcase and frowns at the camera",
    "problems": [
-    "The ground still rising is not shown happening at all; nothing moves.",
-    "Data holds a pointer that does nothing.",
-    "The scene is dark and low-contrast, and Data's teal and the tents blur together.",
-    "The bottom third is empty dark grass.",
-    "The last shot does not show the answer or a strong final image: the homes are tiny and unrelated to the tents, and nothing links them to the danger.",
+    "The ground 'still rising' is not shown at all, so the answer and stakes of the video are missing.",
+    "The 'NO ENTRY' sign has thin red text, and in still 1 Data's head nearly overlaps it.",
+    "The red case reads as a toolbox, not a refugee's suitcase.",
+    "The families stand in the background as a static crowd. Data's body hides half the camp.",
+    "The tents are smooth blue and orange domes with no fabric or poles, so they read as blobs.",
+    "Nothing happens across the four stills except Data stepping closer.",
     "ground still rising: not visible",
     "ground still rising: its size does not read"
    ],
-   "fix": "Put a family's tent in the foreground, with their cracked home behind it taped off with a 'NO ENTRY' sign. A bright waterline stripe on the home rises visibly as the ground lifts the house again. Data sits on a suitcase beside the family and looks between the house and the camera as he asks 'Would you stay?'. Light it warmer and brighter.",
+   "fix": "Put Data in the left third with the suitcase at his side, the taped-off building on the right, and a family on cots in a tent at the centre. Across the stills, the ground under the building visibly heaves up and a crack runs through the tape, as the family looks back. End on Data turning to the camera with a big bold 'WOULD YOU STAY?' sign on a picket, in black on white.",
    "line": "Some families still can't go home, and the ground under them is still rising. Would you stay?"
   }
  ],
@@ -212,28 +225,40 @@
  "worst": 4,
  "repeats": [
   {
-   "what": "Data stands to one side and reacts while the event happens around him",
+   "what": "Data standing still in front of a scene, reacting, as the event happens without him",
    "shots": [
     1,
+    3,
     4,
     5
+   ]
+  },
+  {
+   "what": "Ground or structure rising as a flat block or step (boats bank, cutaway block, implied in 5)",
+   "shots": [
+    1,
+    3
    ]
   }
  ],
  "dull": [
   {
-   "shot": 2,
-   "why": "A man lowering a tape measure down a still wall; nothing rises and nothing moves except a string."
+   "shot": 3,
+   "why": "A static cutaway with two identical stills. The lift is a small hard step, and Data just stands at the edge."
+  },
+  {
+   "shot": 4,
+   "why": "A record quake with no shaking, no visible crack opening, and no fleeing families. It reads as a quiet alley with a few falling bricks."
   },
   {
    "shot": 5,
-   "why": "A dark, static tent camp where nothing happens and Data just points a stick."
+   "why": "Data stands with a case in front of a still camp. Nothing rises, nothing moves, and there is no final image."
   }
  ],
- "repeat_fix": "Shot 1: Data climbs into the stranded boat and rocks it on the grass. Shot 4: Data is knocked off his feet by the shake and dodges falling bricks while a family runs past. Shot 5: Data sits with a family outside their tent as their taped-off house visibly lifts behind them.",
- "one_line": "Strong cutaway idea, but the ground is never seen rising: the hook reads as low tide and the boats sit under the hook text, the 4.5 ft measure is a tiny tag, the quake has no shaking and no running families, and the dark tent ending shows nothing moving while Data waves a stick.",
- "shots_hash": "4ca3fed52cde019b",
- "round": 1,
- "rev": "1",
- "sha": "1c2b4eba8a8c9dcda7b352c39ddf9568957ad6bf"
+ "repeat_fix": "Shot 1: Data is in the boat as the ground lifts it out of the water. Shot 3: Data rides the swelling dome as it heaves him up. Shot 4: Data is thrown against a cracking wall as a family runs past him. Shot 5: Data stands by the evacuation tape as the ground heaves under his feet and a fresh crack runs between him and the home. Each shot gives Data a different physical action instead of standing.",
+ "one_line": "The storyboard has the right locations, but the rise, the quake and the 'still rising' payoff are never seen happening. Data stands and watches in four of five shots, and the shot 1 boats sit under the hook text.",
+ "shots_hash": "27db997ab696cae5",
+ "round": 2,
+ "rev": "2",
+ "sha": "e4e254ef3f662ffcfc5f5f316238f59f7956799d"
 }
