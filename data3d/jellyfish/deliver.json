@@ -1,15 +1,15 @@
 {
   "deliver": false,
-  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "why": "66 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=2), do not bring this take",
   "fixes": [
-    "Redraw seg2 with six clearly labelled reactors and have the swarm drive three of them dark, with Data doing something that causes it.",
-    "Give Data an action in seg0 (for example, hauling the intake net as it overflows with jellyfish).",
-    "Show one hook line, not the title and the caption both.",
-    "Animate the thermometer rising as the swarm visibly grows, and keep every label inside the frame."
+    "In seg1, push in on the drum as it slows and stops under the jellyfish load, then cut to lamps 1-4 dropping one by one, instead of replaying the hook shot.",
+    "In seg2, centre and enlarge the 6-lamp panel with Data beside it pressing the button, and keep every sign inside the frame.",
+    "In the closing, animate the thermometer rising as the swarm visibly multiplies, with Data hauling a net or pail of jellyfish out of the water.",
+    "In seg1, give Data one clear wind-up, strike and hold with the rake against the clogged drum, losing to the swarm."
   ],
   "best_take": {
-    "run": "48866074725",
+    "run": "48923828864",
     "verdict": "block",
-    "score": 61
+    "score": 66
   }
 }

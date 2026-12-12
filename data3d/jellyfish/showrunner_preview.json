@@ -1,43 +1,42 @@
 {
-  "score": 61,
+  "score": 66,
   "verdict": "block",
   "dimensions": {
     "hook": 3,
-    "data_demo": 2,
-    "mascot": 1,
+    "data_demo": 3,
+    "mascot": 2,
     "craft": 2,
-    "pace": 2,
+    "pace": 1,
     "payoff": 1,
     "temporal_craft": 3
   },
   "auto_fails": [
-    "decorative_mascot: seg0:start-end: Data stands at the railing watching the swarm while the workers do the watching. seg2:start-end: he stands idle in the reactor hall with an empty-handed shrug. Only seg1:start shows him acting (spraying a hose at the drum), and by seg1:mid he is just holding the pole again.",
-    "unreadable: seg2:start/mid: the far hanging reactor signs overlap so 5 and 6 cannot be read behind the 4, and those signs are this beat's 'six reactors' count. payoff@-1.8: the thermometer's bottom label is cut to '1(' by the jellyfish. hook@0.3: the title 'JELLYFISH SHUT DOWN A NUCLEAR PLANT' and the caption 'JELLYFISH SHUT DOWN' are stacked over Data, the same words twice."
+    "unreadable: In seg2:mid and seg2:end, Data's head and glasses cover the panel's \"UNITS\" title and lamps 1 and 4, so a viewer cannot count 3 of 6 off. The hanging \"1\" and \"2\" signs are cut off by the right edge in seg2:start."
   ],
   "checks": {
     "junk_imagery": {
       "present": false,
-      "evidence": "All frames are one consistent 3D world (plant hall, cooling water, reactor hall, sea), and every element fits the jellyfish/nuclear story."
+      "evidence": "Every frame is on-topic 3D art. Pink jellyfish jam a filter drum (hook@0.3), engineers stand by cooling towers (seg0:mid), a reactor unit panel appears in seg2:mid and a sea thermometer in payoff@-1.8."
     },
     "decorative_mascot": {
-      "present": true,
-      "evidence": "seg0:start-end: Data stands at the railing watching the swarm while the workers do the watching. seg2:start-end: he stands idle in the reactor hall with an empty-handed shrug. Only seg1:start shows him acting (spraying a hose at the drum), and by seg1:mid he is just holding the pole again."
+      "present": false,
+      "evidence": "Data has bits but they are weak. He watches through a telescope (seg0:mid), seems to hose or rake the drum at seg1:start, then stands holding the pole at seg1:mid and seg1:end. He presses the unit button in seg2:mid but only stands and gestures at payoff@-0.4."
     },
     "bare_number_card": {
       "present": false,
-      "evidence": "No beat is a number on a plain background. The numbers sit inside scenes (indicator lights 1-4, hanging reactor signs, a thermometer)."
+      "evidence": "No beat is just a number on a background. Seg2 counts reactors as lit unit lamps on a panel, and the closing uses a thermometer in the swarm-filled sea."
     },
     "dead_air": {
       "present": false,
-      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 5. Jellyfish drift and the camera moves in every segment."
+      "evidence": "Code measured longest_static_s 0.0. Seg1 (seg1:mid, seg1:end) reuses the hook's drum shot almost frame for frame (hook@2.2), so the beat adds little that is new."
     },
     "empty_void": {
       "present": false,
-      "evidence": "dark_fraction is 0.0. Every frame (hook@0.3, seg0:mid, seg2:mid, payoff@-1.8) is filled with set dressing."
+      "evidence": "Frames are full-bleed scenes with set dressing, for example seg2:start's turbine hall and payoff@-1.8's harbour. Measured dark_fraction is 0.0."
     },
     "unreadable": {
       "present": true,
-      "evidence": "seg2:start/mid: the far hanging reactor signs overlap so 5 and 6 cannot be read behind the 4, and those signs are this beat's 'six reactors' count. payoff@-1.8: the thermometer's bottom label is cut to '1(' by the jellyfish. hook@0.3: the title 'JELLYFISH SHUT DOWN A NUCLEAR PLANT' and the caption 'JELLYFISH SHUT DOWN' are stacked over Data, the same words twice."
+      "evidence": "In seg2:mid and seg2:end, Data's head and glasses cover the panel's \"UNITS\" title and lamps 1 and 4, so a viewer cannot count 3 of 6 off. The hanging \"1\" and \"2\" signs are cut off by the right edge in seg2:start."
     }
   },
   "motion": {
@@ -48,68 +47,77 @@
   },
   "temporal": {
     "sample_fps": 24,
-    "duplicate_ratio": 0.039,
-    "effective_fps": 23.1,
-    "max_dup_run": 5,
+    "duplicate_ratio": 0.081,
+    "effective_fps": 22.1,
+    "max_dup_run": 8,
     "measured": true,
     "frozen_ratio": 0.007,
     "frozen_fps": 23.8,
     "max_frozen_run": 5,
     "judder_ratio": 0.0,
     "judder_fps": 24.0,
-    "held_s": 0.17,
-    "max_dup_at_s": 25.17,
+    "held_s": 0.46,
+    "max_dup_at_s": 24.58,
     "duration_s": 25.38
   },
   "judge": "headless-claude",
   "weakest_scene": {
     "id": "seg2",
     "index": 2,
-    "failure_class": "decorative_mascot",
-    "visible_evidence": "seg2:start/mid/end: Data stands in a reactor hall under hanging signs 1-6, and only sign 2 has a small red light. No three reactors visibly go dark, no jellyfish are present, and Data does nothing.",
-    "root_cause": "The scene shows the hall but not the event. The '3 of 6 knocked out' claim is never drawn as a change, and Data has no causal act.",
-    "repair_goal": "Show six reactor units with clear, non-overlapping labels. A new swarm surges in and three of them visibly shut down, with lights going red and steam stopping. Data hauls a full net of jellyfish or slams the trip lever, so he causes the shutdown on screen. The 'three of six' change should land by about 70% of the beat."
+    "failure_class": "unreadable",
+    "visible_evidence": "seg2:mid/seg2:end: Data stands in front of the unit panel. His head covers the \"UNITS\" label and two of the six lamps, so the payoff number (three of six reactors out) cannot be counted. The hanging unit signs are cropped at the right edge.",
+    "root_cause": "The mascot is placed between the camera and the panel that carries the number. The panel is too small and too far off-centre for its job.",
+    "repair_goal": "Move the panel to centre frame, large and fully visible, with all six lamps clear. Put Data to the side with his hand on the button. Have the lamps go red one at a time on 'knocked out' so a viewer can count three of six. Keep the hanging unit signs inside the frame."
   },
   "depictions": [
     {
       "id": "seg0",
       "kind": "bespoke",
       "bespoke": 2,
-      "proves_claim": 1,
-      "note": "A real swarm in the intake water with workers watching sets the scene, but nothing shows the scale or the jellyfish entering the cooling system."
+      "proves_claim": 2,
+      "note": "Pink swarm pouring into the plant's cooling-water intake beside the reactor domes. It is the real subject, but there is no number to carry."
     },
     {
       "id": "seg1",
       "kind": "bespoke",
       "bespoke": 3,
       "proves_claim": 2,
-      "note": "Jellyfish pack the filter drum and the 1-4 indicator lights go from green to dead. This is made of the subject, but the shutdown is only shown as small lights."
+      "note": "Jellyfish clog the filter drum and a 1-4 lamp panel goes red. The subject causes the shutdown, but it repeats the hook's shot."
     },
     {
       "id": "seg2",
       "kind": "machine",
       "bespoke": 1,
-      "proves_claim": 0,
-      "note": "Numbered signs in an empty hall. The three-of-six knockout is never shown, and there are no jellyfish in this beat."
+      "proves_claim": 1,
+      "note": "A generic indicator panel with 6 lamps carries 3 of 6. Data blocks part of it, so the count does not read."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A sea full of swarming jellyfish with a thermometer at about 10. The warming claim rests on a generic gauge that shows no rise."
     }
   ],
-  "one_line": "The 3D world is a strong setting, but only the filter-drum beat shows the claim. Data mostly stands around, and the 'three of six' repeat that should be the payoff is an idle walk past signs.",
+  "one_line": "The jellyfish-jamming-the-filter-drum concept is strong and on-subject, but seg1 reuses the hook's shot, Data hides the 3-of-6 reactor panel in seg2, and the closing has him standing with a static thermometer.",
   "problems": [
-    "seg2 never shows three of six reactors going down, and its signs overlap so the count can't be read.",
-    "Data is a bystander in seg0 and seg2, and he barely acts in the closing.",
-    "The hook stacks the same words twice (title plus caption) over the scene.",
-    "The closing thermometer doesn't visibly rise or tie warming to swarm size, and its bottom label is cut off."
+    "seg1 repeats the hook's filter-drum shot almost exactly (hook@2.2 vs seg1:end), so the jam beat shows nothing new.",
+    "seg2:mid/end: Data's head covers the UNITS label and lamps 1 and 4, so 3 of 6 reactors off cannot be read.",
+    "seg2:start: the hanging unit signs '1' and '2' are cut off at the right edge.",
+    "payoff@-1.8/-0.4: Data just stands and gestures; the thermometer does not rise, so 'warming sea' is not shown.",
+    "seg1:mid/end: Data stands holding a pole while the jellyfish do all the work; no tool action carries through.",
+    "The hook plate says 'A NUCLEAR PLANT' while the narration says four reactors, which slightly blurs the number."
   ],
   "fixes": [
-    "Redraw seg2 with six clearly labelled reactors and have the swarm drive three of them dark, with Data doing something that causes it.",
-    "Give Data an action in seg0 (for example, hauling the intake net as it overflows with jellyfish).",
-    "Show one hook line, not the title and the caption both.",
-    "Animate the thermometer rising as the swarm visibly grows, and keep every label inside the frame."
+    "In seg1, push in on the drum as it slows and stops under the jellyfish load, then cut to lamps 1-4 dropping one by one, instead of replaying the hook shot.",
+    "In seg2, centre and enlarge the 6-lamp panel with Data beside it pressing the button, and keep every sign inside the frame.",
+    "In the closing, animate the thermometer rising as the swarm visibly multiplies, with Data hauling a net or pail of jellyfish out of the water.",
+    "In seg1, give Data one clear wind-up, strike and hold with the rake against the clogged drum, losing to the swarm."
   ],
-  "run": "48866074725",
+  "run": "48923828864",
   "best_take": {
-    "run": "48866074725",
+    "run": "48923828864",
     "verdict": "block",
-    "score": 61
+    "score": 66
   }
 }
