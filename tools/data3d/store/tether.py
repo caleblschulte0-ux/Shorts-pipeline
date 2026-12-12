@@ -13,7 +13,8 @@ from mathutils import Vector
 
 END_M = 0.01                     # metres: an end further than this from its anchor has come off
 LINES = ("hose", "rope", "cable", "halyard", "leash", "chain", "tow line", "lanyard", "tube line", "wire run")
-NOT_LINES = ("cable tray", "chain link fence", "chainsaw", "rope ladder rung", "hose reel drum")
+NOT_LINES = ("cable tray", "chain link fence", "chainsaw", "rope ladder rung", "hose reel", "hose nozzle barrel", "hose nozzle tip",
+             "hose nozzle collar", "hose jet", "rope coil", "hose hydrant")   # rigid hardware and effects, not lines
 MOVE_M = 0.01
 
 

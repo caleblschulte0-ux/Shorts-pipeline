@@ -202,8 +202,41 @@ def follow_key(key, data, f0, f1):
         aim = p + Vector((0, 0, 0.7)); key.rotation_euler = (aim - loc).to_track_quat('-Z', 'Y').to_euler(); key.keyframe_insert("rotation_euler", frame=f)
 
 
+def share():
+    """PC_SHARE: the part of caaleb's PC a render may use (caaleb 2026-12-12: "This is getting half the PC ... 50% ...
+    If it needs like some extra on the graphics cards when it's rendering a final 3D thing, fine"). Unset: all of it."""
+    try:
+        return min(1.0, max(0.1, float(os.environ.get('PC_SHARE', '1'))))
+    except ValueError:
+        return 1.0
+
+
+def share_cpu(sc):
+    """half the PC's cores, at below-normal priority so his own programs always come first"""
+    k = share()
+    if k >= 1.0: return
+    sc.render.threads_mode = 'FIXED'; sc.render.threads = max(1, int((os.cpu_count() or 2) * k))
+    if os.name == 'nt':
+        try:
+            import ctypes
+            ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)   # BELOW_NORMAL
+        except Exception as e:
+            print("PC_SHARE: could not lower priority:", e, flush=True)
+    print(f"PC_SHARE {k:.2f}: {sc.render.threads} CPU threads, below-normal priority", flush=True)
+
+
+def share_rest(seconds):
+    """after a frame that took `seconds` on the graphics card, rest so the card works only PC_SHARE of the time.
+    A FINAL render (PC_GPU_FULL=1) does not rest."""
+    k = share()
+    if k >= 1.0 or os.environ.get('PC_GPU_FULL') == '1': return 0.0
+    import time
+    r = seconds * (1.0 / k - 1.0); time.sleep(r); return r
+
+
 def gpu(sc):
     """CYCLES_DEVICE=OPTIX|CUDA renders on the graphics card (caaleb's PC, 2026-12-10); unset or no card stays CPU."""
+    share_cpu(sc)
     want = os.environ.get('CYCLES_DEVICE', '').upper()
     if want not in ('OPTIX', 'CUDA', 'HIP', 'METAL', 'ONEAPI'): return False
     import bpy

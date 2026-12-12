@@ -450,7 +450,8 @@ for f in frames:
     if "FINISHED" not in result or not os.path.getsize(partial):
         raise RuntimeError(f"Blender did not finish frame {G0 + f}")
     os.replace(partial, path)
-    print(f"FRAME {G0 + f} {time.time() - t0:.1f}", flush=True)
+    _took = time.time() - t0; _rest = style.share_rest(_took)
+    print(f"FRAME {G0 + f} {_took:.1f}" + (f" rest {_rest:.1f}" if _rest else ""), flush=True)
 import empty      # the set reads flat and bare (the lightning rough cut: "a flat lawn with cutout pines", "an empty plane")
 if not empty.check([(p, b) for p, b in _seen if os.path.exists(p)], name=f"shot {SHOT}" + _nb) and _bind \
         and os.environ.get("STAGING", "strict") == "strict":
