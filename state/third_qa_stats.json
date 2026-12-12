@@ -3,435 +3,6 @@
     {
       "date": "20261204",
       "dry_run": false,
-      "ts": "2026-12-04T12:37:51+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 144,
-        "with_retention": 94,
-        "with_curve": 14,
-        "fetched_at": "2026-12-04T09:03:07.834859+00:00"
-      },
-      "brain": {
-        "ok": 30,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:plaqueboymax": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tpain": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nymn": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:shylily": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261204-1",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: render_qa: freeze: 4.4s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 30% of the canvas height, not roughly 75%. The rest is blurred paddin",
-          "judges": {
-            "banger": {
-              "score": 0.64,
-              "why": "xQc vs Hasan gambling beef",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "Hasan clip, needs context, mostly talkin",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Xqc Reacts To Hasan Taking A $10 Million Polymarket Deal"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "render_qa: freeze: 4.4s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.82,
-              "problems": [
-                "The sharp picture is a thin strip, about 30% of the canvas height, not roughly 75%. The rest is blurred padding with an ",
-                "The subject is small and lost. xQc is a tiny webcam in the top-left corner of the strip, and the large central face is a",
-                "The framing is a full-screen stream capture with no crop toward the action. It reads as a reposted screen recording, not",
-                "The word captions overlap the stream's own burned-in captions at the bottom of the strip, so the two sets of text collid",
-                "The Polymarket logo card at 9.4s partly covers the hook text and the webcam area."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 219.6
-        },
-        {
-          "slug": "clip-20261204-2",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, unclear event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.72,
-              "why": "GTA 6 car flip crash, visible",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Dragonboba_Vt Flip Flop Girl Clip Has Him Cracking Up In A Wild Car Moment"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp picture is only about a third of the canvas height, and the renderer did not crop toward the action. The subje",
-                "At 10.5s the sharp frame is motion-blurred, and the camera view is slightly lost.",
-                "The captions sit on the bottom edge of the picture but don't cover the subject."
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Word captions collide with the hook card text in nearly every frame (e.g. 'No then we' and 'on a helicopter' sit directl",
-                "vision: The final frame (10.5s) is fully blurred, with the sharp region out of focus and the subject lost.",
-                "vision: At 7.8s the subject is cut off at the left edge and only a shadow is visible.",
-                "vision: The framing is inconsistent: the subject is tiny in some frames and a close-up in others, and a streamer webcam overlay "
-              ]
-            }
-          },
-          "took_s": 250.7
-        },
-        {
-          "slug": "clip-20261204-3",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 140,
-                "refused_shown": 16,
-                "scouted": [],
-                "vod_arcs": 306,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2928,
-                "pool_with_vod": 2048,
-                "arc_sizes": [
-                  2,
-                  3,
-                  4,
-                  3,
-                  5,
-                  5,
-                  2,
-                  6,
-                  2,
-                  4
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "rayasianboy@momentspoopyspeedyeyeballbabyrage-llmux-2vtyowb_",
-                  "outcome": "already_refused",
-                  "why": "2026-11-28: its VOD is unavailable: preflight:source only 5.7s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
-                  "outcome": "already_refused",
-                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "forsen@momentscrumptiousdrabairguitardendiface-h8bmal3psugq7",
-                  "outcome": "already_refused",
-                  "why": "2026-12-01: director judged: not a story \u2014 The clip is a 7-second deadpan 'All right.' from forsen while a lingerie-style YouTube video plays. The screen then cuts to a pix"
-                },
-                {
-                  "cluster": "jasontheween@momentmushybluepineapplekippa-vbej1ny4f7aap5by",
-                  "outcome": "already_refused",
-                  "why": "2026-12-02: its VOD is unavailable: preflight:source only 5.2s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "@momententertainingpleasantdinosaurosfrog-4zh5xzip77w2fdyq",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (0) \u2014 preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "fpsshaka@momentcaringlachrymosesrirachawow-_qaqepb-zfdvbdih/",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The footage doesn't hold a story. All three sources show a Japanese Twitch chat panel with a tiny facecam, and no gameplay or main stream view is visible. The transcripts are fragmentary. The clip's t"
-                },
-                {
-                  "cluster": "kaicenat@momentcredulousimpartialclipzripepperonis-fdhshoyhh",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 2423.1
-        },
-        {
-          "slug": "clip-20261204-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "vague title, unknown streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "GTA 6 bike chase, Spanish, little payoff",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Illojuan Panics And Screams For Mojito To Save Him After This"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The facecam crop and the gameplay are stacked as two separate panels, so the gameplay is fairly small.",
-                "The streamer looks fairly calm in the frames, so the 'panics and screams' hook is only weakly backed by what's shown."
-              ]
-            }
-          },
-          "took_s": 184.1
-        },
-        {
-          "slug": "clip-20261204-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague, possibly emotional",
-              "blind": false
-            },
-            "content": {
-              "score": 0.72,
-              "why": "GTA 6 ATM mugging, visible payoff",
-              "floor": 0.7,
-              "aspirational": 0.7,
-              "attempt": 1,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Aryssa614: Aryssa Gets Furious After Being Nice Backfires: 'Give Me My Money'"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "Word captions overlap the game's own subtitles in a few frames (0.9s, 9.5s), which looks cluttered",
-                "Framing is sometimes loose, with a fairly wide shot and the character partly cropped at the frame edge (6.0s, 11.2s)"
-              ]
-            }
-          },
-          "took_s": 208.4
-        },
-        {
-          "slug": "clip-20261204-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261204-6",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, possibly hidden gem",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA fight, knife, visible action, faceca",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Streamer Punkcafe Gets Wrecked Walking Around A Typical Day In The US"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The streamer's face appears twice, once in the top facecam panel and again in the inset on the gameplay. This is redunda",
-                "The gameplay panel is fairly small and the characters in it are small, though still readable.",
-                "The inset facecam covers a small corner of the game frame, but not the main action."
-              ]
-            }
-          },
-          "took_s": 262.1
-        }
-      ]
-    },
-    {
-      "date": "20261204",
-      "dry_run": false,
       "ts": "2026-12-04T12:48:04+00:00",
       "feedback": {
         "snapshot": true,
@@ -6636,6 +6207,58 @@
         "with_retention": 105,
         "with_curve": 12,
         "fetched_at": "2026-12-12T08:46:13.408404+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261212-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261212-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261212-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261212-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261212-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261212-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261212",
+      "dry_run": false,
+      "ts": "2026-12-12T13:21:44+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 160,
+        "with_retention": 99,
+        "with_curve": 12,
+        "fetched_at": "2026-12-12T11:34:53.518578+00:00"
       },
       "brain": {
         "ok": 0,
