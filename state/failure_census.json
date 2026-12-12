@@ -2,72 +2,69 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 6,
+   "count": 5,
    "stories": {
-    "sports_ted_williams_take_batting": 2,
-    "sports_kenny_atkinson__loss_were_a": 3,
-    "sports_logan_ryan_e_drop_logan": 1
+    "sports_paul_george_26_nba_cup_i": 2,
+    "sports_mitchell_robinson_kamitch_then": 1,
+    "sports_dricus_du_plessis_fight_losing": 1,
+    "sports_israel_adesanya__performance": 1
    },
    "timestamps": [
-    "2026-12-11T10:37:28+00:00",
-    "2026-12-11T10:40:51+00:00",
-    "2026-12-11T11:22:30+00:00",
-    "2026-12-11T11:29:30+00:00",
-    "2026-12-11T11:35:14+00:00",
-    "2026-12-11T12:02:18+00:00"
+    "2026-12-12T12:17:59+00:00",
+    "2026-12-12T12:29:18+00:00",
+    "2026-12-12T12:47:51+00:00",
+    "2026-12-12T13:43:41+00:00",
+    "2026-12-12T14:10:55+00:00"
    ],
    "examples": [
-    "junk_imagery: payoff@-0.4 frames a blurry orange jacket shoulder at the right edge with Ted's face cut away, so the closing moment shows a jacket, not the speaker. mid5 shows him from behind, his face",
-    "junk_imagery: mid3/mid4/mid5 cut to black-and-white archival footage of a 1940s-50s player jogging and an empty gray field, not teenage Piazza batting. The teen hitter the line promises is never shown",
-    "junk_imagery: mid1-mid3 (t=4.9-9.7s) cut to old Warriors-vs-Cavaliers Finals footage at Oracle Arena, a different game from a different era. It does not show the 50-point loss the line claims. mid4-mi"
+    "junk_imagery: hook@0.3 through payoff@-0.4: the same press-conference shot is stacked twice, one above the other. In the bottom copy Paul George is cut in half at the left edge (half a face and a shou",
+    "junk_imagery: hook@0.3 through mid5: the same press-conference feed is stacked twice, and the bottom copy cuts Paul George in half at the left edge while centring the boy. hook@1.5-mid0 is an old Indi",
+    "junk_imagery: mid1-mid5 show a Celtics vs Pistons NBA Cup quarterfinal (BOS 109 \u2013 DET 98, Tatum #0, Pritchard #11, Holiday #4). Mitchell Robinson plays for the Knicks and is not in any frame, so the f"
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 3,
+   "count": 2,
    "stories": {
-    "sports_hansi_flick_6_cmon_im_61": 1,
-    "sports_logan_ryan_e_drop_logan": 1,
-    "sports_caleb_williams_d_finds_rome": 1
+    "sports_devon_witherspoon_tercepts_dak": 1,
+    "sports_dricus_du_plessis_fight_losing": 1
    },
    "timestamps": [
-    "2026-12-11T11:14:26+00:00",
-    "2026-12-11T11:58:17+00:00",
-    "2026-12-11T12:04:44+00:00"
+    "2026-12-12T11:09:29+00:00",
+    "2026-12-12T13:43:41+00:00"
    ],
    "examples": [
-    "unreadable: In every frame (hook@0.3, mid0, mid3, payoff@-0.4) our line 'Hansi Flick gets asked about GTA 6' is printed straight over the source edit's 'Grand Theft Auto VI' logo, so the white letters",
-    "unreadable: Our line 'Amon-Ra's rare drop shocks everyone' sits directly on the CBS scorebug (team logos, '2ND & 10', '0:23') in hook@0.3 through mid2 and again in mid4 and payoff@-0.4, so the two tex",
-    "unreadable: Our burned-in word captions sit on top of the FOX score bug in every frame. At mid1 two captions overlap and read as garbled 'I'IT STANDS AND).' printed over the scorebug. The hook line it"
+    "unreadable: In every frame from hook@0.3 to payoff@-0.4, our line 'Witherspoon picks off Dak on third and goal' sits on top of the TV score bug: the second line runs through the '10 \u2026 13:38 \u2026 30' scor",
+    "unreadable: In hook@0.3 to hook@1.5 our line 'Dricus on Adesanya's legacy' sits on the source's own lower-third, which is cropped to 'IS / ht Champion' at the left edge. In payoff@-1.8 a pasted 'Adesa"
+   ],
+   "recurred_after_fix": false
+  },
+  "temporal_gate": {
+   "count": 2,
+   "stories": {
+    "sports_jamal_murray_eporter_asks": 1,
+    "sports_enzo_fern\u00e1ndez_ebrate_if_he": 1
+   },
+   "timestamps": [
+    "2026-12-12T12:36:42+00:00",
+    "2026-12-12T13:50:43+00:00"
+   ],
+   "examples": [
+    "temporal_gate: max_dup_run 49 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=19.88s of 28.29s (~2.0s frozen)",
+    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.62s of 16.04s (~2.2s frozen)"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 2,
-   "stories": {
-    "sports_ted_williams_take_batting": 1,
-    "sports_caleb_williams_d_finds_rome": 1
-   },
-   "timestamps": [
-    "2026-12-11T10:40:51+00:00",
-    "2026-12-11T12:04:44+00:00"
-   ],
-   "examples": [
-    "empty_void: mid4 is roughly 95% featureless gray noise with one tiny white speck at the left edge.",
-    "empty_void: In every frame, from hook@0.3 to payoff@-0.4, the 16:9 broadcast is a thin band in the middle of the 9:16 frame. Roughly 65% of the screen is blurred copy, and the players in the wide shot"
-   ],
-   "recurred_after_fix": false
-  },
-  "dead_air": {
    "count": 1,
    "stories": {
-    "sports_ted_williams_take_batting": 1
+    "sports_dricus_du_plessis_fight_losing": 1
    },
    "timestamps": [
-    "2026-12-11T10:40:51+00:00"
+    "2026-12-12T11:51:22+00:00"
    ],
    "examples": [
-    "dead_air: mid4 (t=7.16s) is an almost blank gray field with nothing happening and no caption, and it sits in an archival B-roll stretch from mid3 to mid5 where the speaker and the hitter are both abse"
+    "empty_void: mid4, mid5 and payoff@-0.4: the wide podcast shot fills only the middle third (y about 260-500). The top and bottom are a blurred copy of the same shot, so Dricus is a small figure in the "
    ],
    "recurred_after_fix": false
   }
@@ -75,27 +72,27 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 3
   },
   "data_demo": {
    "median": 3,
-   "min": 1,
+   "min": 0,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 4,
+   "min": 0,
    "max": 4
   },
   "craft": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "pace": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -110,24 +107,24 @@
   }
  },
  "scores": [
-  61,
-  48,
-  75,
-  74,
   70,
-  70,
-  87,
   66,
+  61,
+  83,
   62,
-  62,
-  49,
-  70,
-  58,
+  57,
+  14,
+  82,
+  44,
+  65,
   74,
   78,
-  87,
+  65,
   79,
-  74,
+  83,
+  57,
+  14,
+  79,
   70,
   79
  ]
