@@ -165,6 +165,20 @@ def _alpha(m, a):
     return m
 
 
+def swarmed_glow(name, col, strength):
+    """a cage's lit back panel crawling with flies: the blue glow seen through thousands of dark specks"""
+    m = emissive(name, col, strength); nt = m.node_tree
+    em = next(n for n in nt.nodes if n.type == 'EMISSION' or n.type == 'BSDF_PRINCIPLED')
+    nz = nt.nodes.new("ShaderNodeTexVoronoi"); nz.inputs["Scale"].default_value = 90.0
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.12; cr.color_ramp.elements[0].color = (0.01, 0.012, 0.015, 1)
+    cr.color_ramp.elements[1].position = 0.2; cr.color_ramp.elements[1].color = (*K.lin(col), 1)
+    nt.links.new(nz.outputs["Distance"], cr.inputs["Fac"])
+    key = "Color" if em.type == 'EMISSION' else "Emission Color"
+    nt.links.new(cr.outputs["Color"], em.inputs[key])
+    return m
+
+
 def pivot_grip(s, piv, loc_g, t0, t1, n=None):
     """his hand rides a point fixed on a turning part, keyed on every frame"""
     gk = []; n = n or max(8, int((t1 - t0) * s.NF))
@@ -553,39 +567,46 @@ def shot4():
 
 # ======================================================================================================= shot 5
 def shot5():
-    """inside a new sterile-fly plant in south Texas: a long bright hall of mesh cages glowing blue, racks of pupa
-    trays, a big release hatch in the roof. Data hauls the red release lever down, the hatch doors swing open on the
-    sky, and a column of sterile flies streams up out of the cages and away into the daylight"""
+    """FEELING: resolve, then wonder (score: resolve). TECHNIQUE: low angle, held still: the scale is the room. Inside
+    the new sterile-fly plant in south Texas, a factory hall as tall as a church: towers of mesh cages glowing blue
+    run off in rows down the hall, a giant release hatch in the roof. Data hauls the red release lever down, the
+    hatch doors swing open on the sky, and the flies rise out of every tower in one great column up into the daylight"""
     s = D.Shot(globals(), "texas_sterile_fly_plant_hatch")
-    s.room(floor="concrete_floor_02", wall="painted_plaster_wall", tint="#E2E6E8", w=(-3.0, 5.0), d=(-3.6, 9.0), h=3.2, window=None, sky="day", lamp=300.0, floor_tile=2.0,
-           hole=(1.6, 3.6, 0.9))
-    s.hero(u=0.26, height=0.3, face_v=0.34, cam_h=0.7, yaw=24)
+    HX, HY, HR = 1.0, 6.4, 1.7
+    s.room(floor="concrete_floor_02", wall="painted_plaster_wall", tint="#DCE2E6", w=(-4.4, 6.4), d=(-3.6, 13.0), h=5.2, window=None, sky="day", lamp=400.0, floor_tile=2.0,
+           hole=(HX, HY, HR))
+    s.hero(u=0.26, height=0.3, face_v=0.34, cam_h=0.45, yaw=14)
     rt, fh, yc = basis(s); W, ob, _ = frame(s, world=True)
     mesh = _alpha(_mat("cage mesh", "#9AB8C8", rough=0.4, metal=0.4), 0.35)
-    glow = emissive("cage glow blue", "#5AB8E8", 1.4)
-    for side, x in (("l", -2.2), ("r", 4.2)):                 # rows of cages down both walls
-        for k in range(6):
-            y = 0.6 + 1.4 * k
-            for j in range(3):
-                ob(f"fly cage {side} {k} {j}", x, y, 0.45 + 0.75 * j, 1.1, 1.2, 0.7, mesh, bev=0.01)
-                ob(f"fly cage back {side} {k} {j}", x + (0.56 if side == "r" else -0.56), y, 0.45 + 0.75 * j, 0.02, 1.2, 0.7, glow, bev=0.0)
-    rr = random.Random(6)
-    for k in range(4):                                        # trolleys of pupa trays down the middle
-        q = W(0.0 + 3.2 * (k % 2), 5.0 + 1.6 * (k // 2), 0)
+    glow = swarmed_glow("cage glow blue", "#5AB8E8", 1.6)
+    fr = steel("tower frame", "#9AA2A8")
+    tops = []
+    for r_, y in enumerate((3.2, 4.8, 6.4, 8.0, 9.6, 11.2)):      # TOWERS of cages in rows down the hall, an aisle up the middle
+        for x in ((-3.4, -2.0, 2.6, 4.0, 5.4) if y < 11 else (-3.4, -2.0, -0.6, 0.8, 2.2, 3.6, 5.0)):
+            for j in range(5):
+                z = 0.42 + 0.78 * j
+                ob(f"fly cage {r_} {x} {j}", x, y, z, 1.2, 1.1, 0.68, mesh, bev=0.01)
+                ob(f"fly cage glow {r_} {x} {j}", x, y + 0.5, z, 1.16, 0.02, 0.64, glow, bev=0.0)
+            for sx in (-0.62, 0.62): ob(f"fly cage tower post {r_} {x} {sx}", x + sx, y - 0.56, 2.0, 0.05, 0.05, 4.0, fr, bev=0.0)
+            tops.append(W(x, y, 4.1))
+    for k in range(2):                                        # trolleys of pupa trays near him, a layer in front of the towers
+        q = W(-0.9 + 3.0 * k, 1.6 + 0.6 * k, 0)
         for j in range(5):
             ob(f"pupa tray rack {k} {j}", q.x, q.y, 0.2 + 0.22 * j, 0.7, 0.5, 0.03, steel("tray steel", "#B8BCBE"), bev=0.005)
             ob(f"pupa tray brown {k} {j}", q.x, q.y, 0.225 + 0.22 * j, 0.64, 0.44, 0.02, _mat("pupa brown", "#6A4A32", rough=0.8), bev=0.0)
         for sx in (-0.33, 0.33):
             for sy in (-0.23, 0.23): ob(f"pupa tray rack leg {k} {sx} {sy}", q.x + sx, q.y + sy, 0.6, 0.03, 0.03, 1.2, steel("tray steel", "#B8BCBE"), bev=0.0)
-    for k in range(3):
-        ob(f"hall light {k}", 1.0, 1.0 + 3.0 * k, 3.12, 2.6, 0.2, 0.06, emissive("hall light tube", "#F4F2EC", 8.0), bev=0.01)
-    ob("floor safety line", 1.0, 3.0, 0.004, 0.08, 10.0, 0.006, _mat("floor line yellow", "#E2B42A", rough=0.5), bev=0.0)
-    # THE HATCH: two doors over the hole in the roof that swing up and open on the sky
-    HX, HY, HZ = 1.6, 3.6, 3.24
+    for k in range(5):
+        for x in (-2.7, 4.7):
+            ob(f"hall light {k} {x}", x, 1.0 + 2.6 * k, 5.12, 0.2, 2.2, 0.06, emissive("hall light tube", "#F4F2EC", 8.0), bev=0.01)
+    ob("floor safety line", 0.3, 5.0, 0.004, 0.08, 16.0, 0.006, _mat("floor line yellow", "#E2B42A", rough=0.5), bev=0.0)
+    ob("floor safety line 2", 1.7, 5.0, 0.004, 0.08, 16.0, 0.006, _mat("floor line yellow", "#E2B42A", rough=0.5), bev=0.0)
+    # THE HATCH: two big doors over the hole in the roof that swing up and open on the sky
+    HZ = 5.24
     doors = []
     for sx in (-1, 1):
-        hg = _E(f"release hatch hinge {sx}", loc=tuple(W(HX + sx * 0.95, HY, HZ)))
-        LK.box(f"release hatch door {sx}", (-sx * 0.475, 0, 0.02), (0.95, 1.9, 0.05), steel("hatch steel", "#8A9094"), bev=0.01, parent=hg)
+        hg = _E(f"release hatch hinge {sx}", loc=tuple(W(HX + sx * HR, HY, HZ)))
+        LK.box(f"release hatch door {sx}", (-sx * HR / 2, 0, 0.03), (HR, 2 * HR, 0.07), steel("hatch steel", "#8A9094"), bev=0.01, parent=hg)
         doors.append(hg)
     TL = 0.36
     for sx, hg in zip((-1, 1), doors):
@@ -607,16 +628,15 @@ def shot5():
     gk = pivot_grip(s, piv, Vector((0, 0, 0.34)), 0.16, TL)
     s.act([(0.6, "turn", 0, 1.0)])
     s.handle(_E("release lever grip"), [(0.0, gk[0][1])] + gk + [(TL + 0.08, gk[-1][1])], side="R", back=1.0, both=False, under=0.0, lead=0.6)
-    # THE FLIES: up out of the cages, into one column under the hatch and away into the sky
+    # THE FLIES: up off the top of every tower, into one great column under the hatch and away into the sky
     hole = W(HX, HY, HZ)
     flies = []
-    for k, (x, y) in enumerate(((-2.0, 1.4), (4.0, 2.8), (-2.0, 4.2), (4.0, 5.6))):
-        src = W(x, y, 1.2)
+    for k, src in enumerate(tops[::2]):
         def col_(t, k=k, src=src):
-            u = max(0.0, (t - TL - 0.03 * k) * s.DUR)
-            a = min(1.0, u / 0.9); p = src.lerp(hole - Vector((0, 0, 0.8)), ease(a))
-            return p + Vector((0, 0, max(0.0, u - 0.9) * 2.6))
-        flies += swarm(s, f"release {k}", 40, col_, 0.45, TL + 0.02, seed=50 + k, sz=0.04, spread_from=src, t_in=0.06)
+            u = max(0.0, (t - TL - 0.015 * k) * s.DUR)
+            a = min(1.0, u / 1.6); p = src.lerp(hole - Vector((0, 0, 1.0)), ease(a))
+            return p + Vector((0, 0, max(0.0, u - 1.6) * 1.5))
+        flies += swarm(s, f"release {k}", 50, col_, 0.7, TL + 0.02, seed=50 + k, sz=0.08, spread_from=src, t_in=0.06)
     s.act([(0.02, "look", hole), (0.05, "face", "determined"), (TL + 0.06, "look", hole + Vector((0, 0, 1.0)), 1.0), (0.6, "face", "happy"),
            (0.8, "look", W(1.6, 3.6, 2.0), 1.0)])
     nm = ["room", "fly cage", "pupa tray", "hall light", "floor safety line", "release hatch", "release lever", "release"]
