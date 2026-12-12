@@ -1,0 +1,167 @@
+{
+ "slug": "aurora",
+ "pipeline": "daily",
+ "title": "The Pink Sky Over Florida Was a Warning",
+ "hook_text": "THE PINK SKY WAS A WARNING",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-12 (the 15:17 Central fire, 21:17 UTC). Second in the stranger's order for 2026-12-12 (screwworm, first, is the 13:17 UTC fire's story). Facts from NASA, NOAA SWPC and reporting on the GPS farm losses, checked 2026-12-12.",
+ "pick": {
+  "date": "2026-12-12",
+  "id": "aurora_over_florida",
+  "why": "the stranger: stop 8, send 7, pictures 9: five different pictures, a surprising effect on the ground (tractors, transformers) and a clear why about the Sun",
+  "why_not_first": "the first in order (screwworm) is already this morning's story"
+ },
+ "brief": {
+  "belief": "the northern lights are a harmless Arctic light show you fly to Alaska to see",
+  "surprise": "in May 2024 they glowed pink over Florida palm trees, and the same storm knocked out power gear and made GPS tractors drive in circles",
+  "question": "what was the pink sky over Florida warning about?",
+  "payoff": "the storm also pushes current through the ground: one like it blacked out all of Quebec in 1989, and a bigger one could darken whole states",
+  "payoff_line": 4,
+  "hooks": [
+   "In May 2024, the northern lights reached Florida. That pink sky was a warning.",
+   "Pink northern lights over Florida palm trees, and that was the warning sign.",
+   "The same lights that painted Florida pink made tractors drive in circles.",
+   "A sunspot fifteen Earths wide aimed straight at us.",
+   "The prettiest storm in twenty years quietly broke things on the ground."
+  ],
+  "hook_pick": "the first: it says when, names the strange sight, and calls it a warning, leaving what it warned of open until line 4"
+ },
+ "learns": [
+  "in May 2024 the northern lights were seen as far south as Florida",
+  "the storm came from a sunspot wider than ten Earths side by side",
+  "it was the strongest storm to hit Earth in twenty-one years, and it drove current into the ground",
+  "that kind of ground current blacked out the whole province of Quebec in 1989",
+  "a bigger storm, like the one in 1859, could black out whole states"
+ ],
+ "lines": [
+  "In May 2024, the northern lights reached Florida. That pink sky was a warning.",
+  "A sunspot wider than ten Earths side by side had fired a solar storm straight at us.",
+  "It drove electric current into the ground, and power lines across the country started to buzz.",
+  "Ground current like that blacked out all of Quebec in 1989. A whole province, dark.",
+  "A bigger one could put whole states in the dark. Still want that pink sky?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "the northern lights",
+  "what": "the northern lights reached Florida",
+  "when": "May 2024",
+  "where": "Florida",
+  "why": "a sunspot wider than ten Earths side by side had fired a solar storm straight at us"
+ },
+ "data": {
+  "finding": "the May 10, 2024 storm was the first G5 (extreme) geomagnetic storm since 2003; aurora was reported as far south as the Florida Keys and Puerto Rico; sunspot region AR3664 was about 15 times wider than Earth; some high-voltage lines tripped and transformers heated; in March 1989 a geomagnetic storm collapsed the Hydro-Quebec grid in about 90 seconds",
+  "source": "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years"
+ },
+ "sources": [
+  {
+   "claim": "the northern lights reached Florida",
+   "says": "auroras were seen as far south as the Florida Keys and Puerto Rico during the May 10-11, 2024 storm",
+   "url": "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years",
+   "publisher": "NASA",
+   "year": 2024
+  },
+  {
+   "claim": "A sunspot wider than ten Earths side by side",
+   "says": "the sunspot cluster AR3664 measured roughly 15 times the diameter of Earth",
+   "url": "https://en.wikipedia.org/wiki/May_2024_solar_storms",
+   "publisher": "Wikipedia, citing NASA/NOAA",
+   "year": 2024
+  },
+  {
+   "claim": "had fired a solar storm straight at us",
+   "says": "a series of coronal mass ejections from the region struck Earth, producing the first G5 storm since 2003",
+   "url": "https://www.swpc.noaa.gov/news/media-advisory-noaa-forecasts-severe-solar-storm-media-availability-scheduled-friday-may-10",
+   "publisher": "NOAA Space Weather Prediction Center",
+   "year": 2024
+  },
+  {
+   "claim": "It drove electric current into the ground, and power lines across the country started to buzz",
+   "says": "the May 10, 2024 storm was the first G5 (extreme) geomagnetic storm since 2003; it induced currents in power lines, tripping some lines and heating transformers",
+   "url": "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years",
+   "publisher": "NASA",
+   "year": 2024
+  },
+  {
+   "claim": "Ground current like that",
+   "says": "geomagnetically induced currents tripped some high-voltage lines and overheated transformers",
+   "url": "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years",
+   "publisher": "NASA",
+   "year": 2024
+  },
+  {
+   "claim": "blacked out all of Quebec in 1989",
+   "says": "on March 13, 1989, a geomagnetic storm caused the Hydro-Quebec grid to collapse in about 90 seconds, leaving six million people without power for nine hours",
+   "url": "https://science.nasa.gov/science-research/heliophysics/the-day-the-sun-brought-darkness/",
+   "publisher": "NASA",
+   "year": 2009
+  },
+  {
+   "claim": "A bigger one could put whole states in the dark",
+   "says": "a repeat of the 1859 Carrington storm could leave 20 to 40 million people in the US without power for 16 days to 1 to 2 years; the 1859 storm's disturbance (Dst) is estimated at roughly two to four times the May 2024 storm's (about -412 nT)",
+   "url": "https://assets.lloyds.com/assets/pdf-solar-storm-risk-to-the-north-american-electric-grid/1/pdf-Solar-storm-risk-to-the-North-American-electric-grid.pdf",
+   "publisher": "Lloyd's and Atmospheric and Environmental Research",
+   "year": 2013
+  }
+ ],
+ "sets": [
+  "florida_street_phones_pink_sky",
+  "sunspot_surface_eruption",
+  "substation_control_room_lines_hum",
+  "quebec_winter_street_1989_blackout",
+  "home_town_night_grid_dark"
+ ],
+ "sets_why": "a Florida suburban street at night under a pink sky, the boiling surface of the Sun at a sunspot, a power substation yard at night under the glow with humming lines, a snowy Quebec street of 1989 at night, and a small American town at night going dark street by street: five different grounds, skies and lights",
+ "world": {
+  "logline": "On a Florida street Data holds up his phone with the neighbours under a pink sky; on the Sun's surface he is knocked back as a glowing cloud bursts off a giant sunspot; in a substation yard under the glow the high-voltage lines he checks start to hum and buzz; on a snowy Quebec street in 1989 a transformer sparks and every window goes dark around him; in a small American town at night the lights go out street by street toward him",
+  "place": "Florida, the Sun, a power substation, Quebec, an American town",
+  "hero": "Data as the storm chaser following one solar storm from Florida back to the Sun and down to the ground",
+  "goal": "show what the pink sky over Florida was warning about",
+  "time": "May 2024, with a look back to 1989",
+  "weather": "a clear warm night, then the glare of space, then a spring morning",
+  "path": [
+   "florida_street_phones_pink_sky",
+   "sunspot_surface_eruption",
+   "substation_control_room_lines_hum",
+   "quebec_winter_street_1989_blackout",
+   "home_town_night_grid_dark"
+  ],
+  "continuity": {
+   "the glow": "the same pink and green curtain of light in every Earth shot"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.4
+  ],
+  [
+   4.4,
+   10.6
+  ],
+  [
+   10.6,
+   17.4
+  ],
+  [
+   17.4,
+   23.2
+  ],
+  [
+   23.2,
+   29.0
+  ]
+ ],
+ "score": [
+  "wonder",
+  "danger",
+  "danger",
+  "dread",
+  "resolve"
+ ]
+}

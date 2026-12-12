@@ -1,0 +1,80 @@
+{
+ "retell": "The pretty pink northern lights over Florida in May 2024 came from a solar storm that sent current into the ground and made power lines buzz. A storm like that blacked out all of Quebec in 1989, and a bigger one could black out whole states.",
+ "twist": "The pretty sky is the danger. The same kind of storm once turned off the lights in an entire province.",
+ "payoff": "Yes. The title and line 1 promise that the pink sky was a warning. Lines 3-5 say what it warned of: ground current that has already blacked out Quebec and could black out whole states. The question at the end turns the pretty sky into a threat.",
+ "chain": "It holds together. Line 2 explains line 1's sky. Line 3 is what that storm did. Line 4 shows what that same current has done before. Line 5 raises the stakes from that. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A Florida beach at night with palm trees and the sky glowing pink and green over people holding up their phones.",
+  "The Sun close up with one dark sunspot and a row of ten Earths laid across it, edge to edge, the same width, with a burst of glowing plasma flying out of it toward us.",
+  "A cutaway under a country road: glowing current runs down into the ground and up the pylons, and the high-voltage lines and transformers above shake and spark.",
+  "Quebec at night seen from a hill: the Montreal skyline and every town to the horizon dark, with one car's headlights the only light.",
+  "The US at night seen from space: the lit-up grid of several states goes black while a pink aurora hangs over the top."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "People across the US, including Florida, and the province of Quebec",
+  "what": "A solar storm from a huge sunspot pushed the northern lights as far south as Florida and drove current into the ground that made power lines buzz. A storm like it blacked out Quebec.",
+  "when": "May 2024, with the Quebec blackout in 1989",
+  "where": "Florida and across the US, and Quebec",
+  "why": "Solar storms push electric current into the ground and the power grid, which can black out a whole region"
+ },
+ "learned": "A solar storm can push enough current through the ground to black out a whole power grid. One did that to all of Quebec in 1989.",
+ "loop": "What was the pink sky over Florida a warning of?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 3: 'started to buzz' is a sound. With the sound off, the picture has to show the lines shaking or sparking.",
+  "Line 3: 'across the country' is vague. The picture should show one stretch of line rather than a map of the country.",
+  "The question is only partly answered at line 4. The full answer to 'warning of what' comes at line 5, so the stakes arrive late."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What was the pink sky warning us about?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What was the pink sky over Florida a warning of?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a pretty pink sky over Florida a warning, and a warning of what?",
+   "answered_at": 5,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "cee60ff465f0c861"
+}
