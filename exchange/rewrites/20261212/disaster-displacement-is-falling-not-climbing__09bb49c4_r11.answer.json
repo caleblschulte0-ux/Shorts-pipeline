@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r11",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-12T12:24:44.366Z",
+  "title": "Disaster Displacement Fell But Stayed Concentrated",
+  "hook": "Fewer people were displaced worldwide, yet a few countries still carry the burden.",
+  "closing": "Concentrated displacement means targeted protection can reach the people at greatest risk.",
+  "question": "Where should aid go first?",
+  "segments": [
+    {
+      "topic": "Disaster displacement worldwide",
+      "say": "Disasters caused 26,393,278 displacements. The worldwide total fell from its recent peak."
+    },
+    {
+      "topic": "Disaster displacement top",
+      "say": "China recorded 4,702,000 displacements. Even as the total fell, the burden stayed concentrated."
+    },
+    {
+      "topic": "Disaster displacement China",
+      "say": "China fell to 4,702,000 displacements. Its decline helped pull the worldwide total down."
+    },
+    {
+      "topic": "Disaster displacement United States",
+      "say": "The United States fell to 202,000 displacements. Its drop shows the global decline was not limited to China."
+    }
+  ]
+}
