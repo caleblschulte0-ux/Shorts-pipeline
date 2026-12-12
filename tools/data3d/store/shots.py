@@ -429,12 +429,15 @@ print(f"SHOT {SHOT} T0={T0:.2f} T1={T1:.2f} NF={NF} G0={G0}")
 json.dump([G0 + f for f in INBETWEEN], open(os.path.join(OUT, "inbetween.json"), "w"))
 from bpy_extras.object_utils import world_to_camera_view as _w2c
 _seen = []       # (frame png, Data's box on screen) for the EMPTY check (store/empty.py)
+import floor     # the frame is mostly dirt (caaleb 2026-12-12: "90% of this frame is dirt"), store/floor.py
+_floor = []
 for f in frames:
     path = os.path.join(OUT, f"f{G0 + f:04d}.png")
     sc.frame_set(f); bpy.context.view_layer.update()
     _pp = [_w2c(sc, sc.camera, data.arm.matrix_world @ v) for b in data.arm.pose.bones for v in (b.head, b.tail)]
     _pp = [q for q in _pp if q.z > 0]
     _seen.append((path, (min(q.x for q in _pp), max(q.x for q in _pp), min(q.y for q in _pp), max(q.y for q in _pp)) if _pp else None))
+    _floor.append(floor.share(sc, sc.camera, data))
     if os.path.exists(path) and os.path.getmtime(path) > SOURCE_MTIME: continue   # a frame older than the code is stale
     # Blender can die while writing a PNG. The range runner only sees complete files.
     t0 = time.time()
@@ -451,3 +454,5 @@ import empty      # the set reads flat and bare (the lightning rough cut: "a fla
 if not empty.check([(p, b) for p, b in _seen if os.path.exists(p)], name=f"shot {SHOT}" + _nb) and _bind \
         and os.environ.get("STAGING", "strict") == "strict":
     raise SystemExit(f"shot {SHOT} fails the EMPTY check: the set behind him is one flat, bare region; dress it")
+if not floor.check(_floor, name=f"shot {SHOT}" + _nb) and _bind and os.environ.get("STAGING", "strict") == "strict":
+    raise SystemExit(f"shot {SHOT} fails the FLOOR check: the lens spends the frame on the ground; frame him and the event instead")

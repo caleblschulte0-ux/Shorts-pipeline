@@ -39,7 +39,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); import boardlint   # the staging recipe the reviser is given (store/boardlint.py RECIPE)
 import fx_kit      # the realism kit's element list, given to the reviser beside the recipe (store/fx_kit.py brief)
 STORIES = HERE.parent / "stories"
-CHECKS = re.compile(r"^(PLAN|RECIPE|EDGES|KEYS|TALKING|CAUSE|COMPOSE|VARIETY|FRAMING|STAGING|CONSEQUENCE|ENDING|ANATOMY|CLIPPING|TWITCH shot \d+:|FACE|STEADY|HANDS|BOARD|POP|HOLD|READ|FAR|EMPTY|SHOT|Traceback|\w*Error)")
+CHECKS = re.compile(r"^(PLAN|RECIPE|EDGES|KEYS|TALKING|CAUSE|COMPOSE|VARIETY|FRAMING|STAGING|CONSEQUENCE|ENDING|ANATOMY|CLIPPING|TWITCH shot \d+:|FACE|STEADY|HANDS|BOARD|POP|HOLD|READ|FAR|EMPTY|FLOOR|SHOT|Traceback|\w*Error)")
 PASS = int(re.search(r"^PASS_SCORE = (\d+)", (HERE / "judge3d.py").read_text(), re.M).group(1))   # the judge's own bar, read, never restated
 
 

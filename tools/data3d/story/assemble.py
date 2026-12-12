@@ -126,7 +126,11 @@ for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
 # the window of frames with the most motion, taken from any shot after the first (or `cold_open_s`, seconds into the
 # finished video, when the author names it), then shot 1 picks up where the cold open ends. Only for a story with
 # `hook_text`; `"cold_open": false` turns it off.
-COLD_S = 1.3
+# It BREATHES (caaleb 2026-12-12: "give it a couple seconds to fucking breathe before you switch to something else ...
+# this 2-second opening where people can't even tell what it is, and then by the time it's gone"). 1.3 s of the most
+# violent frames was a blur nobody could read; the window is now COLD_S long, so the event plays out on screen before
+# the cut, and the motion search picks the most violent COLD_S stretch, which takes in the lead-up as well as the hit.
+COLD_S = 3.0
 src = sorted(frames.glob("f*.png"))
 if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and len(win) > 1:
     import numpy as np
