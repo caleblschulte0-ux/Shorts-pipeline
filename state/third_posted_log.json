@@ -26763,13 +26763,41 @@
       "ts": "2026-12-12T05:04:04.061380+00:00"
     },
     "clip-20261212-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/CarelessCogentSpaghettiArsonNoSexy-xUvE6asb92NnAyn_",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/jf4veVpNHUE",
       "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2",
       "kind": "twitch_clip",
-      "ts": "2026-12-12T05:06:57.417486+00:00",
+      "ts": "2026-12-12T05:07:05.829409+00:00",
+      "uploaded_at": "2026-12-12T05:07:05.829427+00:00",
+      "publish_at": "2026-12-12T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261212-kaicenat-kai-cenat-says-this-is-tough-after-lock-a4b1f6df",
+        "tiktok": "queued for 2026-12-12T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/CarelessCogentSpaghettiArsonNoSexy-xUvE6asb92NnAyn_",
+      "streamer": "kaicenat",
+      "series": "chaos",
+      "hook": "Kai locked in for Thumb 2",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 8154,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "clip-20261212-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/erobb221/clip/ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl",
+      "story_key": null,
+      "streamer": "erobb221",
+      "title": "Erobb221 Gets Evicted Again And Dances With His New Girl From Antarctica",
+      "kind": "twitch_clip",
+      "ts": "2026-12-12T05:10:19.195585+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
