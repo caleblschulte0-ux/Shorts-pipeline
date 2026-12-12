@@ -174,13 +174,20 @@ def fly(name, sz=0.03):
     root = _E(name)
     bm = bpy.data.materials.get("screwworm body") or _mat("screwworm body", FLY_BLUE, rough=0.25, metal=0.85)
     em = bpy.data.materials.get("screwworm eye") or _mat("screwworm eye", "#D2401E", rough=0.3)
-    wm = bpy.data.materials.get("screwworm wing") or _alpha(_mat("screwworm wing", "#D8E2EA", rough=0.1), 0.4)
+    wm = bpy.data.materials.get("screwworm wing") or _alpha(_mat("screwworm wing", "#E8F0F6", rough=0.05), 0.55)
+    lg = bpy.data.materials.get("screwworm leg") or _mat("screwworm leg", "#141618", rough=0.5)
+    bd = bpy.data.materials.get("screwworm band") or _mat("screwworm band", "#0C2226", rough=0.4, metal=0.6)
     LK.sph(name + " thorax", (0, 0, 0), 0.3 * sz, bm, scale=(1.0, 0.9, 0.9), seg=10, ring=6, parent=root)
     LK.sph(name + " abdomen", (-0.42 * sz, 0, -0.02 * sz), 0.32 * sz, bm, scale=(1.2, 0.95, 0.85), seg=10, ring=6, parent=root)
     for sy in (-1, 1):
-        LK.sph(name + " eye", (0.34 * sz, sy * 0.13 * sz, 0.04 * sz), 0.14 * sz, em, seg=8, ring=6, parent=root)
-        w = LK.sph(name + " wing", (-0.3 * sz, sy * 0.38 * sz, 0.18 * sz), 0.32 * sz, wm, scale=(1.4, 0.6, 0.06), seg=8, ring=5, parent=root)
-        w.rotation_euler = (sy * 0.3, 0, sy * 0.35)
+        LK.sph(name + " eye", (0.36 * sz, sy * 0.15 * sz, 0.06 * sz), 0.17 * sz, em, seg=10, ring=8, parent=root)
+        w = LK.sph(name + " wing", (-0.25 * sz, sy * 0.55 * sz, 0.22 * sz), 0.5 * sz, wm, scale=(1.5, 0.55, 0.04), seg=10, ring=6, parent=root)
+        w.rotation_euler = (sy * 0.25, 0, sy * 0.5)
+        for j in range(3):
+            l_ = LK.cyl(name + " leg", (0.1 * sz - 0.15 * sz * j, sy * 0.25 * sz, -0.25 * sz), 0.025 * sz, 0.4 * sz, lg, v=5, parent=root)
+            l_.rotation_euler = (sy * 0.7, 0, 0)
+    for j in range(3):
+        LK.sph(name + " band", (-0.3 * sz - 0.15 * sz * j, 0, 0), 0.3 * sz, bd, scale=(0.12, 1.0, 0.9), seg=10, ring=6, parent=root)
     return root
 
 
@@ -209,8 +216,8 @@ def swarm(s, name, n, path, rad, t0, seed=0, sz=0.03, spread_from=None, t_in=0.1
 def shot1():
     """FEELING: dread (score: dread). TECHNIQUE: held still and low, the calf big in the foreground and the swarm doing
     the moving; the herd behind for what is at stake. Full sun in a south Texas cattle pen, a Texas flag on the rails:
-    a calf with a raw, crawling wound on its flank, fat metallic blue-green flies landing on it; Data swats them off
-    with his cowboy hat, the calf bucks, the flies burst up, circle, and come straight back down on the wound"""
+    a calf with a raw, crawling wound on its flank, fat metallic blue-green flies landing on it; Data leans in with a
+    magnifying glass, the calf bucks, the flies burst up and come straight back, and he recoils as the wound widens"""
     s = D.Shot(globals(), "texas_cattle_pen_fly_cloud")
     s.sky("day", sun_az=-40)
     s.hero(u=0.26, height=0.3, face_v=0.34, cam_h=0.6, yaw=24)
@@ -243,12 +250,17 @@ def shot1():
     _lin_keys(wm_, "rotation_euler", lambda t: Euler((0, 2.0 * t, yc)), s, step=2); caused(s, wm_)
     FX.house("ranch house", loc=tuple(W(12, 20, 0)), yaw=yc, seed=51, storeys=1, lit=(0,))
     # THE CALF and its wound, and the cloud of flies on it
-    cvd = FA.cow("calf", tuple(W(0.75, 0.75, 0)), yaw=yc + RAD(60), size=0.72, breed="hereford"); cv = cvd["root"]
+    cvd = FA.cow("calf", tuple(W(0.55, 1.15, 0)), yaw=yc + RAD(105), size=0.6, breed="hereford"); cv = cvd["root"]
     fl = min((cvd["flank"](sd) for sd in (-1, 1)), key=lambda q: (q - s.C).length)
     wd = fl + (fl - cvd["at"]("barrel")).normalized() * 0.01
-    K.sph("calf wound", tuple(wd), 0.13, _mat("wound red", "#8A1A16", rough=0.35, emit=0.2), scale=(1.0, 0.4, 0.8), seg=14, ring=10)
-    K.sph("calf wound rim", tuple(wd - (fl - cvd["at"]("barrel")).normalized() * 0.004), 0.16, _mat("wound rim pink", "#C86A6A", rough=0.5), scale=(1.0, 0.35, 0.8), seg=14, ring=10)
     nrm = (fl - cvd["at"]("barrel")).normalized(); mr = random.Random(9)
+    wound = _E("calf wound", loc=tuple(wd))                  # a ragged wet wound that WIDENS as the flies feed
+    for k in range(6):
+        off = rt * mr.uniform(-0.07, 0.07) + Vector((0, 0, mr.uniform(-0.05, 0.05)))
+        K.sph(f"calf wound flesh {k}", tuple(wd + off), mr.uniform(0.05, 0.08), _mat("wound red", "#7A1412", rough=0.2, emit=0.15), scale=(1.0, 0.45, 0.8), seg=12, ring=8, parent=wound)
+    K.sph("calf wound rim", tuple(wd - nrm * 0.006), 0.15, _mat("wound rim pink", "#C86A6A", rough=0.5), scale=(1.1, 0.35, 0.85), seg=14, ring=10, parent=wound)
+    _key(wound, "scale", [(0.0, Vector((0.55, 0.55, 0.55))), (0.5, Vector((0.85, 0.85, 0.85))), (1.0, Vector((1.15, 1.15, 1.15)))], s)
+    caused(s, wound)
     for k in range(10):                                      # maggots crawling in the wound
         q = wd + nrm * 0.045 + rt * mr.uniform(-0.08, 0.08) + Vector((0, 0, mr.uniform(-0.07, 0.07)))
         K.sph(f"calf wound maggot {k}", tuple(q), 0.014, _mat("maggot white", "#EEE6D2", rough=0.5), scale=(2.2, 1.0, 1.0), seg=8, ring=6)
@@ -259,28 +271,21 @@ def shot1():
     LK.box("texas flag red", (0.15, 0, -0.15), (0.6, 0.01, 0.3), _mat("flag red", "#B8241E", rough=0.7), bev=0.0, parent=tex)
     LK.sph("texas flag star", (-0.3, -0.008, 0), 0.07, _mat("flag white", "#F2F2EE", rough=0.7), scale=(1, 0.1, 1), seg=5, ring=3, parent=tex)
     tex.rotation_euler = (0, 0, yc)
-    cr0 = Euler(cv.rotation_euler); c0 = Vector(cv.location)        # the calf BUCKS when the hat lands
-    _key(cv, "rotation_euler", [(0.0, cr0), (TS, cr0), (TS + 0.04, Euler((cr0.x - 0.18, cr0.y, cr0.z + 0.12))), (TS + 0.1, Euler((cr0.x + 0.08, cr0.y, cr0.z + 0.05))), (TS + 0.18, cr0), (1.0, cr0)], s)
-    _key(cv, "location", [(0.0, c0), (TS, c0), (TS + 0.05, c0 + Vector((0, 0, 0.12))), (TS + 0.12, c0), (1.0, c0)], s)
-    caused(s, cv)
+    K.board("ranch sign", ["TEXAS", "CATTLE CO."], tuple(W(-0.6, 3.36, 0.72)), yc, w=1.0, h=0.42, col="#E8DCC0", ink="#3A2418")
     def around(t):                                           # they hug the wound, burst away from the spray, circle back
         k = 0.0 if t < TS else (math.sin(math.pi * min(1.0, (t - TS) / 0.35)))
         return wd + Vector((0, 0, 0.12)) + (rt * 0.5 + Vector((0, 0, 0.6))) * k
     flies = swarm(s, "pen", 45, around, 0.32, 0.0, seed=3, sz=0.075)
     # HIS SPRAY: a pump bottle at the wound; a mist bursts out of its nozzle and the cloud lifts off
-    sp = _E("cowboy hat")
-    hm = _mat("hat straw", "#C8A26A", rough=0.85)
-    LK.cyl("cowboy hat brim", (0, 0, 0), 0.17, 0.014, hm, v=24, parent=sp)
-    LK.cyl("cowboy hat crown", (0, 0, 0.05), 0.095, 0.09, hm, v=20, parent=sp)
-    LK.cyl("cowboy hat band", (0, 0, 0.018), 0.097, 0.022, _mat("hat band", "#3A2418", rough=0.6), v=20, parent=sp)
-    s.act([(0.0, "step", (0.06, -0.12), 0.7)])
-    s.handle(sp, [(0.1, "low"), (0.3, (0.3, 0.5, 0.45)), (TS, wd + nrm * 0.14 + Vector((0, 0, 0.04))), (TS + 0.1, (0.55, 0.6, 0.0)), (0.72, "low")], side="R", back=1.0, both=False, under=0.0, lead=0.6)
+    s.act([(0.0, "step", (0.3, 0.12), 0.8)])
+    sp = s.model("magnifying_glass_01", at=(0, 0, 0), scale=1.4, name="his magnifying glass"); sp.rotation_euler = (RAD(70), 0, yc + RAD(90))
+    s.handle(sp, [(0.0, (0.5, 0.45, -0.3)), (0.25, wd + nrm * 0.18), (TS, wd + nrm * 0.16), (TS + 0.12, (0.45, 0.35, 0.1)), (1.0, (0.45, 0.35, 0.05))], side="R", back=1.0, both=False, under=0.0, lead=0.6)
     s.act([(0.02, "look", wd), (0.05, "face", "angry"), (0.38, "face", "determined"), (TS + 0.06, "look", wd + Vector((0, 0, 0.7))),
-           (TS + 0.1, "face", "surprised"), (0.78, "look", wd, 1.0), (0.82, "face", "worried")])
-    nm = ["ground", "corral", "water trough", "hay bale", "mesquite", "pen grass", "herd cow", "windmill", "ranch house", "calf", "pen fly", "cowboy hat", "texas flag", "fx "]
+           (TS + 0.04, "face", "alarmed"), (TS + 0.06, "step", (-0.12, -0.12), 0.6), (0.78, "look", wd, 1.0), (0.82, "face", "worried")])
+    nm = ["ground", "corral", "water trough", "hay bale", "mesquite", "pen grass", "herd cow", "windmill", "ranch house", "calf", "pen fly", "his magnifying glass", "texas flag", "ranch sign", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("in full sun in a south Texas cattle pen, fat metallic blue-green flies land on a raw wound crawling with maggots on a calf's flank; Data swats them off with his cowboy hat, the calf bucks, the flies burst up, circle, and come straight back",
-              flies, 0.05, 1.0, moves=flies + [cv])
+    s.happens("in full sun in a south Texas cattle pen, fat metallic blue-green flies land on a raw wound crawling with maggots on a calf's flank; Data holds a magnifying glass up to it, the flies burst up, circle and come straight back, and Data recoils as the wound widens",
+              flies + [wound], 0.05, 1.0, moves=flies + [wound])
     return s.done()
 
 
@@ -328,8 +333,15 @@ def shot2():
     ob("clinic cabinet", -1.3, 1.5, 0.45, 0.9, 0.55, 0.9, _mat("cabinet grey", "#BAC0C2", rough=0.4), bev=0.02)
     ob("clinic sink", -1.3, 1.5, 0.92, 0.45, 0.35, 0.06, st, bev=0.02)
     ob("sharps box", -0.95, 1.6, 1.0, 0.16, 0.12, 0.18, _mat("sharps red", "#C82A22", rough=0.45), bev=0.01)
+    # the patient whiteboard and a framed print on the bare upper wall
+    ob("patient whiteboard frame", -0.6, 1.775, 1.62, 0.62, 0.02, 0.42, _mat("board frame", "#9AA0A4", rough=0.4), bev=0.005)
+    ob("patient whiteboard", -0.6, 1.765, 1.62, 0.58, 0.01, 0.38, _mat("board white", "#F6F6F4", rough=0.25), bev=0.0)
+    for k in range(4): ob(f"patient whiteboard marker {k}", -0.72 + 0.05 * (k % 2), 1.758, 1.74 - 0.08 * k, 0.24 - 0.04 * k, 0.004, 0.018, _mat("marker blue", "#2A4A8A", rough=0.5), bev=0.0)
+    ob("framed print", 0.85, 1.775, 1.62, 0.34, 0.02, 0.26, _mat("print frame", "#6A5A48", rough=0.5), bev=0.005)
+    ob("framed print picture", 0.85, 1.765, 1.62, 0.3, 0.01, 0.22, _mat("print picture", "#7FA6B8", rough=0.6), bev=0.0)
+    ob("framed print hills", 0.85, 1.76, 1.57, 0.3, 0.008, 0.08, _mat("print hills", "#6E9A5E", rough=0.6), bev=0.0)
     # THE TRAY on its rolling stand in front of him, a petri dish of maggots on it, and the lamp over it
-    dish = s.hand_point("R", (0.5, 0.45, -0.5), 0.0)          # a dish right in front of him, where his hand reaches down to it
+    dish = s.hand_point("R", (0.85, 0.55, -0.6), 0.0)          # a dish right in front of him, where his hand reaches down to it
     top = dish.z - 0.02; tq = dish - fh * 0.04
     K.cyl("tray stand post", (tq.x, tq.y, top / 2), 0.02, top, st, v=10)
     K.cyl("tray stand base", (tq.x, tq.y, 0.03), 0.2, 0.04, st, v=16)
@@ -347,18 +359,20 @@ def shot2():
     K.capsule("patient arm", tuple(a0), tuple(a1), 0.042, skin)
     K.sph("patient hand", tuple(a1 - bd * 0.06), 0.05, skin, scale=(1.4, 1.0, 0.55), seg=12, ring=8)
     wnd = Vector((dish.x, dish.y, top + 0.085))
-    K.sph("patient arm wound", tuple(wnd), 0.03, _mat("wound red", "#8A1A16", rough=0.35, emit=0.2), scale=(1.4, 1.0, 0.35), seg=12, ring=8)
-    K.sph("patient arm wound rim", tuple(wnd - Vector((0, 0, 0.003))), 0.042, _mat("wound rim pink", "#C86A6A", rough=0.5), scale=(1.4, 1.0, 0.3), seg=12, ring=8)
+    K.sph("patient arm wound", tuple(wnd), 0.04, _mat("wound red", "#8A1A16", rough=0.35, emit=0.2), scale=(1.4, 1.0, 0.35), seg=12, ring=8)
+    K.sph("patient arm wound rim", tuple(wnd - Vector((0, 0, 0.003))), 0.055, _mat("wound rim pink", "#C86A6A", rough=0.5), scale=(1.4, 1.0, 0.3), seg=12, ring=8)
     ob_b = K.box("patient arm bandage", tuple(wnd + bd * 0.09 + Vector((0, 0, 0.0))), (0.1, 0.11, 0.01), _mat("bandage white", "#F4F2EA", rough=0.9), bev=0.004)
     ob_b.rotation_euler = (0.5, 0, math.atan2(bd.y, bd.x))
     maggots = []
     mr = random.Random(5)
-    for k in range(6):
-        m_ = _E(f"maggot {k}", loc=tuple(wnd + Vector((mr.uniform(-0.025, 0.025), mr.uniform(-0.025, 0.025), 0.01))))
-        for j in range(7):
-            LK.sph(f"maggot {k} segment {j}", (0.011 * j, 0, 0), 0.012 - 0.001 * abs(j - 2), _mat("maggot white", "#EEE6D2", rough=0.5), seg=8, ring=6, parent=m_)
+    for k in range(5):
+        # small grubs lying in and along the hole, heads down in it, wriggling flat (not standing up like fingers)
+        ang = 2 * math.pi * k / 5 + mr.uniform(-0.3, 0.3)
+        m_ = _E(f"maggot {k}", loc=tuple(wnd + Vector((0.03 * math.cos(ang), 0.022 * math.sin(ang), 0.006))))
+        for j in range(6):
+            LK.sph(f"maggot {k} segment {j}", (0.012 * j, 0, 0), 0.0115 - 0.001 * abs(j - 2), _mat("maggot white", "#E6D9B4", rough=0.5), seg=8, ring=6, parent=m_)
         ph = mr.uniform(0, 6)
-        _lin_keys(m_, "rotation_euler", lambda x, ph=ph: Euler((0, -0.6 + 0.5 * math.sin(7 * x + ph), ph + 0.5 * math.sin(4 * x + ph))), s, step=2)
+        _lin_keys(m_, "rotation_euler", lambda x, ph=ph, ang=ang: Euler((0, -0.15 + 0.12 * math.sin(7 * x + ph), ang + math.pi + 0.5 * math.sin(4 * x + ph))), s, step=2)
         maggots.append(m_)
     caused(s, *maggots)
     lm = steel("lamp arm", "#D8DADC")
@@ -378,7 +392,7 @@ def shot2():
         o = LK.box(f"tweezers blade {sy}", (0.0, sy * 0.006, -0.07), (0.008, 0.004, 0.15), st, bev=0.001, parent=tw); o.rotation_euler = (sy * 0.04, 0, 0)
     mg = _E("lifted maggot", parent=tw); mg.location = (0, 0, -0.15)
     for j in range(7):
-        LK.sph(f"lifted maggot segment {j}", (0, 0, -0.011 * j), 0.0125 - 0.001 * abs(j - 2), _mat("maggot white", "#EEE6D2", rough=0.5), seg=8, ring=6, parent=mg)
+        LK.sph(f"lifted maggot segment {j}", (0, 0, -0.015 * j), 0.0155 - 0.0012 * abs(j - 2), _mat("maggot white", "#E6D9B4", rough=0.5), seg=8, ring=6, parent=mg)
     s.appear(mg, TT)
     _lin_keys(mg, "rotation_euler", lambda x: Euler((0.5 * math.sin(x * 11.0), 0.4 * math.sin(x * 7.0), 0)), s, step=1)
     caused(s, mg)
@@ -389,7 +403,7 @@ def shot2():
     s.rack(TT + 0.04, 0.6, mg, back=(0.8, 0.92))
     s.act([(0.02, "look", wnd), (0.05, "face", "worried"), (0.34, "face", "determined"), (0.62, "look", tw, 1.0), (0.64, "face", "alarmed"), (0.66, "step", (-0.08, -0.12), 0.5),
            (0.86, "look", W(bx, by + 0.8, 0.7), 1.0), (0.88, "face", "worried")])
-    nm = ["room", "hospital bed", "iv ", "curtain", "privacy curtain", "monitor", "clinic", "sharps box", "tray", "steel tray", "patient", "maggot", "exam lamp", "tweezers", "lifted maggot", "wall clock", "glove box", "sanitizer", "headwall", "wall guard", "clinic wall"]
+    nm = ["room", "hospital bed", "iv ", "curtain", "privacy curtain", "monitor", "clinic", "sharps box", "tray", "steel tray", "patient", "maggot", "exam lamp", "tweezers", "lifted maggot", "wall clock", "patient whiteboard", "framed print", "glove box", "sanitizer", "headwall", "wall guard", "clinic wall"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("in a hospital room at night, beside a sleeping patient, Data pulls a wriggling white maggot out of a red hole in the man's forearm with long tweezers, holds it up into the exam lamp's light and jumps back as it squirms",
               [mg, tw] + maggots, TT, 1.0, moves=[mg, tw] + maggots)
@@ -433,7 +447,7 @@ def shot3():
     for sx in (-0.95, 1.55):                                  # cargo straps and a static line cable along the walls
         s.tether(f"static line cable {sx}", tuple(W(sx, Y0, 1.3)), tuple(W(sx, Y1, 1.3)), r=0.008, m=steel("cable steel", "#8A8E90"), sag=0.02)
     # the land far below, sliding away behind the plane: brush, a road, a river
-    land = FX.ph_mat("aerial_grass_rock", scale=30.0, tint="#C8B890", name="texas land below")
+    land = FX.ph_mat("aerial_grass_rock", scale=12.0, tint="#8AA860", name="texas land below")
     ld = ob("texas land", 0.0, 260.0, -45.0, 900.0, 900.0, 1.0, land, bev=0.0); ld0 = Vector(ld.location)
     _key(ld, "location", [(0.0, ld0), (1.0, ld0 + fh * 60.0)], s)
     rv = ob("river below", 20.0, 260.0, -44.4, 8.0, 900.0, 0.1, _mat("river water", "#3A5A6A", rough=0.1), bev=0.0); rv0 = Vector(rv.location)
@@ -483,11 +497,11 @@ def shot3():
     top_ = W(0.9, 0.3, 0.55)
     def pour(t, k):
         u = max(0.0, (t - TH - 0.02) * s.DUR - 0.12 * k)
-        a = min(1.0, u / 1.4)
+        a = min(1.0, u / 2.2)
         p = top_.lerp(lip + Vector((0, 0, 0.6)), a) + Vector((0, 0, 0.5 * math.sin(math.pi * a)))
-        return p + fh * max(0.0, u - 1.4) * 3.0 + Vector((0, 0, -max(0.0, u - 1.4) * 1.2))
+        return p + fh * max(0.0, u - 2.2) * 2.0 + Vector((0, 0, -max(0.0, u - 2.2) * 0.8))
     for k in range(5):
-        clouds += swarm(s, f"pour {k}", 40, lambda t, k=k: pour(t, k), 0.35 + 0.08 * k, TH + 0.02 + 0.02 * k, seed=70 + k, sz=0.08, spread_from=top_, t_in=0.05, wob=1.3)
+        clouds += swarm(s, f"pour {k}", 55, lambda t, k=k: pour(t, k), 0.3 + 0.06 * k, TH + 0.02 + 0.02 * k, seed=70 + k, sz=0.1, spread_from=top_, t_in=0.05, wob=1.3)
     nm = ["hold", "hull", "tail ramp", "static line", "texas land", "river", "roller track", "fly box", "drop", "box tape", "pour"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.act([(0.02, "look", lip), (0.05, "face", "determined"), (0.12, "look", hb), (TH + 0.04, "look", top_ + Vector((0, 0, 0.5)), 1.0), (TH + 0.06, "face", "surprised"), (0.62, "look", lip + fh * 2.0, 1.0), (0.7, "face", "happy")])
@@ -503,7 +517,7 @@ def shot4():
     both directions, the line the flies were held at for decades. Data hauls the torn panel's rope tight to patch it,
     the net rips wide open above him, and a river of blue flies pours through, past him and north"""
     s = D.Shot(globals(), "panama_jungle_fly_net_wall")
-    s.sky("day", sun_az=-35)
+    s.sky("noon", sun_az=-35, strength=1.1, sun=5.0)
     s.hero(u=0.3, height=0.14, face_v=0.34, cam_h=0.4, yaw=24)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("mud", area=(-40, 40, -6, 60), relief=0.1, tint="#6A5A3A", step=0.4)
@@ -545,6 +559,7 @@ def shot4():
         p1 = p0 + fh * r.uniform(-1.5, -0.4) + rt * r.uniform(-1.0, 1.0) + Vector((0, 0, r.uniform(-1.4, -0.4)))
         s.move(o, [(0.0, p0, (0, 0, math.degrees(yc))), (TB, p0, (0, 0, math.degrees(yc))), (TB + 0.12, p1, (r.uniform(-90, 90), r.uniform(-60, 60), math.degrees(yc)))], by="wind")
     caused(s, *torn)
+    K.board("barrier sign", ["PANAMA", "FLY BARRIER"], tuple(W(-1.3, NY - 0.12, 1.5)), yc, w=1.1, h=0.5, col="#F2E8C8", ink="#2A2418")
     # HIS ROPE: he hauls the patch line tight; when the net rips it yanks out of his hands
     TP = 0.12
     gp = s.hand_point("R", (0.55, 0.45, 0.2), 0.0)
@@ -559,24 +574,24 @@ def shot4():
     hole = W(1.6, NY, 2.6)
     def pour(t, k):
         u = max(0.0, (t - TB) * s.DUR - 0.08 * k)
-        return hole + fh * (3.0 - 3.2 * u) + Vector((0, 0, -0.5 * u)) + rt * (0.6 * math.sin(0.7 * k)) if t > TB else hole + fh * 3.0
+        return hole + fh * (3.0 - 2.0 * u) + Vector((0, 0, -0.35 * u)) + rt * (0.6 * math.sin(0.7 * k)) if t > TB else hole + fh * 3.0
     flies = []
     for k in range(6):
-        flies += swarm(s, f"river {k}", 60, lambda t, k=k: pour(t, k), 0.9, TB + 0.02 * k, seed=30 + k, sz=0.09, spread_from=hole + fh * 3.5, t_in=0.08)
+        flies += swarm(s, f"river {k}", 60, lambda t, k=k: pour(t, k), 0.9, TB + 0.02 * k, seed=30 + k, sz=0.12, spread_from=hole + fh * 3.5, t_in=0.08)
     # before the rip: the wild swarm already batters the far side of the net, a dark boil of flies over his head
     def press(t, k):
         if t > TB + 0.03:
             return pour(t - 0.03, k + 2).lerp(hole + fh * 0.5, max(0.0, 1.0 - (t - TB - 0.03) * s.DUR / 0.4))
         return hole + fh * (0.5 + 0.25 * math.sin(3.0 * t * s.DUR + k)) + rt * (1.2 * math.sin(0.9 * k + t * s.DUR)) + Vector((0, 0, 0.3 * math.cos(1.3 * k + 2 * t * s.DUR)))
     for k in range(3):
-        flies += swarm(s, f"press {k}", 50, lambda t, k=k: press(t, k), 1.1, 0.0, seed=60 + k, sz=0.09, spread_from=hole + fh * 0.6, t_in=0.02)
+        flies += swarm(s, f"press {k}", 50, lambda t, k=k: press(t, k), 1.1, 0.0, seed=60 + k, sz=0.12, spread_from=hole + fh * 0.6, t_in=0.02)
     # SCALE, then DANGER: the shot opens close on him knotting the patch, and as the swarm boils up behind the mesh the
     # lens pulls way back and the wall is shown running off through the jungle both ways; then it rips
     s.reveal(0.16, 0.4, tight=0.5, face=(0.42, 0.55))
     s.shake(TB + 0.01, 0.03, 0.6)
     s.act([(0.02, "look", anchor), (0.05, "face", "determined"), (TB + 0.02, "face", "surprised"), (TB + 0.04, "look", hole + Vector((0, 0, 0.4)), 1.0),
            (0.66, "face", "alarmed"), (0.72, "look", W(-1.0, -2.0, 1.0), 1.0)])
-    nm = ["ground", "jungle", "net wall", "net strand", "net patch rope", "river", "press", "fx "]
+    nm = ["ground", "jungle", "net wall", "net strand", "net patch rope", "river", "press", "barrier sign", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("in the Panama jungle a tall net wall on poles runs off through the trees; Data hauls a rope tight to patch a panel, the net rips wide open above him, and a river of metallic blue flies pours through the hole, past him and north",
               torn + flies, TB, 1.0, moves=torn + flies)
@@ -625,6 +640,14 @@ def shot5():
         K.cyl(f"water tower leg {sx} {sy}", tuple(W(-5.5 + sx, 34.0 + sy, 3.2)), 0.06, 6.4, tm, v=8)
     K.cyl("water tower tank", (wt.x, wt.y, 7.4), 1.6, 2.2, tm, v=32)
     K.sph("water tower roof", (wt.x, wt.y, 8.5), 1.6, tm, scale=(1, 1, 0.35), seg=24, ring=10)
+    # THE FLY FACTORY at the end of the street: a long plant with stacks and its name across the front
+    fq = W(7.5, 36.0, 0); fm = _mat("factory wall", "#D8D4CC", rough=0.7)
+    fb = K.box("fly factory", (fq.x, fq.y, 4.0), (16.0, 9.0, 8.0), fm, bev=0.05); fb.rotation_euler = (0, 0, yc)
+    for k in range(6):
+        ob(f"fly factory window {k}", 1.0 + 2.6 * k, 31.45, 3.0, 1.6, 0.05, 1.2, _mat("factory window glass", "#2A3A48", rough=0.1, metal=0.3), bev=0.0)
+    for k, dx in enumerate((2.0, 5.5, 13.0)):
+        q = W(dx, 38.0, 0); K.cyl(f"fly factory stack {k}", (q.x, q.y, 9.0), 0.6, 18.0, _mat("stack steel", "#9AA2A8", rough=0.4, metal=0.6), v=16)
+    K.board("fly factory sign", ["TEXAS FLY FACTORY"], tuple(W(7.5, 31.4, 6.6)), yc, w=9.0, h=1.1, col="#F4F2EC", ink="#16181C")
     # THE PLANE: low across the sky, left to right, a dark rain of flies falling out of its belly behind it
     pl = _E("drop plane"); pm = _mat("plane white", "#E8E8E4", rough=0.4, metal=0.3)
     LK.capsule("drop plane fuselage", (-1.6, 0, 0), (1.6, 0, 0), 0.32, pm, parent=pl)
@@ -632,10 +655,10 @@ def shot5():
     LK.box("drop plane tail", (-1.5, 0, 0.5), (0.5, 0.06, 0.8), pm, bev=0.02, parent=pl)
     LK.box("drop plane tailplane", (-1.5, 0, 0.2), (0.4, 1.8, 0.06), pm, bev=0.01, parent=pl)
     for sy in (-1.3, 1.3): LK.cyl(f"drop plane engine {sy}", (0.6, sy, -0.05), 0.18, 0.8, _mat("engine grey", "#6A6E72", rough=0.4), rot=(0, math.pi / 2, 0), v=14, parent=pl)
-    P0 = W(-12.0, 11.0, 7.0); P1 = W(14.0, 11.0, 7.4)
+    P0 = W(7.0, 32.0, 9.0); P1 = W(-3.0, 6.0, 7.0)
     def ppos(t): return P0.lerp(P1, t)
     _lin_keys(pl, "location", lambda x: tuple(ppos(min(1.0, x / s.DUR))), s, step=2)
-    pl.rotation_euler = (0, 0, math.atan2(rt.y, rt.x)); caused(s, pl)
+    dv = P1 - P0; pl.rotation_euler = (0, 0, math.atan2(dv.y, dv.x)); caused(s, pl)
     flies = []
     for k in range(9):                                       # each release falls in a widening curtain onto the town
         tr = 0.12 + 0.06 * k
@@ -645,22 +668,28 @@ def shot5():
         flies += swarm(s, f"rain {k}", 55, rain, 1.8, tr, seed=110 + k, sz=0.1, spread_from=ppos(tr), t_in=0.04, wob=1.5)
     # HIS UMBRELLA: snapped open over his head; the flies that reach him drum on it
     TU = 0.3
-    um = _E("umbrella")
-    LK.cyl("umbrella shaft", (0, 0, 0.25), 0.008, 0.6, steel("umbrella steel", "#3A3A3E"), v=8, parent=um)
-    can = _E("umbrella canopy", parent=um); can.location = (0, 0, 0.55)
-    LK.sph("umbrella canopy cloth", (0, 0, 0), 0.38, _mat("umbrella red", "#B8241E", rough=0.6), scale=(1, 1, 0.6), seg=16, ring=8, parent=can)
-    _key(can, "scale", [(0.0, Vector((0.15, 0.15, 1.6))), (TU, Vector((0.15, 0.15, 1.6))), (TU + 0.04, Vector((1.0, 1.0, 1.0))), (1.0, Vector((1.0, 1.0, 1.0)))], s)
-    caused(s, can)
+    um = _E("umbrella"); us = steel("umbrella steel", "#3A3A3E")
+    LK.cyl("umbrella shaft", (0, 0, 0.3), 0.008, 0.62, us, v=8, parent=um)
+    LK.capsule("umbrella handle", (0, 0, 0.0), (0, 0, -0.08), 0.014, _mat("umbrella handle", "#4A2A18", rough=0.5), parent=um)
+    LK.capsule("umbrella handle hook", (0, 0, -0.08), (0.05, 0, -0.1), 0.014, _mat("umbrella handle", "#4A2A18", rough=0.5), parent=um)
+    can = _E("umbrella canopy", parent=um); can.location = (0, 0, 0.58)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.42, radius2=0.0, depth=0.2, location=(0, 0, 0))
+    co = bpy.context.object; co.name = "umbrella canopy cloth"; co.data.materials.append(_mat("umbrella red", "#B8241E", rough=0.6)); co.parent = can
+    for j in range(8):
+        a_ = 2 * math.pi * (j + 0.5) / 8
+        r_ = LK.cyl(f"umbrella rib {j}", (0.21 * math.cos(a_), 0.21 * math.sin(a_), -0.012), 0.005, 0.46, us, v=5, parent=can)
+        r_.rotation_euler = (0, math.radians(115), a_)            # apex to rim, under the cloth
+    LK.cyl("umbrella tip", (0, 0, 0.13), 0.008, 0.08, us, v=6, parent=can)
     s.act([(0.6, "turn", 0, 1.0)])
-    s.handle(um, [(0.0, "low"), (TU, (0.25, 0.3, 0.55)), (1.0, (0.25, 0.3, 0.55))], side="R", back=None, both=False, under=0.0, lead=0.5)
+    s.handle(um, [(0.0, (0.25, 0.3, 0.55)), (1.0, (0.25, 0.3, 0.55))], side="R", back=None, both=False, under=0.0, lead=0.3)
     top_ = s.hand_point("R", (0.25, 0.3, 0.55), 0.5) + Vector((0, 0, 0.62))
     flies += swarm(s, "drum", 18, lambda t: top_ + Vector((0, 0, 0.12 + 0.1 * abs(math.sin(9 * t)))), 0.32, 0.55, seed=140, sz=0.09, spread_from=top_ + Vector((0, 0, 2.5)), t_in=0.08, wob=1.8)
     s.act([(0.02, "look", ppos(0.2)), (0.05, "face", "worried"), (0.35, "look", ppos(0.5), 1.0), (0.4, "face", "alarmed"), (0.62, "look", top_, 1.0),
            (0.8, "look", s.C, 1.0), (0.82, "face", "wry")])
-    nm = ["ground", "main street", "sidewalk", "main street house", "shade tree", "utility", "town church", "church steeple", "water tower", "drop plane", "rain", "umbrella", "drum", "fx "]
+    nm = ["ground", "main street", "sidewalk", "main street house", "shade tree", "utility", "town church", "church steeple", "water tower", "fly factory", "drop plane", "rain", "umbrella", "drum", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("on a small Texas town's main street at noon, a plane crosses low overhead and a dark rain of sterile flies falls out of its belly over the roofs and the street; Data snaps his umbrella open over his head and the flies drum off it",
-              flies + [pl, can], 0.12, 1.0, moves=flies + [pl, can])
+    s.happens("on a small Texas town's main street at noon, a plane comes from the fly factory at the end of the street and crosses low overhead, and a dark rain of sterile flies falls out of its belly over the roofs and the street; Data holds his umbrella over his head and the flies drum off it",
+              flies + [pl], 0.12, 1.0, moves=flies + [pl])
     return s.done()
 
 

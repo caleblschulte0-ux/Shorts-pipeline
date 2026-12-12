@@ -220,6 +220,18 @@ def text(name, body, loc, size, rot, m, extrude=0.002, parent=None, align='CENTE
     return _link(o, parent)
 
 
+def board(name, lines, loc, yaw, w=0.9, h=0.42, col="#F6F4EC", ink="#0C0C0C", th=0.03, parent=None):
+    """a sign standing in the set (never a card in his hand): dark words on a light board, read from its -Y face
+    turned by yaw. Returns the board's root."""
+    import math
+    root = bpy.data.objects.new(name, None); root.location = loc; root.rotation_euler = (0, 0, yaw); _link(root, parent)
+    b = box(name + " board", (0, 0, 0), (w, th, h), mat(f"{name} board", col, rough=0.6), bev=0.006); b.parent = root
+    im = mat(f"sign ink {ink}", ink, rough=0.6); n = len(lines); sz = h / n * 0.62; z = sz * 1.3 * (n - 1) / 2
+    for wd in lines:
+        t = text(f"{name} {wd}", wd, (0, -th / 2 - 0.004, z), sz, (math.radians(90), 0, 0), im, extrude=0.004); t.parent = root; z -= sz * 1.3
+    return root
+
+
 # ------------------------------------------------------------------ the room
 def floor(size=(16, 10), tile=0.34):
     """lino floor: big tiles as a faint seam grid in the base colour (style.py adds speckle/gloss/scuffs)"""
