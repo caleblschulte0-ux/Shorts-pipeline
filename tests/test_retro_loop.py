@@ -10,6 +10,7 @@ system that quietly mis-ranks every video gets believed.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -330,8 +331,30 @@ class TestReviewNeverBlocksProduction(unittest.TestCase):
                               capture_output=True, text=True)
 
     def test_advance_experiments_survives_a_broken_register(self):
+        """Against a register of ITS OWN. This subprocess cannot see an
+        in-process patch of ex.REGISTER, so until 2026-12-12 it recounted
+        the LIVE retro/state/experiments.json from the live analytics on
+        every suite run: a test writing production state (the operator's
+        working tree showed a real experiment's samples_seen bumped after
+        the suite). The register it reads is broken on purpose, so a clean
+        exit and an empty summary prove both the survival and the
+        isolation."""
+        live = (ROOT / "retro" / "state" / "experiments.json").read_bytes()
+        tmp = Path(tempfile.mkdtemp(prefix="retro-"))
+        try:
+            (tmp / "experiments.json").write_text("{not json")
+            r = subprocess.run(
+                [sys.executable, "scripts/advance_experiments.py", "--json"],
+                cwd=ROOT, capture_output=True, text=True,
+                env={**os.environ, "SHORTS_RETRO_STATE": str(tmp)})
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout)["summary"]["running"], [],
+                             "the script read the live register, not its own")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
         self.assertEqual(
-            self._run("scripts/advance_experiments.py").returncode, 0)
+            (ROOT / "retro" / "state" / "experiments.json").read_bytes(),
+            live, "the test wrote the live register")
 
     def test_weekly_rollup_survives_no_data(self):
         self.assertEqual(
