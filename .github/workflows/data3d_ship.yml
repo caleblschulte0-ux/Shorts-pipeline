@@ -16,7 +16,8 @@ name: Data 3D short - SHIP at the deadline (render the best take in full, assemb
 #
 # .github/triggers/data3d_ship:  story=<folder>
 #   narration_run=<run id>   reuse that run's voice (omit to voice it here)
-#   spp=<n>  pct=<n>         render quality (default 32 spp, 100%; on the PC 512 spp)
+#   spp=<n>  pct=<n>         render quality (default 32 spp, 100%; on the PC 128 spp preview)
+#   final=1                   on the PC: the approved cut at 512 spp (caaleb 2026-12-12)
 #   where=pc | where=cloud   where every frame renders; omitted, the repo variable DATA3D_WHERE decides (pc = caaleb's
 #                            graphics card, self-hosted runner data3d-gpu, finer light; set by the PC's Pause/Resume icons)
 #   fresh=1 | reshoot=3 4    as data3d_render.yml: copy nothing / render these shots whatever their key
@@ -316,7 +317,7 @@ jobs:
           STORY: ${{ needs.cfg.outputs.story }}
         run: |
           cfg=.github/triggers/data3d_ship
-          SPP=$(sed -n 's/^spp=//p' $cfg); PCT=$(sed -n 's/^pct=//p' $cfg); SPP=${SPP:-512}; PCT=${PCT:-100}   # native 1080x1920 (assemble.py refuses any other size)
+          SPP=$(sed -n 's/^spp=//p' $cfg); PCT=$(sed -n 's/^pct=//p' $cfg); FIN=$(sed -n 's/^final=//p' $cfg); [ "$FIN" = 1 ] && SPP=${SPP:-512}; SPP=${SPP:-128}; PCT=${PCT:-100}   # caaleb 2026-12-12: 128 spp preview, 512 once he OKs the cut (final=1)   # native 1080x1920 (assemble.py refuses any other size)
           echo "all ${{ needs.plan.outputs.total }} frames at ${SPP}spp ${PCT}% on the GPU"
           cd tools/data3d/store
           NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed '/^Fra:/d'
