@@ -1,0 +1,181 @@
+{
+ "slug": "screwworm",
+ "pipeline": "daily",
+ "title": "The Flesh-Eating Fly Is Back in Texas",
+ "hook_text": "THE FLESH-EATING FLY IS BACK",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-12 (the 7:17 Central fire, 13:17 UTC). Batch 2 (Tornado Alley first) came back with nothing the stranger would stop for (tornadoes read as everyday); batch 3's stranger picked screwworm_flesh_eating_fly. Facts from USDA APHIS, the Texas Animal Health Commission, the CDC and the American Society for Microbiology, checked 2026-12-12.",
+ "pick": {
+  "date": "2026-12-12",
+  "id": "screwworm_flesh_eating_fly",
+  "why": "the stranger: stop 9, send 8, rare 9: a gross close-up and a direct threat to people like you, with a strange fix (planes dropping sterile flies) that is real science you can repeat to a friend",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "flesh-eating maggots are a jungle thing or a horror movie thing, never a Texas ranch thing today",
+  "surprise": "America wiped the New World screwworm out in 1966, and in 2026 it is back in Texas cattle and pets",
+  "question": "how did a fly America beat sixty years ago get back in?",
+  "payoff": "the sterile-fly wall in the Panama jungle broke and the fly swept north all the way to Texas",
+  "payoff_line": 4,
+  "hooks": [
+   "A flesh-eating fly America wiped out is back this year, eating Texas cattle alive.",
+   "Maggots that eat living flesh just crossed into Texas.",
+   "The fly America beat sixty years ago broke out of its cage.",
+   "A fly that lays its eggs in open wounds is back on American ranches.",
+   "Texas is about to drop flies from planes again, and here is why."
+  ],
+  "hook_pick": "the first: it names the thing and the threat, says it is happening now in Texas, and leaves how it got back open for line 4"
+ },
+ "learns": [
+  "a flesh-eating fly wiped out of the US is back in Texas cattle this year",
+  "its maggots burrow into living flesh, people included",
+  "America beat it by dropping sterile flies from planes so the wild ones could not breed",
+  "in 2023 the wild flies broke out past the sterile-fly barrier in the Panama jungle and headed north",
+  "America is building a fly factory in Texas to drop sterile flies all over again"
+ ],
+ "lines": [
+  "A flesh-eating fly America wiped out is back this year, eating Texas cattle alive.",
+  "Its maggots don't stop at cows: they burrow into living people too.",
+  "Last time, America won by dropping clouds of sterile flies from planes, so the wild ones couldn't breed.",
+  "Then in 2023, a wild swarm burst out of the Panama jungle and headed north.",
+  "America is building a giant fly factory in Texas to drop them all over again. Would you let them drop flies over your town?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Texas cattle",
+  "what": "a flesh-eating fly America wiped out is back, eating Texas cattle alive",
+  "when": "In 2023",
+  "where": "Texas",
+  "why": "in 2023, a wild swarm burst out of the Panama jungle and headed north"
+ },
+ "data": {
+  "finding": "the New World screwworm was eradicated from the US in 1966 with sterile flies; the first US animal case of this outbreak was confirmed in a 3-week-old calf in Zavala County, Texas, on 3 June 2026; by December 2026 the Texas Animal Health Commission counted 38 Texas counties and 151 premises with a confirmed detection",
+  "source": "https://www.tahc.texas.gov/emergency/nws.html"
+ },
+ "sources": [
+  {
+   "claim": "a flesh-eating fly America wiped out",
+   "says": "NWS was last eradicated from the United States in 1966 using the sterile insect technique.",
+   "url": "https://www.tahc.texas.gov/emergency/nws.html",
+   "publisher": "Texas Animal Health Commission",
+   "year": 2026
+  },
+  {
+   "claim": "is back this year, eating Texas cattle alive",
+   "says": "confirmed the detection of a New World screwworm (NWS) in a bovine in Zavala County, Texas.",
+   "url": "https://www.aphis.usda.gov/news/agency-announcements/usda-confirms-presence-new-world-screwworm-united-states",
+   "publisher": "USDA APHIS (June 2026)",
+   "year": 2026
+  },
+  {
+   "claim": "Its maggots ... burrow into living",
+   "says": "NWS eggs hatch into parasitic maggots (larvae) that burrow into and feed on living tissue or flesh.",
+   "url": "https://www.cdc.gov/new-world-screwworm/about/index.html",
+   "publisher": "CDC",
+   "year": 2026
+  },
+  {
+   "claim": "people too",
+   "says": "one case was confirmed in August 2025 in a person who returned to the United States after traveling to El Salvador.",
+   "url": "https://cdc.gov/new-world-screwworm/situation-summary/index.html",
+   "publisher": "CDC (situation summary)",
+   "year": 2026
+  },
+  {
+   "claim": "dropping clouds of sterile flies from planes",
+   "says": "Most sterile flies are released by air.",
+   "url": "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/using-sterile-insect-technique",
+   "publisher": "USDA APHIS",
+   "year": 2026
+  },
+  {
+   "claim": "so the wild ones couldn't breed",
+   "says": "Because female NWS flies mate just once, the pest population gradually dies out.",
+   "url": "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/using-sterile-insect-technique",
+   "publisher": "USDA APHIS",
+   "year": 2026
+  },
+  {
+   "claim": "in 2023, a wild swarm burst out of the Panama jungle",
+   "says": "until 2023, when the flies suddenly overpowered the insect barrier and the difficult terrain of the Darien Gap.",
+   "url": "https://asm.org/articles/2025/september/new-word-screwworm-rise-fall-resurgence",
+   "publisher": "American Society for Microbiology (September 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "headed north",
+   "says": "has steadily moved northward ... through every country in Central America, Mexico, and the United States since 2023.",
+   "url": "https://www.cdc.gov/new-world-screwworm/about/index.html",
+   "publisher": "CDC",
+   "year": 2026
+  },
+  {
+   "claim": "America is building a giant fly factory in Texas",
+   "says": "projected capacity of 300 million sterile flies per week",
+   "url": "https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/sterile-fly-production-dispersal",
+   "publisher": "USDA APHIS",
+   "year": 2026
+  },
+  {
+   "claim": "Last time, America won",
+   "says": "until 2023, when the flies suddenly overpowered the insect barrier and the difficult terrain of the Darien Gap.",
+   "url": "https://asm.org/articles/2025/september/new-word-screwworm-rise-fall-resurgence",
+   "publisher": "American Society for Microbiology (September 2025)",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "texas_cattle_pen_fly_cloud",
+  "maryland_clinic_exam_lamp",
+  "cargo_plane_hold_fly_drop_1960s",
+  "panama_jungle_fly_net_wall",
+  "texas_sterile_fly_plant_hatch"
+ ],
+ "sets_why": "a south Texas cattle pen at dusk with mesquite and a windmill, a small clinic exam room at night under a bright lamp, the hold of a 1960s cargo plane with its tail ramp open over Texas, a Panama jungle with a tall net wall on poles, and a bright hall of blue-glowing fly cages under a roof hatch: five different grounds, skies and lights",
+ "world": {
+  "logline": "In a Texas cattle pen Data sprays a calf's wound and a cloud of blue flies bursts off it and comes back; under a clinic lamp he lifts a maggot out of a patient's ankle; in a 1960s cargo plane he heaves boxes of sterile flies off the ramp; in the Panama jungle the net wall he is patching rips and the flies pour north; in a new Texas fly plant he hauls the lever and a column of sterile flies streams out of the roof",
+  "place": "Texas, Maryland, the sky over Texas in the 1960s, Panama",
+  "hero": "Data as a fly fighter following the screwworm's comeback",
+  "goal": "show how a fly America beat came back",
+  "time": "2025 to 2026, with one look back to the 1960s",
+  "weather": "hot south Texas dusk, a humid jungle overcast",
+  "path": [
+   "texas_cattle_pen_fly_cloud",
+   "maryland_clinic_exam_lamp",
+   "cargo_plane_hold_fly_drop_1960s",
+   "panama_jungle_fly_net_wall",
+   "texas_sterile_fly_plant_hatch"
+  ],
+  "continuity": {
+   "the fly": "the same metallic blue-green fly with orange-red eyes in every shot"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   10.4
+  ],
+  [
+   10.4,
+   17.0
+  ],
+  [
+   17.0,
+   23.4
+  ],
+  [
+   23.4,
+   30.0
+  ]
+ ]
+}

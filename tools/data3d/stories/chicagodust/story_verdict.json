@@ -1,27 +1,27 @@
 {
- "retell": "Last May a brown wall of dust swallowed Chicago for the first time since the 1934 Dust Bowl, and it wasn't from some faraway desert: it blew off Illinois's own farm fields, plowed bare for spring planting with no roots to hold the soil down.",
- "twist": "The dust wasn't from the West or the Dust Bowl plains. It came off Illinois's own farm fields, plowed for spring and left bare.",
- "payoff": "Yes. The title and line 1 promise a dust storm swallowing Chicago, and lines 4-5 explain where it came from and how: bare plowed fields with no roots, plus one windy afternoon, carried the soil straight into the city. The question that follows asks the viewer to weigh in on that cause.",
- "chain": "Mostly a chain. Line 2 is the weakest link: it adds the date and the drivers going blind but mostly widens line 1's picture instead of moving the story forward. Line 3 turns the story (this hasn't happened since 1934). Line 4 turns against what a viewer would assume (it's not the 1930s plains, it's local fields). Line 5 follows from line 4 (no roots, so the wind took the soil).",
+ "retell": "In May 2025 a brown wall of dust swallowed Chicago for the first time since the 1934 Dust Bowl, and it came from Illinois's own farm fields, plowed bare for spring with no roots left to hold the soil down.",
+ "twist": "Chicago's dust did not blow in from some distant desert or the old Dust Bowl plains. It came from Illinois farm fields right next door, left bare after spring plowing.",
+ "payoff": "Yes. The title and line 1 promise a dust storm swallowing Chicago and leave open where the dust came from. Lines 4 and 5 answer that: bare, freshly plowed Illinois fields, no roots holding the soil, and one windy afternoon. The words before the question close the loop by carrying the dirt into Chicago.",
+ "chain": "Mostly a chain. Line 2 builds on line 1 by bringing the storm down to the drivers on the highway. Line 3 turns the story: this has not happened since the Dust Bowl. Line 4 turns again ('This time') to name the local source. Line 5 follows from line 4 (because no roots held the soil). Line 2 comes closest to 'here is another fact', but it adds a new human consequence, so it carries weight.",
  "cut": [],
  "physical": [],
  "pictures": [
-  "A towering brown wall of dust rolling across Lake Michigan toward the Chicago skyline, the tops of the skyscrapers already vanishing into it.",
-  "An interstate into Chicago turned brown, with a line of cars pulled onto the shoulder, hazard lights blinking, and the road ahead gone into the dust.",
-  "A 1930s farm on the plains: a dust cloud as tall as the sky swallowing a farmhouse and fence posts, with drifts of soil piled against the barn.",
-  "Wide, flat Illinois farm fields of freshly plowed, bare brown dirt in spring, with the soil lifting off in sheets and streaming toward a far-off city skyline.",
-  "A cutaway through a plowed field: loose, rootless topsoil peeling off in the wind, next to a planted strip where crop roots grip the soil and it stays put. The stream of dirt runs off toward Chicago's towers."
+  "A towering brown dust wall rolling over the Chicago skyline, the Willis Tower half swallowed, the lakefront going dim.",
+  "An interstate into Chicago turned brown, a row of cars stopped on the shoulder with hazards blinking, and Data squinting from behind the wheel, unable to see the car ahead.",
+  "A 1934 Dust Bowl farm: a sepia black blizzard lifting a farmhouse's topsoil and fence line into the sky, the same brown wall seen 90 years earlier.",
+  "A flat Illinois field of freshly plowed, bare brown furrows under spring sky, with Data on a tractor dragging the plow and no green anywhere.",
+  "A cutaway through the bare field showing loose soil with no roots in it, then a gust lifting a sheet of that topsoil into a brown plume streaming toward the distant Chicago skyline."
  ],
  "unshowable": [],
  "stiff": [],
  "context": {
-  "who": "Chicago and the drivers on its highways; Illinois farm fields",
-  "what": "A dust storm, a wall of dust, swallowed the city and blinded drivers on the highways",
-  "when": "May 2025; the last time was 1934",
-  "where": "Chicago and the highways into it, with the dirt from Illinois farm fields",
-  "why": "The fields had been plowed for spring planting and left bare, so with no crop roots holding the soil, one windy afternoon blew it into the city"
+  "who": "Chicago and drivers on the highways into the city; Illinois farm fields",
+  "what": "A dust storm swallowed the skyline and blinded highway drivers",
+  "when": "May 2025, the first since 1934",
+  "where": "Chicago and the Illinois farmland around it",
+  "why": "Fields plowed for spring planting were left bare, with no crop roots to hold the soil, so a windy afternoon blew it into the city"
  },
- "learned": "Bare plowed farmland with no roots holding the soil can blow away in a single windy afternoon. That happened in May 2025 and buried Chicago in dust for the first time since the 1934 Dust Bowl.",
+ "learned": "Freshly plowed fields with no crop roots can lose their topsoil to a single windy afternoon, and in 2025 that was enough to bury Chicago in its first dust storm since the 1934 Dust Bowl.",
  "loop": "Where did a wall of dust big enough to swallow Chicago come from?",
  "answered_at": 4,
  "repeats": [],
@@ -29,14 +29,14 @@
  "score": 78,
  "pass": true,
  "problems": [
-  "Line 2 mostly widens line 1's image (the skyline swallowed, then the highways brown) instead of adding a new turn. It earns its place with the date and the blinded drivers, but it's the flattest beat.",
-  "The closing question 'Should farms stay planted?' is specific to this story but a little abstract. Naming the trade-off (for example, leaving the fields bare to plant versus Chicago eating dust) would make taking a side sharper.",
-  "Line 5 says what caused it but not the stakes beyond this one storm (lost topsoil, whether it will happen again), so the 'why it matters' lands lightly."
+  "Line 2 mostly sits on line 1's image with a date added. It survives because of the blind drivers, but it is the weakest link in the chain.",
+  "The 'learned' number is a date (first since 1934), not a measured size. A figure like how much soil blew or how far you could see would make the finding hit harder.",
+  "'Should farms stay planted?' is specific to this story, but it is loosely worded. Asking whether fields should be kept covered with cover crops would make the dilemma sharper."
  ],
  "scores": [
   77,
   78,
-  81
+  78
  ],
  "panel": [
   {
@@ -64,17 +64,17 @@
    "generic_question": false
   },
   {
-   "score": 81,
+   "score": 78,
    "pass": true,
    "cut": [],
    "physical": [],
    "unshowable": [],
    "stiff": [],
-   "loop": "How does a dust storm hit Chicago, and where did all that dust come from?",
+   "loop": "Where did a wall of dust over Chicago come from?",
    "answered_at": 4,
    "repeats": [],
    "generic_question": false
   }
  ],
- "key": "882bafe74c4a42ad"
+ "key": "81de0799d8115b70"
 }

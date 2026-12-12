@@ -600,11 +600,17 @@ def shot3():
         K.text(f"reactor lamp number {k}", str(k + 1), tuple(q), 0.2, (math.pi / 2, 0, 0), _mat("number ink", "#16181A", rough=0.5), extrude=0.003)
     for k in range(4):
         q = W(-2.1 + 0.47 * k, 7.28, 2.2)
-        g = K.sph(f"reactor lamp green {k}", (q.x, q.y, q.z), 0.12, emissive("lamp green", "#2AE05A", 5.0), seg=16, ring=8)
-        r_ = K.sph(f"reactor lamp red {k}", (q.x, q.y, q.z), 0.12, emissive("lamp red", "#FF2A1A", 7.0), seg=16, ring=8)
-        tk = STOP + 0.03 + 0.06 * k
+        g = K.sph(f"reactor lamp green {k}", (q.x, q.y, q.z), 0.17, emissive("lamp green", "#2AE05A", 5.0), seg=16, ring=8)
+        r_ = K.sph(f"reactor lamp red {k}", (q.x, q.y, q.z), 0.17, emissive("lamp red", "#FF2A1A", 7.0), seg=16, ring=8)
+        tk = STOP + 0.12 + 0.07 * k                           # one by one, once the lens has found the panel
         s.appear(g, tk, show=False); s.appear(r_, tk)
         FX.glow_light(tuple(q - fh * 0.25), power=6.0, col=(1.0, 0.3, 0.2), r=0.08, name=f"reactor lamp light {k}")
+    # the lens creeps in on the drum as it slows and stops, then turns to the panel as its lamps go red one by one
+    # (judge 2026-12-12: "push in on the drum as it slows and stops ... then lamps 1-4 dropping one by one, instead of
+    # replaying the hook shot")
+    dc = W(BX, BY - 0.6, BZ + 0.7)
+    s.push(0.2, STOP, dc, k=0.4, look=dc)
+    s.push(STOP + 0.02, STOP + 0.12, W(-1.4, 6.2, 2.0), k=0.35, look=W(-1.4, 7.3, 2.05))
     nm = ["room", "wall pipe", "electrical cabinet", "floor hatch", "basin", "filter drum", "stuck jelly", "basin jelly", "fx ", "alarm", "reactor panel", "reactor lamp", "debris", "white foam", "hose", "crane", "cable tray", "hall light"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     # HE fights it: a fire-hose nozzle in his hand, a jet of water blasting jellies off the drum face, and they keep coming
@@ -617,19 +623,10 @@ def shot3():
     LK.cyl("hose nozzle barrel", (0, 0, 0.09), 0.028, 0.2, brass, v=16, parent=noz)
     LK.cyl("hose nozzle tip", (0, 0, 0.2), 0.016, 0.05, brass, v=12, parent=noz)
     LK.cyl("hose nozzle collar", (0, 0, -0.02), 0.04, 0.05, _mat("nozzle red", "#B8322A", rough=0.45), v=16, parent=noz)
-    # the canvas hose: out of the nozzle's tail it sags down to the floor in a curve (a straight drop read as a pole)
+    # the canvas hose: one line from the nozzle's tail to the hydrant on the basin wall, sagging to the floor; both ends
+    # ride what they join on every frame (caaleb 2026-12-12: "the hose doesn't connect to the bottom of it")
     from mathutils import Matrix
-    Mi = (Matrix.Translation(hp) @ noz.rotation_euler.to_matrix().to_4x4()).inverted()
-    side = (hp - Vector((0, 0, hp.z))).normalized() if hp.xy.length > 1e-3 else rt
-    hm = _mat("hose red", "#9A2A22", rough=0.7); tail = hp - dn * 0.05; foot = Vector((hp.x, hp.y, 0.016)) + side * 0.12
-    hpts = []
-    for j in range(9):
-        u = j / 8
-        hpts.append(tail.lerp(foot, u) + side * 0.1 * math.sin(math.pi * u) + Vector((0, 0, -0.08 * math.sin(math.pi * u))) - dn * 0.06 * math.sin(math.pi * u))
-    hose_parts = []
-    for j in range(8):
-        a_, b_ = Mi @ hpts[j], Mi @ hpts[j + 1]
-        hose_parts.append(LK.capsule(f"hose nozzle hose {j}", tuple(a_), tuple(b_), 0.018, hm, parent=noz, seg=8))
+    hm = _mat("hose red", "#9A2A22", rough=0.7)
     # the jet: a stream of droplets racing out of the tip to the drum face
     drops = []; dm = foam_mat(); L_ = dl - 0.22; rnd = random.Random(7)
     for j in range(64):
@@ -640,12 +637,10 @@ def shot3():
             dp.location = (jx * 0.04 * u, jy * 0.04 * u, 0.22 + L_ * u); dp.keyframe_insert("location", frame=f)
         s.appear(dp, 0.0, False); s.appear(dp, 0.06, True); s.appear(dp, HT, False); drops.append(dp)
     s.handle(noz, [(0.0, (0.62, 0.42, 0.12)), (HT, (0.62, 0.42, 0.12))], side="R", back=0.9, both=False, under=0.0, lead=0.5)
-    # the drum stops winning: he lets the hose drop and it lands on the floor at his feet
-    for o_ in hose_parts: s.appear(o_, HT, False)
-    # and along the floor, back to the hydrant on the basin wall
-    hyd = W(BX - 1.6, BY - 2.25, 0.0); hv = Vector((hyd.x, hyd.y, 0.016)) - foot
-    K.cyl("hose floor run", tuple(foot + hv / 2), 0.016, hv.length, _mat("hose red", "#9A2A22", rough=0.7), rot=tuple(hv.normalized().to_track_quat("Z", "Y").to_euler()), v=12)
+    # the drum stops winning: he lets the hose drop and it lands on the floor at his feet, still joined to the hydrant
+    hyd = W(BX - 1.6, BY - 2.25, 0.0)
     K.cyl("hose hydrant", (hyd.x, hyd.y, 0.25), 0.06, 0.5, _mat("nozzle red", "#B8322A", rough=0.45), v=16)
+    s.tether("fire hose", noz, (hyd.x, hyd.y, 0.12), r=0.018, m=hm, sag=0.35, a_at=(0, 0, -0.045), n=24, floor=0.0)
     gnd = Vector((hp.x, hp.y, 0.03))
     flat = Vector((dn.x, dn.y, 0.0)).normalized().to_track_quat("Z", "Y").to_euler()
     r0 = Vector(noz.rotation_euler); r1 = Vector(flat); f0, f1 = D._F(s.T(HT + 0.005)), D._F(s.T(HT + 0.06))
@@ -683,7 +678,7 @@ def shot4():
     goes out, while sets four to six spin on in the light at the far end"""
     s = D.Shot(globals(), "turbine_hall_lights_out")
     s.room(floor="concrete_floor_02", wall="concrete_wall_008", tint="#7E8680", w=(-2.6, 6.8), d=(-3.6, 19.0), h=4.6, window=None, sky="day", lamp=160.0, floor_tile=2.0)
-    s.hero(u=0.3, height=0.45, face_v=0.5, cam_h=0.7, yaw=34)
+    s.hero(u=0.24, height=0.45, face_v=0.5, cam_h=0.7, yaw=34)
     rt, fh, _ = basis(s); W, ob, yc = frame(s, world=True)
     gm = _mat("turbine casing green", "#3E7A5E", rough=0.4, metal=0.3); gm2 = _mat("turbine casing dark", "#2E5A46", rough=0.45, metal=0.3)
     sm = steel("turbine steel", "#8A9298"); ink = _mat("number ink", "#16181A", rough=0.5); plate = _mat("number plate", "#ECEAE2", rough=0.45)
@@ -751,18 +746,18 @@ def shot4():
         tx = K.text(f"turbine number {k}", str(k + 1), (X - 0.83, y - 0.3, 1.25), 0.42, (math.pi / 2, 0, -math.pi / 2), ink, extrude=0.004)
         # its number on a big board hung over it, facing down the hall: lit while it runs, dark when it trips
         bm_ = emissive(f"unit board {k}", "#F4F2EA", 2.5)
-        K.box(f"unit board {k}", (X, y - 1.0, 2.75), (1.1, 0.05, 0.8), bm_, bev=0.01)
-        K.cyl(f"unit board hanger {k}", (X, y - 1.0, 3.8), 0.012, 1.3, sm, v=6)
-        K.text(f"unit board number {k}", str(k + 1), (X, y - 1.035, 2.75), 0.62, (math.pi / 2, 0, 0), ink, extrude=0.004)
+        K.box(f"unit board {k}", (X, y - 1.0, 2.3), (0.9, 0.05, 0.66), bm_, bev=0.01)            # low enough to stay in frame (judge: "keep every sign inside the frame")
+        K.cyl(f"unit board hanger {k}", (X, y - 1.0, 3.55), 0.012, 1.85, sm, v=6)
+        K.text(f"unit board number {k}", str(k + 1), (X, y - 1.035, 2.3), 0.5, (math.pi / 2, 0, 0), ink, extrude=0.004)
         if stop_k := STOPS.get(k):
             dim(s, bm_, [(0.0, 1.0), (stop_k, 1.0), (stop_k + 0.03, 0.08), (1.0, 0.08)], 2.5)
             bc_ = bm_.node_tree.nodes["Principled BSDF"].inputs["Base Color"]
             for t_, c_ in ((0.0, "#F4F2EA"), (stop_k, "#F4F2EA"), (stop_k + 0.03, "#08090A"), (1.0, "#08090A")):
                 bc_.default_value = (*K.lin(c_), 1); bc_.keyframe_insert("default_value", frame=D._F(s.T(t_)))
-            K.sph(f"unit trip lamp {k}", (X + 0.45, y - 1.04, 3.05), 0.07, emissive(f"unit trip lamp {k}", "#FF2A1A", 0.0), seg=12, ring=8)
+            K.sph(f"unit trip lamp {k}", (X + 0.36, y - 1.04, 2.55), 0.07, emissive(f"unit trip lamp {k}", "#FF2A1A", 0.0), seg=12, ring=8)
             s.dust(Vector((X, y + 0.4, 1.75)), stop_k, w=0.9, h=1.6, dur=1.4, col=(0.92, 0.93, 0.94), dens=1.0, seed=60 + k)
             dim(s, bpy.data.materials[f"unit trip lamp {k}"], [(0.0, 0.0), (stop_k, 0.0), (stop_k + 0.02, 1.0), (1.0, 1.0)], 8.0)
-            s.glow((X + 0.45, y - 1.2, 3.05), power=12.0, col=(1.0, 0.12, 0.08), r=0.05, keys=[(0.0, 0.0), (stop_k, 0.0), (stop_k + 0.02, 1.0), (1.0, 1.0)], name=f"unit trip light {k}")
+            s.glow((X + 0.36, y - 1.2, 2.55), power=12.0, col=(1.0, 0.12, 0.08), r=0.05, keys=[(0.0, 0.0), (stop_k, 0.0), (stop_k + 0.02, 1.0), (1.0, 1.0)], name=f"unit trip light {k}")
         # its bank of lamps up under the roof, and the light they throw
         lm = emissive(f"lamp bank {k}", "#F6F2E6", 9.0)
         for j in (-0.6, 0.6):
@@ -792,18 +787,18 @@ def shot4():
     am_ = K.box("trip console arm", tuple((pb + pp_) / 2 + Vector((0, 0, top - 0.01))), (0.03, 0.17, 0.02), _mat("console grey", "#5A6066", rough=0.4, metal=0.4), bev=0.004); am_.rotation_euler = (0, 0, cyc)
     K.box("trip console pad", (pb.x, pb.y, top + 0.012), (0.14, 0.14, 0.024), _mat("pad black", "#1C1D20", rough=0.4), bev=0.006)
     btn = K.cyl("trip button", (pb.x, pb.y, top + 0.034), 0.04, 0.022, _mat("trip red", "#D2302A", rough=0.35, emit=0.6), v=20)
-    pc = pb + cfh * 0.26 + Vector((0, 0, top + 0.26))
-    pnl = K.box("trip console panel", tuple(pc), (0.56, 0.03, 0.4), _mat("panel dark", "#22262A", rough=0.45, metal=0.3), bev=0.01); pnl.rotation_euler = (0, 0, cyc)
-    K.box("trip console stand", tuple(pb + cfh * 0.26 + Vector((0, 0, (top + 0.06) / 2))), (0.06, 0.06, top + 0.06), _mat("console grey", "#5A6066", rough=0.4, metal=0.4), bev=0.005)
+    pc = pb + cfh * 0.26 - crt * 0.1 + Vector((0, 0, top + 0.32))   # big and toward the middle of the frame (judge: "centre and enlarge the 6-lamp panel")
+    pnl = K.box("trip console panel", tuple(pc), (0.78, 0.03, 0.56), _mat("panel dark", "#22262A", rough=0.45, metal=0.3), bev=0.01); pnl.rotation_euler = (0, 0, cyc)
+    K.box("trip console stand", tuple(pb + cfh * 0.26 - crt * 0.1 + Vector((0, 0, (top + 0.06) / 2))), (0.06, 0.06, top + 0.06), _mat("console grey", "#5A6066", rough=0.4, metal=0.4), bev=0.005)
     fr_ = pc - cfh * 0.017; white = _mat("panel ink white", "#F2F0EA", rough=0.5)
-    K.text("trip console title", "UNITS", tuple(fr_ + Vector((0, 0, 0.15))), 0.06, (math.pi / 2, 0, cyc), white)
+    K.text("trip console title", "UNITS", tuple(fr_ + Vector((0, 0, 0.21))), 0.085, (math.pi / 2, 0, cyc), white)
     for k in range(6):
-        cx, cz = (-0.17, 0.0, 0.17)[k % 3], (0.05, -0.1)[k // 3]
+        cx, cz = (-0.24, 0.0, 0.24)[k % 3], (0.07, -0.14)[k // 3]
         q = fr_ + crt * cx + Vector((0, 0, cz))
-        K.text(f"trip console number {k}", str(k + 1), tuple(q + Vector((0, 0, 0.055))), 0.05, (math.pi / 2, 0, cyc), white)
-        g = K.sph(f"trip console lamp green {k}", tuple(q - cfh * 0.005), 0.03, emissive(f"trip lamp green {k}", "#2AE05A", 6.0), seg=14, ring=8)
+        K.text(f"trip console number {k}", str(k + 1), tuple(q + Vector((0, 0, 0.075))), 0.07, (math.pi / 2, 0, cyc), white)
+        g = K.sph(f"trip console lamp green {k}", tuple(q - cfh * 0.005), 0.042, emissive(f"trip lamp green {k}", "#2AE05A", 6.0), seg=14, ring=8)
         if (stop_k := STOPS.get(k)) is not None:
-            r = K.sph(f"trip console lamp red {k}", tuple(q - cfh * 0.008), 0.032, emissive(f"trip lamp red {k}", "#FF2A1A", 8.0), seg=14, ring=8)
+            r = K.sph(f"trip console lamp red {k}", tuple(q - cfh * 0.008), 0.045, emissive(f"trip lamp red {k}", "#FF2A1A", 8.0), seg=14, ring=8)
             s.appear(r, 0.0, show=False); s.appear(r, stop_k - 0.1); s.appear(g, stop_k - 0.1, show=False)
     s.press(btn, [STOPS[k] - 0.11 for k in sorted(STOPS)], side="R", depth=0.012, hover=0.03, lift=0.07, dur=0.03, lead=0.8, back=1.0)
     s.act([(0.02, "look", Vector((2.2, 1.0, 1.0))), (0.04, "face", "worried"), (0.2, "look", Vector(pb) + Vector((0, 0, top))), (0.42, "face", "alarmed"),
@@ -845,9 +840,14 @@ def shot5():
     col = ob("thermometer column", 0.67, 1.4, tz + 0.62, 0.04, 0.02, 0.72, _mat("mercury red", "#D2261C", rough=0.25), bev=0.0)
     me = col.data
     for v in me.vertices: v.co.z = v.co.z + 0.36                # the column grows up from its foot
-    _key(col, "scale", [(0.0, Vector((1, 1, 0.14))), (0.12, Vector((1, 1, 0.16))), (0.8, Vector((1, 1, 0.98))), (1.0, Vector((1, 1, 1.0)))], s)
     for j, lab in ((0, "10"), (3, "15"), (6, "20")):
         K.text(f"thermometer label {j}", lab, tuple(W(0.57, 1.41, tz + 0.6 + 0.08 * j)), 0.09, (math.pi / 2, 0, yc), _mat("tick ink", "#1C1C1C", rough=0.5), extrude=0.002)
+    # the whole thermometer half as big again, from its foot, so its climb reads at a glance (judge 2026-12-12:
+    # "animate the thermometer rising as the swarm visibly multiplies")
+    TS = 1.5; pv = Vector((tp.x, tp.y, tz))
+    for o in [o for o in bpy.data.objects if o.name.startswith("thermometer")]:
+        o.location = pv + (Vector(o.location) - pv) * TS; o.scale = Vector(o.scale) * TS
+    _key(col, "scale", [(0.0, Vector((TS, TS, TS * 0.14))), (0.12, Vector((TS, TS, TS * 0.16))), (0.8, Vector((TS, TS, TS * 0.98))), (1.0, Vector((TS, TS, TS)))], s)
     caused(s, col)
     # THE SWARM COMES IN: a few, then more and more, until the shallows are one solid pink mass up to his toes
     rj = random.Random(33); jl = []
@@ -914,12 +914,30 @@ def shot5():
     LK.box("moored boat window", (0.11, 0, 0.55), (0.02, 0.6, 0.22), _mat("boat glass", "#22323A", rough=0.1), bev=0.01, parent=bt)
     LK.cyl("moored boat mast", (-0.4, 0, 1.3), 0.03, 1.2, _mat("boat mast", "#8A8E90", rough=0.4, metal=0.6), v=8, parent=bt)
     _key(bt, "rotation_euler", [(t_, Euler((0.04 * math.sin(t_ * 9.0), 0.03 * math.cos(t_ * 7.0), yc + 0.5))) for t_ in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)], s); caused(s, bt)
-    nm = ["summer sea", "ground", "sand", "slipway", "swim ring", "ring hole", "beach towel", "thermometer", "shallows jelly", "groyne", "buoy", "moored boat", "bay reactor", "bay turbine", "bay town", "lifeguard tower", "fx "]
+    nm = ["summer sea", "ground", "sand", "slipway", "swim ring", "ring hole", "beach towel", "thermometer", "shallows jelly", "groyne", "buoy", "moored boat", "bay reactor", "bay turbine", "bay town", "lifeguard tower", "fx ", "jelly pail"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", W(0.5, 2.5, WZ)), (0.04, "face", "happy"), (0.36, "face", "surprised"), (0.4, "look", W(0.5, 1.3, WZ), 1.0),
-           (0.5, "step", (0.0, -0.16), 1.0), (0.62, "look", W(0.72, 1.44, tz + 1.1), 1.0), (0.68, "face", "worried"), (0.84, "shrug")])
+    # HE hauls a pail of them up out of the shallows and holds it up to the lens: a pail full, and the sea still pink
+    # behind it (judge 2026-12-12: "Data hauling a net or pail of jellyfish out of the water")
+    pail = _E("jelly pail")
+    zinc = _mat("pail zinc", "#A8B0B4", rough=0.35, metal=0.8)
+    LK.cyl("jelly pail body", (0, 0, -0.17), 0.1, 0.17, zinc, v=24, parent=pail)
+    LK.cyl("jelly pail rim", (0, 0, -0.085), 0.106, 0.014, zinc, v=24, parent=pail)
+    for j in range(9):                                       # the wire bail, an arc from rim to rim over the top
+        a = math.pi * (j + 0.5) / 9
+        o = LK.box(f"jelly pail handle {j}", (0.1 * math.cos(a), 0, -0.085 + 0.085 * math.sin(a)), (0.008, 0.008, 0.034), zinc, bev=0.0, parent=pail)
+        o.rotation_euler = (0, -(a - math.pi / 2), 0)
+    rp_ = random.Random(77)
+    for j in range(6):
+        a = 2 * math.pi * j / 6; q = (0.05 * math.cos(a), 0.05 * math.sin(a), -0.08 + 0.025 * (j % 2))
+        pj = jelly(f"jelly pail jelly {j}", q, 0.05, seed=500 + j, detail=1, parent=pail)
+        pj.rotation_euler = (rp_.uniform(-0.4, 0.4), rp_.uniform(-0.4, 0.4), rp_.uniform(0, 6))
+    s.act([(0.5, "turn", 0, 1.0)])                           # his whole body turns as he heaves it up
+    s.handle(pail, [(0.0, "low"), (0.3, "low"), (0.48, (0.55, 0.3, 0.05)), (1.0, (0.55, 0.3, 0.05))], side="R", back=None, both=False, under=0.0, lead=0.5)
+    s.act([(0.02, "look", W(0.5, 2.5, WZ)), (0.04, "face", "happy"), (0.36, "face", "surprised"), (0.4, "look", pail, 1.0),
+           (0.62, "look", W(0.72, 1.44, tz + 1.4), 1.0), (0.68, "face", "worried")])
     s.happens("on a sunny summer slipway a few jellyfish drift in the shallows at Data's toes; more and more come in until the sea in front of him is a solid pink mass, while the sea thermometer beside him climbs into the red",
               jl + [col], 0.1, 0.9, moves=jl + [col])
+    s.happens("Data hauls a pail brimming with jellyfish up out of the shallows", [pail], 0.3, 0.5, moves=[pail])
     return s.done()
 
 

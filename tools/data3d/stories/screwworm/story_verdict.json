@@ -1,0 +1,81 @@
+{
+ "retell": "A flesh-eating fly that America once wiped out by dropping sterile flies from planes has broken out of Panama and is eating Texas cattle again, so America is building a giant fly factory to do it all over again.",
+ "twist": "The weapon against the flies is more flies: last time America beat them by dropping clouds of sterile flies from planes.",
+ "payoff": "Yes. The title and line 1 promise that the fly is back in Texas. Line 4 says how it got back and line 5 says what America is doing about it: a fly factory in Texas to restart the air drops. The story is resolved before the question. It ends on a plan, not an outcome, so the payoff is solid but not a knockout.",
+ "chain": "Every line connects. 1 (it's back) → 2 (it gets worse: people too) → 3 (but we beat it once, and here is how) → 4 (then it broke loose again, which is why it's back) → 5 (so we bring the old weapon back). No line is just another fact. Line 4 jumps from 'last time' to 2023, and the lines never connect 2023 to 'this year' in Texas, but the line still follows.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A Texas pasture at noon: a steer with an open wound and a cloud of metallic blue-green flies around it, the herd behind it under a wide sky.",
+  "A close cutaway of a person's forearm on a farmhouse porch, with maggots burrowing into a wound. Gruesome but instantly readable.",
+  "A propeller plane low over ranch land, a grey cloud of flies pouring from a chute in its belly and spreading over the fields below.",
+  "A dense dark swarm boiling up out of thick green Panama jungle canopy and streaming north over a river and a road.",
+  "A huge new warehouse rising on Texas scrubland, with a plane on the apron beside it being loaded with crates of flies, a small town in the distance."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "America, Texas cattle (and people)",
+  "what": "A flesh-eating fly America had wiped out has returned and is eating cattle alive; America is building a factory to restart sterile-fly drops",
+  "when": "Wiped out in the past; broke out of Panama in 2023; back in Texas this year",
+  "where": "Texas and the Panama jungle",
+  "why": "A wild swarm broke out of Panama in 2023 and moved north, and its maggots eat living animals and people"
+ },
+ "learned": "You can wipe out a pest fly by releasing huge numbers of sterile flies from planes, because the wild ones end up mating with flies that can't breed. No number is given.",
+ "loop": "How is a fly America wiped out suddenly back?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "No line has a number: not the cattle lost, the swarm's size, the factory's output or the year it was wiped out. The 'learned' has no figure, and no then-vs-now scale is shown anywhere.",
+  "'Couldn't breed' in line 3 is told by the voice, not shown. The plane drop is the picture and sterility is invisible, so it's borderline.",
+  "The lines jump from 2023 in Panama to 'this year' in Texas without bridging the gap, so a viewer may wonder how a swarm in Panama ended up in Texas.",
+  "Line 4's 'burst out of the Panama jungle' is loose. The fly got through a barrier that had held it back; it didn't come from a new jungle swarm. Worth tightening for accuracy."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How did America wipe this fly out, and how did it get back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How is a fly America wiped out suddenly back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How is a fly that America wiped out back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "88f1c776767f2044"
+}

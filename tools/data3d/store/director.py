@@ -377,6 +377,34 @@ class Shot:
         """the lens jolts at t (an impact felt): it is still LOCKED, it only shudders and settles"""
         self._shakes.append((self.T(t), amp, dur))
 
+    def push(self, t0, t1, to, k=0.3, look=None):
+        """THE LENS CREEPS IN (judge 2026-12-12 on the jellyfish drum: "push in on the drum as it slows and stops"). The
+        same lens, no cut: between shares t0 and t1 it dollies k of the way from where it stands toward `to` on one
+        smooth ease, and its aim turns toward `look` (a world point; None keeps the aim). Pushes chain in order, and an
+        impact's shudder (s.shake) rides on top of the path."""
+        self._pushes = getattr(self, "_pushes", []) + [(self.T(t0), self.T(t1), Vector(to), k, None if look is None else Vector(look))]
+
+    def _cam_path(self):
+        """the camera's place and aim for every frame: the pushes in order, then the shudders on top"""
+        pushes = getattr(self, "_pushes", [])
+        if not (pushes or self._shakes): return
+        C0 = self.cam.location.copy(); A0 = self.cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+        for f in range(1, self.NF + 1):
+            x = (f - 1) / FPS; pos = C0.copy(); aim = A0.copy()
+            for t0, t1, to, k, look in pushes:
+                u = max(0.0, min(1.0, (x - t0) / max(1e-6, t1 - t0))); u = u * u * (3 - 2 * u)
+                end = pos + (to - pos) * k
+                if look is not None: aim = aim.lerp((look - end).normalized(), u).normalized()
+                pos = pos.lerp(end, u)
+            off = Vector()
+            for t, amp, dur in self._shakes:
+                if x >= t:
+                    kk = math.exp(-5.0 * (x - t) / dur)
+                    off += Vector((amp * math.sin(2 * math.pi * 13 * (x - t)), 0, amp * 0.8 * math.sin(2 * math.pi * 17 * (x - t) + 1.0))) * kk
+            self.cam.location = pos + off; self.cam.keyframe_insert("location", frame=f)
+            if pushes:
+                self.cam.rotation_euler = aim.to_track_quat('-Z', 'Y').to_euler(); self.cam.keyframe_insert("rotation_euler", frame=f)
+
     def debris(self, p, n, t, mat, speed=2.2, size=(0.02, 0.07), seed=0, spread=1.0, up=1.0, ground_z=0.0, life=None):
         """n broken pieces thrown from p at t on real arcs, tumbling, coming to rest on the ground. mat: a material
         (FX.ph_mat("plastered_wall") for plaster, a roof tile's, a plank's). Returns the pieces."""
@@ -623,15 +651,7 @@ class Shot:
         d.alive(0.0, self.DUR + 0.3)
         d.finish()
         self._key_tethers()
-        if self._shakes:                                    # the locked lens shudders at an impact and settles
-            base = self.cam.location.copy()
-            for f in range(1, self.NF + 1):
-                x = (f - 1) / FPS; off = Vector()
-                for t, amp, dur in self._shakes:
-                    if x >= t:
-                        k = math.exp(-5.0 * (x - t) / dur)
-                        off += Vector((amp * math.sin(2 * math.pi * 13 * (x - t)), 0, amp * 0.8 * math.sin(2 * math.pi * 17 * (x - t) + 1.0))) * k
-                self.cam.location = base + off; self.cam.keyframe_insert("location", frame=f)
+        self._cam_path()                                    # the lens creeps in (s.push) and shudders at an impact (s.shake)
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
         fl = self._float_props()
         print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
