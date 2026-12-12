@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-12",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Kirk Cousins",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Kirk Cousins and Justin Jefferson connect for the 64-YD TD",
+   "upvotes": 6706,
+   "url": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yelr2d/highlight_kirk_cousins_and_justin_jefferson",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jahmyr Gibbs Is Carted Off",
+   "why": "most upvoted",
+   "post_title": "[Injury] Jahmyr Gibbs Is Carted Off the Field",
+   "upvotes": 5596,
+   "url": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yek3aw/injury_jahmyr_gibbs_is_carted_off_the_field",
+   "title": "Jahmyr Gibbs Is Carted Off After Getting Rolled Up In A Pile",
+   "hook": "Gibbs has to be carted off \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 10.53,
+       "reason": "the framer: The pile of players on the turf at the center, with the circled Lions player (number 0) in cols 4-6. Cols 3-7 are the closest crop that keeps the whole pile. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 10.53,
+       "t1": 16.4,
+       "reason": "the framer: The injured Lions player in the white jersey on the cart, with his face in cols 5-6 and the trainer's head beside him. The blue curtain on the left is empty.",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The moment is real and the injury is shown, but the gameplay is a thin letterboxed strip and the payoff crop is on the trainer, with Gibbs cut off at the edge."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment is real and the injury is shown, but the gameplay is a thin letterboxed strip and the payoff crop is on the trainer, with Gibbs cut off at the edge.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is real and the injury is shown, but the gameplay is a thin letterboxed strip and the payoff crop is on the trainer, with Gibbs cut off at the edge."
+  },
+  {
+   "sub": "nfl",
+   "who": "Caleb Williams",
+   "why": "most upvoted",
+   "post_title": "[Highlight] Caleb Williams goes deep to Rome Odunze for 6",
+   "upvotes": 2512,
+   "url": "https://www.reddit.com/r/nfl/comments/1yekpr1/highlight_caleb_williams_goes_deep_to_rome_odunze/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yekpr1/highlight_caleb_williams_goes_deep_to_rome_odunze",
+   "skipped": "same person: Caleb Williams was already in 'Caleb Williams Ignores The Check Down And Launches It Deep To Rome Odunze' (2026-12-11, https://youtube.com/shorts/mp3QxVAaI5Q) and no brain said this is clearly a different story"
+  }
+ ],
+ "already_today": 0,
+ "pool": 30,
+ "already_posted": 6,
+ "refused_before": 3,
+ "shipped": 0
+}
