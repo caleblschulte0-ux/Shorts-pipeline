@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-12T07:11:36.793980+00:00",
+  "fetched_at": "2026-12-12T13:19:05.746157+00:00",
   "videos": [
     {
       "video_id": "O0W1NutleO4",
@@ -28,14 +28,14 @@
       "scene_changes_before_5s": null,
       "title": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
       "published_at": "2026-12-04T19:00:30Z",
-      "age_hours": 180.2,
-      "views": 47274,
+      "age_hours": 186.3,
+      "views": 47306,
       "engaged_views": 18292,
       "likes": 473,
       "comments": 400,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 262.36,
+      "views_per_hour": 253.91,
       "average_view_percentage": 89.8,
       "average_view_duration_s": 35.0,
       "estimated_minutes_watched": 11584.0,
@@ -572,14 +572,14 @@
       "scene_changes_before_5s": null,
       "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
       "published_at": "2026-12-01T00:00:02Z",
-      "age_hours": 271.2,
-      "views": 26528,
+      "age_hours": 277.3,
+      "views": 26530,
       "engaged_views": 14730,
       "likes": 531,
       "comments": 86,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 97.82,
+      "views_per_hour": 95.67,
       "average_view_percentage": 94.1,
       "average_view_duration_s": 37.0,
       "estimated_minutes_watched": 9474.0,
@@ -1090,550 +1090,6 @@
       "early_retention": 0.82
     },
     {
-      "video_id": "1WpMjSkBbNM",
-      "url": "https://youtube.com/shorts/1WpMjSkBbNM",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
-      "published_at": "2026-12-07T14:00:22Z",
-      "age_hours": 113.2,
-      "views": 8606,
-      "engaged_views": 3945,
-      "likes": 113,
-      "comments": 4,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 76.03,
-      "average_view_percentage": 106.4,
-      "average_view_duration_s": 35.0,
-      "estimated_minutes_watched": 2388.0,
-      "shares": 15,
-      "subscribers_gained": 3,
-      "retention_curve": [
-        [
-          0.01,
-          1.781,
-          0.734
-        ],
-        [
-          0.02,
-          1.74,
-          0.736
-        ],
-        [
-          0.03,
-          1.634,
-          0.738
-        ],
-        [
-          0.04,
-          1.538,
-          0.74
-        ],
-        [
-          0.05,
-          1.47,
-          0.74
-        ],
-        [
-          0.06,
-          1.436,
-          0.74
-        ],
-        [
-          0.07,
-          1.406,
-          0.739
-        ],
-        [
-          0.08,
-          1.382,
-          0.737
-        ],
-        [
-          0.09,
-          1.365,
-          0.735
-        ],
-        [
-          0.1,
-          1.345,
-          0.732
-        ],
-        [
-          0.11,
-          1.33,
-          0.73
-        ],
-        [
-          0.12,
-          1.322,
-          0.727
-        ],
-        [
-          0.13,
-          1.313,
-          0.725
-        ],
-        [
-          0.14,
-          1.283,
-          0.722
-        ],
-        [
-          0.15,
-          1.258,
-          0.721
-        ],
-        [
-          0.16,
-          1.237,
-          0.719
-        ],
-        [
-          0.17,
-          1.22,
-          0.718
-        ],
-        [
-          0.18,
-          1.203,
-          0.718
-        ],
-        [
-          0.19,
-          1.191,
-          0.717
-        ],
-        [
-          0.2,
-          1.182,
-          0.718
-        ],
-        [
-          0.21,
-          1.172,
-          0.718
-        ],
-        [
-          0.22,
-          1.163,
-          0.719
-        ],
-        [
-          0.23,
-          1.155,
-          0.72
-        ],
-        [
-          0.24,
-          1.147,
-          0.721
-        ],
-        [
-          0.25,
-          1.142,
-          0.722
-        ],
-        [
-          0.26,
-          1.137,
-          0.724
-        ],
-        [
-          0.27,
-          1.132,
-          0.726
-        ],
-        [
-          0.28,
-          1.127,
-          0.727
-        ],
-        [
-          0.29,
-          1.12,
-          0.729
-        ],
-        [
-          0.3,
-          1.115,
-          0.731
-        ],
-        [
-          0.31,
-          1.112,
-          0.734
-        ],
-        [
-          0.32,
-          1.108,
-          0.736
-        ],
-        [
-          0.33,
-          1.106,
-          0.739
-        ],
-        [
-          0.34,
-          1.103,
-          0.741
-        ],
-        [
-          0.35,
-          1.101,
-          0.744
-        ],
-        [
-          0.36,
-          1.097,
-          0.747
-        ],
-        [
-          0.37,
-          1.093,
-          0.75
-        ],
-        [
-          0.38,
-          1.092,
-          0.753
-        ],
-        [
-          0.39,
-          1.092,
-          0.757
-        ],
-        [
-          0.4,
-          1.088,
-          0.76
-        ],
-        [
-          0.41,
-          1.086,
-          0.764
-        ],
-        [
-          0.42,
-          1.085,
-          0.768
-        ],
-        [
-          0.43,
-          1.082,
-          0.773
-        ],
-        [
-          0.44,
-          1.082,
-          0.778
-        ],
-        [
-          0.45,
-          1.081,
-          0.783
-        ],
-        [
-          0.46,
-          1.08,
-          0.788
-        ],
-        [
-          0.47,
-          1.078,
-          0.794
-        ],
-        [
-          0.48,
-          1.078,
-          0.8
-        ],
-        [
-          0.49,
-          1.077,
-          0.806
-        ],
-        [
-          0.5,
-          1.076,
-          0.813
-        ],
-        [
-          0.51,
-          1.074,
-          0.819
-        ],
-        [
-          0.52,
-          1.072,
-          0.826
-        ],
-        [
-          0.53,
-          1.067,
-          0.833
-        ],
-        [
-          0.54,
-          1.063,
-          0.839
-        ],
-        [
-          0.55,
-          1.059,
-          0.846
-        ],
-        [
-          0.56,
-          1.054,
-          0.852
-        ],
-        [
-          0.57,
-          1.05,
-          0.858
-        ],
-        [
-          0.58,
-          1.042,
-          0.863
-        ],
-        [
-          0.59,
-          1.039,
-          0.868
-        ],
-        [
-          0.6,
-          1.035,
-          0.873
-        ],
-        [
-          0.61,
-          1.026,
-          0.877
-        ],
-        [
-          0.62,
-          1.021,
-          0.881
-        ],
-        [
-          0.63,
-          1.016,
-          0.884
-        ],
-        [
-          0.64,
-          1.012,
-          0.887
-        ],
-        [
-          0.65,
-          1.008,
-          0.89
-        ],
-        [
-          0.66,
-          1.002,
-          0.892
-        ],
-        [
-          0.67,
-          0.997,
-          0.895
-        ],
-        [
-          0.68,
-          0.991,
-          0.897
-        ],
-        [
-          0.69,
-          0.986,
-          0.899
-        ],
-        [
-          0.7,
-          0.977,
-          0.9
-        ],
-        [
-          0.71,
-          0.966,
-          0.902
-        ],
-        [
-          0.72,
-          0.958,
-          0.903
-        ],
-        [
-          0.73,
-          0.945,
-          0.905
-        ],
-        [
-          0.74,
-          0.933,
-          0.906
-        ],
-        [
-          0.75,
-          0.924,
-          0.906
-        ],
-        [
-          0.76,
-          0.917,
-          0.907
-        ],
-        [
-          0.77,
-          0.91,
-          0.908
-        ],
-        [
-          0.78,
-          0.906,
-          0.908
-        ],
-        [
-          0.79,
-          0.902,
-          0.909
-        ],
-        [
-          0.8,
-          0.898,
-          0.909
-        ],
-        [
-          0.81,
-          0.893,
-          0.909
-        ],
-        [
-          0.82,
-          0.887,
-          0.909
-        ],
-        [
-          0.83,
-          0.881,
-          0.909
-        ],
-        [
-          0.84,
-          0.877,
-          0.909
-        ],
-        [
-          0.85,
-          0.872,
-          0.909
-        ],
-        [
-          0.86,
-          0.867,
-          0.91
-        ],
-        [
-          0.87,
-          0.862,
-          0.911
-        ],
-        [
-          0.88,
-          0.859,
-          0.912
-        ],
-        [
-          0.89,
-          0.855,
-          0.914
-        ],
-        [
-          0.9,
-          0.851,
-          0.916
-        ],
-        [
-          0.91,
-          0.847,
-          0.919
-        ],
-        [
-          0.92,
-          0.844,
-          0.922
-        ],
-        [
-          0.93,
-          0.84,
-          0.925
-        ],
-        [
-          0.94,
-          0.837,
-          0.929
-        ],
-        [
-          0.95,
-          0.833,
-          0.933
-        ],
-        [
-          0.96,
-          0.83,
-          0.936
-        ],
-        [
-          0.97,
-          0.825,
-          0.94
-        ],
-        [
-          0.98,
-          0.821,
-          0.943
-        ],
-        [
-          0.99,
-          0.82,
-          0.945
-        ],
-        [
-          1.0,
-          0.818,
-          0.947
-        ]
-      ],
-      "early_retention": 0.742
-    },
-    {
       "video_id": "WGzjTh7BhAo",
       "url": "https://youtube.com/shorts/WGzjTh7BhAo",
       "catalog_id": null,
@@ -1660,14 +1116,14 @@
       "scene_changes_before_5s": null,
       "title": "Kyle Juszczyk Reveals What Emmanwori Said About His Wife",
       "published_at": "2026-11-30T15:00:10Z",
-      "age_hours": 280.2,
+      "age_hours": 286.3,
       "views": 21176,
       "engaged_views": 10043,
       "likes": 248,
       "comments": 43,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 75.58,
+      "views_per_hour": 73.96,
       "average_view_percentage": 106.7,
       "average_view_duration_s": 23.0,
       "estimated_minutes_watched": 4127.0,
@@ -2178,6 +1634,550 @@
       "early_retention": 0.815
     },
     {
+      "video_id": "1WpMjSkBbNM",
+      "url": "https://youtube.com/shorts/1WpMjSkBbNM",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
+      "published_at": "2026-12-07T14:00:22Z",
+      "age_hours": 119.3,
+      "views": 8622,
+      "engaged_views": 3945,
+      "likes": 113,
+      "comments": 4,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 72.26,
+      "average_view_percentage": 106.4,
+      "average_view_duration_s": 35.0,
+      "estimated_minutes_watched": 2388.0,
+      "shares": 15,
+      "subscribers_gained": 3,
+      "retention_curve": [
+        [
+          0.01,
+          1.781,
+          0.734
+        ],
+        [
+          0.02,
+          1.74,
+          0.736
+        ],
+        [
+          0.03,
+          1.634,
+          0.738
+        ],
+        [
+          0.04,
+          1.538,
+          0.74
+        ],
+        [
+          0.05,
+          1.47,
+          0.74
+        ],
+        [
+          0.06,
+          1.436,
+          0.74
+        ],
+        [
+          0.07,
+          1.406,
+          0.739
+        ],
+        [
+          0.08,
+          1.382,
+          0.737
+        ],
+        [
+          0.09,
+          1.365,
+          0.735
+        ],
+        [
+          0.1,
+          1.345,
+          0.732
+        ],
+        [
+          0.11,
+          1.33,
+          0.73
+        ],
+        [
+          0.12,
+          1.322,
+          0.727
+        ],
+        [
+          0.13,
+          1.313,
+          0.725
+        ],
+        [
+          0.14,
+          1.283,
+          0.722
+        ],
+        [
+          0.15,
+          1.258,
+          0.721
+        ],
+        [
+          0.16,
+          1.237,
+          0.719
+        ],
+        [
+          0.17,
+          1.22,
+          0.718
+        ],
+        [
+          0.18,
+          1.203,
+          0.718
+        ],
+        [
+          0.19,
+          1.191,
+          0.717
+        ],
+        [
+          0.2,
+          1.182,
+          0.718
+        ],
+        [
+          0.21,
+          1.172,
+          0.718
+        ],
+        [
+          0.22,
+          1.163,
+          0.719
+        ],
+        [
+          0.23,
+          1.155,
+          0.72
+        ],
+        [
+          0.24,
+          1.147,
+          0.721
+        ],
+        [
+          0.25,
+          1.142,
+          0.722
+        ],
+        [
+          0.26,
+          1.137,
+          0.724
+        ],
+        [
+          0.27,
+          1.132,
+          0.726
+        ],
+        [
+          0.28,
+          1.127,
+          0.727
+        ],
+        [
+          0.29,
+          1.12,
+          0.729
+        ],
+        [
+          0.3,
+          1.115,
+          0.731
+        ],
+        [
+          0.31,
+          1.112,
+          0.734
+        ],
+        [
+          0.32,
+          1.108,
+          0.736
+        ],
+        [
+          0.33,
+          1.106,
+          0.739
+        ],
+        [
+          0.34,
+          1.103,
+          0.741
+        ],
+        [
+          0.35,
+          1.101,
+          0.744
+        ],
+        [
+          0.36,
+          1.097,
+          0.747
+        ],
+        [
+          0.37,
+          1.093,
+          0.75
+        ],
+        [
+          0.38,
+          1.092,
+          0.753
+        ],
+        [
+          0.39,
+          1.092,
+          0.757
+        ],
+        [
+          0.4,
+          1.088,
+          0.76
+        ],
+        [
+          0.41,
+          1.086,
+          0.764
+        ],
+        [
+          0.42,
+          1.085,
+          0.768
+        ],
+        [
+          0.43,
+          1.082,
+          0.773
+        ],
+        [
+          0.44,
+          1.082,
+          0.778
+        ],
+        [
+          0.45,
+          1.081,
+          0.783
+        ],
+        [
+          0.46,
+          1.08,
+          0.788
+        ],
+        [
+          0.47,
+          1.078,
+          0.794
+        ],
+        [
+          0.48,
+          1.078,
+          0.8
+        ],
+        [
+          0.49,
+          1.077,
+          0.806
+        ],
+        [
+          0.5,
+          1.076,
+          0.813
+        ],
+        [
+          0.51,
+          1.074,
+          0.819
+        ],
+        [
+          0.52,
+          1.072,
+          0.826
+        ],
+        [
+          0.53,
+          1.067,
+          0.833
+        ],
+        [
+          0.54,
+          1.063,
+          0.839
+        ],
+        [
+          0.55,
+          1.059,
+          0.846
+        ],
+        [
+          0.56,
+          1.054,
+          0.852
+        ],
+        [
+          0.57,
+          1.05,
+          0.858
+        ],
+        [
+          0.58,
+          1.042,
+          0.863
+        ],
+        [
+          0.59,
+          1.039,
+          0.868
+        ],
+        [
+          0.6,
+          1.035,
+          0.873
+        ],
+        [
+          0.61,
+          1.026,
+          0.877
+        ],
+        [
+          0.62,
+          1.021,
+          0.881
+        ],
+        [
+          0.63,
+          1.016,
+          0.884
+        ],
+        [
+          0.64,
+          1.012,
+          0.887
+        ],
+        [
+          0.65,
+          1.008,
+          0.89
+        ],
+        [
+          0.66,
+          1.002,
+          0.892
+        ],
+        [
+          0.67,
+          0.997,
+          0.895
+        ],
+        [
+          0.68,
+          0.991,
+          0.897
+        ],
+        [
+          0.69,
+          0.986,
+          0.899
+        ],
+        [
+          0.7,
+          0.977,
+          0.9
+        ],
+        [
+          0.71,
+          0.966,
+          0.902
+        ],
+        [
+          0.72,
+          0.958,
+          0.903
+        ],
+        [
+          0.73,
+          0.945,
+          0.905
+        ],
+        [
+          0.74,
+          0.933,
+          0.906
+        ],
+        [
+          0.75,
+          0.924,
+          0.906
+        ],
+        [
+          0.76,
+          0.917,
+          0.907
+        ],
+        [
+          0.77,
+          0.91,
+          0.908
+        ],
+        [
+          0.78,
+          0.906,
+          0.908
+        ],
+        [
+          0.79,
+          0.902,
+          0.909
+        ],
+        [
+          0.8,
+          0.898,
+          0.909
+        ],
+        [
+          0.81,
+          0.893,
+          0.909
+        ],
+        [
+          0.82,
+          0.887,
+          0.909
+        ],
+        [
+          0.83,
+          0.881,
+          0.909
+        ],
+        [
+          0.84,
+          0.877,
+          0.909
+        ],
+        [
+          0.85,
+          0.872,
+          0.909
+        ],
+        [
+          0.86,
+          0.867,
+          0.91
+        ],
+        [
+          0.87,
+          0.862,
+          0.911
+        ],
+        [
+          0.88,
+          0.859,
+          0.912
+        ],
+        [
+          0.89,
+          0.855,
+          0.914
+        ],
+        [
+          0.9,
+          0.851,
+          0.916
+        ],
+        [
+          0.91,
+          0.847,
+          0.919
+        ],
+        [
+          0.92,
+          0.844,
+          0.922
+        ],
+        [
+          0.93,
+          0.84,
+          0.925
+        ],
+        [
+          0.94,
+          0.837,
+          0.929
+        ],
+        [
+          0.95,
+          0.833,
+          0.933
+        ],
+        [
+          0.96,
+          0.83,
+          0.936
+        ],
+        [
+          0.97,
+          0.825,
+          0.94
+        ],
+        [
+          0.98,
+          0.821,
+          0.943
+        ],
+        [
+          0.99,
+          0.82,
+          0.945
+        ],
+        [
+          1.0,
+          0.818,
+          0.947
+        ]
+      ],
+      "early_retention": 0.742
+    },
+    {
       "video_id": "lX_ddwprUdI",
       "url": "https://youtube.com/shorts/lX_ddwprUdI",
       "catalog_id": null,
@@ -2204,14 +2204,14 @@
       "scene_changes_before_5s": null,
       "title": "Dusty Baker And Tony La Russa Have A \"Friendly\" Chat That Looks Anything But",
       "published_at": "2026-12-07T21:30:26Z",
-      "age_hours": 105.7,
+      "age_hours": 111.8,
       "views": 2974,
       "engaged_views": 1452,
       "likes": 28,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 28.14,
+      "views_per_hour": 26.6,
       "average_view_percentage": 96.9,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 448.0,
@@ -2722,47 +2722,6 @@
       "early_retention": 0.805
     },
     {
-      "video_id": "1DdiCFyUsHk",
-      "url": "https://youtube.com/shorts/1DdiCFyUsHk",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Scottie Barnes Ties Raptors Scoring Record And Is Furious About One Free Throw",
-      "published_at": "2026-12-08T21:30:00Z",
-      "age_hours": 81.7,
-      "views": 1873,
-      "engaged_views": 793,
-      "likes": 24,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 22.93,
-      "average_view_percentage": 95.0,
-      "average_view_duration_s": 15.0,
-      "estimated_minutes_watched": 229.0,
-      "shares": 0,
-      "subscribers_gained": 0
-    },
-    {
       "video_id": "RSpARR_RC9M",
       "url": "https://youtube.com/shorts/RSpARR_RC9M",
       "catalog_id": null,
@@ -2789,14 +2748,14 @@
       "scene_changes_before_5s": null,
       "title": "Clemson's Blake Davidson Fouls Twice, Then Gets Hit With A Technical On Debut",
       "published_at": "2026-12-01T21:00:15Z",
-      "age_hours": 250.2,
+      "age_hours": 256.3,
       "views": 5704,
       "engaged_views": 3068,
       "likes": 19,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 22.8,
+      "views_per_hour": 22.25,
       "average_view_percentage": 75.8,
       "average_view_duration_s": 25.0,
       "estimated_minutes_watched": 1325.0,
@@ -3307,6 +3266,550 @@
       "early_retention": 0.71
     },
     {
+      "video_id": "1DdiCFyUsHk",
+      "url": "https://youtube.com/shorts/1DdiCFyUsHk",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Scottie Barnes Ties Raptors Scoring Record And Is Furious About One Free Throw",
+      "published_at": "2026-12-08T21:30:00Z",
+      "age_hours": 87.8,
+      "views": 1873,
+      "engaged_views": 793,
+      "likes": 24,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 21.33,
+      "average_view_percentage": 95.0,
+      "average_view_duration_s": 15.0,
+      "estimated_minutes_watched": 229.0,
+      "shares": 0,
+      "subscribers_gained": 0,
+      "retention_curve": [
+        [
+          0.01,
+          1.657,
+          0.718
+        ],
+        [
+          0.02,
+          1.656,
+          0.718
+        ],
+        [
+          0.03,
+          1.624,
+          0.718
+        ],
+        [
+          0.04,
+          1.587,
+          0.718
+        ],
+        [
+          0.05,
+          1.522,
+          0.718
+        ],
+        [
+          0.06,
+          1.491,
+          0.718
+        ],
+        [
+          0.07,
+          1.444,
+          0.717
+        ],
+        [
+          0.08,
+          1.406,
+          0.717
+        ],
+        [
+          0.09,
+          1.379,
+          0.716
+        ],
+        [
+          0.1,
+          1.353,
+          0.714
+        ],
+        [
+          0.11,
+          1.343,
+          0.713
+        ],
+        [
+          0.12,
+          1.33,
+          0.712
+        ],
+        [
+          0.13,
+          1.319,
+          0.71
+        ],
+        [
+          0.14,
+          1.308,
+          0.708
+        ],
+        [
+          0.15,
+          1.297,
+          0.706
+        ],
+        [
+          0.16,
+          1.288,
+          0.703
+        ],
+        [
+          0.17,
+          1.278,
+          0.701
+        ],
+        [
+          0.18,
+          1.269,
+          0.699
+        ],
+        [
+          0.19,
+          1.262,
+          0.696
+        ],
+        [
+          0.2,
+          1.258,
+          0.693
+        ],
+        [
+          0.21,
+          1.248,
+          0.69
+        ],
+        [
+          0.22,
+          1.245,
+          0.688
+        ],
+        [
+          0.23,
+          1.242,
+          0.685
+        ],
+        [
+          0.24,
+          1.236,
+          0.682
+        ],
+        [
+          0.25,
+          1.229,
+          0.679
+        ],
+        [
+          0.26,
+          1.221,
+          0.676
+        ],
+        [
+          0.27,
+          1.215,
+          0.673
+        ],
+        [
+          0.28,
+          1.201,
+          0.67
+        ],
+        [
+          0.29,
+          1.186,
+          0.668
+        ],
+        [
+          0.3,
+          1.172,
+          0.665
+        ],
+        [
+          0.31,
+          1.155,
+          0.663
+        ],
+        [
+          0.32,
+          1.15,
+          0.66
+        ],
+        [
+          0.33,
+          1.13,
+          0.658
+        ],
+        [
+          0.34,
+          1.116,
+          0.656
+        ],
+        [
+          0.35,
+          1.107,
+          0.653
+        ],
+        [
+          0.36,
+          1.08,
+          0.651
+        ],
+        [
+          0.37,
+          1.062,
+          0.65
+        ],
+        [
+          0.38,
+          1.045,
+          0.648
+        ],
+        [
+          0.39,
+          1.026,
+          0.646
+        ],
+        [
+          0.4,
+          1.008,
+          0.645
+        ],
+        [
+          0.41,
+          0.995,
+          0.643
+        ],
+        [
+          0.42,
+          0.986,
+          0.642
+        ],
+        [
+          0.43,
+          0.975,
+          0.641
+        ],
+        [
+          0.44,
+          0.967,
+          0.64
+        ],
+        [
+          0.45,
+          0.958,
+          0.639
+        ],
+        [
+          0.46,
+          0.947,
+          0.638
+        ],
+        [
+          0.47,
+          0.939,
+          0.638
+        ],
+        [
+          0.48,
+          0.928,
+          0.637
+        ],
+        [
+          0.49,
+          0.923,
+          0.637
+        ],
+        [
+          0.5,
+          0.922,
+          0.637
+        ],
+        [
+          0.51,
+          0.918,
+          0.637
+        ],
+        [
+          0.52,
+          0.91,
+          0.637
+        ],
+        [
+          0.53,
+          0.903,
+          0.637
+        ],
+        [
+          0.54,
+          0.892,
+          0.637
+        ],
+        [
+          0.55,
+          0.889,
+          0.637
+        ],
+        [
+          0.56,
+          0.881,
+          0.638
+        ],
+        [
+          0.57,
+          0.872,
+          0.638
+        ],
+        [
+          0.58,
+          0.861,
+          0.639
+        ],
+        [
+          0.59,
+          0.858,
+          0.639
+        ],
+        [
+          0.6,
+          0.856,
+          0.64
+        ],
+        [
+          0.61,
+          0.851,
+          0.641
+        ],
+        [
+          0.62,
+          0.848,
+          0.642
+        ],
+        [
+          0.63,
+          0.846,
+          0.643
+        ],
+        [
+          0.64,
+          0.845,
+          0.644
+        ],
+        [
+          0.65,
+          0.842,
+          0.646
+        ],
+        [
+          0.66,
+          0.841,
+          0.647
+        ],
+        [
+          0.67,
+          0.836,
+          0.649
+        ],
+        [
+          0.68,
+          0.836,
+          0.65
+        ],
+        [
+          0.69,
+          0.834,
+          0.652
+        ],
+        [
+          0.7,
+          0.832,
+          0.654
+        ],
+        [
+          0.71,
+          0.833,
+          0.656
+        ],
+        [
+          0.72,
+          0.833,
+          0.658
+        ],
+        [
+          0.73,
+          0.829,
+          0.66
+        ],
+        [
+          0.74,
+          0.822,
+          0.662
+        ],
+        [
+          0.75,
+          0.817,
+          0.664
+        ],
+        [
+          0.76,
+          0.812,
+          0.667
+        ],
+        [
+          0.77,
+          0.808,
+          0.669
+        ],
+        [
+          0.78,
+          0.803,
+          0.672
+        ],
+        [
+          0.79,
+          0.8,
+          0.674
+        ],
+        [
+          0.8,
+          0.794,
+          0.677
+        ],
+        [
+          0.81,
+          0.785,
+          0.68
+        ],
+        [
+          0.82,
+          0.77,
+          0.682
+        ],
+        [
+          0.83,
+          0.764,
+          0.685
+        ],
+        [
+          0.84,
+          0.755,
+          0.688
+        ],
+        [
+          0.85,
+          0.751,
+          0.691
+        ],
+        [
+          0.86,
+          0.742,
+          0.694
+        ],
+        [
+          0.87,
+          0.736,
+          0.696
+        ],
+        [
+          0.88,
+          0.722,
+          0.699
+        ],
+        [
+          0.89,
+          0.714,
+          0.702
+        ],
+        [
+          0.9,
+          0.698,
+          0.705
+        ],
+        [
+          0.91,
+          0.693,
+          0.707
+        ],
+        [
+          0.92,
+          0.693,
+          0.71
+        ],
+        [
+          0.93,
+          0.683,
+          0.712
+        ],
+        [
+          0.94,
+          0.604,
+          0.715
+        ],
+        [
+          0.95,
+          0.593,
+          0.717
+        ],
+        [
+          0.96,
+          0.592,
+          0.719
+        ],
+        [
+          0.97,
+          0.59,
+          0.721
+        ],
+        [
+          0.98,
+          0.587,
+          0.723
+        ],
+        [
+          0.99,
+          0.587,
+          0.725
+        ],
+        [
+          1.0,
+          0.587,
+          0.726
+        ]
+      ],
+      "early_retention": 0.803
+    },
+    {
       "video_id": "zRztqO_IIZM",
       "url": "https://youtube.com/shorts/zRztqO_IIZM",
       "catalog_id": null,
@@ -3333,14 +3836,14 @@
       "scene_changes_before_5s": null,
       "title": "Steph Curry Finds Out His Spotify Wrapped Is Basically Just His Kids' Music",
       "published_at": "2026-12-08T00:00:05Z",
-      "age_hours": 103.2,
+      "age_hours": 109.3,
       "views": 2211,
       "engaged_views": 1222,
       "likes": 27,
       "comments": 2,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 21.43,
+      "views_per_hour": 20.23,
       "average_view_percentage": 80.2,
       "average_view_duration_s": 30.0,
       "estimated_minutes_watched": 645.0,
@@ -3877,14 +4380,14 @@
       "scene_changes_before_5s": null,
       "title": "Shaquille O'Neal Says These Centers Were Better Than Him",
       "published_at": "2026-12-03T18:00:01Z",
-      "age_hours": 205.2,
+      "age_hours": 211.3,
       "views": 4024,
       "engaged_views": 2009,
       "likes": 80,
       "comments": 8,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 19.61,
+      "views_per_hour": 19.04,
       "average_view_percentage": 94.6,
       "average_view_duration_s": 39.0,
       "estimated_minutes_watched": 1386.0,
@@ -4421,14 +4924,14 @@
       "scene_changes_before_5s": null,
       "title": "Paul George Points At A Courtside Fan: \"Watch Your Mouth!\"",
       "published_at": "2026-12-07T00:00:14Z",
-      "age_hours": 127.2,
+      "age_hours": 133.3,
       "views": 2486,
       "engaged_views": 1155,
       "likes": 12,
       "comments": 2,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 19.55,
+      "views_per_hour": 18.65,
       "average_view_percentage": 92.9,
       "average_view_duration_s": 18.0,
       "estimated_minutes_watched": 387.0,
@@ -4939,47 +5442,6 @@
       "early_retention": 0.797
     },
     {
-      "video_id": "5APeyWdJ2YQ",
-      "url": "https://youtube.com/shorts/5APeyWdJ2YQ",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Donovan Mitchell Refuses To Answer After Magic Loss: \"I'm Tired Of Giving You The Headline\"",
-      "published_at": "2026-12-09T00:00:23Z",
-      "age_hours": 79.2,
-      "views": 1411,
-      "engaged_views": 673,
-      "likes": 8,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 17.82,
-      "average_view_percentage": 102.0,
-      "average_view_duration_s": 16.0,
-      "estimated_minutes_watched": 201.0,
-      "shares": 0,
-      "subscribers_gained": 1
-    },
-    {
       "video_id": "eG-H_chRecc",
       "url": "https://youtube.com/shorts/eG-H_chRecc",
       "catalog_id": null,
@@ -5006,14 +5468,14 @@
       "scene_changes_before_5s": null,
       "title": "Kevin Durant Spots A Commentator From Istanbul And Says He Watches His Show",
       "published_at": "2026-12-05T00:00:37Z",
-      "age_hours": 175.2,
-      "views": 3058,
+      "age_hours": 181.3,
+      "views": 3060,
       "engaged_views": 1548,
       "likes": 54,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 17.46,
+      "views_per_hour": 16.88,
       "average_view_percentage": 99.6,
       "average_view_duration_s": 23.0,
       "estimated_minutes_watched": 647.0,
@@ -5524,6 +5986,47 @@
       "early_retention": 0.835
     },
     {
+      "video_id": "5APeyWdJ2YQ",
+      "url": "https://youtube.com/shorts/5APeyWdJ2YQ",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Donovan Mitchell Refuses To Answer After Magic Loss: \"I'm Tired Of Giving You The Headline\"",
+      "published_at": "2026-12-09T00:00:23Z",
+      "age_hours": 85.3,
+      "views": 1423,
+      "engaged_views": 673,
+      "likes": 8,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 16.68,
+      "average_view_percentage": 102.0,
+      "average_view_duration_s": 16.0,
+      "estimated_minutes_watched": 201.0,
+      "shares": 0,
+      "subscribers_gained": 1
+    },
+    {
       "video_id": "ckR6AoJv9Es",
       "url": "https://youtube.com/shorts/ckR6AoJv9Es",
       "catalog_id": null,
@@ -5550,14 +6053,14 @@
       "scene_changes_before_5s": null,
       "title": "Damian Lillard Goes Right At Wembanyama And Hits The Step Back Over Him",
       "published_at": "2026-12-04T14:00:33Z",
-      "age_hours": 185.2,
+      "age_hours": 191.3,
       "views": 3138,
       "engaged_views": 1797,
       "likes": 47,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 16.95,
+      "views_per_hour": 16.4,
       "average_view_percentage": 80.7,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 554.0,
@@ -6094,58 +6597,17 @@
       "scene_changes_before_5s": null,
       "title": "Draymond Green Says Jordan Poole Showed More Maturity Than Him: 'I Was The Immature One'",
       "published_at": "2026-12-08T16:30:19Z",
-      "age_hours": 86.7,
+      "age_hours": 92.8,
       "views": 1106,
       "engaged_views": 536,
       "likes": 15,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 12.76,
+      "views_per_hour": 11.92,
       "average_view_percentage": 84.2,
       "average_view_duration_s": 21.0,
       "estimated_minutes_watched": 208.0,
-      "shares": 0,
-      "subscribers_gained": 2
-    },
-    {
-      "video_id": "0AwYx-N2tLg",
-      "url": "https://youtube.com/shorts/0AwYx-N2tLg",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Cam Spencer Is Asked If He's The Best Shooter In The NBA And Says Steph",
-      "published_at": "2026-12-08T02:30:14Z",
-      "age_hours": 100.7,
-      "views": 1253,
-      "engaged_views": 655,
-      "likes": 20,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 12.44,
-      "average_view_percentage": 80.3,
-      "average_view_duration_s": 13.0,
-      "estimated_minutes_watched": 163.0,
       "shares": 0,
       "subscribers_gained": 2
     },
@@ -6176,14 +6638,14 @@
       "scene_changes_before_5s": null,
       "title": "LeBron James Admits He Wasn't Ready For The Finals Loss That Changed His Career",
       "published_at": "2026-12-02T21:00:24Z",
-      "age_hours": 226.2,
+      "age_hours": 232.3,
       "views": 2748,
       "engaged_views": 1387,
       "likes": 28,
       "comments": 10,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 12.15,
+      "views_per_hour": 11.83,
       "average_view_percentage": 107.7,
       "average_view_duration_s": 22.0,
       "estimated_minutes_watched": 551.0,
@@ -6694,8 +7156,8 @@
       "early_retention": 0.887
     },
     {
-      "video_id": "6coCSSLUQ8U",
-      "url": "https://youtube.com/shorts/6coCSSLUQ8U",
+      "video_id": "0AwYx-N2tLg",
+      "url": "https://youtube.com/shorts/0AwYx-N2tLg",
       "catalog_id": null,
       "streamer": null,
       "series": null,
@@ -6718,21 +7180,21 @@
       "depictions": null,
       "words_first_10s": null,
       "scene_changes_before_5s": null,
-      "title": "Steph Curry Reveals Klay's Hilarious Text After Passing Ray Allen",
-      "published_at": "2026-12-06T16:30:32Z",
-      "age_hours": 134.7,
-      "views": 1619,
-      "engaged_views": 878,
-      "likes": 35,
+      "title": "Cam Spencer Is Asked If He's The Best Shooter In The NBA And Says Steph",
+      "published_at": "2026-12-08T02:30:14Z",
+      "age_hours": 106.8,
+      "views": 1253,
+      "engaged_views": 655,
+      "likes": 20,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 12.02,
-      "average_view_percentage": 72.0,
-      "average_view_duration_s": 35.0,
-      "estimated_minutes_watched": 532.0,
+      "views_per_hour": 11.73,
+      "average_view_percentage": 80.3,
+      "average_view_duration_s": 13.0,
+      "estimated_minutes_watched": 163.0,
       "shares": 0,
-      "subscribers_gained": 1
+      "subscribers_gained": 2
     },
     {
       "video_id": "O9zupYf09lE",
@@ -6761,17 +7223,561 @@
       "scene_changes_before_5s": null,
       "title": "Jontay Porter Describes Throwing Up After Taking Himself Out Of A Game To Win Bets",
       "published_at": "2026-12-05T16:30:00Z",
-      "age_hours": 158.7,
+      "age_hours": 164.8,
       "views": 1899,
       "engaged_views": 847,
       "likes": 11,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 11.97,
+      "views_per_hour": 11.52,
       "average_view_percentage": 79.7,
       "average_view_duration_s": 23.0,
       "estimated_minutes_watched": 357.0,
+      "shares": 0,
+      "subscribers_gained": 1,
+      "retention_curve": [
+        [
+          0.01,
+          1.528,
+          0.664
+        ],
+        [
+          0.02,
+          1.516,
+          0.647
+        ],
+        [
+          0.03,
+          1.493,
+          0.629
+        ],
+        [
+          0.04,
+          1.443,
+          0.613
+        ],
+        [
+          0.05,
+          1.387,
+          0.599
+        ],
+        [
+          0.06,
+          1.355,
+          0.586
+        ],
+        [
+          0.07,
+          1.316,
+          0.576
+        ],
+        [
+          0.08,
+          1.277,
+          0.567
+        ],
+        [
+          0.09,
+          1.258,
+          0.56
+        ],
+        [
+          0.1,
+          1.253,
+          0.552
+        ],
+        [
+          0.11,
+          1.245,
+          0.546
+        ],
+        [
+          0.12,
+          1.238,
+          0.539
+        ],
+        [
+          0.13,
+          1.229,
+          0.533
+        ],
+        [
+          0.14,
+          1.22,
+          0.528
+        ],
+        [
+          0.15,
+          1.189,
+          0.523
+        ],
+        [
+          0.16,
+          1.165,
+          0.518
+        ],
+        [
+          0.17,
+          1.141,
+          0.513
+        ],
+        [
+          0.18,
+          1.116,
+          0.509
+        ],
+        [
+          0.19,
+          1.092,
+          0.505
+        ],
+        [
+          0.2,
+          1.071,
+          0.502
+        ],
+        [
+          0.21,
+          1.06,
+          0.498
+        ],
+        [
+          0.22,
+          1.039,
+          0.495
+        ],
+        [
+          0.23,
+          1.021,
+          0.492
+        ],
+        [
+          0.24,
+          1.008,
+          0.489
+        ],
+        [
+          0.25,
+          0.994,
+          0.487
+        ],
+        [
+          0.26,
+          0.98,
+          0.484
+        ],
+        [
+          0.27,
+          0.953,
+          0.481
+        ],
+        [
+          0.28,
+          0.935,
+          0.479
+        ],
+        [
+          0.29,
+          0.923,
+          0.476
+        ],
+        [
+          0.3,
+          0.915,
+          0.474
+        ],
+        [
+          0.31,
+          0.908,
+          0.471
+        ],
+        [
+          0.32,
+          0.897,
+          0.468
+        ],
+        [
+          0.33,
+          0.882,
+          0.466
+        ],
+        [
+          0.34,
+          0.872,
+          0.463
+        ],
+        [
+          0.35,
+          0.85,
+          0.46
+        ],
+        [
+          0.36,
+          0.844,
+          0.458
+        ],
+        [
+          0.37,
+          0.837,
+          0.455
+        ],
+        [
+          0.38,
+          0.827,
+          0.452
+        ],
+        [
+          0.39,
+          0.822,
+          0.449
+        ],
+        [
+          0.4,
+          0.814,
+          0.447
+        ],
+        [
+          0.41,
+          0.808,
+          0.445
+        ],
+        [
+          0.42,
+          0.803,
+          0.442
+        ],
+        [
+          0.43,
+          0.797,
+          0.44
+        ],
+        [
+          0.44,
+          0.795,
+          0.438
+        ],
+        [
+          0.45,
+          0.793,
+          0.436
+        ],
+        [
+          0.46,
+          0.787,
+          0.435
+        ],
+        [
+          0.47,
+          0.786,
+          0.434
+        ],
+        [
+          0.48,
+          0.781,
+          0.432
+        ],
+        [
+          0.49,
+          0.777,
+          0.431
+        ],
+        [
+          0.5,
+          0.764,
+          0.431
+        ],
+        [
+          0.51,
+          0.757,
+          0.43
+        ],
+        [
+          0.52,
+          0.746,
+          0.43
+        ],
+        [
+          0.53,
+          0.743,
+          0.429
+        ],
+        [
+          0.54,
+          0.741,
+          0.429
+        ],
+        [
+          0.55,
+          0.736,
+          0.43
+        ],
+        [
+          0.56,
+          0.734,
+          0.43
+        ],
+        [
+          0.57,
+          0.728,
+          0.431
+        ],
+        [
+          0.58,
+          0.715,
+          0.431
+        ],
+        [
+          0.59,
+          0.702,
+          0.432
+        ],
+        [
+          0.6,
+          0.687,
+          0.433
+        ],
+        [
+          0.61,
+          0.678,
+          0.435
+        ],
+        [
+          0.62,
+          0.676,
+          0.436
+        ],
+        [
+          0.63,
+          0.671,
+          0.438
+        ],
+        [
+          0.64,
+          0.665,
+          0.44
+        ],
+        [
+          0.65,
+          0.655,
+          0.443
+        ],
+        [
+          0.66,
+          0.651,
+          0.446
+        ],
+        [
+          0.67,
+          0.641,
+          0.449
+        ],
+        [
+          0.68,
+          0.635,
+          0.452
+        ],
+        [
+          0.69,
+          0.63,
+          0.455
+        ],
+        [
+          0.7,
+          0.625,
+          0.459
+        ],
+        [
+          0.71,
+          0.623,
+          0.463
+        ],
+        [
+          0.72,
+          0.621,
+          0.467
+        ],
+        [
+          0.73,
+          0.61,
+          0.471
+        ],
+        [
+          0.74,
+          0.598,
+          0.475
+        ],
+        [
+          0.75,
+          0.593,
+          0.479
+        ],
+        [
+          0.76,
+          0.589,
+          0.482
+        ],
+        [
+          0.77,
+          0.584,
+          0.486
+        ],
+        [
+          0.78,
+          0.583,
+          0.49
+        ],
+        [
+          0.79,
+          0.577,
+          0.493
+        ],
+        [
+          0.8,
+          0.572,
+          0.497
+        ],
+        [
+          0.81,
+          0.57,
+          0.5
+        ],
+        [
+          0.82,
+          0.57,
+          0.503
+        ],
+        [
+          0.83,
+          0.565,
+          0.506
+        ],
+        [
+          0.84,
+          0.566,
+          0.51
+        ],
+        [
+          0.85,
+          0.565,
+          0.513
+        ],
+        [
+          0.86,
+          0.561,
+          0.517
+        ],
+        [
+          0.87,
+          0.563,
+          0.52
+        ],
+        [
+          0.88,
+          0.561,
+          0.524
+        ],
+        [
+          0.89,
+          0.56,
+          0.528
+        ],
+        [
+          0.9,
+          0.557,
+          0.532
+        ],
+        [
+          0.91,
+          0.554,
+          0.536
+        ],
+        [
+          0.92,
+          0.554,
+          0.54
+        ],
+        [
+          0.93,
+          0.552,
+          0.545
+        ],
+        [
+          0.94,
+          0.548,
+          0.549
+        ],
+        [
+          0.95,
+          0.544,
+          0.554
+        ],
+        [
+          0.96,
+          0.541,
+          0.558
+        ],
+        [
+          0.97,
+          0.526,
+          0.562
+        ],
+        [
+          0.98,
+          0.138,
+          0.566
+        ],
+        [
+          0.99,
+          0.138,
+          0.569
+        ],
+        [
+          1.0,
+          0.138,
+          0.572
+        ]
+      ],
+      "early_retention": 0.81
+    },
+    {
+      "video_id": "6coCSSLUQ8U",
+      "url": "https://youtube.com/shorts/6coCSSLUQ8U",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Steph Curry Reveals Klay's Hilarious Text After Passing Ray Allen",
+      "published_at": "2026-12-06T16:30:32Z",
+      "age_hours": 140.8,
+      "views": 1619,
+      "engaged_views": 878,
+      "likes": 35,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 11.5,
+      "average_view_percentage": 72.0,
+      "average_view_duration_s": 35.0,
+      "estimated_minutes_watched": 532.0,
       "shares": 0,
       "subscribers_gained": 1
     },
@@ -6802,14 +7808,14 @@
       "scene_changes_before_5s": null,
       "title": "Fernando Mendoza Spots Kirk Cousins' Sons Staying Up To Watch Him On SNF",
       "published_at": "2026-12-01T18:00:32Z",
-      "age_hours": 253.2,
+      "age_hours": 259.3,
       "views": 2558,
       "engaged_views": 1386,
       "likes": 36,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 10.1,
+      "views_per_hour": 9.86,
       "average_view_percentage": 75.7,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 429.0,
@@ -7346,14 +8352,14 @@
       "scene_changes_before_5s": null,
       "title": "Daniel Gafford Is In Awe Of What Cooper Flagg Is Doing Next To Kyrie",
       "published_at": "2026-12-06T19:00:37Z",
-      "age_hours": 132.2,
+      "age_hours": 138.3,
       "views": 1117,
       "engaged_views": 690,
       "likes": 14,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 8.45,
+      "views_per_hour": 8.08,
       "average_view_percentage": 56.7,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 205.0,
@@ -7387,14 +8393,14 @@
       "scene_changes_before_5s": null,
       "title": "Manhattan and Fairfield Brawl Erupts After a Dunk Attempt, 9 Players Thrown Out",
       "published_at": "2026-12-05T19:00:08Z",
-      "age_hours": 156.2,
+      "age_hours": 162.3,
       "views": 1174,
       "engaged_views": 548,
       "likes": 10,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 7.52,
+      "views_per_hour": 7.23,
       "average_view_percentage": 62.0,
       "average_view_duration_s": 22.0,
       "estimated_minutes_watched": 226.0,
@@ -7428,14 +8434,14 @@
       "scene_changes_before_5s": null,
       "title": "Amon-Ra St. Brown Says Loss to Bears Felt Like Josh Allen vs The Chiefs",
       "published_at": "2026-12-06T14:00:25Z",
-      "age_hours": 137.2,
+      "age_hours": 143.3,
       "views": 1024,
       "engaged_views": 400,
       "likes": 9,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 7.46,
+      "views_per_hour": 7.15,
       "average_view_percentage": 97.0,
       "average_view_duration_s": 18.0,
       "estimated_minutes_watched": 138.0,
@@ -7469,14 +8475,14 @@
       "scene_changes_before_5s": null,
       "title": "Kendrick Perkins Says He'd Kiss Wemby Dead In The Mouth After This",
       "published_at": "2026-12-07T16:30:37Z",
-      "age_hours": 110.7,
+      "age_hours": 116.8,
       "views": 826,
       "engaged_views": 445,
       "likes": 15,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 7.46,
+      "views_per_hour": 7.07,
       "average_view_percentage": 63.4,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 140.0,
@@ -7510,14 +8516,14 @@
       "scene_changes_before_5s": null,
       "title": "Amon-Ra St. Brown Catches The Game-Winner And The 0-10-1 Lions Go Nuts",
       "published_at": "2026-12-06T02:30:08Z",
-      "age_hours": 148.7,
+      "age_hours": 154.8,
       "views": 1076,
       "engaged_views": 747,
       "likes": 14,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 7.24,
+      "views_per_hour": 6.95,
       "average_view_percentage": 36.0,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 258.0,
@@ -7551,14 +8557,14 @@
       "scene_changes_before_5s": null,
       "title": "Parker Washington Says His Bears Exec Sister Trash Talks Him All Week",
       "published_at": "2026-12-04T16:30:07Z",
-      "age_hours": 182.7,
+      "age_hours": 188.8,
       "views": 1274,
       "engaged_views": 669,
       "likes": 14,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.97,
+      "views_per_hour": 6.75,
       "average_view_percentage": 87.3,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 166.0,
@@ -7592,14 +8598,14 @@
       "scene_changes_before_5s": null,
       "title": "Tom Brady Walks Through Every Read He Made Before Snapping The Ball",
       "published_at": "2026-12-06T21:30:25Z",
-      "age_hours": 129.7,
-      "views": 896,
+      "age_hours": 135.8,
+      "views": 899,
       "engaged_views": 417,
       "likes": 25,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.91,
+      "views_per_hour": 6.62,
       "average_view_percentage": 66.7,
       "average_view_duration_s": 39.0,
       "estimated_minutes_watched": 288.0,
@@ -7633,14 +8639,14 @@
       "scene_changes_before_5s": null,
       "title": "Bryce Young Won't Throw Baker Mayfield Under The Bus Over The Field",
       "published_at": "2026-12-04T00:00:04Z",
-      "age_hours": 199.2,
+      "age_hours": 205.3,
       "views": 1252,
       "engaged_views": 695,
       "likes": 32,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.29,
+      "views_per_hour": 6.1,
       "average_view_percentage": 70.7,
       "average_view_duration_s": 28.0,
       "estimated_minutes_watched": 348.0,
@@ -7674,14 +8680,14 @@
       "scene_changes_before_5s": null,
       "title": "Joel Embiid Admits He Didn't Want To Be Around Basketball For Years",
       "published_at": "2026-12-05T14:00:24Z",
-      "age_hours": 161.2,
+      "age_hours": 167.3,
       "views": 1014,
       "engaged_views": 561,
       "likes": 17,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.29,
+      "views_per_hour": 6.06,
       "average_view_percentage": 42.3,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 179.0,
@@ -7715,14 +8721,14 @@
       "scene_changes_before_5s": null,
       "title": "Devin Booker Explains Why The Jalen Green Trade Happened After Sit Downs With Just The Four Of",
       "published_at": "2026-12-05T02:30:02Z",
-      "age_hours": 172.7,
+      "age_hours": 178.8,
       "views": 1054,
       "engaged_views": 485,
       "likes": 7,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.1,
+      "views_per_hour": 5.89,
       "average_view_percentage": 65.6,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 156.0,
@@ -7756,14 +8762,14 @@
       "scene_changes_before_5s": null,
       "title": "JJ Redick Says One Win Makes Them Contenders, Two Losses Make Them a Fake Team",
       "published_at": "2026-12-04T21:30:23Z",
-      "age_hours": 177.7,
+      "age_hours": 183.8,
       "views": 1067,
       "engaged_views": 594,
       "likes": 14,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 6.0,
+      "views_per_hour": 5.8,
       "average_view_percentage": 93.3,
       "average_view_duration_s": 27.0,
       "estimated_minutes_watched": 298.0,
@@ -7797,14 +8803,14 @@
       "scene_changes_before_5s": null,
       "title": "Mookie Betts Returns To Fenway And The Whole Park Stands For Him",
       "published_at": "2026-12-05T21:30:35Z",
-      "age_hours": 153.7,
+      "age_hours": 159.8,
       "views": 901,
       "engaged_views": 434,
       "likes": 12,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 5.86,
+      "views_per_hour": 5.64,
       "average_view_percentage": 57.8,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 155.0,
@@ -7838,14 +8844,14 @@
       "scene_changes_before_5s": null,
       "title": "Mike Tomlin Names His Minecraft Nightclub \"Concussion\" Outside The Football Stadium",
       "published_at": "2026-11-28T21:00:29Z",
-      "age_hours": 322.2,
+      "age_hours": 328.3,
       "views": 1742,
       "engaged_views": 883,
       "likes": 33,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 5.41,
+      "views_per_hour": 5.31,
       "average_view_percentage": 65.2,
       "average_view_duration_s": 18.0,
       "estimated_minutes_watched": 292.0,
@@ -7879,58 +8885,17 @@
       "scene_changes_before_5s": null,
       "title": "Victor Wembanyama Gets Emotional Over Stephon Castle: \"I Hope We Spend Our Careers Together\"",
       "published_at": "2026-12-04T02:30:27Z",
-      "age_hours": 196.7,
+      "age_hours": 202.8,
       "views": 1014,
       "engaged_views": 466,
       "likes": 19,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 5.16,
+      "views_per_hour": 5.0,
       "average_view_percentage": 73.4,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 140.0,
-      "shares": 0,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "Ms1qIxXZlCM",
-      "url": "https://youtube.com/shorts/Ms1qIxXZlCM",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Wayne Rooney Is Crowned King Of The Jungle And Can't Hold It Together",
-      "published_at": "2026-12-09T02:30:00Z",
-      "age_hours": 76.7,
-      "views": 390,
-      "engaged_views": 149,
-      "likes": 3,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 5.09,
-      "average_view_percentage": 68.7,
-      "average_view_duration_s": 15.0,
-      "estimated_minutes_watched": 43.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -7961,17 +8926,58 @@
       "scene_changes_before_5s": null,
       "title": "Tarik Skubal Says He's Not Afraid Of The Boos Before Pitching In New York",
       "published_at": "2026-12-03T00:00:39Z",
-      "age_hours": 223.2,
+      "age_hours": 229.3,
       "views": 1097,
       "engaged_views": 596,
       "likes": 21,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.92,
+      "views_per_hour": 4.78,
       "average_view_percentage": 66.0,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 212.0,
+      "shares": 0,
+      "subscribers_gained": 0
+    },
+    {
+      "video_id": "Ms1qIxXZlCM",
+      "url": "https://youtube.com/shorts/Ms1qIxXZlCM",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Wayne Rooney Is Crowned King Of The Jungle And Can't Hold It Together",
+      "published_at": "2026-12-09T02:30:00Z",
+      "age_hours": 82.8,
+      "views": 390,
+      "engaged_views": 149,
+      "likes": 3,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 4.71,
+      "average_view_percentage": 68.7,
+      "average_view_duration_s": 15.0,
+      "estimated_minutes_watched": 43.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -8002,14 +9008,14 @@
       "scene_changes_before_5s": null,
       "title": "Luis Arraez Says He Cried After Striking Out As A Kid, And Why He Never Cries Now",
       "published_at": "2026-12-03T03:00:05Z",
-      "age_hours": 220.2,
+      "age_hours": 226.3,
       "views": 1023,
       "engaged_views": 381,
       "likes": 18,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.65,
+      "views_per_hour": 4.52,
       "average_view_percentage": 56.4,
       "average_view_duration_s": 12.0,
       "estimated_minutes_watched": 102.0,
@@ -8043,58 +9049,17 @@
       "scene_changes_before_5s": null,
       "title": "Josh Allen Can't Believe What Tyler Bass Just Pulled Off On Thanksgiving",
       "published_at": "2026-11-27T18:00:01Z",
-      "age_hours": 349.2,
+      "age_hours": 355.3,
       "views": 1599,
       "engaged_views": 914,
       "likes": 21,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.58,
+      "views_per_hour": 4.5,
       "average_view_percentage": 163.6,
       "average_view_duration_s": 26.0,
       "estimated_minutes_watched": 588.0,
-      "shares": 0,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "7o-d2vWT3zg",
-      "url": "https://youtube.com/shorts/7o-d2vWT3zg",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Luka Doncic Gets Shoved By A Fan After Spurs vs. Lakers, See What Led To It",
-      "published_at": "2026-12-01T15:00:12Z",
-      "age_hours": 256.2,
-      "views": 1132,
-      "engaged_views": 501,
-      "likes": 8,
-      "comments": 2,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 4.42,
-      "average_view_percentage": 73.7,
-      "average_view_duration_s": 23.0,
-      "estimated_minutes_watched": 214.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -8125,19 +9090,60 @@
       "scene_changes_before_5s": null,
       "title": "Jeffrey Simmons Barks Out A Fake Snap Count And Gets The Center To Jump",
       "published_at": "2026-11-29T00:00:09Z",
-      "age_hours": 319.2,
+      "age_hours": 325.3,
       "views": 1406,
       "engaged_views": 668,
       "likes": 3,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.4,
+      "views_per_hour": 4.32,
       "average_view_percentage": 101.0,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 192.0,
       "shares": 2,
       "subscribers_gained": 1
+    },
+    {
+      "video_id": "7o-d2vWT3zg",
+      "url": "https://youtube.com/shorts/7o-d2vWT3zg",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Luka Doncic Gets Shoved By A Fan After Spurs vs. Lakers, See What Led To It",
+      "published_at": "2026-12-01T15:00:12Z",
+      "age_hours": 262.3,
+      "views": 1132,
+      "engaged_views": 501,
+      "likes": 8,
+      "comments": 2,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 4.32,
+      "average_view_percentage": 73.7,
+      "average_view_duration_s": 23.0,
+      "estimated_minutes_watched": 214.0,
+      "shares": 0,
+      "subscribers_gained": 0
     },
     {
       "video_id": "5ppoN3UG55I",
@@ -8166,14 +9172,14 @@
       "scene_changes_before_5s": null,
       "title": "Damian Lillard Picks Which Teammate He'd Trust With Thanksgiving Dinner",
       "published_at": "2026-11-30T21:00:24Z",
-      "age_hours": 274.2,
+      "age_hours": 280.3,
       "views": 1192,
       "engaged_views": 682,
       "likes": 22,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.35,
+      "views_per_hour": 4.25,
       "average_view_percentage": 97.6,
       "average_view_duration_s": 23.0,
       "estimated_minutes_watched": 277.0,
@@ -8207,14 +9213,14 @@
       "scene_changes_before_5s": null,
       "title": "Draymond Green Says Take All 4 Rings Away And Still Feels Great About His Career",
       "published_at": "2026-11-28T15:00:15Z",
-      "age_hours": 328.2,
+      "age_hours": 334.3,
       "views": 1377,
       "engaged_views": 681,
       "likes": 24,
       "comments": 3,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.2,
+      "views_per_hour": 4.12,
       "average_view_percentage": 86.2,
       "average_view_duration_s": 26.0,
       "estimated_minutes_watched": 314.0,
@@ -8248,14 +9254,14 @@
       "scene_changes_before_5s": null,
       "title": "Cro Cop Calls Out The Headlines About His Comeback At 52",
       "published_at": "2026-12-06T00:00:14Z",
-      "age_hours": 151.2,
+      "age_hours": 157.3,
       "views": 616,
       "engaged_views": 268,
       "likes": 12,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 4.07,
+      "views_per_hour": 3.92,
       "average_view_percentage": 46.0,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 96.0,
@@ -8289,14 +9295,14 @@
       "scene_changes_before_5s": null,
       "title": "Josh Hokit Admits Ciryl Gane Is A Nice Guy, Then Says He Still Wants Revenge",
       "published_at": "2026-11-30T00:00:32Z",
-      "age_hours": 295.2,
+      "age_hours": 301.3,
       "views": 1175,
       "engaged_views": 621,
       "likes": 32,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.98,
+      "views_per_hour": 3.9,
       "average_view_percentage": 71.4,
       "average_view_duration_s": 31.0,
       "estimated_minutes_watched": 340.0,
@@ -8330,563 +9336,19 @@
       "scene_changes_before_5s": null,
       "title": "Israel Adesanya Admits He Lost Himself Trying To Prove He's Tough",
       "published_at": "2026-11-29T21:00:35Z",
-      "age_hours": 298.2,
+      "age_hours": 304.3,
       "views": 1175,
       "engaged_views": 588,
       "likes": 42,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.94,
+      "views_per_hour": 3.86,
       "average_view_percentage": 70.8,
       "average_view_duration_s": 29.0,
       "estimated_minutes_watched": 298.0,
       "shares": 1,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "wwHO1JHaMKQ",
-      "url": "https://youtube.com/shorts/wwHO1JHaMKQ",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Unai Emery Asks Reporters If His English Is Clear After Explaining Why He Left Early",
-      "published_at": "2026-11-13T21:00:01Z",
-      "age_hours": 682.2,
-      "views": 2451,
-      "engaged_views": 1170,
-      "likes": 33,
-      "comments": 3,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 3.59,
-      "average_view_percentage": 82.5,
-      "average_view_duration_s": 23.0,
-      "estimated_minutes_watched": 487.0,
-      "shares": 28,
-      "subscribers_gained": 0,
-      "retention_curve": [
-        [
-          0.01,
-          1.52,
-          0.638
-        ],
-        [
-          0.02,
-          1.506,
-          0.622
-        ],
-        [
-          0.03,
-          1.477,
-          0.607
-        ],
-        [
-          0.04,
-          1.435,
-          0.593
-        ],
-        [
-          0.05,
-          1.364,
-          0.579
-        ],
-        [
-          0.06,
-          1.346,
-          0.567
-        ],
-        [
-          0.07,
-          1.323,
-          0.557
-        ],
-        [
-          0.08,
-          1.297,
-          0.548
-        ],
-        [
-          0.09,
-          1.28,
-          0.54
-        ],
-        [
-          0.1,
-          1.271,
-          0.534
-        ],
-        [
-          0.11,
-          1.259,
-          0.53
-        ],
-        [
-          0.12,
-          1.246,
-          0.526
-        ],
-        [
-          0.13,
-          1.236,
-          0.522
-        ],
-        [
-          0.14,
-          1.225,
-          0.52
-        ],
-        [
-          0.15,
-          1.207,
-          0.517
-        ],
-        [
-          0.16,
-          1.185,
-          0.515
-        ],
-        [
-          0.17,
-          1.166,
-          0.514
-        ],
-        [
-          0.18,
-          1.146,
-          0.512
-        ],
-        [
-          0.19,
-          1.127,
-          0.511
-        ],
-        [
-          0.2,
-          1.108,
-          0.51
-        ],
-        [
-          0.21,
-          1.094,
-          0.51
-        ],
-        [
-          0.22,
-          1.083,
-          0.509
-        ],
-        [
-          0.23,
-          1.072,
-          0.509
-        ],
-        [
-          0.24,
-          1.063,
-          0.508
-        ],
-        [
-          0.25,
-          1.054,
-          0.509
-        ],
-        [
-          0.26,
-          1.044,
-          0.509
-        ],
-        [
-          0.27,
-          1.037,
-          0.509
-        ],
-        [
-          0.28,
-          1.026,
-          0.51
-        ],
-        [
-          0.29,
-          1.02,
-          0.51
-        ],
-        [
-          0.3,
-          1.008,
-          0.511
-        ],
-        [
-          0.31,
-          1.003,
-          0.512
-        ],
-        [
-          0.32,
-          0.991,
-          0.513
-        ],
-        [
-          0.33,
-          0.965,
-          0.514
-        ],
-        [
-          0.34,
-          0.952,
-          0.516
-        ],
-        [
-          0.35,
-          0.946,
-          0.518
-        ],
-        [
-          0.36,
-          0.918,
-          0.52
-        ],
-        [
-          0.37,
-          0.907,
-          0.522
-        ],
-        [
-          0.38,
-          0.899,
-          0.525
-        ],
-        [
-          0.39,
-          0.883,
-          0.528
-        ],
-        [
-          0.4,
-          0.87,
-          0.532
-        ],
-        [
-          0.41,
-          0.855,
-          0.536
-        ],
-        [
-          0.42,
-          0.844,
-          0.54
-        ],
-        [
-          0.43,
-          0.836,
-          0.545
-        ],
-        [
-          0.44,
-          0.829,
-          0.551
-        ],
-        [
-          0.45,
-          0.823,
-          0.557
-        ],
-        [
-          0.46,
-          0.817,
-          0.564
-        ],
-        [
-          0.47,
-          0.805,
-          0.571
-        ],
-        [
-          0.48,
-          0.798,
-          0.578
-        ],
-        [
-          0.49,
-          0.79,
-          0.586
-        ],
-        [
-          0.5,
-          0.781,
-          0.595
-        ],
-        [
-          0.51,
-          0.776,
-          0.603
-        ],
-        [
-          0.52,
-          0.766,
-          0.612
-        ],
-        [
-          0.53,
-          0.754,
-          0.621
-        ],
-        [
-          0.54,
-          0.744,
-          0.63
-        ],
-        [
-          0.55,
-          0.741,
-          0.64
-        ],
-        [
-          0.56,
-          0.738,
-          0.649
-        ],
-        [
-          0.57,
-          0.733,
-          0.658
-        ],
-        [
-          0.58,
-          0.727,
-          0.667
-        ],
-        [
-          0.59,
-          0.721,
-          0.675
-        ],
-        [
-          0.6,
-          0.713,
-          0.683
-        ],
-        [
-          0.61,
-          0.708,
-          0.691
-        ],
-        [
-          0.62,
-          0.7,
-          0.699
-        ],
-        [
-          0.63,
-          0.694,
-          0.707
-        ],
-        [
-          0.64,
-          0.687,
-          0.714
-        ],
-        [
-          0.65,
-          0.681,
-          0.721
-        ],
-        [
-          0.66,
-          0.68,
-          0.727
-        ],
-        [
-          0.67,
-          0.676,
-          0.733
-        ],
-        [
-          0.68,
-          0.672,
-          0.739
-        ],
-        [
-          0.69,
-          0.669,
-          0.745
-        ],
-        [
-          0.7,
-          0.664,
-          0.751
-        ],
-        [
-          0.71,
-          0.665,
-          0.756
-        ],
-        [
-          0.72,
-          0.662,
-          0.761
-        ],
-        [
-          0.73,
-          0.661,
-          0.766
-        ],
-        [
-          0.74,
-          0.661,
-          0.771
-        ],
-        [
-          0.75,
-          0.659,
-          0.775
-        ],
-        [
-          0.76,
-          0.654,
-          0.78
-        ],
-        [
-          0.77,
-          0.649,
-          0.784
-        ],
-        [
-          0.78,
-          0.646,
-          0.788
-        ],
-        [
-          0.79,
-          0.641,
-          0.792
-        ],
-        [
-          0.8,
-          0.632,
-          0.797
-        ],
-        [
-          0.81,
-          0.624,
-          0.801
-        ],
-        [
-          0.82,
-          0.618,
-          0.805
-        ],
-        [
-          0.83,
-          0.612,
-          0.809
-        ],
-        [
-          0.84,
-          0.609,
-          0.813
-        ],
-        [
-          0.85,
-          0.606,
-          0.817
-        ],
-        [
-          0.86,
-          0.597,
-          0.821
-        ],
-        [
-          0.87,
-          0.594,
-          0.826
-        ],
-        [
-          0.88,
-          0.59,
-          0.83
-        ],
-        [
-          0.89,
-          0.574,
-          0.834
-        ],
-        [
-          0.9,
-          0.568,
-          0.839
-        ],
-        [
-          0.91,
-          0.552,
-          0.843
-        ],
-        [
-          0.92,
-          0.55,
-          0.847
-        ],
-        [
-          0.93,
-          0.545,
-          0.851
-        ],
-        [
-          0.94,
-          0.538,
-          0.855
-        ],
-        [
-          0.95,
-          0.534,
-          0.859
-        ],
-        [
-          0.96,
-          0.527,
-          0.863
-        ],
-        [
-          0.97,
-          0.491,
-          0.866
-        ],
-        [
-          0.98,
-          0.487,
-          0.869
-        ],
-        [
-          0.99,
-          0.485,
-          0.872
-        ],
-        [
-          1.0,
-          0.485,
-          0.874
-        ]
-      ],
-      "early_retention": 0.82
     },
     {
       "video_id": "81IT44HF5Ds",
@@ -8915,14 +9377,14 @@
       "scene_changes_before_5s": null,
       "title": "Kevin Durant Gets Separated From Dillon Brooks After The Chirping Gets Out Of Hand",
       "published_at": "2026-11-29T03:00:07Z",
-      "age_hours": 316.2,
+      "age_hours": 322.3,
       "views": 1113,
       "engaged_views": 626,
       "likes": 24,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.52,
+      "views_per_hour": 3.45,
       "average_view_percentage": 75.2,
       "average_view_duration_s": 27.0,
       "estimated_minutes_watched": 299.0,
@@ -8956,14 +9418,14 @@
       "scene_changes_before_5s": null,
       "title": "Tari Eason Steals It, Goes For The Windmill, And Instantly Regrets It",
       "published_at": "2026-11-28T00:00:29Z",
-      "age_hours": 343.2,
+      "age_hours": 349.3,
       "views": 1162,
       "engaged_views": 662,
       "likes": 12,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.39,
+      "views_per_hour": 3.33,
       "average_view_percentage": 62.0,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 171.0,
@@ -8997,563 +9459,19 @@
       "scene_changes_before_5s": null,
       "title": "Andrew Heaney's Agent Told Him To Secretly Fly To Miami Before The Deadline",
       "published_at": "2026-11-25T21:00:11Z",
-      "age_hours": 394.2,
+      "age_hours": 400.3,
       "views": 1289,
       "engaged_views": 444,
       "likes": 11,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.27,
+      "views_per_hour": 3.22,
       "average_view_percentage": 58.1,
       "average_view_duration_s": 24.0,
       "estimated_minutes_watched": 199.0,
       "shares": 0,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "nFpqjv_CxNk",
-      "url": "https://youtube.com/shorts/nFpqjv_CxNk",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Kirk Cousins Goes Shirtless In A Gold Chain To Lead The Vikings SKOL Chant",
-      "published_at": "2026-11-13T18:00:17Z",
-      "age_hours": 685.2,
-      "views": 2222,
-      "engaged_views": 1089,
-      "likes": 31,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 3.24,
-      "average_view_percentage": 92.7,
-      "average_view_duration_s": 14.0,
-      "estimated_minutes_watched": 285.0,
-      "shares": 5,
-      "subscribers_gained": 1,
-      "retention_curve": [
-        [
-          0.01,
-          1.597,
-          0.647
-        ],
-        [
-          0.02,
-          1.595,
-          0.642
-        ],
-        [
-          0.03,
-          1.569,
-          0.636
-        ],
-        [
-          0.04,
-          1.538,
-          0.631
-        ],
-        [
-          0.05,
-          1.481,
-          0.625
-        ],
-        [
-          0.06,
-          1.453,
-          0.62
-        ],
-        [
-          0.07,
-          1.409,
-          0.614
-        ],
-        [
-          0.08,
-          1.379,
-          0.609
-        ],
-        [
-          0.09,
-          1.363,
-          0.603
-        ],
-        [
-          0.1,
-          1.351,
-          0.598
-        ],
-        [
-          0.11,
-          1.332,
-          0.593
-        ],
-        [
-          0.12,
-          1.315,
-          0.588
-        ],
-        [
-          0.13,
-          1.303,
-          0.583
-        ],
-        [
-          0.14,
-          1.287,
-          0.578
-        ],
-        [
-          0.15,
-          1.278,
-          0.573
-        ],
-        [
-          0.16,
-          1.266,
-          0.569
-        ],
-        [
-          0.17,
-          1.254,
-          0.564
-        ],
-        [
-          0.18,
-          1.245,
-          0.56
-        ],
-        [
-          0.19,
-          1.235,
-          0.555
-        ],
-        [
-          0.2,
-          1.227,
-          0.551
-        ],
-        [
-          0.21,
-          1.215,
-          0.547
-        ],
-        [
-          0.22,
-          1.211,
-          0.543
-        ],
-        [
-          0.23,
-          1.208,
-          0.539
-        ],
-        [
-          0.24,
-          1.204,
-          0.535
-        ],
-        [
-          0.25,
-          1.2,
-          0.531
-        ],
-        [
-          0.26,
-          1.194,
-          0.528
-        ],
-        [
-          0.27,
-          1.184,
-          0.524
-        ],
-        [
-          0.28,
-          1.171,
-          0.52
-        ],
-        [
-          0.29,
-          1.157,
-          0.517
-        ],
-        [
-          0.3,
-          1.137,
-          0.513
-        ],
-        [
-          0.31,
-          1.117,
-          0.51
-        ],
-        [
-          0.32,
-          1.099,
-          0.507
-        ],
-        [
-          0.33,
-          1.085,
-          0.504
-        ],
-        [
-          0.34,
-          1.075,
-          0.501
-        ],
-        [
-          0.35,
-          1.065,
-          0.498
-        ],
-        [
-          0.36,
-          1.058,
-          0.495
-        ],
-        [
-          0.37,
-          1.047,
-          0.492
-        ],
-        [
-          0.38,
-          1.039,
-          0.489
-        ],
-        [
-          0.39,
-          1.033,
-          0.487
-        ],
-        [
-          0.4,
-          1.022,
-          0.484
-        ],
-        [
-          0.41,
-          1.017,
-          0.482
-        ],
-        [
-          0.42,
-          1.008,
-          0.48
-        ],
-        [
-          0.43,
-          1.0,
-          0.478
-        ],
-        [
-          0.44,
-          0.997,
-          0.476
-        ],
-        [
-          0.45,
-          0.99,
-          0.474
-        ],
-        [
-          0.46,
-          0.982,
-          0.472
-        ],
-        [
-          0.47,
-          0.976,
-          0.471
-        ],
-        [
-          0.48,
-          0.973,
-          0.469
-        ],
-        [
-          0.49,
-          0.96,
-          0.468
-        ],
-        [
-          0.5,
-          0.948,
-          0.467
-        ],
-        [
-          0.51,
-          0.935,
-          0.466
-        ],
-        [
-          0.52,
-          0.919,
-          0.465
-        ],
-        [
-          0.53,
-          0.913,
-          0.464
-        ],
-        [
-          0.54,
-          0.911,
-          0.463
-        ],
-        [
-          0.55,
-          0.904,
-          0.462
-        ],
-        [
-          0.56,
-          0.901,
-          0.462
-        ],
-        [
-          0.57,
-          0.891,
-          0.461
-        ],
-        [
-          0.58,
-          0.879,
-          0.461
-        ],
-        [
-          0.59,
-          0.865,
-          0.46
-        ],
-        [
-          0.6,
-          0.856,
-          0.46
-        ],
-        [
-          0.61,
-          0.841,
-          0.46
-        ],
-        [
-          0.62,
-          0.835,
-          0.46
-        ],
-        [
-          0.63,
-          0.825,
-          0.46
-        ],
-        [
-          0.64,
-          0.82,
-          0.46
-        ],
-        [
-          0.65,
-          0.815,
-          0.46
-        ],
-        [
-          0.66,
-          0.809,
-          0.461
-        ],
-        [
-          0.67,
-          0.805,
-          0.461
-        ],
-        [
-          0.68,
-          0.798,
-          0.462
-        ],
-        [
-          0.69,
-          0.792,
-          0.462
-        ],
-        [
-          0.7,
-          0.787,
-          0.463
-        ],
-        [
-          0.71,
-          0.783,
-          0.464
-        ],
-        [
-          0.72,
-          0.782,
-          0.464
-        ],
-        [
-          0.73,
-          0.781,
-          0.465
-        ],
-        [
-          0.74,
-          0.777,
-          0.466
-        ],
-        [
-          0.75,
-          0.771,
-          0.467
-        ],
-        [
-          0.76,
-          0.767,
-          0.468
-        ],
-        [
-          0.77,
-          0.764,
-          0.469
-        ],
-        [
-          0.78,
-          0.762,
-          0.47
-        ],
-        [
-          0.79,
-          0.755,
-          0.471
-        ],
-        [
-          0.8,
-          0.752,
-          0.473
-        ],
-        [
-          0.81,
-          0.747,
-          0.474
-        ],
-        [
-          0.82,
-          0.734,
-          0.475
-        ],
-        [
-          0.83,
-          0.724,
-          0.476
-        ],
-        [
-          0.84,
-          0.717,
-          0.478
-        ],
-        [
-          0.85,
-          0.709,
-          0.479
-        ],
-        [
-          0.86,
-          0.698,
-          0.48
-        ],
-        [
-          0.87,
-          0.687,
-          0.482
-        ],
-        [
-          0.88,
-          0.673,
-          0.483
-        ],
-        [
-          0.89,
-          0.664,
-          0.484
-        ],
-        [
-          0.9,
-          0.656,
-          0.485
-        ],
-        [
-          0.91,
-          0.65,
-          0.487
-        ],
-        [
-          0.92,
-          0.63,
-          0.488
-        ],
-        [
-          0.93,
-          0.6,
-          0.489
-        ],
-        [
-          0.94,
-          0.591,
-          0.49
-        ],
-        [
-          0.95,
-          0.249,
-          0.491
-        ],
-        [
-          0.96,
-          0.249,
-          0.492
-        ],
-        [
-          0.97,
-          0.248,
-          0.493
-        ],
-        [
-          0.98,
-          0.248,
-          0.494
-        ],
-        [
-          0.99,
-          0.248,
-          0.495
-        ],
-        [
-          1.0,
-          0.247,
-          0.496
-        ]
-      ],
-      "early_retention": 0.823
     },
     {
       "video_id": "Oc1Xja-QxCQ",
@@ -9582,14 +9500,14 @@
       "scene_changes_before_5s": null,
       "title": "Luis Fiallo, 17, Breaks Down In Tears After Hearing The Athletics Signed Him",
       "published_at": "2026-11-27T15:00:06Z",
-      "age_hours": 352.2,
+      "age_hours": 358.3,
       "views": 1067,
       "engaged_views": 659,
       "likes": 14,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 3.03,
+      "views_per_hour": 2.98,
       "average_view_percentage": 44.8,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 174.0,
@@ -9623,14 +9541,14 @@
       "scene_changes_before_5s": null,
       "title": "Jalen Slawson Trash Talks SGA, Then SGA Answers Back Right Before Halftime",
       "published_at": "2026-11-25T18:00:23Z",
-      "age_hours": 397.2,
+      "age_hours": 403.3,
       "views": 1068,
       "engaged_views": 505,
       "likes": 12,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.69,
+      "views_per_hour": 2.65,
       "average_view_percentage": 78.1,
       "average_view_duration_s": 20.0,
       "estimated_minutes_watched": 187.0,
@@ -9666,59 +9584,18 @@
       "scene_changes_before_5s": null,
       "title": "Randy Savage Pitches To A Kid In The WWF Ad That Aired During The 1994 MLB Strike",
       "published_at": "2026-12-08T14:00:25Z",
-      "age_hours": 89.2,
-      "views": 238,
+      "age_hours": 95.3,
+      "views": 243,
       "engaged_views": 104,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.67,
+      "views_per_hour": 2.55,
       "average_view_percentage": 75.3,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 32.0,
       "shares": 2,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "ldr7p7JSB8s",
-      "url": "https://youtube.com/shorts/ldr7p7JSB8s",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Adam Silver Announces Miami Will Host The 2028 All-Star Game \ud83d\udc40",
-      "published_at": "2026-12-02T15:00:25Z",
-      "age_hours": 232.2,
-      "views": 583,
-      "engaged_views": 202,
-      "likes": 5,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 2.51,
-      "average_view_percentage": 90.6,
-      "average_view_duration_s": 14.0,
-      "estimated_minutes_watched": 59.0,
-      "shares": 0,
       "subscribers_gained": 0
     },
     {
@@ -9748,18 +9625,59 @@
       "scene_changes_before_5s": null,
       "title": "Devon Levi Explains His Sand Ritual Inspired By Gladiator \ud83d\ude32",
       "published_at": "2026-11-18T18:00:38Z",
-      "age_hours": 565.2,
+      "age_hours": 571.3,
       "views": 1414,
       "engaged_views": 609,
       "likes": 26,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.5,
+      "views_per_hour": 2.48,
       "average_view_percentage": 90.3,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 191.0,
       "shares": 4,
+      "subscribers_gained": 0
+    },
+    {
+      "video_id": "ldr7p7JSB8s",
+      "url": "https://youtube.com/shorts/ldr7p7JSB8s",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Adam Silver Announces Miami Will Host The 2028 All-Star Game \ud83d\udc40",
+      "published_at": "2026-12-02T15:00:25Z",
+      "age_hours": 238.3,
+      "views": 583,
+      "engaged_views": 202,
+      "likes": 5,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 2.45,
+      "average_view_percentage": 90.6,
+      "average_view_duration_s": 14.0,
+      "estimated_minutes_watched": 59.0,
+      "shares": 0,
       "subscribers_gained": 0
     },
     {
@@ -9789,60 +9707,19 @@
       "scene_changes_before_5s": null,
       "title": "Cody Garbrandt Says He's Done After One Last UFC Fight",
       "published_at": "2026-12-01T03:00:22Z",
-      "age_hours": 268.2,
+      "age_hours": 274.3,
       "views": 658,
       "engaged_views": 352,
       "likes": 10,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.45,
+      "views_per_hour": 2.4,
       "average_view_percentage": 67.7,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 106.0,
       "shares": 0,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "hFnBzjdFUcA",
-      "url": "https://youtube.com/shorts/hFnBzjdFUcA",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Elly De La Cruz Shows Up To The MLB Awards With His Twin Brother",
-      "published_at": "2026-11-13T03:00:06Z",
-      "age_hours": 700.2,
-      "views": 1668,
-      "engaged_views": 216,
-      "likes": 19,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 2.38,
-      "average_view_percentage": 90.3,
-      "average_view_duration_s": 23.0,
-      "estimated_minutes_watched": 85.0,
-      "shares": 0,
-      "subscribers_gained": 1
     },
     {
       "video_id": "UXxa5PGkdrU",
@@ -9871,14 +9748,14 @@
       "scene_changes_before_5s": null,
       "title": "George Pickens Heads To The Locker Room With Two Seconds Still On The Clock",
       "published_at": "2026-11-27T21:00:26Z",
-      "age_hours": 346.2,
+      "age_hours": 352.3,
       "views": 817,
       "engaged_views": 416,
       "likes": 5,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.36,
+      "views_per_hour": 2.32,
       "average_view_percentage": 70.3,
       "average_view_duration_s": 18.0,
       "estimated_minutes_watched": 139.0,
@@ -9912,59 +9789,18 @@
       "scene_changes_before_5s": null,
       "title": "Luka Doncic Trash Talks Hawks Fans: \"You All Wish You Had Me\"",
       "published_at": "2026-11-14T15:00:37Z",
-      "age_hours": 664.2,
+      "age_hours": 670.3,
       "views": 1512,
       "engaged_views": 747,
       "likes": 16,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.28,
+      "views_per_hour": 2.26,
       "average_view_percentage": 83.3,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 232.0,
       "shares": 2,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "QTiVTWyCrTI",
-      "url": "https://youtube.com/shorts/QTiVTWyCrTI",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Fernando Mendoza Says Kirk Cousins Isn't Gone Forever, And Gets Emotional About Him",
-      "published_at": "2026-11-13T00:00:08Z",
-      "age_hours": 703.2,
-      "views": 1500,
-      "engaged_views": 285,
-      "likes": 19,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 2.13,
-      "average_view_percentage": 70.9,
-      "average_view_duration_s": 26.0,
-      "estimated_minutes_watched": 131.0,
-      "shares": 3,
       "subscribers_gained": 0
     },
     {
@@ -9994,14 +9830,14 @@
       "scene_changes_before_5s": null,
       "title": "Jordan Davis Was Near Tears On The Way To The Airport After Eagles Trade",
       "published_at": "2026-11-14T18:00:12Z",
-      "age_hours": 661.2,
+      "age_hours": 667.3,
       "views": 1368,
       "engaged_views": 643,
       "likes": 29,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.07,
+      "views_per_hour": 2.05,
       "average_view_percentage": 162.9,
       "average_view_duration_s": 30.0,
       "estimated_minutes_watched": 343.0,
@@ -10035,14 +9871,14 @@
       "scene_changes_before_5s": null,
       "title": "Luka Doncic Throws An Item At A Fan And Her Husband Fires Back",
       "published_at": "2026-11-28T18:00:04Z",
-      "age_hours": 325.2,
+      "age_hours": 331.3,
       "views": 656,
       "engaged_views": 318,
       "likes": 9,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 2.02,
+      "views_per_hour": 1.98,
       "average_view_percentage": 95.6,
       "average_view_duration_s": 27.0,
       "estimated_minutes_watched": 155.0,
@@ -10076,60 +9912,19 @@
       "scene_changes_before_5s": null,
       "title": "Nfl: Aidan Hutchinson Gets HURT Celebrating a Play",
       "published_at": "2026-11-17T21:00:34Z",
-      "age_hours": 586.2,
+      "age_hours": 592.3,
       "views": 1142,
       "engaged_views": 576,
       "likes": 16,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.95,
+      "views_per_hour": 1.93,
       "average_view_percentage": 92.5,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 148.0,
       "shares": 1,
       "subscribers_gained": 1
-    },
-    {
-      "video_id": "DLbXSqcPdN8",
-      "url": "https://youtube.com/shorts/DLbXSqcPdN8",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Red Sox Pitcher Payton Tolle Reads The Bruins Lineup And The Room Erupts",
-      "published_at": "2026-12-09T16:30:08Z",
-      "age_hours": 62.7,
-      "views": 121,
-      "engaged_views": 15,
-      "likes": 1,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 1.93,
-      "average_view_percentage": 120.6,
-      "average_view_duration_s": 21.0,
-      "estimated_minutes_watched": 5.0,
-      "shares": 0,
-      "subscribers_gained": 0
     },
     {
       "video_id": "CzhKU8Dmcug",
@@ -10158,14 +9953,14 @@
       "scene_changes_before_5s": null,
       "title": "Josh Hokit Looks Asleep On The Scale And The Commentators Can't Believe It",
       "published_at": "2026-11-15T21:00:01Z",
-      "age_hours": 634.2,
+      "age_hours": 640.3,
       "views": 1198,
       "engaged_views": 552,
       "likes": 19,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.89,
+      "views_per_hour": 1.87,
       "average_view_percentage": 66.6,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 181.0,
@@ -10199,19 +9994,55 @@
       "scene_changes_before_5s": null,
       "title": "Nfl: Kirk Cousins Holds Back Tears After Win, Thanks Lindsey Thiry",
       "published_at": "2026-11-17T03:00:10Z",
-      "age_hours": 604.2,
+      "age_hours": 610.3,
       "views": 1137,
       "engaged_views": 491,
       "likes": 20,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.88,
+      "views_per_hour": 1.86,
       "average_view_percentage": 73.2,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 137.0,
       "shares": 0,
       "subscribers_gained": 0
+    },
+    {
+      "video_id": "enXR7cadDCo",
+      "url": "https://youtube.com/shorts/enXR7cadDCo",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Kyle Farnsworth Charges Off The Bench And Tackles A Player After Carlos Guillen Is Hit",
+      "published_at": "2026-12-11T21:30:06Z",
+      "age_hours": 15.8,
+      "views": 29,
+      "engaged_views": 29,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 1.83
     },
     {
       "video_id": "xQXsIP1keYw",
@@ -10240,14 +10071,14 @@
       "scene_changes_before_5s": null,
       "title": "Shai Gilgeous-Alexander Fact-Checks A Reporter Live: \"That's A False Stat\"",
       "published_at": "2026-11-16T00:00:39Z",
-      "age_hours": 631.2,
+      "age_hours": 637.3,
       "views": 1151,
       "engaged_views": 592,
       "likes": 21,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.82,
+      "views_per_hour": 1.81,
       "average_view_percentage": 93.0,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 203.0,
@@ -10281,14 +10112,14 @@
       "scene_changes_before_5s": null,
       "title": "Cam Skattebo Reveals Why He Was Throwing Up On The Sideline",
       "published_at": "2026-11-15T18:00:23Z",
-      "age_hours": 637.2,
+      "age_hours": 643.3,
       "views": 1143,
       "engaged_views": 582,
       "likes": 16,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.79,
+      "views_per_hour": 1.78,
       "average_view_percentage": 94.0,
       "average_view_duration_s": 15.0,
       "estimated_minutes_watched": 153.0,
@@ -10296,8 +10127,8 @@
       "subscribers_gained": 0
     },
     {
-      "video_id": "TgizsBFlPbA",
-      "url": "https://youtube.com/shorts/TgizsBFlPbA",
+      "video_id": "DLbXSqcPdN8",
+      "url": "https://youtube.com/shorts/DLbXSqcPdN8",
       "catalog_id": null,
       "streamer": null,
       "series": null,
@@ -10320,19 +10151,19 @@
       "depictions": null,
       "words_first_10s": null,
       "scene_changes_before_5s": null,
-      "title": "Klay Thompson Passes Ray Allen And Admits He Was Shaking Before It",
-      "published_at": "2026-12-07T19:00:05Z",
-      "age_hours": 108.2,
-      "views": 192,
-      "engaged_views": 94,
-      "likes": 7,
+      "title": "Red Sox Pitcher Payton Tolle Reads The Bruins Lineup And The Room Erupts",
+      "published_at": "2026-12-09T16:30:08Z",
+      "age_hours": 68.8,
+      "views": 122,
+      "engaged_views": 15,
+      "likes": 1,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
       "views_per_hour": 1.77,
-      "average_view_percentage": 65.8,
-      "average_view_duration_s": 22.0,
-      "estimated_minutes_watched": 37.0,
+      "average_view_percentage": 120.6,
+      "average_view_duration_s": 21.0,
+      "estimated_minutes_watched": 5.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -10363,14 +10194,14 @@
       "scene_changes_before_5s": null,
       "title": "Marcus Smart Throws Punch, Gets Ejected Instantly",
       "published_at": "2026-11-17T18:00:36Z",
-      "age_hours": 589.2,
+      "age_hours": 595.3,
       "views": 1037,
       "engaged_views": 524,
       "likes": 10,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.76,
+      "views_per_hour": 1.74,
       "average_view_percentage": 81.2,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 125.0,
@@ -10404,17 +10235,58 @@
       "scene_changes_before_5s": null,
       "title": "A Georgia Fan Sneaks Into Georgia Tech's Press Conference And Trolls Everyone",
       "published_at": "2026-11-25T03:00:11Z",
-      "age_hours": 412.2,
+      "age_hours": 418.3,
       "views": 708,
       "engaged_views": 342,
       "likes": 3,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.72,
+      "views_per_hour": 1.69,
       "average_view_percentage": 72.2,
       "average_view_duration_s": 12.0,
       "estimated_minutes_watched": 81.0,
+      "shares": 0,
+      "subscribers_gained": 0
+    },
+    {
+      "video_id": "TgizsBFlPbA",
+      "url": "https://youtube.com/shorts/TgizsBFlPbA",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Klay Thompson Passes Ray Allen And Admits He Was Shaking Before It",
+      "published_at": "2026-12-07T19:00:05Z",
+      "age_hours": 114.3,
+      "views": 192,
+      "engaged_views": 94,
+      "likes": 7,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 1.68,
+      "average_view_percentage": 65.8,
+      "average_view_duration_s": 22.0,
+      "estimated_minutes_watched": 37.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -10445,14 +10317,14 @@
       "scene_changes_before_5s": null,
       "title": "Steve Kerr Says Jimmy Butler Was Mocking Him In That Coach Outfit And It Hurt",
       "published_at": "2026-11-15T03:00:37Z",
-      "age_hours": 652.2,
+      "age_hours": 658.3,
       "views": 1101,
       "engaged_views": 507,
       "likes": 10,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.69,
+      "views_per_hour": 1.67,
       "average_view_percentage": 79.4,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 154.0,
@@ -10486,14 +10358,14 @@
       "scene_changes_before_5s": null,
       "title": "Paul George Says A Fan Dropped The Ball Like He Was A Dog To Fetch",
       "published_at": "2026-11-15T15:00:29Z",
-      "age_hours": 640.2,
+      "age_hours": 646.3,
       "views": 1081,
       "engaged_views": 561,
       "likes": 15,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.69,
+      "views_per_hour": 1.67,
       "average_view_percentage": 81.2,
       "average_view_duration_s": 21.0,
       "estimated_minutes_watched": 206.0,
@@ -10527,14 +10399,14 @@
       "scene_changes_before_5s": null,
       "title": "Nba: Keyshawn Bryant Jumps OVER a Defender For This Insane Dunk",
       "published_at": "2026-11-17T00:00:15Z",
-      "age_hours": 607.2,
+      "age_hours": 613.3,
       "views": 1018,
       "engaged_views": 618,
       "likes": 45,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.68,
+      "views_per_hour": 1.66,
       "average_view_percentage": 71.5,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 146.0,
@@ -10568,14 +10440,14 @@
       "scene_changes_before_5s": null,
       "title": "Jameis Winston Yells \"Who Let The Dogs Out\" At The Line Of Scrimmage \ud83d\udc36",
       "published_at": "2026-11-16T03:00:00Z",
-      "age_hours": 628.2,
+      "age_hours": 634.3,
       "views": 1047,
       "engaged_views": 509,
       "likes": 18,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.67,
+      "views_per_hour": 1.65,
       "average_view_percentage": 83.5,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 125.0,
@@ -10609,14 +10481,14 @@
       "scene_changes_before_5s": null,
       "title": "Sarrah Strimel Bentley Gets Invited To Sing The Canadian Anthem And Nails It",
       "published_at": "2026-12-02T00:00:24Z",
-      "age_hours": 247.2,
-      "views": 408,
+      "age_hours": 253.3,
+      "views": 409,
       "engaged_views": 77,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.65,
+      "views_per_hour": 1.61,
       "average_view_percentage": 40.1,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 24.0,
@@ -10650,14 +10522,14 @@
       "scene_changes_before_5s": null,
       "title": "AJ Dybantsa: \"I've Been A Celtics Fan Since I Came Out The Womb\"",
       "published_at": "2026-11-26T15:00:09Z",
-      "age_hours": 376.2,
+      "age_hours": 382.3,
       "views": 610,
       "engaged_views": 302,
       "likes": 3,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.62,
+      "views_per_hour": 1.6,
       "average_view_percentage": 87.1,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 94.0,
@@ -10691,14 +10563,14 @@
       "scene_changes_before_5s": null,
       "title": "DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye",
       "published_at": "2026-11-27T00:00:37Z",
-      "age_hours": 367.2,
+      "age_hours": 373.3,
       "views": 546,
       "engaged_views": 281,
       "likes": 6,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.49,
+      "views_per_hour": 1.46,
       "average_view_percentage": 52.3,
       "average_view_duration_s": 20.0,
       "estimated_minutes_watched": 102.0,
@@ -10732,14 +10604,14 @@
       "scene_changes_before_5s": null,
       "title": "Teruaki Sato Gets A Warm Welcome In Chicago At The Bulls Game",
       "published_at": "2026-11-30T03:00:08Z",
-      "age_hours": 292.2,
+      "age_hours": 298.3,
       "views": 422,
       "engaged_views": 190,
       "likes": 5,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.44,
+      "views_per_hour": 1.41,
       "average_view_percentage": 67.1,
       "average_view_duration_s": 11.0,
       "estimated_minutes_watched": 42.0,
@@ -10773,14 +10645,14 @@
       "scene_changes_before_5s": null,
       "title": "Paul Mills Says There's No Such Thing As A 10 In Basketball Or Dating",
       "published_at": "2026-12-03T21:00:20Z",
-      "age_hours": 202.2,
-      "views": 281,
+      "age_hours": 208.3,
+      "views": 283,
       "engaged_views": 101,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.39,
+      "views_per_hour": 1.36,
       "average_view_percentage": 65.9,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 26.0,
@@ -10814,14 +10686,14 @@
       "scene_changes_before_5s": null,
       "title": "Jameis Winston Sings Who Let The Dogs Out To Make The Defense Jump",
       "published_at": "2026-11-14T21:00:15Z",
-      "age_hours": 658.2,
+      "age_hours": 664.3,
       "views": 860,
       "engaged_views": 371,
       "likes": 16,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.31,
+      "views_per_hour": 1.29,
       "average_view_percentage": 96.2,
       "average_view_duration_s": 15.0,
       "estimated_minutes_watched": 103.0,
@@ -10855,55 +10727,19 @@
       "scene_changes_before_5s": null,
       "title": "Malika Andrews Says Luka Doncic Invited Her Home And She Was So Bad \ud83d\ude2d",
       "published_at": "2026-12-02T18:00:37Z",
-      "age_hours": 229.2,
+      "age_hours": 235.3,
       "views": 288,
       "engaged_views": 74,
       "likes": 1,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.26,
+      "views_per_hour": 1.22,
       "average_view_percentage": 73.1,
       "average_view_duration_s": 20.0,
       "estimated_minutes_watched": 30.0,
       "shares": 0,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "enXR7cadDCo",
-      "url": "https://youtube.com/shorts/enXR7cadDCo",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Kyle Farnsworth Charges Off The Bench And Tackles A Player After Carlos Guillen Is Hit",
-      "published_at": "2026-12-11T21:30:06Z",
-      "age_hours": 9.7,
-      "views": 12,
-      "engaged_views": 12,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 1.24
     },
     {
       "video_id": "BkJicpCtvcs",
@@ -10932,14 +10768,14 @@
       "scene_changes_before_5s": null,
       "title": "Josh Hokit Says He Told Everyone What He'd Do If Gane Fouled Him",
       "published_at": "2026-11-26T21:00:30Z",
-      "age_hours": 370.2,
+      "age_hours": 376.3,
       "views": 445,
       "engaged_views": 237,
       "likes": 9,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.2,
+      "views_per_hour": 1.18,
       "average_view_percentage": 62.4,
       "average_view_duration_s": 13.0,
       "estimated_minutes_watched": 58.0,
@@ -10973,14 +10809,14 @@
       "scene_changes_before_5s": null,
       "title": "Jacob Misiorowski Opens A Pack From When He Was 4 And Knows Almost No One",
       "published_at": "2026-11-26T18:00:08Z",
-      "age_hours": 373.2,
+      "age_hours": 379.3,
       "views": 402,
       "engaged_views": 214,
       "likes": 6,
       "comments": 1,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.08,
+      "views_per_hour": 1.06,
       "average_view_percentage": 56.5,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 72.0,
@@ -11014,14 +10850,14 @@
       "scene_changes_before_5s": null,
       "title": "Jon Cooper Gifts Darren Pang A Mini Turkey Mid-Game And Pang Can't Handle It",
       "published_at": "2026-11-28T03:00:19Z",
-      "age_hours": 340.2,
+      "age_hours": 346.3,
       "views": 368,
       "engaged_views": 181,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.08,
+      "views_per_hour": 1.06,
       "average_view_percentage": 67.7,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 49.0,
@@ -11055,14 +10891,14 @@
       "scene_changes_before_5s": null,
       "title": "Blake Snell Says He's Done His Pitch To Get Tarik Skubal To The Dodgers",
       "published_at": "2026-11-25T15:00:21Z",
-      "age_hours": 400.2,
+      "age_hours": 406.3,
       "views": 407,
       "engaged_views": 245,
       "likes": 4,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.02,
+      "views_per_hour": 1.0,
       "average_view_percentage": 57.7,
       "average_view_duration_s": 12.0,
       "estimated_minutes_watched": 53.0,
@@ -11096,14 +10932,14 @@
       "scene_changes_before_5s": null,
       "title": "Nikishin Drops The Gloves With Kleven, Who Knocked Him Out Of The Playoffs",
       "published_at": "2026-11-29T15:00:18Z",
-      "age_hours": 304.2,
+      "age_hours": 310.3,
       "views": 307,
       "engaged_views": 133,
       "likes": 5,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 1.01,
+      "views_per_hour": 0.99,
       "average_view_percentage": 57.4,
       "average_view_duration_s": 24.0,
       "estimated_minutes_watched": 56.0,
@@ -11137,14 +10973,14 @@
       "scene_changes_before_5s": null,
       "title": "Jazz Chisholm Jr. Shows Off The Blue Jays Jersey For The First Time",
       "published_at": "2026-12-02T03:00:07Z",
-      "age_hours": 244.2,
+      "age_hours": 250.3,
       "views": 226,
       "engaged_views": 95,
       "likes": 1,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.93,
+      "views_per_hour": 0.9,
       "average_view_percentage": 52.4,
       "average_view_duration_s": 10.0,
       "estimated_minutes_watched": 20.0,
@@ -11178,96 +11014,19 @@
       "scene_changes_before_5s": null,
       "title": "Nba: Rick Carlisle Calls LeBron James a 'Walking AI Machine' \ud83e\udd16",
       "published_at": "2026-11-18T00:00:23Z",
-      "age_hours": 583.2,
+      "age_hours": 589.3,
       "views": 525,
       "engaged_views": 256,
       "likes": 5,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.9,
+      "views_per_hour": 0.89,
       "average_view_percentage": 60.0,
       "average_view_duration_s": 19.0,
       "estimated_minutes_watched": 88.0,
       "shares": 0,
       "subscribers_gained": 1
-    },
-    {
-      "video_id": "c7JaKFLmh8A",
-      "url": "https://youtube.com/shorts/c7JaKFLmh8A",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Anthony Davis Says Trae Young's Critics Would Stop If The Team Was Winning",
-      "published_at": "2026-12-08T19:00:17Z",
-      "age_hours": 84.2,
-      "views": 72,
-      "engaged_views": 36,
-      "likes": 1,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 0.86,
-      "average_view_percentage": 61.9,
-      "average_view_duration_s": 20.0,
-      "estimated_minutes_watched": 13.0,
-      "shares": 0,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "bKIX_8NXvDY",
-      "url": "https://youtube.com/shorts/bKIX_8NXvDY",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Penei Sewell Suffers: Penei Sewell Goes Down In Pain And It's A Scary Sight For The Lions",
-      "published_at": "2026-12-12T02:30:11Z",
-      "age_hours": 4.7,
-      "views": 4,
-      "engaged_views": 4,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.85
     },
     {
       "video_id": "mp3QxVAaI5Q",
@@ -11296,14 +11055,91 @@
       "scene_changes_before_5s": null,
       "title": "Caleb Williams Ignores The Check Down And Launches It Deep To Rome Odunze",
       "published_at": "2026-12-12T00:00:14Z",
-      "age_hours": 7.2,
-      "views": 6,
-      "engaged_views": 6,
+      "age_hours": 13.3,
+      "views": 11,
+      "engaged_views": 11,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
       "views_per_hour": 0.83
+    },
+    {
+      "video_id": "bKIX_8NXvDY",
+      "url": "https://youtube.com/shorts/bKIX_8NXvDY",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Penei Sewell Suffers: Penei Sewell Goes Down In Pain And It's A Scary Sight For The Lions",
+      "published_at": "2026-12-12T02:30:11Z",
+      "age_hours": 10.8,
+      "views": 9,
+      "engaged_views": 9,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.83
+    },
+    {
+      "video_id": "c7JaKFLmh8A",
+      "url": "https://youtube.com/shorts/c7JaKFLmh8A",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Anthony Davis Says Trae Young's Critics Would Stop If The Team Was Winning",
+      "published_at": "2026-12-08T19:00:17Z",
+      "age_hours": 90.3,
+      "views": 72,
+      "engaged_views": 36,
+      "likes": 1,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": true,
+      "views_per_hour": 0.8,
+      "average_view_percentage": 61.9,
+      "average_view_duration_s": 20.0,
+      "estimated_minutes_watched": 13.0,
+      "shares": 0,
+      "subscribers_gained": 0
     },
     {
       "video_id": "0uOL4T-uTLU",
@@ -11332,14 +11168,14 @@
       "scene_changes_before_5s": null,
       "title": "John Calipari: Tom Izzo Says He Got On His Knees And Begged His Team At Halftime",
       "published_at": "2026-11-29T18:00:21Z",
-      "age_hours": 301.2,
+      "age_hours": 307.3,
       "views": 218,
       "engaged_views": 109,
       "likes": 1,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.72,
+      "views_per_hour": 0.71,
       "average_view_percentage": 63.2,
       "average_view_duration_s": 20.0,
       "estimated_minutes_watched": 39.0,
@@ -11373,14 +11209,14 @@
       "scene_changes_before_5s": null,
       "title": "Nikita Kucherov Sits With His Arms Crossed As The Top Line Gets Benched",
       "published_at": "2026-11-27T03:00:11Z",
-      "age_hours": 364.2,
+      "age_hours": 370.3,
       "views": 235,
       "engaged_views": 108,
       "likes": 3,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.65,
+      "views_per_hour": 0.63,
       "average_view_percentage": 87.5,
       "average_view_duration_s": 17.0,
       "estimated_minutes_watched": 33.0,
@@ -11417,17 +11253,17 @@
       "scene_changes_before_5s": null,
       "title": "Morgan Rogers Faced Messi At 39 And Still Couldn't Believe It",
       "published_at": "2026-11-14T03:00:06Z",
-      "age_hours": 676.2,
+      "age_hours": 682.3,
       "views": 426,
-      "engaged_views": 216,
+      "engaged_views": 118,
       "likes": 8,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.63,
-      "average_view_percentage": 76.2,
+      "views_per_hour": 0.62,
+      "average_view_percentage": 75.5,
       "average_view_duration_s": 18.0,
-      "estimated_minutes_watched": 69.0,
+      "estimated_minutes_watched": 37.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -11458,58 +11294,17 @@
       "scene_changes_before_5s": null,
       "title": "Israel Adesanya Says He Never Considered Retiring, Then Told Eugene Bareman 'I'm Done'",
       "published_at": "2026-12-03T15:00:36Z",
-      "age_hours": 208.2,
+      "age_hours": 214.3,
       "views": 127,
       "engaged_views": 41,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.61,
+      "views_per_hour": 0.59,
       "average_view_percentage": 67.8,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 11.0,
-      "shares": 0,
-      "subscribers_gained": 0
-    },
-    {
-      "video_id": "bCP7iRqURxU",
-      "url": "https://youtube.com/shorts/bCP7iRqURxU",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Steph Curry Tells Nick Young And Gilbert Arenas To Keep Ayesha's Name Out Their Mouths",
-      "published_at": "2026-11-13T15:00:31Z",
-      "age_hours": 688.2,
-      "views": 399,
-      "engaged_views": 185,
-      "likes": 5,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": true,
-      "views_per_hour": 0.58,
-      "average_view_percentage": 72.7,
-      "average_view_duration_s": 29.0,
-      "estimated_minutes_watched": 93.0,
       "shares": 0,
       "subscribers_gained": 0
     },
@@ -11540,14 +11335,14 @@
       "scene_changes_before_5s": null,
       "title": "Tyler Herro Says He Hasn't Talked To Bam: \"I'm Not Sure\"",
       "published_at": "2026-11-26T00:00:27Z",
-      "age_hours": 391.2,
+      "age_hours": 397.3,
       "views": 224,
       "engaged_views": 109,
       "likes": 3,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.57,
+      "views_per_hour": 0.56,
       "average_view_percentage": 116.2,
       "average_view_duration_s": 27.0,
       "estimated_minutes_watched": 76.0,
@@ -11581,19 +11376,55 @@
       "scene_changes_before_5s": null,
       "title": "Tyler Shough Tells Rookie Barion Brown How To Bounce Back After His Fumble",
       "published_at": "2026-11-14T00:00:31Z",
-      "age_hours": 679.2,
+      "age_hours": 685.3,
       "views": 369,
-      "engaged_views": 165,
+      "engaged_views": 66,
       "likes": 5,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
       "views_per_hour": 0.54,
-      "average_view_percentage": 67.6,
-      "average_view_duration_s": 25.0,
-      "estimated_minutes_watched": 73.0,
+      "average_view_percentage": 67.3,
+      "average_view_duration_s": 24.0,
+      "estimated_minutes_watched": 29.0,
       "shares": 1,
       "subscribers_gained": 0
+    },
+    {
+      "video_id": "K2ZTe8nov58",
+      "url": "https://youtube.com/shorts/K2ZTe8nov58",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Luka Doncic Starts Complaining To The Refs, Then Sees The Rebound Come Right Back",
+      "published_at": "2026-12-11T00:00:04Z",
+      "age_hours": 37.3,
+      "views": 19,
+      "engaged_views": 19,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.51
     },
     {
       "video_id": "zHpC7BYzoyo",
@@ -11622,14 +11453,14 @@
       "scene_changes_before_5s": null,
       "title": "Wayne Rooney Gets Told How Bad Man United's Month Really Went",
       "published_at": "2026-12-09T14:00:35Z",
-      "age_hours": 65.2,
+      "age_hours": 71.3,
       "views": 35,
       "engaged_views": 11,
       "likes": 1,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.54,
+      "views_per_hour": 0.49,
       "average_view_percentage": 96.9,
       "average_view_duration_s": 16.0,
       "estimated_minutes_watched": 3.0,
@@ -11664,86 +11495,14 @@
       "scene_changes_before_5s": null,
       "title": "Al Michaels' Announcer Jinx Hits Right After Praising McManus",
       "published_at": "2026-12-10T14:00:19Z",
-      "age_hours": 41.2,
+      "age_hours": 47.3,
       "views": 22,
       "engaged_views": 22,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.53
-    },
-    {
-      "video_id": "K2ZTe8nov58",
-      "url": "https://youtube.com/shorts/K2ZTe8nov58",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Luka Doncic Starts Complaining To The Refs, Then Sees The Rebound Come Right Back",
-      "published_at": "2026-12-11T00:00:04Z",
-      "age_hours": 31.2,
-      "views": 15,
-      "engaged_views": 15,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.48
-    },
-    {
-      "video_id": "j-f2F4GAh1Y",
-      "url": "https://youtube.com/shorts/j-f2F4GAh1Y",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Justin Tucker'S: Justin Tucker Misses Wide Right In His Chiefs Debut With The Lead On The Line",
-      "published_at": "2026-12-10T16:30:14Z",
-      "age_hours": 38.7,
-      "views": 18,
-      "engaged_views": 18,
-      "likes": 1,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.47
+      "views_per_hour": 0.46
     },
     {
       "video_id": "mGMfUgDfU58",
@@ -11772,14 +11531,50 @@
       "scene_changes_before_5s": null,
       "title": "Blake Griffin Saw Wembanyama Highlights And Called His Agent",
       "published_at": "2026-12-11T16:30:20Z",
-      "age_hours": 14.7,
-      "views": 6,
-      "engaged_views": 6,
+      "age_hours": 20.8,
+      "views": 9,
+      "engaged_views": 9,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.41
+      "views_per_hour": 0.43
+    },
+    {
+      "video_id": "j-f2F4GAh1Y",
+      "url": "https://youtube.com/shorts/j-f2F4GAh1Y",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Justin Tucker'S: Justin Tucker Misses Wide Right In His Chiefs Debut With The Lead On The Line",
+      "published_at": "2026-12-10T16:30:14Z",
+      "age_hours": 44.8,
+      "views": 18,
+      "engaged_views": 18,
+      "likes": 1,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.4
     },
     {
       "video_id": "JRfbu7PEhr0",
@@ -11811,14 +11606,14 @@
       "scene_changes_before_5s": null,
       "title": "Team Venezuela Waited Years For This WBC Title, Then Dedicated It To Home",
       "published_at": "2026-11-16T18:00:35Z",
-      "age_hours": 613.2,
+      "age_hours": 619.3,
       "views": 231,
       "engaged_views": 129,
       "likes": 8,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.38,
+      "views_per_hour": 0.37,
       "average_view_percentage": 39.4,
       "average_view_duration_s": 14.0,
       "estimated_minutes_watched": 34.0,
@@ -11852,55 +11647,19 @@
       "scene_changes_before_5s": null,
       "title": "John Calipari Steps In To Shoo Pigeons Off The Court Mid-Game",
       "published_at": "2026-11-16T21:00:31Z",
-      "age_hours": 610.2,
+      "age_hours": 616.3,
       "views": 230,
       "engaged_views": 135,
       "likes": 2,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": true,
-      "views_per_hour": 0.38,
+      "views_per_hour": 0.37,
       "average_view_percentage": 38.5,
       "average_view_duration_s": 15.0,
       "estimated_minutes_watched": 38.0,
       "shares": 2,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "we2sHO-lXOk",
-      "url": "https://youtube.com/shorts/we2sHO-lXOk",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Amir Garrett Throws Live BP At His Wife During The Lockout And It Gets Wild",
-      "published_at": "2026-12-11T19:00:02Z",
-      "age_hours": 12.2,
-      "views": 4,
-      "engaged_views": 4,
-      "likes": 0,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.33
     },
     {
       "video_id": "dlUeUkZiIiw",
@@ -11929,7 +11688,7 @@
       "scene_changes_before_5s": null,
       "title": "Vancouver Canucks Celebrate First Win in 8 Games After On\u2011Ice Fight",
       "published_at": "2026-11-18T15:00:37Z",
-      "age_hours": 568.2,
+      "age_hours": 574.3,
       "views": 183,
       "engaged_views": 64,
       "likes": 2,
@@ -11970,7 +11729,7 @@
       "scene_changes_before_5s": null,
       "title": "Lauren Shehadi Tells Sarah Langs \"You Are Light\" At The MLB Awards",
       "published_at": "2026-11-16T15:00:17Z",
-      "age_hours": 616.2,
+      "age_hours": 622.3,
       "views": 194,
       "engaged_views": 76,
       "likes": 1,
@@ -11983,6 +11742,42 @@
       "estimated_minutes_watched": 18.0,
       "shares": 0,
       "subscribers_gained": 0
+    },
+    {
+      "video_id": "we2sHO-lXOk",
+      "url": "https://youtube.com/shorts/we2sHO-lXOk",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Amir Garrett Throws Live BP At His Wife During The Lockout And It Gets Wild",
+      "published_at": "2026-12-11T19:00:02Z",
+      "age_hours": 18.3,
+      "views": 4,
+      "engaged_views": 4,
+      "likes": 0,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.22
     },
     {
       "video_id": "wwlTrNzXXNw",
@@ -12014,7 +11809,7 @@
       "scene_changes_before_5s": null,
       "title": "Dirk Nowitzki Looked At Jalen Brunson And Thought 'This Isn't Gonna Work'",
       "published_at": "2026-11-15T00:00:26Z",
-      "age_hours": 655.2,
+      "age_hours": 661.3,
       "views": 133,
       "engaged_views": 51,
       "likes": 1,
@@ -12027,42 +11822,6 @@
       "estimated_minutes_watched": 23.0,
       "shares": 0,
       "subscribers_gained": 0
-    },
-    {
-      "video_id": "PajYZ3dPYRA",
-      "url": "https://youtube.com/shorts/PajYZ3dPYRA",
-      "catalog_id": null,
-      "streamer": null,
-      "series": null,
-      "format": "sports_moment",
-      "songs": [],
-      "blocked_in": [],
-      "experiment_arm": null,
-      "actual_structure": null,
-      "hook": null,
-      "source_views": null,
-      "banger": null,
-      "story_structure": null,
-      "narrative_score": null,
-      "revision_count": null,
-      "used_vod_expansion": null,
-      "n_beats": null,
-      "duration_s": null,
-      "topic_category": null,
-      "ending_type": null,
-      "depictions": null,
-      "words_first_10s": null,
-      "scene_changes_before_5s": null,
-      "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
-      "published_at": "2026-12-10T19:00:19Z",
-      "age_hours": 36.2,
-      "views": 7,
-      "engaged_views": 7,
-      "likes": 1,
-      "comments": 0,
-      "is_public": true,
-      "usable_for_retention": false,
-      "views_per_hour": 0.19
     },
     {
       "video_id": "AlTy2Zlpaoo",
@@ -12091,9 +11850,9 @@
       "scene_changes_before_5s": null,
       "title": "Joe Burrow Hears Chris Jones Called Him 'Burrowhead' And Says 'We Brought That One",
       "published_at": "2026-12-10T21:30:35Z",
-      "age_hours": 33.7,
-      "views": 6,
-      "engaged_views": 6,
+      "age_hours": 39.8,
+      "views": 7,
+      "engaged_views": 7,
       "likes": 0,
       "comments": 0,
       "is_public": true,
@@ -12127,7 +11886,7 @@
       "scene_changes_before_5s": null,
       "title": "Connor McDavid Says Hockey Night In Canada Will Always Be Special",
       "published_at": "2026-11-17T15:00:11Z",
-      "age_hours": 592.2,
+      "age_hours": 598.3,
       "views": 103,
       "engaged_views": 53,
       "likes": 2,
@@ -12140,6 +11899,42 @@
       "estimated_minutes_watched": 17.0,
       "shares": 1,
       "subscribers_gained": 0
+    },
+    {
+      "video_id": "PajYZ3dPYRA",
+      "url": "https://youtube.com/shorts/PajYZ3dPYRA",
+      "catalog_id": null,
+      "streamer": null,
+      "series": null,
+      "format": "sports_moment",
+      "songs": [],
+      "blocked_in": [],
+      "experiment_arm": null,
+      "actual_structure": null,
+      "hook": null,
+      "source_views": null,
+      "banger": null,
+      "story_structure": null,
+      "narrative_score": null,
+      "revision_count": null,
+      "used_vod_expansion": null,
+      "n_beats": null,
+      "duration_s": null,
+      "topic_category": null,
+      "ending_type": null,
+      "depictions": null,
+      "words_first_10s": null,
+      "scene_changes_before_5s": null,
+      "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
+      "published_at": "2026-12-10T19:00:19Z",
+      "age_hours": 42.3,
+      "views": 7,
+      "engaged_views": 7,
+      "likes": 1,
+      "comments": 0,
+      "is_public": true,
+      "usable_for_retention": false,
+      "views_per_hour": 0.17
     },
     {
       "video_id": "dtXDWf3Tdy0",
@@ -12168,7 +11963,7 @@
       "scene_changes_before_5s": null,
       "title": "Dawson Mercer Scores Against Former Team After Long Shot",
       "published_at": "2026-11-18T03:00:11Z",
-      "age_hours": 580.2,
+      "age_hours": 586.3,
       "views": 86,
       "engaged_views": 37,
       "likes": 2,
@@ -12209,14 +12004,14 @@
       "scene_changes_before_5s": null,
       "title": "Victor Wembanyama Has Every NBA Coach Stumped, Says Grizzlies' Lisalo",
       "published_at": "2026-12-10T02:30:30Z",
-      "age_hours": 52.7,
+      "age_hours": 58.8,
       "views": 7,
       "engaged_views": 1,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.13,
+      "views_per_hour": 0.12,
       "average_view_percentage": 110.0,
       "average_view_duration_s": 26.0,
       "estimated_minutes_watched": 0.0,
@@ -12251,14 +12046,14 @@
       "scene_changes_before_5s": null,
       "title": "Dejounte Murray Says Rumors Of A Bad Character Hurt His Whole Family",
       "published_at": "2026-12-11T14:00:17Z",
-      "age_hours": 17.2,
+      "age_hours": 23.3,
       "views": 2,
       "engaged_views": 2,
       "likes": 0,
       "comments": 0,
       "is_public": true,
       "usable_for_retention": false,
-      "views_per_hour": 0.12
+      "views_per_hour": 0.09
     },
     {
       "video_id": "0rIHOA9I4Ks",
@@ -12287,7 +12082,7 @@
       "scene_changes_before_5s": null,
       "title": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him",
       "published_at": "2026-11-30T18:00:29Z",
-      "age_hours": 277.2,
+      "age_hours": 283.3,
       "views": 12,
       "engaged_views": 4,
       "likes": 0,
@@ -12303,46 +12098,87 @@
       "retention_insufficient_data": true
     }
   ],
-  "pending_videos": [],
+  "pending_videos": [
+    {
+      "video_id": "FrGz9OAXWbo",
+      "url": "https://youtube.com/shorts/FrGz9OAXWbo",
+      "streamer": null,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-12T14:00:00Z",
+      "experiment_arm": null
+    },
+    {
+      "video_id": "-VpuhzqQ1o0",
+      "url": "https://youtube.com/shorts/-VpuhzqQ1o0",
+      "streamer": null,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-12T16:30:00Z",
+      "experiment_arm": null
+    },
+    {
+      "video_id": "l3q-rTdkiP0",
+      "url": "https://youtube.com/shorts/l3q-rTdkiP0",
+      "streamer": null,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-12T19:00:00Z",
+      "experiment_arm": null
+    },
+    {
+      "video_id": "zfshBfESl8I",
+      "url": "https://youtube.com/shorts/zfshBfESl8I",
+      "streamer": null,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-12T21:30:00Z",
+      "experiment_arm": null
+    },
+    {
+      "video_id": "PD0KUyUgz_w",
+      "url": "https://youtube.com/shorts/PD0KUyUgz_w",
+      "streamer": null,
+      "privacy_status": "private",
+      "scheduled_publish_at": "2026-12-13T00:00:00Z",
+      "experiment_arm": null
+    }
+  ],
   "summary": {
-    "total_videos": 117,
-    "total_views": 211602,
-    "avg_views_per_video": 1808.6,
-    "median_views_per_hour": 2.13,
+    "total_videos": 112,
+    "total_views": 203473,
+    "avg_views_per_video": 1816.7,
+    "median_views_per_hour": 2.05,
     "top_5_by_vph": [
       {
         "title": "Paul Skenes Says MLB Players Are Fighting The Lockout For The 11-Year-Olds Of Tomorrow",
-        "views_per_hour": 262.36,
-        "views": 47274,
-        "age_hours": 180.2,
+        "views_per_hour": 253.91,
+        "views": 47306,
+        "age_hours": 186.3,
         "url": "https://youtube.com/shorts/O0W1NutleO4"
       },
       {
         "title": "Tony Gonzalez Calls Out Aaron Rodgers On Live TV After What He Did To His Teammates",
-        "views_per_hour": 97.82,
-        "views": 26528,
-        "age_hours": 271.2,
+        "views_per_hour": 95.67,
+        "views": 26530,
+        "age_hours": 277.3,
         "url": "https://youtube.com/shorts/gUh914MGl5U"
       },
       {
-        "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
-        "views_per_hour": 76.03,
-        "views": 8606,
-        "age_hours": 113.2,
-        "url": "https://youtube.com/shorts/1WpMjSkBbNM"
-      },
-      {
         "title": "Kyle Juszczyk Reveals What Emmanwori Said About His Wife",
-        "views_per_hour": 75.58,
+        "views_per_hour": 73.96,
         "views": 21176,
-        "age_hours": 280.2,
+        "age_hours": 286.3,
         "url": "https://youtube.com/shorts/WGzjTh7BhAo"
       },
       {
+        "title": "Tom Brady Fires Back At FOX Crew After They Play His Game-Winning Field Goal Moans",
+        "views_per_hour": 72.26,
+        "views": 8622,
+        "age_hours": 119.3,
+        "url": "https://youtube.com/shorts/1WpMjSkBbNM"
+      },
+      {
         "title": "Dusty Baker And Tony La Russa Have A \"Friendly\" Chat That Looks Anything But",
-        "views_per_hour": 28.14,
+        "views_per_hour": 26.6,
         "views": 2974,
-        "age_hours": 105.7,
+        "age_hours": 111.8,
         "url": "https://youtube.com/shorts/lX_ddwprUdI"
       }
     ],
@@ -12351,46 +12187,46 @@
         "title": "Dricus Du Plessis Says Josh Hokit Won Him Over After Doubting Him",
         "views_per_hour": 0.04,
         "views": 12,
-        "age_hours": 277.2,
+        "age_hours": 283.3,
         "url": "https://youtube.com/shorts/0rIHOA9I4Ks"
       },
       {
         "title": "Dejounte Murray Says Rumors Of A Bad Character Hurt His Whole Family",
-        "views_per_hour": 0.12,
+        "views_per_hour": 0.09,
         "views": 2,
-        "age_hours": 17.2,
+        "age_hours": 23.3,
         "url": "https://youtube.com/shorts/8ARdgULpqGo"
       },
       {
         "title": "Victor Wembanyama Has Every NBA Coach Stumped, Says Grizzlies' Lisalo",
-        "views_per_hour": 0.13,
+        "views_per_hour": 0.12,
         "views": 7,
-        "age_hours": 52.7,
+        "age_hours": 58.8,
         "url": "https://youtube.com/shorts/hJTlJs7oOmc"
       },
       {
         "title": "Dawson Mercer Scores Against Former Team After Long Shot",
         "views_per_hour": 0.15,
         "views": 86,
-        "age_hours": 580.2,
+        "age_hours": 586.3,
         "url": "https://youtube.com/shorts/dtXDWf3Tdy0"
       },
       {
-        "title": "Connor McDavid Says Hockey Night In Canada Will Always Be Special",
+        "title": "Shedeur Sanders High-Steps On The Run And The Booth Thinks Of Deion",
         "views_per_hour": 0.17,
-        "views": 103,
-        "age_hours": 592.2,
-        "url": "https://youtube.com/shorts/ag6JoWGgzxo"
+        "views": 7,
+        "age_hours": 42.3,
+        "url": "https://youtube.com/shorts/PajYZ3dPYRA"
       }
     ],
     "opening": {
-      "median_early_retention": 0.817,
+      "median_early_retention": 0.81,
       "videos_with_curve": 15,
       "worst": 0.71,
       "best": 0.887
     },
-    "videos_with_retention": 103,
-    "avg_view_percentage": 76.5,
+    "videos_with_retention": 98,
+    "avg_view_percentage": 76.2,
     "top_5_by_retention": [
       {
         "title": "Josh Allen Can't Believe What Tyler Bass Just Pulled Off On Thanksgiving",
@@ -12410,7 +12246,7 @@
         "title": "Red Sox Pitcher Payton Tolle Reads The Bruins Lineup And The Room Erupts",
         "average_view_percentage": 120.6,
         "average_view_duration_s": 21.0,
-        "views": 121,
+        "views": 122,
         "url": "https://youtube.com/shorts/DLbXSqcPdN8"
       },
       {
@@ -12454,7 +12290,7 @@
         "title": "Sarrah Strimel Bentley Gets Invited To Sing The Canadian Anthem And Nails It",
         "average_view_percentage": 40.1,
         "average_view_duration_s": 13.0,
-        "views": 408,
+        "views": 409,
         "url": "https://youtube.com/shorts/0EHF2Y0566U"
       },
       {
@@ -12485,21 +12321,21 @@
       "n_mature_total": 0,
       "enough_data": false
     },
-    "pending_scheduled": 0,
+    "pending_scheduled": 5,
     "format_coverage": {
-      "with_format": 117,
-      "total": 117,
+      "with_format": 112,
+      "total": 112,
       "fraction": 1.0
     }
   },
   "traffic_sources": {
-    "SHORTS": 156270,
-    "SUBSCRIBER": 35202,
-    "YT_SEARCH": 15230,
-    "YT_OTHER_PAGE": 1598,
-    "EXT_URL": 455,
-    "YT_CHANNEL": 330,
-    "HASHTAGS": 192,
+    "SHORTS": 153174,
+    "SUBSCRIBER": 35198,
+    "YT_SEARCH": 14629,
+    "YT_OTHER_PAGE": 1560,
+    "EXT_URL": 446,
+    "YT_CHANNEL": 327,
+    "HASHTAGS": 186,
     "PLAYLIST": 35,
     "NO_LINK_OTHER": 32,
     "NOTIFICATION": 26,
@@ -12517,7 +12353,7 @@
     },
     {
       "term": "unai emery please",
-      "views": 150
+      "views": 144
     },
     {
       "term": "paul skenes",
@@ -12576,10 +12412,6 @@
       "views": 44
     },
     {
-      "term": "mario ferraro",
-      "views": 42
-    },
-    {
       "term": "charles barkley kash patel",
       "views": 41
     },
@@ -12596,15 +12428,19 @@
       "views": 40
     },
     {
-      "term": "unai emery hablando ingles",
-      "views": 40
-    },
-    {
       "term": "orlando magic",
       "views": 39
     },
     {
+      "term": "unai emery hablando ingles",
+      "views": 39
+    },
+    {
       "term": "devon levi interview",
+      "views": 36
+    },
+    {
+      "term": "mario ferraro",
       "views": 36
     }
   ]
