@@ -176,8 +176,8 @@
   "why": "too short: the post runs 11.4s (< 15s)"
  },
  "https://www.reddit.com/r/MMA/comments/1yho9uz/dricus_du_plessis_says_even_a_10fight_losing": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: Clean, on-topic Dricus interview clip with the right people and readable text, but it is all talk, and it seems to end mid-s"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The cut ends on 'ONE OF THE' under a pasted photo card, so the promised '10-fight losing streak' line is never heard, and th"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -954,6 +954,10 @@
  "https://www.reddit.com/r/soccer/comments/1yg9mqd/okan_buruk_fallon_dfloor_vs_aek_athens": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ygcq3d/enzo_fern\u00e1ndez_says_he_wont_celebrate_if_he": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/soccer/comments/1ygnle9/cristiano_ronaldos_reaction_after_his_teammate": {
   "n": 2,
