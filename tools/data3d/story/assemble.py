@@ -112,11 +112,17 @@ for i, w in enumerate(hw):
     txt = " ".join(("{\\c&H00D7FF&}" + x + "{\\c&HFFFFFF&}") if j == i else x for j, x in enumerate(hw))
     ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Hook,,0,0,0,,{txt}")
 # every other line: chunks of up to three words, timed by their length
+_k = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+_HOOKW = {_k(w) for w in (HOOK_TEXT or "").split()}
 for (a0, a1), line in list(zip(win, lines))[0 if HOOK_TEXT else 1:]:
     ws = line.split(); chunks = [ws[i:i + 3] for i in range(0, len(ws), 3)]
     s0, s1 = spoken(a0, a1); speak = s1 - s0; tot = sum(syl(w) for c in chunks for w in c); acc = 0
     for c in chunks:
         a = s0 + speak * acc / tot; acc += sum(syl(w) for w in c); b = s0 + speak * acc / tot
+        # the hook title is on screen through the first line: a caption chunk that only repeats its words is the same
+        # words stacked twice over him (judge 2026-12-11, jellyfish: "the title ... and the caption 'JELLYFISH SHUT
+        # DOWN' are stacked over Data, the same words twice")
+        if HOOK_TEXT and (a0, a1) == win[0] and all(_k(w) in _HOOKW for w in c): continue
         ass.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{' '.join(c).upper()}")
 (work / "caps.ass").write_text("\n".join(ass) + "\n")
 # atadenoise: a temporal average that follows motion, the last guard against frame-to-frame grain ("the Dr. Katz

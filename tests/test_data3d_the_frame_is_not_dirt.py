@@ -70,3 +70,9 @@ def test_a_lens_looking_at_the_ground_fails_and_one_on_him_passes():
     level = aim((0, -3, 0.6), (0, 6, 1.2))     # low, on the wall
     assert down > floor.FLOOR_MAX > level
     assert not floor.check([down] * 3) and floor.check([level] * 3)
+
+
+def test_the_first_caption_does_not_repeat_the_hook_title():
+    src = (ROOT / "tools" / "data3d" / "story" / "assemble.py").read_text()
+    assert "all(_k(w) in _HOOKW for w in c): continue" in src, \
+        "jellyfish 2026-12-11: the title and the caption 'JELLYFISH SHUT DOWN' stacked over Data, the same words twice"

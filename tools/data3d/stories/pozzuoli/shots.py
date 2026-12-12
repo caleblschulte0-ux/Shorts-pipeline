@@ -232,7 +232,7 @@ def shot1():
     the water, streaming, with two boats on it, and the near one keels over toward him"""
     s = D.Shot(globals(), "pozzuoli_dry_harbour_boats_in_grass")
     s.sky("day", sun_az=60)
-    s.hero(u=0.62, height=0.22, face_v=0.6, cam_h=1.15, yaw=-30)
+    s.hero(u=0.6, height=0.22, face_v=0.47, cam_h=1.0, yaw=-30)
     rt, fh, yc = basis(s)
     c0 = rt * -0.7 + fh * 0.95; c0.z = 0.0                # the slab is under HIM: he stands on the seabed, ankle-deep
     hole = lambda x, y, m=0.0: abs(x - c0.x) < 2.45 + m and abs(y - c0.y) < 1.65 + m
@@ -274,8 +274,8 @@ def shot1():
     wg = tussocks(180, (c0.x - 2.2, c0.x + 2.2, c0.y - 1.4, c0.y + 1.4), lambda x, y: 0.0, avoid=onme, seed=8, tint="#5E7A3A", size=(0.1, 0.26), name="seabed weed")
     _P(wg, sl)
     # the slab's own boats: the near one sits on its edge and keels over toward him as the ground lifts it
-    bA = fishing_boat("lifted boat near", Vector((0, 0, 0.02)) + rt * -1.05 + fh * 0.55, yc + RAD(78), col="#2A5C9A", seed=21); _P(bA, sl)
-    bA.location = tuple(Vector((0, 0, 0.02)) + rt * -1.05 + fh * 0.55)
+    bA = fishing_boat("lifted boat near", Vector((0, 0, 0.02)) + rt * -0.8 + fh * 0.6, yc + RAD(78), col="#2A5C9A", seed=21); _P(bA, sl)
+    bA.location = tuple(Vector((0, 0, 0.02)) + rt * -0.8 + fh * 0.6)
     bB = fishing_boat("lifted boat far", Vector((c0.x - 1.0, c0.y + 0.3, 0.02)), yc + RAD(-20), col="#C88A2A", seed=22); _P(bB, sl)
     bB.location = (c0.x - 1.0, c0.y + 0.3, 0.02)
     # the old quay wall behind the slab does NOT move: the sea's old line is painted bright along it at the water,
@@ -327,7 +327,7 @@ def shot2():
     tag at the bottom reads 4.5 FT"""
     s = D.Shot(globals(), "old_port_quay_wall_tide_line")
     s.sky("noon", sun_az=-35)
-    s.hero(u=0.68, height=0.22, face_v=0.66, cam_h=1.4, yaw=-52)
+    s.hero(u=0.68, height=0.22, face_v=0.6, cam_h=1.0, yaw=-52)
     rt, fh, yc = basis(s)
     QH = 1.35                                                        # today's water is this far under the quay top
     # the wall's face turns toward the lens on his left, so the drop to the water is seen
@@ -430,9 +430,9 @@ def shot2():
     K.text("tide gauge 2005", "2005", tuple(q), 0.12, (math.pi / 2, 0, zrot), gm)
     hl = K.box("tide gauge rise band", tuple(Q(E + 0.016, 0.0) + e * gb + Vector((0, 0, (zt + zw) / 2))), (0.006, 0.2, zt - zw - 0.02), _mat("gauge rise yellow", "#FFD21A", rough=0.4, emit=0.5), bev=0.0)
     hl.rotation_euler = (0, 0, yb)
-    q = Q(E + 0.024, 0.0) + e * (gb - 0.42); q.z = (zt + zw) / 2
+    q = Q(E + 0.024, 0.0) + e * (gb + 0.42); q.z = (zt + zw) / 2
     big = K.text("tide gauge 4.5 FT", "4.5 FT", tuple(q), 0.2, (math.pi / 2, 0, zrot), _mat("gauge paint black", "#101010", rough=0.4))
-    pl_ = K.box("tide gauge label plate", tuple(Q(E + 0.016, 0.0) + e * (gb - 0.42) + Vector((0, 0, (zt + zw) / 2 + 0.07))), (0.006, 0.78, 0.3), _mat("gauge rise yellow", "#FFD21A", rough=0.4, emit=0.5), bev=0.0)
+    pl_ = K.box("tide gauge label plate", tuple(Q(E + 0.016, 0.0) + e * (gb + 0.42) + Vector((0, 0, (zt + zw) / 2 + 0.07))), (0.006, 0.78, 0.3), _mat("gauge rise yellow", "#FFD21A", rough=0.4, emit=0.5), bev=0.0)
     pl_.rotation_euler = (0, 0, yb); s.appear(pl_, 0.0, show=False); s.appear(pl_, T1 + 0.02)
     s.appear(hl, 0.0, show=False); s.appear(hl, T1 + 0.02); s.appear(big, 0.0, show=False); s.appear(big, T1 + 0.02)
     _key(wt, "location", [(0.0, x0), (T0, x0), (T1, Vector((x0.x, x0.y, zb))), (0.74, Vector((x0.x, x0.y, zb + 0.04))), (1.0, Vector((x0.x, x0.y, zb + 0.03)))], s)
@@ -462,7 +462,7 @@ def shot3():
     lid of rock with the town on it bulges up into a dome beside him as he turns to it, steam jetting from its vents"""
     s = D.Shot(globals(), "volcano_cutaway_steam_valve_chamber")
     s.sky("dusk", sun_az=150)
-    s.hero(u=0.2, height=0.15, face_v=0.74, cam_h=0.12, yaw=36)
+    s.hero(u=0.3, height=0.15, face_v=0.62, cam_h=0.12, yaw=36)
     rt, fh, yc = basis(s)
     CF = -0.3                                            # the cut face: everything nearer the lens than this is gone
     W0, W1 = -3.0, 6.0                                   # its extent across the frame (along rt)
@@ -573,7 +573,7 @@ def shot4():
     and a family bursts out of a doorway down the lane and runs past him toward the lens"""
     s = D.Shot(globals(), "cracking_lane_of_painted_houses")
     s.sky("dusk", sun_az=-120)
-    s.hero(u=0.66, height=0.27, face_v=0.5, cam_h=1.0, yaw=-8)
+    s.hero(u=0.66, height=0.27, face_v=0.5, cam_h=0.7, yaw=-8)
     rt, fh, yc = basis(s)
     XL, XR = -0.8, 1.5                                   # the house fronts left and right
     pav = FX.ph_mat("brick_floor", scale=0.7, tint="#C4BEB2", name="lane basalt paving", bump=1.2)
@@ -693,7 +693,7 @@ def shot5():
     ground past a post with the old ground line painted on it; Data carries their suitcase out toward their tent"""
     s = D.Shot(globals(), "red_zone_park_tents_at_night")
     s.sky("dusk", sun_az=40)
-    s.hero(u=0.68, height=0.28, face_v=0.56, cam_h=1.2, yaw=-30)
+    s.hero(u=0.66, height=0.28, face_v=0.56, cam_h=0.5, yaw=-30)
     rt, fh, yc = basis(s)
     gz = lambda x, y: 0.03 * FX.fbm(x * 0.5, y * 0.5, 2)
     s.ground("grass", area=(-25, 25, -6, 45), zfn=gz, step=0.3, tint="#3E5A2E")
@@ -732,7 +732,7 @@ def shot5():
             for jj in range(3): K.cyl(f"camp water bottle {k} {jj}", (q.x + 0.06 * jj, q.y, 0.09), 0.03, 0.18, _mat("bottle clear", "#9AC8E0", rough=0.15), v=10)
     # THEIR home, just behind the camp: cracked, taped off, NO ENTRY, and the ground under it still rising out of the
     # park lawn past a painted mark on a post that does not move
-    hq = s.at(0.16, 5.6); hq.z = 0.0
+    hq = s.at(0.26, 5.6); hq.z = 0.0
     home = _E("their home rising", loc=tuple(hq))
     soil = FX.ph_mat("brown_mud", scale=0.6, tint="#6A5240", name="raw soil face", bump=1.6)
     LK.box("their home ground slab", tuple(-fh * 0.2 + Vector((0, 0, -0.4))), (3.0, 2.8, 0.8), soil, bev=0.01, parent=home)
@@ -746,7 +746,7 @@ def shot5():
     for j in range(10):
         q = pz + rt * rh.uniform(-0.12, 0.12) + Vector((0, 0, 0.26))
         LK.capsule(f"their home crack {j}", tuple(pz), tuple(q), 0.022, crk, seg=6, parent=home); pz = q
-    _key(home, "location", [(0.0, Vector(hq)), (0.1, Vector(hq)), (0.8, Vector(hq) + Vector((0, 0, 0.62))), (1.0, Vector(hq) + Vector((0, 0, 0.68)))], s)
+    _key(home, "location", [(0.0, Vector(hq)), (0.1, Vector(hq)), (0.8, Vector(hq) + Vector((0, 0, 1.0))), (1.0, Vector(hq) + Vector((0, 0, 1.08)))], s)
     lc = _mat("lawn crack dark", "#100A06", rough=0.9); rl_ = random.Random(31); cp = hq - fh * 1.3 + rt * 0.6   # a fresh crack runs across the lawn toward the camp
     for j in range(9):
         cq = cp - fh * 0.22 + rt * rl_.uniform(-0.12, 0.12)
@@ -755,16 +755,16 @@ def shot5():
     bp = hq - fh * 1.55 - rt * 0.95                       # the post with the old ground line painted on it, fixed
     K.cyl("ground mark post", (bp.x, bp.y, 0.6), 0.03, 1.2, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=12)
     K.cyl("ground mark post band", (bp.x, bp.y, 0.04), 0.034, 0.06, _mat("mark yellow", "#FFD21A", rough=0.4, emit=0.6), v=12)
-    sq = hq - fh * 1.75 + rt * 0.05
+    sq = hq - fh * 1.75 + rt * 0.45
     K.cyl("no entry sign post", (sq.x, sq.y, 0.45), 0.02, 0.9, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=8)
     sb = K.box("no entry sign board", (sq.x, sq.y, 0.95), (0.62, 0.02, 0.26), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); sb.rotation_euler = (0, 0, yc)
     fr = Vector((sq.x, sq.y, 0.9)) - fh * 0.014
     K.text("no entry sign words", "NO ENTRY", (fr.x, fr.y, fr.z), 0.13, (math.pi / 2, 0, yc), _mat("sign red", "#C81E1A", rough=0.5))
-    wq = s.at(0.95, 2.6)                                  # the question, on a picket the camp put up
+    wq = s.at(0.8, 2.4)                                  # the question, on a picket the camp put up
     K.cyl("question picket", (wq.x, wq.y, 0.5), 0.02, 1.0, _mat("picket wood", "#8A6A45", rough=0.7), v=8)
     wb = K.box("question board", (wq.x, wq.y, 1.02), (0.6, 0.02, 0.28), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); wb.rotation_euler = (0, 0, yc)
     wf = Vector((wq.x, wq.y, 1.0)) - fh * 0.014
-    K.text("question board words", "WOULD YOU STAY?", (wf.x, wf.y, wf.z), 0.075, (math.pi / 2, 0, yc), _mat("board ink", "#141414", rough=0.5))
+    K.text("question board words", "WOULD YOU STAY?", (wf.x, wf.y, wf.z), 0.085, (math.pi / 2, 0, yc), _mat("board ink", "#141414", rough=0.5))
     FX.glow_light(tuple(hq - fh * 1.6 + Vector((0, 0, 1.8))), power=160.0, col=(1.0, 0.72, 0.45), name="home front light")
     tussocks(1600, (-4, 4, -2, 4), gz, avoid=lambda x, y: math.hypot(x, y) < 0.45, seed=5, tint="#3E5A2E", size=(0.06, 0.14), name="park near tufts")
     # THE tent: the family's tent sags half down in front of him, and he hauls it up by its guy rope
