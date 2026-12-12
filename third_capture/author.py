@@ -619,6 +619,16 @@ def anchor_streamer(title: str, streamer: str) -> str:
     import difflib
     if not streamer:
         return title
+    # a "who" that came back possessive or with a verb on it ("Justin
+    # Tucker's", "Penei Sewell Suffers") went out on 2026-12-10/11 as
+    # "Justin Tucker'S: Justin Tucker Misses..." — the name is any two of
+    # its words in a row, and a possessive is not part of it
+    import re as _re0
+    streamer = _re0.sub(r"['\u2019]s$", "", streamer.strip())
+    parts = streamer.split()
+    if len(parts) > 2 and any(_norm(" ".join(parts[i:i + 2])) in _norm(title)
+                              for i in range(len(parts) - 1)):
+        return title
     # a name of two or more words ("Jaylen Brown", "Duke Dennis") is never
     # one word of the title, so the word match below missed it and the
     # first sports samples went out "Jaylen Brown: Jaylen Brown Claps..."
