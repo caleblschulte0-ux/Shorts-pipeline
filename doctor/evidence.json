@@ -1,27 +1,26 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261211",
-  "judged_date": "20261210",
+  "date": "20261212",
+  "judged_date": "20261211",
   "alarm": {
-    "date": "20261210",
+    "date": "20261211",
     "ok": false,
     "alarms": [
       {
-        "code": "chatgpt_task_failed_doctor",
-        "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261210 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261210.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
+        "code": "short_slate_third",
+        "severity": "warning",
+        "detail": "third: 5/6 posted for 20261211.",
+        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (93 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (94 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
-      "third: 8/6 posted",
       "trending: 6/6 posted"
     ],
     "deferred": false
@@ -208,72 +207,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-10T03:07:43+00:00",
-      "slug": "sports_josh_hokit_al_with_alex",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "This is a 42s selfie monologue with one good fight cut-in. The 'peace for now' line is only spoken, never shown, so the threat doesn't land visually and the hook is a shaky selfie into a cropped news screenshot.",
-      "auto_fails": [],
-      "problems": [
-        "The hook opens on a shaky selfie, then cuts to a cropped Fighters Only graphic inside a grey frame with its caption cut off at the left edge (hook@1.5, mid0).",
-        "Most of the runtime (mid1, mid2, mid4, mid5) is the same static selfie framing, with nothing visual building.",
-        "The fight footage at mid3 is the most compelling visual, but it appears only briefly in the middle.",
-        "There is no visual payoff to 'take everything from him if they fight'; it ends on the same selfie (payoff@-0.4).",
-        "Pereira himself is never shown in motion, only in a still graphic inset, so a stranger gets little context on the feud."
-      ],
-      "fixes": [
-        "Open on the mid3 Hokit fight footage or a Pereira clip, with the line over it.",
-        "Remove or reframe the cropped Fighters Only screenshot so its caption is not cut off at the edge.",
-        "Trim the monologue to the single 'time for peace, time for war' quote and the warning, about 20-25s.",
-        "Cut to Pereira fight footage on the warning line so the threat has a picture."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 126
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 opens on a shaky low-angle selfie of a man in a beanie, cropped tight. At hook@1.5 it cuts to a cropped Fighters Only graphic sitting inside a grey frame, whose caption is cut off at the left edge ('NLY DID IT BECAUSE I / UST WANT PEACE').",
-        "root_cause": "The source is a 40s selfie monologue with no visual event. The only strong picture, Hokit fighting at mid3, is buried in the middle, and the hook graphic is a cropped screenshot of another outlet's post.",
-        "repair_goal": "Open on the Hokit fight footage (mid3) or on the Pereira face-off, and drop the cropped Fighters Only frame. Trim the monologue to its punchiest line ('time for peace, time for war') so the threat lands before it ends."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.029,
-        "effective_fps": 23.3,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.013,
-        "frozen_fps": 23.7,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.013,
-        "judder_fps": 23.7,
-        "held_s": 0.0,
-        "max_dup_at_s": 29.75,
-        "duration_s": 42.08
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
     {
       "ts": "2026-12-10T03:13:33+00:00",
       "slug": "sports_josh_hokit_al_with_alex",
@@ -4237,6 +4170,74 @@
         "duration_s": 19.12
       },
       "fingerprint": "?|-|slow_open"
+    },
+    {
+      "ts": "2026-12-12T05:01:51+00:00",
+      "slug": "sports_jahmyr_gibbs_is_carted_off_ff_the",
+      "score": 70,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The moment is real and the injury is shown, but the gameplay is a thin letterboxed strip and the payoff crop is on the trainer, with Gibbs cut off at the edge.",
+      "auto_fails": [
+        "junk_imagery: payoff@-0.4: the crop sits on the trainer's face and raised fist, and Gibbs is pushed out to the left edge with only an arm and part of his jersey visible. In mid4 a staffer's half face fills the left edge. The person the line names is cropped away at the payoff."
+      ],
+      "problems": [
+        "payoff@-0.4: the crop is on the trainer and Gibbs is half out of frame at the moment the video is about.",
+        "mid4: a staffer's half face fills the left edge and Gibbs is off-centre.",
+        "hook@0.3 to mid3: the play sits in a thin strip with about two-thirds of the screen given to blurred fill, so the pile reads tiny on a phone.",
+        "The source carries another reposter's burned-in captions ('IT WAS KIND', 'EVERY SINGLE TIME'), and they compete with our line."
+      ],
+      "fixes": [
+        "Track Gibbs through the sideline section so the final seconds show him on the cart, centred.",
+        "Zoom the play footage to fill more of the vertical frame and punch in on the pile at the roll-up.",
+        "Pick a cleaner source without another creator's captions, or move our line so it never sits near theirs."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 49
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 11,
+        "failure_class": "bad_crop_subject_out_of_frame",
+        "visible_evidence": "payoff@-0.4 (t=16.0s) is centred on the trainer making a fist. Gibbs, the subject of the line, is cut off at the left edge. mid4 has the same problem, with a staffer's face filling the left side and Gibbs pushed off-centre.",
+        "root_cause": "The vertical crop of the sideline footage is fixed at centre or tracks the wrong face, so it drifts off Gibbs onto the trainers as the camera moves. On top of that, the gameplay section is letterboxed into a thin strip, so the pile is tiny.",
+        "repair_goal": "Keep Gibbs framed and centred through the whole sideline/cart section (track his face and jersey), so the payoff shows him clearly on the cart. Scale the play footage up to fill more of the frame so the pile reads on a phone."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.031,
+        "effective_fps": 23.3,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.013,
+        "frozen_fps": 23.7,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.01,
+        "judder_fps": 23.8,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.62,
+        "duration_s": 16.42
+      },
+      "fingerprint": "?|junk_imagery|bad_crop_subject_out_of_frame"
     }
   ],
   "showrunner_recurrence": {
@@ -4255,7 +4256,7 @@
       ]
     },
     "?|-|weak_hook": {
-      "count": 5,
+      "count": 4,
       "days": [
         "2026-12-10",
         "2026-12-11"
@@ -4480,16 +4481,21 @@
       "days": [
         "2026-12-11"
       ]
+    },
+    "?|junk_imagery|bad_crop_subject_out_of_frame": {
+      "count": 1,
+      "days": [
+        "2026-12-12"
+      ]
     }
   },
   "recent_commits": [
-    "203c489 2026-12-11 claim: mailbox verdicts 2026-12-11T21:48Z [skip ci]",
-    "2703ba8 2026-12-11 claim: mailbox verdicts 2026-12-11T20:44Z [skip ci]"
+    "5045fc7 2026-12-12 third: analytics [skip ci]",
+    "e5bd6b8 2026-12-12 third: update posted log + analytics [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-27": 5,
         "2026-11-28": 5,
         "2026-11-29": 5,
         "2026-11-30": 5,
@@ -4516,15 +4522,15 @@
         "2026-12-02": 2,
         "2026-12-03": 1,
         "2026-12-06": 1,
-        "2026-12-07": 1
+        "2026-12-07": 1,
+        "2026-12-12": 1
       },
-      "total_posted": 433,
-      "attempted": 433,
+      "total_posted": 434,
+      "attempted": 434,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-27": 6,
         "2026-11-28": 4,
         "2026-11-29": 9,
         "2026-11-30": 2,
@@ -4539,11 +4545,12 @@
         "2026-12-09": 5,
         "2026-12-10": 8,
         "2026-12-11": 5,
-        "2026-12-12": 1
+        "2026-12-12": 6,
+        "2026-12-13": 1
       },
-      "total_posted": 697,
-      "attempted": 1819,
-      "rejected_or_pending": 1122
+      "total_posted": 703,
+      "attempted": 1827,
+      "rejected_or_pending": 1124
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4588,40 +4595,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 161,
+      "videos": 162,
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.45,
-          "views": 746
+          "vph": 1.41,
+          "views": 748
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.94,
-          "views": 174
+          "vph": 0.87,
+          "views": 175
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.51,
-          "views": 91
+          "vph": 0.48,
+          "views": 94
         },
         {
-          "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will ",
+          "title": "Rayasianboy Gets Slammed By Bilzo And The Crowd Goes Wild",
           "vph": 0.45,
-          "views": 41
+          "views": 15
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.44,
+          "vph": 0.42,
           "views": 122
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261208/brief.json",
       "retro/20261209/brief.json",
-      "retro/20261210/brief.json"
+      "retro/20261210/brief.json",
+      "retro/20261211/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
