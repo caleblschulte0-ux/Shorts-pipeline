@@ -6107,6 +6107,14 @@
       "state": "posted",
       "style_arm": "3d",
       "duration_s": 23.8
+    },
+    "alaska-storm-floated-houses-3d": {
+      "claimed_at": "2026-12-12T00:12:52.062398+00:00",
+      "title": "A Storm Floated an Alaska Village's Houses Away",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -7944,6 +7952,15 @@
       "style_arm": "3d",
       "slug": "plastic-spoon-in-your-brain-3d",
       "at": "2026-12-07T05:02:51.306313+00:00"
+    },
+    {
+      "claimed_at": "2026-12-12T00:12:52.062398+00:00",
+      "title": "A Storm Floated an Alaska Village's Houses Away",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "alaska-storm-floated-houses-3d"
     }
   ]
 }
