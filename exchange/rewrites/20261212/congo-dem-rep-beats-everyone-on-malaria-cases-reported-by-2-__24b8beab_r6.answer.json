@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r6",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-12T12:24:44.366Z",
+  "title": "Health Progress Can Hide A Massive Malaria Burden",
+  "hook": "Disease treatment improved, yet Congo still carries the largest malaria count.",
+  "closing": "Health gains matter, but they do not erase where malaria still hits hardest.",
+  "question": "Which disease needs more attention?",
+  "segments": [
+    {
+      "topic": "Malaria cases reported",
+      "say": "Congo, Dem. Rep. reported 29,436,262 malaria cases. Its burden leads every country listed."
+    },
+    {
+      "topic": "Tuberculosis treatment success",
+      "say": "Tuberculosis treatment success reached 88 percent. Health systems can improve even while malaria remains severe."
+    },
+    {
+      "topic": "Total life expectancy",
+      "say": "Life expectancy reached 73.5 years. Broad health progress can coexist with a huge malaria burden."
+    }
+  ]
+}
