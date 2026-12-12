@@ -1,0 +1,178 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261212",
+  "bundle": {
+    "identity": "e51cc38a6cc8b473e9624be8f690869882146e33b55f333c0946293a21c8fe2d",
+    "path": "exchange/bundles/20261212/bundle.json"
+  },
+  "status": "blocked",
+  "failed_step": "Verify all six required Trending sports-moment uploads against accepted posted URLs.",
+  "attempts": [
+    {
+      "step": "bundle_media",
+      "result": "Frozen bundle contained 0 media requests; no Drive images were required or fabricated."
+    },
+    {
+      "step": "mailbox_round_1",
+      "result": "0 reviews; 20 capped ask keys reused from valid answer files; 10 rewrite requests answered and read back."
+    },
+    {
+      "step": "response_and_done",
+      "result": "response.json committed and read back as valid; DONE committed separately."
+    },
+    {
+      "step": "phase_b",
+      "workflow_run_id": 48973493142,
+      "result": "completed success; 7 Explainer rewrites applied, 0 rejected; Daily Shorts dispatch accepted."
+    },
+    {
+      "step": "third_output_verification",
+      "workflow_run_id": 48969010337,
+      "result": "6 of 6 dated clip IDs have accepted YouTube URLs; later worker health check failed on an extra attempt with HTTP 400 upload quota, without removing the six verified outputs."
+    },
+    {
+      "step": "sports_output_verification",
+      "workflow_run_id": 48969027166,
+      "result": "state/posted_log.json contains 5 sports_moment entries with accepted YouTube URLs and publish_at on 2026-12-12; worker remains in progress."
+    },
+    {
+      "step": "duplicate_sports_dispatch",
+      "workflow_run_id": 48973109205,
+      "result": "completed cancelled while the existing sports worker remained active."
+    },
+    {
+      "step": "daily_render_dispatch",
+      "workflow_run_id": 48973517944,
+      "result": "completed cancelled after Phase B had already accepted and dispatched Daily Shorts; this is not counted as a verified upload."
+    },
+    {
+      "step": "mailbox_round_2",
+      "result": "0 reviews; all 56 indexed ask keys have valid answer records; 10 supported follow-up rewrite revisions answered after claim rejections."
+    },
+    {
+      "step": "mailbox_apply",
+      "workflow_run_id": 48973402358,
+      "result": "claim/apply workflow remains in progress; transient worker left enabled."
+    }
+  ],
+  "channels": {
+    "explainer": {
+      "required": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7,
+      "editorial_rejected": 0
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 6,
+      "pending": 0,
+      "verified_urls": [
+        "https://youtube.com/shorts/Dko9CQRFpZY",
+        "https://youtube.com/shorts/WdwRZDxhBxA",
+        "https://youtube.com/shorts/jf4veVpNHUE",
+        "https://youtube.com/shorts/kKQRtXKoRgA",
+        "https://youtube.com/shorts/FmzlMTrfBxY",
+        "https://youtube.com/shorts/GB_OTkdpPhM"
+      ]
+    },
+    "trending": {
+      "required": 6,
+      "verified_posted": 5,
+      "pending": 1,
+      "verified_urls": [
+        "https://youtube.com/shorts/mp3QxVAaI5Q",
+        "https://youtube.com/shorts/bKIX_8NXvDY",
+        "https://youtube.com/shorts/FrGz9OAXWbo",
+        "https://youtube.com/shorts/-VpuhzqQ1o0",
+        "https://youtube.com/shorts/l3q-rTdkiP0"
+      ],
+      "report": {
+        "date": "2026-12-12",
+        "want": 6,
+        "already_today": 0,
+        "shipped": 2
+      }
+    }
+  },
+  "mailboxes": {
+    "reviews": {
+      "open": 0,
+      "answered": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "index_open": 56,
+      "answer_records_present": 56,
+      "processed_per_round": 20,
+      "answered_new": 0,
+      "reused": 20,
+      "skipped": 36,
+      "skipped_reason": "Outside the 20-key cap; every indexed key already has a valid answer record and the OPEN index is stale."
+    },
+    "rewrites": {
+      "index_open": 88,
+      "answered_new": 20,
+      "round_1_answered": 10,
+      "round_2_followups_answered": 10,
+      "skipped": 78,
+      "skipped_reason": "Outside the 10-rewrite per-round cap; only supported new revisions were repaired."
+    }
+  },
+  "commits": {
+    "started": "40b783d31bf75daf01bdd810c2c221c4b9ead4e0",
+    "answers": [
+      "241bc05604faa9b03baaae5842d01c97a46222a7",
+      "00cd8df4bab5e288a27ddf6b950c9d648f4019bf",
+      "a3ffda9767dea186dab3129e50df851f94027b8f",
+      "4d9186a9589a8b4f074e22186931f520d667f06b",
+      "3cd0193ccbbb9e5670be52e0f5509097fe64c813",
+      "4cd9426dd0131892a4b0130b5536685858fe3c10",
+      "64414ac4c59420451c60687deb83b49e04c6e108",
+      "375efe4b0267f341ce747447555bb6f7ca6a0bd6",
+      "03ea167f3e63e1524babf808f7079ebb2be1e578",
+      "0f2a2712f4d5221e1576a1dd0e21c628b7c7959d",
+      "3e736ee07db975b71f9bb72015dd5830753d6860",
+      "4a95d558d02471f8efea63c27fe48cab3cd6cb3a",
+      "47ceb091329df6629b490537ef7aaf9131138954",
+      "6331050330a37408820e52cd43d49c7a84e76c74",
+      "276ad9328ec8b9832561815c16366a9fbadbaae9",
+      "e87fad69820aa85ed5d4e2d138c11936608cdad5",
+      "c8fdddb61fb93e6c4477736ba2dc2bf1788ed199",
+      "04d2c6c5798672e8fd008b571866d9550d04e079",
+      "c7babbc64d45b34c93568d6e5f2dadffc4e9b5f9",
+      "a934b45e8310d0640b8d2f34fe429bdf00f1d2a1",
+      "db7b94e9aa1916a16cd9090db6a62bc37951c6cd",
+      "88d669f3c37bb0ba2006f738859f233d81c6f2c2"
+    ],
+    "response": "afb705077ecdf228dd16bbccc99d09d7a70a5c05",
+    "done": "8565f4d7c82c0ed9bf5eba0ff147639ac00780b5"
+  },
+  "downstream": {
+    "phase_b": {
+      "workflow_run_id": 48973493142,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "sports": {
+      "workflow_run_id": 48969027166,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    "mailbox_apply": {
+      "workflow_run_id": 48973402358,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    "transient_workers_left_enabled": true
+  },
+  "remaining_shortfall": {
+    "third": 0,
+    "trending": 1,
+    "explainer": 0,
+    "total": 1
+  },
+  "retryable": true,
+  "day_closed": false,
+  "recorded_at": "2026-12-12T12:26:29.803Z"
+}
