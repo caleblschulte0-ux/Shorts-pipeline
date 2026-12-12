@@ -260,6 +260,22 @@ class Shot:
         self.things[o.name] = o
         return o
 
+    def grove(self, models, n, u=(-0.4, 1.4), depth=(2.0, 20.0), scale=(0.8, 1.2), clear=1.0, seed=0, name="grove"):
+        """A PLACE IS BUILT FROM REAL THINGS (caaleb 2026-12-12: "our film brain sucks"; a jungle of sphere trees on
+        capsules read as a toy). n real scanned models (Poly Haven ids, taken in turn) stood on the ground across the
+        frame (u) from `depth` near to far, each turned and sized at random in `scale`, none within `clear` metres of
+        him. The near ones are the foreground layer, the far ones close the sky. Returns them."""
+        rnd = random.Random(seed); out = []; k = 0; tries = 0
+        while len(out) < n and tries < n * 20:
+            tries += 1
+            d = depth[0] + (depth[1] - depth[0]) * rnd.random() ** 1.3
+            p = self.at(rnd.uniform(*u), d)
+            if Vector((p.x, p.y)).length < clear: continue
+            out.append(self.model(models[k % len(models)], at=tuple(p), yaw=rnd.uniform(0, 360), scale=rnd.uniform(*scale),
+                                  name=f"{name} {models[k % len(models)]} {k}"))
+            k += 1
+        return out
+
     def kit(self, element, u=None, depth=None, z=0.0, **kw):
         """an element of the realism kit (fire, smoke_column, steam, dust_puff, house, car, truck, lava_pool, embers
         ...) at (u, depth): its first argument (base / loc / origin / centre) is put there"""
@@ -384,26 +400,91 @@ class Shot:
         impact's shudder (s.shake) rides on top of the path."""
         self._pushes = getattr(self, "_pushes", []) + [(self.T(t0), self.T(t1), Vector(to), k, None if look is None else Vector(look))]
 
+    # ------------------------------------------------------------------------------------------- the director's camera
+    # caaleb 2026-12-12: "every scene should feel like it was directed by a real director ... to show how big something
+    # is, start semi-close on Data then zoom way out to reveal the big thing he was standing next to". The hero's framing
+    # is where a move LANDS (or starts); these are the moves a beat picks by what it has to make the viewer feel.
+    def reveal(self, t0, t1, tight=0.5, face=(0.5, 0.55)):
+        """SCALE: the shot opens semi-close on him (`tight` of the frame tall, his face at `face`), holds, and between
+        shares t0 and t1 pulls way back to the hero framing, revealing what he was standing next to"""
+        d = self.data
+        c0 = self.C + (Vector((0, 0, 0.55)) - self.C) * 0.6
+        C, L = compose.frame_data(d, c0, Vector((0.0, 0.0, 0.55)), LENS, face_at=face, height=tight, t=0.0, fps=FPS)
+        C.z = max(0.12, C.z)
+        self._open = (self.T(t0), self.T(t1), Vector(C), (Vector(L) - Vector(C)).normalized())
+
+    def crane(self, t0, t1, rise, look=None, k=0.0, to=None):
+        """CAUSE TO EFFECT: the lens rises `rise` metres (and dollies k toward `to`) while its aim turns up to `look`,
+        from his hands to what they set off"""
+        base = self.C if to is None else Vector(to)
+        tgt = self.C + (base - self.C) * k + Vector((0, 0, rise))
+        self._pushes = getattr(self, "_pushes", []) + [(self.T(t0), self.T(t1), tgt, 1.0, None if look is None else Vector(look))]
+
+    def orbit(self, t0, t1, deg, about=None):
+        """the lens circles `deg` degrees around `about` (default: him) keeping it centred: a slow arc that turns a
+        flat backdrop into a place with depth"""
+        self._orbits = getattr(self, "_orbits", []) + [(self.T(t0), self.T(t1), math.radians(deg),
+                                                         Vector(about) if about is not None else Vector((0, 0, 0.55)))]
+
+    def dolly_zoom(self, t0, t1, k=0.4):
+        """DREAD: the lens dollies k of the way in to him while the lens widens to keep him the same size, so the world
+        behind him swells and warps (the vertigo shot). k < 0 pulls out and the world closes in."""
+        self._dz = (self.T(t0), self.T(t1), k)
+
+    def rack(self, t0, t1, to, back=None):
+        """DISCOVERY: a shallow lens, focus on him, then between t0 and t1 the focus pulls to `to` (a world point or an
+        object) so what he has seen sharpens as he goes soft; back=(t2, t3) pulls it back to him"""
+        self._racks = getattr(self, "_racks", []) + [(self.T(t0), self.T(t1), to, None if back is None else (self.T(back[0]), self.T(back[1])))]
+        self.cam.data.dof.use_dof = True; self.cam.data.dof.aperture_fstop = 2.0
+
     def _cam_path(self):
-        """the camera's place and aim for every frame: the pushes in order, then the shudders on top"""
-        pushes = getattr(self, "_pushes", [])
-        if not (pushes or self._shakes): return
-        C0 = self.cam.location.copy(); A0 = self.cam.matrix_world.to_3x3() @ Vector((0, 0, -1))
+        """the camera for every frame: an opening reveal, the pushes and cranes in order, the orbits, a dolly zoom,
+        then the shudders on top; the lens length and the focus are keyed with it"""
+        pushes = getattr(self, "_pushes", []); opn = getattr(self, "_open", None); orbs = getattr(self, "_orbits", [])
+        dz = getattr(self, "_dz", None); racks = getattr(self, "_racks", [])
+        moving = bool(pushes or opn or orbs or dz)
+        if not (moving or self._shakes or racks): return
+        C0 = self.cam.location.copy(); A0 = self.cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); L0 = self.cam.data.lens
+        him = lambda: self.data.pos() + Vector((0, 0, 0.5))
+        sm = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(max(0.0, min(1.0, (x - a) / max(1e-6, b - a))))
         for f in range(1, self.NF + 1):
-            x = (f - 1) / FPS; pos = C0.copy(); aim = A0.copy()
+            x = (f - 1) / FPS; pos = C0.copy(); aim = A0.copy(); lens = L0
+            if opn:
+                a, b, Cs, As = opn; u = sm(x, a, b)
+                pos = Cs.lerp(C0, u); aim = As.lerp(A0, u).normalized()
             for t0, t1, to, k, look in pushes:
-                u = max(0.0, min(1.0, (x - t0) / max(1e-6, t1 - t0))); u = u * u * (3 - 2 * u)
+                u = sm(x, t0, t1)
                 end = pos + (to - pos) * k
                 if look is not None: aim = aim.lerp((look - end).normalized(), u).normalized()
                 pos = pos.lerp(end, u)
+            for t0, t1, ang, pv in orbs:
+                u = sm(x, t0, t1); r = Matrix.Rotation(ang * u, 4, 'Z')
+                pos = pv + (r @ (pos - pv)); aim = (r.to_3x3() @ aim).normalized()
+            if dz:
+                t0, t1, k = dz; u = sm(x, t0, t1); tg = Vector((0, 0, 0.55))
+                d0 = (tg - pos).length; pos = pos + (tg - pos) * (k * u); d1 = (tg - pos).length
+                lens = L0 * d1 / max(1e-6, d0)
             off = Vector()
             for t, amp, dur in self._shakes:
                 if x >= t:
                     kk = math.exp(-5.0 * (x - t) / dur)
                     off += Vector((amp * math.sin(2 * math.pi * 13 * (x - t)), 0, amp * 0.8 * math.sin(2 * math.pi * 17 * (x - t) + 1.0))) * kk
             self.cam.location = pos + off; self.cam.keyframe_insert("location", frame=f)
-            if pushes:
+            if moving:
                 self.cam.rotation_euler = aim.to_track_quat('-Z', 'Y').to_euler(); self.cam.keyframe_insert("rotation_euler", frame=f)
+            if dz:
+                self.cam.data.lens = lens; self.cam.data.keyframe_insert("lens", frame=f)
+            if moving or racks:
+                self.sc.frame_set(f)
+                fd = (him() - pos).length
+                for t0, t1, to, back in racks:
+                    tp = Vector(to.matrix_world.translation) if hasattr(to, "matrix_world") else Vector(to)
+                    u = sm(x, t0, t1)
+                    if back: u *= 1.0 - sm(x, back[0], back[1])
+                    fd = fd + ((tp - pos).length - fd) * u
+                self.cam.data.dof.focus_distance = fd; self.cam.data.dof.keyframe_insert("focus_distance", frame=f)
+        if dz: self.cam.data.lens = L0
+        self.sc.frame_set(1)
 
     def debris(self, p, n, t, mat, speed=2.2, size=(0.02, 0.07), seed=0, spread=1.0, up=1.0, ground_z=0.0, life=None):
         """n broken pieces thrown from p at t on real arcs, tumbling, coming to rest on the ground. mat: a material
@@ -651,8 +732,8 @@ class Shot:
         d.alive(0.0, self.DUR + 0.3)
         d.finish()
         self._key_tethers()
-        self._cam_path()                                    # the lens creeps in (s.push) and shudders at an impact (s.shake)
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
+        self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders
         fl = self._float_props()
         print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
         return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,

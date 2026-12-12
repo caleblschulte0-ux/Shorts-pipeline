@@ -39,7 +39,7 @@
   "Its maggots don't stop at cows: they burrow into living people too.",
   "Last time, America won by dropping clouds of sterile flies from planes, so the wild ones couldn't breed.",
   "Then in 2023, a wild swarm burst out of the Panama jungle and headed north.",
-  "America is building a giant fly factory in Texas to drop them all over again. Would you let them drop flies over your town?"
+  "America is building a giant fly factory in Texas to drop them all over again. Would you want flies dropped over your town?"
  ],
  "links": [
   "so",
@@ -49,8 +49,8 @@
  ],
  "context": {
   "who": "Texas cattle",
-  "what": "a flesh-eating fly America wiped out is back, eating Texas cattle alive",
-  "when": "In 2023",
+  "what": "a flesh-eating fly America wiped out is back this year, eating Texas cattle alive",
+  "when": "this year",
   "where": "Texas",
   "why": "in 2023, a wild swarm burst out of the Panama jungle and headed north"
  },
@@ -141,7 +141,7 @@
  "world": {
   "logline": "In a Texas cattle pen Data sprays a calf's wound and a cloud of blue flies bursts off it and comes back; under a clinic lamp he lifts a maggot out of a patient's ankle; in a 1960s cargo plane he heaves boxes of sterile flies off the ramp; in the Panama jungle the net wall he is patching rips and the flies pour north; in a new Texas fly plant he hauls the lever and a column of sterile flies streams out of the roof",
   "place": "Texas, Maryland, the sky over Texas in the 1960s, Panama",
-  "hero": "Data as a fly fighter following the screwworm's comeback",
+  "hero": "Data as the fly fighter: he follows the screwworm from a Texas pen back to where it broke through",
   "goal": "show how a fly America beat came back",
   "time": "2025 to 2026, with one look back to the 1960s",
   "weather": "hot south Texas dusk, a humid jungle overcast",
@@ -177,5 +177,12 @@
    23.4,
    30.0
   ]
+ ],
+ "score": [
+  "dread",
+  "dread",
+  "resolve",
+  "danger",
+  "resolve"
  ]
 }

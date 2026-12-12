@@ -120,13 +120,16 @@ jobs:
         if: steps.cache-music.outputs.cache-hit != 'true'
         working-directory: main
         run: python3 scripts/fetch_music.py || true
+      - name: Fetch the scene cues (tools/data3d/story/score.py; a missing one falls back to the bed)
+        run: python3 branch/tools/data3d/story/score.py fetch main/data_learning/music/score || true
       - name: Assemble
         run: |
           mkdir -p frames out
           cp art/frames-*/*.png frames/
           ls frames | wc -l
           if [ -d re ]; then echo "re-shot frames laid over: $(ls re/*/*.png | wc -l)"; cp -f re/*/*.png frames/; fi
-          python3 branch/tools/data3d/story/assemble.py frames art/narration main out/data3d_short.mp4
+          STORY_SCRIPT=branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json \
+            python3 branch/tools/data3d/story/assemble.py frames art/narration main out/data3d_short.mp4
           python3 branch/tools/data3d/store/sheet.py frames out/data3d_short_2fps.jpg 8 15
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

@@ -42,6 +42,17 @@ vibe = json.load(open(main / "data_learning/niche.config.json")).get("music_vibe
 # mix keeps its own MUSIC_BED; the 3D short has no scene sound to share the space with, so its bed is set here.
 MUSIC_BED_3D = 0.13
 sr.MUSIC_BED = MUSIC_BED_3D
+# THE SCORE FOLLOWS THE SCENE (story/score.py): a story that gives its lines moods gets its own cues, crossfaded at the
+# turns, as the bed; with no `score`, or a cue missing, the single bed above plays as before
+_scr = json.load(open(os.environ["STORY_SCRIPT"])) if os.environ.get("STORY_SCRIPT") and os.path.exists(os.environ["STORY_SCRIPT"]) else {}
+if _scr.get("score"):
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import score as _score
+    _bed = sr._build_music
+    def _scored(total_, out_, vibe_, slug_):
+        got = _score.build(main / "data_learning/music/score", _scr["score"], win, total_, out_, slug=slug_)
+        print(f"SCORE: {'scored by scene: ' + ', '.join(m for m, _a, _b in _score.runs(_scr['score'], win, total_)) if got else 'a cue is missing: the single bed'}", flush=True)
+        if not got: _bed(total_, out_, vibe_, slug_)
+    sr._build_music = _scored
 mix0 = sr._build_soundtrack(clean, [tuple(w) for w in win], [], total, vibe, work, slug=meta.get("slug", ""))
 mix = work / "soundtrack_faded.wav"
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mix0), "-af",
@@ -163,6 +174,16 @@ if HOOK_TEXT and SCRIPT.get("cold_open", True) is not False and len(win) > 1:
             (seq / f"f{i:05d}.png").symlink_to((src[best + i] if i < cn else f).resolve())
         print(f"COLD OPEN: frames {best}-{best + cn} ({best / FPS:.2f}s) open the video")
         frames = seq
+# THE LOOK (story/grade.py, caaleb 2026-12-12: "can we start testing some new looks"): a story that names a `grade`
+# has every frame graded in it before the encode; no `grade`, the frames as rendered
+if SCRIPT.get("grade") and SCRIPT["grade"] != "as rendered":
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import grade as _grade
+    if SCRIPT["grade"] not in _grade.LOOKS: sys.exit(f"grade {SCRIPT['grade']!r} is not a look in story/grade.py")
+    gd = work / "graded"; gd.mkdir(exist_ok=True)
+    for i, f in enumerate(sorted(frames.glob("f*.png"))):
+        _grade.grade(Image.open(f).convert("RGB"), SCRIPT["grade"], seed=i).save(gd / f.name)
+    print(f"GRADE: every frame in the {SCRIPT['grade']!r} look", flush=True)
+    frames = gd
 hold = max(0.0, total - n / FPS)
 vf = (f"atadenoise=0a=0.04:0b=0.08:1a=0.04:1b=0.08:2a=0.04:2b=0.08:s=7,scale=1080:1920:flags=lanczos,"
       f"curves=all='0/0 0.25/0.235 0.8/0.81 1/1',eq=saturation=0.96,unsharp=5:5:0.4,ass={work / 'caps.ass'},format=yuv420p"

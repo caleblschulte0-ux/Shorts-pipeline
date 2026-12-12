@@ -170,6 +170,33 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    Watch the finished video's contact sheet yourself. Bring the operator the finished video in the
    thread, nothing before it. Add the slug, its places and its gags to `daily/used.json`.
 
+## Direct every beat (operator, 2026-12-12: *"our film brain sucks ... every scene should feel like it was directed by a real director"*)
+
+Not more checks: a way of making each shot. Before any shot code, write the beat as a director would, in the shot's
+docstring, in this order:
+
+1. **The feeling** the beat must land: dread, danger, mystery, wonder, loss, resolve or epic. It is also the beat's
+   music (`score` in script.json, one mood per line; repeat a mood to keep the cue, change it only where the story
+   turns; `story/score.py` crossfades the cues).
+2. **The technique that delivers that feeling**, chosen for this beat, never a default. The camera may well hold
+   still; *"don't force a camera movement when one isn't needed"*. The vocabulary (`store/director.py`):
+   - scale: open semi-close on Data and pull way back to reveal what he stands next to: `s.reveal(t0, t1, tight=)`
+   - dread: a slow push, or the world swelling behind him: `s.push`, `s.dolly_zoom(t0, t1, k)`
+   - discovery: the focus pulls from him to what he has seen: `s.rack(t0, t1, to)`
+   - cause to effect: from his hands, rise to what they set off: `s.crane(t0, t1, rise, look=)`
+   - depth in a still place: a slow arc: `s.orbit(t0, t1, deg)`
+   - power, menace: a low lens with the thing over him (`cam_h` low, the event high in frame), held
+   - impact: `s.shake` on the hit, nothing before it
+3. **Blocking in layers**: something in the foreground (leaves, a rail, a fence post soft at the frame edge), Data and
+   the action in the middle, the place deep behind; the event where the eye goes, Data's look leading to it.
+4. **Light with a reason**: a sky and sun that say the time and the mood (low warm sun, cold overcast, a lamp in the
+   dark), the key light from the side, never flat front light.
+5. **Performance**: Data does the work of the beat with his hands and body; the face changes once, on the turn.
+6. **The cut into the next beat**: what the last frame hands to the next one (a match of shape, motion or colour).
+
+The places are built from real scanned models (Poly Haven, fetched through `.github/triggers/data3d_assets`), not
+spheres and boxes; a tree is a tree model, a jungle is many of them close-packed with plants at their feet.
+
 ## The first second (operator, 2026-12-02: "everyone swipes away")
 
 Measured on the channel's own analytics (`python tools/data3d/daily/opening.py report <analytics_explainer/latest.json>
