@@ -3633,6 +3633,51 @@
 ],
 "type": "hdri"
 },
+"bellapais_abbey_cloister": {
+"categories": [
+"indoor",
+"urban",
+"natural light",
+"medium contrast",
+"morning-afternoon"
+],
+"name": "Bellapais Abbey Cloister",
+"tags": [
+"gothic",
+"historical",
+"cloister",
+"medieval",
+"abbey",
+"pointed arches",
+"limestone masonry",
+"arcaded corridor",
+"weathered stone"
+],
+"type": "hdri"
+},
+"bellapais_abbey_ruins": {
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"clear",
+"morning-afternoon",
+"medium contrast"
+],
+"name": "Bellapais Abbey Ruins",
+"tags": [
+"abandoned",
+"ruin",
+"rubble",
+"abbey",
+"medieval",
+"gothic",
+"boss room",
+"cyprus",
+"stone masonry"
+],
+"type": "hdri"
+},
 "belvedere": {
 "categories": [
 "outdoor",
@@ -8017,6 +8062,27 @@
 "display",
 "high ceiling",
 "decorative windows"
+],
+"type": "hdri"
+},
+"church_museum_table": {
+"categories": [
+"indoor",
+"urban",
+"natural light",
+"high contrast",
+"morning-afternoon"
+],
+"name": "Church Museum Table",
+"tags": [
+"stained glass",
+"wooden ceiling",
+"vaulted ceiling",
+"church",
+"wooden table",
+"rose window",
+"chair",
+"table"
 ],
 "type": "hdri"
 },
@@ -12838,6 +12904,25 @@
 "diagonal",
 "wooden floor",
 "flooring"
+],
+"type": "texture"
+},
+"diamond_concrete_pavers": {
+"categories": [
+"man made",
+"outdoor",
+"plaster-concrete"
+],
+"name": "Diamond Concrete Pavers",
+"tags": [
+"concrete",
+"pavers",
+"urban",
+"exterior",
+"patterned",
+"diamond pattern",
+"outdoor",
+"paving"
 ],
 "type": "texture"
 },
@@ -21790,6 +21875,28 @@
 "infrastructure"
 ],
 "type": "model"
+},
+"kourion_stadium": {
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"skies",
+"sunrise-sunset"
+],
+"name": "Kourion Stadium",
+"tags": [
+"sun",
+"field",
+"ancient stadium",
+"golden hour",
+"low sun",
+"arid landscape",
+"archaeological site"
+],
+"type": "hdri"
 },
 "lacquered_cherry_wood": {
 "categories": [
@@ -33717,6 +33824,23 @@
 "industrial",
 "factory",
 "brown"
+],
+"type": "texture"
+},
+"red_brick_floor": {
+"categories": [
+"brick",
+"man made",
+"wall"
+],
+"name": "Red Brick Floor",
+"tags": [
+"bricks",
+"brick",
+"red brick",
+"floor",
+"exterior",
+"mortar lines"
 ],
 "type": "texture"
 },
