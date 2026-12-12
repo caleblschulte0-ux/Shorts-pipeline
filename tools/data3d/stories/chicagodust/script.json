@@ -1,0 +1,167 @@
+{
+ "slug": "chicagodust",
+ "pipeline": "daily",
+ "title": "A Dust Storm Swallowed Chicago",
+ "hook_text": "A DUST STORM SWALLOWED CHICAGO",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-12 (the 23:17 Central fire, 05:17 UTC). The stranger's 2026-12-12 ranking put chicago_dust first. Facts from the NWS Chicago event summary for 16 May 2025, NBC Chicago, CBS Chicago and Environmental Health News (Investigate Midwest).",
+ "pick": {
+  "date": "2026-12-12",
+  "id": "chicago_dust",
+  "why": "the stranger: stop 8, send 7, why 8: a brown wall over the Chicago skyline is a picture nobody expects, and the farm-soil why is clear",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "dust storms are a 1930s Dust Bowl thing, or a desert thing, never a big Midwest city today",
+  "surprise": "in May 2025 a brown wall rolled over Chicago, the first dust storm warning the city ever had, and dust storms across the US have more than doubled",
+  "question": "why did a Dust Bowl storm come back to Chicago?",
+  "payoff": "the dirt was Illinois farm soil off freshly plowed bare fields with no roots to hold it, the Dust Bowl's own cause",
+  "payoff_line": 4,
+  "hooks": [
+   "A brown wall of dust rolled over Chicago and swallowed the skyline.",
+   "Chicago got its first dust storm warning ever, and the dust was Illinois farmland.",
+   "A brown wall blotted out the Chicago skyline in minutes.",
+   "The worst dust storm since the Dust Bowl just hit a city of three million.",
+   "Drivers on Interstate 55 pulled over blind as the sky turned brown."
+  ],
+  "hook_pick": "the first: it names the thing, it is a threat that is still growing, and it leaves the why open for line 4"
+ },
+ "learns": [
+  "a wall of dust swallowed Chicago's skyline",
+  "in May 2025 it blinded drivers on the highways",
+  "the last storm like it was in 1934, the Dust Bowl, when farms blew away",
+  "this dust was Illinois farm soil from freshly plowed bare fields",
+  "bare soil with no roots lifts in one windy afternoon and reaches the city"
+ ],
+ "lines": [
+  "A brown wall of dust rolled over Chicago and swallowed the skyline.",
+  "In May 2025, the highways into the city went brown, and drivers pulled over, blind.",
+  "The last time Chicago saw one was 1934, the Dust Bowl, when whole farms blew away.",
+  "This time the dirt came off Illinois farm fields, plowed for spring planting and left bare.",
+  "No crop roots were holding that soil, so one windy afternoon blew it straight into Chicago. Should farms stay planted?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "drivers",
+  "what": "dust rolled over Chicago",
+  "when": "In May 2025",
+  "where": "Chicago",
+  "why": "No crop roots were holding that soil"
+ },
+ "data": {
+  "finding": "nationwide the annual number of dust storms more than doubled, from an average of 34 a year (1996-2010) to 87 a year (2011-2024); on 16 May 2025 the NWS issued the first dust storm warnings ever for the Chicago metropolitan area; per month that is about 3 (34/12) to about 7 (87/12)",
+  "source": "https://www.ehn.org/midwestern-dust-storms-double-as-climate-change-and-farming-strip-soil-bare"
+ },
+ "sources": [
+  {
+   "claim": "fields left bare, no crop roots holding it",
+   "says": "Nationwide, the annual number of dust storms more than doubled from an average of 34 (1996–2010) to 87 (2011–2024)",
+   "url": "https://www.ehn.org/midwestern-dust-storms-double-as-climate-change-and-farming-strip-soil-bare",
+   "publisher": "Environmental Health News, summarising Ben Felder, Investigate Midwest (June 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "its worst since the 1930s Dust Bowl, first warning",
+   "says": "This was the first time that Dust Storm Warnings were issued for the Chicago metropolitan area.",
+   "url": "https://www.weather.gov/lot/2025_05_16_DustStorm",
+   "publisher": "National Weather Service, Chicago office (event summary, 16 May 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "the highways went brown, near zero visibility",
+   "says": "IL-DOT traffic camera shows near zero visibility along I-55 just north of Jefferson Street in Shorewood due to dust storm.",
+   "url": "https://www.weather.gov/lot/2025_05_16_DustStorm",
+   "publisher": "National Weather Service, Chicago office",
+   "year": 2025
+  },
+  {
+   "claim": "drivers pulled over",
+   "says": "The dust swept over Interstate 55, forcing some drivers to pull over and not take the chance",
+   "url": "https://www.cbsnews.com/news/dust-storm-chicago-first-ever-warning",
+   "publisher": "CBS Chicago (16 May 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "storm winds lifted it off farm fields",
+   "says": "These strong winds picked up dust as they swept across dry farmland",
+   "url": "https://www.weather.gov/lot/2025_05_16_DustStorm",
+   "publisher": "National Weather Service, Chicago office",
+   "year": 2025
+  },
+  {
+   "claim": "freshly plowed fields",
+   "says": "with high winds blowing topsoil from recently tilled fields across large distances.",
+   "url": "https://www.nbcchicago.com/news/local/dust-storm-warning-marks-a-first-for-chicago-so-what-caused-it/3748068/?amp=1",
+   "publisher": "NBC Chicago (May 2025)",
+   "year": 2025
+  },
+  {
+   "claim": "Hotter, drier springs bake bare fields",
+   "says": "Scientists link the rise to climate change and industrial agriculture, particularly row-crop fields left bare post-harvest and lacking windbreaks like trees",
+   "url": "https://www.ehn.org/midwestern-dust-storms-double-as-climate-change-and-farming-strip-soil-bare",
+   "publisher": "Environmental Health News / Investigate Midwest",
+   "year": 2025
+  },
+  {
+   "claim": "The last time Chicago saw one was 1934, the Dust Bowl",
+   "says": "The last time a dust storm of this magnitude impacted Chicago was during the Dust Bowl in the early to mid 1930s.",
+   "url": "https://www.weather.gov/lot/2025_05_16_DustStorm",
+   "publisher": "National Weather Service, Chicago office",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "chicago_rooftop_dust_wall_skyline",
+  "interstate55_shoulder_brown_out",
+  "dust_bowl_1934_farmstead_buried",
+  "illinois_spring_field_plowed_bare",
+  "bare_field_edge_soil_streaming_to_city"
+ ],
+ "sets_why": "a city rooftop deck above the skyline under a hot late-afternoon sky, an interstate shoulder with stopped cars in brown gloom, a 1934 Dust Bowl farmstead half buried in drifted dirt under a sepia sky, a flat Illinois field plowed bare in spring sun with a tractor and disc harrow, and the bare field's edge at sunset with soil streaming off it toward the far Chicago skyline: five different grounds, skies and lights",
+ "world": {
+  "logline": "On a Chicago rooftop Data hauls down a flapping flag as a brown wall swallows the skyline; on the interstate he switches on his car's hazard lights and the road vanishes in brown; on a 1934 Dust Bowl farmstead he digs a buried fence out while drifts bury the barn; in a spring Illinois field he drives the tractor that harrows the soil bare; at the bare field's edge he pulls up a rooted plant whose root ball holds its soil while the bare dirt around it streams away toward Chicago",
+  "place": "Chicago and the farmland of central Illinois",
+  "hero": "Data as a Chicagoan caught in the storm who follows the dust back to the farm fields it came from",
+  "goal": "show why a Dust Bowl storm came back to Chicago",
+  "time": "16 May 2025",
+  "weather": "hot, dry, windy, a thunderstorm front",
+  "path": [
+   "chicago_rooftop_dust_wall_skyline",
+   "interstate55_shoulder_brown_out",
+   "dust_bowl_1934_farmstead_buried",
+   "illinois_spring_field_plowed_bare",
+   "bare_field_edge_soil_streaming_to_city"
+  ],
+  "continuity": {
+   "the dust": "the same brown-tan colour of Illinois topsoil in every shot"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   10.6
+  ],
+  [
+   10.6,
+   17.0
+  ],
+  [
+   17.0,
+   24.0
+  ],
+  [
+   24.0,
+   30.0
+  ]
+ ]
+}
