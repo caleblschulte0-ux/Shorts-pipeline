@@ -389,7 +389,7 @@ def shot2():
     for k, (col, sd) in enumerate((((1.0, 0.1, 0.1), -1), ((0.15, 0.3, 1.0), 1))):
         q = ar + rt * 0.2 + fh * sd * (W / 2 - 0.2)
         LK.box(f"ambulance beacon {k}", (q.x, q.y, 0.3 + H + 0.06), (0.12, 0.22, 0.1), _mat(f"beacon {k}", "#FF2020" if k == 0 else "#2850FF", rough=0.3, emit=4.0), bev=0.02).rotation_euler = (0, 0, yaw_c)
-        s.glow((q.x, q.y, 0.3 + H + 0.3), power=80.0, col=col, keys=[(i / 24, (1.0 if (i + k) % 2 else 0.05)) for i in range(25)], r=0.12, name=f"beacon glow {k}")
+        s.glow((q.x, q.y, 0.3 + H + 0.3), power=80.0, col=col, keys=[(i / (25 - 1), (1.0 if (i + k) % 2 else 0.05)) for i in range(25)], r=0.12, name=f"beacon glow {k}")
     st = _E("stretcher", loc=tuple(ar - rt * 0.55)); st.rotation_euler = (0, 0, yaw_c + RAD(90))
     sm = _mat("stretcher frame", "#B8BDC2", rough=0.3, metal=0.8)
     LK.box("stretcher bed", (0, 0, 0.32), (0.45, 0.75, 0.06), _mat("stretcher mattress", "#2E5FA8", rough=0.7), bev=0.02, parent=st)
@@ -467,7 +467,7 @@ def shot3():
     gr = _mat("radar ring", "#2BD66A", rough=0.3, emit=3.0)
     for k, r in enumerate((0.05, 0.1, 0.145)):
         for j in range(24):
-            a = 2 * math.pi * j / 24
+            a = math.radians(15 * j)          # 24 steps round the circle
             LK.box(f"radar ring {k} {j}", (r * math.cos(a), r * math.sin(a), 0.011), (0.006, 0.006, 0.002), gr, bev=0.0, parent=scr)
     sw = _E("radar sweep", parent=scr, loc=(0, 0, 0.012))
     LK.box("radar sweep line", (0.072, 0, 0), (0.145, 0.008, 0.002), _mat("sweep green", "#5CFF8E", rough=0.3, emit=6.0), bev=0.0, parent=sw)

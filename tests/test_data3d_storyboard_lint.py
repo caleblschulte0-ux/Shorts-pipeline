@@ -40,7 +40,7 @@ def test_a_tiny_change_needs_its_carrier_in_the_same_clause():
 
 
 def test_every_story_that_is_held_passes_and_the_exemptions_are_honest():
-    assert BL.POSTED == {"checkout", "banana"}, "the stories already on the channel (test_data3d_story reads this list)"
+    assert BL.POSTED == {"checkout", "banana", "fakecall"}, "the stories already on the channel (test_data3d_story reads this list)"
     names = {p.name for p in STORIES}
     for st in STORIES:
         probs = BL.problems(json.loads((st / "script.json").read_text()))

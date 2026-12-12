@@ -685,7 +685,7 @@ def shot3():
     _lin_keys(disc, "rotation_euler", lambda t: Euler((0, 0, -0.4 * t - 3.0 * max(0.0, t - s.T(0.28)) ** 1.5)), s, step=2)
     s._caused = getattr(s, "_caused", set()) | {piv.name, disc.name}
     for j in range(24):                                                     # where it started: a faint ring at its first size
-        a = 2 * math.pi * j / 24
+        a = math.radians(15 * j)          # 24 steps round the circle
         LK.box("radar start ring", (0.02 + 0.1 * math.cos(a), -0.04 + 0.1 * math.sin(a), 0.012), (0.018, 0.005, 0.002), _mat("start ring", "#CFEFD8", rough=0.4, emit=1.5), bev=0.0, parent=scr).rotation_euler = (0, 0, a)
     ink = _mat("tag ink", "#111111", rough=0.5)
     def tag(name, word, x, y, w, bg, t0, t1):
