@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-isn-t-even-top-five-for-refugees__29482786_r12",
+  "slug": "america-isn-t-even-top-five-for-refugees",
+  "by": "chatgpt",
+  "written_at": "2026-12-12T12:24:44.366Z",
+  "title": "Refugee Hosting Doubled Without The United States Leading",
+  "hook": "The refugee total doubled, but the United States missed the top five.",
+  "closing": "Refugee responsibility falls unevenly, shaping where aid is needed most.",
+  "question": "Should hosting be shared more evenly?",
+  "segments": [
+    {
+      "topic": "Refugees hosted worldwide",
+      "say": "The world hosts 28,461,306 refugees. The total roughly doubled in just over a decade."
+    },
+    {
+      "topic": "Refugees hosted top",
+      "say": "Germany hosts 2,655,191 refugees. The leading burden sits outside the United States."
+    },
+    {
+      "topic": "Refugees hosted Germany",
+      "say": "Germany reached 2,655,191 refugees. Its rise moved it to the top of the host ranking."
+    },
+    {
+      "topic": "Refugees hosted United States",
+      "say": "The United States hosts 457,647 refugees. That leaves it far below the leading countries."
+    }
+  ]
+}
