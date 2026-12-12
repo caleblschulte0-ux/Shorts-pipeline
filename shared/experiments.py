@@ -39,12 +39,18 @@ instead of evaporating.
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RETRO_STATE = ROOT / "retro" / "state"
+# `SHORTS_RETRO_STATE` points a SUBPROCESS at a register of its own. A test
+# that patches RETRO_STATE in-process does not reach a script it runs with
+# subprocess.run; until 2026-12-12 the suite's advance_experiments run
+# recounted the LIVE register from the live analytics on every test run.
+RETRO_STATE = Path(os.environ.get("SHORTS_RETRO_STATE")
+                   or (ROOT / "retro" / "state"))
 REGISTER = RETRO_STATE / "experiments.json"
 
 # Defaults tuned to this channel's volume: 6 posts/day means 10 samples is

@@ -168,6 +168,23 @@ def ruling_of(sig: str, verdicts: dict | None = None) -> str:
     return (v or {}).get("verdict") or UNRULED
 
 
+def revisit_due(entry: dict | None, today: str | None = None) -> bool:
+    """A `later` ruling whose revisit date has passed.
+
+    A park is a promise to look again, and until 2026-12-12 the only thing
+    that could keep it was the REVIEWER re-filing the finding once the
+    window closed. The reviewer went silent on 2026-09-08; three parks from
+    08-23 and 09-18 — each ruled "revisit within 30 days" — then sat
+    invisible to twelve triages in a row, because `backlog --state new`
+    showed nothing and `next` had nothing. The triage reads its own ledger
+    now: an expired park is listed with the unruled and needs a decision
+    again. Nothing is applied; it only becomes visible."""
+    if not entry or entry.get("verdict") != "later":
+        return False
+    until = str(entry.get("revisit_after") or "")
+    return bool(until) and (today or _today()) >= until
+
+
 # ---------------------------------------------------------------------------
 # The refusal list. Inherited, not re-written — one list for every agent that
 # suggests anything to this repo.
@@ -540,11 +557,17 @@ def backlog_view(state: str | None = None) -> list[dict]:
     items, verdicts = load_backlog(), load_verdicts()
     out = []
     for sig, item in items.items():
+        v = verdicts.get(sig) or {}
         r = ruling_of(sig, verdicts)
-        if state and r != state:
+        due = revisit_due(v)
+        # An expired park needs a decision again, so it answers to `new`
+        # as well as to `later`. Its ruling stays the truth: `later`.
+        if state and r != state and not (state == UNRULED and due):
             continue
-        out.append({**item, "signature": sig, "ruling": r,
-                    "ruling_detail": verdicts.get(sig) or {}})
+        row = {**item, "signature": sig, "ruling": r, "ruling_detail": v}
+        if due:
+            row["revisit_due"] = v.get("revisit_after")
+        out.append(row)
     out.sort(key=lambda i: (_SEV_RANK.get(i.get("severity"), 9),
                             _HOR_RANK.get(i.get("horizon"), 9),
                             i.get("first_seen") or ""))
@@ -738,17 +761,27 @@ def evidence_pack() -> dict:
     pack["channel_performance"] = perf
 
     # What is already decided — so the doctor does not re-file it.
-    pack["open_backlog"] = [
+    pack["open_backlog"], pack["settled"] = open_and_settled()
+    return pack
+
+
+def open_and_settled() -> tuple[list[dict], list[dict]]:
+    """The two lists the reviewer reads before filing anything. An expired
+    park is OPEN again (the validator would accept its re-file), so it is
+    listed there with its revisit date and not among the settled."""
+    open_backlog = [
         {k: i.get(k) for k in ("signature", "title", "horizon", "severity",
-                               "ruling")}
-        for i in backlog_view() if i["ruling"] in (UNRULED, "doing",
-                                                  "in_progress")]
-    pack["settled"] = [
+                               "ruling", "revisit_due") if k in i}
+        for i in backlog_view()
+        if i["ruling"] in (UNRULED, "doing", "in_progress")
+        or i.get("revisit_due")]
+    settled = [
         {"signature": s, "verdict": v.get("verdict"), "date": v.get("date"),
          "because": v.get("because"), "revisit_after": v.get("revisit_after")}
         for s, v in load_verdicts().items()
-        if v.get("verdict") in ("not_doing", "later", "done")]
-    return pack
+        if v.get("verdict") in ("not_doing", "later", "done")
+        and not revisit_due(v)]
+    return open_backlog, settled
 
 
 # ---------------------------------------------------------------------------
@@ -763,9 +796,13 @@ def render_backlog(rows: list[dict]) -> str:
         return "backlog is empty."
     lines = []
     for i in rows:
+        mark = "⏰" if i.get("revisit_due") else _MARK.get(i["ruling"], "?")
         lines.append(
-            f"{_MARK.get(i['ruling'], '?')} [{i['signature']}] "
+            f"{mark} [{i['signature']}] "
             f"{i.get('severity')}/{i.get('horizon')} — {i.get('title')}")
+        if i.get("revisit_due"):
+            lines.append(f"      ⏰ parked as `later` until {i['revisit_due']}"
+                         f" — the park has expired; rule it again")
         if i["ruling_detail"].get("because"):
             lines.append(f"      ↳ {i['ruling_detail']['because'][:100]}")
     return "\n".join(lines)

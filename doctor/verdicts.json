@@ -1,6 +1,6 @@
 {
   "schema": "shorts-doctor-verdicts/v1",
-  "updated": "20261205",
+  "updated": "20261212",
   "verdicts": {
     "a5318d0404da": {
       "verdict": "done",
@@ -22,10 +22,16 @@
     },
     "df9eeac8ee28": {
       "verdict": "later",
-      "date": "20260806",
-      "because": "The diagnosis is right \u2014 decide_verdict() in the reviewer and decide() in the gate both claim final authority \u2014 and the direction you propose (reviewer returns measurements + anchored judgments; ONE policy function computes the only disposition) is the same direction the 2026-08-01 gate extraction was already moving. But it's a refactor across every publishing channel's callsite, and this week the priority is watching the new backfill/cap/backoff machinery hold in production. Constraint for whoever picks it up: the consolidation may only ever ADD blocks \u2014 the sovereign-BLOCK and fail-closed tests must pass unchanged.",
-      "history": [],
-      "revisit_after": "20260905"
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Diagnosis unchanged (decide_verdict in scripts/showrunner_review.py and decide in shared/showrunner_gate.py both claim finality), no incident since, and the consolidation may only ever ADD blocks. A refactor across every publishing channel's callsite that needs its own session. Revisit in 90 days as the long_term item it is, or sooner if a verdict state lands in one layer and not the other.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260806",
+          "because": "The diagnosis is right \u2014 decide_verdict() in the reviewer and decide() in the gate both claim final authority \u2014 and the direction you propose (reviewer returns measurements + anchored judgments; ONE policy function computes the only disposition) is the same direction the 2026-08-01 gate extraction was already moving. But it's a refactor across every publishing channel's callsite, and this week the priority is watching the new backfill/cap/backoff machinery hold in production. Constraint for whoever picks it up: the consolidation may only ever ADD blocks \u2014 the sovereign-BLOCK and fail-closed tests must pass unchanged."
+        }
+      ],
+      "revisit_after": "20270312"
     },
     "6be0849a55e4": {
       "verdict": "done",
@@ -225,31 +231,53 @@
     },
     "4c58349192b8": {
       "verdict": "later",
-      "date": "20260811",
-      "because": "Legitimate long-term direction (provenance-first asset manifest vs current provider-class metadata assignment in funnel/media_funnel.py _prefilter), but it's an architectural change to the media-governance model, not urgent \u2014 parking per the long_term horizon; the doctor's evidence.json will resurface it if this becomes blocking.",
-      "history": [],
-      "revisit_after": "20260910"
+      "date": "20261212",
+      "because": "Triage 2026-12-12. funnel/media_funnel.py _prefilter still assigns source_class and license by provider class. Still the right long-term direction and still blocking nothing: no licence incident on record, and the live channels' media now comes through funnel/find_image.find and the Twitch/Reddit captures. Revisit in 90 days.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260811",
+          "because": "Legitimate long-term direction (provenance-first asset manifest vs current provider-class metadata assignment in funnel/media_funnel.py _prefilter), but it's an architectural change to the media-governance model, not urgent \u2014 parking per the long_term horizon; the doctor's evidence.json will resurface it if this becomes blocking."
+        }
+      ],
+      "revisit_after": "20270312"
     },
     "79e94e61b5a9": {
       "verdict": "later",
-      "date": "20260811",
-      "because": "Legitimate direction (content-addressed proof manifest for third_capture/capture_cli.py so tampering is detectable, not just trusted by convention), but proof-mode's ledger has no known live incident driving urgency \u2014 parking as long_term.",
-      "history": [],
-      "revisit_after": "20260910"
+      "date": "20261212",
+      "because": "Triage 2026-12-12. third_capture/capture_cli.py is still used by compose.py and run_third.py and its ledger is still plain JSON trusted by convention. No tampering incident, and nothing downstream yet asks for a verifiable capture identity. Revisit in 90 days.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260811",
+          "because": "Legitimate direction (content-addressed proof manifest for third_capture/capture_cli.py so tampering is detectable, not just trusted by convention), but proof-mode's ledger has no known live incident driving urgency \u2014 parking as long_term."
+        }
+      ],
+      "revisit_after": "20270312"
     },
     "74db7c4b3786": {
-      "verdict": "later",
-      "date": "20260811",
-      "because": "Legitimate direction \u2014 a real end-to-end production-state-machine test harness would catch what the current seam-tests (test_production_outcome.py + test_daily_alarm.py) can't. Overlaps with 69a886343361/9943424b8251, which are the concrete near-term slice of the same problem and are already queued doing; parking the full state-machine harness as the long_term version of the same work.",
-      "history": [],
-      "revisit_after": "20260910"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. The concrete slices this was parked behind (69a886343361, 9943424b8251) shipped in August, and the seam tests have caught every production-safety incident since without a synthetic-day harness. A full production-state-machine harness is a large test-architecture investment with no incident showing the seams miss something. Re-file with that incident when there is one.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260811",
+          "because": "Legitimate direction \u2014 a real end-to-end production-state-machine test harness would catch what the current seam-tests (test_production_outcome.py + test_daily_alarm.py) can't. Overlaps with 69a886343361/9943424b8251, which are the concrete near-term slice of the same problem and are already queued doing; parking the full state-machine harness as the long_term version of the same work."
+        }
+      ]
     },
     "30d9585ddd32": {
-      "verdict": "later",
-      "date": "20260811",
-      "because": "Confirmed: engines/render_qa.py (fail-open on analyzer error) and shared/video_qa.py (fail-closed) are two independent finished-video QA engines with different semantics, used by different channels (trending vs third capture). Consolidating them safely needs parity fixtures across both channels before either implementation can be retired \u2014 real risk of silently changing what ships if rushed. Parking as long_term; not something to build in a single triage session.",
-      "history": [],
-      "revisit_after": "20260910"
+      "verdict": "doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12, re-ruled from later with fresh evidence. Both channels that publish today, third and trending (the captured sports channel, cut by third's editor), run engines/render_qa, which fails OPEN on analyzer error by its own docstring (line 23) and treats a None contract as 'analyzer absent, proceed unchecked' (line 198). shared/video_qa, the fail-closed engine, is imported only by scripts/run_trending_daily.py, a path a captured channel exits. So the mechanical finished-video check on every live upload fails open and the fail-closed engine checks nothing. Build: one engine, fail closed on publish paths, parity fixtures against both current implementations before either is retired (the tests/test_captions.py pattern). Stronger gate; no threshold moves.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260811",
+          "because": "Confirmed: engines/render_qa.py (fail-open on analyzer error) and shared/video_qa.py (fail-closed) are two independent finished-video QA engines with different semantics, used by different channels (trending vs third capture). Consolidating them safely needs parity fixtures across both channels before either implementation can be retired \u2014 real risk of silently changing what ships if rushed. Parking as long_term; not something to build in a single triage session."
+        }
+      ]
     },
     "6e0d256d4c2f": {
       "verdict": "done",
@@ -425,11 +453,16 @@
       ]
     },
     "ca6665bd598d": {
-      "verdict": "later",
-      "date": "20260815",
-      "because": "Confirmed real: judge_loop.run is unwired (scripts/produce.py only imports its lower-level helpers -- run_judges/combine/compare/next_escalation -- never .run itself), and it has drifted from produce.py's path in two ways: JudgingStore.open_attempt() hashes the artifact BEFORE render_fn runs, and a failed render is written to the store but never added to the verdicts dict decide() sees, so three passing required judges can yield advance=True even when render_fn returned ok=false. Real bug, but the actual fix is an architecture call (converge produce.py onto judge_loop.run vs. formally retire judge_loop.run and migrate its useful comparison/escalation logic) that deserves a dedicated session, not a rushed patch competing with today's one-item budget. Parking 30 days; revisit after items 1-3 land.",
-      "history": [],
-      "revisit_after": "20260914"
+      "verdict": "doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12, re-ruled from later. data_learning/judge_loop.run is STILL unwired (scripts/produce.py imports run_judges only) and still carries the two drifts filed in August: the attempt manifest hashes the artifact before render_fn runs, and a failed render never reaches judge_policy.decide, so three passing judges pass a failed render. Rule zero: a capability nothing calls is not a capability. Build: retire judge_loop.run, moving anything produce.py lacks (comparison, escalation) into produce.py's path with tests, or wire produce.py through it with both bugs fixed first. One session; nothing that ships changes.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260815",
+          "because": "Confirmed real: judge_loop.run is unwired (scripts/produce.py only imports its lower-level helpers -- run_judges/combine/compare/next_escalation -- never .run itself), and it has drifted from produce.py's path in two ways: JudgingStore.open_attempt() hashes the artifact BEFORE render_fn runs, and a failed render is written to the store but never added to the verdicts dict decide() sees, so three passing required judges can yield advance=True even when render_fn returned ok=false. Real bug, but the actual fix is an architecture call (converge produce.py onto judge_loop.run vs. formally retire judge_loop.run and migrate its useful comparison/escalation logic) that deserves a dedicated session, not a rushed patch competing with today's one-item budget. Parking 30 days; revisit after items 1-3 land."
+        }
+      ]
     },
     "612efa85efcb": {
       "verdict": "done",
@@ -707,11 +740,16 @@
       ]
     },
     "589a78eabb84": {
-      "verdict": "later",
-      "date": "20260819",
-      "because": "Confirmed the two fields exist (shared/exchange_bundle.py:373-421: authoring_requests['trending'] and authoring_request are set from the SAME object at write time, so they cannot disagree at the moment the bundle is produced), and confirmed scripts/exchange_phase_b.py:589-602 still falls back to the singular alias for promotion target. The risk described (a future producer change or manual repair diverging the two) is real but currently latent -- there is no live incident, and target resolution already prefers contract.channels[channel].target_count first, only falling back to the alias when that's absent. This is genuinely a 'ways out' architectural cleanup (version the contract around one map + shared accessor), not urgent against three higher-severity items filed the same day. Revisit if a future finding shows the two fields actually diverging in production.",
-      "history": [],
-      "revisit_after": "20260918"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Trending is a captured channel (sports_moment since 2026-10-11): Phase A asks ChatGPT for no trending package and run_trending_daily exits clean on a hand-off, so the trending authoring brief these two fields describe is a retired path. Both are still written from the same object at the same moment (shared/exchange_bundle.py:386), so they cannot disagree at production. Re-file if the exchange ever authors trending again.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260819",
+          "because": "Confirmed the two fields exist (shared/exchange_bundle.py:373-421: authoring_requests['trending'] and authoring_request are set from the SAME object at write time, so they cannot disagree at the moment the bundle is produced), and confirmed scripts/exchange_phase_b.py:589-602 still falls back to the singular alias for promotion target. The risk described (a future producer change or manual repair diverging the two) is real but currently latent -- there is no live incident, and target resolution already prefers contract.channels[channel].target_count first, only falling back to the alias when that's absent. This is genuinely a 'ways out' architectural cleanup (version the contract around one map + shared accessor), not urgent against three higher-severity items filed the same day. Revisit if a future finding shows the two fields actually diverging in production."
+        }
+      ]
     },
     "5b8318ee7172": {
       "verdict": "done",
@@ -946,16 +984,21 @@
     },
     "347e2440278c": {
       "verdict": "later",
-      "date": "20260918",
-      "because": "Confirmed still correct and worth doing, but it's a live-data migration of the sacred append-only Third posted log (334 real entries, 2498-line run_third.py with dozens of read/write sites folding uploaded/rejected/pending-claim state into one dict) -- exactly the kind of change this repo's own ruling on it said needs its own dedicated session with invariant tests written and green BEFORE any real migration, not a pass alongside other work. Parking it rather than rushing a migration of live dedupe state in the same run as an unrelated fix; picking b6648006da7e (long-form upload/dedupe transaction, single file, weekly cadence, low blast radius) instead this run.",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Still true (run_third.py folds uploaded, rejected and pending-claim records into one dict in the sacred Third posted log) and still a live-data migration that needs its own session with invariant tests green BEFORE any migration. Expired parks now return to the triage by themselves, so this 30-day park is a real revisit: take it on a run with nothing ruled doing, as the only item.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260822",
           "because": "Confirmed the shape -- scripts/run_third.py folds uploaded, rejected, and pending-claim records into one state/third_posted_log.json dict, and readers already have to rediscover which is which via key prefixes/flags. Agreed this is worth doing (append-only typed events -> a derived, schema-checked posted projection), and the long_term horizon is the right one for it: it touches the posted log CLAUDE.md calls sacred append-only dedupe state, so migrating it safely needs its own dedicated session with invariant tests written and green before any real migration, preserving every rejection and pending claim -- not a fast pass alongside four other rulings this run."
+        },
+        {
+          "verdict": "later",
+          "date": "20260918",
+          "because": "Confirmed still correct and worth doing, but it's a live-data migration of the sacred append-only Third posted log (334 real entries, 2498-line run_third.py with dozens of read/write sites folding uploaded/rejected/pending-claim state into one dict) -- exactly the kind of change this repo's own ruling on it said needs its own dedicated session with invariant tests written and green BEFORE any real migration, not a pass alongside other work. Parking it rather than rushing a migration of live dedupe state in the same run as an unrelated fix; picking b6648006da7e (long-form upload/dedupe transaction, single file, weekly cadence, low blast radius) instead this run."
         }
       ],
-      "revisit_after": "20261018"
+      "revisit_after": "20270111"
     },
     "e524811347c4": {
       "verdict": "done",
@@ -975,18 +1018,28 @@
       ]
     },
     "e752c2bc148f": {
-      "verdict": "later",
-      "date": "20260823",
-      "because": "Real and worth doing but smaller/lower-severity than e524811347c4 which is the same trigger-chain area and is being fixed in this run -- want to see how removing the direct daily.yml dispatch changes Phase A's actual rerun frequency before adding a conclusion/changed-files filter on top of it, to avoid two overlapping fixes in one PR. Verified the observation: exchange_phase_a.yml's workflow_run trigger has no conclusion check and no changed-path check. Revisit within 30 days; if e524811347c4's fix alone doesn't reduce redundant Phase A runs, build this.",
-      "history": [],
-      "revisit_after": "20260922"
+      "verdict": "in_progress",
+      "date": "20261212",
+      "because": "Triage 2026-12-12, picked up. Verified worse than filed: 95 of the last 100 Phase A runs were workflow_run, nearly all from auto-merge runs GitHub reports as skipped (the draft PR claude/data3d-video2 pushing commits fired Phase A 38 times on 12-11/12); one of them wrote a bundle. Slice built here: the phase-a job is gated on github.event.workflow_run.conclusion == 'success' (daily.yml's own rule for Phase B), held by tests/test_phase_a_topology.py. NOT in this slice: a changed-path marker that skips a SUCCESSFUL code-only merge. Phase A exits clean on an existing frozen bundle, so such a run costs a short runner, not a rewrite; re-file that remainder as its own finding if those runs matter.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260823",
+          "because": "Real and worth doing but smaller/lower-severity than e524811347c4 which is the same trigger-chain area and is being fixed in this run -- want to see how removing the direct daily.yml dispatch changes Phase A's actual rerun frequency before adding a conclusion/changed-files filter on top of it, to avoid two overlapping fixes in one PR. Verified the observation: exchange_phase_a.yml's workflow_run trigger has no conclusion check and no changed-path check. Revisit within 30 days; if e524811347c4's fix alone doesn't reduce redundant Phase A runs, build this."
+        }
+      ]
     },
     "2b0e2fafca9b": {
-      "verdict": "later",
-      "date": "20260823",
-      "because": "Legitimate strategy finding -- analytics collection gated on steps.run.outcome=='success' in daily.yml does leave the snapshot stale on any partial day, and trending has been missing 6/6 for a week per its own evidence. But the specific proposal (best-effort collection after any upload, or an independent scheduled workflow) needs a full session to design and test properly, not a same-day bolt-on, and per house rules the top doing item this run is the critical orchestration bug (e524811347c4) which may itself reduce partial-day frequency. Parking 30 days; revisit with fresh evidence.json numbers once the daily.yml fix has had a few days to change the partial-day rate.",
-      "history": [],
-      "revisit_after": "20260922"
+      "verdict": "doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12, re-ruled from later with fresh evidence. daily.yml still gates its analytics fetch on steps.run.outcome == 'success', and the situation is now worse than filed: trending is the captured sports channel (sports.yml / run_sports.py), which fetches no analytics at all; daily.yml's fetch only runs when ITS production succeeded with no preflight skip; state/analytics/latest.json was committed once in the last 30 days (12-11, by a finalizer commit, not the fetch step). The managing editor's trending read is a month stale by construction. Build: an independent trending analytics collector on the third-analytics.yml pattern (or a post-upload step in sports.yml) plus an analytics-freshness age in the evidence pack that alarms past its service level. No gate changes.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260823",
+          "because": "Legitimate strategy finding -- analytics collection gated on steps.run.outcome=='success' in daily.yml does leave the snapshot stale on any partial day, and trending has been missing 6/6 for a week per its own evidence. But the specific proposal (best-effort collection after any upload, or an independent scheduled workflow) needs a full session to design and test properly, not a same-day bolt-on, and per house rules the top doing item this run is the critical orchestration bug (e524811347c4) which may itself reduce partial-day frequency. Parking 30 days; revisit with fresh evidence.json numbers once the daily.yml fix has had a few days to change the partial-day rate."
+        }
+      ]
     },
     "bc0647fe9257": {
       "verdict": "done",
@@ -1044,18 +1097,28 @@
       ]
     },
     "268b809a2bbb": {
-      "verdict": "later",
-      "date": "20260824",
-      "because": "Right direction (four incompatible test topologies) but it rides on abfb291b5f65 and the runner inventory design; revisit after the orphan modules are wired.",
-      "history": [],
-      "revisit_after": "20260923"
+      "verdict": "doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12, re-ruled from later. abfb291b5f65 (the orphan viz modules) shipped on 2026-09-09, which is what this waited on. Scope for the build: a repository-layout gate that every test-shaped file (tests/, scripts/test_*.py, data_learning/tests, experiments/*/tests) is collected by a NAMED runner that a workflow runs, and that each runner collected at least one test; fail on an unowned test file. A stronger gate; migration to one convention is not part of it.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260824",
+          "because": "Right direction (four incompatible test topologies) but it rides on abfb291b5f65 and the runner inventory design; revisit after the orphan modules are wired."
+        }
+      ]
     },
     "a703af75ca3d": {
-      "verdict": "later",
-      "date": "20260824",
-      "because": "Bounded and evidence-based, but a creator-mix change is the operator's call under THIRD_INTERNET_PLAYBOOK; surfacing it to the operator rather than building unasked.",
-      "history": [],
-      "revisit_after": "20260923"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Built on Third's August 2026 analytics under a picker that no longer exists: since 2026-11-05 the channel picks what strangers already upvoted (proven pool from r/LivestreamFail and Twitch charts, any streamer, saturation past 10k views, GTA 6 favoured), so a per-creator second slot sized from August velocities would measure a retired policy. A creator-mix change stays the operator's call under docs/THIRD_INTERNET_PLAYBOOK.md. Re-file with analytics gathered under the current picker if one creator repeats.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260824",
+          "because": "Bounded and evidence-based, but a creator-mix change is the operator's call under THIRD_INTERNET_PLAYBOOK; surfacing it to the operator rather than building unasked."
+        }
+      ]
     },
     "2fc5cbb21cca": {
       "verdict": "done",
@@ -1118,11 +1181,16 @@
       ]
     },
     "9f547a4372a9": {
-      "verdict": "later",
-      "date": "20260825",
-      "because": "Verified: make_graph_race.py's audit.json (lines ~77-82) writes only out/format/engine/series and swallows every write error with a bare except/pass, matching the finding. The direction is right and worth building eventually, but a versioned render-manifest contract spanning three renderer families plus the showrunner/repair loop is a multi-session design effort, not a single build -- it needs a scoped design (element ID scheme, what claims/bounds each renderer can cheaply emit, migration order) before implementation starts. Parking 30 days; revisit starting with graph-race labels only, the narrowest slice named in the proposal, once 2fc5cbb21cca and the higher-severity items in this backlog are clear.",
-      "history": [],
-      "revisit_after": "20260924"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. All three renderer families named no longer post: make_graph_race.py and make_reddit_story.py are RETIRED trending formats, make_explainer_stacked.py is the 2D explainer disabled 2026-12-03. What posts today is the sports editor and the 3D Data shorts; if the showrunner's repair loop cannot locate the element it saw fail THERE, that is a new finding against that code.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260825",
+          "because": "Verified: make_graph_race.py's audit.json (lines ~77-82) writes only out/format/engine/series and swallows every write error with a bare except/pass, matching the finding. The direction is right and worth building eventually, but a versioned render-manifest contract spanning three renderer families plus the showrunner/repair loop is a multi-session design effort, not a single build -- it needs a scoped design (element ID scheme, what claims/bounds each renderer can cheaply emit, migration order) before implementation starts. Parking 30 days; revisit starting with graph-race labels only, the narrowest slice named in the proposal, once 2fc5cbb21cca and the higher-severity items in this backlog are clear."
+        }
+      ]
     },
     "7414ad03de3e": {
       "verdict": "done",
@@ -1174,16 +1242,21 @@
     },
     "363113a0188b": {
       "verdict": "later",
-      "date": "20261008",
-      "because": "Needs a dedicated session: new append-only phase-b-runs artifact plus retro/alarm consumers; too large to do properly beside another item.",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Phase B still overwrites exchange/bundles/<date>/phase_b_report.json on every application; no incident since in which the overwritten history was needed, and git history still recovers it. Needs a dedicated session (append-only attempt records plus retro and alarm consumers). Revisit in 90 days.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260826",
           "because": "Confirmed architecturally: every Phase B run overwrites the same exchange/bundles/<date>/phase_b_report.json via atomic_write_json, so a later repair erases the record of an earlier refusal/self-fill/partial promotion, and nothing but git history can recover it. Real long-term gap worth an append-only attempt-history design, but it's a bigger schema change (new artifact shape, retro/alarm consumers) than one session should rush alongside the higher-ranked bug fixes above -- leaving it in the backlog for a dedicated session rather than building it this run."
+        },
+        {
+          "verdict": "later",
+          "date": "20261008",
+          "because": "Needs a dedicated session: new append-only phase-b-runs artifact plus retro/alarm consumers; too large to do properly beside another item."
         }
       ],
-      "revisit_after": "20261107"
+      "revisit_after": "20270312"
     },
     "0aa9d12e55a8": {
       "verdict": "done",
@@ -1251,24 +1324,34 @@
       ]
     },
     "90428377a85b": {
-      "verdict": "later",
-      "date": "20261002",
-      "because": "Needs experiment-arm tagging across story + analytics metadata and touches the protected DIRECTOR rubric; too large for one triage session. Take it as its own scoped build.",
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. The 2D explainer (data_story) is disabled by operator ruling 2026-12-03, 'No more 2D videos', and the 3D Data shorts post one at a time on the operator's word, outside the registry's daily formats. A duration experiment on a product that no longer posts has nothing to tag. Re-file against the 3D arm with its own retention data if it ever posts at cadence.",
       "history": [
         {
           "verdict": "doing",
           "date": "20260827",
           "because": "Reproduced independently against today's state/analytics_explainer/latest.json (35 usable-for-retention videos vs the report's 34): estimated-runtime<=40s videos median retention ~46.8% vs ~28.2% for longer videos, with comparable median views (83 vs 87.5) -- the gap survives an independent re-check and isn't a views artifact. Registry cadence/count/quality bar are untouched, matched-experiment design is sound, and it respects the retro briefs' 'too young to judge' caution. Accepted as a direction; queued behind the higher-ranked fixes -- building this means designing the experiment-arm tagging in the story/analytics metadata first, which is its own scoped task."
+        },
+        {
+          "verdict": "later",
+          "date": "20261002",
+          "because": "Needs experiment-arm tagging across story + analytics metadata and touches the protected DIRECTOR rubric; too large for one triage session. Take it as its own scoped build."
         }
-      ],
-      "revisit_after": "20261101"
+      ]
     },
     "4490f7560fed": {
       "verdict": "later",
-      "date": "20260827",
-      "because": "Legitimate direction (video_qa, showrunner motion/temporal, and quality_milestones do each own a different shape of the same measurement with different unknown-evidence rules), but migrating to one versioned evidence contract without changing any existing block threshold is a multi-file, parity-tested refactor that should follow, not precede, the two concrete gaps already accepted this run (the video_qa EOF-span bug and the showrunner temporal fail-open gap) -- fixing those first changes what the unified contract needs to represent. Revisit after they ship.",
-      "history": [],
-      "revisit_after": "20260926"
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Right direction, but it follows the QA-engine consolidation ruled doing today (30d9585ddd32): one measurement contract makes sense once there is one measurer. Revisit in 90 days or when that lands.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260827",
+          "because": "Legitimate direction (video_qa, showrunner motion/temporal, and quality_milestones do each own a different shape of the same measurement with different unknown-evidence rules), but migrating to one versioned evidence contract without changing any existing block threshold is a multi-file, parity-tested refactor that should follow, not precede, the two concrete gaps already accepted this run (the video_qa EOF-span bug and the showrunner temporal fail-open gap) -- fixing those first changes what the unified contract needs to represent. Revisit after they ship."
+        }
+      ],
+      "revisit_after": "20270312"
     },
     "9a7e1bcece21": {
       "verdict": "done",
@@ -1313,18 +1396,29 @@
       ]
     },
     "4589e347920b": {
-      "verdict": "later",
-      "date": "20260828",
-      "because": "Evidence is a single video (the fish-catch story) compared against only two neighbors, and the finding itself says the sample is too thin to treat as doctrine. The proposed matched 6-vs-6 test over the next twelve comparable stories needs more precise-number explainer stories to accumulate in the analytics window before a test design can even be matched by topic family/duration/slot. Revisit once several more World Bank-style stories with raw-figure titles have posted and aged past 72h; park 30 days.",
-      "history": [],
-      "revisit_after": "20260927"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. The 2D explainer is disabled (2026-12-03), and the direction is already settled the other way by the operator's hook doctrine (2026-10-08/15): the hook says what the numbers MEAN, a tabloid line not a lab result, and shared/hook_doctrine.floor refuses raw figures and decimals. A raw-figure title arm would be a lower bar dressed as an experiment.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260828",
+          "because": "Evidence is a single video (the fish-catch story) compared against only two neighbors, and the finding itself says the sample is too thin to treat as doctrine. The proposed matched 6-vs-6 test over the next twelve comparable stories needs more precise-number explainer stories to accumulate in the analytics window before a test design can even be matched by topic family/duration/slot. Revisit once several more World Bank-style stories with raw-figure titles have posted and aged past 72h; park 30 days."
+        }
+      ]
     },
     "8d777dcd5eda": {
       "verdict": "later",
-      "date": "20260828",
-      "because": "This is the correct long-term direction (a versioned MediaEvidence record), but it generalizes exactly the two shape problems just ruled doing in 9a7e1bcece21 (package-failure gaps) and 4e9af949a9c9 (entity evidence loss). Designing the typed contract before those two land risks touching judge_package's interface twice. Revisit once both are merged and we can see what the adapters actually need; park 30 days.",
-      "history": [],
-      "revisit_after": "20260927"
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Still a generalisation of shape problems whose concrete slices shipped (9a7e1bcece21 and 4e9af949a9c9, both done 2026-09). No incident of an invalid asset serialising as empty since, and the live channels' media boundaries have moved to funnel/find_image.find and the Twitch captures. Revisit in 90 days against the current boundaries.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260828",
+          "because": "This is the correct long-term direction (a versioned MediaEvidence record), but it generalizes exactly the two shape problems just ruled doing in 9a7e1bcece21 (package-failure gaps) and 4e9af949a9c9 (entity evidence loss). Designing the typed contract before those two land risks touching judge_package's interface twice. Revisit once both are merged and we can see what the adapters actually need; park 30 days."
+        }
+      ],
+      "revisit_after": "20270312"
     },
     "69a0ad32a52f": {
       "verdict": "done",
@@ -1512,11 +1606,16 @@
       "commit": "1b3312bdd"
     },
     "8bbdf9ac8a33": {
-      "verdict": "later",
-      "date": "20260904",
-      "because": "Agreed with the finding's own conclusion: keep the registered cadence/mix unchanged for now. The trending recovery (0->9 posts) is one day and the leading explainer result is only 6.8h old; neither is a stable enough sample to justify a registry change, and there is nothing to build here beyond what the finding itself recommends (no action). Parking for revisit once more mature samples accumulate rather than settling it as not_doing, since the direction call itself may look different in a few weeks.",
-      "history": [],
-      "revisit_after": "20261004"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. The finding's own recommendation was no change, and the registry has since changed three times by operator ruling (sports moments 10-11, the Twitch proven pool 11-05, no 2D 12-03), so its August read is obsolete and there is nothing to build. A 'no change' strategy read does not need an open slot.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260904",
+          "because": "Agreed with the finding's own conclusion: keep the registered cadence/mix unchanged for now. The trending recovery (0->9 posts) is one day and the leading explainer result is only 6.8h old; neither is a stable enough sample to justify a registry change, and there is nothing to build here beyond what the finding itself recommends (no action). Parking for revisit once more mature samples accumulate rather than settling it as not_doing, since the direction call itself may look different in a few weeks."
+        }
+      ]
     },
     "73ecfd950397": {
       "verdict": "done",
@@ -1643,11 +1742,16 @@
       "commit": "49c134b"
     },
     "f037737f7224": {
-      "verdict": "later",
-      "date": "20260909",
-      "because": "The proposal (treat the first 3 gate-clearing 16:9 uploads as a measured launch cohort before expanding) is sound direction and not a lower-bar strategy, but it has nothing to act on yet: post-relaunch long-form has zero gate-clearing uploads (the one candidate was BLOCKED \u2014 see 73ecfd950397/f08a10274ea9, now ruled doing). There is also no live proposal to expand long-form's cadence for this to guard against; it already runs a fixed weekly cron outside the registry. Re-file with new_evidence_since once the motion-floor fix ships and the first 16:9 candidate actually posts \u2014 that is when cohort tracking has something to track.",
-      "history": [],
-      "revisit_after": "20261009"
+      "verdict": "not_doing",
+      "date": "20261212",
+      "because": "Triage 2026-12-12. Long-form has posted ZERO gate-clearing 16:9 videos since the 2026-08-25 relaunch (state/longform_log.json), so three and a half months on there is still no cohort to measure, and no proposal to expand long-form that this would guard against; its uploads land on the explainer channel, whose analytics fetch covers them once they exist. The real long-form question is why nothing clears the gate, which is a different finding: file that one with the verdict ledger (slug longform:*) as evidence.",
+      "history": [
+        {
+          "verdict": "later",
+          "date": "20260909",
+          "because": "The proposal (treat the first 3 gate-clearing 16:9 uploads as a measured launch cohort before expanding) is sound direction and not a lower-bar strategy, but it has nothing to act on yet: post-relaunch long-form has zero gate-clearing uploads (the one candidate was BLOCKED \u2014 see 73ecfd950397/f08a10274ea9, now ruled doing). There is also no live proposal to expand long-form's cadence for this to guard against; it already runs a fixed weekly cron outside the registry. Re-file with new_evidence_since once the motion-floor fix ships and the first 16:9 candidate actually posts \u2014 that is when cohort tracking has something to track."
+        }
+      ]
     },
     "38fd2900770d": {
       "verdict": "done",

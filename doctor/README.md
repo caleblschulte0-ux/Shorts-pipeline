@@ -111,6 +111,9 @@ Give a real `--because` on every ruling. It is what ChatGPT is shown when it
 tries to re-file, and "no" with a reason teaches; "no" alone just gets
 re-argued.
 
-`later` parks a finding for 30 days. `not_doing` settles it indefinitely.
+`later` parks a finding for 30 days; when the window passes it comes back
+to the triage by itself (`backlog --state new` and `next` list it with
+⏰, ruling still `later`, and the evidence pack moves it from `settled`
+to `open_backlog`) — rule it again. `not_doing` settles it indefinitely.
 Both can be reopened by genuine new evidence — that is the point of the
 escape hatch, and why it requires naming what changed.
