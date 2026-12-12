@@ -26856,14 +26856,32 @@
       "director_cut": true
     },
     "clip-20261212-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/yourragegaming/clip/SillyVainTaroDerp-ofmM9Vjc7vDBsDJb",
-      "story_key": null,
-      "streamer": "yourragegaming",
+      "url": "https://youtube.com/shorts/GB_OTkdpPhM",
       "title": "Yourragegaming Crashes And Hits Someone's Car, Reacts With 'What The F***'",
       "kind": "twitch_clip",
-      "ts": "2026-12-12T05:17:42.984164+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-12T05:17:49.181093+00:00",
+      "uploaded_at": "2026-12-12T05:17:49.181107+00:00",
+      "publish_at": "2026-12-13T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261212-yourragegaming-crashes-and-hits-someone-s-car-re-61d84790",
+        "tiktok": "queued for 2026-12-13T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/yourragegaming/clip/SillyVainTaroDerp-ofmM9Vjc7vDBsDJb",
+      "streamer": "yourragegaming",
+      "series": "fail",
+      "hook": "Rage hits someone's car \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2329,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 17.47
+      },
+      "director_cut": true
     }
   }
 }

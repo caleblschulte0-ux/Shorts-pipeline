@@ -3,242 +3,6 @@
     {
       "date": "20261203",
       "dry_run": false,
-      "ts": "2026-12-03T13:02:07+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 141,
-        "with_retention": 89,
-        "with_curve": 15,
-        "fetched_at": "2026-12-03T10:31:57.933712+00:00"
-      },
-      "brain": {
-        "ok": 11,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:plaqueboymax": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:sodapoppin": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:moistcr1tikal": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:knut": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:jinnytty": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:qtcinderella": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:shylily": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261203-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261203-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261203-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261203-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261203-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "GTA 6 cat, cute but thin",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "GTA 6 walking, dim, no clear payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ohnepixel Hears Chat Say They Really Don't Give A Shit After This"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The hook caption sits over the bottom of the streamer's facecam in most frames, though it doesn't cover the face itself",
-                "The last frame (19.5s) shows an empty scene with no subject",
-                "The picture is dark and the game footage is fairly low-contrast"
-              ]
-            }
-          },
-          "took_s": 188.3
-        },
-        {
-          "slug": "clip-20261203-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.68,
-              "why": "GTA 6 NPC lands on trunk",
-              "blind": false
-            },
-            "content": {
-              "score": 0.7,
-              "why": "GTA 6 cyclist crash, streamer laughing",
-              "floor": 0.7,
-              "aspirational": 0.7,
-              "attempt": 1,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": []
-            }
-          },
-          "took_s": 149.5
-        }
-      ]
-    },
-    {
-      "date": "20261203",
-      "dry_run": false,
       "ts": "2026-12-03T13:30:37+00:00",
       "feedback": {
         "snapshot": true,
@@ -6505,6 +6269,409 @@
           "slug": "clip-20261211-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261212",
+      "dry_run": false,
+      "ts": "2026-12-12T05:17:49+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 163,
+        "with_retention": 109,
+        "with_curve": 14,
+        "fetched_at": "2026-12-12T01:46:29.138383+00:00"
+      },
+      "brain": {
+        "ok": 32,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261212-1",
+          "ok": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 151,
+                "refused_shown": 12,
+                "scouted": [],
+                "vod_arcs": 352,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2959,
+                "pool_with_vod": 2057,
+                "arc_sizes": [
+                  5,
+                  4,
+                  6,
+                  2,
+                  5,
+                  3,
+                  2,
+                  3,
+                  3,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
+                  "outcome": "qa_failed",
+                  "why": "vision: Frames at 1.2s, 3.7s, 6.2s, 8.7s, 18.6s, 21.0s, 23.5s, 26.0s and 28.5s show the picture as a thin strip of the stream. T; vision: Fr"
+                },
+                {
+                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
+                  "outcome": "already_refused",
+                  "why": "2026-11-23: extended clip failed its checks: 4.9s of dead air at 4s"
+                },
+                {
+                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
+                  "outcome": "qa_failed",
+                  "why": "vision: The sharp picture is a thin 16:9 strip, about a third of the 9:16 canvas, not the roughly three quarters expected. Most ; vision: In"
+                },
+                {
+                  "cluster": "stableronaldo@momentalertexuberantlardfrankerz-jx9o5abvufzmp",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                }
+              ]
+            }
+          },
+          "took_s": 2934.4
+        },
+        {
+          "slug": "clip-20261212-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 152,
+                "refused_shown": 12,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's GTA VI marathon escalates from his first reactions to the trailer to hitting six stars as Lucia and a stream",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "At the Streamer Awards, Ari's speech gets interrupted by DDG, then IShowSpeed wins Streamer of the Year and Jynxzi wins ",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "IShowSpeed's GTA 6 stream goes from stumbling onto mature scenes to demanding that nobody see his wife.",
+                    "shape": "one_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Lacy's GTA 6 marathon goes from gushing over Lucia's first trailer to wild reactions deep into the stream.",
+                    "shape": "one_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA VI stream spirals from early reactions through edging jokes to a ban-worthy moment.",
+                    "shape": "one_stream",
+                    "n": 4
+                  }
+                ],
+                "vod_arcs": 352,
+                "moments": 40,
+                "candidates": 547,
+                "pool": 2959,
+                "pool_with_vod": 2057,
+                "arc_sizes": [
+                  5,
+                  4,
+                  6,
+                  2,
+                  5,
+                  3,
+                  2,
+                  3,
+                  3,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.55,
+              "why": "big donation reaction, unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Funny reaction to tiny 'huge' donation",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Pikabooirl Gets A Huge Donation And Then Realizes How Little It Was"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The hook caption sits over the streamer's chin and neck. His face is still readable.",
+                "The facecam crop is untidy. It shows a stream overlay ('Sub goal 537/0 53700%'), and the game's hotbar runs along the ri",
+                "The framing shifts and zooms briefly at 12.5s.",
+                "The game half is dark and low-contrast, so there is little action to see."
+              ]
+            }
+          },
+          "took_s": 118.7
+        },
+        {
+          "slug": "clip-20261212-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Kai Cenat, vague title",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Kai with Tom Holland, Thor hammer props",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "Kai is small and distant in the frames from about 6s to 11s, though he is clear and the framing tightens afterward",
+                "In the 1.2s frame Kai is cropped at the left edge, and a small caption seems to overlap a second caption",
+                "The hook caption sits over the shirt and legs in several frames but does not cover his face"
+              ]
+            }
+          },
+          "took_s": 181.8
+        },
+        {
+          "slug": "clip-20261212-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "funny but needs streamer context",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "Funny penguin dance, visible physical co",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Erobb221 Gets Evicted Again And Dances With His New Girl From Antarctica"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a fairly thin strip, about 35-40% of the canvas height. The person is small in the last few seconds",
+                "The facecam inset in the top padding is small and low in contrast, and its on-screen text is unreadable. It doesn't cove",
+                "In several frames the hook caption sits in the lower blurred padding, so the bottom third looks fairly empty."
+              ]
+            }
+          },
+          "took_s": 117.4
+        },
+        {
+          "slug": "clip-20261212-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, big searchable name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "GTA 6 mobility scooter chase, busted",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Dies And Loses It After This Slow Core Moment"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "Gameplay panel is fairly small and wide, with small action in places",
+                "Hook caption sits on blurred padding, not covering the action (acceptable)"
+              ]
+            }
+          },
+          "took_s": 186.2
+        },
+        {
+          "slug": "clip-20261212-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, unknown moment",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 bike crash, visible, low stakes",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Yourragegaming Crashes And Hits Someone's Car, Reacts With 'What The F***'"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Facecam crop clips the top of the head in a few frames (e.g. 12.4s)",
+                "Gameplay strip is fairly small, but the bike and car are still readable"
+              ]
+            }
+          },
+          "took_s": 172.0
         }
       ]
     }
