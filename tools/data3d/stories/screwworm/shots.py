@@ -239,10 +239,11 @@ def shot1():
         ob(f"hay bale {k}", -2.4 + 0.9 * k if k < 3 else 4.0, 4.4 + 0.0 * k if k < 3 else 0.6 + 0.6 * (k - 3), 0.2, 0.8, 0.45, 0.4, _mat("hay gold", "#C8A85A", rough=0.95), bev=0.04)
     # the brush land past the pen: real scanned scrub and low trees, thick to the horizon
     s.grove(["searsia_lucida", "wild_rooibos_bush", "island_tree_01", "shrub_04"], 34, u=(-0.5, 1.5), depth=(7.0, 40.0), scale=(1.4, 2.6), clear=5.0, seed=4, name="mesquite brush")
+    s.grove(["island_tree_02", "island_tree_01"], 10, u=(-0.4, 1.4), depth=(14.0, 40.0), scale=(2.6, 3.8), clear=8.0, seed=6, name="mesquite tree")
     s.grove(["grass_medium_02", "grass_bermuda_01"], 30, u=(-0.3, 1.3), depth=(0.8, 3.2), scale=(1.0, 1.6), clear=0.9, seed=5, name="pen grass")
     # the herd behind the rails, heads down at the hay: the size of what is at stake
     for k, (u, dep, br) in enumerate(((0.5, 6.0, "hereford"), (0.75, 6.8, "angus"), (0.32, 7.2, "hereford"), (0.95, 7.6, "brahman"), (0.62, 8.4, "angus"), (0.85, 9.2, "hereford"), (0.42, 9.6, "brahman"), (1.1, 10.4, "angus"))):
-        FA.cow(f"herd cow {k}", tuple(s.at(u, dep)), yaw=yc + RAD(60 + 47 * k), size=0.95 + 0.05 * (k % 3), breed=br)
+        FA.cow(f"herd cow {k}", tuple(s.at(u, dep)), yaw=yc + RAD(150 + 25 * (k % 3)), size=0.95 + 0.05 * (k % 3), breed=br)
     K.cyl("windmill tower", tuple(W(-6, 14, 3.5)), 0.08, 7.0, steel("windmill steel", "#7A7E80"), v=6)
     wm_ = _E("windmill wheel", loc=tuple(W(-6, 13.8, 7.1)))
     for j in range(12):
@@ -251,7 +252,7 @@ def shot1():
     _lin_keys(wm_, "rotation_euler", lambda t: Euler((0, 2.0 * t, yc)), s, step=2); caused(s, wm_)
     FX.house("ranch house", loc=tuple(W(12, 20, 0)), yaw=yc, seed=51, storeys=1, lit=(0,))
     # THE CALF and its wound, and the cloud of flies on it
-    cvd = FA.cow("calf", tuple(W(0.95, 1.35, 0)), yaw=yc + RAD(80), size=0.5, breed="hereford"); cv = cvd["root"]
+    cvd = FA.cow("calf", tuple(W(0.85, 1.35, 0)), yaw=yc + RAD(125), size=0.5, breed="hereford"); cv = cvd["root"]
     fl = min((cvd["flank"](sd) for sd in (-1, 1)), key=lambda q: (q - s.C).length)
     wd = fl + (fl - cvd["at"]("barrel")).normalized() * 0.01
     K.sph("calf wound", tuple(wd), 0.07, _mat("wound red", "#8A1A16", rough=0.35, emit=0.2), scale=(1.0, 0.4, 0.8), seg=12, ring=8)
@@ -279,63 +280,100 @@ def shot1():
 
 # ======================================================================================================= shot 2
 def shot2():
-    """a small clinic exam room in Maryland at night: a traveller in shorts sits on the exam table, his suitcase with an
-    airline tag on the floor, his ankle under the bright exam lamp. Data lifts a white maggot out of the wound with
-    long tweezers and holds it up under the lamp, wriggling"""
+    """FEELING: dread, closer (score: dread). TECHNIQUE: discovery: held close on Data at a steel tray under a hospital
+    lamp; as he lifts one maggot into the light the focus pulls off his face onto it, wriggling, sharp, and the empty
+    bed behind (a person was in it) goes soft. A hospital room at night: a bed with its sheet thrown back, an IV pole,
+    a privacy curtain, a monitor on its arm, a window on the city"""
     s = D.Shot(globals(), "maryland_clinic_exam_lamp")
-    s.room(floor="laminate_floor_02", wall="painted_plaster_wall", tint="#D8E4E0", w=(-1.6, 2.4), d=(-3.4, 1.6), h=1.75, window=(-1.0, -0.2), sky="night", lamp=140.0, floor_tile=1.0)
-    s.hero(u=0.3, height=0.45, face_v=0.44, cam_h=0.9, yaw=26)
+    s.room(floor="laminate_floor_02", wall="painted_plaster_wall", tint="#D8E4E0", w=(-1.8, 2.4), d=(-3.4, 1.8), h=1.85, window=(-1.2, -0.3), sky="night", lamp=60.0, floor_tile=1.0)
+    s.hero(u=0.3, height=0.45, face_v=0.46, cam_h=1.15, yaw=26)
     rt, fh, yc = basis(s); W, ob, _ = frame(s, world=True)
-    # the exam table and the traveller on it, his foot up on the step toward Data
-    tb = _mat("exam table vinyl", "#3A6A8A", rough=0.45)
-    ob("exam table", 0.85, 0.55, 0.3, 0.55, 1.2, 0.6, _mat("exam table cabinet", "#E8E6E0", rough=0.4), bev=0.03)
-    ob("exam table pad", 0.85, 0.55, 0.64, 0.6, 1.25, 0.08, tb, bev=0.03)
-    ob("exam table paper", 0.85, 0.5, 0.685, 0.45, 1.25, 0.004, _mat("exam paper", "#F4F4F0", rough=0.8), bev=0.0)
-    man = person("traveller", "#C8603A", pants="#4A6A8A", skin="#C89A78", hair="#2A1E16", h=1.15)
-    man.location = tuple(W(0.85, 0.75, 0.62)); man.rotation_euler = (0, 0, RAD(90) + 0.0)
-    ankle = W(0.55, 0.38, 0.42)
-    K.capsule("traveller shin", tuple(W(0.68, 0.52, 0.66)), tuple(ankle), 0.05, _mat("skin #C89A78", "#C89A78", rough=0.55))
-    K.capsule("traveller foot", tuple(ankle), tuple(ankle + Vector((-0.12, -0.04, -0.02))), 0.04, _mat("skin #C89A78", "#C89A78", rough=0.55))
-    wd = ankle + Vector((-0.01, -0.045, 0.02))
-    K.sph("ankle wound", tuple(wd), 0.03, _mat("wound red", "#8A1A16", rough=0.35, emit=0.2), scale=(1.0, 0.4, 1.0), seg=10, ring=6)
-    ob("suitcase", -0.7, 0.9, 0.3, 0.45, 0.25, 0.6, _mat("suitcase red", "#A8322A", rough=0.4), bev=0.04)
-    ob("suitcase handle", -0.7, 0.9, 0.64, 0.2, 0.03, 0.05, _mat("handle black", "#1C1C1E", rough=0.5), bev=0.01)
-    ob("suitcase airline tag", -0.55, 0.77, 0.52, 0.06, 0.005, 0.1, _mat("tag white", "#F2F0EA", rough=0.5), bev=0.0)
-    ob("clinic counter", -1.2, 1.35, 0.45, 0.8, 0.45, 0.9, _mat("counter grey", "#BAC0C2", rough=0.4), bev=0.02)
-    for k in range(3): ob(f"clinic jar {k}", -1.45 + 0.22 * k, 1.35, 0.96, 0.12, 0.12, 0.16, _mat("jar glass", "#C8E0E8", rough=0.05), bev=0.03)
-    ob("sharps box", -0.95, 1.35, 0.98, 0.16, 0.12, 0.18, _mat("sharps red", "#C82A22", rough=0.45), bev=0.01)
-    ob("eye chart", 0.0, 1.58, 1.15, 0.4, 0.01, 0.55, _mat("chart white", "#F4F4F0", rough=0.6), bev=0.0)
-    for j in range(5): ob(f"eye chart line {j}", 0.0, 1.57, 1.36 - 0.09 * j, 0.32 - 0.05 * j, 0.004, 0.04 - 0.005 * j, _mat("chart ink", "#1C1C1C", rough=0.5), bev=0.0)
-    # THE LAMP: a bright exam lamp on an arm over the ankle
+    st = steel("tray steel", "#C8CCCE"); white = _mat("sheet white", "#ECEEEC", rough=0.85)
+    # THE BED someone was just in: steel frame, mattress, the sheet thrown back in folds, a dented pillow, side rails
+    bx, by = 1.25, 1.0
+    ob("hospital bed frame", bx, by, 0.32, 0.95, 2.0, 0.1, st, bev=0.02)
+    for sx in (-0.42, 0.42):
+        for sy in (-0.92, 0.92): K.cyl(f"hospital bed leg {sx} {sy}", tuple(W(bx + sx, by + sy, 0.16)), 0.025, 0.32, st, v=10)
+    ob("hospital bed mattress", bx, by, 0.45, 0.9, 1.95, 0.16, _mat("mattress blue", "#6A8AA0", rough=0.6), bev=0.05)
+    for k in range(4):                                       # the sheet thrown back toward the foot, in folds
+        ob(f"hospital bed sheet fold {k}", bx, by - 0.3 - 0.12 * k, 0.56 + 0.02 * (k % 2), 0.94, 0.16, 0.05 + 0.015 * (k % 2), white, bev=0.025)
+    ob("hospital bed sheet", bx, by + 0.35, 0.54, 0.92, 1.05, 0.02, white, bev=0.01)
+    K.sph("hospital bed pillow", tuple(W(bx, by + 0.78, 0.6)), 0.22, white, scale=(1.7, 0.9, 0.45), seg=16, ring=10)
+    ob("hospital bed head board", bx, by + 1.0, 0.7, 0.95, 0.05, 0.6, _mat("bed board grey", "#BCC2C4", rough=0.4), bev=0.03)
+    for sx in (-0.48, 0.48): ob(f"hospital bed rail {sx}", bx + sx, by + 0.35, 0.68, 0.03, 0.9, 0.16, st, bev=0.01)
+    # the IV pole beside it, its bag hung on the hook and the line clipped back to the pole
+    K.cyl("iv pole", tuple(W(bx + 0.7, by + 0.6, 0.95)), 0.015, 1.9, st, v=10)
+    K.cyl("iv pole base", tuple(W(bx + 0.7, by + 0.6, 0.03)), 0.2, 0.04, st, v=16)
+    ob("iv bag", bx + 0.7, by + 0.52, 1.62, 0.12, 0.03, 0.2, _mat("iv bag clear", "#DDE8EC", rough=0.15), bev=0.02)
+    s.tether("iv line", tuple(W(bx + 0.7, by + 0.52, 1.52)), tuple(W(bx + 0.7, by + 0.585, 1.1)), r=0.004, m=_mat("iv line", "#E8F0F2", rough=0.2), sag=0.12)
+    # the privacy curtain on its ceiling track, half drawn, and a monitor on a wall arm
+    ob("curtain track", -0.3, 1.2, 1.83, 0.03, 2.8, 0.03, st, bev=0.0)
+    cm = _mat("privacy curtain", "#7AA8A8", rough=0.9)
+    for k in range(9): ob(f"privacy curtain fold {k}", -0.3 + 0.04 * (k % 2), 0.2 + 0.11 * k, 1.0, 0.05, 0.12, 1.65, cm, bev=0.02)
+    ob("monitor arm", bx + 0.2, 1.75, 1.5, 0.05, 0.3, 0.05, st, bev=0.01)
+    ob("monitor", bx + 0.2, 1.58, 1.5, 0.42, 0.05, 0.3, _mat("monitor black", "#16181A", rough=0.3), bev=0.02)
+    ob("monitor screen", bx + 0.2, 1.555, 1.5, 0.38, 0.005, 0.26, emissive("monitor glow", "#1E6A5A", 1.6), bev=0.0)
+    wm = _mat("wall cabinet", "#C8CED0", rough=0.45)
+    for k in range(3): ob(f"clinic wall cabinet {k}", -1.55 + 0.42 * k, 1.62, 1.45, 0.4, 0.3, 0.5, wm, bev=0.015)
+    ob("wall clock", 0.25, 1.77, 1.5, 0.26, 0.03, 0.26, _mat("clock face", "#F4F4F0", rough=0.3), bev=0.12)
+    ob("glove box dispenser", -0.05, 1.76, 1.15, 0.26, 0.08, 0.14, _mat("glove box blue", "#4A7AB8", rough=0.5), bev=0.01)
+    ob("sanitizer pump", 0.5, 1.75, 1.1, 0.1, 0.1, 0.22, _mat("sanitizer white", "#E4E6E8", rough=0.35), bev=0.02)
+    ob("headwall rail", bx, 1.76, 1.25, 1.6, 0.05, 0.22, _mat("headwall grey", "#9AA4A8", rough=0.4), bev=0.01)
+    for k in range(4): ob(f"headwall outlet {k}", bx - 0.6 + 0.4 * k, 1.735, 1.25, 0.1, 0.02, 0.1, _mat("outlet green" if k % 2 else "outlet white", "#3A8A5A" if k % 2 else "#EEEEEE", rough=0.4), bev=0.005)
+    ob("wall guard rail", 0.2, 1.77, 0.85, 3.6, 0.04, 0.12, _mat("guard rail", "#8AA8A6", rough=0.5), bev=0.01)
+    ob("clinic cabinet", -1.3, 1.5, 0.45, 0.9, 0.55, 0.9, _mat("cabinet grey", "#BAC0C2", rough=0.4), bev=0.02)
+    ob("clinic sink", -1.3, 1.5, 0.92, 0.45, 0.35, 0.06, st, bev=0.02)
+    ob("sharps box", -0.95, 1.6, 1.0, 0.16, 0.12, 0.18, _mat("sharps red", "#C82A22", rough=0.45), bev=0.01)
+    # THE TRAY on its rolling stand in front of him, a petri dish of maggots on it, and the lamp over it
+    dish = s.hand_point("R", (0.5, 0.45, -0.5), 0.0)          # a dish right in front of him, where his hand reaches down to it
+    top = dish.z - 0.02; tq = dish - fh * 0.04
+    K.cyl("tray stand post", (tq.x, tq.y, top / 2), 0.02, top, st, v=10)
+    K.cyl("tray stand base", (tq.x, tq.y, 0.03), 0.2, 0.04, st, v=16)
+    tr = K.box("steel tray", (tq.x, tq.y, top + 0.01), (0.4, 0.3, 0.02), st, bev=0.005); tr.rotation_euler = (0, 0, yc)
+    K.cyl("petri dish", (dish.x, dish.y, top + 0.028), 0.11, 0.016, _mat("dish glass", "#D8ECF0", rough=0.03), v=28)
+    tx, ty = 0.55, 0.3
+    maggots = []
+    mr = random.Random(5)
+    for k in range(9):
+        m_ = _E(f"maggot {k}", loc=tuple(Vector((dish.x, dish.y, top + 0.042)) + Vector((mr.uniform(-0.06, 0.06), mr.uniform(-0.06, 0.06), 0))))
+        for j in range(7):
+            LK.sph(f"maggot {k} segment {j}", (0.011 * j, 0, 0), 0.012 - 0.001 * abs(j - 2), _mat("maggot white", "#EEE6D2", rough=0.5), seg=8, ring=6, parent=m_)
+        ph = mr.uniform(0, 6)
+        _lin_keys(m_, "rotation_euler", lambda x, ph=ph: Euler((0, 0.2 * math.sin(9 * x + ph), ph + 0.4 * math.sin(5 * x + ph))), s, step=2)
+        maggots.append(m_)
+    caused(s, *maggots)
     lm = steel("lamp arm", "#D8DADC")
-    K.cyl("exam lamp stand", tuple(W(0.15, 0.9, 0.7)), 0.025, 1.4, lm, v=10)
-    K.cyl("exam lamp base", tuple(W(0.15, 0.9, 0.02)), 0.18, 0.04, lm, v=16)
-    K.capsule("exam lamp arm", tuple(W(0.15, 0.9, 1.38)), tuple(W(0.42, 0.45, 1.15)), 0.02, lm)
-    K.cyl("exam lamp head", tuple(W(0.42, 0.45, 1.12)), 0.11, 0.08, lm, v=20)
-    K.cyl("exam lamp glass", tuple(W(0.42, 0.45, 1.075)), 0.09, 0.01, emissive("exam lamp glass", "#FFFFF4", 18.0), v=20)
-    s.glow(W(0.42, 0.42, 0.95), power=90.0, col=(1.0, 0.98, 0.94), r=0.08, name="exam lamp light")
-    # HIS TWEEZERS: down into the wound, the maggot pinched, and up into the light; it wriggles
-    TT = 0.42
+    lp = dish + rt * 0.3 + fh * 0.7
+    K.cyl("exam lamp stand", (lp.x, lp.y, 0.75), 0.025, 1.5, lm, v=10)
+    K.cyl("exam lamp base", (lp.x, lp.y, 0.02), 0.18, 0.04, lm, v=16)
+    lh = Vector((dish.x, dish.y, top + 0.55)) + rt * 0.08
+    K.capsule("exam lamp arm", (lp.x, lp.y, 1.48), tuple(lh + Vector((0, 0, 0.03))), 0.02, lm)
+    K.cyl("exam lamp head", tuple(lh), 0.11, 0.08, lm, v=20)
+    K.cyl("exam lamp glass", tuple(lh - Vector((0, 0, 0.045))), 0.09, 0.01, emissive("exam lamp glass", "#FFFFF4", 18.0), v=20)
+    s.glow(lh - Vector((0, 0, 0.14)), power=60.0, col=(1.0, 0.98, 0.94), r=0.08, name="exam lamp light")
+    # HIS TWEEZERS: down into the dish, one maggot pinched, and up into the light; it wriggles
+    TT = 0.4
     s.act([(0.6, "turn", 0, 1.0)])
     tw = _E("tweezers")
-    st = steel("tweezer steel", "#C8CCCE")
     for sy in (-1, 1):
         o = LK.box(f"tweezers blade {sy}", (0.0, sy * 0.006, -0.07), (0.008, 0.004, 0.15), st, bev=0.001, parent=tw); o.rotation_euler = (sy * 0.04, 0, 0)
-    mg = _E("maggot", parent=tw); mg.location = (0, 0, -0.15)
-    for j in range(6):
-        LK.sph(f"maggot segment {j}", (0, 0, -0.008 * j), 0.009 - 0.0008 * j, _mat("maggot white", "#EEE6D2", rough=0.5), seg=8, ring=6, parent=mg)
+    mg = _E("lifted maggot", parent=tw); mg.location = (0, 0, -0.15)
+    for j in range(7):
+        LK.sph(f"lifted maggot segment {j}", (0, 0, -0.011 * j), 0.0125 - 0.001 * abs(j - 2), _mat("maggot white", "#EEE6D2", rough=0.5), seg=8, ring=6, parent=mg)
     s.appear(mg, TT)
     _lin_keys(mg, "rotation_euler", lambda x: Euler((0.5 * math.sin(x * 11.0), 0.4 * math.sin(x * 7.0), 0)), s, step=1)
     caused(s, mg)
-    up = (0.45, 0.35, 0.25)
-    s.handle(tw, [(0.0, (0.4, 0.4, -0.05)), (0.2, wd + Vector((0, 0, 0.2))), (0.32, wd + Vector((0, 0, 0.155))), (TT, wd + Vector((0, 0, 0.16))),
+    up = (0.5, 0.25, 0.2)
+    s.handle(tw, [(0.0, (0.4, 0.4, -0.05)), (0.2, dish + Vector((0, 0, 0.19))), (0.32, dish + Vector((0, 0, 0.16))), (TT, dish + Vector((0, 0, 0.16))),
                   (0.6, up), (1.0, up)], side="R", back=None, both=False, under=0.0, lead=0.6)
-    s.act([(0.02, "look", wd), (0.05, "face", "worried"), (0.34, "face", "determined"), (0.62, "look", tw, 1.0), (0.66, "face", "angry"),
-           (0.86, "look", man, 1.0)])
-    nm = ["room", "exam table", "traveller", "ankle wound", "suitcase", "clinic", "jar", "sharps box", "eye chart", "exam lamp", "tweezers", "maggot"]
+    # the focus leaves his face for the maggot as it rises into the light, and comes back to him as he reacts
+    s.rack(TT + 0.04, 0.6, mg, back=(0.8, 0.92))
+    s.act([(0.02, "look", dish), (0.05, "face", "worried"), (0.34, "face", "determined"), (0.62, "look", tw, 1.0), (0.66, "face", "angry"),
+           (0.86, "look", W(bx, by + 0.4, 0.6), 1.0)])
+    nm = ["room", "hospital bed", "iv ", "curtain", "privacy curtain", "monitor", "clinic", "sharps box", "tray", "steel tray", "petri dish", "maggot", "exam lamp", "tweezers", "lifted maggot", "wall clock", "glove box", "sanitizer", "headwall", "wall guard", "clinic wall"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("in a Maryland clinic at night, under a bright exam lamp, Data lifts a wriggling white maggot out of a wound on a traveller's ankle with long tweezers and holds it up to the light",
-              [mg, tw], TT, 1.0, moves=[mg, tw])
+    s.happens("in a hospital room at night, beside an empty bed with its sheet thrown back, Data lifts a wriggling white maggot out of a dish of them with long tweezers and holds it up into the exam lamp's light",
+              [mg, tw] + maggots, TT, 1.0, moves=[mg, tw] + maggots)
     return s.done()
 
 
@@ -429,11 +467,11 @@ def shot3():
 # ======================================================================================================= shot 4
 def shot4():
     """FEELING: dread turning to danger (score: danger). TECHNIQUE: a reveal for scale, then a jolt on the rip. The
-    Panama jungle at the narrow neck of the Americas: a tall net wall on poles runs off through the trees in
+    Panama jungle, a sunlit clearing cut for the barrier at the narrow neck of the Americas: a tall net wall on poles runs off through the trees in
     both directions, the line the flies were held at for decades. Data hauls the torn panel's rope tight to patch it,
     the net rips wide open above him, and a river of blue flies pours through, past him and north"""
     s = D.Shot(globals(), "panama_jungle_fly_net_wall")
-    s.sky("overcast", sun_az=-60)
+    s.sky("day", sun_az=-35)
     s.hero(u=0.3, height=0.14, face_v=0.34, cam_h=0.4, yaw=24)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("mud", area=(-40, 40, -6, 60), relief=0.1, tint="#6A5A3A", step=0.4)
@@ -442,24 +480,31 @@ def shot4():
     # feet, and big leaves soft in the foreground at the frame's edges
     NY = 2.2
     fhv = Vector((s.fw.x, s.fw.y, 0)).normalized(); dD = (Vector((0, 0, 0)) - s.C).dot(fhv)   # how far he stands from the lens
-    s.grove(["island_tree_02", "island_tree_01"], 40, u=(-0.8, 1.8), depth=(dD + NY + 1.5, dD + 32.0), scale=(3.5, 6.0), clear=3.0, seed=12, name="jungle tree")
-    s.grove(["pachira_aquatica_01", "calathea_orbifolia_01", "fern_02", "anthurium_botany_01", "shrub_04"], 60, u=(-0.6, 1.6), depth=(dD + NY + 0.3, dD + NY + 9.0), scale=(2.0, 3.5), clear=2.0, seed=13, name="jungle plant")
+    s.grove(["island_tree_02", "island_tree_01"], 26, u=(-0.8, 1.8), depth=(dD + NY + 6.0, dD + 36.0), scale=(3.5, 6.0), clear=3.0, seed=12, name="jungle tree")
+    s.grove(["pachira_aquatica_01", "calathea_orbifolia_01", "fern_02", "anthurium_botany_01", "shrub_04"], 36, u=(-0.6, 1.6), depth=(dD + NY + 0.6, dD + NY + 7.0), scale=(1.4, 2.6), clear=2.0, seed=13, name="jungle plant")
     s.grove(["moss_01", "grass_bermuda_01", "fern_02"], 30, u=(-0.4, 1.4), depth=(dD + 0.6, dD + NY - 0.3), scale=(0.8, 1.2), clear=0.8, seed=14, name="jungle floor")
     s.grove(["calathea_orbifolia_01", "fern_02"], 2, u=(-0.3, -0.12), depth=(1.2, 1.6), scale=(1.4, 1.7), clear=0.5, seed=15, name="jungle near")
     s.grove(["calathea_orbifolia_01", "fern_02"], 2, u=(1.12, 1.3), depth=(1.2, 1.6), scale=(1.4, 1.7), clear=0.5, seed=16, name="jungle near")
     # THE NET WALL: poles every 2 m across the frame, a fine dark mesh between them; the panel over him tears
     pm = _mat("net pole", "#6A6E70", rough=0.5, metal=0.5); nmat = _mat("fly net mesh", "#1E2224", rough=0.6)
+    # the wall runs straight behind him and bends away into the jungle on both sides, so it reads as a line that goes on
+    SL = 0.6
+    def wy(x): return NY + SL * max(0.0, abs(x - 1.0) - 3.0)
+    def wslope(x): return 0.0 if abs(x - 1.0) <= 3.0 else (SL if x > 1.0 else -SL)
     for k in range(-12, 16):
-        q = W(2.0 * k, NY, 0); K.cyl(f"net wall pole {k}", (q.x, q.y, 2.2), 0.06, 4.4, pm, v=10)
-    s.tether("net wall top cable", tuple(W(-24, NY, 4.35)), tuple(W(30, NY, 4.35)), r=0.012, m=steel("cable steel", "#5A5E60"), sag=0.0)
+        q = W(2.0 * k, wy(2.0 * k), 0); K.cyl(f"net wall pole {k}", (q.x, q.y, 2.2), 0.06, 4.4, pm, v=10)
+    for k in range(-12, 15):
+        s.tether(f"net wall top cable {k}", tuple(W(2.0 * k, wy(2.0 * k), 4.35)), tuple(W(2.0 * k + 2.0, wy(2.0 * k + 2.0), 4.35)), r=0.012, m=steel("cable steel", "#5A5E60"), sag=0.0)
     TB = 0.42; torn = []
     for k in range(-12, 15):
         x0 = 2.0 * k
         for j in range(10):                                   # uprights
-            x = x0 + 0.2 * (j + 0.5); o = ob(f"net strand v {k} {j}", x, NY, 2.2, 0.012, 0.012, 4.3, nmat, bev=0.0)
+            x = x0 + 0.2 * (j + 0.5); o = ob(f"net strand v {k} {j}", x, wy(x), 2.2, 0.012, 0.012, 4.3, nmat, bev=0.0)
             if k in (0, 1) and 0.6 < x < 2.6: torn.append(o)
-        for j in range(21):                                   # cross strands
-            z = 0.1 + 0.2 * j; o = ob(f"net strand h {k} {j}", x0 + 1.0, NY, z, 2.0, 0.012, 0.012, nmat, bev=0.0)
+        xc = x0 + 1.0; sl = wslope(xc)
+        for j in range(21):                                   # cross strands, turned to follow the wall
+            z = 0.1 + 0.2 * j; o = ob(f"net strand h {k} {j}", xc, wy(xc), z, 2.0 * math.sqrt(1 + sl * sl), 0.012, 0.012, nmat, bev=0.0)
+            o.rotation_euler = (0, 0, yc + math.atan(sl))
             if k in (0, 1) and z > 1.6: torn.append(o)
     for i, o in enumerate(torn):                              # the panel above him rips and its strands whip away
         r = random.Random(i); p0 = Vector(o.location)
@@ -477,7 +522,7 @@ def shot4():
     s.act([(0.6, "turn", 0, 1.0)])
     s.handle(rg, [(0.0, (0.55, 0.45, 0.2)), (TP, (0.45, 0.4, 0.1)), (0.24, (0.35, 0.4, 0.05)), (TB, (0.35, 0.4, 0.05)), (TB + 0.05, (0.7, 0.4, 0.35))],
              side="R", back=1.0, both=False, under=0.0, lead=0.5)
-    s.tether("net patch rope", rg, anchor, r=0.008, m=_mat("rope tan", "#C8A878", rough=0.9), sag=0.05)
+    s.tether("net patch rope", rg, anchor, r=0.01, m=_mat("rope tan", "#C8A878", rough=0.9), sag=0.3)
     # THE FLIES: a river pouring through the hole, past him and north toward the lens
     hole = W(1.6, NY, 2.6)
     def pour(t, k):
@@ -485,14 +530,14 @@ def shot4():
         return hole + fh * (3.0 - 3.2 * u) + Vector((0, 0, -0.5 * u)) + rt * (0.6 * math.sin(0.7 * k)) if t > TB else hole + fh * 3.0
     flies = []
     for k in range(6):
-        flies += swarm(s, f"river {k}", 60, lambda t, k=k: pour(t, k), 0.9, TB + 0.02 * k, seed=30 + k, sz=0.065, spread_from=hole + fh * 3.5, t_in=0.08)
+        flies += swarm(s, f"river {k}", 60, lambda t, k=k: pour(t, k), 0.9, TB + 0.02 * k, seed=30 + k, sz=0.09, spread_from=hole + fh * 3.5, t_in=0.08)
     # before the rip: the wild swarm already batters the far side of the net, a dark boil of flies over his head
     def press(t, k):
         if t > TB + 0.03:
             return pour(t - 0.03, k + 2).lerp(hole + fh * 0.5, max(0.0, 1.0 - (t - TB - 0.03) * s.DUR / 0.4))
         return hole + fh * (0.5 + 0.25 * math.sin(3.0 * t * s.DUR + k)) + rt * (1.2 * math.sin(0.9 * k + t * s.DUR)) + Vector((0, 0, 0.3 * math.cos(1.3 * k + 2 * t * s.DUR)))
     for k in range(3):
-        flies += swarm(s, f"press {k}", 50, lambda t, k=k: press(t, k), 1.1, 0.0, seed=60 + k, sz=0.065, spread_from=hole + fh * 0.6, t_in=0.02)
+        flies += swarm(s, f"press {k}", 50, lambda t, k=k: press(t, k), 1.1, 0.0, seed=60 + k, sz=0.09, spread_from=hole + fh * 0.6, t_in=0.02)
     # SCALE, then DANGER: the shot opens close on him knotting the patch, and as the swarm boils up behind the mesh the
     # lens pulls way back and the wall is shown running off through the jungle both ways; then it rips
     s.reveal(0.16, 0.4, tight=0.5, face=(0.42, 0.55))
