@@ -337,8 +337,9 @@ if os.environ.get("PHYS"):   # THE PHYSICAL GATE (caaleb 2026-12-04: "props were
     # freaking [like] the exorcist"): the ship path renders with every measured check REPORTING, so nothing stopped either.
     # This builds the shot, measures only the body checks plus PROPS, STRICT, and exits: daily/physical.py runs it on every
     # shot before a ship push, and data3d_ship.yml's `physical` job runs it before a frame renders.
-    import anatomy, clipping, twitch, steady, fit
-    _ph = {"ANATOMY": anatomy.check(data, NF, name=f"shot {SHOT}"),
+    import anatomy, clipping, twitch, steady, fit, tether
+    _ph = {"TETHER": tether.check(NF, S.get("tethers", ()), name=f"shot {SHOT}"),
+           "ANATOMY": anatomy.check(data, NF, name=f"shot {SHOT}"),
            "FIT": fit.worn(data, NF, name=f"shot {SHOT}"),
            "BODY": fit.body(data, NF, name=f"shot {SHOT}"),
            "CLIPPING": clipping.check(data, NF, name=f"shot {SHOT}", grips=S.get("grips", ())),

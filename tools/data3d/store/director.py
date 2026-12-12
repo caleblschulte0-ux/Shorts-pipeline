@@ -584,10 +584,45 @@ class Shot:
         if moves: opt["moves"] = True if moves is True else sum((self.parts(o) for o in moves), [])
         self.conseq.append((what, ps, self.T(t0), self.T(t1) if t1 is not None else self.DUR, opt))
 
+    def tether(self, name, a, b, r=0.015, m=None, sag=0.12, a_at=(0, 0, 0), b_at=(0, 0, 0), n=14, floor=0.0):
+        """a hose, a rope, a cable, a halyard: a line whose two ENDS stay on the two things it joins on every frame
+        (caaleb 2026-12-12, of a fire hose that left the nozzle in Data's hand: "the hose doesn't connect to the bottom
+        of it, or the part that's in his hand ... we take so many shortcuts"). `a` and `b` are objects (the end rides
+        `a_at` in that object's own axes) or fixed world points. It hangs in a sag between them, never through the floor,
+        and is keyed at done(), after every hand and prop has moved. tether.check measures both ends in PHYS; a line
+        built by hand that moves (capsules parented to a nozzle) is refused there."""
+        cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 3
+        cu.use_fill_caps = True
+        sp = cu.splines.new('POLY'); sp.points.add(n - 1)
+        o = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(o)
+        if m is not None: cu.materials.append(m)
+        self._tethers = getattr(self, "_tethers", []) + [dict(obj=o, a=a, b=b, a_at=Vector(a_at), b_at=Vector(b_at), sag=sag, r=r, floor=floor)]
+        self._caused = getattr(self, "_caused", set()) | {o.name}
+        return o
+
+    @staticmethod
+    def tether_end(e, at):
+        return (e.matrix_world @ at) if hasattr(e, "matrix_world") else Vector(e)
+
+    def _key_tethers(self):
+        tl = getattr(self, "_tethers", [])
+        if not tl: return
+        for f in range(1, self.NF + 1):
+            self.sc.frame_set(f); bpy.context.view_layer.update()
+            for t in tl:
+                pa, pb = self.tether_end(t["a"], t["a_at"]), self.tether_end(t["b"], t["b_at"])
+                pts = t["obj"].data.splines[0].points; n = len(pts); span = (pb - pa).length
+                for i, p in enumerate(pts):
+                    u = i / (n - 1); q = pa.lerp(pb, u) - Vector((0, 0, t["sag"] * span * 4 * u * (1 - u)))
+                    if 0 < i < n - 1: q.z = max(q.z, t["floor"] + t["r"])
+                    p.co = (q.x, q.y, q.z, 1.0); p.keyframe_insert("co", frame=f)
+        self.sc.frame_set(1)
+
     def done(self):
         d = self.data
         d.alive(0.0, self.DUR + 0.3)
         d.finish()
+        self._key_tethers()
         if self._shakes:                                    # the locked lens shudders at an impact and settles
             base = self.cam.location.copy()
             for f in range(1, self.NF + 1):
@@ -602,4 +637,5 @@ class Shot:
         print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
         return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,
                     boxes=[], conseq=self.conseq, no_blur=False,
-                    touch=tuple(getattr(self, "touch", ())))      # pairs a story puts INTO each other on purpose (clipping.props)
+                    touch=tuple(getattr(self, "touch", ())),      # pairs a story puts INTO each other on purpose (clipping.props)
+                    tethers=list(getattr(self, "_tethers", [])))    # hoses, ropes, cables with both ends held (tether.check)
