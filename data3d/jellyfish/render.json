@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 756,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 761,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 25.366,
+ "bytes": 24217221,
+ "last_word_s": 24.456,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Jellyfish shut down four nuclear reactors in France.",
+  "In August 2025, engineers at the Gravelines nuclear plant watched a pink swarm pour into its cooling water.",
+  "The jellyfish jammed the plant's giant filter drums until four reactors switched themselves off.",
+  "It wasn't a fluke: one year later, a new swarm knocked out three of its six reactors.",
+  "Scientists say the warming North Sea turns a few jellyfish into giant swarms. Would you swim in it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.0917920000000003
+  ],
+  [
+   3.0917920000000003,
+   9.157292
+  ],
+  [
+   9.157292,
+   13.926084
+  ],
+  [
+   13.926084,
+   18.190709
+  ],
+  [
+   18.190709,
+   24.575875999999997
+  ]
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Redraw seg2 with six clearly labelled reactors and have the swarm drive three of them dark, with Data doing something that causes it.",
+    "Give Data an action in seg0 (for example, hauling the intake net as it overflows with jellyfish).",
+    "Show one hook line, not the title and the caption both.",
+    "Animate the thermometer rising as the swarm visibly grows, and keep every label inside the frame."
+  ],
+  "best_take": {
+    "run": "48866074725",
+    "verdict": "block",
+    "score": 61
+  }
+}
