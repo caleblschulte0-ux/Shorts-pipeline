@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261211",
-  "generated_at": "2026-12-11T23:37:18Z",
+  "generated_at": "2026-12-12T00:31:02Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 78.77,
+          "days": 78.8,
           "samples": 4,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1526,10 +1526,16 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "532b72d",
-    "commits_since": "2026-12-10",
+    "head": "4292563",
+    "commits_since": "2026-12-11",
     "commit_count": 50,
     "commits": [
+      "4292563 exchange: phase A bundle for 20261212 [skip ci]",
+      "dc8e373 explainer: posted alaska-storm-floated-houses-3d [skip ci]",
+      "79ae0de explainer: claim upload slot alaska-storm-floated-houses-3d [skip ci]",
+      "5396a12 Read-only YouTube diagnose: status, claims and traffic source per video (#829)",
+      "1803dc1 claim: mailbox verdicts 2026-12-11T23:48Z [skip ci]",
+      "19a79b5 retro: brief + triage for 20261211 [skip ci]",
       "532b72d claim: mailbox verdicts 2026-12-11T22:59Z [skip ci]",
       "08133c0 doctor: evidence pack + backlog 2026-12-11 [skip ci]",
       "203c489 claim: mailbox verdicts 2026-12-11T21:48Z [skip ci]",
@@ -1563,13 +1569,7 @@
       "d211d90 Update 20261211 downstream blocker",
       "cd546eb Answer rewrite 287673a5_r5",
       "45b370c Answer rewrite 24b8beab_r4",
-      "835dfb0 Answer rewrite 3e2ccecc_r7",
-      "43a2eaa Answer rewrite dd3096f6_r9",
-      "db09aef Answer rewrite 6beba52d_r10",
-      "7f0fb95 Answer rewrite 09bb49c4_r9",
-      "285a2c9 Answer rewrite 29482786_r10",
-      "1cd7578 Answer rewrite 496d1940_r10",
-      "cfe5346 Answer rewrite 785e1c40_r16"
+      "835dfb0 Answer rewrite 3e2ccecc_r7"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
