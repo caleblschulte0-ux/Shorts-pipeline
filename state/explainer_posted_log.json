@@ -6109,12 +6109,18 @@
       "duration_s": 23.8
     },
     "alaska-storm-floated-houses-3d": {
-      "claimed_at": "2026-12-12T00:12:52.062398+00:00",
+      "url": "https://youtube.com/shorts/_immfNIGP60",
       "title": "A Storm Floated an Alaska Village's Houses Away",
+      "at": "2026-12-12T00:13:02.951639+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 26.9,
+      "operator_overruled_showrunner": {
+        "operator_said": "post the Knupnik one (caaleb 2026-12-12)",
+        "score": 48,
+        "reason": "showrunner BLOCK: A lovely 3D world, but nothing happens in it: the houses never float, the water never rises to the door, the sea never runs inland, and Data just stands around holding props."
+      }
     }
   },
   "uploads": [
@@ -7957,10 +7963,11 @@
       "claimed_at": "2026-12-12T00:12:52.062398+00:00",
       "title": "A Storm Floated an Alaska Village's Houses Away",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/_immfNIGP60",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "alaska-storm-floated-houses-3d"
+      "slug": "alaska-storm-floated-houses-3d",
+      "at": "2026-12-12T00:13:02.951639+00:00"
     }
   ]
 }
