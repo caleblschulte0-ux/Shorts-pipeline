@@ -168,8 +168,16 @@
   "why": "showrunner_block: showrunner BLOCK: Over half the runtime is unrelated college football footage, and the interview itself is restreamed inside a TV-studio set, "
  },
  "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yh36i0/sergei_pavlovich_brutally_honest_on_josh_hokits": {
+  "n": 2,
+  "why": "too short: the post runs 11.4s (< 15s)"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yho9uz/dricus_du_plessis_says_even_a_10fight_losing": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Clean, on-topic Dricus interview clip with the right people and readable text, but it is all talk, and it seems to end mid-s"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -500,8 +508,8 @@
   "why": "showrunner_block: showrunner BLOCK: A restream of someone else's edit: half the frame is a still photo, an unrelated college game is cut in, Brunson never appea"
  },
  "https://www.reddit.com/r/nba/comments/1ydtdqd/jamal_murray_gets_annoyed_once_reporter_asks": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The crop loses Murray for the final ~9 seconds, leaving empty backdrop, and he looks amused rather than annoyed, so the prom"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 49 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/nba/comments/1ydtnd4/lebron_and_sixers_bench_cant_believe_jalen": {
   "n": 2,
@@ -510,6 +518,14 @@
  "https://www.reddit.com/r/nba/comments/1ydvtho/after_the_9781_defeat_to_olympiacos_in_euroleague": {
   "n": 2,
   "why": "too short: the post runs 13.6s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1ydza6a/lowlight_the_pistons_with_a_hackamitch_then": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Wrong footage: the line promises Pistons hacking Mitchell Robinson, but the clip is a Celtics-Pistons game and a postgame in"
+ },
+ "https://www.reddit.com/r/nba/comments/1ye47r8/toumani_camara_and_damian_lillard_talk_with_deni": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i": {
   "n": 2,
@@ -552,8 +568,8 @@
   "why": "showrunner_block: showrunner BLOCK: The jab never lands: the cut ends mid-sentence at 'BUT FOR' before the analytics line, and the b-roll is from a Bucks-OKC ga"
  },
  "https://www.reddit.com/r/nba/comments/1yiww4k/paul_george_after_winning_the_2026_nba_cup_i": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: A touching presser moment, but it is played as a stacked duplicate whose bottom panel cuts Paul George in half, and it is pa"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -950,6 +966,10 @@
  "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game": {
   "n": 2,
   "why": "not English (English p=0.20, 25% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yi4hsi/bbc_sports_response_to_emi_martinez_after_he": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
