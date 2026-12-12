@@ -345,6 +345,86 @@ class TestTheBacklog(DoctorCase):
         doctor.rule(self.sig_of(f), "not_doing", because="no")
         self.assertEqual(doctor.next_up(), [])
 
+
+class TestAnExpiredParkComesBackToTheTriage(DoctorCase):
+    """`later` parks a finding 30 days. Until 2026-12-12 only the REVIEWER
+    could bring it back, by re-filing it after the window; when the
+    reviewer went silent (last report 2026-09-08) three parks ruled
+    "revisit within 30 days" sat invisible to every triage for three
+    months — `backlog --state new` empty, `next` empty, the ledger saying
+    all was decided. The triage must see its own expired promises."""
+
+    def _parked(self, until):
+        f = finding()
+        doctor.ingest(report(f))
+        doctor.rule(self.sig_of(f), "later", because="after the migration",
+                    revisit_after=until)
+        return self.sig_of(f)
+
+    def test_an_expired_park_is_listed_with_the_unruled(self):
+        sig = self._parked("20200101")
+        rows = {r["signature"]: r for r in doctor.backlog_view(doctor.UNRULED)}
+        self.assertIn(sig, rows)
+        self.assertEqual(rows[sig]["ruling"], "later",
+                         "the ruling on record is still the truth")
+        self.assertEqual(rows[sig]["revisit_due"], "20200101")
+
+    def test_an_expired_park_reaches_next(self):
+        sig = self._parked("20200101")
+        self.assertIn(sig, [r["signature"] for r in doctor.next_up()])
+
+    def test_doing_still_comes_before_an_expired_park(self):
+        sig = self._parked("20200101")
+        b = finding(files=["make_graph_race.py"])
+        doctor.ingest(report(b))
+        doctor.rule(self.sig_of(b), "doing", because="picked")
+        order = [r["signature"] for r in doctor.next_up()]
+        self.assertEqual(order[:2], [self.sig_of(b), sig])
+
+    def test_a_park_inside_its_window_stays_parked(self):
+        sig = self._parked("29991231")
+        self.assertNotIn(sig, [r["signature"]
+                               for r in doctor.backlog_view(doctor.UNRULED)])
+        self.assertEqual(doctor.next_up(), [])
+        self.assertIn(sig, [r["signature"]
+                            for r in doctor.backlog_view("later")])
+
+    def test_the_rendering_says_the_park_expired(self):
+        sig = self._parked("20200101")
+        text = doctor.render_backlog(doctor.backlog_view(doctor.UNRULED))
+        self.assertIn("⏰", text)
+        self.assertIn("20200101", text)
+        self.assertIn(sig, text)
+
+    def test_the_reviewer_is_told_it_is_open_again(self):
+        """The evidence pack's `settled` list says "do not re-file"; the
+        validator would ACCEPT a re-file once the window passed. The two
+        must agree: an expired park is open, not settled."""
+        sig = self._parked("20200101")
+        open_backlog, settled = doctor.open_and_settled()
+        self.assertIn(sig, [i["signature"] for i in open_backlog])
+        self.assertNotIn(sig, [i["signature"] for i in settled])
+
+    def test_a_live_park_is_settled_for_the_reviewer(self):
+        sig = self._parked("29991231")
+        open_backlog, settled = doctor.open_and_settled()
+        self.assertNotIn(sig, [i["signature"] for i in open_backlog])
+        self.assertIn(sig, [i["signature"] for i in settled])
+
+    def test_revisit_due_is_only_about_later(self):
+        self.assertFalse(doctor.revisit_due(None))
+        self.assertFalse(doctor.revisit_due(
+            {"verdict": "not_doing", "revisit_after": "20200101"}))
+        self.assertFalse(doctor.revisit_due({"verdict": "later"}))
+        self.assertTrue(doctor.revisit_due(
+            {"verdict": "later", "revisit_after": "20200101"}))
+        self.assertFalse(doctor.revisit_due(
+            {"verdict": "later", "revisit_after": "20200102"},
+            today="20200101"))
+        self.assertTrue(doctor.revisit_due(
+            {"verdict": "later", "revisit_after": "20200101"},
+            today="20200101"))
+
     def test_a_ruling_keeps_its_history(self):
         doctor.rule("sig1", "later", because="not yet")
         e = doctor.rule("sig1", "doing", because="now it matters")

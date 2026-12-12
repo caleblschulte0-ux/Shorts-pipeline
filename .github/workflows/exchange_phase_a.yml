@@ -65,6 +65,14 @@ env:
 
 jobs:
   phase-a:
+    # Only a parent run that DID something fires this. auto-merge.yml's jobs
+    # are skipped for draft PRs, and a skipped run still "completes": on
+    # 2026-12-11/12 one draft branch pushing commits fired Phase A 38 times
+    # in 24 hours (95 of the last 100 runs), each a fresh runner and a window
+    # in which the day's ask could be rewritten before the 06:00 heartbeat
+    # froze it. Same rule daily.yml applies to Phase B. The cron, push and
+    # dispatch paths are untouched. (doctor e752c2bc148f)
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:

@@ -257,7 +257,7 @@ allowed — entity comparison runs against the other text's full word set.
 
 | Step | Fires on |
 |---|---|
-| **Phase A** | `workflow_run` on **Auto-merge claude PRs** (the Routine's packages landing) + `45 9 * * *` backstop, `push` on packages + dispatch |
+| **Phase A** | `workflow_run` on **Auto-merge claude PRs** (the Routine's packages landing — a *successful* run only; a skipped draft-PR run does not fire it) + `45 9 * * *` backstop, `push` on packages + dispatch |
 | **ChatGPT MEDIA** | its own **6:00 AM Central** task (11:00 UTC summer / 12:00 UTC winter), reading `exchange/bundles/<date>/bundle.json`. Writes checkpoints only. |
 | **ChatGPT FINALIZER** | its own **7:00 AM Central** task (12:00 UTC summer / 13:00 UTC winter). Writes `response.json`, then `DONE`. |
 | **Phase B** | `push` on `exchange/bundles/*/DONE` **and nothing else** + backstop candidates `30 13 * * *` / `30 14 * * *` (gated to 08:30 Central) + dispatch |

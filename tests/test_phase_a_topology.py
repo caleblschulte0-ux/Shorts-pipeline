@@ -167,5 +167,40 @@ class TheKillSwitchStillComesFirst(unittest.TestCase):
         self.assertIn("PAUSED", STEPS["Pre-flight — kill switch"]["run"])
 
 
+
+class APhaseAIsNotFiredByARunThatDidNothing(unittest.TestCase):
+    """Doctor finding e752c2bc148f. `workflow_run: completed` fires on EVERY
+    completion, and auto-merge.yml's jobs are skipped for draft PRs — a
+    skipped run still completes. On 2026-12-11/12 one draft branch pushing
+    commits fired Phase A 38 times in 24 hours; 95 of the last 100 Phase A
+    runs had a skipped parent and exactly one of them wrote a bundle. Each
+    was a runner spent and a window before the 06:00 heartbeat in which the
+    authoritative ask could be rewritten. The job gates the workflow_run
+    path on the parent's conclusion, as daily.yml already does for Phase B,
+    and leaves the cron, push and dispatch paths alone."""
+
+    COND = JOB.get("if", "")
+
+    def test_a_skipped_or_failed_auto_merge_does_not_fire_phase_a(self):
+        self.assertIn("github.event.workflow_run.conclusion == 'success'",
+                      self.COND,
+                      "phase-a must not run off a skipped/failed parent")
+
+    def test_the_backstop_push_and_dispatch_paths_still_run(self):
+        """The gate is on the workflow_run EVENT only — a cron, a package
+        push or a manual dispatch has no parent run and must still fire."""
+        self.assertIn("github.event_name != 'workflow_run'", self.COND)
+        self.assertIn("||", self.COND)
+
+    def test_it_is_the_same_rule_the_render_uses(self):
+        """One rule for 'a completed parent run that did nothing' — daily.yml
+        holds Phase B to it; Phase A holds auto-merge to it. If they drift,
+        one of them is wrong."""
+        daily = yaml.safe_load(
+            (ROOT / ".github" / "workflows" / "daily.yml").read_text())
+        norm = lambda c: re.sub(r"\s+", " ", str(c)).strip()  # noqa: E731
+        self.assertEqual(norm(self.COND), norm(daily["jobs"]["daily"]["if"]))
+
+
 if __name__ == "__main__":
     unittest.main()

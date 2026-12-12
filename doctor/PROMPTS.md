@@ -228,6 +228,10 @@ STEP 1 — SEE WHAT IS WAITING
   python scripts/doctor.py backlog --state new
   python scripts/doctor.py show <signature>     # for anything unclear
 
+An item marked ⏰ is a `later` whose 30-day park has expired. It is yours
+to rule again like anything new — re-read the code, then doing / not_doing
+/ later with a fresh --because. Nobody else brings it back.
+
 STEP 2 — RULE ON EVERY NEW FINDING
 Read the actual code before ruling — the finding is a claim, not a fact, and
 part of your job is catching the plausible-but-wrong ones. Then:
