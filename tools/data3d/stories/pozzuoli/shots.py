@@ -232,7 +232,7 @@ def shot1():
     the water, streaming, with two boats on it, and the near one keels over toward him"""
     s = D.Shot(globals(), "pozzuoli_dry_harbour_boats_in_grass")
     s.sky("day", sun_az=60)
-    s.hero(u=0.6, height=0.22, face_v=0.47, cam_h=1.0, yaw=-30)
+    s.hero(u=0.58, height=0.14, face_v=0.4, cam_h=1.0, yaw=-30)
     rt, fh, yc = basis(s)
     c0 = rt * -0.7 + fh * 0.95; c0.z = 0.0                # the slab is under HIM: he stands on the seabed, ankle-deep
     hole = lambda x, y, m=0.0: abs(x - c0.x) < 2.45 + m and abs(y - c0.y) < 1.65 + m
@@ -326,8 +326,8 @@ def shot2():
     weighted measuring tape from the old sea line; the lead weight sinks all the way down to today's water, and the
     tag at the bottom reads 4.5 FT"""
     s = D.Shot(globals(), "old_port_quay_wall_tide_line")
-    s.sky("noon", sun_az=-35)
-    s.hero(u=0.68, height=0.22, face_v=0.6, cam_h=1.0, yaw=-52)
+    s.sky("day", sun_az=-35)
+    s.hero(u=0.68, height=0.26, face_v=0.6, cam_h=1.0, yaw=-52)
     rt, fh, yc = basis(s)
     QH = 1.35                                                        # today's water is this far under the quay top
     # the wall's face turns toward the lens on his left, so the drop to the water is seen
@@ -461,8 +461,8 @@ def shot3():
     glowing dome of magma. Gas streams up the cracks into the water, which boils from blue to orange and swells, and the
     lid of rock with the town on it bulges up into a dome beside him as he turns to it, steam jetting from its vents"""
     s = D.Shot(globals(), "volcano_cutaway_steam_valve_chamber")
-    s.sky("dusk", sun_az=150)
-    s.hero(u=0.3, height=0.15, face_v=0.62, cam_h=0.12, yaw=36)
+    s.sky("evening", sun_az=150)
+    s.hero(u=0.3, height=0.13, face_v=0.68, cam_h=0.12, yaw=36)
     rt, fh, yc = basis(s)
     CF = -0.3                                            # the cut face: everything nearer the lens than this is gone
     W0, W1 = -3.0, 6.0                                   # its extent across the frame (along rt)
@@ -692,12 +692,14 @@ def shot5():
     sky. Behind the camp the family's own cracked house, taped off with a NO ENTRY sign, keeps rising on its patch of
     ground past a post with the old ground line painted on it; Data carries their suitcase out toward their tent"""
     s = D.Shot(globals(), "red_zone_park_tents_at_night")
-    s.sky("dusk", sun_az=40)
-    s.hero(u=0.66, height=0.28, face_v=0.56, cam_h=0.5, yaw=-30)
+    s.sky("day", sun_az=40)
+    s.hero(u=0.24, height=0.45, face_v=0.57, cam_h=0.6, yaw=30)
     rt, fh, yc = basis(s)
     gz = lambda x, y: 0.03 * FX.fbm(x * 0.5, y * 0.5, 2)
     s.ground("grass", area=(-25, 25, -6, 45), zfn=gz, step=0.3, tint="#3E5A2E")
     tussocks(900, (-6, 6, -2, 8), gz, avoid=lambda x, y: math.hypot(x, y) < 0.5, seed=2, tint="#4A6A34", size=(0.05, 0.12), name="park lawn tufts")
+    town_row(s, "camp hill house", -0.15, 1.15, 18.0, 0.4, 10, 41, hill=1.6)      # the town up the hill closes the sky
+    town_row(s, "camp far house", -0.1, 1.1, 26.0, 1.6, 9, 42, hill=2.2)
     # the camp: tents in rows, a family by each, camping chairs, a lantern
     cols = ["#2A5CA8", "#E07A1A", "#2E8A5A", "#C83A2A", "#3A7AC8", "#E0B020"]; rc = random.Random(6)
     for k, (u, dp) in enumerate(((0.66, 4.4), (0.52, 7.4), (0.06, 9.5), (0.62, 10.5), (0.85, 7.5), (0.98, 4.6), (0.3, 12.0), (0.75, 13.0), (0.5, 16.0))):
@@ -732,12 +734,12 @@ def shot5():
             for jj in range(3): K.cyl(f"camp water bottle {k} {jj}", (q.x + 0.06 * jj, q.y, 0.09), 0.03, 0.18, _mat("bottle clear", "#9AC8E0", rough=0.15), v=10)
     # THEIR home, just behind the camp: cracked, taped off, NO ENTRY, and the ground under it still rising out of the
     # park lawn past a painted mark on a post that does not move
-    hq = s.at(0.26, 5.6); hq.z = 0.0
+    hq = s.at(0.7, 5.6); hq.z = 0.0
     home = _E("their home rising", loc=tuple(hq))
     soil = FX.ph_mat("brown_mud", scale=0.6, tint="#6A5240", name="raw soil face", bump=1.6)
     LK.box("their home ground slab", tuple(-fh * 0.2 + Vector((0, 0, -0.4))), (3.0, 2.8, 0.8), soil, bev=0.01, parent=home)
     LK.box("their home lawn top", tuple(-fh * 0.2 + Vector((0, 0, 0.005))), (3.0, 2.8, 0.01), _mat("lawn top", "#4A6A34", rough=0.9), bev=0.0, parent=home)
-    hh = italian_house("their home house", Vector((0, 0, 0)), yc, w=2.2, d=1.8, storeys=3, wall="#E2B7A0", seed=91, lit=False)
+    hh = italian_house("their home house", Vector((0, 0, 0)), yc, w=2.2, d=1.8, storeys=4, wall="#E2B7A0", seed=91, lit=False)
     _P(hh, home); hh.location = (0, 0, 0)
     tape = _mat("police tape", "#E8201A", rough=0.5); crk = _mat("home crack dark", "#120C08", rough=0.9)
     for sd in (-1, 1):
@@ -755,12 +757,12 @@ def shot5():
     bp = hq - fh * 1.55 - rt * 0.95                       # the post with the old ground line painted on it, fixed
     K.cyl("ground mark post", (bp.x, bp.y, 0.6), 0.03, 1.2, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=12)
     K.cyl("ground mark post band", (bp.x, bp.y, 0.04), 0.034, 0.06, _mat("mark yellow", "#FFD21A", rough=0.4, emit=0.6), v=12)
-    sq = hq - fh * 1.75 + rt * 0.45
+    sq = hq - fh * 1.75 - rt * 0.55
     K.cyl("no entry sign post", (sq.x, sq.y, 0.45), 0.02, 0.9, _mat("post grey", "#8A8E92", rough=0.4, metal=0.6), v=8)
     sb = K.box("no entry sign board", (sq.x, sq.y, 0.95), (0.62, 0.02, 0.26), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); sb.rotation_euler = (0, 0, yc)
     fr = Vector((sq.x, sq.y, 0.9)) - fh * 0.014
     K.text("no entry sign words", "NO ENTRY", (fr.x, fr.y, fr.z), 0.13, (math.pi / 2, 0, yc), _mat("sign red", "#C81E1A", rough=0.5))
-    wq = s.at(0.8, 2.4)                                  # the question, on a picket the camp put up
+    wq = s.at(0.8, 3.8)                                  # the question, on a picket the camp put up
     K.cyl("question picket", (wq.x, wq.y, 0.5), 0.02, 1.0, _mat("picket wood", "#8A6A45", rough=0.7), v=8)
     wb = K.box("question board", (wq.x, wq.y, 1.02), (0.6, 0.02, 0.28), _mat("sign white", "#F4F1E8", rough=0.5), bev=0.006); wb.rotation_euler = (0, 0, yc)
     wf = Vector((wq.x, wq.y, 1.0)) - fh * 0.014
@@ -773,11 +775,11 @@ def shot5():
     pp = person("tent family mother", "#7A3A5A", h=0.95); pp.location = tuple(tq + rt * 0.9 + fh * 0.2); pp.rotation_euler = (0, 0, yc - RAD(100))
     pk = person("tent family child", "#E0A030", h=0.62); pk.location = tuple(tq + rt * 1.2 - fh * 0.1); pk.rotation_euler = (0, 0, yc - RAD(70))
     # HE carries the family's suitcase out, away from the house the ground is lifting, toward their tent
-    s.act([(0.0, "step", (-0.14, -0.1), 1.0), (0.02, "look", hq + Vector((0, 0, 1.2)), 1.0), (0.05, "face", "worried"), (0.42, "step", (-0.12, -0.08), 1.0),
+    s.act([(0.0, "step", (0.03, -0.15), 1.0), (0.02, "look", hq + Vector((0, 0, 1.2)), 1.0), (0.05, "face", "worried"), (0.42, "step", (0.02, -0.13), 1.0),
            (0.66, "look", "lens", 1.4), (0.7, "face", "sad")])
     CW = (0.1, 0.8, -0.7)
     case = _E("family suitcase")
-    LK.box("family suitcase body", (0, 0, -0.16), (0.17, 0.07, 0.24), _mat("suitcase red", "#A8322A", rough=0.5), bev=0.02, parent=case)
+    LK.box("family suitcase body", (0, 0, -0.16), (0.17, 0.07, 0.24), _mat("suitcase navy", "#24345A", rough=0.45), bev=0.02, parent=case)
     LK.box("family suitcase handle", (0, 0, -0.035), (0.1, 0.02, 0.025), _mat("handle black", "#1A1A1A", rough=0.5), bev=0.006, parent=case)
     LK.box("family suitcase strap", (0, 0, -0.16), (0.175, 0.075, 0.02), _mat("strap tan", "#B8905A", rough=0.6), bev=0.004, parent=case)
     ck = [(i / s.NF, s.hand_point("R", CW, i / s.NF)) for i in range(0, s.NF + 1)]
