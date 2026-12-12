@@ -1,13 +1,13 @@
 {
  "date": "2026-12-12",
- "note": "2026-12-12 batch 1 (the 23:17 Central fire, 05:17 UTC). The eight candidates of the 12-11 batch 2 the stranger ranked and nobody has made yet, re-ranked under today's date so the story is held to the 12-12 script rules (idea brief, one open question paid off late). Scoreboard as 12-11: every 3D short STALLED near 930-1045 views; lava walls FLOPPED (127). Most like: chicago_dust like lightning (STALLED 1045, the sky doing something huge over a city); tornado_east like lightning; helene_mountains like fjordwave (water wrecking a town); the rest as noted on 12-11.",
+ "note": "2026-12-12 batch 1 (the 23:17 Central fire, 05:17 UTC). The eight candidates of the 12-11 batch 2 the stranger ranked and nobody has made yet, re-ranked under today's date so the story is held to the 12-12 script rules (idea brief, one open question paid off late). Scoreboard as 12-11: every 3D short STALLED near 930-1045 views; lava walls FLOPPED (127). Most like: chicago_dust like lightning (STALLED 1045, the sky doing something huge over a city); tornado_east like lightning; helene_mountains like fjordwave (water wrecking a town); the rest as noted on 12-11. Batch 2 of the day (the 13:17 UTC fire): batch 1 minus chicago_dust, which the 05:17 UTC fire made, plus one new candidate.",
  "candidates": [
   {
    "id": "iceland_mosquitoes",
    "stake": "you",
    "when": 2025,
    "hook": "Iceland just got mosquitoes for the first time ever.",
-   "story": "Iceland was one of the last places on Earth with no mosquitoes. In October 2025 Björn Hjaltason, an insect fan in Kjós just north of Reykjavík, caught three on a wine-soaked rope he hangs to lure moths. Scientists confirmed them: Culiseta annulata, a mosquito that survives winter hidden in barns. Iceland is warming about four times faster than the rest of the Northern Hemisphere, and that spring it broke heat records, so a bug that always died there can now live. Now only Antarctica is mosquito-free.",
+   "story": "Iceland was one of the last places on Earth with no mosquitoes. In October 2025 Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s just north of Reykjav\u00edk, caught three on a wine-soaked rope he hangs to lure moths. Scientists confirmed them: Culiseta annulata, a mosquito that survives winter hidden in barns. Iceland is warming about four times faster than the rest of the Northern Hemisphere, and that spring it broke heat records, so a bug that always died there can now live. Now only Antarctica is mosquito-free.",
    "seen": "a man with a flashlight finding three mosquitoes on a wine-soaked rope in an Icelandic garden at night",
    "question": "How did mosquitoes finally reach Iceland?",
    "data": {
@@ -16,10 +16,10 @@
     "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
    },
    "w5": {
-    "who": "Björn Hjaltason, an insect fan in Kjós, and Iceland's scientists",
+    "who": "Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s, and Iceland's scientists",
     "what": "he caught the first mosquitoes ever found living in Iceland",
     "when": "October 2025",
-    "where": "Kjós, just north of Reykjavík, Iceland",
+    "where": "Kj\u00f3s, just north of Reykjav\u00edk, Iceland",
     "why": "Iceland warms four times faster than the rest of the north, so a bug that always froze can now live through winter"
    },
    "sources": [
@@ -32,38 +32,6 @@
     "a frozen barn where the mosquito hides through winter",
     "a thermometer in an Icelandic town climbing past its record",
     "a world map with every country lit up but Antarctica"
-   ]
-  },
-  {
-   "id": "chicago_dust",
-   "stake": "threat",
-   "when": 2025,
-   "hook": "A wall of dust swallowed Chicago for the first time in 90 years.",
-   "story": "On 16 May 2025 the National Weather Service issued Chicago's first ever dust storm warning. Thunderstorm winds lifted bare, freshly tilled topsoil off Illinois farm fields and drove a brown wall a thousand feet high across the highways and into the city, the worst since the Dust Bowl. Across the US, dust storms more than doubled, from about 34 a year to 87 a year, as hotter, longer droughts dry the soil and fields lie bare in spring.",
-   "seen": "a brown wall of dust taller than the skyscrapers rolling over Chicago",
-   "question": "Why are dust storms coming back?",
-   "data": {
-    "finding": "US dust storms more than doubled, from an average of 34 a year (1996-2010) to 87 a year (2011-2024)",
-    "publisher": "Investigate Midwest via Environmental Health News",
-    "url": "https://www.ehn.org/midwestern-dust-storms-double-as-climate-change-and-farming-strip-soil-bare"
-   },
-   "w5": {
-    "who": "drivers on Illinois highways and the people of Chicago",
-    "what": "a dust wall swept bare farm soil over the highways and into the city",
-    "when": "16 May 2025",
-    "where": "Illinois and Chicago, USA",
-    "why": "hotter, longer droughts dry the soil, and freshly tilled fields lie bare for the wind"
-   },
-   "sources": [
-    "https://www.ehn.org/midwestern-dust-storms-double-as-climate-change-and-farming-strip-soil-bare",
-    "https://www.nbcchicago.com/news/local/dust-storm-warning-marks-a-first-for-chicago-so-what-caused-it/3748068/?amp=1"
-   ],
-   "beats": [
-    "a dry tilled field cracking under the sun",
-    "thunderstorm wind ripping the topsoil up into the sky",
-    "a brown wall rolling over a highway, cars vanishing",
-    "the dust swallowing the Chicago skyline",
-    "a counter of dust storms a year doubling"
    ]
   },
   {
@@ -256,6 +224,37 @@
     "Greenland's ice sheet pours meltwater",
     "the water spreads around the equator",
     "an atomic clock ticks one extra blink"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A brown seaweed belt wider than America is choking Caribbean beaches.",
+   "story": "The Great Atlantic Sargassum Belt, a floating band of brown seaweed stretching from West Africa to the Gulf of Mexico, hit a record of about 38 million tons in June 2025. It piles up waist-deep on beaches from Mexico to Florida, rots and gives off rotten-egg hydrogen sulfide gas, and closes resorts. Scientists link the booms to nutrients from rivers like the Amazon and warmer water.",
+   "seen": "a beach buried waist-deep in rotting brown seaweed while bulldozers try to push it back",
+   "question": "Why is the Atlantic seaweed belt getting bigger every year?",
+   "data": {
+    "finding": "the Great Atlantic Sargassum Belt reached a record of about 38 million tons in June 2025",
+    "publisher": "University of South Florida Optical Oceanography Lab",
+    "url": "https://optics.marine.usf.edu/projects/SaWS.html"
+   },
+   "w5": {
+    "who": "beach towns from Mexico to Florida",
+    "what": "a record bloom of floating seaweed",
+    "when": "June 2025",
+    "where": "the tropical Atlantic, the Caribbean and the Gulf",
+    "why": "nutrients from rivers and warmer water feed the bloom"
+   },
+   "sources": [
+    "https://optics.marine.usf.edu/projects/SaWS.html"
+   ],
+   "beats": [
+    "a satellite view of a brown belt across the ocean",
+    "a boat ploughing into a floating seaweed mat",
+    "a beach buried waist-deep in seaweed",
+    "a bulldozer pushing a seaweed wall",
+    "river water pouring nutrients into the sea"
    ]
   }
  ]
