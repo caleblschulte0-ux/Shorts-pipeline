@@ -26726,13 +26726,50 @@
       "replay_count": 0
     },
     "clip-20261212-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/pikabooirl/clip/EnticingBenevolentAxeBlargNaut-ublkc-XFV9z1GDNh",
-      "story_key": null,
-      "streamer": "pikabooirl",
+      "url": "https://youtube.com/shorts/WdwRZDxhBxA",
       "title": "Pikabooirl Gets A Huge Donation And Then Realizes How Little It Was",
       "kind": "twitch_clip",
-      "ts": "2026-12-12T05:03:15.721557+00:00",
+      "ts": "2026-12-12T05:03:25.393904+00:00",
+      "uploaded_at": "2026-12-12T05:03:25.393919+00:00",
+      "publish_at": "2026-12-12T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261212-pikabooirl-gets-a-huge-donation-and-then-realize-060617bb",
+        "tiktok": "queued for 2026-12-12T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/pikabooirl/clip/EnticingBenevolentAxeBlargNaut-ublkc-XFV9z1GDNh",
+      "streamer": "pikabooirl",
+      "series": "fail",
+      "hook": "Pikabooirl's huge dono was 13 cents \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2416,
+      "banger": 0.55,
+      "cut": {
+        "start": 0.0,
+        "end": 20.0
+      },
+      "director_cut": true
+    },
+    "rejected-annoyingamazingmeatloafbrokeback-c_6dwiuvqdqf2vcp": {
+      "source_url": "https://www.twitch.tv/moistcr1tikal/clip/AnnoyingAmazingMeatloafBrokeBack-c_6DWIuvQdQf2vCP",
+      "streamer": "moistcr1tikal",
+      "title": "ultra rare scene gta 6",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (sexual GTA6 scene, age-restrict risk, si)",
+      "ts": "2026-12-12T05:04:04.061380+00:00"
+    },
+    "clip-20261212-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/CarelessCogentSpaghettiArsonNoSexy-xUvE6asb92NnAyn_",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2",
+      "kind": "twitch_clip",
+      "ts": "2026-12-12T05:06:57.417486+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
