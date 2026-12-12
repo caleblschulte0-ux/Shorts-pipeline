@@ -76,3 +76,19 @@ def test_the_first_caption_does_not_repeat_the_hook_title():
     src = (ROOT / "tools" / "data3d" / "story" / "assemble.py").read_text()
     assert "all(_k(w) in _HOOKW for w in c): continue" in src, \
         "jellyfish 2026-12-11: the title and the caption 'JELLYFISH SHUT DOWN' stacked over Data, the same words twice"
+
+
+def test_a_short_is_cut_from_wide_medium_and_close():
+    import shot_sizes as S
+    one_size = {1: 0.3, 2: 0.3, 3: 0.3, 4: 0.3, 5: 0.3}          # kipnuk: "5/16 of the screen at almost all times"
+    assert len(S.problems(one_size)) >= 3
+    cut = {1: 0.14, 2: 0.26, 3: 0.13, 4: 0.27, 5: 0.45}
+    assert S.problems(cut) == []
+    src = "def shot1():\n    s.hero(u=0.3, height=0.14, face_v=0.5)\ndef shot2():\n    s.hero(u=0.3)\n"
+    assert S.heights(src) == {1: 0.14, 2: 0.42}
+    assert S.owed({"pick": {"date": "2026-12-01"}}, "") == []
+
+
+def test_the_ship_run_refuses_one_size():
+    src = (ROOT / "tools" / "data3d" / "daily" / "ship.py").read_text()
+    assert "shot_sizes.owed(script, src) + look_owed(story, script)" in src

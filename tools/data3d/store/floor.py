@@ -70,7 +70,7 @@ def share(scene, cam, data):
             hit, loc, nrm, _idx, ob, _m = scene.ray_cast(dg, origin, d, distance=500.0)
             n += 1
             if not hit or ob is None or _his(ob, arm): continue
-            if loc.z <= feet + KNEE and (nrm.z >= UP or (nrm.z > 0.3 and not _moves(ob))): fl += 1
+            if loc.z <= feet + KNEE and (nrm.z >= UP or nrm.z > 0.3) and not _moves(ob): fl += 1
     return fl / max(1, n)
 
 

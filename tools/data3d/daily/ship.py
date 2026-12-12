@@ -43,7 +43,10 @@ def owed(story, script=None, rounds_text=None):
     d = STORIES / story
     script = script if script is not None else json.loads((d / "script.json").read_text())
     if script.get("pipeline") == "daily":
-        return look_owed(story, script)
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "store"))
+        import shot_sizes      # wide, medium and close, never one size five times (caaleb 2026-12-12)
+        src = (d / "shots.py").read_text() if (d / "shots.py").exists() else ""
+        return shot_sizes.owed(script, src) + look_owed(story, script)
     if rounds_text is None:
         p = d / "judge_rounds.md"; rounds_text = p.read_text() if p.exists() else ""
     t = tally(rounds_text); out = []
