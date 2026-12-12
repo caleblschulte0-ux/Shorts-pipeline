@@ -82,6 +82,19 @@ five Ws and what they learned. `tests/test_data3d_a_short_is_grounded.py`.
    `context` (`who`/`what`/`when`/`where`/`why`, each the words of the lines that say it; the first four in lines 1-2)
    and `data` (`finding`, `source`: one of the sources' urls). Copy `stories/spacejunk`. Then
    `python tools/data3d/store/story_gate.py judge <slug>` before any shot.
+
+   **The brief comes before the lines** (operator, 2026-12-12: *"the scripts are still pretty weak"*, of jellyfish,
+   pozzuoli and kipnuk, all the same shape: the headline, the headline again with a date, two facts, "Would you
+   ...?"). From `STORY_SINCE` the script carries `brief`: `belief` (what a viewer assumes), `surprise` (what is really
+   true), `question` (the ONE thing the opening leaves them waiting to find out), `payoff` and `payoff_line` (the line
+   that answers it: the last or the one before, never line 1 or 2), and `hooks` (five DIFFERENT hook concepts: a
+   threat, a paradox, a before/after, a person's loss, a misconception; line 1 is the best TRUE one). And `learns`:
+   one entry per line, what the viewer knows after it that they did not before; two the same is a repeat. Line 2 is
+   never line 1 again with a date: the when and where ride inside new information ("Last August the pink swarm got
+   into the cooling water"). The cold readers now name the loop, the line that answers it, any line that only repeats
+   another, and whether the closing question could end any video ("Would you swim in it?"), and each of those fails
+   the story. The playbook this follows is `data_learning/STORY_FIRST_SCRIPT_PLAYBOOK.md` on main, sections 4-5.
+   `tests/test_data3d_a_story_opens_a_loop.py`.
 3. **Places.** One BUILT place per line, each different from the others and from every place in `daily/used.json`.
    The operator, 2026-11-28, of photographed backgrounds: *"It looks so weird just having random real-life
    backgrounds in there."* `s.place` is retired and raises. Indoors: `s.room(floor=, tint=, window=, hole=)` (scanned

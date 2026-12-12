@@ -162,6 +162,71 @@ def voice_problems(script):
     return out
 
 
+# operator, 2026-12-12, after jellyfish, pozzuoli and kipnuk, all built the same way (a headline, the headline again
+# with a date, two facts, "Would you ...?"): "the scripts are still pretty weak". The repo's story-first playbook
+# (data_learning/STORY_FIRST_SCRIPT_PLAYBOOK.md, sections 4-5 and 13) asks for what those three lacked: an IDEA BRIEF
+# written before any line (what the viewer believes, what is really true, the ONE question the opening leaves open, the
+# line that answers it, five different hooks with the best true one picked), and every line telling the viewer
+# something they did not know a line ago. A story picked from STORY_SINCE is held to it; older ones are not re-judged.
+STORY_SINCE = "2026-12-12"
+BRIEF = ("belief", "surprise", "question", "payoff")
+HOOKS_MIN = 5
+_STOP = set("a an the of in on at to for from by with and or but so is are was were be been it its it's this that these "
+            "those their there they them he she his her we you your our i as into than then now just still some all one "
+            "two three four five six seven eight nine ten has have had do did does not no can could would will".split())
+
+
+def storied(script):
+    return str((script.get("pick") or {}).get("date", "")) >= STORY_SINCE
+
+
+def _content(line):
+    return {w for w in re.findall(r"[a-z']+", str(line).lower()) if w not in _STOP and len(w) > 2}
+
+
+def story_problems(script):
+    """the code floor of a STORY: the idea brief came first, the opening leaves one question open that a late line
+    answers, and no line only says the one before it again"""
+    if not storied(script):
+        return []
+    lines = script.get("lines") or []
+    n = len(lines)
+    b = script.get("brief") if isinstance(script.get("brief"), dict) else {}
+    out = [f"brief: no {k!r}: write the idea brief before any line (belief: what a viewer assumes; surprise: what is "
+           f"really true; question: the ONE thing the opening makes them wait to find out; payoff: the line that answers it)"
+           for k in BRIEF if not str(b.get(k, "")).strip()]
+    hooks = [str(h).strip() for h in b.get("hooks") or [] if str(h).strip()]
+    if len({h.lower() for h in hooks}) < HOOKS_MIN:
+        out.append(f"brief: {len(set(h.lower() for h in hooks))} hook concepts: write {HOOKS_MIN} DIFFERENT ones (a threat, a "
+                   f"paradox, a before/after, a person's loss, a misconception) and keep the best TRUE one as line 1")
+    pl = b.get("payoff_line")
+    if not isinstance(pl, int) or not (n - 1 <= pl <= n):
+        out.append(f"brief: payoff_line {pl!r}: the question the opening opens is answered in line {n - 1} or {n}, never "
+                   f"sooner; a story that answers itself in line 1 or 2 has nothing left to watch for")
+    learns = script.get("learns") if isinstance(script.get("learns"), list) else []
+    if len(learns) != n or not all(str(x).strip() for x in learns):
+        out.append(f"learns: one entry per line ({n}): what a viewer knows after that line that they did not know before it")
+    elif len({str(x).strip().lower() for x in learns}) < n:
+        out.append("learns: two lines teach the same thing: one of them is a repeat, cut it or make it move the story")
+    if n >= 2:
+        a, c = _content(lines[0]), _content(lines[1])
+        if a and len(a & c) * 2 >= len(a):
+            out.append(f"line 2 repeats the hook ({', '.join(sorted(a & c))}): line 1 already said it. Line 2 is the first "
+                       f"thing the viewer does not know yet, not the headline again with a date on it")
+    return out
+
+
+STORY_NOTE = """
+- loop: the ONE question line 1 leaves a stranger waiting to have answered (not "what happens next" in general: the
+  specific thing). Empty if line 1 leaves nothing open.
+- answered_at: the number of the line that answers that question (0 if no line does).
+- repeats: every line (by number) that only says again, in new words, what an earlier line said (a headline followed by
+  the same headline with a date added is a repeat).
+- generic_question: true if the closing question could end ANY video of this kind ("Would you go back?", "Would you
+  swim in it?", "What do you think?"), false if only THIS story could ask it, because it makes the viewer take a side
+  in this story's own dilemma."""
+
+
 def held(story):
     return story not in GRANDFATHERED
 
@@ -272,7 +337,8 @@ def verdict(story):
 def problems(story, script):
     if not held(story):
         return []
-    out = link_problems(script) + showable_problems(script) + context_problems(script) + voice_problems(script)
+    out = link_problems(script) + showable_problems(script) + context_problems(script) + voice_problems(script) \
+        + story_problems(script)
     v = verdict(story)
     if not v:
         out.append(f"no story verdict: run python tools/data3d/store/story_gate.py judge {story}")
@@ -285,7 +351,7 @@ def problems(story, script):
     return out
 
 
-def parse(text, lines=None, ground=False):
+def parse(text, lines=None, ground=False, story=False):
     """a cold reader's answer, with the pass decided by code. `lines` is how many spoken lines it was asked about: when
     given, it must have named a picture for every one (a verdict written before 2026-11-25 has none; it stands for the
     script it is keyed to, and the next change to a word asks the question)"""
@@ -312,18 +378,47 @@ def parse(text, lines=None, ground=False):
             v["pass"] = False
             v["problems"] = list(v.get("problems") or []) + ([f"a cold reader cannot say {', '.join(miss)} from the lines"] if miss else []) \
                 + ([] if str(v.get("learned") or "").strip() else ["nothing true about the world is learned: a tale about some people, not an explainer"])
+    if story and lines:
+        why = []
+        if not str(v.get("loop") or "").strip():
+            why.append("line 1 leaves no question open: there is nothing to wait for")
+        else:
+            try:
+                at = int(v.get("answered_at") or 0)
+            except (TypeError, ValueError):
+                at = 0
+            if not (lines - 1 <= at <= lines):
+                why.append(f"the opening's question ({str(v.get('loop'))[:120]}) is answered in line {at}, not in the last two: "
+                           "the story gives its payoff away early or never pays it off")
+        if v.get("repeats"):
+            why.append(f"lines {v.get('repeats')} only say an earlier line again")
+        if v.get("generic_question") is True:
+            why.append("the closing question could end any video: ask the one only this story can ask")
+        if why:
+            v["pass"] = False
+            v["problems"] = list(v.get("problems") or []) + why
     return v
+
+
+def prompt_for(script):
+    """what a cold reader is asked about this script"""
+    lines = "\n".join(f"{i + 1}. {l}" for i, l in enumerate(script["lines"]))
+    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS,
+                           grounded_note=(GROUNDED_NOTE if grounded(script) else "") + (STORY_NOTE if storied(script) else ""))
+    if storied(script):
+        prompt = prompt.replace('"learned": "...", "score": n,', '"learned": "...", "loop": "...", "answered_at": n, '
+                                '"repeats": [n, ...], "generic_question": true|false, "score": n,')
+    return prompt
 
 
 def judge(story, runs=3):
     """a panel of cold readers; the story passes only if a majority pass it, and the verdict kept is the median one"""
     script = json.loads((STORIES / story / "script.json").read_text())
-    lines = "\n".join(f"{i + 1}. {l}" for i, l in enumerate(script["lines"]))
-    prompt = PROMPT.format(title=script.get("title", ""), lines=lines, bar=PASS,
-                           grounded_note=GROUNDED_NOTE if grounded(script) else "")
+    prompt = prompt_for(script)
     cmd = ["claude", "-p", prompt, "--model", os.environ.get("STORY_GATE_MODEL", "opus"), "--output-format", "text"]
     procs = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(runs)]
-    vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script)) for p in procs) if v]
+    vs = [v for v in (parse(p.communicate(timeout=600)[0], lines=len(script["lines"]), ground=grounded(script),
+                            story=storied(script)) for p in procs) if v]
     if not vs:
         raise SystemExit("STORY GATE: no judge answered: nothing written, the gate stays shut")
     vs.sort(key=lambda v: int(v.get("score") or 0))
@@ -331,7 +426,8 @@ def judge(story, runs=3):
     v["pass"] = sum(1 for x in vs if x["pass"]) * 2 > len(vs)
     v["scores"] = [int(x.get("score") or 0) for x in vs]
     # every reader's lists, not just the median's: a writer has to tell a line ALL readers flag from one reader's flag
-    v["panel"] = [{k: x.get(k) for k in ("score", "pass", "cut", "physical", "unshowable", "stiff")} for x in vs]
+    v["panel"] = [{k: x.get(k) for k in ("score", "pass", "cut", "physical", "unshowable", "stiff", "loop", "answered_at",
+                                         "repeats", "generic_question")} for x in vs]
     v["key"] = key(script)
     (STORIES / story / NAME).write_text(json.dumps(v, indent=1, ensure_ascii=False) + "\n")
     return v
