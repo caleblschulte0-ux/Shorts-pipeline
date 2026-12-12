@@ -1,17 +1,17 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-12T12:23:30Z",
+ "updated": "2026-12-12T12:27:00Z",
  "open": [
   {
-   "id": "pakistan-has-more-teachers-than-america__496d1940_r12",
+   "id": "pakistan-has-more-teachers-than-america__496d1940_r13",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-12T12:23:30Z",
+   "filed": "2026-12-12T12:27:00Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
    ],
-   "request": "exchange/rewrites/20261212/pakistan-has-more-teachers-than-america__496d1940_r12.request.json",
-   "answer_path": "exchange/rewrites/20261212/pakistan-has-more-teachers-than-america__496d1940_r12.answer.json"
+   "request": "exchange/rewrites/20261212/pakistan-has-more-teachers-than-america__496d1940_r13.request.json",
+   "answer_path": "exchange/rewrites/20261212/pakistan-has-more-teachers-than-america__496d1940_r13.answer.json"
   },
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r17",
