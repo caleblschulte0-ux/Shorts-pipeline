@@ -1,0 +1,11 @@
+{
+ "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r11",
+ "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+ "settled": "2026-12-12T12:23:29Z",
+ "decision": "rejected",
+ "problems": [
+  "segment 2: new named entity not in the data: Surge",
+  "hook: new named entity not in the data: America's",
+  "closing: new named entity not in the data: American"
+ ]
+}
