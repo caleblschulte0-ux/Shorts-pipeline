@@ -1,260 +1,289 @@
 {
  "date": "2026-12-12",
- "note": "2026-12-12 batch 1 (the 23:17 Central fire, 05:17 UTC). The eight candidates of the 12-11 batch 2 the stranger ranked and nobody has made yet, re-ranked under today's date so the story is held to the 12-12 script rules (idea brief, one open question paid off late). Scoreboard as 12-11: every 3D short STALLED near 930-1045 views; lava walls FLOPPED (127). Most like: chicago_dust like lightning (STALLED 1045, the sky doing something huge over a city); tornado_east like lightning; helene_mountains like fjordwave (water wrecking a town); the rest as noted on 12-11. Batch 2 of the day (the 13:17 UTC fire): batch 1 minus chicago_dust, which the 05:17 UTC fire made, plus one new candidate.",
+ "note": "Batch 3 of the day: rarer, closer-to-home whys after batch 2 came back everyday.",
  "candidates": [
   {
-   "id": "iceland_mosquitoes",
-   "stake": "you",
-   "when": 2025,
-   "hook": "Iceland just got mosquitoes for the first time ever.",
-   "story": "Iceland was one of the last places on Earth with no mosquitoes. In October 2025 Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s just north of Reykjav\u00edk, caught three on a wine-soaked rope he hangs to lure moths. Scientists confirmed them: Culiseta annulata, a mosquito that survives winter hidden in barns. Iceland is warming about four times faster than the rest of the Northern Hemisphere, and that spring it broke heat records, so a bug that always died there can now live. Now only Antarctica is mosquito-free.",
-   "seen": "a man with a flashlight finding three mosquitoes on a wine-soaked rope in an Icelandic garden at night",
-   "question": "How did mosquitoes finally reach Iceland?",
+   "id": "palos_verdes_sliding_town",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A whole California neighborhood is sliding into the Pacific, four inches every week.",
+   "story": "Families in Rancho Palos Verdes bought ocean-view homes on a hill that had crept slowly for decades. After record rain in 2023 and a soaking early 2024, the ground under the Portuguese Bend neighborhood woke up. NASA's Jet Propulsion Laboratory flew radar over it and found the land moving about 4 inches a week between Sept. 18 and Oct. 17, 2024, and the moving zone had grown. Hundreds of buildings were hit, roads tore apart and houses were red-tagged. The why: water soaked into a buried layer of slippery clay, and a whole hillside started riding on it toward the sea.",
+   "seen": "A big house on a hillside cracked in half, one side lower than the other, the ocean right behind it.",
+   "question": "Why is a whole neighborhood in California sliding into the ocean?",
    "data": {
-    "finding": "Iceland is warming about four times faster than the Northern Hemisphere, and now only Antarctica has no mosquitoes",
-    "publisher": "Natural Science Institute of Iceland via NPR",
-    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+    "finding": "NASA JPL radar found the Portuguese Bend landslide moving an average of about 4 inches per week between Sept. 18 and Oct. 17, 2024.",
+    "publisher": "ABC7 Los Angeles, reporting NASA Jet Propulsion Laboratory data",
+    "url": "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/"
    },
    "w5": {
-    "who": "Bj\u00f6rn Hjaltason, an insect fan in Kj\u00f3s, and Iceland's scientists",
-    "what": "he caught the first mosquitoes ever found living in Iceland",
-    "when": "October 2025",
-    "where": "Kj\u00f3s, just north of Reykjav\u00edk, Iceland",
-    "why": "Iceland warms four times faster than the rest of the north, so a bug that always froze can now live through winter"
+    "who": "Residents of Rancho Palos Verdes, California; NASA JPL",
+    "what": "An ancient landslide accelerated to about 4 inches a week, damaging hundreds of buildings",
+    "when": "Fall 2024 (measured Sept. 18 to Oct. 17, 2024)",
+    "where": "Portuguese Bend, Rancho Palos Verdes, Los Angeles County",
+    "why": "Record 2023 rain and heavy early-2024 rain soaked into the hillside and lubricated the slip surface it rides on"
    },
    "sources": [
-    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
-    "https://e360.yale.edu/digest/iceland-mosquitoes"
+    "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/"
    ],
    "beats": [
-    "a wine-soaked rope glowing on a fence under the northern lights",
-    "a mosquito landing on it, huge in close-up",
-    "a frozen barn where the mosquito hides through winter",
-    "a thermometer in an Icelandic town climbing past its record",
-    "a world map with every country lit up but Antarctica"
+    "A driveway splits open as one half drops below the other",
+    "A swimming pool tilts and spills over its own edge",
+    "Rain pours down and soaks into a hillside like a sponge",
+    "A radar plane flies over the coast at night",
+    "A road ends in a cliff of fresh dirt above the waves"
    ]
   },
   {
-   "id": "coral_white",
+   "id": "screwworm_flesh_eating_fly",
+   "stake": "villain",
+   "when": 2025,
+   "hook": "A fly whose maggots eat living flesh just turned up in a patient in Maryland.",
+   "story": "The United States wiped out the New World screwworm in the 1960s by dropping clouds of sterile flies until the population collapsed. But the fly came roaring back up through Central America, and in August 2025 a Maryland resident who had traveled to El Salvador was confirmed infected, a travel-linked case confirmed by the CDC on Aug. 4. A female lays eggs in any warm-blooded animal, and hundreds of larvae hatch and burrow into living flesh. Mexico had already reported a case 370 miles from the Texas border, and the USDA estimated an outbreak could cost Texas at least $1.8 billion. The fix is the same weird trick as last time: breed billions of sterile flies and drop them from the air.",
+   "seen": "A cow with a wound full of wriggling white larvae, and a plane dropping boxes of flies over Texas.",
+   "question": "Why is a flesh-eating fly America wiped out decades ago crawling back toward the border?",
+   "data": {
+    "finding": "Mexico reported a screwworm case in Veracruz 370 miles from the Texas border, and a USDA report estimated an outbreak could cost Texas at least $1.8 billion.",
+    "publisher": "NBC News",
+    "url": "https://www.nbcnews.com/news/us-news/first-human-case-flesh-eating-screwworm-parasite-detected-us-rcna226923"
+   },
+   "w5": {
+    "who": "A Maryland traveler, the CDC, the USDA, Texas ranchers",
+    "what": "First travel-linked human New World screwworm case in the US, confirmed Aug. 4, 2025",
+    "when": "August 2025",
+    "where": "Maryland (patient), El Salvador (exposure), Veracruz, Mexico (370 miles from Texas)",
+    "why": "The fly spread north through Central America and Mexico after the sterile-fly barrier was breached; larvae feed on living tissue"
+   },
+   "sources": [
+    "https://www.nbcnews.com/news/us-news/first-human-case-flesh-eating-screwworm-parasite-detected-us-rcna226923"
+   ],
+   "beats": [
+    "A metallic blue fly lands on a small cut",
+    "Hundreds of tiny larvae hatch and corkscrew into the wound",
+    "A herd of cattle stands nervous in a Texas pasture",
+    "A cargo plane drops boxes that burst into clouds of flies",
+    "A doctor lifts a maggot out with tweezers under a lamp"
+   ]
+  },
+  {
+   "id": "valley_fever_dust_fungus",
    "stake": "threat",
    "when": 2025,
-   "hook": "Eighty-four percent of the world's coral reefs turned ghost white.",
-   "story": "From 2023 to 2025 the world's oceans ran so hot that bleaching-level heat hit about 84% of all coral reef area, in at least 83 countries, the worst on record, beating 68% in 2014-2017. In July 2023 the water at Manatee Bay in Florida reached 101 degrees, hot-tub hot. Corals live with algae that feed them and give them colour; when the water stays too hot the coral spits the algae out and turns white, and if the heat lasts it starves.",
-   "seen": "a bright reef fading to bone white as a diver watches",
-   "question": "Why are coral reefs turning white?",
+   "hook": "A fungus that lives in California dirt just put a record number of people in the hospital.",
+   "story": "Most people think a dust storm just makes you sneeze. In California, the dirt itself holds a fungus called Coccidioides, and when the ground is disturbed its spores float up and get breathed in. In 2024 the state reported nearly 12,500 cases of Valley fever, the highest year on record and far above the 7,000 to 9,000 a year from 2017 to 2023. And 2025 kept climbing, with over 5,500 provisional cases in just the first six months. The why: wet winters grow the fungus, then hot dry summers turn the soil to dust that carries spores into lungs.",
+   "seen": "A farm tractor dragging a huge cloud of dust across a field, with a person coughing at the edge.",
+   "question": "Why is a fungus hiding in California dirt making record numbers of people sick?",
    "data": {
-    "finding": "bleaching-level heat hit about 84% of the world's coral reef area from 2023 to 2025, the record before was 68%",
-    "publisher": "NOAA Coral Reef Watch",
-    "url": "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php"
+    "finding": "California reported nearly 12,500 Valley fever cases in 2024, the highest year on record, up from 7,000 to 9,000 a year in 2017-2023.",
+    "publisher": "California Department of Public Health",
+    "url": "https://www.cdph.ca.gov/Programs/OPA/Pages/NR25-010.aspx"
    },
    "w5": {
-    "who": "reef scientists and divers in Florida and around the world",
-    "what": "84% of the world's reefs were hit by bleaching heat, the worst ever",
-    "when": "2023 to 2025, Florida's water hit 101 degrees in July 2023",
-    "where": "Florida Keys, the Great Barrier Reef and 83 countries",
-    "why": "hot water makes coral spit out the algae that feed and colour it, so it turns white and starves"
+    "who": "Californians and their pets; CDPH",
+    "what": "Record Valley fever (coccidioidomycosis) cases, still rising in 2025",
+    "when": "2024 record; 2025 release Aug. 14, 2025",
+    "where": "Mostly the Central Valley and Central Coast of California",
+    "why": "Spores of the soil fungus Coccidioides get kicked into the air with dust and inhaled"
    },
    "sources": [
-    "https://coralreefwatch.noaa.gov/satellite/research/coral_bleaching_report.php",
-    "https://www.nbcnews.com/science/climate-change/84-worlds-coral-reefs-hit-worst-bleaching-event-record-rcna202575"
+    "https://www.cdph.ca.gov/Programs/OPA/Pages/NR25-010.aspx"
    ],
    "beats": [
-    "a reef full of colour and fish",
-    "a thermometer in the sea passing hot-tub heat",
-    "coral spitting out its coloured algae",
-    "the whole reef fading to bone white",
-    "fish leaving a white, dead reef"
+    "Rain soaks a cracked desert field and white threads spread through the soil",
+    "The summer sun bakes that field into powder",
+    "A gust lifts a wall of dust over a highway",
+    "Tiny spores drift into a jogger's open mouth",
+    "A dog sniffs the ground and a puff of dust rises around its nose"
    ]
   },
   {
-   "id": "everest_taller",
+   "id": "zombie_fires_under_snow",
    "stake": "extreme",
    "when": 2024,
-   "hook": "Mount Everest is still growing, and a river is pushing it up.",
-   "story": "In 2024 scientists at University College London found why Everest stands about 250 m taller than the next mountains: 89,000 years ago a nearby river, the Arun, was captured by another river system and began carving a huge gorge. It washed away so much rock that the crust, floating on hot rock beneath, sprang up like a boat unloaded, lifting Everest 15 to 50 m. It is still rising about 2 mm a year.",
-   "seen": "a river carving a gorge while the world's tallest peak rises beside it",
-   "question": "How is Mount Everest still getting taller?",
+   "hook": "Canada's wildfires didn't go out for winter, they hid under the snow.",
+   "story": "Firefighters expect winter to finish what they could not. But after Canada's record 2023 fire season, British Columbia hit an alarming 106 active overwintering 'zombie' fires in January 2024, when it normally sees only a handful. They burned deep underground in thick layers of rotting plant matter, with enough fuel and oxygen to keep smouldering beneath the snowpack. With 91 still burning in February, officials feared they would pop back up as new wildfires after snowmelt, and smoke from Canada's fires had already choked US cities. The why: a hot, dry year dried out the deep peat and duff, so the fire simply went underground.",
+   "seen": "Smoke curling up through a hole in fresh white snow in a frozen forest.",
+   "question": "Why are Canada's wildfires still burning under the snow in the middle of winter?",
    "data": {
-    "finding": "river erosion has lifted Everest 15 to 50 m, and it still rises about 2 mm a year",
-    "publisher": "University College London, Nature Geoscience",
-    "url": "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak"
+    "finding": "British Columbia saw a spike to 106 active overwintering 'zombie' fires in January 2024, with 91 still burning in February, versus a typical handful each winter.",
+    "publisher": "NetNewsLedger (Feb. 21, 2024)",
+    "url": "https://www.netnewsledger.com/2024/02/21/zombie-fires-under-the-snow-raising-alarm-for-canadas-fire-season/"
    },
    "w5": {
-    "who": "geologists at University College London and climbers on Everest",
-    "what": "a river carving rock away made Everest spring up taller",
-    "when": "published September 2024, the river capture 89,000 years ago",
-    "where": "Mount Everest and the Arun river, Nepal and Tibet",
-    "why": "removing rock from the crust lets it float up, like a boat when you unload it"
+    "who": "BC Wildfire Service, residents downwind in Canada and the US",
+    "what": "A record number of wildfires survived winter smouldering underground",
+    "when": "Winter 2023-24 (peak January 2024)",
+    "where": "British Columbia and Alberta, Canada",
+    "why": "Deep, drought-dried organic soil gave the fires fuel and oxygen to burn below the snowpack"
    },
    "sources": [
-    "https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak",
-    "https://www.nbcnews.com/news/world/everest-worlds-tallest-mountain-growing-even-taller-rcna173395"
+    "https://www.netnewsledger.com/2024/02/21/zombie-fires-under-the-snow-raising-alarm-for-canadas-fire-season/",
+    "https://globalnews.ca/news/10306816/bc-record-number-zombie-fires-2023/"
    ],
    "beats": [
-    "a river breaking through a ridge into another valley",
-    "the river carving a giant gorge, rock washing away",
-    "the crust under the mountains bobbing up like an unloaded boat",
-    "Everest rising above its neighbours",
-    "a summit survey pole showing it is still climbing"
+    "A thin ribbon of smoke rises out of a perfect snowfield",
+    "Under the snow, orange embers creep through roots like veins",
+    "A firefighter's boot breaks through the crust into glowing ground",
+    "Spring melt opens the snow and flames jump into dry trees",
+    "An orange haze hangs over a city skyline far to the south"
    ]
   },
   {
-   "id": "magnetic_pole",
-   "stake": "you",
-   "when": 2025,
-   "hook": "Magnetic north is racing toward Siberia, and your phone has to keep up.",
-   "story": "Magnetic north, where every compass points, crept around Canada for 400 years at about 10 km a year. Then it took off toward Siberia at up to 50 km a year. In December 2024 NOAA and the British Geological Survey had to publish a new World Magnetic Model, the map inside every phone, plane and ship that corrects for it. The cause is in the molten iron of Earth's core: a tug of war between two magnetic lobes, one under Canada and one under Siberia, and Siberia is winning.",
-   "seen": "a giant compass needle swinging across the Arctic as the pole slides toward Russia",
-   "question": "Why is magnetic north moving to Siberia?",
-   "data": {
-    "finding": "magnetic north moved about 10 km a year for 400 years, then sped up to about 50 km a year toward Siberia",
-    "publisher": "NOAA and British Geological Survey, World Magnetic Model 2025",
-    "url": "https://www.smithsonianmag.com/smart-news/earths-magnetic-north-pole-is-shifting-toward-siberia-and-raising-questions-about-unusual-movement-180985892/"
-   },
-   "w5": {
-    "who": "NOAA and British Geological Survey scientists, and every phone, plane and ship that navigates",
-    "what": "magnetic north raced toward Siberia and the world's navigation map had to be redrawn",
-    "when": "December 2024",
-    "where": "the Arctic, from Canada toward Siberia",
-    "why": "two magnetic lobes in Earth's molten iron core are in a tug of war, and Siberia's is winning"
-   },
-   "sources": [
-    "https://www.smithsonianmag.com/smart-news/earths-magnetic-north-pole-is-shifting-toward-siberia-and-raising-questions-about-unusual-movement-180985892/",
-    "https://explorersweb.com/the-magnetic-north-poles-mad-dash-is-slowing-down/"
-   ],
-   "beats": [
-    "a compass needle on an Arctic ice field swinging",
-    "the pole's flag sliding across the ice toward Russia",
-    "a cutaway of Earth's core with two iron lobes pulling",
-    "an airport runway sign repainted with new numbers",
-    "a phone map arrow spinning to its new north"
-   ]
-  },
-  {
-   "id": "helene_mountains",
+   "id": "great_salt_lake_arsenic_dust",
    "stake": "threat",
    "when": 2024,
-   "hook": "A hurricane drowned a mountain town 400 miles from the sea.",
-   "story": "In September 2024 Hurricane Helene came ashore in Florida and kept going into the Blue Ridge Mountains of North Carolina, dumping up to 30 inches of rain. The Broad River tore through Chimney Rock, a tourist village in a narrow gorge, and swept most of its main street away. Hotter Gulf water fed Helene more moisture: scientists found climate change made its rain about 10% heavier and the three-day downpour about 70% more likely.",
-   "seen": "a mountain river tearing a village's main street off its banks",
-   "question": "Why do hurricanes now flood mountains?",
+   "hook": "The dried-up bed of the Great Salt Lake is blowing arsenic dust toward Salt Lake City.",
+   "story": "Salt Lake City grew up next to a giant salty lake that kept its toxic lakebed underwater. As the lake shrank, the bottom was exposed, and University of Utah scientists went out to test the dust it throws into the air. They found arsenic and lithium in the sediments above the EPA's residential soil screening levels, and about 43,000 acres of exposed lakebed actively emitting dust where the crust is broken. The playa dust turned out to be potentially more harmful than other major dust sources on the Wasatch Front. The why: decades of metals washed into the lake settle on its floor, and once the water is gone, wind can pick them up.",
+   "seen": "A brown dust cloud rolling off a white, cracked lakebed toward city towers and mountains.",
+   "question": "Why is the bottom of the Great Salt Lake blowing poison dust over Salt Lake City?",
    "data": {
-    "finding": "climate change made Helene's rain about 10% heavier, and the inland three-day total about 70% more likely",
-    "publisher": "World Weather Attribution via NPR",
-    "url": "https://www.npr.org/2024/10/09/nx-s1-5144216/climate-change-hurricane-helene"
+    "finding": "Great Salt Lake playa sediments had arsenic and lithium above EPA residential soil screening levels, and about 43,000 acres (175 sq km, 9% of the exposed lakebed) is emitting dust.",
+    "publisher": "University of Utah (study in Atmospheric Environment, Sept. 2024)",
+    "url": "https://attheu.utah.edu/?p=106011"
    },
    "w5": {
-    "who": "the people of Chimney Rock, North Carolina",
-    "what": "Hurricane Helene's rain swept the village's main street away",
-    "when": "late September 2024",
-    "where": "Chimney Rock in the Blue Ridge Mountains, North Carolina",
-    "why": "a hotter Gulf loads a hurricane with more water, and mountains wring it out"
+    "who": "University of Utah researchers; Wasatch Front residents",
+    "what": "Dust from the exposed lakebed carries arsenic and lithium above EPA screening levels",
+    "when": "Published September 2024",
+    "where": "Great Salt Lake, Utah, upwind of Salt Lake City",
+    "why": "Metals collect in lakebed sediment; as the lake shrinks, wind lifts the dust where the protective crust is broken"
    },
    "sources": [
-    "https://www.npr.org/2024/10/09/nx-s1-5144216/climate-change-hurricane-helene",
-    "https://climate.gov/news-features/event-tracker/hurricane-helenes-extreme-rainfall-and-catastrophic-inland-flooding"
+    "https://attheu.utah.edu/?p=106011"
    ],
    "beats": [
-    "a hot Gulf steaming into a spiral storm",
-    "the storm climbing over the mountains",
-    "a rain gauge overflowing at 30 inches",
-    "the river tearing the main street off its banks",
-    "a house carried down the gorge"
+    "A boat dock sits stranded on dry white ground far from any water",
+    "An ATV wheel cracks through the salty crust",
+    "Wind rips a plume of dust off the broken crust",
+    "The dust cloud rolls over rooftops and a school playground",
+    "A scientist scoops lakebed mud into a jar that glows under lab light"
    ]
   },
   {
-   "id": "tornado_east",
+   "id": "aurora_over_florida",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "The northern lights showed up over the Florida Keys, and the same storm made tractors drive in circles.",
+   "story": "Most Americans will never see an aurora without flying to Alaska. Then on May 10, 2024, the strongest geomagnetic storm in over two decades, the first G5 since 2003, hit Earth and painted pink skies as far south as the Florida Keys and Puerto Rico. People in more than 55 countries on all seven continents sent in over 6,000 aurora reports. On the ground, some Midwest high-voltage lines tripped, transformers overheated and GPS-guided tractors veered off course in the middle of planting, costing affected farms about $17,000 each. The why: the Sun is at the peak of its 11-year cycle, flinging giant clouds of charged particles that squeeze Earth's magnetic field and push the glow toward the equator.",
+   "seen": "Pink and green curtains of light over palm trees and a beach.",
+   "question": "Why could people see the northern lights from Florida?",
+   "data": {
+    "finding": "The May 10, 2024 storm was the first G5 storm in over two decades and drew over 6,000 aurora reports from over 55 countries; affected US farms lost about $17,000 each when GPS tractors failed.",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years"
+   },
+   "w5": {
+    "who": "Sky-watchers across the US; farmers; NOAA and NASA",
+    "what": "First G5 geomagnetic storm since 2003, auroras far south, grid and GPS disruptions",
+    "when": "May 10-11, 2024",
+    "where": "Seen as far south as the Florida Keys and Puerto Rico",
+    "why": "Solar maximum: huge coronal mass ejections from a giant sunspot group struck Earth's magnetic field"
+   },
+   "sources": [
+    "https://science.nasa.gov/science-research/heliophysics/what-nasa-is-learning-from-the-biggest-geomagnetic-storm-in-20-years",
+    "https://en.wikipedia.org/wiki/May_2024_solar_storms",
+    "https://www.fox9.com/news/solar-storm-2024-gps-farming-problems"
+   ],
+   "beats": [
+    "A giant dark spot on the Sun erupts and hurls a glowing cloud into space",
+    "Pink light ripples over palm trees on a Florida beach",
+    "A tractor in a cornfield drifts off its row and turns in a circle",
+    "A transformer on a pole sparks and hums too hot",
+    "A satellite dips lower as the air around it swells"
+   ]
+  },
+  {
+   "id": "alaska_rivers_rusting_orange",
    "stake": "threat",
    "when": 2024,
-   "hook": "Tornado Alley is moving east, toward more people.",
-   "story": "For decades Tornado Alley meant Kansas, Oklahoma and Texas. A 2024 study of tornadoes since 1951 found the action has shifted: tornadoes fell 25% in the western Plains and rose 12% in the East, peaking in Mississippi, Louisiana and Alabama, where more people live, there are more trees, and more storms come at night and in winter. In March 2025 an outbreak of more than 100 tornadoes tore across the South.",
-   "seen": "a night tornado ripping through a pine forest toward a town of mobile homes",
-   "question": "Why is Tornado Alley moving east?",
+   "hook": "Crystal-clear rivers in Alaska's wilderness are turning the color of rust.",
+   "story": "Scientists went to Alaska's Brooks Range to study some of the most untouched rivers in America and found something nobody expected: streams that ran orange. A National Park Service-led team confirmed more than 75 Arctic streams had turned orange, and satellites dated the change to the last 10 years, a stretch of rapid warming. The orange water is more acidic and loaded with iron and other metals, and it came with dramatic drops in stream bugs and fish. The why: thawing permafrost lets water reach minerals that were frozen for thousands of years, they oxidize like a rusting nail, and the metals pour into the rivers that rural Alaskans fish and drink from.",
+   "seen": "A bright orange river snaking through green tundra beside a clear blue one.",
+   "question": "Why are Alaska's wildest rivers suddenly turning orange?",
    "data": {
-    "finding": "tornadoes fell 25% in the western Plains and rose 12% in the East between 1951 and 2020",
-    "publisher": "Coleman, Thompson and Forbes, Journal of Applied Meteorology and Climatology, via CBS News",
-    "url": "https://www.cbsnews.com/news/maps-show-tornado-alley-shift-storms-weather"
+    "finding": "More than 75 Arctic streams in Alaska's Brooks Range turned from clear to orange, with the discoloration dated to the last 10 years.",
+    "publisher": "US National Park Service",
+    "url": "https://www.nps.gov/articles/000/metal-from-thawing-permafrost-rusting-streams.htm"
    },
    "w5": {
-    "who": "families in Mississippi, Alabama and the South",
-    "what": "tornadoes have shifted from the Plains toward the Southeast",
-    "when": "studied 1951 to 2020, the March 2025 outbreak",
-    "where": "Mississippi, Louisiana and Alabama, USA",
-    "why": "the warm, wet air that feeds tornadoes now meets storms farther east, often at night and in winter"
+    "who": "National Park Service ecologist Jon O'Donnell and colleagues; rural Alaskan communities",
+    "what": "75-plus streams turned orange with acid and metals; fish and insect life dropped",
+    "when": "Study published 2024; discoloration within the last 10 years",
+    "where": "Brooks Range, northern Alaska",
+    "why": "Thawing permafrost exposes sulfide minerals that oxidize and release iron and other metals into the water"
    },
    "sources": [
-    "https://www.cbsnews.com/news/maps-show-tornado-alley-shift-storms-weather",
-    "https://www.pbs.org/newshour/amp/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds"
+    "https://www.nps.gov/articles/000/metal-from-thawing-permafrost-rusting-streams.htm"
    ],
    "beats": [
-    "an empty Kansas plain with a fading storm",
-    "warm Gulf air flowing north-east",
-    "a night tornado in a pine forest",
-    "the funnel crossing a town of mobile homes",
-    "a map of tornado dots sliding east"
+    "A clear mountain creek suddenly runs bright orange",
+    "Frozen ground cracks and slumps as ice melts out of it",
+    "Rust-colored slime coats the rocks where a salmon should be",
+    "A float plane lands beside two rivers of different colors",
+    "A villager dips a bucket and pulls up orange water"
    ]
   },
   {
-   "id": "days_longer",
-   "stake": "you",
-   "when": 2024,
-   "hook": "Melting ice is making your day longer.",
-   "story": "NASA and ETH Zurich scientists found in 2024 that melting ice in Greenland and Antarctica is slowing Earth's spin. Water that leaves the poles spreads toward the equator and makes the planet bulge, like a skater opening her arms. Since 2000 days have stretched by 1.33 milliseconds a century, faster than at any time in 3.6 million years.",
-   "seen": "a spinning globe slowing down as ice from its poles melts into a band of water around its middle",
-   "question": "How is melting ice making days longer?",
-   "data": {
-    "finding": "melting ice is lengthening the day by 1.33 milliseconds per century since 2000, a rate unprecedented in 3.6 million years",
-    "publisher": "ETH Zurich / NASA JPL (PNAS 2024)",
-    "url": "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change"
-   },
-   "w5": {
-    "who": "NASA JPL's Surendra Adhikari and ETH Zurich scientists",
-    "what": "melting polar ice is slowing Earth's rotation",
-    "when": "published July 2024",
-    "where": "the whole planet, from Greenland and Antarctica",
-    "why": "meltwater moves mass toward the equator and slows the spin like a skater opening her arms"
-   },
-   "sources": [
-    "https://www.npr.org/2024/07/18/nx-s1-5042001/days-are-getting-slightly-longer-and-its-due-to-climate-change",
-    "https://www.scientificamerican.com/article/earths-days-are-getting-longer-climate-change-is-to-blame"
-   ],
-   "beats": [
-    "a figure skater spins fast with arms tucked",
-    "she opens her arms and slows",
-    "Greenland's ice sheet pours meltwater",
-    "the water spreads around the equator",
-    "an atomic clock ticks one extra blink"
-   ]
-  },
-  {
-   "id": "sargassum_record",
+   "id": "arizona_land_sinking_fissures",
    "stake": "threat",
    "when": 2025,
-   "hook": "A brown seaweed belt wider than America is choking Caribbean beaches.",
-   "story": "The Great Atlantic Sargassum Belt, a floating band of brown seaweed stretching from West Africa to the Gulf of Mexico, hit a record of about 38 million tons in June 2025. It piles up waist-deep on beaches from Mexico to Florida, rots and gives off rotten-egg hydrogen sulfide gas, and closes resorts. Scientists link the booms to nutrients from rivers like the Amazon and warmer water.",
-   "seen": "a beach buried waist-deep in rotting brown seaweed while bulldozers try to push it back",
-   "question": "Why is the Atlantic seaweed belt getting bigger every year?",
+   "hook": "In one Arizona valley the ground is dropping half a foot a year and tearing open.",
+   "story": "Farmers in Arizona's Willcox Basin pumped groundwater to grow crops, outside the reach of the state's 1980 groundwater law. Researchers using satellites found some areas sinking up to six inches a year, almost three feet over the study period. Now fissures are tearing through the earth and wells are running dry. The why: when water is pumped out of the clay and sand underground, the layers squeeze together like a sponge that never refills, the surface sags, and where it bends unevenly it cracks open.",
+   "seen": "A long deep crack splitting a desert field and a dirt road in two.",
+   "question": "Why is the ground in Arizona sinking and cracking open?",
    "data": {
-    "finding": "the Great Atlantic Sargassum Belt reached a record of about 38 million tons in June 2025",
-    "publisher": "University of South Florida Optical Oceanography Lab",
-    "url": "https://optics.marine.usf.edu/projects/SaWS.html"
+    "finding": "Satellite data showed parts of Arizona's Willcox Basin sinking up to six inches per year, almost three feet over the 2017-2021 study period.",
+    "publisher": "Geological Society of America (press release, Nov. 5, 2025)",
+    "url": "https://www.geosociety.org/GSA/News/pr/2025/25-19.aspx"
    },
    "w5": {
-    "who": "beach towns from Mexico to Florida",
-    "what": "a record bloom of floating seaweed",
-    "when": "June 2025",
-    "where": "the tropical Atlantic, the Caribbean and the Gulf",
-    "why": "nutrients from rivers and warmer water feed the bloom"
+    "who": "Researchers presenting at GSA Connects 2025; Willcox Basin farmers and well owners",
+    "what": "Rapid land subsidence with fissures and dry wells",
+    "when": "Reported November 2025 (data 2017-2021)",
+    "where": "Willcox Basin, southeastern Arizona",
+    "why": "Heavy groundwater pumping, unregulated outside active management areas, compacts the aquifer and cracks the surface"
    },
    "sources": [
-    "https://optics.marine.usf.edu/projects/SaWS.html"
+    "https://www.geosociety.org/GSA/News/pr/2025/25-19.aspx",
+    "https://azgs.arizona.edu/geohazards/earth-fissures-subsidence"
    ],
    "beats": [
-    "a satellite view of a brown belt across the ocean",
-    "a boat ploughing into a floating seaweed mat",
-    "a beach buried waist-deep in seaweed",
-    "a bulldozer pushing a seaweed wall",
-    "river water pouring nutrients into the sea"
+    "A center-pivot sprinkler sprays a green circle in the desert",
+    "A well pipe pokes out of the ground taller every year as the land drops",
+    "A crack races across a field and swallows a fence post",
+    "A pickup truck stops at a dirt road split by a chasm",
+    "A rancher turns a tap and nothing comes out"
+   ]
+  },
+  {
+   "id": "juneau_glacier_dam_burst",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A glacier above Alaska's capital holds back a lake, and every summer it lets go.",
+   "story": "Juneau families live along a river fed by the Mendenhall Glacier, a tourist icon. But a smaller glacier beside it retreated and left Suicide Basin, a bowl that fills with snowmelt and rain, held back by Mendenhall's ice like a dam. When the water lifts the ice, the lake bursts out underneath, and in August 2025 the river crested at a record 16.65 feet, beating 2024's record of 15.99 feet, when nearly 300 homes were damaged. This time the city lined the river with 10,000 giant sandbag barriers to protect more than 460 properties. The why: the melting glacier keeps making a bigger lake behind an ice dam that floats loose once the water gets deep enough.",
+   "seen": "A wall of giant gray sandbags along a raging, ice-filled river with houses right behind it.",
+   "question": "Why does a glacier above Juneau burst a hidden lake on the town every summer?",
+   "data": {
+    "finding": "The Mendenhall River crested at 16.65 feet on Aug. 13, 2025, exceeding the previous record of 15.99 feet set in 2024.",
+    "publisher": "Eos (American Geophysical Union)",
+    "url": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau"
+   },
+   "w5": {
+    "who": "Juneau residents, the National Weather Service, the City and Borough of Juneau",
+    "what": "Record glacial lake outburst flood from Suicide Basin",
+    "when": "Aug. 12-13, 2025",
+    "where": "Mendenhall River, Juneau, Alaska",
+    "why": "A retreating side glacier left a basin dammed by Mendenhall Glacier ice; when it fills, the water lifts and escapes under the ice"
+   },
+   "sources": [
+    "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+    "https://www.pbs.org/newshour/nation/floodwaters-from-mendenhall-glacier-near-juneau-break-record-levels-and-prompt-evacuations"
+   ],
+   "beats": [
+    "A turquoise lake full of icebergs sits trapped behind a wall of glacier ice",
+    "The ice dam lifts and water roars out beneath it",
+    "Icebergs tumble down a river past backyards",
+    "A house's back deck collapses into the churning water",
+    "Workers stack giant gray sandbag cubes along the riverbank"
    ]
   }
  ]
