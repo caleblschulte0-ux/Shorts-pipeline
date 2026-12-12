@@ -1,0 +1,1141 @@
+{
+ "date": "2026-12-12",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "MMA",
+   "who": "Dana White",
+   "why": "Dana White gets humbled by Eddie Hearn and walks out of a live interview, a real confrontation with a star.",
+   "post_title": "Dana humbled by Hearn, dips out mid interview.",
+   "upvotes": 1555,
+   "url": "https://x.com/HappyPunch/status/2130754566186782811?s=20",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Dricus du Plessis",
+   "why": "Du Plessis explains why walking away is so hard for Adesanya, who he says a 10-fight losing streak couldn't erase.",
+   "post_title": "Dricus du Plessis says even a 10-fight losing streak couldn\u2019t erase Israel Adesanya\u2019s legacy. He explains why walking away is so hard when fighting has been your whole life. \u201cHe can go on a 10-fight l",
+   "upvotes": 2324,
+   "url": "https://x.com/RedCorner_MMA/status/2131060341442568226?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yho9uz/dricus_du_plessis_says_even_a_10fight_losing",
+   "title": "Dricus du Plessis Says Adesanya Could Lose 10 Straight And It Still Wouldn't Matter",
+   "hook": "Dricus on why Adesanya can't walk away",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 16.64,
+       "reason": "the framer: Dricus du Plessis talking, head and shoulders with the mic, fully inside columns 3-5 (face spans about 3.7-5.3).",
+       "crop": [
+        608,
+        1080,
+        560,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.64,
+       "t1": 23.08,
+       "reason": "the framer: Dricus (centre, in the Betway shirt) is the speaker and sits in columns 3-5; the interviewers at the edges are left out.",
+       "crop": [
+        608,
+        1080,
+        560,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.09,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.6
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Anderson Silva@10.33",
+     "Israel Adesanya@13.41"
+    ],
+    "cut_in_s": 6.78,
+    "shown": [
+     "Adesanya's Legacy@21.63"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Clean, on-topic Dricus interview clip with the right people and readable text, but it is all talk, and it seems to end mid-sentence before the legacy claim lands."
+    },
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK: A relevant Dricus interview with fitting Adesanya b-roll, but the main talking section is a tiny letterboxed wide shot over a blur, and our line disappears during the b-roll."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Clean, on-topic Dricus interview clip with the right people and readable text, but it is all talk, and it seems to end mid-sentence before the legacy claim lands.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Clean, on-topic Dricus interview clip with the right people and readable text, but it is all talk, and it seems to end mid-sentence before the legacy claim lands."
+  },
+  {
+   "sub": "MMA",
+   "who": "Israel Adesanya",
+   "why": "Adesanya laughs at himself getting caught by a double punch he didn't see coming.",
+   "post_title": "Israel Adesanya laughing at himself getting caught with a double punch in his last fight \u201cI didn\u2019t even know what hit me. I thought it was just one punch. I didn\u2019t know it was two until I saw the clip",
+   "upvotes": 932,
+   "url": "https://x.com/HappyPunch/status/2130800187321065827/video/1?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yh3rmb/israel_adesanya_laughing_at_himself_getting",
+   "title": "Israel Adesanya Laughs At Himself Getting Caught By A Double Punch He Never Saw",
+   "hook": "Adesanya didn't know it was two punches \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@24.85"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "17 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.55,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        982,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.55,
+       "t1": 5.43,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        990,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.43,
+       "t1": 9.07,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1020,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.07,
+       "t1": 16.75,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        634,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.75,
+       "t1": 19.05,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        624,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.05,
+       "t1": 20.62,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.62,
+       "t1": 24.4,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        680,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 24.4,
+       "t1": 27.73,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        642,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.73,
+       "t1": 29.63,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        614,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 29.63,
+       "t1": 31.27,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        740,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 31.27,
+       "t1": 33.1,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        608,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 33.1,
+       "t1": 38.98,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        794,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 38.98,
+       "t1": 42.73,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1084,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 42.73,
+       "t1": 45.28,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        738,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 45.28,
+       "t1": 45.97,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1100,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 45.97,
+       "t1": 50.62,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1044,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 50.62,
+       "t1": 53.55,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        1034,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.543,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.003,
+       0.688
+      ],
+      [
+       0.0,
+       0.77
+      ],
+      [
+       0.072,
+       0.724
+      ],
+      [
+       0.105,
+       0.728
+      ],
+      [
+       0.025,
+       0.542
+      ],
+      [
+       0.0,
+       0.637
+      ],
+      [
+       0.077,
+       0.702
+      ],
+      [
+       0.016,
+       0.549
+      ],
+      [
+       0.339,
+       0.741
+      ],
+      [
+       0.015,
+       0.556
+      ],
+      [
+       0.287,
+       0.757
+      ],
+      [
+       0.047,
+       0.613
+      ],
+      [
+       0.123,
+       0.638
+      ],
+      [
+       0.039,
+       0.63
+      ],
+      [
+       0.073,
+       0.614
+      ],
+      [
+       0.066,
+       0.606
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Israel Adesanya@10.63",
+     "Israel Adesanya Instagram@25.03"
+    ],
+    "cut_in_s": 5.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/l3q-rTdkiP0",
+   "ok": true,
+   "publish_at": "2026-12-12T19:00:00Z",
+   "seconds": 1034,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261212-israel-adesanya-laughs-at-himself-getting-caught-6cb4e939",
+    "tiktok": "queued for 2026-12-12T19:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Paul George",
+   "why": "George is candid on camera after the NBA Cup win: \"I haven't really won anything... this means a lot.\"",
+   "post_title": "Paul George after winning the 2026 NBA Cup: \u201cI haven\u2019t really won anything... this means a lot.\u201d",
+   "upvotes": 2024,
+   "url": "https://streamable.com/fgfvud",
+   "topic": "https://www.reddit.com/r/nba/comments/1yiww4k/paul_george_after_winning_the_2026_nba_cup_i",
+   "title": "Paul George Gets Emotional After Finally Winning Something: 'I Haven't Won Anything'",
+   "hook": "Paul George finally wins something \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.114,
+      0.0,
+      0.232,
+      0.096,
+      0.233
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.065,
+       0.318
+      ],
+      [
+       0.653,
+       0.852
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Paul George@8.3",
+     "NBA Cup championship trophy celebration@14.74",
+     "Paul George@20.78",
+     "NBA Cup final 2026@36.64"
+    ],
+    "cut_in_s": 21.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A touching presser moment, but it is played as a stacked duplicate whose bottom panel cuts Paul George in half, and it is padded with b-roll in which he does not appear."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A touching presser moment, but it is played as a stacked duplicate whose bottom panel cuts Paul George in half, and it is padded with b-roll in which he does not appear.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A touching presser moment, but it is played as a stacked duplicate whose bottom panel cuts Paul George in half, and it is padded with b-roll in which he does not appear."
+  },
+  {
+   "sub": "nba",
+   "who": "Jamal Murray",
+   "why": "Murray gets visibly annoyed when a reporter asks about the Nuggets' frustration.",
+   "post_title": "Jamal Murray Gets Annoyed Once Reporter Asks About The Nuggets Frustration After Losing Repeatedly",
+   "upvotes": 497,
+   "url": "https://streamable.com/c37xmg",
+   "topic": "https://www.reddit.com/r/nba/comments/1ydtdqd/jamal_murray_gets_annoyed_once_reporter_asks",
+   "title": "Jamal Murray Gets Annoyed When Reporter Asks About Nuggets Frustration",
+   "hook": "Murray gets asked if he's frustrated \ud83d\ude2c",
+   "ledger": {
+    "moves": [
+     "zoom@24.3"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 28.31,
+       "reason": "the framer: Murray, the speaker, has his whole face and head in columns 3-5. The reporter on the right is a separate person and isn't needed.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.183,
+       0.733
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Jamal Murray@6.12",
+     "Denver Nuggets@14.48",
+     "Jamal Murray@19.76"
+    ],
+    "cut_in_s": 14.18,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 49 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=19.88s of 28.29s (~2.0s frozen)",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 49 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=19.88s of 28.29s (~2.0s frozen)"
+  },
+  {
+   "sub": "baseball",
+   "who": "Bo Jackson",
+   "why": "Bo Jackson throws a flat-footed laser from right field on a replaced hip.",
+   "post_title": "[Highlight] Bo Jackson fires an absolute piss missile from right field, flat-footed with a replaced hip, to get the out at third base (8/31/93)",
+   "upvotes": 1900,
+   "url": "https://www.reddit.com/r/baseball/comments/1yg06fd/highlight_bo_jackson_fires_an_absolute_piss/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yg06fd/highlight_bo_jackson_fires_an_absolute_piss",
+   "title": "Bo Jackson Throws Out A Runner From Right Field On A Replaced Hip And Announcers Lose It",
+   "hook": "Bo Jackson guns him down flat-footed \ud83e\udd2f",
+   "ledger": {
+    "moves": [
+     "whoa@8.17"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 9.1,
+       "reason": "the framer: Outfielder in mid-throw, spanning columns 5-6 with the arm and ball up near column 6; column 4 gives margin on the glove side.",
+       "crop": [
+        404,
+        720,
+        326,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.1,
+       "t1": 30.37,
+       "reason": "the framer: Outfielder (Bo Jackson, #8) with his face, glove and body in columns 5-7, and his feet reaching column 7.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 82
+   },
+   "video_url": "https://youtube.com/shorts/zfshBfESl8I",
+   "ok": true,
+   "publish_at": "2026-12-12T21:30:00Z",
+   "seconds": 194,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261212-bo-jackson-throws-out-a-runner-from-right-field--7590f66f",
+    "tiktok": "queued for 2026-12-12T21:30:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Damian Lillard",
+   "why": "Lillard and Camara talk Deni Avdija through a tough moment, and he comes around: \"Okay. Okay.\"",
+   "post_title": "Toumani Camara and Damian Lillard talk with Deni Avdija; It got a bit emotional, and eventually Deni seems to agree with what they say, can be seen saying: \"Okay. Okay.\". Blazers vs. Grizzlies - 12/5/",
+   "upvotes": 321,
+   "url": "https://streamable.com/syifzq",
+   "topic": "https://www.reddit.com/r/nba/comments/1ye47r8/toumani_camara_and_damian_lillard_talk_with_deni",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "soccer",
+   "who": "Emi Martinez",
+   "why": "BBC Sport answers Emi Martinez after he accused them of lying.",
+   "post_title": "BBC Sport's response to Emi Martinez after he accused them of lying",
+   "upvotes": 884,
+   "url": "https://www.reddit.com/r/soccer/comments/1yi4hsi/bbc_sports_response_to_emi_martinez_after_he/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yi4hsi/bbc_sports_response_to_emi_martinez_after_he",
+   "title": "Emi Martinez Accused The BBC Of Lying, And Their Reply Has A Twist",
+   "hook": "Emi Martinez says the BBC lied \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "whoa@38.25",
+     "line2@38.25"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Sergei Pavlovich",
+   "why": "Pavlovich warns Josh Hokit he'd get his nose punched where he comes from.",
+   "post_title": "Sergei Pavlovich brutally honest on Josh Hokit\u2019s antics. \u201cI do NOT like what he says, where I come from, you say stuff like that you\u2019re gonna get your nose punched in.\u201d",
+   "upvotes": 467,
+   "url": "https://x.com/Home_of_Fight/status/2130773680594555036?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yh36i0/sergei_pavlovich_brutally_honest_on_josh_hokits",
+   "skipped": "too short: the post runs 11.4s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Mitchell Robinson",
+   "why": "Hack-A-Mitch turns into a comedy bit when he asks for the ball to warm up and the Pistons players physically stop his teammates from passing it.",
+   "post_title": "[Lowlight]  The Pistons with a Hack-A-Mitch, then Mitchell Robinson asks for the ball from his teammates, tries to score at the basket to warm up a bit, and the Pistons players prevent that from happe",
+   "upvotes": 1708,
+   "url": "https://streamable.com/3d1lqx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ydza6a/lowlight_the_pistons_with_a_hackamitch_then",
+   "title": "Mitchell Robinson Asks For The Ball, Then Pistons Refuse To Let Him Warm Up",
+   "hook": "Pistons hack Mitchell Robinson \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "zoom@24.65"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "15 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.97,
+       "t1": 4.8,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        808,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.8,
+       "t1": 11.08,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.08,
+       "t1": 13.9,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        0,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.9,
+       "t1": 21.5,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        218,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 21.5,
+       "t1": 25.32,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.32,
+       "t1": 26.23,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 26.23,
+       "t1": 28.28,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.28,
+       "t1": 30.35,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        490,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 30.35,
+       "t1": 32.85,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        418,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 32.85,
+       "t1": 35.95,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 35.95,
+       "t1": 40.33,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        546,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 40.33,
+       "t1": 41.45,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 41.45,
+       "t1": 42.42,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 42.42,
+       "t1": 45.17,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.117,
+      0.032,
+      0.23,
+      0.329,
+      0.218
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.413,
+       1.0
+      ],
+      [
+       0.312,
+       0.662
+      ],
+      [
+       0.171,
+       0.56
+      ],
+      [
+       0.097,
+       0.635
+      ],
+      [
+       0.137,
+       0.598
+      ],
+      [
+       0.0,
+       0.79
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Wrong footage: the line promises Pistons hacking Mitchell Robinson, but the clip is a Celtics-Pistons game and a postgame interview he never appears in.",
+    "score": 44
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Wrong footage: the line promises Pistons hacking Mitchell Robinson, but the clip is a Celtics-Pistons game and a postgame interview he never appears in."
+  },
+  {
+   "sub": "baseball",
+   "who": "Tony Gwynn",
+   "why": "His 3,141st and final hit is a farewell to a legend's career.",
+   "post_title": "[Highlight] Tony Gwynn collects his 3,141st and final hit, an RBI double (10/6/01)",
+   "upvotes": 1114,
+   "url": "https://www.reddit.com/r/baseball/comments/1yiko6c/highlight_tony_gwynn_collects_his_3141st_and/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yiko6c/highlight_tony_gwynn_collects_his_3141st_and",
+   "title": "Tony Gwynn Laces His 3,141st And Final Hit, Then Qualcomm Stands",
+   "hook": "Gwynn's final career hit \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.23,
+       "reason": "the framer: Gwynn in the white Padres jersey, face whole in columns 2-3 and shoulder through column 4",
+       "crop": [
+        404,
+        720,
+        86,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.23,
+       "t1": 7.0,
+       "reason": "the framer: The ball in flight at column 5 over the empty outfield. The fielder at the far right edge is too far away to keep.",
+       "crop": [
+        404,
+        720,
+        326,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.0,
+       "t1": 8.6,
+       "reason": "the framer: The batter in the white Padres uniform at columns 6-7, with the orange signs above and the crowd around him",
+       "crop": [
+        404,
+        720,
+        470,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.6,
+       "t1": 25.4,
+       "reason": "the framer: Close-up of Gwynn in his batting helmet, face and Padres logo at columns 5-8",
+       "crop": [
+        540,
+        720,
+        354,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 65,
+     "reason": "showrunner BLOCK: A touching ovation, but the 'final career hit' the line promises is never shown: it is all aftermath, and the ending is a murky shot from behind."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 78,
+     "reason": ""
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 78
+   },
+   "video_url": "https://youtube.com/shorts/PD0KUyUgz_w",
+   "ok": true,
+   "publish_at": "2026-12-13T00:00:00Z",
+   "seconds": 753,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261212-tony-gwynn-laces-his-3-141st-and-final-hit-then--f95d4f36",
+    "tiktok": "queued for 2026-12-13T00:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Brett Lawrie",
+   "why": "He spikes his helmet, gets ejected and the whole thing is chaotic and funny.",
+   "post_title": "The Brett Lawrie helmet spike ejection of 2012",
+   "upvotes": 1260,
+   "url": "https://www.reddit.com/r/baseball/comments/1yh8dbq/the_brett_lawrie_helmet_spike_ejection_of_2012/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yh8dbq/the_brett_lawrie_helmet_spike_ejection_of_2012",
+   "title": "Brett Lawrie Gets Tossed After Throwing His Helmet At The Ump",
+   "hook": "Lawrie can't believe the call \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@10.65"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.3,
+       "reason": "the framer: Lawrie (#13) at left of plate, pitcher Rodney, and catcher and umpire in cols 5-6 are spread across about 5 columns, so the shot stays uncropped (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 3.3,
+       "t1": 5.73,
+       "reason": "the framer: Lawrie's face and helmet in close-up (cols 4-6), with his shoulders and bat in cols 3-6",
+       "crop": [
+        442,
+        590,
+        306,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.73,
+       "t1": 14.2,
+       "reason": "the framer: Catcher and Lawrie (#13) at the plate, with his face in cols 6-7 and the catcher's helmet in col 6",
+       "crop": [
+        332,
+        590,
+        520,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.2,
+       "t1": 14.93,
+       "reason": "the framer: Umpire #14 in cols 2-3, the manager in cols 4-5 and Lawrie #13 in cols 5-6, a confrontation wider than four columns (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "too short: the cut runs 15.0s (< 15s)"
+  }
+ ],
+ "already_today": 2,
+ "pool": 222,
+ "already_posted": 11,
+ "refused_before": 16,
+ "shipped": 3
+}
