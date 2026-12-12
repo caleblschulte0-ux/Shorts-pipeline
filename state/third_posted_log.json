@@ -26828,13 +26828,41 @@
       "ts": "2026-12-12T05:11:16.006832+00:00"
     },
     "clip-20261212-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/PoorFantasticCatDatBoi-oXL-42Bot7KuXIwo",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/FmzlMTrfBxY",
       "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
       "kind": "twitch_clip",
-      "ts": "2026-12-12T05:14:14.866026+00:00",
+      "ts": "2026-12-12T05:14:22.226291+00:00",
+      "uploaded_at": "2026-12-12T05:14:22.226306+00:00",
+      "publish_at": "2026-12-12T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261212-ishowspeed-dies-and-loses-it-after-this-slow-cor-e336f2c8",
+        "tiktok": "queued for 2026-12-12T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/PoorFantasticCatDatBoi-oXL-42Bot7KuXIwo",
+      "streamer": "ishowspeed",
+      "series": "rage",
+      "hook": "Speed gets stuck on slow core \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1575,
+      "banger": 0.5,
+      "cut": {
+        "start": 6.0,
+        "end": 37.7
+      },
+      "director_cut": true
+    },
+    "clip-20261212-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/yourragegaming/clip/SillyVainTaroDerp-ofmM9Vjc7vDBsDJb",
+      "story_key": null,
+      "streamer": "yourragegaming",
+      "title": "Yourragegaming Crashes And Hits Someone's Car, Reacts With 'What The F***'",
+      "kind": "twitch_clip",
+      "ts": "2026-12-12T05:17:42.984164+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
