@@ -1,0 +1,84 @@
+{
+ "retell": "In September 2023 a cliff in Greenland, left unsupported after the glacier below it melted thin, crashed into a narrow fjord. It threw up a giant wave that got trapped and sloshed back and forth for nine days, and every slosh shook the whole planet hard enough for earthquake scientists everywhere to pick it up.",
+ "twist": "The mysterious worldwide beat wasn't an earthquake at all. It was a trapped wave sloshing back and forth in one fjord like bathwater, and each slosh was one beat.",
+ "payoff": "Yes. The title and line 1 promise that a falling mountain made the Earth hum. Lines 3 to 5 explain exactly how: the cliff falls, a huge wave gets trapped, and its back-and-forth sloshing is the beat. The mystery set up in line 2 is fully solved before the closing question.",
+ "chain": "Every line follows from the one before. Line 1 makes the claim. Line 2 turns it into a mystery nobody could explain. Line 3 finds the source and the cause. Line 4 is what happened because the cliff fell. Line 5 is what happened because the fjord trapped the wave, and it answers line 2. No line is just another fact.",
+ "cut": [],
+ "physical": [
+  2
+ ],
+ "pictures": [
+  "A wide shot of Greenland from low orbit, with a cliff face breaking off into a fjord and faint shiver lines pulsing out across the whole globe.",
+  "Seismograph needles at stations in several countries all jumping together on the same spike. This is a readout, not a physical event.",
+  "Dickson Fjord: a thin, worn-down glacier at the bottom and the rock cliff above it collapsing into the water in a huge plume of spray.",
+  "A wall of water climbing the opposite cliff face, with a skyscraper outline beside it for scale, held in by the fjord's narrow walls.",
+  "Seen from above, the fjord's water tilting high at one end and then the other like a bathtub, each time the water hits an end, the ground shudders."
+ ],
+ "unshowable": [
+  1,
+  2
+ ],
+ "stiff": [],
+ "context": {
+  "who": "Earthquake scientists around the world, and a mountain and glacier at Dickson Fjord in Greenland",
+  "what": "A cliff collapsed into the fjord, set off a giant trapped wave, and the wave's sloshing made the whole planet vibrate",
+  "when": "September 2023, lasting nine days",
+  "where": "Dickson Fjord, Greenland",
+  "why": "The glacier had melted thin, so the cliff above it lost its support and fell. The narrow fjord trapped the wave, so it kept sloshing."
+ },
+ "learned": "A wave trapped in a narrow fjord can slosh end to end for nine days, and each slosh, about every minute and a half, shakes the whole Earth enough for seismometers worldwide to pick it up.",
+ "score": 80,
+ "pass": false,
+ "problems": [
+  "Line 2's 'strange beat every minute and a half' can only be shown as a seismograph readout, which is not a physical event in a real place.",
+  "Line 2 is a rate ('every minute and a half') heard by a vague crowd ('scientists everywhere'). No single frame can show that.",
+  "Line 1's 'nine days' is a length of time that no single frame can show, and 'the whole planet hum' can only be suggested with drawn lines."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    2
+   ],
+   "unshowable": [
+    1,
+    2
+   ],
+   "stiff": []
+  },
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    2
+   ],
+   "unshowable": [
+    1,
+    2
+   ],
+   "stiff": []
+  },
+  {
+   "score": 82,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    2
+   ],
+   "unshowable": [
+    1,
+    2
+   ],
+   "stiff": []
+  }
+ ],
+ "key": "3d1d122e0b042741"
+}

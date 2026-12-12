@@ -1,0 +1,129 @@
+{
+ "slug": "tarantulas",
+ "pipeline": "daily",
+ "title": "Airport Guards Unrolled His Dirty Socks and 3,000 Tarantulas Crawled Out",
+ "hook_text": "3,000 TARANTULAS IN HIS SOCKS",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-03 (the 21:17 UTC run). Jorge Chavez International Airport, Lima, Peru, 3 November 2026 (Smithsonian, A-Z Animals, IBTimes). Topic from the stranger's pick (daily/picks/2026-12-03-2.pick.json, second in order). Built places only. Data is the customs officer.",
+ "pick": {
+  "date": "2026-12-03-2",
+  "id": "tarantulas_in_socks",
+  "why": "3000 tarantulas in dirty socks in someone's suitcase. never flying again",
+  "why_not_first": "the first pick (bear_locked_in_car) needs a bear, and the kit and the Poly Haven cache hold no animal at all; a bear built from spheres is the toy prop the operator banned (the Scooby-Doo effect), while a tarantula is small enough to build well"
+ },
+ "lines": [
+  "Airport guards in Peru unrolled a dirty sock, and a live tarantula crawled out.",
+  "But it started with a tip, so they pulled three suitcases headed for Germany aside.",
+  "So they opened them, found dozens of socks packed tight, and some of the socks were moving.",
+  "So they brushed every spider into its own plastic tub, and counted more than three thousand.",
+  "They were worth about a million and a half euros, and the travellers were detained. Would you check your socks?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "so",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "more than 3,000 live tarantulas were hidden in socks",
+   "says": "they found thousands of eggs, hatchlings and adult spiders hidden in socks",
+   "url": "https://www.smithsonianmag.com/smart-news/more-than-3000-tarantulas-were-found-hidden-in-socks-during-a-major-wildlife-trafficking-bust-at-an-airport-in-lima-peru-180989854/",
+   "publisher": "Smithsonian Magazine",
+   "year": 2026
+  },
+  {
+   "claim": "the socks were dirty and things were wriggling in them",
+   "says": "The agents noticed things wriggling in dirty socks in the baggage",
+   "url": "https://a-z-animals.com/blog/3000-tarantulas-smuggled-in-dirty-socks-seized-at-peru-airport/",
+   "publisher": "A-Z Animals",
+   "year": 2026
+  },
+  {
+   "claim": "it began with an anonymous tip and three travellers flying to Germany",
+   "says": "After receiving an anonymous tip, officials intercepted three travelers ... The travelers were trying to fly to Germany.",
+   "url": "https://www.smithsonianmag.com/smart-news/more-than-3000-tarantulas-were-found-hidden-in-socks-during-a-major-wildlife-trafficking-bust-at-an-airport-in-lima-peru-180989854/",
+   "publisher": "Smithsonian Magazine",
+   "year": 2026
+  },
+  {
+   "claim": "dozens of socks across three suitcases, some moving",
+   "says": "meticulously concealed within dozens of socks distributed across three separate suitcases ... Inspectors said they noticed unusual movement within the tightly packed bundles",
+   "url": "https://www.ibtimes.co.uk/peru-airport-tarantulas-hidden-luggage-germany-1830564",
+   "publisher": "International Business Times UK",
+   "year": 2026
+  },
+  {
+   "claim": "each spider was brushed into a plastic container; more than 3,000",
+   "says": "Workers used slender wooden sticks to gently brush the spiders into clear plastic containers.",
+   "url": "https://www.smithsonianmag.com/smart-news/more-than-3000-tarantulas-were-found-hidden-in-socks-during-a-major-wildlife-trafficking-bust-at-an-airport-in-lima-peru-180989854/",
+   "publisher": "Smithsonian Magazine",
+   "year": 2026
+  },
+  {
+   "claim": "worth about 1.5 million euros; the travellers were detained",
+   "says": "worth upwards of 1.5 million euros ... police detained the three people, who will face criminal proceedings.",
+   "url": "https://a-z-animals.com/blog/3000-tarantulas-smuggled-in-dirty-socks-seized-at-peru-airport/",
+   "publisher": "A-Z Animals",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "customs_table_sock",
+  "checkin_trolley_tip",
+  "inspection_room_socks",
+  "wildlife_lab_tubs",
+  "night_gate_plane_leaves"
+ ],
+ "sets_why": "the find, then how it began, the opening, the brushing and the end: a steel customs table under hard light, the check-in hall, a tiled inspection room, a wildlife officers' lab, a gate window at last light as the flight to Germany leaves",
+ "world": {
+  "logline": "Three travellers try to fly a suitcase of dirty socks out of Lima, and the socks are full of live tarantulas.",
+  "hero": "Data as the customs officer: he pulls the bags, opens them, brushes every spider into a tub and wheels the evidence away.",
+  "place": "Jorge Chavez International Airport in Lima, Peru, from customs to the gate",
+  "goal": "he wants to stop three thousand smuggled tarantulas before they fly to Germany",
+  "time": "one day, 3 November 2026, from the tip to the night flight",
+  "weather": "inside an airport under hard white light, then the last light of evening at the gate window",
+  "path": [
+   "customs_table_sock",
+   "checkin_trolley_tip",
+   "inspection_room_socks",
+   "wildlife_lab_tubs",
+   "night_gate_plane_leaves"
+  ],
+  "continuity": {
+   "suitcase": "the same black hard-shell suitcases carry the spiders from the belt to the cage",
+   "sock": "the cream socks with navy stripes are where the spiders hide",
+   "tarantula": "the same dark brown tarantula with orange knees, one and then thousands"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   6.0
+  ],
+  [
+   6.0,
+   12.8
+  ],
+  [
+   12.8,
+   19.0
+  ],
+  [
+   19.0,
+   25.6
+  ],
+  [
+   25.6,
+   33.0
+  ]
+ ],
+ "storyboard": [
+  "at a steel table the customs officer shakes a striped sock and a big tarantula drops out and walks at the lens",
+  "at check-in the customs officer hauls one heavy black suitcase off a baggage trolley onto his inspection table",
+  "in the inspection room the customs officer leans over the open suitcase; its striped socks squirm, and tarantulas climb out over the rim",
+  "in the lab the customs officer brushes a tarantula with a thin stick across the bench into a clear tub",
+  "at the night gate the customs officer swings a wire cage shut on the three black suitcases as the plane to Germany rolls away"
+ ]
+}

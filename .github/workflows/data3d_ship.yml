@@ -1,0 +1,465 @@
+name: Data 3D short - SHIP at the deadline (render the best take in full, assemble; no upload)
+
+# The way out of the judge loop (tools/data3d/daily/ship.py, 2026-11-28). data3d_render.yml renders a short only when
+# every shot has passed the panel, and nothing in it ever gives up: the lava short spent 90 hours there. The operator's
+# rule is two or three rounds a shot, then the video is made. This workflow is that rule:
+#
+#   - it runs only for a story ship.py says may ship: every shot has passed the panel once or has been judged
+#     ship.CAP (3) times, or the story was born in the daily pipeline ("pipeline": "daily"), which bounds its own looks;
+#   - first, the `physical` job measures every shot STRICT for clipping, props through props, anatomy, twitch and
+#     steady (2026-12-04); one failing shot stops the run before a frame renders;
+#   - it renders every shot at the code as it stands, with the other measured checks REPORTING (STAGING=on, CLIPPING=report):
+#     what they find is in the log, and they stop nothing. Only a shot that does not build stops the run;
+#   - the assembled short is uploaded as a CI artifact before review, then delivered to preview-renders under
+#     data3d/<story>/. A bounded preview review is attached when available. Posting is
+#     data3d_upload.yml on main, where the showrunner gate judges the cut again and is not changed by any of this.
+#
+# .github/triggers/data3d_ship:  story=<folder>
+#   narration_run=<run id>   reuse that run's voice (omit to voice it here)
+#   spp=<n>  pct=<n>         render quality (default 32 spp, 100%; on the PC 128 spp preview)
+#   final=1                   on the PC: the approved cut at 512 spp (caaleb 2026-12-12)
+#   where=pc | where=cloud   where every frame renders; omitted, the repo variable DATA3D_WHERE decides (pc = caaleb's
+#                            graphics card, self-hosted runner data3d-gpu, finer light; set by the PC's Pause/Resume icons)
+#   fresh=1 | reshoot=3 4    as data3d_render.yml: copy nothing / render these shots whatever their key
+on:
+  push:
+    branches: ['claude/data3d-video2', 'claude/data3d-daily']
+    paths: ['.github/triggers/data3d_ship']
+
+permissions:
+  contents: write   # preview-renders only
+  actions: read     # the narration artifact of an earlier run
+
+# One lane PER STORY (caaleb 2026-12-02: "we need to be pushing out like 3 of these a day"). The group used to be the
+# branch alone, so starting the second video of the day CANCELLED the first one's render. The trigger push is its own
+# commit with the message exactly `data3d ship: <story>`; a newer push for the SAME story replaces the render nobody
+# will watch (caaleb 2026-11-12), and a push for another story renders beside it.
+concurrency:
+  group: data3d-ship-${{ github.ref }}-${{ github.event.head_commit.message }}
+  cancel-in-progress: true
+
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs:
+      story: ${{ steps.c.outputs.story }}
+      shots: ${{ steps.c.outputs.shots }}
+      narr_run: ${{ steps.c.outputs.narr_run }}
+      pc: ${{ steps.c.outputs.pc }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cfg=.github/triggers/data3d_ship
+          story=$(sed -n 's/^story=//p' $cfg); story=$(printf %s "$story" | tr -cd 'a-z0-9_')
+          test -f tools/data3d/stories/$story/script.json || { echo "::error::no story folder tools/data3d/stories/$story"; exit 1; }
+          python3 tools/data3d/daily/pick.py check tools/data3d/stories/$story/script.json tools/data3d/daily/used.json || { echo "::error::$story has no topic pick: push .github/triggers/data3d_pick first (tools/data3d/daily/README.md step 1)"; exit 1; }
+          python3 tools/data3d/daily/opening.py check tools/data3d/stories/$story/script.json || { echo "::error::$story's opening: a short hook_text on screen and a short first line (tools/data3d/daily/opening.py)"; exit 1; }
+          python3 tools/data3d/daily/ship.py check "$story" || { echo "::error::$story may not ship yet (tools/data3d/daily/ship.py): a daily story needs its stranger's look (data3d_look.yml, copied to look.json); a legacy one its panel rounds (data3d_board.yml / data3d_render.yml)"; exit 1; }
+          echo "story=$story" >> $GITHUB_OUTPUT
+          # where=pc: every frame renders on caaleb's PC (RTX 5070 Ti, self-hosted runner `data3d-gpu`, 2026-12-10:
+          # "move ... the rendering over to my computer"), in one job, on the graphics card, at the finer settings.
+          # No where= in the trigger: the repo variable DATA3D_WHERE decides (caaleb 2026-12-11: every final render
+          # goes to his PC). The PC's own Pause/Resume icons set it to cloud/pc, so a paused PC never strands a short.
+          where=$(sed -n 's/^where=//p' $cfg | tr -cd 'a-z'); [ -n "$where" ] || where=$(printf %s "${{ vars.DATA3D_WHERE }}" | tr -cd 'a-z')
+          echo "where=${where:-cloud}"
+          [ "$where" = pc ] && echo "pc=1" >> $GITHUB_OUTPUT || echo "pc=" >> $GITHUB_OUTPUT
+          echo "shots=$(python3 -c "import json;print(json.dumps(list(range(1,len(json.load(open('tools/data3d/stories/$story/script.json'))['lines'])+1))))")" >> $GITHUB_OUTPUT
+          run=$(sed -n 's/^narration_run=//p' $cfg | tr -cd '0-9')
+          # A run that itself reused a voice holds no narration artifact: follow
+          # its own trigger's narration_run back to the run that voiced it, so a
+          # chained reuse does not fail every job ten seconds in (2026-12-08).
+          hops=0
+          while [ -n "$run" ] && [ "$(gh api "repos/${{ github.repository }}/actions/runs/$run/artifacts?name=narration" --jq '[.artifacts[]|select(.expired==false)]|length')" = 0 ]; do
+            hops=$((hops+1)); [ $hops -le 5 ] || { echo "::error::no narration artifact behind narration_run (5 hops)"; exit 1; }
+            sha=$(gh api "repos/${{ github.repository }}/actions/runs/$run" --jq .head_sha)
+            prev=$(gh api "repos/${{ github.repository }}/contents/.github/triggers/data3d_ship?ref=$sha" --jq .content | base64 -d | sed -n 's/^narration_run=//p' | tr -cd '0-9')
+            [ -n "$prev" ] || { echo "::error::run $run holds no narration and named none: drop narration_run to voice it here"; exit 1; }
+            echo "run $run reused the voice of run $prev"; run=$prev
+          done
+          echo "narr_run=${run:-${{ github.run_id }}}" >> $GITHUB_OUTPUT
+          echo "story $story, voice from run ${run:-this one}"
+
+  narrate:
+    needs: cfg
+    if: needs.cfg.outputs.narr_run == github.run_id   # a trigger naming narration_run reuses that voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1, path: branch}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main, fetch-depth: 1, path: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - name: Deps
+        working-directory: main
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config
+          pip install -q -r requirements.txt -r data_learning/requirements.txt
+      - name: Cache narration lines
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: main/cache/tts/
+          key: tts-lines-v1-${{ github.run_id }}
+          restore-keys: |
+            tts-lines-v1-
+      - name: Voice the lines
+        working-directory: main
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE || 'Charon' }}
+          SPEECHIFY_API_KEY: ${{ secrets.SPEECHIFY_API_KEY }}
+          SPEECHIFY_VOICE: ${{ vars.SPEECHIFY_VOICE || 'henry' }}
+          SPEECHIFY_MODEL: ${{ vars.SPEECHIFY_MODEL || 'simba-3.2' }}
+          TTS_CACHE_DIR: cache/tts
+        run: |
+          mkdir -p ../narr
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, '.'); sys.path.insert(0, 'data_learning')
+          import studio_render as sr
+          s = json.load(open('../branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json'))
+          nar, win = sr.synth_narration(s['lines'], Path('../narr').resolve(), s.get('voice', 'am_fenrir'))
+          json.dump({'slug': s['slug'], 'lines': s['lines'], 'windows': win, 'tts': sr.TTS_USED},
+                    open('../narr/narration.json', 'w'), indent=1)
+          print('NARRATION', json.dumps(sr.TTS_USED), win)
+          if sr.TTS_USED.get('engine') == 'kokoro': sys.exit('only the fallback voice answered: not the channel voice')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: narration
+          path: |
+            narr/narration.wav
+            narr/narration.json
+
+
+  plan:
+    needs: [cfg, narrate]
+    if: ${{ !cancelled() && needs.cfg.result == 'success' && (needs.narrate.result == 'success' || needs.narrate.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      total: ${{ steps.p.outputs.total }}
+      assets_sha: ${{ steps.p.outputs.assets_sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STORY: ${{ needs.cfg.outputs.story }}
+          REUSE_WORKFLOW: data3d_ship.yml
+          RENDER_ENV: 'LOOK=NYC bpy==5.0.0 numpy==1.26.4 ship'   # what the frames job installs and sets; a change renders every shot again
+        run: |
+          cfg=.github/triggers/data3d_ship
+          export SPP=$(sed -n 's/^spp=//p' $cfg) PCT=$(sed -n 's/^pct=//p' $cfg); export SPP=${SPP:-32} PCT=${PCT:-100}
+          export REUSE_RUN=$(sed -n 's/^reuse_run=//p' $cfg) RESHOOT="$(sed -n 's/^reshoot=//p' $cfg)" FRESH=$(sed -n 's/^fresh=//p' $cfg)
+          set -o pipefail
+          ASSETS_SHA=$(git ls-remote --exit-code origin refs/heads/data3d-assets | cut -f1)
+          echo "assets_sha=$ASSETS_SHA" >> "$GITHUB_OUTPUT"
+          export ASSETS_SHA
+          export NARR="$GITHUB_WORKSPACE/narr/narration.json"
+          PYTHONPATH=tools/data3d/daily python - <<'PYVALIDATE'
+          import json, os
+          from pathlib import Path
+          from ship import review_context
+          script = Path('tools/data3d/stories') / os.environ["STORY"] / 'script.json'
+          review_context(json.loads(script.read_text()), json.loads(Path(os.environ["NARR"]).read_text()))
+          PYVALIDATE
+          python tools/data3d/store/render_plan.py plan
+
+  physical:
+    # THE PHYSICAL GATE (caaleb 2026-12-04: "props were constantly going through each other and data was freaking [like]
+    # the exorcist"). The frames below render with the measured checks REPORTING; these five never report, they STOP:
+    # anything of him or of a moving prop passing through anything (CLIPPING, PROPS), a joint no body bends (ANATOMY),
+    # a whip, a wing or a hand short of its job (TWITCH: FLUID, REACH), a head that whips or a face that flickers (STEADY).
+    # One shot that fails stops the render: no frame is spent on a take with those in it (shots.py PHYS=1, exit 3).
+    needs: [cfg, narrate]
+    if: ${{ !cancelled() && needs.cfg.result == 'success' && (needs.narrate.result == 'success' || needs.narrate.result == 'skipped') }}
+    name: physical s${{ matrix.shot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shot: ${{ fromJSON(needs.cfg.outputs.shots) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Deps
+        run: |
+          timeout 240 sudo apt-get install -y -q --no-download libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 \
+            || timeout 300 sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 || true
+          pip install -q bpy==5.0.0 numpy==1.26.4 pillow
+          sha=$(git ls-remote --exit-code origin refs/heads/data3d-assets | cut -f1)
+          git fetch -q --depth 1 origin "$sha" && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache
+      - name: Measure the shot, strict
+        env:
+          LOOK: NYC
+          PHYS: '1'
+          STORY: ${{ needs.cfg.outputs.story }}
+          SHOT: ${{ matrix.shot }}
+        run: |
+          cd tools/data3d/store
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" python -I shots.py "$RUNNER_TEMP/phys" 6 30 2>&1 | grep -E "^(PHYSICAL|ANATOMY|FIT|BODY|CLIPPING|PROPS|TWITCH shot [0-9]+:|FLUID|REACH|STEADY|FLOAT|Traceback|[A-Za-z]*Error)" ; rc=${PIPESTATUS[0]}
+          [ "$rc" = 0 ] || { echo "::error::shot ${{ matrix.shot }} fails the physical gate (exit $rc): fix the shot, never the gate"; exit 1; }
+
+  frames:
+    needs: [cfg, plan, physical]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.physical.result == 'success' && needs.cfg.outputs.pc != '1' }}
+    name: frames s${{ matrix.shot }} ${{ matrix.part }}/${{ matrix.parts }}${{ matrix.reuse_run != '' && ' (copied)' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      # the account runs 20 jobs at once; three stories a day render side by side, and a story whose 80 frame jobs
+      # take all 20 leaves another story's one-job assemble queued for hours (2026-12-03: 1h50m). Keep 6 free.
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Copy an unchanged shot's frames from the run that rendered them (the plan found its key there, or the trigger named reuse_run)
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: matrix.reuse_run != ''
+        with: {pattern: '${{ matrix.pattern }}', merge-multiple: true, path: frames, run-id: '${{ matrix.reuse_run }}', github-token: '${{ github.token }}'}
+      - name: Deps
+        env:
+          ASSETS_SHA: ${{ needs.plan.outputs.assets_sha }}
+        if: matrix.reuse_run == ''
+        run: |
+          timeout 240 sudo apt-get install -y -q --no-download libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 \
+            || timeout 300 sudo apt-get install -y -q libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 || true
+          pip install -q bpy==5.0.0 numpy==1.26.4 pillow
+          # the real CC0 skies, textures and props (Poly Haven, fetched by data3d_assets.yml to its own branch)
+          git fetch -q --depth 1 origin "$ASSETS_SHA" && mkdir -p cache && git archive FETCH_HEAD polyhaven | tar -x -C cache && du -sh cache/polyhaven
+      - name: Render this part of the shot
+        if: matrix.reuse_run == ''
+        env:
+          LOOK: NYC
+          STAGING: 'on'        # the measured checks report; they stop nothing (daily/ship.py)
+          MEASURE_STAGING: ${{ matrix.part == 0 && '1' || '0' }}
+          CLIPPING: report
+          STORY: ${{ needs.cfg.outputs.story }}
+          RESHOOT: ${{ matrix.shot }}     # render_range.py renders only this shot's part of the range
+        shell: bash
+        run: |
+          echo "shot ${{ matrix.shot }} part ${{ matrix.part }}/${{ matrix.parts }}: frames ${{ matrix.a }}-${{ matrix.b }} of ${{ needs.plan.outputs.total }} at ${{ matrix.spp }}spp ${{ matrix.pct }}%"
+          cd tools/data3d/store
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py ${{ matrix.a }} ${{ matrix.b }} "$GITHUB_WORKSPACE/frames" "${{ matrix.spp }}" "${{ matrix.pct }}" 2>&1 | sed '/^Fra:/d'
+      - name: Every frame of the range is here (an artifact is only ever a whole part; a later run copies it on that word)
+        run: |
+          miss=0
+          for f in $(seq ${{ matrix.a }} ${{ matrix.b }}); do [ -s "$(printf 'frames/f%04d.png' $f)" ] || { miss=$((miss+1)); echo "missing f$f"; }; done
+          extra=$(( $(ls frames/f*.png | wc -l) - ${{ matrix.frames }} ))
+          [ "$miss" = 0 ] && [ "$extra" = 0 ] || { echo "::error::shot ${{ matrix.shot }} frames ${{ matrix.a }}-${{ matrix.b }}: $miss missing, $extra outside the range"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: frames/*.png
+          retention-days: 3
+
+  frames_pc:
+    # where=pc: the whole short on caaleb's PC. Only a push to this repo's own branches reaches it (the workflow's only
+    # trigger), and the job refuses anything else, so no fork's code ever runs on that machine.
+    needs: [cfg, plan, physical]
+    if: ${{ !cancelled() && github.event_name == 'push' && github.repository == 'caleblschulte0-ux/Shorts-pipeline' && needs.plan.result == 'success' && needs.physical.result == 'success' && needs.cfg.outputs.pc == '1' }}
+    name: frames on the PC (GPU)
+    runs-on: [self-hosted, data3d-gpu]
+    timeout-minutes: 600
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Assets (kept on the PC between runs, one folder per asset commit)
+        env:
+          ASSETS_SHA: ${{ needs.plan.outputs.assets_sha }}
+        run: |
+          keep="$HOME/data3d-cache/$ASSETS_SHA"
+          if [ ! -d "$keep/polyhaven" ]; then
+            mkdir -p "$keep"
+            git fetch -q --depth 1 origin "$ASSETS_SHA" && git archive FETCH_HEAD polyhaven | tar -x -C "$keep"
+          fi
+          echo "POLYHAVEN_DIR=$keep/polyhaven" >> "$GITHUB_ENV"
+          python -c "import bpy, numpy; print('bpy', bpy.app.version_string)"
+      - name: Render every frame on the graphics card
+        env:
+          LOOK: NYC
+          STAGING: 'on'
+          MEASURE_STAGING: '0'
+          CLIPPING: report
+          CYCLES_DEVICE: OPTIX
+          PYTHONUTF8: '1'   # Windows reads files as cp1252 otherwise
+          HQ: '1'
+          PC_SHARE: '0.5'   # caaleb 2026-12-12: "This is getting half the PC ... 50%": half the cores at low priority, the card half the time (style.share)
+          STORY: ${{ needs.cfg.outputs.story }}
+        run: |
+          cfg=.github/triggers/data3d_ship
+          SPP=$(sed -n 's/^spp=//p' $cfg); PCT=$(sed -n 's/^pct=//p' $cfg); FIN=$(sed -n 's/^final=//p' $cfg); [ "$FIN" = 1 ] && SPP=${SPP:-512}; SPP=${SPP:-128}; PCT=${PCT:-100}
+          [ "$FIN" = 1 ] && export PC_GPU_FULL=1   # "if it needs like some extra on the graphics cards when it's rendering a final 3D thing, fine"   # caaleb 2026-12-12: 128 spp preview, 512 once he OKs the cut (final=1)   # native 1080x1920 (assemble.py refuses any other size)
+          echo "all ${{ needs.plan.outputs.total }} frames at ${SPP}spp ${PCT}% on the GPU"
+          cd tools/data3d/store
+          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed '/^Fra:/d'
+          n=$(ls "$GITHUB_WORKSPACE"/frames/f*.png | wc -l)
+          [ "$n" = "${{ needs.plan.outputs.total }}" ] || { echo "::error::$n frames, the video has ${{ needs.plan.outputs.total }}"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frames-pc
+          path: frames/*.png
+          retention-days: 3
+
+  assemble:
+    needs: [cfg, frames, frames_pc]
+    # caaleb 2026-11-12 ("What the fuck were you doing for the past 10 hours"): a judge that re-rolls +-10 a run held
+    # the video all night. The video is always assembled once its frames exist; the panel's verdict ships BESIDE it
+    # (data3d/proof_verdict.json) so the review sees the scores. Nothing here posts anywhere.
+    if: ${{ !cancelled() && (needs.frames.result == 'success' || needs.frames_pc.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1, path: branch}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {ref: main, fetch-depth: 1, path: main}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {path: art, pattern: 'frames-*'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: {name: narration, path: art/narration, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
+      - name: Deps
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get update -qq && timeout 400 sudo apt-get install -y -q ffmpeg libcairo2-dev pkg-config fonts-dejavu-core && break
+            sleep 20
+          done
+          if ! command -v ffmpeg >/dev/null; then
+            echo "apt unavailable: using a static ffmpeg build"
+            curl -fsSL --retry 4 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+            mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1
+            echo /tmp/ff/bin >> "$GITHUB_PATH"; export PATH=/tmp/ff/bin:$PATH
+          fi
+          ffmpeg -hide_banner -filters | grep -q subtitles
+          pip install -q -r main/data_learning/requirements.txt soundfile || pip install -q matplotlib Pillow numpy requests cairosvg soundfile
+      - name: Cache music library
+        id: cache-music
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: main/data_learning/music/
+          key: music-kmcl-${{ hashFiles('main/scripts/fetch_music.py') }}
+          restore-keys: |
+            music-kmcl-
+      - name: Fetch music if missing
+        if: steps.cache-music.outputs.cache-hit != 'true'
+        working-directory: main
+        run: python3 scripts/fetch_music.py || true
+      - name: Fetch the scene cues (tools/data3d/story/score.py; a missing one falls back to the bed)
+        run: python3 branch/tools/data3d/story/score.py fetch main/data_learning/music/score || true
+      - name: Assemble
+        run: |
+          mkdir -p frames out
+          cp art/frames-*/*.png frames/
+          ls frames | wc -l
+          # assemble.py globs the frames, so a missing one would silently shorten the video: every frame or nothing
+          want=$(python3 -c "import json,sys;sys.path.insert(0,'branch/tools/data3d');import clock;print(clock.total(json.load(open('art/narration/narration.json'))['windows']))")
+          [ "$(ls frames/f*.png | wc -l)" = "$want" ] || { echo "::error::$(ls frames/f*.png | wc -l) frames, the video has $want"; exit 1; }
+          STORY_SCRIPT=branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json \
+            python3 branch/tools/data3d/story/assemble.py frames art/narration main out/data3d_short.mp4
+          python3 branch/tools/data3d/store/sheet.py frames out/data3d_short_2fps.jpg 8 15
+          echo '{"panel": 0, "note": "shipped at the deadline (tools/data3d/daily/ship.py): no panel gated this render"}' > out/proof_verdict.json
+          cp branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/judge_rounds.md out/ 2>/dev/null || true   # every judge round so far, shot by shot (store/rounds.py)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: short
+          path: out/*
+          if-no-files-found: error
+      - name: The showrunner watches the finished cut (a PREVIEW verdict, beside the video; the posting run judges it again)
+        continue-on-error: true
+        timeout-minutes: 15     # the judge's own limit is 8 min, then its fallback; the mp4 is already an artifact
+        working-directory: main
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          command -v claude >/dev/null 2>&1 || npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 || true
+          rr=$(sed -n 's/^reuse_run=//p' ../branch/.github/triggers/data3d_ship)
+          if [ -n "$rr" ]; then GH_TOKEN=${{ github.token }} gh run download "$rr" -R ${{ github.repository }} -n showrunner-preview -D ../earlier || echo "no earlier verdict in run $rr"; fi
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, '.')
+          from scripts import showrunner_review as sr
+          sys.path.insert(0, '../branch/tools/data3d/daily')
+          from ship import review_context
+          s = json.loads(Path('../branch/tools/data3d/stories/${{ needs.cfg.outputs.story }}/script.json').read_text())
+          narration = json.loads(Path('../art/narration/narration.json').read_text())
+          ctx = review_context(s, narration)
+          v = sr.review_video(Path('../out/data3d_short.mp4'), context=ctx)
+          Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
+          import re
+          from ship import deliver
+          m = re.search(r'^polish=(\d+)', Path('../branch/.github/triggers/data3d_ship').read_text(), re.M)
+          # the take this one reshot: its verdict (and the best take it remembered), so the deadline brings the best
+          ev = Path('../earlier/showrunner_preview.json'); earlier = json.loads(ev.read_text()) if ev.exists() else None
+          rr = re.search(r'^reuse_run=(\d+)', Path('../branch/.github/triggers/data3d_ship').read_text(), re.M)
+          if earlier is not None and rr: earlier.setdefault("run", rr.group(1))
+          d = deliver(v, int(m.group(1)) if m else 0, earlier=earlier, run="${{ github.run_id }}")
+          v["run"] = "${{ github.run_id }}"; v["best_take"] = d["best_take"]
+          Path('../out/showrunner_preview.json').write_text(json.dumps(v, indent=2))
+          Path('../out/deliver.json').write_text(json.dumps(d, indent=2)); print("DELIVER", d["deliver"], d["why"])
+          print("SHOWRUNNER (preview)", v.get("verdict"), v.get("score"), v.get("summary") or v.get("reason"))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: showrunner-preview
+          path: out/showrunner_preview.json
+          if-no-files-found: ignore
+      - name: Push to preview-renders/data3d
+        run: |
+          set -euo pipefail
+          cd branch
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            if ! git fetch -q --depth 1 origin preview-renders; then
+              sleep $((i*3))
+              continue
+            fi
+            git checkout -q -B pr FETCH_HEAD
+            d=data3d/${{ needs.cfg.outputs.story }}
+            mkdir -p "$d"
+            find ../out -maxdepth 1 -type f -exec cp {} "$d/" \;
+            cp ../art/narration/narration.json "$d/"
+            # A review failure must not leave an older verdict next to the new cut.
+            if [ ! -f ../out/showrunner_preview.json ]; then rm -f "$d/showrunner_preview.json"; fi
+            if [ ! -f ../out/deliver.json ]; then rm -f "$d/deliver.json"; fi
+            git add -f -- "$d"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm "data3d short ${{ needs.cfg.outputs.story }} $(date -u +%FT%TZ)"
+            if git push -q origin pr:preview-renders; then exit 0; fi
+            sleep $((i*3))
+          done
+          echo "::error::Preview delivery failed after four pushes. Download the short artifact from this run."
+          exit 1

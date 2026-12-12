@@ -1,0 +1,82 @@
+{
+ "retell": "A flesh-eating fly the US once wiped out is back eating Texas cattle and even people, because a wild swarm broke out of Panama in 2023, so Texas is building a fly factory to beat it the old way: by dropping millions of sterile flies from planes.",
+ "twist": "The weapon against the flies is more flies: sterile ones dropped from planes so the wild ones can't breed.",
+ "payoff": "Yes. The title promises the fly is back in Texas. The lines before the question explain how it came back (the Panama swarm) and what Texas is doing about it (a factory to repeat the sterile-fly drops). The closing question then puts that plan over the viewer's own town.",
+ "chain": "Mostly a chain. Line 3 turns against line 2 (here's how we beat it before), line 4 turns against line 3 ('then' it escaped), and line 5 follows from line 4 (so Texas rebuilds the factory). Line 2 is mostly 'and here is another fact': it raises the stakes but doesn't follow from line 1. Line 4 also jumps back to 2023 after line 1 said 'this year', which blurs the timeline a little.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A Texas pasture at dusk with a steer whose flank shows an open wound and flies swarming it. A 'Texas' ranch sign and a cattle brand on the fence.",
+  "A close-up of a human forearm with a bandage pulled back to show a small wound with maggots moving, a cow's wound beside it for comparison.",
+  "A small plane low over brushland, letting out a visible white cloud of flies from a chute, with flies settling over the fields below.",
+  "A dark Panama jungle canopy with a black swarm bursting out of the trees and streaming north over a road sign pointing to the US border.",
+  "A huge new factory building on Texas scrubland with trucks at the loading docks and flies pouring out of a vent into waiting planes."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Texas cattle and people, and the US (America) as the side that beat the fly before",
+  "what": "a flesh-eating fly the US had wiped out has come back and is eating cattle alive",
+  "when": "this year; the swarm broke out in 2023",
+  "where": "Texas, and the Panama jungle it came north from",
+  "why": "a wild swarm burst out of Panama and moved north, and its maggots attack livestock and people"
+ },
+ "learned": "You can wipe out a pest fly by releasing sterile flies of the same kind from planes, so the wild ones can't breed.",
+ "loop": "If America wiped this fly out, how is it back?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 77,
+ "pass": true,
+ "problems": [
+  "Line 2 is a standalone stakes fact rather than a link in the chain.",
+  "Line 4 jumps back to 2023 after line 1 says 'this year', so the timeline wobbles. The lines never say why the old barrier failed.",
+  "What the viewer learns has no number in it (how many flies, how long the drops took). A number would make it stick."
+ ],
+ "scores": [
+  76,
+  77,
+  80
+ ],
+ "panel": [
+  {
+   "score": 76,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    3
+   ],
+   "stiff": [],
+   "loop": "How did a fly America wiped out come back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "If America wiped this fly out, how is it back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How did a fly America wiped out come back?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "62b7eb50ae8bb7c2"
+}

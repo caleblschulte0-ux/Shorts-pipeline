@@ -1,0 +1,152 @@
+{
+ "slug": "yamal",
+ "pipeline": "daily",
+ "title": "Why the Ground in Siberia Keeps Exploding",
+ "hook_text": "THE GROUND IS EXPLODING",
+ "cold_open_shot": 5,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-10 (the 07:17 Central run), the showcase caaleb asked for, rendered on his GPU. The stranger's 2026-12-10 ranking put yamal_craters first. Facts from AGU's release on the 2024 Geophysical Research Letters study and Live Science.",
+ "pick": {
+  "date": "2026-12-10",
+  "id": "yamal_craters",
+  "why": "the stranger: the ground blowing up and throwing frozen blocks stops your thumb by itself, each of the five pictures is a new step, and the cause is a real piece of science you can repeat",
+  "why_not_first": ""
+ },
+ "lines": [
+  "In Siberia the frozen ground is blowing up, leaving holes seventy meters wide.",
+  "Scientists have chased these since 2014. The cause? Plain snowmelt, seeping into the ice.",
+  "Down there that water hits hidden pockets of salt water, and they swell like balloons with nowhere to go.",
+  "The pressure keeps building and building, until cracks shoot up through the frozen ground toward the surface.",
+  "Then the methane frozen down there lets go and blows the ground wide open. Would you walk out there?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "Scientists",
+  "what": "the frozen ground is blowing up, leaving holes",
+  "when": "since 2014",
+  "where": "Siberia",
+  "why": "plain snowmelt, seeping deep into the warming ice"
+ },
+ "data": {
+  "finding": "since a 70 m-wide crater appeared on Yamal in 2014, more have been found on two peninsulas; warming drives meltwater by osmosis into salty cryopegs, building pressure for decades until cracks reach the surface and methane is released explosively (AGU, GRL 2024)",
+  "source": "https://news.agu.org/press-release/new-yamal-craters-explanation/"
+ },
+ "sources": [
+  {
+   "claim": "the frozen ground in Siberia blows up, leaving holes seventy meters wide",
+   "says": "In 2014, reports emerged of a crater, approximately 70 meters (230 feet) across at its widest point",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "scientists have been finding these since 2014",
+   "says": "Over the ensuing decade, other craters have been found on both the Yamal Peninsula and the nearby Gydan Peninsula.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "the trigger: salty pockets under the ice that meltwater seeps into",
+   "says": "Meltwater then enters the salty cryopeg through osmosis, causing the expansion of the cryopeg",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "the pockets swell with nowhere to go",
+   "says": "But there isn't enough space in the cryopeg to hold the extra meltwater forced in by osmosis, so pressure builds.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "pressure builds until cracks shoot up through the frozen ground",
+   "says": "The increasing pressure creates cracks in the soil that travel upward from the cryopeg toward the surface.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "(2024 study: the lead-up takes decades)",
+   "says": "The lead-up to the explosion can last for decades, the study found.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "the frozen methane lets go and the ground explodes",
+   "says": "which causes a release of methane gas and a physical explosion.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "(the cause is climate change)",
+   "says": "were caused by climate change-driven pressure changes that explosively released methane frozen underground",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  },
+  {
+   "claim": "heat alone can't do it",
+   "says": "the authors found that permafrost warming alone would not be enough to cause an explosion.",
+   "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/",
+   "publisher": "AGU (Geophysical Research Letters, 2024)",
+   "year": 2024
+  }
+ ],
+ "sets": [
+  "tundra_crater_rim_dusk",
+  "survey_flags_second_crater",
+  "permafrost_cutaway_meltwater",
+  "cutaway_pressure_cracks",
+  "tundra_mound_blast"
+ ],
+ "sets_why": "the rim of a huge fresh crater under a dusk sky, flat bright tundra where a survey team's flags ring a second hole, an underground cutaway of frozen layers with a salty pocket, a deeper cutaway lit red where the pocket swells and cracks race upward, and open grey tundra where the mound blows: five different grounds, skies and lights",
+ "world": {
+  "logline": "On the rim of a seventy-metre crater the edge crumbles away beside Data; on spring tundra he sets snow on a frozen bank and its meltwater seeps down a crack; in a frozen cellar he drips meltwater into a salty pocket that swells; on a river bank at night he pumps the pocket and cracks race up through the frozen layers; out on the tundra a mound swells and blows, flinging frozen blocks past him.",
+  "hero": "Data as a tundra detective: finds the hole, follows the meltwater down, swells the pocket, builds the pressure, is blown off his feet by the blast.",
+  "goal": "show why the ground in Siberia keeps exploding",
+  "place": "the Yamal Peninsula, a flat frozen tundra in Arctic Siberia",
+  "time": "2014 to now",
+  "weather": "cold Arctic light, low sun",
+  "path": [
+   "tundra_crater_rim_dusk",
+   "survey_flags_second_crater",
+   "permafrost_cutaway_meltwater",
+   "cutaway_pressure_cracks",
+   "tundra_mound_blast"
+  ],
+  "continuity": {
+   "the tundra": "the same mossy brown-green tundra in the outdoor shots"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.8
+  ],
+  [
+   4.8,
+   11.0
+  ],
+  [
+   11.0,
+   18.0
+  ],
+  [
+   18.0,
+   24.6
+  ],
+  [
+   24.6,
+   30.6
+  ]
+ ]
+}
