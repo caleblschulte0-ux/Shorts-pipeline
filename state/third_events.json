@@ -7210,6 +7210,96 @@
         "story-76699108cbf04d24"
       ],
       "last_updated": "2026-12-11"
+    },
+    "kaicenat-cenat-danc-2026w47": {
+      "event_id": "kaicenat-cenat-danc-2026w47",
+      "people": [
+        "kaicenat"
+      ],
+      "actions": [
+        "cenat",
+        "danc",
+        "down",
+        "woman"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-12",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932305259/30666-30906",
+        "https://www.twitch.tv/kaicenat/clip/ExquisiteInnocentGaragePoooound-mLDj-ot7Fg9JJjLA",
+        "vodmine://2932305259/30917-31157"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-12"
+    },
+    "ishowspeed-borrrr-charact-2026w47": {
+      "event_id": "ishowspeed-borrrr-charact-2026w47",
+      "people": [
+        "ishowspeed"
+      ],
+      "actions": [
+        "borrrr",
+        "charact",
+        "door",
+        "ishowspe"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-12",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932319814/30450-30690",
+        "https://www.twitch.tv/ishowspeed/clip/LightEvilQueleaLitFam-ues9L-NlLxKDRclp",
+        "vodmine://2932319814/30705-30945"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-12"
+    },
+    "ishowspeed-bahaha-hallway-2026w47": {
+      "event_id": "ishowspeed-bahaha-hallway-2026w47",
+      "people": [
+        "ishowspeed"
+      ],
+      "actions": [
+        "bahaha",
+        "hallway",
+        "ishowspe",
+        "while"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-12",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932319814/30574-30814",
+        "https://www.twitch.tv/ishowspeed/clip/HumbleGeniusStrawberryBleedPurple-CYhEi_LZY9mbAQxo",
+        "vodmine://2932319814/30842-31082"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-12"
+    },
+    "stableronaldo-booba-charact-2026w47": {
+      "event_id": "stableronaldo-booba-charact-2026w47",
+      "people": [
+        "stableronaldo"
+      ],
+      "actions": [
+        "booba",
+        "charact",
+        "club",
+        "danc"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-12",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932442046/16223-16463",
+        "https://www.twitch.tv/stableronaldo/clip/AlertExuberantLardFrankerZ-jX9o5ABvufzMPZdb",
+        "vodmine://2932442046/16472-16712"
+      ],
+      "published_versions": [
+        "story-1794c32013df5ea7"
+      ],
+      "last_updated": "2026-12-12"
     }
   }
 }

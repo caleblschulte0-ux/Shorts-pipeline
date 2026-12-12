@@ -26686,6 +26686,16 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (Casino bar toasts, no clear event)",
       "ts": "2026-12-11T12:35:20.949707+00:00"
+    },
+    "clip-20261212-1": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-1794c32013df5ea7",
+      "streamer": "stableronaldo",
+      "title": "Stableronaldo tips a GTA 6 dancer until he's broke",
+      "kind": "story",
+      "ts": "2026-12-12T04:56:38.528075+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
