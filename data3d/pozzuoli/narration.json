@@ -1,0 +1,39 @@
+{
+ "slug": "pozzuoli",
+ "lines": [
+  "Fishermen's boats in an Italian town now sit in grass. The ground rose.",
+  "Since 2005, Pozzuoli, a port beside Naples, has risen four and a half feet.",
+  "Under it sits a supervolcano. Its gas heats water and shoves it up, so the ground swells.",
+  "Then in June 2025 the rock cracked. A record quake split walls and sent families running.",
+  "Some families still can't go home, and the ground under them is still rising. Would you stay?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.279583
+  ],
+  [
+   4.279583,
+   9.600375
+  ],
+  [
+   9.600375,
+   14.603791999999999
+  ],
+  [
+   14.603791999999999,
+   20.353541999999997
+  ],
+  [
+   20.353541999999997,
+   25.288458999999996
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

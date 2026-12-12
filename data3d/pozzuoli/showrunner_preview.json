@@ -1,0 +1,117 @@
+{
+  "score": 52,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 1,
+    "data_demo": 3,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: hook@0.3-2.2 Data only shrugs in an empty alley. seg1:start-end he stands still on the ledge while the magma lifts the blocks beside him. seg2:start-end he reacts to bricks falling, and nothing he does causes them. Only in seg0 does he do real work, pulling the gauge tape.",
+    "unreadable: payoff@-0.4: the sign reads 'WOULD YOU STA', cut off at the frame edge, and the 'NO E...' sign is hidden behind the standing people. payoff@-1.8 has the same 'NO E' occlusion."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent 3D look (alley, cross-section, quay); no stock or AI photos, no garbled cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "hook@0.3-2.2 Data only shrugs in an empty alley. seg1:start-end he stands still on the ledge while the magma lifts the blocks beside him. seg2:start-end he reacts to bricks falling, and nothing he does causes them. Only in seg0 does he do real work, pulling the gauge tape."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "seg0:end shows the 4.5 FT on a tide gauge against the raised quay. It is a demonstration, not a number on a blob."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0 and max_frozen_run is 9 samples. Something moves in every segment."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a full-bleed set. Dark fraction is 0.0."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "payoff@-0.4: the sign reads 'WOULD YOU STA', cut off at the frame edge, and the 'NO E...' sign is hidden behind the standing people. payoff@-1.8 has the same 'NO E' occlusion."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 78
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.218,
+    "effective_fps": 18.8,
+    "max_dup_run": 16,
+    "measured": true,
+    "frozen_ratio": 0.067,
+    "frozen_fps": 22.4,
+    "max_frozen_run": 9,
+    "judder_ratio": 0.005,
+    "judder_fps": 23.9,
+    "held_s": 4.12,
+    "max_dup_at_s": 3.25,
+    "duration_s": 26.08
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "reused_set_weak_demo",
+    "visible_evidence": "seg2:start-end reuse the hook's alley. A few bricks drop off one wall while Data stands at the right looking worried. There is no crack, no quake, and no families running. Instead, the line about families running plays over an empty alley with two static figures.",
+    "root_cause": "The record-quake beat was given the hook's set and a small brick-fall prop instead of a scene made of the quake. Data is a bystander, not the cause.",
+    "repair_goal": "Draw the June 2025 quake itself. A crack runs up a Pozzuoli house wall and splits it while the ground jolts, and the families leave by the door. Data braces the splitting wall with both hands (a grip on the two sides of the crack) or drives a seismograph needle across its record line. Use a new set, never the hook's alley."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The raised quay over the water, with a tide-gauge staff reading 4.5 FT from the 2005 mark, is the subject's own geometry. A generic yellow gauge still carries the number."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A cutaway of the magma chamber: hot bubbles rise and the ground blocks with houses tilt and lift. It shows the cause, but Data just watches."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "A few bricks fall in the hook's reused alley. Nothing shows a record quake, a crack, or people fleeing."
+    }
+  ],
+  "one_line": "The seg0/seg1 geology is good, but the hook never shows the boats in grass it promises, the quake beat reuses the hook's alley with a few falling bricks, and the closing sign is cut off.",
+  "problems": [
+    "The hook (hook@0.3-2.2) promises fishermen's boats sitting in grass but shows Data shrugging in an empty alley. There is no boat, no grass, and no shock in frame 1.",
+    "seg2 reuses the hook's alley set. Its only quake is a few falling bricks, with no crack, no record, and no families running.",
+    "Data is a bystander in seg1 and seg2. He watches the magma and the bricks and never causes anything.",
+    "At payoff@-0.4 'WOULD YOU STA' is cut off at the right edge, and 'NO E...' is covered by the figures.",
+    "The payoff never lands the rise: there is no picture of the boat stranded in grass or of the 4.5 ft seen again."
+  ],
+  "fixes": [
+    "Open on the finished shock: a fishing boat sitting on grass high above the waterline, with Data rowing it uselessly over the dry turf.",
+    "Redraw seg2 as the quake: a wall splitting along a crack and a seismograph needle past its record line, with Data gripping both sides of the crack or slamming a drum to the peak. Families come out through a door.",
+    "In seg1, make Data the cause: he works a pump or bellows into the chamber, and the ground blocks rise with his strokes.",
+    "Keep all closing-scene text inside the frame and in front of the figures. Move or shorten the sign so 'WOULD YOU STAY?' reads in full.",
+    "In the closing, return to the boat in the grass and show the gap from 2005 so the payoff lands visually."
+  ],
+  "run": "48911904514",
+  "best_take": {
+    "run": "48911904514",
+    "verdict": "block",
+    "score": 52
+  }
+}
