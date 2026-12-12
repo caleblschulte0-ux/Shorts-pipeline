@@ -26688,13 +26688,51 @@
       "ts": "2026-12-11T12:35:20.949707+00:00"
     },
     "clip-20261212-1": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-1794c32013df5ea7",
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/Dko9CQRFpZY",
       "title": "Stableronaldo tips a GTA 6 dancer until he's broke",
       "kind": "story",
-      "ts": "2026-12-12T04:56:38.528075+00:00",
+      "ts": "2026-12-12T04:56:49.047980+00:00",
+      "uploaded_at": "2026-12-12T04:56:49.047995+00:00",
+      "publish_at": "2026-12-12T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261212-stableronaldo-tips-a-gta-6-dancer-until-he-s-bro-a48aaddf",
+        "tiktok": "queued for 2026-12-12T17:00:00Z"
+      },
+      "story_key": "story-1794c32013df5ea7",
+      "member_keys": [
+        "vodmine://2932442046/16223-16463",
+        "vodmine://2932442046/16223-16463",
+        "https://www.twitch.tv/stableronaldo/clip/AlertExuberantLardFrankerZ-jX9o5ABvufzMPZdb",
+        "vodmine://2932442046/16472-16712",
+        "vodmine://2932442046/16472-16712"
+      ],
+      "streamer": "stableronaldo",
+      "who": [
+        "stableronaldo"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 5,
+      "story_structure": "chronological",
+      "duration_s": 39.4,
+      "narrative_score": 0,
+      "narrative_summary": "Banned from the store in GTA 6, stableronaldo heads to a strip club and keeps tipping a dancer until his in-game money is gone.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "clip-20261212-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/pikabooirl/clip/EnticingBenevolentAxeBlargNaut-ublkc-XFV9z1GDNh",
+      "story_key": null,
+      "streamer": "pikabooirl",
+      "title": "Pikabooirl Gets A Huge Donation And Then Realizes How Little It Was",
+      "kind": "twitch_clip",
+      "ts": "2026-12-12T05:03:15.721557+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
