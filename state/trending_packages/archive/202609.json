@@ -4976,5 +4976,504 @@
       "music_vibe": "entitled demands curdling into a quiet reveal",
       "bottom_theme": "auto"
     }
+  },
+  "20260912": {
+    "01_dress-code.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "literal-dress-code-compliance",
+      "title": "My Manager Wrote Me Up. So I Got Literal.",
+      "hashtags": [
+        "maliciouscompliance",
+        "workplace",
+        "corporatelife",
+        "retailstory",
+        "pettyrevenge",
+        "officepolitics",
+        "karma",
+        "9to5",
+        "workplacestory",
+        "reddit",
+        "jobstory",
+        "storytime"
+      ],
+      "script": "Sneakers earned a write-up? My new manager loved rules more than results, so I followed every line after her business casual violation. Page fourteen said visible tattoos must be covered. Nobody told the warehouse crew; within a day, half looked recruited by a long sleeve cult. Page twenty two allowed personal calls only on the break room landline. At lunch, the whole floor queued for one beige phone like the last parking spot before a blizzard. Page thirty required safety vests at all times on the production floor\u2014which technically includes the bathroom. I wore mine there. By the third day, corporate called: productivity had dropped nineteen percent. By the end of the week, the handbook quietly changed. My sneakers stayed on my feet, unwritten up, for good. Which rule broke first: Page fourteen, Page twenty two, or Page thirty?",
+      "shots": [
+        {
+          "phrase": "wrote me up for a business casual violation over sneakers",
+          "query": "sneakers office floor",
+          "image_url": "https://drive.google.com/uc?export=download&id=14ht0S4bCN3900wYtUjM5qkfQgDmUv5Gu",
+          "media_origin": "chatgpt",
+          "media_file_id": "14ht0S4bCN3900wYtUjM5qkfQgDmUv5Gu",
+          "media_sha256": "6770eb4cb7de2e97de02a4429d31292dc6409b4b8273d55d9c2b04c419fc2b28",
+          "media_bytes": 1945674
+        },
+        {
+          "phrase": "Page fourteen said all visible tattoos must be covered.",
+          "query": "warehouse workers uniforms",
+          "pin_query": "Page",
+          "pin_context": "My Manager Wrote Me Up. So I Got Literal.",
+          "news_query": "Page",
+          "news_angle": "My Manager Wrote Me Up. So I Got Literal.",
+          "image_url": "https://drive.google.com/uc?export=download&id=1yfbVCm9j7SKtuQanB4yrM_SMeeY7zQbE",
+          "media_evidence": {
+            "content_type": "image/jpeg",
+            "height": 0,
+            "provider": "live.staticflickr.com",
+            "query": "My Manager Wrote Me Up. So I Got Literal.",
+            "resolved_by": "entity_media",
+            "source_class": "unverified",
+            "title": "Page",
+            "url": "https://live.staticflickr.com/4061/4268897748_8154e2625c_b.jpg",
+            "verified_at": "2026-09-12T09:38:07Z",
+            "width": 0
+          },
+          "media_origin": "chatgpt",
+          "media_file_id": "1yfbVCm9j7SKtuQanB4yrM_SMeeY7zQbE",
+          "media_sha256": "069990ae4e127cd54f6fe189e8f28e50f194e7c9ea50fbe951d903c9d88aa539",
+          "media_bytes": 1927281
+        },
+        {
+          "phrase": "half of them looked like they had joined a long sleeve cult within a day",
+          "query": "long sleeve shirts workers",
+          "image_url": "https://drive.google.com/uc?export=download&id=1_eq7-fXy4wd4SvkTK6uSMVd-rUb42KLT",
+          "media_origin": "chatgpt",
+          "media_file_id": "1_eq7-fXy4wd4SvkTK6uSMVd-rUb42KLT",
+          "media_sha256": "5f686b2557cebf3be627b5b5864731195e82f36702b31035c18a71c3abb4169b",
+          "media_bytes": 2227459
+        },
+        {
+          "phrase": "the whole floor spent lunch taking turns on one beige phone",
+          "query": "old beige office phone",
+          "image_url": "https://drive.google.com/uc?export=download&id=1IWFyLnZkjo4En9QP_jFOPQz_z5wP4Yp8",
+          "media_origin": "chatgpt",
+          "media_file_id": "1IWFyLnZkjo4En9QP_jFOPQz_z5wP4Yp8",
+          "media_sha256": "5de893e4d49178b385b0bc4374609a66dfb2e602aa56aaef16c5bc1477206d0d",
+          "media_bytes": 1603625
+        },
+        {
+          "phrase": "safety vests at all times on the production floor",
+          "query": "safety vest warehouse",
+          "image_url": "https://drive.google.com/uc?export=download&id=1s4FiIiTA4atcAZNBww13SCKU3YKQwLie",
+          "media_origin": "chatgpt",
+          "media_file_id": "1s4FiIiTA4atcAZNBww13SCKU3YKQwLie",
+          "media_sha256": "14d5e9faacdd86b117dd9f73e31d2f23c7ffb048891810cf2d799e34ff51ad85",
+          "media_bytes": 2108500
+        },
+        {
+          "phrase": "corporate called her asking why productivity had dropped nineteen percent",
+          "query": "corporate office phone call",
+          "image_url": "https://drive.google.com/uc?export=download&id=1CGoTv-DS-optKPzMDdywRKwcLN3JgCO9",
+          "media_origin": "chatgpt",
+          "media_file_id": "1CGoTv-DS-optKPzMDdywRKwcLN3JgCO9",
+          "media_sha256": "ee78ba8cb11acf416e0c7859ae2e54c455bb0aef7a2b579bbf6ff815b81ca14e",
+          "media_bytes": 1675963
+        },
+        {
+          "phrase": "the handbook quietly got updated",
+          "query": "employee handbook binder",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Sesa0FY_CsldZ8DWSnWDewV1PJIuxTst",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Sesa0FY_CsldZ8DWSnWDewV1PJIuxTst",
+          "media_sha256": "3fe1489d6232813de41866dba040218f20231d9efa11b327a0cde1fbe4760c9b",
+          "media_bytes": 1937398
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "wrote me up",
+          "text": "WRITE-UP",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "productivity had dropped nineteen percent",
+          "text": "-19%",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "quietly got updated",
+          "text": "POLICY CHANGED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "unwritten up, for good",
+          "text": "CASE CLOSED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop",
+      "punched_up": true
+    },
+    "02_return-policy.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "signed-return-policy-refund",
+      "title": "She Said The Customer Is Always Right. I Printed Proof.",
+      "hashtags": [
+        "talesfromthecustomer",
+        "retailstory",
+        "customerservice",
+        "pettyrevenge",
+        "entitled",
+        "karma",
+        "reddit",
+        "storytime",
+        "retaillife",
+        "workplace",
+        "returnpolicy",
+        "proconsumer"
+      ],
+      "script": "There's a woman who comes into our store every few weeks convinced the sign by the register is a legal document. This time she wanted a full refund on a blender she'd clearly used for months, no receipt, no box, just a chipped blade and an attitude. I told her store policy required a receipt within thirty days. She said the customer is always right, louder, like volume was evidence. So I printed the actual return policy, highlighted the thirty day line in yellow, and asked her to sign it acknowledging she'd read it, just so we were clear going forward. She signed without reading, eager to move the line along. Six weeks later she tried it again with a different broken blender. I pulled the signed page from the file, slid it across the counter, and watched her read her own signature under a policy she swore didn't apply to her. She left without the refund, and without a word.",
+      "shots": [
+        {
+          "phrase": "convinced the sign by the register is a legal document",
+          "query": "store return policy sign",
+          "image_url": "https://drive.google.com/uc?export=download&id=1OljlbC8SrUOGQVSc5jvnJefjuxPK1YCw",
+          "media_origin": "chatgpt",
+          "media_file_id": "1OljlbC8SrUOGQVSc5jvnJefjuxPK1YCw",
+          "media_sha256": "a808a7d4696b84f9bed4d429f1c22cd9cce5c4953a6c5d5df27d37214c8a47eb",
+          "media_bytes": 1896230
+        },
+        {
+          "phrase": "a blender she'd clearly used for months",
+          "query": "old used blender kitchen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1TLViF1oIlv-R6EDRlntlkIfqIpB6wXjF",
+          "media_origin": "chatgpt",
+          "media_file_id": "1TLViF1oIlv-R6EDRlntlkIfqIpB6wXjF",
+          "media_sha256": "9aa5f12f73a6b932a482e2f10aa4c9129cab705b1829563f9c01ea224dcf8940",
+          "media_bytes": 2334914
+        },
+        {
+          "phrase": "the customer is always right",
+          "query": "retail store counter",
+          "image_url": "https://drive.google.com/uc?export=download&id=1UzsZ2t8fkV0G_wZc0fcSycQep90TfnxS",
+          "media_origin": "chatgpt",
+          "media_file_id": "1UzsZ2t8fkV0G_wZc0fcSycQep90TfnxS",
+          "media_sha256": "59a72ed4e49dd7aa3dd349f30d96c1ec649ea0ef40a25c01920f6b5234ef2646",
+          "media_bytes": 1802439
+        },
+        {
+          "phrase": "printed the actual return policy",
+          "query": "printer paper office",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Ww54AZaXqGGAcsdYh72vUhVNETEj9Hl4",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Ww54AZaXqGGAcsdYh72vUhVNETEj9Hl4",
+          "media_sha256": "4c0f591774edfa2c9f01d387f37e816b5ce5c8beb1e31936936fe3fd8728d4f0",
+          "media_bytes": 1541349
+        },
+        {
+          "phrase": "highlighted the thirty day line in yellow",
+          "query": "yellow highlighter paper",
+          "image_url": "https://drive.google.com/uc?export=download&id=1JdHrRgpLwT5qa0For7tXRwbLBlsA05s_",
+          "media_origin": "chatgpt",
+          "media_file_id": "1JdHrRgpLwT5qa0For7tXRwbLBlsA05s_",
+          "media_sha256": "8890cef02b45b9051b531fede4b27360592cdeac20feef971469a936819a71d4",
+          "media_bytes": 1635915
+        },
+        {
+          "phrase": "tried it again with a different broken blender",
+          "query": "broken appliance counter",
+          "image_url": "https://drive.google.com/uc?export=download&id=1wDJuXb6R_Ps5__ZsANuUG-qgcnNisTV8",
+          "media_origin": "chatgpt",
+          "media_file_id": "1wDJuXb6R_Ps5__ZsANuUG-qgcnNisTV8",
+          "media_sha256": "217bf79b1867ee349c49aa45cfad22099b072ed70ea2ae9e8195fe08deb954ea",
+          "media_bytes": 1965876
+        },
+        {
+          "phrase": "pulled the signed page from the file",
+          "query": "file folder paperwork",
+          "image_url": "https://drive.google.com/uc?export=download&id=1_ABSBqAUST5MJPpD_k6gEqP_81Y_DyQZ",
+          "media_origin": "chatgpt",
+          "media_file_id": "1_ABSBqAUST5MJPpD_k6gEqP_81Y_DyQZ",
+          "media_sha256": "19ef2171e98eff05050652603b4df4b86f79f0b5f7f1826ce5db39770b935f8b",
+          "media_bytes": 1997301
+        },
+        {
+          "phrase": "without the refund, and without a word",
+          "query": "store exit door",
+          "image_url": "https://drive.google.com/uc?export=download&id=1O3GC8nThXLMrbE4HRRv9MKia41FW_AXx",
+          "media_origin": "chatgpt",
+          "media_file_id": "1O3GC8nThXLMrbE4HRRv9MKia41FW_AXx",
+          "media_sha256": "474a9ae0397bad68b750e3211064171ecb4dad73ad0bb8b7710b4bf6ed372703",
+          "media_bytes": 1911584
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "a legal document",
+          "text": "NOT A LAW",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "customer is always right",
+          "text": "DEBATABLE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "signed without reading",
+          "text": "BIG MISTAKE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "without the refund, and without a word",
+          "text": "DENIED",
+          "color": "#ff3030"
+        }
+      ],
+      "music_vibe": "dark"
+    },
+    "03_boeing-airbus.json": {
+      "format": "graph_race",
+      "slug": "boeing-airbus-deliveries",
+      "title": "Boeing Led Planemaking For Decades. Airbus Passed It.",
+      "y_label": "Commercial jets delivered per year",
+      "source": "Sources: Boeing and Airbus annual delivery reports, 2015-2023",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Boeing",
+          "color": "#1f6fb2",
+          "icon": "Boeing",
+          "values": [
+            762,
+            748,
+            763,
+            806,
+            380,
+            157,
+            340,
+            528
+          ]
+        },
+        {
+          "name": "Airbus",
+          "color": "#d94f3d",
+          "icon": "Airbus",
+          "values": [
+            635,
+            688,
+            718,
+            800,
+            863,
+            566,
+            611,
+            735
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "cinematic",
+      "hook": "Boeing's best year was its last.",
+      "hashtags": [
+        "boeing",
+        "airbus",
+        "aviation",
+        "aircraft",
+        "planes",
+        "dataviz",
+        "manufacturing",
+        "economy",
+        "business",
+        "charts",
+        "737max",
+        "shorts"
+      ]
+    },
+    "04_vinyl-cd.json": {
+      "format": "graph_race",
+      "slug": "vinyl-vs-cd-revenue",
+      "title": "Vinyl Just Beat CDs. It Hadn't Since 1986.",
+      "y_label": "U.S. music format revenue ($ millions)",
+      "source": "Source: RIAA year-end U.S. recorded music revenue reports, 2017-2024",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Vinyl",
+          "color": "#c9932a",
+          "values": [
+            395,
+            419,
+            504,
+            596,
+            1040,
+            1220,
+            1350,
+            1400
+          ]
+        },
+        {
+          "name": "CDs",
+          "color": "#5a5a6e",
+          "values": [
+            1100,
+            698,
+            615,
+            531,
+            427,
+            483,
+            537,
+            500
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "dark",
+      "hook": "Nobody saw this comeback coming.",
+      "hashtags": [
+        "vinyl",
+        "cds",
+        "music",
+        "musicindustry",
+        "nostalgia",
+        "dataviz",
+        "records",
+        "90smusic",
+        "charts",
+        "retro",
+        "streaming",
+        "shorts"
+      ]
+    },
+    "05_solar-nuclear.json": {
+      "format": "graph_race",
+      "slug": "solar-vs-nuclear-capacity",
+      "title": "Solar Passed Nuclear Power. It Isn't Close Anymore.",
+      "y_label": "Global installed capacity (GW)",
+      "source": "Sources: IRENA renewable capacity statistics; World Nuclear Association, 2015-2024",
+      "years": [
+        2015,
+        2016,
+        2017,
+        2019,
+        2021,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Solar",
+          "color": "#e8b339",
+          "values": [
+            228,
+            303,
+            398,
+            586,
+            849,
+            1419,
+            2247
+          ]
+        },
+        {
+          "name": "Nuclear",
+          "color": "#4a7c59",
+          "values": [
+            383,
+            388,
+            392,
+            396,
+            393,
+            392,
+            398
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "cinematic",
+      "hook": "One of these barely moved.",
+      "hashtags": [
+        "solarenergy",
+        "nuclearpower",
+        "renewableenergy",
+        "climate",
+        "energy",
+        "dataviz",
+        "cleanenergy",
+        "science",
+        "charts",
+        "future",
+        "electricity",
+        "shorts"
+      ]
+    },
+    "06_coal-gas.json": {
+      "format": "graph_race",
+      "slug": "coal-vs-gas-us-power",
+      "title": "Coal Powered America For A Century. Gas Ended It.",
+      "y_label": "Share of U.S. electricity generation (%)",
+      "source": "Source: U.S. Energy Information Administration, 2007-2025",
+      "years": [
+        2007,
+        2010,
+        2013,
+        2016,
+        2019,
+        2022,
+        2023,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Coal",
+          "color": "#4a4a4a",
+          "values": [
+            49,
+            45,
+            39,
+            30,
+            24,
+            20,
+            16,
+            17
+          ]
+        },
+        {
+          "name": "Natural gas",
+          "color": "#3d84a8",
+          "values": [
+            21,
+            22,
+            27,
+            34,
+            38,
+            39,
+            42,
+            40
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "hiphop",
+      "hook": "One line never looked back.",
+      "hashtags": [
+        "energy",
+        "coal",
+        "naturalgas",
+        "electricity",
+        "climate",
+        "dataviz",
+        "economy",
+        "usenergy",
+        "charts",
+        "powerplants",
+        "science",
+        "shorts"
+      ]
+    }
   }
 }
