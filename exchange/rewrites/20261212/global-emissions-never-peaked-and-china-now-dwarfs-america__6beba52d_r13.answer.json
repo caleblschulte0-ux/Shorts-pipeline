@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r13",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:18:36.317Z",
+  "title": "Greenhouse Gas Emissions Rose While United States Stayed Flat",
+  "hook": "Global greenhouse gas emissions doubled while United States emissions barely changed.",
+  "closing": "Flat United States emissions cannot offset rising greenhouse gas elsewhere.",
+  "question": "What would bend emissions down?",
+  "segments": [
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "Greenhouse gas emissions reached 53,206. The worldwide total more than doubled instead of peaking."
+    },
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "China emits 15,536. It leads every country in greenhouse gas emissions."
+    },
+    {
+      "topic": "Greenhouse gas China",
+      "say": "China reached 15,536. Its long rise explains much of the new greenhouse gas scale."
+    },
+    {
+      "topic": "Greenhouse gas United States",
+      "say": "The United States sits at 5,913. Its greenhouse gas total is nearly where it began."
+    }
+  ]
+}
