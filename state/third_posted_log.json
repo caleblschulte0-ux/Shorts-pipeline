@@ -27168,14 +27168,32 @@
       "ts": "2026-12-13T13:36:54.732245+00:00"
     },
     "clip-20261213-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/agent00/clip/CorrectGrotesquePuddingStrawBeary-F8CaPAB--KRrGZIv",
-      "story_key": null,
-      "streamer": "agent00",
+      "url": "https://youtube.com/shorts/B5mvxkyZ4E8",
       "title": "Agent00 Flew All The Way To New York And Got Caught Stealing",
       "kind": "twitch_clip",
-      "ts": "2026-12-13T13:40:13.392074+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-13T13:40:23.545618+00:00",
+      "uploaded_at": "2026-12-13T13:40:23.545634+00:00",
+      "publish_at": "2026-12-14T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261213-agent00-flew-all-the-way-to-new-york-and-got-cau-7b125e5b",
+        "tiktok": "queued for 2026-12-14T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/agent00/clip/CorrectGrotesquePuddingStrawBeary-F8CaPAB--KRrGZIv",
+      "streamer": "agent00",
+      "series": "fail",
+      "hook": "Agent00 flew to New York for this \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 5567,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 23.5
+      },
+      "director_cut": true
     }
   }
 }
