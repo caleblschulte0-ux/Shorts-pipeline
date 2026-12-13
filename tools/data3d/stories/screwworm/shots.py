@@ -66,6 +66,14 @@ def basis(s):
     return rt, fh, math.atan2(rt.y, rt.x)
 
 
+def his_step(s, t, dist):
+    """a step straight AHEAD along the way he faces: walk_to always turns him to face where he walks, so any other
+    direction swings his whole body round first and back after (a root whip the motion check rightly fails)"""
+    f = s.hand_point("R", (1.0, 0.0, 0.0), t) - s.hand_point("R", (0.0, 0.0, 0.0), t)
+    f = Vector((f.x, f.y, 0)).normalized() * dist
+    return (f.x, f.y)
+
+
 def caused(s, *objs):
     s._caused = getattr(s, "_caused", set()) | {o.name for o in objs}
 
@@ -276,12 +284,16 @@ def shot1():
         k = 0.0 if t < TS else (math.sin(math.pi * min(1.0, (t - TS) / 0.35)))
         return wd + Vector((0, 0, 0.12)) + (rt * 0.5 + Vector((0, 0, 0.6))) * k
     flies = swarm(s, "pen", 45, around, 0.32, 0.0, seed=3, sz=0.075)
-    # HIS SPRAY: a pump bottle at the wound; a mist bursts out of its nozzle and the cloud lifts off
-    s.act([(0.0, "step", (0.3, 0.12), 0.8)])
+    # the glass goes out toward the wound, comes slowly back in when the flies burst up, and he recoils a step as they return
+    s.act([(0.5, "step", his_step(s, 0.5, 0.19), 2.0)])          # he edges in on the flies as they come back
     sp = s.model("magnifying_glass_01", at=(0, 0, 0), scale=1.4, name="his magnifying glass"); sp.rotation_euler = (RAD(70), 0, yc + RAD(90))
-    s.handle(sp, [(0.0, (0.5, 0.45, -0.3)), (0.25, wd + nrm * 0.18), (TS, wd + nrm * 0.16), (TS + 0.12, (0.45, 0.35, 0.1)), (1.0, (0.45, 0.35, 0.05))], side="R", back=1.0, both=False, under=0.0, lead=0.6)
-    s.act([(0.02, "look", wd), (0.05, "face", "angry"), (0.38, "face", "determined"), (TS + 0.06, "look", wd + Vector((0, 0, 0.7))),
-           (TS + 0.04, "face", "alarmed"), (TS + 0.06, "step", (-0.12, -0.12), 0.6), (0.78, "look", wd, 1.0), (0.82, "face", "worried")])
+    def _sh(t):                                              # out at the wound, easing back to rest by 0.68
+        k = min(1.0, max(0.0, (t - 0.46) / 0.22)); k = k * k * (3 - 2 * k)
+        return (0.7 - 0.25 * k, 0.45 - 0.1 * k, 0.02 + 0.03 * k)
+    back = [(0.46 + i / s.NF, s.hand_point("R", _sh(0.46 + i / s.NF), 0.46 + i / s.NF)) for i in range(int(0.54 * s.NF))]   # carried along his real step, one key a frame
+    s.handle(sp, [(0.0, (0.45, 0.35, -0.2)), (0.12, (0.45, 0.35, -0.2)), (0.3, (0.7, 0.45, 0.0)), (TS + 0.04, (0.7, 0.45, 0.02))] + back, side="R", back=1.0, both=False, under=0.0, lead=0.6)
+    s.act([(0.12, "face", "angry"), (0.2, "look", wd, 1.0), (0.38, "face", "determined"), (TS + 0.1, "look", wd + Vector((0, 0, 0.4)), 1.0),
+           (TS + 0.04, "face", "alarmed"), (0.8, "look", wd, 1.0), (0.84, "face", "worried")])
     nm = ["ground", "corral", "water trough", "hay bale", "mesquite", "pen grass", "herd cow", "windmill", "ranch house", "calf", "pen fly", "his magnifying glass", "texas flag", "ranch sign", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("in full sun in a south Texas cattle pen, fat metallic blue-green flies land on a raw wound crawling with maggots on a calf's flank; Data holds a magnifying glass up to it, the flies burst up, circle and come straight back, and Data recoils as the wound widens",
@@ -341,10 +353,12 @@ def shot2():
     ob("framed print picture", 0.85, 1.765, 1.62, 0.3, 0.01, 0.22, _mat("print picture", "#7FA6B8", rough=0.6), bev=0.0)
     ob("framed print hills", 0.85, 1.76, 1.57, 0.3, 0.008, 0.08, _mat("print hills", "#6E9A5E", rough=0.6), bev=0.0)
     # THE TRAY on its rolling stand in front of him, a petri dish of maggots on it, and the lamp over it
-    dish = s.hand_point("R", (0.85, 0.55, -0.6), 0.0)          # a dish right in front of him, where his hand reaches down to it
-    top = dish.z - 0.02; tq = dish - fh * 0.04
+    GRAB = (0.62, 0.55, -0.28)                                 # where his hand pinches, beside him and low; the wound is laid under the tweezers' tips
+    tip = s.hand_point("R", GRAB, 0.0) - Vector((0, 0, 0.17)); dish = Vector((tip.x, tip.y, tip.z - 0.065))
+    away = dish - s.hand_point("R", (0.0, 0.0, 0.0), 0.0); away = Vector((away.x, away.y, 0)).normalized()
+    top = dish.z - 0.02; tq = dish + away * 0.14                # the stand under the tray's far side, clear of his feet
     K.cyl("tray stand post", (tq.x, tq.y, top / 2), 0.02, top, st, v=10)
-    K.cyl("tray stand base", (tq.x, tq.y, 0.03), 0.2, 0.04, st, v=16)
+    K.cyl("tray stand base", (tq.x, tq.y, 0.03), 0.09, 0.04, st, v=16)
     tr = K.box("steel tray", (tq.x, tq.y, top + 0.01), (0.4, 0.3, 0.02), st, bev=0.005); tr.rotation_euler = (0, 0, yc)
     tx, ty = 0.55, 0.3
     # THE PATIENT: a man asleep under the sheet on the bed, his forearm laid out on the arm board in front of Data,
@@ -379,14 +393,13 @@ def shot2():
     lp = dish + rt * 0.3 + fh * 0.7
     K.cyl("exam lamp stand", (lp.x, lp.y, 0.75), 0.025, 1.5, lm, v=10)
     K.cyl("exam lamp base", (lp.x, lp.y, 0.02), 0.18, 0.04, lm, v=16)
-    lh = Vector((dish.x, dish.y, top + 0.55)) + rt * 0.08
+    lh = Vector((dish.x, dish.y, top + 0.8)) + away * 0.12      # high over the tray, clear of his head
     K.capsule("exam lamp arm", (lp.x, lp.y, 1.48), tuple(lh + Vector((0, 0, 0.03))), 0.02, lm)
     K.cyl("exam lamp head", tuple(lh), 0.11, 0.08, lm, v=20)
     K.cyl("exam lamp glass", tuple(lh - Vector((0, 0, 0.045))), 0.09, 0.01, emissive("exam lamp glass", "#FFFFF4", 18.0), v=20)
     s.glow(lh - Vector((0, 0, 0.14)), power=60.0, col=(1.0, 0.98, 0.94), r=0.08, name="exam lamp light")
     # HIS TWEEZERS: down into the dish, one maggot pinched, and up into the light; it wriggles
     TT = 0.4
-    s.act([(0.6, "turn", 0, 1.0)])
     tw = _E("tweezers")
     for sy in (-1, 1):
         o = LK.box(f"tweezers blade {sy}", (0.0, sy * 0.006, -0.07), (0.008, 0.004, 0.15), st, bev=0.001, parent=tw); o.rotation_euler = (sy * 0.04, 0, 0)
@@ -396,12 +409,13 @@ def shot2():
     s.appear(mg, TT)
     _lin_keys(mg, "rotation_euler", lambda x: Euler((0.5 * math.sin(x * 11.0), 0.4 * math.sin(x * 7.0), 0)), s, step=1)
     caused(s, mg)
-    up = (0.5, 0.25, 0.2)
-    s.handle(tw, [(0.0, (0.4, 0.4, -0.05)), (0.2, wnd + Vector((0, 0, 0.19))), (0.32, wnd + Vector((0, 0, 0.16))), (TT, wnd + Vector((0, 0, 0.16))),
-                  (0.6, up), (1.0, up)], side="R", back=None, both=False, under=0.0, lead=0.6)
+    up = (0.55, 0.5, 0.1)
+    s.act([(0.64, "turn", math.degrees(s.data._obj_loc(0.64)[1]) + 28, 1.2)])   # he turns away from it, before the hand keys are read off his body
+    s.handle(tw, [(0.0, (0.4, 0.4, -0.05)), (0.2, GRAB), (TT, GRAB),
+                  (0.6, up)] + [(0.62 + i / s.NF, s.hand_point("R", up, 0.62 + i / s.NF)) for i in range(int(0.38 * s.NF))], side="R", back=1.0, both=False, under=0.0, lead=0.6)
     # the focus leaves his face for the maggot as it rises into the light, and comes back to him as he reacts
     s.rack(TT + 0.04, 0.6, mg, back=(0.8, 0.92))
-    s.act([(0.02, "look", wnd), (0.05, "face", "worried"), (0.34, "face", "determined"), (0.62, "look", tw, 1.0), (0.64, "face", "alarmed"), (0.66, "step", (-0.08, -0.12), 0.5),
+    s.act([(0.1, "look", wnd, 1.0), (0.05, "face", "worried"), (0.34, "face", "determined"), (0.62, "look", tw, 1.0), (0.64, "face", "alarmed"),
            (0.86, "look", W(bx, by + 0.8, 0.7), 1.0), (0.88, "face", "worried")])
     nm = ["room", "hospital bed", "iv ", "curtain", "privacy curtain", "monitor", "clinic", "sharps box", "tray", "steel tray", "patient", "maggot", "exam lamp", "tweezers", "lifted maggot", "wall clock", "patient whiteboard", "framed print", "glove box", "sanitizer", "headwall", "wall guard", "clinic wall"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
@@ -486,8 +500,7 @@ def shot3():
         box_(f"fly box stack his {z}", W(0.45, 0.6, z))
     TH = 0.4
     hb = box_("fly box his", W(0.45, 0.6, 0.6))
-    s.act([(0.6, "turn", 0, 1.0)])
-    s.handle(hb, [(0.0, W(0.45, 0.6, 0.6)), (0.12, W(0.45, 0.6, 0.6)), (0.24, (0.5, 0.45, 0.05)), (TH, W(0.9, 0.3, 0.38))], side="R", back=1.0, both=True, under=0.12, lead=0.6)
+    s.handle(hb, [(0.0, W(0.45, 0.6, 0.6)), (0.12, W(0.45, 0.6, 0.6)), (TH, W(0.9, 0.3, 0.38))], side="R", back=1.0, both=False, under=0.0, lead=0.6)
     # he tears the lid open and the flies POUR out of his box, over the rollers, out of the tail and down into the sky
     for sx in (-1, 1):
         fp = _E(f"fly box his flap {sx}", parent=hb); fp.location = (0, sx * 0.15, 0.122)
@@ -504,7 +517,7 @@ def shot3():
         clouds += swarm(s, f"pour {k}", 55, lambda t, k=k: pour(t, k), 0.3 + 0.06 * k, TH + 0.02 + 0.02 * k, seed=70 + k, sz=0.1, spread_from=top_, t_in=0.05, wob=1.3)
     nm = ["hold", "hull", "tail ramp", "static line", "texas land", "river", "roller track", "fly box", "drop", "box tape", "pour"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", lip), (0.05, "face", "determined"), (0.12, "look", hb), (TH + 0.04, "look", top_ + Vector((0, 0, 0.5)), 1.0), (TH + 0.06, "face", "surprised"), (0.62, "look", lip + fh * 2.0, 1.0), (0.7, "face", "happy")])
+    s.act([(0.02, "look", lip), (0.05, "face", "determined"), (0.12, "look", hb), (TH + 0.04, "look", top_ + Vector((0, 0, 0.5)), 1.0), (TH + 0.06, "face", "surprised"), (0.62, "look", lip + fh * 2.0, 1.0), (0.66, "step", his_step(s, 0.66, 0.17), 1.0), (0.7, "face", "happy")])
     s.happens("in the hold of a 1960s cargo plane flying low over Texas, its tail ramp open on the sky, boxes ride a roller track to the ramp's lip and tumble out, each bursting into a cloud of sterile flies behind the plane; Data heaves a yellow box onto the rollers and tears its lid open, and a thick stream of flies pours out of it, out of the tail and down into the sky",
               clouds + [hb, b0, ld], 0.0, 1.0, moves=clouds + [hb, b0])
     return s.done()
@@ -564,10 +577,8 @@ def shot4():
     TP = 0.12
     gp = s.hand_point("R", (0.55, 0.45, 0.2), 0.0)
     rg = _E("net patch rope grip", loc=tuple(gp))
-    LK.cyl("net patch rope grip knot", (0, 0, 0), 0.02, 0.06, _mat("rope tan", "#C8A878", rough=0.9), v=8, parent=rg)
     anchor = W(1.4, NY, 2.4)
-    s.act([(0.6, "turn", 0, 1.0)])
-    s.handle(rg, [(0.0, (0.55, 0.45, 0.2)), (TP, (0.45, 0.4, 0.1)), (0.24, (0.35, 0.4, 0.05)), (TB, (0.35, 0.4, 0.05)), (TB + 0.05, (0.7, 0.4, 0.35))],
+    s.handle(rg, [(0.0, (0.55, 0.45, 0.2)), (TP, (0.5, 0.5, 0.1)), (0.24, (0.45, 0.5, 0.05)), (TB, (0.45, 0.5, 0.05)), (TB + 0.05, (0.7, 0.6, 0.18))],
              side="R", back=1.0, both=False, under=0.0, lead=0.5)
     s.tether("net patch rope", rg, anchor, r=0.01, m=_mat("rope tan", "#C8A878", rough=0.9), sag=0.3)
     # THE FLIES: a river pouring through the hole, past him and north toward the lens
@@ -590,7 +601,7 @@ def shot4():
     s.reveal(0.16, 0.4, tight=0.5, face=(0.42, 0.55))
     s.shake(TB + 0.01, 0.03, 0.6)
     s.act([(0.02, "look", anchor), (0.05, "face", "determined"), (TB + 0.02, "face", "surprised"), (TB + 0.04, "look", hole + Vector((0, 0, 0.4)), 1.0),
-           (0.66, "face", "alarmed"), (0.72, "look", W(-1.0, -2.0, 1.0), 1.0)])
+           (0.7, "alarmed", None, 0.9), (0.72, "look", W(-1.0, -2.0, 1.0), 1.0), (0.76, "step", his_step(s, 0.76, 0.17), 1.0)])
     nm = ["ground", "jungle", "net wall", "net strand", "net patch rope", "river", "press", "barrier sign", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("in the Panama jungle a tall net wall on poles runs off through the trees; Data hauls a rope tight to patch a panel, the net rips wide open above him, and a river of metallic blue flies pours through the hole, past him and north",
@@ -669,20 +680,21 @@ def shot5():
     # HIS UMBRELLA: snapped open over his head; the flies that reach him drum on it
     TU = 0.3
     um = _E("umbrella"); us = steel("umbrella steel", "#3A3A3E")
-    LK.cyl("umbrella shaft", (0, 0, 0.3), 0.008, 0.62, us, v=8, parent=um)
+    LK.cyl("umbrella shaft", (0, 0, 0.48), 0.008, 0.98, us, v=8, parent=um)
     LK.capsule("umbrella handle", (0, 0, 0.0), (0, 0, -0.08), 0.014, _mat("umbrella handle", "#4A2A18", rough=0.5), parent=um)
     LK.capsule("umbrella handle hook", (0, 0, -0.08), (0.05, 0, -0.1), 0.014, _mat("umbrella handle", "#4A2A18", rough=0.5), parent=um)
-    can = _E("umbrella canopy", parent=um); can.location = (0, 0, 0.58)
-    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.42, radius2=0.0, depth=0.2, location=(0, 0, 0))
+    can = _E("umbrella canopy", parent=um); can.location = (0, 0, 0.94)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.5, radius2=0.0, depth=0.2, location=(0, 0, 0))
     co = bpy.context.object; co.name = "umbrella canopy cloth"; co.data.materials.append(_mat("umbrella red", "#B8241E", rough=0.6)); co.parent = can
     for j in range(8):
         a_ = 2 * math.pi * (j + 0.5) / 8
-        r_ = LK.cyl(f"umbrella rib {j}", (0.21 * math.cos(a_), 0.21 * math.sin(a_), -0.012), 0.005, 0.46, us, v=5, parent=can)
+        r_ = LK.cyl(f"umbrella rib {j}", (0.25 * math.cos(a_), 0.25 * math.sin(a_), -0.012), 0.005, 0.55, us, v=5, parent=can)
         r_.rotation_euler = (0, math.radians(115), a_)            # apex to rim, under the cloth
     LK.cyl("umbrella tip", (0, 0, 0.13), 0.008, 0.08, us, v=6, parent=can)
-    s.act([(0.6, "turn", 0, 1.0)])
-    s.handle(um, [(0.0, (0.25, 0.3, 0.55)), (1.0, (0.25, 0.3, 0.55))], side="R", back=None, both=False, under=0.0, lead=0.3)
-    top_ = s.hand_point("R", (0.25, 0.3, 0.55), 0.5) + Vector((0, 0, 0.62))
+    s.act([(0.06, "step", his_step(s, 0.06, 0.18), 1.4)])          # he walks out into the street under it, then stands his ground
+    UM = (0.25, 0.65, 0.22)                                  # hand out at his shoulder, clear of his big head; the long shaft puts the canopy over it
+    s.handle(um, [(i / s.NF, s.hand_point("R", UM, i / s.NF)) for i in range(int(0.36 * s.NF))] + [(1.0, UM)], side="R", back=None, both=False, under=0.0, lead=0.3)
+    top_ = s.hand_point("R", UM, 0.5) + Vector((0, 0, 0.98))
     flies += swarm(s, "drum", 18, lambda t: top_ + Vector((0, 0, 0.12 + 0.1 * abs(math.sin(9 * t)))), 0.32, 0.55, seed=140, sz=0.09, spread_from=top_ + Vector((0, 0, 2.5)), t_in=0.08, wob=1.8)
     s.act([(0.02, "look", ppos(0.2)), (0.05, "face", "worried"), (0.35, "look", ppos(0.5), 1.0), (0.4, "face", "alarmed"), (0.62, "look", top_, 1.0),
            (0.8, "look", s.C, 1.0), (0.82, "face", "wry")])

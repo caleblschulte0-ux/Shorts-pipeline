@@ -627,7 +627,7 @@ def shot5():
     block of soil together in his hand while the bare dirt beyond pours away"""
     s = D.Shot(globals(), "bare_field_edge_soil_streaming_to_city")
     s.sky("sunset", sun_az=-110)
-    s.hero(u=0.3, height=0.45, face_v=0.4, cam_h=1.5, yaw=24)
+    s.hero(u=0.3, height=0.44, face_v=0.42, cam_h=1.15, yaw=24)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("mud", area=(1.5, 40, -6, 140), zfn=furrows, tint="#8A6844", step=0.12)
     FX.ground("grass", area=(-40, 2.0, -6, 140), tint="#A8CC62", relief=0.08, name="planted rye")
@@ -656,22 +656,22 @@ def shot5():
         x = 1.6 + 1.3 * (k % 3); y = 3.0 + 2.2 * ((k * 7) % 5); tt = 0.0 + 0.1 * k
         dp = FX.dust_puff(tuple(W(x, y, 0.05)), w=2.4, h=1.4, t0=s.T(tt), dur=2.4, col=DUST, dens=3.0, seed=90 + k, lean=(0.6, 0.6), name=f"fx field blow dust {k}")
         for o in dp["objects"]: o.visible_shadow = False; o.visible_diffuse = False
-    c = s.hand_point("R", (0.95, -0.05, -0.62), 0.0); c.z = 0.42
+    c = W(0.52, 0.25, 0.42)                                      # the bench beside him on the lens's right, both trays in view
     cw = _mat("bench wood", "#9A7448", rough=0.8)
-    bn = K.box("test bench", (c.x, c.y, 0.2), (0.9, 0.36, 0.4), cw, bev=0.01); bn.rotation_euler = (0, 0, yc)
+    bn = K.box("test bench", (c.x, c.y, 0.2), (0.7, 0.34, 0.4), cw, bev=0.01); bn.rotation_euler = (0, 0, yc)
     soilm = FX.ph_mat("brown_mud", scale=6.0, tint="#B08A62", name="tray soil", bump=1.5)
-    bare_c = c + rt * 0.22; plant_c = c - rt * 0.22
+    bare_c = c + rt * 0.17; plant_c = c - rt * 0.17
     for nm_, q in (("bare", bare_c), ("planted", plant_c)):
-        tr_ = K.box(f"{nm_} test tray", (q.x, q.y, 0.43), (0.38, 0.3, 0.06), _mat("tray black", "#1C1C1E", rough=0.6), bev=0.004); tr_.rotation_euler = (0, 0, yc)
-    pls = K.box("planted test tray soil", (plant_c.x, plant_c.y, 0.465), (0.36, 0.28, 0.02), _mat("plug soil", "#3E2C1E", rough=0.9), bev=0.004); pls.rotation_euler = (0, 0, yc)
+        tr_ = K.box(f"{nm_} test tray", (q.x, q.y, 0.43), (0.31, 0.26, 0.06), _mat("tray black", "#1C1C1E", rough=0.6), bev=0.004); tr_.rotation_euler = (0, 0, yc)
+    pls = K.box("planted test tray soil", (plant_c.x, plant_c.y, 0.465), (0.29, 0.24, 0.02), _mat("plug soil", "#3E2C1E", rough=0.9), bev=0.004); pls.rotation_euler = (0, 0, yc)
     leaves = []
     for k in range(40):
-        q = plant_c + rt * (-0.16 + 0.32 * ((k * 0.618) % 1.0)) + fh * (-0.12 + 0.24 * ((k * 0.381) % 1.0))
-        l_ = K.sph(f"planted test tray rye {k}", (q.x, q.y, 0.53), 1.0, _mat("seedling green", "#5EA83A", rough=0.6), scale=(0.004, 0.007, 0.07), seg=8, ring=6)
+        q = plant_c + rt * (-0.13 + 0.26 * ((k * 0.618) % 1.0)) + fh * (-0.1 + 0.2 * ((k * 0.381) % 1.0))
+        l_ = K.sph(f"planted test tray rye {k}", (q.x, q.y, 0.505), 1.0, _mat("seedling green", "#5EA83A", rough=0.6), scale=(0.0025, 0.004, 0.04), seg=8, ring=6)
         ph = k * 0.7
         _lin_keys(l_, "rotation_euler", lambda x, ph=ph: Euler((0.15 * math.sin(3 * x + ph) + (0.5 if x > s.T(0.35) - s.T(0.0) else 0.0), 0, ph)), s, step=3)
         leaves.append(l_)
-    soil_b = K.box("bare test tray soil", (bare_c.x, bare_c.y, 0.47), (0.36, 0.28, 0.04), soilm, bev=0.006); soil_b.rotation_euler = (0, 0, yc)
+    soil_b = K.box("bare test tray soil", (bare_c.x, bare_c.y, 0.47), (0.29, 0.24, 0.04), soilm, bev=0.006); soil_b.rotation_euler = (0, 0, yc)
     TB = 0.35
     _key(soil_b, "scale", [(0.0, Vector((1, 1, 1))), (TB, Vector((1, 1, 1))), (TB + 0.25, Vector((1, 1, 0.12))), (1.0, Vector((1, 1, 0.12)))], s)
     _key(soil_b, "location", [(0.0, Vector(soil_b.location)), (TB, Vector(soil_b.location)), (TB + 0.25, Vector(soil_b.location) - Vector((0, 0, 0.018))), (1.0, Vector(soil_b.location) - Vector((0, 0, 0.018)))], s)
