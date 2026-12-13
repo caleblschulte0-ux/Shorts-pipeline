@@ -27083,6 +27083,16 @@
       "rejected_by": "qa",
       "rejected_why": "vision: The sharp picture is a thin strip across the middle, about a quarter of the canvas height. Well under the roughly three-; vision: It is a wide group shot, so Kai and Anthony Mackie are tiny and hard to read on a phone. The renderer did not crop towar; vision: The top of the frame is a large ",
       "ts": "2026-12-13T12:33:37.215371+00:00"
+    },
+    "clip-20261213-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/BashfulSneakyCrowBrainSlug-UaE0-lsuwRXEa0vH",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Tries To Get The Whole Avengers Cast To Notice Him",
+      "kind": "twitch_clip",
+      "ts": "2026-12-13T12:43:20.954930+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
