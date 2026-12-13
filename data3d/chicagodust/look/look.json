@@ -3,224 +3,255 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal cartoon scientist stands on a rooftop holding a flagpole. A Chicago flag slowly slides down it while a brown haze behind the dark skyscrapers gets thicker and swallows the right-hand towers.",
+   "sees": "Data stands on a rooftop below a sunny skyline; a brown haze climbs up behind the towers until the whole background turns flat brown and Data steps toward the camera.",
    "props": [
     {
      "name": "brown wall of dust",
      "visible": true,
-     "reads_as": "brown smoky haze behind the buildings, more like smog or fire smoke than a rolling wall",
+     "reads_as": "brown fog or a flat brown backdrop, not a rolling wall",
      "size_reads": false
     },
     {
      "name": "Chicago skyline",
      "visible": true,
-     "reads_as": "generic dark glass office towers with a red-star flag; no landmark says Chicago",
+     "reads_as": "generic office towers, one with twin antennas (could pass for Willis Tower)",
      "size_reads": null
+    },
+    {
+     "name": "the skyline being swallowed",
+     "visible": true,
+     "reads_as": "buildings fading out behind brown haze",
+     "size_reads": false
     }
    ],
-   "he_does": "Stands at the bottom right of the frame with one hand on the flagpole and does nothing while the flag lowers itself.",
+   "he_does": "stands and reacts, looking up with mouth open",
    "problems": [
-    "The dust never reads as a towering wall rolling in. It is a soft beige backdrop that is already there in still 1, so the hook has no moment of arrival.",
-    "There is no famous skyline shape (no Willis Tower), so a stranger cannot tell it is Chicago. Only the small flag hints at it.",
-    "Data holds a pole that does nothing while the event happens without him, and he is tiny, about 15% of the frame height.",
-    "The bottom third is empty rooftop gravel, and the hook would not stop a scrolling thumb in one second.",
-    "The flag lowering is a side gag that the line never mentions, and it pulls the eye away from the dust.",
-    "brown wall of dust: its size does not read"
+    "Still 1 is a calm, sunny skyline with Data standing still, so nothing stops a scrolling thumb in the first second.",
+    "The dust never reads as a rolling WALL with a front edge and billows. It is a soft brown glow that fades in behind the towers.",
+    "Still 4 is an empty flat brown card with Data's head in it, which reads as a blank backdrop rather than a city swallowed.",
+    "The bottom 45% of every frame is empty rooftop and parapet.",
+    "The tower tops and antennas sit inside the 14\u201328% hook band and will be covered by the hook text.",
+    "Data only stands beside the event; he does nothing with it.",
+    "brown wall of dust: its size does not read",
+    "the skyline being swallowed: its size does not read"
    ],
-   "fix": "Make the shot a low wide angle from the street with the recognisable Willis Tower silhouette filling the middle. A sharp-edged brown dust wall, twice the tower's height, starts behind it in still 1, its front edge reaches the tower in still 2, swallows the top half in still 3 and covers everything in still 4. Put Data in the lower foreground at 30% of the frame height. He turns, points up and stumbles backward as the dust curls over him. Drop the flagpole and keep the 14\u201328% band clear sky.",
+   "fix": "Start already mid-event. Put a towering, textured brown dust front with a sharp, curling leading edge filling the left half of the frame, swallowing the first tower, while the right towers are still sunlit. Over the four stills it rolls right and eats each tower in turn. Drop the camera so the tower tops sit below 28% and the rooftop shrinks to a thin strip. Data is in the lower third, grabbing his glasses as his coat whips toward the dust and a newspaper flies past.",
    "line": "A brown wall of dust rolled over Chicago and swallowed the skyline."
   },
   {
    "shot": 2,
-   "sees": "Data stands close to the camera on a highway shoulder holding a small glowing stick. Cars are stopped in a line beside him, and in the last still everything behind the blue car vanishes into brown fog.",
+   "sees": "Data, close to the camera and holding a small flashlight, stands beside a blue car stuck in highway traffic under a green sign while the sky behind goes from blue to solid brown.",
    "props": [
     {
-     "name": "highways",
+     "name": "highway into the city",
      "visible": true,
-     "reads_as": "a highway with an overpass and a green sign",
+     "reads_as": "highway with overpass and green gantry sign",
      "size_reads": null
     },
     {
-     "name": "brown haze over the highway",
+     "name": "highways going brown",
      "visible": true,
-     "reads_as": "beige fog, only in still 4",
+     "reads_as": "sky and road fading into brown haze",
      "size_reads": null
     },
     {
-     "name": "drivers pulling over",
+     "name": "drivers pulled over",
      "visible": false,
-     "reads_as": "parked cars with brake lights; no driver and no steering off the road",
+     "reads_as": "one blue car in a lane; no driver visible, no shoulder pull-over shown",
      "size_reads": null
     },
     {
-     "name": "May 2025 date",
-     "visible": false,
-     "reads_as": "absent",
+     "name": "blind (zero visibility)",
+     "visible": true,
+     "reads_as": "background cars disappear into haze by still 4",
      "size_reads": null
     }
    ],
-   "he_does": "Holds up a small flashlight or glow stick and looks worried.",
+   "he_does": "holds up a small glowing flashlight that does nothing to the scene",
    "problems": [
-    "The cars are already stopped in all four stills, so drivers pulling over is never shown happening.",
-    "Being blind is not shown: no driver, no hazard lights flashing, no swerving.",
-    "The road going brown happens as a cut between still 3 and still 4, not a wave rolling down the road.",
-    "Data's small light does nothing, and he is a bystander taking up the lower-left third.",
-    "The May 2025 date is not on screen.",
-    "The green sign is blank, a wasted chance to say Chicago.",
-    "drivers pulling over: not visible",
-    "May 2025 date: not visible"
+    "No driver is ever visible, and no car pulls over. The blue car just sits in its lane, so 'drivers pulled over, blind' is not shown happening.",
+    "Data holds a flashlight that does nothing. Its beam lights nothing and the event happens without him.",
+    "Data's head and body take up nearly half the frame and block the highway.",
+    "The green sign carries only blank white bars, so nothing says this is the road into Chicago.",
+    "The 'going brown' is the same fading-haze effect used in shot 1.",
+    "drivers pulled over: not visible"
    ],
-   "fix": "Shoot from behind the wheel of the blue car, with a driver silhouette and hands on the wheel. In still 1 the road is clear and a sign reads 'CHICAGO 5'. In still 2 a brown wall surges down the lanes toward the car. In still 3 the windshield goes opaque brown. In still 4 the car swerves onto the shoulder with its hazards flashing. Put Data in the passenger seat at 30% of the frame, shining his flashlight into the brown, with the beam stopping a hand's width away. Put 'MAY 2025' on the overhead sign.",
+   "fix": "Shoot over Data's shoulder from the road shoulder. Put a car in the middle third, large and with headlights on: across the four stills it swerves onto the shoulder and stops with hazards blinking, and the driver's silhouette presses its hands to the windshield. Behind it, a brown wall rolls down the highway, swallowing the cars and the CHICAGO sign one at a time. Data sweeps the flashlight beam into the dust, and the beam dies a few feet away inside the brown, which shows the blindness.",
    "line": "In May 2025, the highways into the city went brown, and drivers pulled over, blind."
   },
   {
    "shot": 3,
-   "sees": "Data, tiny at lower left, stands in front of two old farmhouses with bare trees, a windmill and broken fence planks while the scene slowly turns brown and dark.",
+   "sees": "A tiny Data stands in the foreground of a dusty old farmyard with two houses, a windmill, an old car and bare trees while the scene darkens into brown; a board flies once.",
    "props": [
     {
-     "name": "1934 / Dust Bowl",
+     "name": "1934 / Dust Bowl era",
      "visible": false,
-     "reads_as": "no date, no sepia old-photo look; just a dim farm",
+     "reads_as": "an old-timey farm with a vintage car; no date or sepia cue",
      "size_reads": null
     },
     {
-     "name": "whole farms blowing away",
+     "name": "farms blowing away",
      "visible": false,
-     "reads_as": "static houses and debris that never move",
-     "size_reads": false
+     "reads_as": "one plank flying in still 3; houses, fences and the windmill stay put",
+     "size_reads": null
     },
     {
-     "name": "farm",
+     "name": "dust storm",
      "visible": true,
-     "reads_as": "farmhouses, windmill, fence, old car",
+     "reads_as": "brown darkening haze in the background",
      "size_reads": null
     }
    ],
-   "he_does": "Stands and reacts, small and in the lower left.",
+   "he_does": "stands and reacts",
    "problems": [
-    "Nothing blows away: the houses, fence, windmill and planks are identical in all four stills, and only the lighting darkens.",
-    "There is no 1934 marker, so a stranger reads it as a spooky abandoned farm, not history.",
-    "Data is tiny, about 12% of the frame, and only stands there.",
-    "The lower third is empty brown dirt.",
-    "The yellow blobs by the fence read as unclear lumps (hay? boulders?).",
-    "1934 / Dust Bowl: not visible",
-    "whole farms blowing away: not visible",
-    "whole farms blowing away: its size does not read"
+    "Data is tiny (about 10% of frame height) in an empty patch of dirt, and the lower 40% of the frame is bare ground.",
+    "'Whole farms blew away' is never shown. Only one plank flies; the houses, fence, windmill and car all survive untouched.",
+    "No '1934' anywhere, so the leap back in time does not read.",
+    "This is the third time a scene simply darkens into brown haze, after shots 1 and 2.",
+    "Scattered planks on the ground are unreadable clutter.",
+    "1934 / Dust Bowl era: not visible",
+    "farms blowing away: not visible"
    ],
-   "fix": "Give it a sepia old-film look with a big '1934' stamped in the corner. Data stands in front, at 30% of the frame, holding his hat. In still 1 a fence and a shed stand. In still 2 the soil peels off the field in sheets. In still 3 the shed roof and fence posts tumble past Data in the wind. In still 4 only a buried fence top pokes out of a dune and the house is half buried.",
+   "fix": "Make it a sepia, film-grain flashback with a big '1934' stamped in high contrast on a weathered sign. Bring the camera in on one farmhouse so it fills the middle of the frame. Across the four stills, a black dust roller hits it: shingles peel off, the fence rips loose, a haystack and a cow tumble past, and the topsoil streams off the field like smoke, leaving bare hardpan. Data, in an old-style hat, clings to the windmill leg with his feet blown out sideways.",
    "line": "The last time Chicago saw one was 1934, the Dust Bowl, when whole farms blew away."
   },
   {
    "shot": 4,
-   "sees": "Data stands in a ploughed dark field holding a dark lump near his chest. Grain silos and trees are behind him, and a green tractor drives past and then disappears into an approaching brown haze.",
+   "sees": "Data stands in a ploughed dark-dirt field in front of grain silos holding a clump of soil; a green tractor drives through behind him, then dust rises and a stray grey cylinder appears.",
    "props": [
     {
-     "name": "Illinois farm fields, ploughed and bare",
+     "name": "Illinois farm fields",
      "visible": true,
-     "reads_as": "dark ploughed furrows of soil",
+     "reads_as": "ploughed brown furrows with silos and trees",
+     "size_reads": null
+    },
+    {
+     "name": "plowed for spring planting",
+     "visible": true,
+     "reads_as": "green tractor crossing the field",
+     "size_reads": null
+    },
+    {
+     "name": "left bare",
+     "visible": true,
+     "reads_as": "empty furrows, no plants",
      "size_reads": null
     },
     {
      "name": "the dirt",
      "visible": true,
-     "reads_as": "small dark lump in his hand, like a cookie or a burnt potato",
-     "size_reads": null
-    },
-    {
-     "name": "plough/tractor",
-     "visible": true,
-     "reads_as": "green tractor with yellow wheels",
+     "reads_as": "a dark brown lump in his hand, like a muffin or potato",
      "size_reads": null
     }
    ],
-   "he_does": "Holds a clump of dirt at chest height, then drops it and gestures.",
+   "he_does": "holds up a dirt clump, then drops it and gestures",
    "problems": [
-    "The dirt clump is a small featureless dark lump held near his face and chest, so it could read as him eating it.",
-    "The tractor is never seen ploughing (no plough attached, no furrows forming). It just drives past.",
-    "The tractor vanishes in still 4 and leaves a strange grey cylinder that reads as a fallen pipe.",
-    "'Left bare' needs a contrast (bare versus covered) that is never shown.",
-    "This is again a brown haze rolling in behind the scene, the same event as shots 1\u20133."
+    "In still 1 the dirt clump is held at his chin and reads as him eating a muffin.",
+    "The clump is a smooth dark lump with no crumble or grain, and it reads as a potato or a baked good.",
+    "The tractor is in only two stills and never touches the soil; you don't see it plough or a bare strip appear behind it.",
+    "No sign of Illinois or of spring.",
+    "A floating grey cylinder appears in still 4 with no meaning.",
+    "The dust rising is soft background haze again, not dirt lifting off the field he stands in."
    ],
-   "fix": "Use a wide field. In still 1 the tractor, with a visible plough, cuts fresh furrows straight toward the camera. In still 2 Data kneels and scoops a crumbly, grainy handful held out at arm's length. In still 3 he opens his hand and the dry dirt streams sideways in the wind. In still 4 a ribbon of dust lifts off the whole bare field. Add a sign reading 'ILLINOIS'.",
+   "fix": "Data kneels at the front of the frame and lets crumbly, grainy dirt run through his open fingers at waist height, below his face. A tractor with a disc plough fills the middle, close and large, turning green stubble into bare black furrows across the four stills, so the 'before' and 'after' strips are side by side. A farm sign reads 'ILLINOIS \u2013 SPRING PLANTING' in dark letters on white. In still 4, the first gust lifts a dirt ribbon off the fresh furrows right past Data's hand. Remove the grey cylinder.",
    "line": "This time the dirt came off Illinois farm fields, plowed for spring planting and left bare."
   },
   {
    "shot": 5,
-   "sees": "A huge close-up of Data's face fills the left two-thirds next to a planter box of green seedlings, with a small brown puff of dust drifting over a ploughed field toward a far-off skyline.",
+   "sees": "Data, very close to the camera, holds an orange box at his chin beside a table with a tray of green grass and a mostly off-frame tray of dark soil and a black tube, while a small dust puff drifts over a distant field toward tiny towers.",
    "props": [
     {
      "name": "crop roots holding soil",
-     "visible": false,
-     "reads_as": "seedlings in dark soil plugs; roots are hidden",
+     "visible": true,
+     "reads_as": "a tray of green grass blades; roots never shown",
      "size_reads": null
     },
     {
-     "name": "windy afternoon dust blowing into Chicago",
+     "name": "bare soil",
      "visible": true,
-     "reads_as": "small beige puff far in the background",
+     "reads_as": "a black tray, cut off by the right frame edge and the black tube",
+     "size_reads": null
+    },
+    {
+     "name": "windy afternoon / wind",
+     "visible": true,
+     "reads_as": "black pipe or hose aimed at the trays, plus an orange box",
+     "size_reads": null
+    },
+    {
+     "name": "soil blown into Chicago",
+     "visible": true,
+     "reads_as": "small brown puff over a far field near tiny grey towers",
      "size_reads": false
-    },
-    {
-     "name": "Chicago",
-     "visible": true,
-     "reads_as": "thin distant grey towers",
-     "size_reads": null
     }
    ],
-   "he_does": "Pinches a seedling and lifts it toward his face.",
+   "he_does": "holds an orange box at his mouth while the dust event happens far behind him",
    "problems": [
-    "The roots are never shown, so the answer (roots hold soil) is not shown.",
-    "The dust is a tiny puff that shrinks across the stills instead of growing toward the city.",
-    "Data's head covers most of the frame and blocks the field.",
-    "The seedling comes up near his mouth and glasses and could read as him eating it.",
-    "Planted soil and bare soil are never compared side by side with labels in the wind, so the closing question has no picture.",
-    "His expression is a squint, not a clear answer.",
-    "crop roots holding soil: not visible",
-    "windy afternoon dust blowing into Chicago: its size does not read"
+    "The orange box is held against his mouth and reads as him eating or drinking from it.",
+    "The orange box is a smooth featureless block with one dot; nobody can tell it is a blower or remote.",
+    "The comparison of planted vs bare is unreadable: the bare tray is cut by the frame edge and covered by the black tube, and neither is labelled.",
+    "The wind never visibly touches either tray. Nothing blows off the bare tray, and the planted tray is never shown holding.",
+    "Roots, the line's key point, are never shown.",
+    "The dust reaching Chicago is a tiny puff next to thumbnail-sized towers, far too small to read as the answer.",
+    "Data's head fills a third of the frame and blocks the experiment.",
+    "soil blown into Chicago: its size does not read"
    ],
-   "fix": "Use a split ground view with two trays, each half the frame width and labelled 'PLANTED' and 'BARE'. Data stands between them at 35% of the frame holding a leaf blower. In still 2 he blasts both trays. In still 3 the bare tray's dirt sprays off in a big brown plume while the planted tray stays put. In still 4 he yanks a seedling out at arm's length to show a thick white root ball gripping a clod of soil. A skyline painted on a backdrop behind the bare tray turns brown.",
+   "fix": "Pull back and put two clear glass trays side by side, large, filling the middle of the frame, labelled 'PLANTED' and 'BARE' in bold black on white. The glass sides show thick white roots webbing the soil in one and loose soil in the other. Data holds a big, recognisable leaf blower at hip height and aims it across both trays. Across the stills, the bare tray's soil blasts off in a brown plume onto a toy Chicago skyline behind it and buries it. The planted tray barely moves. In still 4, Data points at the intact planted tray and looks to camera.",
    "line": "No crop roots held that soil, so one windy afternoon blew it into Chicago. Should farms stay planted?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 1,
  "repeats": [
   {
-   "what": "A brown haze rolling in behind a static background set while Data stands in front (city, highway, 1934 farm, field)",
+   "what": "The background slowly fades into brown haze while Data stands in front (the same 'scene goes brown' reveal)",
+   "shots": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "what": "A soft brown dust puff drifting across a far background",
+   "shots": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data standing still and reacting with an open mouth while the event happens behind him",
    "shots": [
     1,
     2,
     3,
-    4
-   ]
-  },
-  {
-   "what": "Data standing small or still while the light behind him darkens and the scene goes brown",
-   "shots": [
-    1,
-    3,
-    4
+    4,
+    5
    ]
   }
  ],
  "dull": [
   {
-   "shot": 1,
-   "why": "The dust is already there and just thickens slowly while a flag lowers; there is no rolling wall and no reaction."
+   "shot": 3,
+   "why": "Data is tiny, nothing blows away except one plank, and the farm just dims; the Dust Bowl's drama is missing."
   },
   {
-   "shot": 3,
-   "why": "Nothing moves; only the lighting darkens over a static farm."
+   "shot": 4,
+   "why": "A tractor drives past in the background and haze rises; nothing happens to the soil up close."
   },
   {
    "shot": 5,
-   "why": "A face close-up and a small puff of dust; nothing is tested and no answer is shown."
+   "why": "Data holds a box at his mouth beside static trays; the experiment never runs and the payoff puff is tiny."
+  },
+  {
+   "shot": 2,
+   "why": "A parked car in traffic with a sky that goes brown; nobody pulls over and the flashlight does nothing."
   }
  ],
- "repeat_fix": "Keep the giant dust wall swallowing the skyline only in shot 1. Shot 2 shows it from inside the car: the windshield goes opaque and the car swerves onto the shoulder. Shot 3 shows 1934 history in sepia, with a shed and fence lifted and tumbling past Data and a house half buried in a dune. Shot 4 shows Data's handful of bare dirt streaming off his palm and the field lifting. Shot 5 is a leaf-blower test of a bare tray versus a planted tray, ending with the root ball shown.",
- "one_line": "Shots 1\u20134 are the same brown fog closing in behind a Data who just stands there. Nothing breaks, blows away or gets tested on screen, and the last shot never shows the roots that are the answer.",
- "shots_hash": "1f295d585ee80fdb",
- "round": 1,
- "rev": "2",
- "sha": "a76d8d167b1c74b4bff71cf3c2f562edbd6f928a"
+ "repeat_fix": "Shot 1 keeps the sky-swallowing wall as the only big 'goes brown' reveal. Shot 2 shows a car swerving onto the shoulder and a flashlight beam dying in the brown, so the event is up close. Shot 3 shows a farmhouse stripped by a black roller in sepia, with a hay bale and fence ripping away. Shot 4 shows a plough turning green stubble into bare furrows right beside Data, with dirt lifting through his fingers. Shot 5 shows a side-by-side blower test where the bare tray's soil buries a toy skyline and the planted tray holds.",
+ "one_line": "Every shot is the same 'background fades to brown haze while Data stands and gapes'. Nobody pulls over, no farm blows away, the dirt and orange box read as food at his mouth, and the planted-vs-bare answer is a cropped, unlabelled tray that never gets blown.",
+ "shots_hash": "c6cf217c59d1aa02",
+ "round": 2,
+ "rev": "4",
+ "sha": "ed6aadc42a5a8631d2a03533fa2c28671955a855"
 }
