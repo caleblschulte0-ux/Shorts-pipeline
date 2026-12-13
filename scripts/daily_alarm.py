@@ -285,6 +285,86 @@ def _forge_silence(date: str) -> dict | None:
             "used": len(rec.get("indicators") or [])}
 
 
+#: How old a channel's analytics snapshot may be before the alarm calls the
+#: MEASUREMENT loop broken. Every collector runs daily, so two days is one
+#: missed run plus a day of grace — and every day past it is a day the
+#: retro, the managing editor and the selection brains argue from numbers
+#: that are no longer true. Doctor 2b0e2fafca9b: the collectors were tied
+#: to production runs, so a channel that stopped producing the usual way
+#: stopped being measured, with every check green. The explainer's
+#: snapshot was ten days old on 2026-12-13 (its posting workflow stops at
+#: the format_off gate, and the 3D posts fetch nothing) and nothing said so.
+ANALYTICS_STALE_DAYS = 2
+
+#: The workflow that refreshes each channel's snapshot WITHOUT a production
+#: run — the thing the fix names. A channel absent here still gets
+#: measured; the fix just cannot name its collector.
+ANALYTICS_COLLECTORS = {
+    "trending": "analytics.yml",
+    "explainer": "analytics.yml",
+    "third": "third-analytics.yml",
+}
+
+#: The window a collector reads back over (`fetch_analytics.py
+#: --max-age-days`), so a channel with no upload inside it has nothing to
+#: measure and raises no alarm.
+ANALYTICS_WINDOW_DAYS = 30
+
+
+def _fetch_analytics():
+    try:
+        import fetch_analytics as fa                  # scripts/ on sys.path
+    except ImportError:                               # imported as a package
+        from scripts import fetch_analytics as fa
+    return fa
+
+
+def analytics_age(cid: str, now=None, root: Path | None = None) -> dict:
+    """How old `cid`'s analytics snapshot is, read from the snapshot's own
+    `fetched_at` (written by scripts/fetch_analytics.py). `stale` is True
+    past ANALYTICS_STALE_DAYS and when there is no readable snapshot at
+    all (`missing`), because for a channel that uploads, never measured
+    and no longer measured are the same blind spot."""
+    root = Path(root) if root is not None else ROOT
+    path = _fetch_analytics().snapshot_dir(cid, root=root) / "latest.json"
+    try:
+        rel = str(path.relative_to(root))
+    except ValueError:
+        rel = str(path)
+    out = {"channel": cid, "path": rel, "fetched_at": None,
+           "age_hours": None, "videos": 0, "missing": True, "stale": True,
+           "stale_after_days": ANALYTICS_STALE_DAYS,
+           "collector": ANALYTICS_COLLECTORS.get(cid)}
+    rec = _load(path)
+    if not isinstance(rec, dict) or not rec.get("fetched_at"):
+        return out
+    try:
+        fetched = datetime.fromisoformat(
+            str(rec["fetched_at"]).replace("Z", "+00:00"))
+    except ValueError:
+        return out
+    if fetched.tzinfo is None:
+        fetched = fetched.replace(tzinfo=timezone.utc)
+    now = now or datetime.now(timezone.utc)
+    age_h = (now - fetched).total_seconds() / 3600.0
+    out.update(fetched_at=fetched.isoformat(), age_hours=round(age_h, 1),
+               videos=len(rec.get("videos") or []), missing=False,
+               stale=age_h > ANALYTICS_STALE_DAYS * 24)
+    return out
+
+
+def _measured_recently(log_path: Path, date: str) -> bool:
+    """Did this channel upload anything inside the collector's window
+    ending on `date`? If not, there is nothing a snapshot could hold."""
+    try:
+        day = datetime.strptime(date, "%Y%m%d").date()
+    except ValueError:
+        return False
+    cutoff = (day - timedelta(days=ANALYTICS_WINDOW_DAYS)).isoformat()
+    return any(stamp and stamp[:10] >= cutoff
+               for stamp, _e in real_uploads(log_path))
+
+
 def _sports_source_dead(date: str) -> dict | None:
     """The sports run's own report for this date saying its source pool was
     EMPTY — every Reddit route refused the runner, so it had nothing to cut
@@ -484,6 +564,50 @@ def check(date: str, now=None) -> dict:
                   "built and sports.yml already passes both. Until then "
                   "the channel posts nothing, however healthy every brain "
                   "is.")
+
+    # ---- 0c. IS THE MEASUREMENT LOOP ALIVE? -----------------------------
+    # A channel can post every day and still be flying blind: the retro,
+    # the managing editor and the selection brains read
+    # state/analytics*/latest.json, and every collector was a step at the
+    # end of a PRODUCTION run — so when a channel stopped producing the
+    # usual way (trending captured by sports.yml; the explainer's 2D format
+    # switched off while 3D posts go through a by-hand workflow) its
+    # snapshot quietly froze. This reads the snapshot's own `fetched_at`.
+    # A snapshot's age is a settled fact at any hour, so it is not deferred
+    # mid-day. Warning, not critical: nothing failed to post — but the
+    # numbers everyone argues from are stale, and the fix is one dispatch.
+    for cid in reg.channel_ids(registry):
+        log_rel = reg.paths(cid, registry).get("posted_log")
+        if not log_rel or not _measured_recently(ROOT / log_rel, date):
+            continue
+        age = analytics_age(cid, now)
+        if not age["stale"]:
+            notes.append(f"{cid}: analytics {age['age_hours']}h old "
+                         f"({age['videos']} videos)")
+            continue
+        collector = age.get("collector")
+        how = (f"Dispatch .github/workflows/{collector} (it needs no "
+               f"production run) and read its fetch step's output"
+               if collector else
+               f"Run scripts/fetch_analytics.py for this channel and "
+               f"commit {age['path']}")
+        if age["missing"]:
+            what = (f"{cid}: NO analytics snapshot at {age['path']} although "
+                    f"the channel uploaded inside the last "
+                    f"{ANALYTICS_WINDOW_DAYS} days.")
+        else:
+            what = (f"{cid}: analytics snapshot at {age['path']} is "
+                    f"{age['age_hours'] / 24:.1f} days old (fetched "
+                    f"{age['fetched_at']}; the bar is "
+                    f"{ANALYTICS_STALE_DAYS} days). Every retro brief, "
+                    f"evidence pack and selection prior is reading numbers "
+                    f"that are no longer true.")
+        alarm(f"analytics_stale_{cid}", "warning", what,
+              f"{how}. Measurement must not depend on a perfect "
+              f"production day: the collector is independent of every "
+              f"posting run on purpose, so if it ran and the snapshot is "
+              f"still old, the token is the suspect "
+              f"(scripts/credential_check.py probes youtube:{cid}).")
 
     # ---- 1. did each channel ship what the registry asked for? ----------
     for cid in reg.channel_ids(registry):

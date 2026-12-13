@@ -53,6 +53,38 @@ sys.path.insert(0, str(ROOT))
 POSTED_LOG = ROOT / "state" / "posted_log.json"
 ANALYTICS_DIR = ROOT / "state" / "analytics"
 
+#: The registry channel whose snapshot is the UNSUFFIXED `state/analytics`
+#: and whose log is `state/posted_log.json` — the original channel, from
+#: before there were others. Every other channel's snapshot is
+#: `state/analytics_<channel>` and its log `state/<channel>_posted_log.json`.
+#: This is the ONE place that convention lives: `main()` writes by it, and
+#: the alarm (`daily_alarm.analytics_age`) and the doctor's desk read by
+#: it. The desk used to glob `state/analytics_*`, which does not match
+#: `state/analytics`, so the managing editor never saw the trending
+#: channel's numbers at all (doctor 2b0e2fafca9b).
+UNSUFFIXED_CHANNEL = "trending"
+
+
+def channel_arg(cid: str) -> str:
+    """The `--channel` value for a registry channel id ('' = trending)."""
+    return "" if cid in ("", UNSUFFIXED_CHANNEL) else cid
+
+
+def snapshot_dir(cid: str, root: Path | None = None) -> Path:
+    """Where `cid`'s analytics snapshots live (`latest.json` inside)."""
+    root = Path(root) if root is not None else ROOT
+    channel = channel_arg(cid)
+    return (root / "state" / f"analytics_{channel}" if channel
+            else root / "state" / "analytics")
+
+
+def posted_log_for(cid: str, root: Path | None = None) -> Path:
+    """The posted log the snapshot of `cid` is built from."""
+    root = Path(root) if root is not None else ROOT
+    channel = channel_arg(cid)
+    return (root / "state" / f"{channel}_posted_log.json" if channel
+            else root / "state" / "posted_log.json")
+
 # HOW MANY DATED SNAPSHOTS TO KEEP.
 #
 # Each channel writes a full snapshot per day — 226-281KB apiece by
@@ -781,11 +813,8 @@ def main() -> int:
                          f"{DEFAULT_KEEP_DAYS}); 0 keeps everything")
     args = ap.parse_args()
 
-    if args.channel:
-        posted_log = ROOT / "state" / f"{args.channel}_posted_log.json"
-        out_dir = ROOT / "state" / f"analytics_{args.channel}"
-    else:
-        posted_log, out_dir = POSTED_LOG, ANALYTICS_DIR
+    posted_log = posted_log_for(args.channel)
+    out_dir = snapshot_dir(args.channel)
 
     snap = build_snapshot(posted_log, channel=args.channel,
                           max_age_days=args.max_age_days)

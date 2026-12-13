@@ -613,9 +613,13 @@ jobs:
         # 30 days, writes state/analytics/<today>.json + latest.json.
         # Tomorrow's routine reads latest.json to learn what's working.
         # Costs ~5 quota units (vs 9.6K for uploads), safe against the
-        # 10K daily limit. Skipped on a failed orchestrator run since
-        # the new uploads wouldn't be queryable yet.
-        if: steps.preflight.outputs.skip == '' && steps.run.outcome == 'success'
+        # 10K daily limit. NOT conditioned on the orchestrator's outcome
+        # (doctor 2b0e2fafca9b): this run uploads nothing on a captured
+        # channel — sports.yml does — so "the new uploads wouldn't be
+        # queryable yet" stopped being a reason, and a failed orchestrator
+        # was costing the day its measurement as well. analytics.yml is
+        # the independent daily collector; this is the same-day refresh.
+        if: always() && steps.preflight.outputs.skip == ''
         continue-on-error: true
         env:
           YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
