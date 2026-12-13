@@ -474,11 +474,11 @@ def shot3():
     ob("roller track rail l", 0.64, Y1 - 2.4, 0.1, 0.04, 4.4, 0.08, steel("roller steel", "#A8ACAE"), bev=0.005)
     ob("roller track rail r", 1.16, Y1 - 2.4, 0.1, 0.04, 4.4, 0.08, steel("roller steel", "#A8ACAE"), bev=0.005)
     bxm = _mat("fly box yellow", "#E2B42A", rough=0.7)
-    def box_(name, loc):
+    def box_(name, loc, k=1.0):
         b = _E(name, loc=tuple(loc))
-        LK.box(name + " body", (0, 0, 0), (0.3, 0.3, 0.24), bxm, bev=0.01, parent=b)
-        LK.box(name + " tape", (0, 0, 0.121), (0.3, 0.06, 0.004), _mat("box tape", "#D8C8A0", rough=0.5), bev=0.0, parent=b)
-        for sx in (-1, 1): LK.box(name + " air hole", (sx * 0.151, 0, 0.03), (0.004, 0.12, 0.05), _mat("box holes", "#3A2E22", rough=0.8), bev=0.0, parent=b)
+        LK.box(name + " body", (0, 0, 0), (0.3 * k, 0.3 * k, 0.24 * k), bxm, bev=0.01, parent=b)
+        LK.box(name + " tape", (0, 0, 0.121 * k), (0.3 * k, 0.06 * k, 0.004), _mat("box tape", "#D8C8A0", rough=0.5), bev=0.0, parent=b)
+        for sx in (-1, 1): LK.box(name + " air hole", (sx * 0.151 * k, 0, 0.03 * k), (0.004, 0.12 * k, 0.05 * k), _mat("box holes", "#3A2E22", rough=0.8), bev=0.0, parent=b)
         b.rotation_euler = (0, 0, yc); return b
     lip = W(0.9, Y1 + 1.15, -0.4); clouds = []
     def drop(b, t_on, k, y0=None):
@@ -496,28 +496,36 @@ def shot3():
     b0 = box_("fly box 0", W(0.9, Y1 - 4.3, 0.29)); s.appear(b0, 0.0); clouds += drop(b0, 0.0, 0)
     for k in range(5):                                        # the stacks behind him
         box_(f"fly box stack {k}", W(-0.55 + 0.34 * (k % 2), 0.9 + 0.34 * (k // 2), 0.12))
-    for z in (0.12, 0.36):                                    # the stack at his hand: his box sits on top of it
-        box_(f"fly box stack his {z}", W(0.45, 0.6, z))
+    # his box waits on a stack right at his hand (the spot comes from where his own hand can reach, not from the set)
+    PICK, LIFT = (0.8, 0.45, -0.5), (0.92, 0.3, -0.2); BK = 0.55          # a small carton, his size
+    T0 = 0.16
+    s.act([(0.0, "step", his_step(s, 0.0, 0.18), 0.9)])        # he steps up to the stack first, hands free
+    pk = s.hand_point("R", PICK, T0) + Vector((0, 0, 0.02))
+    zz = pk.z - 0.24 * BK
+    while zz > 0.0:
+        box_(f"fly box stack his {zz:.2f}", Vector((pk.x, pk.y, zz)), BK); zz -= 0.24 * BK
     TH = 0.4
-    hb = box_("fly box his", W(0.45, 0.6, 0.6))
-    s.handle(hb, [(0.0, W(0.45, 0.6, 0.6)), (0.12, W(0.45, 0.6, 0.6)), (TH, W(0.9, 0.3, 0.38))], side="R", back=1.0, both=False, under=0.0, lead=0.6)
+    hb = box_("fly box his", pk, BK)
+    lf = s.hand_point("R", LIFT, TH) + Vector((0, 0, 0.02))
+    s.handle(hb, [(T0, PICK), (T0 + 0.06, PICK), (TH, LIFT)], side="R", back=None, both=False, under=0.02, lead=0.5)
     # he tears the lid open and the flies POUR out of his box, over the rollers, out of the tail and down into the sky
     for sx in (-1, 1):
-        fp = _E(f"fly box his flap {sx}", parent=hb); fp.location = (0, sx * 0.15, 0.122)
-        LK.box(f"fly box his flap {sx} board", (0, -sx * 0.075, 0), (0.3, 0.15, 0.006), bxm, bev=0.0, parent=fp)
+        fp = _E(f"fly box his flap {sx}", parent=hb); fp.location = (0, sx * 0.15 * BK, 0.122 * BK)
+        LK.box(f"fly box his flap {sx} board", (0, -sx * 0.075 * BK, 0), (0.3 * BK, 0.15 * BK, 0.006), bxm, bev=0.0, parent=fp)
         _key(fp, "rotation_euler", [(0.0, Euler((0, 0, 0))), (TH, Euler((0, 0, 0))), (TH + 0.05, Euler((sx * RAD(120), 0, 0))), (1.0, Euler((sx * RAD(120), 0, 0)))], s)
         caused(s, fp)
-    top_ = W(0.9, 0.3, 0.55)
+    top_ = lf + Vector((0, 0, 0.16)) + (W(1.5, 0.4, 1.6) - lf).normalized() * 0.3
     def pour(t, k):
         u = max(0.0, (t - TH - 0.02) * s.DUR - 0.12 * k)
         a = min(1.0, u / 2.2)
-        p = top_.lerp(lip + Vector((0, 0, 0.6)), a) + Vector((0, 0, 0.5 * math.sin(math.pi * a)))
+        mid = W(1.5, 0.4, 1.6); end = lip + Vector((0, 0, 0.6))     # out to his side and over the rollers, never through him
+        p = top_ * (1 - a) ** 2 + mid * (2 * a * (1 - a)) + end * a * a
         return p + fh * max(0.0, u - 2.2) * 2.0 + Vector((0, 0, -max(0.0, u - 2.2) * 0.8))
     for k in range(5):
         clouds += swarm(s, f"pour {k}", 55, lambda t, k=k: pour(t, k), 0.3 + 0.06 * k, TH + 0.02 + 0.02 * k, seed=70 + k, sz=0.1, spread_from=top_, t_in=0.05, wob=1.3)
     nm = ["hold", "hull", "tail ramp", "static line", "texas land", "river", "roller track", "fly box", "drop", "box tape", "pour"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.act([(0.02, "look", lip), (0.05, "face", "determined"), (0.12, "look", hb), (TH + 0.04, "look", top_ + Vector((0, 0, 0.5)), 1.0), (TH + 0.06, "face", "surprised"), (0.62, "look", lip + fh * 2.0, 1.0), (0.66, "step", his_step(s, 0.66, 0.17), 1.0), (0.7, "face", "happy")])
+    s.act([(0.02, "look", lip), (0.05, "face", "determined"), (0.12, "look", hb), (TH + 0.04, "look", top_ + Vector((0, 0, 0.5)), 1.0), (TH + 0.06, "face", "surprised"), (0.62, "look", lip + fh * 2.0, 1.0), (0.7, "face", "happy")])
     s.happens("in the hold of a 1960s cargo plane flying low over Texas, its tail ramp open on the sky, boxes ride a roller track to the ramp's lip and tumble out, each bursting into a cloud of sterile flies behind the plane; Data heaves a yellow box onto the rollers and tears its lid open, and a thick stream of flies pours out of it, out of the tail and down into the sky",
               clouds + [hb, b0, ld], 0.0, 1.0, moves=clouds + [hb, b0])
     return s.done()
