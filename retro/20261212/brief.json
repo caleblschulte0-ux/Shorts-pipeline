@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261212",
-  "generated_at": "2026-12-12T23:30:58Z",
+  "generated_at": "2026-12-13T00:30:57Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -17,7 +17,7 @@
     "sample_size": "Bands listed in `thin_bands` have fewer than 5 samples. Do not build a theory on them \u2014 say the data is thin instead.",
     "channel_scale": "This channel is small. Single-digit view counts are normal and mostly noise. Prefer explanations that survive that fact over ones that require a 9-view video to mean something."
   },
-  "posted_today": 3,
+  "posted_today": 8,
   "continuity": {
     "my_verdicts_on_your_last_proposals": [],
     "decision_history": {
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 79.76,
+          "days": 79.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -53,7 +53,7 @@
     "items": [
       {
         "kind": "coverage",
-        "ref": "trending,explainer,curiosity",
+        "ref": "trending,explainer,curiosity,third",
         "must": false,
         "what": "Some age bands are too thin to judge. Worth a `watch` note on what would give us signal."
       }
@@ -926,16 +926,16 @@
     "third": {
       "channel": "third",
       "available": true,
-      "fetched_at": "2026-12-12T13:21:57.081831+00:00",
+      "fetched_at": "2026-12-13T00:25:07.870305+00:00",
       "today": [
         {
           "title": "Kaicenat: Kai Cenat Gets Emotional Seeing His V1 Thumbnail And Helmet",
           "url": "https://youtube.com/shorts/X-v71ZnG_J0",
           "published_at": "2026-12-12T00:30:29Z",
-          "age_hours": 12.9,
+          "age_hours": 23.9,
           "age_band": "6-24h",
-          "views": 3,
-          "engaged_views": 3,
+          "views": 5,
+          "engaged_views": 5,
           "likes": 0,
           "comments": 0,
           "avg_view_pct": null,
@@ -948,120 +948,240 @@
             "impressions",
             "ctr"
           ],
-          "views_per_hour": 0.2326,
+          "views_per_hour": 0.2092,
           "percentile_vs_same_age": null,
           "verdict": "no comparable history"
+        },
+        {
+          "title": "Stableronaldo tips a GTA 6 dancer until he's broke",
+          "url": "https://youtube.com/shorts/Dko9CQRFpZY",
+          "published_at": "2026-12-12T17:00:05Z",
+          "age_hours": 7.4,
+          "age_band": "6-24h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Pikabooirl Gets A Huge Donation And Then Realizes How Little It Was",
+          "url": "https://youtube.com/shorts/WdwRZDxhBxA",
+          "published_at": "2026-12-12T18:30:10Z",
+          "age_hours": 5.9,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2",
+          "url": "https://youtube.com/shorts/jf4veVpNHUE",
+          "published_at": "2026-12-12T20:00:01Z",
+          "age_hours": 4.4,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Erobb221 Gets Evicted Again And Dances With His New Girl From Antarctica",
+          "url": "https://youtube.com/shorts/kKQRtXKoRgA",
+          "published_at": "2026-12-12T21:30:31Z",
+          "age_hours": 2.9,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
+          "url": "https://youtube.com/shorts/FmzlMTrfBxY",
+          "published_at": "2026-12-12T23:00:34Z",
+          "age_hours": 1.4,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "too young to judge"
         }
       ],
       "last_7d": {
-        "videos": 40,
-        "total_views": 164,
+        "videos": 42,
+        "total_views": 151,
         "median_views": 1.0,
-        "median_vph": 0.0141,
+        "median_vph": 0.0083,
         "best": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
-        "worst": "Jynxzi Reacts To Mandy Calling Out Stalking Online \ud83d\ude33"
+        "worst": "Stableronaldo Gets Hit With ABCs And Has No Idea What Just Happened"
       },
       "last_30d": {
-        "videos": 160,
-        "total_views": 2935,
+        "videos": 163,
+        "total_views": 2696,
         "median_views": 2.0,
-        "median_vph": 0.0068,
+        "median_vph": 0.006,
         "best": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
         "worst": "Gotta love him"
       },
       "all_time_summary": {
-        "total_videos": 160,
-        "total_views": 2935,
-        "avg_views_per_video": 18.3,
+        "total_videos": 163,
+        "total_views": 2696,
+        "avg_views_per_video": 16.5,
         "median_views_per_hour": 0.01,
         "top_5_by_vph": [
           {
             "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-            "views_per_hour": 1.39,
+            "views_per_hour": 1.36,
             "views": 748,
-            "age_hours": 537.9,
+            "age_hours": 548.9,
             "url": "https://youtube.com/shorts/CQpMuXedtow"
           },
           {
             "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-            "views_per_hour": 0.84,
+            "views_per_hour": 0.79,
             "views": 175,
-            "age_hours": 209.4,
+            "age_hours": 220.4,
             "url": "https://youtube.com/shorts/-8i9ykhhBWE"
           },
           {
             "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-            "views_per_hour": 0.47,
-            "views": 96,
-            "age_hours": 204.9,
+            "views_per_hour": 0.45,
+            "views": 97,
+            "age_hours": 215.9,
             "url": "https://youtube.com/shorts/wisRZf2i4h0"
           },
           {
             "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-            "views_per_hour": 0.41,
-            "views": 122,
-            "age_hours": 300.9,
+            "views_per_hour": 0.39,
+            "views": 123,
+            "age_hours": 311.9,
             "url": "https://youtube.com/shorts/ZdFCO0O78jk"
           },
           {
             "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
-            "views_per_hour": 0.38,
+            "views_per_hour": 0.35,
             "views": 44,
-            "age_hours": 116.4,
+            "age_hours": 127.4,
             "url": "https://youtube.com/shorts/R4hde9XBYlo"
           }
         ],
         "bottom_5_by_vph": [
           {
-            "title": "Mandamireu Explains Why She Wants A Hairless Cat \ud83d\ude02",
+            "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 14.4,
-            "url": "https://youtube.com/shorts/9fc6TTlN6Tg"
+            "age_hours": 1.4,
+            "url": "https://youtube.com/shorts/FmzlMTrfBxY"
           },
           {
-            "title": "Kaicenat: Kai Cenat's GTA 6 first look: the stranger said run, then 6 stars",
+            "title": "Erobb221 Gets Evicted Again And Dances With His New Girl From Antarctica",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 15.9,
-            "url": "https://youtube.com/shorts/ImSjiPJsjiI"
+            "age_hours": 2.9,
+            "url": "https://youtube.com/shorts/kKQRtXKoRgA"
           },
           {
-            "title": "2Xrakai roasts the $50,000 iron mask that doesn't work",
+            "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 20.4,
-            "url": "https://youtube.com/shorts/-G8c7dBJXnQ"
+            "age_hours": 4.4,
+            "url": "https://youtube.com/shorts/jf4veVpNHUE"
           },
           {
-            "title": "Ishowspeed Is Traumatized After This Moment",
+            "title": "Pikabooirl Gets A Huge Donation And Then Realizes How Little It Was",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 42.9,
-            "url": "https://youtube.com/shorts/uVGItuBSLZ0"
+            "age_hours": 5.9,
+            "url": "https://youtube.com/shorts/WdwRZDxhBxA"
           },
           {
-            "title": "Lacy: Lucia from GTA 6: hot, 6 stars, no hand",
+            "title": "Stableronaldo tips a GTA 6 dancer until he's broke",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 54.9,
-            "url": "https://youtube.com/shorts/oJKySJM2YuM"
+            "age_hours": 7.4,
+            "url": "https://youtube.com/shorts/Dko9CQRFpZY"
           }
         ],
         "opening": {
           "median_early_retention": 0.808,
-          "videos_with_curve": 12,
+          "videos_with_curve": 11,
           "worst": 0.426,
           "best": 0.949
         },
-        "videos_with_retention": 12,
-        "avg_view_percentage": 71.8,
+        "videos_with_retention": 11,
+        "avg_view_percentage": 71.2,
         "top_5_by_retention": [
           {
             "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-            "average_view_percentage": 142.2,
+            "average_view_percentage": 143.6,
             "average_view_duration_s": 22.0,
-            "views": 96,
+            "views": 97,
             "url": "https://youtube.com/shorts/wisRZf2i4h0"
           },
           {
@@ -1079,26 +1199,26 @@
             "url": "https://youtube.com/shorts/o3X0CLoY7IU"
           },
           {
-            "title": "Loltyler1 Gets Muted By Allstars And Can't Believe It",
-            "average_view_percentage": 81.2,
-            "average_view_duration_s": 12.0,
-            "views": 215,
-            "url": "https://youtube.com/shorts/jfCQ4MRbpXE"
-          },
-          {
             "title": "Jynxzi Plays GTA 6 For The First Time And Crashes Out",
             "average_view_percentage": 79.4,
             "average_view_duration_s": 11.0,
             "views": 51,
             "url": "https://youtube.com/shorts/gBk6mslMres"
+          },
+          {
+            "title": "Ishowspeed Shows Obama He Speaks Indonesian \ud83d\ude33",
+            "average_view_percentage": 69.3,
+            "average_view_duration_s": 25.0,
+            "views": 68,
+            "url": "https://youtube.com/shorts/bBYvJEbsRO8"
           }
         ],
         "bottom_5_by_retention": [
           {
             "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-            "average_view_percentage": 25.7,
-            "average_view_duration_s": 11.0,
-            "views": 122,
+            "average_view_percentage": 26.5,
+            "average_view_duration_s": 12.0,
+            "views": 123,
             "url": "https://youtube.com/shorts/ZdFCO0O78jk"
           },
           {
@@ -1135,15 +1255,15 @@
             "n": 0
           },
           "clip": {
-            "n": 131,
+            "n": 133,
             "n_mature_24h": 128,
             "median_vph": 0.01,
-            "avg_views": 20.2,
+            "avg_views": 18.1,
             "enough_data": true
           },
           "story": {
             "n": 5,
-            "n_mature_24h": 4,
+            "n_mature_24h": 5,
             "median_vph": 0.0,
             "avg_views": 0.2,
             "enough_data": false
@@ -1152,7 +1272,7 @@
             "n": 9,
             "n_mature_24h": 9,
             "median_vph": 0.02,
-            "avg_views": 27.8,
+            "avg_views": 27.9,
             "enough_data": false
           },
           "note": "compare only when each arm's n_mature_24h >= 25"
@@ -1165,6 +1285,12 @@
               "median_duration": 34.3,
               "avg_retention": null
             },
+            "chronological": {
+              "n_mature": 1,
+              "median_vph": 0.0,
+              "median_duration": 41.0,
+              "avg_retention": null
+            },
             "escalation": {
               "n_mature": 2,
               "median_vph": 0.0,
@@ -1172,66 +1298,74 @@
               "avg_retention": null
             }
           },
-          "n_mature_total": 4,
+          "n_mature_total": 5,
           "enough_data": false
         },
-        "pending_scheduled": 6,
+        "pending_scheduled": 1,
         "format_coverage": {
           "with_format": 0,
-          "total": 160,
+          "total": 163,
           "fraction": 0.0
         }
       },
       "band_sample_sizes": {
-        "1-3d": 11,
+        "0-6h": 4,
+        "1-3d": 13,
         "1-4w": 109,
-        "3-7d": 24,
-        "4w+": 11,
-        "6-24h": 5
+        "3-7d": 23,
+        "4w+": 12,
+        "6-24h": 2
       },
-      "thin_bands": [],
+      "thin_bands": [
+        "6-24h",
+        "0-6h"
+      ],
       "maturity": {
         "24h": {
           "all_formats": {
-            "n": 1,
-            "median_vph": 0.0,
-            "median_views": 0.0,
+            "n": 4,
+            "median_vph": 0.0167,
+            "median_views": 0.5,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/1",
+            "view_pct_reported_for": "0/4",
             "enough_to_judge": false
           },
           "by_format": {
             "clip": {
+              "n": 3,
+              "median_vph": 0.0334,
+              "median_views": 1.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/3",
+              "enough_to_judge": false
+            },
+            "extended": {
               "n": 0,
               "note": "no videos in this age window"
             },
-            "extended": {
+            "story": {
               "n": 1,
               "median_vph": 0.0,
               "median_views": 0.0,
               "median_view_pct": null,
               "view_pct_reported_for": "0/1",
               "enough_to_judge": false
-            },
-            "story": {
-              "n": 0,
-              "note": "no videos in this age window"
             }
           }
         },
         "72h": {
           "all_formats": {
-            "n": 5,
+            "n": 6,
             "median_vph": 0.0,
             "median_views": 0.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/5",
+            "view_pct_reported_for": "0/6",
             "enough_to_judge": true
           },
           "by_format": {
             "clip": {
               "n": 4,
-              "median_vph": 0.0082,
+              "median_vph": 0.0069,
               "median_views": 0.5,
               "median_view_pct": null,
               "view_pct_reported_for": "0/4",
@@ -1246,33 +1380,37 @@
               "enough_to_judge": false
             },
             "story": {
-              "n": 0,
-              "note": "no videos in this age window"
+              "n": 1,
+              "median_vph": 0.0,
+              "median_views": 0.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/1",
+              "enough_to_judge": false
             }
           }
         },
         "7d": {
           "all_formats": {
-            "n": 9,
-            "median_vph": 0.0,
-            "median_views": 0.0,
+            "n": 8,
+            "median_vph": 0.0272,
+            "median_views": 4.5,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/9",
+            "view_pct_reported_for": "0/8",
             "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 8,
-              "median_vph": 0.0107,
-              "median_views": 2.0,
+              "n": 7,
+              "median_vph": 0.024,
+              "median_views": 4.0,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/8",
+              "view_pct_reported_for": "0/7",
               "enough_to_judge": true
             },
             "extended": {
               "n": 1,
-              "median_vph": 0.0,
-              "median_views": 0.0,
+              "median_vph": 0.0303,
+              "median_views": 5.0,
               "median_view_pct": null,
               "view_pct_reported_for": "0/1",
               "enough_to_judge": false
@@ -1287,33 +1425,33 @@
       "mature_enough_to_judge": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.3906,
+          "vph": 1.3627,
           "fmt": "clip",
-          "age_hours": 537.9
+          "age_hours": 548.9
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.8357,
+          "vph": 0.794,
           "fmt": "clip",
-          "age_hours": 209.4
+          "age_hours": 220.4
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.4685,
+          "vph": 0.4493,
           "fmt": "clip",
-          "age_hours": 204.9
+          "age_hours": 215.9
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-          "vph": 0.4055,
+          "vph": 0.3944,
           "fmt": "clip",
-          "age_hours": 300.9
+          "age_hours": 311.9
         },
         {
           "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
-          "vph": 0.378,
+          "vph": 0.3454,
           "fmt": "clip",
-          "age_hours": 116.4
+          "age_hours": 127.4
         }
       ],
       "worst_mature": [
@@ -1321,31 +1459,31 @@
           "title": "Gotta love him",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 614.4
+          "age_hours": 625.4
         },
         {
           "title": "Kaicenat: Kai Cenat's Crazy Reaction to GTA VI Has Everyone Talking",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 569.4
+          "age_hours": 580.4
         },
         {
           "title": "Lacy Can't Stop Gushing Over Lucia After She Walks In",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 534.9
+          "age_hours": 545.9
         },
         {
           "title": "Lacy Calls Over An Innocent Dog And Then This Happens",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 524.4
+          "age_hours": 535.4
         },
         {
           "title": "Kaicenat: Kai Cenat's New Girlfriend Confronts Him About Her Ex And It Goes Off The Rails",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 519.9
+          "age_hours": 530.9
         }
       ]
     }
@@ -1557,10 +1695,13 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "d29c497",
-    "commits_since": "2026-12-11",
+    "head": "ca3b7a4",
+    "commits_since": "2026-12-12",
     "commit_count": 50,
     "commits": [
+      "ca3b7a4 third: analytics snapshot [skip ci]",
+      "915f98a claim: mailbox verdicts 2026-12-12T23:47Z [skip ci]",
+      "fb5d130 retro: brief + triage for 20261212 [skip ci]",
       "d29c497 claim: mailbox verdicts 2026-12-12T22:48Z [skip ci]",
       "c301585 claim: mailbox verdicts 2026-12-12T21:47Z [skip ci]",
       "25957ab claim: mailbox verdicts 2026-12-12T20:47Z [skip ci]",
@@ -1597,10 +1738,7 @@
       "db7b94e exchange: mailbox round 20261212 rewrite followup",
       "a934b45 exchange: mailbox round 20261212 rewrite followup",
       "c7babbc exchange: mailbox round 20261212 rewrite followup",
-      "04d2c6c exchange: mailbox round 20261212 rewrite followup",
-      "c8fdddb exchange: mailbox round 20261212 rewrite followup",
-      "e87fad6 exchange: mailbox round 20261212 rewrite followup",
-      "276ad93 exchange: mailbox round 20261212 rewrite followup"
+      "04d2c6c exchange: mailbox round 20261212 rewrite followup"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",

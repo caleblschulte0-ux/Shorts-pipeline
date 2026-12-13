@@ -13,8 +13,8 @@
     - best: A Skydiver Got Stuck on the Plane's Tail 15,000 Feet Up (39.0222 vph)
     - worst: Early Peanut Eating Cut Allergies To 1.9% (0.0 vph)
 - **curiosity**: nothing in the 24h window yet
-- **third**: 1 video(s) at ~24h, median 0.0 views _(thin)_
-    - best: Alanzoka Reacts To Mandy And Can't Believe What He Just Saw (1.3906 vph)
+- **third**: 4 video(s) at ~24h, median 0.5 views _(thin)_
+    - best: Alanzoka Reacts To Mandy And Can't Believe What He Just Saw (1.3627 vph)
     - worst: Gotta love him (0.0 vph)
 
 ## Experiments

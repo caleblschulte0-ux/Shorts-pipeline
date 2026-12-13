@@ -1,6 +1,6 @@
 # Retro — 20261212
 
-generated 2026-12-12T23:30:58Z · 3 video(s) posted today
+generated 2026-12-13T00:30:57Z · 8 video(s) posted today
 
 ## trending
 
@@ -33,10 +33,16 @@ _nothing published today_
 
 | video | age | views | vph | vs same age |
 |---|---|---|---|---|
-| Kaicenat: Kai Cenat Gets Emotional Seeing Hi | 12.9h | 3 | 0.2326 | — · no comparable history |
+| Kaicenat: Kai Cenat Gets Emotional Seeing Hi | 23.9h | 5 | 0.2092 | — · no comparable history |
+| Stableronaldo tips a GTA 6 dancer until he's | 7.4h | 0 | 0.0 | — · no comparable history |
+| Pikabooirl Gets A Huge Donation And Then Rea | 5.9h | 0 | 0.0 | — · no comparable history |
+| Kaicenat: Kai Cenat Says "This Is Tough" Aft | 4.4h | 0 | 0.0 | — · no comparable history |
+| Erobb221 Gets Evicted Again And Dances With  | 2.9h | 0 | 0.0 | — · no comparable history |
+| Ishowspeed Dies And Loses It After This Slow | 1.4h | 0 | 0.0 | — · too young to judge |
 
-- 7d: 40 videos, median 1.0 views
-- 30d: 160 videos, median 2.0 views
+- 7d: 42 videos, median 1.0 views
+- 30d: 163 videos, median 2.0 views
+- thin data (<5): 6-24h, 0-6h
 
 ## What you owe today
 
@@ -45,7 +51,7 @@ _nothing published today_
 ## Running experiments
 
 - `20260924-third-story-arm-slot-beats-mature-clip-baseline-on` — Third story-arm slot beats mature clip baseline on views-per-hour
-    - 79.76d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
+    - 79.8d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
 
 ## Bespoke pictures vs performance
 
@@ -71,6 +77,6 @@ _views-per-hour percentile vs same-age explainer videos, by style arm, videos >=
 
 ## Repo
 
-- HEAD d29c497, 50 commit(s) since 2026-12-11
+- HEAD ca3b7a4, 50 commit(s) since 2026-12-12
 
 Write proposals per `retro/README.md`. Nothing you write is applied automatically.
