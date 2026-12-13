@@ -2,10 +2,10 @@ name: Data 3D - time a short render on the PC (progress readable mid-run)
 
 # Coordinator 2026-12-13, after two PC previews ran 2-9 hours with nothing to show: time ONE short PC render shot by
 # shot, with per-frame progress readable while it runs, and find why it is slow. tools/data3d/store/pc_time.py renders
-# the first N frames of every shot of a story, once as the ship job does and once with persistent data, and pushes
+# the first N frames of every shot of a story, as the ship job's preview does, with the final's finer light (hq), and with persistent data, and pushes
 # progress.json to the branch data3d-progress every minute:  git fetch origin data3d-progress && git show FETCH_HEAD:progress.json
 #
-# .github/triggers/data3d_pc_time:  story=<folder>  n=<frames a shot, default 6>  spp=<default 128>  variants=base persist
+# .github/triggers/data3d_pc_time:  story=<folder>  n=<frames a shot, default 6>  spp=<default 128>  variants=base hq persist
 # Push events of this repo's own branches only; never add pull_request (public repo, self-hosted runner).
 on:
   push:
@@ -48,14 +48,13 @@ jobs:
           CLIPPING: report
           CYCLES_DEVICE: OPTIX
           PYTHONUTF8: '1'
-          HQ: '1'
           PC_SHARE: '0.5'   # caaleb 2026-12-12: half the PC
         run: |
           cfg=.github/triggers/data3d_pc_time
           export STORY=$(sed -n 's/^story=//p' $cfg | tr -cd 'a-z0-9_')
           N=$(sed -n 's/^n=//p' $cfg | tr -cd '0-9'); export N=${N:-6}
           SPP=$(sed -n 's/^spp=//p' $cfg | tr -cd '0-9'); export SPP=${SPP:-128}
-          V=$(sed -n 's/^variants=//p' $cfg); export VARIANTS="${V:-base persist}"
+          V=$(sed -n 's/^variants=//p' $cfg); export VARIANTS="${V:-base hq persist}"
           cd tools/data3d/store
           python -u pc_time.py "$GITHUB_WORKSPACE/timing"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

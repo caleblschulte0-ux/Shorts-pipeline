@@ -9,11 +9,11 @@ Read it from anywhere:  git fetch origin data3d-progress && git show FETCH_HEAD:
 Each variant renders the first N frames of every shot in a fresh Blender: build seconds (scene + checks, to the first
 frame), each frame's render seconds and the rest PC_SHARE adds, the device Blender actually used, and the card's
 own load (nvidia-smi) sampled while it renders."""
-import json, os, subprocess, sys, threading, time
+import json, os, subprocess, sys, threading, time, traceback, atexit
 here = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 STORY = os.environ["STORY"]; N = int(os.environ.get("N", "6")); SPP = os.environ.get("SPP", "128"); PCT = os.environ.get("PCT", "100")
-VARIANTS = os.environ.get("VARIANTS", "base persist").split()
+VARIANTS = os.environ.get("VARIANTS", "base hq persist").split()
 PUSH_S = int(os.environ.get("PUSH_S", "60"))
 script = json.load(open(os.path.join(os.path.dirname(here), "stories", STORY, "script.json")))
 shots = list(range(1, len(script["lines"]) + 1))
@@ -63,6 +63,13 @@ def ticker():
 
 
 T_START = time.time()
+
+
+def _last():
+    if not P['done']:
+        P['now'] = 'pc_time.py stopped early: ' + (traceback.format_exc()[-300:] if sys.exc_info()[0] else 'killed or exited')
+        push()
+atexit.register(_last)
 P["gpu_idle"] = smi()
 push()
 threading.Thread(target=ticker, daemon=True).start()
@@ -71,6 +78,7 @@ for v in VARIANTS:
         out = os.path.join(OUT, v, f"s{shot}"); os.makedirs(out, exist_ok=True)
         env = dict(os.environ, SHOT=str(shot), FRAMES=f"1-{N}", PYTHONUNBUFFERED="1")
         if v == "persist": env["PERSIST"] = "1"
+        if v == "hq": env["HQ"] = "1"
         R = {"variant": v, "shot": shot, "build_s": None, "frames": [], "device": [], "exit": None}
         with lock: P["runs"].append(R); P["now"] = f"{v} shot {shot}: building"
         t0 = time.time(); last = t0
