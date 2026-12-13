@@ -388,9 +388,9 @@ def shot1():
         palm(f"street palm {k}", W(x, y), h=hh, lean=ln, yaw=yc + RAD(yw), seed=k)
     # the motel sign: FLORIDA in lit letters on a tall post at the roadside
     sp_ = W(-1.3, 4.2)
-    K.cyl("motel sign post", (sp_.x, sp_.y, 1.1), 0.05, 2.2, _mat("sign post", "#3A3E42", rough=0.5, metal=0.6), v=12)
-    K.board("motel sign", ["FLORIDA", "MOTEL"], tuple(sp_ + Vector((0, 0, 2.55))), yc + RAD(20), w=1.5, h=0.7, col="#14304A", ink="#FFE6F2")
-    s.glow(tuple(sp_ + fh * -0.5 + Vector((0, 0, 2.55))), power=40.0, col=(1.0, 0.6, 0.85), r=0.3, name="motel sign light")
+    K.cyl("motel sign post", (sp_.x, sp_.y, 0.7), 0.05, 1.4, _mat("sign post", "#3A3E42", rough=0.5, metal=0.6), v=12)
+    K.board("motel sign", ["FLORIDA", "MOTEL"], tuple(sp_ + Vector((0, 0, 1.75))), yc + RAD(20), w=1.5, h=0.7, col="#14304A", ink="#FFE6F2")
+    s.glow(tuple(sp_ + fh * -0.5 + Vector((0, 0, 1.75))), power=40.0, col=(1.0, 0.6, 0.85), r=0.3, name="motel sign light")
     for k, y in enumerate((3.0, 9.0, 15.0)):
         lamp_post(s, f"street lamp {k}", W(1.9 * (1 if k % 2 else -1), y))
     folk = []
@@ -398,7 +398,7 @@ def shot1():
         o = person(f"neighbour {k}", sh, h=1.25 + 0.06 * (k % 2)); o.location = W(x, y); o.rotation_euler = (0, 0, yc + RAD(180 + 15 * (k - 1.5)))
         folk.append(o)
     skyline(W, seed=16)
-    cs, _m = curtains(s, "aurora florida", W, 55.0, -60.0, 60.0, n=3, z0=6.0, h=48.0, seed=1, t0=0.08)
+    cs, _m = curtains(s, "aurora florida", W, 55.0, -60.0, 60.0, n=3, z0=6.0, h=48.0, seed=1, bright=1.3)
     s.glow(tuple(W(0.4, -0.8, 1.4)), power=25.0, col=(1.0, 0.55, 0.8), r=0.4, name="pink sky fill on him")
     ph = phone("his phone")
     s.act([(0.0, "step", his_step(s, 0.0, 0.2), 1.0), (0.02, "look", W(0, 40, 25)), (0.05, "face", "surprised")])
@@ -418,11 +418,11 @@ def shot2():
     The face of the sun: a seething orange floor of cells, the dark spot beside him, a great arc of fire rising"""
     s = D.Shot(globals(), "sunspot_surface_eruption")
     s.sky("night", sun_az=-30)
-    s.hero(u=0.25, height=0.16, face_v=0.3, cam_h=2.4, yaw=22)
+    s.hero(u=0.25, height=0.16, face_v=0.3, cam_h=1.3, yaw=22)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     sun = FX.lava_mat("sun surface", heat=2.6, scale=2.2, glow="#FF9A1E", fresh=0.6)
     ob("sun face", 0.0, 20.0, -0.05, 80.0, 60.0, 0.1, sun, bev=0.0)
-    spot = W(0.45, 3.6, 0.0)
+    spot = W(0.2, 3.8, 0.0)
     K.cyl("sunspot penumbra", (spot.x, spot.y, 0.0), 3.0, 0.02, _mat("penumbra", "#5A2408", rough=0.9, emit=0.3), v=64)
     K.cyl("sunspot umbra", (spot.x, spot.y, 0.012), 2.2, 0.02, _mat("umbra", "#0A0302", rough=0.95), v=64)
     earth = _mat("earth blue", "#1E6AD0", rough=0.35, emit=0.15); land = _mat("earth land", "#3E9A3A", rough=0.7)
@@ -456,15 +456,25 @@ def shot2():
     # the blast: a wall of light that rolls out of the spot straight at the lens
     bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.08, major_segments=64, minor_segments=8, location=tuple(spot + Vector((0, 0, 0.2))))
     bl = bpy.context.object; bl.name = "storm blast ring"; bl.data.materials.append(emissive("blast light", "#FFE6B0", 10.0))
-    _key(bl, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (0.57, Vector((0.01, 0.01, 0.01))), (0.6, Vector((1.0, 1.0, 1.0))), (0.85, Vector((12.0, 12.0, 1.0)))], s)
-    s.appear(bl, 0.86, show=False)
+    _key(bl, "scale", [(0.0, Vector((0.01, 0.01, 0.01))), (0.57, Vector((0.01, 0.01, 0.01))), (0.6, Vector((1.0, 1.0, 1.0))), (0.75, Vector((3.2, 3.2, 1.0)))], s)
+    s.appear(bl, 0.75, show=False)
+    home = W(1.25, 0.8, 0.55)                                 # us: one lone Earth near the lens, in the storm's path
+    he = K.sph("our earth", tuple(home), 0.22, earth, seg=28, ring=14)
+    for j in range(3):
+        K.sph(f"our earth land {j}", tuple(home + (-fh * 0.09 + rt * 0.09 * math.cos(2.2 * j)) + Vector((0, 0, 0.12 * math.sin(2.2 * j)))), 0.09, land, scale=(1.0, 0.8, 0.6), seg=12, ring=6)
+    K.cyl("our earth stand", (home.x, home.y, 0.15), 0.03, 0.3, _mat("stand dark", "#2A2422", rough=0.5, metal=0.6), v=10)
+    blob = K.sph("storm plasma", tuple(spot + Vector((0, 0, 0.4))), 0.3, emissive("plasma", "#FFB040", 14.0), seg=20, ring=10)
+    _key(blob, "location", [(0.0, spot + Vector((0, 0, -0.5))), (0.56, spot + Vector((0, 0, -0.5))), (0.6, spot + Vector((0, 0, 0.8))), (0.78, home + Vector((0, 0, 0.05)))], s)
+    _key(blob, "scale", [(0.0, Vector((0.2, 0.2, 0.2))), (0.56, Vector((0.2, 0.2, 0.2))), (0.6, Vector((1.4, 1.4, 1.4))), (0.76, Vector((0.8, 0.8, 0.8))), (0.8, Vector((0.01, 0.01, 0.01)))], s)
+    s.flash(home, 0.78, power=900.0, col=(1.0, 0.7, 0.3), dur=0.3, r=0.3, name="earth hit")
+    caused(s, blob)
     s.flash(spot + Vector((0, 0, 1.5)), 0.58, power=3000.0, col=(1.0, 0.85, 0.55), dur=0.4, r=0.6, name="flare flash")
     s.shake(0.6, amp=0.04, dur=0.5)
     s.glow(tuple(spot + Vector((0, 0, 1.2))), power=400.0, col=(1.0, 0.6, 0.25), r=0.8, name="flare light")
     caused(s, arc, bl)
     s.act([(0.02, "look", earths[3]), (0.05, "face", "surprised"), (0.1, "step", his_step(s, 0.1, 0.17), 1.0), (0.3, "look", earths[9], 1.0),
-           (0.45, "look", arc, 1.0), (0.5, "face", "worried"), (0.6, "face", "alarmed"), (0.64, "look", "lens", 1.0)])
-    s.touch = ("measuring earth:sunspot umbra", "measuring earth:sunspot penumbra", "sunspot umbra:sunspot penumbra", "flare loop:sun face", "far flare loop:sun face", "flare loop:sunspot penumbra", "flare loop:sunspot umbra", "storm blast ring:sun face", "storm blast ring:sunspot umbra", "storm blast ring:sunspot penumbra", "storm blast ring:measuring earth", "storm blast ring:Data feet shadow", "spicule:sun face")
+           (0.45, "look", arc, 1.0), (0.5, "face", "worried"), (0.6, "face", "alarmed"), (0.64, "look", home, 1.0), (0.84, "look", "lens", 1.0)])
+    s.touch = ("measuring earth:sunspot umbra", "measuring earth:sunspot penumbra", "sunspot umbra:sunspot penumbra", "flare loop:sun face", "far flare loop:sun face", "flare loop:sunspot penumbra", "flare loop:sunspot umbra", "storm blast ring:sun face", "storm blast ring:sunspot umbra", "storm blast ring:sunspot penumbra", "storm blast ring:measuring earth", "storm blast ring:Data feet shadow", "spicule:sun face", "our earth:our earth stand", "our earth stand:sun face", "storm plasma:sun face", "storm plasma:sunspot umbra", "storm plasma:sunspot penumbra", "storm plasma:our earth")
     s.happens("on the burning orange face of the sun ten blue Earths sit side by side across a black sunspot, the arc of fire behind it swells and tears loose, and a blinding blast of light rolls out of the spot toward the camera",
               [arc, bl], 0.3, 0.85, moves=[arc, bl])
     return s.done()
@@ -498,14 +508,14 @@ def shot3():
             K.box(f"tower {k} leg {sx}", tuple(W(1.4 + 1.2 * sx, y, 3.0)), (0.12, 0.12, 6.0), stm, bev=0.0)
         K.box(f"tower {k} arm", tuple(W(1.4, y, 5.8)), (4.0, 0.12, 0.12), stm, bev=0.0)
         towers.append(W(1.4, y, 5.8))
-    K.board("high voltage sign", ["DANGER", "HIGH VOLTAGE"], tuple(W(0.2, 4.43, 0.8)), yc, w=0.9, h=0.5, col="#F2C81E", ink="#111111")
+    K.board("high voltage sign", ["DANGER", "HIGH VOLTAGE"], tuple(W(4.2, 4.43, 0.85)), yc, w=1.3, h=0.7, col="#F2C81E", ink="#111111")
     bm_ = emissive("arc bolt", "#CDEBFF", 25.0); bolts = []
     for k in range(6):                                        # the lines arc to the ground: jagged bolts that crack on and off
         q = towers[k % 3] + rt * (-1.6 + 1.6 * ((k + 1) % 3)); rnd_ = random.Random(30 + k); a_ = Vector(q); segs = []
         for j in range(6):
             b_ = a_ + Vector((rnd_.uniform(-0.4, 0.4), rnd_.uniform(-0.3, 0.3), -q.z / 6))
             segs.append(K.capsule(f"arc bolt {k} {j}", tuple(a_), tuple(b_), 0.025, bm_, seg=6)); a_ = b_
-        t_on = 0.38 + 0.08 * k
+        t_on = (0.04 if k == 0 else 0.3 + 0.1 * k)
         for o in segs:
             s.appear(o, 0.0, show=False); s.appear(o, t_on, show=True); s.appear(o, t_on + 0.04, show=False)
         bolts += segs
@@ -521,7 +531,7 @@ def shot3():
         a = W(-6.0 + 2.6 * k, 1.5 + (k % 3) * 0.8, 0.01); b = W(-1.6 + 2.9 * (k % 3), 4.4, 0.01)
         v = K.box(f"ground current vein {k}", tuple((a + b) / 2), ((b - a).length, 0.05, 0.01), vein, bev=0.0)
         v.rotation_euler = (0, 0, math.atan2((b - a).y, (b - a).x)); veins.append(v)
-    dim(s, vein, [(0.0, 0.0), (0.12, 0.0), (0.35, 1.0), (1.0, 1.0)], 8.0)
+    dim(s, vein, [(0.0, 0.2), (0.08, 1.4)] + [(0.12 + 0.06 * i, (0.5 if i % 2 else 1.6)) for i in range(15)], 8.0)
     s.glow(tuple(W(0.5, -0.8, 1.3)), power=25.0, col=(0.6, 0.8, 1.0), r=0.4, name="current fill on him")
     # one vein runs right under his feet, and it sparks there
     fv = K.box("ground current vein at his feet", tuple(W(0.9, 1.0, 0.01)), (2.6, 0.05, 0.01), vein, bev=0.0); fv.rotation_euler = (0, 0, yc + RAD(-25)); veins.append(fv)
@@ -546,20 +556,20 @@ def shot4():
     the whole province is black, and Data, standing on the Saint Lawrence, clicks on his flashlight"""
     s = D.Shot(globals(), "quebec_winter_street_1989_blackout")
     s.sky("night", sun_az=-30)
-    s.hero(u=0.5, height=0.16, face_v=0.3, cam_h=1.8, yaw=0)
-    dark_sky(0.3)
+    s.hero(u=0.68, height=0.42, face_v=0.45, cam_h=1.4, yaw=-10)
+    dark_sky(0.6)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("snow", area=(-120, 120, -6, 220), tint="#1A2230", step=0.5)
     to_w, slab = land_map(s, "quebec map", W, QUEBEC, (-72.0, 45.6), 0.75, top="#22322A", off=(0.0, 0.9))
     T0, T1 = 0.3, 0.72
-    mats, dots = city_lights(s, "quebec", to_w, QUEBEC, 140, 11, lambda lo, la: (la - 45.0) / 17.5, bands=6,
+    mats, dots = city_lights(s, "quebec", to_w, QUEBEC, 160, 11, lambda lo, la: (la - 45.0) / 17.5, bands=6, r=0.03,
                              cities=[(-73.6, 45.5), (-71.2, 46.8), (-72.5, 46.35), (-71.9, 45.4), (-71.1, 48.4)])
     for bnd, m in enumerate(mats):
         t = T0 + (T1 - T0) * bnd / len(mats)
         dim(s, m, [(0.0, 1.0), (t, 1.0), (t + 0.015, 0.25), (t + 0.03, 1.0), (t + 0.045, 0.0), (1.0, 0.0)], 9.0)
         s.glow(tuple(to_w(-73.0, 45.0 + 17.5 * (bnd + 0.5) / len(mats), 1.2)), power=60.0, col=(1.0, 0.78, 0.45), keys=[(0.0, 1.0), (t, 1.0), (t + 0.045, 0.0), (1.0, 0.0)], r=0.8, name=f"quebec glow {bnd}")
-    K.board("quebec 1989 sign", ["QUEBEC", "MARCH 1989"], tuple(W(0.95, 2.8, 0.75)), yc - RAD(15), w=1.3, h=0.6, col="#1E3A7A", ink="#F4F4F4")
-    for sx in (-0.5, 0.5): K.cyl(f"quebec sign leg {sx}", tuple(W(0.95 + sx * math.cos(RAD(15)), 2.8 - sx * math.sin(RAD(15)), 0.22)), 0.03, 0.44, _mat("sign leg", "#2A2C30", rough=0.5, metal=0.6), v=10)
+    K.board("quebec 1989 sign", ["QUEBEC", "MARCH 1989"], tuple(W(-1.1, 3.2, 1.1)), yc + RAD(15), w=1.3, h=0.6, col="#1E3A7A", ink="#F4F4F4")
+    for sx in (-0.5, 0.5): K.cyl(f"quebec sign leg {sx}", tuple(W(-1.1 + sx * math.cos(RAD(15)), 3.2 + sx * math.sin(RAD(15)), 0.4)), 0.03, 0.8, _mat("sign leg", "#2A2C30", rough=0.5, metal=0.6), v=10)
     curtains(s, "aurora quebec", W, 70.0, -60.0, 60.0, n=1, z0=14.0, h=22.0, seed=4, bright=0.35, cols=("#3AD89A", "#2A8A9A", "#1A2A5A"))
     fl = _E("his flashlight")
     LK.cyl("his flashlight body", (0, -0.03, 0), 0.026, 0.14, _mat("flashlight yellow", "#E2B42A", rough=0.4), rot=(RAD(90), 0, 0), v=16, parent=fl)
@@ -589,19 +599,26 @@ def shot5():
     lens"""
     s = D.Shot(globals(), "home_town_night_grid_dark")
     s.sky("night", sun_az=-30)
-    s.hero(u=0.26, height=0.45, face_v=0.34, cam_h=0.9, yaw=18)
-    dark_sky(0.3)
+    s.hero(u=0.28, height=0.18, face_v=0.33, cam_h=1.7, yaw=10)
+    dark_sky(0.5)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("grass", area=(-120, 120, -6, 220), tint="#141A22", step=0.5)
-    to_w, slab = land_map(s, "usa map", W, USA, (-97.0, 37.0), 0.12, top="#1E2A24", off=(0.9, 4.2), tilt=70)
-    sl = slab.data.materials[0].node_tree.nodes["Principled BSDF"]; sl.inputs["Emission Color"].default_value = (*K.lin("#22385A"), 1); sl.inputs["Emission Strength"].default_value = 0.8
+    to_w, slab = land_map(s, "usa map", W, USA, (-97.0, 37.0), 0.13, top="#1E2A24", off=(0.7, 2.6))
+    sl = slab.data.materials[0].node_tree.nodes["Principled BSDF"]; sl.inputs["Emission Color"].default_value = (*K.lin("#22385A"), 1); sl.inputs["Emission Strength"].default_value = 0.5
+    qw, qs = land_map(s, "small quebec map", W, QUEBEC, (-72.0, 52.0), 0.09, top="#14181C", off=(2.6, 5.2))
+    ink = _mat("map label ink", "#F4F4F4", rough=0.5, emit=0.8)
+    for nm, lo, la in (("TEXAS", -99.5, 31.0), ("NEW YORK", -75.5, 42.8), ("CALIFORNIA", -119.5, 37.0), ("FLORIDA", -81.7, 28.3), ("QUEBEC 1989", -72.0, 52.5)):
+        q = (qw if nm.startswith("QUEBEC") else to_w)(lo, la, 0.1)
+        K.text(f"map label {nm}", nm, tuple(q), 0.28 if nm.startswith("QUEBEC") else 0.22, (0, 0, yc), ink, extrude=0.003)
     T0, T1 = 0.28, 0.7
-    mats, dots = city_lights(s, "usa", to_w, USA, 220, 21, lambda lo, la: (-67.0 - lo) / 58.0, bands=8, r=0.018,
+    mats, dots = city_lights(s, "usa", to_w, USA, 260, 21, lambda lo, la: (-67.0 - lo) / 58.0, bands=8, r=0.03,
                              cities=[(-74.0, 40.7), (-87.6, 41.9), (-118.2, 34.0), (-95.4, 29.8), (-80.2, 25.8), (-84.4, 33.7), (-122.4, 37.8), (-77.0, 38.9)])
     for bnd, m in enumerate(mats):
         t = T0 + (T1 - T0) * bnd / len(mats)
         dim(s, m, [(0.0, 1.0), (t, 1.0), (t + 0.02, 0.0), (1.0, 0.0)], 9.0)
-    curtains(s, "aurora home", W, 50.0, -80.0, 80.0, n=2, z0=8.0, h=26.0, seed=5)
+    _cs, cm = curtains(s, "aurora home", W, 45.0, -80.0, 80.0, n=2, z0=4.5, h=30.0, seed=5)
+    em_ = [n_ for n_ in cm.node_tree.nodes if n_.type == "EMISSION"][0].inputs["Strength"]
+    for t, v in ((0.0, 8.0), (0.6, 8.0), (0.75, 16.0), (1.0, 16.0)): em_.default_value = v; em_.keyframe_insert("default_value", frame=D._F(s.T(t)))
     cd = _E("his candle")
     LK.cyl("his candle stick", (0, 0, 0.0), 0.02, 0.12, _mat("candle wax", "#F2EAD8", rough=0.6), v=14, parent=cd)
     fm = LK.sph("his candle flame", (0, 0, 0.08), 0.014, emissive("candle flame", "#FFC060", 12.0), scale=(1, 1, 1.8), seg=10, ring=6, parent=cd)
@@ -612,7 +629,7 @@ def shot5():
     s.glow(tuple(W(0.6, -0.7, 1.2)), power=18.0, col=(1.0, 0.6, 0.85), r=0.4, name="pink sky key on him")
     s.act([(0.02, "look", to_w(-75.0, 40.0, 0.1)), (0.04, "face", "worried"), (0.35, "look", to_w(-90.0, 38.0, 0.1), 1.0), (0.55, "look", to_w(-110.0, 40.0, 0.1), 1.0),
            (0.6, "face", "alarmed"), (0.78, "look", "lens", 1.0), (0.8, "face", "sad")])
-    s.touch = ("usa town:usa map", "usa map coast:usa map", "usa map:grass ground")
+    s.touch = ("usa town:usa map", "usa map coast:usa map", "usa map:grass ground", "small quebec map:grass ground", "small quebec map coast:small quebec map", "map label:usa map", "map label:small quebec map", "map label:usa town", "map label:usa map coast")
     s.happens("on a great glowing night map of the United States laid on the ground behind Data, under a thin pink aurora, the gold city lights go dark state by state in a wave from the east coast to the west until only the candle in Data's hand is lit",
               dots, T0, 0.75)
     return s.done()
