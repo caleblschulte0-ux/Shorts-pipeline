@@ -1,0 +1,33 @@
+{
+  "title": "School Enrollment Nearly Doubled In Primary And Quadrupled Before First Grade",
+  "hook": "Primary school gained hundreds of millions while preprimary enrollment nearly quadrupled.",
+  "closing": "School now reaches children earlier and carries many more toward college.",
+  "question": "Which school stage changed most?",
+  "segments": [
+    {
+      "topic": "Primary School Pupils",
+      "say": "Primary school reached 780,852,608 pupils. Hundreds of millions more children now enter the education ladder."
+    },
+    {
+      "topic": "Secondary School Pupils",
+      "say": "India has 133,156,038 secondary pupils, the largest total listed. One country carries an enormous share of the middle rung."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "Tertiary school enrollment reached 43.6 percent. College-level study moved from rare toward mainstream."
+    },
+    {
+      "topic": "Youth Literacy Rate",
+      "say": "Youth literacy reached 93.1 percent. School expansion now translates into basic reading for nearly every young person."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "Preprimary school enrollment reached 60.9 percent. Education increasingly starts before first grade."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r21",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:31:00Z"
+}
