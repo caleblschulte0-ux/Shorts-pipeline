@@ -187,6 +187,14 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/MMA/comments/1yhzlst/alex_pereira_vs_sergei_pavlovich_faceoff": {
+  "n": 2,
+  "why": "not English (English p=0.06, 21% English words)"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yi1stz/charles_oliveira_ranks_the_jiujitsu_of_his_past": {
+  "n": 2,
+  "why": "not English (English p=0.01, 31% English words)"
+ },
  "https://www.reddit.com/r/MMA/comments/1yicomd/dricus_du_plessis_when_i_go_up_to_205_im_not": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are bur"
@@ -198,6 +206,10 @@
  "https://www.reddit.com/r/MMA/comments/1yis10n/alex_pereira_vs_sergei_pavlovich_faceoff": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yis2mj/charles_oliveira_vs_diego_lopes_faceoff": {
+  "n": 2,
+  "why": "too short: the post runs 11.7s (< 15s)"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -292,6 +304,10 @@
   "why": "showrunner_block: showrunner BLOCK: A genuine legend-meets-teen moment, but the blurry VHS, a smeared first frame, garbled auto-captions and an ending on Ted's "
  },
  "https://www.reddit.com/r/baseball/comments/1yhy8ac/mlb_cant_lock_us_out_from_enjoying_this_all_time": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/baseball/comments/1yj4ysn/4726_an_eager_fan_at_tropicana_field_has_a": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
@@ -547,9 +563,25 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/nba/comments/1ye6ab8/highlight_daniss_jenkins_blocks_jayson_tatum": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1yec70h/make_those_damn_free_throws_damian_lillard_to": {
+  "n": 2,
+  "why": "too short: the post runs 10.0s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yeece5/i_told_him_we_need_you_to_take_that_step_we_need": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: A clean Murray presser crop, but the sampled frames never show the promised 'MVP-caliber' quote: it opens on filler plus an "
+ },
  "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i": {
   "n": 2,
   "why": "too short: the post runs 8.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yelnun/highlight_alperen_\u015feng\u00fcn_scores_the_and1_on_oso": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: A reposted aftermath clip with another channel's garbled burned-in captions stacked on ours, and the shove the line promises"
  },
  "https://www.reddit.com/r/nba/comments/1yelsly/highlight_amen_thompson_encourages_rockets_fan_to": {
   "n": 2,
@@ -827,7 +859,15 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yi1ybt/highlight_scuffle_breaks_out_after_ivan_pace": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The bodyslam and the four-flag scuffle are shown clearly, but in the replay our caption is printed over the broadcast's Thur"
+ },
  "https://www.reddit.com/r/nfl/comments/1yidzci/highlight_49ers_veterans_mike_evans_trent": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yijjxg/highlight_chargers_players_make_their_case_for": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
@@ -840,7 +880,7 @@
   "why": "showrunner_block: showrunner BLOCK: The title promises a goal-line stand that never appears; it's 22 seconds of blurry postgame aftermath ending on a bad crop o"
  },
  "https://www.reddit.com/r/nfl/comments/1yjd2di/highlight_hc_kellen_moore_addresses_his_previous": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/soccer/comments/1xujafu/alternate_angles_of_arda_g\u00fclers_stunning_freekick": {
@@ -994,6 +1034,10 @@
  "https://www.reddit.com/r/soccer/comments/1yg9mqd/okan_buruk_fallon_dfloor_vs_aek_athens": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ygayal/haaland_was_not_happy_with_cubarsi_after_the": {
+  "n": 2,
+  "why": "not English (English p=0.02, 48% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1ygcq3d/enzo_fern\u00e1ndez_says_he_wont_celebrate_if_he": {
   "n": 1,
