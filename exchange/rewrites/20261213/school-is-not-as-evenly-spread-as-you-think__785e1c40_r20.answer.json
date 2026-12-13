@@ -1,0 +1,33 @@
+{
+  "title": "School Now Starts Earlier, Reaches College, And Packs India’s Secondary Classrooms",
+  "hook": "India leads secondary pupils as preschool and college enrollment surge.",
+  "closing": "School spans more of childhood, making access at every rung matter.",
+  "question": "Which school rung matters most?",
+  "segments": [
+    {
+      "topic": "School Primary Pupils",
+      "say": "Primary school now serves 780.9 million pupils. The first rung reaches far more children than before."
+    },
+    {
+      "topic": "School Secondary Pupils",
+      "say": "India has 133.2 million secondary pupils. One country now carries the world's largest middle-school load."
+    },
+    {
+      "topic": "School Tertiary Enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent. College study moved from rare toward mainstream."
+    },
+    {
+      "topic": "School Youth Literacy",
+      "say": "Youth literacy reached 93.1 percent. Most young people can now use the schooling system's basic promise."
+    },
+    {
+      "topic": "School Preprimary Enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent. School now begins before first grade for most children."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r20",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:28:00Z"
+}
