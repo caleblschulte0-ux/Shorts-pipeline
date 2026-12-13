@@ -27038,6 +27038,51 @@
         "end": 19.99
       },
       "director_cut": true
+    },
+    "rejected-cogententicingnikudonnotatk-3tvoui-obpmdtgju": {
+      "source_url": "https://www.twitch.tv/skillspecs/clip/CogentEnticingNikudonNotATK-3TVouI-ObpMDtgjU",
+      "streamer": "skillspecs",
+      "title": "Sick nerd prediction!",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Hardcore OSRS death, insider, needs cont)",
+      "ts": "2026-12-13T11:34:24.903224+00:00"
+    },
+    "rejected-fairugliestllamafreakinstinkin-hefzpzeitaqozpy9": {
+      "source_url": "https://www.twitch.tv/qoqsik/clip/FairUgliestLlamaFreakinStinkin-HEFzpzEITaqOZPy9",
+      "streamer": "qoqsik",
+      "title": "pickpocketer attacked girl",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"the\"",
+      "ts": "2026-12-13T11:34:49.439276+00:00"
+    },
+    "rejected-exquisitewildstargrammarking-h2em1wc1xnndobti": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/ExquisiteWildStarGrammarKing-h2eM1WC1xnNdoBTI",
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Can't Believe Marvel Put His Real Height On His S.H.I.E.L.D. ID",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "audio dead for 2.5s at 8.1s; audio dead for 3.4s at 36.7s; audio dead for 2.8s at 46.4s; vision: The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, instead of roughly 75%. The rest is blurred paddin; vision: In the wide frames (19.7s, 41.7s, 46.1s, 50.5s) Kai is small and far away",
+      "ts": "2026-12-13T11:41:02.154789+00:00"
+    },
+    "rejected-tsunderebombasticneanderthalonehand-4bu_xapvb0tvbxym": {
+      "source_url": "https://www.twitch.tv/qoqsik/clip/TsundereBombasticNeanderthalOneHand-4bU_xaPvb0tVbxYm",
+      "streamer": "qoqsik",
+      "title": "Qoqsik Catches Pickpockets Trying To Steal His Phone Live On Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin horizontal strip, about 30% of the canvas height. The blurred padding fills the rest, well s; vision: The subject is small and lost. The shaky IRL footage shows a street or tunnel with tiny, distant people, and no pickpock; vision: The streamer's facecam is a smal",
+      "ts": "2026-12-13T11:48:05.629580+00:00"
+    },
+    "rejected-cutereliabledragongingerpower-begflr7btyo-1hzp": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/CuteReliableDragonGingerPower-bEgfLr7BTYo-1hZp",
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Shows Anthony Mackie His Funniest Memes And His Reaction Is Priceless",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip across the middle, about a quarter of the canvas height. Well under the roughly three-; vision: It is a wide group shot, so Kai and Anthony Mackie are tiny and hard to read on a phone. The renderer did not crop towar; vision: The top of the frame is a large ",
+      "ts": "2026-12-13T12:33:37.215371+00:00"
     }
   }
 }

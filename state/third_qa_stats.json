@@ -1,198 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261204",
-      "dry_run": false,
-      "ts": "2026-12-04T19:49:29+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 144,
-        "with_retention": 94,
-        "with_curve": 14,
-        "fetched_at": "2026-12-04T17:15:21.878722+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:plaqueboymax": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:knut": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:pokimane": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261204-1",
-          "ok": true,
-          "render_level": "full",
-          "self_healed": true,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague, ADHD joke, unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "Animated argument, unclear context, unkn",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Yuggie_Tv Calls Out Chat For Saying He's Selfish After One Disagreement"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Sharp picture fills only about a third of the canvas, so the subjects are small on a phone",
-                "The blurred top padding carries a stray stream-overlay bar, which is slightly distracting"
-              ]
-            },
-            "first_render": {
-              "reframe": "cameras",
-              "layout": "cameras",
-              "problems": [
-                "vision: Opening and closing sections (about 1\u201313s and 33s) show the picture as a thin strip across roughly a third of the canvas",
-                "vision: The framing switches from that thin strip to a full-frame, heavily zoomed crop at about 15s, and it looks inconsistent a",
-                "vision: In the zoomed section (15.8\u201330.2s) the sharp picture itself is motion-blurred and out of focus. The face is smeared at 1",
-                "vision: Only one person is shown for the whole zoomed section, so the argument's other speaker is gone. In the strip frames the ",
-                "vision: The captions sit over the subject's torso and legs, and the hook card sits over the blurred padding. This is minor but a"
-              ]
-            }
-          },
-          "took_s": 282.5
-        },
-        {
-          "slug": "clip-20261204-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261205",
       "dry_run": false,
       "ts": "2026-12-05T12:37:15+00:00",
@@ -6518,6 +6326,279 @@
             }
           },
           "took_s": 120.3
+        }
+      ]
+    },
+    {
+      "date": "20261213",
+      "dry_run": false,
+      "ts": "2026-12-13T12:33:37+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 162,
+        "with_retention": 102,
+        "with_curve": 11,
+        "fetched_at": "2026-12-13T08:51:05.014669+00:00"
+      },
+      "brain": {
+        "ok": 24,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261213-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261213-2",
+          "ok": false,
+          "error": "RuntimeError: director: the clip ends mid-sentence on \"the\"",
+          "judges": {
+            "banger": {
+              "score": 0.82,
+              "why": "Live physical attack, stranger gets it",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Real-life confrontation, chase; chaotic,",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 24.5
+        },
+        {
+          "slug": "clip-20261213-3",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin horizontal strip, about 30% of the canvas height. The blurred padding fills the rest, well s; vision: The subject is small and lost. The shaky IRL footage shows a s",
+          "judges": {
+            "banger": {
+              "score": 0.72,
+              "why": "Live pickpocket attempt, visible event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "Real-life pickpocket confrontation, visi",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Qoqsik Catches Pickpockets Trying To Steal His Phone Live On Stream"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.72,
+              "problems": [
+                "The sharp picture is a thin horizontal strip, about 30% of the canvas height. The blurred padding fills the rest, well s",
+                "The subject is small and lost. The shaky IRL footage shows a street or tunnel with tiny, distant people, and no pickpock",
+                "The streamer's facecam is a small inset in the corner of the strip. It is hard to read, and the main action is not frame",
+                "The first-person footage is mostly motion-blurred or pointed at the ground or walls (for example 22.3s, 32.2s and 47s). ",
+                "The hook card text sits in the bottom blurred padding for the whole video and is not tied to any visible action. It also"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: The hook caption 'Pickpockets try to rob qoqsik live' sits directly over the woman's face in most lower-panel frames (2.",
+                "vision: The layout is inconsistent. The frame switches between a full-bleed shot, a top/bottom split with a face cam, a face cam",
+                "vision: Several frames show no clear subject. The sharp regions at 7.4s, 17.3s, 22.3s and 32.2s are heavy motion blur or an empt",
+                "vision: At 22.3s the main picture is a small, rotated, sideways street shot with a tiny inset face and tiny captions, which is u",
+                "vision: No pickpocket action is visible in any sampled frame, so the content doesn't match the title or hook. It looks like some"
+              ]
+            }
+          },
+          "took_s": 423.5
+        },
+        {
+          "slug": "clip-20261213-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261213-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip across the middle, about a quarter of the canvas height. Well under the roughly three-; vision: It is a wide group shot, so Kai and Anthony Mackie are tiny an",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 148,
+                "refused_shown": 14,
+                "scouted": [],
+                "vod_arcs": 345,
+                "moments": 40,
+                "candidates": 40,
+                "pool": 2927,
+                "pool_with_vod": 2056,
+                "arc_sizes": [
+                  3,
+                  4,
+                  4,
+                  2,
+                  4,
+                  2,
+                  3,
+                  4,
+                  2,
+                  4
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
+                  "outcome": "structure_failed",
+                  "why": "trails 21s past the picked moment"
+                },
+                {
+                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
+                  "outcome": "already_refused",
+                  "why": "2026-11-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "jynxzi@momentonerouscoldwebtbcheesepull-jhj_mzwekg7vi3oh",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (0) \u2014 preflight:source only 5.3s \u2014 too short to edit"
+                },
+                {
+                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
+                  "outcome": "already_refused",
+                  "why": "2026-11-23: extended clip failed its checks: 4.9s of dead air at 4s"
+                },
+                {
+                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
+                  "outcome": "structure_ok",
+                  "why": "kept"
+                },
+                {
+                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
+                  "outcome": "qa_failed",
+                  "why": "vision: The hook caption 'Speed regrets playing GTA 6 live' sits on the streamer's face and chest in the face-cam panel from abo; vision: In"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "Celebrity Q&A, mild, no clear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "Celebrity meme printouts, visible laughi",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kaicenat: Kai Cenat Shows Anthony Mackie His Funniest Memes And His Reaction Is Priceless"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "The sharp picture is a thin strip across the middle, about a quarter of the canvas height. Well under the roughly three-",
+                "It is a wide group shot, so Kai and Anthony Mackie are tiny and hard to read on a phone. The renderer did not crop towar",
+                "The top of the frame is a large empty blurred area, and the bottom blur holds only the hook text. This reads as a repost",
+                "Stream UI (view counters and chat) is visible in the top-right of the sharp strip."
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "vision: The framing is a stacked layout. The top panel is a close-up of a woman in the audience who laughs the whole time and is",
+                "vision: In the middle panel, the real action (Kai holding up the memes, Anthony Mackie standing) is small and distant in a wide ",
+                "vision: The bottom third of the canvas is only blurred padding behind the hook text and captions. Little of the frame is used fo",
+                "vision: The framing does not follow the action. The top crop never switches to Kai or Anthony and stays on the same bystander fo"
+              ]
+            }
+          },
+          "took_s": 323.2
+        },
+        {
+          "slug": "clip-20261213-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
