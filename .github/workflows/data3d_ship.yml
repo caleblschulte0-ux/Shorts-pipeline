@@ -313,16 +313,21 @@ jobs:
           CLIPPING: report
           CYCLES_DEVICE: OPTIX
           PYTHONUTF8: '1'   # Windows reads files as cp1252 otherwise
+          HQ: '1'           # the finer light costs nothing measurable on the card (pc_time.py run 49153095221)
+          PERSIST: '1'      # keep the scene on the card between frames: 10-35% faster a frame (pc_time.py run 49153095221)
           PC_SHARE: '0.5'   # caaleb 2026-12-12: "This is getting half the PC ... 50%": half the cores at low priority, the card half the time (style.share)
           STORY: ${{ needs.cfg.outputs.story }}
         run: |
           cfg=.github/triggers/data3d_ship
           SPP=$(sed -n 's/^spp=//p' $cfg); PCT=$(sed -n 's/^pct=//p' $cfg); FIN=$(sed -n 's/^final=//p' $cfg); [ "$FIN" = 1 ] && SPP=${SPP:-512}; SPP=${SPP:-128}; PCT=${PCT:-100}
-          [ "$FIN" = 1 ] && export HQ=1   # the finer light (12 bounces, noise threshold 0.01) only on the approved final: on a 128 spp preview it cost ~40 s a frame on the card (pc_time.py, 2026-12-13)
           [ "$FIN" = 1 ] && export PC_GPU_FULL=1   # "if it needs like some extra on the graphics cards when it's rendering a final 3D thing, fine"   # caaleb 2026-12-12: 128 spp preview, 512 once he OKs the cut (final=1)   # native 1080x1920 (assemble.py refuses any other size)
           echo "all ${{ needs.plan.outputs.total }} frames at ${SPP}spp ${PCT}% on the GPU"
           cd tools/data3d/store
-          PYTHONUNBUFFERED=1 NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python -u render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed -u '/^Fra:/d'
+          mkdir -p "$GITHUB_WORKSPACE/frames"; : > "$GITHUB_WORKSPACE/render.log"
+          # progress readable mid-run (the job log is not, until the job ends): git fetch origin data3d-progress && git show FETCH_HEAD:progress.json
+          python -u progress_push.py "$GITHUB_WORKSPACE/frames" ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/render.log" "ship $STORY run ${{ github.run_id }}" & PP=$!
+          PYTHONUNBUFFERED=1 NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python -u render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed -u '/^Fra:/d' | tee -a "$GITHUB_WORKSPACE/render.log"
+          kill $PP 2>/dev/null || true
           n=$(ls "$GITHUB_WORKSPACE"/frames/f*.png | wc -l)
           [ "$n" = "${{ needs.plan.outputs.total }}" ] || { echo "::error::$n frames, the video has ${{ needs.plan.outputs.total }}"; exit 1; }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
