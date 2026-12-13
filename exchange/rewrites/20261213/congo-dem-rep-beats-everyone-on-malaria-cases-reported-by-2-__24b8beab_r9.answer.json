@@ -1,0 +1,25 @@
+{
+  "title": "Malaria Remains Massive Even As Treatment And Life Expectancy Improve",
+  "hook": "Congo reports more malaria cases than Mozambique and Uganda combined.",
+  "closing": "Better treatment and longer lives have not erased malaria's overwhelming burden.",
+  "question": "Which health fight comes first?",
+  "segments": [
+    {
+      "topic": "Malaria Cases Reported",
+      "say": "Congo, Dem. Rep. reported 29,436,262 malaria cases. Its count exceeds Mozambique and Uganda combined."
+    },
+    {
+      "topic": "Tuberculosis Treatment Success",
+      "say": "Tuberculosis treatment succeeds in 88 percent of new cases. Health systems can improve even under severe disease pressure."
+    },
+    {
+      "topic": "Total Life Expectancy",
+      "say": "Life expectancy reached 73.5 years. Longer lives do not mean malaria's burden has disappeared."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r9",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:31:00Z"
+}
