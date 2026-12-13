@@ -1,0 +1,25 @@
+{
+  "title": "World Hunger Reversed As India Became The Largest Block",
+  "hook": "Hunger's long decline reversed, with India carrying the largest count.",
+  "closing": "Reversing India's setback would move the global hunger total more than anywhere else.",
+  "question": "What would restart the decline?",
+  "segments": [
+    {
+      "topic": "World Hunger Trend",
+      "say": "World hunger rose back to 685.6 million people. A long decline has clearly reversed."
+    },
+    {
+      "topic": "India Hunger Ranking",
+      "say": "India has 172.1 million undernourished people, the largest national count. Global progress now depends heavily on one country."
+    },
+    {
+      "topic": "India Hunger Trend",
+      "say": "India's count returned to 172.1 million. Its earlier improvement has stalled and begun slipping backward."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r13",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:28:00Z"
+}
