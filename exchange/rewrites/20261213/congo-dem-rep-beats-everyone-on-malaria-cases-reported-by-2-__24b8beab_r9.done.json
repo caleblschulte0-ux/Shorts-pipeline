@@ -1,0 +1,10 @@
+{
+ "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r9",
+ "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+ "settled": "2026-12-13T12:41:39Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg1 ('Tuberculosis Treatment Success') does not continue the story of the headline ('Malaria Remains Massive Even As Treatment And Life Expectancy Improve') — brain: Tuberculosis treatment success is unrelated to malaria's burden, so it doesn't support the headline claim.",
+  "still held by the gate: thesis: seg2 ('Total Life Expectancy') does not continue the story of the headline ('Malaria Remains Massive Even As Treatment And Life Expectancy Improve') — brain: Life expectancy improvement is relevant, but it does not logically follow from the previous TB treatment beat."
+ ]
+}
