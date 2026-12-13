@@ -155,6 +155,10 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK:"
  },
+ "https://www.reddit.com/r/MMA/comments/1yfk0q0/sean_strickland_via_x_the_fall_of_izzy_is_by": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/MMA/comments/1yfxu0p/ian_garry_calls_for_an_overhaul_of_mmas_scoring": {
   "n": 1,
   "why": "download failed"
@@ -168,8 +172,8 @@
   "why": "showrunner_block: showrunner BLOCK: This is a podcast-style talking-head prediction with no real moment. It contains a screen-share with an ad, letterboxed shot"
  },
  "https://www.reddit.com/r/MMA/comments/1yg5zry/mairon_santos_called_his_wife_after_his_ko_but": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: Over half the runtime is unrelated college football footage, and the interview itself is restreamed inside a TV-studio set, "
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview": {
   "n": 2,
@@ -200,7 +204,7 @@
   "why": "showrunner_block: showrunner BLOCK: This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are bur"
  },
  "https://www.reddit.com/r/MMA/comments/1yilk4p/arman_tsarukyan_got_back_surgery_last_week_and": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/MMA/comments/1yis10n/alex_pereira_vs_sergei_pavlovich_faceoff": {
@@ -567,25 +571,33 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1yeb3q8/highlight_16_years_ago_wade_finds_lebron_for_the": {
+  "n": 2,
+  "why": "too short: the post runs 14.1s (< 15s)"
+ },
  "https://www.reddit.com/r/nba/comments/1yec70h/make_those_damn_free_throws_damian_lillard_to": {
   "n": 2,
   "why": "too short: the post runs 10.0s (< 15s)"
  },
  "https://www.reddit.com/r/nba/comments/1yeece5/i_told_him_we_need_you_to_take_that_step_we_need": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A clean Murray presser crop, but the sampled frames never show the promised 'MVP-caliber' quote: it opens on filler plus an "
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: A real Murray interview with a clean line, padded with unrelated, letterboxed old game footage, and it ends on that b-roll i"
  },
  "https://www.reddit.com/r/nba/comments/1yefzvs/lebron_keeping_it_real_with_a_young_fan_i_wish_i": {
   "n": 2,
   "why": "too short: the post runs 8.7s (< 15s)"
  },
  "https://www.reddit.com/r/nba/comments/1yelnun/highlight_alperen_\u015feng\u00fcn_scores_the_and1_on_oso": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A reposted aftermath clip with another channel's garbled burned-in captions stacked on ours, and the shove the line promises"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: A re-upload of someone else's narrated edit with its own captions, which never clearly shows the shove and ends on crowd fac"
  },
  "https://www.reddit.com/r/nba/comments/1yelsly/highlight_amen_thompson_encourages_rockets_fan_to": {
   "n": 2,
   "why": "too short: the post runs 10.8s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yeot9g/alperen_\u015feng\u00fcn_jabari_smith_jr_tari_eason_amen": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nba/comments/1yf75xl/highlight_larry_bird_turns_70_today_the_celtics": {
   "n": 1,
@@ -860,8 +872,8 @@
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nfl/comments/1yi1ybt/highlight_scuffle_breaks_out_after_ivan_pace": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The bodyslam and the four-flag scuffle are shown clearly, but in the replay our caption is printed over the broadcast's Thur"
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nfl/comments/1yidzci/highlight_49ers_veterans_mike_evans_trent": {
   "n": 2,
@@ -1062,6 +1074,10 @@
  "https://www.reddit.com/r/soccer/comments/1yi4hsi/bbc_sports_response_to_emi_martinez_after_he": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yjbvx4/xabi_alonso_and_enzo_maresca_reaction_to_haalands": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
