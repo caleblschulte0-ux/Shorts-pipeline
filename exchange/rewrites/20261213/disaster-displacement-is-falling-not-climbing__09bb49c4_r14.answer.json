@@ -1,0 +1,29 @@
+{
+  "title": "Disaster Displacement Fell Worldwide While China Stayed The Largest Hotspot",
+  "hook": "Fewer people were displaced globally, but China still leads the map.",
+  "closing": "Falling totals hide concentrated hotspots where prevention could protect millions.",
+  "question": "Which hotspot needs attention first?",
+  "segments": [
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "Disasters caused 26,393,278 displacement cases worldwide. The total fell from its recent peak but remains massive."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China recorded 4,702,000 disaster displacement cases, the largest listed total. The burden clusters in a few hotspots."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China's count fell to 4,702,000. Even after a steep decline, it still leads."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "United States displacement fell to 202,000 cases. One national total improved far faster than the world total."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r14",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:31:00Z"
+}
