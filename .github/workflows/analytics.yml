@@ -1,0 +1,102 @@
+name: Analytics — every channel's snapshot, no production run needed
+
+# MEASUREMENT MUST NOT DEPEND ON A PERFECT PRODUCTION DAY (doctor
+# 2b0e2fafca9b, built 2026-12-13). Every analytics collector in this repo
+# was the last step of a PUBLISHING run: daily.yml fetched trending's only
+# when its orchestrator succeeded, explainer.yml fetches the explainer's only
+# when the posting job runs at all — and since the explainer's 2D format was
+# switched off (2026-12-03) that job stops at its gate while the 3D posts go
+# out through data3d_upload.yml, which fetches nothing. The explainer's
+# snapshot was ten days old on 2026-12-13 and nothing said so.
+#
+# So this is a collector and nothing else, on the third-analytics.yml
+# pattern: once a day it refreshes the trending and explainer snapshots
+# (state/analytics/, state/analytics_explainer/) from each channel's own
+# posted log and token, and commits them. It uploads nothing, judges nothing,
+# touches no posted log. The same-day refreshes inside daily.yml and
+# explainer.yml stay; this is the one that runs whether or not they did.
+# scripts/daily_alarm.py raises `analytics_stale_<channel>` when a channel's
+# snapshot is older than ANALYTICS_STALE_DAYS, and names this file as the fix.
+#
+# Third's collector is third-analytics.yml (its own token, its own dir).
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    # Evening UTC, after the day's publish slots and before the 23:15 retro
+    # builds its brief from these files. The clock (clock.yml) re-fires it
+    # if GitHub's cron does not.
+    - cron: '30 21 * * *'
+
+permissions:
+  contents: write   # commit state/analytics + state/analytics_explainer
+
+concurrency:
+  group: analytics
+  cancel-in-progress: false
+
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+
+      - name: Pre-flight — secrets
+        run: |
+          [ -z "${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}" ] && {
+            echo "::error::missing secret YOUTUBE_CLIENT_SECRETS_JSON"; exit 1; }
+          [ -z "${{ secrets.YOUTUBE_TOKEN_JSON }}" ] && {
+            echo "::error::missing secret YOUTUBE_TOKEN_JSON — the trending channel's token (mint it with setup_youtube.py)"; exit 1; }
+          [ -z "${{ secrets.YOUTUBE_TOKEN_JSON_EXPLAINER }}" ] && {
+            echo "::error::missing secret YOUTUBE_TOKEN_JSON_EXPLAINER — the explainer channel's token (mint it with setup_youtube.py signed into that account)"; exit 1; }
+          echo "secrets present"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+
+      - name: Install python deps
+        # Lean: analytics only needs the Google API client + auth libs.
+        run: pip install -q google-api-python-client google-auth google-auth-oauthlib
+
+      # Each channel's fetch is its own step so one dead token cannot cost
+      # the other channel its snapshot; the failure is an ANNOTATION, not a
+      # swallowed exit 0 (explainer.yml learned that the hard way).
+      - name: Fetch trending analytics
+        id: trending
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          python3 scripts/fetch_analytics.py --max-age-days 30 \
+            || { echo "::error title=analytics-fetch-failed::trending snapshot not refreshed (rc=$?)"; exit 1; }
+
+      - name: Fetch explainer analytics
+        id: explainer
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON_EXPLAINER: ${{ secrets.YOUTUBE_TOKEN_JSON_EXPLAINER }}
+        run: |
+          python3 scripts/fetch_analytics.py --channel explainer --max-age-days 60 \
+            || { echo "::error title=analytics-fetch-failed::explainer snapshot not refreshed (rc=$?)"; exit 1; }
+
+      - name: Commit analytics
+        run: |
+          bash scripts/ci_commit_state.sh \
+            "analytics: snapshots $(date -u +%Y-%m-%d) [skip ci]" \
+            state/analytics state/analytics_explainer
+
+      # A collector that fetched nothing has not collected. Red, after the
+      # commit, so whatever did refresh is already durable.
+      - name: Fail if either channel was not refreshed
+        if: steps.trending.outcome != 'success' || steps.explainer.outcome != 'success'
+        run: |
+          echo "::error::a channel's snapshot was not refreshed — trending=${{ steps.trending.outcome }} explainer=${{ steps.explainer.outcome }}"
+          exit 1

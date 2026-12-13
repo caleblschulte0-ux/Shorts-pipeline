@@ -1,6 +1,6 @@
 {
   "schema": "shorts-doctor-verdicts/v1",
-  "updated": "20261212",
+  "updated": "20261213",
   "verdicts": {
     "a5318d0404da": {
       "verdict": "done",
@@ -1018,26 +1018,37 @@
       ]
     },
     "e752c2bc148f": {
-      "verdict": "in_progress",
-      "date": "20261212",
-      "because": "Triage 2026-12-12, picked up. Verified worse than filed: 95 of the last 100 Phase A runs were workflow_run, nearly all from auto-merge runs GitHub reports as skipped (the draft PR claude/data3d-video2 pushing commits fired Phase A 38 times on 12-11/12); one of them wrote a bundle. Slice built here: the phase-a job is gated on github.event.workflow_run.conclusion == 'success' (daily.yml's own rule for Phase B), held by tests/test_phase_a_topology.py. NOT in this slice: a changed-path marker that skips a SUCCESSFUL code-only merge. Phase A exits clean on an existing frozen bundle, so such a run costs a short runner, not a rewrite; re-file that remainder as its own finding if those runs matter.",
+      "verdict": "done",
+      "date": "20261213",
+      "because": "Bookkeeping, triage 2026-12-13: the 12-12 pickup shipped the same morning in PR #831 (squash 30d8a17, merged 2026-12-12T05:49Z, title names the signature). The reconcile has not closed it yet, so ruling it done with the commit by hand; reconcile leaves a done ruling alone.",
       "history": [
         {
           "verdict": "later",
           "date": "20260823",
           "because": "Real and worth doing but smaller/lower-severity than e524811347c4 which is the same trigger-chain area and is being fixed in this run -- want to see how removing the direct daily.yml dispatch changes Phase A's actual rerun frequency before adding a conclusion/changed-files filter on top of it, to avoid two overlapping fixes in one PR. Verified the observation: exchange_phase_a.yml's workflow_run trigger has no conclusion check and no changed-path check. Revisit within 30 days; if e524811347c4's fix alone doesn't reduce redundant Phase A runs, build this."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261212",
+          "because": "Triage 2026-12-12, picked up. Verified worse than filed: 95 of the last 100 Phase A runs were workflow_run, nearly all from auto-merge runs GitHub reports as skipped (the draft PR claude/data3d-video2 pushing commits fired Phase A 38 times on 12-11/12); one of them wrote a bundle. Slice built here: the phase-a job is gated on github.event.workflow_run.conclusion == 'success' (daily.yml's own rule for Phase B), held by tests/test_phase_a_topology.py. NOT in this slice: a changed-path marker that skips a SUCCESSFUL code-only merge. Phase A exits clean on an existing frozen bundle, so such a run costs a short runner, not a rewrite; re-file that remainder as its own finding if those runs matter."
         }
-      ]
+      ],
+      "commit": "30d8a17c6b5cedeb012a2c576eacf0290d2acaa8"
     },
     "2b0e2fafca9b": {
-      "verdict": "doing",
-      "date": "20261212",
-      "because": "Triage 2026-12-12, re-ruled from later with fresh evidence. daily.yml still gates its analytics fetch on steps.run.outcome == 'success', and the situation is now worse than filed: trending is the captured sports channel (sports.yml / run_sports.py), which fetches no analytics at all; daily.yml's fetch only runs when ITS production succeeded with no preflight skip; state/analytics/latest.json was committed once in the last 30 days (12-11, by a finalizer commit, not the fetch step). The managing editor's trending read is a month stale by construction. Build: an independent trending analytics collector on the third-analytics.yml pattern (or a post-upload step in sports.yml) plus an analytics-freshness age in the evidence pack that alarms past its service level. No gate changes.",
+      "verdict": "in_progress",
+      "date": "20261213",
+      "because": "Triage 2026-12-13, picked up. The 12-12 ruling's premise did not survive a read of main's history: state/analytics/latest.json has been committed EVERY day for 30 days by daily.yml ('daily: <date> report + state'), and the snapshot holds the sports uploads through 12-12 \u2014 the 'committed once' reading came from a 50-commit shallow clone. What IS true: (1) the evidence pack's glob state/analytics_* skips state/analytics, so the managing editor has had NO trending analytics at all; (2) nothing measures snapshot age anywhere \u2014 the explainer's snapshot is 10 days old today (explainer.yml stops at its format_off gate job, and the 3D posts via data3d_upload.yml fetch nothing) and no alarm says so; (3) daily.yml's fetch is still conditioned on its own orchestrator succeeding, a run that uploads nothing on a captured channel. Building: analytics.yml, an independent daily collector for trending + explainer on the third-analytics.yml pattern; analytics_freshness (age per channel) in the evidence pack with trending included; an analytics_stale_<channel> alarm past ANALYTICS_STALE_DAYS; daily.yml's fetch decoupled from the orchestrator outcome. No gate changes.",
       "history": [
         {
           "verdict": "later",
           "date": "20260823",
           "because": "Legitimate strategy finding -- analytics collection gated on steps.run.outcome=='success' in daily.yml does leave the snapshot stale on any partial day, and trending has been missing 6/6 for a week per its own evidence. But the specific proposal (best-effort collection after any upload, or an independent scheduled workflow) needs a full session to design and test properly, not a same-day bolt-on, and per house rules the top doing item this run is the critical orchestration bug (e524811347c4) which may itself reduce partial-day frequency. Parking 30 days; revisit with fresh evidence.json numbers once the daily.yml fix has had a few days to change the partial-day rate."
+        },
+        {
+          "verdict": "doing",
+          "date": "20261212",
+          "because": "Triage 2026-12-12, re-ruled from later with fresh evidence. daily.yml still gates its analytics fetch on steps.run.outcome == 'success', and the situation is now worse than filed: trending is the captured sports channel (sports.yml / run_sports.py), which fetches no analytics at all; daily.yml's fetch only runs when ITS production succeeded with no preflight skip; state/analytics/latest.json was committed once in the last 30 days (12-11, by a finalizer commit, not the fetch step). The managing editor's trending read is a month stale by construction. Build: an independent trending analytics collector on the third-analytics.yml pattern (or a post-upload step in sports.yml) plus an analytics-freshness age in the evidence pack that alarms past its service level. No gate changes."
         }
       ]
     },

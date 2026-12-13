@@ -694,11 +694,20 @@ def evidence_pack() -> dict:
                     days[ts[:10]] = days.get(ts[:10], 0) + 1
             perf[cid] = {"posted_by_day_14d": dict(sorted(days.items())),
                          "total_posted": len(rows)}
-    for adir in sorted(ROOT.glob("state/analytics_*")):
+    # EVERY channel's snapshot, trending's included. `state/analytics_*`
+    # matches analytics_explainer and analytics_third and NOT the trending
+    # channel's own unsuffixed `state/analytics`, so for four months the
+    # desk ranked two channels and the managing editor argued trending's
+    # direction with no trending numbers (doctor 2b0e2fafca9b — filed as
+    # "the snapshot is frozen"; it was fresh every day and never read).
+    adirs = {d for d in ROOT.glob("state/analytics_*") if d.is_dir()}
+    adirs.add(ROOT / "state" / "analytics")
+    for adir in sorted(adirs):
         latest = _load(adir / "latest.json", None)
         vids = (latest or {}).get("videos") or []
         if not vids:
             continue
+        key = "analytics_trending" if adir.name == "analytics" else adir.name
         def _vph(v):
             # The producer (scripts/fetch_analytics.py) writes the
             # normalized metric as `views_per_hour`; `vph` was never its
@@ -713,12 +722,26 @@ def evidence_pack() -> dict:
                 return 0.0
         ranked = sorted((v for v in vids if isinstance(v, dict)),
                         key=_vph, reverse=True)
-        perf[adir.name] = {
+        perf[key] = {
             "videos": len(vids),
+            "fetched_at": latest.get("fetched_at"),
             "top_by_vph": [{"title": str(v.get("title", ""))[:70],
                             "vph": _vph(v), "views": v.get("views")}
                            for v in ranked[:5]],
             "full_data": f"state/{adir.name}/latest.json"}
+    # HOW OLD the numbers are, per enabled channel — the service level is
+    # the alarm's (`daily_alarm.ANALYTICS_STALE_DAYS`), so the desk and the
+    # alarm can never disagree on what "stale" means. A manager reading a
+    # ten-day-old leaderboard as today's is worse off than one with none.
+    if daily_alarm is not None:
+        try:
+            from shared import channel_registry as _reg
+            perf["analytics_freshness"] = {
+                cid: daily_alarm.analytics_age(cid, root=ROOT)
+                for cid in _reg.channel_ids()}
+        except Exception as exc:                         # noqa: BLE001
+            perf["analytics_freshness"] = {
+                "error": f"{type(exc).__name__}: {exc}"}
     retro_dirs = sorted(d.name for d in (ROOT / "retro").iterdir()
                         if d.is_dir() and d.name.isdigit()) \
         if (ROOT / "retro").is_dir() else []

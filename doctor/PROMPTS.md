@@ -96,8 +96,14 @@ channels — the standing overview role the operator does not want to hold
 personally. That means every day you also read the PERFORMANCE evidence:
 
   * evidence.json -> channel_performance: posting cadence per channel over
-    14 days, top videos by views-per-hour, and the paths to the full data
-    (state/analytics_*/latest.json, the last three retro/<date>/brief.json).
+    14 days, top videos by views-per-hour for EVERY channel (trending's is
+    `analytics_trending`, from state/analytics/latest.json; the others are
+    state/analytics_<channel>/latest.json), the paths to the full data and
+    the last three retro/<date>/brief.json — and `analytics_freshness`,
+    how old each channel's snapshot is. A snapshot past
+    `stale_after_days` is numbers that are no longer true: say so instead
+    of arguing direction from it (the morning alarm raises
+    `analytics_stale_<channel>` for the same fact).
   * The registry (config/channel_registry.json) is the current strategy:
     how many videos, which formats, what is retired.
 
