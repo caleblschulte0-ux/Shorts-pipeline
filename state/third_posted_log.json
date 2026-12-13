@@ -26884,13 +26884,86 @@
       "director_cut": true
     },
     "clip-20261213-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/ExcitedTubularMelonPraiseIt-2AA12gFagvu1g4qR",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/uGn70CFSbvA",
       "title": "Kaicenat: Robert Downey Jr Accidentally Ends Kai Cenat's Stream With One Click",
       "kind": "twitch_clip",
-      "ts": "2026-12-13T02:50:36.194210+00:00",
+      "ts": "2026-12-13T02:50:46.588279+00:00",
+      "uploaded_at": "2026-12-13T02:50:46.588313+00:00",
+      "publish_at": "2026-12-13T17:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261213-kaicenat-robert-downey-jr-accidentally-ends-kai--1c537d2a",
+        "tiktok": "queued for 2026-12-13T17:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/ExcitedTubularMelonPraiseIt-2AA12gFagvu1g4qR",
+      "streamer": "kaicenat",
+      "series": "chaos",
+      "hook": "RDJ ends Kai's stream \ud83d\ude02",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 85952,
+      "banger": 0.84,
+      "cut": {
+        "start": 0.0,
+        "end": 30.0
+      },
+      "director_cut": true
+    },
+    "rejected-blindingplainclipsdadchocolaterain-rtu9xnhh84gy30he": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/BlindingPlainClipsdadChocolateRain-rTu9XnHh84Gy30he",
+      "streamer": "kaicenat",
+      "title": "Wolverine uses his powers \ud83d\udc4f",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Movie scene on stream, tiny reaction)",
+      "ts": "2026-12-13T02:51:47.923480+00:00"
+    },
+    "rejected-relievedgeniuswombatphilosoraptor-5991quoipmfv2jjm": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/RelievedGeniusWombatPhilosoraptor-5991quoIPMfv2jJm",
+      "streamer": "kaicenat",
+      "title": "Peak X-Men Dialogue \ud83d\udd25",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Movie scene watched, streamer barely vis)",
+      "ts": "2026-12-13T02:52:34.429226+00:00"
+    },
+    "rejected-goodsullenhorseradishbigbrother-1j2kq2_uqxloccfs": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/GoodSullenHorseradishBigBrother-1J2KQ2_uQXlOCCFS",
+      "streamer": "jynxzi",
+      "title": "pfft",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Replay of wallhack cheating, insider gam)",
+      "ts": "2026-12-13T02:53:23.430905+00:00"
+    },
+    "rejected-refinedenjoyablewaspopieop-me12cru8r2c6bqtm": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/RefinedEnjoyableWaspOpieOP-mE12CRu8R2C6bqtm",
+      "streamer": "jynxzi",
+      "title": "nevr meet your heros",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (streamer talking, no visible event)",
+      "ts": "2026-12-13T02:54:37.868151+00:00"
+    },
+    "rejected-pleasantspinelesstrollklappa-38x4woqdeodkwbwq": {
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/PleasantSpinelessTrollKlappa-38x4woqdEODKWBWQ",
+      "streamer": "ishowspeed",
+      "title": "Ishowspeed Says \"I Can Help You\" As The Station Gets Attacked",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is only a thin 16:9 strip, about a third of the canvas height. The rest is blurred padding, so the ren; vision: The footage is very dark, and the subject (a man behind jail bars) is small and murky at phone size.; vision: The streamer facecam and stream HUD are tiny, and th",
+      "ts": "2026-12-13T02:58:30.094057+00:00"
+    },
+    "clip-20261213-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/brucedropemoff/clip/SeductiveFilthyLyrebirdPupper-lZ0ZwGjRIEIZTKk0",
+      "story_key": null,
+      "streamer": "brucedropemoff",
+      "title": "Brucedropemoff Loses It On The Ebike Kids",
+      "kind": "twitch_clip",
+      "ts": "2026-12-13T03:43:58.781527+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
