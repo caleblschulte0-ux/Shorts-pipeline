@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r19",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:18:36.317Z",
+  "title": "Education Enrollment And Literacy Expanded Across Every Level",
+  "hook": "School now starts earlier, lasts longer and ends with near-universal literacy.",
+  "closing": "Wider education changes who gets skills and opportunity.",
+  "question": "Which level changed most?",
+  "segments": [
+    {
+      "topic": "Primary Education",
+      "say": "Primary enrollment reached 780,852,608. The first education rung is now far wider."
+    },
+    {
+      "topic": "Secondary Education",
+      "say": "India has 133,156,038 secondary students. One country carries an enormous share of this education level."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent. College-level education moved from rare toward mainstream."
+    },
+    {
+      "topic": "Youth Literacy Rate",
+      "say": "Youth literacy reached 93.1 percent. Reading and writing are now close to universal among young people."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent. School now begins before first grade for most children."
+    }
+  ]
+}
