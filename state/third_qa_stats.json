@@ -3,205 +3,6 @@
     {
       "date": "20261204",
       "dry_run": false,
-      "ts": "2026-12-04T12:48:04+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 10,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 144,
-        "with_retention": 94,
-        "with_curve": 14,
-        "fetched_at": "2026-12-04T09:03:07.834859+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:plaqueboymax": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tpain": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:connoreatspants": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:brucedropemoff": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nymn": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:shylily": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261204-1",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: frozen video at 20.9s; render_qa: freeze: 3.4s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is only a thin strip, roughly 30-35% of the 9:16 canvas, with large b",
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "names Fuslie, callout drama",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "CS2 round, long sandstorm, little drama",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ludwig Reacts As Fuslie Gets A Warning: Watch Out"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "frozen video at 20.9s",
-                "render_qa: freeze: 3.4s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is only a thin strip, roughly 30-35% of the 9:16 canvas, with large blurred padding above and below. I",
-                "Frames at 10-23s show a nearly empty tan smoke or sand screen with no visible action or people. The clip sits on dead fo",
-                "The streamer facecam is a tiny corner inset and the game action is small, so the subject is hard to read on a phone.",
-                "Nothing in the frames shows Fuslie or the 'watch out' moment that the title and hook promise."
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "render_qa: freeze: 2.4s of frozen frames (>= 2s) \u2014 stalled render or dead source",
-                "vision: The composite looks broken. The facecam strip is narrower than the canvas, and the gameplay panel has a stepped, L-shape",
-                "vision: From about 10s to 23s the gameplay is a blank sandy wall or smoke. There is no visible action for roughly a quarter of t",
-                "vision: The gameplay is small and blurry-edged, and the HUD is tiny. The 'watch out' moment is hard to read on a phone.",
-                "vision: At 47.6s the facecam subject is cropped and ducked out of frame, so the person is mostly missing."
-              ]
-            }
-          },
-          "took_s": 358.7
-        },
-        {
-          "slug": "clip-20261204-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261204-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261204",
-      "dry_run": false,
       "ts": "2026-12-04T19:49:29+00:00",
       "feedback": {
         "snapshot": true,
@@ -6295,6 +6096,428 @@
           "slug": "clip-20261212-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261213",
+      "dry_run": false,
+      "ts": "2026-12-13T03:52:33+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 163,
+        "with_retention": 104,
+        "with_curve": 11,
+        "fetched_at": "2026-12-13T00:25:07.870305+00:00"
+      },
+      "brain": {
+        "ok": 47,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261213-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.84,
+              "why": "RDJ ends Kai's stream, huge searched nam",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "RDJ ends stream, famous, visible",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Kaicenat: Robert Downey Jr Accidentally Ends Kai Cenat's Stream With One Click"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.75,
+              "problems": [
+                "RDJ is small in the wide stream panel, though still readable",
+                "The bottom third is blurred padding that holds only the hook caption"
+              ]
+            }
+          },
+          "took_s": 186.4
+        },
+        {
+          "slug": "clip-20261213-2",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Replay of wallhack cheating, insider gam)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.45,
+              "why": "vague title, searched streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "Replay of wallhack cheating, insider gam",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 49.0
+        },
+        {
+          "slug": "clip-20261213-3",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is only a thin 16:9 strip, about a third of the canvas height. The rest is blurred padding, so the ren; vision: The footage is very dark, and the subject (a man behind jail b",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "Vague title, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.6,
+              "why": "Speed horror-game panic, searchable name",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ishowspeed Says \"I Can Help You\" As The Station Gets Attacked"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is only a thin 16:9 strip, about a third of the canvas height. The rest is blurred padding, so the ren",
+                "The footage is very dark, and the subject (a man behind jail bars) is small and murky at phone size.",
+                "The streamer facecam and stream HUD are tiny, and the on-screen captions are small and hard to read."
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: First ~5s are almost entirely black with only the small facecam visible, so the opening has no clear subject or action",
+                "vision: At 15.1s the sharp picture shrinks to a thin strip with the subject tiny and lost, which breaks framing consistency",
+                "vision: Speech captions are clipped at the right edge (\"the\", \"Ar\", \"U\" cut off) in several frames",
+                "vision: Most of the game footage is very dark, with the character a silhouette, so it is hard to read on a phone",
+                "vision: The facecam overlay covers a large part of the game picture, and the hook text sits over the lower picture"
+              ]
+            }
+          },
+          "took_s": 232.2
+        },
+        {
+          "slug": "clip-20261213-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "cameras",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 150,
+                "refused_shown": 12,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's Marvel stream: Kevin Feige pulls up, then Robert Downey Jr. takes over his keyboard and accidentally ends th",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Lacy's Lamborghini saga: he flashes the keys, loses the car, then his loud car has Marlon in disbelief.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA 6 marathon night: he hits suggestive scenes in-game and ends up banned.",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat and Rakai: Kai shuts down Rakai's Halloween party invite, then shows restraint around him.",
+                    "shape": "multi_stream",
+                    "n": 5
+                  }
+                ],
+                "vod_arcs": 345,
+                "moments": 40,
+                "candidates": 545,
+                "pool": 2955,
+                "pool_with_vod": 2060,
+                "arc_sizes": [
+                  3,
+                  4,
+                  4,
+                  2,
+                  4,
+                  3,
+                  4,
+                  2,
+                  2,
+                  4
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:kaicenat/kaicenat-cenat-downey-2026w50",
+                  "outcome": "narrative_failed",
+                  "why": "scores [64, 58, 62] after 2 revision(s) \u2014 @2s other: The overlay 'Marvel Studios president Kevin Feige is ' stops mid-sentence. Finish it, for example 'Marvel Studios president Kevin Feige is Kai's first guest', or remove it.; @30s missing_context: The viewer never sees or hears what the guest click"
+                },
+                {
+                  "cluster": "ohnepixel@vod2932275268",
+                  "outcome": "already_refused",
+                  "why": "2026-11-19: director judged: not a story \u2014 The only change in these clips is ohnePixel spending his in-game money on a lap dance until he has about 300 left, and the footag"
+                },
+                {
+                  "cluster": "scout:lacy/lacy-asks-driv-2026w44",
+                  "outcome": "not_a_story",
+                  "why": "director judged: not a story \u2014 The footage supports only part of the scout's pitch. The 'keys' clip was never supplied, so only two clips remain. Clip 1 (Oct 19) shows a stranger filming Lacy in a blue 2005 Honda and asking where h"
+                },
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 76, 76] after 2 revision(s) \u2014 @36s missing_context: Jason is never introduced. Extend the 'Speed asks where Jason is' text to say who Jason is (his friend or crew member), or cut the 'Jason, where you at?' line.; @49s confusing: 'What was that?' and 'a monkey' have no visible or stated l"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "Vague title, unknown event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 truck hits e-bikes, visible",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Brucedropemoff Loses It On The Ebike Kids"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.65,
+              "problems": [
+                "The hook card sits over the lower part of the truck in several frames, but it doesn't cover the main action.",
+                "The footage is a dark, third-person game view with no person on screen, so the e-bike kids are tiny in most frames."
+              ]
+            }
+          },
+          "took_s": 120.0
+        },
+        {
+          "slug": "clip-20261213-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height. The rest is blurred padding, well short of the ro; vision: The crop is very tight on skin and body parts at 5.2s, 8.8s, 1",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261213-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, statue event unclear",
+              "blind": false
+            },
+            "content": {
+              "score": 0.45,
+              "why": "Vague innuendo reaction, little visible ",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Carmen Can't Believe What She Just Saw \"On The Statue\" \ud83d\ude33"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about a third of the canvas height. The rest is blurred padding, well short of the ro",
+                "The crop is very tight on skin and body parts at 5.2s, 8.8s, 12.2s and 33.2s. No clear subject or face is readable, and ",
+                "The source is a sexually suggestive scene (intimate or nude content). It risks age-restriction or a policy strike and do",
+                "The streamer's face-cam overlay sits in the top-left of the sharp region in every frame, covering part of the action.",
+                "The ending (36.8s and 40.2s) is an unrelated skyline shot, so the clip has no clear payoff and the reaction is never sho"
+              ]
+            },
+            "first_render": {
+              "reframe": "facecam_gameplay",
+              "layout": "facecam_gameplay",
+              "problems": [
+                "vision: The game footage looks like a sex scene. Frames at 1.8s, 15.8s and 19.2s show a bare back and shoulders and a couple emb",
+                "vision: Much of the gameplay strip is dark, extreme close-ups of skin or hair (5.2s, 8.8s, 12.2s, 26.2s, 29.8s, 33.2s). The acti",
+                "vision: The streamer's facecam appears twice, as the large top crop and as the small inset in the gameplay strip. This is redund",
+                "vision: The sharp picture is split into two thin strips and the bottom third is nearly empty, so the subject looks small."
+              ]
+            }
+          },
+          "took_s": 245.8
+        },
+        {
+          "slug": "clip-20261213-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "Vague title, no snippet; Ludwig searchab",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA 6 pool-parachute stunt, unclear payo",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Ludwig Counts It Anyway And Says He's Being A Genius Here"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "Sharp picture is a fairly thin strip (about a third of the canvas height) with a small streamer facecam and stream HUD i",
+                "Hook caption sits on the blurred padding above the picture and does not cover the action"
+              ]
+            }
+          },
+          "took_s": 120.3
         }
       ]
     }

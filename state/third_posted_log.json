@@ -27012,14 +27012,32 @@
       "ts": "2026-12-13T03:50:00.931201+00:00"
     },
     "clip-20261213-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
-      "story_key": null,
-      "streamer": "ludwig",
+      "url": "https://youtube.com/shorts/UMGCUfLqz4E",
       "title": "Ludwig Counts It Anyway And Says He's Being A Genius Here",
       "kind": "twitch_clip",
-      "ts": "2026-12-13T03:52:22.715405+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-13T03:52:33.193438+00:00",
+      "uploaded_at": "2026-12-13T03:52:33.193454+00:00",
+      "publish_at": "2026-12-14T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261213-ludwig-counts-it-anyway-and-says-he-s-being-a-ge-114624bc",
+        "tiktok": "queued for 2026-12-14T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
+      "streamer": "ludwig",
+      "series": "chaos",
+      "hook": "Ludwig counts it anyway \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1752,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 19.99
+      },
+      "director_cut": true
     }
   }
 }
