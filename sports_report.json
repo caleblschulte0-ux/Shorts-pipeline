@@ -1,8 +1,612 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "format": "sports_moment",
  "want": 6,
  "dry_run": false,
- "slots": [],
- "already_today": 6
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Taylor Jenkins",
+   "why": "A coach wears a jersey for a lost friend and says what Brandon Clarke meant to him.",
+   "post_title": "Taylor Jenkins honors Brandon Clarke: \"I'm wearing this jersey for a special person that is sorely missed. BC meant a lot to me.\"",
+   "upvotes": 1042,
+   "url": "https://streamable.com/np8k4l",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjfllm/taylor_jenkins_honors_brandon_clarke_im_wearing",
+   "title": "Taylor Jenkins Wears Brandon Clarke's Jersey And Breaks Down Why It Hurts So Much",
+   "hook": "Taylor Jenkins honors Brandon Clarke \ud83e\udd40",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Brandon Clarke@14.77"
+    ],
+    "cut_in_s": 2.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/dUOoML1ZrZU",
+   "ok": true,
+   "publish_at": "2026-12-13T14:00:00Z",
+   "seconds": 555,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261213-taylor-jenkins-wears-brandon-clarke-s-jersey-and-e1782b95",
+    "tiktok": "queued for 2026-12-13T14:00:00Z"
+   }
+  },
+  {
+   "sub": "baseball",
+   "who": "Mike Piazza",
+   "why": "Ted Williams watches a teenage Piazza take batting practice, years before he became a star.",
+   "post_title": "Ted Williams watching Mike Piazza take batting practice as a teenager",
+   "upvotes": 2549,
+   "url": "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting",
+   "title": "Ted Williams Tells Teen Mike Piazza He Hits Harder Than He Did",
+   "hook": "Ted Williams is blown away by teen Piazza \ud83e\udd79",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.67,
+       "reason": "the framer: Blurry motion shot with no clear face: a blue sleeve at left and a large brown blur across the middle, so the frame is left uncropped. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 5.67,
+       "t1": 9.37,
+       "reason": "the framer: The man in the tan jacket and light blue polo is talking. His face is in columns 5-6 and his torso in 5-7. The man in the hat is further left.",
+       "crop": [
+        270,
+        480,
+        368,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.37,
+       "t1": 11.67,
+       "reason": "the framer: The man in the tan jacket and blue shirt is the focus. His face is in columns 5-6, his body in 4-7, and he is looking toward the man in the hat.",
+       "crop": [
+        270,
+        480,
+        290,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.67,
+       "t1": 16.17,
+       "reason": "the framer: Two men face each other: the man in the hat is in columns 2-4 and the tan-jacket man's face is in columns 7-8. They are too far apart for a tall crop, so the shot is shown whole. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.091,
+       0.528
+      ],
+      [
+       0.115,
+       0.607
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The hook is strong (Williams saying the kid hits better than he did at 15), but the crop loses the batter and ends on half a face over a curtain, so the swing that's promised never clearly lands."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The hook with Ted Williams lands, but after 7s the crop zooms into blurry netting, walls and shoulders. We never clearly see Piazza hit or Williams deliver the praise, and it ends on a smear."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 75"
+  },
+  {
+   "sub": "soccer",
+   "who": "Christian Eriksen",
+   "why": "Denmark's tribute marks his retirement and the comeback that made him a hero.",
+   "post_title": "Christian Eriksen \u2013 selected highlights for Denmark (posted yesterday by the Danish FA in honour of his retirement)",
+   "upvotes": 978,
+   "url": "https://www.reddit.com/r/soccer/comments/1yhuuwi/christian_eriksen_selected_highlights_for_denmark/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yhuuwi/christian_eriksen_selected_highlights_for_denmark",
+   "skipped": "not English (English p=0.10, 45% English words)"
+  },
+  {
+   "sub": "nba",
+   "who": "Baylor Scheierman",
+   "why": "He jokes in an interview about how the NBA treats him, and it is funny and candid.",
+   "post_title": "Baylor Scheierman jokes about his defense last night: \u201cObviously being a white male in the NBA they\u2019re going to come at me.\u201d",
+   "upvotes": 2703,
+   "url": "https://streamable.com/mef0vu",
+   "topic": "https://www.reddit.com/r/nba/comments/1yj3aij/baylor_scheierman_jokes_about_his_defense_last",
+   "title": "Baylor Scheierman Jokes Why Defenders Keep Coming At Him After His Big Game",
+   "hook": "Baylor jokes about why they target him \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@4.55"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.705,
+      0.777,
+      0.572,
+      0.625,
+      0.827
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Baylor Scheierman@1.19",
+     "NBA players guarding Baylor Scheierman@4.51"
+    ],
+    "cut_in_s": 5.52,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Ron Harper Jr.",
+   "why": "He barks at Scheierman after a steal on his brother, and the trash talk is live.",
+   "post_title": "[Highlight] Ron Harper Jr. starts barking at Baylor Scheierman after Scheierman steals the ball from Harper's brother, Dylan, and hustles to force a jump ball, which Baylor won (with a replay).",
+   "upvotes": 138,
+   "url": "https://streamable.com/rhqnj3",
+   "topic": "https://www.reddit.com/r/nba/comments/1yiwkp7/highlight_ron_harper_jr_starts_barking_at_baylor",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Steve Nash",
+   "why": "A near-halfcourt shot sends a Spurs fan to Paris, and the reaction is wild.",
+   "post_title": "Steve Nash just hit a near halfcourt shot to send a Spurs fan to Paris to watch San Antonio on Jan. 14.",
+   "upvotes": 13641,
+   "url": "https://streamable.com/hhd9bv",
+   "topic": "https://www.reddit.com/r/nba/comments/1yirbs0/steve_nash_just_hit_a_near_halfcourt_shot_to_send",
+   "title": "Steve Nash Hits A Near Halfcourt Shot And A Spurs Fan Is Going To Paris",
+   "hook": "Nash's shot sends a fan to Paris \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@6.3",
+     "hype@3.0(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 20.95,
+       "reason": "the framer: Nash in the white shirt with his arm raised after the shot (cols 5-6), the hoop and shot clock above him (col 5), and the ball on the floor (col 3-4).",
+       "crop": [
+        404,
+        720,
+        502,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/_uyeXWWNQwI",
+   "ok": true,
+   "publish_at": "2026-12-13T16:30:00Z",
+   "seconds": 184,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261213-steve-nash-hits-a-near-halfcourt-shot-and-a-spur-1b6b6d49",
+    "tiktok": "queued for 2026-12-13T16:30:00Z"
+   }
+  },
+  {
+   "sub": "MMA",
+   "who": "Alex Pereira",
+   "why": "A tense faceoff with Sergei Pavlovich, with a star presence and no words needed.",
+   "post_title": "Alex Pereira vs Sergei Pavlovich Faceoff",
+   "upvotes": 532,
+   "url": "https://streamable.com/m0g7cm",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yis10n/alex_pereira_vs_sergei_pavlovich_faceoff",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "MMA",
+   "who": "Arman Tsarukyan",
+   "why": "He shows Joe Rogan the full video of his back surgery and says it changed his life, a candid personal moment on a big podcast.",
+   "post_title": "Arman Tsarukyan got back surgery last week and says it has been life changing He showed Joe Rogan the full video of his surgery \"I couldn't even believe I can wake up in the morning with no pain. I do",
+   "upvotes": 431,
+   "url": "https://x.com/ChampRDS/status/2131471473307226156?a=ViHH1fBi-t-YjehvnCk&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yilk4p/arman_tsarukyan_got_back_surgery_last_week_and",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "MMA",
+   "who": "Dana White",
+   "why": "Dana White rants about a fighter not wanting to fight Carlos Ulberg, spicy talk about named fighters.",
+   "post_title": "Dana White on Navajo Stirling not wanting to fight Carlos Ulberg: \u201cIt hasn't happened in a very long time. We went through an era that drove me nuts. The fight isn\u2019t personal. Where do you want to sit",
+   "upvotes": 72,
+   "url": "https://www.youtube.com/shorts/th8AEFoGDaM",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yhw6zl/dana_white_on_navajo_stirling_not_wanting_to",
+   "title": "Dana White Says Title Fight Isn't Personal After Champ Ducks Contender",
+   "hook": "Dana White on champ dodging contender",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Navajo Stirling@2.86",
+     "Carlos Ulberg@6.72",
+     "UFC champions refusing to fight@10.9",
+     "UFC title fight@21.32"
+    ],
+    "cut_in_s": 11.56,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Dricus du Plessis",
+   "why": "He explains why he's moving up to 205 and never going back down, candid talk about a title shot.",
+   "post_title": "Dricus du Plessis: \"When I go up to 205, I'm not going back down.\" \"We were offered to go to 205 and then get the belt, or get the opportunity for the belt, and then go back to middleweight. And we de",
+   "upvotes": 237,
+   "url": "https://streamable.com/xw2lc0",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yicomd/dricus_du_plessis_when_i_go_up_to_205_im_not",
+   "title": "Dricus du Plessis Says He's Never Going Back Down After Moving To 205",
+   "hook": "Dricus won't go back to middleweight",
+   "ledger": {
+    "moves": [
+     "zoom@9.8"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.487,
+      0.487,
+      0.395,
+      0.486,
+      0.396
+     ],
+     "n_subjects": 4,
+     "face_bands": [
+      [
+       0.0,
+       0.246
+      ],
+      [
+       0.501,
+       0.694
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Dricus du Plessis@2.32",
+     "Light heavyweight 205 UFC division@7.3"
+    ],
+    "cut_in_s": 9.18,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are burned in, and our line is stacked on top of their captions.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are burned in, and our line is stacked on top of their captions."
+  },
+  {
+   "sub": "nfl",
+   "who": "John Elway",
+   "why": "Elway tells a story about practicing for the 49ers Super Bowl and the scout team tearing up the defense, with the football history to show after.",
+   "post_title": "[Highlight] John Elway: \"We're down practicing in Tulane [for the 49ers SB]. The scout team is tearing them up throwing these posts. One of the first reads in the West Coast offense was always a built",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nfl/comments/1yiq5ce/highlight_john_elway_were_down_practicing_in/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yiq5ce/highlight_john_elway_were_down_practicing_in",
+   "title": "John Elway Reveals Why The 49ers Super Bowl Loss Went So Wrong",
+   "hook": "Elway on his worst Super Bowl loss",
+   "ledger": {
+    "moves": [
+     "zoom@49.33"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Super Bowl XXIV Denver Broncos 49ers@1.32",
+     "Jerry Rice John Taylor@21.81",
+     "West Coast offense@33.87"
+    ],
+    "cut_in_s": 25.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a re-upload of another creator's Elway edit, with their banner, captions and watermark still burned in. It opens on the host instead of Elway and stops before the story lands.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a re-upload of another creator's Elway edit, with their banner, captions and watermark still burned in. It opens on the host instead of Elway and stops before the story lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "Kellen Moore",
+   "why": "A head coach addresses his earlier comments about working out QB Jalen Kitna, a candid press answer about a named player.",
+   "post_title": "[Highlight] HC Kellen Moore addresses his previous comments working out QB Jalen Kitna.",
+   "upvotes": 323,
+   "url": "https://www.reddit.com/r/nfl/comments/1yjd2di/highlight_hc_kellen_moore_addresses_his_previous/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yjd2di/highlight_hc_kellen_moore_addresses_his_previous",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CFB",
+   "who": "Rob Ezell",
+   "why": "A coach behind one of the best clips in college football, so a person moment and not just a play.",
+   "post_title": "[Purvis] Rob Ezell, Wake Forest\u2019s likely new head coach for the CFP, is responsible for one of the best clips in college football",
+   "upvotes": 347,
+   "url": "https://x.com/cole_purvis/status/2131437687550988649?a=eKw8cHpRa4HBbkvneeg&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1yj8gwp/purvis_rob_ezell_wake_forests_likely_new_head",
+   "title": "Rob Ezell's Speech Takes A Turn Nobody Saw Coming \ud83d\udc80",
+   "hook": "Rob Ezell's speech goes off the rails \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "whoa@30.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "facecam_gameplay",
+     "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible",
+     "shots": [
+      {
+       "mode": "stacked",
+       "reason": "small locked facecam + screen content \u2014 stacked layout keeps the full-width action AND the reaction visible"
+      }
+     ],
+     "subtitle_spans": [
+      0.439,
+      0.157,
+      0.482,
+      0.468,
+      0.315
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.292
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Wake Forest football practice@9.7",
+     "ducks on a lake@29.16"
+    ],
+    "cut_in_s": 9.36,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, and the 'off the rails' moment never clearly lands.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, and the 'off the rails' moment never clearly lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "Bill Belichick",
+   "why": "Belichick and Saban, two future legends, on the same Browns staff stopping the Cowboys at the goal line.",
+   "post_title": "[Highlight] 1994: The Cleveland Browns, with Bill Belichick as HC and Nick Saban as DC, stop the Dallas Cowboys at the goalline to win.",
+   "upvotes": 67,
+   "url": "https://youtu.be/sbhtOX8UT0I?si=71AChufbev30h4bw",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yj35om/highlight_1994_the_cleveland_browns_with_bill",
+   "title": "Bill Belichick And Saban's Browns Stop The Cowboys On The One-Yard Line To Win It",
+   "hook": "Browns stop Cowboys at the goal line",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.6,
+       "reason": "the framer: Cowboys #29's face (cols 3-4) and the Browns player's helmeted face (cols 6-8) are about six columns apart. A tight crop would drop one of them. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 0.6,
+       "t1": 6.93,
+       "reason": "the framer: A player in a #93 jersey is crouched or down in cols 2-7. The head is at cols 2-4 and the numbers run through col 7. Cols 2-6 keep the head and most of the body.",
+       "crop": [
+        270,
+        360,
+        78,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.93,
+       "t1": 7.53,
+       "reason": "the framer: A blurry, dark transition frame with no clear subject. The light streak runs across cols 4-8, so this is a loose guess at the middle.",
+       "crop": [
+        270,
+        360,
+        172,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.53,
+       "t1": 8.37,
+       "reason": "the framer: A motion-blurred frame with bright lights at cols 5-7 and a dark body mass in the centre. There is no clear subject, so this is a loose centre crop.",
+       "crop": [
+        270,
+        360,
+        124,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.37,
+       "t1": 9.97,
+       "reason": "the framer: The frame is rotated. The player and helmet are at the bottom left (cols 0-5) and the crowd and goalpost are at cols 3-5. Cols 6-9 are empty green turf. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 9.97,
+       "t1": 22.13,
+       "reason": "the framer: The Browns helmeted face (cols 2-4) and the Cowboys #94 face (cols 6-8) are facing each other about five columns apart. A crop would lose one of them. \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        202,
+        360,
+        196,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.0,
+       0.534
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The title promises a goal-line stand that never appears; it's 22 seconds of blurry postgame aftermath ending on a bad crop of a Cowboys player.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The title promises a goal-line stand that never appears; it's 22 seconds of blurry postgame aftermath ending on a bad crop of a Cowboys player."
+  }
+ ],
+ "already_today": 0,
+ "pool": 185,
+ "already_posted": 3,
+ "refused_before": 5,
+ "shipped": 2
 }

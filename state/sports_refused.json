@@ -55,6 +55,10 @@
   "n": 2,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CFB/comments/1yj8gwp/purvis_rob_ezell_wake_forests_likely_new_head": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, a"
+ },
  "https://www.reddit.com/r/CollegeBasketball/comments/1xse798/a_guy_is_sleeping_in_the_rafters_near_the_end_of": {
   "n": 2,
   "why": "too short: the post runs 11.3s (< 15s)"
@@ -178,6 +182,22 @@
  "https://www.reddit.com/r/MMA/comments/1yho9uz/dricus_du_plessis_says_even_a_10fight_losing": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: The cut ends on 'ONE OF THE' under a pasted photo card, so the promised '10-fight losing streak' line is never heard, and th"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yhw6zl/dana_white_on_navajo_stirling_not_wanting_to": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yicomd/dricus_du_plessis_when_i_go_up_to_205_im_not": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are bur"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yilk4p/arman_tsarukyan_got_back_surgery_last_week_and": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yis10n/alex_pereira_vs_sergei_pavlovich_faceoff": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -567,9 +587,17 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The jab never lands: the cut ends mid-sentence at 'BUT FOR' before the analytics line, and the b-roll is from a Bucks-OKC ga"
  },
+ "https://www.reddit.com/r/nba/comments/1yiwkp7/highlight_ron_harper_jr_starts_barking_at_baylor": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
  "https://www.reddit.com/r/nba/comments/1yiww4k/paul_george_after_winning_the_2026_nba_cup_i": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: A touching presser moment, but it is played as a stacked duplicate whose bottom panel cuts Paul George in half, and it is pa"
+ },
+ "https://www.reddit.com/r/nba/comments/1yj3aij/baylor_scheierman_jokes_about_his_defense_last": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -803,6 +831,18 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yiq5ce/highlight_john_elway_were_down_practicing_in": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This is a re-upload of another creator's Elway edit, with their banner, captions and watermark still burned in. It opens on "
+ },
+ "https://www.reddit.com/r/nfl/comments/1yj35om/highlight_1994_the_cleveland_browns_with_bill": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The title promises a goal-line stand that never appears; it's 22 seconds of blurry postgame aftermath ending on a bad crop o"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yjd2di/highlight_hc_kellen_moore_addresses_his_previous": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/soccer/comments/1xujafu/alternate_angles_of_arda_g\u00fclers_stunning_freekick": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -970,6 +1010,10 @@
  "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game": {
   "n": 2,
   "why": "not English (English p=0.20, 25% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yhuuwi/christian_eriksen_selected_highlights_for_denmark": {
+  "n": 2,
+  "why": "not English (English p=0.10, 45% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1yi4hsi/bbc_sports_response_to_emi_martinez_after_he": {
   "n": 2,
