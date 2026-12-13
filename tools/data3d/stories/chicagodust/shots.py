@@ -555,8 +555,10 @@ def shot3():
     tr = FXV.car("old truck", tuple(W(-0.5, 5.8, -0.15)), yaw=yc + 1.2, kind="pickup", col="#3A4A3A", lights=False, seed=21, dirt=1.0)
     # the windmill in the yard spins flat out in the gale until the roller takes it
     gm = steel("windmill galvanised", "#8C9094"); TH = 5.5
-    GRIP = (0.55, 0.62, 0.12)
-    hp = s.hand_point("R", GRIP, 0.06); base = W(5.2, 10.5, 0)
+    GRIP = (0.5, 0.78, 0.12)
+    s.act([(0.02, "step", his_step(s, 0.02, 0.18), 0.8)])     # he staggers forward to the gate post as the wind rises
+    TG = 0.3
+    hp = s.hand_point("R", GRIP, TG); base = W(5.2, 10.5, 0)
     for sx in (-1, 1):
         for sy in (-1, 1):
             K.cyl(f"windmill leg {sx} {sy}", tuple(base + rt * (0.45 * sx) + fh * (0.45 * sy) + Vector((0, 0, TH / 2))), 0.03, TH, gm, v=8)
@@ -577,7 +579,7 @@ def shot3():
     # the year, on the farm's own sign by the gate
     # the farm's gate sign, its post right at his hand: he hangs on to it as the roller comes
     sgn = _mat("sign board cream", "#D8CCAA", rough=0.85)
-    pp = Vector((hp.x, hp.y, 0)) + fh * 0.05
+    pp = Vector((hp.x, hp.y, 0)) + fh * 0.085 + rt * 0.02
     K.cyl("farm sign post", (pp.x, pp.y, 0.65), 0.04, 1.3, wood, v=10)
     bc = pp + rt * 0.55 + fh * 0.02
     bd = K.box("farm sign board", (bc.x, bc.y, 1.0), (0.95, 0.05, 0.4), sgn, bev=0.01); bd.rotation_euler = (0, 0, yc)
@@ -585,7 +587,7 @@ def shot3():
     q = bc - fh * 0.03; K.text("farm sign 1934", "1934", (q.x, q.y, 1.0), 0.32, (math.pi / 2, 0, yc), _mat("sign paint black", "#1A1612", rough=0.7), extrude=0.004)
     grip = _E("windmill grip", loc=tuple(hp))
     s.act([(0.02, "look", W(0.0, 60.0, 20.0)), (0.04, "face", "alarmed")])
-    s.handle(grip, [(0.06, GRIP), (1.0, GRIP)], side="R", back=None, both=False)
+    s.handle(grip, [(TG, GRIP), (1.0, GRIP)], side="R", back=None, both=False, lead=0.45)
     for k, (x, y, tt) in enumerate(((-3.0, 6.0, 0.55), (2.0, 3.0, 0.7), (0.5, 1.0, 0.84))):
         s.dust(W(x, y, 0.1), tt, w=3.0, h=1.4, dur=1.8, col=DUST, dens=1.0, seed=40 + k)
     # THE FARM BLOWS AWAY: a tin shed by the fence comes apart in the gale; its roof sheets, its boards and the fence
