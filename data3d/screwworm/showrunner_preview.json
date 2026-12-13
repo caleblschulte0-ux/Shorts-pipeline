@@ -1,0 +1,115 @@
+{
+  "score": 60,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 1,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: In seg1:start through seg1:end Data stands beside unexplained yellow boxes while the flies drop without him. In seg2:start through seg2:end he is a tiny figure standing still while the swarm bursts through the fence. In hook@1.5 and hook@2.2 he idles in the corner. Only seg0 and the payoff give him a real bit.",
+    "unreadable: In hook@0.3 and hook@0.8 the 'PANAMA FLY BARRIER' sign is cut off by the left edge (it reads 'ANAMA / Y BA') and the title 'FLESH-EATING' covers it. In hook@0.3 the title also sits on top of Data's glasses."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All imagery is the in-house 3D style. No stock or AI cutouts appear (hook@0.3 through payoff@-0.4)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "In seg1:start through seg1:end Data stands beside unexplained yellow boxes while the flies drop without him. In seg2:start through seg2:end he is a tiny figure standing still while the swarm bursts through the fence. In hook@1.5 and hook@2.2 he idles in the corner. Only seg0 and the payoff give him a real bit."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. Every beat is a staged 3D scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. The flies move in seg1:mid, seg2:end and payoff@-1.8."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "The measured dark fraction is 0. However, in seg2:mid and seg2:end the lower half of the frame is empty dark dirt, with Data small at the left."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "In hook@0.3 and hook@0.8 the 'PANAMA FLY BARRIER' sign is cut off by the left edge (it reads 'ANAMA / Y BA') and the title 'FLESH-EATING' covers it. In hook@0.3 the title also sits on top of Data's glasses."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 75
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.106,
+    "effective_fps": 21.5,
+    "max_dup_run": 12,
+    "measured": true,
+    "frozen_ratio": 0.003,
+    "frozen_fps": 23.9,
+    "max_frozen_run": 3,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.62,
+    "max_dup_at_s": 21.58,
+    "duration_s": 24.92
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg2:start through seg2:end reuse the dark fence set from the hook. Data is a tiny figure standing at the lower left while a red-and-teal swarm pushes through the wire on its own. The bottom half of the frame is empty dirt.",
+    "root_cause": "The beat reuses the hook's set and treats Data as a bystander. Nothing he does causes the breakout, and nothing shows the flies heading north.",
+    "repair_goal": "Make a fresh shot of the swarm bursting out of the jungle with a clear northward path, such as an arrow-shaped cloud over a map-like ground running toward a 'TEXAS' marker. Put Data in the act: he strains to hold the fence closed, or he chases the swarm with a net. Fill the lower half of the frame, and don't reuse the hook's set."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "An arm on a hospital tray with a maggot-infested wound that Data examines with a probe. It shows the claim but reads small and mild."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A sterile-fly swarm pours out of a tunnel, but there is no plane, the yellow box stack is unexplained, and nothing shows 'couldn't breed'."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A swarm breaks through the Panama barrier fence. It is the hook's set again, and it never shows the flies heading north."
+    }
+  ],
+  "one_line": "Strong payoff with the umbrella and the plane, but a dark opening that never shows the fly or the cattle, a cropped sign, and Data as a bystander in seg1 and seg2.",
+  "problems": [
+    "The hook never shows the fly or Texas cattle. It is a dark fence with Data standing still, and in hook@0.3 the title sits on top of Data's glasses.",
+    "The 'PANAMA FLY BARRIER' sign is cut off at the frame edge and covered by the title in hook@0.3 and hook@0.8.",
+    "seg1 shows no plane dropping flies. The yellow box stack and the conveyor mean nothing, and Data just stands beside them.",
+    "seg2 reuses the hook's set. Data is tiny and does nothing, and the lower half of the frame is empty dirt."
+  ],
+  "fixes": [
+    "Open on the finished threat: a flesh-eating fly over a Texas steer, with the subject named by its plain name.",
+    "Keep the sign fully inside the frame and away from the title, or drop it from the hook.",
+    "In seg1, have a plane drop the sterile flies, with Data loading or releasing them himself, and show that they can't breed (eggs that never hatch).",
+    "Redraw seg2 as its own shot of the swarm moving north toward Texas, with Data trying to stop it."
+  ],
+  "run": "49079616963",
+  "best_take": {
+    "run": "49079616963",
+    "verdict": "block",
+    "score": 60
+  }
+}

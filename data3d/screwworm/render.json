@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 745,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 748,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 24.944,
+ "bytes": 23784773,
+ "last_word_s": 24.044,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A flesh-eating fly America wiped out is back this year, eating Texas cattle alive.",
+  "Its maggots don't stop at cows: they burrow into living people too.",
+  "Last time, America won by dropping clouds of sterile flies from planes, so the wild ones couldn't breed.",
+  "Then in 2023, a wild swarm burst out of the Panama jungle and headed north.",
+  "Texas is building a giant fly factory to do it all again. Want flies dropped over your town?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.363542
+  ],
+  [
+   5.363542,
+   8.916375
+  ],
+  [
+   8.916375,
+   14.053125000000001
+  ],
+  [
+   14.053125000000001,
+   18.77075
+  ],
+  [
+   18.77075,
+   24.1865
+  ]
+ ]
+}

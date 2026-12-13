@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "60 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the finished threat: a flesh-eating fly over a Texas steer, with the subject named by its plain name.",
+    "Keep the sign fully inside the frame and away from the title, or drop it from the hook.",
+    "In seg1, have a plane drop the sterile flies, with Data loading or releasing them himself, and show that they can't breed (eggs that never hatch).",
+    "Redraw seg2 as its own shot of the swarm moving north toward Texas, with Data trying to stop it."
+  ],
+  "best_take": {
+    "run": "49079616963",
+    "verdict": "block",
+    "score": 60
+  }
+}
