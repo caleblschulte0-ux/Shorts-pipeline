@@ -265,6 +265,8 @@ def render_settings(sc, spp=24, pct=60, out=None):
         cy.adaptive_threshold = 0.01; cy.max_bounces = 12; cy.diffuse_bounces = 4; cy.glossy_bounces = 6
         cy.volume_bounces = 2; cy.transmission_bounces = 8
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
+    if os.environ.get('PERSIST') == '1':   # keep the scene and its BVH on the card between frames (pc_time.py measures it)
+        sc.render.use_persistent_data = True
     sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = pct; sc.render.fps = FPS
     sc.render.film_transparent = False
     sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = float(os.environ.get('EXPOSURE', '-0.4'))
