@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r8",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:18:36.317Z",
+  "title": "Tuberculosis, Infant Mortality, Maternal Death And Tobacco All Shifted",
+  "hook": "Three health risks fell while Belarus led maternal safety.",
+  "closing": "Different health measures reveal progress that one headline can hide.",
+  "question": "Which health measure matters most?",
+  "segments": [
+    {
+      "topic": "Incidence tuberculosis",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand people. Fewer people now face this disease."
+    },
+    {
+      "topic": "Infant mortality rate",
+      "say": "Infant mortality fell to 27.7 per thousand births. More babies now survive."
+    },
+    {
+      "topic": "Lifetime maternal death",
+      "say": "Belarus leads lifetime maternal death risk at 96,213. Maternal safety still varies sharply between countries."
+    },
+    {
+      "topic": "Current tobacco use",
+      "say": "Current tobacco use fell to 20.3 percent of adults. That reduces a preventable health risk."
+    }
+  ]
+}
