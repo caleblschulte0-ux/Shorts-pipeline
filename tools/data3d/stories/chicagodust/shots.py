@@ -67,6 +67,14 @@ def basis(s):
     return rt, fh, math.atan2(rt.y, rt.x)
 
 
+def his_step(s, t, dist):
+    """a step straight AHEAD along the way he faces: walk_to always turns him to face where he walks, so any other
+    direction swings his whole body round first and back after (a root whip the motion check rightly fails)"""
+    f = s.hand_point("R", (1.0, 0.0, 0.0), t) - s.hand_point("R", (0.0, 0.0, 0.0), t)
+    f = Vector((f.x, f.y, 0)).normalized() * dist
+    return (f.x, f.y)
+
+
 def caused(s, *objs):
     s._caused = getattr(s, "_caused", set()) | {o.name for o in objs}
 
@@ -89,6 +97,84 @@ def person(name, shirt, pants="#3A4458", skin="#8A5A3E", hair="#1A1410", h=1.2):
         LK.capsule(name + " upper arm", (sx * 0.16 * k, 0, 0.82 * k), (sx * 0.18 * k, 0, 0.62 * k), 0.038 * k, sh, parent=root, seg=10)
         LK.capsule(name + " forearm", (sx * 0.18 * k, 0, 0.62 * k), (sx * 0.18 * k, -0.08 * k, 0.48 * k), 0.032 * k, sk, parent=root, seg=10)
     return root
+
+
+def haboob_mat(name, col, dens=0.06, glow=0.009):
+    """the storm's body: churned soil hanging in the air. A HOMOGENEOUS volume inside each billow (constant density, so
+    Cycles samples it in one step instead of marching through noise: the noise-driven wall cost hours a frame), so the
+    billows read soft at their edges and solid at their hearts, lit gold on top by the sun and brown underneath"""
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); pv = nt.nodes.new("ShaderNodeVolumePrincipled")
+    pv.inputs["Color"].default_value = (*K.lin(col), 1); pv.inputs["Density"].default_value = dens
+    pv.inputs["Anisotropy"].default_value = 0.25
+    # a dense dust cloud is bright inside from light bouncing around in it; the renderer's volume bounces are off (they
+    # cost minutes a frame), so the bounce light it would have is given back as a faint glow of its own colour
+    pv.inputs["Emission Color"].default_value = (*K.lin(col), 1); pv.inputs["Emission Strength"].default_value = glow
+    nt.links.new(pv.outputs[0], out.inputs["Volume"])
+    return m
+
+
+def haboob(s, name, W, yc, y0, y1, H, x_from, x_to, t0=0.0, t1=1.0, r=None, lean=0.28, depth=None, seed=1, col="#A9825A", dens=0.06,
+           along=None, z0=-2.0):
+    """THE WALL OF DUST as a thing with a FRONT: a cliff of billowing cauliflower lumps from y0 to y1 (away from the
+    lens), H high, its top edge torn and its upper billows curling forward over its own foot, the rest of the storm
+    banked up behind it. It rolls along `along` (default across the lens, +x) from x_from to x_to between t0 and t1,
+    and its billows keep boiling as it comes."""
+    rnd = random.Random(seed); m = haboob_mat(f"haboob {col} {dens}", col, dens)
+    r = r or H / 9.0; depth = depth or H * 1.2
+    rt, fh, _ = basis(s); ax = (along or rt).normalized(); side = Vector((-ax.y, ax.x, 0)).normalized()
+    if side.dot(fh) < 0: side = -side
+    root = _E(name); lumps = []; L = depth
+    ny = max(3, int((y1 - y0) / (r * 1.15))); rows = max(3, int(H / (r * 0.95)))
+    pts = []
+    for i in range(rows + 1):                               # its FRONT: the leading face, curling forward as it climbs
+        zr = H * i / rows
+        for j in range(ny + 1):
+            pts.append((lean * zr, y0 + (y1 - y0) * (j + rnd.uniform(-0.35, 0.35)) / ny, zr, i == rows))
+    nx = max(3, int(L / (r * 1.1)))
+    for c in range(1, nx + 1):                              # its FLANK toward the lens: the wall itself, banked back from the front
+        xb = -L * c / nx; hc = H * (0.8 + 0.25 * rnd.random())
+        for i in range(rows + 1):
+            zr = hc * i / rows
+            pts.append((xb + lean * zr * 0.4, y0 + rnd.uniform(-0.4, 0.4) * r, zr, i == rows))
+        for j in range(1, 4):                               # and its top, ragged, going away
+            pts.append((xb + rnd.uniform(-0.5, 0.5) * r, y0 + (y1 - y0) * j / 4.0, hc, True))
+    for xx, yy, zr, top in pts:
+        k = zr / max(H, 1e-3)
+        rr = r * (0.8 + 0.8 * k) * rnd.uniform(0.85, 1.3)
+        xx += rnd.uniform(-0.35, 0.35) * rr
+        zz = z0 + zr + rnd.uniform(-0.2, 0.2) * rr + (rnd.uniform(0.0, 0.5) * rr if top else 0.0)
+        l_ = K.sph(f"{name} billow", (0, 0, 0), 1.0, m, scale=(rr * rnd.uniform(0.85, 1.1), rr * rnd.uniform(0.9, 1.2), rr * rnd.uniform(0.55, 0.8)), seg=18, ring=10)
+        _P(l_, root); l_.location = tuple(ax * xx + side * yy + Vector((0, 0, zz)))
+        l_.rotation_euler = (rnd.uniform(0, 6.3), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3))
+        sc = Vector(l_.scale); g = rnd.uniform(1.05, 1.2); sp = rnd.uniform(-0.6, 0.6)
+        l_.scale = sc * 0.92; l_.keyframe_insert("scale", frame=D._F(s.T(0.0)))
+        l_.scale = sc * g; l_.keyframe_insert("scale", frame=D._F(s.T(1.0)))
+        e0 = Euler(l_.rotation_euler); l_.keyframe_insert("rotation_euler", frame=D._F(s.T(0.0)))
+        l_.rotation_euler = (e0.x + sp, e0.y, e0.z + sp * 0.5); l_.keyframe_insert("rotation_euler", frame=D._F(s.T(1.0)))
+        lumps.append(l_)
+    for l_ in lumps:
+        ad = l_.animation_data
+        if ad and ad.action:
+            for fc in D_fcurves(ad.action):
+                for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    p0 = ax * x_from; p1 = ax * x_to
+    root.location = p0; root.keyframe_insert("location", frame=D._F(s.T(0.0)))
+    root.location = p0; root.keyframe_insert("location", frame=D._F(s.T(t0)))
+    root.location = p1; root.keyframe_insert("location", frame=D._F(s.T(t1)))
+    if root.animation_data and root.animation_data.action:
+        for fc in D_fcurves(root.animation_data.action):
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    caused(s, *lumps)
+    for l_ in lumps: l_.visible_shadow = True
+    return root, lumps
+
+
+def D_fcurves(action):
+    return FX._fcurves(action)
 
 
 # ======================================================================================================= shot 1
@@ -196,36 +282,31 @@ def shot1():
     and the towers either side, and rolls over the roof; Data whirls round at it, throws his arms up and is blown
     stumbling back as the dust curls over him"""
     s = D.Shot(globals(), "chicago_rooftop_dust_wall_skyline")
-    s.sky("day", sun_az=-130)
-    s.hero(u=0.3, height=0.3, face_v=0.3, cam_h=0.4, yaw=24)
+    s.sky("day", sun_az=50)
+    s.hero(u=0.3, height=0.22, face_v=0.28, cam_h=0.4, yaw=24)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     deck = FX.ph_mat("gravel_floor_02", scale=1.4, tint="#8C8780", name="roof gravel")
-    ob("roof deck", 1.0, 0.0, -0.15, 16.0, 7.0, 0.3, deck, bev=0.0)
+    ob("roof deck", 1.0, -1.1, -0.15, 16.0, 5.0, 0.3, deck, bev=0.0)
     par = wallcrete("parapet brick", "#8A5A48")
-    ob("roof parapet", 1.0, 3.3, 0.35, 16.0, 0.3, 1.0, par, bev=0.02)
-    ob("roof parapet cap", 1.0, 3.3, 0.88, 16.2, 0.4, 0.06, _mat("parapet cap", "#B8B2A6", rough=0.6), bev=0.01)
+    ob("roof parapet", 1.0, 1.5, 0.3, 16.0, 0.3, 0.9, par, bev=0.02)
+    ob("roof parapet cap", 1.0, 1.5, 0.78, 16.2, 0.4, 0.06, _mat("parapet cap", "#B8B2A6", rough=0.6), bev=0.01)
     hv = steel("rooftop unit steel", "#9EA2A4")
-    ob("rooftop unit", -2.8, 2.0, 0.45, 1.6, 1.0, 0.9, hv, bev=0.04)
-    for k, (x, y) in enumerate(((2.2, 1.4), (3.4, 2.4), (-1.6, 2.6), (4.6, 0.8))):       # the roof's own kit: vent stacks, a skylight, conduit
-        ob(f"rooftop vent {k}", x, y, 0.18, 0.16, 0.16, 0.36, steel("vent steel", "#A6AAAC"), bev=0.02)
-        ob(f"rooftop vent cap {k}", x, y, 0.39, 0.26, 0.26, 0.05, steel("vent steel", "#A6AAAC"), bev=0.01)
-    ob("rooftop skylight", 3.0, 1.6, 0.12, 1.0, 0.7, 0.24, _mat("skylight frame", "#C8CCCE", rough=0.4, metal=0.5), bev=0.02)
-    ob("rooftop skylight glass", 3.0, 1.6, 0.245, 0.9, 0.6, 0.01, glassm(), bev=0.0)
+    ob("rooftop unit", 3.6, 0.6, 0.4, 1.4, 0.9, 0.8, hv, bev=0.04)
+    for k in range(3): ob(f"rooftop unit fan {k}", 3.2 + 0.4 * k, 0.6, 0.82, 0.3, 0.3, 0.04, _mat("fan grille", "#2C3034", rough=0.5, metal=0.6), bev=0.0)
     for k, y in enumerate((0.9, 1.05)): ob(f"rooftop conduit {k}", 1.5, y, 0.03, 9.0, 0.05, 0.05, steel("conduit grey", "#8A8E90"), bev=0.01)
-    for k in range(3): ob(f"rooftop unit fan {k}", -3.3 + 0.5 * k, 2.0, 0.92, 0.36, 0.36, 0.04, _mat("fan grille", "#2C3034", rough=0.5, metal=0.6), bev=0.0)
     # the Loop: towers of every height across the frame, nearest first
     walls = [wallcrete(f"tower stone {k}", c) for k, c in enumerate(("#B8AE9E", "#8E949A", "#C9C2B4", "#6E747A", "#A89A86"))]
     TW = [(-30, 60, 12, 12, 24), (-14, 75, 14, 14, 38), (2, 95, 12, 12, 52), (16, 62, 12, 13, 28), (30, 80, 14, 14, 44),
           (44, 66, 12, 12, 22), (58, 90, 16, 16, 56), (-44, 85, 14, 14, 32), (72, 70, 12, 12, 30),
           (-22, 110, 12, 12, 46), (36, 115, 12, 12, 40), (24, 48, 10, 10, 30), (-8, 52, 10, 10, 26), (40, 56, 11, 11, 36)]
-    tows = [tower(f"loop tower {k}", W, yc, x, y, w, d, h, walls[k % 5], z0=-40.0, band=3.2) for k, (x, y, w, d, h) in enumerate(TW)]
+    tows = [tower(f"loop tower {k}", W, yc, 1.6 * x, 2.2 * y, w, d, h, walls[k % 5], z0=-40.0, band=3.2) for k, (x, y, w, d, h) in enumerate(TW)]
     K.cyl("water tank", tuple(W(-8.5, 9.0, 3.6)), 1.1, 2.2, _mat("water tank wood", "#6A4A32", rough=0.8), v=24)
     K.sph("water tank roof", tuple(W(-8.5, 9.0, 4.7)), 1.15, _mat("water tank roof", "#3A3230", rough=0.7), scale=(1, 1, 0.45), seg=24, ring=8)
     for dx in (-0.7, 0.7):
         for dy in (-0.7, 0.7): K.cyl("water tank leg", tuple(W(-8.5 + dx, 9.0 + dy, 1.2)), 0.06, 2.6, steel(), v=8)
     ob("neighbour roof", -8.5, 9.0, -0.4, 7.0, 6.0, 0.8, par, bev=0.02)
     # THE WILLIS TOWER: black, nine bundled tubes stepping back as they rise, two white antennas on top
-    wl = _mat("willis black", "#16181C", rough=0.35, metal=0.4); wx, wy = 4.0, 190.0
+    wl = _mat("willis black", "#16181C", rough=0.35, metal=0.4); wx, wy = 20.0, 330.0
     SK = ((0, 0, 108), (1, 0, 90), (-1, 0, 90), (0, 1, 66), (0, -1, 108), (1, 1, 50), (-1, -1, 66), (1, -1, 90), (-1, 1, 50))
     willis = []
     for i, j, h in SK:
@@ -237,15 +318,24 @@ def shot1():
         q = W(wx + dx, wy - 7.0, 0); willis.append(K.cyl("willis tower antenna", (q.x, q.y, 108 + 12.0), 0.35, 24.0, _mat("antenna white", "#E8E8E4", rough=0.4), v=8))
     # THE WALL: sharp-edged, twice the tower's height, far behind it at the start; it reaches the tower at the middle of
     # the shot, swallows it, and rolls over the roof at the end
-    wall = dust_wall(s, "fx dust wall", W, 620.0, 6.0, x=5.0, w=260.0, h=260.0, z=-40.0, dens=3.0, n=6, t0=0.0, t1=1.0, col=(0.42, 0.28, 0.16), seed=1.0)
-    TH = 0.82
-    s.dust(W(0.5, 2.5, 0.3), TH, w=4.0, h=2.0, dur=1.4, col=DUST, dens=1.6, seed=3)
-    s.act([(0.02, "look", W(4.0, 190.0, 60.0)), (0.05, "face", "surprised"), (0.3, "whoa", None, 1.0), (0.45, "face", "alarmed"),
-           (0.55, "look", W(4.0, 120.0, 40.0), 1.0), (TH, "step", (-0.1, -0.35), 0.6), (TH + 0.02, "face", "alarmed")])
-    nm = ["roof", "rooftop", "loop tower", "willis tower", "water tank", "neighbour roof", "fx "]
+    # THE WALL, already on the city when the shot opens: its front stands over the left of the skyline, the first towers
+    # already gone inside it, and it rolls right across the Loop, eating the towers one after another
+    hroot, wall = haboob(s, "fx dust wall", W, yc, 130.0, 900.0, 300.0, -110.0, 40.0, r=22.0, lean=0.3, seed=2, depth=900.0, col="#E0B886", dens=0.16)
+    TH = 0.8
+    for k, (x, y, tt) in enumerate(((-3.0, 1.0, 0.62), (-1.2, 0.8, 0.72), (0.6, 0.9, TH))):          # the first gusts come over the parapet
+        s.dust(W(x, y, 0.9), tt, w=2.2, h=1.6, dur=1.6, col=DUST, dens=1.4, seed=3 + k)
+    # a newspaper torn off a roof somewhere comes tumbling past him in the gale
+    np_ = K.box("newspaper", tuple(W(-3.2, 0.9, 1.6)), (0.36, 0.26, 0.004), _mat("newsprint", "#D8D4C8", rough=0.8), bev=0.0)
+    s.move(np_, [(0.0, W(-3.2, 0.9, 1.6), (0, 0, 0)), (0.3, W(-3.2, 0.9, 1.6), (20, 0, 0)), (0.42, W(-1.2, 0.5, 1.2), (160, 60, 40)),
+                 (0.52, W(0.8, 0.2, 1.55), (330, 120, 90)), (0.66, W(3.6, -0.6, 2.4), (540, 200, 160)), (1.0, W(3.6, -0.6, 2.4), (540, 200, 160))], by="wind", ease=False)
+    s.appear(np_, 0.66, False)
+    caused(s, np_); wall = wall + [np_]
+    s.act([(0.02, "look", W(-30.0, 200.0, 80.0)), (0.05, "face", "surprised"), (0.25, "whoa", None, 1.0), (0.45, "face", "alarmed"),
+           (0.5, "step", (-0.06, -0.3), 0.9), (0.55, "look", W(0.0, 200.0, 70.0), 1.6), (TH, "face", "alarmed")])
+    nm = ["roof", "rooftop", "loop tower", "willis tower", "water tank", "neighbour roof", "fx ", "newspaper"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("late afternoon on a Chicago office roof, the black Willis Tower in the middle of the skyline: a sharp-edged brown wall of dust twice its height rolls across the city, swallows the tower and the towers beside it, and blows over the roof; Data throws his arms up and is blown stumbling back",
-              tows + willis + wall, 0.05, 1.0, moves=wall)
+    s.happens("late afternoon on a Chicago office roof: a billowing brown wall of dust three times the skyscrapers' height already stands over the left of the skyline and rolls right across the Loop, swallowing the towers one after another, while a newspaper tumbles past Data in the gale and the first gusts blow over the parapet at him",
+              tows + willis + wall, 0.0, 1.0, moves=wall)
     return s.done()
 
 
@@ -257,8 +347,8 @@ def shot2():
     highway and swallows the cars one after another, their lights dying in it, while he waves his torch at the cars
     behind to stop, and it rolls over him"""
     s = D.Shot(globals(), "interstate55_shoulder_brown_out")
-    s.sky("day", sun_az=-130)
-    s.hero(u=0.3, height=0.45, face_v=0.4, cam_h=1.0, yaw=26)
+    s.sky("day", sun_az=50)
+    s.hero(u=0.2, height=0.3, face_v=0.34, cam_h=0.65, yaw=26)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("grass", area=(-30, 30, -6, 120), tint="#9A9468")
     A = W(2.6, -8.0); B = W(2.6, 170.0)
@@ -299,12 +389,12 @@ def shot2():
     # the traffic: still DRIVING north into the city at the start; as the wall reaches each car its brake lights come
     # on and it swerves blind onto the shoulder and stops, one after another down the road toward him
     cars = []
-    lanes = ((2.0, 6.0, "suv"), (3.3, 9.5, "hatch"), (2.0, 13.0, "pickup"), (3.3, 17.0, "van"), (2.0, 22.0, "hatch"),
+    lanes = ((2.0, 13.0, "pickup"), (3.3, 17.0, "van"), (2.0, 22.0, "hatch"),
              (3.3, 27.0, "suv"), (2.0, 33.0, "hatch"), (3.3, 40.0, "pickup"), (2.0, 48.0, "suv"), (3.3, 56.0, "hatch"))
     for k, (x, y, kind) in enumerate(lanes):
         c = FXV.car(f"stopped car {k}", tuple(W(x, y, 0)), yaw=facing(fh), kind=kind, lights=True, brake=True, seed=10 + k, power=40.0)
         r_ = c["root"]; cars.append(r_)
-        tb = max(0.1, 0.62 - 0.012 * y)                      # the far cars are hit first: the wall comes down the road
+        tb = max(0.06, (110.0 - y) / 100.0 - 0.12)           # the far cars are hit first: the wall comes down the road
         xs = 0.6 if x < 2.6 else 4.7; ya = math.degrees(facing(fh)); sw = 14.0 if x < 2.6 else -14.0
         s.move(r_, [(0.0, W(x, y - 9.0, 0), (0, 0, ya)), (tb, W(x, y - 2.0, 0), (0, 0, ya)), (tb + 0.08, W((x + xs) / 2, y - 0.6, 0), (0, 0, ya + sw)),
                     (tb + 0.16, W(xs, y, 0), (0, 0, ya)), (1.0, W(xs, y, 0), (0, 0, ya))], by="self")
@@ -312,26 +402,30 @@ def shot2():
     for k, (x, y) in enumerate(((-4.6, 20.0), (-6.0, 34.0), (-4.6, 52.0))):
         c = FXV.car(f"oncoming car {k}", tuple(W(x, y, 0)), yaw=facing(-fh), kind="hatch", lights=True, seed=30 + k, power=80.0)
         cars.append(c["root"])
-    # HIS car on the shoulder ahead of him, hazards blinking
-    mine = FXV.car("his car", tuple(W(0.55, 2.6, 0)), yaw=facing(fh), kind="hatch", col="#2E5E8E", lights=False, seed=4)
+    # THE CAR IN FRONT OF HIM: driving north in the right lane when the wall hits; it brakes, swerves blind onto the
+    # shoulder and stops with its hazards going, its driver's hands up on the glass
+    mine = FXV.car("stranded car", tuple(W(3.3, 2.0, 0)), yaw=facing(fh), kind="hatch", col="#B02A22", lights=True, brake=True, seed=4, power=60.0)
+    ya = math.degrees(facing(fh)); TS = 0.42
+    s.move(mine["root"], [(0.0, W(3.3, 2.0, 0), (0, 0, ya)), (TS, W(3.3, 6.2, 0), (0, 0, ya)), (TS + 0.1, W(4.1, 7.2, 0), (0, 0, ya - 16)),
+                          (TS + 0.2, W(4.75, 7.7, 0), (0, 0, ya - 4)), (1.0, W(4.75, 7.7, 0), (0, 0, ya - 4))], by="self")
+    drv = _E("stranded car driver", parent=mine["root"])
+    LK.sph("stranded car driver head", (0.3, 0.05, 0.95), 0.12, _mat("driver silhouette", "#1A1C20", rough=0.7), parent=drv, seg=14, ring=8)
+    for sx in (-1, 1):
+        LK.capsule("stranded car driver arm", (0.3 + 0.16 * sx, 0.0, 0.78), (0.3 + 0.2 * sx, 0.45, 1.02), 0.035, _mat("driver silhouette", "#1A1C20", rough=0.7), parent=drv, seg=10)
     hz = emissive("hazard amber", "#FFA01E", 0.0)
-    # the hazards ARE his car's own tail lamps: their lenses wear the blinking amber
     hzl = list(mine["tail"])
     for o in hzl:
         o.data.materials.clear(); o.data.materials.append(hz)
-    blink = []
-    t = 0.0
-    while t < 1.0:
-        blink += [(t, 1.0), (t + 0.06, 1.0), (t + 0.065, 0.0), (t + 0.12, 0.0), (t + 0.125, 1.0)]; t += 0.12
-    b = hz.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    b_ = hz.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for f in range(1, s.NF + 1):
-        x = (f - 1) / D.FPS; b.default_value = 9.0 if int(x / 0.5) % 2 == 0 else 0.0; b.keyframe_insert("default_value", frame=f)
-        for fc in hz.node_tree.animation_data.action.fcurves if hz.node_tree.animation_data and hasattr(hz.node_tree.animation_data.action, "fcurves") else []:
-            pass
-    caused(s, *hzl)
+        x = (f - 1) / s.NF; on = x > TS + 0.08 and int((x - TS) * s.NF / (0.5 * D.FPS)) % 2 == 0
+        b_.default_value = 14.0 if (x <= TS + 0.08 or on) else 0.0; b_.keyframe_insert("default_value", frame=f)
+    caused(s, mine["root"], *hzl)
+    cars.append(mine["root"])
     # THE WALL comes down the highway at them
-    wall = dust_wall(s, "fx dust wall", W, 110.0, 7.0, x=0.0, w=40.0, h=42.0, z=-4.0, dens=1.6, t0=0.0, t1=1.0, seed=7.0)
-    for k, (x, y, tt) in enumerate(((3.0, 12.0, 0.6), (1.0, 6.0, 0.75), (-1.0, 3.0, 0.85))):
+    hroot, wall = haboob(s, "fx dust wall", W, yc, -70.0, 70.0, 55.0, -190.0, -14.0, r=7.0, lean=0.25, seed=7, depth=160.0,
+                         along=-fh, col="#D8AE7C", dens=0.2)
+    for k, (x, y, tt) in enumerate(((3.0, 14.0, 0.8), (1.0, 8.0, 0.9))):
         s.dust(W(x, y, 0.1), tt, w=3.0, h=1.6, dur=1.8, col=DUST, dens=1.0, seed=20 + k)
     # an overhead sign gantry across the northbound lanes, near
     gsm2 = _mat("gantry sign green", "#1E6A3A", rough=0.5)
@@ -340,12 +434,8 @@ def shot2():
     ob("sign gantry beam", 2.6, 11.0, 4.5, 4.4, 0.16, 0.2, pm, bev=0.01)
     ob("sign gantry board", 2.0, 10.9, 3.9, 2.4, 0.08, 1.1, gsm2, bev=0.02)
     ob("sign gantry board 2", 3.9, 10.9, 3.9, 1.3, 0.08, 1.1, gsm2, bev=0.02)
-    for j in range(3):
-        ob(f"sign gantry line {j}", 2.0, 10.84, 4.2 - 0.28 * j, 1.8 - 0.4 * j, 0.03, 0.1, _mat("sign white", "#F0F0EA", rough=0.5), bev=0.005)
-    # and as its front reaches him the whole road browns out round him: the cars, the poles, the sky
-    bo_ = FX.gas("fx brown out dust", tuple(W(1.0, 4.0, -1.0)), w=9.0, h_fire=0.3, h_smoke=12.0, lean=(0.0, 0.0), seed=3.0, fire=0.0, smoke_d=0.5,
-                 smoke=DUST, rise=0.4, keys=[(0.0, 0.0), (s.T(0.68), 0.0), (s.T(1.0), 1.0)], flame_d=0.0, spread=0.3, foot=0.1, grow=True)
-    bo_.visible_shadow = False; caused(s, bo_); wall = wall + [bo_]
+    for txt, x, z, sz in (("CHICAGO", 2.0, 4.05, 0.42), ("55 NORTH", 2.0, 3.6, 0.26), ("EXIT 1", 3.9, 3.9, 0.3)):
+        q = W(x, 10.84, z); K.text(f"sign gantry words {txt}", txt, (q.x, q.y, q.z), sz, (math.pi / 2, 0, yc), _mat("sign white", "#F0F0EA", rough=0.5), extrude=0.004)
     # HIS torch: up and waving at the cars behind him to stop
     tor = _E("torch")
     tm = _mat("torch body", "#E2B22A", rough=0.4)
@@ -353,18 +443,37 @@ def shot2():
     tl = K.cyl("torch lens", (0, 0, 0), 0.03, 0.01, emissive("torch lens", "#FFF4D6", 6.0), rot=(math.pi / 2, 0, 0), v=14); _P(tl, tor); tl.location = (0, 0.125, 0)
     bl = bpy.data.lights.new("torch beam", 'SPOT'); bl.energy = 300.0; bl.spot_size = math.radians(30); bl.spot_blend = 0.4; bl.color = (1.0, 0.95, 0.85)
     bo = bpy.data.objects.new("torch beam", bl); bpy.context.collection.objects.link(bo); _P(bo, tor); bo.location = (0, 0.13, 0); bo.rotation_euler = (-math.pi / 2, 0, 0)
-    tor.rotation_euler = (0, 0, yc + math.pi)              # it shines back down the road toward the lens: at the cars behind
-    keys = [(0.0, (0.3, 0.6, 0.0)), (0.25, (0.2, 0.85, 0.45)), (0.42, (0.3, 0.8, 0.15)), (0.58, (0.2, 0.85, 0.45)), (0.72, (0.3, 0.8, 0.15)), (1.0, (0.3, 0.8, 0.15))]
-    s.act([(0.6, "turn", 0, 1.0)])          # he turns to the cars behind him; the torch keys after it follow the turn
+    tor.rotation_euler = (0.12, 0, yc)                      # it shines up the road, into the wall
+    s.act([(0.5, "step", his_step(s, 0.5, 0.17), 0.9)])        # he steps out toward the road with it
+    UP = (0.85, 0.5, -0.05)
+    keys = [(0.0, (0.5, 0.45, -0.3))] + [(0.3 + i / s.NF, UP) for i in range(0, int(0.7 * s.NF))] + [(1.0, UP)]
     s.handle(tor, keys, side="R", back=None, both=False)
-    s.act([(0.02, "look", W(2.5, 40.0, 3.0), 1.0), (0.05, "face", "alarmed"), (0.3, "look", s.C, 1.0), (0.32, "face", "worried"),
-           (0.66, "face", "alarmed")])
+    # the beam, made after the grip so it is not counted as part of what his hand holds
+    bm_ = bpy.data.materials.new("torch beam glow"); bm_.use_nodes = True; nt = bm_.node_tree
+    for n in list(nt.nodes): nt.nodes.remove(n)
+    o_ = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader"); gc = nt.nodes.new("ShaderNodeTexCoord"); sp_ = nt.nodes.new("ShaderNodeSeparateXYZ")
+    rp = nt.nodes.new("ShaderNodeMapRange"); rp.inputs["From Min"].default_value = 0.0; rp.inputs["From Max"].default_value = 1.0
+    rp.inputs["To Min"].default_value = 1.0; rp.inputs["To Max"].default_value = 0.9
+    em.inputs["Color"].default_value = (1.0, 0.93, 0.78, 1); em.inputs["Strength"].default_value = 1.4
+    nt.links.new(gc.outputs["Generated"], sp_.inputs[0]); nt.links.new(sp_.outputs[2], rp.inputs["Value"])
+    nt.links.new(rp.outputs[0], mx.inputs["Fac"]); nt.links.new(em.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], o_.inputs["Surface"])
+    bm_.blend_method = 'BLEND' if hasattr(bm_, "blend_method") else None
+    bmesh_ = __import__("bmesh"); bmm = bmesh_.new(); bmesh_.ops.create_cone(bmm, cap_ends=False, segments=20, radius1=0.025, radius2=0.28, depth=2.6)
+    me = bpy.data.meshes.new("torch beam cone"); bmm.to_mesh(me); bmm.free(); me.materials.append(bm_)
+    # the beam rides on the lens but keeps pointing up the road whatever way his wrist turns the torch
+    bhold = _E("torch beam mount"); cc = bhold.constraints.new("COPY_LOCATION"); cc.target = tl
+    cone = bpy.data.objects.new("torch beam cone", me); bpy.context.collection.objects.link(cone); _P(cone, bhold)
+    cone.location = tuple((fh * math.cos(0.85) + rt * math.sin(0.85)) * 1.33 + Vector((0, 0, 0.08))); cone.rotation_euler = (-math.pi / 2 + 0.06, 0, yc - 0.85); cone.visible_shadow = False
+    s.act([(0.02, "look", W(2.5, 40.0, 3.0), 1.0), (0.05, "face", "alarmed"), (0.45, "look", mine["root"], 1.0), (0.5, "face", "worried"),
+           (0.75, "look", W(2.0, 20.0, 3.0), 1.0), (0.78, "face", "alarmed")])
     caused(s, tor)
     s.shake(0.86, amp=0.02, dur=0.6)
-    nm = ["interstate", "median", "light pole", "sign gantry", "semi truck", "overpass", "billboard", "far tower", "verge tree", "stopped car", "oncoming car", "his car", "torch", "fx ", "grass"]
+    nm = ["interstate", "median", "light pole", "sign gantry", "semi truck", "overpass", "billboard", "far tower", "verge tree", "stopped car", "oncoming car", "stranded car", "torch", "fx ", "grass", "sign gantry"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("on the interstate into Chicago the traffic is still driving north when a towering brown wall of dust comes down the highway; car after car brakes blind and swerves onto the shoulder as it hits, until it rolls over Data on the shoulder beside his car with its hazards blinking, waving his torch",
-              cars + wall + [tor], 0.05, 1.0, moves=wall + [tor])
+    s.happens("on the interstate into Chicago under a CHICAGO sign, a towering billowing brown wall of dust comes down the highway swallowing the cars and the sign; the blue car in front of Data brakes blind, swerves onto the shoulder and stops with its hazards blinking, its driver's hands up on the glass, while Data shines his torch up the road and the beam dies a few metres into the brown",
+              cars + wall + [tor], 0.0, 1.0, moves=wall + [tor])
     return s.done()
 
 
@@ -397,11 +506,11 @@ def shot3():
         q = W(-5.0 + 0.8 * k, 1.2 + 2.6 * ((k * 5) % 3), 0.0)
         for j in range(4):
             t_ = K.box("yard dead grass", (q.x + 0.06 * j, q.y, 0.08), (0.012, 0.012, 0.18), _mat("dead grass", "#9A845E", rough=0.9), bev=0.0); t_.rotation_euler = (0.3 * math.sin(j + k), 0.4 * math.cos(j * 2 + k), 0)
-    hs = FX.house("farmhouse", tuple(W(-3.5, 10.0, 0)), yaw=yc + 0.3, w=4.2, d=3.6, storeys=1, wall="#D8CCB0", roof="#5A4A3E", seed=11, weather=0.9)
-    bn = FX.house("barn", tuple(W(5.0, 13.0, 0)), yaw=yc - 0.2, w=6.0, d=5.0, storeys=1, base=0.3, wall="#8E3A2A", roof="#4A4038", seed=12, weather=0.95, pitch=48)
+    hs = FX.house("farmhouse", tuple(W(1.2, 8.5, 0)), yaw=yc + 0.3, w=4.2, d=3.6, storeys=1, wall="#D8CCB0", roof="#5A4A3E", seed=11, weather=0.9)
+    bn = FX.house("barn", tuple(W(9.0, 15.0, 0)), yaw=yc - 0.2, w=6.0, d=5.0, storeys=1, base=0.3, wall="#8E3A2A", roof="#4A4038", seed=12, weather=0.95, pitch=48)
     sand = FX.ph_mat("sand_01", scale=2.0, tint="#B4966E", name="drift sand", bump=1.2)
     drifts = []
-    for k, (x, y, rx, ry, rz, g0_) in enumerate(((-3.5, 7.8, 3.4, 1.3, 1.0, 0.45), (5.0, 10.6, 4.0, 1.4, 1.1, 0.45), (-1.0, 4.8, 6.0, 0.7, 0.55, 0.2),
+    for k, (x, y, rx, ry, rz, g0_) in enumerate(((1.2, 6.3, 3.4, 1.3, 1.0, 0.45), (9.0, 12.6, 4.0, 1.4, 1.1, 0.45), (-1.0, 4.8, 6.0, 0.7, 0.55, 0.2),
                                                 (3.0, 5.0, 4.0, 0.7, 0.5, 0.2), (9.0, 8.0, 4.0, 1.6, 0.8, 0.3), (-9.0, 9.0, 4.0, 1.6, 0.8, 0.3))):
         m_ = K.sph(f"drift {k}", tuple(W(x, y, 0)), 1.0, sand, scale=(rx, ry, rz * g0_), seg=28, ring=12)
         m_.rotation_euler = (0, 0, yc)
@@ -445,7 +554,9 @@ def shot3():
     # an old truck abandoned in the yard, buried to its axles
     tr = FXV.car("old truck", tuple(W(-0.5, 5.8, -0.15)), yaw=yc + 1.2, kind="pickup", col="#3A4A3A", lights=False, seed=21, dirt=1.0)
     # the windmill in the yard spins flat out in the gale until the roller takes it
-    gm = steel("windmill galvanised", "#8C9094"); base = W(3.2, 9.0, 0); TH = 5.5
+    gm = steel("windmill galvanised", "#8C9094"); TH = 5.5
+    GRIP = (0.55, 0.62, 0.12)
+    hp = s.hand_point("R", GRIP, 0.06); base = W(5.2, 10.5, 0)
     for sx in (-1, 1):
         for sy in (-1, 1):
             K.cyl(f"windmill leg {sx} {sy}", tuple(base + rt * (0.45 * sx) + fh * (0.45 * sy) + Vector((0, 0, TH / 2))), 0.03, TH, gm, v=8)
@@ -461,31 +572,43 @@ def shot3():
         spin += 8.0 / D.FPS; hub.rotation_euler = (0, spin, yh); hub.keyframe_insert("rotation_euler", frame=f)
     piv = None
     # THE BLACK ROLLER comes over the farm and hits him
-    wall = dust_wall(s, "fx black roller dust", W, 100.0, 10.0, x=0.0, w=80.0, h=40.0, z=-5.0, dens=1.3, t0=0.0, t1=1.0, col=(0.34, 0.23, 0.14), seed=4.0, n=7)
+    hroot, wall = haboob(s, "fx black roller dust", W, yc, -60.0, 60.0, 45.0, -170.0, -12.0, r=6.0, lean=0.3, seed=4, depth=120.0,
+                         along=-fh, col="#7A5638", dens=0.28)
+    # the year, on the farm's own sign by the gate
+    # the farm's gate sign, its post right at his hand: he hangs on to it as the roller comes
+    sgn = _mat("sign board cream", "#D8CCAA", rough=0.85)
+    pp = Vector((hp.x, hp.y, 0)) + fh * 0.05
+    K.cyl("farm sign post", (pp.x, pp.y, 0.65), 0.04, 1.3, wood, v=10)
+    bc = pp + rt * 0.55 + fh * 0.02
+    bd = K.box("farm sign board", (bc.x, bc.y, 1.0), (0.95, 0.05, 0.4), sgn, bev=0.01); bd.rotation_euler = (0, 0, yc)
+    K.box("farm sign arm", tuple(pp + rt * 0.52 + Vector((0, 0, 1.25))), (1.05, 0.06, 0.06), wood, bev=0.005).rotation_euler = (0, 0, yc)
+    q = bc - fh * 0.03; K.text("farm sign 1934", "1934", (q.x, q.y, 1.0), 0.32, (math.pi / 2, 0, yc), _mat("sign paint black", "#1A1612", rough=0.7), extrude=0.004)
+    grip = _E("windmill grip", loc=tuple(hp))
+    s.act([(0.02, "look", W(0.0, 60.0, 20.0)), (0.04, "face", "alarmed")])
+    s.handle(grip, [(0.06, GRIP), (1.0, GRIP)], side="R", back=None, both=False)
     for k, (x, y, tt) in enumerate(((-3.0, 6.0, 0.55), (2.0, 3.0, 0.7), (0.5, 1.0, 0.84))):
         s.dust(W(x, y, 0.1), tt, w=3.0, h=1.4, dur=1.8, col=DUST, dens=1.0, seed=40 + k)
     # THE FARM BLOWS AWAY: a tin shed by the fence comes apart in the gale; its roof sheets, its boards and the fence
     # posts tear loose and tumble past him, end over end, out of the frame
     tin = _mat("shed tin", "#8A8478", rough=0.5, metal=0.6); shw = _mat("shed board", "#7A6448", rough=0.9)
     debris = []; rr = random.Random(7)
-    for k in range(14):
+    for k in range(24):
         kind = k % 3
-        x0, y0 = 4.5 + rr.uniform(0, 3.0), 3.0 + rr.uniform(0, 4.0); z0 = 0.4 + rr.uniform(0, 1.2)
+        x0, y0 = 0.2 + rr.uniform(0, 2.4), 7.6 + rr.uniform(0, 1.8); z0 = 2.4 + rr.uniform(0, 0.9)
         if kind == 0: o_ = K.box(f"shed roof sheet {k}", tuple(W(x0, y0, z0)), (1.2, 0.6, 0.02), tin, bev=0.0)
         elif kind == 1: o_ = K.box(f"shed board {k}", tuple(W(x0, y0, z0)), (1.0, 0.12, 0.03), shw, bev=0.005)
         else: o_ = K.cyl(f"shed fence post {k}", tuple(W(x0, y0, z0)), 0.045, 0.8, wood, v=8)
-        t0_ = 0.4 + 0.03 * k; x1 = -9.0 - rr.uniform(0, 4.0); y1 = y0 - rr.uniform(1.5, 3.5); z1 = 0.6 + rr.uniform(0, 2.5)
+        t0_ = 0.28 + 0.02 * k; x1 = -12.0 - rr.uniform(0, 4.0); y1 = y0 - rr.uniform(3.0, 5.0); z1 = 1.5 + rr.uniform(0, 3.0)
         r0 = (0, 0, math.degrees(yc)); r1 = (rr.uniform(300, 720), rr.uniform(-300, 300), math.degrees(yc) + rr.uniform(-200, 200))
         s.move(o_, [(0.0, W(x0, y0, z0), r0), (t0_, W(x0, y0, z0), r0), (min(1.0, t0_ + 0.35), W(x1, y1, z1), r1), (1.0, W(x1, y1, z1), r1)], by="wind", ease=False)
         debris.append(o_)
     for k in range(3):                                       # the soil itself peels off the field in sheets
         s.dust(W(6.0 - 3.0 * k, 4.0 + k, 0.1), 0.38 + 0.08 * k, w=4.0, h=0.8, dur=1.6, col=(0.55, 0.4, 0.26), dens=1.4, seed=60 + k)
     s.shake(0.86, amp=0.025, dur=0.6)
-    s.act([(0.02, "look", W(0.0, 60.0, 20.0)), (0.04, "face", "alarmed"), (0.3, "step", (0.0, -0.16), 0.9), (0.55, "look", W(0.0, 20.0, 6.0)),
-           (0.6, "face", "alarmed"), (0.62, "whoa", None, 1.2)])
-    nm = ["farmhouse", "barn", "drift", "fence", "old truck", "windmill", "dead tree", "phone pole", "hay bale", "yard", "fx ", "sand", "shed"]
+    s.act([(0.45, "look", W(1.2, 8.5, 2.5), 1.0), (0.5, "face", "worried"), (0.75, "look", W(0.0, 20.0, 6.0), 1.0), (0.78, "face", "alarmed")])
+    nm = ["farmhouse", "barn", "drift", "fence", "old truck", "windmill", "dead tree", "phone pole", "hay bale", "yard", "fx ", "sand", "shed", "farm sign", "windmill"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("April 1934 on a Dust Bowl farm under a sepia sky: a farmhouse and a red barn half buried in drifted dirt, the drifts climbing the fence and the barn wall; a black roller of dust a hundred metres high rolls over the farm and swallows the farm, its windmill still spinning, and hits Data; a tin shed comes apart in the gale and its roof sheets, boards and fence posts tumble past him as he staggers back with his arm up",
+    s.happens("1934 on a Dust Bowl farm, a sign by the gate reading 1934: a black billowing roller of dust rolls down on the farmhouse; its roof shingles and boards tear off and tumble past, the drifts climb the fence, while Data hangs on to the gate sign's post beside him, the farm's windmill spinning flat out behind",
               drifts + wall + debris + [hub], 0.05, 1.0, moves=wall + debris + [hub])
     return s.done()
 
@@ -532,7 +655,7 @@ def shot4():
     and the bare furrows start to smoke with dust all round him"""
     s = D.Shot(globals(), "illinois_spring_field_plowed_bare")
     s.sky("day", sun_az=-60)
-    s.hero(u=0.32, height=0.3, face_v=0.42, cam_h=0.9, yaw=26)
+    s.hero(u=0.22, height=0.3, face_v=0.36, cam_h=0.6, yaw=26)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("mud", area=(-40, 40, -6, 140), zfn=furrows, tint="#8C6C4C", step=0.09)
     # clods the disc turned up, scattered over the furrows all the way to him
@@ -564,10 +687,13 @@ def shot4():
         for j in range(3):
             K.sph(f"shelterbelt tree {k} {j}", (q.x + 0.9 * math.cos(2.1 * j + k), q.y + 0.6 * math.sin(2.1 * j), hh * (0.62 + 0.14 * j)), 2.0 - 0.3 * j,
                   _mat("cottonwood", "#556B34" if j % 2 else "#465C2C", rough=0.9), scale=(1, 1, 1.2), seg=12, ring=8)
-    el = wallcrete("grain elevator", "#C4BCAE")
-    q = W(-9.0, 40.0, 0)
-    for j in range(4): K.cyl(f"grain elevator tank {j}", (q.x + 2.4 * j * rt.x, q.y + 2.4 * j * rt.y, 11.0), 1.2, 22.0, el, v=24)
-    ob("grain elevator head house", -6.0, 40.0, 24.0, 4.0, 3.0, 5.0, el, bev=0.05)
+    # the field's sign at the edge of the plowing
+    wht = _mat("sign board white", "#F2F0EA", rough=0.6); ink = _mat("sign paint dark", "#1E2A1E", rough=0.7); pw = _mat("pole wood", "#5A4A3A", rough=0.9)
+    for dx in (-0.8, 0.8):
+        q = W(-2.2 + dx, 7.5, 0); K.cyl("field sign post", (q.x, q.y, 0.75), 0.05, 1.5, pw, v=8)
+    ob("field sign board", -2.2, 7.5, 1.25, 2.9, 0.06, 0.8, wht, bev=0.01)
+    for txt, z, sz in (("ILLINOIS", 1.42, 0.3), ("SPRING PLANTING", 1.08, 0.17)):
+        q = W(-2.2, 7.46, z); K.text(f"field sign {txt}", txt, (q.x, q.y, q.z), sz, (math.pi / 2, 0, yc), ink, extrude=0.004)
     # THE TRACTOR crosses the field behind him dragging the harrow, a trail of dust boiling up behind it
     for k in range(12):
         q = W(-3.0 + 1.6 * k, 16.0, 0); K.cyl(f"field fence post {k}", (q.x, q.y, 0.45), 0.05, 0.9, pm, v=8)
@@ -576,45 +702,61 @@ def shot4():
     for k in range(10):
         q = W(14.0 + 2.5 * (k % 5), 26.0 + 5.0 * (k // 5), 0)
         K.sph(f"farm tree {k}", (q.x, q.y, 2.4), 2.0, _mat("tree green", "#4A5E32", rough=0.9), scale=(1, 1, 1.3), seg=12, ring=8)
-    trc, wheels = tractor("tractor", W, yc, -5.0, 6.0)
-    p0 = trc.location.copy(); p1 = W(4.5, 6.0, 0)
+    trc, wheels = tractor("tractor", W, yc, -5.0, 4.6)
+    trc.scale = (1.35, 1.35, 1.35)
+    p0 = trc.location.copy(); p1 = W(3.6, 4.6, 0)
+    # last year's green stubble still standing ahead of it; the harrow turns it under into bare black furrows behind
+    stub = FX.ph_mat("grass_medium_01", scale=1.5, tint="#A8A868", name="corn stubble", bump=1.2); stalk = _mat("stubble stalk", "#B8B068", rough=0.85)
+    XR = 14.0; hx = lambda t: -5.0 + (3.6 + 5.0) * t - 1.95 * 1.35           # where the harrow is, along the row
+    strip = K.box("stubble strip", tuple(W((hx(0.0) + XR) / 2, 4.6, 0.06)), (XR - hx(0.0), 3.6, 0.12), stub, bev=0.0); strip.rotation_euler = (0, 0, yc)
+    for f in range(1, s.NF + 1):
+        t = (f - 1) / s.NF; xl = hx(t); strip.location = tuple(W((xl + XR) / 2, 4.6, 0.06)); strip.scale = ((XR - xl) / (XR - hx(0.0)), 1, 1)
+        strip.keyframe_insert("location", frame=f); strip.keyframe_insert("scale", frame=f)
+    rs = random.Random(5); stalks = []
+    for k in range(260):
+        x = rs.uniform(hx(0.0) + 0.3, 9.0); y = rs.uniform(2.9, 6.3)
+        st = K.cyl(f"stubble stalk {k}", tuple(W(x, y, 0.16)), 0.014, 0.2, stalk, v=5); st.rotation_euler = (rs.uniform(-0.3, 0.3), rs.uniform(-0.3, 0.3), 0)
+        tg = (x + 1.95 * 1.35 + 5.0) / 8.6
+        if tg < 1.0: s.appear(st, max(0.0, tg), False)
+        stalks.append(st)
+    caused(s, strip, *stalks)
     s.move(trc, [(0.0, p0, None), (1.0, p1, None)], by="self", ease=False)
     dist = (p1 - p0).length
     for wh, r in wheels:
         for f in range(1, s.NF + 1):
             t = (f - 1) / s.NF; wh.rotation_euler = (0, dist * t / r, 0); wh.keyframe_insert("rotation_euler", frame=f)
-    for k in range(6):
-        t = 0.08 + 0.15 * k; q = p0.lerp(p1, t) - (p1 - p0).normalized() * 2.2
-        s.dust(q + Vector((0, 0, 0.1)), t, w=3.0, h=5.0, dur=2.8, col=DUST, dens=2.4, seed=50 + k)
+    for k in range(5):
+        t = 0.08 + 0.17 * k; q = p0.lerp(p1, t) - (p1 - p0).normalized() * 2.8
+        s.dust(q + Vector((0, 0, 0.1)), t, w=2.0, h=1.6, dur=2.0, col=DUST, dens=1.6, seed=50 + k)
     caused(s, trc)
     # far off, the wind is already lifting whole fields into the sky
     far = []
     # the bare furrows start to smoke as the wind rises
-    for k, (x, y, tt) in enumerate(((-2.0, 4.0, 0.45), (2.5, 6.0, 0.55), (1.0, 2.2, 0.65), (-3.5, 7.5, 0.7), (4.0, 3.0, 0.78))):
-        s.dust(W(x, y, 0.05), tt, w=2.6, h=1.2, dur=2.0, col=DUST, dens=2.0, seed=60 + k)
+    for k, (x, y, tt) in enumerate(((-2.5, 2.6, 0.8), (-1.0, 1.4, 0.86), (0.6, 0.6, 0.9))):          # the first gust lifts a ribbon of it
+        s.dust(W(x, y, 0.05), tt, w=2.4, h=0.9, dur=1.6, col=DUST, dens=2.0, seed=60 + k)
     # HIS clod: he holds it up to look at it, it crumbles to powder and blows off his palm
     clod = _E("soil clod")
     soil = FX.ph_mat("brown_mud", scale=6.0, tint="#B08A62", name="clod soil", bump=1.5)
     for k, (dx, dy, dz, r) in enumerate(((0, 0, 0, 0.09), (0.05, 0.02, 0.02, 0.06), (-0.045, -0.02, 0.025, 0.055), (0.0, 0.04, -0.025, 0.06), (0.03, -0.04, 0.0, 0.05), (-0.03, 0.03, 0.05, 0.045))):
         c_ = K.sph(f"soil clod lump {k}", (0, 0, 0), r, soil, scale=(1, 0.9, 0.8), seg=14, ring=8); _P(c_, clod); c_.location = (dx, dy, dz)
-    TC = 0.5
-    s.act([(0.66, "turn", 0, 1.0)])          # he turns to the field smoking behind him; the palm keys after it follow the turn
-    s.handle(clod, [(0.0, (0.5, 0.45, -0.45)), (0.3, (0.92, 0.55, -0.32)), (TC, (0.92, 0.55, -0.32)), (0.64, (0.92, 0.55, -0.32)), (1.0, (0.6, 0.5, -0.25))], side="R", back=None, both=False)
-    s.appear(clod, 0.64, False)                          # blown off his palm: nothing left in it when his hand drops
-    s.act([(0.02, "look", clod, 1.0), (0.04, "face", "worried"), (0.52, "face", "surprised"),
-           (0.74, "face", "worried")])
+    HAND = (0.55, 0.42, -0.42)
+    s.act([(0.04, "step", his_step(s, 0.04, 0.17), 0.9), (0.04, "face", "worried"), (0.3, "look", trc, 1.0), (0.66, "face", "sad"),
+           (0.84, "look", W(-2.0, 2.0, 0.6), 1.0), (0.86, "face", "surprised")])
+    s.handle(clod, [(i / s.NF, HAND) for i in range(0, s.NF)] + [(1.0, HAND)], side="R", back=None, both=False)
+    s.act([(0.02, "look", clod, 1.0), (0.62, "look", clod, 1.0)])
     for f in range(1, s.NF + 1):
-        t = (f - 1) / s.NF; k_ = 1.0 if t < TC else max(0.02, 1 - (t - TC) / 0.12)
+        t = (f - 1) / s.NF; k_ = max(0.25, 1.0 - 0.8 * t)
         clod.scale = (k_, k_, k_); clod.keyframe_insert("scale", frame=f)
-    s.sc.frame_set(D._F(s.T(TC))); bpy.context.view_layer.update(); hp = clod.matrix_world.translation.copy()
-    s.dust(hp + Vector((0, 0, -0.02)), TC, w=1.2, h=1.0, dur=1.8, col=DUST, dens=3.5, seed=70)
-    s.debris(hp, 40, TC, soil, speed=1.4, size=(0.012, 0.028), seed=71, spread=0.9, up=0.3, ground_z=0.0)
+    for k in range(9):                                       # it runs out of his fingers, a trickle at a time
+        tk = 0.05 + 0.1 * k
+        s.sc.frame_set(D._F(s.T(tk))); bpy.context.view_layer.update(); hp = clod.matrix_world.translation.copy()
+        s.debris(hp + Vector((0, 0, -0.04)), 14, tk, soil, speed=0.25, size=(0.008, 0.018), seed=71 + k, spread=0.3, up=0.0, ground_z=0.0)
     caused(s, clod)
-    nm = ["grain bin", "field clod", "grain elevator", "shelterbelt", "far farmhouse", "silo", "far tree", "farm tree", "field fence", "farm pickup", "power pole", "tractor", "soil clod", "fx ", "debris", "mud"]
+    nm = ["grain bin", "field clod", "grain elevator", "shelterbelt", "far farmhouse", "silo", "far tree", "farm tree", "field fence", "farm pickup", "power pole", "tractor", "soil clod", "fx ", "debris", "mud", "stubble", "field sign"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("a spring Illinois field plowed bare to the horizon: a green tractor drags a disc harrow across it behind Data, leaving a boiling trail of dust; the wind rises and the bare furrows around him start to smoke with blowing soil",
+    s.happens("a spring Illinois field under an ILLINOIS SPRING PLANTING sign: a big green tractor drags a disc harrow right across the frame behind Data, turning last year's green stubble under into bare black furrows; at the end the first gust lifts a ribbon of dirt off the furrows past his hand",
               [trc] + far, 0.05, 1.0, moves=[trc] + far)
-    s.happens("the clod of field soil in Data's hand crumbles to powder and blows off his palm in the wind", [clod], TC - 0.05, TC + 0.2, moves=[clod])
+    s.happens("the handful of field soil in Data's hand runs out between his fingers as the tractor turns the field to bare dirt", [clod], 0.05, 1.0, moves=[clod])
     return s.done()
 
 
@@ -627,7 +769,7 @@ def shot5():
     block of soil together in his hand while the bare dirt beyond pours away"""
     s = D.Shot(globals(), "bare_field_edge_soil_streaming_to_city")
     s.sky("sunset", sun_az=-110)
-    s.hero(u=0.3, height=0.44, face_v=0.42, cam_h=1.15, yaw=24)
+    s.hero(u=0.2, height=0.42, face_v=0.44, cam_h=0.8, yaw=24)
     rt, fh, yc = basis(s); W, ob, _ = frame(s)
     s.ground("mud", area=(1.5, 40, -6, 140), zfn=furrows, tint="#8A6844", step=0.12)
     FX.ground("grass", area=(-40, 2.0, -6, 140), tint="#A8CC62", relief=0.08, name="planted rye")
@@ -651,45 +793,81 @@ def shot5():
     for k in range(9):
         x = 1.0 + 3.2 * (k % 3) + 0.6 * (k // 3); y = 2.0 + 5.0 * (k // 3) + (k % 3); tt = 0.05 + 0.09 * k
         s.dust(W(x, y, 0.05), tt, w=3.0, h=1.2, dur=2.2, col=DUST, dens=2.2, seed=80 + k)
-    # THE TEST on a bench at his hand: a tray of bare tilled soil and a tray of the same soil planted with rye
-    for k in range(10):
-        x = 1.6 + 1.3 * (k % 3); y = 3.0 + 2.2 * ((k * 7) % 5); tt = 0.0 + 0.1 * k
-        dp = FX.dust_puff(tuple(W(x, y, 0.05)), w=2.4, h=1.4, t0=s.T(tt), dur=2.4, col=DUST, dens=3.0, seed=90 + k, lean=(0.6, 0.6), name=f"fx field blow dust {k}")
-        for o in dp["objects"]: o.visible_shadow = False; o.visible_diffuse = False
-    c = W(0.52, 0.25, 0.42)                                      # the bench beside him on the lens's right, both trays in view
+    # THE TEST on a bench at his side: two glass trays of the same field soil, one planted with rye whose white roots web
+    # it, one bare; he blasts both with a leaf blower. The bare one blows off in a brown plume and buries the little
+    # model of Chicago behind it; the planted one holds
     cw = _mat("bench wood", "#9A7448", rough=0.8)
-    bn = K.box("test bench", (c.x, c.y, 0.2), (0.7, 0.34, 0.4), cw, bev=0.01); bn.rotation_euler = (0, 0, yc)
-    soilm = FX.ph_mat("brown_mud", scale=6.0, tint="#B08A62", name="tray soil", bump=1.5)
-    bare_c = c + rt * 0.17; plant_c = c - rt * 0.17
-    for nm_, q in (("bare", bare_c), ("planted", plant_c)):
-        tr_ = K.box(f"{nm_} test tray", (q.x, q.y, 0.43), (0.31, 0.26, 0.06), _mat("tray black", "#1C1C1E", rough=0.6), bev=0.004); tr_.rotation_euler = (0, 0, yc)
-    pls = K.box("planted test tray soil", (plant_c.x, plant_c.y, 0.465), (0.29, 0.24, 0.02), _mat("plug soil", "#3E2C1E", rough=0.9), bev=0.004); pls.rotation_euler = (0, 0, yc)
+    c = W(0.62, 1.0, 0.0)
+    bn = K.box("test bench", (c.x, c.y, 0.2), (1.0, 0.5, 0.4), cw, bev=0.01); bn.rotation_euler = (0, 0, yc)
+    glass = bpy.data.materials.get("tray glass") or K.mat("tray glass", "#DDE8EA", rough=0.04)
+    bs = glass.node_tree.nodes["Principled BSDF"]
+    for nm_ in ("Transmission Weight", "Transmission"):
+        if nm_ in bs.inputs: bs.inputs[nm_].default_value = 1.0; break
+    soilm = FX.ph_mat("brown_mud", scale=6.0, tint="#8A6444", name="tray soil", bump=1.5)
+    rootm = _mat("rye roots", "#EEE6D2", rough=0.6)
+    TWD, TDP, TH_ = 0.34, 0.26, 0.18
+    plant_c = c - rt * 0.21; bare_c = c + rt * 0.21
+    trays = {}
+    for nm_, q in (("planted", plant_c), ("bare", bare_c)):
+        parts = []
+        for (dx, dy, sx, sy) in ((0, -TDP / 2, TWD, 0.008), (0, TDP / 2, TWD, 0.008), (-TWD / 2, 0, 0.008, TDP), (TWD / 2, 0, 0.008, TDP)):
+            p_ = q + rt * dx + fh * dy; g = K.box(f"{nm_} test tray glass", (p_.x, p_.y, 0.4 + TH_ / 2), (sx, sy, TH_), glass, bev=0.0); g.rotation_euler = (0, 0, yc)
+        K.box(f"{nm_} test tray floor", (q.x, q.y, 0.405), (TWD, TDP, 0.01), glass, bev=0.0).rotation_euler = (0, 0, yc)
+        sl = K.box(f"{nm_} test tray soil", (q.x, q.y, 0.4 + 0.065), (TWD - 0.02, TDP - 0.02, 0.12), soilm, bev=0.004); sl.rotation_euler = (0, 0, yc)
+        trays[nm_] = sl
+        lab = W(0, 0, 0) + q - fh * (0.25 - 0.0)
+        lb = K.box(f"{nm_} test tray label", (q.x - fh.x * 0.252, q.y - fh.y * 0.252, 0.3), (0.3, 0.01, 0.09), _mat("label white", "#F4F2EC", rough=0.6), bev=0.003)
+        lb.rotation_euler = (0, 0, yc)
+        tq = q - fh * 0.259
+        K.text(f"{nm_} test tray label words", nm_.upper(), (tq.x, tq.y, 0.3), 0.06, (math.pi / 2, 0, yc), _mat("label ink", "#151515", rough=0.6), extrude=0.002)
+    rr_ = random.Random(3)
+    for k in range(34):                                   # the roots, white against the glass, holding the planted soil together
+        x0 = rr_.uniform(-0.15, 0.15); y0 = -0.1245; a_ = plant_c + rt * x0 + fh * y0
+        b_ = a_ + rt * rr_.uniform(-0.05, 0.05)
+        K.capsule(f"planted test tray root {k}", (a_.x, a_.y, 0.52), (b_.x, b_.y, 0.42 + rr_.uniform(0, 0.03)), 0.005, rootm, seg=6)
     leaves = []
-    for k in range(40):
-        q = plant_c + rt * (-0.13 + 0.26 * ((k * 0.618) % 1.0)) + fh * (-0.1 + 0.2 * ((k * 0.381) % 1.0))
-        l_ = K.sph(f"planted test tray rye {k}", (q.x, q.y, 0.505), 1.0, _mat("seedling green", "#5EA83A", rough=0.6), scale=(0.0025, 0.004, 0.04), seg=8, ring=6)
+    for k in range(70):
+        q = plant_c + rt * (-0.15 + 0.3 * ((k * 0.618) % 1.0)) + fh * (-0.1 + 0.2 * ((k * 0.381) % 1.0))
+        l_ = K.sph(f"planted test tray rye {k}", (q.x, q.y, 0.56), 1.0, _mat("seedling green", "#5EA83A", rough=0.6), scale=(0.003, 0.005, 0.06), seg=8, ring=6)
         ph = k * 0.7
-        _lin_keys(l_, "rotation_euler", lambda x, ph=ph: Euler((0.15 * math.sin(3 * x + ph) + (0.5 if x > s.T(0.35) - s.T(0.0) else 0.0), 0, ph)), s, step=3)
+        _lin_keys(l_, "rotation_euler", lambda x, ph=ph: Euler((0.12 * math.sin(3 * x + ph), 0.35 if x > s.T(0.3) - s.T(0.0) else 0.0, ph)), s, step=3)
         leaves.append(l_)
-    soil_b = K.box("bare test tray soil", (bare_c.x, bare_c.y, 0.47), (0.29, 0.24, 0.04), soilm, bev=0.006); soil_b.rotation_euler = (0, 0, yc)
-    TB = 0.35
-    _key(soil_b, "scale", [(0.0, Vector((1, 1, 1))), (TB, Vector((1, 1, 1))), (TB + 0.25, Vector((1, 1, 0.12))), (1.0, Vector((1, 1, 0.12)))], s)
-    _key(soil_b, "location", [(0.0, Vector(soil_b.location)), (TB, Vector(soil_b.location)), (TB + 0.25, Vector(soil_b.location) - Vector((0, 0, 0.018))), (1.0, Vector(soil_b.location) - Vector((0, 0, 0.018)))], s)
-    s.dust(bare_c + Vector((0, 0, 0.55)) + fh * 0.3, TB, w=0.9, h=1.0, dur=2.0, col=DUST, dens=4.0, seed=95)
-    s.debris(bare_c + Vector((0, 0, 0.5)), 50, TB, soilm, speed=2.2, size=(0.01, 0.022), seed=96, spread=0.8, up=0.5, ground_z=0.0)
-    caused(s, soil_b, *leaves)
-    # HIS LEAF BLOWER: aimed down across both trays; he pulls the trigger and the bare tray blows away, the planted one holds
+    # the little Chicago behind the bare tray
+    toy = []; tm_ = _mat("toy tower grey", "#8A929C", rough=0.5)
+    for k, (dx, dy, h_) in enumerate(((-0.1, 0.0, 0.16), (-0.02, 0.04, 0.26), (0.06, -0.02, 0.2), (0.13, 0.03, 0.12), (0.0, -0.06, 0.1), (0.2, -0.02, 0.18))):
+        q = bare_c + fh * 0.38 + rt * (0.0 + 0.8 * dx) + fh * dy
+        toy.append(K.box(f"toy chicago tower {k}", (q.x, q.y, 0.4 + h_ / 2), (0.05, 0.05, h_), tm_, bev=0.002))
+    tq = bare_c + fh * 0.38 + rt * 0.04
+    K.box("toy chicago base", (tq.x, tq.y, 0.405), (0.32, 0.2, 0.01), _mat("toy base", "#3A3E42", rough=0.6), bev=0.0).rotation_euler = (0, 0, yc)
+    for o in toy: o.rotation_euler = (0, 0, yc)
+    TB = 0.32
+    bare = trays["bare"]
+    _key(bare, "scale", [(0.0, Vector((1, 1, 1))), (TB, Vector((1, 1, 1))), (TB + 0.3, Vector((1, 1, 0.15))), (1.0, Vector((1, 1, 0.15)))], s)
+    _key(bare, "location", [(0.0, Vector(bare.location)), (TB, Vector(bare.location)), (TB + 0.3, Vector(bare.location) - Vector((0, 0, 0.05))), (1.0, Vector(bare.location) - Vector((0, 0, 0.05)))], s)
+    mound = K.sph("toy chicago buried dust", (tq.x, tq.y, 0.4), 1.0, soilm, scale=(0.24, 0.14, 0.001), seg=24, ring=12); mound.rotation_euler = (0, 0, yc)
+    _key(mound, "scale", [(0.0, Vector((0.24, 0.14, 0.001))), (TB + 0.1, Vector((0.24, 0.14, 0.001))), (TB + 0.45, Vector((0.26, 0.16, 0.24))), (1.0, Vector((0.26, 0.16, 0.24)))], s)
+    for k in range(3):
+        s.dust(bare_c + Vector((0, 0, 0.48)) + fh * (0.1 + 0.12 * k), TB + 0.05 * k, w=0.7, h=0.8, dur=1.8, col=DUST, dens=7.0, seed=95 + k)
+    s.debris(bare_c + Vector((0, 0, 0.52)), 70, TB, soilm, speed=1.6, size=(0.008, 0.02), seed=96, spread=0.5, up=0.4, ground_z=0.4)
+    caused(s, bare, mound, *leaves)
+    # HIS LEAF BLOWER, a big orange one, aimed across both trays from his hip
     bl = _E("leaf blower")
-    LK.box("leaf blower body", (0, 0, 0), (0.12, 0.2, 0.16), _mat("blower orange", "#E2742A", rough=0.4), bev=0.02, parent=bl)
-    LK.cyl("leaf blower tube", (0, 0.28, -0.05), 0.035, 0.42, _mat("blower tube", "#2A2A2C", rough=0.5), rot=(math.pi / 2 + 0.35, 0, 0), v=14, parent=bl)
-    LK.box("leaf blower handle", (0, -0.02, 0.11), (0.04, 0.16, 0.04), _mat("blower handle", "#2A2A2C", rough=0.5), bev=0.01, parent=bl)
-    bl.rotation_euler = (0, 0, math.atan2(-rt.x, rt.y))
-    s.handle(bl, [(0.0, "low"), (0.22, (0.55, 0.3, -0.1)), (1.0, (0.55, 0.3, -0.1))], side="R", back=None, both=False, under=0.0, lead=0.5)
-    s.act([(0.02, "look", c), (0.04, "face", "determined"), (TB + 0.04, "face", "surprised"), (0.6, "look", plant_c, 1.0), (0.75, "look", "lens", 1.0), (0.78, "face", "wry")])
-    nm = ["planted rye", "far field", "far tower", "windbreak", "test bench", "test tray", "leaf blower", "fx ", "mud", "debris"]
+    LK.box("leaf blower body", (0, 0, 0), (0.1, 0.17, 0.13), _mat("blower orange", "#E2742A", rough=0.4), bev=0.02, parent=bl)
+    LK.cyl("leaf blower engine", (0.0, -0.05, -0.015), 0.05, 0.1, _mat("blower engine", "#3A3A3C", rough=0.5, metal=0.4), rot=(0, math.pi / 2, 0), v=16, parent=bl)
+    LK.cyl("leaf blower tube", (0, 0.25, 0.03), 0.026, 0.36, _mat("blower tube", "#2A2A2C", rough=0.5), rot=(math.pi / 2 - 0.22, 0, 0), v=14, parent=bl)
+    LK.box("leaf blower handle", (0, -0.01, 0.09), (0.03, 0.12, 0.03), _mat("blower handle", "#2A2A2C", rough=0.5), bev=0.008, parent=bl)
+    aim = (rt * 0.5 + fh * 0.85).normalized(); bl.rotation_euler = (0, 0, math.atan2(-aim.x, aim.y))
+    s.act([(0.03, "step", his_step(s, 0.03, 0.16), 0.8)])   # he steps forward to show us, blower at his hip
+    s.act([(0.02, "look", plant_c, 1.0), (0.04, "face", "determined"), (TB + 0.04, "look", bare_c, 1.0), (TB + 0.06, "face", "surprised"),
+           (0.62, "look", plant_c, 1.0), (0.66, "happy", None, 1.2), (0.82, "look", "lens", 1.2)])
+    HIP = (0.5, 0.4, -0.3)
+    cur = [(i / s.NF, HIP) for i in range(0, s.NF)]           # keyed on every frame: it rides his hip through the step and the reactions
+    s.handle(bl, cur + [(1.0, HIP)], side="R", back=None, both=False, under=0.0, lead=0.5)
+    caused(s, bl)
+    nm = ["planted rye", "far field", "far tower", "windbreak", "test bench", "test tray", "leaf blower", "fx ", "mud", "debris", "toy chicago", "planted test tray", "bare test tray"]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
-    s.happens("sunset at a field edge, the bare plowed field streaming away toward the far towers of Chicago: on a bench Data blasts a tray of bare soil and a tray planted with rye with a leaf blower; the bare soil blows away in a brown plume, the planted tray holds",
-              haze + [soil_b, bl] + leaves, 0.05, 1.0, moves=haze + [soil_b, bl])
+    s.happens("at a field edge with the bare field streaming away toward far Chicago: on a bench beside Data, two glass trays of the same soil labelled PLANTED and BARE, the planted one webbed with white roots; he blasts both with a big orange leaf blower; the bare soil blows away in a brown plume and buries a little model of Chicago behind it while the planted tray holds, and he grins at the planted tray",
+              haze + [bare, bl, mound] + leaves, 0.0, 1.0, moves=haze + [bare, bl, mound])
     return s.done()
 
 
