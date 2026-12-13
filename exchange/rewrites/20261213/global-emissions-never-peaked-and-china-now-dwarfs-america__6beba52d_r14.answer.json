@@ -1,0 +1,29 @@
+{
+  "title": "China Drives A World Emissions Record While America Stays Flat",
+  "hook": "China now emits far more while America sits near its old level.",
+  "closing": "The climate outcome follows the rising world total, not one country's flat line.",
+  "question": "Where should cuts happen fastest?",
+  "segments": [
+    {
+      "topic": "Emissions World Total",
+      "say": "World emissions reached 53,206 million tons. The global line is still rising, not peaking."
+    },
+    {
+      "topic": "Emissions Country Ranking",
+      "say": "China emits 15,536 million tons, the largest national total. Its scale now shapes the global outcome."
+    },
+    {
+      "topic": "Emissions China Growth",
+      "say": "China's emissions reached 15,536 million tons. Decades of growth pushed it to the top."
+    },
+    {
+      "topic": "Emissions America Flat",
+      "say": "United States emissions sit at 5,913 million tons. Its long-run total barely changed while the world surged."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r14",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:28:00Z"
+}
