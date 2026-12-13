@@ -26957,13 +26957,68 @@
       "ts": "2026-12-13T02:58:30.094057+00:00"
     },
     "clip-20261213-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/brucedropemoff/clip/SeductiveFilthyLyrebirdPupper-lZ0ZwGjRIEIZTKk0",
-      "story_key": null,
-      "streamer": "brucedropemoff",
+      "url": "https://youtube.com/shorts/tTZ6IHRZAN4",
       "title": "Brucedropemoff Loses It On The Ebike Kids",
       "kind": "twitch_clip",
-      "ts": "2026-12-13T03:43:58.781527+00:00",
+      "ts": "2026-12-13T03:44:05.470525+00:00",
+      "uploaded_at": "2026-12-13T03:44:05.470541+00:00",
+      "publish_at": "2026-12-13T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261213-brucedropemoff-loses-it-on-the-ebike-kids-51181ba9",
+        "tiktok": "queued for 2026-12-13T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/brucedropemoff/clip/SeductiveFilthyLyrebirdPupper-lZ0ZwGjRIEIZTKk0",
+      "streamer": "brucedropemoff",
+      "series": "chaos",
+      "hook": "brucedropemoff vs the ebike kids \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2124,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 14.0
+      },
+      "director_cut": true
+    },
+    "rejected-homelyartsysandpiperarsonnosexy-oxkoeqlgsqmwogsl": {
+      "source_url": "https://www.twitch.tv/lacy/clip/HomelyArtsySandpiperArsonNoSexy-oXkoeQLgSqMwOGSL",
+      "streamer": "lacy",
+      "title": "Lacy Speaks On CORE Being Sponsored By Gentle Monsters! \ud83d\ude02",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (sponsor/pop-up announcement, no event)",
+      "ts": "2026-12-13T03:45:14.428449+00:00"
+    },
+    "rejected-thoughtfulsplendidtirethisissparta-gfg7dywlkyh3baqw": {
+      "source_url": "https://www.twitch.tv/carmen/clip/ThoughtfulSplendidTireThisIsSparta-Gfg7dyWLKYh3baQw",
+      "streamer": "carmen",
+      "title": "Carmen Can't Believe What She Just Saw \"On The Statue\" \ud83d\ude33",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about a third of the canvas height. The rest is blurred padding, well short of the ro; vision: The crop is very tight on skin and body parts at 5.2s, 8.8s, 12.2s and 33.2s. No clear subject or face is readable, and ; vision: The source is a sexually suggest",
+      "ts": "2026-12-13T03:49:20.222177+00:00"
+    },
+    "rejected-smellyimportantmonkeyargieb8-8f4pcaoglw3ka4af": {
+      "source_url": "https://www.twitch.tv/shylily/clip/SmellyImportantMonkeyArgieB8-8F4PCAOglW3Ka4aF",
+      "streamer": "shylily",
+      "title": "type shit",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA roleplay driving, no visible event)",
+      "ts": "2026-12-13T03:50:00.931201+00:00"
+    },
+    "clip-20261213-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
+      "story_key": null,
+      "streamer": "ludwig",
+      "title": "Ludwig Counts It Anyway And Says He's Being A Genius Here",
+      "kind": "twitch_clip",
+      "ts": "2026-12-13T03:52:22.715405+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
