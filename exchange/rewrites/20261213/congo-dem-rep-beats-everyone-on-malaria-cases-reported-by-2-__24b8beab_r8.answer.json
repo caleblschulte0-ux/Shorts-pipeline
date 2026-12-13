@@ -1,0 +1,25 @@
+{
+  "title": "Congo’s Malaria Burden Survives Wider Health Progress",
+  "hook": "Congo leads malaria cases even as treatment and longevity improve.",
+  "closing": "Health gains can coexist with a disease burden that still overwhelms families.",
+  "question": "Which health fight comes first?",
+  "segments": [
+    {
+      "topic": "Health Malaria Burden",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases, the largest count listed. One disease still overwhelms its health gains."
+    },
+    {
+      "topic": "Health TB Success",
+      "say": "Tuberculosis treatment succeeds in 88 percent of new cases. Health systems can improve even under severe disease pressure."
+    },
+    {
+      "topic": "Health Life Expectancy",
+      "say": "Life expectancy reached 73.5 years. Longer lives do not mean malaria's burden has disappeared."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r8",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:28:00Z"
+}
