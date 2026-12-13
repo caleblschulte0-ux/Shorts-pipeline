@@ -1,0 +1,29 @@
+{
+  "title": "Passengers, Railways, Ports, And Tourism Split Across A Bigger Travel System",
+  "hook": "Air passengers exploded while tourism's export share actually slipped.",
+  "closing": "Movement grew across people and goods, but its economic mix changed.",
+  "question": "Which travel shift surprised you?",
+  "segments": [
+    {
+      "topic": "Passengers Air Transport",
+      "say": "Air transport carried 4,268,984,474 passengers. Flying grew from luxury to mass transit."
+    },
+    {
+      "topic": "Passengers Carried Railways",
+      "say": "China's railways carried 946,499 million passenger-kilometers. Ground travel still moves people at enormous scale."
+    },
+    {
+      "topic": "Container Port Traffic",
+      "say": "Container ports handled 913,279,048 units. The travel network also moves nearly everything people buy."
+    },
+    {
+      "topic": "International Tourism Receipts",
+      "say": "Tourism receipts equaled 7.39 percent of exports. Travel grew huge without taking a bigger share of trade."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r20",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:31:00Z"
+}
