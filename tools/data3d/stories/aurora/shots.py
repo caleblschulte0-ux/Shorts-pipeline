@@ -568,8 +568,8 @@ def shot4():
         t = T0 + (T1 - T0) * bnd / len(mats)
         dim(s, m, [(0.0, 1.0), (t, 1.0), (t + 0.015, 0.25), (t + 0.03, 1.0), (t + 0.045, 0.0), (1.0, 0.0)], 9.0)
         s.glow(tuple(to_w(-73.0, 45.0 + 17.5 * (bnd + 0.5) / len(mats), 1.2)), power=60.0, col=(1.0, 0.78, 0.45), keys=[(0.0, 1.0), (t, 1.0), (t + 0.045, 0.0), (1.0, 0.0)], r=0.8, name=f"quebec glow {bnd}")
-    K.board("quebec 1989 sign", ["QUEBEC", "MARCH 1989"], tuple(W(-1.1, 3.2, 1.1)), yc + RAD(15), w=1.3, h=0.6, col="#1E3A7A", ink="#F4F4F4")
-    for sx in (-0.5, 0.5): K.cyl(f"quebec sign leg {sx}", tuple(W(-1.1 + sx * math.cos(RAD(15)), 3.2 + sx * math.sin(RAD(15)), 0.4)), 0.03, 0.8, _mat("sign leg", "#2A2C30", rough=0.5, metal=0.6), v=10)
+    K.board("quebec 1989 sign", ["QUEBEC", "MARCH 1989"], tuple(W(-0.75, 3.2, 1.1)), yc + RAD(15), w=1.3, h=0.6, col="#1E3A7A", ink="#F4F4F4")
+    for sx in (-0.5, 0.5): K.cyl(f"quebec sign leg {sx}", tuple(W(-0.75 + sx * math.cos(RAD(15)), 3.2 + sx * math.sin(RAD(15)), 0.4)), 0.03, 0.8, _mat("sign leg", "#2A2C30", rough=0.5, metal=0.6), v=10)
     curtains(s, "aurora quebec", W, 70.0, -60.0, 60.0, n=1, z0=14.0, h=22.0, seed=4, bright=0.35, cols=("#3AD89A", "#2A8A9A", "#1A2A5A"))
     fl = _E("his flashlight")
     LK.cyl("his flashlight body", (0, -0.03, 0), 0.026, 0.14, _mat("flashlight yellow", "#E2B42A", rough=0.4), rot=(RAD(90), 0, 0), v=16, parent=fl)
@@ -616,7 +616,7 @@ def shot5():
     for bnd, m in enumerate(mats):
         t = T0 + (T1 - T0) * bnd / len(mats)
         dim(s, m, [(0.0, 1.0), (t, 1.0), (t + 0.02, 0.0), (1.0, 0.0)], 9.0)
-    _cs, cm = curtains(s, "aurora home", W, 45.0, -80.0, 80.0, n=2, z0=4.5, h=30.0, seed=5)
+    _cs, cm = curtains(s, "aurora home", W, 45.0, -80.0, 80.0, n=2, z0=4.5, h=30.0, seed=5, cols=("#FF6FB8", PINK, "#B44AFF"))
     em_ = [n_ for n_ in cm.node_tree.nodes if n_.type == "EMISSION"][0].inputs["Strength"]
     for t, v in ((0.0, 8.0), (0.6, 8.0), (0.75, 16.0), (1.0, 16.0)): em_.default_value = v; em_.keyframe_insert("default_value", frame=D._F(s.T(t)))
     cd = _E("his candle")
