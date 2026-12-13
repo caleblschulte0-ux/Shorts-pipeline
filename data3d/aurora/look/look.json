@@ -1,0 +1,266 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A small teal cartoon scientist stands in a night-time small-town street with a few people. A grey streaky sky turns into a pink-and-green curtain of light.",
+   "props": [
+    {
+     "name": "northern lights / pink sky",
+     "visible": true,
+     "reads_as": "pink and violet wavy curtain filling the sky",
+     "size_reads": null
+    },
+    {
+     "name": "Florida",
+     "visible": false,
+     "reads_as": "generic leafy small-town street at night, could be anywhere",
+     "size_reads": null
+    },
+    {
+     "name": "the warning (danger)",
+     "visible": false,
+     "reads_as": "nothing; the scene looks pretty and calm",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands with his back half-turned in the bottom third, hand slightly raised, and reacts; he is small and never looks up at the sky or points at it",
+   "problems": [
+    "Nothing marks the place as Florida (no palm trees, no beach, no sign), so 'reached Florida' is lost.",
+    "Nothing in the picture says 'warning'. It is a pretty sky over calm people, with no hint of danger.",
+    "Data is small, low and turned away, and his face is unreadable at thumbnail size, so the shot would not stop a scrolling thumb.",
+    "Most of the frame is dark empty road in the bottom half and dim trees.",
+    "The 14\u201328% hook band sits right over the brightest part of the aurora, so the hook text will cover the story prop.",
+    "Only one change happens across the four stills (the sky turns pink); the last three stills are almost identical.",
+    "Florida: not visible",
+    "the warning (danger): not visible"
+   ],
+   "fix": "Put palm trees and a lit 'FLORIDA' motel sign (white on dark, fully in frame) on the left at mid-height. Have the pink aurora ripple across the top 40% and keep the brightest band below 30%. Put Data large in the lower middle, his face at about 55% down, turning to look up. In still 3 he gasps, and his wristwatch or a nearby streetlight flickers red as a warning cue. In still 4 a neighbour's porch light sparks.",
+   "line": "In May 2024, the northern lights reached Florida. That pink sky was a warning."
+  },
+  {
+   "shot": 2,
+   "sees": "A glowing orange molten plain with white arches and a row of blue marbles on a disc. A huge white ring swoops overhead past a shocked green-tinted Data in the foreground.",
+   "props": [
+    {
+     "name": "sunspot",
+     "visible": false,
+     "reads_as": "there is no dark spot; just an orange disc with a glowing white dome",
+     "size_reads": false
+    },
+    {
+     "name": "ten Earths side by side",
+     "visible": true,
+     "reads_as": "row of small dark blue marbles, about 7\u20138 visible, the rightmost cut by the frame edge",
+     "size_reads": false
+    },
+    {
+     "name": "solar storm being fired",
+     "visible": true,
+     "reads_as": "giant white glowing ring or halo flying overhead",
+     "size_reads": null
+    },
+    {
+     "name": "us / Earth as the target",
+     "visible": false,
+     "reads_as": "nothing shows the ring heading toward Earth",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands in the lower left, side-on and then facing camera, mouth open in shock; he does nothing with the sunspot, the Earths or the storm",
+   "problems": [
+    "The sunspot, the thing the line is about, is never shown; there is no dark blotch on the sun's surface.",
+    "The 'Earths' are tiny dull marbles with no blue/green/white Earth surface, so they read as beads.",
+    "You cannot count ten: about 8 are visible and the row runs off the right edge.",
+    "No sunspot sits beside the Earth row, so 'wider than ten Earths' is not readable.",
+    "The white ring reads as a halo or hoop, not a storm fired at us, and it flies off the top of the frame rather than toward an Earth.",
+    "The orange light turns Data murky green-brown, which makes him hard to read.",
+    "sunspot: not visible",
+    "sunspot: its size does not read",
+    "ten Earths side by side: its size does not read",
+    "us / Earth as the target: not visible"
+   ],
+   "fix": "Show the sun's surface from above with a big black sunspot covering the middle 70% of the frame width. Lay ten clearly blue-and-green Earth balls in a row across it, all in frame, edge to edge, so the spot is visibly as wide as the row. Have Data stand at the left edge, unrolling a tape measure along the row. In still 3 the spot erupts a bright orange plasma blob. In still 4 the blob flies toward a small Earth inset in the corner labelled 'US', and Data ducks.",
+   "line": "A sunspot wider than ten Earths side by side had fired a solar storm straight at us."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands small at a night-time electrical substation with three dark boxes and power poles under a pink aurora. The boxes and lines on the ground light up blue.",
+   "props": [
+    {
+     "name": "electric current in the ground",
+     "visible": true,
+     "reads_as": "glowing blue neon strips on the floor",
+     "size_reads": null
+    },
+    {
+     "name": "power lines",
+     "visible": true,
+     "reads_as": "thin dark wooden goal-post frames with drooping wires, small at mid-frame",
+     "size_reads": null
+    },
+    {
+     "name": "buzzing",
+     "visible": false,
+     "reads_as": "nothing vibrates or sparks",
+     "size_reads": null
+    },
+    {
+     "name": "across the country",
+     "visible": false,
+     "reads_as": "one small yard, no sense of scale",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts; small at the bottom centre, motionless",
+   "problems": [
+    "Data only stands beside the event, small and unchanging across all four stills.",
+    "The 'buzz' is not shown happening: there are no sparks, shaking wires, arcs or hum lines.",
+    "'Across the country' is not shown; it is one small yard.",
+    "The power lines are thin and dim against the busy sky and read as a gallows-like frame.",
+    "Stills 2\u20134 are identical, so after second 1 nothing happens.",
+    "The transformer boxes read as plain grey-blue crates with no fins, bushings or warning signs.",
+    "buzzing: not visible",
+    "across the country: not visible"
+   ],
+   "fix": "Lay a cutaway in the bottom third: blue current snakes up out of the soil into a big transformer (cooling fins, ceramic bushings, yellow 'HIGH VOLTAGE' sign in black on yellow, fully in frame). Have Data kneel with a hand on the ground probe of a meter whose needle swings into the red. In stills 3\u20134 the overhead lines visibly shake and throw white sparks, and the camera pulls back to show a chain of towers, each sparking, running to the horizon.",
+   "line": "It drove electric current into the ground, and power lines across the country started to buzz."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands in a snowy street of wooden houses under a pink aurora. The windows go dark and he holds up a small flashlight.",
+   "props": [
+    {
+     "name": "Quebec",
+     "visible": false,
+     "reads_as": "generic snowy village street",
+     "size_reads": null
+    },
+    {
+     "name": "1989",
+     "visible": false,
+     "reads_as": "no date anywhere",
+     "size_reads": null
+    },
+    {
+     "name": "blackout / a whole province dark",
+     "visible": true,
+     "reads_as": "house windows going from lit to dark on one street",
+     "size_reads": false
+    },
+    {
+     "name": "flashlight",
+     "visible": true,
+     "reads_as": "small yellow torch with a white glow",
+     "size_reads": null
+    }
+   ],
+   "he_does": "turns to camera, then holds a flashlight at chest height as the street goes dark",
+   "problems": [
+    "Nothing says Quebec or 1989; there is no sign, flag, date or map.",
+    "'A whole province' is shown as one short street of about eight houses, so the scale claim is not visible.",
+    "Data's big head blocks the lower-left third of the street.",
+    "The flashlight is tiny and only reads in the last still.",
+    "The pink aurora is the same backdrop as shots 1 and 3, so the shot does not look like a new place.",
+    "Quebec: not visible",
+    "1989: not visible",
+    "blackout / a whole province dark: its size does not read"
+   ],
+   "fix": "Open on a map of Quebec (fleur-de-lis flag, 'QU\u00c9BEC 1989' in big white letters on dark blue, fully in frame) dotted with hundreds of lit city lights, with Data beside it holding a big lever labelled 'GRID'. In stills 2\u20134 the lights blink out in a wave from south to north until the whole province shape is black, while Data switches on a large flashlight held out at arm's length and sweeps it over the dark map.",
+   "line": "Ground current like that blacked out all of Quebec in 1989. A whole province, dark."
+  },
+  {
+   "shot": 5,
+   "sees": "A close-up of Data, frowning and then worried, holding a tiny pink phone while the town of boxy houses behind him goes dark.",
+   "props": [
+    {
+     "name": "whole states in the dark",
+     "visible": true,
+     "reads_as": "a handful of toy-block houses whose windows go out, mostly hidden behind Data's head",
+     "size_reads": false
+    },
+    {
+     "name": "bigger storm",
+     "visible": false,
+     "reads_as": "no storm shown; only a faint pale streaky sky",
+     "size_reads": false
+    },
+    {
+     "name": "pink sky",
+     "visible": true,
+     "reads_as": "washed-out white and pink streaks at the very top, cut by the frame edge",
+     "size_reads": null
+    },
+    {
+     "name": "phone",
+     "visible": true,
+     "reads_as": "tiny pink rectangle in his hand",
+     "size_reads": null
+    }
+   ],
+   "he_does": "looks at a tiny phone, then up in worry; he does nothing with the blackout",
+   "problems": [
+    "The answer (whole states dark) is not shown: one small cluster of houses goes dark and is mostly covered by Data's head.",
+    "'Bigger one' has no comparison to shot 4 and nothing reads as larger.",
+    "The pink sky is pale, washed out and cut by the top edge, so the punchline 'still want that pink sky?' has almost no pink sky.",
+    "The phone is tiny and does nothing; it is a prop with no purpose.",
+    "The houses read as plain cardboard boxes with no roofs, doors or material.",
+    "The house blackout repeats shot 4's event at a different camera distance.",
+    "whole states in the dark: its size does not read",
+    "bigger storm: not visible",
+    "bigger storm: its size does not read"
+   ],
+   "fix": "Pull back to a night-time satellite view of the United States filling the frame. A deep pink aurora blazes across the top third, and the states are lit gold with labelled outlines. Across stills 2\u20134 whole states go black one after another, Texas to New York, until the map is dark. Put Data small on the bottom right, sitting on the edge of the map holding a single candle at arm's length, turning to camera with a raised eyebrow in the last still.",
+   "line": "A bigger one could put whole states in the dark. Still want that pink sky?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "The same pink-and-green wavy aurora backdrop fills the sky behind Data",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Lights going dark in a town of houses (a blackout shown as windows switching off)",
+   "shots": [
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data standing still in a dim night scene while lights change around him",
+   "shots": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "sees_why": "",
+   "why": "The only event is a sky slowly turning pink while small figures stand still. There is no danger and no reaction big enough to stop a thumb."
+  },
+  {
+   "shot": 3,
+   "why": "Some floor strips light up blue in the first second, then nothing moves for three seconds: no sparks, no buzz, and Data is frozen and tiny."
+  },
+  {
+   "shot": 5,
+   "why": "A talking-head close-up with a tiny phone; the blackout happens behind his head, half hidden, and there is no stakes picture."
+  }
+ ],
+ "repeat_fix": "Keep the aurora as the main subject only in shot 1. In shot 3, cut to ground level: a cutaway of the soil with current surging into a sparking, shaking transformer, with no aurora visible. In shot 4, use a map of Quebec labelled '1989' blacking out in a wave, so the blackout reads as a whole province rather than a street. In shot 5, use a night-time satellite map of the US with states going dark one by one, the pink aurora returning only as a thin crown at the top for the punchline, and Data holding a lone candle.",
+ "one_line": "The pink sky shows, but the sunspot, Earths-for-scale, buzzing lines, Quebec and 'whole states' never do: Data stands still in front of the same aurora backdrop while a few windows go out twice.",
+ "shots_hash": "ffa4a0512805ccb2",
+ "round": 1,
+ "rev": "5",
+ "sha": "f0050c60302ce6586cfbdb59e090f2efdfd20c83"
+}
