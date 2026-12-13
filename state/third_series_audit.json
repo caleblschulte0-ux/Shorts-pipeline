@@ -22,8 +22,8 @@
       "median_vph": 0.01
     },
     "wholesome": {
-      "n": 6,
-      "median_vph": 0.135
+      "n": 5,
+      "median_vph": 0.16
     },
     "win": {
       "n": 5,
@@ -44,7 +44,7 @@
   },
   "excluded": {
     "story": {
-      "n": 3,
+      "n": 4,
       "median_vph": 0.0
     },
     "unknown": {
