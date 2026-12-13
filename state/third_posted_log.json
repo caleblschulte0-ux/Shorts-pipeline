@@ -27122,13 +27122,59 @@
       "ts": "2026-12-13T12:45:40.676690+00:00"
     },
     "clip-20261213-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/blau/clip/KawaiiKitschySharkWTRuck-VbJ_fFdU00_Y5X78",
-      "story_key": null,
-      "streamer": "blau",
+      "url": "https://youtube.com/shorts/PuEnC4UGHao",
       "title": "Blau Reacts To The Best Tony RP He's Ever Seen",
       "kind": "twitch_clip",
-      "ts": "2026-12-13T12:48:55.481094+00:00",
+      "ts": "2026-12-13T12:49:02.537428+00:00",
+      "uploaded_at": "2026-12-13T12:49:02.537444+00:00",
+      "publish_at": "2026-12-14T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261213-blau-reacts-to-the-best-tony-rp-he-s-ever-seen-485fb176",
+        "tiktok": "queued for 2026-12-14T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/blau/clip/KawaiiKitschySharkWTRuck-VbJ_fFdU00_Y5X78",
+      "streamer": "blau",
+      "series": "wholesome",
+      "hook": "Blau can't believe this roleplay \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2914,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 36.57
+      },
+      "director_cut": true
+    },
+    "rejected-tolerantoilyclam4head-yxp8o55ansbit8oe": {
+      "source_url": "https://www.twitch.tv/xqc/clip/TolerantOilyClam4Head-YxP8O55aNSbIt8oE",
+      "streamer": "xqc",
+      "title": "xqc swarm it too hard",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source barely moves (avg frame delta 0.49) \u2014 static image/paused screen, not a clip",
+      "ts": "2026-12-13T13:36:24.570744+00:00"
+    },
+    "rejected-freezingbreakablejuicecharliebitme-yiqu6jfvy7q47cq7": {
+      "source_url": "https://www.twitch.tv/stylishnoob4/clip/FreezingBreakableJuiceCharlieBitMe-yiqU6jFvy7Q47Cq7",
+      "streamer": "stylishnoob4",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Dark game lap-dance, no clear event)",
+      "ts": "2026-12-13T13:36:54.732245+00:00"
+    },
+    "clip-20261213-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/agent00/clip/CorrectGrotesquePuddingStrawBeary-F8CaPAB--KRrGZIv",
+      "story_key": null,
+      "streamer": "agent00",
+      "title": "Agent00 Flew All The Way To New York And Got Caught Stealing",
+      "kind": "twitch_clip",
+      "ts": "2026-12-13T13:40:13.392074+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
