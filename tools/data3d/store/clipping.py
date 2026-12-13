@@ -188,6 +188,23 @@ def props(data, nf, step=4, name="shot", allow=()):
     # an entry with an empty side ("stump:") used to match EVERY name ("" is in any string), so a story's touch list of
     # bare names switched this check off for each of them: tickmeat's plate fell through its stump with PROPS=OK
     # (2026-12-07). A pair names BOTH things it lets meet.
+    # which allow entries each name matches, once per thing, and whether two parts of one root stay rigid, once per
+    # pair: both were recomputed for every near pair on every sampled frame, so a dense swarm next to a long touch list
+    # (screwworm shot 4, 2026-12-13: ~500 flies, 81 pairs) ran this check past the 40-minute physical job. Same pairs,
+    # same answers.
+    _side = {}
+    def sides(o):
+        if o not in _side:
+            n = o.name; _side[o] = ({i for i, (a, b) in enumerate(pairs) if a in n}, {i for i, (a, b) in enumerate(pairs) if b in n})
+        return _side[o]
+    def allowed(m, s):
+        am, bm = sides(m); as_, bs = sides(s)
+        return bool(am & bs) or bool(as_ & bm)
+    _rig = {}
+    def rigid_c(a, b):
+        k = (a, b)
+        if k not in _rig: _rig[k] = rigid(a, b)
+        return _rig[k]
     bad, worst = {}, {}
     for f in range(1, nf + 1, step):
         sc.frame_set(f); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
@@ -216,9 +233,9 @@ def props(data, nf, step=4, name="shot", allow=()):
             near = _np.nonzero(~((bx[:, 0:3] > _np.array(mhi)) | (bx[:, 3:6] < _np.array(mlo))).any(axis=1))[0]
             for j in near:
                 s = cand[j]
-                if s is m or (_root(s) is rm and rigid(m, s)): continue
+                if s is m or (_root(s) is rm and rigid_c(m, s)): continue
                 if s in moving_set and s.name < m.name: continue      # each moving pair once
-                if any((a in m.name and b in s.name) or (a in s.name and b in m.name) for a, b in pairs): continue
+                if allowed(m, s): continue
                 hits = []
                 st = tree(s)
                 if st is not None: hits.append((m, s, _inside(mesh(m)[0][0][::3], st, PROP_DEPTH)))
