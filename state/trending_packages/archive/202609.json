@@ -5475,5 +5475,657 @@
         "shorts"
       ]
     }
+  },
+  "20260913": {
+    "01_office-fridge.json": {
+      "subreddit": "pettyrevenge",
+      "slug": "office-fridge-lunch-thief",
+      "title": "Someone Kept Eating My Lunch. So I Labeled It 'HR Sample.'",
+      "hashtags": [
+        "pettyrevenge",
+        "officefridge",
+        "workplace",
+        "corporatelife",
+        "lunchthief",
+        "karma",
+        "reddit",
+        "storytime",
+        "9to5",
+        "officeproblems",
+        "hrstory",
+        "workplacekarma"
+      ],
+      "script": "Someone's been eating my lunch from the office fridge for three weeks straight, and nobody would admit it. HR shrugged, my manager shrugged, so I stopped complaining and started planning. I bought an identical container and labeled it in bold red marker: HR SAMPLE, DO NOT EAT, UNDER REVIEW, then packed it with my actual leftovers, extra spicy this time. I left it in the fridge at nine and waited. By eleven, one of the accounting interns was sprinting toward the break room, face pale, asking whoever would listen if the sample thing meant a drug test. She'd eaten half of it before checking the label twice. I never said a word. She confessed to HR that afternoon, terrified of a review that never existed, and admitted to the fridge thefts going back to January just to explain why she'd been so hungry. The fridge has had a padlock on it ever since, and it isn't mine.",
+      "shots": [
+        {
+          "phrase": "eating my lunch from the office fridge",
+          "query": "office fridge kitchen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1kPhd4oeDnzSoBqWYR5Ed8WqC2q-Jyzrd",
+          "media_origin": "chatgpt",
+          "media_file_id": "1kPhd4oeDnzSoBqWYR5Ed8WqC2q-Jyzrd",
+          "media_sha256": "bde14d93f2c13206c98713314dee8f5167f0454e9cee97fa6e03c633a79801f9",
+          "media_bytes": 1795751,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1kPhd4oeDnzSoBqWYR5Ed8WqC2q-Jyzrd",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:09Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "HR shrugged, my manager shrugged",
+          "query": "office worker shrug",
+          "pin_query": "HR",
+          "pin_context": "Someone Kept Eating My Lunch. So I Labeled It 'HR Sample.'",
+          "news_query": "HR",
+          "news_angle": "Someone Kept Eating My Lunch. So I Labeled It 'HR Sample.'",
+          "image_url": "https://drive.google.com/uc?export=download&id=1PeKtdRXGx1xb97ro7u0T9Y4nE2Wh5aIR",
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1PeKtdRXGx1xb97ro7u0T9Y4nE2Wh5aIR",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:11Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "media_origin": "chatgpt",
+          "media_file_id": "1PeKtdRXGx1xb97ro7u0T9Y4nE2Wh5aIR",
+          "media_sha256": "479d2ad61249dc6c521f82d9eddfdaf305ea48dcbf08f9d613392959431fa796",
+          "media_bytes": 1706539
+        },
+        {
+          "phrase": "labeled it in bold red marker",
+          "query": "red marker writing label",
+          "image_url": "https://drive.google.com/uc?export=download&id=15JkKtpgPypK4GgWi5CBy2casUXTK2pRH",
+          "media_origin": "chatgpt",
+          "media_file_id": "15JkKtpgPypK4GgWi5CBy2casUXTK2pRH",
+          "media_sha256": "a3d41ec2f8e3a13eccbded47a99bb605f8c72d075f11e9ebc11baf72ae192706",
+          "media_bytes": 1799054,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=15JkKtpgPypK4GgWi5CBy2casUXTK2pRH",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:13Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "packed it with my actual leftovers",
+          "query": "packed lunch container food",
+          "image_url": "https://drive.google.com/uc?export=download&id=1YG9Ml6QFDHvfyWXepKmjeIQHv6LHULpZ",
+          "media_origin": "chatgpt",
+          "media_file_id": "1YG9Ml6QFDHvfyWXepKmjeIQHv6LHULpZ",
+          "media_sha256": "eca38cad8a65a52762fa6ce166572e65706ccbb5aeae8b2ba09887b90e4d074a",
+          "media_bytes": 2096380,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1YG9Ml6QFDHvfyWXepKmjeIQHv6LHULpZ",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:15Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "sprinting toward the break room",
+          "query": "person running office hallway",
+          "image_url": "https://drive.google.com/uc?export=download&id=1eOVkvkbUUAk5MuErtK7iaO8IeFzbUGgf",
+          "media_origin": "chatgpt",
+          "media_file_id": "1eOVkvkbUUAk5MuErtK7iaO8IeFzbUGgf",
+          "media_sha256": "05cd8d85179944c4c2d3545febff7c9f9132f7951e6259ca0a3fc22c268959cb",
+          "media_bytes": 1785386,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1eOVkvkbUUAk5MuErtK7iaO8IeFzbUGgf",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:17Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "eaten half of it before checking the label twice",
+          "query": "eating food break room",
+          "image_url": "https://drive.google.com/uc?export=download&id=1mqC0z7lQ1bYl6bV0QaRaL-m6I-8uejI9",
+          "media_origin": "chatgpt",
+          "media_file_id": "1mqC0z7lQ1bYl6bV0QaRaL-m6I-8uejI9",
+          "media_sha256": "7e4efa81ba1fe41bdaa266eb0bcff9a92aebbd431c33f6fb6dbe70e840d47115",
+          "media_bytes": 1899111,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1mqC0z7lQ1bYl6bV0QaRaL-m6I-8uejI9",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:18Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "confessed to HR that afternoon",
+          "query": "hr office meeting",
+          "image_url": "https://drive.google.com/uc?export=download&id=1GifiN97I5OwUIftiyMJtXz_IXDtsOIYv",
+          "media_origin": "chatgpt",
+          "media_file_id": "1GifiN97I5OwUIftiyMJtXz_IXDtsOIYv",
+          "media_sha256": "88a20c4b64d761e3e1381e1d6f882e3856ef8edc8156a8bd5cef8607b80601b4",
+          "media_bytes": 1482680,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1GifiN97I5OwUIftiyMJtXz_IXDtsOIYv",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:20Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "padlock on it ever since",
+          "query": "padlock lock metal",
+          "image_url": "https://drive.google.com/uc?export=download&id=1q8uOax2TsZ3RUtiWaYe-SGg8JAMk4K4i",
+          "media_origin": "chatgpt",
+          "media_file_id": "1q8uOax2TsZ3RUtiWaYe-SGg8JAMk4K4i",
+          "media_sha256": "4ca5ad4f921e1da1fee373db150fd53d2f6cdd1bfa9636d44b5d85edc2d05181",
+          "media_bytes": 1938541,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1q8uOax2TsZ3RUtiWaYe-SGg8JAMk4K4i",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:22Z",
+            "resolved_by": "verify_shot_urls"
+          },
+          "pin_query": "padlock",
+          "pin_context": "office fridge security lock",
+          "news_query": "padlock",
+          "news_angle": "A padlock is installed on the office fridge as a consequence of the lunch theft incident."
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "three weeks straight",
+          "text": "3 WEEKS",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "extra spicy this time",
+          "text": "TRAP SET",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "sprinting toward the break room",
+          "text": "PANIC",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "confessed to HR that afternoon",
+          "text": "BUSTED",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "padlock on it ever since",
+          "text": "CASE CLOSED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "hiphop"
+    },
+    "02_dealership-fee.json": {
+      "subreddit": "ProRevenge",
+      "slug": "car-dealership-hidden-fee-recording",
+      "title": "The Finance Guy Lied About A Fee. I Had It On Tape.",
+      "hashtags": [
+        "prorevenge",
+        "cardealership",
+        "consumerrights",
+        "karma",
+        "carbuying",
+        "reddit",
+        "storytime",
+        "customerservice",
+        "cartok",
+        "revenge",
+        "dealershipstory",
+        "financescam"
+      ],
+      "script": "The finance manager told me the eight hundred dollar dealer prep fee was non-negotiable and required by the manufacturer, so I said fine, but I forgot to mention I'd been recording the whole negotiation on my phone since we started, which is legal in my state. Two days later I called to cancel the sale after finding the exact same fee waived for a friend at the same dealership that same week. The manager on the phone insisted the fee was mandatory for every customer, no exceptions, so I drove back in and asked to speak to the general manager directly. I played eleven seconds of audio, his own finance guy, on the record, calling the fee basically just extra profit, don't worry about it. The general manager's face changed instantly. He refunded the full eight hundred dollars on the spot, comped an oil change package, and the finance manager was gone from the floor within a week.",
+      "shots": [
+        {
+          "phrase": "dealer prep fee was non-negotiable",
+          "query": "car dealership showroom",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Atz_wJHhGuoo10xC0Md4XqghLLp5j6le",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Atz_wJHhGuoo10xC0Md4XqghLLp5j6le",
+          "media_sha256": "65de6f85c0144db948f07d66b31c746bc59b18d0db86b24909c07fadc8e08262",
+          "media_bytes": 1908659,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1Atz_wJHhGuoo10xC0Md4XqghLLp5j6le",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:25Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "recording the whole negotiation on my phone",
+          "query": "phone recording screen",
+          "image_url": "https://drive.google.com/uc?export=download&id=1d_tpZ7WowXOyVFBToiCY442NG_7hJQcD",
+          "media_origin": "chatgpt",
+          "media_file_id": "1d_tpZ7WowXOyVFBToiCY442NG_7hJQcD",
+          "media_sha256": "b078e54d788a01dc515b70f23159e6203acb46be5c9dec092beec8331877f1ff",
+          "media_bytes": 1505238,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1d_tpZ7WowXOyVFBToiCY442NG_7hJQcD",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:26Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "waived for a friend at the same dealership",
+          "query": "car sales paperwork signing",
+          "image_url": "https://drive.google.com/uc?export=download&id=1BUOEVJzY81Tr1Kcm1Ezh_vagXPcYLygY",
+          "media_origin": "chatgpt",
+          "media_file_id": "1BUOEVJzY81Tr1Kcm1Ezh_vagXPcYLygY",
+          "media_sha256": "e30e77a3b8258a74a54d1383f6837cf351698085c9eb0bb4dfd17e7b51b374be",
+          "media_bytes": 2034915,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1BUOEVJzY81Tr1Kcm1Ezh_vagXPcYLygY",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:28Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "speak to the general manager directly",
+          "query": "office manager desk conversation",
+          "image_url": "https://drive.google.com/uc?export=download&id=1jLiFcnFZaj_dpj8DPXMG4L_UbLVZ_GXq",
+          "media_origin": "chatgpt",
+          "media_file_id": "1jLiFcnFZaj_dpj8DPXMG4L_UbLVZ_GXq",
+          "media_sha256": "a099b078df5d0884dbc06c84354720cee22929184459aa1d1414de7c8fef33c7",
+          "media_bytes": 1606452,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1jLiFcnFZaj_dpj8DPXMG4L_UbLVZ_GXq",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:30Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "played eleven seconds of audio",
+          "query": "phone speaker audio playback",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Os9ZeX2AOjNL9a50J8ouq5zlEfN_0D0R",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Os9ZeX2AOjNL9a50J8ouq5zlEfN_0D0R",
+          "media_sha256": "73598bae2f003277efc379723f2ae75238600014dbac87dc71e043eb76a018bc",
+          "media_bytes": 1551629,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1Os9ZeX2AOjNL9a50J8ouq5zlEfN_0D0R",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:32Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "basically just extra profit, don't worry about it",
+          "query": "salesman talking to customer",
+          "image_url": "https://drive.google.com/uc?export=download&id=1QpnK6vF4o6PHgLRvHnzJvwczhFgf0_8H",
+          "media_origin": "chatgpt",
+          "media_file_id": "1QpnK6vF4o6PHgLRvHnzJvwczhFgf0_8H",
+          "media_sha256": "04597e368452625d3ad15955c955fd7516f2d328eadecfd99f54360e1e9ae7b3",
+          "media_bytes": 1935236,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1QpnK6vF4o6PHgLRvHnzJvwczhFgf0_8H",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:33Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "refunded the full eight hundred dollars",
+          "query": "credit card refund receipt",
+          "image_url": "https://drive.google.com/uc?export=download&id=1kX0ebQ3tCU7ZWy_gbdBpQm8q9felLzfJ",
+          "media_origin": "chatgpt",
+          "media_file_id": "1kX0ebQ3tCU7ZWy_gbdBpQm8q9felLzfJ",
+          "media_sha256": "046ce34d6c9beb054c75635c91a0eb019fa6edb9c48c801a1d69e4f2074f4f08",
+          "media_bytes": 1814167,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1kX0ebQ3tCU7ZWy_gbdBpQm8q9felLzfJ",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:35Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "gone from the floor within a week",
+          "query": "empty office desk",
+          "image_url": "https://drive.google.com/uc?export=download&id=1ChedGBkGPOwMQMnPS7ufwn6ie2B9X5Gq",
+          "media_origin": "chatgpt",
+          "media_file_id": "1ChedGBkGPOwMQMnPS7ufwn6ie2B9X5Gq",
+          "media_sha256": "53a90cced3520031825aede0653aae66d16dcf9b97dbc747c9375bea93e30e71",
+          "media_bytes": 1697439,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1ChedGBkGPOwMQMnPS7ufwn6ie2B9X5Gq",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-13T17:45:37Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "eight hundred dollar dealer prep fee",
+          "text": "$800 FEE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "recording the whole negotiation",
+          "text": "IT'S ON TAPE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "basically just extra profit",
+          "text": "CAUGHT",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "refunded the full eight hundred dollars",
+          "text": "REFUNDED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "gone from the floor within a week",
+          "text": "FIRED",
+          "color": "#50ff80"
+        }
+      ],
+      "music_vibe": "dark"
+    },
+    "03_india-china-population.json": {
+      "format": "graph_race",
+      "slug": "india-passed-china-population",
+      "title": "India Just Passed China In Population",
+      "y_label": "Population (millions)",
+      "source": "Sources: UN World Population Prospects (2022 revision); UNFPA State of World Population 2023",
+      "years": [
+        1950,
+        1980,
+        2000,
+        2010,
+        2020,
+        2023
+      ],
+      "series": [
+        {
+          "name": "China",
+          "color": "#1f6fb2",
+          "icon": "CN",
+          "values": [
+            554,
+            981,
+            1264,
+            1338,
+            1411,
+            1426
+          ]
+        },
+        {
+          "name": "India",
+          "color": "#e8734a",
+          "icon": "IN",
+          "values": [
+            376,
+            696,
+            1059,
+            1234,
+            1380,
+            1429
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "cinematic",
+      "hook": "The lead just changed hands.",
+      "hashtags": [
+        "india",
+        "china",
+        "population",
+        "demographics",
+        "worldpopulation",
+        "dataviz",
+        "geopolitics",
+        "unitednations",
+        "charts",
+        "globalstats",
+        "worldnews",
+        "shorts"
+      ]
+    },
+    "04_airbnb-marriott.json": {
+      "format": "graph_race",
+      "slug": "airbnb-passed-marriott-rooms",
+      "title": "Airbnb Passed The World's Biggest Hotel Chain",
+      "y_label": "Listings / rooms available",
+      "source": "Sources: Airbnb Newsroom listings figures; Marriott International investor reports and SEC filings, approximate",
+      "years": [
+        2011,
+        2013,
+        2015,
+        2017,
+        2019,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Airbnb listings",
+          "color": "#ff5a5f",
+          "icon": "Airbnb",
+          "values": [
+            200000,
+            550000,
+            1500000,
+            4000000,
+            7000000,
+            7700000
+          ]
+        },
+        {
+          "name": "Marriott rooms",
+          "color": "#5a5a6e",
+          "icon": "Marriott",
+          "values": [
+            600000,
+            660000,
+            720000,
+            1270000,
+            1400000,
+            1597000
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "hiphop",
+      "hook": "One of these owns zero hotels.",
+      "hashtags": [
+        "airbnb",
+        "marriott",
+        "hotels",
+        "travel",
+        "hospitality",
+        "dataviz",
+        "startups",
+        "business",
+        "charts",
+        "sharingeconomy",
+        "traveltok",
+        "shorts"
+      ]
+    },
+    "05_mobile-boxoffice.json": {
+      "format": "graph_race",
+      "slug": "mobile-games-passed-box-office",
+      "title": "Mobile Games Passed Every Movie Theater Combined",
+      "y_label": "Global revenue ($ billions)",
+      "source": "Sources: Newzoo Global Games Market Report (mobile game revenue); MPAA/Comscore global box office totals",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Mobile games",
+          "color": "#2ecc71",
+          "values": [
+            13.2,
+            30,
+            46,
+            68.5,
+            90.7,
+            92.6
+          ]
+        },
+        {
+          "name": "Global box office",
+          "color": "#9b59b6",
+          "values": [
+            35.9,
+            38.3,
+            40.6,
+            42.3,
+            21.3,
+            33.9
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "dark",
+      "hook": "One of these crashed in 2020.",
+      "hashtags": [
+        "mobilegaming",
+        "boxoffice",
+        "movies",
+        "gaming",
+        "entertainment",
+        "dataviz",
+        "hollywood",
+        "gamingindustry",
+        "charts",
+        "streaming",
+        "videogames",
+        "shorts"
+      ]
+    },
+    "06_china-japan-robots.json": {
+      "format": "graph_race",
+      "slug": "china-passed-japan-robots",
+      "title": "China Passed Japan In Factory Robots. Then Kept Going.",
+      "y_label": "Industrial robots installed per year",
+      "source": "Source: International Federation of Robotics, World Robotics report (annual installations), approximate",
+      "years": [
+        2011,
+        2013,
+        2016,
+        2019,
+        2021,
+        2023
+      ],
+      "series": [
+        {
+          "name": "China",
+          "color": "#d94f3d",
+          "icon": "CN",
+          "values": [
+            23000,
+            36560,
+            87000,
+            140500,
+            268195,
+            276000
+          ]
+        },
+        {
+          "name": "Japan",
+          "color": "#4a7c59",
+          "icon": "JP",
+          "values": [
+            22000,
+            25110,
+            38586,
+            49908,
+            47182,
+            46106
+          ]
+        }
+      ],
+      "duration": 13,
+      "music_vibe": "cinematic",
+      "hook": "One line never really moved.",
+      "hashtags": [
+        "robots",
+        "china",
+        "japan",
+        "manufacturing",
+        "automation",
+        "dataviz",
+        "technology",
+        "factories",
+        "charts",
+        "industry",
+        "futuretech",
+        "shorts"
+      ]
+    }
   }
 }
