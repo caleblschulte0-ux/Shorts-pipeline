@@ -1,6 +1,6 @@
 {
   "schema": "shorts-doctor-verdicts/v1",
-  "updated": "20261212",
+  "updated": "20261213",
   "verdicts": {
     "a5318d0404da": {
       "verdict": "done",
@@ -1018,16 +1018,22 @@
       ]
     },
     "e752c2bc148f": {
-      "verdict": "in_progress",
-      "date": "20261212",
-      "because": "Triage 2026-12-12, picked up. Verified worse than filed: 95 of the last 100 Phase A runs were workflow_run, nearly all from auto-merge runs GitHub reports as skipped (the draft PR claude/data3d-video2 pushing commits fired Phase A 38 times on 12-11/12); one of them wrote a bundle. Slice built here: the phase-a job is gated on github.event.workflow_run.conclusion == 'success' (daily.yml's own rule for Phase B), held by tests/test_phase_a_topology.py. NOT in this slice: a changed-path marker that skips a SUCCESSFUL code-only merge. Phase A exits clean on an existing frozen bundle, so such a run costs a short runner, not a rewrite; re-file that remainder as its own finding if those runs matter.",
+      "verdict": "done",
+      "date": "20261213",
+      "because": "Landed on main: 30d8a17 (2026-12-11) Phase A fires only off a successful auto-merge; expired parks return to the triage (doctor e752c2bc148f) (#831) \u2014 the merged commit names this finding. Picked up 20261212; closed by `doctor.py reconcile`, because the session that opened the PR is gone by the time it merges.",
       "history": [
         {
           "verdict": "later",
           "date": "20260823",
           "because": "Real and worth doing but smaller/lower-severity than e524811347c4 which is the same trigger-chain area and is being fixed in this run -- want to see how removing the direct daily.yml dispatch changes Phase A's actual rerun frequency before adding a conclusion/changed-files filter on top of it, to avoid two overlapping fixes in one PR. Verified the observation: exchange_phase_a.yml's workflow_run trigger has no conclusion check and no changed-path check. Revisit within 30 days; if e524811347c4's fix alone doesn't reduce redundant Phase A runs, build this."
+        },
+        {
+          "verdict": "in_progress",
+          "date": "20261212",
+          "because": "Triage 2026-12-12, picked up. Verified worse than filed: 95 of the last 100 Phase A runs were workflow_run, nearly all from auto-merge runs GitHub reports as skipped (the draft PR claude/data3d-video2 pushing commits fired Phase A 38 times on 12-11/12); one of them wrote a bundle. Slice built here: the phase-a job is gated on github.event.workflow_run.conclusion == 'success' (daily.yml's own rule for Phase B), held by tests/test_phase_a_topology.py. NOT in this slice: a changed-path marker that skips a SUCCESSFUL code-only merge. Phase A exits clean on an existing frozen bundle, so such a run costs a short runner, not a rewrite; re-file that remainder as its own finding if those runs matter."
         }
-      ]
+      ],
+      "commit": "30d8a17"
     },
     "2b0e2fafca9b": {
       "verdict": "doing",

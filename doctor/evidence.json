@@ -1,32 +1,27 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261212",
-  "judged_date": "20261211",
+  "date": "20261213",
+  "judged_date": "20261212",
   "alarm": {
-    "date": "20261211",
+    "date": "20261212",
     "ok": false,
     "alarms": [
       {
         "code": "chatgpt_task_failed_doctor",
         "severity": "critical",
-        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261211 (the doctor is a daily read).",
-        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261211.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
-      },
-      {
-        "code": "short_slate_third",
-        "severity": "warning",
-        "detail": "third: 5/6 posted for 20261211.",
-        "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
+        "detail": "CHATGPT TASK FAILED / NO ARTIFACT \u2014 the doctor task left nothing in the repo for 20261212 (the doctor is a daily read).",
+        "fix": "The scheduled task fired and committed nothing. Its work is judged only by what reaches the repo, so this is a FAILED run, not an idle one. Expected: doctor/reports/20261212.json. Re-fire the task in the ChatGPT app; the repo side needs no changes."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (94 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (95 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
     "notes": [
       "chatgpt finalizer: artifact present",
+      "third: 6/6 posted",
       "trending: 6/6 posted"
     ],
     "deferred": false
@@ -213,683 +208,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-11T05:31:42+00:00",
-      "slug": "sports_mauricio_pochettino_emier_league",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The joke is never delivered on screen: the crop drifts onto reporters' heads and an empty backdrop, and the punchline caption is garbled to 'IT'S KEITH NOW.'",
-      "auto_fails": [
-        "junk_imagery: The crop keeps losing the speaker. At mid1 (5.05s) a reporter's blurred head fills the frame and Pochettino is a smear behind it. At mid3 (10.14s) a foreground head covers the left half. At mid4 (12.69s) the frame is an empty sponsor backdrop with nobody in it.",
-        "empty_void: At mid4 (12.69s) the shot is only the betway/adidas backdrop and the subject is out of frame. Black letterbox bands sit top and bottom from mid2 (7.60s) to the end.",
-        "unreadable: The speech caption at payoff@-1.8 and @-0.4 reads 'IT'S KEITH NOW.', a garbled transcription of the punchline ('Premier League style'), so the viewer cannot read the joke. The hook line itself is legible."
-      ],
-      "problems": [
-        "mid1 and mid3 are framed on reporters' heads in the foreground. Pochettino is blurred or half out of frame.",
-        "mid4 is an empty sponsor wall with no person.",
-        "The payoff caption 'IT'S KEITH NOW.' mistranscribes 'Premier League style', so a stranger cannot tell what the joke is.",
-        "A still photo covers the punchline moment, so we never see him land the line or the room react.",
-        "Black letterbox bands from mid2 onward waste the frame."
-      ],
-      "fixes": [
-        "Re-crop with face tracking on Pochettino through the handheld section, or trim the segments where he leaves the frame.",
-        "Correct the speech captions to 'Before it was USA style, now it's Premier League style'.",
-        "Show his face and the reporters' laughter on the punchline. Move the hairstyle photo earlier, at 'changed my style'.",
-        "Scale to fill 9:16 so the letterbox bars are removed."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 52
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 8,
-        "failure_class": "crop_misses_speaker",
-        "visible_evidence": "mid4 (12.69s) is an empty sponsor wall. mid1 and mid3 are framed on the backs of reporters' heads while Pochettino speaks. The payoff overlays a still photo with the caption 'IT'S KEITH NOW.'",
-        "root_cause": "The source is a shaky handheld phone clip that pans away from the speaker, and the auto-crop does not track his face. The transcript mangled the punchline 'Premier League style'.",
-        "repair_goal": "Track Pochettino's face through 5-13s, or cut the frames where he is out of shot. Fix the payoff caption so it reads 'Now it's Premier League style' as he says it, and hold on his face for the punchline instead of covering it with a still photo."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.107,
-        "effective_fps": 21.4,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.085,
-        "frozen_fps": 22.0,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.039,
-        "judder_fps": 23.1,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.42,
-        "duration_s": 17.25
-      },
-      "fingerprint": "?|empty_void+junk_imagery+unreadable|crop_misses_speaker"
-    },
-    {
-      "ts": "2026-12-11T05:38:31+00:00",
-      "slug": "sports_mauricio_pochettino_emier_league",
-      "score": 49,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 2
-      },
-      "one_line": "The presser joke is cut into unrelated Ronaldo footage and a baseball cutaway, the crop loses Pochettino, and the clip ends on an empty sponsor wall, so the punchline never lands.",
-      "auto_fails": [
-        "junk_imagery: hook@2.2 to mid2 cut to old Ronaldo #9 dribbling footage that has nothing to do with the line. At mid3 Pochettino is half out of frame at the right edge, and payoff@-0.4 is an empty sponsor backdrop with no person in it.",
-        "empty_void: payoff@-0.4 ends on an empty sponsor wall with nobody in shot, and the left third is a blurred dark panel."
-      ],
-      "problems": [
-        "hook@2.2 to mid2: about 5s of unrelated Ronaldo dribbling footage interrupts the presser",
-        "mid3: speaker cropped to half a face at the right edge",
-        "The 'Premier League style' punchline is never heard or shown landing in the sampled frames",
-        "payoff@-0.4: ends on an empty sponsor backdrop with no person in shot",
-        "A stranger could not tell what the joke is about from the clip"
-      ],
-      "fixes": [
-        "Use the single continuous presser shot of Pochettino delivering the full line",
-        "Track the crop on the speaker's face throughout",
-        "Drop the Ronaldo and baseball cutaways, or replace them with a short before/after photo of his hair",
-        "End on his grin or the room laughing right after the punchline"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 52
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 5,
-        "failure_class": "crop_misses_subject_and_no_payoff",
-        "visible_evidence": "mid3 crops Pochettino to half a face at the right edge. payoff@-0.4 is an empty sponsor backdrop. The 'Premier League style' punchline is never shown landing, and the clip ends on nobody.",
-        "root_cause": "The source is a repost edit that cuts from the presser to unrelated Ronaldo footage and a baseball cutaway. The 9:16 crop drifted off the speaker, so the joke's line and his reaction never reach the screen.",
-        "repair_goal": "Keep the crop centred on Pochettino through the whole presser answer and include the spoken 'Before it was USA, now it's Premier League style' line with his grin. Cut the Ronaldo and baseball cutaways and end on his face or the reporters laughing, not an empty backdrop."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.097,
-        "effective_fps": 21.7,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.077,
-        "frozen_fps": 22.1,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.061,
-        "judder_fps": 22.5,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.42,
-        "duration_s": 17.25
-      },
-      "fingerprint": "?|empty_void+junk_imagery|crop_misses_subject_and_no_payoff"
-    },
-    {
-      "ts": "2026-12-11T05:46:43+00:00",
-      "slug": "sports_josh_hokit_al_with_alex",
-      "score": 62,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The Hokit peace-then-threat selfie is the real moment, but the cut opens on a tilted screenshot of a post and splices an unrelated soccer clip in before the end.",
-      "auto_fails": [
-        "junk_imagery: mid5 (39.27s) and payoff@-1.8 (39.47s) show an unrelated Premier League football clip (blue vs red kits, goalkeeper in yellow) inside an MMA video about Josh Hokit and Alex Pereira. hook@1.5-2.2 is a screenshot of a Fighters Only post tilted inside the frame, with a circular inset and a printed headline: a picture of a post, not the moment itself.",
-        "unreadable: hook@1.5-2.2: our line 'Josh Hokit offers Pereira peace' sits on top of the speech caption and directly above the screenshot's own large headline 'LY DID IT BECAUSE I / UST WANT PEACE', which is cut off at the left edge. Three layers of text pile up in the lower half."
-      ],
-      "problems": [
-        "mid5/payoff@-1.8: unrelated football match footage appears in an MMA story",
-        "hook@0.8-2.2: the hook is a tilted social-post screenshot with a circular inset; its cropped headline 'LY DID IT BECAUSE I / UST WANT PEACE' collides with our line and the speech caption",
-        "mid1: a Pereira walkout with a UFC broadcast lower-third bar; our line disappears for this stretch",
-        "Payoff is weak: the 'threat' is never punched up, and he just talks to camera until the clip cuts away"
-      ],
-      "fixes": [
-        "Trim the source to end on Hokit's final threat line and drop the soccer tail",
-        "Open on Hokit's selfie at 'there's a time for peace, there's a time for war' instead of the screenshot",
-        "Keep our line clear of the screenshot's headline, or crop the screenshot so its text does not sit under our line",
-        "Add a punch-in and sound hit on 'take everything' so the threat lands as the payoff"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 124
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery",
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 5,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "At 39.27-39.47s (mid5, payoff@-1.8) the video cuts to an unrelated soccer goalmouth scramble. Only at 40.87s does it come back to Hokit's selfie video.",
-        "root_cause": "The source download includes another video's footage at its tail: a feed or compilation end-card, or the next clip spliced in. The cut was not trimmed to the Hokit segment.",
-        "repair_goal": "Trim the source so it ends on Hokit's last line ('take everything when the fight is signed'), and remove the soccer footage completely. Also replace the hook's tilted Fighters Only screenshot with Hokit's selfie footage or a clean Pereira shot, so our line does not stack on the post's cropped headli"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.033,
-        "effective_fps": 23.2,
-        "max_dup_run": 3,
-        "measured": true,
-        "frozen_ratio": 0.018,
-        "frozen_fps": 23.6,
-        "max_frozen_run": 3,
-        "judder_ratio": 0.016,
-        "judder_fps": 23.6,
-        "held_s": 0.0,
-        "max_dup_at_s": 29.08,
-        "duration_s": 41.25
-      },
-      "fingerprint": "?|junk_imagery+unreadable|junk_imagery"
-    },
-    {
-      "ts": "2026-12-11T05:50:12+00:00",
-      "slug": "sports_josh_hokit_al_with_alex",
-      "score": 66,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The selfie moment is real and on-topic, but the cut is a repost of a repost: a cropped quote card in the hook and letterboxed B-roll waste the frame, and the 'rob him later' turn is never shown landing.",
-      "auto_fails": [
-        "junk_imagery: hook@1.5/mid0: a Fighters Only quote card is embedded as a box inside the frame. Its headline is cropped at both edges (\"LY DID IT BECAUSE I / IST WANT PEACE\"), and Pereira's circular inset is cut off on the left. That makes it a video inside a video, not the moment itself.",
-        "empty_void: mid3 and mid4 are letterboxed. A blurred band of roughly 12% sits above, and a blurred band of roughly 12% plus a cropped TV chyron strip sits below, so close to a third of the frame is wasted around a small landscape clip of the cage."
-      ],
-      "problems": [
-        "hook@1.5: an embedded Fighters Only quote card has its text cut off at the frame edges. It is a video inside a video.",
-        "mid3 and mid4: landscape B-roll is letterboxed in blurred bars with a cropped TV chyron ('ERNARDO DO CAMPO'), which wastes about a third of the frame.",
-        "mid4: the cage shot is too small and dark to show who is in it.",
-        "Payoff: the closing frame is the same selfie framing as mid1. The 'until the contract is signed' turn depends only on audio, with no on-screen beat or move."
-      ],
-      "fixes": [
-        "Open on Hokit's selfie delivering the 'time for peace, time for war' line, and remove the cropped quote card.",
-        "Crop the walkout B-roll to full-bleed vertical on Pereira, or cut it, and drop the cage shot.",
-        "Add a second on-screen line or a punch-in on Hokit's 'then I'll rob him of everything' line so the twist lands visibly."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 67
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "empty_void",
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "At hook@1.5 a boxed Fighters Only quote graphic, with its headline cut off at both frame edges, replaces Hokit's face inside the first two seconds.",
-        "root_cause": "The source is a repost edit that already had graphic cards and letterboxed TV B-roll laid in. The cut kept that edit's packaging instead of the raw moment, and the vertical crop chops the card's text.",
-        "repair_goal": "Open on Hokit's own selfie footage saying the 'time for peace, time for war' line. Remove or trim out the cropped quote card. Replace the letterboxed walkout and cage B-roll at mid3 and mid4 with a full-bleed crop, or drop it, so his on-camera promise lands with the line visible."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.017,
-        "effective_fps": 23.6,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.004,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.002,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 22.17
-      },
-      "fingerprint": "?|empty_void+junk_imagery|junk_imagery"
-    },
-    {
-      "ts": "2026-12-11T05:55:10+00:00",
-      "slug": "sports_josh_hokit_al_with_alex",
-      "score": 62,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The hook leans on a cropped repost graphic with its quote cut off, and the rest is 30 seconds of a static selfie talking head with no visible payoff.",
-      "auto_fails": [
-        "junk_imagery: hook@1.5 and mid0 show a Fighters Only social-post card played inside the frame, with a visible border and blurred fill around it. Its left side is cut off: the inset portrait of Pereira is sliced and the quote reads 'LY DID IT BECAUSE I / ST WANT PEACE'. This is a cropped repost of a graphic, not the moment itself."
-      ],
-      "problems": [
-        "hook@1.5 and mid0: an embedded Fighters Only card plays as a video inside the video, cropped at the left so the quote and Pereira's inset are cut off.",
-        "mid1 to payoff@-0.4: one unvaried selfie shot for about 30 seconds, with no zoom, cut or reaction hit, unlike the repost-channel edit style.",
-        "The payoff depends entirely on audio. Without context, a stranger gets a man in a beanie talking, and the warning about the contract is never shown landing."
-      ],
-      "fixes": [
-        "Remove the embedded Fighters Only card, or reframe it so the full quote is legible and not shown as a picture-in-picture.",
-        "Add punch-ins or a sound hit on the line 'once the contract is signed' so the threat lands on screen.",
-        "Trim the selfie section to the peace line and the warning, ending on the warning instead of a trailing tail."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 128
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "junk_imagery",
-        "visible_evidence": "From hook@1.5 through mid0, a framed Fighters Only post card sits inside the video on a blurred fill. Its left edge is cropped, so the pull-quote reads 'LY DID IT BECAUSE I / ST WANT PEACE' and Pereira's inset face is cut in half.",
-        "root_cause": "The source is a repost compilation. The cut kept the graphic card that the reposter embedded instead of footage of the moment itself, and a centre crop sliced it.",
-        "repair_goal": "Cut the embedded Fighters Only card. Open on Hokit speaking (hook@0.3), or cut straight to the clean Pereira walkout shot (mid0 region) uncropped, so the hook has no video-inside-a-video or cut-off quote text."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.024,
-        "effective_fps": 23.4,
-        "max_dup_run": 6,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.21,
-        "max_dup_at_s": 24.25,
-        "duration_s": 42.71
-      },
-      "fingerprint": "?|junk_imagery|junk_imagery"
-    },
-    {
-      "ts": "2026-12-11T06:01:50+00:00",
-      "slug": "sports_kirby_smart_y_smart_with",
-      "score": 70,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "This is the right person and a real moment, but it plays as an undifferentiated talking-head press-conference clip: the opening has no hook, the emotional or funny peak is never put forward, and the captions collide with the mic logos.",
-      "auto_fails": [
-        "unreadable: At mid3 'CHANCE TO CATCH' is printed over a second, garbled line of caption text and the G logo on the mic. Across hook@0.3 and mid0 the word captions sit on top of the SEC and G mic logos ('I HAVE SO' runs into the G), so the speech text collides with on-screen graphics."
-      ],
-      "problems": [
-        "The hook (hook@0.3 to hook@2.2) is a static podium shot of generic 'I have so much respect for' words, which gives a stranger no reason to stay.",
-        "Over 25s of the same medium shot there are no punch-ins or sound hits on a reaction (mid0 to mid4).",
-        "The Spurrier 'catch up' joke the package promises cannot be found in the frames as a landed beat, so the payoff is muddy.",
-        "The word captions are printed over the SEC and G mic logos, and at mid3 over a second garbled text line.",
-        "The ending at payoff@-0.4 crops him to a visor and shoulder as he stands up."
-      ],
-      "fixes": [
-        "Start the cut on the Spurrier joke or the moment he gets emotional, then backfill the context.",
-        "Punch in on his face at the emotional line and the joke line.",
-        "Raise the speech captions above the mic, or drop them where the source already carries captions.",
-        "End on his line landing rather than on a cropped shot of him standing up from the podium."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 77
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 to hook@2.2 show the same static medium shot of a coach at a podium saying 'I HAVE SO... MUCH RESPECT FOR'. Nothing visually happens, and none of the names (Spurrier, Richt, Saban) or the emotion appears in the opening.",
-        "root_cause": "The cut opens at the start of a long press-conference answer rather than at the emotional or funny peak: the Spurrier joke, or the moment his voice breaks. There is no zoom or sound hit on a reaction, and the text sits over the mic graphics.",
-        "repair_goal": "Open on the strongest second: the Spurrier 'catch up' line or the moment he gets emotional. Punch in on his face at that beat. Move the word captions clear of the SEC/G mic logos and the source's text, and trim the long middle so the Saban and Spurrier mentions land inside the first 15 seconds."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.179,
-        "effective_fps": 19.7,
-        "max_dup_run": 10,
-        "measured": true,
-        "frozen_ratio": 0.005,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.003,
-        "judder_fps": 23.9,
-        "held_s": 1.29,
-        "max_dup_at_s": 0.33,
-        "duration_s": 25.58
-      },
-      "fingerprint": "?|unreadable|weak_hook"
-    },
-    {
-      "ts": "2026-12-11T06:09:46+00:00",
-      "slug": "sports_conor_mcgregor_n_with_ariel",
-      "score": 9,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 0,
-        "data_demo": 0,
-        "mascot": 0,
-        "craft": 0,
-        "pace": 0,
-        "payoff": 0,
-        "temporal_craft": 2
-      },
-      "one_line": "blocked before vision review: max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.04s of 18.67s (~2.0s frozen)",
-      "auto_fails": [
-        "temporal_gate: max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.04s of 18.67s (~2.0s frozen)"
-      ],
-      "problems": [
-        "max_dup_run 47 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=12.04s of 18.67s (~2.0s frozen)"
-      ],
-      "fixes": [
-        "raise real motion per output frame (see temporal thresholds)"
-      ],
-      "motion": {
-        "longest_static_s": 1.0,
-        "static_at_s": 12.67,
-        "dark_fraction": 0.0,
-        "sampled": 56
-      },
-      "judge": "code-temporal-pregate",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "temporal_gate"
-      ],
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.615,
-        "effective_fps": 9.2,
-        "max_dup_run": 47,
-        "measured": true,
-        "frozen_ratio": 0.389,
-        "frozen_fps": 14.7,
-        "max_frozen_run": 47,
-        "judder_ratio": 0.06,
-        "judder_fps": 22.6,
-        "held_s": 5.46,
-        "max_dup_at_s": 12.04,
-        "duration_s": 18.67
-      },
-      "fingerprint": "?|temporal_gate|-"
-    },
-    {
-      "ts": "2026-12-11T10:01:58+00:00",
-      "slug": "sports_giannis_antetokounmpo_kinson_afte",
-      "score": 58,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 1,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 0,
-        "temporal_craft": 3
-      },
-      "one_line": "The jab never lands: the cut ends mid-sentence at 'BUT FOR' before the analytics line, and the b-roll is from a Bucks-OKC game, not the Cavs blowout.",
-      "auto_fails": [
-        "junk_imagery: mid0/mid1/mid2 show the Bucks playing OKC at Paycom Center (OKC logo, 'paycom' on the court, the scorebug says 'COMMENTATORS: LISA BYINGT...'), not the 50-point Cavs blowout the line and title promise. The left edge also cuts off the TV scorebug ('67')."
-      ],
-      "problems": [
-        "mid0-mid2: the game footage is Bucks vs OKC at Paycom Center, not the 50-point win over the Cavs that the line claims",
-        "payoff@-0.4: the video ends on the caption 'BUT FOR', partway through a sentence, and the 'analytics group had a field day' punchline never plays",
-        "Kenny Atkinson is never shown, and nothing tells a stranger he is Giannis's old coach, so the 'jab' has no context",
-        "mid4-payoff@-1.8: about 4s on a nearly identical Cavs bench shot with no reaction beat",
-        "mid0-mid2: the TV scorebug is cropped at the left frame edge ('67')"
-      ],
-      "fixes": [
-        "Replace the OKC b-roll with highlights from the actual Bucks-Cavs blowout, or stay on Giannis",
-        "Extend the cut to include the full 'probably the analytics group had a field day today' line, and put a punch-in and a sound hit on it",
-        "Add a quick shot of Atkinson on the Cavs sideline, or put 'his old coach' in the line, so the jab reads",
-        "Shorten the Cavs bench hold and use it as a reaction cutaway right after the analytics line"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 47
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "mid0",
-        "index": 0,
-        "failure_class": "wrong_footage_and_missing_payoff",
-        "visible_evidence": "mid0 to mid2 show a Bucks vs Thunder game at Paycom Center, not the Cavs blowout. mid4, mid5 and payoff@-1.8 are a static-ish Cavs bench shot. The video ends at payoff@-0.4 on the caption 'BUT FOR', partway through Giannis's sentence.",
-        "root_cause": "The b-roll came from a different game than the one the quote is about, and the cut ends before the 'analytics group had a field day' line, which is the whole jab.",
-        "repair_goal": "Drop the OKC game footage and use only the Cavs blowout, or keep Giannis on camera. Extend the cut so the full 'probably the analytics group had a field day today' line plays and lands, with a punch-in or sound hit on it, before the video ends."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.04,
-        "effective_fps": 23.0,
-        "max_dup_run": 3,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 15.08,
-        "duration_s": 15.75
-      },
-      "fingerprint": "?|junk_imagery|wrong_footage_and_missing_payoff"
-    },
-    {
-      "ts": "2026-12-11T10:07:32+00:00",
-      "slug": "sports_ja_marr_chase_ase_famously",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The podium crop of Chase is clean, but the on-screen line never names Mahomes and the middle third is blurry, unrelated football B-roll, so a stranger never learns what he stopped trash-talking about.",
-      "auto_fails": [],
-      "problems": [
-        "mid1\u2013mid2: low-resolution college-game B-roll with no visible tie to Chase or the Mahomes feud.",
-        "mid3\u2013mid4: Chiefs-Falcons broadcast plays that do not show Chase and do not show the name-refusal moment.",
-        "The on-screen line 'Chase explains why he stopped the trash talk' leaves out Mahomes, which is the hook of the whole story.",
-        "The payoff 'respect your opponent' lands softly because the original refusal is never shown."
-      ],
-      "fixes": [
-        "Cut the B-roll in mid1\u2013mid4 and either hold on Chase's answer or insert the original clip where he refuses to say Mahomes' name.",
-        "Rewrite the line to name Mahomes, for example 'Ja'Marr Chase once refused to say Mahomes' name. Now:'.",
-        "End on his 'He is one of the best in the league' line as the turnaround payoff."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 66
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 1,
-        "failure_class": "irrelevant_broll",
-        "visible_evidence": "mid1 and mid2 cut away from Chase to blurry, low-resolution college-game footage: a runner in an orange-crowd stadium, then a pile-up on the sideline. Nothing on screen identifies Chase or ties these plays to the Mahomes story. mid3 and mid4 are Chiefs-Falcons broadcast footage with the 2:59 scorebu",
-        "root_cause": "The clip pads Chase's answer with generic football B-roll instead of the moment he refuses to say Mahomes' name. Our line never mentions Mahomes either, so a stranger misses the backstory that makes the turnaround land.",
-        "repair_goal": "Replace mid1 and mid2 with the original clip of Chase refusing to say Mahomes' name, or keep the podium shot on screen. Put Mahomes in the on-screen line, for example 'Ja'Marr Chase once refused to say Mahomes' name. Now:', so the payoff 'respect your opponent' lands as a turnaround."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.076,
-        "effective_fps": 22.2,
-        "max_dup_run": 26,
-        "measured": true,
-        "frozen_ratio": 0.059,
-        "frozen_fps": 22.6,
-        "max_frozen_run": 21,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 1.5,
-        "max_dup_at_s": 7.0,
-        "duration_s": 21.92
-      },
-      "fingerprint": "?|-|irrelevant_broll"
-    },
-    {
-      "ts": "2026-12-11T10:11:29+00:00",
-      "slug": "sports_ja_marr_chase_ase_famously",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The hook promises Chase finally saying Mahomes' name, but the clip delivers generic 'I respect my opponents' talk interrupted by roughly 10 seconds of unexplained Chiefs-Falcons footage.",
-      "auto_fails": [],
-      "problems": [
-        "Mahomes is never named or clearly shown, so the 'Now:' promise lands as generic praise (mid4-payoff).",
-        "mid1-mid3 are an uncaptioned game insert with no Chase, and the on-screen line drops out.",
-        "Letterboxed game footage with blurred bands wastes the top and bottom of the frame in mid1-mid3.",
-        "The ending fades out on 'OPPONENT.' with no reaction beat or sound hit to close it."
-      ],
-      "fixes": [
-        "Trim to the part of the answer that refers to Mahomes or the old refusal and end on that line.",
-        "Drop the game insert, or label it as Mahomes and keep it to 2-3 seconds.",
-        "Add a punch-in and a sound hit on 'respect them' so the turn lands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 66
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 1,
-        "failure_class": "unexplained_cutaway",
-        "visible_evidence": "mid1-mid3: about 10s of a Chiefs vs Falcons play (2nd quarter, 0:24 to 0:18) in a letterboxed frame with blurred bands. Chase isn't in it, our line disappears, and nothing tells a viewer who or what they are watching.",
-        "root_cause": "The source repost dropped in game B-roll with no context. The cut kept it, so the middle half of a 22s interview clip has nothing to do with the hook's promise.",
-        "repair_goal": "Cut the game insert, or keep it at most 2-3s and mark it as Mahomes. Spend the time on Chase actually addressing Mahomes or the old trash talk, so the 'Now:' promise is answered on camera."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.015,
-        "effective_fps": 23.6,
-        "max_dup_run": 4,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 4.92,
-        "duration_s": 21.92
-      },
-      "fingerprint": "?|-|unexplained_cutaway"
-    },
     {
       "ts": "2026-12-11T10:16:33+00:00",
       "slug": "sports_ja_marr_chase_ase_famously",
@@ -4177,6 +3495,695 @@
         "duration_s": 28.38
       },
       "fingerprint": "?|junk_imagery|crop_cuts_off_subject"
+    },
+    {
+      "ts": "2026-12-13T03:50:35+00:00",
+      "slug": "sports_taylor_jenkins_e_im_wearing",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 3,
+        "pace": 1,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, emotional tribute moment that is framed cleanly and clearly understood. The shot is static, but his voice carries it.",
+      "auto_fails": [],
+      "problems": [
+        "The podium shot stays almost unchanged for about 20 seconds. Only one cutaway (mid3) breaks it up.",
+        "The hook frame opens on him looking down, mid-sentence, so the first two seconds rely on the caption to explain the moment."
+      ],
+      "fixes": [
+        "Add a slow punch-in on the emotional line ('sorely missed').",
+        "Insert a second short Brandon Clarke highlight or photo near 'in 2019' to vary the pacing and show who he means."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 82
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "seg0",
+        "index": 1,
+        "failure_class": "static_talking_head",
+        "visible_evidence": "From mid0 to mid5 it is the same locked podium shot of Jenkins looking down. The only change in about 20s is the mid3 dunk cutaway.",
+        "root_cause": "The source is one continuous press-conference shot. Apart from the single highlight insert, no punch-ins or cutaways were used to vary it.",
+        "repair_goal": "Add a slow push-in when his voice breaks on 'sorely missed / BC meant a lot to me'. Also add one more short Brandon Clarke highlight or photo cutaway around 'in 2019' so the viewer sees who he is talking about."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.268,
+        "effective_fps": 17.6,
+        "max_dup_run": 20,
+        "measured": true,
+        "frozen_ratio": 0.005,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 4.88,
+        "max_dup_at_s": 12.92,
+        "duration_s": 27.38
+      },
+      "fingerprint": "?|-|static_talking_head"
+    },
+    {
+      "ts": "2026-12-13T03:53:54+00:00",
+      "slug": "sports_mike_piazza_take_batting",
+      "score": 70,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The hook is strong (Williams saying the kid hits better than he did at 15), but the crop loses the batter and ends on half a face over a curtain, so the swing that's promised never clearly lands.",
+      "auto_fails": [
+        "junk_imagery: The crop cuts off the people who matter. At payoff@-0.4 the frame is mostly a blurred curtain, with the speaker's face half off the right edge. At mid2 (9.3s) the frame shows only netting and the cage wall while the batter is out of shot. At mid1 the teenage batter is pushed into the bottom-left corner.",
+        "empty_void: At mid2 the whole frame is empty batting-cage netting with no person in it, and at payoff@-0.4 about 70% of the frame is blurred curtain. The space is wasted."
+      ],
+      "problems": [
+        "mid2: the frame is empty netting while the batter is out of shot",
+        "mid1: the batter is crammed into the bottom-left corner",
+        "mid5: Williams is shown from behind, so his reaction can't be seen",
+        "payoff@-0.4: the speaker's face is cut in half at the right edge and most of the frame is curtain",
+        "No clear hard-contact moment is visible, so the 'can't believe how hard he hits' claim isn't shown"
+      ],
+      "fixes": [
+        "Track the batter in the cage shots and keep him centred",
+        "Reframe the ending on the speaker's face, or close on the Williams reaction framing from the hook",
+        "Cut or punch in on a visible swing and contact moment so the claim lands",
+        "Drop the empty-net and curtain stretches"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 65
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 1,
+        "failure_class": "bad_crop",
+        "visible_evidence": "At payoff@-0.4 (21.1s) the frame is mostly a blurred curtain, and the speaker's face is cut in half at the right edge. Mid5 shows Williams only from behind, and mid2 is empty netting with no batter.",
+        "root_cause": "A static centre crop of a low-res 4:3 source. The crop does not follow the speaker or the hitter, so the reaction lands off-frame.",
+        "repair_goal": "Reframe the closing seconds on the speaker's face, or end on Williams' reaction shot from the hook. Track the batter in the cage shots so a stranger can see the swing and the ball being hit hard. If no usable crop exists, cut the empty-net and curtain stretches."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.083,
+        "effective_fps": 22.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.049,
+        "frozen_fps": 22.8,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.039,
+        "judder_fps": 23.1,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.17,
+        "duration_s": 21.5
+      },
+      "fingerprint": "?|empty_void+junk_imagery|bad_crop"
+    },
+    {
+      "ts": "2026-12-13T03:57:17+00:00",
+      "slug": "sports_mike_piazza_take_batting",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "The hook with Ted Williams lands, but after 7s the crop zooms into blurry netting, walls and shoulders. We never clearly see Piazza hit or Williams deliver the praise, and it ends on a smear.",
+      "auto_fails": [
+        "junk_imagery: The crop loses who matters. mid2 is a blurred net and a striped wall with nobody in it, mid4 is the back of Ted Williams's shoulder and head, and payoff@-0.4 is a smeared curtain or net with no person visible.",
+        "empty_void: mid2 and payoff@-0.4 fill the whole frame with blurred, featureless net, wall or curtain and no subject. hook@0.3 to mid0 also leave the top and bottom thirds as blurred filler."
+      ],
+      "problems": [
+        "mid2 (t=12s): the frame is blurred cage net and a striped wall with no person in it.",
+        "mid3: the batter is half out of frame at the left edge and smeared.",
+        "mid4: on his key line 'I'M NOT KIDDING' we see the back of Williams's shoulder instead of his face.",
+        "payoff@-0.4: it ends on a featureless blurred curtain, so there is no payoff shot.",
+        "The batting-practice footage is over-zoomed from a low-resolution source and reads as mush on a phone. A stranger cannot see the kid hit hard."
+      ],
+      "fixes": [
+        "Keep the letterboxed full-width framing from the hook (hook@0.3 to mid0) for the whole clip instead of zooming into the cage footage.",
+        "Track the batter and the speaker in the crop so Piazza's swing and Williams's face stay centred.",
+        "End on Williams saying the kid hits harder than he did at 16, or on a clean contact swing, not on netting.",
+        "Trim the stretches where only net or wall is visible."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 85
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid2",
+        "index": 2,
+        "failure_class": "crop_misses_subject",
+        "visible_evidence": "mid2 (t=12s) is a blurred close-up of cage netting and a striped wall with no person. payoff@-0.4 is just as empty, and mid4 is a shoulder seen from behind.",
+        "root_cause": "The vertical crop of the low-resolution 4:3 source is zoomed in and stays fixed on the wrong region while the batter and Williams move. That leaves blur where Piazza swinging and Williams speaking should be.",
+        "repair_goal": "Reframe the batting-practice section, from mid1 through the end, to follow teenage Piazza's swing and Williams's face as he talks, or letterbox it as the hook does. End on a readable shot of Williams delivering the 'this kid hits' line or Piazza making contact, never on blank netting."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.099,
+        "effective_fps": 21.6,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.059,
+        "frozen_fps": 22.6,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.04,
+        "judder_fps": 23.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 3.08,
+        "duration_s": 28.25
+      },
+      "fingerprint": "?|empty_void+junk_imagery|crop_misses_subject"
+    },
+    {
+      "ts": "2026-12-13T03:59:35+00:00",
+      "slug": "sports_mike_piazza_take_batting",
+      "score": 74,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A real Ted Williams moment with a clear spoken payoff, but the opening is blurred whip footage and teen Piazza, the thing he is reacting to, is never shown.",
+      "auto_fails": [],
+      "problems": [
+        "The hook@0.3 and mid1 frames are motion-blurred smears where no one is recognisable.",
+        "Piazza's batting practice is never shown, so the viewer gets only half of the moment.",
+        "The archival footage is low resolution, and the extra zoom moves make it worse."
+      ],
+      "fixes": [
+        "Remove the whip and shake moves on the archival footage and open on the clear two-shot of Williams.",
+        "Cut in Piazza's swing from the source before Williams' 'hits better than I did at 15, 16' line.",
+        "Keep the push-in on Williams' face for the payoff line only."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 49
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid1",
+        "index": 1,
+        "failure_class": "motion_blur_smear",
+        "visible_evidence": "mid1 (t=4.83s) is an unreadable smear of blue and brown, and hook@0.3 is a heavily blurred whip, so the first seconds show no person clearly.",
+        "root_cause": "A whip-zoom or shake move on low-resolution archival footage turns the frame to mush, and the clip never cuts to Piazza swinging, which is the thing Ted reacts to.",
+        "repair_goal": "Drop the whip and shake moves on the archival footage. Open on the clear two-shot of Williams watching (hook@1.5 framing). If the source has it, cut in Piazza's swing before 'he hits better than I did at 15, 16'."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.085,
+        "effective_fps": 22.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.052,
+        "frozen_fps": 22.8,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.021,
+        "judder_fps": 23.5,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.46,
+        "duration_s": 16.17
+      },
+      "fingerprint": "?|-|motion_blur_smear"
+    },
+    {
+      "ts": "2026-12-13T04:02:37+00:00",
+      "slug": "sports_mike_piazza_take_batting",
+      "score": 75,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The moment is real and the hook is strong, but the vertical crop loses Williams for the verdict and ends on half a face at the frame edge, so the payoff doesn't land.",
+      "auto_fails": [
+        "junk_imagery: payoff@-0.4: the closing frame is half a face jammed against the right edge with the rest of the frame on blurry curtain/background \u2014 the crop cuts away who matters at the payoff; mid4 also has Ted Williams turned away with the speaker barely framed"
+      ],
+      "problems": [
+        "Payoff crop: the final frame is a half face against the right edge over blurred background (payoff@-0.4)",
+        "Williams delivers 'I'm not kidding' with his back or profile to camera (mid4, payoff@-1.8), so the reaction the title promises is lost",
+        "Source footage is very low resolution and smeared through the cage netting (mid1 to mid3)",
+        "A transcript error makes the caption read 'YOU TO COCK' (mid1), which looks sloppy",
+        "The key quote ('harder than I did at 15 or 16') is spread over fragmentary captions, so a stranger may miss the actual claim"
+      ],
+      "fixes": [
+        "Reframe the closing seconds onto Williams's face, or cut back to the hook's two-shot for the verdict line",
+        "Trim the clip to end on a clean, centered speaker frame instead of the half-face shot",
+        "Correct the caption transcript ('you to cock' should read as intended, e.g. 'cock the bat') or drop the word captions over the cage section",
+        "Consider a second on-screen line at the turn quoting his verdict, 'He hits it harder than I did at 16', so the payoff reads even with the grainy audio"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 70
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 10,
+        "failure_class": "bad_crop",
+        "visible_evidence": "payoff@-0.4: one person's cheek and eye pressed against the right frame edge, the rest of the 9:16 crop is out-of-focus curtain; payoff@-1.8 and mid4 show Williams from behind or in profile while he delivers the 'I'm not kidding' verdict",
+        "root_cause": "A fixed center crop of a 4:3 archival clip doesn't follow the speaker. In the final shot the subject sits at the far right of the source, so the vertical crop cuts him in half just as the clip lands",
+        "repair_goal": "Reframe the last 2-4 seconds so Williams's face (or Piazza's) is centered in the vertical crop while he says 'I'm not kidding', or end the cut on the full-face two-shot from the hook. Never end on a half face at the edge"
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.068,
+        "effective_fps": 22.4,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.05,
+        "frozen_fps": 22.8,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.034,
+        "judder_fps": 23.2,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 23.21
+      },
+      "fingerprint": "?|junk_imagery|bad_crop"
+    },
+    {
+      "ts": "2026-12-13T04:10:27+00:00",
+      "slug": "sports_steve_nash_shot_to_send",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, clearly framed moment that lands (deep shot, swish, Nash screaming, fan hug), but the first ~5s are warm-up chatter before the shot.",
+      "auto_fails": [],
+      "problems": [
+        "The hook spends 0-5s on Nash shuffling and talking before the shot. Weak stakes for a stranger.",
+        "Around payoff@-0.4 the frame fills with the fan's back mid-hug for a moment.",
+        "The Paris prize is never shown or said on screen beyond our line."
+      ],
+      "fixes": [
+        "Cold-open on the release or the swish (mid1/mid3), then the setup.",
+        "Trim the warm-up and keep the hug framed on the faces as in payoff@-1.8.",
+        "Optionally add a second line at the hug, e.g. 'He's going to Paris'."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 63
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "slow_open",
+        "visible_evidence": "From hook@0.3 to mid0, Nash just shuffles and talks to the host ('COME ON', 'WE GOT YOU'). The ball and the long distance don't show until mid1 at 5.8s.",
+        "root_cause": "The cut starts at the warm-up instead of the shot, so the first seconds have no visual stakes.",
+        "repair_goal": "Open on the ball in the air from deep (the mid1 framing) or on the swish and Nash's scream (mid3), then cut back to the setup. Or trim the warm-up to under 1s."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 20.96
+      },
+      "fingerprint": "?|-|slow_open"
+    },
+    {
+      "ts": "2026-12-13T04:24:10+00:00",
+      "slug": "sports_dricus_du_plessis_o_205_im_not",
+      "score": 57,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "This is a repost of another channel's edit. Its captions, Pereira/Pavlovich promo cutouts and unrelated fight B-roll are burned in, and our line is stacked on top of their captions.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 through payoff@-0.4: this is a re-upload of someone else's edit. Cutouts of Alex Pereira and Sergei Pavlovich with a 'PEREIRA VS PAVLOVICH HEAVYWEIGHT BOUT' banner sit over both halves of the split screen and cover the host and Dricus's torso. They name fighters who have nothing to do with the line. mid0/mid1 also cut to unrelated fight footage (a green-shorts KO and the Jones/Silva-Diaz broadcast).",
+        "unreadable: hook@0.3, mid3, mid4, mid5: our line 'Dricus won't go back to middleweight' is stacked right under the footage's own burned-in word captions ('WITH PEOPLE LIKE', 'I SHOULD BE') and right above the source's Pavlovich cutout and lower-third banner. That makes two competing caption systems over a TV graphic, which is exactly the case the rule forbids."
+      ],
+      "problems": [
+        "The source has another fight's promo graphics (Pereira vs Pavlovich cutouts and banner) over both halves of every interview frame.",
+        "Our on-screen line sits right under the footage's own burned-in word captions, so two caption systems compete.",
+        "mid0 and mid1 cut to unrelated fight footage (a KO, and Jones under a Silva vs Diaz banner) that does not show Dricus.",
+        "The hook is a cluttered split screen with no single clear subject, so a stranger cannot tell what is happening in the first two seconds.",
+        "The payoff is never shown. The clip ends on generic talking with no clear moment where he says he won't go back down."
+      ],
+      "fixes": [
+        "Use the clean original interview, not a repost channel's edit.",
+        "Crop to Dricus alone, full frame, with no foreign cutouts or banners.",
+        "Remove the unrelated fight B-roll, or use Dricus's own fight footage only if it shows him.",
+        "Put our single line in a bottom-third area with no other text, and only on footage that has no burned-in captions.",
+        "Trim so the 'When I go up to 205, I'm not going back down' line comes early and lands clearly before the end."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 103
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "restream_with_foreign_graphics",
+        "visible_evidence": "hook@0.3: a split screen with the host on top and Dricus below. Pereira and Pavlovich cutouts and a 'VS HEAVYWEIGHT BOUT' banner are laid over both halves, and the source's own yellow-and-white word captions sit directly above our line.",
+        "root_cause": "The clip was taken from a repost channel's finished edit, with its captions, promo graphics and B-roll cutaways all burned in, not from the original interview. Our line was then laid on top of their captions.",
+        "repair_goal": "Get the clean original interview footage of Dricus with no burned-in captions or fighter cutouts. Crop it to a single shot of Dricus talking, drop the unrelated fight cutaways, and put our one line in a clear bottom-third area that no other text touches."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.274,
+        "effective_fps": 17.4,
+        "max_dup_run": 20,
+        "measured": true,
+        "frozen_ratio": 0.074,
+        "frozen_fps": 22.2,
+        "max_frozen_run": 3,
+        "judder_ratio": 0.041,
+        "judder_fps": 23.0,
+        "held_s": 5.79,
+        "max_dup_at_s": 21.42,
+        "duration_s": 34.42
+      },
+      "fingerprint": "?|junk_imagery+unreadable|restream_with_foreign_graphics"
+    },
+    {
+      "ts": "2026-12-13T04:32:02+00:00",
+      "slug": "sports_john_elway_racticing_in",
+      "score": 57,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "This is a re-upload of another creator's Elway edit, with their banner, captions and watermark still burned in. It opens on the host instead of Elway and stops before the story lands.",
+      "auto_fails": [
+        "junk_imagery: Every interview frame (hook@0.3, mid1, mid3, mid5, payoff@-0.4) is another account's finished edit placed inside our frame. It has a blurred letterbox, its own burned-in banner ('Elway Warned Them About One Route... Then Jerry Rice Happened'), its own word captions and a 'Playmaker' watermark. That is a video inside a video, not the moment itself. hook@0.3 also opens on the host, not Elway."
+      ],
+      "problems": [
+        "Third-party edit inside our frame: the 'Elway Warned Them About One Route...' banner, the source's captions and the 'Playmaker' watermark are visible in every interview frame.",
+        "The first frame (hook@0.3) shows the host, not Elway, even though our line names Elway.",
+        "Two caption layers are stacked ('SUPER' over 'THE SUPER BOWLS,'), on top of the banner and our line, which makes the screen cluttered.",
+        "The archival game cutaways are blurry and too short to show the post route he is describing.",
+        "It ends mid-thought ('up scoring') with no clear payoff showing the 49ers scoring on that route."
+      ],
+      "fixes": [
+        "Pull the original interview, or a version without the banner, captions or watermark, and crop it to Elway full-frame.",
+        "Open on Elway mid-sentence, or on the 49ers touchdown, instead of the host.",
+        "Cut to a clean clip of Jerry Rice's post-route touchdown when Elway says 'post', and end on that play."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 161
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "restream_reupload",
+        "visible_evidence": "At hook@0.3 the first frame is the host, not Elway. It sits inside another creator's edit, with their white caption banner, stacked word captions and watermark under our line, inside a blurred letterbox.",
+        "root_cause": "The source is a social repost of a Playmaker interview that someone else already edited, not the original interview or broadcast. Our cut layers its line over their finished edit.",
+        "repair_goal": "Use the original interview source, without the third-party banner, captions or watermark. Open on Elway speaking, cropped full-frame to 9:16. Cut to the 49ers post-route touchdown when he says 'post'. End on the line where the scout team was 'scoring', with the play shown."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.118,
+        "effective_fps": 21.2,
+        "max_dup_run": 14,
+        "measured": true,
+        "frozen_ratio": 0.043,
+        "frozen_fps": 23.0,
+        "max_frozen_run": 11,
+        "judder_ratio": 0.021,
+        "judder_fps": 23.5,
+        "held_s": 3.08,
+        "max_dup_at_s": 8.17,
+        "duration_s": 53.75
+      },
+      "fingerprint": "?|junk_imagery|restream_reupload"
+    },
+    {
+      "ts": "2026-12-13T04:40:14+00:00",
+      "slug": "sports_rob_ezell_ely_new_head",
+      "score": 53,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, and the 'off the rails' moment never clearly lands.",
+      "auto_fails": [
+        "junk_imagery: mid5 (31.83s) and payoff@-1.8 (32.03s) show ducks swimming on a lake. mid2 (14.23s) shows an unrelated sled-pull training clip. Neither has anything to do with Rob Ezell's locker-room speech that the line promises.",
+        "empty_void: In hook@0.3 to mid4 and payoff@-0.4 the ESPN footage is a thin letterboxed strip, about 30% of the frame height. The top and bottom are a blurred duplicate with a big dark blurred block under the captions, so most of the vertical frame is wasted."
+      ],
+      "problems": [
+        "Unrelated duck footage at mid5 and payoff@-1.8 (about 31.8 to 32.0s)",
+        "Unrelated sled-training footage at mid2 (14.23s)",
+        "The 16:9 ESPN shot is a thin strip in a blurred vertical frame, so most of the screen is wasted",
+        "A stranger cannot tell what Ezell said that went 'off the rails'. The payoff is just laughter, with no clear turn",
+        "A Nick Saban cutaway at mid3 interrupts the speech"
+      ],
+      "fixes": [
+        "Cut out every non-locker-room insert (sled, ducks)",
+        "Crop the ESPN footage to fill the vertical frame, centred on Ezell",
+        "Keep the speech continuous, building to its funniest line, and end on the room's reaction",
+        "Keep our single line, and use the speech captions so the punchline wording is readable"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 102
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid5",
+        "index": 5,
+        "failure_class": "junk_imagery",
+        "visible_evidence": "mid5 and payoff@-1.8 cut away from the locker room to full-frame ducklings on a green lake. mid2 is a shirtless player pulling a sled on a field, also with no on-screen line.",
+        "root_cause": "The source Reddit/repost video is a compilation that splices unrelated filler clips (sled training, ducks) into the ESPN speech. The cut kept them instead of trimming to the speech alone. The speech's actual punchline is never isolated.",
+        "repair_goal": "Trim the clip to the continuous ESPN locker-room speech only, dropping the sled and duck footage. End on the line where the speech 'goes off the rails' and the room erupts (the laughter in payoff@-0.4). Crop the 16:9 ESPN shot to fill more of the vertical frame, centred on Ezell, instead of a thin s"
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.055,
+        "effective_fps": 22.7,
+        "max_dup_run": 10,
+        "measured": true,
+        "frozen_ratio": 0.011,
+        "frozen_fps": 23.7,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 1.33,
+        "max_dup_at_s": 19.5,
+        "duration_s": 33.83
+      },
+      "fingerprint": "?|empty_void+junk_imagery|junk_imagery"
+    },
+    {
+      "ts": "2026-12-13T04:43:41+00:00",
+      "slug": "sports_bill_belichick_ns_with_bill",
+      "score": 49,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "The title promises a goal-line stand that never appears; it's 22 seconds of blurry postgame aftermath ending on a bad crop of a Cowboys player.",
+      "auto_fails": [
+        "junk_imagery: The line promises the goal-line stop, but no frame shows the play. hook@0.3 through mid5 are only postgame milling and celebration. mid4 to payoff@-0.4 are a tight crop of a Cowboys player's cheek and shoulder, with the TV scorebug cut in half at the left edge.",
+        "unreadable: In mid5, payoff@-1.8 and payoff@-0.4 our line 'Browns stop Cowboys at the goal line' sits on top of the TV score graphic ('ELAND / AS'). In hook@0.3 to mid0 the speech captions sit right on top of the line and stack with it."
+      ],
+      "problems": [
+        "The goal-line stop itself never appears; every frame is the aftermath or the sideline.",
+        "The hook (hook@0.3 to hook@2.2) is a player walking off the field, so a stranger has no reason to stay.",
+        "mid2 is an unreadable whip-pan blur.",
+        "mid4 to payoff@-0.4: the crop sits on a Cowboys player's cheek and shoulder, with the scorebug cut at the edge.",
+        "Our on-screen line is printed over the TV score graphic and stacked with the speech captions.",
+        "Low-res, smeared VHS-quality source throughout."
+      ],
+      "fixes": [
+        "Source the clip of the final play and lead with the snap at the one-yard line.",
+        "Centre the vertical crop on the ball carrier and the pile, not on players standing around.",
+        "End on the stop and the Browns celebrating right after, not on a Cowboys player walking off.",
+        "Move our line above the broadcast scorebug and keep it apart from the speech captions.",
+        "Drop the whip-pan blur segment."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 66
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid5",
+        "index": 5,
+        "failure_class": "moment_not_shown_bad_crop",
+        "visible_evidence": "From mid4 to payoff@-0.4 the frame sits zoomed on a Cowboys player's face and jersey, the broadcast scorebug is sliced at the left edge, and our line is printed on top of it. The clip ends on that, never on the goal-line stop.",
+        "root_cause": "The source clip used is the postgame/aftermath part of the broadcast, not the final play, and the vertical crop centres on a bystander instead of the action.",
+        "repair_goal": "Cut to the actual last-play goal-line stand (snap, pile-up at the one, the stop), with the crop centred on the ball carrier and the defenders. Then show the Browns celebrating, and move our line clear of the scorebug and the speech captions."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.006,
+        "effective_fps": 23.9,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.006,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.006,
+        "judder_fps": 23.9,
+        "held_s": 0.0,
+        "max_dup_at_s": 20.67,
+        "duration_s": 22.12
+      },
+      "fingerprint": "?|junk_imagery+unreadable|moment_not_shown_bad_crop"
     }
   ],
   "showrunner_recurrence": {
@@ -4187,17 +4194,11 @@
         "2026-12-12"
       ]
     },
-    "?|temporal_gate|-": {
-      "count": 4,
-      "days": [
-        "2026-12-11",
-        "2026-12-12"
-      ]
-    },
-    "?|junk_imagery|junk_imagery": {
+    "?|-|slow_open": {
       "count": 3,
       "days": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-13"
       ]
     },
     "?|-|weak_hook": {
@@ -4207,14 +4208,13 @@
         "2026-12-12"
       ]
     },
-    "?|empty_void+junk_imagery|junk_imagery": {
-      "count": 2,
+    "?|temporal_gate|-": {
+      "count": 3,
       "days": [
-        "2026-12-11",
         "2026-12-12"
       ]
     },
-    "?|-|slow_open": {
+    "?|junk_imagery|junk_imagery": {
       "count": 2,
       "days": [
         "2026-12-11"
@@ -4227,52 +4227,24 @@
         "2026-12-12"
       ]
     },
+    "?|empty_void+junk_imagery|junk_imagery": {
+      "count": 2,
+      "days": [
+        "2026-12-12",
+        "2026-12-13"
+      ]
+    },
+    "?|empty_void+junk_imagery|bad_crop": {
+      "count": 2,
+      "days": [
+        "2026-12-12",
+        "2026-12-13"
+      ]
+    },
     "?|-|promised_moment_not_shown": {
       "count": 2,
       "days": [
         "2026-12-12"
-      ]
-    },
-    "?|empty_void+junk_imagery+unreadable|crop_misses_speaker": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|empty_void+junk_imagery|crop_misses_subject_and_no_payoff": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|junk_imagery+unreadable|junk_imagery": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|unreadable|weak_hook": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|junk_imagery|wrong_footage_and_missing_payoff": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|-|irrelevant_broll": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
-      ]
-    },
-    "?|-|unexplained_cutaway": {
-      "count": 1,
-      "days": [
-        "2026-12-11"
       ]
     },
     "?|unreadable|missing_context": {
@@ -4365,12 +4337,6 @@
         "2026-12-12"
       ]
     },
-    "?|empty_void+junk_imagery|bad_crop": {
-      "count": 1,
-      "days": [
-        "2026-12-12"
-      ]
-    },
     "?|-|context_mismatch": {
       "count": 1,
       "days": [
@@ -4436,16 +4402,95 @@
       "days": [
         "2026-12-12"
       ]
+    },
+    "?|-|static_talking_head": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|empty_void+junk_imagery|crop_misses_subject": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|-|motion_blur_smear": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|junk_imagery|bad_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|junk_imagery+unreadable|restream_with_foreign_graphics": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|junk_imagery|restream_reupload": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
+    },
+    "?|junk_imagery+unreadable|moment_not_shown_bad_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-13"
+      ]
     }
   },
   "recent_commits": [
+    "85bd383 2026-12-13 daily: 2026-12-13 report + state [skip ci]",
+    "121e521 2026-12-13 exchange: phase B applied for 20261213 [skip ci]",
+    "6d7bb27 2026-12-13 watchdog: chatgpt task verdicts 20261213 [skip ci]",
+    "1c1ca58 2026-12-13 credentials: heartbeat [skip ci]",
+    "4ae10a3 2026-12-13 claim: mailbox verdicts 2026-12-13T04:48Z [skip ci]",
+    "e2d33b0 2026-12-13 sports: 2026-12-13 posted log + verdicts [skip ci]",
+    "c6b1a95 2026-12-13 watchdog: chatgpt task verdicts 20261213 [skip ci]",
+    "ffc3348 2026-12-13 trending: posted steve_nash_hits_a_near_halfcourt_shot_an [skip ci]",
+    "6e26c3b 2026-12-13 trending: claim upload slot steve_nash_hits_a_near_halfcourt_shot_an [skip ci]",
+    "d902669 2026-12-13 third: analytics [skip ci]",
+    "5725f6e 2026-12-13 third: update posted log + analytics [skip ci]",
+    "4900fe2 2026-12-13 third: checkpoint posted log (claim upload slot) [skip ci]",
+    "0ef15cc 2026-12-13 trending: posted taylor_jenkins_wears_brandon_clarke_s_je [skip ci]",
+    "53902cc 2026-12-13 trending: claim upload slot taylor_jenkins_wears_brandon_clarke_s_je [skip ci]",
+    "1d72c41 2026-12-13 claim: mailbox verdicts 2026-12-13T03:48Z [skip ci]",
+    "1277ff4 2026-12-13 third: checkpoint posted log (claim upload slot) [skip ci]",
+    "ba4b62c 2026-12-13 third: checkpoint posted log (claim upload slot) [skip ci]",
+    "59e6c90 2026-12-13 claim: mailbox verdicts 2026-12-13T02:47Z [skip ci]",
+    "63ed7c6 2026-12-13 watchdog: phase A readiness 20261213 [skip ci]",
+    "26a3308 2026-12-13 watchdog: phase A readiness 20261213 [skip ci]",
+    "1a55b2c 2026-12-13 claim: mailbox verdicts 2026-12-13T01:52Z [skip ci]",
+    "46201c8 2026-12-13 exchange: phase A bundle for 20261213 [skip ci]",
+    "f52fab4 2026-12-13 claim: mailbox verdicts 2026-12-13T01:25Z [skip ci]",
+    "28f1636 2026-12-13 claim: mailbox verdicts 2026-12-13T00:47Z [skip ci]",
+    "d3b022b 2026-12-13 retro: brief + triage for 20261212 [skip ci]",
+    "ca3b7a4 2026-12-13 third: analytics snapshot [skip ci]",
+    "915f98a 2026-12-12 claim: mailbox verdicts 2026-12-12T23:47Z [skip ci]",
+    "fb5d130 2026-12-12 retro: brief + triage for 20261212 [skip ci]",
+    "d29c497 2026-12-12 claim: mailbox verdicts 2026-12-12T22:48Z [skip ci]",
+    "c301585 2026-12-12 claim: mailbox verdicts 2026-12-12T21:47Z [skip ci]",
+    "25957ab 2026-12-12 claim: mailbox verdicts 2026-12-12T20:47Z [skip ci]",
+    "2c0ddb3 2026-12-12 doctor: evidence pack + backlog 2026-12-12 [skip ci]",
     "2cb57d3 2026-12-12 claim: mailbox verdicts 2026-12-12T19:48Z [skip ci]",
-    "28d0b9a 2026-12-12 sports: 2026-12-12 posted log + verdicts [skip ci]"
+    "28d0b9a 2026-12-12 sports: 2026-12-12 posted log + verdicts [skip ci]",
+    "9096ef1 2026-12-12 claim: mailbox verdicts 2026-12-12T18:48Z [skip ci]",
+    "56b26a8 2026-12-12 claim: mailbox verdicts 2026-12-12T17:47Z [skip ci]",
+    "d39911d 2026-12-12 claim: mailbox verdicts 2026-12-12T16:48Z [skip ci]",
+    "0b96bfc 2026-12-12 claim: mailbox verdicts 2026-12-12T15:48Z [skip ci]",
+    "5dfc579 2026-12-12 comments: saved viewer comments [skip ci]",
+    "b702d92 2026-12-12 watchdog: chatgpt task verdicts 20261212 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-11-28": 5,
         "2026-11-29": 5,
         "2026-11-30": 5,
         "2026-12-01": 5,
@@ -4459,10 +4504,11 @@
         "2026-12-09": 2,
         "2026-12-10": 6,
         "2026-12-11": 6,
-        "2026-12-12": 6
+        "2026-12-12": 6,
+        "2026-12-13": 2
       },
-      "total_posted": 670,
-      "attempted": 670,
+      "total_posted": 672,
+      "attempted": 672,
       "rejected_or_pending": 0
     },
     "explainer": {
@@ -4481,7 +4527,6 @@
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-11-28": 4,
         "2026-11-29": 9,
         "2026-11-30": 2,
         "2026-12-01": 7,
@@ -4496,11 +4541,12 @@
         "2026-12-10": 8,
         "2026-12-11": 5,
         "2026-12-12": 6,
-        "2026-12-13": 1
+        "2026-12-13": 3,
+        "2026-12-14": 1
       },
-      "total_posted": 703,
-      "attempted": 1827,
-      "rejected_or_pending": 1124
+      "total_posted": 706,
+      "attempted": 1838,
+      "rejected_or_pending": 1132
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4545,40 +4591,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 160,
+      "videos": 163,
       "top_by_vph": [
         {
+          "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
+          "vph": 1.64,
+          "views": 8
+        },
+        {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.39,
+          "vph": 1.35,
           "views": 748
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.84,
+          "vph": 0.78,
           "views": 175
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.47,
-          "views": 96
+          "vph": 0.44,
+          "views": 97
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.41,
-          "views": 122
-        },
-        {
-          "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will ",
-          "vph": 0.38,
-          "views": 44
+          "vph": 0.39,
+          "views": 123
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261209/brief.json",
       "retro/20261210/brief.json",
-      "retro/20261211/brief.json"
+      "retro/20261211/brief.json",
+      "retro/20261212/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
@@ -4642,13 +4688,6 @@
     }
   },
   "open_backlog": [
-    {
-      "signature": "e752c2bc148f",
-      "title": "Every auto-merge completion re-runs Phase A",
-      "horizon": "small_fix",
-      "severity": "high",
-      "ruling": "in_progress"
-    },
     {
       "signature": "2b0e2fafca9b",
       "title": "Decouple trending measurement from a perfect 6/6 day",
@@ -5097,6 +5136,13 @@
       "verdict": "done",
       "date": "20260824",
       "because": "Built and merged in PR #303 (e9a8284): auto-merge.yml no longer dispatches daily.yml at all \u2014 the render is reachable only through Phase B's workflow_run (or a manual trigger touch), and the workflow comments say so at the old dispatch site. Verified on main: the only 'daily' references left in auto-merge.yml are the explanatory comments.",
+      "revisit_after": null
+    },
+    {
+      "signature": "e752c2bc148f",
+      "verdict": "done",
+      "date": "20261213",
+      "because": "Landed on main: 30d8a17 (2026-12-11) Phase A fires only off a successful auto-merge; expired parks return to the triage (doctor e752c2bc148f) (#831) \u2014 the merged commit names this finding. Picked up 20261212; closed by `doctor.py reconcile`, because the session that opened the PR is gone by the time it merges.",
       "revisit_after": null
     },
     {
