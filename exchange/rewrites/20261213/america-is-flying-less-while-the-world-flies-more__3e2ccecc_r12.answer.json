@@ -1,0 +1,25 @@
+{
+  "title": "World Airline Flight Departures Rose While United States Slipped",
+  "hook": "World flights keep climbing while United States departures pull back.",
+  "closing": "A global boom can hide a slowdown in the market travelers know best.",
+  "question": "Is your airport getting busier?",
+  "segments": [
+    {
+      "topic": "Airline Flight Departures",
+      "say": "Airlines made 34,764,894 departures worldwide. Global flying keeps expanding."
+    },
+    {
+      "topic": "Airline Flight Departures",
+      "say": "United States still leads with 9,267,193 departures. Being first does not mean still growing."
+    },
+    {
+      "topic": "Airline Flight Departures",
+      "say": "United States departures fell to 9,267,193 from their earlier peak. The biggest listed market is slipping while world traffic rises."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r12",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-13T12:31:00Z"
+}
