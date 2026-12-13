@@ -1,0 +1,729 @@
+{
+ "date": "2026-12-13",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Alperen \u015eeng\u00fcn",
+   "why": "He talks trash after an and-1, Oso Ighodaro shoves him and yells 'Watch your mouth!', then a scrum starts and Fred VanVleet steps in.",
+   "post_title": "[Highlight] Alperen \u015eeng\u00fcn scores the And-1 on Oso Ighodaro, says something to him, and Oso shoves him from behind and tells him: \"Watch your mouth!\". A kerfuffle ensues, Fred VanVleet intervenes, and",
+   "upvotes": 422,
+   "url": "https://streamable.com/rq00p1",
+   "topic": "https://www.reddit.com/r/nba/comments/1yelnun/highlight_alperen_\u015feng\u00fcn_scores_the_and1_on_oso",
+   "title": "Fred VanVleet Charges In After Oso Ighodaro Shoves Alperen \u015eeng\u00fcn From Behind",
+   "hook": "Oso shoves Alperen after the and-1 \ud83d\ude33",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "11 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.83,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.83,
+       "t1": 3.45,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.45,
+       "t1": 6.45,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        814,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.45,
+       "t1": 9.72,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        444,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.72,
+       "t1": 12.58,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        106,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.58,
+       "t1": 19.15,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 19.15,
+       "t1": 22.97,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.97,
+       "t1": 23.9,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 23.9,
+       "t1": 39.37,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 39.37,
+       "t1": 45.45,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 45.45,
+       "t1": 46.5,
+       "reason": "framed on this shot's face",
+       "crop": [
+        404,
+        720,
+        0,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.234,
+      0.03,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.103,
+       0.681
+      ],
+      [
+       0.217,
+       0.65
+      ],
+      [
+       0.093,
+       0.484
+      ],
+      [
+       0.135,
+       0.46
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A re-upload of someone else's narrated edit with its own captions, which never clearly shows the shove and ends on crowd faces while the key line plays."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A re-upload of someone else's narrated edit with its own captions, which never clearly shows the shove and ends on crowd faces while the key line plays.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A re-upload of someone else's narrated edit with its own captions, which never clearly shows the shove and ends on crowd faces while the key line plays."
+  },
+  {
+   "sub": "nba",
+   "who": "Dejounte Murray",
+   "why": "A candid mic'd-up quote about telling Devin Booker to step up and be the MVP-caliber guy.",
+   "post_title": "\"I told him we need you to take that step. We need you to be that MVP-caliber guy.\" - Dejounte Murray on speaking with Devin Booker.",
+   "upvotes": 615,
+   "url": "https://streamable.com/731a5o",
+   "topic": "https://www.reddit.com/r/nba/comments/1yeece5/i_told_him_we_need_you_to_take_that_step_we_need",
+   "title": "Dejounte Murray Tells Devin Booker He Needs To Be An MVP-Caliber Guy",
+   "hook": "Dejounte told Booker to be MVP caliber",
+   "ledger": {
+    "moves": [
+     "zoom@1.69"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 15.13,
+       "reason": "the framer: The speaker's whole face and head are in columns 5-7, with his shoulders and towel below. Column 8 is only backdrop and the microphone is off to the left.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.125,
+       0.859
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Devin Booker@1.23",
+     "Dejounte Murray@10.53"
+    ],
+    "cut_in_s": 6.3,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real Murray interview with a clean line, padded with unrelated, letterboxed old game footage, and it ends on that b-roll instead of landing the MVP-caliber quote.",
+    "score": 58
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real Murray interview with a clean line, padded with unrelated, letterboxed old game footage, and it ends on that b-roll instead of landing the MVP-caliber quote."
+  },
+  {
+   "sub": "nfl",
+   "who": "Ivan Pace",
+   "why": "He bodyslams Pop Douglas and a scuffle breaks out.",
+   "post_title": "[Highlight] Scuffle breaks out after Ivan Pace bodyslams Pop Douglas",
+   "upvotes": 354,
+   "url": "https://www.reddit.com/r/nfl/comments/1yi1ybt/highlight_scuffle_breaks_out_after_ivan_pace/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yi1ybt/highlight_scuffle_breaks_out_after_ivan_pace",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "MMA",
+   "who": "Arman Tsarukyan",
+   "why": "He shows Joe Rogan the full video of his back surgery and says it changed his life.",
+   "post_title": "Arman Tsarukyan got back surgery last week and says it has been life changing He showed Joe Rogan the full video of his surgery \"I couldn't even believe I can wake up in the morning with no pain. I do",
+   "upvotes": 431,
+   "url": "https://x.com/ChampRDS/status/2131471473307226156?a=ViHH1fBi-t-YjehvnCk&s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yilk4p/arman_tsarukyan_got_back_surgery_last_week_and",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nba",
+   "who": "Alperen \u015eeng\u00fcn",
+   "why": "A loose postgame on-court interview with the Rockets young core after a big win.",
+   "post_title": "Alperen \u015eeng\u00fcn, Jabari Smith Jr., Tari Eason, Amen Thompson, with Reed Sheppard joining later on for the postgame interview on the court, after the 121-110 win over the Phoenix Suns tonight. \u015eeng\u00fcn, E",
+   "upvotes": 322,
+   "url": "https://streamable.com/rdisy8",
+   "topic": "https://www.reddit.com/r/nba/comments/1yeot9g/alperen_\u015feng\u00fcn_jabari_smith_jr_tari_eason_amen",
+   "title": "Alperen \u015eeng\u00fcn Brings His Whole Squad To The Postgame Interview \ud83d\ude33",
+   "hook": "\u015eeng\u00fcn brought his boys to the interview",
+   "ledger": {
+    "moves": [],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.1,
+       "reason": "the framer: Reporter on the left and four Rockets players, with \u015eeng\u00fcn (#10) on the right. The group spans about 8 columns, so a tall crop would cut people out. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 5.1,
+       "t1": 8.7,
+       "reason": "the framer: Four players in a huddle plus the reporter with the mic. \u015eeng\u00fcn is at cols 7-9 and the others at cols 2-6, so the group is too wide to crop. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 8.7,
+       "t1": 12.87,
+       "reason": "the framer: Reporter and mic at cols 1-5, with the player group and \u015eeng\u00fcn (#10) reaching cols 9. Too wide for a crop. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 12.87,
+       "t1": 25.82,
+       "reason": "the framer: Reporter interviewing the group, with \u015eeng\u00fcn (#10) at cols 7-9 and the stat graphic along the bottom. Everyone matters, so show it whole. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 25.82,
+       "t1": 28.78,
+       "reason": "the framer: Reporter and the huddle of four players, with \u015eeng\u00fcn (#10) mugging at cols 7-9. The group is too wide to crop. (whole frame)",
+       "crop": null
+      }
+     ],
+     "subtitle_spans": [
+      0.12,
+      0.0,
+      0.259,
+      0.259,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Houston Rockets@4.8"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Adesanya",
+   "why": "The loser of the fight reacts and says they broke their foot early.",
+   "post_title": "[SPOILER] Loser of Adesanya vs Kopylov reacts to their fight and says they broke their foot early",
+   "upvotes": 317,
+   "url": "https://streamable.com/m20al4",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ye5rie/spoiler_loser_of_adesanya_vs_kopylov_reacts_to",
+   "skipped": "same person: Adesanya was already in 'Israel Adesanya Fights On A Broken Foot And Fires Back At The Internet' (2026-12-12, https://youtube.com/shorts/6Sw6rKW5RuI) and no brain said this is clearly a different story"
+  },
+  {
+   "sub": "baseball",
+   "who": "Jon Lackey",
+   "why": "A pitcher gets ejected after only two pitches, and the blowup is the whole clip.",
+   "post_title": "LAA@TEX: Lackey is ejected after just two pitches",
+   "upvotes": 78,
+   "url": "https://youtube.com/watch?v=q5k45_Qz0l8&si=rRh-YWxzUhbJKiPN",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yjdmx2/laatex_lackey_is_ejected_after_just_two_pitches",
+   "title": "Jon Lackey Is Thrown Out After Just Two Pitches In His Return",
+   "hook": "Lackey ejected after two pitches \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@16.67"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 6.81,
+       "reason": "the framer: Pitcher in columns 3-4 and catcher, umpire and batter in columns 5-7 are about four columns apart. All of them matter, so the shot is shown whole. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 6.81,
+       "t1": 7.91,
+       "reason": "the framer: Close-up of the Angels pitcher's face and raised arm, with the face at columns 4-5 and the arm at columns 1-3.",
+       "crop": [
+        360,
+        480,
+        160,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.91,
+       "t1": 15.88,
+       "reason": "the framer: The pitcher's follow-through at columns 2-4 and the batter and catcher at columns 5-7 are too far apart for a tall crop. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 15.88,
+       "t1": 17.89,
+       "reason": "the framer: Umpire's head and body are in columns 3-6, and his glove hand is just past that in column 7.",
+       "crop": [
+        360,
+        480,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.89,
+       "t1": 19.42,
+       "reason": "the framer: Pitcher's face and jersey are in columns 3-6, and he's reacting or arguing.",
+       "crop": [
+        360,
+        480,
+        246,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The real moment is shown with clear captions, but the cut ends on an MLB.com logo bumper, and the middle half is a thin letterboxed strip inside blur bars."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/SNsCBnBLdMo",
+   "ok": true,
+   "publish_at": "2026-12-14T00:00:00Z",
+   "seconds": 440,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261213-jon-lackey-is-thrown-out-after-just-two-pitches--393435c7",
+    "tiktok": "queued for 2026-12-14T00:00:00Z"
+   }
+  },
+  {
+   "sub": "soccer",
+   "who": "Xabi Alonso",
+   "why": "Alonso and Maresca's faces as Haaland misses a late chance.",
+   "post_title": "Xabi Alonso and Enzo Maresca reaction to Haaland's 101st minute miss",
+   "upvotes": 1207,
+   "url": "https://www.reddit.com/r/soccer/comments/1yjbvx4/xabi_alonso_and_enzo_maresca_reaction_to_haalands/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yjbvx4/xabi_alonso_and_enzo_maresca_reaction_to_haalands",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Dwyane Wade",
+   "why": "Wade finds LeBron for the dunk behind the iconic photo.",
+   "post_title": "[Highlight] 16 years ago Wade finds LeBron for the dunk and the iconic photo.",
+   "upvotes": 147,
+   "url": "https://streamable.com/ygztdr",
+   "topic": "https://www.reddit.com/r/nba/comments/1yeb3q8/highlight_16_years_ago_wade_finds_lebron_for_the",
+   "skipped": "too short: the post runs 14.1s (< 15s)"
+  },
+  {
+   "sub": "MMA",
+   "who": "Mairon Santos",
+   "why": "A fighter calls his wife after his KO and she's still watching him in the cage because of the broadcast delay.",
+   "post_title": "Mairon Santos called his wife after his KO, but she was still watching him in the cage due to the broadcast delay: \u201cIt was crazy because I fought, I called my wife, and then I was still in the cage. S",
+   "upvotes": 546,
+   "url": "https://x.com/arielhelwani/status/2130378456005493022?a=ESkhlADI2M0UDbuWAC8&s=20",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yg5zry/mairon_santos_called_his_wife_after_his_ko_but",
+   "title": "Mairon Santos Called His Wife After His KO And She Was Still Watching The Fight",
+   "hook": "Mairon Santos called his wife mid-fight \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@21.58"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.8,
+       "reason": "the framer: Mairon's face fills columns 2-5, with the whole head inside them",
+       "crop": [
+        810,
+        1080,
+        362,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.8,
+       "t1": 6.07,
+       "reason": "the framer: Studio wide shot: the host sits at columns 6-9 and Mairon is on the TV screen at columns 1-4, too far apart to crop \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        608,
+        1080,
+        266,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.07,
+       "t1": 13.83,
+       "reason": "the framer: Mairon's face and head sit in columns 2-5",
+       "crop": [
+        810,
+        1080,
+        362,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.83,
+       "t1": 21.43,
+       "reason": "the framer: Mairon's face and head sit in columns 2-5",
+       "crop": [
+        810,
+        1080,
+        362,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 21.43,
+       "t1": 29.73,
+       "reason": "the framer: Mairon is talking in columns 2-5; the fist on the right is secondary",
+       "crop": [
+        810,
+        1080,
+        362,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.07,
+      0.07,
+      0.07,
+      0.073,
+      0.07
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.045,
+       0.408
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Mairon Santos@6.38",
+     "Mairon Santos@15.28",
+     "Mairon Santos@25.68"
+    ],
+    "cut_in_s": 12.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked: judge response failed schema validation",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  },
+  {
+   "sub": "MMA",
+   "who": "Sean Strickland",
+   "why": "Strickland says Izzy's fall is by design and that the UFC will never pay enough to keep a legacy intact.",
+   "post_title": "Sean Strickland via X: The fall of Izzy is by design. The UFC will never pay you enough to keep your legacy intact. Max Crosby In one year will make more than most of us combined. Just how it is and h",
+   "upvotes": 1768,
+   "url": "https://x.com/SStricklandMMA/status/2130075700107554930?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yfk0q0/sean_strickland_via_x_the_fall_of_izzy_is_by",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Randy Moss",
+   "why": "Moss returns a punt for a touchdown to erase a 21-point deficit, the only punt return TD of his career.",
+   "post_title": "[Highlight] On this day in 1999, Randy Moss returned a punt against Kansas City with less than 2:00 minutes remaining to erase a 21 point deficit. It was the only punt return TD of his career",
+   "upvotes": 1185,
+   "url": "https://www.reddit.com/r/nfl/comments/1yj9r9l/highlight_on_this_day_in_1999_randy_moss_returned/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yj9r9l/highlight_on_this_day_in_1999_randy_moss_returned",
+   "title": "Randy Moss Takes A Punt 64 Yards And Erases A 21-Point Hole",
+   "hook": "Randy Moss showed everyone how fast he was",
+   "ledger": {
+    "moves": [
+     "whoa@2.89",
+     "hype@1.89(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 11.43,
+       "reason": "the framer: The play is spread wide. It covers the Vikings ball carrier in cols 4-5, the Chiefs defenders chasing in cols 5-7, and the tackle in cols 1-3, so a tall crop would lose it. (whole frame)",
+       "crop": null
+      },
+      {
+       "mode": "camera",
+       "t0": 11.43,
+       "t1": 18.17,
+       "reason": "the framer: Randy Moss, #84, is in cols 3-4, with a teammate beside him in col 2. His head and number are whole in this crop.",
+       "crop": [
+        404,
+        720,
+        136,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 18.17,
+       "t1": 25.87,
+       "reason": "the framer: This is the Vikings sideline celebration. The faces are in cols 3-4 and cols 5-7, with the raised hand at col 4. The crop is five columns wide and keeps the main huddle whole.",
+       "crop": [
+        540,
+        720,
+        262,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 25.87,
+       "t1": 30.17,
+       "reason": "the framer: The Vikings coach in a cap is in cols 3-5, with his whole face and head. The crop is five columns wide.",
+       "crop": [
+        540,
+        720,
+        164,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/7jw9Rc4rjzI",
+   "ok": true,
+   "publish_at": "2026-12-14T02:30:00Z",
+   "seconds": 241,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261213-randy-moss-takes-a-punt-64-yards-and-erases-a-21-9aeb342b",
+    "tiktok": "queued for 2026-12-14T02:30:00Z"
+   }
+  }
+ ],
+ "already_today": 4,
+ "pool": 211,
+ "already_posted": 5,
+ "refused_before": 21,
+ "shipped": 2
+}
