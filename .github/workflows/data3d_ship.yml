@@ -265,7 +265,7 @@ jobs:
         run: |
           echo "shot ${{ matrix.shot }} part ${{ matrix.part }}/${{ matrix.parts }}: frames ${{ matrix.a }}-${{ matrix.b }} of ${{ needs.plan.outputs.total }} at ${{ matrix.spp }}spp ${{ matrix.pct }}%"
           cd tools/data3d/store
-          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py ${{ matrix.a }} ${{ matrix.b }} "$GITHUB_WORKSPACE/frames" "${{ matrix.spp }}" "${{ matrix.pct }}" 2>&1 | sed '/^Fra:/d'
+          PYTHONUNBUFFERED=1 NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python -u render_range.py ${{ matrix.a }} ${{ matrix.b }} "$GITHUB_WORKSPACE/frames" "${{ matrix.spp }}" "${{ matrix.pct }}" 2>&1 | sed -u '/^Fra:/d'
       - name: Every frame of the range is here (an artifact is only ever a whole part; a later run copies it on that word)
         run: |
           miss=0
@@ -322,7 +322,7 @@ jobs:
           [ "$FIN" = 1 ] && export PC_GPU_FULL=1   # "if it needs like some extra on the graphics cards when it's rendering a final 3D thing, fine"   # caaleb 2026-12-12: 128 spp preview, 512 once he OKs the cut (final=1)   # native 1080x1920 (assemble.py refuses any other size)
           echo "all ${{ needs.plan.outputs.total }} frames at ${SPP}spp ${PCT}% on the GPU"
           cd tools/data3d/store
-          NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed '/^Fra:/d'
+          PYTHONUNBUFFERED=1 NARR="$GITHUB_WORKSPACE/narr/narration.json" VBPY=$(which python) python -u render_range.py 1 ${{ needs.plan.outputs.total }} "$GITHUB_WORKSPACE/frames" "$SPP" "$PCT" 2>&1 | sed -u '/^Fra:/d'
           n=$(ls "$GITHUB_WORKSPACE"/frames/f*.png | wc -l)
           [ "$n" = "${{ needs.plan.outputs.total }}" ] || { echo "::error::$n frames, the video has ${{ needs.plan.outputs.total }}"; exit 1; }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

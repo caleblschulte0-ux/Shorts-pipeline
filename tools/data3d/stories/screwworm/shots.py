@@ -601,7 +601,7 @@ def shot4():
     s.reveal(0.16, 0.4, tight=0.5, face=(0.42, 0.55))
     s.shake(TB + 0.01, 0.03, 0.6)
     s.act([(0.02, "look", anchor), (0.05, "face", "determined"), (TB + 0.02, "face", "surprised"), (TB + 0.04, "look", hole + Vector((0, 0, 0.4)), 1.0),
-           (0.7, "alarmed", None, 0.9), (0.72, "look", W(-1.0, -2.0, 1.0), 1.0), (0.76, "step", his_step(s, 0.76, 0.17), 1.0)])
+           (0.7, "face", "alarmed"), (0.72, "look", W(-1.0, -2.0, 1.0), 1.0), (0.76, "step", his_step(s, 0.76, 0.17), 1.0)])
     nm = ["ground", "jungle", "net wall", "net strand", "net patch rope", "river", "press", "barrier sign", "fx "]
     s.touch = tuple(f"{x}:{y}" for x in nm for y in nm)
     s.happens("in the Panama jungle a tall net wall on poles runs off through the trees; Data hauls a rope tight to patch a panel, the net rips wide open above him, and a river of metallic blue flies pours through the hole, past him and north",
