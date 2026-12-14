@@ -1,58 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261205",
-      "dry_run": false,
-      "ts": "2026-12-05T19:16:36+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 143,
-        "with_retention": 95,
-        "with_curve": 14,
-        "fetched_at": "2026-12-05T17:29:58.687965+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261205-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261205-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261205-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261205-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261205-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261205-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261206",
       "dry_run": false,
       "ts": "2026-12-06T12:51:13+00:00",
@@ -6708,6 +6656,232 @@
             }
           },
           "took_s": 24.2
+        },
+        {
+          "slug": "clip-20261214-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261214-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261214",
+      "dry_run": false,
+      "ts": "2026-12-14T14:12:14+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 161,
+        "with_retention": 99,
+        "with_curve": 11,
+        "fetched_at": "2026-12-14T08:46:21.180995+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261214-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261214-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261214-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261214-4",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 146,
+                "refused_shown": 14,
+                "scouted": [
+                  {
+                    "premise": "xQc's GTA 6 marathon: he commits his first crime, an NPC calls him out right after, and 23 hours in he says the game hur",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "StableRonaldo walks into GTA 6's strip club and the reactions escalate from the first door to the flash.",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Marlon's long GTA 6 stream, from the stalking-scroll bit to chat exploding to him getting cracked.",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "CaseOh's GTA 6 roleplay chaos: brakes locked up, a warning to chat not to snitch, and two strangers caught stealing his ",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "StableRonaldo's reactions as GTA 6 keeps walking him into red-lit bedroom scenes in a single stream.",
+                    "shape": "one_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 339,
+                "moments": 40,
+                "candidates": 544,
+                "pool": 2902,
+                "pool_with_vod": 2047,
+                "arc_sizes": [
+                  3,
+                  4,
+                  4,
+                  2,
+                  4,
+                  2,
+                  3,
+                  4,
+                  3,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:xqc/xqc-about-call-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [66, 71, 68] after 2 revision(s) \u2014 @20s confusing: The NPC fight clip (source 37.0-53.0) opens on 'Don't me' and gives no sign of what the NPC did. Start it a few seconds earlier, or add a context_overlay such as 'An NPC starts a fight', so a stranger; @30s missing_context: The 'Hours later' "
+                },
+                {
+                  "cluster": "ohnepixel@vod2932275268",
+                  "outcome": "already_refused",
+                  "why": "2026-11-19: director judged: not a story \u2014 The only change in these clips is ohnePixel spending his in-game money on a lap dance until he has about 300 left, and the footag"
+                },
+                {
+                  "cluster": "scout:stableronaldo/stableronaldo-charact-city-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [79, 76, 78] after 2 revision(s) \u2014 @0s pacing: The opening has a dead stretch of a dark club interior with a half-heard line ('at a private show'). Start closer to the dancer's invitation, or trim the first 3 seconds.; @33s confusing: The final line ('hold on right oh my god that shit just li"
+                },
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
+                },
+                {
+                  "cluster": "kaicenat@vod2932305259/kaicenat-camera-cenat-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [72, 66, 72] after 2 revision(s) \u2014 @10s confusing: The middle clip is mostly muffled 'mm mm' sounds and a startle with no clear cause. Trim it to the clearest reaction, or add a short overlay saying what Kai ran into, so a stranger knows what happened; @26s missing_context: The red-room lines"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "unclear, possible callout or bit",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "Funny watch giveaway bit, weak payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Agent00 Says He'll Hand Deliver Johnny Sins' Watch And Wants The Address"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp stream picture fills only about a third of the canvas height, so the two people are small on a phone.",
+                "The hook card sits over the top face crop, close to the chin and hood, but it does not cover the face."
+              ]
+            }
+          },
+          "took_s": 196.5
         },
         {
           "slug": "clip-20261214-5",
