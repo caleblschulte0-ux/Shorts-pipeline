@@ -259,9 +259,9 @@ def shot3():
     p1 = palm(s, "yard palm", (3.6, 8.0, 0.0), 4.4, seed=4)
     rig = s.real("drill_rig", u=0.78, depth=3.6, yaw=-30, name="drill rig")
     s.act([(0.16, "turn", 54, 1.6)])                                  # he steps round to the core on its stand
-    c = s.hand_point("L", (0.82, 0.62, -0.46), 0.45)                    # the clay end, by his left hand, where it comes down on it
-    dirv = c - s.hand_point("L", (0.82, 0.32, -0.46), 0.45); dirv.z = 0; dirv.normalize()   # the core lies ACROSS the lens: clay end
-    fwv = c - s.hand_point("L", (1.12, 0.62, -0.46), 0.45); fwv.z = 0; fwv.normalize()        # nearest him, rock and soil out beyond it; fwv: back, away from us
+    c = s.hand_point("L", (0.82, 0.72, -0.46), 0.45)                    # the clay end, by his left hand, where it comes down on it
+    dirv = c - s.hand_point("L", (0.82, 0.42, -0.46), 0.45); dirv.z = 0; dirv.normalize()   # the core lies ACROSS the lens: clay end
+    fwv = c - s.hand_point("L", (1.12, 0.72, -0.46), 0.45); fwv.z = 0; fwv.normalize()        # nearest him, rock and soil out beyond it; fwv: back, away from us
     yaw = math.atan2(dirv.y, dirv.x); r = 0.042; rot = (0, math.pi / 2, yaw)
     soil = FX.ph_mat("brown_mud", scale=0.3, tint="#5A4636", name="core topsoil", bump=1.2)
     rock = FX.ph_mat("gray_rocks", scale=0.25, tint="#B49A74", name="core rock", bump=1.2)
@@ -278,7 +278,7 @@ def shot3():
         for e in (-1, 1):
             g = mid + dirv * 0.18 * e + Vector((-dirv.y, dirv.x, 0)) * 0.05 * sd
             K.cyl("tray leg", (g.x, g.y, (tz - 0.012) / 2), 0.012, tz - 0.012, _mat("tray steel", "#55595E", rough=0.4, metal=0.8), v=12)
-    s.press(clay, [0.5, 0.78], side="L", depth=0.006, lift=0.09, dur=0.07, back=0.6, lead=0.9)
+    s.press(clay, [0.5, 0.78], side="L", depth=0.006, lift=0.09, dur=0.07, back=0.6, lead=1.2)
     # the hole it came out of, beyond the stand, with the rig's cable still down it
     base = c - dirv * 0.9 + fwv * 0.3; base.z = 0.0
     K.cyl("casing pipe", (base.x, base.y, 0.13), 0.05, 0.26, _mat("casing steel", "#5E6368", rough=0.4, metal=0.85), v=24)
@@ -445,7 +445,7 @@ def shot5():
     s.shake(0.52, amp=0.012, dur=0.5)
     _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.52), wy, 0.5))) for k, t in enumerate([0.0, 0.52] + [0.54 + 0.018 * j for j in range(25)])], s)
     # the crack at his feet: it widens, then stops when the water comes out
-    s.press(btn, [0.5, 0.9], side="R", depth=0.008, lift=0.1, lead=0.95, back=1.1)   # and a second slap to be sure
+    s.press(btn, [0.5, 0.9], side="R", depth=0.008, lift=0.1, lead=1.25, back=1.1)   # and a second slap to be sure
     s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.3, "look", btn, 0.9), (0.56, "look", mouth, 0.9), (0.6, "face", "happy"), (0.72, "look", needle, 0.8),
            (0.8, "look", "lens"), (0.84, "face", "wry")])
     s.touch = ("bluff top:pacific", "hill house:bluff top", "bluff palm:bluff top", "control post:bluff top", "control post:control box", "start button:button stalk", "button stalk:button housing", "button housing:button stem", "button stem:bluff top", "pump dial:control box", "dial red:control box", "dial green:control box", "dial red:pump dial", "dial green:pump dial", "dial needle:pump dial", "well casing:bluff top", "pump motor:well casing", "pump cap:pump motor", "discharge pipe:well casing", "discharge pipe:pump motor", "pipe saddle:bluff top", "pipe saddle:discharge pipe", "gush water:gush water", "gush water:discharge pipe", "gush water:bluff top", "gush water:pacific")
