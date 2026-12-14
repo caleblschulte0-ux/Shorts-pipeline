@@ -306,7 +306,7 @@ def _snowed(m):
     geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0
     add = nt.nodes.new("ShaderNodeMath"); add.operation = 'ADD'
-    ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = 0.95; ramp.inputs["From Max"].default_value = 1.15
+    ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = 0.8; ramp.inputs["From Max"].default_value = 1.05
     nt.links.new(geo.outputs["Normal"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], add.inputs[0])
     nt.links.new(nz.outputs["Fac"], add.inputs[1]); nt.links.new(add.outputs[0], ramp.inputs["Value"])
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'
