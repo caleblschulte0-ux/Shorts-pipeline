@@ -1,0 +1,25 @@
+{
+  "title": "Undernourished People Rose Again As India Reversed Its Progress",
+  "hook": "India cut hunger for years, then its progress started reversing.",
+  "closing": "Restarting India's decline would move the world hunger total more than anywhere else.",
+  "question": "What would restart the decline?",
+  "segments": [
+    {
+      "topic": "Undernourished People",
+      "say": "Undernourished people rose back to 685,600,000 worldwide. A long decline has clearly reversed."
+    },
+    {
+      "topic": "Undernourished People",
+      "say": "India has 172,100,000 undernourished people, the largest national count. World progress now depends heavily on one country."
+    },
+    {
+      "topic": "Undernourished People",
+      "say": "India's count returned to 172,100,000. Its earlier improvement has stalled and begun slipping backward."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r15",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
