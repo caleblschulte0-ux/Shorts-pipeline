@@ -208,23 +208,23 @@ def shot3():
     bowl = lambda x, y: 0.0 if (x * x + (y - 1.0) ** 2) < 2.0 else 0.25 * ((x * x + (y - 1.0) ** 2) ** 0.5 - 1.41) ** 1.3
     s.ground("scree", area=(-30, 30, -6, 40), zfn=lambda x, y: -0.6 + bowl(x, y) * 2.0 + 0.1 * FX.fbm(x * 0.5, y * 0.5, 7), relief=0.1, name="basin rock")
     FX.block("standing boulder", (0, 0, -0.3), 0.45, _mat("boulder grey", "#77736E", rough=0.85), random.Random(3), squash=0.7)
-    pool = lake((-12, 12, -4, 14), -0.58, name="basin meltwater")
+    pool = lake((-12, 12, -4, 14), -0.58, name="basin meltwater", col="#2C7B86")
     s.move(pool, [(0.0, (0, 0, 0), None), (0.4, (0, 0, 0), None), (0.9, (0, 0, 0.5), None), (1.0, (0, 0, 0.52), None)], by="water")
     wall = [ice_cliff("basin ice", -8, 10, 2.6, 4.6, seed=8, z0=-0.7)]
     s.move(wall[0], [(0.0, (0, 2.6, -0.7), None), (0.08, (0, 2.6, -0.7), None), (0.4, (0, 5.2, -0.9), None), (1.0, (0, 5.4, -0.9), None)], by="slide")
-    yeti = s.real(YETI, at=(0.9, 3.4, 0.0), yaw=0, height=2.4, name="thawed yeti")    # frozen in the ice until it melts off him
-    s.move(yeti, [(0.0, (0.9, 3.4, 0.0), (0, 0, 0)), (0.52, (0.9, 3.4, 0.0), (0, 0, 0)), (0.6, (0.85, 2.95, 0.0), (6, 0, -6)),
-                  (0.66, (0.82, 2.8, 0.0), (2, 0, -8)), (1.0, (0.82, 2.8, 0.0), (0, 0, -8))], by="self")
+    yeti = s.real(YETI, at=(1.5, 3.4, 0.0), yaw=0, height=2.4, name="thawed yeti")    # frozen in the ice until it melts off him
+    s.move(yeti, [(0.0, (1.5, 3.4, 0.0), (0, 0, 0)), (0.52, (1.5, 3.4, 0.0), (0, 0, 0)), (0.6, (1.42, 2.95, 0.0), (6, 0, -6)),
+                  (0.66, (1.38, 2.8, 0.0), (2, 0, -8)), (1.0, (1.38, 2.8, 0.0), (0, 0, -8))], by="self")
     lip = Vector((0.9, 4.6, 1.3))
     wm = _mat("meltwater stream", "#D8EEF2", rough=0.05)
     for k in range(14):
         s.debris(lip, 70 + 6 * k, 0.05 + 0.065 * k, wm, speed=0.6, size=(0.04, 0.09), seed=60 + k, spread=0.18, up=0.05, ground_z=-0.6)
     s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.2, "look", pool, 0.9), (0.4, "look", yeti, 1.2), (0.45, "turn", 5, 0.6),
-           (0.58, "alarmed", None, 0.9), (0.8, "turn", -28, 0.6), (0.86, "look", "lens", 0.8), (0.88, "face", "wry")])
+           (0.58, "face", "surprised", 1.4), (0.8, "turn", -28, 0.6), (0.86, "look", "lens", 0.8), (0.88, "face", "wry")])
     s.touch = ("basin rock:basin meltwater", "standing boulder:basin meltwater", "standing boulder:basin rock", "basin ice:basin rock", "basin ice:basin meltwater", "basin ice:basin ice",
                "meltwater stream:basin ice", "meltwater stream:basin meltwater", "meltwater stream:basin rock", "thawed yeti:basin ice", "thawed yeti:basin rock", "thawed yeti:basin meltwater")
     s.happens("the side glacier melts back off a bare rock bowl, then meltwater pours off it and the bowl fills round the boulder he stands on; a yeti that was frozen in the ice is left standing and lurches at him", [pool, yeti] + wall, 0.08, 0.9, moves=[pool, yeti] + wall)
-    s.rack(0.42, 0.56, Vector((0.9, 3.0, 1.4)))
+    s.rack(0.42, 0.56, Vector((1.4, 3.0, 1.4)))
     return s.done()
 
 
