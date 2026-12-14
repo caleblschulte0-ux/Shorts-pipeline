@@ -315,7 +315,7 @@ def shot4():
     pump that stops it in shot 5."""
     s = D.Shot(globals(), "storm_hillside_cutaway_clay")
     s.sky("heavy", sun_az=40, strength=0.7)
-    s.hero(u=0.2, height=0.22, face_v=0.44, cam_h=0.8, yaw=24)
+    s.hero(u=0.2, height=0.32, face_v=0.44, cam_h=0.9, yaw=24)
     lamp = bpy.data.lights.new("storm key", "AREA"); lamp.energy = 160.0; lamp.size = 2.0; lamp.color = (0.8, 0.86, 1.0)
     lo = bpy.data.objects.new("storm key", lamp); bpy.context.collection.objects.link(lo); lo.location = (0.4, -2.6, 2.2)
     lo.rotation_euler = (Vector((1.2, 0.5, 0.2)) - lo.location).to_track_quat("-Z", "Y").to_euler()
@@ -390,8 +390,8 @@ def shot5():
     the pipe over the cliff, the needle on the dial swings out of the red into the green, the crack at his feet stops
     widening; he turns to us, wry: would you live here? The end holds on him."""
     s = D.Shot(globals(), "bluff_top_well_pump_sunset")
-    s.sky("sunset", sun_az=150, strength=1.0)
-    s.hero(u=0.24, height=0.28, face_v=0.42, cam_h=0.6, yaw=24)
+    s.sky("sunset", sun_az=200, strength=1.2)
+    s.hero(u=0.24, height=0.36, face_v=0.42, cam_h=0.6, yaw=24)
     drop = lambda x, y: -max(0.0, y - 7.0) * 1.4 + 0.05 * math.sin(x * 0.4)
     s.ground("meadow", area=(-40, 40, -6, 60), zfn=drop, name="bluff top")
     sea(s, y0=14.0, z=-11.0)
@@ -432,17 +432,10 @@ def shot5():
         K.cyl("pipe saddle", (q.x, q.y, (q.z - 0.04) / 2), 0.015, q.z - 0.04, steel, v=12)
     # the water: a solid arc out of the pipe's mouth and over the edge, with spray
     wm = _mat("gush water", "#A8D8EE", rough=0.04)
-    fw = dv.normalized(); prev = B
-    for k in range(1, 9):
-        u_ = k * 0.1; q = B + fw * (u_ * 1.0) + Vector((0, 0, 0.2 * u_ - 1.5 * u_ * u_))
-        seg = q - prev
-        o = K.cyl(f"gush water {k}", tuple((q + prev) / 2), 0.04 + 0.008 * k, seg.length * 1.15, wm, v=16)
-        o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(seg.normalized())
-        _key(o, "scale", [(0.0, Vector((0, 0, 0))), (0.42 + 0.012 * k, Vector((0, 0, 0))), (0.47 + 0.012 * k, Vector((1, 1, 1))), (1.0, Vector((1, 1, 1)))], s)
-        prev = q
+    fw = dv.normalized()
     mouth = B
-    for k in range(5):
-        s.debris(B + fw * 0.5, 30, 0.44 + 0.1 * k, wm, speed=1.0, size=(0.02, 0.05), seed=40 + k, spread=0.35, up=0.2, ground_z=-6.0)
+    for k in range(12):                                                 # the gush: a dense run of drops out of the pipe's mouth, not a tube
+        s.debris(B + fw * 0.08, 45, 0.43 + 0.045 * k, wm, speed=1.1, size=(0.012, 0.035), seed=40 + k, spread=0.12, up=0.15, ground_z=-6.0)
     FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.9, h=1.4, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=3.0, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
     s.shake(0.42, amp=0.012, dur=0.5)
     _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.42), wy, 0.5))) for k, t in enumerate([0.0, 0.42] + [0.44 + 0.02 * j for j in range(25)])], s)
