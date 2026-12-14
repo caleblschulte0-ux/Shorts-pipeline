@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "44 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Build the hook as its own shot: a pink aurora over Florida (palms, beach), finished from frame one.",
+    "Keep in-scene signs clear of the title's area, or move the sign.",
+    "In seg1, show current arcing into the ground and the lines sparking or swaying, with Data grabbing a buzzing line or planting a rod that crackles.",
+    "Make Data the cause: in seg2 he flips the grid switch that kills Quebec's lights, and in the closing he blows out a candle as the states go dark.",
+    "Frame the closing map so every label sits inside the safe area, and pull the camera back from Data's face in seg2."
+  ],
+  "best_take": {
+    "run": "49134349793",
+    "verdict": "block",
+    "score": 44
+  }
+}

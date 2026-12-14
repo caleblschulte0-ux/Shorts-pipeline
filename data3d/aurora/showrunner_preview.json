@@ -1,0 +1,126 @@
+{
+  "score": 44,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 1,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 1,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: seg0:start to seg0:end: Data stands small in the bottom-left corner while the flare loops grow around him. seg1:start to seg1:end: he just stands and looks up at the transformers. In the hook he is a giant face that blocks the scene and does nothing.",
+    "empty_void: seg2:mid and seg2:end: once the lights go out, most of the frame is black map with Data's dark body filling the middle. hook@2.2: the lower half goes near-black as the lights dim.",
+    "unreadable: hook@0.3 to hook@2.2: the 'QUEBEC MARCH 1989' sign sits behind the 'THE PINK SKY WAS A WARNING' title and is half covered by it. payoff@-1.8 and payoff@-0.4: map labels are cut off at the frame edge ('RNIA', 'QU\u00c9BEC 19'). seg2:end: the sign fades into the dark until it can barely be read."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All scenes are rendered 3D assets on topic (sunspot, transformers, Quebec map, US map); no stock or AI cutouts seen (seg0:mid, seg1:mid, payoff@-0.4)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "seg0:start to seg0:end: Data stands small in the bottom-left corner while the flare loops grow around him. seg1:start to seg1:end: he just stands and looks up at the transformers. In the hook he is a giant face that blocks the scene and does nothing."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The numbers are shown as scenes: ten Earths in a row inside the sunspot (seg0:mid) and the Quebec lights going out (seg2:start to end)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. The seg1 transformer glow changes only a little between seg1:start and seg1:end, but it does change."
+    },
+    "empty_void": {
+      "present": true,
+      "evidence": "seg2:mid and seg2:end: once the lights go out, most of the frame is black map with Data's dark body filling the middle. hook@2.2: the lower half goes near-black as the lights dim."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "hook@0.3 to hook@2.2: the 'QUEBEC MARCH 1989' sign sits behind the 'THE PINK SKY WAS A WARNING' title and is half covered by it. payoff@-1.8 and payoff@-0.4: map labels are cut off at the frame edge ('RNIA', 'QU\u00c9BEC 19'). seg2:end: the sign fades into the dark until it can barely be read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 70
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.317,
+    "effective_fps": 16.4,
+    "max_dup_run": 13,
+    "measured": true,
+    "frozen_ratio": 0.027,
+    "frozen_fps": 23.4,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.79,
+    "max_dup_at_s": 17.42,
+    "duration_s": 23.46
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "hook",
+    "index": 0,
+    "failure_class": "wrong_opening_shot",
+    "visible_evidence": "hook@0.3 to hook@2.2: the hook reuses seg2's Quebec 1989 blackout scene, with a green aurora (not pink) and no Florida. Data's huge face covers the middle of the frame and the Quebec sign collides with the title text.",
+    "root_cause": "The hook has no shot of its own. It borrows the closing beat's Quebec set, so it shows neither the pink sky nor Florida, and it gives the 1989 payoff away early.",
+    "repair_goal": "Give the hook its own shot: a pink aurora over a recognisable Florida skyline or palm trees, finished from frame one. Data should be small in the scene, maybe pointing a camera at a sky that looks wrong. Keep the title clear of any in-scene signs, and save the Quebec scene for seg2."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Ten Earths lined up inside the sunspot's dark umbra makes 'wider than ten Earths' easy to see. But the flare loop never visibly fires anything toward Earth."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Generic transformer yard with a soft glow. No current is seen entering the ground and no line visibly buzzes or sparks."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The lights across the Quebec map go out, which shows 'a whole province, dark'. Data's face covers most of the map, though."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "US map with clusters of lights going out reads as states going dark. Labels are cut off at the frame edge."
+    }
+  ],
+  "one_line": "The 1989 blackout picture is strong, but the hook borrows the Quebec scene instead of showing the pink Florida sky, and Data only watches in every beat.",
+  "problems": [
+    "The hook shows a green aurora over the Quebec 1989 set, not a pink sky over Florida, and gives away seg2's payoff.",
+    "The 'QUEBEC MARCH 1989' sign is half covered by the hook title (hook@0.3).",
+    "Data's huge close-up face covers the scene in the hook and in seg2 (seg2:mid).",
+    "In seg0 and seg1 Data stands and watches; nothing he does causes the storm or the current.",
+    "In seg1 no current is visible: the lines don't buzz or spark and nothing flows into the ground.",
+    "Map labels are cut off at the frame edge in the closing ('RNIA', 'QU\u00c9BEC 19')."
+  ],
+  "fixes": [
+    "Build the hook as its own shot: a pink aurora over Florida (palms, beach), finished from frame one.",
+    "Keep in-scene signs clear of the title's area, or move the sign.",
+    "In seg1, show current arcing into the ground and the lines sparking or swaying, with Data grabbing a buzzing line or planting a rod that crackles.",
+    "Make Data the cause: in seg2 he flips the grid switch that kills Quebec's lights, and in the closing he blows out a candle as the states go dark.",
+    "Frame the closing map so every label sits inside the safe area, and pull the camera back from Data's face in seg2."
+  ],
+  "run": "49134349793",
+  "best_take": {
+    "run": "49134349793",
+    "verdict": "block",
+    "score": 44
+  }
+}

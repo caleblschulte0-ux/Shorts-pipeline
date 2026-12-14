@@ -1,0 +1,39 @@
+{
+ "slug": "aurora",
+ "lines": [
+  "In May 2024, the northern lights reached Florida. That pink sky was a warning.",
+  "A sunspot wider than ten Earths side by side had fired a solar storm straight at us.",
+  "It drove electric current into the ground, and power lines across the country started to buzz.",
+  "Ground current like that blacked out all of Quebec in 1989. A whole province, dark.",
+  "A bigger one could put whole states in the dark. Still want that pink sky?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.873417
+  ],
+  [
+   4.873417,
+   9.792167
+  ],
+  [
+   9.792167,
+   14.308416999999999
+  ],
+  [
+   14.308416999999999,
+   19.2715
+  ],
+  [
+   19.2715,
+   22.698332999999998
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
