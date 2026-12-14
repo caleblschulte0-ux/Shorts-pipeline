@@ -1,0 +1,29 @@
+{
+  "title": "China Drives A World Greenhouse Gas Emissions Record While United States Stays Flat",
+  "hook": "China now emits far more while United States output barely moves.",
+  "closing": "The climate outcome follows the rising world total, not one country's flat line.",
+  "question": "Where should cuts happen fastest?",
+  "segments": [
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "World greenhouse gas emissions reached 53,206. The global line is still rising, not peaking."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China emits 15,536, the largest national total. Its scale now shapes the global outcome."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "China's emissions reached 15,536. Decades of growth pushed it to the top."
+    },
+    {
+      "topic": "Greenhouse Gas Emissions",
+      "say": "United States emissions sit at 5,913. Its total barely changed while the world surged."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r16",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
