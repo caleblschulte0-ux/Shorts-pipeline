@@ -269,7 +269,14 @@ def shot1():
         coals.append(FX.block("pit coal", tuple(q), rnd.uniform(0.025, 0.05), em if k % 3 else char, rnd, squash=0.5))
     dim(s, em, [(0.0, 0.0), (0.43, 0.0), (0.46, 1.0), (1.0, 1.0)], 2.2)
     s.glow(hole + Vector((0, 0, 0.12)), power=40.0, col=(1.0, 0.42, 0.12), r=0.2, name="pit glow", keys=[(0.0, 0.0), (0.43, 0.0), (0.46, 1.0), (1.0, 1.0)])
-    FX.fire(base=tuple(hole), w=0.5, h=0.9, smoke=3.0, lean=(0.12, 0.04), seed=4.0, name="snow fire", brightness=3.0, power=150.0,
+    crk = emissive("crack glow", "#FF4A10", 3.0); rc = random.Random(9)
+    for k in range(5):                                      # from the first frame: orange glowing through a few ragged cracks in the mound
+        a_ = rc.uniform(0, math.tau); rr = rc.uniform(0.1, 0.22)
+        q = hole + Vector((math.cos(a_) * rr, math.sin(a_) * rr * 0.9, 0.06 * (1 - rr / 0.26)))
+        o = K.box(f"crack glow {k}", tuple(q), (rc.uniform(0.03, 0.07), 0.006, 0.012), crk, bev=0.0); o.rotation_euler = (0, rc.uniform(-0.5, 0.5), a_ + rc.uniform(0.6, 2.4))
+        s.appear(o, 0.45, show=False)
+    s.glow(hole + Vector((0, 0, 0.05)), power=8.0, col=(1.0, 0.4, 0.1), r=0.3, name="under snow glow", keys=[(0.0, 1.0), (0.44, 1.0), (0.46, 0.0), (1.0, 0.0)])
+    FX.fire(base=tuple(hole), w=0.7, h=1.3, smoke=3.0, lean=(0.12, 0.04), seed=4.0, name="snow fire", brightness=3.0, power=150.0,
             keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (0.44, 0.0), (0.5, 1.0), (0.75, 0.75), (1.0, 0.6))])
     s.flash(hole + Vector((0, 0, 0.3)), 0.44, power=250.0, col=(1.0, 0.5, 0.18), dur=0.4, r=0.2, name="break flash")
     s.debris(hole + Vector((0, 0, 0.05)), 18, 0.44, emissive("ember", "#FF7A1A", 8.0), speed=1.6, size=(0.006, 0.014), seed=5, spread=0.6, up=1.2, ground_z=0.0)
@@ -327,11 +334,11 @@ def shot2():
     K.box("far shore", tuple(s.at(0.5, 30.0, 0.2)), (160.0, 10.0, 0.6), shore, bev=0.0).rotation_euler = (0, 0, math.atan2(rt.y, rt.x))
     def on_shore(u): return s.at(u, 24.0, 0.05)
     # one smoke: what a normal winter has
-    smoke_hole(s, "lone smoke", on_shore(0.1), r=1.2, t_on=0.0, glow_power=7000.0, h=16.0, w=2.0, seed=1.0, lean=(0.05, 0.02), col=(0.78, 0.77, 0.76), dens=1.3, glow=20.0)
+    smoke_hole(s, "lone smoke", on_shore(0.1), r=1.2, t_on=0.0, glow_power=7000.0, h=16.0, w=2.0, seed=1.0, lean=(0.05, 0.02), col=(0.3, 0.29, 0.28), dens=2.2, glow=20.0)
     # four more, one by one
-    holes = []; US = ((0.56, 0.42), (0.67, 0.52), (0.78, 0.62), (0.89, 0.72))
+    holes = []; US = ((0.3, 0.42), (0.5, 0.52), (0.7, 0.62), (0.9, 0.72))
     for k, (u, t) in enumerate(US):
-        holes.append(smoke_hole(s, f"new smoke {k}", on_shore(u), r=1.2, t_on=t, glow_power=7000.0, h=16.0, w=2.0, seed=2.0 + k, lean=(0.05, 0.02), col=(0.78, 0.77, 0.76), dens=1.3, glow=20.0))
+        holes.append(smoke_hole(s, f"new smoke {k}", on_shore(u), r=1.2, t_on=t, glow_power=7000.0, h=16.0, w=2.0, seed=2.0 + k, lean=(0.05, 0.02), col=(0.3, 0.29, 0.28), dens=2.2, glow=20.0))
         s.flash(on_shore(u) + Vector((0, 0, 1.5)), t, power=15000.0, col=(1.0, 0.5, 0.2), dur=0.6, r=1.5, name=f"glow up {k}")
     bino = s.model("binoculars", at=tuple(s.hand_point("R", "low", 0.0)), scale=1.6, name="binoculars")
     s.handle(bino, [(0.0, (0.5, 0.25, -0.35)), (0.06, (0.6, 0.3, -0.1)), (0.12, "show"), (0.7, "show"), (0.8, (0.6, 0.3, -0.15)), (1.0, (0.6, 0.3, -0.15))],
@@ -356,7 +363,7 @@ def shot3():
     roots in the peat of shot 4."""
     s = D.Shot(globals(), "fort_nelson_spring_melt_highway")
     s.sky("day", sun_az=-55, strength=0.6)
-    s.hero(u=0.24, height=0.3, face_v=0.4, cam_h=0.3, yaw=30)
+    s.hero(u=0.34, height=0.3, face_v=0.4, cam_h=0.3, yaw=30)
     rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yc = math.atan2(rt.y, rt.x)
     def W(x, y, z=0.0): return rt * x + fh * y + Vector((0, 0, z))      # about him: x across the lens, y away from it
     s.ground("mud", area=(-40, 40, -6, 80), relief=0.05)
@@ -366,8 +373,8 @@ def shot3():
     FX.road(a=(a_.x, a_.y), b=(b_.x, b_.y), width=2.6, seed=3)
     rnd = random.Random(3)
     for k in range(22):                                      # the last of the snow, melting in grey-white patches
-        d_ = rnd.uniform(3.0, 30.0); x_ = rnd.choice((-1, 1)) * rnd.uniform(2.0, 9.0) + rx
-        drift(f"melt patch {k}", W(x_ - 1.5, d_), rnd.uniform(0.5, 0.9) * (1 + d_ / 10), sq=0.06, seed=k)
+        d_ = rnd.uniform(3.0, 30.0) if k < 10 else rnd.uniform(16.0, 24.0); x_ = rnd.choice((-1, 1)) * rnd.uniform(2.0, 12.0) + rx
+        drift(f"melt patch {k}", W(x_ - 1.5, d_), rnd.uniform(0.5, 0.9) * (1 + d_ / 10) * (1.0 if k < 10 else 1.8), sq=0.12, seed=k)   # the ridge still under its snow
     # the town: houses along both sides of the road
     for i, (x, y, yaw, sd) in enumerate(((-2.6, 7.0, 80, 1), (-2.8, 11.0, 80, 2), (5.6, 9.0, -100, 3), (5.8, 13.5, -100, 4), (-3.0, 15.5, 80, 5))):
         s.real("house", at=tuple(W(x * 1.6, y * 1.3)), yaw=math.degrees(yc) + yaw, pick=i, name=f"town house {i}")
@@ -389,8 +396,8 @@ def shot3():
     s.shake(0.27, amp=0.03, dur=0.6)
     # the town fleeing: cars with their lights on racing down the highway toward the lens
     fy = math.atan2(-fh.x, fh.y); cars = []
-    for k, (t0, t1) in enumerate(((0.3, 0.62), (0.42, 0.74), (0.54, 0.86), (0.66, 0.98), (0.78, 1.1))):
-        r_ = s.real(("car", "pickup", "car", "pickup", "car")[k], at=tuple(W(rx + 0.55, 40.0)), yaw=math.degrees(fy), pick=k,
+    for k, (t0, t1) in enumerate(((0.3, 0.62), (0.36, 0.68), (0.42, 0.74), (0.48, 0.8), (0.54, 0.86), (0.6, 0.92), (0.66, 0.98), (0.72, 1.04), (0.78, 1.1))):
+        r_ = s.real(("car", "pickup", "car", "pickup", "car", "car", "pickup", "car", "pickup")[k], at=tuple(W(rx + 0.55, 40.0)), yaw=math.degrees(fy), pick=k,
                     name=f"fleeing car {k}")                     # real cars, not code boxes (caaleb, 2026-12-14)
         for side in (-1, 1):                                     # their headlights on, as a town fleeing in daylight drives
             hl = bpy.data.lights.new(f"fleeing car {k} headlight {side}", 'SPOT'); hl.energy = 60.0; hl.spot_size = RAD(60)
@@ -403,7 +410,7 @@ def shot3():
     caused(s, *cars)
     s.touch = ("melt patch:", "town house", "ridge spruce", "near spruce", "ridge fire", "ridge smoke", "hill smoke", "fleeing car", "road")
     s.act([(0.02, "look", W(2.0, 20.0, 1.0)), (0.04, "face", "worried"), (0.28, "look", W(2.0, 20.0, 2.0), 0.6), (0.3, "alarmed", None, 0.8), (0.34, "step", (-0.1, -0.12), 0.7),
-           (0.5, "look", cars[0], 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.86, "look", "lens")])
+           (0.5, "look", cars[0], 0.8), (0.56, "wave", None, 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.74, "wave", None, 0.8), (0.86, "look", "lens")])
     s.happens("on the highway out of a small northern town in spring, the snow melting off the dry spruce ridge beyond the houses, "
               "the ridge bursts into a wall of flame out of the snow and the blast throws him back a step; cars with their lights on "
               "race down the highway toward the camera past him as the whole town flees",
@@ -499,7 +506,7 @@ def shot4():
                                                ("root_cluster_01", 2.6, 0.6, 0.16, 95), ("pine_roots", 3.3, 0.4, 0.18, 80))):
         q = F(x0 + xs, zs, -0.04)
         r_ = FX.ph_model(aid, loc=tuple(q), rot=(RAD(rx), 0, yc + RAD(rnd.uniform(-30, 30))), scale=D.U * sc, name=f"root {k}")
-        ta = 0.56 + 0.3 * min(1.0, (q - src).length / 3.0)
+        ta = 0.5 + 0.2 * min(1.0, (q - src).length / 3.0)
         for c in r_.children_recursive:
             if c.type != 'MESH': continue
             roots.append(c)
@@ -584,6 +591,8 @@ def shot5():
     s.real("tent", at=tuple(tc), yaw=math.degrees(yc) + 8, height=2.2, name="crew tent")     # a real canvas wall tent
     ff = s.real("firefighter", at=tuple(s.at(0.62, 5.0)), yaw=math.degrees(math.atan2(-fh.x, fh.y)), name="crew member")
     s.move(ff, [(0.0, s.at(0.62, 5.0), None), (0.5, s.at(0.62, 5.0), None), (0.95, s.at(0.66, 3.2), None)], by="self", ease=True)
+    ff2 = s.real("firefighter", at=tuple(s.at(1.0, 3.6)), yaw=math.degrees(math.atan2(-fh.x, fh.y)) + 60, name="crew member 2")   # a second firefighter heading for the hotspot
+    s.move(ff2, [(0.0, s.at(1.0, 3.6), None), (0.55, s.at(1.0, 3.6), None), (0.9, s.at(0.84, 2.5), None)], by="self", ease=True)
     # under the snow: orange glows bloom where the camera sweeps, the nearest at his feet
     rnd = random.Random(6); glows = []
     for k, (u, d, t) in enumerate(((0.52, 1.1, 0.45), (0.75, 2.2, 0.58), (0.3, 3.4, 0.66), (0.9, 4.2, 0.74), (0.55, 7.0, 0.8), (0.15, 8.0, 0.86))):
@@ -604,7 +613,7 @@ def shot5():
     K.sph("heat camera halo", (0, -0.0055, -0.008), 0.018, emissive("screen warm", "#E0401A", 3.0), scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
     blob = K.sph("heat camera blob", (0, -0.006, -0.008), 0.013, blob_m, scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
     _key(blob, "scale", [(0.0, Vector((0.05, 0.1, 0.05))), (0.4, Vector((0.05, 0.1, 0.05))), (0.55, Vector((1.0, 0.1, 0.8))), (0.8, Vector((1.6, 0.1, 1.2))), (1.0, Vector((1.6, 0.1, 1.2)))], s)
-    cam.rotation_euler = (0, 0, yc); cam.scale = (1.7, 1.7, 1.7)
+    cam.rotation_euler = (0, 0, yc); cam.scale = (2.3, 2.3, 2.3)
     s.handle(cam, [(0.0, (0.5, 0.3, -0.35)), (0.08, (0.75, 0.35, -0.2)), (0.15, (0.95, 0.25, -0.15)), (0.3, (0.95, 0.05, -0.15)), (0.45, (0.95, 0.4, -0.18)), (0.6, (0.95, 0.3, -0.2)), (1.0, (0.95, 0.3, -0.2))],
              side="R", back=None, both=False)
     s.crane(0.6, 1.0, 0.6, look=s.at(0.55, 3.0, 0.0), k=0.0)
