@@ -1,11 +1,53 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-14T12:44:29Z",
+ "updated": "2026-12-14T12:50:08Z",
  "open": [
+  {
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r23",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-14T12:50:08Z",
+   "why": [
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+   ],
+   "request": "exchange/rewrites/20261214/school-is-not-as-evenly-spread-as-you-think__785e1c40_r23.request.json",
+   "answer_path": "exchange/rewrites/20261214/school-is-not-as-evenly-spread-as-you-think__785e1c40_r23.answer.json"
+  },
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r22",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-14T12:50:01Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261214/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r22.request.json",
+   "answer_path": "exchange/rewrites/20261214/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r22.answer.json"
+  },
+  {
+   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r17",
+   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+   "filed": "2026-12-14T12:49:59Z",
+   "why": [
+    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261214/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r17.request.json",
+   "answer_path": "exchange/rewrites/20261214/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r17.answer.json"
+  },
+  {
+   "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r16",
+   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+   "filed": "2026-12-14T12:49:59Z",
+   "why": [
+    "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
+   ],
+   "request": "exchange/rewrites/20261214/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r16.request.json",
+   "answer_path": "exchange/rewrites/20261214/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r16.answer.json"
+  },
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r17",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-14T12:44:29Z",
+   "filed": "2026-12-14T12:49:59Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
@@ -14,87 +56,45 @@
    "answer_path": "exchange/rewrites/20261214/pakistan-has-more-teachers-than-america__496d1940_r17.answer.json"
   },
   {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r21",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-13T12:41:43Z",
+   "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r16",
+   "slug": "disaster-displacement-is-falling-not-climbing",
+   "filed": "2026-12-14T12:49:58Z",
    "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+    "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
    ],
-   "request": "exchange/rewrites/20261213/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r21.request.json",
-   "answer_path": "exchange/rewrites/20261213/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r21.answer.json"
+   "request": "exchange/rewrites/20261214/disaster-displacement-is-falling-not-climbing__09bb49c4_r16.request.json",
+   "answer_path": "exchange/rewrites/20261214/disaster-displacement-is-falling-not-climbing__09bb49c4_r16.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r22",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-13T12:41:43Z",
-   "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
-   ],
-   "request": "exchange/rewrites/20261213/school-is-not-as-evenly-spread-as-you-think__785e1c40_r22.request.json",
-   "answer_path": "exchange/rewrites/20261213/school-is-not-as-evenly-spread-as-you-think__785e1c40_r22.answer.json"
-  },
-  {
-   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r16",
-   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-13T12:41:41Z",
-   "why": [
-    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261213/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r16.request.json",
-   "answer_path": "exchange/rewrites/20261213/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r16.answer.json"
-  },
-  {
-   "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r15",
-   "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-13T12:41:41Z",
-   "why": [
-    "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
-   ],
-   "request": "exchange/rewrites/20261213/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r15.request.json",
-   "answer_path": "exchange/rewrites/20261213/hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r15.answer.json"
-  },
-  {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r10",
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r11",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-13T12:41:40Z",
+   "filed": "2026-12-14T12:49:57Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
    ],
-   "request": "exchange/rewrites/20261213/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r10.request.json",
-   "answer_path": "exchange/rewrites/20261213/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r10.answer.json"
+   "request": "exchange/rewrites/20261214/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r11.request.json",
+   "answer_path": "exchange/rewrites/20261214/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r11.answer.json"
   },
   {
-   "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r15",
-   "slug": "disaster-displacement-is-falling-not-climbing",
-   "filed": "2026-12-13T12:41:40Z",
-   "why": [
-    "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
-   ],
-   "request": "exchange/rewrites/20261213/disaster-displacement-is-falling-not-climbing__09bb49c4_r15.request.json",
-   "answer_path": "exchange/rewrites/20261213/disaster-displacement-is-falling-not-climbing__09bb49c4_r15.answer.json"
-  },
-  {
-   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r13",
-   "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-13T12:41:37Z",
-   "why": [
-    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261213/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r13.request.json",
-   "answer_path": "exchange/rewrites/20261213/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r13.answer.json"
-  },
-  {
-   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r11",
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r12",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-13T12:41:37Z",
+   "filed": "2026-12-14T12:49:56Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
-   "request": "exchange/rewrites/20261213/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r11.request.json",
-   "answer_path": "exchange/rewrites/20261213/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r11.answer.json"
+   "request": "exchange/rewrites/20261214/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r12.request.json",
+   "answer_path": "exchange/rewrites/20261214/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r12.answer.json"
+  },
+  {
+   "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r14",
+   "slug": "america-is-flying-less-while-the-world-flies-more",
+   "filed": "2026-12-14T12:49:55Z",
+   "why": [
+    "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
+   ],
+   "request": "exchange/rewrites/20261214/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r14.request.json",
+   "answer_path": "exchange/rewrites/20261214/america-is-flying-less-while-the-world-flies-more__3e2ccecc_r14.answer.json"
   },
   {
    "id": "tiny-places-are-out-polluting-america-s-growth__4306c134_r1",

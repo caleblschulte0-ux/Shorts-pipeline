@@ -1,0 +1,11 @@
+{
+ "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r21",
+ "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+ "settled": "2026-12-14T12:50:01Z",
+ "decision": "rejected",
+ "problems": [
+  "still held by the gate: thesis: seg1 ('Railway Passengers') does not continue the story of the headline ('Air Passengers, Railway Passengers, Port Traffic, And Tourism Exports Diverged') — brain: Railway data doesn't follow from the air passenger fact; it's just another statistic, not a consequence or contrast.",
+  "still held by the gate: thesis: seg2 ('Port Traffic') does not continue the story of the headline ('Air Passengers, Railway Passengers, Port Traffic, And Tourism Exports Diverged') — brain: Port traffic data is presented as an independent fact, not caused by or reacting to the railway information.",
+  "still held by the gate: thesis: seg3 ('Tourism Exports') does not continue the story of the headline ('Air Passengers, Railway Passengers, Port Traffic, And Tourism Exports Diverged') — brain: Tourism export share is not a logical follow‑up to port traffic; it's another separate point rather than a consequence."
+ ]
+}
