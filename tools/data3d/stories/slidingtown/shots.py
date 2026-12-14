@@ -255,7 +255,7 @@ def shot3():
     FX.water(area=(-5.6, -2.0, 3.1, 5.9), z=0.0, col="#3FB6D0", wave=0.15, name="pool water")
     for (cx, cy, sx, sy) in ((-3.8, 2.95, 3.9, 0.15), (-3.8, 6.05, 3.9, 0.15), (-5.75, 4.5, 0.15, 3.2), (-1.85, 4.5, 0.15, 3.2)):
         K.box("pool coping", (cx, cy, 0.05), (sx, sy, 0.05), _mat("pool coping", "#EDE7DA", rough=0.6), bev=0.01)
-    house = strip(s.real("house", at=(-1.5, 11.5, 0.0), yaw=190, pick=3, name="villa"), "Tree", "tree", "Plant", "plant")
+    house = strip(s.real("house", at=(-1.5, 11.5, 0.0), yaw=190, pick=4, name="villa"), "Tree", "tree", "Plant", "plant")
     p1 = palm(s, "yard palm", (3.6, 8.0, 0.0), 4.4, seed=4)
     rig = s.real("drill_rig", u=0.78, depth=3.6, yaw=-30, name="drill rig")
     s.act([(0.16, "turn", 54, 1.6)])                                  # he steps round to the core on its stand
