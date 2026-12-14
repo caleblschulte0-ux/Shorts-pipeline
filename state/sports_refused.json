@@ -55,6 +55,10 @@
   "n": 2,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/CFB/comments/1yg8bfr/fos_kyle_whittingham_is_the_highestpaid_public": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/CFB/comments/1yj8gwp/purvis_rob_ezell_wake_forests_likely_new_head": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, a"
@@ -82,6 +86,10 @@
  "https://www.reddit.com/r/CollegeBasketball/comments/1y9txck/broadcast_footage_of_the_moment_where_alex": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/CollegeBasketball/comments/1yfylv7/odu_basketball_is_82_and_coach_jones_isnt": {
+  "n": 1,
+  "why": "download failed"
  },
  "https://www.reddit.com/r/CollegeBasketball/comments/1yhugl4/the_dallas_mavericks_social_media_team_attempt_to": {
   "n": 1,
@@ -290,6 +298,10 @@
  "https://www.reddit.com/r/baseball/comments/1ydqxwo/payton_tolle_reads_out_the_boston_bruins_lineup": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The line promises Payton Tolle reading the lineup, but the first 2.5s and much of the first half show the coach, so the real"
+ },
+ "https://www.reddit.com/r/baseball/comments/1yfekgb/meridiano_i_am_where_i_am_because_of_him_2026": {
+  "n": 2,
+  "why": "not English (English p=0.02, 49% English words)"
  },
  "https://www.reddit.com/r/baseball/comments/1yg1kk8/highlight_72_year_old_don_zimmer_charges_at_pedro": {
   "n": 2,
@@ -643,6 +655,14 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1yjkhpi/sga_seems_to_pick_his_nose_mid_interview_and_then": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nba/comments/1yk8pq4/steph_curry_on_him_and_lebron_being_born_at_the": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 46 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
+ },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
   "why": "too short: the post runs 7.6s (< 15s)"
@@ -842,6 +862,14 @@
  "https://www.reddit.com/r/nfl/comments/1yev7c5/highlight_must_be_nice_brockgeorge_kittle_jokes": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yevgli/highlight_tj_watt_postgame_press_conference": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yf4yy8/highlight_refs_ignore_the_bears_moving_the": {
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nfl/comments/1yffld1/highlight_dan_orlovsky_on_justin_herbert": {
   "n": 2,
