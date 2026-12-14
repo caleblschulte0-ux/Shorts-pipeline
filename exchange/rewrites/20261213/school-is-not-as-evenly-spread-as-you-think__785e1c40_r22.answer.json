@@ -1,0 +1,33 @@
+{
+  "title": "School Enrollment Expanded From Preschool To College As Youth Literacy Reached Record Levels",
+  "hook": "School now starts earlier and reaches college as youth literacy nears universal.",
+  "closing": "Education spans more of childhood, so access at every rung shapes opportunity.",
+  "question": "Which school stage changed most?",
+  "segments": [
+    {
+      "topic": "Primary School Enrollment",
+      "say": "Primary school reached 780,852,608 pupils. Hundreds of millions more children now enter the education ladder."
+    },
+    {
+      "topic": "Secondary School Enrollment",
+      "say": "India has 133,156,038 secondary pupils, the largest total listed. One country carries an enormous middle-school load."
+    },
+    {
+      "topic": "Tertiary School Enrollment",
+      "say": "Tertiary school enrollment reached 43.6 percent. College-level study moved from rare toward mainstream."
+    },
+    {
+      "topic": "Youth Literacy",
+      "say": "Youth literacy reached 93.1 percent. School expansion now delivers basic reading to nearly every young person."
+    },
+    {
+      "topic": "Preprimary School Enrollment",
+      "say": "Preprimary school enrollment reached 60.9 percent. Education increasingly starts before first grade."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r22",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
