@@ -27374,6 +27374,25 @@
       "rejected_by": "content gate",
       "rejected_why": "0.20 < 0.35 (Gameplay tutorial talk, insider mechanic)",
       "ts": "2026-12-14T12:59:32.426002+00:00"
+    },
+    "rejected-fitaveragetortoisepermasmug-3e-huxw7ljkeqfbt": {
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/FitAverageTortoisePermaSmug-3e-hUxw7LjkeqFBt",
+      "streamer": "joe_bartolozzi",
+      "title": "Joe Joe_Bartolozzi Crashes Out On Ad And Loses It On Stream",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The first ~6s (1.2s, 3.7s, 6.1s) show a game pause menu. The streamer is a tiny facecam in the corner, so the opening ha; vision: The sharp picture is a thin 16:9 strip, about a third of the canvas height, with large blurred bands above and below. Th; vision: The last ~3s (25.8s, 28.3s) show",
+      "ts": "2026-12-14T14:08:57.977364+00:00"
+    },
+    "clip-20261214-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/agent00/clip/DeadRelatedWrenSSSsss-kKRb_9aPF9rB8lnU",
+      "story_key": null,
+      "streamer": "agent00",
+      "title": "Agent00 Says He'll Hand Deliver Johnny Sins' Watch And Wants The Address",
+      "kind": "twitch_clip",
+      "ts": "2026-12-14T14:12:02.693008+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
