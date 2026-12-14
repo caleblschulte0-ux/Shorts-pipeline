@@ -1,0 +1,39 @@
+{
+ "slug": "slidingtown",
+ "lines": [
+  "A whole California neighborhood is sliding into the ocean, and people still live there.",
+  "In Rancho Palos Verdes in 2024, parts of the hill slid a foot in a single week, tearing roads in half.",
+  "Geologists found it wasn't the cliffs giving way. The whole hill was riding on something buried deep under it.",
+  "Two record wet winters in a row had soaked a layer of clay down there until it was slick as soap.",
+  "Now pumps drain that clay day and night, and it's slowing. Would you live on a hill held up by pumps?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.344792
+  ],
+  [
+   4.344792,
+   11.561042
+  ],
+  [
+   11.561042,
+   17.162750000000003
+  ],
+  [
+   17.162750000000003,
+   22.599375000000002
+  ],
+  [
+   22.599375000000002,
+   28.549583000000002
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

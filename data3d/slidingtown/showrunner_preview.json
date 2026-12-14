@@ -1,0 +1,119 @@
+{
+  "score": 70,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent 3D world (cliff road, core sample, soil cross-section, pump), and every element matches the landslide topic."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data does real work with the story's props: he holds the clay core in seg1:start-end and pours water on the soil block in seg2:start-mid. In hook@0.3 to seg0:end, though, he only stands and holds a tape line."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat shows a number on a plain background. Even '2024' in seg0:start is a caption over the cracked-road scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Debris keeps falling through the crack in hook@0.3 to seg0:end, and the camera moves in every segment."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "In seg2:start-end the soil block is small, on a large dark empty ground under a grey sky, so the space is weak, but dark_fraction is 0.0 and the block and Data fill the middle band."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are white with a dark outline and read clearly. 'A WHOLE CALIFORNIA' in hook@0.3 sits over Data's body but stays legible."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 88
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.151,
+    "effective_fps": 20.4,
+    "max_dup_run": 10,
+    "measured": true,
+    "frozen_ratio": 0.013,
+    "frozen_fps": 23.7,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 1.29,
+    "max_dup_at_s": 28.92,
+    "duration_s": 29.33
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "reused_hook_shot_no_scale",
+    "visible_evidence": "seg0:start-end is the hook's cracked road again: same guardrail, same crack, Data holding a slack yellow tape. Nothing on screen shows 'a foot in a single week' or a road torn in half by a measurable amount.",
+    "root_cause": "The beat reuses the opening set rather than showing its own claim. The sliding amount has no measuring stick and no earlier position to compare against, and Data does not act on the scene.",
+    "repair_goal": "Give seg0 its own shot. Show the road's two halves pulling apart by a visible foot over a week, with a then_mark/ghost of where the edge was and a tape measure that Data stretches across the growing gap, so the scale is in the picture."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A real torn road is made of the subject, but it repeats the hook, and the 'foot a week' amount is never shown or measured."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A drill core held by Data, with a drill rig behind, shows a buried layer under the house. The clay band is visible but small."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A cross-section diorama: Data waters it and the clay layer gets soaked. He causes the change, but the block is small in a dark empty frame, and in seg2:end the house is cropped at the right edge."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Data presses a pump-station button, but no water flows out and nothing shows the slide slowing down."
+    }
+  ],
+  "one_line": "Strong subject-made 3D ideas (torn road, clay core, soaked cross-section), but seg0 reuses the hook set with no scale, and the closing pump proves nothing.",
+  "problems": [
+    "seg0 reuses the hook's road-crack scene, Data just holds a tape, and the 'foot in a week' slide is never shown or measured.",
+    "seg2's cross-section is small on a wide dark empty ground, and in seg2:end the house is cut off at the right edge.",
+    "The closing pump scene shows no drained water and no slowing, so the payoff is told in words, not shown.",
+    "The hook's split road is the dramatic image, but the slab movement is subtle, and Data stands still in hook@0.3-2.2."
+  ],
+  "fixes": [
+    "Give seg0 its own shot: the road halves separating with a then_mark of the earlier edge, and Data stretching a tape measure across a gap that reaches one foot.",
+    "In seg2, frame the cross-section larger (fill the middle band), keep the house in frame, and make the clay layer visibly darken and shine as it soaks.",
+    "In the closing, show the pump pushing water out of the clay layer, and the hill's creep-meter needle dropping as Data works the pump.",
+    "In the hook, show the slab dropping clearly in the first second, and have Data react or brace as the road tears."
+  ],
+  "run": "49387470430",
+  "best_take": {
+    "run": "49387470430",
+    "verdict": "ship",
+    "score": 70
+  }
+}

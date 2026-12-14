@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Give seg0 its own shot: the road halves separating with a then_mark of the earlier edge, and Data stretching a tape measure across a gap that reaches one foot.",
+    "In seg2, frame the cross-section larger (fill the middle band), keep the house in frame, and make the clay layer visibly darken and shine as it soaks.",
+    "In the closing, show the pump pushing water out of the clay layer, and the hill's creep-meter needle dropping as Data works the pump.",
+    "In the hook, show the slab dropping clearly in the first second, and have Data react or brace as the road tears."
+  ],
+  "best_take": {
+    "run": "49387470430",
+    "verdict": "ship",
+    "score": 70
+  }
+}
