@@ -7,13 +7,13 @@
   {
    "sub": "nba",
    "who": "Steph Curry",
-   "why": "Curry tells the story of him and LeBron being born in the same Akron hospital, a candid line about another household-name star.",
+   "why": "Curry says he and LeBron were born at the same Akron hospital, a candid line about another household-name star.",
    "post_title": "Steph curry on him and LeBron being born at the same hospital in Akron Ohio, \u201cIt\u2019s on my birth certificate Akron, Ohio\u2026. It\u2019s a part of NBA history.\u201d",
-   "upvotes": 713,
+   "upvotes": 1186,
    "url": "https://streamable.com/kaicfg",
    "topic": "https://www.reddit.com/r/nba/comments/1yk8pq4/steph_curry_on_him_and_lebron_being_born_at_the",
-   "title": "Steph Curry Reveals The Hospital Where He And LeBron Were Both Born",
-   "hook": "Steph and LeBron were born at the same hospital \ud83e\udd2f",
+   "title": "Steph Curry Reveals The Hospital Link With LeBron That's On His Birth Certificate",
+   "hook": "Steph and LeBron share a birthplace \ud83c\udfc0",
    "ledger": {
     "moves": [],
     "mood": null,
@@ -25,186 +25,362 @@
     },
     "outro": null,
     "cut_in": [
-     "Akron, Ohio@5.93",
-     "LeBron James@14.23"
+     "LeBron James Steph Curry@16.58"
     ],
-    "cut_in_s": 4.7,
-    "shown": [],
+    "cut_in_s": 5.5,
+    "shown": [
+     "Akron General Hospital@9.0"
+    ],
     "music": [],
     "own_captions": false,
-    "talking": true
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: blocked before vision review: max_dup_run 46 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=6.17s of 17.88s (~1.9s frozen)",
-    "score": 9
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 46 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=6.17s of 17.88s (~1.9s frozen)"
-  },
-  {
-   "sub": "nba",
-   "who": "Shaq",
-   "why": "Shaq calls out Mitchell, Harden and Giannis on TV, spicy talk about named stars.",
-   "post_title": "Shaq says Mitchell and Harden don't have Giannis's winning mentality: \"When I look at Cleveland, especially their two superstars, they're just happy to be there. When you look at Giannis's intensity w",
-   "upvotes": 665,
-   "url": "https://streamable.com/wfd13e",
-   "topic": "https://www.reddit.com/r/nba/comments/1yjo99w/shaq_says_mitchell_and_harden_dont_have_gianniss",
-   "title": "Shaq Says Mitchell And Harden Are 'Just Happy To Be There' Next To Giannis",
-   "hook": "Shaq says Cleveland's stars lack dog \ud83e\udd40",
-   "ledger": {
-    "moves": [
-     "whoa@21.35"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "6 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 2.4,
-       "reason": "the framer: Shaq in the blue jacket, hand at his chin, fully in columns 1-2 on the left of the wide studio shot",
-       "crop": [
-        404,
-        720,
-        54,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 2.4,
-       "t1": 11.4,
-       "reason": "the framer: Close-up of Shaq talking; his face and hand span columns 3-6 with the head centred on column 5",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 11.4,
-       "t1": 14.07,
-       "reason": "the framer: Shaq talking, face in columns 2-3 and hand and body in 1-3. The host sits far right in 7-9, too far apart to keep both",
-       "crop": [
-        404,
-        720,
-        118,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 14.07,
-       "t1": 16.5,
-       "reason": "the framer: Wide studio shot with Shaq speaking, whole figure in columns 1-2",
-       "crop": [
-        404,
-        720,
-        54,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 16.5,
-       "t1": 23.97,
-       "reason": "the framer: Close-up of Shaq talking; face centred on column 5 and hand in 4-5",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 23.97,
-       "t1": 26.77,
-       "reason": "the framer: Wide studio shot with Shaq at left in columns 1-2, face and shoulders whole",
-       "crop": [
-        404,
-        720,
-        54,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Cleveland Cavaliers Donovan Mitchell James Harden@2.33",
-     "Giannis Antetokounmpo@11.91",
-     "Shaq@23.99"
-    ],
-    "cut_in_s": 9.46,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true
+    "talking": null
    },
    "repairs": [
     {
-     "score": 79,
-     "reason": ""
+     "score": 66,
+     "reason": "showrunner BLOCK: The right people are on screen and the hospital cut-in shows the claim, but at 39s the clip is mostly Steph talking over a frozen split-screen still, and the birth-certificate payoff never lands sharply."
     }
    ],
    "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 79
+    "blocked": true,
+    "reason": "showrunner BLOCK: The right people are on screen and the hospital cut-in shows the claim, but at 39s the clip is mostly Steph talking over a frozen split-screen still, and the birth-certificate payoff never lands sharply.",
+    "score": 66
    },
-   "video_url": "https://youtube.com/shorts/wAuPUEZjUF0",
-   "ok": true,
-   "publish_at": "2026-12-14T14:00:00Z",
-   "seconds": 1497,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261214-shaq-says-mitchell-and-harden-are-just-happy-to--4ae87bac",
-    "tiktok": "queued for 2026-12-14T14:00:00Z"
-   }
+   "skipped": "showrunner_block: showrunner BLOCK: The right people are on screen and the hospital cut-in shows the claim, but at 39s the clip is mostly Steph talking over a frozen split-screen still, and the birth-certificate payoff never lands sharply."
   },
   {
    "sub": "nba",
-   "who": "Shai Gilgeous-Alexander",
-   "why": "SGA appears to pick his nose mid-interview, a funny and quirky personality moment.",
-   "post_title": "SGA seems to pick his nose mid interview and then play with his booger. Not at all clickbait.",
-   "upvotes": 5488,
-   "url": "https://streamable.com/m55h9o",
-   "topic": "https://www.reddit.com/r/nba/comments/1yjkhpi/sga_seems_to_pick_his_nose_mid_interview_and_then",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Trey Murphy III",
-   "why": "Murphy reacts to being traded to the Nets, and says he was shocked but excited about New York.",
-   "post_title": "Trey Murphy III on Nets trade: \u201cIt\u2019s like the draft process. You don\u2019t really have a lot of control over anything\u2026 Was shocked but really excited. This is the greatest city in the world.\u201d",
-   "upvotes": 1451,
-   "url": "https://streamable.com/fjexql",
-   "topic": "https://www.reddit.com/r/nba/comments/1yk2kbc/trey_murphy_iii_on_nets_trade_its_like_the_draft",
-   "title": "Trey Murphy III Gets Joe Dumars' Call On Car Play And Learns He's Been Traded",
-   "hook": "Trey Murphy III finds out about the Nets trade in the car \ud83d\ude33",
+   "who": "Ausar Thompson",
+   "why": "An ejected Ausar Thompson yells \"you a dumbass\" at the whole Pacers crowd.",
+   "post_title": "Ausar Thompson To Pacer Fans After He Was Ejected: \"You a dumbass, you a dumbass, all y'all dumbasses.\"",
+   "upvotes": 1204,
+   "url": "https://streamable.com/il3q8i",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykbit5/ausar_thompson_to_pacer_fans_after_he_was_ejected",
+   "title": "Ausar Thompson Tells Fans \"All Y'all Dumbasses\" As He Walks Off After Ejection",
+   "hook": "Ausar Thompson ejected and walking off \ud83d\ude33",
    "ledger": {
     "moves": [],
     "mood": null,
     "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 10.67,
+       "reason": "the framer: Ausar Thompson (#9 Pistons jersey), face whole in cols 4-5, with his pointing arm in col 3.",
+       "crop": [
+        270,
+        482,
+        264,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.67,
+       "t1": 15.0,
+       "reason": "the framer: Thompson (#9) walking away up the tunnel in cols 4-5, with the mascot and escorts beside him.",
+       "crop": [
+        270,
+        482,
+        352,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.645,
+      0.159,
+      0.0,
+      0.044
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.04,
+       0.43
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/7uXpSUPlOI8",
+   "ok": true,
+   "publish_at": "2026-12-14T19:00:00Z",
+   "seconds": 206,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261214-ausar-thompson-tells-fans-all-y-all-dumbasses-as-73db902c",
+    "tiktok": "queued for 2026-12-14T19:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "Ron Holland",
+   "why": "Nembhard rolls the ball at him as the game ends, Holland blows up and is held back from throwing it at someone.",
+   "post_title": "Andrew Nembhard gently throws the ball on the floor as the game ends, and it hits Ron Holland, who gets mad, grabs the ball, and is stopped in the last second from throwing the ball with force at some",
+   "upvotes": 2198,
+   "url": "https://streamable.com/924uoe",
+   "topic": "https://www.reddit.com/r/nba/comments/1yk9qpr/andrew_nembhard_gently_throws_the_ball_on_the",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Spurs Coyote",
+   "why": "The Spurs' mascot throws his chair in anger the moment the challenge fails.",
+   "post_title": "The San Antonio Spurs' mascot, the Coyote, throws his chair in anger as soon as the ref announces an unsuccessful challenge by the Spurs, with 1:43 minutes remaining in regulation (including a replay ",
+   "upvotes": 1008,
+   "url": "https://streamable.com/euspyc",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykdu34/the_san_antonio_spurs_mascot_the_coyote_throws",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Dallas Mavericks",
+   "why": "The Mavs' social team gets players to sign photoshopped pictures of themselves in cursed college uniforms.",
+   "post_title": "The Dallas Mavericks social media team attempt to get their players to sign pictures of themselves photoshopped in cursed college uniforms",
+   "upvotes": 403,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1yhugl4/the_dallas_mavericks_social_media_team_attempt_to/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yhugl4/the_dallas_mavericks_social_media_team_attempt_to",
+   "title": "Dallas Mavericks Staff Make Players Sign Photoshopped Pics In Cursed College Uniforms",
+   "hook": "Mavs players sign cursed college photos \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "zoom@38.63"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "CFB",
+   "who": "Manny Diaz",
+   "why": "A coach says out loud the thing everyone in college football knows about the portal and the playoffs.",
+   "post_title": "[Murphy] Duke coach Manny Diaz on coaches leaving before playoffs: \"Unfortunately, we're saying the true thing out loud is that those 10 days [when the portal is open] are more important than the play",
+   "upvotes": 2541,
+   "url": "https://x.com/murphsturph/status/2131428331644223927?a=NVrvaaZ6hWkGiDu5clA&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1yiocah/murphy_duke_coach_manny_diaz_on_coaches_leaving",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "CFB",
+   "who": "Sam Ngata",
+   "why": "A college player vows to honor his late father Haloti's legacy by helping kids who lost a parent.",
+   "post_title": "[Ryan Clarke] Haloti Ngata\u2019s son, Sam, said he will honor his father\u2019s legacy of service by starting a foundation for children who have lost their parents. He said most of the NIL money he earns at Or",
+   "upvotes": 1472,
+   "url": "https://x.com/ryantclarke/status/2130431474679832668?a=4jO3Si20T4UYazsrWe8&s=46",
+   "topic": "https://www.reddit.com/r/CFB/comments/1ygew3u/ryan_clarke_haloti_ngatas_son_sam_said_he_will",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "baseball",
+   "who": "Jose Bautista",
+   "why": "The most famous bat flip in baseball history, with the whole stadium losing it.",
+   "post_title": "Day 7 of posting the most iconic home runs in baseball history: Jos\u00e9 Bautista gives the Blue Jays the lead in game 5 and does a legendary bat flip",
+   "upvotes": 1844,
+   "url": "https://www.reddit.com/r/baseball/comments/1yjwkut/day_7_of_posting_the_most_iconic_home_runs_in/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yjwkut/day_7_of_posting_the_most_iconic_home_runs_in",
+   "title": "Jose Bautista's Legendary Bat Flip Gives The Blue Jays The Lead And The Crowd Erupts",
+   "hook": "Bautista's bat flip gives the Blue Jays the lead",
+   "ledger": {
+    "moves": [
+     "whoa@5.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.63,
+       "reason": "the framer: Bautista (#19) at the plate in his stance, with the catcher and umpire beside him; the pitcher is far off to the left",
+       "crop": [
+        404,
+        720,
+        758,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.63,
+       "t1": 8.47,
+       "reason": "the framer: Cheering crowd in the stands with no single focal subject; the middle of the crowd is the best crop",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.47,
+       "t1": 10.77,
+       "reason": "the framer: Blue Jays players celebrating at the dugout rail, with the Bautista caption at left; the dugout group sits in cols 2-5",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.77,
+       "t1": 22.8,
+       "reason": "the framer: Close-up of Bautista's face and torso, looking up, in cols 4-6 with a little margin each side",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.8,
+       "t1": 25.93,
+       "reason": "the framer: Blurred shot of a Blue Jays player running (Bautista), with his helmet, face and arm in cols 4-7 against the cheering crowd",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.135,
+      0.084,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/Bc-OOKVRpW8",
+   "ok": true,
+   "publish_at": "2026-12-14T21:30:00Z",
+   "seconds": 201,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261214-jose-bautista-s-legendary-bat-flip-gives-the-blu-d0c8ed07",
+    "tiktok": "queued for 2026-12-14T21:30:00Z"
+   }
+  },
+  {
+   "sub": "CFB",
+   "who": "Jeremiah Smith",
+   "why": "A host fires up a rant asking how Jeremiah Smith wasn't first-team All-Big Ten, a spicy take about a star everyone knows.",
+   "post_title": "[OhioStateonBTN] \u201cWe announced the All-Big Ten teams earlier this week, and nobody was unanimous. How on earth was Jeremiah Smith not named a First-Team All-Big Ten wide receiver?\u201d Rick Pizzo on @Ohio",
+   "upvotes": 1382,
+   "url": "https://x.com/OhioStateOnBTN/status/2131167738261385318?a=WZugJbXD8tAtYwXAiaA&s=19",
+   "topic": "https://www.reddit.com/r/CFB/comments/1yhzaig/ohiostateonbtn_we_announced_the_allbig_ten_teams",
+   "title": "Jeremiah Smith Snubbed From First-Team All-Big Ten And Rick Pizzo Is Not Having It",
+   "hook": "How was Jeremiah Smith not first-team? \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@17.09"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.818,
+      0.866,
+      0.865,
+      0.673,
+      0.714
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Jeremiah Smith Ohio State@1.97",
+     "Jeremiah Smith@16.85",
+     "Charlie Becker@27.69"
+    ],
+    "cut_in_s": 22.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Matt Painter",
+   "why": "Painter faces tough questions on his roster and the portal, a coach pushed to answer candidly.",
+   "post_title": "Matt Painter answers tough questions about Purdue's roster construction and portal usage",
+   "upvotes": 288,
+   "url": "https://www.reddit.com/r/CollegeBasketball/comments/1yhyu8g/matt_painter_answers_tough_questions_about/",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yhyu8g/matt_painter_answers_tough_questions_about",
+   "title": "Matt Painter Says Purdue Wasn't Even In The Ballpark For Big Men In The Portal",
+   "hook": "Purdue couldn't afford the big men",
+   "ledger": {
+    "moves": [
+     "zoom@20.84"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 36.67,
+       "reason": "the framer: The Purdue coach is talking in profile, with his face, head and the P logo on his jacket in columns 4-6.",
+       "crop": [
+        270,
+        480,
+        332,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
@@ -214,25 +390,19 @@
       0.0,
       0.0
      ],
-     "n_subjects": 2,
+     "n_subjects": 0,
      "face_bands": [
       [
-       0.0,
-       0.324
-      ],
-      [
-       0.5,
-       0.844
+       0.149,
+       0.582
       ]
      ]
     },
     "outro": null,
     "cut_in": [
-     "Trey Murphy III@15.87",
-     "NBA Draft@28.43",
-     "Brooklyn Nets@36.31"
+     "Purdue Boilermakers@13.58"
     ],
-    "cut_in_s": 15.5,
+    "cut_in_s": 4.7,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -242,113 +412,28 @@
     {
      "score": 70,
      "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
     }
    ],
    "skipped": "below the channel bar: the judge shipped it at 70, the bar is 75"
   },
   {
-   "sub": "nfl",
-   "who": "TJ Watt",
-   "why": "TJ Watt tells a funny story about untucking his jersey before remembering Boswell still had to kick.",
-   "post_title": "[Highlight] \"I untucked my jersey; I almost took my shoulder pads off, and I was like, 'Wait, Boz still has to kick.'\"-TJ Watt on Chris Boswell's game-winner",
-   "upvotes": 472,
-   "url": "https://www.reddit.com/r/nfl/comments/1yeusrw/highlight_i_untucked_my_jersey_i_almost_took_my/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yeusrw/highlight_i_untucked_my_jersey_i_almost_took_my",
-   "title": "TJ Watt Almost Took His Pads Off Before Boswell's Game-Winner",
-   "hook": "TJ Watt forgot Boz still had to kick \ud83d\ude02",
-   "ledger": {
-    "moves": [],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
-     "shots": [],
-     "n_subjects": 1
-    },
-    "outro": null,
-    "cut_in": [
-     "Chris Boswell Steelers@2.68"
-    ],
-    "cut_in_s": 5.0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": true
-   },
-   "repairs": [
-    {
-     "score": 75,
-     "reason": ""
-    }
-   ],
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
-   },
-   "video_url": "https://youtube.com/shorts/MpDVd9Fn5ug",
-   "ok": true,
-   "publish_at": "2026-12-14T16:30:00Z",
-   "seconds": 479,
-   "crossposts": {
-    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261214-tj-watt-almost-took-his-pads-off-before-boswell--4c087be0",
-    "tiktok": "queued for 2026-12-14T16:30:00Z"
-   }
-  },
-  {
-   "sub": "baseball",
-   "who": "William Contreras",
-   "why": "Contreras gets emotional talking about what his brother Willson means to him.",
-   "post_title": "[Meridiano] \u201cI AM WHERE I AM BECAUSE OF HIM\u201d \ud83d\udd25\u26be  2026 Meridiano Athlete of the Year (Atleta Meridiano del A\u00f1o)  William Contreras gets emotional as he talks about what his brother, Willson, means to h",
-   "upvotes": 74,
-   "url": "https://www.reddit.com/r/baseball/comments/1yfekgb/meridiano_i_am_where_i_am_because_of_him_2026/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1yfekgb/meridiano_i_am_where_i_am_because_of_him_2026",
-   "skipped": "not English (English p=0.02, 49% English words)"
-  },
-  {
-   "sub": "nfl",
-   "who": "TJ Watt",
-   "why": "A star's candid postgame answer about rolling over the QB after his teammate was flagged, a spicy press-room line.",
-   "post_title": "[Highlight] TJ Watt Postgame Press Conference Reporter: \"Did you practice rolling of the QB in that situation, or did you just do that because Alex [Highsmith] was called [for RTP]?\" TJ Watt: \"I just ",
-   "upvotes": 675,
-   "url": "https://www.reddit.com/r/nfl/comments/1yevgli/highlight_tj_watt_postgame_press_conference/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yevgli/highlight_tj_watt_postgame_press_conference",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "",
-   "why": "most upvoted",
-   "post_title": "[Highlight] Refs ignore the Bears moving the pre-snap to trying inducing an offside",
-   "upvotes": 9790,
-   "url": "https://www.reddit.com/r/nfl/comments/1yf4yy8/highlight_refs_ignore_the_bears_moving_the/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yf4yy8/highlight_refs_ignore_the_bears_moving_the",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "CFB",
-   "who": "Kyle Whittingham",
-   "why": "most upvoted",
-   "post_title": "[FOS] Kyle Whittingham is the highest-paid public employee in two states: Michigan and Utah. He no longer coaches in either.",
-   "upvotes": 5879,
-   "url": "https://x.com/FOS/status/2130389290693620163?a=OZu2q8wxdPlsCM9bYT4&s=19",
-   "topic": "https://www.reddit.com/r/CFB/comments/1yg8bfr/fos_kyle_whittingham_is_the_highestpaid_public",
-   "skipped": "download failed"
-  },
-  {
    "sub": "CollegeBasketball",
-   "who": "And Coach Jones",
-   "why": "most upvoted",
-   "post_title": "ODU Basketball is 8-2. And Coach Jones isn\u2019t satisifed!",
-   "upvotes": 0,
-   "url": "https://youtu.be/EEjQxrlXyro?is=kP1lC7-EJ8JtCIKM",
-   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yfylv7/odu_basketball_is_82_and_coach_jones_isnt",
+   "who": "Taylor University",
+   "why": "A crowd sits in total silence during the Silent Night game, then a huge three breaks it and the place erupts.",
+   "post_title": "Taylor University\u2019s Silent Night game has silence broken with a huge 3",
+   "upvotes": 230,
+   "url": "https://www.youtube.com/live/JadhGlZTzRg?t=8704&is=NQ2J0x8GBk2iEdXC",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1yivkq8/taylor_universitys_silent_night_game_has_silence",
    "skipped": "download failed"
   }
  ],
- "already_today": 0,
- "pool": 138,
- "already_posted": 3,
- "refused_before": 4,
+ "already_today": 2,
+ "pool": 153,
+ "already_posted": 0,
+ "refused_before": 3,
  "shipped": 2
 }
