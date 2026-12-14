@@ -27233,13 +27233,41 @@
       "director_cut": true
     },
     "clip-20261214-2": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kimmikichi/clip/VibrantNastyPassionfruitDancingBanana-LhzgAKWIoGByz_zS",
-      "story_key": null,
-      "streamer": "kimmikichi",
+      "url": "https://youtube.com/shorts/BYDv_u2b3Pk",
       "title": "Kimmikichi Burns The Sugar And The Whole Room Fills With Smoke",
       "kind": "twitch_clip",
-      "ts": "2026-12-14T02:39:59.010361+00:00",
+      "ts": "2026-12-14T02:40:05.227964+00:00",
+      "uploaded_at": "2026-12-14T02:40:05.227980+00:00",
+      "publish_at": "2026-12-14T18:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261214-kimmikichi-burns-the-sugar-and-the-whole-room-fi-b434f803",
+        "tiktok": "queued for 2026-12-14T18:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kimmikichi/clip/VibrantNastyPassionfruitDancingBanana-LhzgAKWIoGByz_zS",
+      "streamer": "kimmikichi",
+      "series": "fail",
+      "hook": "Kimmikichi forgot the sugar on the stove \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1899,
+      "banger": 0.62,
+      "cut": {
+        "start": 5.5,
+        "end": 29.9
+      },
+      "director_cut": true
+    },
+    "clip-20261214-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/TameUglyAdminSMOrc-6d8aTkAYJuwuWWOn",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Can't Believe Marvel's Kevin Feige Just Sat Down On His Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-14T02:47:32.002160+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
