@@ -10,6 +10,8 @@ Trigger lines:  index            write polyhaven/index.json (every asset: name, 
                 model <id> [res] a model as glTF (default 1k) with its textures
                 hdri <id> [res]  an HDRI sky as .hdr (default 2k)
                 texture <id> [res]  a PBR texture set as glTF-ready maps (default 1k)
+                ov <uid>         a REAL model from Objaverse (Sketchfab's models mirrored on HuggingFace): animals, vehicles,
+                                 buildings, fences that Poly Haven does not have (assets/ovfind.py finds and picks them)
                 env <id>         a whole real PLACE (a full-environment HDRI, not a pure sky): the 2k .hdr that lights the
                                  scene and the 8k tonemapped JPG the lens sees behind it (store/director.py)
 A file already on the branch is not fetched again, so the trigger can keep every line it ever had.
@@ -71,6 +73,16 @@ def env(out, aid):
         save(hd["4k"]["hdr"]["url"], out / "polyhaven" / "hdri" / f"{aid}_4k.hdr")
 
 
+def ov(out, uid):
+    import gzip
+    idx = out / "polyhaven" / "ov" / "_paths.json.gz"
+    if not idx.exists():
+        idx.parent.mkdir(parents=True, exist_ok=True)
+        idx.write_bytes(get("https://huggingface.co/datasets/allenai/objaverse/resolve/main/object-paths.json.gz"))
+    rel = json.load(gzip.open(idx))[uid]
+    save("https://huggingface.co/datasets/allenai/objaverse/resolve/main/" + rel, out / "polyhaven" / "ov" / f"{uid}.glb")
+
+
 def main(trigger, out):
     out = Path(out); ok = bad = 0
     for line in Path(trigger).read_text().splitlines():
@@ -88,6 +100,8 @@ def main(trigger, out):
                 hdri(out, w[1], w[2] if len(w) > 2 else "2k")
             elif w[0] == "env":
                 env(out, w[1])
+            elif w[0] == "ov":
+                ov(out, w[1])
             else:
                 print(f"skip: {line}"); continue
             ok += 1

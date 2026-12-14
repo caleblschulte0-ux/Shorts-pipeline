@@ -260,6 +260,24 @@ class Shot:
         self.things[o.name] = o
         return o
 
+    def real(self, what, u=0.7, depth=3.0, yaw=0.0, height=None, z=0.0, name=None, at=None, pick=0, snow=False):
+        """A THING IS A REAL MODEL, NOT CODE SHAPES (caaleb 2026-12-14, of tube cows and box fences: "the way we're
+        building assets is shit ... it doesn't look real"). `what` is a kind in tools/data3d/assets/models.json ("cow",
+        "pickup", "house"...; `pick` chooses among its models) or an Objaverse uid. It stands on the ground at (u, depth)
+        or `at`, turned `yaw` degrees (0: its front faces -Y, as the kit's cars; the catalogue's `turn` squares each model to
+        that), at its REAL height in metres (the catalogue's, or `height`) in Data's world."""
+        import json as _j
+        cat = _j.loads(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "models.json")).read())
+        es = cat.get(what) or [e for k in cat.values() for e in k if e["uid"] == what]
+        if not es: raise KeyError(f"no real model for {what!r}: find one (python tools/data3d/assets/ovfind.py search ...) and pick it")
+        e = es[pick % len(es)]
+        p = Vector(at) if at is not None else self.at(u, depth, z)
+        self._n += 1
+        o = FX.ov_model(e["uid"], loc=tuple(p), yaw=math.radians(yaw + e.get("turn", 0)), height=(height or e["height"]) * U,
+                        name=name or f"{what} {self._n}", drop=tuple(e.get("drop", ())), snow=snow)
+        self.things[o.name] = o
+        return o
+
     def grove(self, models, n, u=(-0.4, 1.4), depth=(2.0, 20.0), scale=(0.8, 1.2), clear=1.0, seed=0, name="grove"):
         """A PLACE IS BUILT FROM REAL THINGS (caaleb 2026-12-12: "our film brain sucks"; a jungle of sphere trees on
         capsules read as a toy). n real scanned models (Poly Haven ids, taken in turn) stood on the ground across the

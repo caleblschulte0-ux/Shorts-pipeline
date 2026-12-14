@@ -292,6 +292,68 @@ def ph_model(aid, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, name=None, res="1k", 
     return root
 
 
+_OV = {}
+
+
+def _snowed(m):
+    """a copy of material m with snow lying on whatever faces up (needles, roofs, bonnets): white mixed in by the
+    surface normal, broken up by noise so it sits in clumps, not a paint line"""
+    key = m.name + " snowed"
+    if key in bpy.data.materials: return bpy.data.materials[key]
+    c = m.copy(); c.name = key
+    nt = c.node_tree; bs = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if bs is None: return c
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0
+    add = nt.nodes.new("ShaderNodeMath"); add.operation = 'ADD'
+    ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = 0.95; ramp.inputs["From Max"].default_value = 1.15
+    nt.links.new(geo.outputs["Normal"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], add.inputs[0])
+    nt.links.new(nz.outputs["Fac"], add.inputs[1]); nt.links.new(add.outputs[0], ramp.inputs["Value"])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'
+    mix.inputs[7].default_value = (0.92, 0.94, 0.97, 1.0)
+    src = bs.inputs["Base Color"]
+    if src.links: nt.links.new(src.links[0].from_socket, mix.inputs[6])
+    else: mix.inputs[6].default_value = src.default_value
+    nt.links.new(ramp.outputs[0], mix.inputs[0]); nt.links.new(mix.outputs[2], src)
+    return c
+
+
+def ov_model(uid, loc=(0, 0, 0), yaw=0.0, height=1.0, name=None, drop=(), parent=None, snow=False):
+    """a REAL model (Objaverse/Sketchfab .glb, assets/ovfind.py), imported once and copied for every use, its feet on
+    loc and its height scaled to `height` (world units: the caller gives real metres times Data's scale). drop: mesh
+    names (prefixes) to leave out, e.g. a scan's ground base. Its own animation, if it ships one, plays."""
+    if uid not in _OV or any(o.name not in bpy.data.objects for o in _OV[uid][0]):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=ph_path("ov", f"{uid}.glb"))
+        objs = [o for o in bpy.data.objects if o not in before]
+        for o in objs:
+            for c in o.users_collection: c.objects.unlink(o)
+        keep = [o for o in objs if not any(o.name.startswith(d) for d in drop)]
+        bpy.context.view_layer.update()
+        pts = [o.matrix_world @ Vector(c) for o in keep if o.type == 'MESH' for c in o.bound_box]
+        lo = Vector([min(q[i] for q in pts) for i in range(3)]); hi = Vector([max(q[i] for q in pts) for i in range(3)])
+        _OV[uid] = (keep, lo, hi)
+    keep, lo, hi = _OV[uid]
+    k = height / max(hi.z - lo.z, 1e-6)
+    root = K.empty(name or f"real {uid[:8]}", tuple(loc), parent=parent)
+    foot = K.empty(f"{root.name} foot", (0, 0, 0), parent=root)   # the model's own frame, moved so its feet sit at the root
+    foot.matrix_parent_inverse = Matrix.Identity(4)
+    foot.location = (-(lo.x + hi.x) / 2 * k, -(lo.y + hi.y) / 2 * k, -lo.z * k); foot.scale = (k,) * 3
+    copies = {}
+    for o in keep:
+        c = o.copy(); copies[o] = c; _link(c); c.name = f"{root.name} {o.name.split('.')[0]}"
+        if o.animation_data and o.animation_data.action: c.animation_data.action = o.animation_data.action
+        if snow and c.type == 'MESH':
+            for sl in c.material_slots:
+                m0 = sl.material
+                if m0: sl.link = 'OBJECT'; sl.material = _snowed(m0)
+    for o, c in copies.items():
+        c.parent = copies.get(o.parent, foot)
+        if o.parent not in copies: c.matrix_parent_inverse = Matrix.Identity(4)
+    root.rotation_euler = Euler((0, 0, yaw))
+    return root
+
+
 def grid(name, x0, x1, y0, y1, zfn, m, step=0.25):
     """a patch of ground: a grid whose height is zfn(x, y)"""
     nx = max(2, int((x1 - x0) / step)); ny = max(2, int((y1 - y0) / step))
