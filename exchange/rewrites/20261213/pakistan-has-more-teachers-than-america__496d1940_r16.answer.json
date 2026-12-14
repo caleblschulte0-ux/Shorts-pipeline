@@ -1,0 +1,25 @@
+{
+  "title": "Governments Expanded Teacher Ranks While Military Spending Still Pressured School Budgets",
+  "hook": "Pakistan tops United States in teachers, yet military spending still squeezes schools.",
+  "closing": "Hiring teachers matters, but budget competition decides whether classrooms can support them.",
+  "question": "Where should budgets shift first?",
+  "segments": [
+    {
+      "topic": "Secondary Teacher Ranks",
+      "say": "Pakistan has 2,039,727 secondary teachers, topping United States. Countries built enormous teaching forces."
+    },
+    {
+      "topic": "Primary Teacher Ranks",
+      "say": "Primary teachers reached 34,104,248 worldwide. That scale shows how deeply governments invested in classrooms."
+    },
+    {
+      "topic": "Military Spending Share",
+      "say": "Military spending still takes 6.63 percent of government expenditure. Expanding schools did not end competition for public budgets."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pakistan-has-more-teachers-than-america__496d1940_r16",
+  "slug": "pakistan-has-more-teachers-than-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
