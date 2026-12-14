@@ -225,11 +225,34 @@ def share_cpu(sc):
     print(f"PC_SHARE {k:.2f}: {sc.render.threads} CPU threads, below-normal priority", flush=True)
 
 
+IDLE_S = 600   # nobody has touched the PC's mouse or keyboard for this long: he is not using it
+
+
+def pc_idle_s():
+    """seconds since the last mouse or keyboard input on caaleb's PC (Windows GetLastInputInfo); None elsewhere"""
+    if os.name != 'nt': return None
+    try:
+        import ctypes
+
+        class LII(ctypes.Structure):
+            _fields_ = [('cbSize', ctypes.c_uint), ('dwTime', ctypes.c_uint)]
+        li = LII(); li.cbSize = ctypes.sizeof(LII)
+        if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(li)): return None
+        return ((ctypes.windll.kernel32.GetTickCount() - li.dwTime) & 0xFFFFFFFF) / 1000.0
+    except Exception:
+        return None
+
+
 def share_rest(seconds):
-    """after a frame that took `seconds` on the graphics card, rest so the card works only PC_SHARE of the time.
-    A FINAL render (PC_GPU_FULL=1) does not rest."""
+    """after a frame that took `seconds` on the graphics card, rest so the card works only PC_SHARE of the time --
+    WHILE HE IS USING THE PC. The 50% rule (caaleb 2026-12-12) is there so his own programs stay fast; resting a card
+    nobody is using only doubled every preview (3.5-4 h, pc_time.py run 49153095221) and made the PC look stalled
+    (caaleb 2026-12-14: "why are things not in my PC by default? ... That's an issue that needs to be fixed").
+    So: no input for IDLE_S -> no rest; any input -> half again from the next frame. A FINAL (PC_GPU_FULL=1) never rests."""
     k = share()
     if k >= 1.0 or os.environ.get('PC_GPU_FULL') == '1': return 0.0
+    idle = pc_idle_s()
+    if idle is not None and idle >= IDLE_S: return 0.0
     import time
     r = seconds * (1.0 / k - 1.0); time.sleep(r); return r
 

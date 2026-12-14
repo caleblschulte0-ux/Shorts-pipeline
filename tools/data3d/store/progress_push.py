@@ -22,6 +22,30 @@ def push(body):
         print("progress push failed:", e, flush=True)
 
 
+def card():
+    """what is on the graphics card right now: a frame ~4x slower than usual was another program holding it
+    (2026-12-13, 49 s vs 13 s), which is how previews ran 8 h+ with nothing to show for why"""
+    try:
+        q = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
+                           capture_output=True, text=True, timeout=20).stdout.strip().split(",")
+        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,process_name,used_memory", "--format=csv,noheader"],
+                              capture_output=True, text=True, timeout=20).stdout.strip().splitlines()
+        return {"util_pct": int(q[0]), "mem_used_mb": int(q[1]), "mem_total_mb": int(q[2]), "apps": apps[:8]}
+    except Exception as e:
+        return {"error": str(e)[:120]}
+
+
+def idle():
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import style
+        s = style.pc_idle_s()
+        return None if s is None else round(s)
+    except Exception:
+        return None
+
+
+LAST = [0, time.time()]
 while True:
     n = len(glob.glob(os.path.join(D, "f*.png")))
     try:
@@ -30,7 +54,11 @@ while True:
         tail = []
     frames = [l for l in tail if l.startswith("FRAME ")]
     el = time.time() - T0
+    if n != LAST[0]: LAST[:] = [n, time.time()]
+    since = round((time.time() - LAST[1]) / 60, 1)
     push(json.dumps({"label": LABEL, "frames_done": n, "total": TOTAL, "elapsed_min": round(el / 60, 1),
+                     "min_since_last_frame": since, "stalled": since > 15,
+                     "card": card(), "pc_idle_s": idle(),
                      "eta_min": round(el / n * (TOTAL - n) / 60) if n else None, "last_frames": frames[-5:], "tail": tail,
                      "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1))
     if n >= TOTAL: break
