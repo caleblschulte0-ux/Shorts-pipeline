@@ -1,0 +1,81 @@
+{
+ "date": "2026-12-14",
+ "format": "sports_moment",
+ "want": 6,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Jacob Rodriguez",
+   "why": "A Dolphins rookie fires back at Bears fans taking over his stadium, saying it's on the team, not the fans.",
+   "post_title": "[Highlight] Dolphins rookie LB Jacob Rodriguez on Bears fans taking over Hard Rock Stadium: \"That has nothing to do with our fans. That has everything to do with us. We haven't given them anything to ",
+   "upvotes": 3058,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykanle/highlight_dolphins_rookie_lb_jacob_rodriguez_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykanle/highlight_dolphins_rookie_lb_jacob_rodriguez_on",
+   "title": "Jacob Rodriguez Owns Dolphins' Empty Home Stadium: 'That's Not On Them, It's On Us'",
+   "hook": "Rodriguez on Bears fans taking over \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@32.47"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 35.03,
+       "reason": "the framer: The speaker, a player in a teal cap and white shirt, has his whole face in columns 5-6. Column 4 keeps his shoulder and the mic.",
+       "crop": [
+        266,
+        472,
+        336,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Chicago Bears fans Hard Rock Stadium@1.13",
+     "Miami Dolphins@13.11",
+     "Miami Dolphins fans@21.31"
+    ],
+    "cut_in_s": 22.9,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/NmDi6ByLDfc",
+   "ok": true,
+   "publish_at": "2026-12-15T02:30:00Z",
+   "seconds": 602,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261214-jacob-rodriguez-owns-dolphins-empty-home-stadium-21528d3a",
+    "tiktok": "queued for 2026-12-15T02:30:00Z"
+   }
+  }
+ ],
+ "already_today": 5,
+ "pool": 220,
+ "already_posted": 5,
+ "refused_before": 10,
+ "shipped": 1
+}
