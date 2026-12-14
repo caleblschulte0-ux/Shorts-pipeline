@@ -752,6 +752,27 @@ class _X:
         return n.outputs["Result"]
 
 
+def _gone(o, keys):
+    """a gas box is in the render only while it holds gas. An empty box is not free: Blender 5's volumes march every
+    one of its rays through the whole noise shader at any density, and a wisp of smoke that had died at 0.48 of zombie
+    fire's shot 1 kept costing most of each frame (2026-12-14: 82 s a frame on caaleb's graphics card)."""
+    if not keys: return
+    ks = sorted((max(1, F(t)), v) for t, v in keys)
+    def on(f):                                            # any gas at frame f (linear between the keys)
+        if f <= ks[0][0]: return ks[0][1] > 0.0
+        for (f0, v0), (f1, v1) in zip(ks, ks[1:]):
+            if f0 <= f <= f1: return v0 > 0.0 or v1 > 0.0
+        return ks[-1][1] > 0.0
+    last = None
+    for f in range(1, ks[-1][0] + 2):
+        h = not on(f)
+        if h != last:
+            o.hide_render = h; o.keyframe_insert("hide_render", frame=f)
+            if last is not None and f > 1:
+                o.hide_render = last; o.keyframe_insert("hide_render", frame=f - 1); o.hide_render = h
+            last = h
+
+
 def gas(name, base, w=1.6, h_fire=1.6, h_smoke=6.0, lean=(0.0, 0.0), t_end=None, seed=0.0, fire=5.0, smoke_d=3.5,
         smoke=(0.1, 0.095, 0.09), rise=1.4, keys=None, flame_d=3.9, spread=0.22, grow=False, ramp=None, lit=0.0, taper=1.0, fall=0.42, foot=0.05, under=None):
     """A BURNING FIRE AND ITS SMOKE as ONE procedural volume (lava shots 3-5: the version the panel accepted). A tall
@@ -824,9 +845,7 @@ def gas(name, base, w=1.6, h_fire=1.6, h_smoke=6.0, lean=(0.0, 0.0), t_end=None,
     o.visible_shadow = True
     for f in (1, F(t_end) + 1):
         tt.outputs[0].default_value = (f - 1) / FPS; tt.outputs[0].keyframe_insert("default_value", frame=f)
-    if keys and keys[0][1] <= 0.0:                       # no gas yet: nothing there at all
-        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=max(1, F(keys[0][0])))
-        o.hide_render = False; o.keyframe_insert("hide_render", frame=max(1, F(keys[0][0])) + 1)
+    _gone(o, keys)
     for t, v in (keys or ()):
         amt.outputs[0].default_value = v; amt.outputs[0].keyframe_insert("default_value", frame=F(t))
         if grow:
@@ -1408,9 +1427,7 @@ def _spray(name, base, h, w, length, yaw, seed, keys, t_end, spread=0.2, bright=
     o.rotation_euler = (0, 0, yaw); o.visible_shadow = False
     for f in (1, F(t_end) + 1):
         tt.outputs[0].default_value = (f - 1) / FPS; tt.outputs[0].keyframe_insert("default_value", frame=f)
-    if keys and keys[0][1] <= 0.0:
-        o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=max(1, F(keys[0][0])))
-        o.hide_render = False; o.keyframe_insert("hide_render", frame=max(1, F(keys[0][0])) + 1)
+    _gone(o, keys)
     for t_, v in (keys or ()):
         amt.outputs[0].default_value = v; amt.outputs[0].keyframe_insert("default_value", frame=F(t_))
     _linear(nt, 'nodes["fire time"]')

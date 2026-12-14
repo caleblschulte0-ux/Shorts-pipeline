@@ -290,6 +290,10 @@ def render_settings(sc, spp=24, pct=60, out=None):
         # NOT volume_bounces: 2 made every fire and smoke frame ~86 s on the card (zombiefire shot 1, run 49366573440,
         # 2026-12-14: an 18 h ETA for one preview). Light scattering twice inside smoke is invisible at phone size.
     cy.volume_bounces = 0; cy.volume_max_steps = 256   # a big column marches at most 256 steps a ray (default 1024)
+    # Blender 5 renders volumes UNBIASED by default and then ignores every volume_step_rate in fx_kit (3.5 for gas):
+    # biased ray marching is what those rates were tuned for, and it cut zombie fire's frame ~40% with no visible change
+    try: cy.volume_biased = True
+    except AttributeError: pass
     sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.5
     if os.environ.get('PERSIST') == '1':   # keep the scene and its BVH on the card between frames (pc_time.py measures it)
         sc.render.use_persistent_data = True
