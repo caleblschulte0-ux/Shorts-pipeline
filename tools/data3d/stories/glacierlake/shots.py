@@ -222,7 +222,7 @@ def shot3():
     s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.2, "look", pool, 0.9), (0.4, "look", yeti, 1.2), (0.45, "turn", 5, 0.6),
            (0.58, "face", "surprised", 1.4), (0.8, "turn", -28, 0.6), (0.86, "look", "lens", 0.8), (0.88, "face", "wry")])
     s.touch = ("basin rock:basin meltwater", "standing boulder:basin meltwater", "standing boulder:basin rock", "basin ice:basin rock", "basin ice:basin meltwater", "basin ice:basin ice",
-               "meltwater stream:basin ice", "meltwater stream:basin meltwater", "meltwater stream:basin rock", "thawed yeti:basin ice", "thawed yeti:basin rock", "thawed yeti:basin meltwater")
+               "meltwater stream:basin ice", "meltwater stream:basin meltwater", "meltwater stream:basin rock", "thawed yeti:basin ice", "thawed yeti:basin rock", "thawed yeti:basin meltwater", "thawed yeti:thawed yeti")
     s.happens("the side glacier melts back off a bare rock bowl, then meltwater pours off it and the bowl fills round the boulder he stands on; a yeti that was frozen in the ice is left standing and lurches at him", [pool, yeti] + wall, 0.08, 0.9, moves=[pool, yeti] + wall)
     s.rack(0.42, 0.56, Vector((1.4, 3.0, 1.4)))
     return s.done()
@@ -255,7 +255,7 @@ def shot4():
                    (1.0, (x0 * 1.6, 1.8, 0.0), (60, 30, 80))], by="water")
         bergs.append(b)
     s.shake(0.36, amp=0.03, dur=0.8)
-    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.3, "look", dam, 0.6), (0.35, "turn", -30, 0.5), (0.4, "face", "alarmed"), (0.78, "turn", 5, 0.5), (0.82, "look", "lens", 0.8)])
+    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.3, "look", dam, 0.6), (0.33, "turn", -30, 0.9), (0.4, "face", "alarmed"), (0.74, "turn", 5, 0.9), (0.82, "look", "lens", 0.8)])
     s.touch = ("dam ice:dam ice", "dam ice:dam shore", "dam ice:dam top", "dam ice:burst flood", "burst ice:dam shore", "burst ice:burst flood", "burst ice:burst ice",
                "burst water:burst water", "burst water:dam shore", "burst water:dam ice", "dam shore:burst flood", "dam top:burst flood", "burst ice:dam ice")
     s.happens("the ice dam lifts and tips, and a torrent of water and ice bursts out from under it straight at him", [dam] + parts + bergs, 0.28, 0.8, moves=parts + bergs)
@@ -274,7 +274,7 @@ def shot5():
     barrier cube hanging from the excavator's bucket lowers into the gap; ice rushes past the wall; he turns to us."""
     s = D.Shot(globals(), "riverbank_sandbag_wall_houses")
     s.sky("overcast", sun_az=-80, strength=1.0)
-    s.hero(u=0.45, height=0.14, face_v=0.36, cam_h=1.4, yaw=15)
+    s.hero(u=0.45, height=0.14, face_v=0.36, cam_h=1.4, yaw=-30)
     s.ground("shore", area=(-30, 30, -6, 40), zfn=lambda x, y: 0.02 * math.sin(x * 0.5 + y) - 1.0 * max(0.0, min(1.0, (y - 2.7) / 0.5)), relief=0.05, name="bank gravel")
     ice_cliff("far glacier", -40, 40, 34.0, 8.0, seed=21, z0=-1.0, step=0.5)
     for k, x in enumerate((-9, -4, 3, 8, 13)):
@@ -297,12 +297,11 @@ def shot5():
         b = berg(f"flood ice {k}", (x0, y0, -0.2), rnd.uniform(0.2, 0.5), rnd)
         s.move(b, [(0.0, (x0, y0, -0.2), (0, 0, 0)), (0.75, (x0 + 6.0, y0 + 0.3, 0.07), (0, 0, 50)), (0.95, (x0 + 8.4, y0 - 0.6, 0.85), (8, 4, 66)), (1.0, (x0 + 9.0, y0 - 0.7, 0.88), (10, 5, 70))], by="water")
         bergs.append(b)
-    s.act([(0.04, "turn", -30, 1.5)])     # he turns from the wall to the control post
-    lv = s.hand_point("R", (0.5, 0.75, -0.15), 0.4)
-    K.box("control post", (lv.x, lv.y + 0.005, (lv.z - 0.04) / 2), (0.04, 0.04, lv.z - 0.04), _mat("post yellow", "#D9A421", rough=0.5), bev=0.004)
+    lv = s.hand_point("R", (0.5, 0.85, -0.15), 0.4)
+    K.box("control post", (lv.x, lv.y + 0.03, (lv.z - 0.04) / 2), (0.025, 0.025, lv.z - 0.04), _mat("post yellow", "#D9A421", rough=0.5), bev=0.004)
     btn = K.cyl("lower button", (lv.x, lv.y, lv.z - 0.02), 0.026, 0.06, _mat("button red", "#C8281E", rough=0.35), v=24)
-    s.press(btn, [0.45], side="R", depth=0.008, lift=0.09, dur=0.07, back=1.0, lead=1.2)
-    s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.3, "look", btn, 0.8), (0.52, "look", hang, 0.9), (0.7, "face", "happy"), (0.86, "look", "lens", 0.8), (0.88, "face", "wry")])
+    s.press(btn, [0.38], side="R", depth=0.008, lift=0.09, dur=0.07, back=1.0, lead=1.1)
+    s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.12, "look", btn, 0.8), (0.45, "look", hang, 0.9), (0.66, "turn", 5, 1.0), (0.7, "face", "happy"), (0.86, "look", "lens", 0.8), (0.88, "face", "wry")])
     s.touch = ("barrier:bank gravel", "barrier:barrier", "hanging barrier:barrier", "hanging barrier:bank gravel", "barrier:flood river", "flood ice:flood river", "flood ice:flood ice",
                "excavator:bank gravel", "wall house:bank gravel", "lift chain:hanging barrier", "control post:bank gravel", "control head:control post", "lower button:control post", "bank gravel:flood river", "flood ice:bank gravel", "flood river:far glacier", "far spruce:flood river")
     s.happens("on the riverbank he presses the red button and a giant grey barrier cube lowers into the last gap in the wall, then the brown flood surges up the wall with ice in it and the wall holds",
