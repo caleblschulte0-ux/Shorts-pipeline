@@ -114,7 +114,7 @@ def shot1():
     the torn concrete to the torn road of shot 2."""
     s = D.Shot(globals(), "ocean_view_driveway_house_splits")
     s.sky("afternoon", sun_az=-35, strength=1.0)
-    s.hero(u=0.3, height=0.15, face_v=0.40, cam_h=1.3, yaw=20)
+    s.hero(u=0.62, height=0.15, face_v=0.40, cam_h=1.3, yaw=-15)
     drop = lambda x, y: -max(0.0, y - 11.0) * 1.1 - 0.04 * math.sin(x * 0.3)        # the hill falls away to the sea behind
     Y0 = 1.25                                                                        # the line the ground tears along
     s.ground("lawn", area=(-40, 40, -6, Y0), zfn=drop, relief=0.05, tint="#B4CC86", name="near lawn")
@@ -127,7 +127,7 @@ def shot1():
     p1 = palm(s, "palm by the garage", (-1.3, 4.4, 0.0), 3.6, seed=1)
     p2 = palm(s, "palm by the street", (-2.6, 0.2, 0.0), 4.2, seed=2)
     # the torn earth: what the opening gap shows, a dark wet trench under the line, its walls broken clods
-    K.box("torn soil", (0.0, Y0 + 0.5, -0.6), (40.0, 1.2, 0.8), dirt(), bev=0.0)
+    K.box("torn soil", (0.0, Y0 + 0.9, -1.0), (40.0, 2.0, 1.6), dirt(), bev=0.0)
     rnd = random.Random(7)
     for k in range(28):
         x_ = rnd.uniform(-4.0, 5.0)
@@ -136,13 +136,13 @@ def shot1():
     pts = jag((-6.0, Y0, 0.012), (6.0, Y0, 0.012), 16, 0.06, 3)
     hair = crack_line("hairline crack", pts, 0.014, 0.02, _mat("crack dark", "#1E1A16", rough=0.9))
     # the far side of the hill tears away from him: it slides toward the sea (+Y), drops, and leans out
-    s.move(blk, [(0.0, (0.0, Y0, 0.0), (0, 0, 0)), (0.3, (0.0, Y0, 0.0), (0, 0, 0)), (0.36, (0.05, Y0 + 0.2, -0.12), (-1.5, 0.8, 0)),
-                 (0.55, (0.1, Y0 + 0.8, -0.45), (-5.5, 3.6, 0)), (1.0, (0.12, Y0 + 0.92, -0.5), (-6.0, 4.0, 0))], by="slide")
+    s.move(blk, [(0.0, (0.0, Y0, 0.0), (0, 0, 0)), (0.3, (0.0, Y0, 0.0), (0, 0, 0)), (0.36, (0.05, Y0 + 0.3, -0.25), (-2.5, 0.8, 0)),
+                 (0.55, (0.1, Y0 + 1.3, -0.95), (-9.0, 3.6, 0)), (1.0, (0.12, Y0 + 1.5, -1.15), (-10.0, 4.0, 0))], by="slide")
     for o in hair: s.appear(o, 0.32, show=False)
     s.shake(0.31, amp=0.03, dur=0.6)
     s.dust(Vector((0.6, Y0 + 0.2, 0.05)), 0.31, w=3.0, h=0.7, dur=1.6, col=(0.62, 0.56, 0.48), dens=1.4, seed=1.0)
     s.debris(Vector((0.6, Y0 + 0.1, 0.04)), 24, 0.31, concrete("#E6E1D6"), speed=1.2, size=(0.015, 0.04), seed=4, spread=1.6, up=0.7, ground_z=0.0)
-    s.act([(0.34, "turn", 42, 1.8)])   # he twists round toward the house as it goes
+    s.act([(0.3, "turn", 30, 2.0), (0.62, "step", (0.0, -0.3))])   # he twists round toward the house as it goes, and backs away from the tear
     s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.32, "face", "alarmed")])
     s.touch = ("drive far:torn soil", "far lawn:torn soil", "far lawn:pacific", "near lawn:pacific", "torn clod:drive far", "torn clod:far lawn", "torn clod:torn soil",
                "torn clod:drive near", "torn clod:near lawn", "white house:torn soil", "white house:far lawn", "white house:drive far", "palm by the garage:far lawn",
@@ -150,7 +150,7 @@ def shot1():
                "white house:torn clod")
     s.happens("on an ocean-view driveway the concrete tears open across the drive at his feet and the far half, with the white house on "
               "it, lurches down and leans away toward the sea", [far, farg] + _meshes(house), 0.3, 0.6, moves=[far, farg])
-    s.reveal(0.18, 0.55, tight=0.45)                                   # SCALE: semi-close on his face, then pull way back as the yard tears in two
+    s.reveal(0.08, 0.3, tight=0.36, face=(0.5, 0.45))                                   # SCALE: semi-close on his face, then pull way back as the yard tears in two
     return s.done()
 
 
@@ -210,19 +210,19 @@ def shot2():
     s.handle(case, [(0.0, (0.55, 0.55, -0.25)), (0.2, (0.62, 0.6, -0.25)), (0.42, (0.62, 0.6, -0.25)), (0.5, (0.7, 0.75, -0.2)), (1.0, (0.62, 0.65, -0.25))],
              side="R", back=None, both=False)
     s.tether("tape blade", case, st, r=0.006, m=_mat("tape yellow", "#F2C21A", rough=0.4, metal=0.2), sag=0.02, b_at=(0, 0, 0.12), n=10)
-    s.move(blk, [(0.0, (X0, 2.0, 0.0), (0, 0, 0)), (0.4, (X0, 2.0, 0.0), (0, 0, 0)), (0.47, (X0 + 0.25, 2.3, -0.15), (0, 2.0, 0)),
-                 (0.65, (X0 + 0.45, 2.55, -0.28), (0, 3.2, 0)), (1.0, (X0 + 0.5, 2.6, -0.3), (0, 3.5, 0))], by="slide")
+    s.move(blk, [(0.0, (X0, 2.0, 0.0), (0, 0, 0)), (0.4, (X0, 2.0, 0.0), (0, 0, 0)), (0.47, (X0 + 0.25, 2.35, -0.25), (0, 2.0, 0)),
+                 (0.65, (X0 + 0.45, 2.7, -0.42), (0, 3.2, 0)), (1.0, (X0 + 0.5, 2.8, -0.45), (0, 3.5, 0))], by="slide")
     for o in hair: s.appear(o, 0.42, show=False)
     s.shake(0.41, amp=0.035, dur=0.6)
     s.dust(Vector((X0 + 0.2, 2.0, 0.05)), 0.41, w=3.0, h=0.8, dur=1.6, col=(0.66, 0.6, 0.52), dens=1.4, seed=2.0)
     s.debris(Vector((X0 + 0.2, 2.0, 0.05)), 26, 0.41, asphalt(), speed=1.4, size=(0.015, 0.045), seed=8, spread=1.6, up=0.8, ground_z=0.0)
     s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.12, "look", st, 0.8), (0.3, "look", "lens", 0.8), (0.42, "face", "alarmed"), (0.55, "look", st, 0.8),
            (0.85, "look", "lens")])
-    s.touch = ("far verge:pacific", "near verge:pacific", "road far:road gap", "road near:road gap", "road far:far verge", "road near:near verge", "road far:near verge", "road near:far verge", "survey stake:verge", "survey stake:road", "far line:road", "near line:road", "road crack:road", "road gap:verge", "rail near:near verge", "rail far:far verge", "rail far:near verge", "far verge:near verge", "tape blade:tape case", "tape blade:survey stake")
+    s.touch = ("rail far:road gap", "road far stone:road far stone", "far verge:pacific", "near verge:pacific", "road far:road gap", "road near:road gap", "road far:far verge", "road near:near verge", "road far:near verge", "road near:far verge", "survey stake:verge", "survey stake:road", "far line:road", "near line:road", "road crack:road", "road gap:verge", "rail near:near verge", "rail far:far verge", "rail far:near verge", "far verge:near verge", "tape blade:tape case", "tape blade:survey stake")
     s.happens("on a coast road over the Pacific he stretches a tape across a crack in the yellow line; the far half of the road lurches "
               "toward the sea and drops, the yellow line steps apart and the tape runs out after it", [rB["deck"], farg] + _meshes(st), 0.4, 0.65,
               moves=[rB["deck"], farg])
-    s.orbit(0.1, 1.0, 30)                                              # a slow arc round him as the far road slides away
+    s.orbit(0.1, 1.0, 22)                                              # a slow arc round him as the far road slides away
     return s.done()
 
 
@@ -249,7 +249,7 @@ def shot3():
     layer under the whole hill in shot 4."""
     s = D.Shot(globals(), "backyard_core_drill_clay")
     s.sky("afternoon", sun_az=-55, strength=1.0)
-    s.hero(u=0.32, height=0.46, face_v=0.42, cam_h=0.8, yaw=26)
+    s.hero(u=0.5, height=0.46, face_v=0.42, cam_h=0.8, yaw=26)
     s.ground("lawn", area=(-30, 30, -6, 40), relief=0.03, tint="#9FC070", name="backyard lawn")
     patio = slab("pool patio", -6.5, -1.2, 2.0, 7.0, 0.06, concrete("#E2DCCE"), z=0.03)
     FX.water(area=(-5.6, -2.0, 3.1, 5.9), z=0.0, col="#3FB6D0", wave=0.15, name="pool water")
@@ -265,7 +265,7 @@ def shot3():
     yaw = math.atan2(dirv.y, dirv.x); r = 0.042; rot = (0, math.pi / 2, yaw)
     soil = FX.ph_mat("brown_mud", scale=0.3, tint="#5A4636", name="core topsoil", bump=1.2)
     rock = FX.ph_mat("gray_rocks", scale=0.25, tint="#B49A74", name="core rock", bump=1.2)
-    clay = K.cyl("core clay", c, r * 1.03, 0.15, _mat("core wet clay", "#8FA0A4", rough=0.08), rot=rot, v=24)
+    clay = K.cyl("core clay", c, r * 1.03, 0.15, FX.ph_mat("brown_mud", scale=0.2, tint="#6F7E84", name="core wet clay", bump=0.6, rough=0.12), rot=rot, v=24)
     K.cyl("core rock", c - dirv * 0.115, r, 0.08, rock, rot=rot, v=24)
     K.cyl("core soil", c - dirv * 0.195, r, 0.08, soil, rot=rot, v=24)
     K.cyl("core cap", c - dirv * 0.245, r * 1.15, 0.02, _mat("core cap steel", "#8A8F94", rough=0.3, metal=0.9), rot=rot, v=24)
@@ -346,10 +346,10 @@ def shot4():
     pm = palm(s, "little palm", (0, 0, 0), 0.5, seed=6); pm.parent = top; pm.location = (1.2, y0 + 0.15, 0.47)
     bpy.context.view_layer.update()
     # rain water: blue streaks that sink from the crack at the high end down to the clay band, then spread along it
-    wat = emissive("seeping water", "#5AB4EE", 0.0, rough=0.05)
+    wat = emissive("seeping water", "#2E2822", 0.0, rough=0.08)
     streaks = []
     for k in range(5):
-        o = K.box(f"seep {k}", (0.06 + 0.035 * k + 0.01 * (k % 2), y0 - 0.002, 0.33), (0.006, 0.003, 0.28), wat, bev=0.0); o.parent = slab_
+        o = K.box(f"seep {k}", (0.06 + 0.035 * k + 0.01 * (k % 2), y0 - 0.002, 0.33), (0.014, 0.003, 0.28), wat, bev=0.0); o.parent = slab_
         streaks.append(o)
     film = K.box("clay film", ((x1 - x0) / 2, y0 - 0.003, 0.19), (x1 - x0, 0.003, 0.008), wat, bev=0.0); film.parent = slab_
     from mathutils import Vector as V
@@ -357,7 +357,7 @@ def shot4():
         _key(o, "scale", [(0.0, V((1, 1, 0.0))), (0.3 + 0.02 * k, V((1, 1, 0.0))), (0.42 + 0.02 * k, V((1, 1, 1.0))), (1.0, V((1, 1, 1.0)))], s)
     _key(film, "scale", [(0.0, V((0.0, 1, 1))), (0.42, V((0.0, 1, 1))), (0.55, V((1.0, 1, 1))), (1.0, V((1.0, 1, 1)))], s)
     bw = wat.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    for t, v in ((0.0, 0.0), (0.3, 0.0), (0.34, 0.5), (1.0, 0.5)):
+    for t, v in ((0.0, 0.0), (1.0, 0.0)):
         bw.default_value = v; bw.keyframe_insert("default_value", frame=D._F(s.T(t)))
     cr = clay.node_tree.nodes["Principled BSDF"]
     for t, (r_, c_) in ((0.0, (0.85, "#8E9696")), (0.44, (0.85, "#8E9696")), (0.56, (0.06, "#4E5A5E")), (1.0, (0.06, "#4E5A5E"))):
@@ -368,7 +368,7 @@ def shot4():
     # his watering can, tipped over the crack at the high end
     can = s.real("watering_can", at=(0, 0, 0), height=0.2, name="watering can")
     s.act([(0.56, "turn", 50, 1.4)])                                  # the hill moves and he turns to watch it go
-    s.handle(can, [(0.0, (0.5, 0.7, 0.2)), (0.15, (0.7, 0.9, 0.55)), (0.42, (0.7, 0.9, 0.55)), (0.55, (0.5, 0.7, 0.2)), (1.0, (0.5, 0.7, 0.2))],
+    s.handle(can, [(0.0, (0.5, 0.7, 0.2)), (0.15, (0.72, 0.9, 0.32)), (0.42, (0.72, 0.9, 0.32)), (0.55, (0.5, 0.7, 0.2)), (1.0, (0.5, 0.7, 0.2))],
              side="R", back=None, both=False)
     can.rotation_mode = 'XYZ'
     _key(can, "rotation_euler", [(0.0, V((0, 0, RAD(-70)))), (0.15, V((0, RAD(35), RAD(-70)))), (0.42, V((0, RAD(35), RAD(-70)))), (0.55, V((0, 0, RAD(-70)))), (1.0, V((0, 0, RAD(-70))))], s)
@@ -396,7 +396,7 @@ def shot5():
     widening; he turns to us, wry: would you live here? The end holds on him."""
     s = D.Shot(globals(), "bluff_top_well_pump_sunset")
     s.sky("sunset", sun_az=150, strength=1.0)
-    s.hero(u=0.26, height=0.42, face_v=0.42, cam_h=0.6, yaw=24)
+    s.hero(u=0.45, height=0.42, face_v=0.42, cam_h=0.6, yaw=24)
     drop = lambda x, y: -max(0.0, y - 7.0) * 1.4 + 0.05 * math.sin(x * 0.4)
     s.ground("meadow", area=(-40, 40, -6, 60), zfn=drop, name="bluff top")
     sea(s, y0=14.0, z=-11.0)
@@ -405,9 +405,9 @@ def shot5():
     palm(s, "bluff palm", (-3.2, 5.0, 0.0), 4.6, seed=8); palm(s, "bluff palm 2", (3.8, 6.2, 0.0), 3.8, seed=9)
     steel = _mat("well steel", "#7C8288", rough=0.35, metal=0.85); green = _mat("pump green", "#3C6E4A", rough=0.45, metal=0.3)
     # the control box on its post at his right hand: a big green button and a dial
-    s.act([(0.04, "turn", 52, 1.5)])                                  # he steps round to the well
-    hp = s.hand_point("R", (0.5, 0.72, -0.2), 0.4)
-    rtv = s.hand_point("R", (0.5, 1.0, -0.2), 0.4) - hp; rtv.z = 0; rtv.normalize()   # out, away from his side
+    s.act([(0.04, "turn", 52, 1.5)])      # he walks up to the well and squares up to it
+    hp = s.hand_point("R", (0.5, 0.72, -0.2), 0.5)
+    rtv = s.hand_point("R", (0.5, 1.0, -0.2), 0.5) - hp; rtv.z = 0; rtv.normalize()   # out, away from his side
     box_c = hp + rtv * 0.24 + Vector((0, 0, -0.14))   # the dial box, out beyond the button
     K.box("control post", (box_c.x, box_c.y + 0.02, box_c.z / 2), (0.04, 0.04, box_c.z), steel, bev=0.004)
     K.box("control box", tuple(box_c), (0.24, 0.12, 0.18), _mat("control grey", "#B9BDBF", rough=0.5, metal=0.4), bev=0.01)
@@ -422,7 +422,7 @@ def shot5():
     needle = _E("dial needle")
     K.box("dial needle bar", (0, 0, 0.017), (0.004, 0.002, 0.034), _mat("needle black", "#141414", rough=0.4), bev=0.0, parent=needle)
     needle.location = (box_c.x + 0.05, box_c.y - 0.068, box_c.z + 0.02)
-    _key(needle, "rotation_euler", [(0.0, Vector((0, RAD(-60), 0))), (0.3, Vector((0, RAD(-55), 0))), (0.45, Vector((0, RAD(-50), 0))), (0.7, Vector((0, RAD(55), 0))), (1.0, Vector((0, RAD(58), 0)))], s)
+    _key(needle, "rotation_euler", [(0.0, Vector((0, RAD(-60), 0))), (0.4, Vector((0, RAD(-55), 0))), (0.55, Vector((0, RAD(-50), 0))), (0.78, Vector((0, RAD(55), 0))), (1.0, Vector((0, RAD(58), 0)))], s)
     # the well head behind the box, the pipe off to the cliff
     wx, wy = box_c.x + 0.3, box_c.y + 0.7
     K.cyl("well casing", (wx, wy, 0.2), 0.09, 0.4, steel, v=28)
@@ -436,23 +436,23 @@ def shot5():
         q = A + dv * ((k + 1) / 3)
         K.cyl("pipe saddle", (q.x, q.y, (q.z - 0.04) / 2), 0.015, q.z - 0.04, steel, v=12)
     # the water: a solid arc out of the pipe's mouth and over the edge, with spray
-    wm = _mat("gush water", "#A8D8EE", rough=0.04)
+    wm = _mat("gush water", "#8C7A5C", rough=0.04)
     fw = dv.normalized()
     mouth = B
     for k in range(12):                                                 # the gush: a dense run of drops out of the pipe's mouth, not a tube
-        s.debris(B + fw * 0.08, 45, 0.43 + 0.045 * k, wm, speed=1.1, size=(0.012, 0.035), seed=40 + k, spread=0.12, up=0.15, ground_z=-6.0)
-    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.5, h=0.8, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=1.2, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
-    s.shake(0.42, amp=0.012, dur=0.5)
-    _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.42), wy, 0.5))) for k, t in enumerate([0.0, 0.42] + [0.44 + 0.02 * j for j in range(25)])], s)
+        s.debris(B + fw * 0.08, 70, 0.53 + 0.035 * k, wm, speed=1.1, size=(0.025, 0.06), seed=40 + k, spread=0.12, up=0.15, ground_z=-6.0)
+    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.5, h=0.8, keys=[(0.0, 0.0), (s.T(0.52), 0.0), (s.T(0.6), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=1.2, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
+    s.shake(0.52, amp=0.012, dur=0.5)
+    _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.52), wy, 0.5))) for k, t in enumerate([0.0, 0.52] + [0.54 + 0.018 * j for j in range(25)])], s)
     # the crack at his feet: it widens, then stops when the water comes out
-    s.press(btn, [0.4, 0.86], side="R", depth=0.008, lift=0.1, lead=0.75, back=1.1)   # and a second slap to be sure
-    s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.46, "look", mouth, 0.9), (0.5, "face", "happy"), (0.66, "look", needle, 0.8),
+    s.press(btn, [0.5, 0.9], side="R", depth=0.008, lift=0.1, lead=0.95, back=1.1)   # and a second slap to be sure
+    s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.3, "look", btn, 0.9), (0.56, "look", mouth, 0.9), (0.6, "face", "happy"), (0.72, "look", needle, 0.8),
            (0.8, "look", "lens"), (0.84, "face", "wry")])
     s.touch = ("bluff top:pacific", "hill house:bluff top", "bluff palm:bluff top", "control post:bluff top", "control post:control box", "start button:button stalk", "button stalk:button housing", "button housing:button stem", "button stem:bluff top", "pump dial:control box", "dial red:control box", "dial green:control box", "dial red:pump dial", "dial green:pump dial", "dial needle:pump dial", "well casing:bluff top", "pump motor:well casing", "pump cap:pump motor", "discharge pipe:well casing", "discharge pipe:pump motor", "pipe saddle:bluff top", "pipe saddle:discharge pipe", "gush water:gush water", "gush water:discharge pipe", "gush water:bluff top", "gush water:pacific")
     s.happens("on a bluff top at sunset he slaps the green button on a well's control box; the pump shudders, water gushes out of the "
               "pipe over the cliff, the dial's needle swings from red to green, and the water drains out of the hill",
-              [motor, needle] + _meshes(needle), 0.4, 0.75, moves=[motor] + _meshes(needle))
-    s.crane(0.5, 1.0, 0.5, look=s.at(0.62, 4.0, 0.4))                  # CAUSE TO EFFECT: up from the button to the water going over the bluff
+              [motor, needle] + _meshes(needle), 0.5, 0.8, moves=[motor] + _meshes(needle))
+    s.crane(0.58, 1.0, 0.5, look=s.at(0.62, 4.0, 0.4))                  # CAUSE TO EFFECT: up from the button to the water going over the bluff
     return s.done()
 
 
