@@ -1,0 +1,25 @@
+{
+  "title": "Congo’s Health System Improved While Malaria Cases Stayed Massive",
+  "hook": "Congo reports more malaria cases than Mozambique and Uganda combined.",
+  "closing": "Longer lives and stronger treatment have not erased malaria's overwhelming burden.",
+  "question": "Which health fight comes first?",
+  "segments": [
+    {
+      "topic": "Malaria Health Burden",
+      "say": "Congo, Dem. Rep. reported 29,436,262 malaria cases. That burden tests the same health system fighting other diseases."
+    },
+    {
+      "topic": "Tuberculosis Health Success",
+      "say": "Tuberculosis treatment succeeds in 88 percent of new cases. The health system can improve even under severe malaria pressure."
+    },
+    {
+      "topic": "Life Expectancy Health",
+      "say": "Life expectancy reached 73.5 years. Those gains coexist with a massive malaria burden."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r10",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
