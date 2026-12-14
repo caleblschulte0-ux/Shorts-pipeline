@@ -27194,6 +27194,25 @@
         "end": 23.5
       },
       "director_cut": true
+    },
+    "rejected-knottysoftmomgingerpower-rhrkvpl670yvww2_": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/KnottySoftMomGingerPower-RhrKVpl670yvWW2_",
+      "streamer": "kaicenat",
+      "title": "RDJ Arrives",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-14T02:30:14.067267+00:00"
+    },
+    "clip-20261214-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/TriumphantWealthyKleeRlyTho-LD6MNeQgEOOy831z",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kaicenat: Kai Cenat Tries To Hang With The Avengers Cast But Dr. Doom Cuts In",
+      "kind": "twitch_clip",
+      "ts": "2026-12-14T02:35:39.496179+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
