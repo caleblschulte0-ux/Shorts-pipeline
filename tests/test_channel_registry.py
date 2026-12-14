@@ -51,8 +51,9 @@ class TestTheLiveRuling(unittest.TestCase):
         channel is CAPTURED — nothing may author it a package. Six a day
         since 2026-12-03 (operator: "I thought the goal here was 6 videos
         a day")."""
-        self.assertEqual(reg.target_mix("trending"), {"sports_moment": 6})
-        self.assertEqual(reg.target_count("trending"), 6)
+        # 2026-12-14: three a day while the Shorts feed is off (feed_ruled)
+        self.assertEqual(reg.target_mix("trending"), {"sports_moment": 3})
+        self.assertEqual(reg.target_count("trending"), 3)
         self.assertEqual(sorted(reg.retired_formats("trending")),
                          ["graph_race", "reddit_story", "text_card"])
         self.assertTrue(reg.captured("trending"))
