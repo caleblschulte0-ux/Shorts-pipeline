@@ -1,0 +1,29 @@
+{
+  "title": "Belarus Tops Maternal Safety While Tuberculosis, Infant Deaths, And Tobacco Use Fall",
+  "hook": "Belarus leads maternal safety as three other health risks keep falling.",
+  "closing": "Health progress is real, but every measure reveals a different remaining risk.",
+  "question": "Which health risk matters most?",
+  "segments": [
+    {
+      "topic": "Tuberculosis Health Risk",
+      "say": "Tuberculosis incidence fell to 131. The long decline means fewer new cases across the population."
+    },
+    {
+      "topic": "Infant Health Risk",
+      "say": "Infant mortality fell to 27.7. More babies now survive their first year."
+    },
+    {
+      "topic": "Maternal Health Safety",
+      "say": "Belarus leads with one maternal death risk in 96,213. Its safety ranking stands apart from broader health trends."
+    },
+    {
+      "topic": "Tobacco Health Risk",
+      "say": "Tobacco use fell to 20.3 percent of adults. Fewer smokers means fewer preventable deaths ahead."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r11",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
