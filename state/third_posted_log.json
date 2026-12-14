@@ -27365,6 +27365,15 @@
       "self_healed": false,
       "source_views": 2302,
       "banger": 0.62
+    },
+    "rejected-grosspricklyphonepanicbasket-shzcvtvs4wxgnbkl": {
+      "source_url": "https://www.twitch.tv/xqc/clip/GrossPricklyPhonePanicBasket-SHzCvTvs4WXGNBkL",
+      "streamer": "xqc",
+      "title": "how to roll frfr",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Gameplay tutorial talk, insider mechanic)",
+      "ts": "2026-12-14T12:59:32.426002+00:00"
     }
   }
 }
