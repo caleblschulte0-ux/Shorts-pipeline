@@ -1,0 +1,153 @@
+{
+ "slug": "glacierlake",
+ "pipeline": "daily",
+ "title": "A Hidden Glacier Lake Floods This Alaska Town Every Summer",
+ "hook_text": "A GLACIER LAKE FLOODS A TOWN",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-14 (the 15:17 Central fire, 21:17 UTC). Second in the stranger's order for 2026-12-14 (the first, palos_verdes_sliding_town, was made this morning as slidingtown). Facts from Eos/AGU (record crest 16.65 ft on Aug 13, 2025, beating 15.99 ft in 2024; Suicide Basin, left by a retreating side glacier, is dammed by Mendenhall Glacier ice and drains under it once the water lifts the ice), Alaska Beacon and PBS (the city's temporary HESCO barrier levee protected most homes), checked 2026-12-14.",
+ "pick": {
+  "date": "2026-12-14",
+  "id": "juneau_glacier_dam_burst",
+  "why": "the stranger: pictures 8, rare 8, why 8: an ice dam that floats loose is a genuinely rare, well-explained mechanism with strong, varied pictures",
+  "why_not_first": "the first in the order (palos_verdes_sliding_town) was made this morning as slidingtown"
+ },
+ "brief": {
+  "belief": "a flood comes from rain or a storm",
+  "surprise": "Juneau floods on sunny summer days, because a glacier holds back a lake and lets it go",
+  "question": "how can a glacier flood a town with no storm at all?",
+  "payoff": "a side glacier melted back and left a basin; Mendenhall's ice dams it, and when the lake is deep enough the water floats the ice and escapes underneath",
+  "payoff_line": 4,
+  "hooks": [
+   "A glacier above Alaska's capital hides a lake that floods the town every summer.",
+   "Juneau floods on sunny days, and the water comes from inside a glacier.",
+   "Last summer this river rose higher than ever, and it hadn't rained.",
+   "Families in Juneau sandbag every August against a lake they can't see.",
+   "You think glaciers melt slowly. This one dumps a whole lake at once."
+  ],
+  "hook_pick": "the first: it names the glacier, the lake and the threat, and leaves open how ice floods a town until line 4"
+ },
+ "learns": [
+  "a glacier above Juneau, Alaska's capital, holds a hidden lake that floods the town each summer",
+  "in August 2025 the river through Juneau hit a record sixteen and a half feet, beating the records of 2023 and 2024",
+  "there was no storm: a side glacier retreated and left a rock basin that fills with meltwater",
+  "the main glacier's ice is the dam, and once the lake is deep it floats the ice and drains out under it",
+  "the city's giant sandbag walls held this year, but the floods last until the glacier is gone"
+ ],
+ "lines": [
+  "A glacier above Alaska's capital hides a lake that floods the town every summer.",
+  "Last August the Mendenhall River in Juneau hit sixteen and a half feet. That's three records in three years.",
+  "No storm caused it. A side glacier melted back and left a rock bowl that fills with meltwater.",
+  "The big glacier's ice is the dam. Once the lake is deep enough, it floats the ice and bursts out underneath.",
+  "Now giant sandbag walls line the river, and in that flood they held. Should the town keep building walls, or move back?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "the town",
+  "what": "A glacier above Alaska's capital hides a lake that floods the town every summer",
+  "when": "Last August",
+  "where": "Juneau",
+  "why": "A side glacier melted back and left a rock bowl that fills with meltwater"
+ },
+ "data": {
+  "finding": "The Mendenhall River crested at 16.65 feet on Aug. 13, 2025, exceeding the previous record of 15.99 feet set in 2024.",
+  "source": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau"
+ },
+ "sources": [
+  {
+   "claim": "A glacier above Alaska's capital hides a lake that floods the town every summer.",
+   "says": "a glacial lake outburst flood from Suicide Basin, beside the Mendenhall Glacier above Juneau, has flooded the Mendenhall River every summer since 2011",
+   "url": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+   "publisher": "Eos (American Geophysical Union)",
+   "year": 2025
+  },
+  {
+   "claim": "Last August the Mendenhall River in Juneau hit sixteen and a half feet. That's three records in three years.",
+   "says": "The Mendenhall River crested at 16.65 feet on Aug. 13, 2025, exceeding the previous flood records set in 2023 and 2024 (15.99 feet)",
+   "url": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+   "publisher": "Eos (American Geophysical Union)",
+   "year": 2025
+  },
+  {
+   "claim": "No storm caused it. A side glacier melted back and left a rock bowl that fills with meltwater.",
+   "says": "Suicide Basin is a side basin left by the retreat of a tributary glacier; it fills with snowmelt, rain and glacier melt each summer",
+   "url": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+   "publisher": "Eos (American Geophysical Union)",
+   "year": 2025
+  },
+  {
+   "claim": "The big glacier's ice is the dam. Once the lake is deep enough, it floats the ice and bursts out underneath.",
+   "says": "the basin is dammed by the Mendenhall Glacier; when the water is deep enough it lifts the ice and drains out beneath the glacier into Mendenhall Lake and the river",
+   "url": "https://www.pbs.org/newshour/nation/floodwaters-from-mendenhall-glacier-near-juneau-break-record-levels-and-prompt-evacuations",
+   "publisher": "PBS NewsHour",
+   "year": 2025
+  },
+  {
+   "claim": "Now giant sandbag walls line the river, and in that flood they held. Should the town keep building walls, or move back?",
+   "says": "the city's temporary levee of HESCO barriers, giant sand-filled baskets along the river, held and protected most homes from the record flood",
+   "url": "https://alaskabeacon.com/2025/08/13/juneau-flood-barriers-and-early-warning-prevent-major-damage-amid-record-breaking-glacial-outburst/",
+   "publisher": "Alaska Beacon",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "glacier_rim_ice_lake_icebergs",
+  "riverside_backyard_flood_gauge",
+  "bare_rock_basin_meltwater",
+  "ice_dam_lifting_burst",
+  "riverbank_sandbag_wall_houses"
+ ],
+ "sets_why": "a sunny glacier rim over a turquoise lake, a green Juneau backyard on the river at dusk, a bare grey rock bowl under the ice, the blue underside of the ice dam, an overcast riverbank lined with grey barrier cubes: five different grounds, skies and lights",
+ "world": {
+  "logline": "On the glacier rim Data watches the hidden turquoise lake full of icebergs; in a Juneau backyard the river climbs a tall gauge past the 2023 and 2024 high-water marks while he hammers in a new marker above them; in the bare rock bowl he chops the ice wall with a pick and meltwater pours in and fills it; on the ice dam the water lifts the block he stands on and bursts out under it; on the riverbank he drops a giant sandbag cube into the wall with a crane while icebergs rush past the houses",
+  "place": "Juneau, Alaska, under the Mendenhall Glacier",
+  "hero": "Data as the man who follows the water from the glacier to the town",
+  "goal": "show how a glacier floods a town with no storm",
+  "time": "summer 2025",
+  "weather": "sunny noon, dusk, cold shade, glare off ice, overcast",
+  "path": [
+   "glacier_rim_ice_lake_icebergs",
+   "riverside_backyard_flood_gauge",
+   "bare_rock_basin_meltwater",
+   "ice_dam_lifting_burst",
+   "riverbank_sandbag_wall_houses"
+  ],
+  "continuity": {
+   "the glacier water": "the same milky turquoise meltwater and white-blue ice in every shot, and the town's wooden houses wherever the river is"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.8
+  ],
+  [
+   4.8,
+   11.0
+  ],
+  [
+   11.0,
+   16.8
+  ],
+  [
+   16.8,
+   23.4
+  ],
+  [
+   23.4,
+   30.0
+  ]
+ ],
+ "score": [
+  "dread",
+  "danger",
+  "mystery",
+  "danger",
+  "resolve"
+ ]
+}
