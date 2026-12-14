@@ -410,7 +410,7 @@ def shot3():
     caused(s, *cars)
     s.touch = ("melt patch:", "town house", "ridge spruce", "near spruce", "ridge fire", "ridge smoke", "hill smoke", "fleeing car", "road")
     s.act([(0.02, "look", W(2.0, 20.0, 1.0)), (0.04, "face", "worried"), (0.28, "look", W(2.0, 20.0, 2.0), 0.6), (0.3, "alarmed", None, 0.8), (0.34, "step", (-0.1, -0.12), 0.7),
-           (0.5, "look", cars[0], 0.8), (0.56, "wave", None, 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.74, "wave", None, 0.8), (0.86, "look", "lens")])
+           (0.46, "face", "alarmed"), (0.5, "look", cars[0], 0.8), (0.56, "wave", None, 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.74, "wave", None, 0.8), (0.86, "look", "lens")])
     s.happens("on the highway out of a small northern town in spring, the snow melting off the dry spruce ridge beyond the houses, "
               "the ridge bursts into a wall of flame out of the snow and the blast throws him back a step; cars with their lights on "
               "race down the highway toward the camera past him as the whole town flees",
