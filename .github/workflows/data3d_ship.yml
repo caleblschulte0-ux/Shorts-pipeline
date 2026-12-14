@@ -29,6 +29,7 @@ on:
   workflow_dispatch:   # only the pc_fallback job below uses it: the same trigger file, rendered in the cloud
     inputs:
       where: {description: 'cloud = the PC was offline', required: false, default: cloud}
+      sha: {description: 'the trigger commit to render (its story, its code)', required: false, default: ''}
 
 permissions:
   contents: write   # preview-renders only
@@ -39,7 +40,7 @@ permissions:
 # commit with the message exactly `data3d ship: <story>`; a newer push for the SAME story replaces the render nobody
 # will watch (caaleb 2026-11-12), and a push for another story renders beside it.
 concurrency:
-  group: data3d-ship-${{ github.ref }}-${{ github.event.head_commit.message }}
+  group: data3d-ship-${{ github.ref }}-${{ github.event.head_commit.message || github.event.inputs.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -52,7 +53,7 @@ jobs:
       pc: ${{ steps.c.outputs.pc }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1}
       - id: c
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,7 +100,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1, path: branch}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1, path: branch}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {ref: main, fetch-depth: 1, path: main}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -158,7 +159,7 @@ jobs:
       assets_sha: ${{ steps.p.outputs.assets_sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: '3.11'}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -204,7 +205,7 @@ jobs:
         shot: ${{ fromJSON(needs.cfg.outputs.shots) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: '3.11'}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -242,7 +243,7 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: {python-version: '3.11'}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -300,7 +301,7 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with: {name: narration, path: narr, run-id: '${{ needs.cfg.outputs.narr_run }}', github-token: '${{ github.token }}'}
       - name: Assets (kept on the PC between runs, one folder per asset commit)
@@ -347,8 +348,9 @@ jobs:
 
   pc_fallback:
     # The PC is the default, so an offline PC (turned off, asleep, logged out, the runner not started) must not strand
-    # a short in the queue for a day. Watch this run's own frames_pc job: once it has started, there is nothing to do;
-    # still queued after WAIT_MIN, render the same trigger in the cloud (a dispatch) and cancel this run.
+    # a short in the queue for a day. Watch this run's own frames_pc job: once it has started, or the PC is busy with
+    # another run's frames (so it is online), there is nothing to do; still queued after WAIT_MIN with the PC doing
+    # nothing, render the same trigger in the cloud (a dispatch) and cancel this run.
     needs: [cfg, plan, physical]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.physical.result == 'success' && needs.cfg.outputs.pc == '1' }}
     runs-on: ubuntu-latest
@@ -363,10 +365,16 @@ jobs:
             st=$(gh api "$api/jobs?per_page=100" --jq '[.jobs[]|select(.name|startswith("frames on the PC"))|.status][0] // ""')
             echo "frames_pc: ${st:-not created yet}"
             case "$st" in in_progress|completed) echo "the PC took the frames"; exit 0;; esac
+            # a PC busy with another short is online: this one waits its turn there (one runner, one job at a time)
+            for r in $(gh api "repos/${{ github.repository }}/actions/workflows/data3d_ship.yml/runs?status=in_progress&per_page=20" --jq '.workflow_runs[].id'); do
+              [ "$r" = "${{ github.run_id }}" ] && continue
+              b=$(gh api "repos/${{ github.repository }}/actions/runs/$r/jobs?per_page=100" --jq '[.jobs[]|select((.name|startswith("frames on the PC")) and .status=="in_progress")]|length')
+              [ "$b" = 0 ] || { echo "the PC is online, rendering run $r: this short waits its turn there"; exit 0; }
+            done
             sleep 30
           done
           echo "::warning::the PC did not pick up the frames in $WAIT_MIN min (offline?): rendering in the cloud instead"
-          gh api -X POST repos/${{ github.repository }}/actions/workflows/data3d_ship.yml/dispatches -f ref='${{ github.ref_name }}' -f inputs[where]=cloud
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/data3d_ship.yml/dispatches -f ref='${{ github.ref_name }}' -f inputs[where]=cloud -f inputs[sha]='${{ github.event.inputs.sha || github.sha }}'
           gh api -X POST "$api/cancel"
 
   assemble:
@@ -379,7 +387,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: {fetch-depth: 1, path: branch}
+        with: {ref: '${{ github.event.inputs.sha || github.sha }}', fetch-depth: 1, path: branch}
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: {ref: main, fetch-depth: 1, path: main}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
