@@ -1,0 +1,79 @@
+{
+ "retell": "Every summer a lake hidden behind a glacier above Juneau fills until it lifts the glacier's ice, bursts out underneath and floods the town, and last August the town's new sandbag walls finally held it back.",
+ "twist": "Nothing holds the lake in except the glacier's own ice. Once the lake is deep enough it floats that ice dam and pours out underneath it, with no storm involved.",
+ "payoff": "Yes. The title promises a hidden lake that floods the town every summer. Line 1 states that, line 2 gives the record flood, lines 3 and 4 explain how it happens, and line 5 shows the town's answer: giant sandbag walls that held in that flood. The closing question asks what the town should do next.",
+ "chain": "Line 2 follows line 1 with proof. Line 3 turns against what a viewer would assume ('no storm') and gives the real cause. Line 4 follows from line 3 by explaining how the bowl empties. Line 5 follows from the flood with the town's response. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wide shot from above Juneau: the big white glacier, and tucked beside it a blue lake in a rock bowl. Below it are the river and the town's rooftops.",
+  "The Mendenhall River at a riverside house in high water, with a waterline about three times the height of a grown man. Three high-water marks are scratched on the house wall, each higher than the last.",
+  "Cutaway of a smaller side glacier pulling back up the valley, leaving a bare rock bowl behind. Meltwater streams run into the bowl and fill it.",
+  "Cutaway through the big glacier's edge: the full lake pushes against the ice wall, the ice lifts off the rock bed, and water rushes out underneath into the valley.",
+  "Long rows of giant sandbag walls along the riverbank, with brown floodwater pressing against them and the houses behind them dry."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The people of Juneau, Alaska's capital",
+  "what": "A lake trapped behind a glacier bursts out every summer and floods the Mendenhall River and the town",
+  "when": "Every summer. The record flood was last August, the third record in three years",
+  "where": "The Mendenhall Glacier and Mendenhall River, above and through Juneau, Alaska",
+  "why": "A side glacier melted back and left a rock bowl that fills with meltwater. The big glacier's ice is the only dam, so when the lake gets deep enough it floats the ice and drains underneath it."
+ },
+ "learned": "A lake dammed by a glacier can grow deep enough to float its own ice dam and burst out underneath it. In Juneau that pushed the Mendenhall River to sixteen and a half feet, the third record in three years.",
+ "loop": "How can a lake hidden up on a glacier flood a whole town every summer?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2 puts a height and 'three records in three years' in one sentence. The picture has to show both as high-water marks on one real wall, or the line falls back to a number on a sign.",
+  "Line 5 asks a strong question, but the payoff before it is quiet ('they held'). Saying what the walls held back would make the ending land harder."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake hidden in a glacier flood a whole town, and why every summer?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake hidden up on a glacier flood a whole town every summer?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How can a lake hidden up in a glacier flood a whole town, and why does it happen every summer?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "4e970ef879ace8f0"
+}

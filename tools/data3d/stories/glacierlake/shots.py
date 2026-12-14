@@ -274,7 +274,7 @@ def shot5():
     barrier cube hanging from the excavator's bucket lowers into the gap; ice rushes past the wall; he turns to us."""
     s = D.Shot(globals(), "riverbank_sandbag_wall_houses")
     s.sky("overcast", sun_az=-80, strength=1.0)
-    s.hero(u=0.45, height=0.15, face_v=0.36, cam_h=1.4, yaw=15)
+    s.hero(u=0.45, height=0.14, face_v=0.36, cam_h=1.4, yaw=15)
     s.ground("shore", area=(-30, 30, -6, 40), zfn=lambda x, y: 0.02 * math.sin(x * 0.5 + y) - 1.0 * max(0.0, min(1.0, (y - 2.7) / 0.5)), relief=0.05, name="bank gravel")
     ice_cliff("far glacier", -40, 40, 34.0, 8.0, seed=21, z0=-1.0, step=0.5)
     for k, x in enumerate((-9, -4, 3, 8, 13)):
