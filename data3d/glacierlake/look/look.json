@@ -3,7 +3,7 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal cartoon scientist stands on a rocky ledge in front of a turquoise pond below a tall blue-white ice wall; a pillar of ice collapses into the water and breaks into floating chunks.",
+   "sees": "A small teal cartoon scientist stands on a mossy rock ledge in front of a turquoise lake and a tall blue ice cliff; in the third still a slab breaks off the cliff and leaves ice chunks floating in the water.",
    "props": [
     {
      "name": "glacier",
@@ -14,250 +14,244 @@
     {
      "name": "hidden lake",
      "visible": true,
-     "reads_as": "turquoise pond with ice chunks in front of the cliff, not hidden",
+     "reads_as": "turquoise pool at the foot of the ice wall, in plain sight",
      "size_reads": null
     },
     {
-     "name": "town",
+     "name": "Alaska's capital / the town",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing: no houses, roads or people anywhere",
      "size_reads": null
     },
     {
      "name": "flood",
      "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "Alaska's capital (Juneau)",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
+     "reads_as": "nothing: the water stays calm and level",
+     "size_reads": false
     }
    ],
-   "he_does": "stands and reacts, turning his head toward the ice",
+   "he_does": "stands and reacts, small, in the lower third",
    "problems": [
-    "There is no town, and nothing floods; the line's main event is missing.",
-    "The lake sits out in the open, so nothing about it looks 'hidden' above anything.",
-    "Data is tiny, only bystanding in the lower third, and does nothing with the event.",
-    "The ice collapse reads as an ordinary glacier calving, not a flood, so the hook does not pay off the line.",
-    "The frame is a wide, calm establishing shot. It would not stop a scrolling thumb in one second.",
-    "The ice wall is a smooth blue mass with little crevasse detail.",
-    "town: not visible",
+    "The town, which is the whole story, is never in frame, so 'floods the town' has no picture.",
+    "The lake is not hidden: it sits in plain view in front of the ice, which goes against the line's hook.",
+    "No flood happens; the water level never changes across the four stills.",
+    "The only event is a slab calving off the cliff, and nothing connects that to a flood or a town.",
+    "Data is about thumbnail size and only stands there, so the frame has no face or action to stop a scrolling thumb in one second.",
+    "The bottom third is empty rock ledge and the top quarter is empty sky.",
+    "Alaska's capital / the town: not visible",
     "flood: not visible",
-    "Alaska's capital (Juneau): not visible"
+    "flood: its size does not read"
    ],
-   "fix": "Use a high-angle split frame. The top half shows a glacier with a dark lake tucked behind an ice lip. The bottom half shows a toy-scale town of houses beside a river. In stills 2-4 the lake water pours out under the ice and the river swells until it laps over the house steps. Put Data in the foreground at the lower right, waist-deep in rising water and holding a house roof, with his face below 30% of the frame height. Keep the 14-28% band to glacier and sky.",
+   "fix": "Use a high split view. The glacier fills the top half, with a dark lake tucked into a notch behind an ice lip, partly hidden. Little coloured houses of the town sit at the bottom, 30% of frame width. Data stands mid-frame, beside the houses and below the 28% line, pointing up. Over the four stills a wall of grey-brown water bursts from under the ice and rushes downhill, swamping the first row of houses by the last still while Data leaps back.",
    "line": "A glacier above Alaska's capital hides a lake that floods the town every summer."
   },
   {
    "shot": 2,
-   "sees": "Data stands beside a tall white gauge post with black tick marks and red bands, on grass next to calm water, pointing at the post and then looking shocked.",
+   "sees": "The scientist stands on a grassy riverbank next to a white measuring post striped with black and red ticks and taps it as the camera pushes in, with a calm grey river, pine trees and a pale ice wall behind.",
    "props": [
     {
      "name": "Mendenhall River",
      "visible": true,
-     "reads_as": "calm flat pond at the right edge",
-     "size_reads": false
+     "reads_as": "flat grey lake/river",
+     "size_reads": null
     },
     {
-     "name": "river gauge / 16.5 feet",
+     "name": "river gauge",
      "visible": true,
-     "reads_as": "white ruler post with red stripes",
+     "reads_as": "white ruler post with tick marks",
+     "size_reads": null
+    },
+    {
+     "name": "sixteen and a half feet reading",
+     "visible": false,
+     "reads_as": "no numbers at all, only unlabelled ticks",
      "size_reads": false
     },
     {
      "name": "three records in three years",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing: one red tick, no three marks with years",
      "size_reads": false
     },
     {
      "name": "Juneau",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing: no town",
      "size_reads": null
     }
    ],
-   "he_does": "points at the gauge post, then gapes",
+   "he_does": "lays a hand on the gauge and points at a red tick",
    "problems": [
-    "The gauge has no numbers, so 16.5 feet cannot be read.",
-    "The water never rises on the gauge; the post stands on dry grass away from the river, so it measures nothing.",
-    "Three records in three years are not shown as three marks of rising height.",
-    "The river is calm and sits off to the side, so there is no flooding.",
-    "Nothing in the frame says Juneau or a town.",
-    "The camera only pushes in over the four stills; the only action is Data pointing.",
-    "Mendenhall River: its size does not read",
-    "river gauge / 16.5 feet: its size does not read",
+    "The gauge has no numbers, so '16.5 feet' cannot be read.",
+    "The water never rises up the gauge; the level is the same in all four stills, so no flood is seen happening.",
+    "'Three records in three years' is never shown: there are not three labelled marks climbing higher each year.",
+    "With no house, car or person at the waterline, a stranger cannot sense how big 16.5 feet is.",
+    "In the last still the top of the gauge is cut off by the frame edge.",
+    "No Juneau: there is no town to show whose river this is.",
+    "sixteen and a half feet reading: not visible",
+    "sixteen and a half feet reading: its size does not read",
     "three records in three years: not visible",
     "three records in three years: its size does not read",
     "Juneau: not visible"
    ],
-   "fix": "Stand the gauge in the river beside a house porch, with the numbers 10, 14 and 16.5 big and printed in black on white. Across the stills the water climbs up the gauge. Three red tags labelled 2023, 2024 and 2025 pop on at successively higher marks, and the last one at 16.5 ft is level with the porch roof. Data, knee-deep, slaps each tag on as the water reaches it.",
+   "fix": "Put the gauge in the river beside a one-storey house that comes up to about 12 ft. Number the gauge 0-20 ft in big black type on white. Add three red marks labelled '2023', '2024' and '2025', each higher than the last. Over the four stills the water climbs from the gauge base to the 16.5 mark, swallowing a parked car and lapping at the house's windows, while Data scrambles onto the roof and slaps the top mark.",
    "line": "Last August the Mendenhall River in Juneau hit sixteen and a half feet. That's three records in three years."
   },
   {
    "shot": 3,
-   "sees": "A close-up of Data in front of a shadowy blue ice wall with teal water behind him, as he frowns and then opens his mouth.",
+   "sees": "The scientist stands on a grey boulder in a bright blue pool under a dark overhanging ice wall, with a gravel slope behind; the ice bulges a little and the boulder shrinks away by the last still.",
    "props": [
     {
      "name": "side glacier",
      "visible": true,
-     "reads_as": "blurry blue-white wall",
+     "reads_as": "murky blue-grey cave wall",
      "size_reads": null
+    },
+    {
+     "name": "melting back",
+     "visible": false,
+     "reads_as": "nothing: the ice barely shifts and does not retreat",
+     "size_reads": false
     },
     {
      "name": "rock bowl",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "gravel slope; no bowl shape can be read",
      "size_reads": null
     },
     {
      "name": "meltwater filling",
      "visible": false,
-     "reads_as": "flat teal floor",
+     "reads_as": "flat blue floor that never rises",
      "size_reads": false
     },
     {
-     "name": "storm (ruled out)",
+     "name": "no storm",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing: no sky, no cloud crossed out",
      "size_reads": null
-    },
-    {
-     "name": "glacier melting back",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": false
     }
    ],
-   "he_does": "stands and reacts (talking head)",
+   "he_does": "stands on a rock and reacts",
    "problems": [
-    "Nothing happens: there is no melt-back, no bowl and no filling.",
-    "Data's body covers most of the frame, and the background is an out-of-focus wall.",
-    "The rock bowl, the heart of the explanation, is never shown.",
-    "'No storm' is not shown, for example as a crossed-out cloud or a clear sky.",
-    "The four stills are almost identical, so this is the dullest shot.",
+    "The glacier melting back is not shown: the ice does not shrink across the stills.",
+    "The rock bowl is not a readable shape. It reads as a gravel bank, not a bowl that holds water.",
+    "The bowl does not fill: the water level is the same in every still.",
+    "'No storm' has no picture.",
+    "The frame is dark and murky, and the ice reads as a cave wall or fog.",
+    "Data only stands on a boulder while nothing happens; the boulder shrinking to a sliver reads as a glitch.",
+    "melting back: not visible",
+    "melting back: its size does not read",
     "rock bowl: not visible",
     "meltwater filling: not visible",
     "meltwater filling: its size does not read",
-    "storm (ruled out): not visible",
-    "glacier melting back: not visible",
-    "glacier melting back: its size does not read"
+    "no storm: not visible"
    ],
-   "fix": "Make it a cutaway diorama. A side glacier tongue slides back up a valley in stills 1-2 to reveal a grey rock bowl, and meltwater trickles in and fills it in stills 3-4. Show a sunny sky with a storm cloud icon crossed out at the top. Put Data at the lip of the bowl with a bucket, pouring in a scoop as the water rises past his boots.",
+   "fix": "Show a side view from the side, like a cutaway. On the left a side glacier tongue fills 40% of the frame and slides back across the four stills, leaving a clean grey stone bowl with a clear rim. Drips run off the ice into the bowl, and its water rises from empty to brim-full. Data stands on the rim holding a crossed-out storm cloud sign, then has to step back as the water reaches his feet.",
    "line": "No storm caused it. A side glacier melted back and left a rock bowl that fills with meltwater."
   },
   {
    "shot": 4,
-   "sees": "Data stands small on a muddy field before a wavy white ice ridge, which lifts and then shatters into a pile of white blocks behind him.",
+   "sees": "The scientist stands on a grassy plain in front of a lumpy white sheet that looks like snowy mountains under a cloudy blue sky; the sheet lifts, ice chunks spill out from under it, and turquoise water floods the ground around his feet.",
    "props": [
     {
-     "name": "big glacier's ice dam",
+     "name": "big glacier ice (dam)",
      "visible": true,
-     "reads_as": "wavy white sheet / crumpled paper",
+     "reads_as": "white snowy mountain ridge or draped sheet",
      "size_reads": null
     },
     {
-     "name": "lake (deep enough)",
+     "name": "lake behind the dam",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "nothing: no water is visible behind the ice",
      "size_reads": false
     },
     {
-     "name": "ice floating",
+     "name": "ice floating up",
      "visible": true,
-     "reads_as": "sheet lifting off the ground",
-     "size_reads": null
+     "reads_as": "sheet edges curling up like a tent",
+     "size_reads": false
     },
     {
-     "name": "water bursting out underneath",
-     "visible": false,
-     "reads_as": "absent",
+     "name": "burst out underneath",
+     "visible": true,
+     "reads_as": "white ice chunks then turquoise water spreading toward camera",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts with his back to the event",
+   "he_does": "stands and reacts as water reaches him",
    "problems": [
-    "There is no lake and no water anywhere, so the burst underneath is invisible.",
-    "The ice reads as a crumpled white sheet or tarp, a smooth lump with no texture.",
-    "The ice shatters into blocks instead of floating up and letting water out below, which is the wrong event.",
-    "Data faces the camera with the event behind him and never touches it.",
-    "The bottom half of the frame is empty dirt, and the upper third is sky.",
-    "The ice-collapses-into-chunks moment repeats shot 1.",
-    "lake (deep enough): not visible",
-    "lake (deep enough): its size does not read",
-    "water bursting out underneath: not visible"
+    "The lake that pushes on the dam is never shown, so 'deep enough' has no picture and the reason for the burst cannot be seen.",
+    "The ice dam reads as a snowy mountain range or a draped cloth, not a glacier holding back water.",
+    "The ice lifting or floating is not readable: the edges curl, but nothing shows water pushing it up.",
+    "The burst is mostly white chunks piling up; the water only appears in the last still and comes in as a flat sheet rather than a rush.",
+    "Data only stands beside the event.",
+    "The bottom 45% of the frame is empty grass in the first three stills.",
+    "lake behind the dam: not visible",
+    "lake behind the dam: its size does not read",
+    "ice floating up: its size does not read"
    ],
-   "fix": "Show a side-on cutaway like a fish tank. A deep blue lake on the left presses against a thick, textured ice dam with crevasses in the middle. The water level rises in still 2, and in still 3 the ice lifts a few feet like a boat. In still 4 a jet of water blasts out under it to the right. Data stands on the dam with a depth stick dipped in the lake, and the dam rocks under his feet as it floats.",
+   "fix": "Use a cutaway side view. A thick blue ice block with crevasse lines fills the right half, and a deep lake fills the left half against it, with a depth line rising. Data stands on top of the ice. When the water reaches a marked line, the ice block bobs up and Data wobbles; a jet of brown water blasts out through the gap under the ice toward the camera, carrying ice chunks. Data grabs the ice edge to hang on.",
    "line": "The big glacier's ice is the dam. Once the lake is deep enough, it floats the ice and bursts out underneath."
   },
   {
    "shot": 5,
-   "sees": "Data rests his hand on a yellow post with a red button in a muddy lot ringed by grey crate walls, while a wooden crate hangs from a crane cable; then the crate vanishes.",
+   "sees": "Up close, the scientist's huge head turns away from camera toward a row of grey wire-mesh boxes by a river, a yellow pole with a red tip stands in front of him, and a box floats at the top edge of the frame.",
    "props": [
     {
      "name": "giant sandbag walls",
      "visible": true,
-     "reads_as": "grey wooden crate walls",
+     "reads_as": "grey stone/wire crates or concrete blocks, not sandbags",
      "size_reads": false
     },
     {
      "name": "river",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "flood held back",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "town / homes (move back?)",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "yellow post",
      "visible": true,
-     "reads_as": "yellow bollard with red button",
+     "reads_as": "calm grey water behind the boxes",
+     "size_reads": null
+    },
+    {
+     "name": "the flood the walls held",
+     "visible": false,
+     "reads_as": "nothing: the water is calm and below the walls",
+     "size_reads": false
+    },
+    {
+     "name": "the town / moving back",
+     "visible": false,
+     "reads_as": "nothing: no houses",
+     "size_reads": null
+    },
+    {
+     "name": "yellow pole",
+     "visible": true,
+     "reads_as": "pencil or marker stake",
      "size_reads": null
     }
    ],
-   "he_does": "leans on a yellow button post that does nothing",
+   "he_does": "holds or points near a yellow pole that does nothing, then turns his back to camera",
    "problems": [
-    "The walls read as wooden crates or stone blocks, not sandbags.",
-    "There is no river and no flood, so the walls are never seen holding anything.",
-    "The hanging crate disappears between stills with no placement shown.",
-    "Data holds a prop that does nothing while the walls just stand there.",
-    "The walls-or-move-back choice is never pictured, so the last shot shows no answer or dilemma.",
-    "The crane in the background is cut off at the frame edge and reads as clutter.",
-    "The top 40% of the frame is empty grey sky.",
+    "The walls read as wire crates or stone blocks, not sandbags, and are not 'giant': there is nothing of known size near them.",
+    "The walls are never seen holding a flood: the water is calm and well below the top.",
+    "'Keep building walls, or move back' needs the town and both choices on screen, and there are no houses at all.",
+    "Data holds a yellow pole that does nothing while nothing happens.",
+    "Data's oversized head takes up half the frame, and by the last still he has turned away from the camera.",
+    "A grey box hangs cut off at the top edge of the frame, floating in the sky.",
+    "The last shot does not show the answer: no outcome of the flood and no picture of the choice.",
     "giant sandbag walls: its size does not read",
-    "river: not visible",
-    "flood held back: not visible",
-    "town / homes (move back?): not visible"
+    "the flood the walls held: not visible",
+    "the flood the walls held: its size does not read",
+    "the town / moving back: not visible"
    ],
-   "fix": "Use a split frame. On the left, a row of bulky tan sandbag barriers with fabric texture and handle straps stands between a roaring river at the top and a house below; the water splashes against them and stops. On the right, the same house is lifted onto a truck driving uphill. Data stands in the middle on the wall top, slapping a sandbag into a gap as a wave hits. Then he turns to camera with one hand pointing to each side, labelled WALLS and MOVE.",
+   "fix": "Use a wide shot. Taller than Data, a wall of stacked tan burlap sandbags runs across the middle of the frame, with houses behind it. On the left side, brown floodwater surges up to within a hand of the top and stops while Data pushes against the bags, so it holds. Then split the frame: on the left Data adds another layer of sandbags, and on the right the same house sits on a truck, driving uphill. Data faces camera between them, holding one hand toward each with a question mark above.",
    "line": "Now giant sandbag walls line the river, and in that flood they held. Should the town keep building walls, or move back?"
   }
  ],
  "unjudged": [],
- "worst": 2,
+ "worst": 3,
  "repeats": [
   {
-   "what": "Ice mass collapses or breaks into a pile of white chunks",
-   "shots": [
-    1,
-    4
-   ]
-  },
-  {
-   "what": "Data stands in the foreground facing the camera, reacting with an open mouth while the event happens behind him",
+   "what": "The same glacier or ice-wall backdrop with Data standing small in front of it, with no town anywhere",
    "shots": [
     1,
     3,
@@ -265,31 +259,45 @@
    ]
   },
   {
-   "what": "Shots 1 and 3 are both Data in front of the same blue ice wall and teal water, and are hard to tell apart at a glance",
+   "what": "Ice chunks breaking off or spilling out and littering the ground or water",
+   "shots": [
+    1,
+    4
+   ]
+  },
+  {
+   "what": "Shots 1 and 3 are hard to tell apart at a glance: Data in a lab coat in front of a blue ice wall over a bright turquoise pool",
    "shots": [
     1,
     3
+   ]
+  },
+  {
+   "what": "The pale ice wall and pine trees behind a calm grey river, used as background again",
+   "shots": [
+    2,
+    5
    ]
   }
  ],
  "dull": [
   {
-   "shot": 2,
-   "why": "A ruler post on dry grass by still water: no rising water and no record being set."
-  },
-  {
    "shot": 3,
-   "why": "A static talking head in front of a blurry wall; nothing melts, fills or moves."
+   "why": "Data stands on a rock in a dim scene, and the ice, bowl and water do not move; there is nothing to watch."
   },
   {
    "shot": 5,
-   "why": "Data leans on a post in a muddy lot; no flood hits the walls and a crate just vanishes."
+   "why": "Calm water, static boxes and Data's back turned, with no flood and no choice shown; the payoff shot just fizzles out."
+  },
+  {
+   "shot": 2,
+   "why": "The water never rises, so a record flood plays as a man touching a ruler."
   }
  ],
- "repeat_fix": "Shot 1: rising water from the burst floods toy houses, not a calving ice cliff. Shot 3: a time-lapse of the side glacier retreating to reveal the rock bowl, which then fills, so Data acts and does not just stand. Shot 4: the dam floats up and water jets out underneath, with no shattering into chunks. Across shots 1, 3 and 4, have Data inside the event (waist-deep, pouring water, riding the dam) and never just standing in front of it.",
- "one_line": "The video never shows the town, the flood, the rock bowl or water under the ice. Data stands in front of scenery and a crumpling white sheet, so a viewer with the sound on sees a glacier documentary with nothing at stake.",
- "shots_hash": "92255e4e3c6019e3",
- "round": 1,
- "rev": "1",
- "sha": "99d05ab52c33f03ab33e3fb6d05ff6503c8223a3"
+ "repeat_fix": "Shot 1: open on the town getting flooded (water bursting down the valley into houses) instead of another calm ice wall. Shot 3: make it a cutaway of the side glacier shrinking back and a stone bowl filling, in a clean side view with no Data-in-front-of-ice-wall framing. Shot 4: keep the ice-chunk burst but make it a cutaway with the lake visible behind the ice, so it is the only shot with breaking ice. Shot 5: move to the town itself (houses, a sandbag wall holding back brown water, a house on a truck) so the river and pine backdrop from shot 2 is not reused.",
+ "one_line": "The town that floods never appears, no water level ever rises, and the lake, bowl and dam mechanism cannot be read, so this is a glacier postcard with Data standing in front of it, not a flood story.",
+ "shots_hash": "3e4c1ad840d573ef",
+ "round": 2,
+ "rev": "2",
+ "sha": "6350d4aa0f25591d4a0743ba5912438e0d13f2dc"
 }
