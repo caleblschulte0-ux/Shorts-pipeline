@@ -1,0 +1,29 @@
+{
+  "title": "United States Disaster Displacement Fell Tenfold While China Still Led",
+  "hook": "United States cut displacement tenfold, yet China still led worldwide.",
+  "closing": "National prevention can work even while global disaster displacement remains massive.",
+  "question": "Which hotspot needs attention first?",
+  "segments": [
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "Disasters caused 26,393,278 displacement cases worldwide. The total fell from its recent peak but remains massive."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China recorded 4,702,000 disaster displacement cases, the largest listed total. The burden clusters in a few hotspots."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "China's count fell to 4,702,000. Even after a steep decline, it still leads."
+    },
+    {
+      "topic": "Disaster Displacement Cases",
+      "say": "United States displacement fell to 202,000 cases, one-tenth its earlier level. National prevention can change the outcome."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r15",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
