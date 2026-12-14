@@ -54,8 +54,8 @@ def fetch(uid, out=CACHE):
 
 
 def search(q, n=24):
-    """Sketchfab's search, most liked first, kept only where Objaverse has the file and the license is usable"""
-    out, url = [], ("https://api.sketchfab.com/v3/search?type=models&downloadable=true&sort_by=-likeCount&count=24&q="
+    """Sketchfab's own relevance order, kept only where Objaverse has the file and the license is usable"""
+    out, url = [], ("https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=24&q="
                     + urllib.parse.quote(q))
     while url and len(out) < n:
         d = json.loads(_get(url, 60))
@@ -106,6 +106,7 @@ def sheet(hits, out):
     sc = ROOT / "cache" / "ov_thumb.py"; sc.write_text(THUMB)
     subprocess.run([BPY, "-I", str(sc), "--"] + fs, capture_output=True, timeout=3600)
     from PIL import Image, ImageDraw
+    if not hits: return None
     S, cols = 240, 6; rows = (len(hits) + cols - 1) // cols
     im = Image.new("RGB", (cols * S, rows * S), "white"); d = ImageDraw.Draw(im)
     for k, h in enumerate(hits):
@@ -140,7 +141,7 @@ def credits(story):
     seen, out = set(), []
     for kind, es in catalogue().items():
         for e in es:
-            if e["uid"] in src or re.search(r"""real\(\s*['"]%s['"]""" % re.escape(kind), src):
+            if e["uid"] in src or re.search(r"""['"]%s['"]""" % re.escape(kind), src):
                 if e["uid"] not in seen:
                     seen.add(e["uid"]); out.append(f'"{e["name"]}" by {e["author"]} ({e["license"]}): {e["url"]}')
     return out

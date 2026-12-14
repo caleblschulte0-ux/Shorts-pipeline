@@ -109,7 +109,9 @@ def main(trigger, out):
             bad += 1; print(f"FAILED {line}: {e}")
     for d in sorted((out / "polyhaven").iterdir()):     # GitHub refuses a file over 100 MB, and ONE refused file refuses the
         big = [f for f in d.rglob("*") if f.is_file() and f.stat().st_size > BIG] if d.is_dir() else []   # whole push (2026-11-28:
-        if big:                                         # a 199 MB tree cost every asset of that run, with the job green)
+        if big and d.name == "ov":                      # the real-model shelf holds one file per model: drop only the heavy ones
+            for f in big: print(f"TOO BIG, dropped ov/{f.name}: {f.stat().st_size >> 20} MB (limit {BIG >> 20})"); f.unlink()
+        elif big:                                       # a 199 MB tree cost every asset of that run, with the job green)
             import shutil
             print(f"TOO BIG, dropped {d.name}: {big[0].name} is {big[0].stat().st_size >> 20} MB (limit {BIG >> 20})"); shutil.rmtree(d)
     print(f"fetched {ok}, failed {bad}")
