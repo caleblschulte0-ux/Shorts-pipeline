@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261213",
-  "generated_at": "2026-12-13T23:40:13Z",
+  "generated_at": "2026-12-14T00:31:01Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -17,7 +17,7 @@
     "sample_size": "Bands listed in `thin_bands` have fewer than 5 samples. Do not build a theory on them \u2014 say the data is thin instead.",
     "channel_scale": "This channel is small. Single-digit view counts are normal and mostly noise. Prefer explanations that survive that fact over ones that require a 9-view video to mean something."
   },
-  "posted_today": 3,
+  "posted_today": 5,
   "continuity": {
     "my_verdicts_on_your_last_proposals": [],
     "decision_history": {
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 80.77,
+          "days": 80.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -53,7 +53,7 @@
     "items": [
       {
         "kind": "coverage",
-        "ref": "explainer,curiosity",
+        "ref": "explainer,curiosity,third",
         "must": false,
         "what": "Some age bands are too thin to judge. Worth a `watch` note on what would give us signal."
       }
@@ -924,13 +924,37 @@
     "third": {
       "channel": "third",
       "available": true,
-      "fetched_at": "2026-12-13T13:40:29.921452+00:00",
+      "fetched_at": "2026-12-14T00:03:42.628347+00:00",
       "today": [
         {
           "title": "Yourragegaming Crashes And Hits Someone's Car, Reacts With 'What The F***'",
           "url": "https://youtube.com/shorts/GB_OTkdpPhM",
           "published_at": "2026-12-13T00:30:14Z",
-          "age_hours": 13.2,
+          "age_hours": 23.6,
+          "age_band": "6-24h",
+          "views": 2,
+          "engaged_views": 2,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0847,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Kaicenat: Robert Downey Jr Accidentally Ends Kai Cenat's Stream With One Click",
+          "url": "https://youtube.com/shorts/uGn70CFSbvA",
+          "published_at": "2026-12-13T17:00:12Z",
+          "age_hours": 7.1,
           "age_band": "6-24h",
           "views": 0,
           "engaged_views": 0,
@@ -947,103 +971,127 @@
             "ctr"
           ],
           "views_per_hour": 0.0,
-          "percentile_vs_same_age": 20.0,
-          "verdict": "bottom quartile"
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
+        },
+        {
+          "title": "Brucedropemoff Loses It On The Ebike Kids",
+          "url": "https://youtube.com/shorts/tTZ6IHRZAN4",
+          "published_at": "2026-12-13T21:30:33Z",
+          "age_hours": 2.6,
+          "age_band": "0-6h",
+          "views": 0,
+          "engaged_views": 0,
+          "likes": 0,
+          "comments": 0,
+          "avg_view_pct": null,
+          "avg_view_duration": null,
+          "impressions": null,
+          "ctr": null,
+          "missing_metrics": [
+            "avg_view_pct",
+            "avg_view_duration",
+            "impressions",
+            "ctr"
+          ],
+          "views_per_hour": 0.0,
+          "percentile_vs_same_age": null,
+          "verdict": "no comparable history"
         }
       ],
       "last_7d": {
-        "videos": 40,
-        "total_views": 171,
+        "videos": 39,
+        "total_views": 187,
         "median_views": 1.0,
-        "median_vph": 0.0138,
+        "median_vph": 0.0105,
         "best": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-        "worst": "Stableronaldo Gets Hit With ABCs And Has No Idea What Just Happened"
+        "worst": "Saber2080 G-Wagon Becomes Omnipotent And Levitates Mid Kidnapping"
       },
       "last_30d": {
-        "videos": 161,
-        "total_views": 2673,
+        "videos": 160,
+        "total_views": 2660,
         "median_views": 2.0,
         "median_vph": 0.006,
         "best": "Ishowspeed Dies And Loses It After This Slow Core Moment",
         "worst": "Gotta love him"
       },
       "all_time_summary": {
-        "total_videos": 161,
-        "total_views": 2673,
+        "total_videos": 160,
+        "total_views": 2660,
         "avg_views_per_video": 16.6,
         "median_views_per_hour": 0.01,
         "top_5_by_vph": [
           {
             "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-            "views_per_hour": 1.43,
-            "views": 21,
-            "age_hours": 14.7,
+            "views_per_hour": 1.76,
+            "views": 44,
+            "age_hours": 25.1,
             "url": "https://youtube.com/shorts/FmzlMTrfBxY"
           },
           {
             "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-            "views_per_hour": 1.33,
+            "views_per_hour": 1.31,
             "views": 748,
-            "age_hours": 562.2,
+            "age_hours": 572.6,
             "url": "https://youtube.com/shorts/CQpMuXedtow"
           },
           {
             "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-            "views_per_hour": 0.75,
+            "views_per_hour": 0.72,
             "views": 175,
-            "age_hours": 233.7,
+            "age_hours": 244.1,
             "url": "https://youtube.com/shorts/-8i9ykhhBWE"
           },
           {
             "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-            "views_per_hour": 0.43,
+            "views_per_hour": 0.41,
             "views": 98,
-            "age_hours": 229.2,
+            "age_hours": 239.6,
             "url": "https://youtube.com/shorts/wisRZf2i4h0"
           },
           {
             "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-            "views_per_hour": 0.39,
-            "views": 127,
-            "age_hours": 325.2,
+            "views_per_hour": 0.38,
+            "views": 128,
+            "age_hours": 335.6,
             "url": "https://youtube.com/shorts/ZdFCO0O78jk"
           }
         ],
         "bottom_5_by_vph": [
           {
-            "title": "Yourragegaming Crashes And Hits Someone's Car, Reacts With 'What The F***'",
+            "title": "Brucedropemoff Loses It On The Ebike Kids",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 13.2,
-            "url": "https://youtube.com/shorts/GB_OTkdpPhM"
+            "age_hours": 2.6,
+            "url": "https://youtube.com/shorts/tTZ6IHRZAN4"
+          },
+          {
+            "title": "Kaicenat: Robert Downey Jr Accidentally Ends Kai Cenat's Stream With One Click",
+            "views_per_hour": 0.0,
+            "views": 0,
+            "age_hours": 7.1,
+            "url": "https://youtube.com/shorts/uGn70CFSbvA"
           },
           {
             "title": "Kaicenat: Kai Cenat Says \"This Is Tough\" After Locking In For Thumb 2",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 17.7,
+            "age_hours": 28.1,
             "url": "https://youtube.com/shorts/jf4veVpNHUE"
           },
           {
             "title": "Stableronaldo tips a GTA 6 dancer until he's broke",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 20.7,
+            "age_hours": 31.1,
             "url": "https://youtube.com/shorts/Dko9CQRFpZY"
           },
           {
             "title": "Kaicenat: Kai Cenat's GTA 6 first look: the stranger said run, then 6 stars",
             "views_per_hour": 0.0,
             "views": 0,
-            "age_hours": 40.2,
+            "age_hours": 50.6,
             "url": "https://youtube.com/shorts/ImSjiPJsjiI"
-          },
-          {
-            "title": "2Xrakai roasts the $50,000 iron mask that doesn't work",
-            "views_per_hour": 0.0,
-            "views": 0,
-            "age_hours": 44.7,
-            "url": "https://youtube.com/shorts/-G8c7dBJXnQ"
           }
         ],
         "opening": {
@@ -1053,11 +1101,11 @@
           "best": 0.949
         },
         "videos_with_retention": 11,
-        "avg_view_percentage": 71.2,
+        "avg_view_percentage": 73.7,
         "top_5_by_retention": [
           {
             "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-            "average_view_percentage": 143.6,
+            "average_view_percentage": 141.2,
             "average_view_duration_s": 22.0,
             "views": 98,
             "url": "https://youtube.com/shorts/wisRZf2i4h0"
@@ -1096,15 +1144,8 @@
             "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
             "average_view_percentage": 26.5,
             "average_view_duration_s": 12.0,
-            "views": 127,
+            "views": 128,
             "url": "https://youtube.com/shorts/ZdFCO0O78jk"
-          },
-          {
-            "title": "Qtcinderella Cries As Speed Wins 2026 Streamer Of The Year",
-            "average_view_percentage": 35.7,
-            "average_view_duration_s": 17.0,
-            "views": 53,
-            "url": "https://youtube.com/shorts/mA3ZIvAizlw"
           },
           {
             "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
@@ -1126,6 +1167,13 @@
             "average_view_duration_s": 17.0,
             "views": 59,
             "url": "https://youtube.com/shorts/9cOXRHGTNgo"
+          },
+          {
+            "title": "Silky Hilariously Chants Jibba Jibba At Chibu Airlines Until Everyone Loses It",
+            "average_view_percentage": 65.2,
+            "average_view_duration_s": 11.0,
+            "views": 50,
+            "url": "https://youtube.com/shorts/Osq2wupNVrs"
           }
         ],
         "ab_experiment": {
@@ -1134,9 +1182,9 @@
           },
           "clip": {
             "n": 132,
-            "n_mature_24h": 127,
+            "n_mature_24h": 129,
             "median_vph": 0.01,
-            "avg_views": 18.1,
+            "avg_views": 18.0,
             "enough_data": true
           },
           "story": {
@@ -1179,43 +1227,47 @@
           "n_mature_total": 5,
           "enough_data": false
         },
-        "pending_scheduled": 6,
+        "pending_scheduled": 4,
         "format_coverage": {
           "with_format": 0,
-          "total": 161,
+          "total": 160,
           "fraction": 0.0
         }
       },
       "band_sample_sizes": {
-        "1-3d": 10,
+        "0-6h": 1,
+        "1-3d": 11,
         "1-4w": 112,
-        "3-7d": 24,
+        "3-7d": 25,
         "4w+": 9,
-        "6-24h": 6
+        "6-24h": 2
       },
-      "thin_bands": [],
+      "thin_bands": [
+        "6-24h",
+        "0-6h"
+      ],
       "maturity": {
         "24h": {
           "all_formats": {
-            "n": 1,
-            "median_vph": 0.0,
-            "median_views": 0.0,
+            "n": 5,
+            "median_vph": 0.1504,
+            "median_views": 4.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/1",
-            "enough_to_judge": false
+            "view_pct_reported_for": "0/5",
+            "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 0,
-              "note": "no videos in this age window"
+              "n": 5,
+              "median_vph": 0.1504,
+              "median_views": 4.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/5",
+              "enough_to_judge": true
             },
             "extended": {
-              "n": 1,
-              "median_vph": 0.0,
-              "median_views": 0.0,
-              "median_view_pct": null,
-              "view_pct_reported_for": "0/1",
-              "enough_to_judge": false
+              "n": 0,
+              "note": "no videos in this age window"
             },
             "story": {
               "n": 0,
@@ -1225,26 +1277,58 @@
         },
         "72h": {
           "all_formats": {
-            "n": 8,
-            "median_vph": 0.0298,
-            "median_views": 2.0,
+            "n": 5,
+            "median_vph": 0.0379,
+            "median_views": 3.0,
             "median_view_pct": null,
-            "view_pct_reported_for": "0/8",
+            "view_pct_reported_for": "0/5",
             "enough_to_judge": true
           },
           "by_format": {
             "clip": {
-              "n": 6,
-              "median_vph": 0.0324,
-              "median_views": 2.0,
+              "n": 4,
+              "median_vph": 0.0348,
+              "median_views": 2.5,
               "median_view_pct": null,
-              "view_pct_reported_for": "0/6",
+              "view_pct_reported_for": "0/4",
+              "enough_to_judge": false
+            },
+            "extended": {
+              "n": 1,
+              "median_vph": 0.0379,
+              "median_views": 3.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/1",
+              "enough_to_judge": false
+            },
+            "story": {
+              "n": 0,
+              "note": "no videos in this age window"
+            }
+          }
+        },
+        "7d": {
+          "all_formats": {
+            "n": 9,
+            "median_vph": 0.021,
+            "median_views": 4.0,
+            "median_view_pct": null,
+            "view_pct_reported_for": "0/9",
+            "enough_to_judge": true
+          },
+          "by_format": {
+            "clip": {
+              "n": 7,
+              "median_vph": 0.021,
+              "median_views": 4.0,
+              "median_view_pct": null,
+              "view_pct_reported_for": "0/7",
               "enough_to_judge": true
             },
             "extended": {
               "n": 1,
-              "median_vph": 0.0437,
-              "median_views": 3.0,
+              "median_vph": 0.0265,
+              "median_views": 5.0,
               "median_view_pct": null,
               "view_pct_reported_for": "0/1",
               "enough_to_judge": false
@@ -1258,70 +1342,38 @@
               "enough_to_judge": false
             }
           }
-        },
-        "7d": {
-          "all_formats": {
-            "n": 10,
-            "median_vph": 0.0252,
-            "median_views": 4.5,
-            "median_view_pct": null,
-            "view_pct_reported_for": "0/10",
-            "enough_to_judge": true
-          },
-          "by_format": {
-            "clip": {
-              "n": 9,
-              "median_vph": 0.0223,
-              "median_views": 4.0,
-              "median_view_pct": null,
-              "view_pct_reported_for": "0/9",
-              "enough_to_judge": true
-            },
-            "extended": {
-              "n": 1,
-              "median_vph": 0.0281,
-              "median_views": 5.0,
-              "median_view_pct": null,
-              "view_pct_reported_for": "0/1",
-              "enough_to_judge": false
-            },
-            "story": {
-              "n": 0,
-              "note": "no videos in this age window"
-            }
-          }
         }
       },
       "mature_enough_to_judge": [
         {
-          "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.3305,
+          "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
+          "vph": 1.753,
           "fmt": "clip",
-          "age_hours": 562.2
+          "age_hours": 25.1
+        },
+        {
+          "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
+          "vph": 1.3063,
+          "fmt": "clip",
+          "age_hours": 572.6
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.7488,
+          "vph": 0.7169,
           "fmt": "clip",
-          "age_hours": 233.7
+          "age_hours": 244.1
         },
         {
           "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.4276,
+          "vph": 0.409,
           "fmt": "clip",
-          "age_hours": 229.2
+          "age_hours": 239.6
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Closer To Hospital",
-          "vph": 0.3905,
+          "vph": 0.3814,
           "fmt": "clip",
-          "age_hours": 325.2
-        },
-        {
-          "title": "Yogscast Reacts To Asmongold's 2027 Plan And Says His Girlfriend Will Regret It",
-          "vph": 0.3198,
-          "fmt": "clip",
-          "age_hours": 140.7
+          "age_hours": 335.6
         }
       ],
       "worst_mature": [
@@ -1329,31 +1381,31 @@
           "title": "Gotta love him",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 638.7
+          "age_hours": 649.1
         },
         {
           "title": "Kaicenat: Kai Cenat's Crazy Reaction to GTA VI Has Everyone Talking",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 593.7
+          "age_hours": 604.1
         },
         {
           "title": "Lacy Can't Stop Gushing Over Lucia After She Walks In",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 559.2
+          "age_hours": 569.6
         },
         {
           "title": "Lacy Calls Over An Innocent Dog And Then This Happens",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 548.7
+          "age_hours": 559.1
         },
         {
           "title": "Kaicenat: Kai Cenat's New Girlfriend Confronts Him About Her Ex And It Goes Off The Rails",
           "vph": 0.0,
           "fmt": "clip",
-          "age_hours": 544.2
+          "age_hours": 554.6
         }
       ]
     }
@@ -1619,10 +1671,13 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "c90de5a",
-    "commits_since": "2026-12-12",
+    "head": "0123db7",
+    "commits_since": "2026-12-13",
     "commit_count": 50,
     "commits": [
+      "0123db7 third: analytics snapshot [skip ci]",
+      "e0432b4 claim: mailbox verdicts 2026-12-13T23:47Z [skip ci]",
+      "a01913a retro: brief + triage for 20261213 [skip ci]",
       "c90de5a claim: mailbox verdicts 2026-12-13T22:59Z [skip ci]",
       "fe0b333 claim: mailbox verdicts 2026-12-13T22:04Z [skip ci]",
       "bf1b6d5 claim: mailbox verdicts 2026-12-13T21:01Z [skip ci]",
@@ -1659,10 +1714,7 @@
       "c1a2ba1 Answer rewrite disaster-displacement-is-falling-not-climbing__09bb49c4_r14",
       "c8e0be2 Answer rewrite congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r9",
       "8a971f1 Answer rewrite school-is-not-as-evenly-spread-as-you-think__785e1c40_r21",
-      "666dc16 watchdog: chatgpt task verdicts 20261213 [skip ci]",
-      "9b5e35a claim: mailbox verdicts 2026-12-13T12:29Z [skip ci]",
-      "ca4fb08 claim: mailbox verdicts 2026-12-13T12:27Z [skip ci]",
-      "1652168 deadman: repaired 2026-12-13 [skip ci]"
+      "666dc16 watchdog: chatgpt task verdicts 20261213 [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
