@@ -242,6 +242,7 @@ def shot1():
     # his shovel: two strikes into the smooth snow at his side; the second breaks through into the fire under it
     sh = shovel()
     up = (0.45, 0.85, 0.12); down = (0.55, 0.95, -0.5); rest = (0.4, 0.8, -0.3)
+    s.act([(0.74, "turn", 0, 1.0)])   # he turns from the burst to us: the whole body, keyed before the hand so it follows
     s.handle(sh, [(0.0, rest), (0.08, rest), (0.15, up), (0.24, down), (0.32, up), (0.42, down), (0.5, down), (0.6, up), (0.7, rest), (1.0, rest)],
              side="R", back=None, both=False, under=0.0, lead=0.3)
     # the blade leans OUT from his side (away from his feet), more when raised, and bites in on each strike
@@ -259,7 +260,7 @@ def shot1():
     _key(cap, "scale", [(0.0, Vector((1.0, 0.9, 0.42))), (0.24, Vector((1.0, 0.9, 0.42))), (0.27, Vector((0.97, 0.88, 0.36))), (0.41, Vector((0.97, 0.88, 0.36))), (0.44, Vector((0.3, 0.3, 0.06)))], s)
     s.appear(cap, 0.45, show=False)
     FX.smoke_column(base=tuple(hole + Vector((0.02, 0.0, 0.06))), w=0.14, h=2.2, lean=(0.1, 0.03), col=(0.6, 0.6, 0.62), dens=3.0, seed=1.5,
-                    keys=[(0.0, 1.0), (s.T(0.42), 1.0), (s.T(0.48), 0.0), (s.T(1.0), 0.0)], rise=0.7, name="wisp")
+                    keys=[(0.0, 1.0), (s.T(0.42), 1.0), (s.T(0.48), 0.0), (s.T(1.0), 0.0)], rise=0.7, name="wisp smoke")
     # under it: a charred pit of glowing coals, and the flame and the smoke once it is open
     K.sph("melt pit", tuple(hole + Vector((0, 0, 0.004))), 0.22, _mat("melt pit char", "#16100C", rough=0.95), scale=(1.0, 0.9, 0.08), seg=24, ring=10)
     em = emissive("pit coals", "#FF2E00", 0.0); rnd = random.Random(5); coals = []
@@ -289,9 +290,9 @@ def shot1():
                         rnd, squash=0.45)                    # broken crust: angular chunks, not eggs
         s.appear(lump, 0.44)
     caused(s, cap, *coals)
-    s.touch = ("spruce:", "far spruce:", "snow drift:", "snow cap:", "hole lip:", "wisp:", "melt pit:", "pit coal:", "snow fire:", "shovel:", "debris:",
+    s.touch = ("spruce:", "far spruce:", "snow drift:", "snow cap:", "hole lip:", "wisp smoke:", "melt pit:", "pit coal:", "snow fire:", "shovel:", "debris:",
                "shovel blade:snow cap", "shovel blade:melt pit", "shovel blade:pit coal")
-    s.act([(0.02, "look", hole), (0.04, "face", "determined"), (0.46, "face", "alarmed"),
+    s.act([(0.02, "look", hole), (0.04, "face", "determined"), (0.46, "alarmed", None, 1.2),
            (0.8, "look", "lens"), (0.82, "face", "worried")])
     s.happens("in a white snowy spruce forest a thin wisp of smoke curls out of a smooth mound of snow; he drives a shovel into "
               "it twice and on the second strike the snow breaks open on a pit of glowing orange coals and a flame jumps up at him",
@@ -341,11 +342,12 @@ def shot2():
         holes.append(smoke_hole(s, f"new smoke {k}", on_shore(u), r=1.2, t_on=t, glow_power=7000.0, h=16.0, w=2.0, seed=2.0 + k, lean=(0.05, 0.02), col=(0.3, 0.29, 0.28), dens=2.2, glow=20.0))
         s.flash(on_shore(u) + Vector((0, 0, 1.5)), t, power=15000.0, col=(1.0, 0.5, 0.2), dur=0.6, r=1.5, name=f"glow up {k}")
     bino = s.model("binoculars", at=tuple(s.hand_point("R", "low", 0.0)), scale=1.6, name="binoculars")
-    s.handle(bino, [(0.0, (0.5, 0.25, -0.35)), (0.06, (0.6, 0.3, -0.1)), (0.12, "show"), (0.7, "show"), (0.8, (0.6, 0.3, -0.15)), (1.0, (0.6, 0.3, -0.15))],
+    s.act([(0.83, "turn", 4, 1.0)])   # binoculars down, he turns to us
+    s.handle(bino, [(0.0, (0.5, 0.25, -0.35)), (0.12, (0.6, 0.3, -0.1)), (0.22, "show"), (0.7, "show"), (0.8, (0.6, 0.3, -0.15)), (1.0, (0.6, 0.3, -0.15))],
              side="R", back=None, both=False)
     s.touch = ("shore deadfall", "shore grass", "shore spruce:", "near spruce:", "bank:", "lake drift:", "ice slab:", "lone smoke:", "new smoke:", "far shore:", "lake ice:")
     s.act([(0.02, "look", on_shore(0.1)), (0.04, "face", "worried"), (0.42, "look", on_shore(0.38), 0.6), (0.55, "look", on_shore(0.55), 0.6),
-           (0.66, "look", on_shore(0.72), 0.6), (0.74, "face", "alarmed"), (0.82, "look", "lens", 1.0)])
+           (0.66, "look", on_shore(0.72), 0.6), (0.72, "alarmed", None, 1.2), (0.82, "look", "lens", 1.0)])
     s.happens("at dusk on a frozen lake he holds binoculars; on the far snowy shore one column of smoke rises from an orange "
               "glow in the snow, then four more glowing smoke holes light up along the shore one after another",
               [h[2] for h in holes], 0.4, 0.95)
@@ -381,6 +383,7 @@ def shot3():
     # the ridge beyond the town: dry spruce on a rise, the snow melting off it, and then the fire coming out of it
     for k in range(34):
         x_ = rnd.uniform(-14.0, 18.0); y_ = rnd.uniform(19.0, 32.0)
+        if abs(x_ - (rx + 0.55)) < 3.0: x_ += 6.0 if x_ >= rx + 0.55 else -6.0      # the road through the ridge stays clear
         spruce(f"ridge spruce {k}", W(x_, y_), rnd.uniform(3.5, 5.5), seed=100 + k, snow=False, dry=(k % 3 == 0))
     forest(s, "near spruce", [(-0.25, 2.4, 2.8), (0.08, 4.6, 3.2)], seed=11, snow=False, dry=True)
     for k, (x, t) in enumerate(((-1.0, 0.26), (3.5, 0.29), (8.0, 0.33), (-5.5, 0.36), (12.5, 0.4), (-10.0, 0.44), (17.0, 0.48))):
@@ -397,20 +400,22 @@ def shot3():
     # the town fleeing: cars with their lights on racing down the highway toward the lens
     fy = math.atan2(-fh.x, fh.y); cars = []
     for k, (t0, t1) in enumerate(((0.3, 0.62), (0.36, 0.68), (0.42, 0.74), (0.48, 0.8), (0.54, 0.86), (0.6, 0.92), (0.66, 0.98), (0.72, 1.04), (0.78, 1.1))):
-        r_ = s.real(("car", "pickup", "car", "pickup", "car", "car", "pickup", "car", "pickup")[k], at=tuple(W(rx + 0.55, 40.0)), yaw=math.degrees(fy), pick=k,
+        y0 = 40.0 + 7.0 * k                                       # queued one behind another down the road, never stacked
+        r_ = s.real(("car", "pickup", "car", "pickup", "car", "car", "pickup", "car", "pickup")[k], at=tuple(W(rx + 0.55, y0)), yaw=math.degrees(fy), pick=k,
                     name=f"fleeing car {k}")                     # real cars, not code boxes (caaleb, 2026-12-14)
         for side in (-1, 1):                                     # their headlights on, as a town fleeing in daylight drives
             hl = bpy.data.lights.new(f"fleeing car {k} headlight {side}", 'SPOT'); hl.energy = 60.0; hl.spot_size = RAD(60)
             hl.color = (1.0, 0.95, 0.85); hl.shadow_soft_size = 0.05
             ho = bpy.data.objects.new(hl.name, hl); bpy.context.collection.objects.link(ho); ho.parent = r_
             ho.location = (side * 0.55 * D.U, -2.3 * D.U, 0.65 * D.U); ho.rotation_euler = (RAD(-90), 0, 0)
-        keys = [(0.0, W(rx + 0.55, 40.0), None), (t0, W(rx + 0.55, 40.0), None), (min(1.0, t1), W(rx + 0.55, 40.0 - 44.0 * (min(1.0, t1) - t0) / (t1 - t0)), None)]
+        keys = [(0.0, W(rx + 0.55, y0), None), (t0, W(rx + 0.55, y0), None), (min(1.0, t1), W(rx + 0.55, y0 - 44.0 * (min(1.0, t1) - t0) / (t1 - t0)), None)]
         s.move(r_, keys, by="self", ease=False)
         cars.append(r_)
     caused(s, *cars)
-    s.touch = ("melt patch:", "town house", "ridge spruce", "near spruce", "ridge fire", "ridge smoke", "hill smoke", "fleeing car", "road")
-    s.act([(0.02, "look", W(2.0, 20.0, 1.0)), (0.04, "face", "worried"), (0.28, "look", W(2.0, 20.0, 2.0), 0.6), (0.3, "alarmed", None, 0.8), (0.34, "step", (-0.1, -0.12), 0.7),
-           (0.46, "face", "alarmed"), (0.5, "look", cars[0], 0.8), (0.56, "wave", None, 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.74, "wave", None, 0.8), (0.86, "look", "lens")])
+    s.touch = ("melt patch:", "town house", "ridge spruce", "near spruce", "ridge fire", "ridge smoke", "hill smoke", "fleeing car", "road") + tuple(
+        f"fleeing car {k} :fleeing car {k} " for k in range(len(cars))) + ("fleeing car:road deck", "fleeing car:mud ground")   # tyres on the road   # one car's own parts (a door and its glass) are one car
+    s.act([(0.02, "look", W(2.0, 20.0, 1.0)), (0.04, "face", "worried"), (0.28, "look", W(2.0, 20.0, 2.0), 1.0), (0.3, "face", "alarmed"), (0.36, "turn", 4, 1.6),
+           (0.46, "face", "alarmed"), (0.5, "look", cars[0], 1.4), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.86, "look", "lens")])
     s.happens("on the highway out of a small northern town in spring, the snow melting off the dry spruce ridge beyond the houses, "
               "the ridge bursts into a wall of flame out of the snow and the blast throws him back a step; cars with their lights on "
               "race down the highway toward the camera past him as the whole town flees",
@@ -439,7 +444,7 @@ def shot4():
     dark = FX.ph_mat("brown_mud", scale=1.3, tint="#76563F", name="peat dark", bump=1.6)
     # the cut face: it stands beside him, its face to the lens, layer on layer: snow, moss, peat, mineral soil
     hp = s.hand_point("R", (0.55, 0.95, -0.25), 0.25)
-    face_y = (hp - Vector((s.C.x, s.C.y, hp.z))).dot(nw) + 0.14                         # the face, just beyond his hand
+    face_y = (hp - Vector((s.C.x, s.C.y, hp.z))).dot(nw) + 0.24                         # the face, just beyond his hand
     C0 = Vector((s.C.x, s.C.y, 0.0))
     def F(x, z, out=0.0): return C0 + nw * (face_y - out) + rw * x + Vector((0, 0, z))
     x0 = (hp - C0).dot(rw) - 0.25
@@ -463,8 +468,9 @@ def shot4():
     # the summer, then the winter: a hard sun bakes the bare moss, then the sun goes low and the snow piles up on it
     z_mid = snow.location.z
     for t, k in ((0.0, 0.02), (0.22, 0.02), (0.5, 1.0), (1.0, 1.0)):
-        snow.scale = (1.0, 1.0, k); snow.location.z = 1.08 + (z_mid - 1.08) * k
-        snow.keyframe_insert("scale", frame=D._F(s.T(t))); snow.keyframe_insert("location", frame=D._F(s.T(t)))
+        snow.scale = (1.0, 1.0, k); snow.keyframe_insert("scale", frame=D._F(s.T(t)))
+    lo = Vector(snow.location); lo.z = 1.08 + (z_mid - 1.08) * 0.02; hi = Vector(snow.location); hi.z = z_mid
+    s.move(snow, [(0.0, lo, None), (0.22, lo, None), (0.5, hi, None), (1.0, hi, None)], by="wind", ease=True)   # the falling snow builds it up
     s.appear(snow, 0.0, show=False); s.appear(snow, 0.22, show=True)
     sun = sk["sun"].data; e0 = sun.energy
     for t, k in ((0.0, 1.6), (0.2, 1.6), (0.45, 0.35), (1.0, 0.35)):
@@ -482,7 +488,7 @@ def shot4():
     # the roots, half buried in the face, and the fire that creeps along them
     rnd = random.Random(4); roots = []; veins = []
     rm = _mat("root dark", "#2A1A10", rough=0.8)
-    src = F(x0 + 0.3, 0.36, 0.0)                                # where his probe goes in
+    src = F(x0 + 0.55, 0.36, 0.0)                                # where his probe goes in
     def grow(start, ang, n, rr, name, depth=0):
         """one root: a wandering line down and across the face, with side roots off it"""
         pts = [start]
@@ -549,14 +555,15 @@ def shot4():
     pr.rotation_mode = 'QUATERNION'; pr.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(dirv)
     tip_in = src + nw * 0.08
     into = tip_in - dirv * 0.5                                    # the probe's middle when its tip is in the peat
-    s.handle(pr, [(0.0, (0.45, 0.6, -0.35)), (0.38, (0.45, 0.6, -0.35)), (0.46, (0.5, 0.8, -0.3)), (0.52, into - dirv * 0.14), (0.57, into), (1.0, into)],
+    s.act([(0.06, "turn", 14, 1.0)])   # he turns to the cut face before he takes up the probe
+    s.handle(pr, [(0.0, (0.45, 0.6, -0.35)), (0.38, (0.45, 0.6, -0.35)), (0.46, (0.5, 0.8, -0.3)), (0.58, into - dirv * 0.08), (0.68, into), (1.0, into)],
              side="R", back=None, both=False, under=0.0, lead=0.3)
     s.rack(0.6, 0.8, F(x0 + 0.9, 0.6, 0.0))
     s.push(0.5, 1.0, F(x0 + 0.6, 0.5, 1.6), k=0.07)
     s.touch = ("root:", "vein:", "probe:", "peat", "mineral soil:", "moss mat:", "snowpack:", "snowpack lump", "trench far wall:", "snowflake", "trench spruce", "snow seep smoke:",
-               "root:peat", "vein:peat", "probe:peat")
-    s.act([(0.02, "look", F(x0 + 1.0, 1.0)), (0.04, "face", "wry"), (0.25, "look", F(x0 + 1.2, 1.5), 0.8), (0.4, "look", src, 0.6), (0.45, "face", "determined"),
-           (0.66, "look", F(x0 + 1.0, 0.6), 0.8), (0.7, "face", "worried"), (0.86, "look", "lens")])
+               "root:peat", "vein:peat", "probe:peat", "probe:root")   # the probe goes in among the roots
+    s.act([(0.02, "look", F(x0 + 1.0, 1.0)), (0.04, "face", "wry"), (0.42, "look", src, 1.0), (0.45, "face", "determined"),
+           (0.66, "look", F(x0 + 1.0, 0.6), 1.2), (0.7, "face", "worried"), (0.86, "look", "lens")])
     s.happens("in a cutaway of the forest floor a hot summer sun bakes the bare brown moss, then the sun drops and winter snow falls and piles up on top; he pushes a long steel probe into the cut face of the moss; "
               "from its point bright orange fire creeps out along the roots inside the peat like glowing veins, and smoke "
               "seeps up through the snow above",
@@ -611,15 +618,16 @@ def shot5():
         K.sph(f"heat camera cool {j}", (x, -0.0052, z), r, emissive("screen cool", "#6A4AD0", 2.5), scale=(1.0, 0.1, 0.8), seg=12, ring=6, parent=cam)
     blob_m = emissive("screen hot", "#FFB020", 5.0)
     K.sph("heat camera halo", (0, -0.0055, -0.008), 0.018, emissive("screen warm", "#E0401A", 3.0), scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
-    blob = K.sph("heat camera blob", (0, -0.006, -0.008), 0.013, blob_m, scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
+    blob = K.sph("heat camera blob", (0, -0.0085, -0.008), 0.013, blob_m, scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
     _key(blob, "scale", [(0.0, Vector((0.05, 0.1, 0.05))), (0.4, Vector((0.05, 0.1, 0.05))), (0.55, Vector((1.0, 0.1, 0.8))), (0.8, Vector((1.6, 0.1, 1.2))), (1.0, Vector((1.6, 0.1, 1.2)))], s)
     cam.rotation_euler = (0, 0, yc); cam.scale = (2.3, 2.3, 2.3)
+    s.act([(0.5, "turn", -4, 1.0)])   # he swings round with the camera toward the hotspot
     s.handle(cam, [(0.0, (0.5, 0.3, -0.35)), (0.08, (0.75, 0.35, -0.2)), (0.15, (0.95, 0.25, -0.15)), (0.3, (0.95, 0.05, -0.15)), (0.45, (0.95, 0.4, -0.18)), (0.6, (0.95, 0.3, -0.2)), (1.0, (0.95, 0.3, -0.2))],
              side="R", back=None, both=False)
     s.crane(0.6, 1.0, 0.6, look=s.at(0.55, 3.0, 0.0), k=0.0)
     s.touch = ("night spruce:", "camp spruce:", "flood lights:", "crew tent", "crew member", "under snow glow:", "melt steam:", "heat camera:", "camp gear")
     s.act([(0.02, "look", s.at(0.4, 2.5)), (0.04, "face", "determined"), (0.3, "look", s.at(0.8, 3.0), 0.8), (0.45, "look", s.at(0.52, 1.1), 0.8),
-           (0.5, "face", "surprised"), (0.7, "look", s.at(0.6, 5.0), 0.8), (0.82, "face", "determined"), (0.86, "look", "lens")])
+           (0.5, "surprised", None, 1.2), (0.7, "look", s.at(0.6, 5.0), 0.8), (0.82, "face", "determined"), (0.86, "look", "lens")])
     s.happens("at a floodlit wildfire crew camp in the snow at night, he sweeps a field phone's heat camera over the white ground; its "
               "screen blooms orange and the snow at his feet starts to glow and steam, then more orange glows bloom under the "
               "snow across the clearing",
