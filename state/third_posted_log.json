@@ -27307,13 +27307,50 @@
       "ts": "2026-12-14T03:23:07.045680+00:00"
     },
     "clip-20261214-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/vei/clip/EnchantingBashfulSandpiperThisIsSparta-3jbnJZSRETvhBc0I",
-      "story_key": null,
-      "streamer": "vei",
+      "url": "https://youtube.com/shorts/rNRYvUGk9T8",
       "title": "Vei Stands In It To See What Happens And Gets Launched",
       "kind": "twitch_clip",
-      "ts": "2026-12-14T03:28:08.265956+00:00",
+      "ts": "2026-12-14T03:28:20.312485+00:00",
+      "uploaded_at": "2026-12-14T03:28:20.312498+00:00",
+      "publish_at": "2026-12-14T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261214-vei-stands-in-it-to-see-what-happens-and-gets-la-fb494447",
+        "tiktok": "queued for 2026-12-14T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/vei/clip/EnchantingBashfulSandpiperThisIsSparta-3jbnJZSRETvhBc0I",
+      "streamer": "vei",
+      "series": "fail",
+      "hook": "Vei tests what happens if he stands in it",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2247,
+      "banger": 0.45,
+      "cut": {
+        "start": 0.0,
+        "end": 28.7
+      },
+      "director_cut": true
+    },
+    "rejected-suaveblazingpandashazbotstix-fdv-kj_rw9njlux7": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/SuaveBlazingPandaShazBotstix-fdv-kj_RW9nJLux7",
+      "streamer": "jynxzi",
+      "title": "ahh almost almost",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Routine Fortnite looting, insider token )",
+      "ts": "2026-12-14T03:29:58.775824+00:00"
+    },
+    "clip-20261214-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/LongProudBeefWOOP-UTRRY1HrSeSENWAe",
+      "story_key": null,
+      "streamer": "joe_bartolozzi",
+      "title": "Joe Joe_Bartolozzi New Car Gets Instantly Destroyed \ud83d\ude2d",
+      "kind": "twitch_clip",
+      "ts": "2026-12-14T03:34:29.882268+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
