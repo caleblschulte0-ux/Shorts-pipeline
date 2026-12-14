@@ -7,7 +7,7 @@
 | extended | 12 | 0.0 |
 | drama | 11 | 0.0 |
 | argument | 7 | 0.01 |
-| wholesome | 5 | 0.16 |
+| wholesome | 5 | 0.15 |
 | rage | 5 | 0.02 |
 | win | 2 | 0.035 |
 | clutch | 2 | 0.025 |
