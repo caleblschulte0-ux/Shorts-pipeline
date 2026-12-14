@@ -1,124 +1,81 @@
 {
  "n_verdicts": 20,
  "classes": {
-  "other": {
-   "count": 7,
+  "junk_imagery": {
+   "count": 6,
    "stories": {
-    "sports_bill_belichick_ns_with_bill": 1,
-    "sports_alperen_\u015feng\u00fcn__and1_on_oso": 1,
-    "sports_ivan_pace_er_ivan_pace": 3,
-    "sports_diego_lopes__out_charles": 1,
-    "sports_mairon_santos_r_his_ko_but": 1
+    "sports_max_kellerman_eaving_first": 1,
+    "sports_david_locke__david_locke": 3,
+    "sports_alex_pereira_alex_pereira": 2
    },
    "timestamps": [
-    "2026-12-13T04:43:41+00:00",
-    "2026-12-13T08:33:25+00:00",
-    "2026-12-13T08:37:12+00:00",
-    "2026-12-13T08:41:04+00:00",
-    "2026-12-13T08:44:48+00:00",
-    "2026-12-13T08:56:16+00:00",
-    "2026-12-13T11:01:00+00:00"
+    "2026-12-14T11:44:24+00:00",
+    "2026-12-14T11:48:06+00:00",
+    "2026-12-14T11:50:41+00:00",
+    "2026-12-14T11:53:33+00:00",
+    "2026-12-14T12:17:54+00:00",
+    "2026-12-14T12:38:00+00:00"
    ],
    "examples": [
-    "unreadable: In mid5, payoff@-1.8 and payoff@-0.4 our line 'Browns stop Cowboys at the goal line' sits on top of the TV score graphic ('ELAND / AS'). In hook@0.3 to mid0 the speech captions sit right o",
-    "unreadable: The footage's own yellow burned-in captions ('WHOA!' at hook@1.5, 'AFTER SHOVING ALPER' at mid1, the garbled 'BUT ABOUT PRINT' at mid2) sit directly on top of our line. Two caption layers ",
-    "unreadable: In every frame (hook@0.3 to payoff@-0.4) our line 'Ivan Pace bodyslams Pop Douglas' sits right on the TV scorebug (FLAG banner and score). The word captions are also garbled and stacked: '"
+    "junk_imagery: mid0 (2.5s) and mid1 (6.1s) cut to unrelated soccer match footage (Atl\u00e9tico stadium, ERGO/DKV boards) in a Max Kellerman/Stephen A. interview clip",
+    "junk_imagery: hook@0.3\u2013mid0: the crop cuts off David Locke, the person speaking, at the left edge. Only half his face and his mouth show while the frame centres on the listeners in the booth behind hi",
+    "junk_imagery: hook@0.3 through mid1: David Locke, the man speaking, is cut in half at the left edge of the frame (one eye, his mouth and a mic) while the shot sits on the radio row and crowd. The whol"
    ],
    "recurred_after_fix": false
   },
-  "junk_imagery": {
+  "other": {
    "count": 5,
    "stories": {
-    "sports_rob_ezell_ely_new_head": 1,
-    "sports_bill_belichick_ns_with_bill": 1,
-    "sports_kirk_herbstreit_my_devito_of": 1,
-    "sports_alperen_\u015feng\u00fcn__and1_on_oso": 1,
-    "sports_dejounte_murray_step_we_need": 1
+    "sports_max_kellerman_eaving_first": 2,
+    "sports_chase_claypool_ase_claypool": 2,
+    "sports_alex_pereira_alex_pereira": 1
    },
    "timestamps": [
-    "2026-12-13T04:40:14+00:00",
-    "2026-12-13T04:43:41+00:00",
-    "2026-12-13T08:12:44+00:00",
-    "2026-12-13T10:18:45+00:00",
-    "2026-12-13T10:26:55+00:00"
+    "2026-12-14T11:38:26+00:00",
+    "2026-12-14T11:44:24+00:00",
+    "2026-12-14T12:06:16+00:00",
+    "2026-12-14T12:09:19+00:00",
+    "2026-12-14T12:38:00+00:00"
    ],
    "examples": [
-    "junk_imagery: mid5 (31.83s) and payoff@-1.8 (32.03s) show ducks swimming on a lake. mid2 (14.23s) shows an unrelated sled-pull training clip. Neither has anything to do with Rob Ezell's locker-room sp",
-    "junk_imagery: The line promises the goal-line stop, but no frame shows the play. hook@0.3 through mid5 are only postgame milling and celebration. mid4 to payoff@-0.4 are a tight crop of a Cowboys play",
-    "junk_imagery: payoff@-0.4: the replay cuts to the wide broadcast shot after the snap. DeVito, the player the clip is about, is half out of frame at the bottom-left edge, and the crop sits on empty tur"
-   ],
-   "recurred_after_fix": false
-  },
-  "empty_void": {
-   "count": 4,
-   "stories": {
-    "sports_rob_ezell_ely_new_head": 1,
-    "sports_dejounte_murray_step_we_need": 1,
-    "sports_jon_lackey__two_pitches": 1,
-    "sports_mairon_santos_r_his_ko_but": 1
-   },
-   "timestamps": [
-    "2026-12-13T04:40:14+00:00",
-    "2026-12-13T10:26:55+00:00",
-    "2026-12-13T10:36:33+00:00",
-    "2026-12-13T11:01:00+00:00"
-   ],
-   "examples": [
-    "empty_void: In hook@0.3 to mid4 and payoff@-0.4 the ESPN footage is a thin letterboxed strip, about 30% of the frame height. The top and bottom are a blurred duplicate with a big dark blurred block un",
-    "empty_void: In hook@1.5, mid0, mid4, mid5 and the payoff frames, landscape b-roll is letterboxed between blurred bands that fill about a third of the vertical frame. That space is wasted.",
-    "empty_void: From mid2 to payoff@-0.4 the 16:9 footage sits in a strip about a third of the frame tall. Blurred bars fill the top and bottom, and the lower bar carries only our line (mid2, mid4)."
-   ],
-   "recurred_after_fix": false
-  },
-  "decorative_mascot": {
-   "count": 1,
-   "stories": {
-    "sports_mairon_santos_r_his_ko_but": 1
-   },
-   "timestamps": [
-    "2026-12-13T11:01:00+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.decorative_mascot missing or not an object"
-   ],
-   "recurred_after_fix": false
-  },
-  "bare_number": {
-   "count": 1,
-   "stories": {
-    "sports_mairon_santos_r_his_ko_but": 1
-   },
-   "timestamps": [
-    "2026-12-13T11:01:00+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.bare_number_card missing or not an object"
-   ],
-   "recurred_after_fix": false
-  },
-  "dead_air": {
-   "count": 1,
-   "stories": {
-    "sports_mairon_santos_r_his_ko_but": 1
-   },
-   "timestamps": [
-    "2026-12-13T11:01:00+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.dead_air missing or not an object"
+    "unreadable: A second word-caption layer is drawn over the source's own burned-in captions. hook@1.5 shows a garbled 'NO,BUT' stacked over 'NO,'. hook@2.2 and mid0 show 'BUT WE'RE CORDIAL.' with ghost ",
+    "unreadable: mid2/mid4/mid5 our line runs over the source's BET+ logo and REAL HUSBANDS graphic; mid3 the Stephen A. photo card covers the line, leaving 'Max says Stephen A.' half hidden",
+    "unreadable: At hook@0.3, hook@0.8, hook@1.5, mid0 and mid1, our line 'Claypool celebrates and the clock keeps running' sits right on top of the broadcast scoreboard bug, and its second line overlaps t"
    ],
    "recurred_after_fix": false
   },
   "temporal_gate": {
-   "count": 1,
+   "count": 3,
    "stories": {
-    "longform:foreign-aid-never-broke-0-32-of-health-spending": 1
+    "sports_steph_curry__born_at_the": 1,
+    "sports_matt_painter_stions_about": 1,
+    "sports_giannis_antetokounmpo_kinson_afte": 1
    },
    "timestamps": [
-    "2026-12-13T17:37:30+00:00"
+    "2026-12-14T08:42:17+00:00",
+    "2026-12-14T09:50:11+00:00",
+    "2026-12-14T11:21:56+00:00"
    ],
    "examples": [
-    "temporal_gate: effective_fps 1.7 < 11.0 (phase-1 floor) \u2014 low-fps source in a 30fps master"
+    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=5.92s of 17.83s (~2.2s frozen)",
+    "temporal_gate: max_dup_run 49 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=8.96s of 39.75s (~2.0s frozen)",
+    "temporal_gate: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold starting at t=6.5s of 15.75s (~2.2s frozen)"
+   ],
+   "recurred_after_fix": false
+  },
+  "empty_void": {
+   "count": 2,
+   "stories": {
+    "sports_chase_claypool_ase_claypool": 1,
+    "sports_alex_pereira_alex_pereira": 1
+   },
+   "timestamps": [
+    "2026-12-14T12:12:26+00:00",
+    "2026-12-14T12:17:54+00:00"
+   ],
+   "examples": [
+    "empty_void: From mid2 (t=9.35s) to mid4 (t=16.21s), the wide shot is a thin letterboxed strip in the middle of the frame. The upper and lower bands are blurred filler, so the players are tiny specks a",
+    "empty_void: In mid5 and payoff@-0.4, the left half of the frame is empty locker wall and dark ceiling, and Pereira is pushed to the right edge. mid2 and mid3 are letterboxed clips with blurred or blac"
    ],
    "recurred_after_fix": false
   }
@@ -130,7 +87,7 @@
    "max": 3
   },
   "data_demo": {
-   "median": 2,
+   "median": 3,
    "min": 0,
    "max": 4
   },
@@ -156,30 +113,30 @@
   },
   "temporal_craft": {
    "median": 3,
-   "min": 3,
+   "min": 2,
    "max": 3
   }
  },
  "scores": [
-  53,
-  49,
-  79,
-  79,
-  74,
-  66,
-  53,
-  70,
-  75,
-  83,
-  70,
-  66,
+  9,
   87,
-  66,
-  58,
+  87,
+  70,
+  70,
+  14,
+  14,
+  70,
+  53,
+  79,
+  70,
+  70,
+  87,
   75,
   83,
-  14,
-  83,
-  14
+  66,
+  66,
+  65,
+  70,
+  83
  ]
 }
