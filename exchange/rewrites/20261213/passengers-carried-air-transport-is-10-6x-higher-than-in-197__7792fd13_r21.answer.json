@@ -1,0 +1,29 @@
+{
+  "title": "Air Passengers, Railway Passengers, Port Traffic, And Tourism Exports Diverged",
+  "hook": "Air passengers exploded while tourism's export share actually slipped.",
+  "closing": "Travel and trade grew together, but not every part gained economic weight.",
+  "question": "Which shift surprised you most?",
+  "segments": [
+    {
+      "topic": "Air Transport Passengers",
+      "say": "Air transport carried 4,268,984,474 passengers. Flying grew from luxury to mass transit."
+    },
+    {
+      "topic": "Railway Passengers",
+      "say": "China's railways carried 946,499 million passenger-kilometers. Ground travel still moves people at enormous scale."
+    },
+    {
+      "topic": "Port Traffic",
+      "say": "Container port traffic reached 913,279,048 units. The same transport system moves nearly everything people buy."
+    },
+    {
+      "topic": "Tourism Exports",
+      "say": "Tourism receipts equaled 7.39 percent of exports. Travel grew huge without taking a bigger share of trade."
+    }
+  ],
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r21",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "by": "chatgpt",
+  "written_at": "2026-12-14T12:20:00Z"
+}
