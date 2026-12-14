@@ -98,13 +98,13 @@
  "sets": [
   "bc_spruce_snowfield_smoking_hole",
   "frozen_lake_night_shore_many_smokes",
-  "fort_nelson_spring_melt_forest_edge",
+  "fort_nelson_spring_melt_highway",
   "peat_trench_cutaway_glowing_roots",
   "winter_crew_camp_heat_camera_night"
  ],
- "sets_why": "a snowy spruce forest by day with smoke curling out of the snow, a frozen lake at dusk with glowing smoke holes all over the far shore, a dug cutaway trench through snow and peat with orange veins in the roots, a spring forest edge of melting snow and dry spruce bursting into flame, and a crew camp in the snow at night under floodlights where a heat camera finds the glow: five different grounds, skies and lights",
+ "sets_why": "a snowy spruce forest by day with smoke curling out of the snow, a frozen lake at dusk with glowing smoke holes all over the far shore, a dug cutaway trench through snow and peat with orange veins in the roots, the highway out of a small northern town in spring, the dry spruce ridge beyond its houses bursting into flame out of the melting snow, and a crew camp in the snow at night under floodlights where a heat camera finds the glow: five different grounds, skies and lights",
  "world": {
-  "logline": "In a snowy spruce forest Data digs at a curl of smoke and the snow under his shovel glows orange; on a frozen lake at dusk smoke holes light up all over the far shore, four beside the one a normal winter has; at a spring forest edge the melting snow slumps and flames burst up the dry spruce, throwing him back; down in a cutaway trench through the peat he drives a probe into the roots and orange fire creeps along them like veins; at a crew camp in the snow at night he sweeps a heat camera over the white ground and an orange blob blooms on its screen right under his boots",
+  "logline": "In a snowy spruce forest Data digs at a curl of smoke and the snow under his shovel glows orange; on a frozen lake at dusk smoke holes light up all over the far shore, four beside the one a normal winter has; on the highway out of a small northern town the ridge beyond the houses bursts into flame out of the melting snow, throwing him back, and the cars race out of town past him; down in a cutaway trench through the peat he drives a probe into the roots and orange fire creeps along them like veins; at a crew camp in the snow at night he sweeps a heat camera over the white ground and an orange blob blooms on its screen right under his boots",
   "place": "British Columbia's northern forest",
   "hero": "Data as the fire watcher following one hidden fire from the snow to the city",
   "goal": "show how a wildfire survives the winter under snow and comes back",
@@ -113,7 +113,7 @@
   "path": [
    "bc_spruce_snowfield_smoking_hole",
    "frozen_lake_night_shore_many_smokes",
-   "fort_nelson_spring_melt_forest_edge",
+   "fort_nelson_spring_melt_highway",
    "peat_trench_cutaway_glowing_roots",
    "winter_crew_camp_heat_camera_night"
   ],

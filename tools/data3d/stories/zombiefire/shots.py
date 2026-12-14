@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 import director as D
 import scene_kit as K, fx_kit as FX
+import fx_vehicles as FXV
 
 RAD = math.radians
 
@@ -101,16 +102,28 @@ def needles_mat(dry=False, snow=True):
 
 
 def spruce(name, p, h, seed=0, snow=True, dry=False):
-    """a northern spruce: a straight trunk and seven tiers of drooping needles, narrow and tall, snow lying in clumps
-    on the upper side of the boughs (snow=True); dry=True: the rust-brown needles of a spruce a dry year has killed"""
+    """a northern spruce, a REAL model (assets/models.json "spruce"; caaleb 2026-12-14: no more trees built from cones),
+    h world units tall, turned at random; snow lies on whatever faces up (snow=True); dry=True: browned by a dry year"""
+    import json, os
+    es = json.load(open(os.path.join(os.path.dirname(D.__file__), "..", "assets", "models.json")))["spruce"]
     rnd = random.Random(seed)
-    nd = needles_mat(dry, snow)
-    K.cyl(name + " trunk", (p.x, p.y, h * 0.45), h * 0.022, h * 0.9, bark(), v=10)
-    for k in range(7):
-        u = k / 6; z = h * (0.2 + 0.7 * u); r = h * (0.23 - 0.16 * u) * rnd.uniform(0.85, 1.12)
-        o = cone(f"{name} needles", (p.x + rnd.uniform(-0.02, 0.02) * h, p.y + rnd.uniform(-0.02, 0.02) * h, z), r, h * 0.24, nd, v=9, rot=(rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), rnd.uniform(0, 6.3)))
-        o.scale = (1.0, rnd.uniform(0.85, 1.0), 1.0)
-    cone(f"{name} tip", (p.x, p.y, h * 1.0), h * 0.05, h * 0.16, nd, v=8)
+    o = FX.ov_model(es[seed % len(es)]["uid"], loc=tuple(p), yaw=rnd.uniform(0, 2 * math.pi), height=h, name=name, snow=snow)
+    if dry:
+        for c in o.children_recursive:
+            if c.type == 'MESH':
+                for sl in c.material_slots:
+                    if sl.material and "dry" not in sl.material.name:
+                        m = sl.material.copy(); m.name = sl.material.name + " dry"
+                        bs = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+                        if bs is not None:
+                            hsv = m.node_tree.nodes.new("ShaderNodeHueSaturation"); hsv.inputs["Hue"].default_value = 0.42
+                            hsv.inputs["Saturation"].default_value = 0.8; hsv.inputs["Value"].default_value = 0.9
+                            src = bs.inputs["Base Color"]
+                            if src.links: m.node_tree.links.new(src.links[0].from_socket, hsv.inputs["Color"])
+                            else: hsv.inputs["Color"].default_value = src.default_value
+                            m.node_tree.links.new(hsv.outputs[0], src)
+                        sl.link = 'OBJECT'; sl.material = m
+    return o
 
 
 def forest(s, name, rows, seed=0, snow=True, dry=False):
@@ -130,8 +143,13 @@ def tree_line(s, name, y, x0, x1, n, h, seed=0, snow=True):
 
 
 def drift(name, p, r, sq=0.28, seed=0):
-    """a mound of snow: a squashed lumpy dome"""
-    o = K.sph(name, tuple(p), r, snow_mat(), scale=(1.0, random.Random(seed).uniform(0.8, 1.2), sq), seg=24, ring=12)
+    """a wind-packed drift: a long low dome sunk into the ground, a few broken crust chunks on its back (no clean disc)"""
+    rnd = random.Random(seed)
+    o = K.sph(name, tuple(p - Vector((0, 0, r * sq * 0.45))), r, snow_mat(), scale=(1.0, rnd.uniform(0.45, 0.7), sq * 0.8), seg=24, ring=12)
+    o.rotation_euler = (0, 0, rnd.uniform(0, 6.3))
+    for j in range(3):
+        a = rnd.uniform(0, 6.3); q = p + Vector((math.cos(a) * r * 0.4, math.sin(a) * r * 0.25, r * sq * 0.25))
+        FX.block(name + " crust", tuple(q), r * rnd.uniform(0.12, 0.22), snow_mat(), rnd, squash=0.4)
     return o
 
 
@@ -197,10 +215,10 @@ def shovel():
     """a long steel snow-and-dirt shovel: an ash handle, a D grip, a pointed blade (built along +Z from the grip)"""
     o = _E("shovel")
     wood = _mat("shovel ash", "#A9814E", rough=0.55); steel = _mat("shovel steel", "#5E646A", rough=0.35, metal=0.85)
-    K.cyl("shovel handle", (0, 0, 0.0), 0.012, 0.56, wood, v=10, parent=o)
-    K.box("shovel grip", (0, 0, 0.29), (0.07, 0.016, 0.02), _mat("grip black", "#1C1C1C", rough=0.6), bev=0.006, parent=o)
-    K.cyl("shovel socket", (0, 0, -0.3), 0.017, 0.06, steel, v=12, parent=o)
-    K.box("shovel blade", (0, 0.0, -0.39), (0.13, 0.012, 0.15), steel, bev=0.008, parent=o)
+    K.cyl("shovel handle", (0, 0, -0.15), 0.012, 0.36, wood, v=10, parent=o)          # his hand is at the origin, near the top
+    K.box("shovel grip", (0, 0, 0.035), (0.07, 0.016, 0.02), _mat("grip black", "#1C1C1C", rough=0.6), bev=0.006, parent=o)
+    K.cyl("shovel socket", (0, 0, -0.35), 0.017, 0.06, steel, v=12, parent=o)
+    K.box("shovel blade", (0, 0.0, -0.43), (0.13, 0.012, 0.15), steel, bev=0.008, parent=o)
     return o
 
 
@@ -221,35 +239,56 @@ def shot1():
     tree_line(s, "far spruce", 32.0, -26.0, 26.0, 26, 6.0, seed=40)
     for k, (u, d, r) in enumerate(((0.1, 4.5, 0.8), (0.95, 5.0, 0.7), (0.5, 8.0, 1.0))):
         drift(f"snow drift {k}", s.at(u, d), r, sq=0.18, seed=k)
-    # the smoking hole at his right hand, low, out at his side where the shovel's blade comes down
-    lp = s.hand_point("R", (0.55, 0.95, -0.5), 0.2)
-    hole = Vector((lp.x + 0.12, lp.y + 0.1, 0.0))
-    rim, pit, coal = smoke_hole(s, "smoke hole", hole, r=0.16, t_on=0.0, glow_power=25.0, h=5.0, w=0.6, seed=2.0, lean=(0.12, 0.04), col=(0.2, 0.2, 0.21), dens=5.0)
-    # the cave-in: a second, bigger glowing throat opens under the snow crust at the second strike, a flame jumps up
-    crust = K.sph("snow crust", tuple(hole + Vector((0.12, 0.08, 0.02))), 0.14, snow_mat(), scale=(1.0, 1.0, 0.3), seg=20, ring=10)
-    _key(crust, "scale", [(0.0, Vector((1.0, 1.0, 0.3))), (0.45, Vector((1.0, 1.0, 0.3))), (0.5, Vector((0.25, 0.25, 0.05)))], s)
-    s.appear(crust, 0.5, show=False)
-    FX.fire(base=tuple(hole), w=0.6, h=1.0, smoke=2.0, lean=(0.15, 0.05), seed=4.0, name="snow fire", brightness=9.0,
-            keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (0.46, 0.0), (0.52, 1.0), (0.75, 0.7), (1.0, 0.55))])
-    s.flash(hole + Vector((0, 0, 0.3)), 0.48, power=250.0, col=(1.0, 0.5, 0.18), dur=0.4, r=0.2, name="cave in flash")
-    s.debris(hole + Vector((0, 0, 0.05)), 18, 0.48, emissive("ember", "#FF7A1A", 8.0), speed=1.6, size=(0.006, 0.014), seed=5, spread=0.6, up=1.2, ground_z=0.0)
-    s.debris(hole + Vector((0, 0, 0.05)), 14, 0.24, snow_mat(), speed=1.0, size=(0.015, 0.035), seed=6, spread=0.8, up=0.7, ground_z=0.0)
-    s.debris(hole + Vector((0, 0, 0.05)), 14, 0.48, snow_mat(), speed=1.3, size=(0.015, 0.035), seed=7, spread=0.9, up=0.9, ground_z=0.0)
-    s.shake(0.48, amp=0.02, dur=0.4)
-    caused(s, crust, coal)
+    # his shovel: two strikes into the smooth snow at his side; the second breaks through into the fire under it
     sh = shovel()
-    up = (0.45, 0.85, 0.1); down = (0.5, 0.92, -0.42); rest = (0.4, 0.8, -0.3)
-    s.handle(sh, [(0.0, rest), (0.08, rest), (0.15, up), (0.24, down), (0.33, up), (0.48, down), (0.58, rest), (0.7, rest), (1.0, rest)],
+    up = (0.45, 0.85, 0.12); down = (0.55, 0.95, -0.5); rest = (0.4, 0.8, -0.3)
+    s.handle(sh, [(0.0, rest), (0.08, rest), (0.15, up), (0.24, down), (0.32, up), (0.42, down), (0.5, down), (0.6, up), (0.7, rest), (1.0, rest)],
              side="R", back=None, both=False, under=0.0, lead=0.3)
-    sh.rotation_mode = 'XYZ'
-    for t, a in ((0.0, 20), (0.15, -10), (0.24, 25), (0.33, -10), (0.48, 25), (0.58, 15), (1.0, 15)):
-        sh.rotation_euler = (0, RAD(a), 0); sh.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    s.touch = ("spruce:", "far spruce:", "snow drift:", "smoke hole:", "snow crust:", "snow fire:", "shovel:", "debris:")
-    s.act([(0.02, "look", hole), (0.04, "face", "determined"), (0.5, "face", "alarmed"), (0.55, "step", (-0.08, -0.1), 0.8),
+    # the blade leans OUT from his side (away from his feet), more when raised, and bites in on each strike
+    sh0 = s.hand_point("R", (0.0, 0.0, 0.0), 0.0); sh1 = s.hand_point("R", (0.0, 1.0, 0.0), 0.0)
+    out = Vector((sh1.x - sh0.x, sh1.y - sh0.y, 0.0)).normalized()
+    sh.rotation_mode = 'QUATERNION'
+    for t, a in ((0.0, 18), (0.15, 38), (0.24, 16), (0.32, 38), (0.42, 16), (0.5, 16), (0.6, 30), (0.7, 18), (1.0, 18)):
+        tip = (out * math.sin(RAD(a)) - Vector((0, 0, math.cos(RAD(a))))).normalized()
+        sh.rotation_quaternion = Vector((0, 0, -1)).rotation_difference(tip); sh.keyframe_insert("rotation_quaternion", frame=D._F(s.T(t)))
+    s.sc.frame_set(D._F(s.T(0.42))); bpy.context.view_layer.update()
+    bl = bpy.data.objects["shovel blade"].matrix_world.translation
+    hole = Vector((bl.x, bl.y, 0.0))
+    # before: an unbroken mound of snow with one thin wisp of smoke curling out of it
+    cap = K.sph("snow cap", tuple(hole + Vector((0, 0, -0.03))), 0.26, snow_mat(), scale=(1.0, 0.9, 0.42), seg=28, ring=12)
+    _key(cap, "scale", [(0.0, Vector((1.0, 0.9, 0.42))), (0.24, Vector((1.0, 0.9, 0.42))), (0.27, Vector((0.97, 0.88, 0.36))), (0.41, Vector((0.97, 0.88, 0.36))), (0.44, Vector((0.3, 0.3, 0.06)))], s)
+    s.appear(cap, 0.45, show=False)
+    FX.smoke_column(base=tuple(hole + Vector((0.02, 0.0, 0.06))), w=0.14, h=2.2, lean=(0.1, 0.03), col=(0.6, 0.6, 0.62), dens=3.0, seed=1.5,
+                    keys=[(0.0, 1.0), (s.T(0.42), 1.0), (s.T(0.48), 0.0), (s.T(1.0), 0.0)], rise=0.7, name="wisp")
+    # under it: a charred pit of glowing coals, and the flame and the smoke once it is open
+    K.sph("melt pit", tuple(hole + Vector((0, 0, 0.004))), 0.22, _mat("melt pit char", "#16100C", rough=0.95), scale=(1.0, 0.9, 0.08), seg=24, ring=10)
+    em = emissive("pit coals", "#FF2E00", 0.0); rnd = random.Random(5); coals = []
+    char = _mat("pit char", "#141010", rough=0.9)
+    for k in range(14):                                      # charred moss clods, black, a few glowing deep orange through
+        q = hole + Vector((rnd.uniform(-0.14, 0.14), rnd.uniform(-0.11, 0.11), 0.0))
+        coals.append(FX.block("pit coal", tuple(q), rnd.uniform(0.025, 0.05), em if k % 3 else char, rnd, squash=0.5))
+    dim(s, em, [(0.0, 0.0), (0.43, 0.0), (0.46, 1.0), (1.0, 1.0)], 2.2)
+    s.glow(hole + Vector((0, 0, 0.12)), power=40.0, col=(1.0, 0.42, 0.12), r=0.2, name="pit glow", keys=[(0.0, 0.0), (0.43, 0.0), (0.46, 1.0), (1.0, 1.0)])
+    FX.fire(base=tuple(hole), w=0.5, h=0.9, smoke=3.0, lean=(0.12, 0.04), seed=4.0, name="snow fire", brightness=3.0, power=150.0,
+            keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (0.44, 0.0), (0.5, 1.0), (0.75, 0.75), (1.0, 0.6))])
+    s.flash(hole + Vector((0, 0, 0.3)), 0.44, power=250.0, col=(1.0, 0.5, 0.18), dur=0.4, r=0.2, name="break flash")
+    s.debris(hole + Vector((0, 0, 0.05)), 18, 0.44, emissive("ember", "#FF7A1A", 8.0), speed=1.6, size=(0.006, 0.014), seed=5, spread=0.6, up=1.2, ground_z=0.0)
+    s.debris(hole + Vector((0, 0, 0.08)), 10, 0.25, snow_mat(), speed=0.8, size=(0.015, 0.03), seed=6, spread=0.6, up=0.6, ground_z=0.0)
+    s.debris(hole + Vector((0, 0, 0.05)), 22, 0.44, snow_mat(), speed=1.4, size=(0.02, 0.045), seed=7, spread=1.0, up=0.9, ground_z=0.0)
+    s.shake(0.44, amp=0.02, dur=0.4)
+    for k in range(16):                                    # the broken snow heaped round the hole's lip, so it is a hole, not a disc
+        a_ = 2 * math.pi * k / 16 + rnd.uniform(-0.2, 0.2); r_ = rnd.uniform(0.21, 0.26)
+        lump = FX.block("hole lip", tuple(hole + Vector((math.cos(a_) * r_, math.sin(a_) * r_ * 0.9, -0.015))), rnd.uniform(0.04, 0.07), snow_mat(),
+                        rnd, squash=0.45)                    # broken crust: angular chunks, not eggs
+        s.appear(lump, 0.44)
+    caused(s, cap, *coals)
+    s.touch = ("spruce:", "far spruce:", "snow drift:", "snow cap:", "hole lip:", "wisp:", "melt pit:", "pit coal:", "snow fire:", "shovel:", "debris:",
+               "shovel blade:snow cap", "shovel blade:melt pit", "shovel blade:pit coal")
+    s.act([(0.02, "look", hole), (0.04, "face", "determined"), (0.46, "face", "alarmed"),
            (0.8, "look", "lens"), (0.82, "face", "worried")])
-    s.happens("in a white snowy spruce forest a curl of grey smoke rises out of a hole in the snow; he drives a shovel into the "
-              "snow beside it twice and on the second strike the snow caves in, glowing orange, and a flame jumps up at him",
-              _meshes(sh) + [crust], 0.1, 0.9, moves=_meshes(sh))
+    s.happens("in a white snowy spruce forest a thin wisp of smoke curls out of a smooth mound of snow; he drives a shovel into "
+              "it twice and on the second strike the snow breaks open on a pit of glowing orange coals and a flame jumps up at him",
+              _meshes(sh) + [cap] + coals, 0.1, 0.9, moves=_meshes(sh))
     return s.done()
 
 
@@ -263,7 +302,7 @@ def shot2():
     the flames of shot 3."""
     s = D.Shot(globals(), "frozen_lake_night_shore_many_smokes")
     s.sky("blue_hour", sun_az=170, strength=0.5)
-    s.hero(u=0.28, height=0.15, face_v=0.34, cam_h=0.4, yaw=28)
+    s.hero(u=0.28, height=0.15, face_v=0.34, cam_h=0.25, yaw=28)
     s.reveal(0.06, 0.4, tight=0.36, face=(0.4, 0.5))
     rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized()
     ice = FX.ph_mat("snow_02", scale=3.0, tint="#C9D6E2", name="lake ice", rough=0.55, bump=0.3)
@@ -272,21 +311,32 @@ def shot2():
     for k, (u, d, r) in enumerate(((-0.1, 1.8, 0.6), (1.1, 2.2, 0.6))):
         drift(f"bank {k}", s.at(u, d), r, sq=0.2, seed=k)
     spruce("near spruce", s.at(1.12, 2.6), 2.4, seed=7)
-    tree_line(s, "shore spruce", 44.0, -60.0, 60.0, 60, 7.0, seed=60)
+    s.model("dead_tree_trunk", at=tuple(s.at(-0.15, 3.2)), yaw=40, scale=0.8, name="shore deadfall")     # real deadfall and dry grass
+    for k, (u, d) in enumerate(((0.05, 1.4), (0.85, 1.6), (1.05, 2.0), (-0.1, 2.4), (0.6, 1.2))):       # poking through the near snow
+        s.model("grass_medium_01", at=tuple(s.at(u, d)), yaw=37 * k, scale=0.9, name=f"shore grass {k}")
+    rnd = random.Random(12)
+    for k in range(18):                                    # wind-packed drifts and heaved ice slabs out on the lake
+        d_ = rnd.uniform(4.0, 20.0); q = s.at(rnd.uniform(-0.2, 1.2), d_)
+        drift(f"lake drift {k}", q, rnd.uniform(0.9, 2.4) * (1 + d_ / 15), sq=0.18, seed=60 + k)
+    for k in range(6):
+        q = s.at(rnd.uniform(0.0, 1.0), rnd.uniform(7.0, 18.0), 0.0)
+        o = FX.block(f"ice slab {k}", (q.x, q.y, 0.05), rnd.uniform(0.35, 0.7), _mat("heaved ice", "#9FB8CC", rough=0.15), rnd, squash=0.35)
+        o.rotation_euler = (rnd.uniform(-0.4, 0.4), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 3.1))
+    tree_line(s, "shore spruce", 28.0, -40.0, 40.0, 60, 7.0, seed=60)
     shore = FX.ph_mat("snow_02", scale=2.0, tint="#E8EDF4", name="far shore snow")
-    K.box("far shore", tuple(s.at(0.5, 46.0, 0.2)), (160.0, 10.0, 0.6), shore, bev=0.0).rotation_euler = (0, 0, math.atan2(rt.y, rt.x))
-    def on_shore(u): return s.at(u, 41.5, 0.4)
+    K.box("far shore", tuple(s.at(0.5, 30.0, 0.2)), (160.0, 10.0, 0.6), shore, bev=0.0).rotation_euler = (0, 0, math.atan2(rt.y, rt.x))
+    def on_shore(u): return s.at(u, 24.0, 0.05)
     # one smoke: what a normal winter has
-    smoke_hole(s, "lone smoke", on_shore(0.1), r=1.4, t_on=0.0, glow_power=22000.0, h=18.0, w=2.6, seed=1.0, lean=(0.05, 0.02), col=(0.22, 0.21, 0.22), dens=4.0, glow=30.0)
+    smoke_hole(s, "lone smoke", on_shore(0.1), r=1.2, t_on=0.0, glow_power=7000.0, h=16.0, w=2.0, seed=1.0, lean=(0.05, 0.02), col=(0.78, 0.77, 0.76), dens=1.3, glow=20.0)
     # four more, one by one
-    holes = []; US = ((0.38, 0.42), (0.55, 0.52), (0.72, 0.62), (0.9, 0.72))
+    holes = []; US = ((0.56, 0.42), (0.67, 0.52), (0.78, 0.62), (0.89, 0.72))
     for k, (u, t) in enumerate(US):
-        holes.append(smoke_hole(s, f"new smoke {k}", on_shore(u), r=1.4, t_on=t, glow_power=22000.0, h=18.0, w=2.6, seed=2.0 + k, lean=(0.05, 0.02), col=(0.22, 0.21, 0.22), dens=4.0, glow=30.0))
-        s.flash(on_shore(u) + Vector((0, 0, 1.5)), t, power=30000.0, col=(1.0, 0.5, 0.2), dur=0.6, r=1.5, name=f"glow up {k}")
+        holes.append(smoke_hole(s, f"new smoke {k}", on_shore(u), r=1.2, t_on=t, glow_power=7000.0, h=16.0, w=2.0, seed=2.0 + k, lean=(0.05, 0.02), col=(0.78, 0.77, 0.76), dens=1.3, glow=20.0))
+        s.flash(on_shore(u) + Vector((0, 0, 1.5)), t, power=15000.0, col=(1.0, 0.5, 0.2), dur=0.6, r=1.5, name=f"glow up {k}")
     bino = s.model("binoculars", at=tuple(s.hand_point("R", "low", 0.0)), scale=1.6, name="binoculars")
     s.handle(bino, [(0.0, (0.5, 0.25, -0.35)), (0.06, (0.6, 0.3, -0.1)), (0.12, "show"), (0.7, "show"), (0.8, (0.6, 0.3, -0.15)), (1.0, (0.6, 0.3, -0.15))],
              side="R", back=None, both=False)
-    s.touch = ("shore spruce:", "near spruce:", "bank:", "lone smoke:", "new smoke:", "far shore:", "lake ice:")
+    s.touch = ("shore deadfall", "shore grass", "shore spruce:", "near spruce:", "bank:", "lake drift:", "ice slab:", "lone smoke:", "new smoke:", "far shore:", "lake ice:")
     s.act([(0.02, "look", on_shore(0.1)), (0.04, "face", "worried"), (0.42, "look", on_shore(0.38), 0.6), (0.55, "look", on_shore(0.55), 0.6),
            (0.66, "look", on_shore(0.72), 0.6), (0.74, "face", "alarmed"), (0.82, "look", "lens", 1.0)])
     s.happens("at dusk on a frozen lake he holds binoculars; on the far snowy shore one column of smoke rises from an orange "
@@ -297,74 +347,67 @@ def shot2():
 
 # ======================================================================================================= shot 3
 def shot3():
-    """FEELING: danger (score: danger; the cold open). TECHNIQUE: a low lens with the burning spruce towering over
-    him, held, and the jolt on the burst: impact. Blocking: a dry spruce bough soft at the frame edge, Data and the
-    slumping snow in the middle, the forest edge and the road sign to Fort Nelson behind. Light: a hazy spring
-    afternoon sun, then the fire's own orange from below. Performance: he is pushing the slumping snow off the smoking
-    ground with his boot-high scraper when the ground bursts into flame beside him; he is thrown back a step, arm up;
-    the face turns once, to alarm. The cut: the roots of the burning tree hand down to the roots in the peat of shot 4."""
-    s = D.Shot(globals(), "fort_nelson_spring_melt_forest_edge")
+    """FEELING: danger (score: danger; the cold open). TECHNIQUE: a low lens down the highway out of town, held, with
+    the jolt on the burst: impact. Blocking: a dry spruce soft at the frame edge, Data at the roadside in the middle,
+    the road running away past the town's houses to the ridge, where the melting snow bursts into flame. Light: a hazy
+    spring afternoon, then the fire's own orange. Performance: he stands at the roadside when the ridge behind the houses
+    bursts into flame out of the melting snow; the blast throws him back a step and the first cars race past toward
+    the lens; the face turns once, to alarm. The cut: the glowing roots of the burning ridge hand down to the
+    roots in the peat of shot 4."""
+    s = D.Shot(globals(), "fort_nelson_spring_melt_highway")
     s.sky("day", sun_az=-55, strength=0.6)
-    s.hero(u=0.3, height=0.3, face_v=0.4, cam_h=0.45, yaw=26)
-    rt = Vector((s.rt.x, s.rt.y, 0)).normalized()
-    s.ground("mud", area=(-30, 30, -6, 60), relief=0.07)
+    s.hero(u=0.24, height=0.3, face_v=0.4, cam_h=0.3, yaw=30)
+    rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yc = math.atan2(rt.y, rt.x)
+    def W(x, y, z=0.0): return rt * x + fh * y + Vector((0, 0, z))      # about him: x across the lens, y away from it
+    s.ground("mud", area=(-40, 40, -6, 80), relief=0.05)
+    # the highway out of town, running from the lens to the ridge
+    rx = 1.7
+    a_, b_ = W(rx, -4.0), W(rx, 70.0)
+    FX.road(a=(a_.x, a_.y), b=(b_.x, b_.y), width=2.6, seed=3)
     rnd = random.Random(3)
-    for k in range(26):                                      # the last of the snow, melting in patches
-        d_ = rnd.uniform(2.6, 18.0); p = s.at(rnd.uniform(-0.4, 1.4), d_)
-        drift(f"melt patch {k}", p, rnd.uniform(0.45, 0.8) * (1 + d_ / 8), sq=0.07, seed=k)
-    forest(s, "dry spruce", [(0.68, 2.6, 2.8), (0.95, 3.4, 3.2), (1.2, 4.6, 3.4), (0.45, 6.0, 3.6), (0.8, 7.2, 3.8), (1.05, 8.5, 4.0),
-                              (0.2, 9.5, 4.0), (0.6, 12.0, 4.4), (1.3, 13.0, 4.4), (0.0, 15.0, 4.6)], seed=11, snow=False, dry=True)
-    tree_line(s, "far forest", 30.0, -30.0, 30.0, 26, 6.0, seed=70, snow=False)
-    for k, (u, d) in enumerate(((0.15, 60.0), (0.6, 75.0), (1.0, 55.0))):     # the wildfire already running in the hills: smoke over the treeline
-        q = s.at(u, d)
-        FX.smoke_column(base=(q.x, q.y, 3.0), w=8.0, h=40.0, lean=(0.25, 0.05), col=(0.32, 0.3, 0.3), dens=1.6, seed=20.0 + k, rise=1.2, name=f"hill smoke {k}")
-    # the road to town at the forest edge, and its sign
-    sign_at = s.at(0.14, 5.0)
-    K.cyl("sign post", (sign_at.x - 0.35, sign_at.y, 0.55), 0.03, 1.1, _mat("post grey", "#7A7A76", rough=0.5, metal=0.6), v=10)
-    K.cyl("sign post 2", (sign_at.x + 0.35, sign_at.y, 0.55), 0.03, 1.1, _mat("post grey", "#7A7A76", rough=0.5, metal=0.6), v=10)
-    K.board("road sign", ["FORT NELSON", "8 km"], (sign_at.x, sign_at.y - 0.04, 1.0), math.atan2(rt.y, rt.x), w=1.0, h=0.5, col="#1F6B3A", ink="#F4F4F0")
-    # the burst: the snow patch at his side slumps, the ground smokes, then flames burst up and run up the spruce
-    lp = s.hand_point("R", (0.6, 0.95, -0.5), 0.2)
-    spot = Vector((lp.x + 0.35, lp.y + 0.3, 0.0))
-    patch = drift("slumping snow", spot + Vector((0.1, 0.1, 0)), 0.32, sq=0.3, seed=9)
-    _key(patch, "scale", [(0.0, Vector((1.0, 1.0, 0.3))), (0.12, Vector((1.0, 1.0, 0.3))), (0.28, Vector((1.05, 1.05, 0.06))), (0.32, Vector((0.6, 0.6, 0.02)))], s)
-    s.appear(patch, 0.33, show=False)
-    FX.smoke_column(base=tuple(spot), w=0.7, h=3.0, lean=(0.2, 0.05), col=(0.45, 0.44, 0.44), dens=2.4, seed=3.0,
-                    keys=[(0.0, 0.0), (s.T(0.1), 0.0), (s.T(0.25), 1.0), (s.T(1.0), 1.0)], rise=1.0, name="melt smoke")
-    FX.fire(base=tuple(spot), w=0.9, h=1.4, smoke=3.0, lean=(0.15, 0.05), seed=5.0, name="burst fire", brightness=2.0, power=250.0,
-            keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (0.3, 0.0), (0.36, 1.0), (1.0, 1.0))])
-    tree = s.at(0.68, 2.6)
-    FX.fire(base=(tree.x, tree.y, 0.8), w=1.0, h=2.2, smoke=6.0, lean=(0.2, 0.05), seed=6.0, name="spruce torch", brightness=2.0, power=300.0,
-            keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (0.42, 0.0), (0.55, 1.0), (1.0, 1.0))])
-    for k, (u, d, t) in enumerate(((0.95, 3.4, 0.62), (0.45, 6.0, 0.72), (1.2, 4.6, 0.8))):
-        q = s.at(u, d)
-        FX.fire(base=(q.x, q.y, 0.6), w=1.1, h=2.6, smoke=7.0, lean=(0.2, 0.05), seed=7.0 + k, name=f"crown fire {k}", brightness=2.2, power=350.0,
-                keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (t, 0.0), (t + 0.1, 1.0), (1.0, 1.0))])
-    s.flash(spot + Vector((0, 0, 0.5)), 0.34, power=900.0, col=(1.0, 0.5, 0.18), dur=0.5, r=0.4, name="burst flash")
-    s.debris(spot + Vector((0, 0, 0.1)), 30, 0.34, emissive("ember", "#FF7A1A", 8.0), speed=2.4, size=(0.006, 0.016), seed=8, spread=0.8, up=1.3, ground_z=0.0)
-    s.debris(spot + Vector((0, 0, 0.05)), 16, 0.34, _mat("wet soil", "#3A2C22", rough=0.9), speed=1.6, size=(0.015, 0.04), seed=9, spread=0.9, up=0.9, ground_z=0.0)
-    s.shake(0.34, amp=0.04, dur=0.6)
-    caused(s, patch)
-    # his scraper: a long-handled steel rake he is pulling the slumping snow off the smoking ground with
-    rk = _E("rake")
-    K.cyl("rake handle", (0, 0, 0.0), 0.012, 0.56, _mat("rake ash", "#A9814E", rough=0.55), v=10, parent=rk)
-    K.box("rake head", (0, 0, -0.3), (0.2, 0.025, 0.03), _mat("rake steel", "#5E646A", rough=0.35, metal=0.85), bev=0.006, parent=rk)
-    for j in range(6):
-        K.box("rake tine", (-0.085 + 0.034 * j, 0, -0.34), (0.008, 0.008, 0.06), _mat("rake steel", "#5E646A", rough=0.35, metal=0.85), bev=0.002, parent=rk)
-    out = (0.55, 0.95, -0.4); back_ = (0.35, 0.8, -0.35); flung = (0.2, 0.7, 0.2)
-    s.handle(rk, [(0.0, out), (0.1, back_), (0.18, out), (0.27, back_), (0.34, flung), (0.5, (0.25, 0.7, 0.1)), (1.0, (0.25, 0.7, 0.1))],
-             side="R", back=None, both=False, under=0.0, lead=0.3)
-    rk.rotation_mode = 'XYZ'
-    for t, a in ((0.0, 30), (0.1, 10), (0.18, 30), (0.27, 10), (0.34, -20), (1.0, -15)):
-        rk.rotation_euler = (0, RAD(a), 0); rk.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    s.touch = ("dry spruce:", "far forest:", "melt patch:", "slumping snow:", "melt smoke:", "burst fire:", "spruce torch:", "crown fire:",
-               "sign post:", "road sign:", "rake:", "debris:", "hill smoke:")
-    s.act([(0.02, "look", spot), (0.04, "face", "determined"), (0.34, "alarmed", None, 0.8), (0.36, "step", (-0.12, -0.14), 0.7),
-           (0.5, "look", tree, 0.8), (0.7, "look", s.at(0.45, 6.0, 1.5), 0.8), (0.86, "look", "lens")])
-    s.happens("at a forest edge in spring, among the last melting patches of snow and dry brown spruce, he rakes the slumping "
-              "snow off a smoking patch of ground when it bursts into flames beside him; the fire runs up the spruce next to "
-              "him and into the trees beyond while he is thrown back; a road sign says FORT NELSON 8 km",
-              [patch] + _meshes(rk), 0.1, 0.9, moves=_meshes(rk))
+    for k in range(22):                                      # the last of the snow, melting in grey-white patches
+        d_ = rnd.uniform(3.0, 30.0); x_ = rnd.choice((-1, 1)) * rnd.uniform(2.0, 9.0) + rx
+        drift(f"melt patch {k}", W(x_ - 1.5, d_), rnd.uniform(0.5, 0.9) * (1 + d_ / 10), sq=0.06, seed=k)
+    # the town: houses along both sides of the road
+    for i, (x, y, yaw, sd) in enumerate(((-2.6, 7.0, 80, 1), (-2.8, 11.0, 80, 2), (5.6, 9.0, -100, 3), (5.8, 13.5, -100, 4), (-3.0, 15.5, 80, 5))):
+        s.real("house", at=tuple(W(x * 1.6, y * 1.3)), yaw=math.degrees(yc) + yaw, pick=i, name=f"town house {i}")
+    # the ridge beyond the town: dry spruce on a rise, the snow melting off it, and then the fire coming out of it
+    for k in range(34):
+        x_ = rnd.uniform(-14.0, 18.0); y_ = rnd.uniform(19.0, 32.0)
+        spruce(f"ridge spruce {k}", W(x_, y_), rnd.uniform(3.5, 5.5), seed=100 + k, snow=False, dry=(k % 3 == 0))
+    forest(s, "near spruce", [(-0.25, 2.4, 2.8), (0.08, 4.6, 3.2)], seed=11, snow=False, dry=True)
+    for k, (x, t) in enumerate(((-1.0, 0.26), (3.5, 0.29), (8.0, 0.33), (-5.5, 0.36), (12.5, 0.4), (-10.0, 0.44), (17.0, 0.48))):
+        q = W(x, 19.0 + 1.5 * (k % 2))                     # one wall of flame along the whole ridge, lighting up left and right
+        FX.fire(base=(q.x, q.y, 0.2), w=5.5, h=7.5, smoke=3.0, lean=(0.25, 0.05), seed=6.0 + k, name=f"ridge fire {k}", brightness=2.2, power=3200.0,
+                keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (t, 0.0), (t + 0.12, 1.0), (1.0, 1.0))])
+        FX.smoke_column(base=(q.x, q.y + 1.0, 6.0), w=6.0, h=30.0, lean=(0.3, 0.05), col=(0.55, 0.5, 0.46), dens=1.3, seed=30.0 + k, rise=1.4,
+                        keys=[(s.T(a), b) for a, b in ((0.0, 0.0), (t + 0.04, 0.0), (t + 0.2, 1.0), (1.0, 1.0))], name=f"ridge smoke {k}")
+        s.flash(q + Vector((0, 0, 1.5)), t, power=6000.0, col=(1.0, 0.5, 0.18), dur=0.5, r=1.5, name=f"ridge burst {k}")
+    for k, (x, d) in enumerate(((-6.0, 60.0), (6.0, 75.0))):
+        q = W(x, d)
+        FX.smoke_column(base=(q.x, q.y, 3.0), w=8.0, h=40.0, lean=(0.25, 0.05), col=(0.66, 0.63, 0.6), dens=1.1, seed=20.0 + k, rise=1.2, name=f"hill smoke {k}")
+    s.shake(0.27, amp=0.03, dur=0.6)
+    # the town fleeing: cars with their lights on racing down the highway toward the lens
+    fy = math.atan2(-fh.x, fh.y); cars = []
+    for k, (t0, t1) in enumerate(((0.3, 0.62), (0.42, 0.74), (0.54, 0.86), (0.66, 0.98), (0.78, 1.1))):
+        r_ = s.real(("car", "pickup", "car", "pickup", "car")[k], at=tuple(W(rx + 0.55, 40.0)), yaw=math.degrees(fy), pick=k,
+                    name=f"fleeing car {k}")                     # real cars, not code boxes (caaleb, 2026-12-14)
+        for side in (-1, 1):                                     # their headlights on, as a town fleeing in daylight drives
+            hl = bpy.data.lights.new(f"fleeing car {k} headlight {side}", 'SPOT'); hl.energy = 60.0; hl.spot_size = RAD(60)
+            hl.color = (1.0, 0.95, 0.85); hl.shadow_soft_size = 0.05
+            ho = bpy.data.objects.new(hl.name, hl); bpy.context.collection.objects.link(ho); ho.parent = r_
+            ho.location = (side * 0.55 * D.U, -2.3 * D.U, 0.65 * D.U); ho.rotation_euler = (RAD(-90), 0, 0)
+        keys = [(0.0, W(rx + 0.55, 40.0), None), (t0, W(rx + 0.55, 40.0), None), (min(1.0, t1), W(rx + 0.55, 40.0 - 44.0 * (min(1.0, t1) - t0) / (t1 - t0)), None)]
+        s.move(r_, keys, by="self", ease=False)
+        cars.append(r_)
+    caused(s, *cars)
+    s.touch = ("melt patch:", "town house", "ridge spruce", "near spruce", "ridge fire", "ridge smoke", "hill smoke", "fleeing car", "road")
+    s.act([(0.02, "look", W(2.0, 20.0, 1.0)), (0.04, "face", "worried"), (0.28, "look", W(2.0, 20.0, 2.0), 0.6), (0.3, "alarmed", None, 0.8), (0.34, "step", (-0.1, -0.12), 0.7),
+           (0.5, "look", cars[0], 0.8), (0.7, "look", W(-3.0, 20.0, 2.0), 0.8), (0.86, "look", "lens")])
+    s.happens("on the highway out of a small northern town in spring, the snow melting off the dry spruce ridge beyond the houses, "
+              "the ridge bursts into a wall of flame out of the snow and the blast throws him back a step; cars with their lights on "
+              "race down the highway toward the camera past him as the whole town flees",
+              cars, 0.25, 0.95)
     return s.done()
 
 
@@ -378,83 +421,133 @@ def shot4():
     point; the face turns once, to dread. The cut: the orange veins under white hand to the orange blob on the heat
     camera's screen in shot 5."""
     s = D.Shot(globals(), "peat_trench_cutaway_glowing_roots")
-    s.sky("overcast", sun_az=-30, strength=0.8)
+    sk = s.sky("noon", sun_az=-35, strength=0.9)
     s.hero(u=0.26, height=0.44, face_v=0.46, cam_h=0.7, yaw=40)
     rt = Vector((s.rt.x, s.rt.y, 0)).normalized(); fh = Vector((s.fw.x, s.fw.y, 0)).normalized(); yc = math.atan2(rt.y, rt.x)
     s.ground("mud", area=(-10, 10, -6, 20), relief=0.03)
-    peat = FX.ph_mat("brown_mud", scale=0.8, tint="#3A2A1C", name="peat", bump=1.4)
-    dark = FX.ph_mat("forrest_ground_01" if FX.have("forrest_ground_01") else "brown_mud", scale=0.8, tint="#2A2016", name="peat dark", bump=1.4)
+    ca, sa = math.cos(RAD(35)), math.sin(RAD(35))
+    rw = (rt * ca + fh * sa).normalized(); nw = (fh * ca - rt * sa).normalized()   # the cut face turned 35 deg: it recedes to the right
+    yc = math.atan2(rw.y, rw.x)
+    peat = FX.ph_mat("brown_mud", scale=0.8, tint="#9A7458", name="peat", bump=1.4)
+    dark = FX.ph_mat("brown_mud", scale=1.3, tint="#76563F", name="peat dark", bump=1.6)
     # the cut face: it stands beside him, its face to the lens, layer on layer: snow, moss, peat, mineral soil
     hp = s.hand_point("R", (0.55, 0.95, -0.25), 0.25)
-    face_y = (hp - Vector((s.C.x, s.C.y, hp.z))).dot(fh) + 0.06                         # the face, just beyond his hand
+    face_y = (hp - Vector((s.C.x, s.C.y, hp.z))).dot(nw) + 0.14                         # the face, just beyond his hand
     C0 = Vector((s.C.x, s.C.y, 0.0))
-    def F(x, z, out=0.0): return C0 + fh * (face_y - out) + rt * x + Vector((0, 0, z))
-    x0 = (hp - C0).dot(rt) - 0.25
+    def F(x, z, out=0.0): return C0 + nw * (face_y - out) + rw * x + Vector((0, 0, z))
+    x0 = (hp - C0).dot(rw) - 0.25
     W = 5.0
     def slab(name, z0, z1, m):
         c = F(x0 + W / 2, (z0 + z1) / 2, -0.6)
         o = K.box(name, (c.x, c.y, c.z), (W, 1.2, z1 - z0), m, bev=0.02); o.rotation_euler = (0, 0, yc); return o
     slab("mineral soil", -0.2, 0.15, FX.ph_mat("rocky_trail", scale=1.0, tint="#6A5A48", name="mineral soil", bump=1.2))
     slab("peat deep", 0.15, 0.55, dark)
-    slab("peat", 0.55, 0.95, peat)
-    slab("moss mat", 0.95, 1.08, _mat("moss brown", "#5A4A2A", rough=0.95))
-    slab("snowpack", 1.08, 1.62, _mat("snowpack plain", "#E9EEF5", rough=0.75))
+    slab("peat", 0.55, 0.95, FX.ph_mat("moss_01", scale=0.5, tint="#8A7448", name="rotten moss", bump=1.6))
+    slab("moss mat", 0.95, 1.08, FX.ph_mat("moss_01", scale=0.5, tint="#8C8050", name="dry moss top", bump=1.6))
+    snow = slab("snowpack", 1.08, 1.62, snow_mat())
+    rs = random.Random(31)
+    for k in range(14):                                        # the snow's top is drifted and lumpy, not a cut block
+        q = F(x0 + 0.2 + k * 0.36 + rs.uniform(-0.1, 0.1), 1.6, -rs.uniform(0.05, 1.1))
+        lm = K.sph(f"snowpack lump {k}", tuple(q), rs.uniform(0.18, 0.3), snow_mat(), scale=(1.6, 1.2, 0.45), seg=16, ring=8)
+        s.appear(lm, 0.0, show=False); s.appear(lm, 0.5, show=True)
+    # the summer, then the winter: a hard sun bakes the bare moss, then the sun goes low and the snow piles up on it
+    z_mid = snow.location.z
+    for t, k in ((0.0, 0.02), (0.22, 0.02), (0.5, 1.0), (1.0, 1.0)):
+        snow.scale = (1.0, 1.0, k); snow.location.z = 1.08 + (z_mid - 1.08) * k
+        snow.keyframe_insert("scale", frame=D._F(s.T(t))); snow.keyframe_insert("location", frame=D._F(s.T(t)))
+    s.appear(snow, 0.0, show=False); s.appear(snow, 0.22, show=True)
+    sun = sk["sun"].data; e0 = sun.energy
+    for t, k in ((0.0, 1.6), (0.2, 1.6), (0.45, 0.35), (1.0, 0.35)):
+        sun.energy = e0 * k; sun.keyframe_insert("energy", frame=D._F(s.T(t)))
+    for k in range(40):                                         # the winter's snow coming down onto it
+        q = F(x0 + random.Random(k).uniform(-0.5, 3.0), 2.6, random.Random(k + 99).uniform(-0.6, 0.4))
+        fl = K.sph(f"snowflake {k}", tuple(q), 0.012, _mat("flake", "#FFFFFF", rough=0.5), seg=8, ring=4)
+        t0 = 0.2 + 0.25 * random.Random(k + 7).random()
+        s.move(fl, [(0.0, q, None), (t0, q, None), (min(1.0, t0 + 0.3), q - Vector((0, 0, 1.0 + random.Random(k).random())), None)], by="wind", ease=False)
+        s.appear(fl, 0.0, show=False); s.appear(fl, t0, show=True); s.appear(fl, min(1.0, t0 + 0.3), show=False)
     # the trench floor where he stands, and the far wall behind him (left), so it is a dug trench, not a step
     c = F(x0 - 1.8, 0.8, -0.6); o = K.box("trench far wall", (c.x, c.y + 0.0, c.z), (0.6, 4.0, 1.6), peat, bev=0.02); o.rotation_euler = (0, 0, yc)
-    for k in range(3):
-        drift(f"spoil heap {k}", F(x0 + 0.8 + 1.3 * k, 1.62, -0.4), 0.45, sq=0.3, seed=k)
     spruce("trench spruce", F(x0 + 3.0, 1.62, -1.8), 3.2, seed=21)
     spruce("trench spruce 2", F(x0 + 1.2, 1.62, -2.6), 2.8, seed=22)
     # the roots, half buried in the face, and the fire that creeps along them
     rnd = random.Random(4); roots = []; veins = []
     rm = _mat("root dark", "#2A1A10", rough=0.8)
-    src = F(x0 + 0.3, 0.42, 0.0)                                # where his probe goes in
+    src = F(x0 + 0.3, 0.36, 0.0)                                # where his probe goes in
     def grow(start, ang, n, rr, name, depth=0):
         """one root: a wandering line down and across the face, with side roots off it"""
         pts = [start]
         for j in range(n):
-            step = rt * (0.1 * math.cos(ang)) + Vector((0, 0, 0.1 * math.sin(ang)))
+            step = rw * (0.1 * math.cos(ang)) + Vector((0, 0, 0.1 * math.sin(ang)))
             q = pts[-1] + step
-            if not (-0.1 < q.z < 0.95) or not (x0 - 0.1 < (q - C0).dot(rt) < x0 + W - 0.1): break
+            if not (-0.1 < q.z < 0.95) or not (x0 - 0.1 < (q - C0).dot(rw) < x0 + W - 0.1): break
             pts.append(q); ang += rnd.uniform(-0.45, 0.45)
             if depth < 2 and rnd.random() < 0.3:
                 grow(q, ang + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.1), n // 2, rr * 0.65, name + "b", depth + 1)
         for j, (p_, q_) in enumerate(zip(pts, pts[1:])):
-            roots.append(K.capsule(f"root {name} {j}", tuple(p_ - fh * 0.012), tuple(q_ - fh * 0.012), rr, rm, seg=8))
-            vm = emissive(f"vein {name} {j}", "#FF5A0E", 0.0); vm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*K.lin("#2A1A10"), 1)
-            v = K.capsule(f"vein {name} {j}", tuple(p_ - fh * (0.012 + rr * 0.7)), tuple(q_ - fh * (0.012 + rr * 0.7)), rr * 0.55, vm, seg=8)
+            roots.append(K.capsule(f"root {name} {j}", tuple(p_ - nw * 0.012), tuple(q_ - nw * 0.012), rr, rm, seg=8))
+            vm = emissive(f"vein {name} {j}", "#FF3C00", 0.0); vm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*K.lin("#2A1A10"), 1)
+            v = K.capsule(f"vein {name} {j}", tuple(p_ - nw * (0.012 + rr * 0.7)), tuple(q_ - nw * (0.012 + rr * 0.7)), rr * 0.55, vm, seg=8)
             dd = ((p_ + q_) / 2 - src).length
-            ta = 0.3 + 0.42 * min(1.0, dd / 1.0) + rnd.uniform(0.0, 0.03)
-            dim(s, vm, [(0.0, 0.0), (ta, 0.0), (ta + 0.07, 1.0), (1.0, 1.0)], 2.2)
+            ta = 0.56 + 0.32 * min(1.0, dd / 1.0) + rnd.uniform(0.0, 0.03)
+            dim(s, vm, [(0.0, 0.0), (ta, 0.0), (ta + 0.07, 1.0), (1.0, 1.0)], 1.5)
             veins.append(v)
-    for k, xs in enumerate((0.05, 0.3, 0.55, 0.8, 1.05, 1.3)):
-        grow(F(x0 + xs, 0.94, 0.0), RAD(-90 + rnd.uniform(-40, 40)), 12, 0.02, str(k))
-    for k, zs in enumerate((0.42, 0.7)):                       # roots running across, through where the probe goes
-        grow(F(x0 - 0.05, zs, 0.0), RAD(rnd.uniform(-20, 20)), 14, 0.018, "x" + str(k))
-    s.glow(src - fh * 0.25, power=60.0, col=(1.0, 0.42, 0.12), r=0.4, name="peat glow", keys=[(0.0, 0.0), (0.3, 0.0), (0.6, 1.0), (1.0, 1.0)])
-    s.glow(F(x0 + 1.4, 0.6, 0.3), power=50.0, col=(1.0, 0.42, 0.12), r=0.5, name="peat glow far", keys=[(0.0, 0.0), (0.5, 0.0), (0.85, 1.0), (1.0, 1.0)])
+    # REAL scanned roots (Poly Haven) half buried in the cut face, catching fire one after another out from the probe
+    for k, (aid, xs, zs, sc, rx) in enumerate((("root_cluster_01", 0.7, 0.42, 0.18, 80), ("pine_roots", 1.3, 0.55, 0.16, 85), ("root_cluster_02", 1.9, 0.35, 0.18, 75),
+                                               ("root_cluster_01", 2.6, 0.6, 0.16, 95), ("pine_roots", 3.3, 0.4, 0.18, 80))):
+        q = F(x0 + xs, zs, -0.04)
+        r_ = FX.ph_model(aid, loc=tuple(q), rot=(RAD(rx), 0, yc + RAD(rnd.uniform(-30, 30))), scale=D.U * sc, name=f"root {k}")
+        ta = 0.56 + 0.3 * min(1.0, (q - src).length / 3.0)
+        for c in r_.children_recursive:
+            if c.type != 'MESH': continue
+            roots.append(c)
+            for sl in c.material_slots:
+                m0 = sl.material
+                if not m0: continue
+                m = m0.copy(); m.name = f"{m0.name} burning {k}"
+                bs = next((n_ for n_ in m.node_tree.nodes if n_.type == 'BSDF_PRINCIPLED'), None)
+                if bs is not None:
+                    bs.inputs["Emission Color"].default_value = (1.0, 0.22, 0.02, 1.0)
+                    src_c = bs.inputs["Base Color"].links[0].from_socket if bs.inputs["Base Color"].links else None
+                    if src_c is not None:                       # the glow follows the bark's own grain: cracks stay dark
+                        mul = m.node_tree.nodes.new("ShaderNodeMix"); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
+                        mul.inputs[0].default_value = 1.0; mul.inputs[7].default_value = (1.0, 0.3, 0.04, 1.0)
+                        nz = m.node_tree.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nz.inputs["Detail"].default_value = 6.0
+                        cr_ = m.node_tree.nodes.new("ShaderNodeValToRGB"); cr_.color_ramp.elements[0].position = 0.56; cr_.color_ramp.elements[1].position = 0.64
+                        m.node_tree.links.new(nz.outputs["Fac"], cr_.inputs["Fac"])
+                        msk = m.node_tree.nodes.new("ShaderNodeMix"); msk.data_type = 'RGBA'; msk.blend_type = 'MULTIPLY'; msk.inputs[0].default_value = 1.0
+                        m.node_tree.links.new(mul.outputs[2], msk.inputs[6]); m.node_tree.links.new(cr_.outputs["Color"], msk.inputs[7])
+                        m.node_tree.links.new(msk.outputs[2], bs.inputs["Emission Color"])   # only veins of the root burn
+                        drk = m.node_tree.nodes.new("ShaderNodeMix"); drk.data_type = 'RGBA'; drk.blend_type = 'MULTIPLY'; drk.inputs[0].default_value = 1.0
+                        drk.inputs[7].default_value = (0.35, 0.3, 0.28, 1.0); m.node_tree.links.new(src_c, drk.inputs[6]); m.node_tree.links.new(drk.outputs[2], bs.inputs["Base Color"])
+                    for t_, e_ in ((0.0, 0.0), (ta, 0.0), (ta + 0.08, 6.0), (1.0, 5.0)):
+                        bs.inputs["Emission Strength"].default_value = e_
+                        bs.inputs["Emission Strength"].keyframe_insert("default_value", frame=D._F(s.T(t_)))
+                sl.link = 'OBJECT'; sl.material = m
+        veins += [c for c in r_.children_recursive if c.type == 'MESH']
+    s.glow(src - nw * 0.25, power=60.0, col=(1.0, 0.42, 0.12), r=0.4, name="peat glow", keys=[(0.0, 0.0), (0.55, 0.0), (0.75, 1.0), (1.0, 1.0)])
+    s.glow(F(x0 + 1.4, 0.6, 0.3), power=50.0, col=(1.0, 0.42, 0.12), r=0.5, name="peat glow far", keys=[(0.0, 0.0), (0.7, 0.0), (0.92, 1.0), (1.0, 1.0)])
     FX.smoke_column(base=tuple(F(x0 + 1.0, 1.62, -0.3)), w=0.6, h=2.2, lean=(0.15, 0.05), col=(0.5, 0.5, 0.52), dens=2.0, seed=3.0,
-                    keys=[(0.0, 0.0), (s.T(0.5), 0.0), (s.T(0.8), 1.0), (s.T(1.0), 1.0)], rise=0.8, name="snow seep smoke")
+                    keys=[(0.0, 0.0), (s.T(0.72), 0.0), (s.T(0.9), 1.0), (s.T(1.0), 1.0)], rise=0.8, name="snow seep smoke")
     # the probe: a long steel soil thermometer with a dial
     pr = _E("probe")
     st = _mat("probe steel", "#9AA0A6", rough=0.25, metal=0.9)
-    K.cyl("probe rod", (0, 0, 0.19), 0.011, 0.32, st, v=12, parent=pr)
+    K.cyl("probe rod", (0, 0, 0.28), 0.011, 0.5, st, v=12, parent=pr)
     K.cyl("probe dial", (0, 0, 0.02), 0.05, 0.03, _mat("dial face", "#F2F0E8", rough=0.4), v=24, parent=pr)
     K.cyl("probe dial rim", (0, 0, 0.005), 0.054, 0.014, st, v=24, parent=pr)
     K.capsule("probe handle", (-0.06, 0, -0.02), (0.06, 0, -0.02), 0.016, _mat("grip black", "#1C1C1C", rough=0.6), parent=pr)
-    dirv = (rt * 0.9 + fh * 0.44).normalized()                    # it goes into the face at a slant, so the lens sees its length
+    dirv = (nw + rw * 0.9).normalized()                            # into the turned face at a slant: the lens sees its length                    # it goes into the face at a slant, so the lens sees its length
     pr.rotation_mode = 'QUATERNION'; pr.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(dirv)
-    tip_in = src + fh * 0.06
-    into = tip_in - dirv * 0.33                                    # the probe's middle when its tip is in the peat
-    s.handle(pr, [(0.0, (0.45, 0.6, -0.35)), (0.12, (0.5, 0.8, -0.3)), (0.24, into - dirv * 0.14), (0.3, into), (1.0, into)],
+    tip_in = src + nw * 0.08
+    into = tip_in - dirv * 0.5                                    # the probe's middle when its tip is in the peat
+    s.handle(pr, [(0.0, (0.45, 0.6, -0.35)), (0.38, (0.45, 0.6, -0.35)), (0.46, (0.5, 0.8, -0.3)), (0.52, into - dirv * 0.14), (0.57, into), (1.0, into)],
              side="R", back=None, both=False, under=0.0, lead=0.3)
-    s.rack(0.32, 0.6, F(x0 + 0.9, 0.6, 0.0))
-    s.push(0.3, 1.0, F(x0 + 0.6, 0.7, 1.6), k=0.18)
-    s.touch = ("root:", "vein:", "probe:", "peat", "mineral soil:", "moss mat:", "snowpack:", "trench far wall:", "spoil heap:", "snowpack lump:", "trench spruce", "snow seep smoke:",
+    s.rack(0.6, 0.8, F(x0 + 0.9, 0.6, 0.0))
+    s.push(0.5, 1.0, F(x0 + 0.6, 0.5, 1.6), k=0.07)
+    s.touch = ("root:", "vein:", "probe:", "peat", "mineral soil:", "moss mat:", "snowpack:", "snowpack lump", "trench far wall:", "snowflake", "trench spruce", "snow seep smoke:",
                "root:peat", "vein:peat", "probe:peat")
-    s.act([(0.02, "look", src), (0.04, "face", "determined"), (0.45, "look", F(x0 + 1.0, 0.6), 0.8), (0.5, "face", "worried"),
-           (0.7, "look", F(x0 + 1.6, 0.8), 0.8), (0.86, "look", "lens")])
-    s.happens("in a trench dug through deep snow and dark peat, he pushes a long steel probe into the cut face of the peat; "
+    s.act([(0.02, "look", F(x0 + 1.0, 1.0)), (0.04, "face", "wry"), (0.25, "look", F(x0 + 1.2, 1.5), 0.8), (0.4, "look", src, 0.6), (0.45, "face", "determined"),
+           (0.66, "look", F(x0 + 1.0, 0.6), 0.8), (0.7, "face", "worried"), (0.86, "look", "lens")])
+    s.happens("in a cutaway of the forest floor a hot summer sun bakes the bare brown moss, then the sun drops and winter snow falls and piles up on top; he pushes a long steel probe into the cut face of the moss; "
               "from its point bright orange fire creeps out along the roots inside the peat like glowing veins, and smoke "
               "seeps up through the snow above",
               veins + _meshes(pr), 0.25, 0.95, moves=_meshes(pr))
@@ -485,12 +578,9 @@ def shot5():
         o.rotation_euler = (Vector((0, 0, 0.3)) - q).to_track_quat('-Z', 'Y').to_euler()
     # the crew tent and a crew member with a pole saw on his shoulder
     tc = s.at(0.72, 6.5)
-    tent = _mat("tent canvas", "#C8642A", rough=0.85)
-    t_ = K.box("crew tent", (tc.x, tc.y, 0.55), (2.2, 1.6, 1.1), tent, bev=0.05); t_.rotation_euler = (0, 0, yc)
-    roof = cone("crew tent roof", (tc.x, tc.y, 1.4), 1.6, 0.7, tent, v=4, rot=(0, 0, yc + RAD(45)))
-    roof.scale = (1.0, 0.75, 1.0)
-    K.box("tent door", tuple(tc - fh * 0.81 + Vector((0, 0, 0.4))), (0.6, 0.02, 0.8), _mat("tent door dark", "#2A1A10", rough=0.9), bev=0.0).rotation_euler = (0, 0, yc)
-    firefighter("crew member", s.at(0.55, 5.0), math.atan2(fh.x, -fh.y) + RAD(150), h=1.3)
+    s.real("tent", at=tuple(tc), yaw=math.degrees(yc) + 8, height=2.2, name="crew tent")     # a real canvas wall tent
+    ff = s.real("firefighter", at=tuple(s.at(0.62, 5.0)), yaw=math.degrees(math.atan2(-fh.x, fh.y)), name="crew member")
+    s.move(ff, [(0.0, s.at(0.62, 5.0), None), (0.5, s.at(0.62, 5.0), None), (0.95, s.at(0.66, 3.2), None)], by="self", ease=True)
     # under the snow: orange glows bloom where the camera sweeps, the nearest at his feet
     rnd = random.Random(6); glows = []
     for k, (u, d, t) in enumerate(((0.52, 1.1, 0.45), (0.75, 2.2, 0.58), (0.3, 3.4, 0.66), (0.9, 4.2, 0.74), (0.55, 7.0, 0.8), (0.15, 8.0, 0.86))):
@@ -501,24 +591,24 @@ def shot5():
     for k, (aid, u, d, yaw, sc) in enumerate((("barrel_03", 0.95, 5.6, 20, 1.0), ("barrel_03", 1.05, 5.9, 70, 1.0), ("wooden_crate_01", 0.45, 6.2, 15, 1.0),
                                               ("metal_toolbox", 0.15, 3.0, 40, 1.4), ("ladder_sectioned_01", 0.35, 7.5, 80, 1.0))):
         s.model(aid, at=tuple(s.at(u, d)), yaw=yaw, scale=sc, name=f"camp gear {k}")
-    # the heat camera: a yellow body with a handle and a screen that blooms orange
+    # the heat camera: a real rugged field phone with a thermal camera, its screen blooming orange (no code-built box)
     cam = _E("heat camera")
-    body = _mat("camera yellow", "#E2B21E", rough=0.45)
-    K.box("heat camera body", (0, 0, 0), (0.13, 0.08, 0.1), body, bev=0.012, parent=cam)
-    K.box("heat camera grip", (0, 0.01, -0.08), (0.04, 0.05, 0.09), _mat("grip black", "#1C1C1C", rough=0.6), bev=0.01, parent=cam)
-    K.cyl("heat camera lens", (0, 0.05, 0.0), 0.03, 0.03, _mat("lens glass", "#101418", rough=0.1, metal=0.5), v=20, rot=(RAD(90), 0, 0), parent=cam)
-    K.box("heat camera screen", (0, -0.042, 0.005), (0.11, 0.004, 0.08), emissive("screen cold", "#2A1450", 3.0), bev=0.0, parent=cam)
-    blob_m = emissive("screen hot", "#FF8A1E", 6.0)
-    blob = K.sph("heat camera blob", (0, -0.046, 0.0), 0.028, blob_m, scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
+    FX.ov_model("f714eba592754051a4fa4539e197cc12", loc=(0, 0, -0.045), height=0.09, name="heat camera phone", parent=cam)
+    K.box("heat camera screen", (0, -0.0045, 0.0), (0.05, 0.001, 0.078), emissive("screen cold", "#3A2A9A", 2.5), bev=0.0, parent=cam)
+    for j, (x, z, r) in enumerate(((-0.012, -0.02, 0.01), (0.014, 0.022, 0.008), (0.0, 0.03, 0.007))):     # the cold snow on screen: blue-violet mottle
+        K.sph(f"heat camera cool {j}", (x, -0.0052, z), r, emissive("screen cool", "#6A4AD0", 2.5), scale=(1.0, 0.1, 0.8), seg=12, ring=6, parent=cam)
+    blob_m = emissive("screen hot", "#FFB020", 5.0)
+    K.sph("heat camera halo", (0, -0.0055, -0.008), 0.018, emissive("screen warm", "#E0401A", 3.0), scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
+    blob = K.sph("heat camera blob", (0, -0.006, -0.008), 0.013, blob_m, scale=(1.0, 0.1, 0.8), seg=16, ring=8, parent=cam)
     _key(blob, "scale", [(0.0, Vector((0.05, 0.1, 0.05))), (0.4, Vector((0.05, 0.1, 0.05))), (0.55, Vector((1.0, 0.1, 0.8))), (0.8, Vector((1.6, 0.1, 1.2))), (1.0, Vector((1.6, 0.1, 1.2)))], s)
-    cam.rotation_euler = (0, 0, yc)
-    s.handle(cam, [(0.0, (0.5, 0.3, -0.35)), (0.08, (0.65, 0.35, -0.1)), (0.15, (0.8, 0.15, -0.2)), (0.3, (0.8, -0.05, -0.2)), (0.45, (0.8, 0.35, -0.22)), (0.6, (0.8, 0.15, -0.25)), (1.0, (0.8, 0.15, -0.25))],
+    cam.rotation_euler = (0, 0, yc); cam.scale = (1.7, 1.7, 1.7)
+    s.handle(cam, [(0.0, (0.5, 0.3, -0.35)), (0.08, (0.75, 0.35, -0.2)), (0.15, (0.95, 0.25, -0.15)), (0.3, (0.95, 0.05, -0.15)), (0.45, (0.95, 0.4, -0.18)), (0.6, (0.95, 0.3, -0.2)), (1.0, (0.95, 0.3, -0.2))],
              side="R", back=None, both=False)
     s.crane(0.6, 1.0, 0.6, look=s.at(0.55, 3.0, 0.0), k=0.0)
-    s.touch = ("night spruce:", "camp spruce:", "flood lights:", "crew tent", "tent door:", "crew member", "under snow glow:", "melt steam:", "heat camera:", "camp gear")
+    s.touch = ("night spruce:", "camp spruce:", "flood lights:", "crew tent", "crew member", "under snow glow:", "melt steam:", "heat camera:", "camp gear")
     s.act([(0.02, "look", s.at(0.4, 2.5)), (0.04, "face", "determined"), (0.3, "look", s.at(0.8, 3.0), 0.8), (0.45, "look", s.at(0.52, 1.1), 0.8),
            (0.5, "face", "surprised"), (0.7, "look", s.at(0.6, 5.0), 0.8), (0.82, "face", "determined"), (0.86, "look", "lens")])
-    s.happens("at a floodlit wildfire crew camp in the snow at night, he sweeps a yellow heat camera over the white ground; its "
+    s.happens("at a floodlit wildfire crew camp in the snow at night, he sweeps a field phone's heat camera over the white ground; its "
               "screen blooms orange and the snow at his feet starts to glow and steam, then more orange glows bloom under the "
               "snow across the clearing",
               glows + _meshes(cam), 0.3, 0.95, moves=_meshes(cam))
