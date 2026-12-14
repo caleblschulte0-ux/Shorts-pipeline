@@ -114,7 +114,7 @@ def shot1():
     the torn concrete to the torn road of shot 2."""
     s = D.Shot(globals(), "ocean_view_driveway_house_splits")
     s.sky("afternoon", sun_az=-35, strength=1.0)
-    s.hero(u=0.24, height=0.27, face_v=0.40, cam_h=1.3, yaw=20)
+    s.hero(u=0.3, height=0.15, face_v=0.40, cam_h=1.3, yaw=20)
     drop = lambda x, y: -max(0.0, y - 11.0) * 1.1 - 0.04 * math.sin(x * 0.3)        # the hill falls away to the sea behind
     Y0 = 1.25                                                                        # the line the ground tears along
     s.ground("lawn", area=(-40, 40, -6, Y0), zfn=drop, relief=0.05, tint="#B4CC86", name="near lawn")
@@ -150,6 +150,7 @@ def shot1():
                "white house:torn clod")
     s.happens("on an ocean-view driveway the concrete tears open across the drive at his feet and the far half, with the white house on "
               "it, lurches down and leans away toward the sea", [far, farg] + _meshes(house), 0.3, 0.6, moves=[far, farg])
+    s.reveal(0.18, 0.55, tight=0.45)                                   # SCALE: semi-close on his face, then pull way back as the yard tears in two
     return s.done()
 
 
@@ -221,6 +222,7 @@ def shot2():
     s.happens("on a coast road over the Pacific he stretches a tape across a crack in the yellow line; the far half of the road lurches "
               "toward the sea and drops, the yellow line steps apart and the tape runs out after it", [rB["deck"], farg] + _meshes(st), 0.4, 0.65,
               moves=[rB["deck"], farg])
+    s.orbit(0.1, 1.0, 30)                                              # a slow arc round him as the far road slides away
     return s.done()
 
 
@@ -247,7 +249,7 @@ def shot3():
     layer under the whole hill in shot 4."""
     s = D.Shot(globals(), "backyard_core_drill_clay")
     s.sky("afternoon", sun_az=-55, strength=1.0)
-    s.hero(u=0.32, height=0.38, face_v=0.42, cam_h=0.8, yaw=26)
+    s.hero(u=0.32, height=0.46, face_v=0.42, cam_h=0.8, yaw=26)
     s.ground("lawn", area=(-30, 30, -6, 40), relief=0.03, tint="#9FC070", name="backyard lawn")
     patio = slab("pool patio", -6.5, -1.2, 2.0, 7.0, 0.06, concrete("#E2DCCE"), z=0.03)
     FX.water(area=(-5.6, -2.0, 3.1, 5.9), z=0.0, col="#3FB6D0", wave=0.15, name="pool water")
@@ -294,6 +296,8 @@ def shot3():
                "core clay:core rock", "core rock:core soil", "core soil:core cap", "core:core tray", "tray leg:core tray", "tray leg:backyard lawn", "core tray rail:core tray")
     s.happens("in a backyard by a pool a drilled core lies on its stand by the rig; he presses his thumb into its bottom end and it is "
               "wet grey clay that squishes, shines and drips", [clay], 0.36, 0.66)
+    s.rack(0.34, 0.5, clay)                                            # DISCOVERY: focus pulls from his face to the clay
+    s.push(0.42, 1.0, c, k=0.14, look=c + Vector((0, 0, 0.22)))                               # and the lens creeps in on it
     return s.done()
 
 
@@ -315,7 +319,7 @@ def shot4():
     pump that stops it in shot 5."""
     s = D.Shot(globals(), "storm_hillside_cutaway_clay")
     s.sky("heavy", sun_az=40, strength=0.7)
-    s.hero(u=0.2, height=0.32, face_v=0.44, cam_h=0.9, yaw=24)
+    s.hero(u=0.2, height=0.3, face_v=0.44, cam_h=0.9, yaw=24)
     lamp = bpy.data.lights.new("storm key", "AREA"); lamp.energy = 160.0; lamp.size = 2.0; lamp.color = (0.8, 0.86, 1.0)
     lo = bpy.data.objects.new("storm key", lamp); bpy.context.collection.objects.link(lo); lo.location = (0.4, -2.6, 2.2)
     lo.rotation_euler = (Vector((1.2, 0.5, 0.2)) - lo.location).to_track_quat("-Z", "Y").to_euler()
@@ -378,6 +382,7 @@ def shot4():
     s.happens("beside a slice of the hill cut open in a storm he tips a watering can into its top; the water sinks down through the "
               "layers to a grey clay band that turns dark and glossy, and the whole top of the slice, house and all, slides off down the clay "
               "toward the sea", [top] + _meshes(top), 0.3, 0.8, moves=[top])
+    s.push(0.3, 1.0, s.at(0.5, 2.0, 0.3), k=0.18, look=s.at(0.48, 2.0, 0.3))   # the lens creeps in on the slice as the hill lets go
     return s.done()
 
 
@@ -390,8 +395,8 @@ def shot5():
     the pipe over the cliff, the needle on the dial swings out of the red into the green, the crack at his feet stops
     widening; he turns to us, wry: would you live here? The end holds on him."""
     s = D.Shot(globals(), "bluff_top_well_pump_sunset")
-    s.sky("sunset", sun_az=200, strength=1.2)
-    s.hero(u=0.24, height=0.36, face_v=0.42, cam_h=0.6, yaw=24)
+    s.sky("sunset", sun_az=150, strength=1.0)
+    s.hero(u=0.26, height=0.42, face_v=0.42, cam_h=0.6, yaw=24)
     drop = lambda x, y: -max(0.0, y - 7.0) * 1.4 + 0.05 * math.sin(x * 0.4)
     s.ground("meadow", area=(-40, 40, -6, 60), zfn=drop, name="bluff top")
     sea(s, y0=14.0, z=-11.0)
@@ -436,7 +441,7 @@ def shot5():
     mouth = B
     for k in range(12):                                                 # the gush: a dense run of drops out of the pipe's mouth, not a tube
         s.debris(B + fw * 0.08, 45, 0.43 + 0.045 * k, wm, speed=1.1, size=(0.012, 0.035), seed=40 + k, spread=0.12, up=0.15, ground_z=-6.0)
-    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.9, h=1.4, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=3.0, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
+    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.5, h=0.8, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=1.2, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
     s.shake(0.42, amp=0.012, dur=0.5)
     _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.42), wy, 0.5))) for k, t in enumerate([0.0, 0.42] + [0.44 + 0.02 * j for j in range(25)])], s)
     # the crack at his feet: it widens, then stops when the water comes out
@@ -447,6 +452,7 @@ def shot5():
     s.happens("on a bluff top at sunset he slaps the green button on a well's control box; the pump shudders, water gushes out of the "
               "pipe over the cliff, the dial's needle swings from red to green, and the water drains out of the hill",
               [motor, needle] + _meshes(needle), 0.4, 0.75, moves=[motor] + _meshes(needle))
+    s.crane(0.5, 1.0, 0.5, look=s.at(0.62, 4.0, 0.4))                  # CAUSE TO EFFECT: up from the button to the water going over the bluff
     return s.done()
 
 
