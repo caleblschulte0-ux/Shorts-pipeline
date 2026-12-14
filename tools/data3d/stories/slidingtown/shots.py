@@ -123,7 +123,7 @@ def shot1():
     farg = s.ground("lawn", area=(-40, 40, Y0, 60), zfn=drop, relief=0.05, tint="#B4CC86", name="far lawn")["ground"]
     near = slab("drive near", -0.2, 1.9, -1.2, Y0, 0.12, concrete("#E6E1D6"), z=-0.002)
     far = slab("drive far", -0.2, 1.9, Y0, 5.2, 0.12, concrete("#DED8CC"), z=-0.002)
-    house = strip(s.real("house", at=(1.9, 6.6, 0.0), yaw=205, pick=1, name="white house"), "Trees", "shrub", "shrubs", "Mesh6__29")
+    house = strip(s.real("3eeb7a404c58491dbf3193d059599fed", at=(1.9, 6.6, 0.0), yaw=205, name="white house"), "Trees", "shrub", "shrubs", "Mesh6__29")
     p1 = palm(s, "palm by the garage", (-1.3, 4.4, 0.0), 3.6, seed=1)
     p2 = palm(s, "palm by the street", (-2.6, 0.2, 0.0), 4.2, seed=2)
     # the torn earth: what the opening gap shows, a dark wet trench under the line, its walls broken clods
@@ -255,7 +255,7 @@ def shot3():
     FX.water(area=(-5.6, -2.0, 3.1, 5.9), z=0.0, col="#3FB6D0", wave=0.15, name="pool water")
     for (cx, cy, sx, sy) in ((-3.8, 2.95, 3.9, 0.15), (-3.8, 6.05, 3.9, 0.15), (-5.75, 4.5, 0.15, 3.2), (-1.85, 4.5, 0.15, 3.2)):
         K.box("pool coping", (cx, cy, 0.05), (sx, sy, 0.05), _mat("pool coping", "#EDE7DA", rough=0.6), bev=0.01)
-    house = strip(s.real("house", at=(-1.5, 11.5, 0.0), yaw=190, pick=4, name="villa"), "Tree", "tree", "Plant", "plant")
+    house = strip(s.real("ccb33c49da2f47c78dbcb9ce02647f9c", at=(-1.5, 11.5, 0.0), yaw=190, name="villa"), "Tree", "tree", "Plant", "plant")
     p1 = palm(s, "yard palm", (3.6, 8.0, 0.0), 4.4, seed=4)
     rig = s.real("drill_rig", u=0.78, depth=3.6, yaw=-30, name="drill rig")
     s.act([(0.16, "turn", 54, 1.6)])                                  # he steps round to the core on its stand
@@ -341,7 +341,7 @@ def shot4():
     L("slice bedrock", -0.3, 0.12, bed, slab_)
     cl = L("slice clay band", 0.12, 0.19, clay, slab_)
     L("slice rock", 0.19, 0.32, rock, top); L("slice soil", 0.32, 0.44, soil, top); L("slice turf", 0.44, 0.47, turf, top)
-    hs = strip(s.real("house", at=(0, 0, 0), height=0.42, pick=1, name="little house"), "Trees", "shrub", "shrubs", "Mesh6__29")
+    hs = strip(s.real("3eeb7a404c58491dbf3193d059599fed", at=(0, 0, 0), height=0.42, name="little house"), "Trees", "shrub", "shrubs", "Mesh6__29")
     hs.parent = top; hs.location = (0.75, (y0 + y1) / 2 + 0.05, 0.47); hs.rotation_euler = (0, 0, RAD(200))
     pm = palm(s, "little palm", (0, 0, 0), 0.5, seed=6); pm.parent = top; pm.location = (1.2, y0 + 0.15, 0.47)
     bpy.context.view_layer.update()
@@ -401,7 +401,7 @@ def shot5():
     s.ground("meadow", area=(-40, 40, -6, 60), zfn=drop, name="bluff top")
     sea(s, y0=14.0, z=-11.0)
     for k, (x, y, yaw) in enumerate(((-4.2, 5.6, 160), (-8.5, 6.2, 190))):
-        strip(s.real("house", at=(x, y, drop(x, y)), yaw=yaw, pick=1, name=f"hill house {k}"), "Trees", "shrub", "shrubs", "Mesh6__29")
+        strip(s.real("3eeb7a404c58491dbf3193d059599fed", at=(x, y, drop(x, y)), yaw=yaw, name=f"hill house {k}"), "Trees", "shrub", "shrubs", "Mesh6__29")
     palm(s, "bluff palm", (-3.2, 5.0, 0.0), 4.6, seed=8); palm(s, "bluff palm 2", (3.8, 6.2, 0.0), 3.8, seed=9)
     steel = _mat("well steel", "#7C8288", rough=0.35, metal=0.85); green = _mat("pump green", "#3C6E4A", rough=0.45, metal=0.3)
     # the control box on its post at his right hand: a big green button and a dial

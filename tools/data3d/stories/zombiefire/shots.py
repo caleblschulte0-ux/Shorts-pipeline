@@ -379,7 +379,7 @@ def shot3():
         drift(f"melt patch {k}", W(x_ - 1.5, d_), rnd.uniform(0.5, 0.9) * (1 + d_ / 10) * (1.0 if k < 10 else 1.8), sq=0.12, seed=k)   # the ridge still under its snow
     # the town: houses along both sides of the road
     for i, (x, y, yaw, sd) in enumerate(((-2.6, 7.0, 80, 1), (-2.8, 11.0, 80, 2), (5.6, 9.0, -100, 3), (5.8, 13.5, -100, 4), (-3.0, 15.5, 80, 5))):
-        s.real("house", at=tuple(W(x * 1.6, y * 1.3)), yaw=math.degrees(yc) + yaw, pick=i, name=f"town house {i}")
+        s.real("2b90d4b8ffa64ace97c293b770d00e48", at=tuple(W(x * 1.6, y * 1.3)), yaw=math.degrees(yc) + yaw, name=f"town house {i}")   # pinned by uid: the house list grew on 12-14 and pick=i would change the town
     # the ridge beyond the town: dry spruce on a rise, the snow melting off it, and then the fire coming out of it
     for k in range(34):
         x_ = rnd.uniform(-14.0, 18.0); y_ = rnd.uniform(19.0, 32.0)
