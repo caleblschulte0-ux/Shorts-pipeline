@@ -73,16 +73,17 @@
       "enabled": true,
       "display_name": "Baller Bro / sports moments",
       "cadence": {
-        "per_day": 6,
-        "publish_slots_central": [[8, 0], [10, 30], [13, 0], [15, 30], [18, 0], [20, 30]],
+        "per_day": 3,
+        "publish_slots_central": [[8, 0], [13, 0], [18, 0]],
         "slots_owner": "config/channel_registry.json (read by scripts/run_sports.py)",
         "min_gap_hours": 2.5
       },
-      "target_count": 6,
+      "target_count": 3,
       "formats": {
         "sports_moment": {
           "state": "active",
-          "target": 6,
+          "target": 3,
+          "feed_ruled": "2026-12-14: Shorts-feed views went to ~0 from 12-09 with no strikes or claims. Cut to 3 a day, best cuts only (ship_min 80), for a week; back to 6 (slots 8:00/10:30/13:00/15:30/18:00/20:30) once feed views return. See memory baller-bro-feed-cutoff-1209.",
           "renderer": "scripts/run_sports.py",
           "authoring": "capture",
           "authoring_note": "Not authored as packages. scripts/run_sports.py finds the week's most upvoted sports video posts on Reddit, the brain picks the moments with people in them, the Twitch channel's editor cuts them, the showrunner judges them and the trending posted log claims them before upload. Nothing \u2014 the Routine, Phase A, ChatGPT \u2014 writes a package for this format.",
@@ -112,7 +113,7 @@
           },
           "quality": {
             "target": 82,
-            "ship_min": 75,
+            "ship_min": 80,
             "polish_rounds": 1,
             "polish_budget_min": 0,
             "note": "Operator 2026-12-05: 'This recent string of videos we posted are all kind of ass.' The judge was shipping 70-78 cuts it called a flat talking head. A cut it ships under target is repaired once more from its own notes and re-judged, keeping the better cut; one still under ship_min does not post (code adding a block, never removing one) and the afternoon run refills the slot."
