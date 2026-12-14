@@ -27344,14 +27344,27 @@
       "ts": "2026-12-14T03:29:58.775824+00:00"
     },
     "clip-20261214-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/LongProudBeefWOOP-UTRRY1HrSeSENWAe",
-      "story_key": null,
-      "streamer": "joe_bartolozzi",
+      "url": "https://youtube.com/shorts/8TT8FsM9UYs",
       "title": "Joe Joe_Bartolozzi New Car Gets Instantly Destroyed \ud83d\ude2d",
       "kind": "twitch_clip",
-      "ts": "2026-12-14T03:34:29.882268+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-14T03:34:41.064945+00:00",
+      "uploaded_at": "2026-12-14T03:34:41.064960+00:00",
+      "publish_at": "2026-12-15T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261214-joe-joe-bartolozzi-new-car-gets-instantly-destro-c85e1e35",
+        "tiktok": "queued for 2026-12-15T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/joe_bartolozzi/clip/LongProudBeefWOOP-UTRRY1HrSeSENWAe",
+      "streamer": "joe_bartolozzi",
+      "series": "fail",
+      "hook": "Joe's new car gets wrecked instantly \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2302,
+      "banger": 0.62
     }
   }
 }
