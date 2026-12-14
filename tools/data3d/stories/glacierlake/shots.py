@@ -1,0 +1,311 @@
+"""A hidden glacier lake floods Juneau every summer (Eos/AGU: the Mendenhall River crested at a record 16.65 feet on
+13 August 2025, beating 2024's 15.99; Suicide Basin, a bowl left by a retreating side glacier, fills with meltwater
+behind the Mendenhall Glacier's ice and drains out beneath it once the water lifts the ice; Alaska Beacon: the city's
+HESCO barrier levee held). Five built places, a planned size and move each: the glacier rim, where a slab of the ice
+wall calves into the turquoise lake below him (wide, crane up); a Juneau backyard where the river climbs a tall gauge
+past the 2023 and 2024 marks (medium, push); the bare rock bowl where meltwater pours off the ice and the lake rises
+round the rock he stands on (close, rack); the ice dam, where the water lifts the ice and bursts out under it at him
+(wide, dolly zoom); the riverbank, where he lowers a scanned barrier cube into the wall with an excavator as icebergs
+rush past the houses (medium, orbit)."""
+import math, random
+import bpy
+from mathutils import Vector
+import director as D
+import scene_kit as K, fx_kit as FX
+
+RAD = math.radians
+HOUSE = "2b90d4b8ffa64ace97c293b770d00e48"        # a scanned wooden house (models.json house 0)
+HESCO = "ab21217481094e9a84f989e71fd56a59"        # a scanned HESCO barrier cube
+DIGGER = "a805e66f565a412682ac8ce45ab9ac3e"       # a scanned excavator
+GLACIER = "5e85cea18e0d453d878ce089da4b0a92"      # a photogrammetry scan of a real glacier wall (Svalbard)
+SERACS = "933b3c2ee51c48bb958d06655d1ff8bd"       # a cluster of ice seracs
+
+
+def _mat(name, hexc, rough=0.5, metal=0.0, emit=0.0):
+    return bpy.data.materials.get(name) or K.mat(name, hexc, rough=rough, metal=metal, emit=emit)
+
+
+def _E(name, parent=None, loc=(0, 0, 0)):
+    o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location = loc
+    if parent: o.parent = parent
+    return o
+
+
+def _tree(o): return [o] + list(o.children_recursive)
+
+
+def _meshes(o): return [x for x in _tree(o) if x.type in ('MESH', 'FONT')]
+
+
+def _key(o, path, keys, s):
+    for t, v in keys:
+        setattr(o, path, v); o.keyframe_insert(path, frame=D._F(s.T(t)))
+
+
+def ice_mat():
+    """glacier ice: blue-white, streaked with grey rock dirt, veined deeper blue, bumped"""
+    m = bpy.data.materials.get("glacier ice")
+    if m: return m
+    m = K.mat("glacier ice", "#C9E0EC", rough=0.22)
+    nt = m.node_tree; N = nt.nodes; L = nt.links; b = N.get("Principled BSDF")
+    if b and "Subsurface Weight" in b.inputs:
+        b.inputs["Subsurface Weight"].default_value = 0.25
+        if "Subsurface Radius" in b.inputs: b.inputs["Subsurface Radius"].default_value = (0.3, 0.6, 1.0)
+    tc = N.new("ShaderNodeTexCoord")
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 8.0
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    wv = N.new("ShaderNodeTexNoise"); wv.inputs["Scale"].default_value = 0.35; wv.inputs["Detail"].default_value = 6.0
+    L.new(tc.outputs["Object"], wv.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); E = ramp.color_ramp.elements
+    E[0].position = 0.0; E[0].color = (*K.lin("#5F95B8"), 1)
+    E[1].position = 0.55; E[1].color = (*K.lin("#CFE6F2"), 1)
+    e2 = E.new(0.85); e2.color = (*K.lin("#F0F6F9"), 1)
+    L.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    dr = N.new("ShaderNodeValToRGB"); D2 = dr.color_ramp.elements
+    D2[0].position = 0.62; D2[0].color = (0, 0, 0, 1); D2[1].position = 0.72; D2[1].color = (0.7, 0.7, 0.7, 1)
+    L.new(wv.outputs["Fac"], dr.inputs["Fac"])
+    mix = N.new("ShaderNodeMix"); mix.data_type = 'RGBA'
+    L.new(dr.outputs["Color"], mix.inputs[0]); L.new(ramp.outputs["Color"], mix.inputs[6]); mix.inputs[7].default_value = (*K.lin("#7C7670"), 1)
+    L.new(mix.outputs[2], b.inputs["Base Color"])
+    bm = N.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.6; bm.inputs["Distance"].default_value = 0.08
+    L.new(nz.outputs["Fac"], bm.inputs["Height"]); L.new(bm.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def berg(name, loc, r, rnd, squash=0.7):
+    """a floating chunk of glacier ice: angular, flat-faced, dirt-streaked"""
+    return FX.block(name, loc, r, ice_mat(), rnd, squash=squash)
+
+
+def ice_wall(name, x0, x1, y, h, seed=0, depth=6.0):
+    """the face of the Mendenhall Glacier: a ragged cliff of ice, seracs standing out of it"""
+    rnd = random.Random(seed); out = []
+    x = x0
+    while x < x1:
+        w = rnd.uniform(1.2, 2.6); hh = h * rnd.uniform(0.75, 1.1)
+        o = K.box(name, (x + w / 2, y + rnd.uniform(-0.4, 0.5) + depth / 2, hh / 2 - 0.4), (w, depth, hh), ice_mat(), bev=0.25)
+        o.rotation_euler = (rnd.uniform(-0.05, 0.05), rnd.uniform(-0.06, 0.06), rnd.uniform(-0.08, 0.08)); out.append(o)
+        x += w * 0.85
+    return out
+
+
+def ice_cliff(name, x0, x1, y, h, seed=0, z0=-1.0, step=0.18):
+    """the face of the Mendenhall Glacier: one continuous cliff of ice, its face carved into tall seracs and grooves,
+    its top edge ragged, standing at y and facing the lens (a heightfield turned upright)"""
+    def d(x, v):
+        col = abs(math.sin(x * 1.1 + 1.4 * FX.fbm(x * 0.2, v * 0.05, seed))) ** 0.6
+        return 0.9 * col + 0.7 * FX.fbm(x * 0.5, v * 0.5, seed + 3) + 0.25 * FX.fbm(x * 2.0, v * 1.6, seed + 7)
+    top = lambda x: h * (0.86 + 0.14 * FX.fbm(x * 0.35, 0.0, seed + 11))
+    o = FX.grid(name, x0, x1, 0.0, h, lambda x, v: d(x, v) if v < top(x) else d(x, v) + (v - top(x)) * 3.0, ice_mat(), step=step)
+    o.rotation_euler = (RAD(90), 0, 0); o.location = (0, y, z0)
+    return o
+
+
+def lake(area, z, name="glacier lake", col="#3E9DA8"):
+    """milky turquoise glacier meltwater"""
+    return FX.water(area=area, z=z, col=col, wave=0.12, rough=0.05, name=name)["water"]
+
+
+def gauge(name, p, top=2.2):
+    """a river staff gauge: a white board on a steel post, black foot marks, red high-water tags"""
+    root = _E(name, loc=tuple(p))
+    steel = _mat("gauge steel", "#8A9096", rough=0.4, metal=0.8)
+    K.box(name + " post", (p.x, p.y + 0.04, top / 2 - 0.3), (0.06, 0.06, top + 0.6), steel, bev=0.004, parent=root)
+    K.box(name + " board", (p.x, p.y, top / 2), (0.16, 0.02, top), _mat("gauge white", "#F2F2EC", rough=0.5), bev=0.002, parent=root)
+    blk = _mat("gauge black", "#151515", rough=0.5)
+    for k in range(int(top / 0.1) + 1):
+        z = k * 0.1; wide = k % 5 == 0
+        K.box(name + " mark", (p.x - (0.0 if wide else 0.03), p.y - 0.012, z), (0.1 if wide else 0.05, 0.004, 0.012), blk, bev=0.0, parent=root)
+    return root
+
+
+def shot1():
+    """FEELING: dread. TECHNIQUE: WIDE (Data about 0.14 of the frame) on the glacier rim at noon, the turquoise lake
+    full of icebergs under the ice wall; the lens cranes up and over him to show how much water the ice is holding.
+    Blocking: Data on a rock ledge, the lake below and beyond him, the ragged blue ice cliff across it. Performance: a
+    tower of the ice wall breaks off and crashes into the lake; the wave rolls the icebergs; he turns to it, alarmed,
+    then to us. The cut: the lake's water to the river's water in shot 2."""
+    s = D.Shot(globals(), "glacier_rim_ice_lake_icebergs")
+    s.sky("noon", sun_az=-40, strength=1.0)
+    s.hero(u=0.32, height=0.14, face_v=0.3, cam_h=0.9, yaw=-20)
+    drop = lambda x, y: -max(0.0, y - 0.9) * 1.2 + 0.08 * math.sin(x * 0.7)
+    s.ground("rock", area=(-30, 30, -6, 2.2), zfn=drop, relief=0.12, name="rim rock")
+    lk = lake((-40, 40, 2.0, 40), -1.2)
+    wall = [ice_cliff("ice wall", -40, 40, 15.0, 8.0, seed=3, z0=-1.6)]
+    s.real(SERACS, at=(-6.0, 12.0, -1.3), yaw=30, height=1.6, name="berg field")
+    s.ground("snow", area=(-60, 60, 19.0, 70), zfn=lambda x, y: 6.0 + (y - 19) * 0.25 + 0.8 * FX.fbm(x * 0.1, y * 0.1, 2), step=1.0, name="glacier top")
+    s.ground("mountain", area=(-70, -18, 4, 70), zfn=lambda x, y: (-18 - x) * 0.6 + 1.5 * FX.fbm(x * 0.08, y * 0.08, 5), step=1.0, name="valley wall")
+    rnd = random.Random(11); bergs = []
+    for k in range(16):
+        q = Vector((rnd.uniform(-12, 12), rnd.uniform(4.5, 12.0), -1.2))
+        bergs.append(berg(f"berg {k}", (q.x, q.y, q.z + 0.05), rnd.uniform(0.25, 0.8), rnd))
+    tower = K.box("calving tower", (2.6, 13.4, 3.2), (2.4, 2.0, 8.4), ice_mat(), bev=0.3)
+    s.move(tower, [(0.0, (2.6, 13.4, 3.2), (0, 0, 0)), (0.3, (2.6, 13.4, 3.2), (0, 0, 0)), (0.42, (2.6, 12.6, 2.2), (-18, 0, 4)),
+                   (0.62, (2.6, 10.6, -2.4), (-70, 0, 10)), (1.0, (2.6, 10.3, -3.4), (-84, 0, 12))], by="slide")
+    for k, b in enumerate(bergs[:8]):                           # the wave rolls the near bergs toward him
+        p0 = Vector(b.location)
+        s.move(b, [(0.0, tuple(p0), (0, 0, 0)), (0.5, tuple(p0), (0, 0, 0)), (0.75, tuple(p0 + Vector((0, -0.6, 0.15))), (6, 4, k * 7)),
+                   (1.0, tuple(p0 + Vector((0, -0.9, 0.0))), (2, 1, k * 9))], by="water")
+    s.debris(Vector((2.6, 11.0, -1.0)), 60, 0.58, _mat("spray white", "#F4F8FA", rough=0.2), speed=3.5, size=(0.05, 0.14), seed=3, spread=2.6, up=2.2, ground_z=-1.2)
+    s.debris(Vector((2.6, 12.4, 3.0)), 30, 0.42, ice_mat(), speed=1.0, size=(0.08, 0.25), seed=4, spread=1.2, up=0.4, ground_z=-1.2)
+    s.shake(0.58, amp=0.02, dur=0.6)
+    s.act([(0.36, "turn", 40, 1.3)])
+    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.34, "look", tower, 0.8), (0.42, "face", "alarmed"), (0.85, "look", "lens", 0.8)])
+    s.touch = ("berg:glacier lake", "berg:berg", "ice wall:glacier lake", "ice wall:ice wall", "ice wall:glacier top", "calving tower:ice wall",
+               "calving tower:glacier lake", "rim rock:glacier lake", "valley wall:glacier lake", "valley wall:ice wall", "valley wall:glacier top", "calving tower:berg")
+    s.happens("on the glacier rim a tower of the blue ice wall breaks off and crashes into the turquoise lake below him; the wave rolls the icebergs",
+              [tower] + bergs[:8], 0.3, 0.75, moves=[tower] + bergs[:8])
+    s.crane(0.2, 1.0, 0.7, look=Vector((0.8, 7.0, 0.6)), k=0.0)
+    return s.done()
+
+
+def shot2():
+    """FEELING: danger. TECHNIQUE: MEDIUM (about 0.3), a dusk backyard on the river in Juneau; a slow push past him to
+    the gauge as the water climbs it. Blocking: Data at the gauge post at the water's edge, a wooden house behind,
+    spruces, the brown river rushing past with ice in it. Performance: the river climbs the gauge past the 2023 and
+    2024 red tags; he slaps a new red tag on above them; the water laps over the lawn edge; he looks to us."""
+    s = D.Shot(globals(), "riverside_backyard_flood_gauge")
+    s.sky("dusk", sun_az=160, strength=0.8)
+    s.hero(u=0.38, height=0.3, face_v=0.5, cam_h=0.45, yaw=25)
+    s.ground("lawn", area=(-30, 30, -6, 30), zfn=lambda x, y: -0.35 * max(0.0, min(1.0, (x - 0.9) / 0.6)) + 0.03 * math.sin(y), relief=0.04, name="back lawn")
+    riv = lake((1.2, 40, -10, 40), -0.32, name="mendenhall river", col="#6E7A6E")
+    _key(riv, "location", [(0.0, Vector((0, 0, 0))), (0.2, Vector((0, 0, 0))), (0.8, Vector((0, 0, 0.5))), (1.0, Vector((0, 0, 0.55)))], s)
+    gp = s.hand_point("R", (0.45, 0.85, -0.1), 0.5)
+    g = gauge("river gauge", Vector((gp.x + 0.05, gp.y + 0.05, -0.4)), top=1.0)
+    tag_m = _mat("tag red", "#C8281E", rough=0.45)
+    for k, z in enumerate((0.02, 0.1)):
+        K.box(f"old tag {2023 + k}", (gp.x + 0.05, gp.y + 0.035, z), (0.12, 0.006, 0.03), tag_m, bev=0.002)
+    tag = K.box("new tag", (gp.x + 0.05, gp.y + 0.034, gp.z), (0.12, 0.006, 0.03), tag_m, bev=0.002)
+    s.real(HOUSE, at=(-2.6, 4.2, 0.0), yaw=200, height=4.0, name="river house")
+    s.real(HOUSE, at=(-7.5, 7.0, 0.0), yaw=170, height=4.2, name="river house 2")
+    ice_cliff("far glacier", -10, 50, 42.0, 9.0, seed=5, z0=-1.0, step=0.5)
+    for k, x in enumerate((-12, -9, 8, 11, 15)):
+        s.real("spruce", at=(x, 20.0 + 3 * (k % 2), -0.5), height=8.0 + k % 3, name=f"far spruce {k}", pick=k % 2)
+    for k, (x, y) in enumerate(((-4.8, 7.5), (3.2, 9.0), (6.5, 7.8), (-6.5, 4.0))):
+        s.real("spruce", at=(x, y, 0.0 if x < 1 else -0.3), height=6.0 + k, name=f"yard spruce {k}", pick=k % 2)
+    rnd = random.Random(21); bergs = []
+    for k in range(7):
+        y0 = rnd.uniform(-6, 2); x0 = rnd.uniform(2.0, 6.0)
+        b = berg(f"river ice {k}", (x0, y0, -0.3), rnd.uniform(0.12, 0.3), rnd)
+        s.move(b, [(0.0, (x0, y0, -0.3), (0, 0, 0)), (0.2, (x0, y0 + 1.2, -0.3), (0, 0, 20)), (0.8, (x0, y0 + 5.0, 0.0), (0, 0, 90)), (1.0, (x0, y0 + 6.2, 0.03), (0, 0, 110))], by="water")
+        bergs.append(b)
+    s.press(tag, [0.62], side="R", depth=0.004, lift=0.08, dur=0.08, back=0.8, lead=1.1)
+    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.3, "look", g, 0.8), (0.55, "face", "determined"), (0.82, "look", "lens", 0.8), (0.84, "face", "alarmed")])
+    s.touch = ("back lawn:mendenhall river", "river gauge:mendenhall river", "river gauge:back lawn", "old tag:river gauge", "new tag:river gauge",
+               "river ice:mendenhall river", "river ice:river ice", "river house:back lawn", "yard spruce:back lawn", "yard spruce:mendenhall river")
+    s.happens("in a Juneau backyard at dusk the brown river with ice in it climbs a tall gauge past the 2023 and 2024 red tags, and he slaps a new red tag on above them",
+              [riv] + bergs, 0.2, 0.8, moves=[riv] + bergs)
+    s.push(0.1, 1.0, s.at(0.5, 1.2, 0.3), k=0.25, look=Vector((gp.x, gp.y, 0.15)))
+    return s.done()
+
+
+def shot3():
+    """FEELING: mystery. TECHNIQUE: CLOSE (about 0.46) in the bare grey rock bowl under the ice; a rack from him to the
+    meltwater pouring off the ice into the bowl. Blocking: Data on a boulder in the bowl, the ice wall standing over
+    one side, meltwater falling off its lip in a white stream. Performance: the stream thickens and the water in the
+    bowl rises round his boulder; he looks down at it, then up at the ice, then to us."""
+    s = D.Shot(globals(), "bare_rock_basin_meltwater")
+    s.sky("day", sun_az=60, strength=1.1)
+    s.hero(u=0.42, height=0.46, face_v=0.45, cam_h=0.75, yaw=-28)
+    bowl = lambda x, y: 0.0 if (x * x + (y - 1.0) ** 2) < 2.0 else 0.25 * ((x * x + (y - 1.0) ** 2) ** 0.5 - 1.41) ** 1.3
+    s.ground("scree", area=(-30, 30, -6, 40), zfn=lambda x, y: -0.6 + bowl(x, y) * 2.0 + 0.1 * FX.fbm(x * 0.5, y * 0.5, 7), relief=0.1, name="basin rock")
+    FX.block("standing boulder", (0, 0, -0.3), 0.45, _mat("boulder grey", "#77736E", rough=0.85), random.Random(3), squash=0.7)
+    pool = lake((-12, 12, -4, 14), -0.58, name="basin meltwater")
+    _key(pool, "location", [(0.0, Vector((0, 0, 0))), (0.2, Vector((0, 0, 0))), (0.85, Vector((0, 0, 0.5))), (1.0, Vector((0, 0, 0.52)))], s)
+    wall = [ice_cliff("basin ice", -8, 10, 2.6, 4.6, seed=8, z0=-0.7)]
+    lip = Vector((0.9, 2.0, 1.5))
+    wm = _mat("meltwater stream", "#D8EEF2", rough=0.05)
+    for k in range(14):
+        s.debris(lip, 70 + 6 * k, 0.05 + 0.065 * k, wm, speed=0.6, size=(0.04, 0.09), seed=60 + k, spread=0.18, up=0.05, ground_z=-0.6)
+    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.28, "look", pool, 0.9), (0.5, "look", lip, 0.9), (0.62, "face", "alarmed"), (0.85, "look", "lens", 0.8)])
+    s.touch = ("basin rock:basin meltwater", "standing boulder:basin meltwater", "standing boulder:basin rock", "basin ice:basin rock", "basin ice:basin meltwater", "basin ice:basin ice",
+               "meltwater stream:basin ice", "meltwater stream:basin meltwater", "meltwater stream:basin rock")
+    s.happens("in a bare rock bowl under the ice, meltwater pours off the ice wall and the lake rises round the boulder he stands on", [pool], 0.2, 0.85, moves=[pool])
+    s.rack(0.4, 0.6, lip)
+    return s.done()
+
+
+def shot4():
+    """FEELING: danger (the cold open). TECHNIQUE: WIDE (about 0.2) at the foot of the ice dam; a dolly zoom as it
+    goes. Blocking: Data on the shore rocks at the dam's foot, the lake behind the ice above him. Performance: the ice
+    dam lifts, tips, and a torrent bursts out from under it straight at him; spray hits him; he throws up his arms,
+    then looks to us."""
+    s = D.Shot(globals(), "ice_dam_lifting_burst")
+    s.sky("day", sun_az=-120, strength=1.1)
+    s.hero(u=0.5, height=0.2, face_v=0.36, cam_h=1.0, yaw=5)
+    s.ground("shore", area=(-30, 30, -6, 5.2), zfn=lambda x, y: 0.04 * FX.fbm(x * 0.6, y * 0.6, 3) - max(0.0, y - 3.0) * 0.1, relief=0.08, name="dam shore")
+    dam = _E("ice dam", loc=(0.0, 4.0, 0.0))
+    parts = [ice_cliff("dam ice", -30, 30, 5.0, 4.5, seed=13, z0=-0.6)]
+    for o in parts:
+        mw = o.matrix_world.copy(); o.parent = dam; o.matrix_world = mw
+    s.move(dam, [(0.0, (0.0, 4.0, 0.0), (0, 0, 0)), (0.28, (0.0, 4.0, 0.0), (0, 0, 0)), (0.45, (0.0, 4.1, 0.7), (-4, 1, 0)), (1.0, (0.0, 4.2, 1.1), (-6, 1.5, 0))], by="water")
+    gush = _mat("burst water", "#E6F3F5", rough=0.05)
+    for k in range(22):
+        s.debris(Vector((rnd_x(k), 4.6, 0.3)), 110, 0.34 + 0.028 * k, gush, speed=5.0, size=(0.07, 0.2), seed=80 + k, spread=0.7, up=0.45, ground_z=0.0)
+    flood = lake((-30, 30, -6, 6.5), -0.2, name="burst flood", col="#7FB3BA")
+    _key(flood, "location", [(0.0, Vector((0, 0, 0))), (0.45, Vector((0, 0, 0))), (1.0, Vector((0, 0, 0.16)))], s)
+    rnd = random.Random(31); bergs = []
+    for k in range(6):
+        x0 = rnd.uniform(-4, 4)
+        b = berg(f"burst ice {k}", (x0, 4.6, 0.25), rnd.uniform(0.2, 0.45), rnd)
+        s.move(b, [(0.0, (x0, 4.6, 0.25), (0, 0, 0)), (0.4 + 0.03 * k, (x0, 4.6, 0.25), (0, 0, 0)), (0.75 + 0.03 * k, (x0 * 1.4, 2.2, 0.2), (40, 20, 60)),
+                   (1.0, (x0 * 1.6, 1.8, 0.0), (60, 30, 80))], by="water")
+        bergs.append(b)
+    s.shake(0.36, amp=0.03, dur=0.8)
+    s.act([(0.02, "look", "lens"), (0.04, "face", "worried"), (0.3, "look", dam, 0.6), (0.4, "face", "alarmed"), (0.82, "look", "lens", 0.8)])
+    s.touch = ("dam ice:dam ice", "dam ice:dam shore", "dam ice:dam top", "dam ice:burst flood", "burst ice:dam shore", "burst ice:burst flood", "burst ice:burst ice",
+               "burst water:burst water", "burst water:dam shore", "burst water:dam ice", "dam shore:burst flood", "dam top:burst flood", "burst ice:dam ice")
+    s.happens("the ice dam lifts and tips, and a torrent of water and ice bursts out from under it straight at him", [dam] + parts + bergs, 0.28, 0.8, moves=parts + bergs)
+    s.dolly_zoom(0.3, 0.9, k=0.4)
+    return s.done()
+
+
+def rnd_x(k):
+    return ((k * 7) % 11 - 5) * 0.7
+
+
+def shot5():
+    """FEELING: resolve. TECHNIQUE: MEDIUM (about 0.36) on the riverbank under an overcast sky; a slow orbit round him.
+    Blocking: Data at the excavator's control box beside the line of grey barrier cubes, one gap in it, wooden houses
+    behind the wall, the river with ice rushing past on the other side. Performance: he pulls the lever down; the
+    barrier cube hanging from the excavator's bucket lowers into the gap; ice rushes past the wall; he turns to us."""
+    s = D.Shot(globals(), "riverbank_sandbag_wall_houses")
+    s.sky("overcast", sun_az=-80, strength=1.0)
+    s.hero(u=0.35, height=0.36, face_v=0.42, cam_h=0.7, yaw=-30)
+    s.ground("shore", area=(-30, 30, -6, 40), zfn=lambda x, y: 0.02 * math.sin(x * 0.5 + y), relief=0.05, name="bank gravel")
+    ice_cliff("far glacier", -40, 40, 34.0, 8.0, seed=21, z0=-1.0, step=0.5)
+    for k, x in enumerate((-9, -4, 3, 8, 13)):
+        s.real("spruce", at=(x, 16.0 + (k % 2) * 3, 0.0), height=7.0 + k % 3, name=f"far spruce {k}", pick=k % 2)
+    riv = lake((-40, 40, 3.6, 40), -0.25, name="flood river", col="#6A7766")
+    _key(riv, "location", [(0.0, Vector((0, 0, 0))), (1.0, Vector((0, 0, 0.15)))], s)
+    cubes = []
+    for k in range(-4, 6):
+        if k == 1: continue
+        cubes.append(s.real(HESCO, at=(k * 0.95, 3.1, 0.0), yaw=0, name=f"barrier {k}"))
+    hang = s.real(HESCO, at=(0.95, 3.1, 1.6), yaw=8, name="hanging barrier")
+    s.move(hang, [(0.0, (0.95, 3.1, 1.6), (0, 0, 8)), (0.3, (0.95, 3.1, 1.6), (0, 0, 8)), (0.8, (0.95, 3.1, 0.02), (0, 0, 0)), (1.0, (0.95, 3.1, 0.0), (0, 0, 0))], by="machine")
+    dig = s.real(DIGGER, at=(2.9, 4.6, 0.0), yaw=160, name="excavator")
+    for k, (x, y, yaw) in enumerate(((-4.6, 1.0, 100), (-6.4, -2.8, 80))):
+        s.real(HOUSE, at=(x, y, 0.0), yaw=yaw, height=4.0, name=f"wall house {k}")
+    s.tether("lift chain", _E("chain top", loc=(0.95, 3.1, 3.6)), hang, r=0.02, sag=0.0, b_at=(0, 0, 0.75))
+    rnd = random.Random(41); bergs = []
+    for k in range(8):
+        x0 = rnd.uniform(-14, 0); y0 = rnd.uniform(5.0, 9.0)
+        b = berg(f"flood ice {k}", (x0, y0, -0.2), rnd.uniform(0.2, 0.5), rnd)
+        s.move(b, [(0.0, (x0, y0, -0.2), (0, 0, 0)), (1.0, (x0 + 9.0, y0 + 0.5, -0.1), (0, 0, 70))], by="water")
+        bergs.append(b)
+    lv = s.hand_point("R", (0.5, 0.75, -0.15), 0.4)
+    K.box("control post", (lv.x, lv.y + 0.03, (lv.z - 0.06) / 2), (0.05, 0.05, lv.z - 0.06), _mat("post yellow", "#D9A421", rough=0.5), bev=0.005)
+    K.box("control head", (lv.x, lv.y + 0.03, lv.z - 0.04), (0.1, 0.08, 0.05), _mat("post yellow", "#D9A421", rough=0.5), bev=0.008)
+    btn = K.cyl("lower button", (lv.x, lv.y, lv.z), 0.026, 0.02, _mat("button red", "#C8281E", rough=0.35), v=24)
+    s.press(btn, [0.3], side="R", depth=0.008, lift=0.09, dur=0.07, back=0.9, lead=1.1)
+    s.act([(0.02, "look", "lens"), (0.04, "face", "determined"), (0.22, "look", btn, 0.8), (0.4, "look", hang, 0.9), (0.62, "face", "happy"), (0.8, "look", "lens", 0.8), (0.82, "face", "wry")])
+    s.touch = ("barrier:bank gravel", "barrier:barrier", "hanging barrier:barrier", "hanging barrier:bank gravel", "barrier:flood river", "flood ice:flood river", "flood ice:flood ice",
+               "excavator:bank gravel", "wall house:bank gravel", "lift chain:hanging barrier", "control post:bank gravel", "control head:control post", "lower button:control head", "bank gravel:flood river")
+    s.happens("on the riverbank he presses the red button and a giant grey barrier cube lowers into the gap in the wall while ice rushes past on the flooded river",
+              [hang] + bergs, 0.3, 0.8, moves=[hang] + bergs)
+    s.orbit(0.1, 1.0, 26)
+    return s.done()
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
