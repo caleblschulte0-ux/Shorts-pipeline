@@ -363,6 +363,7 @@ def shot4():
     s.move(top, [(0.0, (0, 0, 0), None), (0.58, (0, 0, 0), None), (0.75, (0.25, 0, 0.0), None), (1.0, (0.45, 0, 0.0), None)], by="slide")
     # his watering can, tipped over the crack at the high end
     can = s.real("watering_can", at=(0, 0, 0), height=0.2, name="watering can")
+    s.act([(0.56, "turn", 50, 1.4)])                                  # the hill moves and he turns to watch it go
     s.handle(can, [(0.0, (0.5, 0.7, 0.2)), (0.15, (0.7, 0.9, 0.55)), (0.42, (0.7, 0.9, 0.55)), (0.55, (0.5, 0.7, 0.2)), (1.0, (0.5, 0.7, 0.2))],
              side="R", back=None, both=False)
     can.rotation_mode = 'XYZ'
@@ -399,11 +400,17 @@ def shot5():
     palm(s, "bluff palm", (-3.2, 5.0, 0.0), 4.6, seed=8); palm(s, "bluff palm 2", (3.8, 6.2, 0.0), 3.8, seed=9)
     steel = _mat("well steel", "#7C8288", rough=0.35, metal=0.85); green = _mat("pump green", "#3C6E4A", rough=0.45, metal=0.3)
     # the control box on its post at his right hand: a big green button and a dial
-    hp = s.hand_point("R", (0.7, 0.9, 0.0), 0.0)
-    box_c = Vector((hp.x + 0.03, hp.y + 0.12, hp.z - 0.06))
+    s.act([(0.04, "turn", 52, 1.5)])                                  # he steps round to the well
+    hp = s.hand_point("R", (0.5, 0.72, -0.2), 0.4)
+    rtv = s.hand_point("R", (0.5, 1.0, -0.2), 0.4) - hp; rtv.z = 0; rtv.normalize()   # out, away from his side
+    box_c = hp + rtv * 0.24 + Vector((0, 0, -0.14))   # the dial box, out beyond the button
     K.box("control post", (box_c.x, box_c.y + 0.02, box_c.z / 2), (0.04, 0.04, box_c.z), steel, bev=0.004)
     K.box("control box", tuple(box_c), (0.24, 0.12, 0.18), _mat("control grey", "#B9BDBF", rough=0.5, metal=0.4), bev=0.01)
-    btn = K.cyl("start button", (hp.x, hp.y + 0.02, box_c.z + 0.085), 0.03, 0.02, _mat("button green", "#2BB24C", rough=0.35), v=24)
+    hq = hp + rtv * 0.012
+    K.box("button housing", (hq.x, hq.y, hp.z - 0.055), (0.05, 0.05, 0.05), _mat("control grey", "#B9BDBF", rough=0.5, metal=0.4), bev=0.006)
+    K.cyl("button stem", (hq.x, hq.y, (hp.z - 0.09) / 2), 0.012, hp.z - 0.09, steel, v=12)
+    K.cyl("button stalk", (hp.x, hp.y, hp.z - 0.02), 0.01, 0.03, steel, v=12)
+    btn = K.cyl("start button", (hp.x, hp.y, hp.z), 0.028, 0.022, _mat("button green", "#2BB24C", rough=0.35), v=24)
     face = K.cyl("pump dial", (box_c.x + 0.05, box_c.y - 0.062, box_c.z + 0.02), 0.052, 0.006, _mat("dial face", "#F2F0E8", rough=0.4), rot=(RAD(90), 0, 0), v=32)
     red = K.box("dial red", (box_c.x + 0.025, box_c.y - 0.066, box_c.z + 0.035), (0.03, 0.002, 0.012), _mat("dial red", "#D23A2A", rough=0.4), bev=0.0)
     gre = K.box("dial green", (box_c.x + 0.075, box_c.y - 0.066, box_c.z + 0.035), (0.03, 0.002, 0.012), _mat("dial green", "#36A852", rough=0.4), bev=0.0)
@@ -436,14 +443,14 @@ def shot5():
     mouth = B
     for k in range(5):
         s.debris(B + fw * 0.5, 30, 0.44 + 0.1 * k, wm, speed=1.0, size=(0.02, 0.05), seed=40 + k, spread=0.35, up=0.2, ground_z=-6.0)
-    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.9, h=1.4, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=3.0, seed=3.0, name="gush spray", col=(0.9, 0.93, 0.96))
+    FX.steam(base=tuple(B + fw * 0.8 + Vector((0, 0, -0.6))), w=0.9, h=1.4, keys=[(0.0, 0.0), (s.T(0.42), 0.0), (s.T(0.5), 1.0), (s.T(1.0), 1.0)], lean=(0.1, 0.2), dens=3.0, seed=3.0, name="gush steam", col=(0.9, 0.93, 0.96))
     s.shake(0.42, amp=0.012, dur=0.5)
     _key(motor, "location", [(t, Vector((wx + (0.004 if k % 2 else -0.004) * (t > 0.42), wy, 0.5))) for k, t in enumerate([0.0, 0.42] + [0.44 + 0.02 * j for j in range(25)])], s)
     # the crack at his feet: it widens, then stops when the water comes out
-    s.press(btn, [0.4], side="R")
-    s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.46, "look", mouth, 0.9), (0.5, "happy", None, 1.2), (0.66, "look", needle, 0.8),
+    s.press(btn, [0.4, 0.86], side="R", depth=0.008, lift=0.1, lead=0.75, back=1.1)   # and a second slap to be sure
+    s.act([(0.02, "look", btn), (0.04, "face", "determined"), (0.46, "look", mouth, 0.9), (0.5, "face", "happy"), (0.66, "look", needle, 0.8),
            (0.8, "look", "lens"), (0.84, "face", "wry")])
-    s.touch = ("bluff top:pacific", "hill house:bluff top", "bluff palm:bluff top", "control post:bluff top", "control post:control box", "start button:control box", "pump dial:control box", "dial red:control box", "dial green:control box", "dial red:pump dial", "dial green:pump dial", "dial needle:pump dial", "well casing:bluff top", "pump motor:well casing", "pump cap:pump motor", "discharge pipe:well casing", "discharge pipe:pump motor", "pipe saddle:bluff top", "pipe saddle:discharge pipe", "gush water:gush water", "gush water:discharge pipe", "gush water:bluff top", "gush water:pacific")
+    s.touch = ("bluff top:pacific", "hill house:bluff top", "bluff palm:bluff top", "control post:bluff top", "control post:control box", "start button:button stalk", "button stalk:button housing", "button housing:button stem", "button stem:bluff top", "pump dial:control box", "dial red:control box", "dial green:control box", "dial red:pump dial", "dial green:pump dial", "dial needle:pump dial", "well casing:bluff top", "pump motor:well casing", "pump cap:pump motor", "discharge pipe:well casing", "discharge pipe:pump motor", "pipe saddle:bluff top", "pipe saddle:discharge pipe", "gush water:gush water", "gush water:discharge pipe", "gush water:bluff top", "gush water:pacific")
     s.happens("on a bluff top at sunset he slaps the green button on a well's control box; the pump shudders, water gushes out of the "
               "pipe over the cliff, the dial's needle swings from red to green, and the water drains out of the hill",
               [motor, needle] + _meshes(needle), 0.4, 0.75, moves=[motor] + _meshes(needle))
