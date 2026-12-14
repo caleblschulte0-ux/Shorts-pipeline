@@ -442,8 +442,11 @@ def shot4():
         o = K.box(name, (c.x, c.y, c.z), (W, 1.2, z1 - z0), m, bev=0.02); o.rotation_euler = (0, 0, yc); return o
     slab("mineral soil", -0.2, 0.15, FX.ph_mat("rocky_trail", scale=1.0, tint="#6A5A48", name="mineral soil", bump=1.2))
     slab("peat deep", 0.15, 0.55, dark)
-    slab("peat", 0.55, 0.95, FX.ph_mat("moss_01", scale=0.5, tint="#8A7448", name="rotten moss", bump=1.6))
-    slab("moss mat", 0.95, 1.08, FX.ph_mat("moss_01", scale=0.5, tint="#8C8050", name="dry moss top", bump=1.6))
+    slab("peat", 0.55, 0.95, FX.ph_mat("forrest_ground_01", scale=0.6, tint="#B08A60", name="rotten moss", bump=1.6))
+    slab("moss mat", 0.95, 1.08, FX.ph_mat("forrest_ground_01", scale=0.4, tint="#A89A60", name="dry moss top", bump=1.6))
+    fill = bpy.data.lights.new("wall fill", 'AREA'); fill.energy = 120.0; fill.size = 3.0; fill.color = (0.85, 0.9, 1.0)
+    fo = bpy.data.objects.new("wall fill", fill); bpy.context.collection.objects.link(fo)   # soft sky bounce on the cut face, which faces away from the sun
+    fo.location = tuple(F(x0 + 1.5, 1.2, 2.5)); fo.rotation_euler = (nw * -1.0).to_track_quat('-Z', 'Y').to_euler()
     snow = slab("snowpack", 1.08, 1.62, snow_mat())
     rs = random.Random(31)
     for k in range(14):                                        # the snow's top is drifted and lumpy, not a cut block
