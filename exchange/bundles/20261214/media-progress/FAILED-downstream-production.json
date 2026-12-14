@@ -1,0 +1,115 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261214",
+  "recorded_at": "2026-12-14T12:24:00Z",
+  "day_closed": false,
+  "retryable": true,
+  "frozen_contract": {
+    "bundle_sha256": "a7aa1dc74890339dbc8b6de282ba5b58c6fe5c34dad39e1c8b9c11071c7b686b",
+    "registry_revision": 11,
+    "channels": {
+      "trending": {
+        "format": "sports_moment",
+        "required": 6,
+        "verified_posted": 6,
+        "pending": 0
+      },
+      "third": {
+        "format": "clip",
+        "required": 6,
+        "verified_posted": 5,
+        "pending": 1
+      },
+      "explainer": {
+        "format": "data_story",
+        "required": 0,
+        "verified_posted": 0,
+        "pending": 0,
+        "state": "disabled"
+      },
+      "curiosity": {
+        "required": 0,
+        "verified_posted": 0,
+        "pending": 0,
+        "state": "disabled"
+      }
+    }
+  },
+  "failed_step": "Third Channel registered worker has not completed Render + upload; clip-20261214-4 has no accepted YouTube Shorts URL.",
+  "attempts": [
+    {
+      "workflow": "Third Channel (Proof Mode)",
+      "run_id": 49277914521,
+      "status": "in_progress",
+      "active_step": "Render + upload",
+      "started_at": "2026-12-14T11:40:40Z",
+      "observed_at": "2026-12-14T12:24:00Z",
+      "verified_posted": 5
+    },
+    {
+      "workflow": "Sports moments (Baller Bro)",
+      "run_id": 49266235168,
+      "status": "in_progress",
+      "active_step": "Make, judge and post the sports moments",
+      "started_at": "2026-12-14T10:33:51Z",
+      "observed_at": "2026-12-14T12:24:00Z",
+      "verified_posted": 6,
+      "note": "Output requirement is satisfied despite the run remaining active."
+    },
+    {
+      "workflow": "Exchange Phase B (consume ChatGPT, self-fill, ready to render)",
+      "run_id": 49284119533,
+      "status": "completed",
+      "conclusion": "success",
+      "explainer_rewrites_applied": 7,
+      "explainer_rewrites_rejected": 0
+    },
+    {
+      "workflow": "Claim mailbox verdicts (judge of last resort)",
+      "run_id": 49284020858,
+      "status": "pending",
+      "note": "Nine rewrite answer files are committed and read back; the available runners remain occupied by production jobs."
+    }
+  ],
+  "mailbox": {
+    "reviews": {
+      "index_open": 0,
+      "answered_this_run": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "index_open_keys": 56,
+      "answered_this_run": 0,
+      "skipped_as_settled": 56,
+      "note": "Every indexed key already exists in its authorized answer file; both answer files were read back with no missing keys."
+    },
+    "rewrites": {
+      "index_open": 87,
+      "answered_this_run": 9,
+      "skipped_due_round_cap_or_older_backlog": 78,
+      "second_round_new_requests": 0,
+      "note": "The second round reused the nine just-verified answers; the claim workflow is pending."
+    }
+  },
+  "remaining_shortfall": [
+    "Third clip-20261214-4 has no accepted upload URL."
+  ],
+  "commits": {
+    "started": "17e10ea3c820793f71ea358d1b9657e58e902e35",
+    "response": "e1b6e72d8226d8935964bede1c83bf85b07cc83d",
+    "done": "dbc7e0eef051e18443354f3f17a6c8b1e8805882",
+    "rewrite_answers": [
+      "47bbfecc1b5494fed0eb3a72588af2171ac7aa88",
+      "d50f3b08682e8ddd6d3d36d8efcc7f2f1ec5e9a8",
+      "40c60a80458b28ca05a51d2b16784b65f9023f95",
+      "4dbcde3a258f0efc001e20263ed87a2e7889effc",
+      "ec06644c94b88146e8ce28fcc10c3437e008a8df",
+      "cf889ce989b58688aeeb497fe28e779df6c768df",
+      "9bdcd38c7ec26715d3a5d9fff88fa834b99822b1",
+      "b152404435f5c284e4bd76121e4237dfb1649174",
+      "5f1ec11e1e346eb069fbf02d6dfcf8f3db84c66b"
+    ]
+  },
+  "transient_workers_enabled": true,
+  "note": "DONE and a successful Phase B handoff are not upload proof. The day remains open until the sixth Third upload has an accepted URL."
+}
