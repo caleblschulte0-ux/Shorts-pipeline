@@ -1043,8 +1043,45 @@ CAPTION_FRAMES = 3
 #: footage's own captions (a repost captions itself mid-frame).
 MIDDLE_BAND = (560, 520)        # (y, height) on the 1080x1920 picture
 
+#: OUR LINE IS NEVER ON A FACE (the judge, sports dry run 2026-12-15, of
+#: a Trent Williams press conference held at 79 and 78: "our text covers
+#: his eyes for most of the clip", "our top line sits across his eyes").
+#: Three things put it there:
+#:   * a face was counted under the line only from a third of the way down
+#:     its box and only when a quarter of it was covered, so a line across
+#:     the EYES of a head in the top of the frame measured as clear;
+#:   * a 2% "graphic that never moves" in the bottom third (a mic flag on
+#:     a locked-off shot) sent the line up onto the head, and so did a
+#:     judge's repair note, with no measurement at all;
+#:   * with a face in every zone it took the zone with the fewest FRAMES
+#:     of face (13/15 against 14/15: the top, across his eyes).
+#: A face box (Haar: brow to chin) counts from EYES_AT of the way down it
+#: (the top of the brow alone is a hairline, not a face covered)...
+EYES_AT = 0.1
+#: ...when the line's band reaches this share of the face's height past
+#: that: a fifth of the way into the box, where the eyes begin.
+FACE_REACH = 0.1
+#: Our line's box may cover this share of itself in face and count as clear.
+FACE_CLEAR = 0.01
+#: The lowest the bottom of our line may sit: under it is the app's own
+#: title and buttons.
+LINE_LOW = 1640
+#: The highest its top may sit (the status bar).
+LINE_HIGH = 120
+#: Half the height of the band the word captions pop in, around SPEECH_Y.
+SPEECH_HALF = 90
+#: A TALKING HEAD the face finder cannot see (a cap and glasses: the Trent
+#: Williams cut had no face in its shot plan either) still has a head, and
+#: in a tight 9:16 crop it is here: (x, y, w, h) on the 1080x1920 picture.
+#: Used only when the caller says the cut is a talking head and no face
+#: was found in any frame.
+PRESUMED_HEAD = (300, 200, 480, 600)
+
 #: The last line_spot() read, for the ledger and for tests.
 LAST_SPOT: dict = {}
+#: The faces of its frames, [[(x, y, w, h), ...], ...]: `least_face` can be
+#: asked again (a shorter line) without reading the cut twice.
+LAST_FACES: list = []
 
 
 def _faces(img: Path) -> list[tuple]:
@@ -1099,6 +1136,91 @@ def static_graphics(frames: list, boxes: dict) -> dict:
     return out
 
 
+def face_cover(face_frames: list, x0: int, y0: int, x1: int, y1: int) -> float:
+    """How much of the box (x0, y0)-(x1, y1) sits on a face, 0..1+: the
+    mean over the frames of the share of the box under a face box, the
+    band of the EYES counted twice (a line across the eyes is the worst
+    place it can be)."""
+    area = max(1, (x1 - x0) * (y1 - y0))
+    if not face_frames:
+        return 0.0
+    total = 0.0
+    for found in face_frames:
+        for fx, fy, fw, fh in found:
+            w = min(fx + fw, x1) - max(fx, x0)
+            if w <= 0:
+                continue
+            h = min(fy + fh, y1) - max(fy, y0)
+            eyes = (min(fy + fh * 0.55, y1) - max(fy + fh * 0.2, y0))
+            total += (max(0, h) + max(0, eyes)) * w / area
+    return total / len(face_frames)
+
+
+def least_face(face_frames: list, line_h: int, line_w: int | None = None,
+               skip: list | None = None, graphic=None) -> tuple:
+    """(y, cover): where the line's top goes to cover the LEAST face, and
+    how much of the line is then on one (`face_cover`).
+
+    Every 20 pixels from `LINE_HIGH` down to where the line still ends
+    above `LINE_LOW` is tried, less the (y0, y1) bands in `skip` (the word
+    captions, a zone with the footage's own text in it). `graphic(y)`, when
+    given, is the share of the band at y on a graphic that never moves: it
+    breaks a tie between two places equally clear of faces. Remaining ties
+    go to the place nearest the bottom third. In a tight talking head that
+    is the strip under the chin. Nothing allowed: the bottom third."""
+    from third_capture import caption_line as cl
+    w = min(CANVAS_W, int(line_w or CANVAS_W))
+    x0, x1 = (CANVAS_W - w) // 2, (CANVAS_W + w) // 2
+    best = None
+    for y in range(LINE_HIGH, max(LINE_HIGH, LINE_LOW - line_h) + 1, 20):
+        if any(y < b and y + line_h > a for a, b in skip or []):
+            continue
+        fc = face_cover(face_frames, x0, y, x1, y + line_h)
+        key = (round(fc, 2),
+               round(graphic(y) / GRAPHIC_MIN) if graphic else 0,
+               abs(y - cl.LINE_Y))
+        if best is None or key < best[0]:
+            best = (key, y, fc)
+    if best is None:
+        return cl.LINE_Y, face_cover(face_frames, x0, cl.LINE_Y, x1,
+                                     cl.LINE_Y + line_h)
+    return best[1], best[2]
+
+
+def subject_box(src: Path, picture_vf: str, t0: float, t1: float,
+                head: bool = False, samples: int = 3) -> tuple | None:
+    """(x0, y0, x1, y1) on the final 1080x1920 picture of the face(s) on
+    screen from t0 to t1: what a punch-in there must keep in frame
+    (`moves.aim`). Every face at least half as tall as the biggest one, in
+    each of `samples` frames, so someone who leans or a second person is
+    inside it. None when no face is found; a talking head (`head`) is then
+    presumed where a tight crop puts it (`PRESUMED_HEAD`). Never raises."""
+    boxes = []
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            for k in range(samples):
+                t = max(0.0, t0 + (t1 - t0) * k / max(1, samples - 1))
+                fr = Path(td) / f"s{k}.png"
+                try:
+                    _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
+                          "-i", str(src), "-filter_complex", picture_vf,
+                          "-map", "[vout]", "-frames:v", "1", str(fr)],
+                         timeout=60)
+                except Exception:  # noqa: BLE001
+                    continue
+                found = [tuple(f) for f in _faces(fr)]
+                tall = max((f[3] for f in found), default=0)
+                boxes += [f for f in found if f[3] >= 0.5 * tall]
+    except Exception:  # noqa: BLE001
+        boxes = []
+    if not boxes and head:
+        boxes = [PRESUMED_HEAD]
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[0] + b[2] for b in boxes), max(b[1] + b[3] for b in boxes))
+
+
 def _spot_times(dur: float, samples: int,
                 said_at: list[float] | None) -> list[float]:
     """Seconds to read: evenly across the WHOLE cut, and, when someone
@@ -1121,7 +1243,8 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
               samples: int = 8, speech: bool = False,
               said_at: list[float] | None = None,
               line_w: int | None = None,
-              top_y: int | None = None):
+              top_y: int | None = None, head: bool = False,
+              avoid: tuple = ()):
     """(y, why) for the one line of text: the bottom third, unless the
     footage already has something THERE.
 
@@ -1145,6 +1268,18 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     The line stays in the bottom third unless one of those is measured
     there; then it goes to the first clear zone, or with none clear to the
     least covered. No tesseract, or anything failing: the bottom.
+
+    IT IS NEVER PUT ON A FACE (see `EYES_AT`). A zone with a face in it is
+    not a place to move to while any place without one exists: every
+    height on the frame is tried and the one that covers the least face
+    is taken, and of those the one with the least graphic under it
+    (`least_face`): in a tight talking head the strip under the chin. `head=True` says the cut is a talking head:
+    when the face finder then sees no face in any frame, the head is
+    presumed where a tight crop puts it (`PRESUMED_HEAD`). `avoid` names
+    zones the line may not use whatever is measured there (a judge who saw
+    our line on a graphic in the bottom third asks for ("bottom",)): the
+    rest is measured the same way, so the answer is never the top of a
+    head because somebody asked for "the top".
 
     `speech=True` also reads the band the word captions pop in
     (`caption_line.SPEECH_Y`) and the middle of the frame, and returns
@@ -1180,7 +1315,9 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     bands = dict(zones)
     if speech:
         bands["speech"] = max(0, cl.SPEECH_Y - line_h // 2)
+    avoid = tuple(n for n in (avoid or ()) if n in zones)
     LAST_SPOT.clear()
+    LAST_FACES.clear()
 
     def done(y, why, speech_taken=False):
         LAST_SPOT.update(y=y, why=why, speech_taken=bool(speech_taken))
@@ -1227,7 +1364,8 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
                 continue
             read += 1
             grays.append(gray.resize((CANVAS_W // SMALL, CANVAS_H // SMALL)))
-            found = _faces(fr)
+            found = [tuple(f) for f in _faces(fr)]
+            LAST_FACES.append(found)
             crops = {name: box(y) for name, y in bands.items()}
             if speech:
                 crops["middle"] = MIDDLE_BAND
@@ -1247,17 +1385,24 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
                     seen[name].append(frozenset(words))
                     if name in hits:
                         hits[name] += 1
-                if name in faces:
-                    x0, x1 = columns(name)
-                    for fx, fy, fw, fh in found:
-                        # the mouth and chin count: the lower 2/3 of a face
-                        top, bot = fy + fh // 3, fy + fh
-                        if (min(bot, y0 + h) - max(top, y0) > 0.25 * fh
-                                and min(fx + fw, x1) - max(fx, x0) > 0.25 * fw):
-                            faces[name] += 1
-                            break
     if not read:
         return done(cl.LINE_Y, "unchecked")
+    # a talking head the finder is blind to still has a head
+    presumed = bool(head) and not any(LAST_FACES)
+    if presumed:
+        LAST_FACES[:] = [[PRESUMED_HEAD]]
+    for found in LAST_FACES:
+        for name, y in bands.items():
+            y0, h = box(y)
+            x0, x1 = columns(name)
+            for fx, fy, fw, fh in found:
+                # from the EYES down: the brow alone is not a face covered
+                top, bot = fy + fh * EYES_AT, fy + fh
+                if (min(bot, y0 + h) - max(top, y0) > FACE_REACH * fh
+                        and min(fx + fw, x1) - max(fx, x0) > 0.25 * fw):
+                    faces[name] += 1
+                    break
+    seen_faces = len(LAST_FACES)
 
     boxes = {}
     for name, y in bands.items():
@@ -1265,6 +1410,11 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
         x0, x1 = columns(name)
         boxes[name] = (x0 // SMALL, y0 // SMALL, x1 // SMALL,
                        (y0 + h) // SMALL)
+    # every height the line could sit at, for `least_face`
+    _lx0, _lx1 = columns("bottom")
+    for sy in range(LINE_HIGH, max(LINE_HIGH, LINE_LOW - line_h) + 1, 20):
+        boxes[f"_scan{sy}"] = (_lx0 // SMALL, sy // SMALL, _lx1 // SMALL,
+                               (sy + line_h) // SMALL)
     STRIPS = 12
     for i in range(STRIPS):
         boxes[f"_strip{i}"] = (0, CANVAS_H // SMALL * i // STRIPS,
@@ -1277,6 +1427,8 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     # median of twelve, so a scorebug and a title bar do not hide each
     # other) moves.
     strips = sorted(graphic.pop(f"_strip{i}") for i in range(STRIPS))
+    scan = {int(k[5:]): graphic.pop(k) for k in list(graphic)
+            if k.startswith("_scan")}
     still_frame = (strips[STRIPS // 2 - 1] + strips[STRIPS // 2]) / 2
 
     def text(name):
@@ -1288,13 +1440,16 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
                 and graphic[name] >= GRAPHIC_STANDS_OUT * still_frame)
 
     def faced(name):
-        return faces[name] >= 2 and faces[name] >= read * FACE_SHARE
+        if presumed:
+            return faces[name] > 0
+        return faces[name] >= 2 and faces[name] >= seen_faces * FACE_SHARE
 
     def taken(name):
-        return text(name) or drawn(name) or faced(name)
+        return (text(name) or drawn(name) or faced(name)
+                or name in avoid)
 
     def cover(name):
-        return (hits[name] / read + faces[name] / read
+        return (hits[name] / read + faces[name] / max(1, seen_faces)
                 + min(1.0, graphic[name] * 5))
 
     def what(name):
@@ -1305,8 +1460,20 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
             bits.append(f"a graphic that never moves "
                         f"({graphic[name]:.0%} of it)")
         if faced(name):
-            bits.append(f"a face {faces[name]}/{read} frames")
+            bits.append("a face (a talking head: where the head is)"
+                        if presumed else
+                        f"a face {faces[name]}/{seen_faces} frames")
+        if name in avoid:
+            bits.append("our line was seen on a graphic there")
         return ", ".join(bits)
+
+    def under(y):
+        """How much of the line, drawn at y, is on a face."""
+        return face_cover(LAST_FACES, _lx0, y, _lx1, y + line_h)
+
+    def finish(y, why):
+        LAST_SPOT["face_under"] = round(under(y), 4)
+        return done(y, why, speech_taken)
 
     # the footage captions ITSELF: words that change, frame to frame
     captioned = [n for n in ("middle", "speech", "bottom")
@@ -1317,7 +1484,8 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     LAST_SPOT.update(read=read, text=dict(hits), faces=dict(faces),
                      graphic={k: round(v, 4) for k, v in graphic.items()},
                      still_frame=round(still_frame, 4),
-                     captioned=captioned)
+                     captioned=captioned, presumed_head=presumed,
+                     avoid=list(avoid), scanned=False)
     others = [n for n, _ in zone_list if n != "bottom"]
     free = [n for n in others if not taken(n)]
     if not taken("bottom"):
@@ -1327,17 +1495,34 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
         # goes to the top when the top is free.
         if speech and (text("speech") or "speech" in captioned) \
                 and not taken("top"):
-            return done(zones["top"],
-                        (f"footage text right above the line "
-                         f"({hits['speech']}/{read} frames)"), speech_taken)
-        return done(cl.LINE_Y, "bottom free", speech_taken)
+            return finish(zones["top"],
+                          (f"footage text right above the line "
+                           f"({hits['speech']}/{read} frames)"))
+        return finish(cl.LINE_Y, "bottom free")
     if free:
-        return done(zones[free[0]],
-                    f"the bottom third has {what('bottom')}", speech_taken)
-    best = min((n for n, _ in zone_list), key=cover)   # ties: the bottom
-    return done(zones[best],
-                "every zone is taken: " + "; ".join(
-                    f"{n} {what(n)}" for n, _ in zone_list), speech_taken)
+        return finish(zones[free[0]],
+                      f"the bottom third has {what('bottom')}")
+    every = "every zone is taken: " + "; ".join(
+        f"{n} {what(n)}" for n, _ in zone_list)
+    usable = [n for n, _ in zone_list if n not in avoid]
+    if usable and not any(faced(n) for n in usable):
+        # no face anywhere: the least covered, as it always was
+        best = min(usable, key=cover)                 # ties: the bottom
+        return finish(zones[best], every)
+    # A FACE OUTRANKS A GRAPHIC: with a face in a zone the line could
+    # use, it goes wherever on the frame it covers the least face, and of
+    # those places the one with the least graphic under it (a 2% "graphic"
+    # in the bottom third no longer sends it up onto a head: it stays
+    # down there, a little off the graphic)
+    skip = [box(zones[n]) for n in zones if text(n) or n in avoid]
+    skip = [(a, a + b) for a, b in skip]
+    if speech:
+        skip.append((cl.SPEECH_Y - SPEECH_HALF, cl.SPEECH_Y + SPEECH_HALF))
+    y, fc = least_face(LAST_FACES, line_h, line_w, skip=skip,
+                       graphic=lambda sy: scan.get(sy, 0.0))
+    LAST_SPOT["scanned"] = True
+    return finish(y, every + f" — at y={y}, where it covers the least face "
+                  f"({fc:.0%} of the line)")
 
 
 def transcribe_words(video: Path, model_name: str = "small") -> list[dict]:
@@ -1566,6 +1751,32 @@ def wrap_hook(hook: str, max_w: int = 980, size: int = 72,
 CAPTION_GAP_S = 0.02
 #: ...and one squeezed under this is not drawn at all (three frames).
 CAPTION_MIN_S = 0.1
+#: A STUCK CAPTION (the judge, 2026-12-15, of the one cut that shipped: "a
+#: stray word caption 'THE' hangs over the hook from 0.3s to 2.2s. It says
+#: nothing and looks like a bug"). The transcriber, given a crowd and no
+#: speech, hears a word and stretches it over the noise; a caption ran
+#: from its word's start to its word's END, with a floor and no ceiling.
+#: Nobody takes this long to say one word: a caption holds this long a
+#: word at most...
+CAPTION_WORD_S = 1.0
+#: ...and never less than this in all, so a slow "No." is still read.
+CAPTION_HOLD_S = 1.2
+#: A single word the transcript stretches past this was not said: it is
+#: noise, and it is not drawn.
+WORD_MAX_S = 2.5
+#: A cut with fewer words than this in it is not someone talking (the
+#: same count `own_captions` and the sparse-speech guard use): the two or
+#: three words heard in it are not burned.
+SPEECH_MIN_WORDS = 4
+
+
+def said_words(words: list[dict] | None) -> list[dict]:
+    """The words worth burning as captions: none of a cut too quiet to be
+    speech (`SPEECH_MIN_WORDS`), and no word the transcript holds longer
+    than anyone says one (`WORD_MAX_S`)."""
+    real = [w for w in words or []
+            if float(w["e"]) - float(w["s"]) <= WORD_MAX_S]
+    return real if len(real) >= SPEECH_MIN_WORDS else []
 
 
 def build_ass(words: list[dict], credit: str, dur: float, out: Path,
@@ -1589,6 +1800,8 @@ def build_ass(words: list[dict], credit: str, dur: float, out: Path,
         if not group:
             return
         s, e = group[0]["s"], max(group[-1]["e"], group[0]["s"] + 0.35)
+        # ...and no longer than its words take to say (CAPTION_WORD_S)
+        e = min(e, s + max(CAPTION_HOLD_S, CAPTION_WORD_S * len(group)))
         toks = [_clean(g["w"]) for g in group]
         if _CAPTION_BLOCKLIST.search(" ".join(toks)):
             group.clear()
@@ -1940,7 +2153,16 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         if own_subs:
             print("[edit] the video captions itself — no speech captions",
                   flush=True)
-        ass = build_ass([] if own_subs else words, credit, dur,
+        # ...and no caption of a word nobody said (said_words)
+        _spoken = said_words(words)
+        if words and not _spoken and not own_subs:
+            print(f"[edit] {len(words)} word(s) heard in {dur:.0f}s is not "
+                  "speech — no speech captions", flush=True)
+        elif len(_spoken) < len(words or []):
+            print(f"[edit] {len(words) - len(_spoken)} word(s) the "
+                  "transcript stretched over noise are not captioned",
+                  flush=True)
+        ass = build_ass([] if own_subs else _spoken, credit, dur,
                         tmp / "caps.ass")
 
         if reframed is not None:
@@ -2011,6 +2233,9 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             _mdirect["push"] = (sp_summary or {}).get("layout") in \
                 moves_mod.FACE_LAYOUTS
         mv = moves_mod.plan(_mdirect, dur, offset=t0)
+        # a talking head, by the caller's word or the shot plan's framing:
+        # where the head is when the face finder cannot see it
+        _head = _mdirect.get("push") is True
         # THE TRIBUTE ENDING (operator, 2026-10-18): the clip plays as it
         # is and the song comes in AFTER it, over a montage of the people
         # (third_capture/outro.py) — so a sad bed under the voice goes
@@ -2054,20 +2279,59 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 _alt_y = (max(0, int(_seam) - _lh // 2) if _seam
                           else None)
                 _said = [float(w["s"]) for w in words or []]
+                # a repair: the judge saw our line over a graphic the
+                # footage carries with no words in it, which OCR cannot
+                # read (the Ovechkin banner, 2026-10-14). It used to FORCE
+                # the top, onto a speaker's eyes ("our top line sits
+                # across his eyes", 2026-12-15); now the bottom third is
+                # ruled out and the rest is measured like any other cut
+                _asked = bool(direct) and \
+                    str(direct.get("line") or "") == "top"
                 line_y, _why, _speech_taken = line_spot(src, plain_vf, dur,
                                                         _lh, speech=True,
                                                         line_w=_lw,
                                                         top_y=_alt_y,
-                                                        said_at=_said)
+                                                        said_at=_said,
+                                                        head=_head,
+                                                        avoid=("bottom",)
+                                                        if _asked else ())
+                if _asked:
+                    _why = "the judge asked — " + _why
+                    LAST_SPOT["why"] = _why
+                if LAST_SPOT.get("face_under", 0) > FACE_CLEAR \
+                        and _lh > 1.5 * caption_line.SIZE * 1.25:
+                    # still on a face at its best place: ONE line of the
+                    # same words covers half as much of it
+                    _one = caption_line.render(hook, tmp / "line1.png",
+                                               max_lines=1)
+                    if _one is not None:
+                        with _Img.open(_one) as _im:
+                            _h1 = _im.height
+                            _b1 = _im.getchannel("A").getbbox()
+                        _w1 = (_b1[2] - _b1[0]) if _b1 else None
+                        _skip = [(caption_line.SPEECH_Y - SPEECH_HALF,
+                                  caption_line.SPEECH_Y + SPEECH_HALF)]
+                        if _asked:
+                            _skip.append((caption_line.LINE_Y - 40,
+                                          caption_line.LINE_Y + _lh + 40))
+                        _y1, _c1 = least_face(LAST_FACES, _h1, _w1,
+                                              skip=_skip)
+                        if _c1 < LAST_SPOT["face_under"] - 0.005:
+                            line_png, line_y, _lh = _one, _y1, _h1
+                            _why += (f" — set on one line at y={_y1} "
+                                     f"({_c1:.0%} of it on a face)")
+                            LAST_SPOT.update(y=_y1, why=_why, one_line=True,
+                                             face_under=round(_c1, 4))
                 ledger_ae["line_spot"] = dict(LAST_SPOT)
-                if direct and str(direct.get("line") or "") == "top":
-                    # a repair: the judge saw our line over a graphic the
-                    # footage carries with no words in it, which OCR
-                    # cannot read (the Ovechkin banner, 2026-10-14)
-                    line_y, _why = (_alt_y if _alt_y is not None else caption_line.TOP_Y), "the judge asked"
                 ledger_ae["line_y"] = line_y
-                if line_y != caption_line.LINE_Y:
+                if line_y in (caption_line.TOP_Y, caption_line.UPPER_Y):
                     print(f"[edit] the line goes on top: {_why}", flush=True)
+                elif line_y != caption_line.LINE_Y:
+                    print(f"[edit] the line goes to y={line_y}: {_why}",
+                          flush=True)
+                elif _why not in ("bottom free", "unchecked"):
+                    print(f"[edit] the line stays in the bottom third: "
+                          f"{_why}", flush=True)
                 if _speech_taken and words and not own_subs:
                     # the footage's own graphics sit where the words pop:
                     # rewrite the captions file with no words in it
@@ -2089,6 +2353,25 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                   f"({type(e).__name__}) — no moves", flush=True)
             # the opening push makes no sound: it stays
             mv = moves_mod.plan({"push": _mdirect.get("push")}, dur)
+        # A PUNCH-IN KEEPS THE FACE IN FRAME (the judge, 2026-12-15: "the
+        # punch-in at 8s crops the speaker's face out of frame"): every
+        # hit and the push are aimed at the face measured on the final
+        # picture at their own seconds, and capped to keep it whole
+        if auto and (mv["hits"] or mv.get("push")):
+            try:
+                ledger_ae["aim"] = moves_mod.aim(
+                    mv, lambda a, b: subject_box(src, plain_vf, a,
+                                                 min(b, dur), head=_head),
+                    CANVAS_W, CANVAS_H)
+                for _note in ledger_ae["aim"]:
+                    print(f"[edit] {_note}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[edit] aiming the moves failed "
+                      f"({type(e).__name__}) — no camera moves", flush=True)
+                for _k in mv["hits"]:
+                    _k["peak"] = 0.0
+                if mv.get("push"):
+                    mv["push"]["peak"] = 0.0
         # the THING they're talking about, shown for a few seconds when
         # it is named (operator, 2026-10-09: "put a picture of the stock
         # he is talking about as a layover ... so they can get it") —
@@ -2130,14 +2413,14 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 print(f"::warning::[edit] line room failed "
                       f"({type(e).__name__}) — the line steps off",
                       flush=True)
-        if cuts and words and not own_subs:
+        if cuts and _spoken and not own_subs:
             # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
             # Baker Mayfield, Joey McGuire and Herbstreit for "our line is
             # printed over the TV scorebug during the game b-roll"). A
             # broadcast cut in fills the frame with its own scorebug and
             # chyron, so for its seconds our words step off, and our line
             # too unless its band is measured clear (cut_in.line_room).
-            build_ass(cut_in.clear_of(words, cuts), credit, dur,
+            build_ass(cut_in.clear_of(_spoken, cuts), credit, dur,
                       tmp / "caps.ass")
         ledger_ae["cut_in"] = [f"{c['who']}@{c['at']}" for c in cuts]
         ledger_ae["cut_in_s"] = round(sum(float(c.get("secs") or 0)

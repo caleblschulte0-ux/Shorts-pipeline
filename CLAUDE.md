@@ -951,6 +951,26 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   captions itself; and `build_ass` ends a caption where the next begins,
   so two never pop on top of each other.
   `tests/test_our_text_is_never_on_the_sources_own_graphics.py`.
+  And OUR LINE IS NEVER ON A FACE, AND A PUNCH-IN KEEPS IT IN FRAME (the
+  judge, sports dry run 2026-12-15: "our top line sits across his eyes",
+  "the punch-in at 8s crops the speaker's face out of frame", "a stuck
+  'THE' caption"). A face counts from just under the brow, so a line
+  across the eyes is measured; a zone with a face is never moved to
+  while a place without one exists (`clip_edit.least_face` tries every
+  height: in a tight talking head, the strip under the chin, on one line
+  if two would cover more); a judge's "move the line" rules the bottom
+  third out and measures the rest, never forces the top; a talking head
+  the face finder cannot see is presumed where a tight crop puts it
+  (`PRESUMED_HEAD`, only when the caller says talking head). Every zoom
+  and the opening push are aimed at the face measured at their own
+  second and capped to keep it whole (`moves.aim`, `clip_edit.
+  subject_box`); with no subject measured a hit is small and centred.
+  A word caption holds no longer than its words take, a word the
+  transcript stretches over noise is not drawn, and a cut with too few
+  words to be speech gets none (`clip_edit.said_words`). A shot the
+  framer calls "whole" whose named columns fit a tall window gets that
+  window, not a square on a blur (`shot_plan.framed`).
+  `tests/test_our_line_is_never_on_a_face_and_a_punch_in_keeps_it.py`.
   And a face BESIDE what it shows gets both (operator, 2026-10-13, of a
   commentator next to the texts he was reading: one crop "split the
   difference and ended up catching nothing"): `shot_plan.face_and_content`

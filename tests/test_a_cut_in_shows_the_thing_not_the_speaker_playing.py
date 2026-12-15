@@ -65,7 +65,8 @@ class NothingOfOursOnTheCutIn(unittest.TestCase):
 
     def test_the_renderer_uses_both(self):
         src = (ROOT / "third_capture" / "clip_edit.py").read_text()
-        self.assertIn("cut_in.clear_of(words, cuts)", src)
+        # (`_spoken`: the words worth captioning, clip_edit.said_words)
+        self.assertIn("cut_in.clear_of(_spoken, cuts)", src)
         self.assertIn("cut_in.off_expr(cuts)", src)
 
 
