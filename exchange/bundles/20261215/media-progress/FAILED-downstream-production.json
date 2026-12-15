@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261215",
-  "recorded_at": "2026-12-15T12:23:00Z",
+  "recorded_at": "2026-12-15T12:25:00Z",
   "day_closed": false,
   "retryable": true,
   "frozen_contract": {
@@ -87,8 +87,15 @@
     {
       "workflow": "Claim mailbox verdicts (judge of last resort)",
       "run_id": 49538620637,
+      "status": "completed",
+      "conclusion": "success",
+      "result": "Processed the first revision set while newer supported revisions were being filed."
+    },
+    {
+      "workflow": "Claim mailbox verdicts (judge of last resort)",
+      "run_id": 49539355777,
       "status": "pending",
-      "note": "Queued for the supported r24 repair."
+      "note": "Queued for the newest 10-request follow-up round; preceding duplicate triggers were automatically cancelled."
     }
   ],
   "mailbox": {
@@ -106,11 +113,12 @@
     },
     "rewrites": {
       "index_open": 87,
-      "answer_files_committed_this_run": 11,
+      "answer_paths_written_this_run": 20,
+      "answer_commits_this_run": 21,
       "current_top_answered": 10,
-      "rejected_superseded_answers": 1,
+      "superseded_rejected_answers": 10,
       "skipped_due_round_cap_or_older_backlog": 77,
-      "note": "Round one answered the top 10. The claim workflow rejected r23 and filed r24; round two answered r24 through the request-named path."
+      "note": "Round one answered 10. Validator rejection filed 10 supported revisions; follow-up rounds answered all 10 current top requests, including an updated r24 repair. The newest claim run is pending."
     }
   },
   "remaining_shortfall": [
@@ -133,7 +141,17 @@
       "949f5c0e6440c2bb7ddc724413df150f3946b720",
       "96e56d06d7a49c55f4465dfc11725a9796297237",
       "39cbbbf8fc19260187bb269410da14557d5a62eb",
-      "66f331b65dc2b9b99beffffbe19ec23c6c35eb12"
+      "66f331b65dc2b9b99beffffbe19ec23c6c35eb12",
+      "243e5304e47e2377a06756ab4475e8a4711b883b",
+      "44256ff781f9c3a86443c4143b19b5c2cefcd7a0",
+      "37fec63f536a8eea54100a77663758caca37784c",
+      "75232ef4a60b6aa838bcf3534b0f360d579ff771",
+      "3aff156cc293a577fb7fc1cb875bdd88d12065e6",
+      "90bd19dac29a35c5d94de4c77e1ae9804d562f3f",
+      "51d14539c35a529be392609cb53180671c634272",
+      "fd1f1e87f6416dc068235f98bb4ec5e64229801d",
+      "d8ba618221789f52ed6442ae55843feb59d0125e",
+      "86d12d88f7913dff400da8efb2f8aa7186157b86"
     ]
   },
   "transient_workers_enabled": true,
