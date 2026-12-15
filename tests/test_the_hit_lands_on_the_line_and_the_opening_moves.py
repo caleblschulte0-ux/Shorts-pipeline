@@ -176,7 +176,10 @@ def test_the_talking_head_pushes_in_from_frame_one():
     assert p["push"]["at"] == 0.0
     assert moves.summary(p) == ["push@0"]
     cam = moves.camera(p, 1080, 1920)
-    assert "eval=frame" in cam and "crop=1080:1920" in cam
+    # (it was `crop=1080:1920`: that crop never centred, the push grew
+    # from the top-left corner; the scaled picture is now laid back over
+    # the frame on its focus — tests/test_our_line_is_never_on_a_face...)
+    assert "eval=frame" in cam and "overlay" in cam
     assert "zoompan" not in cam          # a camera, not a hit
     assert "setpts" not in cam           # and never a speed change
     both = moves.plan({"push": True,

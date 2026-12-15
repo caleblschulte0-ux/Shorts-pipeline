@@ -130,12 +130,15 @@ def wrap(text: str, size: int = SIZE, max_w: int = MAX_W,
     return lines, 40
 
 
-def render(text: str, out: Path, size: int = SIZE) -> Path | None:
+def render(text: str, out: Path, size: int = SIZE,
+           max_lines: int = 2) -> Path | None:
     """A transparent CANVAS_W-wide PNG of the line, or None when empty.
-    Overlay it at (0, LINE_Y)."""
+    Overlay it at (0, LINE_Y). `max_lines=1` asks for the words on ONE
+    line (smaller if it must be, never under 40): None when they do not
+    fit one. The editor asks when two lines would sit on a face."""
     from PIL import Image, ImageDraw
-    lines, fs = wrap(text, size)
-    if not lines:
+    lines, fs = wrap(text, size, max_lines=max_lines)
+    if not lines or len(lines) > max_lines:
         return None
     f, ef = _fonts(fs)
     lh = int(fs * 1.25)

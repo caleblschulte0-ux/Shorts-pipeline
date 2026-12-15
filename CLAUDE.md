@@ -593,11 +593,32 @@ it. **Those are the current values, not a rule — read the registry.**
   narrator's captions in the channel's own colour. Every name and number
   is held to the post title and the transcript (`take.problems`); no
   brain, a refused draft or no voice engine means the cut is made without
-  one and the row says why, never a stock line; the closing line is never
-  laid over the payoff or a held frame. Policy is the registry's `take`
-  block under `sports_moment` (`channel_registry.take`): state `sample`
-  makes it on a dry run only. The showrunner judges the cut as ever.
-  `tests/test_baller_bro_says_what_it_thinks.py`.
+  one and the row says why, never a stock line. Policy is the registry's
+  `take` block under `sports_moment` (`channel_registry.take`): state
+  `sample` makes it on a dry run only. The showrunner judges the cut as
+  ever. `tests/test_baller_bro_says_what_it_thinks.py`.
+  And it is ONE SHORT LINE WITH SOMEWHERE TO LIVE (same day, the first
+  dry run: of about twelve cuts none got a full take — drafts refused at
+  27-35 words against a 26-word close, the one that validated voiced at
+  13.6s with 0.1s of footage left, on a clip about a child's diagnosis,
+  for a cut then skipped as someone else's edit). The close is ONE
+  sentence under the registry's `close_words`, the brain gets the
+  registry's `tries` with the exact count beside the cap, and a draft
+  over only by a second sentence keeps its first
+  (`take.first_sentences`). A voiced line is brought inside `rate_min`..
+  `rate_max` words a second by at most `max_tempo` (`take.fit`) and left
+  out when it still runs past `open_max_s` / `close_max_s`. The close
+  lives, in order, on footage after the payoff; else on CHECKED footage
+  of who the cut is about joined after it (`take.tail`:
+  `find_footage.any_play` then `cut_in.verify`, never footage the cut
+  already cut in, never a held frame, slow motion or the payoff); else
+  nowhere, and the ledger says why. A clip about illness, injury, death,
+  a child's diagnosis, grief or an accusation of a crime gets no take
+  (`take.heavy` over the title and the whole transcript, and the brain's
+  own `no_take`). And the voice is paid for LAST: `add_take` only writes
+  the words, and the editor calls `take.voice` once it has read whether
+  the footage captions itself, so a cut the run refuses costs no voice.
+  `tests/test_the_take_is_one_short_line_with_somewhere_to_live.py`.
 
 ## Repo layout: the funnel (reorg 2026-07-30 — docs/PIPELINE_LAYOUT.md)
 
@@ -930,6 +951,26 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   captions itself; and `build_ass` ends a caption where the next begins,
   so two never pop on top of each other.
   `tests/test_our_text_is_never_on_the_sources_own_graphics.py`.
+  And OUR LINE IS NEVER ON A FACE, AND A PUNCH-IN KEEPS IT IN FRAME (the
+  judge, sports dry run 2026-12-15: "our top line sits across his eyes",
+  "the punch-in at 8s crops the speaker's face out of frame", "a stuck
+  'THE' caption"). A face counts from just under the brow, so a line
+  across the eyes is measured; a zone with a face is never moved to
+  while a place without one exists (`clip_edit.least_face` tries every
+  height: in a tight talking head, the strip under the chin, on one line
+  if two would cover more); a judge's "move the line" rules the bottom
+  third out and measures the rest, never forces the top; a talking head
+  the face finder cannot see is presumed where a tight crop puts it
+  (`PRESUMED_HEAD`, only when the caller says talking head). Every zoom
+  and the opening push are aimed at the face measured at their own
+  second and capped to keep it whole (`moves.aim`, `clip_edit.
+  subject_box`); with no subject measured a hit is small and centred.
+  A word caption holds no longer than its words take, a word the
+  transcript stretches over noise is not drawn, and a cut with too few
+  words to be speech gets none (`clip_edit.said_words`). A shot the
+  framer calls "whole" whose named columns fit a tall window gets that
+  window, not a square on a blur (`shot_plan.framed`).
+  `tests/test_our_line_is_never_on_a_face_and_a_punch_in_keeps_it.py`.
   And a face BESIDE what it shows gets both (operator, 2026-10-13, of a
   commentator next to the texts he was reading: one crop "split the
   difference and ended up catching nothing"): `shot_plan.face_and_content`
