@@ -7204,12 +7204,15 @@
         "https://www.twitch.tv/kaicenat/clip/MistyShortSlothPicoMause-_QjM3Ex3qnwihcvV",
         "https://www.twitch.tv/kaicenat/clip/ColorfulHonorableStorkRuleFive-qb9BubsW6PZVm7N0",
         "https://www.twitch.tv/kaicenat/clip/SpikyAlertCookieDuDudu-o9wrV5cBrwlNKB_5",
-        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel"
+        "https://www.twitch.tv/kaicenat/clip/SincereMoldyGaragePartyTime-C2fuK1XJ2UtVfHel",
+        "vodmine://2932305259/30666-30906",
+        "https://www.twitch.tv/kaicenat/clip/ExquisiteInnocentGaragePoooound-mLDj-ot7Fg9JJjLA",
+        "vodmine://2932305259/30917-31157"
       ],
       "published_versions": [
         "story-76699108cbf04d24"
       ],
-      "last_updated": "2026-12-11"
+      "last_updated": "2026-12-15"
     },
     "kaicenat-cenat-danc-2026w47": {
       "event_id": "kaicenat-cenat-danc-2026w47",
@@ -7300,6 +7303,116 @@
         "story-1794c32013df5ea7"
       ],
       "last_updated": "2026-12-12"
+    },
+    "caseoh-amusement-caseoh-2026w47": {
+      "event_id": "caseoh-amusement-caseoh-2026w47",
+      "people": [
+        "caseoh"
+      ],
+      "actions": [
+        "amusement",
+        "caseoh",
+        "lord",
+        "where"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-15",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2935283335/42782-43022",
+        "https://www.twitch.tv/caseoh_/clip/EntertainingArtisticPuffinJKanStyle-sa4sq_vfsuzt0vZI",
+        "vodmine://2935283335/43048-43288"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-15"
+    },
+    "ishowspeed-adult-amusement-2026w47": {
+      "event_id": "ishowspeed-adult-amusement-2026w47",
+      "people": [
+        "ishowspeed"
+      ],
+      "actions": [
+        "adult",
+        "amusement",
+        "bahaha",
+        "gameplay"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-15",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932319814/30574-30814",
+        "https://www.twitch.tv/ishowspeed/clip/HumbleGeniusStrawberryBleedPurple-CYhEi_LZY9mbAQxo",
+        "vodmine://2932319814/30842-31082"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-15"
+    },
+    "ishowspeed-charact-party-2026w47": {
+      "event_id": "ishowspeed-charact-party-2026w47",
+      "people": [
+        "ishowspeed"
+      ],
+      "actions": [
+        "charact",
+        "party",
+        "ummmmmm",
+        "while"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-15",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2932319814/30417-30657",
+        "https://www.twitch.tv/ishowspeed/clip/BombasticSpookyAlpacaBibleThump-Ro8z9XgpJAAF_WGU",
+        "vodmine://2932319814/30682-30922"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-15"
+    },
+    "stableronaldo-chatt-screen-2026w47": {
+      "event_id": "stableronaldo-chatt-screen-2026w47",
+      "people": [
+        "stableronaldo"
+      ],
+      "actions": [
+        "chatt",
+        "screen",
+        "while",
+        "wtfff"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-15",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2933798318/2866-3106",
+        "https://www.twitch.tv/stableronaldo/clip/AmorphousSnappyAardvarkWoofer-2SvUTl7cMpY5um59",
+        "vodmine://2933798318/3118-3358"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-15"
+    },
+    "mokrivskyi-bottle-hotel-2026w50": {
+      "event_id": "mokrivskyi-bottle-hotel-2026w50",
+      "people": [
+        "mokrivskyi"
+      ],
+      "actions": [
+        "bottle",
+        "hotel",
+        "mokrivskyi",
+        "room"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-15",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2952831063/196-436",
+        "https://www.twitch.tv/mokrivskyi/clip/BraveAnimatedLampSuperVinlin-Y1Jct500QVz2yjcY",
+        "vodmine://2952831063/451-691"
+      ],
+      "published_versions": [],
+      "last_updated": "2026-12-15"
     }
   }
 }
