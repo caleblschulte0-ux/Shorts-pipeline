@@ -801,6 +801,213 @@ def picture_area(video: Path, samples: int = 8) -> tuple | None:
         return None
 
 
+# THE PERSON SPEAKING OR THE PLAY IS WHOLE AND LARGE (Baller Bro, 264
+# verdicts to 2026-12-15: "Locke is half a face at the left edge for the
+# first 7 seconds", "the speaker (right chair) is cut off at the frame
+# edge", "the source sits in a thin middle band (about 35% of the frame)",
+# "the bottom half of every presser frame is padding", "boxed inside a dark
+# frame"). Four causes, all in this file, all fixed for a BROADCAST source
+# (`build(..., broadcast=True)`, which the sports channel asks for; the
+# Twitch channel's layouts are as they were):
+#   1. a crop was centred on ONE face's average place and checked only
+#      that its CENTRE was inside — a second face, or the same face a step
+#      to the side, was sliced by the edge (`keep_faces`);
+#   2. a shot nobody could crop was laid WHOLE, 31.6% of the canvas
+#      (`wide_window`: the narrowest window that holds its faces);
+#   3. a press conference was laid out as a streamer's facecam over
+#      gameplay, or as a face beside "content" that was a sponsor wall,
+#      and a logo the face finder took for a face got half the screen
+#      (`live_subjects`; no stacked or face-and-content layout);
+#   4. a post boxed in flat colour bars of uneven size was framed bars and
+#      all (`dead_borders`).
+KEEP_PRESENCE = 0.25      # a face in this share of a shot's samples is kept whole
+KEEP_FACE_H = 0.10        # ...when at least this tall (share of frame height)
+HEAD_HALF = 0.6           # half a head's width, in face heights
+WIDE_SPAN = 0.8           # faces spread wider than this share: not one window
+WHOLE_ASPECT = (1, 1)     # a shot a look said to show whole: a square of it
+STILL_TALK = 0.6          # mean mouth change a sample under which a "face"
+STILL_SHARE = 0.2         # ...this far under the liveliest one is a still
+FLAT_STD = 2.5            # a line this even, in every sample, is a flat bar
+FLAT_DRIFT = 4.0          # ...whose level never moves
+BORDER_MIN = 0.04         # a bar at least this share of the frame is trimmed
+
+
+def _even_crop(w: float, h: float, x: float, y: float) -> tuple:
+    w, h, x, y = int(w), int(h), int(x), int(y)
+    return (w - w % 2, h - h % 2, x - x % 2, y - y % 2)
+
+
+def face_extents(an: dict, t0: float = 0.0, t1: float | None = None) -> list:
+    """(lo, hi) source columns each face seen in [t0, t1) covers — over
+    EVERY sample of the span, front-on or in profile, not its average
+    place: a head that leans or steps is as wide as where it went."""
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    if t1 is None:
+        t1 = float(an.get("dur") or 0) + 1e9
+    n = sum(1 for t in an.get("ts") or [] if t0 <= t < t1)
+    if not n or not sw:
+        return []
+    groups: list[dict] = []
+    for (t, cx, _cy, h, _k) in an.get("dets") or []:
+        if not (t0 <= t < t1):
+            continue
+        g = next((g for g in groups if abs(g["cx"] - cx) < sw * 0.12), None)
+        if g is None:
+            g = {"cx": cx, "hs": [], "los": [], "his": [], "times": set()}
+            groups.append(g)
+        k = len(g["hs"])
+        g["cx"] = (g["cx"] * k + cx) / (k + 1)
+        g["hs"].append(h)
+        g["los"].append(cx - h * HEAD_HALF)
+        g["his"].append(cx + h * HEAD_HALF)
+        g["times"].add(t)
+    out = []
+    for g in groups:
+        hs = sorted(g["hs"])
+        if len(g["times"]) / n < KEEP_PRESENCE \
+                or hs[len(hs) // 2] < KEEP_FACE_H * sh:
+            continue
+        los, his = sorted(g["los"]), sorted(g["his"])
+        k = len(los) // 10                    # drop a stray tenth each side
+        out.append((max(0.0, los[k]), min(float(sw), his[len(his) - 1 - k])))
+    return sorted(out)
+
+
+def clipped(crop: tuple, faces: list) -> list:
+    """The faces the edges of `crop` cut through."""
+    w, _h, x, _y = crop
+    return [(lo, hi) for (lo, hi) in faces
+            if lo < x + w and hi > x and (lo < x - 1 or hi > x + w + 1)]
+
+
+def keep_faces(an: dict, crop: tuple | None, t0: float = 0.0,
+               t1: float | None = None, must: list | None = None,
+               ) -> tuple | None:
+    """`crop` moved, or widened, until its edges cut through no face seen
+    in [t0, t1) and it holds every extent in `must`. A window that is no
+    longer 9:16 is laid full width on a blur (taller than the whole frame
+    would be); at the full width it is the whole frame. None stays None."""
+    if not crop:
+        return crop
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    faces = face_extents(an, t0, t1)
+    w, h, x, y = (float(v) for v in crop)
+    must = [m for m in (must or []) if m[1] - m[0] <= sw]
+    w34 = min(float(sw), h * ACTION_CROP_ASPECT[0] / ACTION_CROP_ASPECT[1])
+    for _ in range(8):
+        cut = clipped((w, h, x, y), faces)
+        out = [m for m in must if m[0] < x - 1 or m[1] > x + w + 1]
+        if not cut and not out:
+            break
+        hold = cut + out + [f for f in faces if x <= f[0] and f[1] <= x + w]
+        lo, hi = min(f[0] for f in hold), max(f[1] for f in hold)
+        if hi - lo > w:
+            # WIDEN: first to the action window, then to what they span
+            w = w34 if (w < w34 - 2 and hi - lo <= w34) \
+                else min(float(sw), (hi - lo) * 1.06)
+            x = (lo + hi) / 2 - w / 2
+        else:
+            x = min(max(x, hi - w), lo)       # RE-CENTRE, as little as needed
+        x = min(max(x, 0.0), sw - w)
+        if w >= sw - 2:
+            break
+    if w >= sw * 0.98:
+        return _even_crop(sw, sh, 0, 0)
+    return _even_crop(w, h, x, y)
+
+
+def wide_window(an: dict, t0: float = 0.0, t1: float | None = None,
+                aspect: tuple = ACTION_CROP_ASPECT) -> tuple | None:
+    """What to show of a shot no tall crop serves, in place of the whole
+    frame in a thin band: the `aspect` window on its motion, moved or
+    widened to keep every face in it whole (all of them, when they sit
+    within WIDE_SPAN of the width). None: the source is no wider than
+    that window already."""
+    base = action_window(an, aspect)
+    if base is None:
+        return None
+    sw = int(an.get("sw") or 0)
+    faces = face_extents(an, t0, t1)
+    together = faces and faces[-1][1] - faces[0][0] <= WIDE_SPAN * sw
+    return keep_faces(an, base, t0, t1, must=faces if together else None)
+
+
+def live_subjects(an: dict) -> dict:
+    """`an` without the "faces" that never move: a logo on a sponsor wall,
+    a photo in a repost's lower half. The face finder takes them for faces
+    and, being there in every frame, they outrank the person talking. A
+    face is a still only beside a livelier one; one face alone is kept."""
+    subs = list(an.get("subjects") or [])
+    rate = [s.talk / max(1, s.n) for s in subs]
+    top = max(rate, default=0.0)
+    live = [s for s, r in zip(subs, rate)
+            if not (r < STILL_TALK and r < STILL_SHARE * top)]
+    return an if len(live) == len(subs) else {**an, "subjects": live}
+
+
+def dead_borders(video: Path, samples: int = 8) -> tuple | None:
+    """(w, h, x, y) of the live picture inside FLAT bars — black, dark
+    blue, any one colour, of any thickness on any side — or None. A bar is
+    a run of edge lines each one even colour in every sampled frame and
+    the same colour in all of them; `picture_area` only knows padding that
+    is the same size on both sides. Never raises."""
+    try:
+        import numpy as np
+        w0, h0, dur = _probe_wh_dur(Path(video))
+        if w0 <= 0 or h0 <= 0 or dur <= 0:
+            return None
+        sw = 320
+        sh = max(2, int(round(h0 * sw / w0)))
+        frames = []
+        for k in range(samples):
+            t = dur * (k + 0.5) / samples
+            raw = subprocess.run(
+                ["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i",
+                 str(video), "-frames:v", "1", "-vf",
+                 f"scale={sw}:{sh},format=gray", "-f", "rawvideo", "-"],
+                capture_output=True, timeout=60).stdout
+            if len(raw) == sw * sh:
+                frames.append(np.frombuffer(raw, dtype=np.uint8)
+                              .reshape(sh, sw).astype(np.float32))
+        if len(frames) < 3:
+            return None
+        g = np.stack(frames)                         # (n, sh, sw)
+        y0, y1, x0, x1 = 0, sh, 0, sw
+
+        def dead(lines):                             # (n, lines, across)
+            flat = lines.std(axis=2).max(axis=0) <= FLAT_STD
+            level = lines.mean(axis=2)
+            return flat & ((level.max(axis=0) - level.min(axis=0))
+                           <= FLAT_DRIFT)
+
+        for _ in range(3):
+            rows = dead(g[:, :, x0:x1])
+            while y0 < sh // 2 and rows[y0]:
+                y0 += 1
+            while y1 > sh // 2 + 1 and rows[y1 - 1]:
+                y1 -= 1
+            cols = dead(g[:, y0:y1, :].transpose(0, 2, 1))
+            while x0 < sw // 2 and cols[x0]:
+                x0 += 1
+            while x1 > sw // 2 + 1 and cols[x1 - 1]:
+                x1 -= 1
+        if y0 < BORDER_MIN * sh:
+            y0 = 0
+        if sh - y1 < BORDER_MIN * sh:
+            y1 = sh
+        if x0 < BORDER_MIN * sw:
+            x0 = 0
+        if sw - x1 < BORDER_MIN * sw:
+            x1 = sw
+        share = (x1 - x0) * (y1 - y0) / float(sw * sh)
+        if not (0.25 <= share <= 0.92):
+            return None
+        fx, fy = w0 / sw, h0 / sh
+        return _even_crop((x1 - x0) * fx, (y1 - y0) * fy, x0 * fx, y0 * fy)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def crop_vf(crop) -> str:
     """The ffmpeg filter for `fill_crop`'s answer, with its comma, or ''."""
     if not crop:
@@ -1053,6 +1260,40 @@ def _ff_complex(video: Path, fc: str, out: Path) -> Path | None:
         return None
 
 
+def whole_faces(an: dict, cams: list, aspect: tuple) -> list:
+    """Every camera shot's framing with no face cut by its edge, and a
+    whole-frame shot given the `aspect` window that holds its faces."""
+    out = []
+    for c in cams:
+        crop = c.get("crop")
+        new = keep_faces(an, crop, c["t0"], c["t1"]) if crop \
+            else wide_window(an, c["t0"], c["t1"], aspect)
+        if new and (not crop or tuple(new) != tuple(crop)):
+            c = dict(c, crop=new, why=(c.get("why") or "") + (
+                " — moved or widened so no face is cut by the frame edge"
+                if crop else " — its faces and its motion, not the whole "
+                "frame in a band"))
+        out.append(c)
+    return out
+
+
+def _wide_fallback(video: Path, work: Path, an: dict,
+                   summary: dict) -> tuple[Path | None, dict]:
+    """A broadcast no plan could frame: the wide window, not the whole
+    frame in a thin band."""
+    win = wide_window(an)
+    if win is None:
+        return None, summary
+    why = summary.get("reason", "") + (" — the window on its faces and "
+                                       "motion instead of the whole frame")
+    shot = Shot(mode="action", reason=why, subjects=[], crop=win)
+    rendered = _render_action_crop(video, shot, work / "shotplan.mp4")
+    if rendered is not None:
+        summary.update(layout="action", reason=why, crop=list(win),
+                       shots=[{"mode": "action", "reason": why}])
+    return rendered, summary
+
+
 SUB_BAND = 0.35        # the bottom of the source subtitles sit in
 SUB_SPAN = 0.6         # text across this much of the width is a subtitle
 SUB_FRAMES = 2         # ... in this many sampled frames
@@ -1122,7 +1363,8 @@ LAST_SPANS: list = []     # the last burned_subtitles() read, for the ledger
 
 def build(video: Path, work: Path,
           analyze_on: Path | None = None,
-          an: dict | None = None, title: str = "") -> tuple[Path | None, dict]:
+          an: dict | None = None, title: str = "",
+          broadcast: bool = False) -> tuple[Path | None, dict]:
     """Analyze → classify → plan → render. (path|None, summary). NEVER
     raises; None → caller's blur-fill whole-frame fallback.
 
@@ -1134,7 +1376,13 @@ def build(video: Path, work: Path,
     `an` is an ALREADY-COMPUTED analysis of `analyze_on`. clip_edit runs
     analyze(cut) up front to decide the calm treatment and then called this
     with analyze_on=cut, so the identical full cv2 decode + Haar pass ran
-    twice per render for the same answer. Pass it through instead."""
+    twice per render for the same answer. Pass it through instead.
+
+    `broadcast` is a source that is television, not a stream (the sports
+    channel): no facecam-over-gameplay or face-beside-content layout, a
+    still "face" frames nothing, no crop cuts through a face, and a shot
+    no tall crop serves is a taller window, never the whole frame shrunk
+    to a band (see `keep_faces`)."""
     summary = {"layout": "wide", "reason": "analysis unavailable",
                "shots": []}
     try:
@@ -1142,6 +1390,8 @@ def build(video: Path, work: Path,
             an = analyze(analyze_on or video)
         if an is None:
             return None, summary
+        if broadcast:
+            an = live_subjects(an)
         # NOT A CROP THAT CUTS THE FOOTAGE'S OWN SUBTITLES OFF: the whole
         # frame instead (operator, 2026-10-28: "we won't play clips that
         # don't make sense")
@@ -1160,11 +1410,15 @@ def build(video: Path, work: Path,
                                      f"({an['sw']}x{an['sh']} vs {vw}x{vh})")
                 return None, summary
         layout, subs, reason = classify(an)
+        if broadcast and layout == "facecam_gameplay":
+            layout = "wide"
+            reason = ("a small face in a broadcast is a person in the "
+                      "shot, not a facecam — one window that keeps them")
         summary.update(layout=layout, reason=reason,
                        n_subjects=len([s for s in an["subjects"]
                                        if getattr(s, "presence", 0)
                                        >= PERSIST_MIN]))
-        if layout in ("wide", "closeup"):
+        if layout in ("wide", "closeup") and not broadcast:
             boxes = face_and_content(an)
             if boxes is not None:
                 out = work / "shotplan.mp4"
@@ -1185,6 +1439,9 @@ def build(video: Path, work: Path,
             "closeup", "two_shot", "wide") else None
         cams = looked or (cameras(an, layout, subs, reason) if same
                           else None)
+        if cams and broadcast:
+            cams = whole_faces(an, cams, WHOLE_ASPECT if looked
+                               else ACTION_CROP_ASPECT)
         if cams:
             rendered = _render_cameras(video, cams, an, work / "shotplan.mp4")
             if rendered is not None:
@@ -1207,6 +1464,8 @@ def build(video: Path, work: Path,
             # the motion instead; the footage fills three quarters of the
             # canvas and the clip stops looking like a repost.
             win = action_window(an)
+            if broadcast:
+                win = wide_window(an)
             if win is not None:
                 shot = Shot(mode="action", reason=reason + " — cropped to "
                             "the motion instead of shrinking the whole frame",
@@ -1224,12 +1483,24 @@ def build(video: Path, work: Path,
         shots = plan(an, layout, subs, reason)
         if not shots:
             summary["reason"] += " (plan refused: containment guard)"
-            return None, summary
+            return _wide_fallback(video, work, an, summary) if broadcast \
+                else (None, summary)
         summary["shots"] = [{"mode": s.mode, "reason": s.reason}
                             for s in shots]
         shot = shots[0]                    # calm single-shot plans this phase
         out = work / "shotplan.mp4"
-        if shot.mode in ("closeup", "two_shot"):
+        widened = False
+        if broadcast and shot.crop and shot.mode in ("closeup", "two_shot"):
+            kept = keep_faces(an, shot.crop)
+            widened = abs(kept[0] / kept[1] - 9 / 16) >= 0.01
+            if kept != tuple(shot.crop):
+                shot.crop = kept
+                summary["reason"] += (" — moved or widened so no face is "
+                                      "cut by the frame edge")
+                summary["crop"] = list(kept)
+        if widened:
+            rendered = _render_action_crop(video, shot, out)
+        elif shot.mode in ("closeup", "two_shot"):
             rendered = _render_single_crop(video, shot, out)
         elif shot.mode == "split":
             rendered = _render_split(video, shot, an, out)
@@ -1240,7 +1511,9 @@ def build(video: Path, work: Path,
         if rendered is None:
             summary["shots"] = []
             summary["reason"] += " (render fell back to whole frame)"
-        else:
+            if broadcast:
+                return _wide_fallback(video, work, an, summary)
+        elif not widened:
             summary["face_bands"] = _face_bands(shot, an)
         return rendered, summary
     except Exception as e:  # noqa: BLE001
