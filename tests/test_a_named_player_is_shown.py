@@ -62,6 +62,8 @@ class AnyPlayOfTheirsIsEnough(unittest.TestCase):
         with mock.patch("funnel.find_footage.find", return_value=None), \
                 mock.patch("funnel.find_footage.any_play",
                            return_value=hit) as ap, \
+                mock.patch("third_capture.cut_in.verify",
+                           return_value=True), \
                 mock.patch("third_capture.shot_plan.fill_crop",
                            return_value=None), \
                 mock.patch("funnel.find_image.find") as pic:
@@ -78,8 +80,16 @@ class AnyPlayOfTheirsIsEnough(unittest.TestCase):
         with mock.patch.object(ff, "find", return_value=None) as f:
             ff.any_play("Patrick Ewing New York Knicks", work="/tmp")
         args, kw = f.call_args
-        self.assertEqual(args[1], ff.PLAY_LOOK)
-        self.assertNotIn("Ewing", ff.PLAY_LOOK)
+        # 2026-12-15: this held `args[1] == ff.PLAY_LOOK` ("judges only
+        # the game"), and any game passed: soccer under Max Kellerman, a
+        # college game for Hart and Brunson. Any play of theirs is still
+        # enough, and no particular play is asked for, but the frames
+        # must be THEM or their team in their sport
+        # (tests/test_a_cut_in_is_them_and_it_is_short.py)
+        self.assertEqual(args[1], ff.play_look(
+            "Patrick Ewing New York Knicks"))
+        self.assertIn("Ewing", args[1])
+        self.assertNotIn("dunk", args[1])
         self.assertEqual(kw["titled_with"], ["Ewing"])
 
     def test_a_reel_not_titled_with_them_is_never_downloaded(self):

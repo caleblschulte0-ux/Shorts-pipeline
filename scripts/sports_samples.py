@@ -219,7 +219,14 @@ BROLL_SYSTEM = (
     "family; when it cannot be found, footage of who it is about stands in (about). Their OWN plays count when they talk about "
     "them. Return STRICT JSON "
     "{\"broll\": [{\"who\": str, \"look\": str, \"at\": number, "
-    "\"said\": str, \"game\": bool, \"about\": str}]}: who = who or what it is, as a "
+    "\"said\": str, \"game\": bool, \"about\": str, \"team\": str, "
+    "\"sport\": str}], \"sport\": str, \"team\": str}: the top-level "
+    "sport and team are those of the person the clip is about (\"basketball\", "
+    "\"New York Knicks\"; \"\" when they play for none, as a host or a "
+    "reporter does); each cut-in's team and sport are those of who it "
+    "shows, at the level they are talked about (college, pro), so footage "
+    "of another sport, team or level is never taken for them; "
+    "who = who or what it is, as a "
     "search finds them (a player, a team, the show's or channel's name, "
     "the commentator); look = what the footage must SHOW, in search words "
     "(\"Cam Skattebo lowers helmet run Giants\", \"Turkish basketball "
@@ -395,7 +402,13 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
         edit["broll"] = keep
     if shows and not edit.get("show"):
         edit["show"] = shows
-    extra = [r for r in fill(c, said, edit.get("broll") or [], lo, hi)
+    try:
+        sport, team = (cut_in._text(ans.get("sport"), 40),
+                       cut_in._text(ans.get("team"), 60))
+    except Exception:  # noqa: BLE001
+        sport, team = "", ""
+    extra = [r for r in fill(c, said, edit.get("broll") or [], lo, hi,
+                             sport=sport, team=team)
              if r.get("filler")]
     if extra:
         edit["fill"] = extra      # cut in with `broll` by clip_edit
@@ -403,7 +416,7 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
 
 
 def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
-         hi: float) -> list[dict]:
+         hi: float, sport: str = "", team: str = "") -> list[dict]:
     """MORE PRONE TO B-ROLL (operator, 2026-12-08: "we need to be more
     prone to showing clips, even if it's more B-roll than what they're
     actually talking about. Just something to like make it so we're not
@@ -411,7 +424,10 @@ def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
     forced"). A talking cut with a stretch of about FILL_EVERY seconds and
     nothing cut in gets footage of the person it is about in that stretch,
     on a word, when a game reel of them is found: never over a cut-in,
-    never a picture, and a stretch with nothing found just plays."""
+    never a picture, and a stretch with nothing found just plays. `sport`
+    and `team` are theirs, as the brain named them: the footage is checked
+    against both (`cut_in.verify`), so it is them or their team in their
+    sport, or the stretch just plays."""
     from third_capture import cut_in
     who = str(c.get("who") or "").strip()
     if not who or not said:
@@ -431,7 +447,9 @@ def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
             if w is not None and len(out) < cut_in.MAX_CUTS:
                 at = round(float(w["s"]), 2)
                 out.append({"who": who, "look": PLAY_LOOK_REF(), "at": at,
-                            "said": str(w["w"]).strip(), "filler": True})
+                            "said": str(w["w"]).strip(), "filler": True,
+                            **({"sport": sport} if sport else {}),
+                            **({"team": team} if team else {})})
                 marks.append(at)
         t = nxt
     added = len(out) - len(keep)
