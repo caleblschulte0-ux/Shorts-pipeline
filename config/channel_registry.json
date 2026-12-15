@@ -469,7 +469,9 @@
       "cadence": {
         "per_day": 6,
         "min_gap_hours": 1.5,
-        "min_gap_note": "Third posts six a day 90 minutes apart (scripts/run_third.py reads this gap as its slot spacing), so its schedule is unchanged."
+        "min_gap_note": "Third posts six a day 90 minutes apart (scripts/run_third.py reads this gap as its slot spacing), so its schedule is unchanged.",
+        "waves": [{"until_utc_hour": 19, "max": 3}],
+        "waves_note": "Half the day is picked in the morning run and half in the 19:10 UTC run, so the afternoon and evening posts are clips from that afternoon and not from the night before (2026-12-15: a clip picked at 11:10 UTC went live up to 13 hours later, after every other clip channel had it up). Before until_utc_hour a run fills at most max of the day's posts; from that hour on, all of them. scripts/run_third.py and scripts/deadman.py both read channel_registry.wave_cap."
       },
       "target_count": 6,
       "formats": {

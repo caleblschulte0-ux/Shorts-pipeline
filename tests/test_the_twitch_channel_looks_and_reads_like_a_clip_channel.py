@@ -204,5 +204,58 @@ class ATitleNamesAThing(unittest.TestCase):
         self.assertEqual(meta["title"], "Jynxzi Hits Champion In Rainbow Six")
 
 
+class TheDayIsPickedInTwoWaves(unittest.TestCase):
+    """A clip picked at 11:10 UTC went live up to 13 hours later. The
+    morning run fills half the day, the 19:10 UTC run the rest."""
+
+    def test_the_registry_says_so_and_the_cap_follows_the_clock(self):
+        from datetime import datetime, timezone
+        from shared import channel_registry as reg
+        n = reg.target_count("third")
+        am = reg.wave_cap("third", datetime(2026, 12, 15, 11, 10,
+                                            tzinfo=timezone.utc))
+        pm = reg.wave_cap("third", datetime(2026, 12, 15, 19, 10,
+                                            tzinfo=timezone.utc))
+        self.assertIsNotNone(am)
+        self.assertTrue(0 < am < n)
+        self.assertIsNone(pm)
+        # a channel with no waves owes its whole day at any hour
+        self.assertIsNone(reg.wave_cap("trending", datetime(
+            2026, 12, 15, 11, tzinfo=timezone.utc)))
+
+    def test_there_is_a_run_for_the_second_wave(self):
+        import json
+        import re
+        reg = json.loads((ROOT / "config" / "channel_registry.json")
+                         .read_text())
+        waves = reg["channels"]["third"]["cadence"]["waves"]
+        hour = max(int(w["until_utc_hour"]) for w in waves)
+        wf = (ROOT / ".github" / "workflows" / "third.yml").read_text()
+        hours = [int(h) for h in re.findall(
+            r"cron: '\d+ (\d+) \* \* \*'", wf)]
+        self.assertTrue(any(h < hour for h in hours), hours)
+        self.assertTrue(any(h >= hour for h in hours), hours)
+
+    def test_the_run_stops_at_the_cap_and_a_dry_run_does_not(self):
+        src = (ROOT / "scripts" / "run_third.py").read_text()
+        self.assertIn('channel_registry.wave_cap("third")', src)
+        self.assertIn("None if args.dry_run else", src)
+        self.assertIn('"skipped": "next wave"', src)
+
+    def test_the_dead_man_does_not_fire_for_the_second_wave_early(self):
+        from datetime import datetime, timezone
+        from scripts import deadman
+        rows = {r["channel"]: r for r in deadman.assess(
+            date="20991231",
+            now=datetime(2099, 12, 31, 13, 5, tzinfo=timezone.utc)
+        )["channels"]}
+        late = {r["channel"]: r for r in deadman.assess(
+            date="20991231",
+            now=datetime(2099, 12, 31, 21, 5, tzinfo=timezone.utc)
+        )["channels"]}
+        self.assertLess(rows["third"]["expected"],
+                        late["third"]["expected"])
+
+
 if __name__ == "__main__":
     unittest.main()

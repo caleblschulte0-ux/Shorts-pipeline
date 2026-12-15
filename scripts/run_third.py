@@ -4035,7 +4035,27 @@ def main() -> int:
     # real inspection instead of going unused. Held at 3 deliberately: each
     # attempt costs a download + whisper pass (~90s) and the job's ceiling
     # is 120 min (a run died on that wall on 2026-07-25).
+    # THE DAY IS PICKED IN TWO WAVES (registry cadence.waves, 2026-12-15).
+    # One 11:10 UTC run picked all six and the last went live 13 hours
+    # later: a clip from the night before, on a channel whose whole edge
+    # is being early. The morning run fills its share; the 19:10 UTC run
+    # picks the rest from that afternoon's streams. A dry run and a run
+    # after the hour are not capped.
+    wave_cap = None if args.dry_run else channel_registry.wave_cap("third")
+    _day_slugs = {p["slug"] for p, _ in packages}
+
+    def _posted_today() -> int:
+        return sum(1 for s in _day_slugs if s in log["posted"])
+
     for pkg, path in packages:
+        if wave_cap is not None and pkg["slug"] not in log["posted"] \
+                and _posted_today() >= wave_cap:
+            print(f"[waves] {pkg['slug']} waits for the next wave "
+                  f"({_posted_today()}/{wave_cap} of this wave posted)",
+                  flush=True)
+            results.append({"slug": pkg["slug"], "ok": False,
+                            "skipped": "next wave"})
+            continue
         # WALL-CLOCK DEADLINE. third.yml's ceiling is 120 minutes and a run
         # was killed on it (2026-07-25) — with three videos already live on
         # YouTube and the commit step never reached, so nothing in git knew

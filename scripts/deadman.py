@@ -186,6 +186,13 @@ def assess(date: str | None = None, now=None, registry=None) -> dict:
         if not ch.get("enabled"):
             continue
         target = reg.target_count(cid, registry) or 0
+        # a channel that posts in waves owes only the first wave until the
+        # second one's hour (third: 3 by the morning run, the rest from
+        # 19:00 UTC); firing it for the rest before then would spend the
+        # day's fires on runs that are capped by design
+        _cap = reg.wave_cap(cid, now, registry) if target else None
+        if _cap is not None:
+            target = _cap
         log_rel = (reg.paths(cid, registry) or {}).get("posted_log")
         if not target or not log_rel:
             continue
