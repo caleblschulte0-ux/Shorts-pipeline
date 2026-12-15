@@ -3,446 +3,6 @@
     {
       "date": "20261206",
       "dry_run": false,
-      "ts": "2026-12-06T12:51:13+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 144,
-        "with_retention": 93,
-        "with_curve": 15,
-        "fetched_at": "2026-12-06T08:46:10.512668+00:00"
-      },
-      "brain": {
-        "ok": 34,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:moistcr1tikal": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:lirik": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:qtcinderella": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nymn": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nickmercs": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:sykkuno": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:alinity": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:squeex": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261206-1",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly 15-20% of the canvas height, with a large blurred area above and below. This ; vision: The full 16:9 stream is letterboxed with no crop toward the ac",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 132,
-                "refused_shown": 12,
-                "scouted": [
-                  {
-                    "premise": "xQc reacts on the same stream to Hasan taking a $10 million Polymarket deal, then says Hasan can lie about anything he w",
-                    "shape": "one_stream",
-                    "n": 5
-                  },
-                  {
-                    "premise": "Kai Cenat's GTA marathon: the setup people mock, the chaos on stream, and a fan asking him to restart the whole thing.",
-                    "shape": "multi_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "Forsen's WARDOGS runs over two days, from a mistaken revive of the enemy team to a sniper duel to a miracle win.",
-                    "shape": "multi_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "Streamers' first reactions to GTA 6 and Lucia: Kai Cenat hits 6 stars as her, then Lacy gushes over her.",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 305,
-                "moments": 40,
-                "candidates": 503,
-                "pool": 2951,
-                "pool_with_vod": 2074,
-                "arc_sizes": [
-                  3,
-                  6,
-                  2,
-                  2,
-                  6,
-                  2,
-                  2,
-                  3,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:xqc+xqcclips/xqc-xqcclips-about-hasan-2026w49",
-                  "outcome": "render_failed",
-                  "why": "RuntimeError: story: render_qa rejected the stitch \u2014 freeze: 3.1s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-                },
-                {
-                  "cluster": "joebartolozzi@momentcleverfantasticgoshawkjebaited-0zfq9foxe",
-                  "outcome": "already_refused",
-                  "why": "2026-11-15: its VOD is unavailable: preflight:source only 5.0s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "kaicenat@vod2922436506/kaicenat-cenat-drive-2026w45",
-                  "outcome": "narrative_failed",
-                  "why": "scores [79, 78, 76] after 2 revision(s) \u2014 @56s confusing: The ending is muddled. The 'messed up my order' line and the last line about Big Smoke loving sweet and sour don't spell out what came back wrong. Trim to the clearest reaction beat, or add a short co; @30s missing_context: The 'AGTA' and Big"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.62,
-              "why": "Ludwig charity stunt, searchable name",
-              "blind": false
-            },
-            "content": {
-              "score": 0.45,
-              "why": "Walking to band, no clear payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ludwig Kidnaps A Live Band After Mario Kart World Audio Breaks"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.82,
-              "problems": [
-                "The sharp picture is a thin strip, roughly 15-20% of the canvas height, with a large blurred area above and below. This ",
-                "The full 16:9 stream is letterboxed with no crop toward the action. Ludwig and the band are small and hard to read on a ",
-                "The stream's own UI is still visible at the bottom of the strip: donation ticker, chat and captions. It adds clutter and",
-                "The hook text sits in a mostly empty blurred area, so the frame looks like a reposted stream and not an edited clip."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 197.7
-        },
-        {
-          "slug": "clip-20261206-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "Vague title, high velocity, unknown",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "Finger-sniff prank, unclear, insider ban",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Stableronaldo Gets Hit With ABCs And Has No Idea What Just Happened"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "The last ~3s (19.2s and 21.1s) show a dark, empty room with no person, so the clip ends weakly",
-                "At 13.8s and 15.6s the second person's face is cropped at the left edge, which is slightly awkward",
-                "The hook card and word captions are stacked in the lower third. They stay off the faces but read as a bit busy"
-              ]
-            }
-          },
-          "took_s": 219.6
-        },
-        {
-          "slug": "clip-20261206-3",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.12 < 0.35 (static stats screen, streamer talking)",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "Insider stat, meme number title",
-              "blind": false
-            },
-            "content": {
-              "score": 0.12,
-              "why": "static stats screen, streamer talking",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 20.0
-        },
-        {
-          "slug": "clip-20261206-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261206-4",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "Vague title, unknown streamer, no contex",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA6 alligator near Lucia, shouting",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Illojuan Screams Lucia's Name As Something Goes Wrong"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Game footage is dark and fairly small in the middle band",
-                "Large empty black area in the lower third apart from the hook card",
-                "Word caption size jumps around (tiny 'WATCH OUT,' and 'LUCIA!' at 1.2s and 2.2s)"
-              ]
-            }
-          },
-          "took_s": 144.0
-        },
-        {
-          "slug": "clip-20261206-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "Vague title, police appears, unclear eve",
-              "blind": false
-            },
-            "content": {
-              "score": 0.68,
-              "why": "GTA 6 cop crash, visible wreck",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Staryuuki Stream Gets Interrupted When The Police Show Up \ud83d\ude33"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Gameplay region is a bit small in the frame, though still readable",
-                "The hook card never changes and doesn't match the footage, which is a GTA-style crash with no police visible, but this i"
-              ]
-            }
-          },
-          "took_s": 209.3
-        },
-        {
-          "slug": "clip-20261206-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "vague title, likely game clip",
-              "blind": false
-            },
-            "content": {
-              "score": 0.72,
-              "why": "GTA 6 G-Wagon glitch, visible levitation",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Saber2080 G-Wagon Becomes Omnipotent And Levitates Mid Kidnapping"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Our word captions overlap the stream's own burned-in captions in several frames (0.6s, 1.8s, 3.1s, 5.5s), so the text is",
-                "The stream's own caption text is cut off at the left and right edges",
-                "The 'THAT WAS TOUGH' overlay sits right on the car in the later frames"
-              ]
-            }
-          },
-          "took_s": 203.5
-        }
-      ]
-    },
-    {
-      "date": "20261206",
-      "dry_run": false,
       "ts": "2026-12-06T14:08:38+00:00",
       "feedback": {
         "snapshot": true,
@@ -6892,6 +6452,222 @@
           "slug": "clip-20261214-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261215",
+      "dry_run": false,
+      "ts": "2026-12-15T08:42:18+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 164,
+        "with_retention": 100,
+        "with_curve": 12,
+        "fetched_at": "2026-12-15T05:29:29.952925+00:00"
+      },
+      "brain": {
+        "ok": 13,
+        "fail": 0,
+        "limited_at": "2026-12-15T08:33:03+00:00",
+        "limit_detail": "You've hit your weekly limit \u00b7 resets 12am (UTC)"
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261215-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.7,
+              "why": "visible jump into cop",
+              "blind": false
+            },
+            "content": {
+              "score": 0.72,
+              "why": "Massive car jump into police.",
+              "floor": 0.7,
+              "aspirational": 0.7,
+              "attempt": 1,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Shroud Jumps Into Cop"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "unavailable"
+            }
+          },
+          "took_s": 340.3
+        },
+        {
+          "slug": "clip-20261215-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.7,
+              "why": "crash visible, comedic",
+              "blind": false
+            },
+            "content": {
+              "score": 0.85,
+              "why": "Streamer crashes scooter on camera.",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Lacy Crashed LOL"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "unavailable"
+            }
+          },
+          "took_s": 125.0
+        },
+        {
+          "slug": "clip-20261215-3",
+          "ok": false,
+          "skipped": "quality floor: best banger 0.20 < 0.25 (hard floor) across 8 candidates \u2014 nothing worth transcribing",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261215-3",
+                  "outcome": "brain_limited",
+                  "why": "usage limit this run"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "skip",
+              "why": "best title score 0.20 < hard floor 0.25 across 8 candidates"
+            }
+          },
+          "took_s": 0.7
+        },
+        {
+          "slug": "clip-20261215-4",
+          "ok": false,
+          "skipped": "quality floor: best banger 0.20 < 0.25 (hard floor) across 8 candidates \u2014 nothing worth transcribing",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261215-4",
+                  "outcome": "brain_limited",
+                  "why": "usage limit this run"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "skip",
+              "why": "best title score 0.20 < hard floor 0.25 across 8 candidates"
+            }
+          },
+          "took_s": 0.0
+        },
+        {
+          "slug": "clip-20261215-5",
+          "ok": false,
+          "skipped": "quality floor: best banger 0.20 < 0.25 (hard floor) across 8 candidates \u2014 nothing worth transcribing",
+          "judges": {
+            "selection": {
+              "verdict": "skip",
+              "why": "best title score 0.20 < hard floor 0.25 across 8 candidates"
+            }
+          },
+          "took_s": 0.0
+        },
+        {
+          "slug": "clip-20261215-6",
+          "ok": false,
+          "skipped": "quality floor: best banger 0.20 < 0.25 (hard floor) across 8 candidates \u2014 nothing worth transcribing",
+          "judges": {
+            "selection": {
+              "verdict": "skip",
+              "why": "best title score 0.20 < hard floor 0.25 across 8 candidates"
+            }
+          },
+          "took_s": 0.0
         }
       ]
     }
