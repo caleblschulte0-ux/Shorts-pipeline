@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r15",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T12:25:00Z",
+  "title": "Airline Flight Departures Grew Worldwide While United States Slipped",
+  "hook": "The world added flights while its biggest market retreated from a peak.",
+  "closing": "Even the leading aviation market can lose ground while demand expands elsewhere.",
+  "question": "Why did United States flights fall?",
+  "segments": [
+    {
+      "topic": "Airline flight departures",
+      "say": "Airlines made 34,764,894 departures worldwide. Flight activity more than doubled over the period."
+    },
+    {
+      "topic": "Airline flight departures",
+      "say": "The United States still leads with 9,267,193 departures. Scale keeps it first even without fresh growth."
+    },
+    {
+      "topic": "Airline flight departures",
+      "say": "United States departures fell to 9,267,193 from their peak. The leader is moving opposite the worldwide pattern."
+    }
+  ]
+}
