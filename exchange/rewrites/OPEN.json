@@ -1,32 +1,21 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-15T12:22:16Z",
+ "updated": "2026-12-15T12:25:00Z",
  "open": [
   {
-   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13",
-   "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-15T12:22:16Z",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r25",
+   "slug": "school-is-not-as-evenly-spread-as-you-think",
+   "filed": "2026-12-15T12:25:00Z",
    "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
+    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
-   "request": "exchange/rewrites/20261215/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13.request.json",
-   "answer_path": "exchange/rewrites/20261215/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13.answer.json"
-  },
-  {
-   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12",
-   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-15T12:22:16Z",
-   "why": [
-    "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
-    "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
-   ],
-   "request": "exchange/rewrites/20261215/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12.request.json",
-   "answer_path": "exchange/rewrites/20261215/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12.answer.json"
+   "request": "exchange/rewrites/20261215/school-is-not-as-evenly-spread-as-you-think__785e1c40_r25.request.json",
+   "answer_path": "exchange/rewrites/20261215/school-is-not-as-evenly-spread-as-you-think__785e1c40_r25.answer.json"
   },
   {
    "id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r17",
    "slug": "disaster-displacement-is-falling-not-climbing",
-   "filed": "2026-12-15T12:22:16Z",
+   "filed": "2026-12-15T12:24:59Z",
    "why": [
     "thesis: seg1 ('Disaster displacement: top five') does not continue the story of the headline ('Disaster Displacement Is Falling, Not Climbing') — brain: Provides another fact about top five countries rather than directly supporting the falling trend or logically following "
    ],
@@ -36,7 +25,7 @@
   {
    "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r18",
    "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-15T12:22:16Z",
+   "filed": "2026-12-15T12:24:59Z",
    "why": [
     "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
    ],
@@ -46,7 +35,7 @@
   {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r17",
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-15T12:22:16Z",
+   "filed": "2026-12-15T12:24:59Z",
    "why": [
     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
    ],
@@ -56,7 +45,7 @@
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r18",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-15T12:22:16Z",
+   "filed": "2026-12-15T12:24:59Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
@@ -67,7 +56,7 @@
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r23",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-15T12:22:16Z",
+   "filed": "2026-12-15T12:24:59Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -77,19 +66,30 @@
    "answer_path": "exchange/rewrites/20261215/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r23.answer.json"
   },
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r24",
-   "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-15T12:22:16Z",
+   "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13",
+   "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+   "filed": "2026-12-15T12:24:58Z",
    "why": [
-    "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
+    "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
-   "request": "exchange/rewrites/20261215/school-is-not-as-evenly-spread-as-you-think__785e1c40_r24.request.json",
-   "answer_path": "exchange/rewrites/20261215/school-is-not-as-evenly-spread-as-you-think__785e1c40_r24.answer.json"
+   "request": "exchange/rewrites/20261215/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13.request.json",
+   "answer_path": "exchange/rewrites/20261215/belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13.answer.json"
+  },
+  {
+   "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12",
+   "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+   "filed": "2026-12-15T12:24:58Z",
+   "why": [
+    "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
+    "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
+   ],
+   "request": "exchange/rewrites/20261215/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12.request.json",
+   "answer_path": "exchange/rewrites/20261215/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r12.answer.json"
   },
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r15",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-15T12:22:15Z",
+   "filed": "2026-12-15T12:24:33Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
@@ -99,7 +99,7 @@
   {
    "id": "tiny-places-are-out-polluting-america-s-growth__4306c134_r2",
    "slug": "tiny-places-are-out-polluting-america-s-growth",
-   "filed": "2026-12-15T12:22:15Z",
+   "filed": "2026-12-15T12:24:33Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual — fix the words so it is true and pays off what it promises"
    ],
