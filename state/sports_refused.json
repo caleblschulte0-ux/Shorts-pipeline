@@ -60,7 +60,7 @@
   "why": "download failed"
  },
  "https://www.reddit.com/r/CFB/comments/1ygew3u/ryan_clarke_haloti_ngatas_son_sam_said_he_will": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/CFB/comments/1yhzaig/ohiostateonbtn_we_announced_the_allbig_ten_teams": {
@@ -74,6 +74,14 @@
  "https://www.reddit.com/r/CFB/comments/1yj8gwp/purvis_rob_ezell_wake_forests_likely_new_head": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: Real ESPN footage of Rob Ezell's speech, but in a thin letterboxed strip, cut with unrelated sled-training and duck clips, a"
+ },
+ "https://www.reddit.com/r/CFB/comments/1yjwuee/schefter_michigan_reached_out_last_week_to_gauge": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/CFB/comments/1ykyvm0/quinlan_georgia_tech_rb_justice_haynes_presents": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/CollegeBasketball/comments/1xse798/a_guy_is_sleeping_in_the_rafters_near_the_end_of": {
   "n": 2,
@@ -108,7 +116,7 @@
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/CollegeBasketball/comments/1yivkq8/taylor_universitys_silent_night_game_has_silence": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/MMA/comments/1xtm5wg/uncrowned_uncrownedcombat_merab_dvalishvili": {
@@ -243,9 +251,29 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The moment is real and the fist-to-the-head demonstration at mid4 shows the rule clearly, but a crop cuts Pereira out of fra"
  },
+ "https://www.reddit.com/r/MMA/comments/1ykznj7/alex_pereira_states_on_his_new_video_that_he_was": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/NBATalk/comments/1yg11vh/nba_head_coach_mike_brown_defends_lebron_against": {
+  "n": 1,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/NBATalk/comments/1yg6zdt/when_nfl_legend_tom_brady_called_lebron_the_goat": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+ },
  "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of an"
+ },
+ "https://www.reddit.com/r/NFLv2/comments/1yggmhu/a_makeawish_kid_showed_patrick_mahomes_a_play": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/NFLv2/comments/1ygprpw/the_nfl_micd_up_jahmyr_gibbs_just_for_him_to_say": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/baseball/comments/1xscovn/this_young_fan_brought_custommade_mcgonigoggles": {
   "n": 2,
@@ -340,8 +368,8 @@
   "why": "showrunner_block: showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook open"
  },
  "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A genuine legend-meets-teen moment, but the blurry VHS, a smeared first frame, garbled auto-captions and an ending on Ted's "
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/baseball/comments/1yhy8ac/mlb_cant_lock_us_out_from_enjoying_this_all_time": {
   "n": 2,
@@ -711,6 +739,10 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/nba/comments/1ykcxbu/highlight_victor_wembanyama_46_pts_15_reb_8_ast": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+ },
  "https://www.reddit.com/r/nba/comments/1ykd9q3/the_kings_and_the_pelicans_announcers_having_fun": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
@@ -719,9 +751,13 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/nba/comments/1ykev0y/michael_porter_jr_speaks_after_his_28_point_debut": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/nba/comments/1ykrclq/current_76er_kentavious_caldwellpope_says_the": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting ea"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/nba/comments/1yksdmt/draymond_on_knicks_its_the_same_exact_team_from": {
   "n": 2,
@@ -730,6 +766,26 @@
  "https://www.reddit.com/r/nba/comments/1ykwsqn/lebron_james_makes_his_first_hole_in_one": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl38wl/the_orlando_magic_mascot_stuff_the_magic_dragon": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Real-world sports mascot clip repost lacking data demonstration mechanics."
+ },
+ "https://www.reddit.com/r/nba/comments/1yl3c7s/the_nbc_announcers_start_laughing_when_they_see": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl4haf/highlights_steph_curry_hits_5_straight_3s": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: This video is a restreamed sports highlight clip rather than a custom data demonstration, violating channel format rules."
+ },
+ "https://www.reddit.com/r/nba/comments/1yl4w4x/highlight_steven_adams_steals_the_ball_from_jalen": {
+  "n": 2,
+  "why": "too short: the post runs 12.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl6eys/brian_scalabrine_randomly_starts_roasting_anthony": {
+  "n": 2,
+  "why": "too short: the post runs 12.7s (< 15s)"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -999,6 +1055,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Real sports highlight clip showing Dexter Lawrence's mic'd up touchdown celebration."
+ },
  "https://www.reddit.com/r/nfl/comments/1ykx5z2/highlight_caleb_williams_was_chewing_his": {
   "n": 1,
   "why": "download failed"
@@ -1008,8 +1068,16 @@
   "why": "showrunner_block: showrunner BLOCK: A real comeback arc, from ACL hospital beds to the first-TD jumbotron and the game ball, that lands emotionally. But our lin"
  },
  "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on": {
   "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A real, fun play, but this is another creator's split-screen repost edit with their own headline bar and captions, and the c"
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+ },
+ "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nfl/comments/1yl5m59/highlight_mason_rudolphs_spike_appears_to_hit_the": {
   "n": 2,
@@ -1207,6 +1275,18 @@
   "n": 2,
   "why": "not English (English p=0.02, 52% English words)"
  },
+ "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/soccer/comments/1ykz2z4/40_years_ago_today_dennis_bergkamp_made_his": {
+  "n": 2,
+  "why": "not English (English p=0.01, 31% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yl2ycr/merry_guffmas_jamie_ollie_mcburnie_crashes_the": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/sports/comments/1xwjl4k/ufc_veteran_stephen_thompson_gets_a_highlight": {
   "n": 2,
   "why": "too short: the post runs 12.9s (< 15s)"
@@ -1226,5 +1306,9 @@
  "https://www.reddit.com/r/sports/comments/1yh5bgr/mbappe_absolutely_breaking_konsas_ankles_un_his": {
   "n": 2,
   "why": "not English (English p=0.01, 51% English words)"
+ },
+ "https://www.reddit.com/r/sports/comments/1yjvopm/for_the_first_time_ever_in_the_history_of_all": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  }
 }
