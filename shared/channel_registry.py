@@ -186,6 +186,9 @@ def validate(reg) -> list[str]:
             if "quality" in fmt:
                 problems += [f"{cid}.{fid}: {m}"
                              for m in quality_problems(fmt.get("quality"))]
+            if "take" in fmt:
+                problems += [f"{cid}.{fid}: {m}"
+                             for m in take_problems(fmt.get("take"))]
             if "style_arms" in fmt:
                 from shared import style_arms as _arms
                 problems += [f"{cid}.{fid}: {m}"
@@ -313,6 +316,51 @@ def quality(cid: str, fid: str, reg=None) -> dict:
                          else None),
             "polish_rounds": int(q.get("polish_rounds", 0)),
             "polish_budget_min": float(q.get("polish_budget_min", 0))}
+
+
+#: What a format's `take` (the channel's own voiced commentary on a cut)
+#: may be: made on every run, on dry runs only, or never.
+TAKE_STATES = ("on", "sample", "off")
+
+
+def take_problems(t) -> list[str]:
+    """What is wrong with a format's `take` block (empty = fine)."""
+    if not isinstance(t, dict):
+        return ["take must be an object"]
+    out = []
+    if t.get("state") not in TAKE_STATES:
+        out.append(f"take.state must be one of {TAKE_STATES}, "
+                   f"got {t.get('state')!r}")
+    v = t.get("voice")
+    if not isinstance(v, dict) or not v or not all(
+            isinstance(k, str) and isinstance(x, str) and x.strip()
+            for k, x in v.items()):
+        out.append("take.voice must name a voice per engine")
+    for k in ("open_words", "close_words", "close_min_words"):
+        if not isinstance(t.get(k), int) or not 1 <= t[k] <= 60:
+            out.append(f"take.{k} must be an int 1..60, got {t.get(k)!r}")
+    if not out and t["close_min_words"] > t["close_words"]:
+        out.append("take.close_min_words is over take.close_words")
+    d = t.get("duck_db")
+    if not isinstance(d, (int, float)) or not -40 <= d < 0:
+        out.append(f"take.duck_db must be a number -40..0, got {d!r}")
+    c = t.get("caption_colour")
+    if not isinstance(c, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", c):
+        out.append(f"take.caption_colour must be #RRGGBB, got {c!r}")
+    return out
+
+
+def take(cid: str, fid: str, reg=None) -> dict:
+    """A format's `take` block as the renderer reads it. No block, or an
+    invalid one, is state "off": a take is never made from a guess."""
+    try:
+        t = format_spec(cid, fid, reg).get("take")
+    except Exception:  # noqa: BLE001
+        t = None
+    if not isinstance(t, dict) or take_problems(t):
+        return {"state": "off"}
+    return {k: (dict(v) if isinstance(v, dict) else v)
+            for k, v in t.items() if k != "ruled"}
 
 
 def target_mix(cid: str, reg=None) -> dict:

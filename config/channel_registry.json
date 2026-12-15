@@ -121,6 +121,19 @@
           "repeat": {
             "same_person_days": 3,
             "ruled": "2026-12-02: the Luka Doncic fan incident posted twice from two Reddit posts (11-28, 12-01) and Josh Hokit three times in four days, deduped only by permalink. scripts/run_sports.py asks shared/near_duplicate.py before a post is cut: a story already posted or claimed on trending inside no_repeat_subject_days is refused, and so is a post whose person appeared in a trending post inside same_person_days unless a brain says it is clearly a different story."
+          },
+          "take": {
+            "state": "sample",
+            "voice": {
+              "gemini": "Fenrir",
+              "speechify": "henry"
+            },
+            "open_words": 14,
+            "close_words": 26,
+            "close_min_words": 8,
+            "duck_db": -14,
+            "caption_colour": "#FF7A1A",
+            "ruled": "2026-12-15: YouTube's 2026-10-01 recommendation change reduces the reach of channels that mainly re-upload other creators' clips without significant changes, and says a voice-over describing the screen, minor edits and template-based bulk changes do not count while original commentary, analysis or storytelling does; Baller Bro's Shorts-feed views went to ~0 from 12-09. The take is Baller Bro's own voiced commentary on a cut: a one-sentence cold open over its first seconds and a one-or-two-sentence opinion after the payoff, written by the brain for that clip, every name and number held to the post title and transcript (third_capture/take.py), never a template: no brain, a refused draft or no voice engine means the cut is made without one and the report row says so. state: 'sample' makes it on dry runs only, never on a publishing run, so the operator watches one first; 'on' makes it on every run; 'off' never. voice names one voice per engine, tried in the explainer's order; an engine not named is not used (Kokoro and the Chatterbox clone are left out on purpose)."
           }
         },
         "graph_race": {

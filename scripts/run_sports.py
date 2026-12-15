@@ -453,6 +453,10 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
+    # the registry's take.state "sample" is made on a dry run only
+    from third_capture import take
+    take.set_run(publishing=not a.dry_run)
+
     want = a.count if a.count is not None else \
         reg.target_mix(CHANNEL).get(FORMAT, 0)
     report = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),

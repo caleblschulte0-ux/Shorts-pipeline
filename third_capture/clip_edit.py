@@ -1481,7 +1481,12 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
     # cuts blocked for ending "mid-sentence on 'YOUR' instead of on the
     # laugh" and "mid-sentence on 'tough start in'"): when someone is still
     # talking across the end of the cut, carry it to their next pause.
-    if not start and not end and words:
+    # THE TAKE (third_capture/take.py): Baller Bro's own voiced lines. A
+    # closing line ends the cut on OUR sentence, with the source ducked
+    # under it, so the cut is not carried on to the speaker's next pause.
+    _take_spec = (direct or {}).get("take") if auto else None
+    if not start and not end and words and not (
+            isinstance(_take_spec, dict) and _take_spec.get("close")):
         t1 = finish_the_line(words, t1, src_dur)
     # OPENING GUARD (opening visual craft): never open on a dead frame —
     # nudge t0 past a black/near-black/frozen lead-in. Runs for EVERY cut
@@ -1505,6 +1510,17 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         words = [{"w": w["w"], "s": w["s"] - t0, "e": w["e"] - t0}
                  for w in words if t0 <= w["s"] and w["e"] <= t1 - 0.05]
     dur = t1 - t0
+    from third_capture import take as take_mod
+    tk = None
+    if _take_spec:
+        try:
+            tk = take_mod.plan(_take_spec, dur, t0)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::[edit] the take failed ({type(e).__name__}) "
+                  "— none", flush=True)
+        if tk and words:
+            # our voice is up: the clip's own words step off the frame
+            words = take_mod.clear_of(words, tk)
 
     # THE POST'S OWN PICTURE, NOT ITS PADDING: a repost laid into a phone
     # frame on blur or black is cut down to the broadcast inside it before
@@ -1774,6 +1790,18 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         print(f"[edit] moves: {', '.join(ledger_ae['moves']) or 'none'}",
               flush=True)
         ledger_ae["own_captions"] = own_subs
+        take_ass = None
+        if tk:
+            try:
+                # the narrator's words, in our colour; off the speech band
+                # when the footage carries its own words there
+                take_ass = take_mod.build_ass(
+                    tk, tmp / "take.ass",
+                    y=take_mod.ALT_Y if own_subs else None)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[edit] the take's captions failed "
+                      f"({type(e).__name__}) — no take", flush=True)
+                tk = None
 
         # §9: a 0.25s audio fade-out — the clip breathes out instead of the
         # audio slamming shut on the final frame
@@ -1829,6 +1857,10 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                     parts.append(show_it.overlay(cur, len(inputs), sh,
                                                  f"sh{i}"))
                     cur = f"sh{i}"
+            if tk and take_ass:
+                parts.append(f"[{cur}]ass={take_ass}:fontsdir={FONTS_DIR}"
+                             "[tkv]")
+                cur = "tkv"
             parts.append(f"[{cur}]null[vout]")
             a_in = "0:a"
             if with_mood and (mv["hits"] or mv["bed"]):
@@ -1837,6 +1869,13 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 inputs += files
                 parts.append(frag)
                 a_in = "amood"
+            if tk and take_ass:
+                # the clip ducks under our voice (take.audio_graph)
+                frag, files = take_mod.audio_graph(
+                    tk, a_in, len(inputs) + 1, "atake")
+                inputs += files
+                parts.append(frag)
+                a_in = "atake"
             parts.append(f"[{a_in}]{afade}[aout]")
             return ";".join(parts), inputs
 
@@ -1908,6 +1947,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             render_level = "raw"
         if render_level != "full":
             ledger_ae["render_fallback"] = render_level
+        # the take is in the two rungs that carry the line; a plainer
+        # rung shipped without it, and the ledger says so
+        ledger_ae["take"] = take_mod.summary(
+            tk if render_level in ("full", "text_only") else None)
+        if _take_spec and not ledger_ae["take"]:
+            ledger_ae["take"] = {"skipped": (
+                (_take_spec.get("close_skipped") or "no room in the cut")
+                if render_level in ("full", "text_only")
+                else f"the render fell back to {render_level}")}
         ledger_ae["outro"] = None
         if _outro:
             ledger_ae["outro"] = outro_mod.build(

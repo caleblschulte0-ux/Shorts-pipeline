@@ -584,6 +584,21 @@ package from anyone: Phase A asks ChatGPT for none, the Routine skips
 Part 1, and `run_trending_daily` exits clean if a hand-off still reaches
 it. **Those are the current values, not a rule — read the registry.**
 
+- **Baller Bro SAYS WHAT IT THINKS** (2026-12-15: YouTube's 2026-10-01
+  recommendation change discounts re-uploads, "VO descriptions of what's
+  happening on screen" and "template-based bulk changes"; the channel's
+  Shorts-feed views went to about zero from 12-09). `third_capture/take.py`
+  is THE TAKE: a brain-written, voiced cold open over a cut's first seconds
+  and an opinion after its payoff, the clip ducked under the voice, the
+  narrator's captions in the channel's own colour. Every name and number
+  is held to the post title and the transcript (`take.problems`); no
+  brain, a refused draft or no voice engine means the cut is made without
+  one and the row says why, never a stock line; the closing line is never
+  laid over the payoff or a held frame. Policy is the registry's `take`
+  block under `sports_moment` (`channel_registry.take`): state `sample`
+  makes it on a dry run only. The showrunner judges the cut as ever.
+  `tests/test_baller_bro_says_what_it_thinks.py`.
+
 ## Repo layout: the funnel (reorg 2026-07-30 — docs/PIPELINE_LAYOUT.md)
 
 Top-of-funnel media in **`funnel/`** (media_funnel, find_image — a
