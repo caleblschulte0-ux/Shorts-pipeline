@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pakistan-has-more-teachers-than-america__496d1940_r18",
+  "slug": "pakistan-has-more-teachers-than-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T12:25:00Z",
+  "title": "Teacher Numbers More Than Doubled While Military Spending Rose",
+  "hook": "Teacher ranks expanded, but government priorities still pull money elsewhere.",
+  "closing": "Hiring teachers matters only when budgets keep classrooms equipped and accessible.",
+  "question": "Should budgets favor schools?",
+  "segments": [
+    {
+      "topic": "Teachers secondary education",
+      "say": "Pakistan has 2,039,727 secondary teachers, enough to outrank the United States. School staffing does not follow wealth alone."
+    },
+    {
+      "topic": "Teachers primary education",
+      "say": "Primary teachers reached 34,104,248 worldwide. The workforce more than doubled as education expanded."
+    },
+    {
+      "topic": "Military expenditure",
+      "say": "Military expenditure reached 6.63 percent of government spending. Growing teacher ranks still compete with other priorities."
+    }
+  ]
+}
