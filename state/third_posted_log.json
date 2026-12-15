@@ -27497,13 +27497,41 @@
       "director_cut": true
     },
     "clip-20261215-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/localmimi/clip/FuriousTentativePlumJebaited-cc715OBm4D23b4R0",
-      "story_key": null,
-      "streamer": "localmimi",
+      "url": "https://youtube.com/shorts/qmI1DgYBz_M",
       "title": "LocalMimi Reads Bizarre Fan Email About A Weird Fetish",
       "kind": "twitch_clip",
-      "ts": "2026-12-15T20:08:21.177408+00:00",
+      "ts": "2026-12-15T20:08:34.417207+00:00",
+      "uploaded_at": "2026-12-15T20:08:34.417222+00:00",
+      "publish_at": "2026-12-15T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261215-localmimi-reads-bizarre-fan-email-about-a-weird--35ef7fd4",
+        "tiktok": "queued for 2026-12-15T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/localmimi/clip/FuriousTentativePlumJebaited-cc715OBm4D23b4R0",
+      "streamer": "localmimi",
+      "series": "chaos",
+      "hook": "She was not ready for this email \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2286,
+      "banger": 0.75,
+      "cut": {
+        "start": 0.7,
+        "end": 59.5
+      },
+      "director_cut": true
+    },
+    "clip-20261215-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/fuslie/clip/QuaintHelpfulBatteryHoneyBadger-iU2hi7yYWCJBpY-A",
+      "story_key": null,
+      "streamer": "fuslie",
+      "title": "Fuslie claims she\u2019s hitting the truck and dies",
+      "kind": "twitch_clip",
+      "ts": "2026-12-15T20:15:14.591013+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
