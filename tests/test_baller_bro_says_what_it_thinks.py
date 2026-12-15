@@ -196,11 +196,10 @@ class TheVoice(unittest.TestCase):
         src = inspect.getsource(
             __import__("data_learning.studio_render",
                        fromlist=["x"]).synth_narration)
-        at = [src.index(k) for k in ("_gemini_lines(", "_elevenlabs_wav(",
-                                     "_speechify_wav(")]
+        at = [src.index(k) for k in ("_gemini_lines(", "_speechify_wav(")]
         self.assertEqual(at, sorted(at))
         self.assertEqual(list(take.ENGINES),
-                         ["gemini", "elevenlabs", "speechify"])
+                         ["gemini", "speechify"])
 
     def test_one_engine_voices_both_lines_and_is_handed_words(self):
         heard = []

@@ -354,24 +354,17 @@ def _gemini(text: str, out: Path, voice: str) -> bool:
     return ok
 
 
-def _elevenlabs(text: str, out: Path, voice: str) -> bool:
-    from data_learning import studio_render as sr
-    with _env(ELEVENLABS_VOICE_ID=voice):
-        return bool(sr._elevenlabs_wav(text, out))
-
-
 def _speechify(text: str, out: Path, voice: str) -> bool:
-    from data_learning import studio_render as sr
-    with _env(SPEECHIFY_VOICE=voice):
-        return bool(sr._speechify_wav(text, out))
+    from shared import speechify_voice
+    return speechify_voice.wav(text, out, voice)
 
 
-#: The explainer's order (`studio_render.synth_narration`), less the two
-#: engines that are not Baller Bro's voice: the Chatterbox clone IS the
-#: explainer's narrator, and Kokoro measured worse retention. A registry
-#: voice has to name one of these (tests hold that it resolves).
-ENGINES = {"gemini": _gemini, "elevenlabs": _elevenlabs,
-           "speechify": _speechify}
+#: The explainer's order (`studio_render.synth_narration`), less the engines
+#: that are not Baller Bro's voice: ElevenLabs is out of credits, the
+#: Chatterbox clone IS the explainer's narrator, and Kokoro measured worse
+#: retention. A registry voice has to name one of these (tests hold that it
+#: resolves).
+ENGINES = {"gemini": _gemini, "speechify": _speechify}
 
 
 def _secs(wav: Path) -> float:
