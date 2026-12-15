@@ -10,7 +10,7 @@
       "median_vph": 0.0
     },
     "extended": {
-      "n": 12,
+      "n": 13,
       "median_vph": 0.0
     },
     "drama": {
@@ -22,8 +22,8 @@
       "median_vph": 0.01
     },
     "wholesome": {
-      "n": 5,
-      "median_vph": 0.15
+      "n": 6,
+      "median_vph": 0.125
     },
     "rage": {
       "n": 5,
@@ -33,18 +33,18 @@
       "n": 2,
       "median_vph": 0.035
     },
-    "clutch": {
-      "n": 2,
-      "median_vph": 0.025
-    },
     "jumpscare": {
       "n": 1,
       "median_vph": 0.01
+    },
+    "clutch": {
+      "n": 1,
+      "median_vph": 0.0
     }
   },
   "excluded": {
     "story": {
-      "n": 4,
+      "n": 5,
       "median_vph": 0.0
     },
     "unknown": {
