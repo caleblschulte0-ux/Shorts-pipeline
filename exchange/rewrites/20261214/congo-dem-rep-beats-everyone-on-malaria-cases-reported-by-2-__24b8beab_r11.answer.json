@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r11",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T13:00:00Z",
+  "title": "Congo’s Malaria Burden Sits Beside Broader Global Health Gains",
+  "hook": "Health improved dramatically, but malaria still leaves one country carrying millions.",
+  "closing": "Broad health progress can coexist with diseases that remain brutally concentrated.",
+  "question": "Which health gap needs priority?",
+  "segments": [
+    {
+      "topic": "Malaria Health Burden",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. One country carries the largest listed burden."
+    },
+    {
+      "topic": "Tuberculosis Health Gains",
+      "say": "Tuberculosis treatment success reached 88 percent. Health systems can beat one major disease while another remains entrenched."
+    },
+    {
+      "topic": "Life Expectancy Health",
+      "say": "Life expectancy reached 73.5 years. Longer lives show broad progress, even while malaria remains a severe burden."
+    }
+  ]
+}
