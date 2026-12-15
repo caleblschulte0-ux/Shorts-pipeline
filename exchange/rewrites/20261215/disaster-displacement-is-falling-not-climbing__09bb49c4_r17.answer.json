@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r17",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T12:25:00Z",
+  "title": "Disaster Displacement Fell From Its Peak, But Hotspots Still Dominate",
+  "hook": "The total dropped, yet a few countries still absorb the disaster shock.",
+  "closing": "Falling totals can hide concentrated crises that still overwhelm local communities.",
+  "question": "Which hotspot needs more attention?",
+  "segments": [
+    {
+      "topic": "Disaster displacement cases",
+      "say": "Disasters caused 26,393,278 displacement cases. The total fell from its recent peak, but remains enormous."
+    },
+    {
+      "topic": "Disaster displacement cases",
+      "say": "China recorded 4,702,000 cases, the largest listed burden. A falling total can still concentrate in hotspots."
+    },
+    {
+      "topic": "Disaster displacement cases",
+      "say": "China once reached 18,660,000 cases. Its burden fell sharply, helping pull the worldwide total down."
+    },
+    {
+      "topic": "Disaster displacement cases",
+      "say": "United States displacement fell to 202,000 cases. National declines can be far steeper than the worldwide change."
+    }
+  ]
+}
