@@ -144,11 +144,13 @@ def _trim(wav: Path) -> None:
 
 
 def voice_line(text: str, out: Path, *, name: str | None = None,
-               note: str | None = None) -> tuple[bool, str]:
+               note: str | None = None, trim: bool = True
+               ) -> tuple[bool, str]:
     """Voice ONE line into `out` (24 kHz mono WAV), across the models.
     (ok, why). `name` and `note` are another channel's own voice and
     direction (Baller Bro's take, third_capture/take.py); left out, it is
-    the explainer's."""
+    the explainer's. `trim=False` hands the audio over as the model made
+    it, for a caller that measures its silence itself (`take.tighten`)."""
     name = name or voice()
     last = "no model left"
     for model in MODELS:
@@ -157,7 +159,8 @@ def voice_line(text: str, out: Path, *, name: str | None = None,
             pcm, err = _post(model, text, name, note)
             if pcm and len(pcm) > 4000:
                 _write(pcm, out)
-                _trim(out)
+                if trim:
+                    _trim(out)
                 return True, model
             code, body = err or (0, "no audio")
             last = f"{model}: HTTP {code} {body[:160]}"

@@ -619,6 +619,30 @@ it. **Those are the current values, not a rule — read the registry.**
   the words, and the editor calls `take.voice` once it has read whether
   the footage captions itself, so a cut the run refuses costs no voice.
   `tests/test_the_take_is_one_short_line_with_somewhere_to_live.py`.
+  And it is READ QUICK, AND A CLOSE WITHIN ITS CAPS ALWAYS HAS ROOM
+  (same day, the second dry run, sports.yml 49464918918: of fourteen
+  takes six died whole on "gemini: the open came out at 1.2 words a
+  second; speechify: ... 0.0 words a second", the voiced ones read at
+  1.4 words a second stretched 1.4x, six closes lost their room to an
+  estimate or to the ending pass, one to b-roll 0.7s short; none got a
+  close). Every read is MEASURED on its samples (`take.tighten`:
+  decoded, the silence round it cut off, pauses inside it squeezed; a
+  streamed WAV header once read as a 24-hour file, the "0.0"), and the
+  log says what was found. A read that needs more than the registry's
+  `reread_tempo` is asked for again with a faster direction,
+  `voice_tries` reads in all on an engine that reads differently each
+  time (`take.REREAD`), the quickest kept; a line that still fails is
+  left out and the OTHER plays in the same voice; an engine that returns
+  no audio says why (key, HTTP status and body) and the next voices the
+  whole take. Room is made for the MOST the close may run
+  (`close_max_s`): `add_take` lands the ending first, `land_ending`
+  leaves a cut carried for a close alone, and the editor ends the render
+  on the measured line (`take.handed_back`; all of it back when no close
+  came). Footage that runs out sends a long line to checked b-roll
+  (`close_else`), and b-roll is as long as the voiced line: a second
+  checked moment (`TAIL_PIECES`) or a smaller margin, never a dropped
+  line. The voice is still paid for last.
+  `tests/test_the_take_is_read_quick_and_the_close_always_has_room.py`.
 
 ## Repo layout: the funnel (reorg 2026-07-30 — docs/PIPELINE_LAYOUT.md)
 
