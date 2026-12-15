@@ -1798,10 +1798,17 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
     # frame on blur or black is cut down to the broadcast inside it before
     # anything frames it (shot_plan.picture_area)
     area = None
+    # a BROADCAST source (the sports channel says so): framed so the person
+    # speaking or the play is whole and large (shot_plan.keep_faces)
+    broadcast = str((direct or {}).get("framing") or "") == "broadcast"
     if auto:
         try:
             from third_capture import shot_plan as _spa
             area = _spa.picture_area(raw)
+            # ...and a broadcast boxed in flat bars of any size or side
+            # ("boxed inside a dark frame", "dark blue bars", 2026-12)
+            if not area and broadcast:
+                area = _spa.dead_borders(raw)
         except Exception:  # noqa: BLE001
             area = None
         if area:
@@ -1874,6 +1881,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # a full cv2 decode plus a Haar pass, 15-45s, twice per
                 # render, ~10 renders a run.
                 reframed, sp_summary = spn.build(program, tmp, analyze_on=cut,
+                                                 broadcast=broadcast,
                                                  an=_cut_an, title=hook)
                 ledger_ae["shot_plan"] = sp_summary
             except Exception:  # noqa: BLE001

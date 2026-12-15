@@ -1613,6 +1613,9 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                          words=words, series=(meta or {}).get("series",
                                                               "unknown"),
                          direct=dict((meta or {}).get("edit") or {},
+                                     # television, not a stream: no face
+                                     # cut by the crop, no thin band
+                                     framing="broadcast",
                                      **({"line": "top"} if line_top else {}),
                                      **({"speech": "off"} if no_words
                                         else {})))
