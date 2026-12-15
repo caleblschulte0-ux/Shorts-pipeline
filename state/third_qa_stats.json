@@ -1,113 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261206",
-      "dry_run": false,
-      "ts": "2026-12-06T19:29:40+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": true,
-        "retention_scope": true,
-        "videos": 143,
-        "with_retention": 92,
-        "with_curve": 15,
-        "fetched_at": "2026-12-06T17:22:59.654485+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261206-1",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 139,
-                "refused_shown": 14,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat's GTA 6 playthrough goes from first hype reaction, to hitting 6 stars as Lucia, to crying over the worst endin",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "CaseOh's chaotic driving missions in GTA-style games: a rush to the hospital, a hospital call that goes nowhere, then gr",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Streamer Awards night: Jynxzi wins Gamer of the Year, CaseOh wins Best Variety, and IShowSpeed closes the night as Strea",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Jasontheween's GTA 6 run: he loses 10 hours of progress to a crash, then panics and screams as another attempt goes badl",
-                    "shape": "multi_stream",
-                    "n": 2
-                  }
-                ],
-                "vod_arcs": 297,
-                "moments": 40,
-                "candidates": 497,
-                "pool": 2959,
-                "pool_with_vod": 2071,
-                "arc_sizes": [
-                  3,
-                  6,
-                  2,
-                  2,
-                  3,
-                  2,
-                  2,
-                  3,
-                  2,
-                  4
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                }
-              ]
-            }
-          },
-          "took_s": 930.3
-        },
-        {
-          "slug": "clip-20261206-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261206-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261206-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261206-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261206-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261207",
       "dry_run": false,
       "ts": "2026-12-07T12:39:52+00:00",
@@ -6576,6 +6469,58 @@
             }
           },
           "took_s": 162.7
+        },
+        {
+          "slug": "clip-20261215-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261215-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261215-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261215",
+      "dry_run": false,
+      "ts": "2026-12-15T12:25:56+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 164,
+        "with_retention": 100,
+        "with_curve": 12,
+        "fetched_at": "2026-12-15T12:02:46.623523+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261215-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261215-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261215-3",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261215-4",
