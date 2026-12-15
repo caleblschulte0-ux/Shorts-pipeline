@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r18",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T12:25:00Z",
+  "title": "China’s Greenhouse Gas Growth Rewrote The Global Emissions Map",
+  "hook": "Greenhouse gas emissions more than doubled as China surged past every country.",
+  "closing": "Where emissions grow now matters more than where they were historically highest.",
+  "question": "Which emissions shift surprised you?",
+  "segments": [
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "Greenhouse gas emissions reached 53,206. The total has more than doubled and still has not returned to its old level."
+    },
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "China emits 15,536, leading every listed country. The center of the emissions map has shifted."
+    },
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "China reached 15,536 after an eightfold rise. Its growth explains why it now leads."
+    },
+    {
+      "topic": "Greenhouse gas emissions",
+      "say": "United States emissions sit at 5,913, almost where they began. Today’s increase came from elsewhere."
+    }
+  ]
+}
