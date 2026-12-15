@@ -204,7 +204,14 @@ SPORTS_BRIEF = (
     "(not the score), honest. Hashtags lead with the athlete and team "
     "names and the league, and end with 'sports' (never streamerclips). "
     "A clip that is only a play with no person reacting gets "
-    "complete=false. The cut OPENS on the moment or the line that sets it "
+    "complete=false. EVERY cut gets its HIT (the judge, of 47 cuts in ten "
+    "days: 'there are no zooms or sound hits on the reaction'): in `moves`, "
+    "one 'whoa' on the exact second the key line lands (the call-out, the "
+    "threat, the punchline, the name he drops) or the room reacts to it, "
+    "and a 'zoom' on a second line or reaction when there is one. Only a "
+    "sad or tender clip goes without the whoa; it still gets one 'zoom' on "
+    "its emotional line. Time each from the transcript, on the word. "
+    "The cut OPENS on the moment or the line that sets it "
     "up, with the person clear in the shot: never on a wide shot, a walk "
     "up a tunnel or a crowd before anything happens (the judge blocked "
     "'opens on a distant walk-away' and 'a static wide shot where he is "
@@ -1186,6 +1193,11 @@ post's title, and what plays AFTER the clip (the montage, or nothing).
 Pick the FIRST and LAST sentence to keep:
 - FIRST opens a thought a stranger can follow: the question, the setup,
   the start of what they are saying. Never mid-sentence, never mid-story.
+  Never a throat-clear, a greeting, a thank-you or a pleasantry ("Well,
+  you know", "I have so much respect for"): when the thought opens with
+  one, FIRST is the next sentence a stranger can follow, so the first two
+  seconds already say something. A long preamble before the line the clip
+  exists for is left out when the line stands without it.
 - LAST closes a thought: the line that lands (the payoff, the emotional
   line, the joke, the answer) and its reaction. NEVER a sentence that
   begins a new story, tangent or name that the clip then does not finish.
@@ -1565,9 +1577,24 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
         talk = meta["edit"].pop("_talking", None)
         end_card(raw, meta["edit"], out_mp4.parent / "work" / out_mp4.stem)
         hold_length(meta["edit"], words, dur)
-        # last of all: the end is on a finished line, with nothing flat
-        # after it, whichever pass above chose it
+        # THE FIRST TWO SECONDS ARE NEVER DEAD, AND THE HIT LANDS ON THE
+        # LINE (the judge, 264 verdicts to 2026-12-15: "the hook spends
+        # 0-2.2s on filler ('WE ARE,', 'YOU...')", "a static
+        # press-conference head with no motion", "no zooms or sound hits
+        # on the reaction"). Last, because every pass above moves the cut:
+        # the author named its seconds before any of them ran.
+        from third_capture import emphasis
+        emphasis.open_strong(
+            meta["edit"], words, dur, talking=bool(talk),
+            floor=float(sports_scope.policy().get("min_cut_s") or 0))
+        # the end is on a finished line, with nothing flat after it,
+        # whichever pass above chose it; then the hit is placed on the
+        # cut as it will really run
         land_ending(meta["edit"], words, dur)
+        emphasis.land(meta["edit"], words, dur, sentences)
+        # a talking head pushes in from frame one; when nobody could say
+        # whether it is one, the shot plan's own framing decides
+        meta["edit"]["push"] = True if talk else "face"
         # NO MUSIC UNDER THE CLIP (operator, 2026-10-28: "It played loud
         # music over the guy talking the whole time ... so annoying"). A
         # sports clip is someone talking; the sad song or hype beat the

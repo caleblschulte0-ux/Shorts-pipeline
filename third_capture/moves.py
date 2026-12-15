@@ -13,6 +13,11 @@ on one moment, never as a filter over the whole video:
            (third_capture/mood.py)
   hype     from here the colour pops and a hard 808 beat comes in
            (a W, a clutch, a win, a crowd going off)
+  push     a slow push-in from the FIRST FRAME of a talking-head cut, and
+           back out, silent: the opening picture is moving before a word
+           has landed (the judge, 60 notes in ten days: "the hook is a
+           static press-conference head with no motion"). The caller asks
+           for it (`edit["push"]`); the author does not name it.
   line2    the line of text changes at the turn ("Then chat noticed 💀")
 
 The author (`third_capture/author.py`) names the moves and the seconds,
@@ -47,10 +52,20 @@ MAX_HITS = 3
 #: emphasis. It's like a whoa.")
 MAX_WHOA = 1
 HIT_GAP = 2.0          # seconds between two hits: more is a seizure
+#: shot-plan layouts that are a face filling the frame (a talking head)
+FACE_LAYOUTS = ("closeup", "two_shot")
 HYPE_LOOK = "eq=saturation=1.35:contrast=1.08"
 #: a mastered record is far louder than the synthesised beds; this sits it
 #: under the voices before the ducking
 SONG_GAIN = 0.22
+
+#: the opening push: in over PUSH_IN_S from frame one, back out over
+#: PUSH_OUT_S, PUSH_PEAK tighter at its closest. Slow enough to read as a
+#: camera, never as a hit; it changes no speed and makes no sound.
+PUSH_IN_S = 4.5
+PUSH_OUT_S = 4.5
+PUSH_PEAK = 0.07
+PUSH_MIN_DUR = 6.0
 
 # (rise, hold, fall) seconds and peak zoom per hit
 _SHAPE = {"zoom": (0.10, 1.3, 0.22, 0.24),
@@ -74,9 +89,13 @@ def plan(edit: dict | None, dur: float, offset: float = 0.0) -> dict:
     so a move lands on the same moment in the cut. A hit before the cut is
     dropped; a bed or line already under way starts with the cut."""
     edit = edit or {}
-    out = {"hits": [], "bed": None, "line2": None}
+    out = {"hits": [], "bed": None, "line2": None, "push": None}
     if dur <= 2.0:
         return out
+    if edit.get("push") is True and dur >= PUSH_MIN_DUR:
+        rise = round(min(PUSH_IN_S, dur / 2), 2)
+        out["push"] = {"at": 0.0, "in": rise,
+                       "out": round(min(PUSH_OUT_S, dur - rise), 2)}
     lo, hi = 0.3, max(0.3, dur - 1.0)
 
     def _at(v, keep_early: bool = True) -> float | None:
@@ -137,7 +156,8 @@ def plan(edit: dict | None, dur: float, offset: float = 0.0) -> dict:
 
 def summary(p: dict) -> list:
     """What the ledger records: ["zoom@3.2", "sad@7.0", "line2@9.1"]."""
-    s = [f"{h['move']}@{h['at']}" for h in p.get("hits", [])]
+    s = ["push@0"] if p.get("push") else []
+    s += [f"{h['move']}@{h['at']}" for h in p.get("hits", [])]
     if p.get("bed"):
         s.append(f"{p['bed']['move']}@{p['bed']['at']}"
                  + (f"({p['bed']['song']})" if p["bed"].get("song") else "")
@@ -165,10 +185,12 @@ def look(p: dict) -> str:
 
 
 def camera(p: dict, w: int, h: int) -> str:
-    """One zoompan for every hit (it is time-driven, one output frame per
-    input frame at 30fps), or '' when the clip has no hits."""
+    """The opening push, then one zoompan for every hit (it is
+    time-driven, one output frame per input frame at 30fps); '' when the
+    clip has neither."""
+    push = push_in(p, w, h)
     if not p.get("hits"):
-        return ""
+        return push
     z, sx, sy = ["1"], ["0"], ["0"]
     for k in p["hits"]:
         rise, hold, fall, peak = _SHAPE[k["move"]]
@@ -180,8 +202,22 @@ def camera(p: dict, w: int, h: int) -> str:
     zz = "+".join(z)
     x = f"clip(iw/2-iw/zoom/2+{'+'.join(sx)},0,iw-iw/zoom)"
     y = f"clip(ih/2-ih/zoom/2+{'+'.join(sy)},0,ih-ih/zoom)"
-    return (f"fps=30,zoompan=z='{zz}':x='{x}':y='{y}':d=1:"
+    return ((push + "," if push else "")
+            + f"fps=30,zoompan=z='{zz}':x='{x}':y='{y}':d=1:"
             f"s={w}x{h}:fps=30")
+
+
+def push_in(p: dict, w: int, h: int) -> str:
+    """The slow push from frame one, or ''. A per-frame scale and a
+    centred crop, not zoompan: zoompan rounds its window to whole pixels
+    and a slow move through it wobbles."""
+    ps = p.get("push")
+    if not ps:
+        return ""
+    a, b = float(ps["in"]), float(ps["out"])
+    e = f"min(t/{a:.2f},1)*clip(({a + b:.2f}-t)/{b:.2f},0,1)"
+    return (f"scale=w='2*trunc({w}*(1+{PUSH_PEAK}*{e})/2)':h=-2:eval=frame,"
+            f"crop={w}:{h}")
 
 
 # --------------------------------------------------------------- sound --

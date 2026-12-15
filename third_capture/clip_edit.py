@@ -1952,8 +1952,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # grey and piano or the hype colour and beat, and a second line at
         # the turn — each on the second the author named
         # (third_capture/moves.py).
-        mv = moves_mod.plan(direct if (auto and direct) else {}, dur,
-                            offset=t0)
+        _mdirect = dict(direct) if (auto and direct) else {}
+        if _mdirect.get("push") == "face":
+            # THE OPENING MOVES (the judge, 2026-12: "the hook is a static
+            # press-conference head with no motion"): a caller that does
+            # not know whether the cut is a talking head asks for the push
+            # when the shot plan framed a face
+            _mdirect["push"] = (sp_summary or {}).get("layout") in \
+                moves_mod.FACE_LAYOUTS
+        mv = moves_mod.plan(_mdirect, dur, offset=t0)
         # THE TRIBUTE ENDING (operator, 2026-10-18): the clip plays as it
         # is and the song comes in AFTER it, over a montage of the people
         # (third_capture/outro.py) — so a sad bed under the voice goes
@@ -2023,7 +2030,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         except Exception as e:  # noqa: BLE001
             print(f"::warning::[edit] move sounds failed "
                   f"({type(e).__name__}) — no moves", flush=True)
-            mv = moves_mod.plan({}, dur)
+            # the opening push makes no sound: it stays
+            mv = moves_mod.plan({"push": _mdirect.get("push")}, dur)
         # the THING they're talking about, shown for a few seconds when
         # it is named (operator, 2026-10-09: "put a picture of the stock
         # he is talking about as a layover ... so they can get it") —
@@ -2072,8 +2080,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # audio slamming shut on the final frame
         afade = (f"loudnorm=I=-14:TP=-1.5,"
                  f"afade=t=out:st={max(0.0, dur - 0.25):.2f}:d=0.25")
-        _has_moves = bool(mv["hits"] or mv["bed"] or line2_png or shows
-                          or cuts)
+        _has_moves = bool(mv["hits"] or mv["bed"] or mv.get("push")
+                          or line2_png or shows or cuts)
 
         def _compose(with_line: bool, with_mood: bool) -> tuple[str, list]:
             """(filter_complex, extra_input_paths); it ends in [vout] and
