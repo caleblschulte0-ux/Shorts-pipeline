@@ -356,13 +356,18 @@ def framing(data, want: list[int]) -> dict[int, dict] | None:
         except Exception:  # noqa: BLE001
             continue
         why = str(r.get("why") or "")[:200]
-        if r.get("whole") is True:
-            out[i] = {"whole": True, "why": why}
-            continue
         try:
             a, b = int(r["first"]), int(r["last"])
+            cols = (a, b) if 0 <= a <= b <= 9 else None
         except Exception:  # noqa: BLE001
+            cols = None
+        if r.get("whole") is True:
+            # the columns it named are kept beside "whole": the code that
+            # frames the shot checks whether they fit a tall window after
+            # all (third_capture.shot_plan.framed)
+            out[i] = {"whole": True, "why": why,
+                      **({"cols": cols} if cols else {})}
             continue
-        if 0 <= a <= b <= 9:
-            out[i] = {"cols": (a, b), "why": why}
+        if cols:
+            out[i] = {"cols": cols, "why": why}
     return out if set(want) <= set(out) else None

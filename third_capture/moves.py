@@ -76,6 +76,21 @@ _SHAPE = {"zoom": (0.10, 1.3, 0.22, 0.24),
 #: (assets/sfx/vine_boom.ogg, fetched by scripts/fetch_sfx.py): the
 #: operator heard two synthesised look-alikes and said "that's not it".
 #: A zoom or a shake is silent; a boom on every zoom stops meaning "whoa".
+#: A PUNCH-IN KEEPS THE FACE IN FRAME (the judge, 2026-12-15, blocking an
+#: 83: "the punch-in at 8s crops the speaker's face out of frame ... anchor
+#: the punch-in on the face box"). Every zoom was on the CENTRE of the
+#: frame at its full scale, whoever was where: 1.3x on the centre cuts 221
+#: pixels off the top of a 1920 frame, which is where a head is. A hit and
+#: the opening push are now aimed (`aim`) at the subject measured at their
+#: own seconds, and their scale is capped so the whole face stays in.
+#: Room kept around the face box, each side, in face heights (a face box
+#: is brow to chin: the hair, the cap and the chin are outside it).
+FACE_ROOM = 0.3
+#: With no subject measured the zoom stays on the centre, this small.
+BLIND_PEAK = 0.12
+#: A zoom capped under this is no zoom: the camera holds, the sound stays.
+MIN_PEAK = 0.04
+
 _SFX = {"whoa": ("vine_boom", 0.9), "awkward": ("crickets", 0.55)}
 VINE_BOOM = REPO / "assets" / "sfx" / "vine_boom.ogg"
 
@@ -184,40 +199,141 @@ def look(p: dict) -> str:
     return f"{vf}:enable='gte(t,{b['at']:.2f})'"
 
 
+def peak_of(k: dict) -> float:
+    """A hit's peak zoom: its shape's, or what `aim` capped it to."""
+    return float(k.get("peak", _SHAPE[k["move"]][3]))
+
+
+def _fit(box, w: int, h: int, peak: float) -> tuple:
+    """(peak, fx, fy) for a zoom on `box` (x0, y0, x1, y1): centred on it,
+    and no tighter than keeps it in frame with `FACE_ROOM` around it."""
+    x0, y0, x1, y1 = (float(v) for v in box)
+    room = FACE_ROOM * (y1 - y0)
+    bw, bh = (x1 - x0) + 2 * room, (y1 - y0) + 2 * room
+    cap = min(w / max(1.0, bw), h / max(1.0, bh)) - 1.0
+    peak = max(0.0, min(peak, cap))
+    return (round(peak, 3), round(min(max((x0 + x1) / 2 / w, 0.0), 1.0), 4),
+            round(min(max((y0 + y1) / 2 / h, 0.0), 1.0), 4))
+
+
+def aim(p: dict, find, w: int, h: int) -> list:
+    """Every hit and the opening push pointed at the subject, in place.
+
+    `find(t0, t1)` is the box (x0, y0, x1, y1), in the w x h picture, of
+    the face on screen over those seconds, or None when none is measured.
+    A hit with a box zooms ON it ("focus", as a share of the frame) and
+    only as far as keeps it whole ("peak"); capped under `MIN_PEAK` it
+    does not zoom at all (its sound still lands). A hit with no box stays
+    on the centre at `BLIND_PEAK`. The push is already small: it is aimed,
+    and capped the same way. Returns what it did, for the log."""
+    said = []
+    for k in p.get("hits") or []:
+        rise, hold, _fall, peak = _SHAPE[k["move"]]
+        try:
+            box = find(k["at"], k["at"] + rise + hold)
+        except Exception:  # noqa: BLE001 — a probe never breaks a render
+            box = None
+        if box:
+            k["peak"], fx, fy = _fit(box, w, h, peak)
+            k["focus"] = [fx, fy]
+            if k["peak"] < MIN_PEAK:
+                k["peak"] = 0.0
+                said.append(f"{k['move']}@{k['at']}: the face fills the "
+                            "frame — no zoom")
+            else:
+                said.append(f"{k['move']}@{k['at']}: on the face at "
+                            f"{fx:.2f},{fy:.2f}, {1 + k['peak']:.2f}x")
+        else:
+            k["peak"] = min(peak, BLIND_PEAK)
+            said.append(f"{k['move']}@{k['at']}: no subject measured — "
+                        f"{1 + k['peak']:.2f}x on the centre")
+    ps = p.get("push")
+    if ps:
+        try:
+            box = find(0.0, float(ps["in"]) + float(ps["out"]))
+        except Exception:  # noqa: BLE001
+            box = None
+        if box:
+            ps["peak"], fx, fy = _fit(box, w, h, PUSH_PEAK)
+            ps["focus"] = [fx, fy]
+            said.append(f"push@0: on the face at {fx:.2f},{fy:.2f}, "
+                        f"{1 + ps['peak']:.2f}x")
+    return said
+
+
+def window(k: dict, w: int, h: int) -> tuple:
+    """(x, y, ww, hh): what of the w x h picture a hit shows at its peak
+    (the same arithmetic `camera` hands zoompan)."""
+    z = 1.0 + peak_of(k)
+    fx, fy = k.get("focus") or (0.5, 0.5)
+    ww, hh = w / z, h / z
+    return (min(max(fx * w - ww / 2, 0.0), w - ww),
+            min(max(fy * h - hh / 2, 0.0), h - hh), ww, hh)
+
+
 def camera(p: dict, w: int, h: int) -> str:
     """The opening push, then one zoompan for every hit (it is
     time-driven, one output frame per input frame at 30fps); '' when the
-    clip has neither."""
+    clip has neither. A hit zooms on its "focus" (see `aim`), the centre
+    of the frame when it has none."""
     push = push_in(p, w, h)
-    if not p.get("hits"):
+    hits = [k for k in p.get("hits") or []
+            if peak_of(k) > 0 or k["move"] == "shake"]
+    if not hits:
         return push
     z, sx, sy = ["1"], ["0"], ["0"]
-    for k in p["hits"]:
-        rise, hold, fall, peak = _SHAPE[k["move"]]
+    cx, cy = ["iw/2"], ["ih/2"]
+    for k in hits:
+        rise, hold, fall, _peak = _SHAPE[k["move"]]
         e = _env(k["at"], rise, hold, fall)
-        z.append(f"{peak}*{e}")
+        z.append(f"{peak_of(k)}*{e}")
         if k["move"] == "shake":
             sx.append(f"26*sin(it*53)*{e}")
             sy.append(f"18*sin(it*41+1)*{e}")
+        fx, fy = k.get("focus") or (0.5, 0.5)
+        if (fx, fy) != (0.5, 0.5):
+            # while this hit is on, the window is centred on its subject
+            cx.append(f"iw*{fx - 0.5:.4f}*gt({e},0)")
+            cy.append(f"ih*{fy - 0.5:.4f}*gt({e},0)")
     zz = "+".join(z)
-    x = f"clip(iw/2-iw/zoom/2+{'+'.join(sx)},0,iw-iw/zoom)"
-    y = f"clip(ih/2-ih/zoom/2+{'+'.join(sy)},0,ih-ih/zoom)"
+    x = (f"clip({'+'.join(cx)}-iw/zoom/2+{'+'.join(sx)},0,iw-iw/zoom)")
+    y = (f"clip({'+'.join(cy)}-ih/zoom/2+{'+'.join(sy)},0,ih-ih/zoom)")
     return ((push + "," if push else "")
             + f"fps=30,zoompan=z='{zz}':x='{x}':y='{y}':d=1:"
             f"s={w}x{h}:fps=30")
 
 
 def push_in(p: dict, w: int, h: int) -> str:
-    """The slow push from frame one, or ''. A per-frame scale and a
-    centred crop, not zoompan: zoompan rounds its window to whole pixels
-    and a slow move through it wobbles."""
+    """The slow push from frame one, or ''. A per-frame scale laid back
+    over the frame so its "focus" (the centre without one) holds still,
+    not zoompan: zoompan rounds its window to whole pixels and a slow move
+    through it wobbles.
+
+    It was `scale=...:eval=frame,crop=w:h`, and that crop never centred:
+    crop works out its place once, against the first frame's size, so the
+    push grew from the TOP-LEFT corner and the picture slid right and
+    down under it (measured 2026-12-15: a mark at the centre of the frame
+    ended 30% off it at 1.3x)."""
     ps = p.get("push")
     if not ps:
         return ""
+    peak = float(ps.get("peak", PUSH_PEAK))
+    if peak <= 0:
+        return ""
     a, b = float(ps["in"]), float(ps["out"])
     e = f"min(t/{a:.2f},1)*clip(({a + b:.2f}-t)/{b:.2f},0,1)"
-    return (f"scale=w='2*trunc({w}*(1+{PUSH_PEAK}*{e})/2)':h=-2:eval=frame,"
-            f"crop={w}:{h}")
+    fx, fy = ps.get("focus") or (0.5, 0.5)
+    g = f"{peak}*{e}"                      # how much bigger, this frame
+
+    def off(f, n):
+        # the window's corner in the scaled picture, centred on the focus
+        # and kept inside it
+        return f"-min(max({f:.4f}*{n}*(1+{g})-{n}/2,0),{n}*{g})"
+
+    return (f"split[pushA][pushB];"
+            f"[pushB]scale=w='2*trunc({w}*(1+{g})/2)':h=-2:eval=frame"
+            f"[pushS];[pushA][pushS]overlay=x='{off(fx, w)}':"
+            f"y='{off(fy, h)}':shortest=1")
 
 
 # --------------------------------------------------------------- sound --

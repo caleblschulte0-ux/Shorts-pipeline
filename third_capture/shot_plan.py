@@ -318,6 +318,19 @@ def framed(an: dict, video: Path, work: Path, title: str = "") -> list | None:
     for i, (t0, t1) in enumerate(shots):
         g = got[i]
         crop = None if g.get("whole") else crop_from_cols(sw, sh, *g["cols"])
+        # A SQUARE ON A BLUR ONLY WHEN THE SHOT NEEDS IT (the judge,
+        # 2026-12-15, of Michael Jordan alone at a microphone: "crop to
+        # fill the vertical frame on Jordan instead of letterboxing over
+        # blur"). The framer said "whole" of a shot whose subject it put
+        # in columns 3-6, and the shot went out as a square of the frame
+        # with a blurred band over and under it. When the columns it names
+        # fit a tall window, that window is the shot.
+        if g.get("whole") and g.get("cols"):
+            fits = crop_from_cols(sw, sh, *g["cols"])
+            if fits:
+                g = dict(g, whole=False, why=(g.get("why") or "") + (
+                    " — overruled: what it names fits a tall window"))
+                crop = fits
         # CODE CHECKS THE LOOK (operator, 2026-11-11: "I'm going to have
         # this run on a local model"): a framer that answers "whole frame"
         # when every face in the shot fits one tall crop, or names columns
