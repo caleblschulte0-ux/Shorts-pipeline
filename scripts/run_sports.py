@@ -302,6 +302,15 @@ def repair_notes(v: dict, meta: dict) -> str:
              f"Verdict: {v.get('one_line') or ''}"]
     lines += [f"Problem: {p}" for p in (v.get("problems") or [])[:5]]
     lines += [f"Fix: {f}" for f in (v.get("fixes") or [])[:5]]
+    said = ss.ending_notes("\n".join(lines[2:]))
+    if said:
+        # the judge's most common sports note, and the one a repair kept
+        # answering with the same last second
+        lines.append(
+            f"THE ENDING WAS REFUSED. The last cut ended at "
+            f"{cut.get('end')}s of the source; do not end there again. "
+            "End on the line or the reaction the judge names, said in "
+            "full, a beat after it, and keep nothing after it:\n" + said)
     return "\n".join(lines)
 
 

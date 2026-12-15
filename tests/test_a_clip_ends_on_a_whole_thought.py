@@ -81,7 +81,7 @@ class TheClipEndsBeforeANewStory(unittest.TestCase):
     def test_make_asks_for_it(self):
         import inspect
         src = inspect.getsource(ss.make)
-        self.assertIn("whole_thought(c, meta[\"edit\"], words, dur)", src)
+        self.assertIn("whole_thought(c, meta[\"edit\"], words, dur", src)
 
 
 class AListIsKeptWhole(unittest.TestCase):
