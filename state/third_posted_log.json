@@ -27525,13 +27525,41 @@
       "director_cut": true
     },
     "clip-20261215-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/fuslie/clip/QuaintHelpfulBatteryHoneyBadger-iU2hi7yYWCJBpY-A",
-      "story_key": null,
-      "streamer": "fuslie",
+      "url": "https://youtube.com/shorts/nmWaAwrGzFI",
       "title": "Fuslie claims she\u2019s hitting the truck and dies",
       "kind": "twitch_clip",
-      "ts": "2026-12-15T20:15:14.591013+00:00",
+      "ts": "2026-12-15T20:15:22.442001+00:00",
+      "uploaded_at": "2026-12-15T20:15:22.442016+00:00",
+      "publish_at": "2026-12-15T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261215-fuslie-claims-she-s-hitting-the-truck-and-dies-51254c44",
+        "tiktok": "queued for 2026-12-15T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/fuslie/clip/QuaintHelpfulBatteryHoneyBadger-iU2hi7yYWCJBpY-A",
+      "streamer": "fuslie",
+      "series": "wholesome",
+      "hook": "Fuslie pretends to die on stream",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2398,
+      "banger": 0.5,
+      "cut": {
+        "start": 9.5,
+        "end": 45.3
+      },
+      "director_cut": true
+    },
+    "clip-20261215-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/PatientDeadHyenaHumbleLife-bRr5w_bnfHonENGO",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Has The Whole Stream Reacting",
+      "kind": "twitch_clip",
+      "ts": "2026-12-15T20:18:25.531207+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
