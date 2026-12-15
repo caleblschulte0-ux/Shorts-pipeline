@@ -1,8 +1,535 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "format": "sports_moment",
- "want": 3,
- "dry_run": false,
- "slots": [],
- "already_today": 6
+ "want": 4,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Kentavious Caldwell-Pope",
+   "why": "A current player says some NBA players are greedy and the Raptors shouldn't pay RJ Barrett $40M.",
+   "post_title": "Current 76er Kentavious Caldwell-Pope says the Raptors shouldn't pay RJ Barrett $40,000,000 a year and that some NBA players are greedy and don't try to better their teams.",
+   "upvotes": 446,
+   "url": "https://streamable.com/6l1y2e",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykrclq/current_76er_kentavious_caldwellpope_says_the",
+   "title": "Kentavious Caldwell-Pope Says RJ Barrett Shouldn't Get $40M, Calls Some NBA Players Greedy",
+   "hook": "KCP says RJ Barrett shouldn't get paid \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@8.61",
+     "zoom@35.73",
+     "line2@7.61"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 3,
+     "face_bands": [
+      [
+       0.029,
+       0.38
+      ],
+      [
+       0.557,
+       0.974
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NBA champions@16.47"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused: close: 28 words, the cap is 26"
+    }
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s."
+  },
+  {
+   "sub": "nfl",
+   "who": "Trent Williams",
+   "why": "A deadpan 'No, no, we lost to Atlanta' answer on whether the 49ers are unstoppable.",
+   "post_title": "[Highlight] Trent Williams on if the 49ers are unstoppable: \u201cNo, no, we lost to Atlanta.\u201d",
+   "upvotes": 4681,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are",
+   "title": "Trent Williams on 'Unstoppable' 49ers: 'No, We Lost to Atlanta'",
+   "hook": "Trent Williams won't call the 49ers unstoppable",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@32.16"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 33.6,
+       "reason": "the framer: Trent Williams at the press podium: face, cap and glasses sit in columns 4-5, and his chest, mic and shoulders in columns 5-6. Columns 3 and 7 hold only backdrop.",
+       "crop": [
+        266,
+        474,
+        336,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.067,
+      0.067,
+      0.067,
+      0.066,
+      0.067
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "NFL Network analysts@3.46",
+     "Atlanta Falcons@10.22",
+     "San Francisco 49ers@24.76"
+    ],
+    "cut_in_s": 10.73,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused: close: 28 words, the cap is 26"
+    }
+   },
+   "repairs": [
+    {
+     "score": 83,
+     "reason": "showrunner BLOCK: The press-conference moment and the Atlanta cut-in land, but the punch-in at 8s crops the speaker's face out of frame."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Michael Jordan",
+   "why": "Jordan is asked if LeBron ranks above Kobe, and strangers will wait for his answer.",
+   "post_title": "Michael Jordan was asked whether LeBron ranks higher than Kobe all-time",
+   "upvotes": 185,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks",
+   "title": "Michael Jordan Gets Asked If LeBron Ranks Above Kobe All-Time",
+   "hook": "Jordan gets asked LeBron or Kobe \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@9.65",
+     "zoom@15.57"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.23,
+       "reason": "the framer: Michael Jordan's head, torso and the mic in his hand sit in columns 3-6; his face is in columns 4-5. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        884,
+        884,
+        546,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.23,
+       "t1": 5.4,
+       "reason": "the framer: Jordan's head is in columns 4-5 and his torso, mic and gesturing hands run through columns 4-7. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        884,
+        884,
+        546,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.4,
+       "t1": 17.87,
+       "reason": "the framer: Jordan's face is in columns 4-5 and his torso and mic are in columns 4-6.",
+       "crop": [
+        662,
+        884,
+        724,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.734,
+      0.014,
+      0.0,
+      0.014,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "LeBron James@5.99"
+    ],
+    "cut_in_s": 3.06,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused: the brain had nothing to say"
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of another channel's re-upload.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of another channel's re-upload."
+  },
+  {
+   "sub": "nba",
+   "who": "Draymond Green",
+   "why": "Draymond says teams have scouted the Knicks all summer and are pouncing on their weaknesses.",
+   "post_title": "Draymond on Knicks: \"It's the same exact team from last year for the most part and teams have scouted them all summer, they see where the weaknesses are and teams are pouncing on that... when you tryi",
+   "upvotes": 213,
+   "url": "https://streamable.com/g40qh2",
+   "topic": "https://www.reddit.com/r/nba/comments/1yksdmt/draymond_on_knicks_its_the_same_exact_team_from",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Josh Allen",
+   "why": "Josh Allen meets and signs for his biggest 4-year-old fan.",
+   "post_title": "[Highlight] Josh Allen Meets & Autographs With One of His Biggest Fans, 4-year-old Bennett Carey",
+   "upvotes": 796,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk9rau/highlight_josh_allen_meets_autographs_with_one_of/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk9rau/highlight_josh_allen_meets_autographs_with_one_of",
+   "title": "Josh Allen Meets 4-Year-Old Fan Bennett Carey, And It Hits Different",
+   "hook": "Josh Allen meets his biggest fan \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "zoom@11.02"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 0.87,
+       "reason": "the framer: Transition graphic with the central grey helmets and no faces. Columns 3-5 hold the main helmets.",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 0.87,
+       "t1": 24.0,
+       "reason": "the framer: The kid in the Bills beanie at columns 3-4 reaches toward Josh Allen in the grey hoodie and purple beanie at columns 4-6. Their hands meet at about column 4. Allen's head is at columns 5-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.797,
+      0.245,
+      0.255,
+      0.255,
+      0.254
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": {
+     "engine": "gemini",
+     "voice": "Fenrir",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Bennett Carey is four, and Josh Allen is about to make his day.",
+       "at": 0.15,
+       "secs": 3.23,
+       "duck": [
+        0.0,
+        3.58
+       ]
+      }
+     ],
+     "close_skipped": "no footage after the payoff (0.1s left, the take needs 14.3s)"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryan Cook",
+   "why": "He takes his gloves off after dropping an interception, then picks off Mahomes on the next play.",
+   "post_title": "[Highlight] Bryan Cook takes gloves off after dropping INT, picks off Mahomes the next play",
+   "upvotes": 12506,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk5lzn/highlight_bryan_cook_takes_gloves_off_after/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk5lzn/highlight_bryan_cook_takes_gloves_off_after",
+   "title": "Bryan Cook Almost Picks Off Mahomes, Then Gets One On The Next Play",
+   "hook": "Cook almost had it, then he got it \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "zoom@7.12",
+     "whoa@15.2"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "refused: close: 27 words, the cap is 26"
+    }
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The interception lands, but the clip spends about 10 seconds on Cook jogging around under a smeary blur before the play, never clearly shows the drop the line promises, and lays our text over the scorebug."
+    },
+    {
+     "score": 75,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Deion Sanders",
+   "why": "Deion hugs and congratulates Shedeur after a Browns win.",
+   "post_title": "[Highlight] Deion Sanders hugs and congratulates Shedeur Sanders after Browns win",
+   "upvotes": 1514,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates",
+   "title": "Deion Sanders Hugs Shedeur After The Browns Win And It Says Everything",
+   "hook": "Deion hugs Shedeur after the win \ud83e\udd79",
+   "ledger": {
+    "moves": [
+     "zoom@3.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "refused: the brain had nothing to say"
+    }
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "07_deion-sanders.mp4"
+  },
+  {
+   "sub": "nba",
+   "who": "Kings and Pelicans announcers",
+   "why": "Two broadcast booths sit side by side and the announcers go at each other.",
+   "post_title": "The Kings and the Pelicans announcers having fun going at each other in their booths next to each other",
+   "upvotes": 185,
+   "url": "https://streamable.com/nv7pv6",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykd9q3/the_kings_and_the_pelicans_announcers_having_fun",
+   "title": "Kings And Pelicans Announcers Go At Each Other Booth To Booth",
+   "hook": "Two NBA broadcast booths start trash talking mid-game \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@14.63",
+     "zoom@17.97"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.5,
+       "reason": "the framer: Both announcers' faces, Daniels on cols 3-5 and the older man on cols 5-6, talking head to head",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.5,
+       "t1": 9.61,
+       "reason": "the framer: Daniels laughing on cols 2-4 and the older man talking on cols 5-7, too far apart for a tall crop \u2014 overruled: every face in the shot fits a tall crop on them",
+       "crop": [
+        404,
+        720,
+        500,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.61,
+       "t1": 10.44,
+       "reason": "the framer: Shooter on col 2 with the ball, defenders and the bunched players on cols 4-6, so the play is wide (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        236,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.44,
+       "t1": 11.91,
+       "reason": "the framer: Bunched players on cols 3-6 around the loose ball at the paint",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.91,
+       "t1": 19.82,
+       "reason": "the framer: Woman announcer on cols 4-5 and the laughing man in the blue suit on cols 5-8, both faces matter \u2014 overruled: every face in the shot fits a tall crop on them \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        634,
+        720,
+        310,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.522,
+      0.522,
+      0.027,
+      0.027,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.0,
+       0.31
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "refused: close: 32 words, the cap is 26"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  }
+ ],
+ "already_today": 0,
+ "pool": 240,
+ "already_posted": 8,
+ "refused_before": 6,
+ "shipped": 1
 }
