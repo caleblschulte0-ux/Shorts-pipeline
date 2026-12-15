@@ -1,0 +1,322 @@
+{
+ "date": "2026-12-15",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Trent Williams",
+   "why": "Trent Williams gives a brutally honest reality check on if the 49ers are unstoppable.",
+   "post_title": "[Highlight] Trent Williams on if the 49ers are unstoppable: \u201cNo, no, we lost to Atlanta.\u201d",
+   "upvotes": 5199,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are",
+   "title": "Trent Williams On If The 49ers Are Unstoppable",
+   "hook": "Trent Williams on if the 49ers are unstoppable",
+   "ledger": {
+    "moves": [
+     "whoa@7.87"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.131,
+      0.131,
+      0.067,
+      0.066,
+      0.067
+     ],
+     "n_subjects": 0,
+     "crop": [
+      356,
+      474,
+      270,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked: judge response failed schema validation",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  },
+  {
+   "sub": "MMA",
+   "who": "Sean O'Malley",
+   "why": "Sean O'Malley breaks down Charles Oliveira's vulnerabilities and tells Diego Lopes what to exploit.",
+   "post_title": "Sean O'Malley picks Diego Lopes to defeat Charles Oliveira urging Lopes to stay disciplined with defensive wrestling and capitalize on Oliveira\u2019s chin: \"Charles Oliveira gets hit a lot, he gets droppe",
+   "upvotes": 282,
+   "url": "https://x.com/RedCorner_MMA/status/2130370682043384096?s=19",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yg54yw/sean_omalley_picks_diego_lopes_to_defeat_charles",
+   "title": "Sean O'Malley Picks Diego Lopes To Defeat Charles Oliveira",
+   "hook": "Sean O'Malley breaks down Diego Lopes vs Charles Oliveira \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@13.35",
+     "line2@13.39"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.028,
+      0.543
+     ],
+     "n_subjects": 0,
+     "crop": [
+      810,
+      1080,
+      412,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "hockey",
+   "who": "Macklin Celebrini",
+   "why": "Macklin Celebrini comes flying in to defend his teammate after a massive hit along the boards.",
+   "post_title": "Mikey Anderson lays a hard hit on Will Smith along the boards and Macklin Celebrini comes flying in to defend his teammate",
+   "upvotes": 2221,
+   "url": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith",
+   "title": "Macklin Celebrini Defends Will Smith After Heavy Hit By Mikey Anderson",
+   "hook": "Celebrini flies in to defend his teammate \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@3.39",
+     "zoom@17.47"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      806,
+      1076,
+      556,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Real sports clip lacks a sharp payoff and punchy ending.",
+    "score": 54
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Real sports clip lacks a sharp payoff and punchy ending."
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Tom Brady",
+   "why": "Tom Brady tells everyone to appreciate greatness while watching LeBron James.",
+   "post_title": "When NFL legend Tom Brady called LeBron the Goat. \u201cYou are witnessing the Greatest ever, I hope you all are appreciating that\u201d",
+   "upvotes": 33,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yg6zdt/when_nfl_legend_tom_brady_called_lebron_the_goat/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yg6zdt/when_nfl_legend_tom_brady_called_lebron_the_goat",
+   "title": "Tom Brady Calls LeBron James the Greatest Ever",
+   "hook": "Tom Brady on LeBron's legacy \ud83d\udc10",
+   "ledger": {
+    "moves": [
+     "whoa@23.1"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: Reposted interview clips do not count as data demonstrations under channel rules.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: Reposted interview clips do not count as data demonstrations under channel rules."
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Mike Brown",
+   "why": "Mike Brown passionately defends LeBron against fans who criticize his unselfish play style.",
+   "post_title": "NBA head coach Mike Brown, defends LeBron against fans who don\u2019t like to see star players making the right play on the floor: \u201cAre you trying to create an individual or a team?\u201d",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yg11vh/nba_head_coach_mike_brown_defends_lebron_against/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yg11vh/nba_head_coach_mike_brown_defends_lebron_against",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Matt LaFleur",
+   "why": "Matt LaFleur admits on camera that his late-game decision was a bad one.",
+   "post_title": "[Highlight] Matt LaFleur on the 59-yard field goal \u201cWe were going to take the delay of game and then punt. The discussion on the headset was they thought he could make it. \u2026 Bad decision.\u201d",
+   "upvotes": 3175,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykf3u0/highlight_matt_lafleur_on_the_59yard_field_goal/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykf3u0/highlight_matt_lafleur_on_the_59yard_field_goal",
+   "title": "Matt LaFleur Admits 59-Yard Field Goal Decision Was A Bad One",
+   "hook": "Matt LaFleur on that brutal 59-yard kick \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@11.43",
+     "line2@17.88"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.902,
+      0.902,
+      0.902
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The sports interview footage is cropped too small inside a blurred vertical container, reducing visual impact.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The sports interview footage is cropped too small inside a blurred vertical container, reducing visual impact."
+  },
+  {
+   "sub": "nfl",
+   "who": "Jameis Winston",
+   "why": "Jameis Winston gives a brutally honest and hilarious reaction to his fourth-quarter interception.",
+   "post_title": "[Highlight] Jameis Winston on his busted-play interception in the fourth quarter: \u201cI\u2019m trying to go to sleep as fast as I can to forget about that play... I was not supposed to do that.\u201d",
+   "upvotes": 1493,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykh3go/highlight_jameis_winston_on_his_bustedplay/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykh3go/highlight_jameis_winston_on_his_bustedplay",
+   "title": "Jameis Winston On His Busted-Play Interception",
+   "hook": "Jameis trying to forget that play \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@2.41"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "closeup",
+     "reason": "one large persistent face \u2014 the face is the content \u2014 moved or widened so no face is cut by the frame edge",
+     "shots": [
+      {
+       "mode": "closeup",
+       "reason": "one large persistent face \u2014 the face is the content"
+      }
+     ],
+     "n_subjects": 1,
+     "crop": [
+      1012,
+      1350,
+      0,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/6eCz7IU8BeI",
+   "ok": true,
+   "publish_at": "2026-12-16T00:00:00Z",
+   "seconds": 121,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261215-jameis-winston-on-his-busted-play-interception-ee054425",
+    "tiktok": "queued for 2026-12-16T00:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 245,
+ "already_posted": 7,
+ "refused_before": 27,
+ "shipped": 1
+}
