@@ -37,14 +37,21 @@ def _norm(s: str) -> str:
 
 
 def _original_inline(title: str, streamer: str) -> str:
-    """The block as it sat inside `_postprocess` before extraction, kept
-    VERBATIM as the oracle (CLAUDE.md: consolidation is tested for
-    equivalence against the originals)."""
-    pretty = streamer.strip("_").title()
+    """The block as it sat inside `_postprocess` before extraction, kept as
+    the oracle (CLAUDE.md: consolidation is tested for equivalence against
+    the originals) with ONE deliberate difference, made 2026-12-15: the
+    name printed is `names.display(streamer)` ("Kai Cenat", "xQc"), not
+    the handle in title case ("Kaicenat", "Xqc"), which is what the channel
+    posted for months and nobody searches for. Which WORDS count as the
+    streamer is unchanged for a one-word title word."""
+    from third_capture import names
+    pretty = names.display(streamer)
+    if len(pretty.split()) > 1 and _norm(pretty) in _norm(title):
+        return title
     fixed_words = []
     matched = False
     for word in title.split():
-        if _norm(word) == _norm(streamer) or \
+        if _norm(word) in (_norm(streamer), _norm(pretty)) or \
                 difflib.SequenceMatcher(
                     None, _norm(word), _norm(streamer)).ratio() > 0.8:
             fixed_words.append(pretty)
@@ -53,6 +60,9 @@ def _original_inline(title: str, streamer: str) -> str:
             fixed_words.append(word)
     title = " ".join(fixed_words)
     if not matched:
+        head, _, rest = title.partition(" ")
+        if names.nick(streamer, head):
+            return f"{pretty} {rest}".strip()
         title = f"{pretty}: {title}"
     return title
 
@@ -87,7 +97,7 @@ class StoryTitlesNameTheStreamer(unittest.TestCase):
             author.anchor_streamer(
                 "Her Stalker Bought a New PC Just to Keep Harassing Her",
                 "extraemily"),
-            "Extraemily: Her Stalker Bought a New PC Just to Keep "
+            "ExtraEmily: Her Stalker Bought a New PC Just to Keep "
             "Harassing Her")
 
     def test_a_title_that_already_names_them_is_not_doubled(self):

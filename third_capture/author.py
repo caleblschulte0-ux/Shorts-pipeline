@@ -77,16 +77,28 @@ person's NAME (a name earns the swipe from fans AND captures the search).
 Package every clip that way.
 
 Rules:
-- title: sell the MOMENT as a story someone must tap. Shape:
-  [WHO — streamer/person by name] + [the dramatic/emotional thing that
-  happens] + [a curiosity gap or consequence that makes you need to watch].
-  The winning shape (real top performers): "Kai Cenat Starts Crying And Ends
-  The Stream After This", "Crystal Was So Done After This Girl Kept
-  Disrespecting Her", "Stableronaldo Can't Believe What Kai Just Did". Lead
-  with the name; present tense; real emotional stakes; exactly one curiosity
-  gap. <= 90 chars, max 1 emoji, at most one ALL-CAPS emphasis word. NEVER
-  invent an event the transcript/original title doesn't support — tease
-  honestly, do not lie or clickbait a payoff that isn't there.
+- title: WHO + THE SPECIFIC THING THAT HAPPENS, in the words a person
+  would type to find it. This channel is found through SEARCH, and its own
+  numbers say what gets found: "alanzoka mandy", "niko bellic gta 6
+  reaction", "hachubby cancer", "jasontheween news" all name a person AND
+  a thing. So every title carries, besides the streamer's name, at least
+  one more CONCRETE searchable thing that is really in the clip: the other
+  person, the game or the character, the event, the object, the place, the
+  number ("Kai Cenat Gets Robert Downey Jr To End His Stream", "Jynxzi
+  Hits Champion In Rainbow Six After 3 Years", "xQc Loses $40K On One
+  Blackjack Hand"). Lead with the name on the Streamer line, spelled
+  exactly as given there; present tense; then what actually happens, said
+  plainly enough that the title is true and still makes a stranger want to
+  see it. The pull is the SPECIFIC surprising fact, not a withheld one.
+  NEVER a title that could sit on any clip: no "After This", "After This
+  Happens", "This Moment", "What Happens Next", "What He Just Saw",
+  "Reacts Loudly", "Goes Wild", "Loses It" with nothing named, no "On
+  Stream" as the only detail (posted and dead: "Jcbackfire Reacts With
+  'Oh Okay' After This Happens On Stream", "Ishowspeed Reacts Loudly As
+  The Crowd Goes Wild"). If the transcript and the original title do not
+  tell you the specific thing, use the original clip title's own nouns.
+  Title Case, <= 80 chars, max 1 emoji, no ALL-CAPS words. NEVER invent an
+  event, a name or a number the transcript/original title doesn't support.
 - SEX SELLS, WITH DIGNITY (operator, 2026-10-09: "we have the green
   light to goonbait not to much let's keep our dignity"). When the clip
   has it (flirting, rizz, a thirsty chat, someone called fine, a jealous
@@ -305,7 +317,8 @@ HONESTY (hard rules):
 - NEVER introduce sensitive themes (gender, sexuality, race, religion,
   politics) unless they are unmistakably the explicit subject of the
   transcript. A misheard word is not a subject.
-- Spell the streamer's handle EXACTLY as given.
+- Write the streamer's NAME exactly as the Streamer line gives it; never
+  the handle in brackets, never a respelling.
 """
 
 # the song shelf is the one in funnel/songs.py, never a copy of it
@@ -442,7 +455,8 @@ def safe_title(raw: str, streamer: str = "") -> str:
     cleaned = scrub_text(t)
     # a residual match (nested phrasing) or too little left → neutral title
     if title_is_unsafe(cleaned) or len(cleaned.split()) < 2:
-        pretty = (streamer or "").strip("_").title()
+        from third_capture import names as _names
+        pretty = _names.display(streamer)
         cleaned = (f"{pretty} Has The Whole Stream Reacting" if pretty
                    else "The Clip Everyone's Talking About")
     print(f"::warning::[author] sanitised unsafe raw title "
@@ -548,7 +562,8 @@ def fallback_title(streamer: str, raw: str, transcript: str = "") -> str:
     safe = safe_title(raw, streamer)
     if not title_is_low_signal(safe):
         return safe[:100]
-    pretty = (streamer or "").strip("_").title()
+    from third_capture import names as _names
+    pretty = _names.display(streamer)
     neutral = _neutral_title(pretty, f"{streamer}|{raw}")
     print(f"::warning::[author] low-signal raw title {raw!r} -> neutral "
           f"title {neutral!r} (authoring produced nothing)", flush=True)
@@ -590,7 +605,11 @@ def _build_user_prompt(streamer: str, clip_title: str, transcript: str,
     # the retention steer above, and carries its own honesty rule.
     search_note = (f"SEARCH DEMAND (use for title + hashtags): {search}\n"
                    if search else "")
-    return (f"Streamer: {streamer}\n"
+    from third_capture import names as _names
+    _shown = _names.display(streamer)
+    _who = (f"{_shown} (handle: {streamer})"
+            if _shown and _shown != streamer else streamer)
+    return (f"Streamer: {_who}\n"
             f"Original clip title: {clip_title!r}\n"
             f"Twitch views in <24h: {views}\n"
             + dur_note
@@ -648,19 +667,49 @@ def anchor_streamer(title: str, streamer: str) -> str:
             if m and _norm(m.group(2)) == _norm(last):
                 words[i] = m.group(1) + full + m.group(3)
                 return " ".join(words)
-    pretty = streamer.strip("_").title()
+    # THE NAME PEOPLE TYPE, never the handle in title case (2026-12-15:
+    # "Kaicenat: Kai Cenat Tries To Hang With The Avengers Cast" and "Joe
+    # Joe_Bartolozzi New Car Gets Instantly Destroyed" were both posted the
+    # day before). third_capture/names.py is the one table.
+    from third_capture import names as _names
+    pretty = _names.display(streamer)
+    # the title already says the name ("Kai Cenat ..." for kaicenat,
+    # "Joe Bartolozzi ..." for joe_bartolozzi): nothing to add
+    if len(pretty.split()) > 1 and _norm(pretty) in _norm(title):
+        return title
     fixed_words = []
     matched = False
     for word in title.split():
-        if _norm(word) == _norm(streamer) or \
-                difflib.SequenceMatcher(
-                    None, _norm(word), _norm(streamer)).ratio() > 0.8:
-            fixed_words.append(pretty)
+        core = word.strip(".,:;!?\"()[]")
+        poss = ""
+        for suffix in ("'s", "\u2019s"):
+            if core.lower().endswith(suffix):
+                core, poss = core[:-len(suffix)], core[-len(suffix):]
+        hit = bool(core) and (
+            _norm(core) in (_norm(streamer), _norm(pretty))
+            or difflib.SequenceMatcher(
+                None, _norm(core), _norm(streamer)).ratio() > 0.8)
+        if hit:
+            # keep the punctuation and the possessive the word carried
+            i = word.find(core)
+            fixed_words.append(word[:i] + pretty + poss
+                               + word[i + len(core) + len(poss):])
             matched = True
         else:
             fixed_words.append(word)
     title = " ".join(fixed_words)
+    # "Joe Bartolozzi" written where only "Bartolozzi" matched the handle
+    first = pretty.split()[0] if len(pretty.split()) > 1 else ""
+    if first:
+        title = re.sub(rf"\b{re.escape(first)} {re.escape(pretty)}",
+                       pretty, title)
     if not matched:
+        # the title opens on what fans call them ("Speed Shows Obama...",
+        # "Kai's Mom Walks In"): the full name goes there, once
+        head, _, rest = title.partition(" ")
+        m = re.match(r"^(.+?)((?:['\u2019]s)?[,:]?)$", head)
+        if m and _names.nick(streamer, m.group(1)):
+            return f"{pretty}{m.group(2)} {rest}".strip()
         title = f"{pretty}: {title}"
     return title
 
@@ -1573,6 +1622,27 @@ def order_story(clips: list[dict]) -> dict | None:
             "beats": beats[:5]}
 
 
+# A TITLE THAT COULD SIT ON ANY CLIP is invisible to search and gives a
+# stranger nothing to tap (2026-12-15: of 144 posts a month old, the ones
+# found were the ones that named a thing: Mandy, Niko Bellic, Obama; "Reacts
+# With 'Oh Okay' After This Happens On Stream" and "Reacts Loudly As The
+# Crowd Goes Wild" were not). These are the phrases that stand where the
+# thing should be. The author is asked once more when it writes one; a
+# second vague title still ships, since authoring never blocks a post.
+_VAGUE = re.compile(
+    r"\b(after this( happens)?|this( one)? moment|what happens next|"
+    r"what (he|she|they) just (saw|did|said)|what just happened|"
+    r"reacts loudly|goes wild|(has|got) the whole stream reacting|"
+    r"did not see that coming|you won'?t believe|"
+    r"this happens|after (he|she|they) (does|do|says|say) this)\b", re.I)
+
+
+def title_is_vague(title: str) -> str:
+    """The empty phrase a title leans on, or ''."""
+    m = _VAGUE.search(str(title or ""))
+    return m.group(0) if m else ""
+
+
 def author_package(streamer: str, clip_title: str, transcript: str,
                    views: int, words: list[dict] | None = None,
                    clip_dur: float = 0.0, guidance: str = "",
@@ -1589,6 +1659,28 @@ def author_package(streamer: str, clip_title: str, transcript: str,
         out = _call_claude(user)
         if out is not None:
             meta = _postprocess(out, streamer, context, clip_dur=clip_dur)
+            vague = title_is_vague(meta["title"]) if meta else ""
+            if vague:
+                # once more, told what was empty about it; the better of
+                # the two is kept, and nothing here can lose the post
+                try:
+                    again = _call_claude(
+                        user + f"\n\nYOUR LAST TITLE WAS {meta['title']!r}. "
+                        f"The phrase {vague!r} names nothing: a stranger "
+                        "cannot search for it and has no reason to tap it. "
+                        "Write the package again with a title that says the "
+                        "SPECIFIC thing that happens (the person, game, "
+                        "object, event or number that is really in the "
+                        "clip). Everything else may stay the same.")
+                    meta2 = (_postprocess(again, streamer, context,
+                                          clip_dur=clip_dur)
+                             if again is not None else None)
+                    if meta2 and not title_is_vague(meta2["title"]):
+                        print(f"[author] vague title {meta['title']!r} "
+                              f"rewritten", flush=True)
+                        meta = meta2
+                except Exception:  # noqa: BLE001
+                    pass
             if meta:
                 print(f"[author] Claude authored: {meta['title']!r}",
                       flush=True)
