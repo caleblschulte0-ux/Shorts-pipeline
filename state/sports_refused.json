@@ -192,7 +192,7 @@
   "why": "download failed"
  },
  "https://www.reddit.com/r/MMA/comments/1yfxu0p/ian_garry_calls_for_an_overhaul_of_mmas_scoring": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/MMA/comments/1yg2znw/dana_white_thought_israel_adesanya_would_retire": {
@@ -246,6 +246,10 @@
  "https://www.reddit.com/r/MMA/comments/1yis2mj/charles_oliveira_vs_diego_lopes_faceoff": {
   "n": 2,
   "why": "too short: the post runs 11.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/MMA/comments/1yk8jlj/carlos_prates_im_going_to_beat_morales_then_ill": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/MMA/comments/1yk9vpf/marc_goddard_made_sure_to_speak_with_alex_pereira": {
   "n": 1,
@@ -720,8 +724,8 @@
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nba/comments/1yjk47i/highlight_tristan_da_silva_drops_lebron_before": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A strong ankle-breaker hook that delivers what the line promises, but the clip runs on into the NBC replay wipe and ends on "
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/nba/comments/1yjkhpi/sga_seems_to_pick_his_nose_mid_interview_and_then": {
   "n": 2,
@@ -738,6 +742,10 @@
  "https://www.reddit.com/r/nba/comments/1yk9qpr/andrew_nembhard_gently_throws_the_ball_on_the": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
+ },
+ "https://www.reddit.com/r/nba/comments/1ykc3xh/highlight_wemby_hits_the_spinning_baseline": {
+  "n": 2,
+  "why": "too short: the post runs 7.4s (< 15s)"
  },
  "https://www.reddit.com/r/nba/comments/1ykcxbu/highlight_victor_wembanyama_46_pts_15_reb_8_ast": {
   "n": 1,
@@ -776,8 +784,8 @@
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nba/comments/1yl4haf/highlights_steph_curry_hits_5_straight_3s": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: This video is a restreamed sports highlight clip rather than a custom data demonstration, violating channel format rules."
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yl4w4x/highlight_steven_adams_steals_the_ball_from_jalen": {
   "n": 2,
@@ -786,6 +794,10 @@
  "https://www.reddit.com/r/nba/comments/1yl6eys/brian_scalabrine_randomly_starts_roasting_anthony": {
   "n": 2,
   "why": "too short: the post runs 12.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl7gux/lebron_james_on_the_orlando_magic_whats_their": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,
@@ -1055,6 +1067,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+ },
  "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: Real sports highlight clip showing Dexter Lawrence's mic'd up touchdown celebration."
@@ -1235,6 +1251,10 @@
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: The joke is never delivered on screen: the crop drifts onto reporters' heads and an empty backdrop, and the punchline captio"
  },
+ "https://www.reddit.com/r/soccer/comments/1yg9jnf/scuffle_between_aek_athens_and_galatasaray_905": {
+  "n": 2,
+  "why": "not English (English p=0.00, 55% English words)"
+ },
  "https://www.reddit.com/r/soccer/comments/1yg9mqd/okan_buruk_fallon_dfloor_vs_aek_athens": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -1252,8 +1272,8 @@
   "why": "no sound: the post has no audio track"
  },
  "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The Mbapp\u00e9 answer only lands in the last 9 seconds. The hook and the first half are unrelated old match B-roll, so a strange"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game": {
   "n": 2,
@@ -1308,7 +1328,7 @@
   "why": "not English (English p=0.01, 51% English words)"
  },
  "https://www.reddit.com/r/sports/comments/1yjvopm/for_the_first_time_ever_in_the_history_of_all": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  }
 }
