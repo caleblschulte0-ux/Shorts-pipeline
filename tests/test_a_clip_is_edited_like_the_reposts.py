@@ -216,7 +216,10 @@ def test_every_move_renders_with_its_sound(tmp_path):
     import numpy as np
     from third_capture import moves
     p = moves.plan({"mood": "sad", "mood_at": 3.5,
-                    "moves": [{"move": "zoom", "at": 1.0},
+                    # the boom is the WHOA's (2026-10-11: "not on every
+                    # zoom"); this said "zoom" from before that ruling and
+                    # had waited for a boom a zoom no longer makes
+                    "moves": [{"move": "whoa", "at": 1.0},
                               {"move": "shake", "at": 3.2},
                               {"move": "awkward", "at": 5.4}]}, 8.0)
     assert len(p["hits"]) == 3
