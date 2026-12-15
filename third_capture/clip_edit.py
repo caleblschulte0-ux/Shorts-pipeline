@@ -2438,6 +2438,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             # by now, and a cut that captions itself (not one a repair
             # only turned our captions off on) is never voiced when the
             # run will refuse it (take.voice)
+            _planned = tk
             try:
                 tk, _take_why = take_mod.voice(
                     tk, captioned=bool(own_subs) and str(
@@ -2446,6 +2447,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 tk, _take_why = None, f"the voice failed ({type(e).__name__})"
                 print(f"::warning::[edit] the take's voice failed "
                       f"({type(e).__name__}) — no take", flush=True)
+            # THE CUT ENDS ON THE MEASURED LINE: its end was carried for
+            # the longest close the caps allow; what the voiced line did
+            # not need (all of it, when no close came) is not rendered
+            _back = take_mod.handed_back(_planned, tk)
+            if 0 < _back < dur - 1.0:
+                dur -= _back
+                t1 -= _back
+                print(f"[take] the cut ends {_back:.1f}s sooner: the "
+                      "closing line did not need them", flush=True)
             if not (tk and tk["lines"]) and words is not _take_words \
                     and not own_subs:
                 # no voice came up over the cut after all: the clip's own

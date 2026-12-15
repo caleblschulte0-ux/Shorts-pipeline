@@ -340,6 +340,9 @@ class TheVoiceIsBriskAndCapped(unittest.TestCase):
         self.assertAlmostEqual(
             lines["close"]["secs"],
             self.n / CFG["rate_min"] + take.FIT_SLACK_S, delta=0.02)
+        # and room is made for the MOST it may run (its cap), so a voiced
+        # line within its cap always fits (2026-12-15, second dry run)
+        self.assertEqual(lines["close"]["most"], CFG["close_max_s"])
         self.assertNotIn("wav", lines["close"])
 
 
@@ -353,7 +356,7 @@ class TheCloseHasSomewhereToLive(unittest.TestCase):
     def setUp(self):
         self.lines = take.draft_lines({"open": OPEN, "close": CLOSE}, CFG,
                                       Path("."))
-        self.need = (take.GAP_S + self.lines["close"]["secs"]
+        self.need = (take.GAP_S + self.lines["close"]["most"]
                      + take.END_PAD_S)
 
     def test_a_footage_after_the_payoff_comes_first(self):
@@ -614,8 +617,11 @@ class TheVoiceIsPaidForLast(unittest.TestCase):
             self.assertEqual(p["engine"], "gemini")
             close = p["lines"][1]
             self.assertTrue(Path(close["wav"]).exists())
+            # the cut ends on the MEASURED line: what it was carried for
+            # the longest close and the line did not need is handed back
             self.assertAlmostEqual(close["at"] + close["secs"]
-                                   + take.END_PAD_S, plan["dur"], delta=0.02)
+                                   + take.END_PAD_S, p["dur"], delta=0.02)
+            self.assertLessEqual(p["dur"], plan["dur"])
             self.assertGreaterEqual(close["at"], 12.8 + take.GAP_S - 0.15)
             self.assertLessEqual(close["secs"], CFG["close_max_s"])
             # voiced once: a second call passes straight through

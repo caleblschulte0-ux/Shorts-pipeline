@@ -1434,6 +1434,15 @@ def land_ending(edit: dict, words: list[dict], dur: float,
     - the beat after the last line is END_HOLD_S, never the start of the
       next one.
     It never leaves a cut shorter than the registry's `min_cut_s`."""
+    tk = edit.get("take")
+    if isinstance(tk, dict) and tk.get("close") and not tk.get("close_on"):
+        # THE CUT ENDS ON OUR SENTENCE: `take.make_room` carried its end
+        # past the (already landed) payoff for the closing line, with the
+        # source ducked under it. Trimming that back to TAIL_MAX_S after
+        # the last word is what left "the cut ends 3.0s after the payoff;
+        # the take needs 5.4s" (2026-12-15, three closes). The editor
+        # hands back whatever the voiced line does not use.
+        return edit
     floor = float(sports_scope.policy().get("min_cut_s") or 0) \
         if min_s is None else float(min_s)
     cut = edit.get("cut") or {"start": 0.0, "end": dur}
@@ -1679,6 +1688,12 @@ def add_take(c: dict, edit: dict, words: list[dict], dur: float,
                "injury, death, grief or an accusation)")
         print(f"[take] {why}", flush=True)
         return why
+    # the payoff the take follows is where the cut really ENDS: brought
+    # to its least length and landed here, before room is made after it
+    # (land_ending then leaves a cut carried for a closing line alone,
+    # and a cut that gets no closing line after all goes back to this end)
+    hold_length(edit, words, dur)
+    land_ending(edit, words, dur)
     lo, hi = _window(edit, dur)
     said = [w for w in words if lo <= float(w["s"]) and float(w["e"]) <= hi]
     sents = sentences(said)

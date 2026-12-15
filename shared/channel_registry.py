@@ -350,6 +350,16 @@ def take_problems(t) -> list[str]:
             out.append(f"take.{k} must be a number {lo}..{hi}, got {v_!r}")
     if not isinstance(t.get("tries"), int) or not 1 <= t["tries"] <= 5:
         out.append(f"take.tries must be an int 1..5, got {t.get('tries')!r}")
+    if not isinstance(t.get("voice_tries"), int) \
+            or isinstance(t.get("voice_tries"), bool) \
+            or not 1 <= t["voice_tries"] <= 4:
+        out.append("take.voice_tries must be an int 1..4, got "
+                   f"{t.get('voice_tries')!r}")
+    r_ = t.get("reread_tempo")
+    if isinstance(r_, bool) or not isinstance(r_, (int, float)) \
+            or not 1 <= r_ <= 2 or (not out and r_ > t["max_tempo"]):
+        out.append("take.reread_tempo must be a number 1..take.max_tempo, "
+                   f"got {r_!r}")
     if not out and t["rate_min"] > t["rate_max"]:
         out.append("take.rate_min is over take.rate_max")
     if not out and t["close_words"] / t["rate_min"] > t["close_max_s"]:

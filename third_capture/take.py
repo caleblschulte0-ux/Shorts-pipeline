@@ -84,7 +84,7 @@ ALT_Y = 560
 
 _PUBLISHING = True
 _WRITTEN: dict[str, tuple] = {}
-_VOICED: dict[str, Path] = {}
+_VOICED: dict[str, dict] = {}
 
 
 def set_run(*, publishing: bool) -> None:
@@ -449,15 +449,30 @@ def write(c: dict, transcript: str, brain, *, payoff: str = "",
 # Bro's own voice on each. An engine the registry does not name is not used.
 # --------------------------------------------------------------------------
 NOTE = """# AUDIO PROFILE: Baller Bro
-A sports fan in his twenties, quick and loud in the group chat. Bright, energetic voice.
+A sports-radio caller in his twenties: quick, punchy, sure of himself. Bright, energetic voice.
 
 ## THE SCENE
-He just saw this clip and is telling his boys what he thinks about it. Hyped, sure of himself.
+Live on a sports talk show, ten seconds to get his take in before the host cuts him off.
 
 ### DIRECTOR'S NOTES
-Talk, don't announce. Fast natural American rhythm, a punch on the word that matters.
-Brisk: about three words a second, one breath, no pause before or inside the line.
-Not a broadcaster, not a radio voice, not a movie trailer. Read only the transcript below.
+Quick and punchy, like sports talk radio: more than three words a second, start on the
+first word, one breath, no pause before, inside or after the line, hit the word that matters.
+Never slow, never dramatic, never a movie trailer, never a bedtime story.
+Read only the transcript below, once, and stop.
+
+#### TRANSCRIPT
+"""
+#: What a line is asked for again with, when its first read measured slow.
+FASTER = """# AUDIO PROFILE: Baller Bro
+A sports-radio caller in his twenties: fast, punchy, sure of himself. Bright, energetic voice.
+
+## THE SCENE
+Live on a sports talk show with FIVE seconds left before the break. He has to get it all in.
+
+### DIRECTOR'S NOTES
+FAST. The last read of this line was far too slow. Rapid-fire sports talk radio: four words
+a second, no pause anywhere, no drawn-out word, no dramatic weight. Start on the first word.
+Read only the transcript below, once, and stop.
 
 #### TRANSCRIPT
 """
@@ -477,17 +492,27 @@ def _env(**kv):
                 os.environ[k] = v
 
 
-def _gemini(text: str, out: Path, voice: str) -> bool:
+def _gemini(text: str, out: Path, voice: str, attempt: int = 0):
+    """(ok, why not). A line read slow is asked for again with `FASTER`."""
     from shared import gemini_voice as gv
+    if not gv._key():
+        return False, "no GEMINI_API_KEY in this run"
     if not gv.available():
-        return False
-    ok, _ = gv.voice_line(text, out, name=voice, note=NOTE)
-    return ok
+        return False, "every model is off for this run (" + "; ".join(
+            gv._DEAD.values())[:200] + ")"
+    # untrimmed: `tighten` measures the silence the model put round the
+    # line and says so in the log
+    ok, why = gv.voice_line(text, out, name=voice, trim=False,
+                            note=FASTER if attempt else NOTE)
+    return ok, ("" if ok else why)
 
 
-def _speechify(text: str, out: Path, voice: str) -> bool:
+def _speechify(text: str, out: Path, voice: str, attempt: int = 0):
+    """(ok, why not): the HTTP status and body, a missing key or an answer
+    with no audio in it, never just False."""
     from shared import speechify_voice
-    return speechify_voice.wav(text, out, voice)
+    ok = speechify_voice.wav(text, out, voice)
+    return ok, ("" if ok else speechify_voice.LAST_FAILURE or "no audio")
 
 
 #: The explainer's order (`studio_render.synth_narration`), less the engines
@@ -496,12 +521,32 @@ def _speechify(text: str, out: Path, voice: str) -> bool:
 #: retention. A registry voice has to name one of these (tests hold that it
 #: resolves).
 ENGINES = {"gemini": _gemini, "speechify": _speechify}
+#: Engines that read the same words differently when asked again, so a
+#: slow read is worth another ask (the registry's `voice_tries`). A plain
+#: TTS returns the same audio twice. Tests hold that each resolves.
+REREAD = ("gemini",)
+
+#: SILENCE, MEASURED ON THE AUDIO (ffmpeg silencedetect). Quieter than
+#: this for at least this long is not speech...
+SILENCE_DB, SILENCE_MIN_S = -38, 0.12
+#: ...a pause inside a line longer than this is squeezed to PAUSE_KEEP_S...
+PAUSE_MAX_S, PAUSE_KEEP_S = 0.28, 0.14
+#: ...and this much is kept outside the first and last sound.
+EDGE_KEEP_S = 0.04
 
 
 def _secs(wav: Path) -> float:
+    """Seconds of audio in `wav`. Never the header's word alone: a
+    streamed WAV says its data runs 0xFFFFFFFF bytes, which Python reads
+    as a 24-hour file (and thirteen words in it as "0.0 words a second",
+    the reason every Speechify read was refused on 2026-12-15), so the
+    frames counted are never more than the file holds."""
     try:
         with wave.open(str(wav), "rb") as w:
-            return w.getnframes() / float(w.getframerate())
+            frames, rate = w.getnframes(), float(w.getframerate())
+            held = Path(wav).stat().st_size // max(
+                1, w.getsampwidth() * w.getnchannels())
+            return min(frames, held) / rate
     except Exception:  # noqa: BLE001
         try:
             return float(subprocess.run(
@@ -510,6 +555,104 @@ def _secs(wav: Path) -> float:
                 capture_output=True, text=True, timeout=30).stdout.strip())
         except Exception:  # noqa: BLE001
             return 0.0
+
+
+def silences(wav: Path, total: float) -> list[tuple[float, float]]:
+    """Every stretch of `wav` with no sound in it, in seconds."""
+    log = subprocess.run(
+        ["ffmpeg", "-v", "info", "-nostats", "-i", str(wav), "-af",
+         f"silencedetect=noise={SILENCE_DB}dB:d={SILENCE_MIN_S}", "-f",
+         "null", "-"], capture_output=True, text=True, timeout=120).stderr
+    out, start = [], None
+    for kind, t in re.findall(r"silence_(start|end):\s*(-?[\d.]+)", log):
+        if kind == "start":
+            start = max(0.0, float(t))
+        elif start is not None:
+            out.append((start, min(total, float(t))))
+            start = None
+    if start is not None:                # silent to the end of the file
+        out.append((start, total))
+    return [(a, b) for a, b in out if b - a >= SILENCE_MIN_S - 0.01]
+
+
+def tighten(raw: Path, out: Path) -> tuple[dict | None, str]:
+    """An engine's read as the mix gets it: decoded to 24 kHz mono (so its
+    length is counted from its samples, whatever its header says), the
+    silence before and after it cut off, and every pause inside it longer
+    than PAUSE_MAX_S squeezed to PAUSE_KEEP_S. ({"secs", "raw_s",
+    "lead_s", "trail_s", "pauses_s"}, "") with the result in `out`, or
+    (None, why). Nothing is sped up here: only silence goes."""
+    raw, out = Path(raw), Path(out)
+    size = raw.stat().st_size if raw.exists() else 0
+    norm = out.with_name(out.stem + ".dec.wav")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-vn", "-ar",
+         "24000", "-ac", "1", "-c:a", "pcm_s16le", str(norm)],
+        capture_output=True, text=True, timeout=120)
+    total = _secs(norm) if r.returncode == 0 and norm.exists() else 0.0
+    if total < 0.2:
+        err = " | ".join((r.stderr or "").strip().splitlines()[-1:])[:120]
+        norm.unlink(missing_ok=True)
+        return None, (f"the file is not audio ({size} bytes"
+                      + (f": {err}" if err else "") + ")")
+    try:
+        quiet = silences(norm, total)
+    except Exception:  # noqa: BLE001 — unmeasured: kept whole
+        quiet = []
+    info = {"raw_s": round(total, 2), "lead_s": 0.0, "trail_s": 0.0,
+            "pauses_s": 0.0}
+    keep, at = [], 0.0
+    for a, b in quiet:
+        if a <= 0.02:                              # before the first sound
+            info["lead_s"] = round(b, 2)
+            at = max(0.0, b - EDGE_KEEP_S)
+        elif b >= total - 0.02:                    # after the last
+            info["trail_s"] = round(total - a, 2)
+            total_end = min(total, a + EDGE_KEEP_S)
+            keep.append((at, total_end))
+            at = None
+            break
+        elif b - a > PAUSE_MAX_S:                  # a pause inside the line
+            info["pauses_s"] = round(info["pauses_s"] + (b - a)
+                                     - PAUSE_KEEP_S, 2)
+            keep.append((at, a + PAUSE_KEEP_S / 2))
+            at = b - PAUSE_KEEP_S / 2
+    if at is not None:
+        keep.append((at, total))
+    keep = [(a, b) for a, b in keep if b - a > 0.02]
+    cut = info["lead_s"] + info["trail_s"] + info["pauses_s"]
+    if not keep or cut < 0.05:                     # nothing to take out
+        norm.replace(out)
+        return dict(info, secs=round(total, 2)), ""
+    graph = "".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=N/SR/TB[s{i}];"
+                    for i, (a, b) in enumerate(keep))
+    graph += "".join(f"[s{i}]" for i in range(len(keep))) + (
+        f"concat=n={len(keep)}:v=0:a=1[o]")
+    r = subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-i", str(norm), "-filter_complex",
+         graph, "-map", "[o]", "-ar", "24000", "-ac", "1", "-c:a",
+         "pcm_s16le", str(out)], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0 or _secs(out) < 0.2:
+        norm.replace(out)                          # untrimmed is still a read
+        return dict(info, secs=round(total, 2), lead_s=0.0, trail_s=0.0,
+                    pauses_s=0.0), ""
+    norm.unlink(missing_ok=True)
+    return dict(info, secs=round(_secs(out), 2)), ""
+
+
+def _ask(fn, text: str, out: Path, voice: str, attempt: int
+         ) -> tuple[bool, str]:
+    """One read from an engine: (ok, why not). An engine may answer True /
+    False or (ok, why), and may take which `attempt` this is."""
+    import inspect
+    try:
+        takes = "attempt" in inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        takes = False
+    got = fn(text, out, voice, attempt=attempt) if takes \
+        else fn(text, out, voice)
+    ok, why = got if isinstance(got, tuple) else (got, "")
+    return bool(ok), str(why or "")
 
 
 def _count(text: str) -> int:
@@ -569,11 +712,20 @@ def speak(take: dict, work: Path, cfg: dict | None = None,
           engines: dict | None = None) -> tuple[dict | None, str]:
     """Voice the take's lines with ONE engine (the voice never changes
     inside a video): ({"engine", "voice", "open": {"text","wav","secs",
-    "rate","tempo"}, "close": {...}, "dropped": {name: why}}, "") or
-    (None, why). Every line goes through `spoken.say` first, is fitted to
-    the registry's rate (`fit`), and is DROPPED when it still runs longer
-    than its cap in seconds: a line too long is left out, the other still
-    plays. No engine reachable is no take, never a stand-in."""
+    "rate","tempo","read"}, "close": {...}, "dropped": {name: why}}, "")
+    or (None, why). Every line goes through `spoken.say` first. Each read
+    is MEASURED (`tighten`: decoded, its silence cut off and its long
+    pauses squeezed, the seconds counted from the samples) and the log
+    says what was found. A read that would need more than the registry's
+    `reread_tempo` to reach `rate_min` is ASKED FOR AGAIN, up to the
+    registry's `voice_tries` reads on an engine that reads differently
+    each time (`REREAD`), and the quickest is kept. Then the line is
+    fitted (`fit`) and DROPPED when it still runs past its cap in seconds
+    or was never a usable read: the OTHER line still plays, in the same
+    voice (2026-12-15: six takes of fourteen died whole because one line
+    of one engine read slow). An engine that hands back NO audio is down,
+    and the next engine voices the whole take. No engine reachable is no
+    take, never a stand-in."""
     from shared import spoken
     cfg = config() if cfg is None else cfg
     engines = ENGINES if engines is None else engines
@@ -581,37 +733,80 @@ def speak(take: dict, work: Path, cfg: dict | None = None,
     work.mkdir(parents=True, exist_ok=True)
     names = [n for n in ("open", "close")
              if str(take.get(n) or "").strip()]
-    why = []
+    lo = float(cfg.get("rate_min") or 0)
+    # a read that needs more stretch than the registry's `reread_tempo`
+    # is asked for again: a quicker read beats a bigger stretch
+    easy = max(1.0, float(cfg.get("reread_tempo")
+                          or cfg.get("max_tempo") or 1.0))
+    enough = max(RATE_MIN, lo / easy) if lo else RATE_MIN
+    why, heard = [], False
     for eng, fn in engines.items():
         voice = voices.get(eng)
         if not voice or not names:
             continue
+        reads = max(1, int(cfg.get("voice_tries") or 1)) \
+            if eng in REREAD else 1
         got = {"engine": eng, "voice": voice, "dropped": {}}
         for name in names:
             text = str(take.get(name) or "").strip()
             said = spoken.say(text)
+            n = len(_wordlist(said))
             key = hashlib.sha256(f"{eng}\0{voice}\0{said}".encode()
                                  ).hexdigest()[:16]
-            wav = _VOICED.get(key)
-            if not (wav and wav.exists()):
-                wav = work / f"take_{name}_{eng}_{key}.wav"
-                try:
-                    ok = fn(said, wav, voice)
-                except Exception as e:  # noqa: BLE001
-                    ok = False
-                    why.append(f"{eng}: {type(e).__name__}")
-                if not ok or not wav.exists():
-                    why.append(f"{eng}: no audio for the {name}")
-                    got = None
+            best, bad = _VOICED.get(key), []
+            if not (best and Path(best["wav"]).exists()):
+                best = None
+                for k in range(reads):
+                    raw = work / f"take_{name}_{eng}_{key}_{k}.raw.wav"
+                    try:
+                        ok, note = _ask(fn, said, raw, voice, k)
+                    except Exception as e:  # noqa: BLE001
+                        ok, note = False, type(e).__name__
+                    if not ok or not raw.exists():
+                        bad.append("no audio for the " + name
+                                   + (f" ({note})" if note else ""))
+                        got = None if best is None else got
+                        break
+                    m, note = tighten(
+                        raw, work / f"take_{name}_{eng}_{key}_{k}.wav")
+                    if not m:
+                        bad.append(f"the {name}: {note}")
+                        continue
+                    heard = True
+                    rate = n / max(m["secs"], 0.01)
+                    print(f"[take] {eng} read {k + 1} of the {name}: "
+                          f"{m['raw_s']}s as it came ({m['lead_s']}s "
+                          f"silent before, {m['trail_s']}s after, "
+                          f"{m['pauses_s']}s of pauses taken out), "
+                          f"{m['secs']}s of speech, {rate:.2f} words a "
+                          "second", flush=True)
+                    if not RATE_MIN <= rate <= RATE_MAX:
+                        bad.append(f"the {name} came out at {rate:.1f} "
+                                   f"words a second ({n} words in "
+                                   f"{m['secs']}s; {m['raw_s']}s as it "
+                                   "came)")
+                    elif best is None or rate > best["rate"]:
+                        best = {"wav": str(work / f"take_{name}_{eng}_"
+                                           f"{key}_{k}.wav"),
+                                "rate": rate, "read": k + 1}
+                    if best and best["rate"] >= enough:
+                        break
+                    if k + 1 < reads:
+                        print(f"[take] the {name} read slow (it needs "
+                              f"{enough:.2f} words a second before any "
+                              "tempo): asked for again, faster",
+                              flush=True)
+                if got is None:
+                    why.append(f"{eng}: " + "; ".join(bad)[:260])
                     break
-            n = len(_wordlist(said))
-            rate = n / max(_secs(wav), 0.01)
-            if not RATE_MIN <= rate <= RATE_MAX:
-                why.append(f"{eng}: the {name} came out at {rate:.1f} "
-                           "words a second")
-                got = None
-                break
-            _VOICED[key] = wav
+                if best is None:
+                    got["dropped"][name] = "; ".join(bad)[:300] \
+                        or f"the {name} was not voiced"
+                    print(f"[take] {eng}: {got['dropped'][name]} — the "
+                          f"{name} is left out", flush=True)
+                    continue
+                _VOICED[key] = best
+            wav = Path(best["wav"])
             fitted, secs, tempo = fit(wav, n, cfg)
             cap = cap_s(name, cfg)
             if cap and secs > cap + 0.05:
@@ -624,9 +819,10 @@ def speak(take: dict, work: Path, cfg: dict | None = None,
             got[name] = {"text": text, "wav": str(fitted),
                          "secs": round(secs, 2),
                          "rate": round(n / max(secs, 0.01), 2),
-                         "tempo": tempo}
+                         "tempo": tempo, "read": best.get("read", 1)}
         if got and not any(n in got for n in names):
-            return None, "; ".join(got["dropped"].values())
+            why.append(f"{eng}: " + "; ".join(got["dropped"].values()))
+            continue
         if got:
             print(f"[take] voiced by {eng} ({voice}): " + ", ".join(
                 f"{n} {got[n]['secs']}s at {got[n]['rate']} words a second"
@@ -634,8 +830,10 @@ def speak(take: dict, work: Path, cfg: dict | None = None,
                    if got[n]["tempo"] != 1.0 else "")
                 for n in names if n in got), flush=True)
             return got, ""
-    return None, ("no voice engine: " + "; ".join(why)[:300]) if why else \
-        "no voice engine is set up for this run"
+    if not why:
+        return None, "no voice engine is set up for this run"
+    return None, ("no line could be voiced: " if heard
+                  else "no voice engine: ") + "; ".join(why)[:600]
 
 
 # --------------------------------------------------------------------------
@@ -644,16 +842,21 @@ def speak(take: dict, work: Path, cfg: dict | None = None,
 def draft_lines(wrote: dict, cfg: dict, work: Path, *,
                 unless_captioned: bool = False) -> dict:
     """A written take as `make_room` takes it, NOT YET VOICED: each line
-    with the seconds it is planned at (`budget_s`). `voice` pays for the
-    audio inside the render, and not at all for a cut whose footage turns
-    out to caption itself when `unless_captioned` (the sports run refuses
-    that cut as someone else's edit)."""
+    with the seconds it is expected to run (`secs`, `budget_s`) and the
+    MOST it may (`most`, its cap in seconds). Room is made for `most`: a
+    voiced line within its cap always fits, and `voice` hands back what
+    the measured line did not need. `voice` pays for the audio inside the
+    render, and not at all for a cut whose footage turns out to caption
+    itself when `unless_captioned` (the sports run refuses that cut as
+    someone else's edit)."""
     out = {"pending": {"work": str(work),
                        "unless_captioned": bool(unless_captioned)}}
     for name in ("open", "close"):
         text = str(wrote.get(name) or "").strip()
         if text:
-            out[name] = {"text": text, "secs": budget_s(text, name, cfg)}
+            secs = budget_s(text, name, cfg)
+            out[name] = {"text": text, "secs": secs,
+                         "most": max(secs, cap_s(name, cfg))}
     return out
 
 
@@ -683,27 +886,39 @@ def make_room(edit: dict, words: list[dict], dur: float,
     last = max((float(w["e"]) for w in words or []
                 if lo <= float(w["s"]) and float(w["e"]) <= hi + 0.05),
                default=lo)
-    need = GAP_S + float(voiced["close"]["secs"]) + END_PAD_S
+    # ROOM IS MADE FOR THE MOST THE LINE MAY RUN, never for a guess the
+    # voice then misses (2026-12-15: "the close runs 5.6s voiced, the cut
+    # had room for 4.3s — left out", three closes of five). What the
+    # measured line does not need is handed back by `voice`.
+    close = voiced["close"]
+    least = GAP_S + float(close["secs"]) + END_PAD_S
+    need = GAP_S + float(close.get("most") or close["secs"]) + END_PAD_S
     cap = min(dur, float(edit.get("card_at") or dur), lo + MAX_CUT_S)
-    end = max(hi, last + need)
-    if end <= cap + 0.01:
-        spec["close"] = dict(voiced["close"])
+    who = str((tail or {}).get("who") or "").strip()
+    on = {"who": who, "team": str((tail or {}).get("team") or ""),
+          "sport": str((tail or {}).get("sport") or ""),
+          "title": str((tail or {}).get("title") or "")} \
+        if who and (hi - lo) + need <= MAX_CUT_S else None
+    end = max(hi, min(cap, last + need))
+    if last + least <= end + 0.01:
+        spec["close"] = dict(close)
         spec["close_after"] = round(last, 2)
         if end > hi + 0.01:
-            print(f"[take] the cut runs {end - hi:.1f}s longer so the take "
-                  "lands after the payoff", flush=True)
+            print(f"[take] the cut runs up to {end - hi:.1f}s longer so the "
+                  "take lands after the payoff", flush=True)
             edit["cut"] = {"start": round(lo, 2), "end": round(end, 2)}
+            spec["close_added"] = round(end - hi, 2)
+        if on and last + need > end + 0.01:
+            # room for the line as expected, not for the most it may run:
+            # a line that comes out longer goes over checked footage
+            spec["close_else"] = dict(on, why=(
+                f"{end - last:.1f}s of footage after the payoff"))
         return edit
     short = (f"no footage after the payoff ({cap - last:.1f}s left, the take "
-             f"needs {need:.1f}s)")
-    who = str((tail or {}).get("who") or "").strip()
-    if who and (hi - lo) + need <= MAX_CUT_S:
-        spec["close"] = dict(voiced["close"])
-        spec["close_on"] = {"who": who,
-                            "team": str(tail.get("team") or ""),
-                            "sport": str(tail.get("sport") or ""),
-                            "title": str(tail.get("title") or ""),
-                            "why": short}
+             f"needs {least:.1f}s)")
+    if on:
+        spec["close"] = dict(close)
+        spec["close_on"] = dict(on, why=short)
         print(f"[take] {short}: the closing line goes over checked "
               f"footage of {who!r}, after the cut", flush=True)
         return edit
@@ -745,6 +960,31 @@ def plan(spec: dict | None, dur: float, t0: float = 0.0,
     if _line_ok(c, bool(pending)) and isinstance(spec.get("close_on"), dict):
         tail_ = {"name": "close", "text": c["text"], "wav": c.get("wav"),
                  "secs": float(c["secs"]), **spec["close_on"]}
+    elif _line_ok(c, bool(pending)) and pending:
+        # NOT VOICED YET: it starts when the payoff has finished and may
+        # run to the end of the cut. `voice` holds the measured line to
+        # that room and ends the cut on it. Dropped here only when the
+        # quickest read the registry allows could not fit.
+        after = float(spec.get("close_after") or 0.0) - float(t0 or 0.0)
+        busy = lines[-1]["duck"][1] if lines else 0.0
+        at = max(after + GAP_S, busy + 1.0)
+        room = dur - END_PAD_S - at
+        quick = _count(c["text"]) / float(cfg.get("rate_max") or RATE_MAX)
+        if room + 0.05 >= quick:
+            lines.append({"name": "close", "text": c["text"], "wav": None,
+                          "at": round(at, 2),
+                          "secs": round(min(float(c["secs"]), room), 2),
+                          "room": round(room, 2),
+                          "duck": (round(max(0.0, at - AFTER_S), 2),
+                                   round(dur, 2))})
+        elif isinstance(spec.get("close_else"), dict):
+            tail_ = {"name": "close", "text": c["text"], "wav": None,
+                     "secs": float(c["secs"]), **spec["close_else"]}
+        else:
+            dropped = (f"the cut ends {dur - after:.1f}s after the payoff; "
+                       f"the take needs at least "
+                       f"{quick + GAP_S + END_PAD_S:.1f}s")
+            print(f"[take] closing line dropped: {dropped}", flush=True)
     elif _line_ok(c, bool(pending)):
         secs = float(c["secs"])
         at = dur - END_PAD_S - secs
@@ -764,6 +1004,12 @@ def plan(spec: dict | None, dur: float, t0: float = 0.0,
         return None
     return {"lines": lines, "tail": tail_, "pending": pending,
             "dur": round(float(dur), 2),
+            # what `voice` needs to end the cut on the measured line
+            "close_added": float(spec.get("close_added") or 0.0),
+            "close_after": round(float(spec.get("close_after") or 0.0)
+                                 - float(t0 or 0.0), 2),
+            "close_else": (dict(spec["close_else"]) if isinstance(
+                spec.get("close_else"), dict) else None),
             "engine": spec.get("engine"),
             "voice": spec.get("voice"), "close_skipped": dropped,
             "duck_db": float(cfg.get("duck_db") or -14),
@@ -806,25 +1052,49 @@ def voice(p: dict | None, *, captioned: bool = False,
     out = dict(p, pending=None, engine=got["engine"], voice=got["voice"],
                lines=[], tail=None)
     dur = float(p.get("dur") or 0.0)
+    placed = False
     for ln in p["lines"]:
         v, name = got.get(ln["name"]), ln["name"]
-        if v and name == "close" and v["secs"] > float(ln["secs"]) + 0.05:
-            got["dropped"]["close"] = (
-                f"the close runs {v['secs']:.1f}s voiced, the cut had "
-                f"room for {float(ln['secs']):.1f}s")
-            print(f"[take] {got['dropped']['close']} — left out", flush=True)
+        room = float(ln.get("room") or ln["secs"])
+        if v and name == "close" and v["secs"] > room + 0.05:
+            short = (f"the close runs {v['secs']:.1f}s voiced, the cut had "
+                     f"room for {room:.1f}s")
+            if p.get("close_else"):
+                # the footage after the payoff ran out: the line goes over
+                # checked footage of who the cut is about instead
+                out["tail"] = {"name": "close", "text": ln["text"],
+                               "wav": v["wav"], "secs": float(v["secs"]),
+                               **dict(p["close_else"], why=short)}
+                print(f"[take] {short}: it goes over checked footage of "
+                      f"{p['close_else'].get('who')!r}, after the cut",
+                      flush=True)
+            else:
+                got["dropped"]["close"] = short
+                print(f"[take] {short} — left out", flush=True)
             v = None
         if not v:
             continue
         ln = dict(ln, wav=v["wav"], secs=float(v["secs"]))
+        ln.pop("room", None)
         if name == "open":
-            ln["duck"] = (0.0, round(min(ln["duck"][1],
-                                         OPEN_AT + ln["secs"] + AFTER_S), 2))
+            ln["duck"] = (0.0, round(OPEN_AT + ln["secs"] + AFTER_S, 2))
         else:
-            at = max(float(ln["at"]), dur - END_PAD_S - ln["secs"])
+            # THE CUT ENDS ON OUR SENTENCE: what the cut was carried for
+            # the line and the line did not need is handed back; a cut
+            # that ran on by itself keeps its end and the line ends with it
+            at = float(ln["at"])
+            spare = max(0.0, dur - END_PAD_S - ln["secs"] - at)
+            back = min(spare, float(p.get("close_added") or 0.0))
+            dur -= back
+            at += spare - back
             ln.update(at=round(at, 2),
-                      duck=(round(max(0.0, at - AFTER_S), 2), ln["duck"][1]))
+                      duck=(round(max(0.0, at - AFTER_S), 2),
+                            round(dur, 2)))
+            placed = True
         out["lines"].append(ln)
+    if not placed:
+        dur -= unneeded_s(p)
+    out["dur"] = round(dur, 2)
     if p.get("tail") and got.get("close"):
         out["tail"] = dict(p["tail"], wav=got["close"]["wav"],
                            secs=float(got["close"]["secs"]))
@@ -833,6 +1103,35 @@ def voice(p: dict | None, *, captioned: bool = False,
     if not out["lines"] and not out["tail"]:
         return None, "; ".join(got["dropped"].values()) or "no line fits"
     return out, ""
+
+
+#: A cut that gets no closing line after all keeps this long after its
+#: payoff's last word.
+HOLD_S = 0.6
+
+
+def unneeded_s(p: dict | None) -> float:
+    """The seconds `make_room` carried a cut's end for a closing line that
+    is not on it after all (not voiced, too long, gone to b-roll): the
+    footage after the payoff that nothing is said over. Never into the
+    payoff."""
+    if not p:
+        return 0.0
+    dur = float(p.get("dur") or 0.0)
+    after = float(p.get("close_after") or 0.0)
+    return round(max(0.0, min(float(p.get("close_added") or 0.0),
+                              dur - (after + HOLD_S))), 2)
+
+
+def handed_back(before: dict | None, after: dict | None) -> float:
+    """How much shorter the cut is now the take is voiced (`after`) than
+    when it was planned (`before`): the editor ends the render there."""
+    if not before or not before.get("pending"):
+        return 0.0
+    if not after:
+        return unneeded_s(before)
+    return round(max(0.0, float(before.get("dur") or 0.0)
+                     - float(after.get("dur") or 0.0)), 2)
 
 
 # --------------------------------------------------------------------------
@@ -847,7 +1146,9 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
     "url"}, "") or (None, why), leaving `clip` as it was. The footage is
     `find_footage.any_play` (a reel titled with their name), then
     `cut_in.verify` on the very seconds that play, every frame: the same
-    two checks a loose cut-in passes. `used` are the cut-ins this video
+    two checks a loose cut-in passes. It is asked for at the VOICED
+    line's length plus margin, and a second checked moment makes up what
+    the first leaves short (`TAIL_PIECES`). `used` are the cut-ins this video
     already shows ({"url", "from_s"}): never the same footage twice in a
     clip. It plays at its own speed for its own length; nothing is held,
     slowed or looped. Never raises."""
@@ -860,78 +1161,129 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
     try:
         work = Path(work)
         work.mkdir(parents=True, exist_ok=True)
-        need = round(GAP_S + float(t["secs"]) + END_PAD_S, 2)
+        voiced = float(t["secs"])
+        need = round(GAP_S + voiced + END_PAD_S, 2)
+        least = round(TAIL_LEAD_S + voiced + TAIL_OUT_S, 2)
         clip_s = _media_secs(clip)
         if clip_s <= 0 or clip_s + need > MAX_CUT_S + 1.0:
             return None, (f"the cut runs {clip_s:.1f}s; {need:.1f}s more "
                           "is past a Short")
         avoid = [{"url": u["url"], "from_s": u.get("from_s")}
                  for u in used or [] if u.get("url")]
-        hit = find_footage.any_play(
-            t["who"], team=t.get("team") or "", sport=t.get("sport") or "",
-            secs=need, work=work, title=title or t.get("title") or "",
-            context=t["text"], avoid=avoid)
-        if not hit:
-            return None, f"no footage of {t['who']!r} was found"
-        if any(hit.get("url") == a["url"]
-               and (a.get("from_s") is None or hit.get("from_s") is None
-                    or abs(float(hit["from_s"]) - float(a["from_s"]))
-                    < need + cut_in.MAX_CUT_S) for a in avoid):
-            return None, "the footage found is already in this cut"
-        got = _media_secs(Path(hit["path"]))
-        if got + 0.05 < need:
-            return None, (f"the footage of {t['who']!r} runs {got:.1f}s, "
-                          f"the take needs {need:.1f}s")
-        it = {"who": t["who"], "look": find_footage.PLAY_LOOK, "at": 0.0,
-              "secs": need, "team": t.get("team") or "",
-              "sport": t.get("sport") or ""}
-        if not cut_in.verify(dict(hit, secs=need), it, work,
-                             title or t.get("title") or "",
-                             loose=t["who"]):
-            return None, (f"the footage of {t['who']!r} did not pass the "
-                          "cut-in check")
-        line = dict(t, at=GAP_S, duck=(0.0, need))
+        # THE FOOTAGE IS AS LONG AS THE VOICED LINE (2026-12-15: "the
+        # footage of 'Tristan da Silva' runs 5.5s, the take needs 6.2s"
+        # dropped a 5.5s line): the finder is asked for the measured
+        # line plus its margin; a watched moment that ends sooner is kept
+        # and a SECOND checked moment makes up the length; and footage
+        # that covers the line with less margin than asked still carries
+        # it. Each piece plays once, at its own speed.
+        pieces, have, why = [], 0.0, ""
+        for k in range(TAIL_PIECES):
+            want = round(need - have, 2)
+            hit = find_footage.any_play(
+                t["who"], team=t.get("team") or "",
+                sport=t.get("sport") or "", secs=max(want, TAIL_PIECE_S),
+                work=work if not k else work / f"more{k}",
+                title=title or t.get("title") or "", context=t["text"],
+                avoid=list(avoid))
+            if not hit:
+                why = why or f"no footage of {t['who']!r} was found"
+                break
+            if any(hit.get("url") == a["url"]
+                   and (a.get("from_s") is None or hit.get("from_s") is None
+                        or abs(float(hit["from_s"]) - float(a["from_s"]))
+                        < need + cut_in.MAX_CUT_S) for a in avoid):
+                why = why or "the footage found is already in this cut"
+                break
+            got = min(_media_secs(Path(hit["path"])), want)
+            if got < TAIL_PIECE_S:
+                why = why or (f"the footage of {t['who']!r} runs "
+                              f"{got:.1f}s, the take needs {least:.1f}s")
+                break
+            it = {"who": t["who"], "look": find_footage.PLAY_LOOK,
+                  "at": 0.0, "secs": got, "team": t.get("team") or "",
+                  "sport": t.get("sport") or ""}
+            if not cut_in.verify(dict(hit, secs=got), it,
+                                 work if not k else work / f"more{k}",
+                                 title or t.get("title") or "",
+                                 loose=t["who"]):
+                why = why or (f"the footage of {t['who']!r} did not pass "
+                              "the cut-in check")
+                break
+            pieces.append((hit, got))
+            have = round(have + got, 2)
+            avoid.append({"url": hit.get("url"), "from_s": hit.get("from_s")})
+            if have + 0.05 >= need:
+                break
+        if not pieces:
+            return None, why
+        if have + 0.05 < least:
+            return None, (f"the footage of {t['who']!r} runs {have:.1f}s, "
+                          f"the take needs {least:.1f}s")
+        total = round(min(have, need), 2)
+        # less footage than asked: the margin shrinks, the line does not
+        gap = GAP_S if total + 0.05 >= need else round(max(
+            TAIL_LEAD_S, (total - voiced) * GAP_S / (GAP_S + END_PAD_S)), 2)
+        line = dict(t, at=gap, duck=(0.0, total))
         ass = build_ass({"lines": [line], "colour": p["colour"]},
                         work / "take_tail.ass", y=y)
         from third_capture import clip_edit
         out = work / "with_take.mp4"
-        ms = int(round(GAP_S * 1000))
-        graph = (
-            f"[1:v]{crop_vf(fill_crop(Path(hit['path'])))}"
-            f"trim=0:{need:.2f},setpts=PTS-STARTPTS,fps=30,setsar=1,"
-            f"{cut_in._lay('tk', w, h)};"
+        ms = int(round(gap * 1000))
+        graph, n = "", len(pieces)
+        for i, (hit, got) in enumerate(pieces, start=1):
+            graph += (
+                f"[{i}:v]{crop_vf(fill_crop(Path(hit['path'])))}"
+                f"trim=0:{got:.2f},setpts=PTS-STARTPTS,fps=30,setsar=1,"
+                f"{cut_in._lay(f'tk{i}', w, h)};"
+                f"[tk{i}]fps=30,format=yuv420p,setsar=1,settb=1/30[tq{i}];")
+        graph += "".join(f"[tq{i}]" for i in range(1, n + 1)) + (
+            f"concat=n={n}:v=1:a=0[tk];"
             f"[tk]ass={ass}:fontsdir={clip_edit.FONTS_DIR},fps=30,"
             f"format=yuv420p,setsar=1,settb=1/30[tv];"
             f"[0:v]fps=30,format=yuv420p,setsar=1,settb=1/30[cv];"
             f"[cv][tv]concat=n=2:v=1:a=0[vout];"
-            f"[2:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"[{n + 1}:a]aresample=48000,aformat=channel_layouts=stereo,"
             f"loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,"
             f"afade=t=in:d=0.03,adelay={ms}:all=1,"
-            f"apad=whole_dur={need:.2f},atrim=0:{need:.2f}[ta];"
+            f"apad=whole_dur={total:.2f},atrim=0:{total:.2f}[ta];"
             f"[0:a]aresample=48000,aformat=channel_layouts=stereo,"
             f"atrim=0:{clip_s:.3f},apad=whole_dur={clip_s:.3f}[ca];"
             f"[ca][ta]concat=n=2:v=0:a=1[aout]")
+        cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(clip)]
+        for hit, _got in pieces:
+            cmd += ["-i", str(hit["path"])]
         r = subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", "-i", str(clip), "-i",
-             str(hit["path"]), "-i", str(t["wav"]), "-filter_complex",
-             graph, "-map", "[vout]", "-map", "[aout]", "-t",
-             f"{clip_s + need:.3f}", "-c:v", "libx264", "-preset",
-             "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
-             "-c:a", "aac", "-b:a", "160k", str(out)],
+            cmd + ["-i", str(t["wav"]), "-filter_complex",
+                   graph, "-map", "[vout]", "-map", "[aout]", "-t",
+                   f"{clip_s + total:.3f}", "-c:v", "libx264", "-preset",
+                   "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
+                   "-c:a", "aac", "-b:a", "160k", str(out)],
             capture_output=True, text=True, timeout=600)
-        if r.returncode != 0 or _media_secs(out) < clip_s + need - 0.5:
+        if r.returncode != 0 or _media_secs(out) < clip_s + total - 0.5:
             err = " | ".join((r.stderr or "").strip().splitlines()[-2:])
             return None, f"the footage would not join ({err[:160]})"
         out.replace(clip)
-        print(f"[take] the closing line plays over {need:.1f}s of checked "
-              f"footage of {t['who']!r}, after the cut", flush=True)
+        print(f"[take] the closing line plays over {total:.1f}s of checked "
+              f"footage of {t['who']!r}"
+              + (f" ({n} moments)" if n > 1 else "") + ", after the cut",
+              flush=True)
+        hit = pieces[0][0]
         return ({"name": "close", "text": t["text"],
-                 "at": round(clip_s + GAP_S, 2), "secs": float(t["secs"]),
-                 "duck": [round(clip_s, 2), round(clip_s + need, 2)],
+                 "at": round(clip_s + gap, 2), "secs": voiced,
+                 "duck": [round(clip_s, 2), round(clip_s + total, 2)],
                  "over": f"footage of {t['who']}", "url": hit.get("url"),
-                 "from_s": hit.get("from_s")}, "")
+                 "from_s": hit.get("from_s"), "pieces": n}, "")
     except Exception as e:  # noqa: BLE001
         return None, f"the footage could not be joined ({type(e).__name__})"
+
+
+#: The closing line over joined footage: the least footage outside the
+#: voice a short moment may leave (before, after)...
+TAIL_LEAD_S, TAIL_OUT_S = 0.15, 0.1
+#: ...how many checked moments may make up its length, none shorter than
+#: this (a shot under it is a flash).
+TAIL_PIECES, TAIL_PIECE_S = 2, 1.5
 
 
 def _media_secs(path: Path) -> float:
