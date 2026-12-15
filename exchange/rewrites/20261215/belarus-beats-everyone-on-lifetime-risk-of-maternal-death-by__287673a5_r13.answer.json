@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r13",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T12:25:00Z",
+  "title": "Belarus Leads Maternal Safety While Other Health Risks Keep Falling",
+  "hook": "Belarus makes maternal death extraordinarily rare as other health risks fall.",
+  "closing": "Health progress is real, but the safest outcomes remain unevenly distributed.",
+  "question": "Which health gain matters most?",
+  "segments": [
+    {
+      "topic": "Incidence of tuberculosis",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand people. A once-dominant killer is steadily losing ground."
+    },
+    {
+      "topic": "Infant mortality rate",
+      "say": "Infant mortality fell to 27.7 per thousand births. Far more babies now survive their first year."
+    },
+    {
+      "topic": "Lifetime maternal risk",
+      "say": "Belarus reaches one maternal death risk in 96,213, leading the ranking. Birth safety still varies sharply by country."
+    },
+    {
+      "topic": "Current tobacco use",
+      "say": "Tobacco use fell to 20.3 percent of adults. Fewer smokers means fewer preventable deaths ahead."
+    }
+  ]
+}
