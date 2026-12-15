@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r23",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-15T13:00:00Z",
+  "title": "School Now Spans Childhood Through College",
+  "hook": "Education expanded at both ends, not just inside the classroom.",
+  "closing": "Longer access to school changes who can build skills, qualify, and earn.",
+  "question": "Which school expansion matters most?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school now serves 780.9 million pupils. The first rung of education has become vastly wider."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India has 133.2 million secondary students. One country now carries an enormous share of the middle rung."
+    },
+    {
+      "topic": "College Schooling",
+      "say": "Tertiary enrollment reached 43.6 percent. College-level study moved from rare toward mainstream."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent. School expansion now translates into reading access for almost every young person."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary enrollment reached 60.9 percent. Education now reaches most children before first grade."
+    }
+  ]
+}
