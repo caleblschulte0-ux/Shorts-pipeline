@@ -1573,7 +1573,7 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
     if meta and (meta.get("edit") or {}).get("complete") is False:
         return {"skipped": "author: no setup or no payoff in the clip",
                 "meta": meta}
-    talk = None
+    talk, take_note = None, None
     if meta and isinstance(meta.get("edit"), dict):
         trim_front(meta["edit"], words, dur)
         whole_thought(c, meta["edit"], words, dur, notes=notes)
@@ -1589,6 +1589,12 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                          if (t := setup_splice.remap(float(r.get("at") or 0),
                                                      spans)) is not None]
                      for k, v in carry.items()}
+        # THE TAKE (third_capture/take.py): Baller Bro's own voiced
+        # commentary, written for this cut and held to the post's own
+        # names and numbers. No brain, a refused draft or no voice: the
+        # cut is made without one and the ledger says why.
+        take_note = add_take(c, meta["edit"], words, dur,
+                             out_mp4.parent / "work" / out_mp4.stem)
         broll(c, words, dur, meta["edit"], raw,
               out_mp4.parent / "work" / out_mp4.stem, notes=notes,
               carry=carry)
@@ -1642,8 +1648,53 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                                                "shot_plan", "outro",
                                                "cut_in", "cut_in_s", "shown",
                                                "music", "own_captions")
-                       if k in led} | {"talking": talk},
+                       if k in led} | {"talking": talk}
+            | {"take": take_ledger(led, take_note, out_mp4, c)},
             "songs": songs_in(led)}
+
+
+def add_take(c: dict, edit: dict, words: list[dict], dur: float,
+             work: Path) -> str:
+    """Write, voice and make room for Baller Bro's take on this cut
+    (`edit["take"]`, read by clip_edit.edit). '' when it is in, 'off' when
+    this run makes none, otherwise why this cut has none."""
+    from third_capture import take
+    cfg = take.config()
+    if not take.wanted(cfg):
+        return "off"
+    lo, hi = _window(edit, dur)
+    said = [w for w in words if lo <= float(w["s"]) and float(w["e"]) <= hi]
+    sents = sentences(said)
+    payoff = str(c.get("story") or "") or (
+        " ".join(str(w["w"]) for w in said
+                 if sents and float(w["s"]) >= sents[-1]["s"] - 0.01))
+    wrote, why = take.write(c, " ".join(str(w["w"]) for w in said), _brain,
+                            payoff=payoff, cfg=cfg)
+    if not wrote:
+        print(f"[take] no take: {why}", flush=True)
+        return why or "no take"
+    voiced, why = take.speak(wrote, work, cfg)
+    if not voiced:
+        print(f"[take] no take: {why}", flush=True)
+        return why
+    take.make_room(edit, words, dur, voiced)
+    return ""
+
+
+def take_ledger(led: dict, note: str | None, mp4: Path, c: dict):
+    """The take as it went into the render (text, timings, voice) or why
+    there is none, written beside the render too. None when this run
+    makes no takes."""
+    from third_capture import take
+    if note in (None, "off"):
+        return None
+    got = led.get("take") if not note else {"skipped": note}
+    got = got or {"skipped": "the editor laid none"}
+    try:
+        take.sidecar(mp4, got, c)
+    except OSError:
+        pass
+    return got
 
 
 def songs_in(led: dict) -> list[str]:
@@ -1668,6 +1719,8 @@ def main() -> int:
     a = ap.parse_args()
     out = Path(a.out)
     work = out / "work"
+    from third_capture import take
+    take.set_run(publishing=False)        # samples are never uploaded
     out.mkdir(parents=True, exist_ok=True)
 
     pool = (found(a.find, a.who, max(3, a.n * 2)) if a.find
