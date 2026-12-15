@@ -38,7 +38,8 @@ DEFAULT = {"language": "en", "min_cut_s": 15,
 #: Subreddits that are ONE American league or American college sport: a
 #: post there is in scope unless its title names a foreign sport.
 AMERICAN_SUBS = {"nfl", "nba", "collegebasketball", "cfb", "wnba",
-                 "baseball", "mlb", "hockey", "nhl", "mma", "ufc"}
+                 "baseball", "mlb", "hockey", "nhl", "mma", "ufc",
+                 "nflv2", "nbatalk"}
 SOCCER_SUBS = {"soccer", "premierleague", "mls"}
 
 #: Sports and competitions from other countries. Soccer competitions are
