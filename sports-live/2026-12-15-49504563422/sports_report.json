@@ -1,0 +1,518 @@
+{
+ "date": "2026-12-15",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "soccer",
+   "who": "Kylian Mbappe",
+   "why": "Kylian Mbappe responds smoothly to Micah Richards about missing out on the Ballon d'Or.",
+   "post_title": "Mbapp\u00e9 responding to Micah about missing the Ballon d'Or: \"Harry Kane deserved it, I deserved it, Lamine deserved it. It's okay, it was close. I will go for the next one\"",
+   "upvotes": 14408,
+   "url": "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the",
+   "title": "Kylian Mbappe On Missing The Ballon d'Or",
+   "hook": "Mbappe on missing out on the Ballon d'Or \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@10.71"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "closeup",
+     "reason": "one large persistent face \u2014 the face is the content \u2014 moved or widened so no face is cut by the frame edge",
+     "shots": [
+      {
+       "mode": "closeup",
+       "reason": "one large persistent face \u2014 the face is the content"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "crop": [
+      540,
+      720,
+      336,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked: judge response failed schema validation",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron James questions the Orlando Magic's regular season record versus how they play against his team.",
+   "post_title": "LeBron James On The Orlando Magic: \"What's their record? Vs us they look like they can win a NBA Championship. I watch their other games and they don't look like they can win a playoff series.\"",
+   "upvotes": 1350,
+   "url": "https://streamable.com/3rj0ez",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl7gux/lebron_james_on_the_orlando_magic_whats_their",
+   "title": "LeBron James Calls Out The Orlando Magic",
+   "hook": "LeBron on why the Magic look unstoppable vs the Lakers",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@7.96",
+     "zoom@14.76"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "closeup",
+     "reason": "one large persistent face \u2014 the face is the content \u2014 moved or widened so no face is cut by the frame edge",
+     "shots": [
+      {
+       "mode": "closeup",
+       "reason": "one large persistent face \u2014 the face is the content"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "crop": [
+      522,
+      698,
+      50,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Trent Williams",
+   "why": "Trent Williams brutally shuts down any talk of the 49ers being unstoppable.",
+   "post_title": "[Highlight] Trent Williams on if the 49ers are unstoppable: \u201cNo, no, we lost to Atlanta.\u201d",
+   "upvotes": 5199,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are",
+   "title": "Trent Williams On If The 49ers Are Unstoppable",
+   "hook": "Trent Williams on if the 49ers are unstoppable",
+   "ledger": {
+    "moves": [
+     "whoa@7.72"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.067,
+      0.067,
+      0.067,
+      0.066,
+      0.067
+     ],
+     "n_subjects": 0,
+     "crop": [
+      356,
+      474,
+      268,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked: judge response failed schema validation",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  },
+  {
+   "sub": "nba",
+   "who": "Victor Wembanyama",
+   "why": "Wemby hits an insane spinning baseline fadeaway over two defenders to secure the win.",
+   "post_title": "[Highlight] Wemby hits the spinning baseline fadeaway over 2 Clippers defenders to give him 46 points and the Spurs the lead",
+   "upvotes": 3140,
+   "url": "https://streamable.com/y17jww",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykc3xh/highlight_wemby_hits_the_spinning_baseline",
+   "skipped": "too short: the post runs 7.4s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Tristan da Silva",
+   "why": "Tristan da Silva drops LeBron before throwing the lob as the Magic bench goes wild.",
+   "post_title": "[Highlight] Tristan da Silva drops LeBron before throwing the Lob. The Magic bench goes crazy",
+   "upvotes": 2848,
+   "url": "https://streamable.com/uv28w8",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjk47i/highlight_tristan_da_silva_drops_lebron_before",
+   "title": "Tristan da Silva Drops LeBron Before Lobbing To Carter Jr.",
+   "hook": "Tristan da Silva drops LeBron \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@1.29",
+     "zoom@8.03",
+     "hype@4.43(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.23,
+       "reason": "no face to frame \u2014 the clip's own window",
+       "crop": [
+        810,
+        1080,
+        592,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.23,
+       "t1": 14.87,
+       "reason": "no face to frame \u2014 the clip's own window \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        378,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.87,
+       "t1": 15.82,
+       "reason": "framed on this shot's face",
+       "crop": [
+        608,
+        1080,
+        326,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 4,
+     "face_bands": [
+      [
+       0.347,
+       1.0
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: blocked: judge response failed schema validation",
+    "score": 14
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  },
+  {
+   "sub": "nba",
+   "who": "Steph Curry",
+   "why": "Steph Curry catches absolute fire, hitting five straight threes to single-handedly take the lead.",
+   "post_title": "[Highlights] Steph Curry hits 5 straight 3s, including back-to-back-to-back-to-back 3s, scoring 15 straight points for the Warriors, and giving them the lead (with replays)",
+   "upvotes": 5113,
+   "url": "https://streamable.com/h02h7k",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl4haf/highlights_steph_curry_hits_5_straight_3s",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "soccer",
+   "who": "AEK Athens",
+   "why": "A massive scuffle breaks out between AEK Athens and Galatasaray in stoppage time.",
+   "post_title": "Scuffle between AEK Athens and Galatasaray 90+5'",
+   "upvotes": 3026,
+   "url": "https://www.reddit.com/r/soccer/comments/1yg9jnf/scuffle_between_aek_athens_and_galatasaray_905/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yg9jnf/scuffle_between_aek_athens_and_galatasaray_905",
+   "skipped": "not English (English p=0.00, 55% English words)"
+  },
+  {
+   "sub": "sports",
+   "who": "Haudenosaunee Nationals",
+   "why": "The Haudenosaunee Nationals celebrate their historic first-ever win over Canada in lacrosse history.",
+   "post_title": "For the first time ever in the history of all disciplines of Lacrosse, the Haudenosaunee Nationals have won a game over Canada!",
+   "upvotes": 3879,
+   "url": "https://www.reddit.com/r/sports/comments/1yjvopm/for_the_first_time_ever_in_the_history_of_all/",
+   "topic": "https://www.reddit.com/r/sports/comments/1yjvopm/for_the_first_time_ever_in_the_history_of_all",
+   "title": "Haudenosaunee Nationals Win First Game Over Canada In History Of Lacrosse",
+   "hook": "Haudenosaunee beats Canada for the first time \ud83e\udd4d",
+   "ledger": {
+    "moves": [
+     "whoa@3.49",
+     "zoom@5.85",
+     "hype@5.87(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.085,
+      0.172,
+      0.036,
+      0.172,
+      0.036
+     ],
+     "n_subjects": 0,
+     "crop": [
+      810,
+      1080,
+      554,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Carlos Prates",
+   "why": "Carlos Prates lays out his wild plan to run through the division and immediately retire.",
+   "post_title": "Carlos Prates: \u201cI'm going to beat Morales, then I'll get the title from Makhachev, and then beat Ian Garry in the rematch. Then maybe retire. Yeah, three more fights, something like that.\u201d",
+   "upvotes": 694,
+   "url": "https://x.com/FightluckBet/status/2131847425300353253",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yk8jlj/carlos_prates_im_going_to_beat_morales_then_ill",
+   "title": "Carlos Prates Maps Out His Entire Retirement Plan After Next Fight",
+   "hook": "Carlos Prates lays out his retirement plan",
+   "ledger": {
+    "moves": [
+     "whoa@4.09",
+     "zoom@11.55",
+     "hype@4.11(silent)",
+     "line2@11.51"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "action",
+     "reason": "a small face in a broadcast is a person in the shot, not a facecam \u2014 one window that keeps them \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "a small face in a broadcast is a person in the shot, not a facecam \u2014 one window that keeps them \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "crop": [
+      810,
+      1080,
+      456,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Ian Garry",
+   "why": "Ian Garry calls for a complete overhaul of MMA scoring to penalize stalling.",
+   "post_title": "Ian Garry calls for an overhaul of MMA\u2019s scoring system: \"Holding onto someone shouldn't be scored anymore, it's just stalling the clock, it is not fighting at the highest level. I believe damage is t",
+   "upvotes": 1127,
+   "url": "https://x.com/arielhelwani/status/2130044035666681924",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yfxu0p/ian_garry_calls_for_an_overhaul_of_mmas_scoring",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jonathan Brooks",
+   "why": "Jonathan Brooks documents his grueling multi-year recovery before scoring his first NFL touchdown.",
+   "post_title": "[Highlight] Panthers RB Jonathan Brooks documents his recovery from multiple season-ending injuries since entering the NFL. Yesterday, three years after being drafted, he finally scored his first NFL ",
+   "upvotes": 4776,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykygi0/highlight_panthers_rb_jonathan_brooks_documents/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykygi0/highlight_panthers_rb_jonathan_brooks_documents",
+   "title": "Jonathan Brooks scores first NFL touchdown three years after injuries",
+   "hook": "Brooks finally scores after years \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@5.24",
+     "hype@0.3(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/H_R2lHmzXzQ",
+   "ok": true,
+   "publish_at": "2026-12-15T14:00:00Z",
+   "seconds": 454,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261215-jonathan-brooks-scores-first-nfl-touchdown-three-ba1ae254",
+    "tiktok": "queued for 2026-12-15T14:00:00Z"
+   }
+  },
+  {
+   "sub": "MMA",
+   "who": "Julianna Pena",
+   "why": "Julianna Pena shocks the world by upsetting Amanda Nunes and ending her five-year reign.",
+   "post_title": "Dec. 11, 2021 - Julianna Pena upsets Amanda Nunes, ending her 5 year reign",
+   "upvotes": 989,
+   "url": "https://streamable.com/d8w8st",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yir2ag/dec_11_2021_julianna_pena_upsets_amanda_nunes",
+   "title": "Julianna Pena Upsets Amanda Nunes To End Her Reign",
+   "hook": "Julianna Pena stuns Amanda Nunes \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@17.45",
+     "hype@0.3(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.065,
+      0.051,
+      0.065,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      524,
+      700,
+      336,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/dmdei0IjxqA",
+   "ok": true,
+   "publish_at": "2026-12-15T19:00:00Z",
+   "seconds": 983,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261215-julianna-pena-upsets-amanda-nunes-to-end-her-rei-bbd7820d",
+    "tiktok": "queued for 2026-12-15T19:00:00Z"
+   }
+  }
+ ],
+ "already_today": 0,
+ "pool": 251,
+ "already_posted": 8,
+ "refused_before": 31,
+ "shipped": 2
+}
