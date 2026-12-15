@@ -2064,13 +2064,30 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 cut_in.snap(list(direct.get("broll") or [])
                             + list(direct.get("fill") or []),
                             words, offset=t0), dur,
-                offset=t0), tmp, title=hook)
+                offset=t0,
+                # never over the zoom on the reaction: that is the payoff
+                clear=[float(k["at"]) for k in mv["hits"]]),
+                tmp, title=hook)
+        if cuts and line_png:
+            # OUR LINE STAYS where the cut-in leaves its band clear, and
+            # steps off only on a collision (cut_in.line_room, measured)
+            try:
+                from PIL import Image as _Img2
+                with _Img2.open(line_png) as _im2:
+                    _band_h = _im2.height
+                cuts = cut_in.line_room(cuts, line_y, _band_h, CANVAS_W,
+                                        CANVAS_H)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[edit] line room failed "
+                      f"({type(e).__name__}) — the line steps off",
+                      flush=True)
         if cuts and words and not own_subs:
             # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
             # Baker Mayfield, Joey McGuire and Herbstreit for "our line is
             # printed over the TV scorebug during the game b-roll"). A
             # broadcast cut in fills the frame with its own scorebug and
-            # chyron, so for its seconds our words and our line step off.
+            # chyron, so for its seconds our words step off, and our line
+            # too unless its band is measured clear (cut_in.line_room).
             build_ass(cut_in.clear_of(words, cuts), credit, dur,
                       tmp / "caps.ass")
         ledger_ae["cut_in"] = [f"{c['who']}@{c['at']}" for c in cuts]

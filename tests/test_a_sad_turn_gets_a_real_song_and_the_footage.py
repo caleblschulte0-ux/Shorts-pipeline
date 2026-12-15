@@ -196,7 +196,11 @@ class TheFootageIsCutIn(unittest.TestCase):
                          .split())]
             with mock.patch.object(find_footage, "find", return_value={
                     "path": str(td / "foot.mp4"), "url": "u", "title": "t",
-                    "from_s": 0}):
+                    "from_s": 0}), \
+                    mock.patch("third_capture.cut_in.verify",
+                               return_value=True):
+                # the cut itself is checked by the brain now (cut_in.verify,
+                # 2026-12-15); a synthetic colour is not Russ and KD
                 led = clip_edit.edit(
                     td / "src.mp4", td / "out.mp4", credit="r/nba",
                     hook="Russ on KD", words=words,
