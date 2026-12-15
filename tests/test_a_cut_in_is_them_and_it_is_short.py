@@ -31,7 +31,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.append(str(ROOT / "scripts"))
 
 from funnel import find_footage as ff  # noqa: E402
 from third_capture import cut_in  # noqa: E402
