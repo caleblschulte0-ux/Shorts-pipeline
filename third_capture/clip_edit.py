@@ -994,104 +994,326 @@ def _has_text(words: list[str]) -> bool:
     return len(words) >= 2 and any(len(w) >= 4 for w in words)
 
 
+#: A band is TAKEN by text read in at least this many sampled frames...
+TEXT_FRAMES = 2
+#: ...and this share of them. It was a third: a lower third or a scorebug
+#: that is up for five seconds of a thirty second cut never reached it,
+#: and the line was printed over it for those five seconds.
+TEXT_SHARE = 1 / 6
+#: An edge that sits on the same pixel in this share of the sampled frames
+#: is a graphic burned into the footage (a scorebug, a logo bar, a lower
+#: third's box), not the picture: the picture moves between samples.
+GRAPHIC_PERSIST = 0.7
+#: A band with this share of its pixels (where our text would go) on such
+#: edges has a graphic in it.
+GRAPHIC_MIN = 0.02
+#: ...and this many times the share of the usual strip of the frame that
+#: never moves (the median of twelve strips, top to bottom).
+GRAPHIC_STANDS_OUT = 2.5
+#: Brightness step between neighbouring pixels that counts as an edge.
+GRAPHIC_EDGE = 28
+#: How far a pixel's brightness may wander (standard deviation across the
+#: frames) and still be the same drawn pixel.
+GRAPHIC_STILL = 14
+#: Frames needed before "it never moves" means anything.
+GRAPHIC_FRAMES = 4
+#: A face under our text in this share of the frames is a face we cover.
+FACE_SHARE = 1 / 3
+#: Words that CHANGE from frame to frame in one band, in this many frames,
+#: are the footage's own captions or subtitles, whatever they say and in
+#: whatever language (`own_captions` only knows captions that match our
+#: English transcript, in white).
+CAPTION_FRAMES = 3
+#: The band between the top zones and the word captions, read for the
+#: footage's own captions (a repost captions itself mid-frame).
+MIDDLE_BAND = (560, 520)        # (y, height) on the 1080x1920 picture
+
+#: The last line_spot() read, for the ledger and for tests.
+LAST_SPOT: dict = {}
+
+
+def _faces(img: Path) -> list[tuple]:
+    """Faces in a picture, as (x, y, w, h) boxes; [] without cv2 or the
+    cascade. Best effort: it only ever ADDS a reason to move the line."""
+    try:
+        import cv2
+        from third_capture.shot_plan import MODELS_DIR
+        cc = cv2.CascadeClassifier(
+            str(MODELS_DIR / "haarcascade_frontalface_default.xml"))
+        gray = cv2.imread(str(img), cv2.IMREAD_GRAYSCALE)
+        if gray is None or cc.empty():
+            return []
+        k = 540 / gray.shape[1]
+        small = cv2.resize(gray, None, fx=k, fy=k)
+        return [tuple(int(v / k) for v in f) for f in cc.detectMultiScale(
+            small, scaleFactor=1.15, minNeighbors=6, minSize=(60, 60))]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def static_graphics(frames: list, boxes: dict) -> dict:
+    """{name: share} of each box's pixels that sit on an edge which never
+    moves: the cheap read of a scorebug, a logo bar or a lower third's
+    plate, none of which tesseract reads as words ("KC 21  BUF 17  2:13").
+
+    `frames` are same-sized greyscale arrays of the FINAL picture, sampled
+    across the whole cut; `boxes` are (x0, y0, x1, y1) in their pixels. An
+    edge is a brightness step (`GRAPHIC_EDGE`); it is a graphic when it is
+    on the same pixel in `GRAPHIC_PERSIST` of the frames and that pixel
+    holds its brightness (`GRAPHIC_STILL`). The picture's own edges move
+    between samples, and the blur fill has none. Fewer than
+    `GRAPHIC_FRAMES` frames, or no numpy: every share is 0."""
+    out = {k: 0.0 for k in boxes}
+    try:
+        import numpy as np
+        if len(frames) < GRAPHIC_FRAMES:
+            return out
+        st = np.stack([np.asarray(f, dtype=np.int16) for f in frames])
+        gx = np.abs(np.diff(st, axis=2))[:, :-1, :]
+        gy = np.abs(np.diff(st, axis=1))[:, :, :-1]
+        edge = np.maximum(gx, gy) >= GRAPHIC_EDGE
+        # ...and the pixel itself holds still: grass, a crowd and a net
+        # have an edge on every pixel of every frame, never the same one
+        still = (st.std(axis=0) <= GRAPHIC_STILL)[:-1, :-1]
+        persist = (edge.mean(axis=0) >= GRAPHIC_PERSIST) & still
+        for k, (x0, y0, x1, y1) in boxes.items():
+            part = persist[max(0, y0):max(0, y1), max(0, x0):max(0, x1)]
+            out[k] = float(part.mean()) if part.size else 0.0
+    except Exception:  # noqa: BLE001
+        return {k: 0.0 for k in boxes}
+    return out
+
+
+def _spot_times(dur: float, samples: int,
+                said_at: list[float] | None) -> list[float]:
+    """Seconds to read: evenly across the WHOLE cut, and, when someone
+    talks, while they talk as well (a stream's captions show only then;
+    a scorebug and a lower third show whenever they like)."""
+    even = [dur * (k + 0.5) / samples for k in range(samples)]
+    if not said_at:
+        return even
+    said = sorted(t + 0.15 for t in said_at if 0 <= t < dur - 0.2)
+    step = max(1, len(said) // samples)
+    times = sorted(even + said[::step][:samples])
+    out: list[float] = []
+    for t in times:
+        if not out or t - out[-1] >= 0.2:
+            out.append(t)
+    return out
+
+
 def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
-              samples: int = 6, speech: bool = False,
-              said_at: list[float] | None = None):
+              samples: int = 8, speech: bool = False,
+              said_at: list[float] | None = None,
+              line_w: int | None = None):
     """(y, why) for the one line of text: the bottom third, unless the
-    footage already has text THERE.
+    footage already has something THERE.
 
     Operator, 2026-10-09: *"don't put captions over the captions of the
     video"*. `own_captions` catches a stream captioning its speech; it
     cannot catch a reposted clip's burned-in title or a show's subtitles,
     and the first Baller Bro samples (2026-10-11) laid our line straight
     over both. The PICTURE the line goes on (`picture_vf`, the reframe
-    graph ending in [vout], no captions) is read at `samples` moments; a
-    band where real words show up in a third of them is taken, and the
-    line moves to the top (`caption_line.TOP_Y`). Both taken: the one with
-    less text. No tesseract, or anything failing: the bottom, as before.
+    graph ending in [vout], no captions: the FINAL 9:16 frame, after the
+    crop) is read across the whole cut, and each allowed zone
+    (`caption_line.ZONES`: bottom third, then two in the upper third) is
+    measured three ways:
+
+      * words tesseract reads there (`TEXT_FRAMES`, `TEXT_SHARE`);
+      * edges that never move while the rest of the frame does
+        (`static_graphics`, `GRAPHIC_STANDS_OUT`): a scorebug, a logo bar
+        or a lower third has no words tesseract trusts, and 95 judge notes
+        in ten days were our line printed over one (2026-12-15);
+      * a face (`_faces`), where cv2 is there to find one.
+
+    The line stays in the bottom third unless one of those is measured
+    there; then it goes to the first clear zone, or with none clear to the
+    least covered. No tesseract, or anything failing: the bottom.
 
     `speech=True` also reads the band the word captions pop in
-    (`caption_line.SPEECH_Y`) in the same frames and returns
+    (`caption_line.SPEECH_Y`) and the middle of the frame, and returns
     (y, why, speech_taken). On a 16:9 broadcast fitted into the 9:16
     canvas that band is the bottom strip of the picture, where a scorebug
     and a lower third sit: the 2026-10-11 Baller Bro dry run printed the
-    speech captions over ESPN's scorebug ("the caption is garbled and
-    printed over the ESPN scorebug, so the payoff doesn't land"). Taken
-    means the words are not burned, the same rule as `own_captions`.
+    speech captions over ESPN's scorebug. Taken means the words are not
+    burned, the same rule as `own_captions`. It is taken by text or a
+    graphic in the band itself, by text in the bottom third (a repost's
+    captions: ours above them are two sets of words), and by words that
+    CHANGE from frame to frame anywhere from the middle down
+    (`CAPTION_FRAMES`): the footage captions itself.
 
     `said_at`: seconds someone is talking. A stream's live captions show
     only WHILE someone talks, so evenly spaced samples land in the pauses
     and miss them: the first audience backtest (2026-10-21) laid the line
     over Maya's and Marlon's own purple-bar captions that way. Given
-    times, the samples are taken there."""
+    times, frames are read there AND evenly across the cut.
+
+    `line_w`: how wide our line is drawn (it is centred); graphics and
+    faces are measured under it, not in the corners it never reaches."""
     import shutil
     from third_capture import caption_line as cl
-    bands = {"bottom": cl.LINE_Y, "top": cl.TOP_Y}
+    zones = dict(cl.ZONES)
+    bands = dict(zones)
     if speech:
         bands["speech"] = max(0, cl.SPEECH_Y - line_h // 2)
+    LAST_SPOT.clear()
 
-    def done(y, why, hits=None, read=0):
+    def done(y, why, speech_taken=False):
+        LAST_SPOT.update(y=y, why=why, speech_taken=bool(speech_taken))
         if not speech:
             return y, why
-        return y, why, bool(hits and taken(hits["speech"], read))
+        return y, why, bool(speech_taken)
 
-    def taken(n, read):
-        return n >= 2 and n >= read / 3
-
-    if not shutil.which("tesseract") or dur <= 0:
+    # no tesseract is no longer "unchecked": the graphics and the faces
+    # are measured without it
+    if dur <= 0:
         return done(cl.LINE_Y, "unchecked")
+
+    def box(y):
+        y0 = max(0, y - 40)
+        return y0, min(CANVAS_H - y0, line_h + 80)
+
+    def columns(name):
+        w = line_w if name != "speech" else 760
+        if not w:
+            return 0, CANVAS_W
+        w = min(CANVAS_W, int(w) + 80)
+        return (CANVAS_W - w) // 2, (CANVAS_W + w) // 2
+
     hits = {k: 0 for k in bands}
-    read = 0
+    faces = {k: 0 for k in bands}
+    can_read = bool(shutil.which("tesseract"))
+    seen: dict = {k: [] for k in list(bands) + ["middle"]}
+    grays, read = [], 0
+    SMALL = 4                       # graphics are measured at 270x480
     with tempfile.TemporaryDirectory() as td:
-        if said_at:
-            said = sorted(t for t in said_at if 0 <= t < dur)
-            step = max(1, len(said) // samples)
-            times = said[::step][:samples]
-        else:
-            times = [dur * (k + 0.5) / samples for k in range(samples)]
-        for k, t in enumerate(times):
+        for k, t in enumerate(_spot_times(dur, samples, said_at)):
             fr = Path(td) / f"p{k}.png"
             try:
                 _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}",
                       "-i", str(src), "-filter_complex", picture_vf,
                       "-map", "[vout]", "-frames:v", "1", str(fr)],
                      timeout=60)
+                from PIL import Image
+                with Image.open(fr) as im:
+                    gray = im.convert("L")
+                    if gray.size != (CANVAS_W, CANVAS_H):
+                        gray = gray.resize((CANVAS_W, CANVAS_H))
             except Exception:  # noqa: BLE001
                 continue
             read += 1
-            for name, y in bands.items():
+            grays.append(gray.resize((CANVAS_W // SMALL, CANVAS_H // SMALL)))
+            found = _faces(fr)
+            crops = {name: box(y) for name, y in bands.items()}
+            if speech:
+                crops["middle"] = MIDDLE_BAND
+            for name, (y0, h) in crops.items():
                 crop = Path(td) / f"p{k}_{name}.png"
-                y0 = max(0, y - 40)
-                h = min(CANVAS_H - y0, line_h + 80)
                 try:
-                    _run(["ffmpeg", "-y", "-v", "error", "-i", str(fr),
-                          "-vf", f"crop={CANVAS_W}:{h}:0:{y0},"
-                          "scale=iw*1.5:-2,format=gray", str(crop)],
-                         timeout=60)
+                    words = []
+                    if can_read:
+                        part = gray.crop((0, y0, CANVAS_W, y0 + h))
+                        part.resize((int(CANVAS_W * 1.5),
+                                     int(h * 1.5))).save(crop,
+                                                         compress_level=1)
+                        words = _ocr_words(crop)
                 except Exception:  # noqa: BLE001
-                    continue
-                if _has_text(_ocr_words(crop)):
-                    hits[name] += 1
+                    words = []
+                if _has_text(words):
+                    seen[name].append(frozenset(words))
+                    if name in hits:
+                        hits[name] += 1
+                if name in faces:
+                    x0, x1 = columns(name)
+                    for fx, fy, fw, fh in found:
+                        # the mouth and chin count: the lower 2/3 of a face
+                        top, bot = fy + fh // 3, fy + fh
+                        if (min(bot, y0 + h) - max(top, y0) > 0.25 * fh
+                                and min(fx + fw, x1) - max(fx, x0) > 0.25 * fw):
+                            faces[name] += 1
+                            break
     if not read:
         return done(cl.LINE_Y, "unchecked")
-    if not taken(hits["bottom"], read):
+
+    boxes = {}
+    for name, y in bands.items():
+        y0, h = box(y)
+        x0, x1 = columns(name)
+        boxes[name] = (x0 // SMALL, y0 // SMALL, x1 // SMALL,
+                       (y0 + h) // SMALL)
+    STRIPS = 12
+    for i in range(STRIPS):
+        boxes[f"_strip{i}"] = (0, CANVAS_H // SMALL * i // STRIPS,
+                               CANVAS_W // SMALL,
+                               CANVAS_H // SMALL * (i + 1) // STRIPS)
+    graphic = static_graphics(grays, boxes)
+    # a locked-off camera (a press conference) holds EVERYTHING still:
+    # a shirt and a backdrop are not graphics. A graphic stands out from
+    # the frame it is burned on: the usual strip of the frame (the
+    # median of twelve, so a scorebug and a title bar do not hide each
+    # other) moves.
+    strips = sorted(graphic.pop(f"_strip{i}") for i in range(STRIPS))
+    still_frame = (strips[STRIPS // 2 - 1] + strips[STRIPS // 2]) / 2
+
+    def text(name):
+        n = hits[name]
+        return n >= TEXT_FRAMES and n >= read * TEXT_SHARE
+
+    def drawn(name):
+        return (graphic[name] >= GRAPHIC_MIN
+                and graphic[name] >= GRAPHIC_STANDS_OUT * still_frame)
+
+    def faced(name):
+        return faces[name] >= 2 and faces[name] >= read * FACE_SHARE
+
+    def taken(name):
+        return text(name) or drawn(name) or faced(name)
+
+    def cover(name):
+        return (hits[name] / read + faces[name] / read
+                + min(1.0, graphic[name] * 5))
+
+    def what(name):
+        bits = []
+        if text(name):
+            bits.append(f"text {hits[name]}/{read} frames")
+        if drawn(name):
+            bits.append(f"a graphic that never moves "
+                        f"({graphic[name]:.0%} of it)")
+        if faced(name):
+            bits.append(f"a face {faces[name]}/{read} frames")
+        return ", ".join(bits)
+
+    # the footage captions ITSELF: words that change, frame to frame
+    captioned = [n for n in ("middle", "speech", "bottom")
+                 if len(seen.get(n) or []) >= CAPTION_FRAMES
+                 and len(set(seen[n])) >= CAPTION_FRAMES]
+    speech_taken = speech and bool(
+        taken("speech") or text("bottom") or captioned)
+    LAST_SPOT.update(read=read, text=dict(hits), faces=dict(faces),
+                     graphic={k: round(v, 4) for k, v in graphic.items()},
+                     still_frame=round(still_frame, 4),
+                     captioned=captioned)
+    others = [n for n, _ in cl.ZONES if n != "bottom"]
+    free = [n for n in others if not taken(n)]
+    if not taken("bottom"):
         # The footage's own words sit RIGHT ABOVE the line: a fan video's
         # captions wrap down into ours (LeBron and the Knicks fan,
         # 2026-10-26, posted with two sets of words touching). The line
         # goes to the top when the top is free.
-        if speech and taken(hits["speech"], read) and \
-                not taken(hits["top"], read):
-            return done(cl.TOP_Y, (f"footage text right above the line "
-                                   f"({hits['speech']}/{read} frames)"),
-                        hits, read)
-        return done(cl.LINE_Y, "bottom free", hits, read)
-    if not taken(hits["top"], read):
-        return done(cl.TOP_Y, (f"footage has text in the bottom third "
-                               f"({hits['bottom']}/{read} frames)"),
-                    hits, read)
-    y = cl.TOP_Y if hits["top"] < hits["bottom"] else cl.LINE_Y
-    return done(y, f"text top {hits['top']}/{read}, bottom "
-                   f"{hits['bottom']}/{read}", hits, read)
+        if speech and (text("speech") or "speech" in captioned) \
+                and not taken("top"):
+            return done(cl.TOP_Y,
+                        (f"footage text right above the line "
+                         f"({hits['speech']}/{read} frames)"), speech_taken)
+        return done(cl.LINE_Y, "bottom free", speech_taken)
+    if free:
+        return done(zones[free[0]],
+                    f"the bottom third has {what('bottom')}", speech_taken)
+    best = min((n for n, _ in cl.ZONES), key=cover)   # ties: the bottom
+    return done(zones[best],
+                "every zone is taken: " + "; ".join(
+                    f"{n} {what(n)}" for n, _ in cl.ZONES), speech_taken)
 
 
 def transcribe_words(video: Path, model_name: str = "small") -> list[dict]:
@@ -1315,6 +1537,13 @@ def wrap_hook(hook: str, max_w: int = 980, size: int = 72,
     return "\n".join(lines), fs
 
 
+#: Two word captions never share the screen: one ends this long before
+#: the next begins...
+CAPTION_GAP_S = 0.02
+#: ...and one squeezed under this is not drawn at all (three frames).
+CAPTION_MIN_S = 0.1
+
+
 def build_ass(words: list[dict], credit: str, dur: float, out: Path,
               max_group: int = 3, burn_credit: bool = False) -> Path:
     """Word-pop subtitles (ALL-CAPS Anton, one yellow-emphasized word per
@@ -1330,6 +1559,7 @@ def build_ass(words: list[dict], credit: str, dur: float, out: Path,
     the watermark that strangles reach."""
     lines = [_ASS_HEADER]
     group: list[dict] = []
+    events: list[list] = []          # [start, end, text], in order
 
     def flush():
         if not group:
@@ -1342,8 +1572,7 @@ def build_ass(words: list[dict], credit: str, dur: float, out: Path,
         emph = _emphasis_index(group, toks)
         if emph is not None:
             toks[emph] = "{%s}%s{%s}" % (_YELLOW, toks[emph], _WHITE)
-        lines.append(f"Dialogue: 1,{_ts(s)},{_ts(e)},Pop,"
-                     f"{_POP_FX}{' '.join(toks)}\n")
+        events.append([max(0.0, float(s)), float(e), " ".join(toks)])
         group.clear()
 
     # Grouping math is shared/captions.py — one grouper for every renderer
@@ -1359,6 +1588,23 @@ def build_ass(words: list[dict], credit: str, dur: float, out: Path,
             blank_breaks=True):
         group.extend(grp)
         flush()
+    # ONE WORD CAPTION AT A TIME. Every caption pops at the same \pos, so
+    # two that are up together are printed on top of each other ("'I
+    # HEY,T.'", "'PHE'S HAD AA'", "'KOCASHMAN'S TIME.' stacked on another
+    # caption": the judge, December 2026). They were up together whenever
+    # the 0.35s floor carried a short caption past the start of the next
+    # (the quick first words of a clip: "make sure only one word caption
+    # is on screen at a time in the hook") and whenever the transcript's
+    # word times ran into each other. A caption now ends where the next
+    # begins; one left with no time to be read is not drawn.
+    events.sort(key=lambda ev: ev[0])
+    for i, ev in enumerate(events):
+        if i + 1 < len(events):
+            ev[1] = min(ev[1], events[i + 1][0] - CAPTION_GAP_S)
+    for s, e, text in events:
+        if e - s < CAPTION_MIN_S:
+            continue
+        lines.append(f"Dialogue: 1,{_ts(s)},{_ts(e)},Pop,{_POP_FX}{text}\n")
     if burn_credit and credit:
         lines.append(
             f"Dialogue: 0,{_ts(0)},{_ts(dur)},Credit,{credit}\n")
@@ -1400,24 +1646,66 @@ def finish_the_line(words: list[dict], t1: float, src_dur: float) -> float:
     `FINISH_TAIL_S`. That pause has to come within `FINISH_MAX_S`; when it
     does not, the cut is left where it was (a stream that never stops
     talking is not a reason for a 45s clip). It only ever moves the end
-    later: it cannot cut a payoff off."""
+    later: it cannot cut a payoff off.
+
+    A pause is not always the end of the line: a word that carries . ? !
+    ends it, pause or not, and a breath after "but" or a comma does not
+    while a sentence still ends within `FINISH_MAX_S`."""
     ws = sorted((w for w in words if w.get("e", 0) > w.get("s", 0)),
                 key=lambda w: w["s"])
     if not ws or t1 >= src_dur - 0.05:
         return t1
-    talking = any(w["s"] < t1 - 0.05 < w["e"] - 0.05 or
-                  t1 - 0.05 <= w["s"] < t1 + 0.25 for w in ws)
+    across = any(w["s"] < t1 - 0.05 < w["e"] - 0.05 for w in ws)
+    talking = across or any(t1 - 0.05 <= w["s"] < t1 + 0.25 for w in ws)
     if not talking:
         return t1
+    # A CUT THAT ALREADY ENDS ON A SENTENCE IS LEFT THERE (2026-12-15, the
+    # judge's most common sports note: "ends on 'It's frustrating, but'
+    # instead of landing the quote"). The whole-thought pass ends a cut on
+    # the last word of a sentence; when the speaker went straight on, the
+    # next sentence began "just after the end", so this carried the cut on
+    # into it, to wherever they next drew breath.
+    said = [w for w in ws if w["e"] <= t1 + 0.05]
+    if not across and said and (ends_sentence(said[-1]) or (
+            not dangles(said[-1]) and len(said) < len(ws)
+            and ws[len(said)]["s"] - said[-1]["e"] >= PHRASE_GAP_S)):
+        return t1
+    first_pause = None
     for i, w in enumerate(ws):
         if w["e"] <= t1 - 0.05:
             continue
         if w["e"] > t1 + FINISH_MAX_S:
-            return t1
+            break
         nxt = ws[i + 1]["s"] if i + 1 < len(ws) else None
-        if nxt is None or nxt - w["e"] >= PHRASE_GAP_S:
-            return min(src_dur, max(t1, w["e"] + FINISH_TAIL_S))
+        pause = nxt is None or nxt - w["e"] >= PHRASE_GAP_S
+        tail = w["e"] + FINISH_TAIL_S
+        if ends_sentence(w) and not pause:
+            # they go straight on: the beat after the line is what there is
+            tail = min(tail, max(w["e"] + 0.05, nxt - 0.05))
+        if ends_sentence(w) or (pause and not dangles(w)):
+            return min(src_dur, max(t1, tail))
+        if pause and first_pause is None:
+            # a breath after "but" or a comma is not the end of the line;
+            # it is only where the cut goes when no sentence ends in time
+            first_pause = tail
+    if first_pause is not None:
+        return min(src_dur, max(t1, first_pause))
     return t1
+
+
+def ends_sentence(w: dict) -> bool:
+    """The word closes a sentence: it carries the transcript's . ? or !"""
+    return str(w.get("w", "")).rstrip().rstrip("\"')")[-1:] in (".", "?", "!")
+
+
+def dangles(w: dict) -> bool:
+    """A word a line cannot land on: one a sentence cannot end with ("but",
+    "and", "the"; the author's own list) or one the transcript follows
+    with a comma."""
+    from third_capture.author import DANGLING
+    text = str(w.get("w", "")).strip()
+    return text[-1:] in (",", ";", ":", "-") or \
+        re.sub(r"[^a-z']", "", text.lower()) in DANGLING
 
 
 def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
@@ -1481,7 +1769,12 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
     # cuts blocked for ending "mid-sentence on 'YOUR' instead of on the
     # laugh" and "mid-sentence on 'tough start in'"): when someone is still
     # talking across the end of the cut, carry it to their next pause.
-    if not start and not end and words:
+    # THE TAKE (third_capture/take.py): Baller Bro's own voiced lines. A
+    # closing line ends the cut on OUR sentence, with the source ducked
+    # under it, so the cut is not carried on to the speaker's next pause.
+    _take_spec = (direct or {}).get("take") if auto else None
+    if not start and not end and words and not (
+            isinstance(_take_spec, dict) and _take_spec.get("close")):
         t1 = finish_the_line(words, t1, src_dur)
     # OPENING GUARD (opening visual craft): never open on a dead frame —
     # nudge t0 past a black/near-black/frozen lead-in. Runs for EVERY cut
@@ -1505,15 +1798,33 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         words = [{"w": w["w"], "s": w["s"] - t0, "e": w["e"] - t0}
                  for w in words if t0 <= w["s"] and w["e"] <= t1 - 0.05]
     dur = t1 - t0
+    from third_capture import take as take_mod
+    tk = None
+    if _take_spec:
+        try:
+            tk = take_mod.plan(_take_spec, dur, t0)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::[edit] the take failed ({type(e).__name__}) "
+                  "— none", flush=True)
+        if tk and words:
+            # our voice is up: the clip's own words step off the frame
+            words = take_mod.clear_of(words, tk)
 
     # THE POST'S OWN PICTURE, NOT ITS PADDING: a repost laid into a phone
     # frame on blur or black is cut down to the broadcast inside it before
     # anything frames it (shot_plan.picture_area)
     area = None
+    # a BROADCAST source (the sports channel says so): framed so the person
+    # speaking or the play is whole and large (shot_plan.keep_faces)
+    broadcast = str((direct or {}).get("framing") or "") == "broadcast"
     if auto:
         try:
             from third_capture import shot_plan as _spa
             area = _spa.picture_area(raw)
+            # ...and a broadcast boxed in flat bars of any size or side
+            # ("boxed inside a dark frame", "dark blue bars", 2026-12)
+            if not area and broadcast:
+                area = _spa.dead_borders(raw)
         except Exception:  # noqa: BLE001
             area = None
         if area:
@@ -1586,6 +1897,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # a full cv2 decode plus a Haar pass, 15-45s, twice per
                 # render, ~10 renders a run.
                 reframed, sp_summary = spn.build(program, tmp, analyze_on=cut,
+                                                 broadcast=broadcast,
                                                  an=_cut_an, title=hook)
                 ledger_ae["shot_plan"] = sp_summary
             except Exception:  # noqa: BLE001
@@ -1664,8 +1976,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # grey and piano or the hype colour and beat, and a second line at
         # the turn — each on the second the author named
         # (third_capture/moves.py).
-        mv = moves_mod.plan(direct if (auto and direct) else {}, dur,
-                            offset=t0)
+        _mdirect = dict(direct) if (auto and direct) else {}
+        if _mdirect.get("push") == "face":
+            # THE OPENING MOVES (the judge, 2026-12: "the hook is a static
+            # press-conference head with no motion"): a caller that does
+            # not know whether the cut is a talking head asks for the push
+            # when the shot plan framed a face
+            _mdirect["push"] = (sp_summary or {}).get("layout") in \
+                moves_mod.FACE_LAYOUTS
+        mv = moves_mod.plan(_mdirect, dur, offset=t0)
         # THE TRIBUTE ENDING (operator, 2026-10-18): the clip plays as it
         # is and the song comes in AFTER it, over a montage of the people
         # (third_capture/outro.py) — so a sad bed under the voice goes
@@ -1693,8 +2012,21 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 from PIL import Image as _Img
                 with _Img.open(line_png) as _im:
                     _lh = _im.height
+                    # how wide the words are drawn: a corner bug the
+                    # centred line never reaches is not a collision
+                    _bb = _im.getchannel("A").getbbox() \
+                        if "A" in _im.getbands() else None
+                    _lw = (_bb[2] - _bb[0]) if _bb else None
+                # read WHILE people talk as well as across the cut: the
+                # footage's own captions are only up then, and this call
+                # never passed the times (every sample could land in a
+                # pause)
+                _said = [float(w["s"]) for w in words or []]
                 line_y, _why, _speech_taken = line_spot(src, plain_vf, dur,
-                                                        _lh, speech=True)
+                                                        _lh, speech=True,
+                                                        line_w=_lw,
+                                                        said_at=_said)
+                ledger_ae["line_spot"] = dict(LAST_SPOT)
                 if direct and str(direct.get("line") or "") == "top":
                     # a repair: the judge saw our line over a graphic the
                     # footage carries with no words in it, which OCR
@@ -1708,17 +2040,9 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                     # rewrite the captions file with no words in it
                     build_ass([], credit, dur, tmp / "caps.ass")
                     own_subs = True
-                    print("[edit] the footage has text where the words "
-                          "go — no speech captions", flush=True)
-                    # footage that carries its own text in the bottom
-                    # third (a show's subtitles, a repost's captions) gets
-                    # no word captions either: two sets of words on one
-                    # frame read as clutter (the Jaylen Brown sample,
-                    # 2026-10-11). base_vf reads the .ass by path.
-                    if not own_subs and words:
-                        build_ass([], credit, dur, tmp / "caps.ass")
-                        own_subs = True
-                        print("[edit] ...and no word captions", flush=True)
+                    print("[edit] the footage has its own text or "
+                          "graphics where the words go, or captions "
+                          "itself — no speech captions", flush=True)
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::[edit] line spot failed "
                       f"({type(e).__name__}) — bottom third", flush=True)
@@ -1730,7 +2054,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         except Exception as e:  # noqa: BLE001
             print(f"::warning::[edit] move sounds failed "
                   f"({type(e).__name__}) — no moves", flush=True)
-            mv = moves_mod.plan({}, dur)
+            # the opening push makes no sound: it stays
+            mv = moves_mod.plan({"push": _mdirect.get("push")}, dur)
         # the THING they're talking about, shown for a few seconds when
         # it is named (operator, 2026-10-09: "put a picture of the stock
         # he is talking about as a layover ... so they can get it") —
@@ -1755,13 +2080,30 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 cut_in.snap(list(direct.get("broll") or [])
                             + list(direct.get("fill") or []),
                             words, offset=t0), dur,
-                offset=t0), tmp, title=hook)
+                offset=t0,
+                # never over the zoom on the reaction: that is the payoff
+                clear=[float(k["at"]) for k in mv["hits"]]),
+                tmp, title=hook)
+        if cuts and line_png:
+            # OUR LINE STAYS where the cut-in leaves its band clear, and
+            # steps off only on a collision (cut_in.line_room, measured)
+            try:
+                from PIL import Image as _Img2
+                with _Img2.open(line_png) as _im2:
+                    _band_h = _im2.height
+                cuts = cut_in.line_room(cuts, line_y, _band_h, CANVAS_W,
+                                        CANVAS_H)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[edit] line room failed "
+                      f"({type(e).__name__}) — the line steps off",
+                      flush=True)
         if cuts and words and not own_subs:
             # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
             # Baker Mayfield, Joey McGuire and Herbstreit for "our line is
             # printed over the TV scorebug during the game b-roll"). A
             # broadcast cut in fills the frame with its own scorebug and
-            # chyron, so for its seconds our words and our line step off.
+            # chyron, so for its seconds our words step off, and our line
+            # too unless its band is measured clear (cut_in.line_room).
             build_ass(cut_in.clear_of(words, cuts), credit, dur,
                       tmp / "caps.ass")
         ledger_ae["cut_in"] = [f"{c['who']}@{c['at']}" for c in cuts]
@@ -1774,13 +2116,25 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         print(f"[edit] moves: {', '.join(ledger_ae['moves']) or 'none'}",
               flush=True)
         ledger_ae["own_captions"] = own_subs
+        take_ass = None
+        if tk:
+            try:
+                # the narrator's words, in our colour; off the speech band
+                # when the footage carries its own words there
+                take_ass = take_mod.build_ass(
+                    tk, tmp / "take.ass",
+                    y=take_mod.ALT_Y if own_subs else None)
+            except Exception as e:  # noqa: BLE001
+                print(f"::warning::[edit] the take's captions failed "
+                      f"({type(e).__name__}) — no take", flush=True)
+                tk = None
 
         # §9: a 0.25s audio fade-out — the clip breathes out instead of the
         # audio slamming shut on the final frame
         afade = (f"loudnorm=I=-14:TP=-1.5,"
                  f"afade=t=out:st={max(0.0, dur - 0.25):.2f}:d=0.25")
-        _has_moves = bool(mv["hits"] or mv["bed"] or line2_png or shows
-                          or cuts)
+        _has_moves = bool(mv["hits"] or mv["bed"] or mv.get("push")
+                          or line2_png or shows or cuts)
 
         def _compose(with_line: bool, with_mood: bool) -> tuple[str, list]:
             """(filter_complex, extra_input_paths); it ends in [vout] and
@@ -1829,6 +2183,10 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                     parts.append(show_it.overlay(cur, len(inputs), sh,
                                                  f"sh{i}"))
                     cur = f"sh{i}"
+            if tk and take_ass:
+                parts.append(f"[{cur}]ass={take_ass}:fontsdir={FONTS_DIR}"
+                             "[tkv]")
+                cur = "tkv"
             parts.append(f"[{cur}]null[vout]")
             a_in = "0:a"
             if with_mood and (mv["hits"] or mv["bed"]):
@@ -1837,6 +2195,13 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 inputs += files
                 parts.append(frag)
                 a_in = "amood"
+            if tk and take_ass:
+                # the clip ducks under our voice (take.audio_graph)
+                frag, files = take_mod.audio_graph(
+                    tk, a_in, len(inputs) + 1, "atake")
+                inputs += files
+                parts.append(frag)
+                a_in = "atake"
             parts.append(f"[{a_in}]{afade}[aout]")
             return ";".join(parts), inputs
 
@@ -1908,6 +2273,15 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             render_level = "raw"
         if render_level != "full":
             ledger_ae["render_fallback"] = render_level
+        # the take is in the two rungs that carry the line; a plainer
+        # rung shipped without it, and the ledger says so
+        ledger_ae["take"] = take_mod.summary(
+            tk if render_level in ("full", "text_only") else None)
+        if _take_spec and not ledger_ae["take"]:
+            ledger_ae["take"] = {"skipped": (
+                (_take_spec.get("close_skipped") or "no room in the cut")
+                if render_level in ("full", "text_only")
+                else f"the render fell back to {render_level}")}
         ledger_ae["outro"] = None
         if _outro:
             ledger_ae["outro"] = outro_mod.build(

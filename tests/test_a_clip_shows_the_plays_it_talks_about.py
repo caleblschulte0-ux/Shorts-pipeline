@@ -281,7 +281,15 @@ class ACutInIsWatchedNotTimed(unittest.TestCase):
         from third_capture import cut_in
         got = cut_in.plan([{"who": "a", "at": 5}, {"who": "b", "at": 12},
                            {"who": "c", "at": 30}], 36.0)
-        self.assertEqual([g["secs"] for g in got], [6.7, 10.0, 5.2])
+        # 2026-12-15: was [6.7, 10.0, 5.2], 22s of a 36s cut. The room is
+        # still to the next cut-in or the end, but inside MAX_CUT_S each,
+        # a third of the cut together, and never over the payoff
+        # (tests/test_a_cut_in_is_them_and_it_is_short.py)
+        self.assertEqual(len(got), 3)
+        self.assertTrue(all(g["secs"] <= cut_in.MAX_CUT_S for g in got))
+        self.assertLessEqual(sum(g["secs"] for g in got), 36.0 / 3 + 0.05)
+        self.assertLessEqual(got[-1]["at"] + got[-1]["secs"],
+                             36.0 - cut_in.PAYOFF_S + 0.01)
 
 
 class NeverTheSamePlayTwice(unittest.TestCase):
@@ -296,7 +304,11 @@ class NeverTheSamePlayTwice(unittest.TestCase):
                     "secs": 3.2}
         items = [{"who": "Cam Skattebo", "look": "a", "at": 5, "secs": 3.2},
                  {"who": "Cam Skattebo", "look": "b", "at": 15, "secs": 3.2}]
-        with mock.patch.object(find_footage, "find", side_effect=fake):
+        # the cut itself is checked now (cut_in.verify, 2026-12-15); these
+        # paths are not files, so the check is stood in for
+        with mock.patch.object(find_footage, "find", side_effect=fake), \
+                mock.patch("third_capture.cut_in.verify",
+                           return_value=True):
             got = cut_in.ready(items, Path("/tmp"))
         self.assertEqual(calls[0], [])
         self.assertEqual(calls[1], [{"url": "u", "from_s": 40.0}])

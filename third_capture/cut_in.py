@@ -23,6 +23,16 @@ GAP = 3.0               # seconds between two cut-ins
 FILL_GAP = 6.0          # a filler b-roll keeps this clear of any cut-in
 FILL_EVERY = 9.0        # a talking cut wants a cut-in about this often
 STILL_S = 2.2           # a picture of who they name, when no footage checks
+# A CUT-IN IS SHORT AND NEVER THE VIDEO (2026-12-15, ten days of holds:
+# "Over half the runtime is unrelated college football footage", "about 8s
+# of ... gameplay with nobody speaking"). Each ran up to MAX_MOMENT (10s),
+# five to a cut, with no total.
+OPEN_S = 2.0            # the first seconds are the clip's own, always
+PAYOFF_S = 3.0          # and so are the last: the payoff is never covered
+MAX_CUT_S = 5.0         # the most one cut-in of what they talk about runs
+LOOSE_S = 3.5           # the most one loose b-roll runs
+MAX_SHARE = 1 / 3       # all cut-ins together, as a share of the cut
+CLEAR_S = 0.6           # kept clear either side of the reaction's zoom
 
 
 def _num(v, default: float = 0.0) -> float:
@@ -53,6 +63,10 @@ def parse(raw, clip_dur: float = 0.0) -> list[dict]:
                            else {}),
                         **({"about": _text(r.get("about"), 80)}
                            if r.get("about") else {}),
+                        **({"team": _text(r.get("team"), 60)}
+                           if r.get("team") else {}),
+                        **({"sport": _text(r.get("sport"), 40)}
+                           if r.get("sport") else {}),
                         **({"filler": True} if r.get("filler") else {})})
     return out
 
@@ -101,21 +115,30 @@ def _norm_who(who) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(who or "").lower())
 
 
-def plan(items, dur: float, offset: float = 0.0) -> list[dict]:
+def plan(items, dur: float, offset: float = 0.0,
+         clear: list[float] | None = None) -> list[dict]:
     """The cut-ins this cut can carry, on the cut's clock, each with the
-    `secs` there is ROOM for (to the next cut-in or the end of the cut,
-    at most MAX_MOMENT): how long it runs is the moment's own length, as
-    the footage finder watched it, never a fixed time. One said before
-    the cut, in its first second, or with no room left, is dropped."""
-    from funnel.find_footage import MAX_MOMENT, MIN_MOMENT
+    `secs` there is ROOM for (to the next cut-in, the payoff or a moment
+    in `clear`; at most MAX_CUT_S, LOOSE_S for filler): how long it runs
+    is the moment's own length, as the footage finder watched it, inside
+    that. One said before the cut, in its first OPEN_S, or with no room
+    left, is dropped. `clear` are seconds of the cut (the zoom on the
+    reaction) no cut-in may cover. All of them together stay within
+    MAX_SHARE of the cut (`budget`)."""
+    from funnel.find_footage import MIN_MOMENT
+    last = dur - PAYOFF_S
+    stops = sorted(float(t) for t in clear or [])
     keep: list[dict] = []
     # what they talk about is placed first; filler only in the gaps left
     for r in sorted(parse(items),
                     key=lambda r: (bool(r.get("filler")), r["at"])):
         at = r["at"] - float(offset or 0.0)
-        if at < 1.0 or at + MIN_MOMENT > dur - 0.8:
-            print(f"[cut-in] {r['who']!r} @{r['at']}: outside the cut "
-                  "— not cut in", flush=True)
+        if at < OPEN_S or at + MIN_MOMENT > last or any(
+                at - CLEAR_S <= t < at + MIN_MOMENT + CLEAR_S
+                for t in stops):
+            print(f"[cut-in] {r['who']!r} @{r['at']}: outside the cut, "
+                  "in its opening or over its payoff — not cut in",
+                  flush=True)
             continue
         if not r.get("filler") and any(
                 _norm_who(k["who"]) == _norm_who(r["who"])
@@ -137,49 +160,160 @@ def plan(items, dur: float, offset: float = 0.0) -> list[dict]:
     keep.sort(key=lambda r: r["at"])
     out = []
     for k, r in enumerate(keep):
-        nxt = keep[k + 1]["at"] - 0.3 if k + 1 < len(keep) else dur - 0.8
-        out.append({**r, "secs": round(min(MAX_MOMENT, nxt - r["at"]), 2)})
-    return out
+        nxt = keep[k + 1]["at"] - 0.3 if k + 1 < len(keep) else last
+        nxt = min([nxt] + [t - CLEAR_S for t in stops if t >= r["at"]])
+        cap = LOOSE_S if r.get("filler") else MAX_CUT_S
+        out.append({**r, "secs": round(min(cap, nxt - r["at"]), 2)})
+    return budget(out, dur)
+
+
+def budget(cuts: list[dict], dur: float) -> list[dict]:
+    """`cuts` held to MAX_SHARE of the cut together. Filler goes first
+    (the latest first); then what they talk about is shortened evenly,
+    never under a moment's length, so a list of five names keeps all
+    five; only then is the last one dropped."""
+    from funnel.find_footage import MIN_MOMENT
+    room = max(0.0, float(dur) * MAX_SHARE)
+    cuts = [dict(c) for c in cuts]
+
+    def total():
+        return sum(float(c["secs"]) for c in cuts)
+    while total() > room and any(c.get("filler") for c in cuts):
+        gone = [c for c in cuts if c.get("filler")][-1]
+        cuts.remove(gone)
+        print(f"[cut-in] b-roll of {gone['who']!r} @{gone['at']}: the "
+              "cut-ins would run over a third of the cut — not cut in",
+              flush=True)
+    if cuts and total() > room:
+        k = room / total()
+        for c in cuts:
+            c["secs"] = round(max(MIN_MOMENT, float(c["secs"]) * k), 2)
+    while cuts and total() > room + 0.05:
+        gone = cuts.pop()
+        print(f"[cut-in] {gone['who']!r} @{gone['at']}: the cut-ins would "
+              "run over a third of the cut — not cut in", flush=True)
+    return cuts
+
+
+#: What every cut-in's PICTURE must be, whatever it shows (the judge,
+#: 2026-12: "blurry, letterboxed GTA gameplay", "the inserted clip's own
+#: caption is cut off at both frame edges").
+QUALITY = ("and the picture is the footage itself, sharp and filling its "
+           "frame: NOT letterboxed inside black or blurred bars, NOT a "
+           "video game, and with NO caption, subtitle or title words laid "
+           "over it by an editor (a broadcast's own scoreboard is fine)")
+CHECK_AT = (0.15, 0.5, 0.85)    # where in a cut-in its frames are checked
+
+
+def must_show(it: dict, loose: str = "") -> str:
+    """What the frames of this cut-in have to show, by name: the thing
+    the author asked for, or, for loose b-roll of `loose`, that person or
+    their team in their sport (`find_footage.play_look`)."""
+    from funnel import find_footage
+    if loose:
+        return find_footage.play_look(loose, it.get("team") or "",
+                                      it.get("sport") or "")
+    return f"{it['look']} (it is of: {it['who']})"
+
+
+def verify(hit: dict, it: dict, work: Path, title: str = "",
+           loose: str = "") -> bool:
+    """THE CUT ITSELF is looked at before it is used: frames of the very
+    seconds that will play, judged against `must_show` and QUALITY. The
+    finder judges one frame of a reel and watches thumbnails around it;
+    what it cut is what the viewer sees. Loose b-roll must hold on every
+    frame; a thing they talk about on all but one. No frame, or no brain
+    to look: False — an unchecked cut-in is not cut in."""
+    from funnel import find_footage
+    from shared import shot_relevance
+    work = Path(work)
+    try:
+        work.mkdir(parents=True, exist_ok=True)
+        secs = float(hit.get("secs") or it.get("secs") or 0)
+        tag = re.sub(r"[^a-z0-9]+", "_", str(it["who"]).lower())[:24]
+        frames = [(i, p) for i, f in enumerate(CHECK_AT)
+                  if (p := find_footage._frame(
+                      Path(hit["path"]), secs * f,
+                      work / f"chk_{tag}_{int(float(it['at']) * 100)}_{i}"
+                             ".png"))]
+        if not frames:
+            print(f"[cut-in] {it['who']!r}: its frames could not be read "
+                  "— not cut in", flush=True)
+            return False
+        line = f"{must_show(it, loose)} -- {QUALITY}"
+        got = shot_relevance.judge_panels(
+            [(i, p, line) for i, p in frames], title=title or it["who"])
+    except Exception as e:  # noqa: BLE001
+        print(f"[cut-in] {it['who']!r}: check failed ({type(e).__name__}) "
+              "— not cut in", flush=True)
+        return False
+    if not got:
+        print(f"[cut-in] {it['who']!r}: no brain to check the cut — not "
+              "cut in", flush=True)
+        return False
+    no = [i for i, _p in frames if not (got.get(i) or {}).get("depicts")]
+    if len(no) > (0 if loose else 1) or len(no) == len(frames):
+        why = (got.get(no[0]) or {}).get("why") or "does not show it"
+        print(f"[cut-in] {it['who']!r}: the cut does not hold up "
+              f"({why[:110]}) — not cut in", flush=True)
+        return False
+    return True
 
 
 def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
     """`plan` items that found footage, each with its `mp4`, as long as
-    the moment the finder watched."""
+    the moment the finder watched. What they talk about first; loose
+    b-roll (any play of a named player, footage of who a thing is about,
+    filler) second and only when the cut itself `verify`s as that person
+    or their team in their sport; nothing unchecked, ever."""
     from funnel import find_footage
     out = []
+
+    def avoid():
+        return [{"url": o["url"], "from_s": o["from_s"]} for o in out]
+
+    def play(it, who):
+        return find_footage.any_play(
+            who, team=it.get("team") or "", sport=it.get("sport") or "",
+            secs=min(it["secs"], LOOSE_S), work=work, title=title,
+            context=it.get("said") or "", avoid=avoid())
+
     for it in items:
-        hit = find_footage.find(it["who"], it["look"], secs=it["secs"],
-                                work=work, title=title,
-                                context=it.get("said") or "",
-                                avoid=[{"url": o["url"], "from_s": o["from_s"]}
-                                       for o in out])
-        if not hit and it["look"] != find_footage.PLAY_LOOK \
-                and it.get("game") is not False:
-            # any play of theirs is enough (find_footage.PLAY_LOOK) —
-            # only for a PLAY: a show, a stream or a fan they talk about
-            # is that thing or nothing, never a jumper of the speaker
-            # (operator, 2026-12-04, of Durant on Istanbul's commentators:
-            # "why are we showing him playing basketball when he's not
-            # talking about basketball")
-            hit = find_footage.any_play(
-                it["who"], secs=it["secs"], work=work, title=title,
-                context=it.get("said") or "",
-                avoid=[{"url": o["url"], "from_s": o["from_s"]}
-                       for o in out])
+        hit, loose = None, ""
+        generic = bool(it.get("filler")) \
+            or it["look"] == find_footage.PLAY_LOOK
+        if not generic:
+            hit = find_footage.find(it["who"], it["look"], secs=it["secs"],
+                                    work=work, title=title,
+                                    context=it.get("said") or "",
+                                    avoid=avoid())
+            if hit and not verify(hit, it, work, title):
+                hit = None
+        if not hit and it.get("game") is not False:
+            # any play of theirs is enough — only for a PLAY: a show, a
+            # stream or a fan they talk about is that thing or nothing,
+            # never a jumper of the speaker (operator, 2026-12-04, of
+            # Durant on Istanbul's commentators: "why are we showing him
+            # playing basketball when he's not talking about basketball").
+            # FILLER COMES HERE DIRECTLY (2026-12-15): its look is
+            # PLAY_LOOK, and `find` with that searched "<who> highlights"
+            # with no title rule and asked the judge only "is this a
+            # game" — soccer under a Max Kellerman interview.
+            hit, loose = play(it, it["who"]), it["who"]
+            if hit and not verify(hit, it, work, title, loose=loose):
+                hit = None
         if not hit and it.get("game") is False and not it.get("filler"):
             # not a play: its picture before anything looser
-            hit = still(it, work)
+            hit, loose = still(it, work), ""
         if not hit and it.get("game") is False and it.get("about"):
             # STILL NOT JUST A FACE TALKING (operator, 2026-12-08: "we
             # need to be more prone to showing clips, even if it's more
             # B-roll than what they're actually talking about ... not
             # forced"): the thing could not be found, so footage of who it
             # is about stands in, rather than nothing
-            hit = find_footage.any_play(
-                it["about"], secs=it["secs"], work=work, title=title,
-                context=it.get("said") or "",
-                avoid=[{"url": o["url"], "from_s": o["from_s"]}
-                       for o in out])
+            hit, loose = play(it, it["about"]), it["about"]
+            if hit and not verify(hit, it, work, title, loose=loose):
+                hit = None
             if hit:
                 print(f"[cut-in] {it['who']!r}: not found — b-roll of "
                       f"{it['about']!r} instead", flush=True)
@@ -189,16 +323,19 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
             # just don't show anything" — the footage for Ewing, Robinson
             # and Shaq himself never checked, and a judge asked for "a
             # photo or clip of each center"): their checked picture.
-            hit = still(it, work)
+            hit, loose = still(it, work), ""
         print(f"[cut-in] {it['who']!r} @{it['at']}: "
               f"{('cut in' + (' (picture)' if hit.get('still') else '')) if hit else 'no checked footage or picture — not cut in'}",
               flush=True)
         if hit:
             from third_capture.shot_plan import fill_crop
+            cap = LOOSE_S if loose else MAX_CUT_S
             out.append({**it, "mp4": hit["path"], "url": hit["url"],
                         "crop": fill_crop(Path(hit["path"])),
                         "from_s": hit.get("from_s"),
-                        "secs": min(it["secs"], hit.get("secs") or it["secs"])})
+                        **({"loose": loose} if loose else {}),
+                        "secs": min(it["secs"], cap,
+                                    hit.get("secs") or it["secs"])})
     return out
 
 
@@ -255,11 +392,90 @@ def clear_of(words: list[dict], cuts: list[dict]) -> list[dict]:
 
 def off_expr(cuts: list[dict]) -> str:
     """An ffmpeg `enable` suffix that turns our line off while a cut-in
-    is on screen ("" with none): "*not(between(t,a,b))" per cut."""
+    is on screen ("" with none): "*not(between(t,a,b))" per cut. A cut-in
+    measured as clear where the line sits (`line_room`) keeps the line."""
     return "".join(
         f"*not(between(t,{float(c['at']):.2f},"
         f"{float(c['at']) + float(c.get('secs') or 0):.2f}))"
-        for c in cuts or [])
+        for c in cuts or [] if not c.get("line_clear"))
+
+
+# OUR LINE STAYS WHEN THERE IS ROOM FOR IT (2026-12-15: the line was
+# turned off on every cut-in after it was printed over scorebugs, and the
+# judge now holds cuts for "Our on-screen line disappears for the whole
+# B-roll"). Whether the band the line sits in is clear is MEASURED on the
+# cut-in as it will be laid: a scorebug, a chyron or a burned-in caption is
+# sharp and does not move, so its edges are in the same place in every
+# frame; the blur a wide broadcast is laid on, and the game itself, are
+# not.
+EDGE = 28               # grey step (0-255) between neighbours that is an edge
+GRAPHIC_MAX = 0.025     # share of the band that may be edges in every frame
+
+
+def _lay(k: str, w: int, h: int) -> str:
+    """Filter body laying a cut-in over the whole frame: the whole picture
+    across it on a blur of itself. Ends in [`k`]."""
+    return (f"split=2[{k}b][{k}f];"
+            f"[{k}b]scale={w}:{h}:force_original_aspect_ratio=increase,"
+            f"crop={w}:{h},gblur=sigma=24,eq=brightness=-0.03[{k}bd];"
+            f"[{k}f]scale={w}:{h}:force_original_aspect_ratio=decrease"
+            f"[{k}fs];"
+            f"[{k}bd][{k}fs]overlay=(W-w)/2:(H-h)/2,format=yuv420p[{k}]")
+
+
+def band_graphics(item: dict, y: int, band_h: int, w: int, h: int
+                  ) -> float | None:
+    """The share of the band (`band_h` tall from `y` on the `w`x`h`
+    canvas) that holds an edge in the same place in EVERY sampled frame of
+    this cut-in as laid; None when it could not be measured."""
+    import subprocess
+    try:
+        import numpy as np
+        from third_capture.shot_plan import crop_vf
+        secs = float(item.get("secs") or 0)
+        y0 = max(0, int(y) - 20)
+        bh = min(h - y0, int(band_h) + 40)
+        bh -= bh % 2
+        sw, sh = w // 4, max(2, bh // 4)
+        held = None
+        for f in CHECK_AT:
+            raw = subprocess.run(
+                ["ffmpeg", "-v", "error", "-ss", f"{secs * f:.2f}", "-i",
+                 str(item["mp4"]), "-filter_complex",
+                 f"[0:v]{crop_vf(item.get('crop'))}setsar=1,"
+                 f"{_lay('m', w, h)};[m]crop={w}:{bh}:0:{y0},"
+                 f"scale={sw}:{sh},format=gray[o]", "-map", "[o]",
+                 "-frames:v", "1", "-f", "rawvideo", "-"],
+                capture_output=True, timeout=90).stdout
+            if len(raw) != sw * sh:
+                return None
+            g = np.frombuffer(raw, dtype=np.uint8).reshape(sh, sw)
+            g = g.astype(np.int16)
+            e = np.zeros((sh, sw), dtype=bool)
+            e[:, 1:] |= np.abs(np.diff(g, axis=1)) > EDGE
+            e[1:, :] |= np.abs(np.diff(g, axis=0)) > EDGE
+            held = e if held is None else (held & e)
+        return float(held.mean()) if held is not None else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def line_room(cuts: list[dict], y: int, band_h: int, w: int, h: int
+              ) -> list[dict]:
+    """`cuts`, each marked `line_clear` when the band our line sits in is
+    measurably free of graphics while it plays. Unmeasured is not clear:
+    the line steps off, as it did on every cut-in before."""
+    out = []
+    for c in cuts or []:
+        share = band_graphics(c, y, band_h, w, h)
+        ok = share is not None and share <= GRAPHIC_MAX
+        print(f"[cut-in] {c.get('who')!r} @{c.get('at')}: our line "
+              + ("stays (its band is clear)" if ok else
+                 "steps off (" + ("unmeasured" if share is None else
+                                  f"graphics in {share:.0%} of its band")
+                 + ")"), flush=True)
+        out.append({**c, "line_clear": ok})
+    return out
 
 
 def overlay(cur: str, n: int, item: dict, w: int, h: int, out: str) -> str:
@@ -272,11 +488,6 @@ def overlay(cur: str, n: int, item: dict, w: int, h: int, out: str) -> str:
     k = f"ci{out}"
     return (f"[{n}:v]{crop_vf(item.get('crop'))}"
             f"setpts=PTS-STARTPTS+{a:.2f}/TB,setsar=1,"
-            f"split=2[{k}b][{k}f];"
-            f"[{k}b]scale={w}:{h}:force_original_aspect_ratio=increase,"
-            f"crop={w}:{h},gblur=sigma=24,eq=brightness=-0.03[{k}bd];"
-            f"[{k}f]scale={w}:{h}:force_original_aspect_ratio=decrease"
-            f"[{k}fs];"
-            f"[{k}bd][{k}fs]overlay=(W-w)/2:(H-h)/2,format=yuv420p[{k}];"
+            f"{_lay(k, w, h)};"
             f"[{cur}][{k}]overlay=0:0:eof_action=pass:"
             f"enable='between(t,{a:.2f},{b:.2f})'[{out}]")

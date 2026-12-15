@@ -354,6 +354,65 @@ PLAY_LOOK = ("a play in a real game, start to finish (any play: whose it "
              "is, the video's title already says)")
 
 
+#: LOOSE B-ROLL IS STILL THEM (2026-12-15: ten days of holds for "about 7
+#: seconds of unrelated soccer footage cut into a Max Kellerman interview",
+#: "an unrelated college game that shows neither Hart nor Brunson",
+#: "generic Suns highlights", "blurry, letterboxed GTA gameplay"). PLAY_LOOK
+#: asked the judge only "is this a game", so any game passed. The frames
+#: are judged against who it must be, their team and their sport.
+def play_look(who: str, team: str = "", sport: str = "") -> str:
+    """What loose footage of `who` must VISIBLY be, for the frame check."""
+    who = re.sub(r"\s+", " ", str(who or "")).strip()
+    team = re.sub(r"\s+", " ", str(team or "")).strip()
+    sport = re.sub(r"\s+", " ", str(sport or "")).strip()
+    side = f"{who} or {who}'s team ({team})" if team \
+        else f"{who} or {who}'s own team"
+    game = f"a real {sport} game" if sport else "a real game of their sport"
+    return (f"{side} playing in {game}, a play start to finish: the "
+            f"jersey, team colours or the broadcast's scoreboard must show "
+            f"it is them. NOT a different sport, NOT other teams, NOT a "
+            f"different level (college or high school for a pro, or the "
+            f"other way round), NOT a video game")
+
+
+#: Words in a reel's title that say it is another level or not real, when
+#: the request itself does not use them.
+OTHER_LEVEL = re.compile(
+    r"\b(high school|college|ncaa|aau|nba ?2k\d*|2k\d\d|madden|fifa \d\d|"
+    r"ea fc|gta|gameplay|video game|mycareer|my career mode|simulation)\b",
+    re.I)
+
+
+def off_level(title: str, wanted: str = "") -> bool:
+    """The title names a level or a video game the request did not."""
+    w = str(wanted or "").lower()
+    return any(m.group(0).lower() not in w
+               for m in OTHER_LEVEL.finditer(str(title or "")))
+
+
+MIN_HEIGHT = 360           # footage under this many lines is not cut in
+PICTURE_MIN = 0.7          # a picture under this share of its frame is a
+                           # letterboxed repost, the rest black or blur
+
+
+def picture_problem(video: Path) -> str:
+    """Why this video's PICTURE cannot be cut in ("" when it can): too low
+    a resolution, or a small picture padded into its frame (measured,
+    `shot_plan.picture_area`). Never raises."""
+    try:
+        from third_capture import shot_plan
+        w, h, _d = shot_plan._probe_wh_dur(Path(video))
+        if 0 < min(w, h) < MIN_HEIGHT:
+            return f"low resolution ({w}x{h})"
+        pa = shot_plan.picture_area(Path(video))
+        if pa and w > 0 and h > 0 and pa[0] * pa[1] < PICTURE_MIN * w * h:
+            return (f"letterboxed: the picture is {pa[0]}x{pa[1]} of "
+                    f"{w}x{h}")
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
+
+
 def surname(who: str) -> str:
     """The word a highlight reel of `who` is titled with: the last word of
     their name (the first two words of `who`, which may go on with a
@@ -363,22 +422,28 @@ def surname(who: str) -> str:
     return name[-1] if name else ""
 
 
-def any_play(who: str, **kw) -> dict | None:
+def any_play(who: str, *, team: str = "", sport: str = "",
+             **kw) -> dict | None:
     """`find` for ANY game footage of `who`: reels titled with their name,
-    frames judged only on being the game."""
-    return find(who, PLAY_LOOK, titled_with=[surname(who)], **kw)
+    every frame judged on being THEM (or their team) in their sport
+    (`play_look`), never just "a game"."""
+    return find(who, play_look(who, team, sport),
+                titled_with=[surname(who)], loose=(team, sport), **kw)
 
 
 def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
          work: Path | str = ".", title: str = "",
          avoid: list[dict] | None = None, context: str = "",
-         titled_with: list[str] | None = None) -> dict | None:
+         titled_with: list[str] | None = None,
+         loose: tuple | None = None) -> dict | None:
     """A CHECKED cut of footage showing `look` (who it is of: `who`):
     {"path", "url", "title", "from_s"}, or None. Never raises. `avoid`
     are cuts this video already shows ({"url", "from_s"}): never the same
     shot twice (Skattebo's two cut-ins, 2026-10-28, were one play).
     `titled_with`: only reels whose title has every one of these words,
-    searched by name alone (`any_play`)."""
+    searched by name alone (`any_play`). `loose`: (team, sport) of a
+    request for any footage of them, which also refuses a reel titled as
+    another level or a video game, and a phone edit."""
     who = str(who or "").strip()
     look = str(look or "").strip() or who
     if not who:
@@ -388,12 +453,19 @@ def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
     try:
         from funnel import hot_clips
         seen, cands = set(), []
-        qs = ([f"{who} highlights", f"{who} best plays"] if titled_with
+        team, sport = (list(loose or ()) + ["", ""])[:2]
+        qs = (loose_queries(who, team, sport) if titled_with
               else queries(who, look))
         for q in qs:
             for v in hot_clips.youtube(q, days=365 * YEARS, n=CANDIDATES,
                                        max_s=MAX_S):
                 if titled_with and not titled(v.get("title"), titled_with):
+                    continue
+                if loose is not None and off_level(
+                        v.get("title"), f"{who} {team} {sport}"):
+                    print(f"[footage] {who!r}: {str(v.get('title'))[:50]!r}"
+                          " is another level or a video game — not "
+                          "downloaded", flush=True)
                     continue
                 if v["url"] not in seen and not is_talk(v.get("title")):
                     seen.add(v["url"])
@@ -405,6 +477,16 @@ def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
                 continue
             dur = _seconds(video)
             if dur < MIN_VIDEO:
+                continue
+            if loose is not None and portrait(video):
+                # loose b-roll is the broadcast or nothing: a phone edit
+                # carries its own captions ("the inserted clip's own
+                # caption is cut off at both frame edges")
+                continue
+            bad = picture_problem(video)
+            if bad:
+                print(f"[footage] {who!r}: {v['title'][:50]!r} {bad} — "
+                      "not used", flush=True)
                 continue
             frames = []
             for i, f in enumerate(POINTS):
@@ -453,6 +535,19 @@ def find(who: str, look: str = "", *, secs: float = MAX_MOMENT,
         print(f"::warning::[footage] {who!r} failed ({type(e).__name__})",
               flush=True)
     return None
+
+
+def loose_queries(who: str, team: str = "", sport: str = "") -> list[str]:
+    """What is searched for any footage of `who`, their team and sport
+    first: "Josh Hart highlights" alone returned his college reel."""
+    qs = []
+    for q in (f"{who} {team} highlights" if team else "",
+              f"{who} {sport} highlights" if sport else "",
+              f"{who} highlights", f"{who} best plays"):
+        q = re.sub(r"\s+", " ", q).strip()
+        if q and q.lower() not in (x.lower() for x in qs):
+            qs.append(q)
+    return qs
 
 
 def titled(title: str, words: list[str] | None) -> bool:

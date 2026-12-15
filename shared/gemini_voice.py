@@ -98,9 +98,9 @@ def _per_day(body: str) -> bool:
     return bool(re.search(r"PerDay|per_day|RequestsPerDay", body or "", re.I))
 
 
-def _post(model: str, text: str, name: str):
+def _post(model: str, text: str, name: str, note: str | None = None):
     """One request. (pcm bytes, None) or (None, (http code, body))."""
-    body = {"contents": [{"parts": [{"text": NOTE + text}]}],
+    body = {"contents": [{"parts": [{"text": (note or NOTE) + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": name}}}}}
     req = urllib.request.Request(
@@ -143,15 +143,18 @@ def _trim(wav: Path) -> None:
         tmp.unlink(missing_ok=True)       # an untrimmed line is still a line
 
 
-def voice_line(text: str, out: Path) -> tuple[bool, str]:
+def voice_line(text: str, out: Path, *, name: str | None = None,
+               note: str | None = None) -> tuple[bool, str]:
     """Voice ONE line into `out` (24 kHz mono WAV), across the models.
-    (ok, why)."""
-    name = voice()
+    (ok, why). `name` and `note` are another channel's own voice and
+    direction (Baller Bro's take, third_capture/take.py); left out, it is
+    the explainer's."""
+    name = name or voice()
     last = "no model left"
     for model in MODELS:
         waited = 0.0
         while model not in _DEAD:
-            pcm, err = _post(model, text, name)
+            pcm, err = _post(model, text, name, note)
             if pcm and len(pcm) > 4000:
                 _write(pcm, out)
                 _trim(out)
@@ -247,7 +250,8 @@ def _cut(take: Path, a: float, b, out: Path) -> None:
 
 
 def maybe_voice(texts: list[str], outs: list[Path], *, normalize=None,
-                listen: bool = True) -> list[Path] | None:
+                listen: bool = True, name: str | None = None,
+                note: str | None = None) -> list[Path] | None:
     """Voice every line into its `outs` path as ONE TAKE (2026-10-17: per-
     line requests spent both models' free day on the first video — and the
     round-14 voices caaleb liked were one take, read through), cut into
@@ -265,7 +269,7 @@ def maybe_voice(texts: list[str], outs: list[Path], *, normalize=None,
         take = Path(outs[0]).with_name(Path(outs[0]).stem + ".take.wav")
         why = "no take"
         for attempt in range(REDRAWS + 1):
-            ok, why = voice_line(" ".join(texts), take)
+            ok, why = voice_line(" ".join(texts), take, name=name, note=note)
             if not ok:
                 _fail(why)
                 return None

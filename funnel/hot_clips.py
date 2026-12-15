@@ -455,6 +455,18 @@ def _seconds(post: dict) -> float:
     return 0.0
 
 
+def _video(post: dict) -> dict:
+    """{"video": where a Reddit-hosted video's files are}, from the post
+    the listing already holds (`funnel.reddit_video.record`), or {}: the
+    download then needs neither reddit.com nor a guessed file name."""
+    try:
+        from funnel import reddit_video
+        rec = reddit_video.record(post)
+    except Exception:  # noqa: BLE001
+        rec = {}
+    return {"video": rec} if rec else {}
+
+
 def top_videos(sub: str, period: str = "week",
                limit: int = 100) -> list[dict]:
     """Any subreddit's top posts for `period` that link to footage on a
@@ -490,7 +502,7 @@ def top_videos(sub: str, period: str = "week",
                                  + str(p.get("permalink") or ""),
                     "created": float(p.get("created_utc") or 0),
                     "sub": sub,
-                    "seconds": _seconds(p)})
+                    "seconds": _seconds(p), **_video(p)})
     out.sort(key=lambda c: -c["upvotes"])
     return out
 
@@ -708,7 +720,7 @@ def _as_videos(posts: list[dict], sub: str) -> list[dict]:
                     "permalink": "https://www.reddit.com"
                                  + str(p.get("permalink") or ""),
                     "created": float(p.get("created_utc") or 0),
-                    "sub": sub, "seconds": _seconds(p)})
+                    "sub": sub, "seconds": _seconds(p), **_video(p)})
     out.sort(key=lambda c: -c["upvotes"])
     return out
 

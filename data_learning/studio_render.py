@@ -486,31 +486,10 @@ _SPEECHIFY_MODEL_OK = None            # cache the model that actually worked
 _SPEECHIFY_DEAD = False               # set on 429/401 so we stop hammering the API
 
 
-def _speechify_try(text: str, out_wav: Path, key: str, voice: str, model: str):
-    """One request. Returns (True, None) on success or (False, err_detail)."""
-    import base64
-    import urllib.error
-    import urllib.request
-    body = json.dumps({"input": text, "voice_id": voice,
-                       "audio_format": "wav", "model": model}).encode()
-    req = urllib.request.Request(
-        "https://api.speechify.ai/v1/audio/speech", data=body,
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = json.loads(r.read())
-        out_wav.write_bytes(base64.b64decode(data["audio_data"]))
-        return (out_wav.exists() and out_wav.stat().st_size > 1000), None
-    except urllib.error.HTTPError as he:
-        detail = ""
-        try:
-            detail = he.read().decode()[:220]
-        except Exception:  # noqa: BLE001
-            pass
-        return False, f"HTTP {he.code}: {detail}"
-    except Exception as e:  # noqa: BLE001
-        return False, str(e)[:180]
+# One Speechify request lives in shared/ (Baller Bro's take voices with it
+# too, and channels never import each other); the name stays here so this
+# module's model fallback and its tests call the same function.
+from shared.speechify_voice import try_once as _speechify_try  # noqa: E402
 
 
 #: Which engine voiced the last narration, and why a preferred one was not

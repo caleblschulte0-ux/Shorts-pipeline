@@ -58,6 +58,8 @@ class AThingNotFoundFallsBackToWhoItIsAbout(unittest.TestCase):
         with mock.patch("funnel.find_footage.find", return_value=None), \
                 mock.patch("funnel.find_footage.any_play",
                            return_value=hit) as ap, \
+                mock.patch("third_capture.cut_in.verify",
+                           return_value=True), \
                 mock.patch("third_capture.cut_in.still",
                            return_value=None), \
                 mock.patch("third_capture.shot_plan.fill_crop",

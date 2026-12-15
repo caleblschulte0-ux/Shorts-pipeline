@@ -237,8 +237,7 @@ def someone_elses_edit(ledger: dict | None) -> str:
     were said (`clip_edit.own_captions`), on the first cut, before any
     repair turned our captions off. Refused for good."""
     if (ledger or {}).get("own_captions"):
-        return ("someone else's edit: the footage already carries burned-in "
-                "captions of what is said")
+        return ss.THEIR_EDIT
     return ""
 
 
@@ -302,6 +301,15 @@ def repair_notes(v: dict, meta: dict) -> str:
              f"Verdict: {v.get('one_line') or ''}"]
     lines += [f"Problem: {p}" for p in (v.get("problems") or [])[:5]]
     lines += [f"Fix: {f}" for f in (v.get("fixes") or [])[:5]]
+    said = ss.ending_notes("\n".join(lines[2:]))
+    if said:
+        # the judge's most common sports note, and the one a repair kept
+        # answering with the same last second
+        lines.append(
+            f"THE ENDING WAS REFUSED. The last cut ended at "
+            f"{cut.get('end')}s of the source; do not end there again. "
+            "End on the line or the reaction the judge names, said in "
+            "full, a beat after it, and keep nothing after it:\n" + said)
     return "\n".join(lines)
 
 
@@ -453,6 +461,10 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
+    # the registry's take.state "sample" is made on a dry run only
+    from third_capture import take
+    take.set_run(publishing=not a.dry_run)
+
     want = a.count if a.count is not None else \
         reg.target_mix(CHANNEL).get(FORMAT, 0)
     report = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
@@ -538,7 +550,10 @@ def main() -> int:
         if not info:
             row["skipped"] = "download failed"
             continue
-        short = ss.unfit(info) or ss.too_short(info) or ss.not_english(info)
+        # everything the footage itself rules out, before the author and
+        # the render are spent on it
+        short = (ss.unfit(info) or ss.too_short(info)
+                 or ss.not_english(info) or ss.their_edit(info))
         if short:
             row["skipped"] = short
             continue

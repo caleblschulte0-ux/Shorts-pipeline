@@ -31,6 +31,14 @@ SPEECH_Y = 1210              # centre of the word-pop speech captions
 # (a repost's burned-in title, a show's subtitles): the top of the frame,
 # under the status bar (clip_edit.line_spot)
 TOP_Y = 230
+# ...and a second place in the upper third, under a broadcast's top score
+# strip or a repost's title bar when those take TOP_Y too
+UPPER_Y = 440
+#: The only places the line may go, in the order they are preferred. The
+#: bottom third is the look; the line leaves it only when a collision with
+#: the footage's own text, graphics or a face is MEASURED there
+#: (clip_edit.line_spot).
+ZONES = (("bottom", LINE_Y), ("top", TOP_Y), ("upper", UPPER_Y))
 SIZE = 64
 MAX_W = CANVAS_W - 2 * 70
 STROKE = 7

@@ -133,9 +133,35 @@ anything sexual. Prefer footage that is NOT a league's TV broadcast
 league broadcasts get claimed; take a broadcast only when the human
 moment is the whole point.
 
+WHAT PASSES OUR OWN JUDGE (2026-12-15: about one cut in five reached
+the bar, and the tries that never could went to the same few kinds of
+post). Every pick gets a `shape`:
+ "callout": a household-name star or coach saying something candid,
+   spicy or funny ABOUT ANOTHER NAMED STAR, on TV, a podcast or a mic.
+   Our two biggest videos (26k and 21k views) are this. Rank these first.
+ "moment": something that HAPPENS on camera with a visible human
+   reaction: trash talk, a scuffle, a mic'd-up exchange, a fan, a bench
+   or a sideline going off, tears, a celebration. Rank these with the
+   callouts.
+ "story": a moment that points at something bigger we can show after it.
+ "talk": any other talking: a podium, a postgame answer, a podcast take.
+   These go LAST, and only when the line itself would make a stranger
+   stop. A PREDICTION, a ranking, a power list, an analyst's opinion of a
+   game to come, or an insider reading a report is not a moment: the
+   judge held those as "a podcast-style talking-head prediction with no
+   real moment". Leave those out.
+Leave out too what can never be cut: a post that is plainly ANOTHER
+CREATOR'S FINISHED EDIT (a title or a link that names an edit page, a
+meme page, a TikTok or Instagram repost account, "edit by", a mashup, a
+compilation, a hype video, a mixtape: their captions are burned into the
+picture and ours cannot go on top), and a silent post (a GIF, a
+no-sound replay, a photo slideshow).
+
 Return STRICT JSON:
-{"picks": [{"i": int, "who": str, "why": str, "story": str, "kind": str}, ...]}
+{"picks": [{"i": int, "who": str, "why": str, "story": str, "kind": str,
+            "shape": str}, ...]}
 `kind` is one of: KIND_LIST.
+`shape` is one of: SHAPE_LIST.
 `who` is the main person's name as fans search it (the athlete, coach
 or team when no one person carries it), from the post title only.
 `why` is one short sentence: what a stranger sees that makes them stay.
@@ -152,8 +178,22 @@ seconds with the build-up and the reaction: an interview answer, a mic'd
 up exchange, a podcast bit, a fan's whole encounter. A post that is only
 the five seconds of the play itself is too short; skip it.
 
-Best first. At most N picks, at most 4 from one subreddit."""
-PICK_SYSTEM = PICK_SYSTEM.replace("KIND_LIST", ", ".join(sports_flops.KINDS))
+Best first. RETURN N PICKS WHEN N POSTS COULD BE CUT (2026-12-09: asked
+for thirty, the picker returned eleven of 192 posts, the judge passed
+one and the day ended four videos short). The skips above are the only
+filter; everything else is RANKED, not left out. A pick you are less
+sure of goes lower in the list, it is not dropped: the run tries them
+in order and stops when the day is full. At most PER_SUB from one
+subreddit unless the caps below say otherwise."""
+#: What a pick is, by how it does with the judge and the viewers; the
+#: order a run tries its picks in (`by_shape`). A name the brain returns
+#: that is not here sorts with "story", never first.
+SHAPES = ("callout", "moment", "story", "talk")
+SHAPE_RANK = {"callout": 0, "moment": 0, "story": 1, "talk": 2}
+PICK_SYSTEM = (PICK_SYSTEM
+               .replace("KIND_LIST", ", ".join(sports_flops.KINDS))
+               .replace("SHAPE_LIST", ", ".join(SHAPES))
+               .replace("PER_SUB", str(PER_SUB)))
 
 SPORTS_BRIEF = (
     "This is a SPORTS clip for the Baller Bro channel, not a Twitch clip. "
@@ -164,7 +204,14 @@ SPORTS_BRIEF = (
     "(not the score), honest. Hashtags lead with the athlete and team "
     "names and the league, and end with 'sports' (never streamerclips). "
     "A clip that is only a play with no person reacting gets "
-    "complete=false. The cut OPENS on the moment or the line that sets it "
+    "complete=false. EVERY cut gets its HIT (the judge, of 47 cuts in ten "
+    "days: 'there are no zooms or sound hits on the reaction'): in `moves`, "
+    "one 'whoa' on the exact second the key line lands (the call-out, the "
+    "threat, the punchline, the name he drops) or the room reacts to it, "
+    "and a 'zoom' on a second line or reaction when there is one. Only a "
+    "sad or tender clip goes without the whoa; it still gets one 'zoom' on "
+    "its emotional line. Time each from the transcript, on the word. "
+    "The cut OPENS on the moment or the line that sets it "
     "up, with the person clear in the shot: never on a wide shot, a walk "
     "up a tunnel or a crowd before anything happens (the judge blocked "
     "'opens on a distant walk-away' and 'a static wide shot where he is "
@@ -219,7 +266,14 @@ BROLL_SYSTEM = (
     "family; when it cannot be found, footage of who it is about stands in (about). Their OWN plays count when they talk about "
     "them. Return STRICT JSON "
     "{\"broll\": [{\"who\": str, \"look\": str, \"at\": number, "
-    "\"said\": str, \"game\": bool, \"about\": str}]}: who = who or what it is, as a "
+    "\"said\": str, \"game\": bool, \"about\": str, \"team\": str, "
+    "\"sport\": str}], \"sport\": str, \"team\": str}: the top-level "
+    "sport and team are those of the person the clip is about (\"basketball\", "
+    "\"New York Knicks\"; \"\" when they play for none, as a host or a "
+    "reporter does); each cut-in's team and sport are those of who it "
+    "shows, at the level they are talked about (college, pro), so footage "
+    "of another sport, team or level is never taken for them; "
+    "who = who or what it is, as a "
     "search finds them (a player, a team, the show's or channel's name, "
     "the commentator); look = what the footage must SHOW, in search words "
     "(\"Cam Skattebo lowers helmet run Giants\", \"Turkish basketball "
@@ -395,7 +449,13 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
         edit["broll"] = keep
     if shows and not edit.get("show"):
         edit["show"] = shows
-    extra = [r for r in fill(c, said, edit.get("broll") or [], lo, hi)
+    try:
+        sport, team = (cut_in._text(ans.get("sport"), 40),
+                       cut_in._text(ans.get("team"), 60))
+    except Exception:  # noqa: BLE001
+        sport, team = "", ""
+    extra = [r for r in fill(c, said, edit.get("broll") or [], lo, hi,
+                             sport=sport, team=team)
              if r.get("filler")]
     if extra:
         edit["fill"] = extra      # cut in with `broll` by clip_edit
@@ -403,7 +463,7 @@ def broll(c: dict, words: list[dict], dur: float, edit: dict,
 
 
 def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
-         hi: float) -> list[dict]:
+         hi: float, sport: str = "", team: str = "") -> list[dict]:
     """MORE PRONE TO B-ROLL (operator, 2026-12-08: "we need to be more
     prone to showing clips, even if it's more B-roll than what they're
     actually talking about. Just something to like make it so we're not
@@ -411,7 +471,10 @@ def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
     forced"). A talking cut with a stretch of about FILL_EVERY seconds and
     nothing cut in gets footage of the person it is about in that stretch,
     on a word, when a game reel of them is found: never over a cut-in,
-    never a picture, and a stretch with nothing found just plays."""
+    never a picture, and a stretch with nothing found just plays. `sport`
+    and `team` are theirs, as the brain named them: the footage is checked
+    against both (`cut_in.verify`), so it is them or their team in their
+    sport, or the stretch just plays."""
     from third_capture import cut_in
     who = str(c.get("who") or "").strip()
     if not who or not said:
@@ -431,7 +494,9 @@ def fill(c: dict, said: list[dict], keep: list[dict], lo: float,
             if w is not None and len(out) < cut_in.MAX_CUTS:
                 at = round(float(w["s"]), 2)
                 out.append({"who": who, "look": PLAY_LOOK_REF(), "at": at,
-                            "said": str(w["w"]).strip(), "filler": True})
+                            "said": str(w["w"]).strip(), "filler": True,
+                            **({"sport": sport} if sport else {}),
+                            **({"team": team} if team else {})})
                 marks.append(at)
         t = nxt
     added = len(out) - len(keep)
@@ -626,6 +691,13 @@ def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
 #: flopped on 12-02 was one of them.
 WEAK_SHARE = 0.4
 WEAK_PER_SUB = 1
+#: ...and one at or near the best gets STRONG_PER_SUB (2026-12-15: the
+#: cap holds for the whole RUN, so r/nfl and r/nba, medians ~1,100 over 24
+#: and 41 posts, got four tries each a run, the same as a league never
+#: judged, while a run needs ~5 tries a slot at the judge's pass rate).
+STRONG_SHARE = 0.8
+STRONG_MIN_N = 10
+STRONG_PER_SUB = 8
 
 
 def _judged(path: Path = ANALYTICS) -> list[dict]:
@@ -647,6 +719,8 @@ def sub_caps(path: Path = ANALYTICS,
         return {}
     best = rows[0][0]
     caps = {s: WEAK_PER_SUB for m, n, s in rows if m < WEAK_SHARE * best}
+    caps.update({s: STRONG_PER_SUB for m, n, s in rows
+                 if m >= STRONG_SHARE * best and n >= STRONG_MIN_N})
     # a league that keeps flopping is not picked at all (operator,
     # 2026-12-03, of hockey: "no one really gives a fuck")
     caps.update({s: 0 for s in sports_flops.dropped_subs(rows)})
@@ -705,6 +779,13 @@ def in_scope(pool: list[dict]) -> list[dict]:
         # and refused one by one while the post said its length all along)
         secs = float(c.get("seconds") or 0)
         why = why or (sports_scope.too_short(secs) if secs else "")
+        # ...and one over the ceiling is never downloaded (it came back
+        # as "download failed", twice, before it was dropped)
+        if not why and secs > MAX_SOURCE_S:
+            why = (f"too long: the post runs {secs:.0f}s "
+                   f"(> {MAX_SOURCE_S}s)")
+        if not why and (c.get("video") or {}).get("has_audio") is False:
+            why = "no sound: the post says its video has no audio"
         if why:
             print(f"[sports] out of scope: r/{c.get('sub')} "
                   f"{str(c.get('post_title'))[:60]!r}: {why}", flush=True)
@@ -734,46 +815,92 @@ def who_in(c: dict) -> str:
     return m.group(1).strip() if m else ""
 
 
+def by_shape(picks: list[dict]) -> list[dict]:
+    """The picks in the order a run tries them: callouts and moments
+    first, plain talk last, the brain's own order inside each (a lean,
+    never a ban: a "talk" pick is still tried when the rest are spent)."""
+    return sorted(picks, key=lambda c: SHAPE_RANK.get(c.get("shape"), 1))
+
+
+def caps_brief(caps: dict[str, int]) -> str:
+    """The run's per-subreddit caps, said to the picker (it was told "at
+    most 4" whatever the caps were, so its picks past a cap of 1 or 0
+    were thrown away and its strongest leagues stopped at 4)."""
+    if not caps:
+        return ""
+    return ("\n\nPICKS PER SUBREDDIT THIS RUN (from our own numbers): "
+            + ", ".join(f"r/{s} at most {k}" for s, k in sorted(caps.items()))
+            + f"; every other subreddit at most {PER_SUB}.")
+
+
+#: How many times the picker is asked again, in one pick, for the posts
+#: it left out, when it returned fewer than were asked for.
+TOP_UPS = 1
+MORE = ("\n\nSECOND PASS: the best of this week's posts are already "
+        "picked; these are the ones left. The run still needs more tries, "
+        "so rank the best of THESE by the same rules. The hard skips "
+        "still hold; nothing else is a reason to return fewer than N.")
+
+
 def pick(pool: list[dict], n: int) -> list[dict]:
     pool = in_scope(pool)
-    lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['platform']} "
-             f"{c['post_title']}" for i, c in enumerate(pool)]
     no_kinds, no_subs = dropped()
     for k, why in no_kinds.items():
         print(f"[sports] dropped kind {k}: {why}", flush=True)
     for s_, why in no_subs.items():
         print(f"[sports] dropped r/{s_}: {why}", flush=True)
-    system = (PICK_SYSTEM + sports_flops.brief(no_kinds, no_subs)
-              + track_record())
-    got = _brain(f"N = {n}\n\n" + "\n".join(lines), system) or {}
-    out, per = [], {}
     caps = sub_caps()
-    for p in got.get("picks") or []:
-        try:
-            c = dict(pool[int(p["i"])])
-        except (KeyError, ValueError, IndexError, TypeError):
-            continue
-        if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
-                any(o["url"] == c["url"] for o in out):
-            continue
-        kind = str(p.get("kind") or "").strip()
-        if kind in no_kinds:
-            print(f"[sports] refused {c['post_title'][:60]!r}: a {kind}, "
-                  f"and those keep flopping ({no_kinds[kind]})", flush=True)
-            continue
-        c["kind"] = kind
-        per[c["sub"]] = per.get(c["sub"], 0) + 1
-        c["who"] = str(p.get("who") or "").strip() or who_in(c)
-        c["why"] = str(p.get("why") or "").strip()
-        c["story"] = str(p.get("story") or "").strip()
-        out.append(c)
+    system = (PICK_SYSTEM + sports_flops.brief(no_kinds, no_subs)
+              + caps_brief(caps) + track_record())
+    out, per = [], {}
+    left = list(pool)
+    for round_ in range(TOP_UPS + 1):
+        left = [c for c in left
+                if per.get(c["sub"], 0) < caps.get(c["sub"], PER_SUB)
+                and not any(o["url"] == c["url"] for o in out)]
+        want = n - len(out)
+        if want <= 0 or not left:
+            break
+        lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['platform']} "
+                 f"{c['post_title']}" for i, c in enumerate(left)]
+        got = _brain(f"N = {want}\n\n" + "\n".join(lines),
+                     system + (MORE if round_ else "")) or {}
+        before = len(out)
+        for p in got.get("picks") or []:
+            try:
+                c = dict(left[int(p["i"])])
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
+                    any(o["url"] == c["url"] for o in out):
+                continue
+            kind = str(p.get("kind") or "").strip()
+            if kind in no_kinds:
+                print(f"[sports] refused {c['post_title'][:60]!r}: a "
+                      f"{kind}, and those keep flopping ({no_kinds[kind]})",
+                      flush=True)
+                continue
+            c["kind"] = kind
+            shape = str(p.get("shape") or "").strip().lower()
+            c["shape"] = shape if shape in SHAPE_RANK else ""
+            per[c["sub"]] = per.get(c["sub"], 0) + 1
+            c["who"] = str(p.get("who") or "").strip() or who_in(c)
+            c["why"] = str(p.get("why") or "").strip()
+            c["story"] = str(p.get("story") or "").strip()
+            out.append(c)
+        if len(out) == before:
+            break               # no brain, or nothing more it would cut
+        if len(out) < n:
+            print(f"[sports] the picker returned {len(out)} of {n} asked",
+                  flush=True)
     if not out:
         # no brain answered: the most upvoted, spread across subs
         for c in sorted(pool, key=lambda c: -c["upvotes"]):
             if per.get(c["sub"], 0) < min(1, caps.get(c["sub"], 1)):
                 per[c["sub"]] = 1
                 out.append({**c, "who": who_in(c), "why": "most upvoted"})
-    return out[: n * 2]         # spares for downloads that fail
+        return out[: n * 2]
+    return by_shape(out)[: n * 2]         # spares for downloads that fail
 
 
 def found(query: str, who: str, n: int) -> list[dict]:
@@ -810,28 +937,119 @@ def found(query: str, who: str, n: int) -> list[dict]:
                                        max_s=MAX_SOURCE_S)]
 
 
+def _sound_and_picture(path: Path) -> bool:
+    """ffprobe reads a picture AND a sound stream from `path`."""
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "quiet", "-show_entries", "stream=codec_type",
+             "-of", "csv=p=0", str(path)], text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return False
+    kinds = set(out.split())
+    return {"video", "audio"} <= kinds
+
+
+def _saved_anyway(url: str, work: Path, title: str) -> dict | None:
+    """The file yt-dlp DID save before `clip_edit.download` raised on the
+    line of meta beside it (an X post whose title or uploader breaks the
+    five tab-separated fields is a ValueError with the mp4 on disk), when
+    it holds picture and sound and is clip length."""
+    import hashlib
+    raw = work / f"raw_{hashlib.sha1(url.encode()).hexdigest()[:10]}.mp4"
+    if not raw.exists() or not _sound_and_picture(raw):
+        return None
+    secs = _dur(raw)
+    if not 0 < secs <= MAX_SOURCE_S:
+        return None
+    return {"path": raw, "title": title, "duration": secs, "url": url}
+
+
+def _reddit_direct(c: dict, work: Path, look_up: bool) -> dict | None:
+    """A Reddit-hosted video straight from v.redd.it, from the post's own
+    record (kept at discovery; asked for by permalink when `look_up`)."""
+    rec = c.get("video") if isinstance(c.get("video"), dict) else {}
+    media = c.get("media", "")
+    if look_up and not rec:
+        rec = reddit_video.lookup(c.get("permalink") or c.get("url") or "")
+        if not rec:
+            return None
+    if not (rec or reddit_video.video_id(media)):
+        return None
+    stem = re.sub(r"\W+", "", media or rec.get("fallback") or
+                  rec.get("hls") or "")[-16:]
+    return reddit_video.fetch(media, work / f"rv_{stem}.mp4", rec=rec,
+                              title=c["post_title"], max_s=MAX_SOURCE_S,
+                              want_audio=True)
+
+
 def fetch(c: dict, work: Path) -> dict | None:
+    """The post's video, or None. DOWNLOADS THAT NEED NOBODY'S LEAVE
+    (2026-12-15: "yt-dlp refused https://www.reddit.com/r/..." on most
+    Reddit posts, on every Streamable and X post, 35 posts in the refused
+    ledger for "download failed" alone): a Reddit video is read from
+    v.redd.it by the addresses its own post gives, a Streamable from
+    Streamable's public API, and yt-dlp is one route among them. Every
+    direct route keeps a file only with picture AND sound."""
     if c.get("sub") == "youtube":
         # yt-dlp is refused from GitHub's runners; the converters are not
         from funnel import find_footage
         stem = re.sub(r"\W+", "", c["url"])[-12:]
         p = find_footage.download(c["url"], work / f"yt_{stem}.mp4")
         return {"path": str(p), "title": c["post_title"]} if p else None
+    media = c.get("media", "")
+    if isinstance(c.get("video"), dict) and c["video"]:
+        # the post said where its files are: no reddit.com, no guessing
+        got = _reddit_direct(c, work, look_up=False)
+        if got:
+            return got
     try:
         return clip_edit.download(c["url"], work, max_s=MAX_SOURCE_S)
     except Exception as e:  # noqa: BLE001
         print(f"[sports] yt-dlp refused {c['url']} ({type(e).__name__})",
               flush=True)
-    if "streamable.com" in c.get("media", ""):
-        from funnel import find_footage
-        stem = re.sub(r"\W+", "", c["media"])[-12:]
-        p = find_footage.download(c["media"], work / f"st_{stem}.mp4")
+    got = _saved_anyway(c["url"], work, c["post_title"])
+    if got:
+        return got
+    if "streamable.com" in media:
+        from funnel import find_footage, streamable
+        stem = re.sub(r"\W+", "", media)[-12:]
+        got = streamable.fetch(media, work / f"sa_{stem}.mp4",
+                               title=c["post_title"], max_s=MAX_SOURCE_S)
+        if got:
+            return got
+        p = find_footage.download(media, work / f"st_{stem}.mp4")
         return {"path": str(p), "title": c["post_title"]} if p else None
-    if reddit_video.video_id(c.get("media", "")):
-        stem = re.sub(r"\W+", "", c["media"])[-16:]
-        return reddit_video.fetch(c["media"], work / f"rv_{stem}.mp4",
-                                  title=c["post_title"], max_s=MAX_SOURCE_S)
+    if c.get("video"):
+        return None             # its own record was tried first, above
+    if reddit_video.video_id(media):
+        got = _reddit_direct(c, work, look_up=False)    # guessed names
+        if got:
+            return got
+    if reddit_video.video_id(media) or "reddit.com/r/" in str(c.get("url")):
+        # ask for the post's own record by its permalink
+        return _reddit_direct(c, work, look_up=True)
     return None
+
+
+THEIR_EDIT = ("someone else's edit: the footage already carries burned-in "
+              "captions of what is said")
+
+
+def their_edit(info: dict) -> str:
+    """Why a downloaded post is another creator's finished edit, or ''.
+    BEFORE the author and the render, not after (2026-12-15: 62 posts in
+    the refused ledger for this one reason, each found only once the post
+    had been authored, cut, b-rolled and rendered: minutes of a slot each,
+    the largest single way a try was lost). The same reading the render
+    did (`clip_edit.own_captions`: the frames show the words while they
+    are said), on the downloaded post, with the transcript the language
+    check already made."""
+    raw = Path(info["path"])
+    try:
+        words = clip_edit.transcribe_words(raw)
+        return THEIR_EDIT if clip_edit.own_captions(raw, words) else ""
+    except Exception:  # noqa: BLE001 — unread: the render reads it again
+        return ""
 
 
 def too_short(info: dict) -> str:
@@ -993,6 +1211,11 @@ post's title, and what plays AFTER the clip (the montage, or nothing).
 Pick the FIRST and LAST sentence to keep:
 - FIRST opens a thought a stranger can follow: the question, the setup,
   the start of what they are saying. Never mid-sentence, never mid-story.
+  Never a throat-clear, a greeting, a thank-you or a pleasantry ("Well,
+  you know", "I have so much respect for"): when the thought opens with
+  one, FIRST is the next sentence a stranger can follow, so the first two
+  seconds already say something. A long preamble before the line the clip
+  exists for is left out when the line stands without it.
 - LAST closes a thought: the line that lands (the payoff, the emotional
   line, the joke, the answer) and its reaction. NEVER a sentence that
   begins a new story, tangent or name that the clip then does not finish.
@@ -1005,14 +1228,60 @@ Pick the FIRST and LAST sentence to keep:
   start partway through it, never skip its middle. When it only fits in
   more than CAP seconds, set "whole": true and it may run to WHOLE
   seconds; never cut a list down to its last items.
-Return ONLY JSON: {"first": <int>, "last": <int>, "whole": <bool>,
-"why": "<one line>"}"""
+- Name the PAYOFF: the one sentence the whole clip exists for (the
+  quote in the title, the punchline, the answer, the line people will
+  repeat). The clip ENDS ON IT: LAST is the payoff, or at most one short
+  line of reaction straight after it (the laugh, "that's it", the room).
+  Never explanation, a reporter's next question, a wrap-up or a new
+  topic after it (the judge, over and over: "the ending runs past the
+  punchline into a reporter question", "about 25s of ordinary teammate
+  praise after the payoff dilutes it", "end on 'I mean that
+  respectfully' and trim the trailing 'go'"). LAST is always a FINISHED
+  sentence: never one that stops on "but", "and", "because" or a comma.
+- "hold" is how many seconds to stay on them after LAST, 0.5 to 2.5:
+  longer only when there is a real reaction to see or hear (a laugh, a
+  stunned room), short when they simply stop talking.
+- When THE JUDGE ON THE LAST CUT is given, that cut was refused: where it
+  says how the clip should end, end it there.
+Return ONLY JSON: {"first": <int>, "last": <int>, "payoff": <int>,
+"hold": <number>, "whole": <bool>, "why": "<one line>"}"""
+
+# the beat after the line that lands, when the brain names none
+END_HOLD_S = 0.6
+HOLD_MAX_S = 2.5
+# how much may still be said after the payoff line: its reaction, not
+# another thought
+AFTER_PAYOFF_S = 4.0
+# how far an end may move later to finish the sentence it is in
+FINISH_S = 5.0
+# wordless footage a talking cut keeps after its last word or its last hit
+TAIL_MAX_S = 3.0
+# a cut with fewer words than this is not someone talking: its payoff is
+# in the picture, and words cannot say where it ends
+TALK_WORDS = 8
+_ENDING = re.compile(
+    r"\bend(s|ed|ing)?\b|\btrail|\btail\b|mid-?\s?sentence|after the peak"
+    r"|\bpayoff\b|cut(s)? off|fizzle|fade(s)? out", re.I)
 
 
-def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
+def ending_notes(notes: str) -> str:
+    """The lines of a refused cut's verdict that are about how it ENDS."""
+    return "\n".join(x.strip() for x in str(notes or "").splitlines()
+                     if x.strip().startswith(("Problem:", "Fix:", "Verdict:"))
+                     and _ENDING.search(x))
+
+
+def whole_thought(c: dict, edit: dict, words: list[dict], dur: float,
+                  notes: str = "") -> dict:
     """The cut STARTS and ENDS on a whole thought, read by the brain from
     the transcript; the author's window and trim_front only cut by seconds.
-    No brain or an answer that breaks the cap: the cut stays as it was."""
+    No brain or an answer that breaks the cap: the cut stays as it was.
+
+    The brain names the PAYOFF line and the cut ends on it: what it keeps
+    after the payoff is held to AFTER_PAYOFF_S in code. `notes` is a
+    refused cut's verdict; what the judge said of the ending reaches the
+    brain that decides the ending (it used to reach only the author, whose
+    end this pass then overwrote from the transcript alone)."""
     sents = sentences(words)
     if len(sents) < 2:
         return edit
@@ -1026,7 +1295,10 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
             f"CAP: {cap:.0f} seconds\nWHOLE: {big:.0f} seconds\n"
             f"THE AUTHOR'S WINDOW: "
             f"{float(cut.get('start') or 0):.1f}-"
-            f"{float(cut.get('end') or dur):.1f}s\n\n"
+            f"{float(cut.get('end') or dur):.1f}s\n"
+            + (f"THE JUDGE ON THE LAST CUT (refused):\n{said}\n"
+               if (said := ending_notes(notes)) else "")
+            + "\n"
             + "\n".join(f"[{i}] [{x['s']:.1f}-{x['e']:.1f}] {x['text']}"
                         for i, x in enumerate(sents)))
     got, a, b = {}, -1, -1
@@ -1053,9 +1325,30 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
     lo = max(0.0, sents[a]["s"] - 0.25)
     if a:
         lo = max(lo, sents[a - 1]["e"])
-    hi = min(dur, sents[b]["e"] + 0.6)
+    # NOTHING FLAT AFTER THE PEAK: the cut ends on the payoff the brain
+    # named, with at most a line of reaction after it
+    try:
+        pay = min(b, max(a, int(got.get("payoff"))))
+    except (TypeError, ValueError):
+        pay = b
+    floor = float(sports_scope.policy().get("min_cut_s") or 0)
+    if sents[b]["e"] - sents[pay]["e"] > AFTER_PAYOFF_S:
+        keep = max(j for j in range(pay, b + 1)
+                   if sents[j]["e"] - sents[pay]["e"] <= AFTER_PAYOFF_S)
+        if sents[keep]["e"] + END_HOLD_S - lo >= floor:
+            print(f"[cut] {sents[b]['e'] - sents[pay]['e']:.1f}s ran on "
+                  f"after the payoff \"{sents[pay]['text'][-40:]}\" — "
+                  f"the cut ends at [{keep}]", flush=True)
+            b = keep
+    try:
+        hold = min(HOLD_MAX_S, max(0.5, float(got.get("hold"))))
+    except (TypeError, ValueError):
+        hold = END_HOLD_S
+    hi = min(dur, sents[b]["e"] + hold)
     if b + 1 < len(sents):
-        hi = min(hi, sents[b + 1]["s"])
+        # short of the next line, so the render does not hear someone
+        # "still talking" at the end and carry the cut into it
+        hi = min(hi, max(sents[b]["e"] + 0.05, sents[b + 1]["s"] - 0.3))
     edit["cut"] = {"start": round(lo, 2), "end": round(hi, 2)}
     print(f"[cut] whole thought {lo:.1f}-{hi:.1f}s: \"{sents[a]['text'][:40]}"
           f"\" ... \"{sents[b]['text'][-50:]}\" ({got.get('why', '')})",
@@ -1106,6 +1399,91 @@ def hold_length(edit: dict, words: list[dict], dur: float,
     print(f"[cut] too short ({float(cut.get('end') or dur) - float(cut.get('start') or 0):.1f}s)"
           f" — widened to {lo:.1f}-{hi:.1f}s", flush=True)
     edit["cut"] = {"start": round(lo, 2), "end": round(hi, 2)}
+    return edit
+
+
+def _closes(ws: list[dict], i: int) -> bool:
+    """Word `i` is somewhere a line can land: it carries . ? ! or it is
+    followed by a pause (or the end of the source) and is not a word a
+    sentence cannot end on."""
+    if clip_edit.ends_sentence(ws[i]):
+        return True
+    if clip_edit.dangles(ws[i]):
+        return False
+    return i + 1 >= len(ws) or \
+        float(ws[i + 1]["s"]) - float(ws[i]["e"]) >= PAUSE_S
+
+
+def land_ending(edit: dict, words: list[dict], dur: float,
+                min_s: float | None = None) -> dict:
+    """The cut ENDS ON ITS PAYOFF, whoever chose the end (2026-12-15: the
+    judge's `payoff` averaged 1.0 of 3 over 264 sports cuts, its notes
+    "ends on 'It's frustrating, but' instead of landing the quote", "ends
+    mid-sentence on 'YOU KNOW WHAT'", "it ends on about 5s of security
+    standing on an empty court"). The whole-thought pass ends on a
+    sentence only when a brain answers within its cap; the author's
+    window, `hold_length`'s widening and a card's edge all end a cut by
+    the second. So, last of all and in code:
+
+    - an end inside a sentence, or on a word a line cannot land on ("but",
+      a comma), moves LATER to the end of that sentence when it comes
+      within FINISH_S (never past a broadcast card or the length a clip
+      may run), else BACK to the last sentence that finished;
+    - a talking cut that runs on with nobody speaking keeps TAIL_MAX_S
+      after its last word or its last hit, no more;
+    - the beat after the last line is END_HOLD_S, never the start of the
+      next one.
+    It never leaves a cut shorter than the registry's `min_cut_s`."""
+    floor = float(sports_scope.policy().get("min_cut_s") or 0) \
+        if min_s is None else float(min_s)
+    cut = edit.get("cut") or {"start": 0.0, "end": dur}
+    lo = float(cut.get("start") or 0.0)
+    hi = float(cut.get("end") or dur)
+    ws = sorted((w for w in words or []
+                 if float(w.get("e", 0)) > float(w.get("s", 0))),
+                key=lambda w: w["s"])
+    inside = [i for i, w in enumerate(ws)
+              if w["s"] < hi - 0.05 and w["e"] > lo]
+    if not inside:
+        return edit
+    cap = min(dur, float(edit.get("card_at") or dur))
+    longest = (FRONT_MAX_S + FINISH_S) if edit.get("outro") else WHOLE_MAX_S
+
+    def after(i: int) -> float:
+        e = ws[i]["e"] + END_HOLD_S
+        if i + 1 < len(ws):
+            e = min(e, max(ws[i]["e"] + 0.05, ws[i + 1]["s"] - 0.3))
+        return min(cap, e)
+
+    k, new = inside[-1], hi
+    if ws[k]["e"] > hi + 0.05 or not _closes(ws, k):
+        fwd = next((i for i in range(k, len(ws))
+                    if _closes(ws, i) or ws[i]["e"] > hi + FINISH_S), None)
+        if fwd is not None and (ws[fwd]["e"] > hi + FINISH_S
+                                or ws[fwd]["e"] + 0.05 > cap
+                                or after(fwd) - lo > longest):
+            fwd = None
+        back = next((i for i in range(k - 1, inside[0] - 1, -1)
+                     if _closes(ws, i) and after(i) - lo >= floor), None)
+        to = fwd if fwd is not None else back
+        if to is None:
+            print(f"[cut] ends mid-sentence on \"{ws[k]['w']}\" and no "
+                  f"sentence ends near it — left at {hi:.1f}s", flush=True)
+        else:
+            new, k = after(to), to
+            print(f"[cut] ended mid-sentence at {hi:.1f}s — now "
+                  f"{new:.1f}s, on \"{ws[to]['w']}\"", flush=True)
+    hits = [float(m.get("at") or 0) for m in edit.get("moves") or []
+            if isinstance(m, dict)]
+    last = max([ws[k]["e"]] + [t for t in hits if lo <= t <= new])
+    if len(inside) >= TALK_WORDS and new - last > TAIL_MAX_S:
+        trimmed = max(last + TAIL_MAX_S, lo + floor)
+        if trimmed < new - 0.05:
+            print(f"[cut] {new - last:.1f}s ran on after the last line — "
+                  f"it ends at {trimmed:.1f}s", flush=True)
+            new = trimmed
+    if abs(new - hi) > 0.01:
+        edit["cut"] = {"start": round(lo, 2), "end": round(new, 2)}
     return edit
 
 
@@ -1195,10 +1573,10 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
     if meta and (meta.get("edit") or {}).get("complete") is False:
         return {"skipped": "author: no setup or no payoff in the clip",
                 "meta": meta}
-    talk = None
+    talk, take_note = None, None
     if meta and isinstance(meta.get("edit"), dict):
         trim_front(meta["edit"], words, dur)
-        whole_thought(c, meta["edit"], words, dur)
+        whole_thought(c, meta["edit"], words, dur, notes=notes)
         # THE SETUP IN FRONT, THE PAYOFF BEHIND (shared/setup_splice.py)
         from shared import setup_splice
         raw, words, dur, meta["edit"] = setup_splice.splice(
@@ -1211,12 +1589,36 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                          if (t := setup_splice.remap(float(r.get("at") or 0),
                                                      spans)) is not None]
                      for k, v in carry.items()}
+        # THE TAKE (third_capture/take.py): Baller Bro's own voiced
+        # commentary, written for this cut and held to the post's own
+        # names and numbers. No brain, a refused draft or no voice: the
+        # cut is made without one and the ledger says why.
+        take_note = add_take(c, meta["edit"], words, dur,
+                             out_mp4.parent / "work" / out_mp4.stem)
         broll(c, words, dur, meta["edit"], raw,
               out_mp4.parent / "work" / out_mp4.stem, notes=notes,
               carry=carry)
         talk = meta["edit"].pop("_talking", None)
         end_card(raw, meta["edit"], out_mp4.parent / "work" / out_mp4.stem)
         hold_length(meta["edit"], words, dur)
+        # THE FIRST TWO SECONDS ARE NEVER DEAD, AND THE HIT LANDS ON THE
+        # LINE (the judge, 264 verdicts to 2026-12-15: "the hook spends
+        # 0-2.2s on filler ('WE ARE,', 'YOU...')", "a static
+        # press-conference head with no motion", "no zooms or sound hits
+        # on the reaction"). Last, because every pass above moves the cut:
+        # the author named its seconds before any of them ran.
+        from third_capture import emphasis
+        emphasis.open_strong(
+            meta["edit"], words, dur, talking=bool(talk),
+            floor=float(sports_scope.policy().get("min_cut_s") or 0))
+        # the end is on a finished line, with nothing flat after it,
+        # whichever pass above chose it; then the hit is placed on the
+        # cut as it will really run
+        land_ending(meta["edit"], words, dur)
+        emphasis.land(meta["edit"], words, dur, sentences)
+        # a talking head pushes in from frame one; when nobody could say
+        # whether it is one, the shot plan's own framing decides
+        meta["edit"]["push"] = True if talk else "face"
         # NO MUSIC UNDER THE CLIP (operator, 2026-10-28: "It played loud
         # music over the guy talking the whole time ... so annoying"). A
         # sports clip is someone talking; the sad song or hype beat the
@@ -1235,6 +1637,9 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                          words=words, series=(meta or {}).get("series",
                                                               "unknown"),
                          direct=dict((meta or {}).get("edit") or {},
+                                     # television, not a stream: no face
+                                     # cut by the crop, no thin band
+                                     framing="broadcast",
                                      **({"line": "top"} if line_top else {}),
                                      **({"speech": "off"} if no_words
                                         else {})))
@@ -1243,8 +1648,53 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
                                                "shot_plan", "outro",
                                                "cut_in", "cut_in_s", "shown",
                                                "music", "own_captions")
-                       if k in led} | {"talking": talk},
+                       if k in led} | {"talking": talk}
+            | {"take": take_ledger(led, take_note, out_mp4, c)},
             "songs": songs_in(led)}
+
+
+def add_take(c: dict, edit: dict, words: list[dict], dur: float,
+             work: Path) -> str:
+    """Write, voice and make room for Baller Bro's take on this cut
+    (`edit["take"]`, read by clip_edit.edit). '' when it is in, 'off' when
+    this run makes none, otherwise why this cut has none."""
+    from third_capture import take
+    cfg = take.config()
+    if not take.wanted(cfg):
+        return "off"
+    lo, hi = _window(edit, dur)
+    said = [w for w in words if lo <= float(w["s"]) and float(w["e"]) <= hi]
+    sents = sentences(said)
+    payoff = str(c.get("story") or "") or (
+        " ".join(str(w["w"]) for w in said
+                 if sents and float(w["s"]) >= sents[-1]["s"] - 0.01))
+    wrote, why = take.write(c, " ".join(str(w["w"]) for w in said), _brain,
+                            payoff=payoff, cfg=cfg)
+    if not wrote:
+        print(f"[take] no take: {why}", flush=True)
+        return why or "no take"
+    voiced, why = take.speak(wrote, work, cfg)
+    if not voiced:
+        print(f"[take] no take: {why}", flush=True)
+        return why
+    take.make_room(edit, words, dur, voiced)
+    return ""
+
+
+def take_ledger(led: dict, note: str | None, mp4: Path, c: dict):
+    """The take as it went into the render (text, timings, voice) or why
+    there is none, written beside the render too. None when this run
+    makes no takes."""
+    from third_capture import take
+    if note in (None, "off"):
+        return None
+    got = led.get("take") if not note else {"skipped": note}
+    got = got or {"skipped": "the editor laid none"}
+    try:
+        take.sidecar(mp4, got, c)
+    except OSError:
+        pass
+    return got
 
 
 def songs_in(led: dict) -> list[str]:
@@ -1269,6 +1719,8 @@ def main() -> int:
     a = ap.parse_args()
     out = Path(a.out)
     work = out / "work"
+    from third_capture import take
+    take.set_run(publishing=False)        # samples are never uploaded
     out.mkdir(parents=True, exist_ok=True)
 
     pool = (found(a.find, a.who, max(3, a.n * 2)) if a.find
