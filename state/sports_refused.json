@@ -200,8 +200,8 @@
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/MMA/comments/1yg54yw/sean_omalley_picks_diego_lopes_to_defeat_charles": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: This is a podcast-style talking-head prediction with no real moment. It contains a screen-share with an ad, letterboxed shot"
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/MMA/comments/1yg5zry/mairon_santos_called_his_wife_after_his_ko_but": {
   "n": 2,
@@ -260,12 +260,12 @@
   "why": "download failed"
  },
  "https://www.reddit.com/r/NBATalk/comments/1yg11vh/nba_head_coach_mike_brown_defends_lebron_against": {
-  "n": 1,
+  "n": 2,
   "why": "download failed"
  },
  "https://www.reddit.com/r/NBATalk/comments/1yg6zdt/when_nfl_legend_tom_brady_called_lebron_the_goat": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: Reposted interview clips do not count as data demonstrations under channel rules."
  },
  "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks": {
   "n": 1,
@@ -438,6 +438,10 @@
  "https://www.reddit.com/r/hockey/comments/1yawng8/alex_ovechkin_gives_game_puck_to_asst_coach_scott": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: Real sports clip lacks a sharp payoff and punchy ending."
  },
  "https://www.reddit.com/r/nba/comments/1xsgf35/highlight_wemby_questioning_why_he_even_tried_that": {
   "n": 2,
@@ -1067,8 +1071,12 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
- "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are": {
+ "https://www.reddit.com/r/nfl/comments/1ykf3u0/highlight_matt_lafleur_on_the_59yard_field_goal": {
   "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The sports interview footage is cropped too small inside a blurred vertical container, reducing visual impact."
+ },
+ "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are": {
+  "n": 2,
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
  "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td": {
