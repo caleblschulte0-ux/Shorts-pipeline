@@ -41,11 +41,15 @@ SAID = ("I have been waiting two years to say this to your face. You "
         "changed the way I saw the position. Thank you, man. That means a "
         "lot coming from you.")
 CFG = {"state": "on", "voice": {"gemini": "Fenrir"}, "open_words": 14,
-       "close_words": 26, "close_min_words": 8, "duck_db": -14,
+       "close_words": 14, "close_min_words": 6, "open_max_s": 5.5,
+       "close_max_s": 6.0, "rate_min": 2.7, "rate_max": 3.2,
+       "max_tempo": 1.4, "tries": 3, "duck_db": -14,
        "caption_colour": "#FF7A1A"}
+# the close is ONE sentence since 2026-12-15 (it was one or two, to 26
+# words: tests/test_the_take_is_one_short_line_with_somewhere_to_live.py)
 GOOD = {"open": "Tony Gonzalez has been holding this in for two years.",
         "close": "that is how you give a guy his flowers, straight to his "
-                 "face. respect to Gonzalez for saying it out loud."}
+                 "face."}
 
 
 def bad(take_, **kw):
@@ -103,7 +107,7 @@ class TheTakeIsHeldToThePost(unittest.TestCase):
         got = bad(dict(GOOD, open=" ".join(["really"] * 15) + "."))
         self.assertTrue(any("cap is 14" in g for g in got), got)
         got = bad(dict(GOOD, close="respect, man."))
-        self.assertTrue(any("at least 8" in g for g in got), got)
+        self.assertTrue(any("at least 6" in g for g in got), got)
 
     def test_reading_the_clip_back_is_refused(self):
         got = bad(dict(GOOD, close="I have been waiting two years to say "
@@ -135,7 +139,7 @@ class NoBrainNoTake(unittest.TestCase):
         got, why = take.write(self.c, SAID, brain, cfg=CFG)
         self.assertIsNone(got)
         self.assertTrue(why.startswith("refused"), why)
-        self.assertEqual(len(drafts), take.TRIES)
+        self.assertEqual(len(drafts), CFG["tries"])
         self.assertIn("THROWN AWAY", drafts[1])
 
     def test_a_second_draft_that_holds_is_used(self):

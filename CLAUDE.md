@@ -593,11 +593,32 @@ it. **Those are the current values, not a rule — read the registry.**
   narrator's captions in the channel's own colour. Every name and number
   is held to the post title and the transcript (`take.problems`); no
   brain, a refused draft or no voice engine means the cut is made without
-  one and the row says why, never a stock line; the closing line is never
-  laid over the payoff or a held frame. Policy is the registry's `take`
-  block under `sports_moment` (`channel_registry.take`): state `sample`
-  makes it on a dry run only. The showrunner judges the cut as ever.
-  `tests/test_baller_bro_says_what_it_thinks.py`.
+  one and the row says why, never a stock line. Policy is the registry's
+  `take` block under `sports_moment` (`channel_registry.take`): state
+  `sample` makes it on a dry run only. The showrunner judges the cut as
+  ever. `tests/test_baller_bro_says_what_it_thinks.py`.
+  And it is ONE SHORT LINE WITH SOMEWHERE TO LIVE (same day, the first
+  dry run: of about twelve cuts none got a full take — drafts refused at
+  27-35 words against a 26-word close, the one that validated voiced at
+  13.6s with 0.1s of footage left, on a clip about a child's diagnosis,
+  for a cut then skipped as someone else's edit). The close is ONE
+  sentence under the registry's `close_words`, the brain gets the
+  registry's `tries` with the exact count beside the cap, and a draft
+  over only by a second sentence keeps its first
+  (`take.first_sentences`). A voiced line is brought inside `rate_min`..
+  `rate_max` words a second by at most `max_tempo` (`take.fit`) and left
+  out when it still runs past `open_max_s` / `close_max_s`. The close
+  lives, in order, on footage after the payoff; else on CHECKED footage
+  of who the cut is about joined after it (`take.tail`:
+  `find_footage.any_play` then `cut_in.verify`, never footage the cut
+  already cut in, never a held frame, slow motion or the payoff); else
+  nowhere, and the ledger says why. A clip about illness, injury, death,
+  a child's diagnosis, grief or an accusation of a crime gets no take
+  (`take.heavy` over the title and the whole transcript, and the brain's
+  own `no_take`). And the voice is paid for LAST: `add_take` only writes
+  the words, and the editor calls `take.voice` once it has read whether
+  the footage captions itself, so a cut the run refuses costs no voice.
+  `tests/test_the_take_is_one_short_line_with_somewhere_to_live.py`.
 
 ## Repo layout: the funnel (reorg 2026-07-30 — docs/PIPELINE_LAYOUT.md)
 
