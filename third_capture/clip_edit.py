@@ -1646,24 +1646,66 @@ def finish_the_line(words: list[dict], t1: float, src_dur: float) -> float:
     `FINISH_TAIL_S`. That pause has to come within `FINISH_MAX_S`; when it
     does not, the cut is left where it was (a stream that never stops
     talking is not a reason for a 45s clip). It only ever moves the end
-    later: it cannot cut a payoff off."""
+    later: it cannot cut a payoff off.
+
+    A pause is not always the end of the line: a word that carries . ? !
+    ends it, pause or not, and a breath after "but" or a comma does not
+    while a sentence still ends within `FINISH_MAX_S`."""
     ws = sorted((w for w in words if w.get("e", 0) > w.get("s", 0)),
                 key=lambda w: w["s"])
     if not ws or t1 >= src_dur - 0.05:
         return t1
-    talking = any(w["s"] < t1 - 0.05 < w["e"] - 0.05 or
-                  t1 - 0.05 <= w["s"] < t1 + 0.25 for w in ws)
+    across = any(w["s"] < t1 - 0.05 < w["e"] - 0.05 for w in ws)
+    talking = across or any(t1 - 0.05 <= w["s"] < t1 + 0.25 for w in ws)
     if not talking:
         return t1
+    # A CUT THAT ALREADY ENDS ON A SENTENCE IS LEFT THERE (2026-12-15, the
+    # judge's most common sports note: "ends on 'It's frustrating, but'
+    # instead of landing the quote"). The whole-thought pass ends a cut on
+    # the last word of a sentence; when the speaker went straight on, the
+    # next sentence began "just after the end", so this carried the cut on
+    # into it, to wherever they next drew breath.
+    said = [w for w in ws if w["e"] <= t1 + 0.05]
+    if not across and said and (ends_sentence(said[-1]) or (
+            not dangles(said[-1]) and len(said) < len(ws)
+            and ws[len(said)]["s"] - said[-1]["e"] >= PHRASE_GAP_S)):
+        return t1
+    first_pause = None
     for i, w in enumerate(ws):
         if w["e"] <= t1 - 0.05:
             continue
         if w["e"] > t1 + FINISH_MAX_S:
-            return t1
+            break
         nxt = ws[i + 1]["s"] if i + 1 < len(ws) else None
-        if nxt is None or nxt - w["e"] >= PHRASE_GAP_S:
-            return min(src_dur, max(t1, w["e"] + FINISH_TAIL_S))
+        pause = nxt is None or nxt - w["e"] >= PHRASE_GAP_S
+        tail = w["e"] + FINISH_TAIL_S
+        if ends_sentence(w) and not pause:
+            # they go straight on: the beat after the line is what there is
+            tail = min(tail, max(w["e"] + 0.05, nxt - 0.05))
+        if ends_sentence(w) or (pause and not dangles(w)):
+            return min(src_dur, max(t1, tail))
+        if pause and first_pause is None:
+            # a breath after "but" or a comma is not the end of the line;
+            # it is only where the cut goes when no sentence ends in time
+            first_pause = tail
+    if first_pause is not None:
+        return min(src_dur, max(t1, first_pause))
     return t1
+
+
+def ends_sentence(w: dict) -> bool:
+    """The word closes a sentence: it carries the transcript's . ? or !"""
+    return str(w.get("w", "")).rstrip().rstrip("\"')")[-1:] in (".", "?", "!")
+
+
+def dangles(w: dict) -> bool:
+    """A word a line cannot land on: one a sentence cannot end with ("but",
+    "and", "the"; the author's own list) or one the transcript follows
+    with a comma."""
+    from third_capture.author import DANGLING
+    text = str(w.get("w", "")).strip()
+    return text[-1:] in (",", ";", ":", "-") or \
+        re.sub(r"[^a-z']", "", text.lower()) in DANGLING
 
 
 def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",

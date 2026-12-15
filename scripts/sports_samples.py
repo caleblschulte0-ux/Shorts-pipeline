@@ -1005,14 +1005,60 @@ Pick the FIRST and LAST sentence to keep:
   start partway through it, never skip its middle. When it only fits in
   more than CAP seconds, set "whole": true and it may run to WHOLE
   seconds; never cut a list down to its last items.
-Return ONLY JSON: {"first": <int>, "last": <int>, "whole": <bool>,
-"why": "<one line>"}"""
+- Name the PAYOFF: the one sentence the whole clip exists for (the
+  quote in the title, the punchline, the answer, the line people will
+  repeat). The clip ENDS ON IT: LAST is the payoff, or at most one short
+  line of reaction straight after it (the laugh, "that's it", the room).
+  Never explanation, a reporter's next question, a wrap-up or a new
+  topic after it (the judge, over and over: "the ending runs past the
+  punchline into a reporter question", "about 25s of ordinary teammate
+  praise after the payoff dilutes it", "end on 'I mean that
+  respectfully' and trim the trailing 'go'"). LAST is always a FINISHED
+  sentence: never one that stops on "but", "and", "because" or a comma.
+- "hold" is how many seconds to stay on them after LAST, 0.5 to 2.5:
+  longer only when there is a real reaction to see or hear (a laugh, a
+  stunned room), short when they simply stop talking.
+- When THE JUDGE ON THE LAST CUT is given, that cut was refused: where it
+  says how the clip should end, end it there.
+Return ONLY JSON: {"first": <int>, "last": <int>, "payoff": <int>,
+"hold": <number>, "whole": <bool>, "why": "<one line>"}"""
+
+# the beat after the line that lands, when the brain names none
+END_HOLD_S = 0.6
+HOLD_MAX_S = 2.5
+# how much may still be said after the payoff line: its reaction, not
+# another thought
+AFTER_PAYOFF_S = 4.0
+# how far an end may move later to finish the sentence it is in
+FINISH_S = 5.0
+# wordless footage a talking cut keeps after its last word or its last hit
+TAIL_MAX_S = 3.0
+# a cut with fewer words than this is not someone talking: its payoff is
+# in the picture, and words cannot say where it ends
+TALK_WORDS = 8
+_ENDING = re.compile(
+    r"\bend(s|ed|ing)?\b|\btrail|\btail\b|mid-?\s?sentence|after the peak"
+    r"|\bpayoff\b|cut(s)? off|fizzle|fade(s)? out", re.I)
 
 
-def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
+def ending_notes(notes: str) -> str:
+    """The lines of a refused cut's verdict that are about how it ENDS."""
+    return "\n".join(x.strip() for x in str(notes or "").splitlines()
+                     if x.strip().startswith(("Problem:", "Fix:", "Verdict:"))
+                     and _ENDING.search(x))
+
+
+def whole_thought(c: dict, edit: dict, words: list[dict], dur: float,
+                  notes: str = "") -> dict:
     """The cut STARTS and ENDS on a whole thought, read by the brain from
     the transcript; the author's window and trim_front only cut by seconds.
-    No brain or an answer that breaks the cap: the cut stays as it was."""
+    No brain or an answer that breaks the cap: the cut stays as it was.
+
+    The brain names the PAYOFF line and the cut ends on it: what it keeps
+    after the payoff is held to AFTER_PAYOFF_S in code. `notes` is a
+    refused cut's verdict; what the judge said of the ending reaches the
+    brain that decides the ending (it used to reach only the author, whose
+    end this pass then overwrote from the transcript alone)."""
     sents = sentences(words)
     if len(sents) < 2:
         return edit
@@ -1026,7 +1072,10 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
             f"CAP: {cap:.0f} seconds\nWHOLE: {big:.0f} seconds\n"
             f"THE AUTHOR'S WINDOW: "
             f"{float(cut.get('start') or 0):.1f}-"
-            f"{float(cut.get('end') or dur):.1f}s\n\n"
+            f"{float(cut.get('end') or dur):.1f}s\n"
+            + (f"THE JUDGE ON THE LAST CUT (refused):\n{said}\n"
+               if (said := ending_notes(notes)) else "")
+            + "\n"
             + "\n".join(f"[{i}] [{x['s']:.1f}-{x['e']:.1f}] {x['text']}"
                         for i, x in enumerate(sents)))
     got, a, b = {}, -1, -1
@@ -1053,9 +1102,30 @@ def whole_thought(c: dict, edit: dict, words: list[dict], dur: float) -> dict:
     lo = max(0.0, sents[a]["s"] - 0.25)
     if a:
         lo = max(lo, sents[a - 1]["e"])
-    hi = min(dur, sents[b]["e"] + 0.6)
+    # NOTHING FLAT AFTER THE PEAK: the cut ends on the payoff the brain
+    # named, with at most a line of reaction after it
+    try:
+        pay = min(b, max(a, int(got.get("payoff"))))
+    except (TypeError, ValueError):
+        pay = b
+    floor = float(sports_scope.policy().get("min_cut_s") or 0)
+    if sents[b]["e"] - sents[pay]["e"] > AFTER_PAYOFF_S:
+        keep = max(j for j in range(pay, b + 1)
+                   if sents[j]["e"] - sents[pay]["e"] <= AFTER_PAYOFF_S)
+        if sents[keep]["e"] + END_HOLD_S - lo >= floor:
+            print(f"[cut] {sents[b]['e'] - sents[pay]['e']:.1f}s ran on "
+                  f"after the payoff \"{sents[pay]['text'][-40:]}\" — "
+                  f"the cut ends at [{keep}]", flush=True)
+            b = keep
+    try:
+        hold = min(HOLD_MAX_S, max(0.5, float(got.get("hold"))))
+    except (TypeError, ValueError):
+        hold = END_HOLD_S
+    hi = min(dur, sents[b]["e"] + hold)
     if b + 1 < len(sents):
-        hi = min(hi, sents[b + 1]["s"])
+        # short of the next line, so the render does not hear someone
+        # "still talking" at the end and carry the cut into it
+        hi = min(hi, max(sents[b]["e"] + 0.05, sents[b + 1]["s"] - 0.3))
     edit["cut"] = {"start": round(lo, 2), "end": round(hi, 2)}
     print(f"[cut] whole thought {lo:.1f}-{hi:.1f}s: \"{sents[a]['text'][:40]}"
           f"\" ... \"{sents[b]['text'][-50:]}\" ({got.get('why', '')})",
@@ -1106,6 +1176,91 @@ def hold_length(edit: dict, words: list[dict], dur: float,
     print(f"[cut] too short ({float(cut.get('end') or dur) - float(cut.get('start') or 0):.1f}s)"
           f" — widened to {lo:.1f}-{hi:.1f}s", flush=True)
     edit["cut"] = {"start": round(lo, 2), "end": round(hi, 2)}
+    return edit
+
+
+def _closes(ws: list[dict], i: int) -> bool:
+    """Word `i` is somewhere a line can land: it carries . ? ! or it is
+    followed by a pause (or the end of the source) and is not a word a
+    sentence cannot end on."""
+    if clip_edit.ends_sentence(ws[i]):
+        return True
+    if clip_edit.dangles(ws[i]):
+        return False
+    return i + 1 >= len(ws) or \
+        float(ws[i + 1]["s"]) - float(ws[i]["e"]) >= PAUSE_S
+
+
+def land_ending(edit: dict, words: list[dict], dur: float,
+                min_s: float | None = None) -> dict:
+    """The cut ENDS ON ITS PAYOFF, whoever chose the end (2026-12-15: the
+    judge's `payoff` averaged 1.0 of 3 over 264 sports cuts, its notes
+    "ends on 'It's frustrating, but' instead of landing the quote", "ends
+    mid-sentence on 'YOU KNOW WHAT'", "it ends on about 5s of security
+    standing on an empty court"). The whole-thought pass ends on a
+    sentence only when a brain answers within its cap; the author's
+    window, `hold_length`'s widening and a card's edge all end a cut by
+    the second. So, last of all and in code:
+
+    - an end inside a sentence, or on a word a line cannot land on ("but",
+      a comma), moves LATER to the end of that sentence when it comes
+      within FINISH_S (never past a broadcast card or the length a clip
+      may run), else BACK to the last sentence that finished;
+    - a talking cut that runs on with nobody speaking keeps TAIL_MAX_S
+      after its last word or its last hit, no more;
+    - the beat after the last line is END_HOLD_S, never the start of the
+      next one.
+    It never leaves a cut shorter than the registry's `min_cut_s`."""
+    floor = float(sports_scope.policy().get("min_cut_s") or 0) \
+        if min_s is None else float(min_s)
+    cut = edit.get("cut") or {"start": 0.0, "end": dur}
+    lo = float(cut.get("start") or 0.0)
+    hi = float(cut.get("end") or dur)
+    ws = sorted((w for w in words or []
+                 if float(w.get("e", 0)) > float(w.get("s", 0))),
+                key=lambda w: w["s"])
+    inside = [i for i, w in enumerate(ws)
+              if w["s"] < hi - 0.05 and w["e"] > lo]
+    if not inside:
+        return edit
+    cap = min(dur, float(edit.get("card_at") or dur))
+    longest = (FRONT_MAX_S + FINISH_S) if edit.get("outro") else WHOLE_MAX_S
+
+    def after(i: int) -> float:
+        e = ws[i]["e"] + END_HOLD_S
+        if i + 1 < len(ws):
+            e = min(e, max(ws[i]["e"] + 0.05, ws[i + 1]["s"] - 0.3))
+        return min(cap, e)
+
+    k, new = inside[-1], hi
+    if ws[k]["e"] > hi + 0.05 or not _closes(ws, k):
+        fwd = next((i for i in range(k, len(ws))
+                    if _closes(ws, i) or ws[i]["e"] > hi + FINISH_S), None)
+        if fwd is not None and (ws[fwd]["e"] > hi + FINISH_S
+                                or ws[fwd]["e"] + 0.05 > cap
+                                or after(fwd) - lo > longest):
+            fwd = None
+        back = next((i for i in range(k - 1, inside[0] - 1, -1)
+                     if _closes(ws, i) and after(i) - lo >= floor), None)
+        to = fwd if fwd is not None else back
+        if to is None:
+            print(f"[cut] ends mid-sentence on \"{ws[k]['w']}\" and no "
+                  f"sentence ends near it — left at {hi:.1f}s", flush=True)
+        else:
+            new, k = after(to), to
+            print(f"[cut] ended mid-sentence at {hi:.1f}s — now "
+                  f"{new:.1f}s, on \"{ws[to]['w']}\"", flush=True)
+    hits = [float(m.get("at") or 0) for m in edit.get("moves") or []
+            if isinstance(m, dict)]
+    last = max([ws[k]["e"]] + [t for t in hits if lo <= t <= new])
+    if len(inside) >= TALK_WORDS and new - last > TAIL_MAX_S:
+        trimmed = max(last + TAIL_MAX_S, lo + floor)
+        if trimmed < new - 0.05:
+            print(f"[cut] {new - last:.1f}s ran on after the last line — "
+                  f"it ends at {trimmed:.1f}s", flush=True)
+            new = trimmed
+    if abs(new - hi) > 0.01:
+        edit["cut"] = {"start": round(lo, 2), "end": round(new, 2)}
     return edit
 
 
@@ -1198,7 +1353,7 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
     talk = None
     if meta and isinstance(meta.get("edit"), dict):
         trim_front(meta["edit"], words, dur)
-        whole_thought(c, meta["edit"], words, dur)
+        whole_thought(c, meta["edit"], words, dur, notes=notes)
         # THE SETUP IN FRONT, THE PAYOFF BEHIND (shared/setup_splice.py)
         from shared import setup_splice
         raw, words, dur, meta["edit"] = setup_splice.splice(
@@ -1217,6 +1372,9 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
         talk = meta["edit"].pop("_talking", None)
         end_card(raw, meta["edit"], out_mp4.parent / "work" / out_mp4.stem)
         hold_length(meta["edit"], words, dur)
+        # last of all: the end is on a finished line, with nothing flat
+        # after it, whichever pass above chose it
+        land_ending(meta["edit"], words, dur)
         # NO MUSIC UNDER THE CLIP (operator, 2026-10-28: "It played loud
         # music over the guy talking the whole time ... so annoying"). A
         # sports clip is someone talking; the sad song or hype beat the
