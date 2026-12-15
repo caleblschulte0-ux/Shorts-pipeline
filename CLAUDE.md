@@ -902,6 +902,19 @@ Compilation dedupe rides `story_key` (member-set hash), never member
   changes the clip's speed. A dry run with `clips_only` publishes its renders
   to `preview-renders:third-dry/<run id>/`.
   `tests/test_a_clip_is_edited_like_the_reposts.py`.
+  And OUR TEXT IS NEVER ON THE SOURCE'S OWN GRAPHICS (2026-12-15: 95 of
+  a thousand Baller Bro judge notes were our line on a scorebug, a lower
+  third or a logo bar, none of which OCR reads as words).
+  `clip_edit.line_spot` reads the FINAL 9:16 picture across the whole cut
+  and while people talk, and measures each of `caption_line.ZONES`
+  (bottom third, then two in the upper third) for words, for edges that
+  never move while the frame does (`static_graphics`) and for a face; the
+  line leaves the bottom third only when one is measured there. The word
+  captions are dropped when their band is taken, when the bottom third
+  has text, or when words that change frame to frame say the footage
+  captions itself; and `build_ass` ends a caption where the next begins,
+  so two never pop on top of each other.
+  `tests/test_our_text_is_never_on_the_sources_own_graphics.py`.
   And a face BESIDE what it shows gets both (operator, 2026-10-13, of a
   commentator next to the texts he was reading: one crop "split the
   difference and ended up catching nothing"): `shot_plan.face_and_content`
