@@ -2,15 +2,15 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 77,
+      "n": 78,
       "median_vph": 0.01
     },
     "fail": {
-      "n": 17,
+      "n": 18,
       "median_vph": 0.0
     },
     "extended": {
-      "n": 13,
+      "n": 14,
       "median_vph": 0.0
     },
     "drama": {
@@ -29,13 +29,13 @@
       "n": 5,
       "median_vph": 0.02
     },
-    "win": {
-      "n": 2,
-      "median_vph": 0.035
-    },
     "jumpscare": {
       "n": 1,
       "median_vph": 0.01
+    },
+    "win": {
+      "n": 1,
+      "median_vph": 0.0
     },
     "clutch": {
       "n": 1,
