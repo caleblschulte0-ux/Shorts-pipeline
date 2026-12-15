@@ -341,6 +341,23 @@ def take_problems(t) -> list[str]:
             out.append(f"take.{k} must be an int 1..60, got {t.get(k)!r}")
     if not out and t["close_min_words"] > t["close_words"]:
         out.append("take.close_min_words is over take.close_words")
+    for k, lo, hi in (("open_max_s", 1, 15), ("close_max_s", 1, 15),
+                      ("rate_min", 1, 6), ("rate_max", 1, 6),
+                      ("max_tempo", 1, 2)):
+        v_ = t.get(k)
+        if isinstance(v_, bool) or not isinstance(v_, (int, float)) \
+                or not lo <= v_ <= hi:
+            out.append(f"take.{k} must be a number {lo}..{hi}, got {v_!r}")
+    if not isinstance(t.get("tries"), int) or not 1 <= t["tries"] <= 5:
+        out.append(f"take.tries must be an int 1..5, got {t.get('tries')!r}")
+    if not out and t["rate_min"] > t["rate_max"]:
+        out.append("take.rate_min is over take.rate_max")
+    if not out and t["close_words"] / t["rate_min"] > t["close_max_s"]:
+        out.append("take.close_words at take.rate_min runs past "
+                   "take.close_max_s")
+    if not out and t["open_words"] / t["rate_min"] > t["open_max_s"]:
+        out.append("take.open_words at take.rate_min runs past "
+                   "take.open_max_s")
     d = t.get("duck_db")
     if not isinstance(d, (int, float)) or not -40 <= d < 0:
         out.append(f"take.duck_db must be a number -40..0, got {d!r}")

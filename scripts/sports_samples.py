@@ -1592,7 +1592,13 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
         # THE TAKE (third_capture/take.py): Baller Bro's own voiced
         # commentary, written for this cut and held to the post's own
         # names and numbers. No brain, a refused draft or no voice: the
-        # cut is made without one and the ledger says why.
+        # cut is made without one and the ledger says why. Only the WORDS
+        # are written here, after every check above that can skip the cut
+        # (the author's `complete`, and `their_edit` before `make`); the
+        # voice is paid for inside the render, once the editor has read
+        # whether the footage captions itself (`take.voice`): the run
+        # refuses that cut as someone else's edit (2026-12-15: the one
+        # take that validated was voiced, then its cut was skipped).
         take_note = add_take(c, meta["edit"], words, dur,
                              out_mp4.parent / "work" / out_mp4.stem)
         broll(c, words, dur, meta["edit"], raw,
@@ -1655,13 +1661,24 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
 
 def add_take(c: dict, edit: dict, words: list[dict], dur: float,
              work: Path) -> str:
-    """Write, voice and make room for Baller Bro's take on this cut
-    (`edit["take"]`, read by clip_edit.edit). '' when it is in, 'off' when
-    this run makes none, otherwise why this cut has none."""
+    """Write Baller Bro's take on this cut and find it room
+    (`edit["take"]`, read by clip_edit.edit, which voices it). '' when it
+    is in, 'off' when this run makes none, otherwise why this cut has
+    none. NOT VOICED HERE: `take.draft_lines` plans each line at the
+    registry's rate and the editor pays for the voice last, never for a
+    cut whose footage captions itself."""
     from third_capture import take
     cfg = take.config()
     if not take.wanted(cfg):
         return "off"
+    # no take on someone's worst day: the whole post is read, not the cut
+    word = take.heavy(str(c.get("post_title") or ""),
+                      " ".join(str(w["w"]) for w in words))
+    if word:
+        why = (f"no take on this clip: it is about {word!r} (illness, "
+               "injury, death, grief or an accusation)")
+        print(f"[take] {why}", flush=True)
+        return why
     lo, hi = _window(edit, dur)
     said = [w for w in words if lo <= float(w["s"]) and float(w["e"]) <= hi]
     sents = sentences(said)
@@ -1673,11 +1690,14 @@ def add_take(c: dict, edit: dict, words: list[dict], dur: float,
     if not wrote:
         print(f"[take] no take: {why}", flush=True)
         return why or "no take"
-    voiced, why = take.speak(wrote, work, cfg)
-    if not voiced:
-        print(f"[take] no take: {why}", flush=True)
-        return why
-    take.make_room(edit, words, dur, voiced)
+    take.make_room(
+        edit, words, dur,
+        take.draft_lines(wrote, cfg, work, unless_captioned=True),
+        # a source that ends on its payoff: the closing line goes over
+        # checked footage of who the cut is about (take.tail)
+        tail={"who": c.get("who") or "", "team": wrote.get("team") or "",
+              "sport": wrote.get("sport") or "",
+              "title": c.get("post_title") or ""})
     return ""
 
 
