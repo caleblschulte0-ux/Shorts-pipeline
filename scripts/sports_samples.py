@@ -133,9 +133,35 @@ anything sexual. Prefer footage that is NOT a league's TV broadcast
 league broadcasts get claimed; take a broadcast only when the human
 moment is the whole point.
 
+WHAT PASSES OUR OWN JUDGE (2026-12-15: about one cut in five reached
+the bar, and the tries that never could went to the same few kinds of
+post). Every pick gets a `shape`:
+ "callout": a household-name star or coach saying something candid,
+   spicy or funny ABOUT ANOTHER NAMED STAR, on TV, a podcast or a mic.
+   Our two biggest videos (26k and 21k views) are this. Rank these first.
+ "moment": something that HAPPENS on camera with a visible human
+   reaction: trash talk, a scuffle, a mic'd-up exchange, a fan, a bench
+   or a sideline going off, tears, a celebration. Rank these with the
+   callouts.
+ "story": a moment that points at something bigger we can show after it.
+ "talk": any other talking: a podium, a postgame answer, a podcast take.
+   These go LAST, and only when the line itself would make a stranger
+   stop. A PREDICTION, a ranking, a power list, an analyst's opinion of a
+   game to come, or an insider reading a report is not a moment: the
+   judge held those as "a podcast-style talking-head prediction with no
+   real moment". Leave those out.
+Leave out too what can never be cut: a post that is plainly ANOTHER
+CREATOR'S FINISHED EDIT (a title or a link that names an edit page, a
+meme page, a TikTok or Instagram repost account, "edit by", a mashup, a
+compilation, a hype video, a mixtape: their captions are burned into the
+picture and ours cannot go on top), and a silent post (a GIF, a
+no-sound replay, a photo slideshow).
+
 Return STRICT JSON:
-{"picks": [{"i": int, "who": str, "why": str, "story": str, "kind": str}, ...]}
+{"picks": [{"i": int, "who": str, "why": str, "story": str, "kind": str,
+            "shape": str}, ...]}
 `kind` is one of: KIND_LIST.
+`shape` is one of: SHAPE_LIST.
 `who` is the main person's name as fans search it (the athlete, coach
 or team when no one person carries it), from the post title only.
 `why` is one short sentence: what a stranger sees that makes them stay.
@@ -152,8 +178,22 @@ seconds with the build-up and the reaction: an interview answer, a mic'd
 up exchange, a podcast bit, a fan's whole encounter. A post that is only
 the five seconds of the play itself is too short; skip it.
 
-Best first. At most N picks, at most 4 from one subreddit."""
-PICK_SYSTEM = PICK_SYSTEM.replace("KIND_LIST", ", ".join(sports_flops.KINDS))
+Best first. RETURN N PICKS WHEN N POSTS COULD BE CUT (2026-12-09: asked
+for thirty, the picker returned eleven of 192 posts, the judge passed
+one and the day ended four videos short). The skips above are the only
+filter; everything else is RANKED, not left out. A pick you are less
+sure of goes lower in the list, it is not dropped: the run tries them
+in order and stops when the day is full. At most PER_SUB from one
+subreddit unless the caps below say otherwise."""
+#: What a pick is, by how it does with the judge and the viewers; the
+#: order a run tries its picks in (`by_shape`). A name the brain returns
+#: that is not here sorts with "story", never first.
+SHAPES = ("callout", "moment", "story", "talk")
+SHAPE_RANK = {"callout": 0, "moment": 0, "story": 1, "talk": 2}
+PICK_SYSTEM = (PICK_SYSTEM
+               .replace("KIND_LIST", ", ".join(sports_flops.KINDS))
+               .replace("SHAPE_LIST", ", ".join(SHAPES))
+               .replace("PER_SUB", str(PER_SUB)))
 
 SPORTS_BRIEF = (
     "This is a SPORTS clip for the Baller Bro channel, not a Twitch clip. "
@@ -626,6 +666,13 @@ def league_lines(judged: list[dict], subs: dict[str, str]) -> list[str]:
 #: flopped on 12-02 was one of them.
 WEAK_SHARE = 0.4
 WEAK_PER_SUB = 1
+#: ...and one at or near the best gets STRONG_PER_SUB (2026-12-15: the
+#: cap holds for the whole RUN, so r/nfl and r/nba, medians ~1,100 over 24
+#: and 41 posts, got four tries each a run, the same as a league never
+#: judged, while a run needs ~5 tries a slot at the judge's pass rate).
+STRONG_SHARE = 0.8
+STRONG_MIN_N = 10
+STRONG_PER_SUB = 8
 
 
 def _judged(path: Path = ANALYTICS) -> list[dict]:
@@ -647,6 +694,8 @@ def sub_caps(path: Path = ANALYTICS,
         return {}
     best = rows[0][0]
     caps = {s: WEAK_PER_SUB for m, n, s in rows if m < WEAK_SHARE * best}
+    caps.update({s: STRONG_PER_SUB for m, n, s in rows
+                 if m >= STRONG_SHARE * best and n >= STRONG_MIN_N})
     # a league that keeps flopping is not picked at all (operator,
     # 2026-12-03, of hockey: "no one really gives a fuck")
     caps.update({s: 0 for s in sports_flops.dropped_subs(rows)})
@@ -705,6 +754,13 @@ def in_scope(pool: list[dict]) -> list[dict]:
         # and refused one by one while the post said its length all along)
         secs = float(c.get("seconds") or 0)
         why = why or (sports_scope.too_short(secs) if secs else "")
+        # ...and one over the ceiling is never downloaded (it came back
+        # as "download failed", twice, before it was dropped)
+        if not why and secs > MAX_SOURCE_S:
+            why = (f"too long: the post runs {secs:.0f}s "
+                   f"(> {MAX_SOURCE_S}s)")
+        if not why and (c.get("video") or {}).get("has_audio") is False:
+            why = "no sound: the post says its video has no audio"
         if why:
             print(f"[sports] out of scope: r/{c.get('sub')} "
                   f"{str(c.get('post_title'))[:60]!r}: {why}", flush=True)
@@ -734,46 +790,92 @@ def who_in(c: dict) -> str:
     return m.group(1).strip() if m else ""
 
 
+def by_shape(picks: list[dict]) -> list[dict]:
+    """The picks in the order a run tries them: callouts and moments
+    first, plain talk last, the brain's own order inside each (a lean,
+    never a ban: a "talk" pick is still tried when the rest are spent)."""
+    return sorted(picks, key=lambda c: SHAPE_RANK.get(c.get("shape"), 1))
+
+
+def caps_brief(caps: dict[str, int]) -> str:
+    """The run's per-subreddit caps, said to the picker (it was told "at
+    most 4" whatever the caps were, so its picks past a cap of 1 or 0
+    were thrown away and its strongest leagues stopped at 4)."""
+    if not caps:
+        return ""
+    return ("\n\nPICKS PER SUBREDDIT THIS RUN (from our own numbers): "
+            + ", ".join(f"r/{s} at most {k}" for s, k in sorted(caps.items()))
+            + f"; every other subreddit at most {PER_SUB}.")
+
+
+#: How many times the picker is asked again, in one pick, for the posts
+#: it left out, when it returned fewer than were asked for.
+TOP_UPS = 1
+MORE = ("\n\nSECOND PASS: the best of this week's posts are already "
+        "picked; these are the ones left. The run still needs more tries, "
+        "so rank the best of THESE by the same rules. The hard skips "
+        "still hold; nothing else is a reason to return fewer than N.")
+
+
 def pick(pool: list[dict], n: int) -> list[dict]:
     pool = in_scope(pool)
-    lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['platform']} "
-             f"{c['post_title']}" for i, c in enumerate(pool)]
     no_kinds, no_subs = dropped()
     for k, why in no_kinds.items():
         print(f"[sports] dropped kind {k}: {why}", flush=True)
     for s_, why in no_subs.items():
         print(f"[sports] dropped r/{s_}: {why}", flush=True)
-    system = (PICK_SYSTEM + sports_flops.brief(no_kinds, no_subs)
-              + track_record())
-    got = _brain(f"N = {n}\n\n" + "\n".join(lines), system) or {}
-    out, per = [], {}
     caps = sub_caps()
-    for p in got.get("picks") or []:
-        try:
-            c = dict(pool[int(p["i"])])
-        except (KeyError, ValueError, IndexError, TypeError):
-            continue
-        if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
-                any(o["url"] == c["url"] for o in out):
-            continue
-        kind = str(p.get("kind") or "").strip()
-        if kind in no_kinds:
-            print(f"[sports] refused {c['post_title'][:60]!r}: a {kind}, "
-                  f"and those keep flopping ({no_kinds[kind]})", flush=True)
-            continue
-        c["kind"] = kind
-        per[c["sub"]] = per.get(c["sub"], 0) + 1
-        c["who"] = str(p.get("who") or "").strip() or who_in(c)
-        c["why"] = str(p.get("why") or "").strip()
-        c["story"] = str(p.get("story") or "").strip()
-        out.append(c)
+    system = (PICK_SYSTEM + sports_flops.brief(no_kinds, no_subs)
+              + caps_brief(caps) + track_record())
+    out, per = [], {}
+    left = list(pool)
+    for round_ in range(TOP_UPS + 1):
+        left = [c for c in left
+                if per.get(c["sub"], 0) < caps.get(c["sub"], PER_SUB)
+                and not any(o["url"] == c["url"] for o in out)]
+        want = n - len(out)
+        if want <= 0 or not left:
+            break
+        lines = [f"[{i}] r/{c['sub']} {c['upvotes']} {c['platform']} "
+                 f"{c['post_title']}" for i, c in enumerate(left)]
+        got = _brain(f"N = {want}\n\n" + "\n".join(lines),
+                     system + (MORE if round_ else "")) or {}
+        before = len(out)
+        for p in got.get("picks") or []:
+            try:
+                c = dict(left[int(p["i"])])
+            except (KeyError, ValueError, IndexError, TypeError):
+                continue
+            if per.get(c["sub"], 0) >= caps.get(c["sub"], PER_SUB) or \
+                    any(o["url"] == c["url"] for o in out):
+                continue
+            kind = str(p.get("kind") or "").strip()
+            if kind in no_kinds:
+                print(f"[sports] refused {c['post_title'][:60]!r}: a "
+                      f"{kind}, and those keep flopping ({no_kinds[kind]})",
+                      flush=True)
+                continue
+            c["kind"] = kind
+            shape = str(p.get("shape") or "").strip().lower()
+            c["shape"] = shape if shape in SHAPE_RANK else ""
+            per[c["sub"]] = per.get(c["sub"], 0) + 1
+            c["who"] = str(p.get("who") or "").strip() or who_in(c)
+            c["why"] = str(p.get("why") or "").strip()
+            c["story"] = str(p.get("story") or "").strip()
+            out.append(c)
+        if len(out) == before:
+            break               # no brain, or nothing more it would cut
+        if len(out) < n:
+            print(f"[sports] the picker returned {len(out)} of {n} asked",
+                  flush=True)
     if not out:
         # no brain answered: the most upvoted, spread across subs
         for c in sorted(pool, key=lambda c: -c["upvotes"]):
             if per.get(c["sub"], 0) < min(1, caps.get(c["sub"], 1)):
                 per[c["sub"]] = 1
                 out.append({**c, "who": who_in(c), "why": "most upvoted"})
-    return out[: n * 2]         # spares for downloads that fail
+        return out[: n * 2]
+    return by_shape(out)[: n * 2]         # spares for downloads that fail
 
 
 def found(query: str, who: str, n: int) -> list[dict]:
@@ -810,28 +912,119 @@ def found(query: str, who: str, n: int) -> list[dict]:
                                        max_s=MAX_SOURCE_S)]
 
 
+def _sound_and_picture(path: Path) -> bool:
+    """ffprobe reads a picture AND a sound stream from `path`."""
+    try:
+        out = subprocess.check_output(
+            ["ffprobe", "-v", "quiet", "-show_entries", "stream=codec_type",
+             "-of", "csv=p=0", str(path)], text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return False
+    kinds = set(out.split())
+    return {"video", "audio"} <= kinds
+
+
+def _saved_anyway(url: str, work: Path, title: str) -> dict | None:
+    """The file yt-dlp DID save before `clip_edit.download` raised on the
+    line of meta beside it (an X post whose title or uploader breaks the
+    five tab-separated fields is a ValueError with the mp4 on disk), when
+    it holds picture and sound and is clip length."""
+    import hashlib
+    raw = work / f"raw_{hashlib.sha1(url.encode()).hexdigest()[:10]}.mp4"
+    if not raw.exists() or not _sound_and_picture(raw):
+        return None
+    secs = _dur(raw)
+    if not 0 < secs <= MAX_SOURCE_S:
+        return None
+    return {"path": raw, "title": title, "duration": secs, "url": url}
+
+
+def _reddit_direct(c: dict, work: Path, look_up: bool) -> dict | None:
+    """A Reddit-hosted video straight from v.redd.it, from the post's own
+    record (kept at discovery; asked for by permalink when `look_up`)."""
+    rec = c.get("video") if isinstance(c.get("video"), dict) else {}
+    media = c.get("media", "")
+    if look_up and not rec:
+        rec = reddit_video.lookup(c.get("permalink") or c.get("url") or "")
+        if not rec:
+            return None
+    if not (rec or reddit_video.video_id(media)):
+        return None
+    stem = re.sub(r"\W+", "", media or rec.get("fallback") or
+                  rec.get("hls") or "")[-16:]
+    return reddit_video.fetch(media, work / f"rv_{stem}.mp4", rec=rec,
+                              title=c["post_title"], max_s=MAX_SOURCE_S,
+                              want_audio=True)
+
+
 def fetch(c: dict, work: Path) -> dict | None:
+    """The post's video, or None. DOWNLOADS THAT NEED NOBODY'S LEAVE
+    (2026-12-15: "yt-dlp refused https://www.reddit.com/r/..." on most
+    Reddit posts, on every Streamable and X post, 35 posts in the refused
+    ledger for "download failed" alone): a Reddit video is read from
+    v.redd.it by the addresses its own post gives, a Streamable from
+    Streamable's public API, and yt-dlp is one route among them. Every
+    direct route keeps a file only with picture AND sound."""
     if c.get("sub") == "youtube":
         # yt-dlp is refused from GitHub's runners; the converters are not
         from funnel import find_footage
         stem = re.sub(r"\W+", "", c["url"])[-12:]
         p = find_footage.download(c["url"], work / f"yt_{stem}.mp4")
         return {"path": str(p), "title": c["post_title"]} if p else None
+    media = c.get("media", "")
+    if isinstance(c.get("video"), dict) and c["video"]:
+        # the post said where its files are: no reddit.com, no guessing
+        got = _reddit_direct(c, work, look_up=False)
+        if got:
+            return got
     try:
         return clip_edit.download(c["url"], work, max_s=MAX_SOURCE_S)
     except Exception as e:  # noqa: BLE001
         print(f"[sports] yt-dlp refused {c['url']} ({type(e).__name__})",
               flush=True)
-    if "streamable.com" in c.get("media", ""):
-        from funnel import find_footage
-        stem = re.sub(r"\W+", "", c["media"])[-12:]
-        p = find_footage.download(c["media"], work / f"st_{stem}.mp4")
+    got = _saved_anyway(c["url"], work, c["post_title"])
+    if got:
+        return got
+    if "streamable.com" in media:
+        from funnel import find_footage, streamable
+        stem = re.sub(r"\W+", "", media)[-12:]
+        got = streamable.fetch(media, work / f"sa_{stem}.mp4",
+                               title=c["post_title"], max_s=MAX_SOURCE_S)
+        if got:
+            return got
+        p = find_footage.download(media, work / f"st_{stem}.mp4")
         return {"path": str(p), "title": c["post_title"]} if p else None
-    if reddit_video.video_id(c.get("media", "")):
-        stem = re.sub(r"\W+", "", c["media"])[-16:]
-        return reddit_video.fetch(c["media"], work / f"rv_{stem}.mp4",
-                                  title=c["post_title"], max_s=MAX_SOURCE_S)
+    if c.get("video"):
+        return None             # its own record was tried first, above
+    if reddit_video.video_id(media):
+        got = _reddit_direct(c, work, look_up=False)    # guessed names
+        if got:
+            return got
+    if reddit_video.video_id(media) or "reddit.com/r/" in str(c.get("url")):
+        # ask for the post's own record by its permalink
+        return _reddit_direct(c, work, look_up=True)
     return None
+
+
+THEIR_EDIT = ("someone else's edit: the footage already carries burned-in "
+              "captions of what is said")
+
+
+def their_edit(info: dict) -> str:
+    """Why a downloaded post is another creator's finished edit, or ''.
+    BEFORE the author and the render, not after (2026-12-15: 62 posts in
+    the refused ledger for this one reason, each found only once the post
+    had been authored, cut, b-rolled and rendered: minutes of a slot each,
+    the largest single way a try was lost). The same reading the render
+    did (`clip_edit.own_captions`: the frames show the words while they
+    are said), on the downloaded post, with the transcript the language
+    check already made."""
+    raw = Path(info["path"])
+    try:
+        words = clip_edit.transcribe_words(raw)
+        return THEIR_EDIT if clip_edit.own_captions(raw, words) else ""
+    except Exception:  # noqa: BLE001 — unread: the render reads it again
+        return ""
 
 
 def too_short(info: dict) -> str:

@@ -237,8 +237,7 @@ def someone_elses_edit(ledger: dict | None) -> str:
     were said (`clip_edit.own_captions`), on the first cut, before any
     repair turned our captions off. Refused for good."""
     if (ledger or {}).get("own_captions"):
-        return ("someone else's edit: the footage already carries burned-in "
-                "captions of what is said")
+        return ss.THEIR_EDIT
     return ""
 
 
@@ -547,7 +546,10 @@ def main() -> int:
         if not info:
             row["skipped"] = "download failed"
             continue
-        short = ss.unfit(info) or ss.too_short(info) or ss.not_english(info)
+        # everything the footage itself rules out, before the author and
+        # the render are spent on it
+        short = (ss.unfit(info) or ss.too_short(info)
+                 or ss.not_english(info) or ss.their_edit(info))
         if short:
             row["skipped"] = short
             continue
