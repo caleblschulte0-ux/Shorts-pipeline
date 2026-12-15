@@ -5,91 +5,20 @@
  "dry_run": true,
  "slots": [
   {
-   "sub": "nba",
-   "who": "Kentavious Caldwell-Pope",
-   "why": "A current player says some NBA players are greedy and the Raptors shouldn't pay RJ Barrett $40M.",
-   "post_title": "Current 76er Kentavious Caldwell-Pope says the Raptors shouldn't pay RJ Barrett $40,000,000 a year and that some NBA players are greedy and don't try to better their teams.",
-   "upvotes": 446,
-   "url": "https://streamable.com/6l1y2e",
-   "topic": "https://www.reddit.com/r/nba/comments/1ykrclq/current_76er_kentavious_caldwellpope_says_the",
-   "title": "Kentavious Caldwell-Pope Says RJ Barrett Shouldn't Get $40M, Calls Some NBA Players Greedy",
-   "hook": "KCP says RJ Barrett shouldn't get paid \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@8.61",
-     "zoom@35.73",
-     "line2@7.61"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
-     "shots": [
-      {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 3,
-     "face_bands": [
-      [
-       0.029,
-       0.38
-      ],
-      [
-       0.557,
-       0.974
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "NBA champions@16.47"
-    ],
-    "cut_in_s": 5.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": {
-     "skipped": "refused: close: 28 words, the cap is 26"
-    }
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s.",
-    "score": 62
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: It's a re-upload of a podcast's stacked webcam grid, with KCP cut to a sliver at the edge and two caption layers fighting each other. The take is only properly shown once, at 10s."
-  },
-  {
    "sub": "nfl",
-   "who": "Trent Williams",
-   "why": "A deadpan 'No, no, we lost to Atlanta' answer on whether the 49ers are unstoppable.",
-   "post_title": "[Highlight] Trent Williams on if the 49ers are unstoppable: \u201cNo, no, we lost to Atlanta.\u201d",
-   "upvotes": 4681,
-   "url": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ykfh94/highlight_trent_williams_on_if_the_49ers_are",
-   "title": "Trent Williams on 'Unstoppable' 49ers: 'No, We Lost to Atlanta'",
-   "hook": "Trent Williams won't call the 49ers unstoppable",
+   "who": "Eli Manning",
+   "why": "Eli and Peyton crack crude jokes while breaking down play calls live.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "title": "Eli Manning Asks Peyton What 'Balls' Means In Their Snap Count",
+   "hook": "Eli asks what balls means \ud83d\ude33",
    "ledger": {
     "moves": [
      "push@0",
-     "zoom@32.16"
+     "zoom@26.79",
+     "whoa@29.55"
     ],
     "mood": null,
     "shot_plan": {
@@ -99,208 +28,79 @@
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 33.6,
-       "reason": "the framer: Trent Williams at the press podium: face, cap and glasses sit in columns 4-5, and his chest, mic and shoulders in columns 5-6. Columns 3 and 7 hold only backdrop.",
+       "t1": 42.13,
+       "reason": "the framer: Eli is in the left inset (cols 0-1), the presenter stands at cols 3-4, and the 'ON BALLS' board text is at cols 5-6. That is about seven columns, too wide to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
        "crop": [
-        266,
-        474,
-        336,
+        720,
+        720,
+        26,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.067,
-      0.067,
-      0.067,
-      0.066,
-      0.067
+      0.554,
+      0.183,
+      0.184,
+      0.182,
+      0.702
      ],
-     "n_subjects": 0,
+     "n_subjects": 2,
      "face_bands": []
     },
     "outro": null,
     "cut_in": [
-     "NFL Network analysts@3.46",
-     "Atlanta Falcons@10.22",
-     "San Francisco 49ers@24.76"
+     "Peyton Manning@8.53",
+     "Manningcast@19.23"
     ],
-    "cut_in_s": 10.73,
+    "cut_in_s": 8.5,
     "shown": [],
     "music": [],
-    "own_captions": false,
+    "own_captions": true,
     "talking": true,
     "take": {
-     "skipped": "refused: close: 28 words, the cap is 26"
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
     }
    },
    "repairs": [
     {
-     "score": 83,
-     "reason": "showrunner BLOCK: The press-conference moment and the Atlanta cut-in land, but the punch-in at 8s crops the speaker's face out of frame."
-    },
-    {
-     "score": 79,
+     "score": 74,
      "reason": ""
     },
     {
-     "score": 70,
+     "score": 79,
      "reason": ""
     }
    ],
    "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
   },
   {
-   "sub": "NBATalk",
-   "who": "Michael Jordan",
-   "why": "Jordan is asked if LeBron ranks above Kobe, and strangers will wait for his answer.",
-   "post_title": "Michael Jordan was asked whether LeBron ranks higher than Kobe all-time",
-   "upvotes": 185,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks",
-   "title": "Michael Jordan Gets Asked If LeBron Ranks Above Kobe All-Time",
-   "hook": "Jordan gets asked LeBron or Kobe \ud83d\udc40",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@9.65",
-     "zoom@15.57"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 1.23,
-       "reason": "the framer: Michael Jordan's head, torso and the mic in his hand sit in columns 3-6; his face is in columns 4-5. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        884,
-        884,
-        546,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 1.23,
-       "t1": 5.4,
-       "reason": "the framer: Jordan's head is in columns 4-5 and his torso, mic and gesturing hands run through columns 4-7. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        884,
-        884,
-        546,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.4,
-       "t1": 17.87,
-       "reason": "the framer: Jordan's face is in columns 4-5 and his torso and mic are in columns 4-6.",
-       "crop": [
-        662,
-        884,
-        724,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.734,
-      0.014,
-      0.0,
-      0.014,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "LeBron James@5.99"
-    ],
-    "cut_in_s": 3.06,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": {
-     "skipped": "refused: the brain had nothing to say"
-    }
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of another channel's re-upload.",
-    "score": 53
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of another channel's re-upload."
-  },
-  {
-   "sub": "nba",
-   "who": "Draymond Green",
-   "why": "Draymond says teams have scouted the Knicks all summer and are pouncing on their weaknesses.",
-   "post_title": "Draymond on Knicks: \"It's the same exact team from last year for the most part and teams have scouted them all summer, they see where the weaknesses are and teams are pouncing on that... when you tryi",
-   "upvotes": 213,
-   "url": "https://streamable.com/g40qh2",
-   "topic": "https://www.reddit.com/r/nba/comments/1yksdmt/draymond_on_knicks_its_the_same_exact_team_from",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
    "sub": "nfl",
-   "who": "Josh Allen",
-   "why": "Josh Allen meets and signs for his biggest 4-year-old fan.",
-   "post_title": "[Highlight] Josh Allen Meets & Autographs With One of His Biggest Fans, 4-year-old Bennett Carey",
-   "upvotes": 796,
-   "url": "https://www.reddit.com/r/nfl/comments/1yk9rau/highlight_josh_allen_meets_autographs_with_one_of/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yk9rau/highlight_josh_allen_meets_autographs_with_one_of",
-   "title": "Josh Allen Meets 4-Year-Old Fan Bennett Carey, And It Hits Different",
-   "hook": "Josh Allen meets his biggest fan \ud83e\udd40",
+   "who": "Pat McAfee",
+   "why": "McAfee gushes over Troy Aikman, who stares back blank, and McAfee's follow-up line lands.",
+   "post_title": "[Highlight] Pat McAfee: \"You're the man, Troy. We love you, Troy\u201d *Aikman just stares with ZERO expression* McAfee: \u201cHe didn't say he loves us back.\"",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love",
+   "title": "Pat McAfee Tells Troy Aikman 'We Love You' And Gets Stone-Faced Silence",
+   "hook": "Pat tells Aikman he loves him \ud83d\ude2d",
    "ledger": {
     "moves": [
-     "zoom@11.02"
+     "zoom@4.95",
+     "whoa@9.21"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 0.87,
-       "reason": "the framer: Transition graphic with the central grey helmets and no faces. Columns 3-5 hold the main helmets.",
-       "crop": [
-        404,
-        720,
-        374,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 0.87,
-       "t1": 24.0,
-       "reason": "the framer: The kid in the Bills beanie at columns 3-4 reaches toward Josh Allen in the grey hoodie and purple beanie at columns 4-6. Their hands meet at about column 4. Allen's head is at columns 5-6.",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      }
-     ],
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
      "subtitle_spans": [
-      0.797,
-      0.245,
-      0.255,
-      0.255,
-      0.254
-     ],
-     "n_subjects": 0,
-     "face_bands": []
+      0.806,
+      0.806,
+      0.806,
+      0.685,
+      0.748
+     ]
     },
     "outro": null,
     "cut_in": [],
@@ -310,127 +110,455 @@
     "own_captions": true,
     "talking": false,
     "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Steph Curry",
+   "why": "Curry and Harden share a long, warm embrace after the game.",
+   "post_title": "[Highlight] Steph Curry and James Harden embracing postgame",
+   "upvotes": 2121,
+   "url": "https://streamable.com/62udta",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjljto/highlight_steph_curry_and_james_harden_embracing",
+   "skipped": "too short: the post runs 9.5s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Tristan da Silva",
+   "why": "He drops LeBron, throws the lob, and the Magic bench erupts.",
+   "post_title": "[Highlight] Tristan da Silva drops LeBron before throwing the Lob. The Magic bench goes crazy",
+   "upvotes": 2848,
+   "url": "https://streamable.com/uv28w8",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjk47i/highlight_tristan_da_silva_drops_lebron_before",
+   "title": "Tristan da Silva Drops LeBron Before Lob To Carter Jr. As Magic Bench Goes Crazy",
+   "hook": "Tristan da Silva drops LeBron \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@3.47",
+     "zoom@11.81"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "4 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.23,
+       "reason": "the framer: LeBron sprawled on the floor (cols 0-5) and da Silva #23 stepping past with the ball (cols 5-8). The play spans more than four columns. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1080,
+        1080,
+        460,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.23,
+       "t1": 14.25,
+       "reason": "the framer: Bench celebrating: the man in the green jacket (cols 4-5) and the player holding a towel (cols 6-7). The roaring hooded man at cols 3-4 is the reaction. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        376,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.25,
+       "t1": 14.88,
+       "reason": "the framer: Players in the huddle at the right: the player looking back over his shoulder, the man in the green jacket behind him, and the player in the blue jacket (cols 6-8). \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        608,
+        1080,
+        1284,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.88,
+       "t1": 15.65,
+       "reason": "the framer: Carter Jr. from behind, head and shoulders centered in cols 3-6. The ref's hand sits at the far left edge. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        810,
+        1080,
+        388,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.035,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 4,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "no voice engine: gemini: the open came out at 1.2 words a second; speechify: the open came out at 0.0 words a second"
+    }
+   },
+   "repairs": [
+    {
+     "score": 88,
+     "reason": "showrunner BLOCK: A strong ankle-breaker hook that delivers what the line promises, but the clip runs on into the NBC replay wipe and ends on a broadcast graphic instead of on the bench going crazy."
+    },
+    {
+     "score": 79,
+     "reason": "showrunner BLOCK: The LeBron drop lands hard in the first two seconds and the bench reaction pays it off, but the lob finish the title promises is cropped off the left edge, and the footage is someone else's captioned edit."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A strong ankle-breaker hook that delivers what the line promises, but the clip runs on into the NBC replay wipe and ends on a broadcast graphic instead of on the bench going crazy.",
+    "score": 88
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A strong ankle-breaker hook that delivers what the line promises, but the clip runs on into the NBC replay wipe and ends on a broadcast graphic instead of on the bench going crazy."
+  },
+  {
+   "sub": "nba",
+   "who": "Sam Hauser",
+   "why": "Mazzulla gives Hauser a huge hug over an early fourth-quarter three, like it was a title.",
+   "post_title": "[Highlight] Sam Hauser hits a 3-pointer 2 minutes into the 4th quarter and receives a big hug from Joe Mazzulla, like they just won a championship",
+   "upvotes": 827,
+   "url": "https://streamable.com/tf2zoq",
+   "topic": "https://www.reddit.com/r/nba/comments/1yk7dam/highlight_sam_hauser_hits_a_3pointer_2_minutes",
+   "title": "Sam Hauser Hits A Three And Gets A Big Hug From Joe Mazzulla",
+   "hook": "Hauser hits one and Mazzulla goes all in \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@8.17",
+     "whoa@14.25"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.93,
+       "reason": "the framer: Nets #21 defender and Celtics player with the ball, the play itself; both fit in columns 3-6",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.93,
+       "t1": 7.6,
+       "reason": "the framer: Blurry whip-pan; the Nets player at the right (cols 7-8) is the main subject, with the Celtic at the bottom (col 3) a lesser one",
+       "crop": [
+        404,
+        720,
+        758,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.6,
+       "t1": 10.55,
+       "reason": "the framer: Hauser #30 face in the center with Garza's back beside him; cols 3-6 hold both \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        1192,
+        720,
+        0,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.55,
+       "t1": 11.72,
+       "reason": "the framer: White #9 and Hauser embracing, with the bald head and Hauser's face at cols 4-7; the staffer face at col 2 is beyond the four-column limit \u2014 overruled: every face in the shot fits a tall crop on them \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        0,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.72,
+       "t1": 16.18,
+       "reason": "the framer: Hauser hugged by the coach, whose face is at cols 6-7; both are in cols 4-7 \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        1076,
+        720,
+        202,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.18,
+       "t1": 16.78,
+       "reason": "the framer: Hauser #30 being hugged by the coach in black, in cols 3-6 \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        642,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 16.78,
+       "t1": 19.58,
+       "reason": "the framer: Hauser walking away, in cols 2-5; the coach at cols 7-8 is secondary \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        1280,
+        720,
+        0,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "no voice engine: gemini: the close came out at 1.2 words a second; speechify: the open came out at 0.0 words a second"
+    }
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "05_sam-hauser.mp4"
+  },
+  {
+   "sub": "nfl",
+   "who": "Caleb Williams",
+   "why": "Caleb's raw reaction to Burden's improbable touchdown.",
+   "post_title": "[Highlight] Caleb Williams reaction to Burden's improbable touchdown",
+   "upvotes": 979,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykz4rj/highlight_caleb_williams_reaction_to_burdens",
+   "title": "Caleb Williams Throws Improbable Touchdown To Burden For Chicago",
+   "hook": "Caleb escapes and somehow finds Burden \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@6.49",
+     "zoom@10.25",
+     "hype@6.49(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "no voice engine: gemini: the open came out at 0.9 words a second; speechify: the open came out at 0.0 words a second"
+    }
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real, fun play, but this is another creator's split-screen repost edit with their own headline bar and captions, and the catch is buried in a cropped half-frame."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real, fun play, but this is another creator's split-screen repost edit with their own headline bar and captions, and the catch is buried in a cropped half-frame.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real, fun play, but this is another creator's split-screen repost edit with their own headline bar and captions, and the catch is buried in a cropped half-frame."
+  },
+  {
+   "sub": "nba",
+   "who": "Shai Gilgeous-Alexander",
+   "why": "SGA gives a candid take on Scottie Barnes's growth.",
+   "post_title": "SGA Says He's Impressed With Scottie Barnes: \"He's growing. It's impressive to see.\"",
+   "upvotes": 1031,
+   "url": "https://streamable.com/9q9yvy",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjeqq9/sga_says_hes_impressed_with_scottie_barnes_hes",
+   "title": "Shai Gilgeous-Alexander Says Scottie Barnes Is Growing And Joins The Mid-Range Club",
+   "hook": "SGA welcomes Scottie to the mid-range club",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@12.51"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 34.37,
+       "reason": "the framer: SGA speaking at the podium: his face is in columns 4-6 and his hoodie in 4-7. The reporter at the far left is not needed. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        448,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.07,
+      0.0,
+      0.0,
+      0.0,
+      0.129
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Scottie Barnes@14.31"
+    ],
+    "cut_in_s": 2.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
      "engine": "gemini",
      "voice": "Fenrir",
      "duck_db": -14.0,
      "lines": [
       {
        "name": "open",
-       "text": "Bennett Carey is four, and Josh Allen is about to make his day.",
+       "text": "The best defender in the league just got caught off guard.",
        "at": 0.15,
-       "secs": 3.23,
+       "secs": 4.08,
        "duck": [
         0.0,
-        3.58
+        4.43
        ]
       }
      ],
-     "close_skipped": "no footage after the payoff (0.1s left, the take needs 14.3s)"
+     "close_skipped": "the close runs 5.2s voiced, the cut had room for 4.0s"
+    }
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "LeBron James",
+   "why": "LeBron makes his first hole in one and reacts.",
+   "post_title": "LeBron James makes his first hole in one",
+   "upvotes": 1114,
+   "url": "https://streamable.com/utbxcr",
+   "topic": "https://www.reddit.com/r/nba/comments/1ykwsqn/lebron_james_makes_his_first_hole_in_one",
+   "title": "LeBron James Makes His First Hole In One",
+   "hook": "LeBron's first hole in one \ud83e\udd2f",
+   "ledger": {
+    "moves": [
+     "zoom@21.65",
+     "hype@0.3(silent)"
+    ],
+    "mood": "hype",
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
     }
    },
    "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "nfl",
-   "who": "Bryan Cook",
-   "why": "He takes his gloves off after dropping an interception, then picks off Mahomes on the next play.",
-   "post_title": "[Highlight] Bryan Cook takes gloves off after dropping INT, picks off Mahomes the next play",
-   "upvotes": 12506,
-   "url": "https://www.reddit.com/r/nfl/comments/1yk5lzn/highlight_bryan_cook_takes_gloves_off_after/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yk5lzn/highlight_bryan_cook_takes_gloves_off_after",
-   "title": "Bryan Cook Almost Picks Off Mahomes, Then Gets One On The Next Play",
-   "hook": "Cook almost had it, then he got it \ud83d\ude24",
-   "ledger": {
-    "moves": [
-     "zoom@7.12",
-     "whoa@15.2"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": {
-     "skipped": "refused: close: 27 words, the cap is 26"
-    }
-   },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: The interception lands, but the clip spends about 10 seconds on Cook jogging around under a smeary blur before the play, never clearly shows the drop the line promises, and lays our text over the scorebug."
-    },
-    {
-     "score": 75,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
-  },
-  {
-   "sub": "nfl",
-   "who": "Deion Sanders",
-   "why": "Deion hugs and congratulates Shedeur after a Browns win.",
-   "post_title": "[Highlight] Deion Sanders hugs and congratulates Shedeur Sanders after Browns win",
-   "upvotes": 1514,
-   "url": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates",
-   "title": "Deion Sanders Hugs Shedeur After The Browns Win And It Says Everything",
-   "hook": "Deion hugs Shedeur after the win \ud83e\udd79",
-   "ledger": {
-    "moves": [
-     "zoom@3.0"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": {
-     "skipped": "refused: the brain had nothing to say"
-    }
-   },
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
-   },
-   "ok": true,
-   "video_url": "(dry-run)",
-   "file": "07_deion-sanders.mp4"
+   "sub": "nba",
+   "who": "Darius Acuff",
+   "why": "A huge crowd follows Acuff through the streets of Sacramento.",
+   "post_title": "Darius Acuff walking through the streets of Sacramento today and a huge crowd follows behind",
+   "upvotes": 1410,
+   "url": "https://streamable.com/jgah43",
+   "topic": "https://www.reddit.com/r/nba/comments/1yiuwax/darius_acuff_walking_through_the_streets_of",
+   "skipped": "author: no setup or no payoff in the clip"
   },
   {
    "sub": "nba",
-   "who": "Kings and Pelicans announcers",
-   "why": "Two broadcast booths sit side by side and the announcers go at each other.",
-   "post_title": "The Kings and the Pelicans announcers having fun going at each other in their booths next to each other",
-   "upvotes": 185,
-   "url": "https://streamable.com/nv7pv6",
-   "topic": "https://www.reddit.com/r/nba/comments/1ykd9q3/the_kings_and_the_pelicans_announcers_having_fun",
-   "title": "Kings And Pelicans Announcers Go At Each Other Booth To Booth",
-   "hook": "Two NBA broadcast booths start trash talking mid-game \ud83d\ude02",
+   "who": "Orlando Magic",
+   "why": "The mascot climbs a ladder and backflips onto a 76ers box, then daps up the announcer.",
+   "post_title": "The Orlando Magic mascot, Stuff the Magic Dragon, climbs a ladder and does a backflip onto an empty box featuring the Philadelphia 76ers' logo, crushing it before dapping up the NBC announcer.",
+   "upvotes": 860,
+   "url": "https://streamable.com/n65gef",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl38wl/the_orlando_magic_mascot_stuff_the_magic_dragon",
+   "title": "Orlando Magic Mascot Stuff Backflips Off A Ladder After A Countdown",
+   "hook": "Stuff nails the ladder backflip \ud83d\udc09",
    "ledger": {
     "moves": [
-     "push@0",
-     "whoa@14.63",
-     "zoom@17.97"
+     "zoom@3.2"
     ],
     "mood": null,
     "shot_plan": {
@@ -440,78 +568,73 @@
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 3.5,
-       "reason": "the framer: Both announcers' faces, Daniels on cols 3-5 and the older man on cols 5-6, talking head to head",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.5,
-       "t1": 9.61,
-       "reason": "the framer: Daniels laughing on cols 2-4 and the older man talking on cols 5-7, too far apart for a tall crop \u2014 overruled: every face in the shot fits a tall crop on them",
+       "t1": 1.83,
+       "reason": "the framer: Green mascot standing on top of the ladder, with the ladder legs below him",
        "crop": [
         404,
         720,
-        500,
+        374,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 9.61,
-       "t1": 10.44,
-       "reason": "the framer: Shooter on col 2 with the ball, defenders and the bunched players on cols 4-6, so the play is wide (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "t0": 1.83,
+       "t1": 2.47,
+       "reason": "the framer: Mascot mid-backflip off the ladder top, with the ladder angled below him",
        "crop": [
+        404,
         720,
-        720,
-        236,
+        246,
         0
        ]
       },
       {
        "mode": "camera",
-       "t0": 10.44,
-       "t1": 11.91,
-       "reason": "the framer: Bunched players on cols 3-6 around the loose ball at the paint",
+       "t0": 2.47,
+       "t1": 3.3,
+       "reason": "the framer: Mascot upside down in the air above the ladder, heading toward the landing",
+       "crop": [
+        404,
+        720,
+        374,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.3,
+       "t1": 6.17,
+       "reason": "the framer: Mascot has landed beside the Sixers box on the right, with the ladder behind him",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.17,
+       "t1": 13.08,
+       "reason": "the framer: Mascot close-up celebrating with his arm raised and his whole head and face in view",
        "crop": [
         540,
         720,
         370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 11.91,
-       "t1": 19.82,
-       "reason": "the framer: Woman announcer on cols 4-5 and the laughing man in the blue suit on cols 5-8, both faces matter \u2014 overruled: every face in the shot fits a tall crop on them \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        634,
-        720,
-        310,
         0
        ]
       }
      ],
      "subtitle_spans": [
-      0.522,
-      0.522,
-      0.027,
-      0.027,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
       0.0
      ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.0,
-       0.31
-      ]
-     ]
+     "n_subjects": 0,
+     "face_bands": []
     },
     "outro": null,
     "cut_in": [],
@@ -519,17 +642,187 @@
     "shown": [],
     "music": [],
     "own_captions": true,
-    "talking": true,
+    "talking": false,
     "take": {
-     "skipped": "refused: close: 32 words, the cap is 26"
+     "skipped": "no voice engine: gemini: the open came out at 1.1 words a second; speechify: the open came out at 0.0 words a second"
     }
    },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "repairs": [
+    {
+     "score": 75,
+     "reason": "showrunner BLOCK: The opening shows the backflip crushing the 76ers box, but the back half is crops that cut off Stuff's face and an ending on a staffer, with no visible dap."
+    },
+    {
+     "score": 71,
+     "reason": "showrunner BLOCK: The ladder backflip is a strong hook, but the landing is a dark blur and the last 9 seconds are a letterboxed repost edit of fur close-ups that never shows the crushed box or the dap."
+    }
+   ],
+   "skipped": "too short: the cut runs 13.1s (< 15s)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Trevor Lawrence",
+   "why": "Lawrence scores the winning touchdown after being tripped by his own lineman.",
+   "post_title": "[Highlight] The last time the Jaguars played on Monday Night Football, Trevor Lawrence scored the winning touchdown after being tripped by his own lineman.",
+   "upvotes": 519,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl1cxm/highlight_the_last_time_the_jaguars_played_on",
+   "title": "Trevor Lawrence Gets Tripped By His Own Lineman And Still Scores The Winning Touchdown",
+   "hook": "Trevor Lawrence goes down and scores anyway \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@6.2",
+     "whoa@9.66"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 12.8,
+       "reason": "the framer: The scrum at the line, with the linemen and defenders where the play happens (cols 3-6). The runner can't be told apart from the rest here.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 12.8,
+       "t1": 15.4,
+       "reason": "the framer: Two celebrating Jaguars in close-up, with faces and helmets in cols 1-4. The #9x player at cols 6-8 is also in frame, so the shot spans wider than a crop.",
+       "crop": [
+        540,
+        720,
+        114,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.096
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "gemini",
+     "voice": "Fenrir",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Thirty seconds left and the whole season of hope rides on this drive.",
+       "at": 0.15,
+       "secs": 4.82,
+       "duck": [
+        0.0,
+        5.17
+       ]
+      }
+     ],
+     "close_skipped": "the cut ends 3.0s after the payoff; the take needs 5.4s"
+    }
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "11_trevor-lawrence.mp4"
+  },
+  {
+   "sub": "nfl",
+   "who": "Caleb Williams",
+   "why": "Caleb chews his mouthguard like Steph Curry on his wild touchdown throw.",
+   "post_title": "[Highlight] Caleb Williams was chewing his mouthguard like Steph Curry on his crazy TD to Luther Burden",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykx5z2/highlight_caleb_williams_was_chewing_his/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykx5z2/highlight_caleb_williams_was_chewing_his",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Mason Rudolph",
+   "why": "A spike that visibly bounces back up with a second left and the refs ignore it, which makes a stranger angry and curious.",
+   "post_title": "[Highlight] Mason Rudolph's spike appears to hit the ground before the clock strikes zero, and the ball is bouncing back up with a second still left, but the refs don't take another look at it",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl5m59/highlight_mason_rudolphs_spike_appears_to_hit_the/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl5m59/highlight_mason_rudolphs_spike_appears_to_hit_the",
+   "skipped": "too short: the post runs 5.5s (< 15s)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Jonathan Brooks",
+   "why": "He documented years of season-ending injuries, then scored his first NFL touchdown.",
+   "post_title": "[Highlight] Panthers RB Jonathan Brooks documents his recovery from multiple season-ending injuries since entering the NFL. Yesterday, three years after being drafted, he finally scored his first NFL ",
+   "upvotes": 4776,
+   "url": "https://www.reddit.com/r/nfl/comments/1ykygi0/highlight_panthers_rb_jonathan_brooks_documents/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ykygi0/highlight_panthers_rb_jonathan_brooks_documents",
+   "title": "Jonathan Brooks Scores First NFL Touchdown For Panthers After Injuries",
+   "hook": "Jonathan Brooks finally scores his first TD",
+   "ledger": {
+    "moves": [
+     "whoa@7.7",
+     "zoom@13.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "no take on this clip: it is about 'injuries' (illness, injury, death, grief or an accusation)"
+    }
+   },
+   "repairs": [
+    {
+     "score": 83,
+     "reason": "showrunner BLOCK: A real comeback arc, from ACL hospital beds to the first-TD jumbotron and the game ball, that lands emotionally. But our line collides with the source's own 'ACL #2 2025' caption, and the clip is someone else's watermarked edit."
+    },
+    {
+     "score": 79,
+     "reason": "showrunner BLOCK: A strong comeback story that shows the injury, the rehab, the touchdown and the ball, but our hook line is printed on top of the source's own 'It was all worth it' caption through the whole touchdown section."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real comeback arc, from ACL hospital beds to the first-TD jumbotron and the game ball, that lands emotionally. But our line collides with the source's own 'ACL #2 2025' caption, and the clip is someone else's watermarked edit.",
+    "score": 83
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real comeback arc, from ACL hospital beds to the first-TD jumbotron and the game ball, that lands emotionally. But our line collides with the source's own 'ACL #2 2025' caption, and the clip is someone else's watermarked edit."
   }
  ],
  "already_today": 0,
- "pool": 240,
- "already_posted": 8,
- "refused_before": 6,
- "shipped": 1
+ "pool": 120,
+ "already_posted": 9,
+ "refused_before": 9,
+ "shipped": 2
 }
