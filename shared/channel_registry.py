@@ -375,6 +375,30 @@ def target_count(cid: str, reg=None) -> int:
     return int(channel(cid, reg).get("target_count") or 0)
 
 
+def wave_cap(cid: str, now=None, reg=None) -> int | None:
+    """How many of today's posts this channel may have made BY NOW, or None
+    when the whole day is owed.
+
+    `cadence.waves` splits a day's slate across runs: `[{"until_utc_hour":
+    19, "max": 3}]` reads "before 19:00 UTC, at most 3". The posting run
+    stops at the cap and the dead-man's switch does not count the rest as
+    missing until the hour passes. No waves, a malformed entry or an hour
+    already past: None (the full target)."""
+    from datetime import datetime as _dt, timezone as _tz
+    now = now or _dt.now(_tz.utc)
+    best = None
+    for w in (channel(cid, reg).get("cadence") or {}).get("waves") or []:
+        try:
+            until, cap = int(w["until_utc_hour"]), int(w["max"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if now.hour < until and cap >= 0:
+            best = cap if best is None else min(best, cap)
+    if best is None:
+        return None
+    return min(best, target_count(cid, reg))
+
+
 def roles(cid: str, fid: str | None = None, reg=None) -> list[str]:
     """What ChatGPT is responsible for, channel-wide or for one format."""
     if fid is None:

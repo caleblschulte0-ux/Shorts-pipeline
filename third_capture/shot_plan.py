@@ -53,10 +53,19 @@ MAX_UPSCALE = 3.2         # never enlarge a cam region beyond this (Law 8)
 # 2026-10-11, of Alinity in her kitchen: "what the fuck was this video").
 CAM_AREA_MAX = 0.15
 
-# stacked facecam_gameplay layout (16:9-ish sources)
-CAM_PANEL_H = 560         # top: blown-up facecam
-GAME_PANEL_H = 608        # middle: full-width source = action always visible
-# bottom 752px: blurred fill — captions (y≈1350) land here
+# stacked facecam_gameplay layout (16:9-ish sources): THE FOOTAGE FILLS THE
+# FRAME. Until 2026-12-15 this was a 560px cam, the whole 16:9 frame fitted
+# under it at 608px, and 752px of blurred fill below: 39% of every stacked
+# Short was blur, the action played at a third of the screen, and the
+# facecam was on screen twice (once blown up, once in its corner of the
+# game). Operator, 2026-12-15: "pimp it out". Now the cam is the top panel
+# and the game is cropped to its motion and fills everything under it, the
+# way every big clip channel frames a facecam stream.
+CAM_PANEL_H = 800         # top: blown-up facecam
+GAME_PANEL_H = CANVAS_H - CAM_PANEL_H   # below: the action, to the bottom
+CAM_FACE_HEIGHTS = 3.0    # the cam crop is this many face heights tall
+# the old geometry, kept for a source too square to crop (see _render_stacked)
+FIT_CAM_PANEL_H = 560
 
 
 # The blurred fill is made from the TOP of the frame: the bottom is where a
@@ -517,7 +526,7 @@ def analyze(video: Path) -> dict | None:
 def _cam_area(s: "Subject", sw: float, sh: float) -> float:
     """Share of the frame the stacked layout's cam panel would crop —
     the same rectangle `_render_stacked` takes."""
-    ch = s.med_h() * 2.4
+    ch = s.med_h() * CAM_FACE_HEIGHTS
     cw = ch * (CANVAS_W / CAM_PANEL_H)
     return (min(cw, sw) * min(ch, sh)) / float(sw * sh)
 
@@ -1136,33 +1145,183 @@ def _render_split(video: Path, shot: Shot, an: dict, out: Path) -> Path | None:
     return _ff_complex(video, fc, out)
 
 
-def _render_stacked(video: Path, shot: Shot, an: dict,
-                    out: Path) -> Path | None:
-    """Facecam panel on top, FULL-WIDTH gameplay in the middle (the action is
-    never cropped out), blurred fill below where the captions live."""
-    sw, sh = an["sw"], an["sh"]
-    cam = shot.subjects[0]
-    ch = cam.med_h() * 2.4                          # cam crop around the face
-    cw = ch * (CANVAS_W / CAM_PANEL_H)
-    if cw > sw or CANVAS_W / cw > MAX_UPSCALE:      # Law 8: don't zoom to mush
+CAM_EDGE = 16.0           # a grey step this big, in most sampled frames
+CAM_EDGE_RUN = 0.80       # ...along this share of the face's band is a border
+CAM_REACH = 4.0           # look this many face heights out from the face
+# A cam whose own box is known may be blown up a little further than a
+# guessed one: soft and whole beats sharp with a frame of the game round it.
+CAM_RECT_UPSCALE = 4.0
+CAM_MIN = 1.5             # a cam is at least this many face heights each way
+
+
+def cam_rect(video: Path, cam, sw: int, sh: int, dur: float,
+             samples: int = 8) -> tuple | None:
+    """(x0, y0, x1, y1): the facecam's OWN rectangle, found by its border.
+
+    A facecam is a box laid over the game, and its border is the one
+    straight edge that is there in every frame while the game behind it
+    moves. A crop sized off the face alone took a slice of the game with
+    it whenever the cam was smaller than the guess (Ludwig, 2026-12-13:
+    the top panel showed his cam floating in a frame of GTA). So: the
+    gradient that PERSISTS across `samples` frames, and on each side of
+    the face the nearest line of it that runs most of the face's band. A
+    side with no line is the frame edge when that is in reach, else None
+    for the whole thing and the caller sizes the crop off the face as
+    before (an IRL camera has no border to find). Never raises."""
+    try:
+        import cv2
+        import numpy as np
+        h = float(cam.med_h())
+        if h <= 0 or dur <= 0:
+            return None
+        cap = cv2.VideoCapture(str(video))
+        xs, ys = [], []
+        for k in range(samples):
+            cap.set(cv2.CAP_PROP_POS_MSEC, 1000.0 * dur * (k + 0.5) / samples)
+            ok, frame = cap.read()
+            if not ok:
+                continue
+            g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.int16)
+            # across 3 pixels: a compressed border is a ramp, not a step
+            xs.append(np.abs(g[:, 3:] - g[:, :-3]))
+            ys.append(np.abs(g[3:, :] - g[:-3, :]))
+        cap.release()
+        if len(xs) < 4:
+            return None
+        # the MEDIAN over time: there in most frames, whatever the game did
+        gx = np.median(np.stack(xs), axis=0)
+        gy = np.median(np.stack(ys), axis=0)
+        reach = CAM_REACH * h
+        bx0, bx1 = int(max(0, cam.cx - h)), int(min(sw - 1, cam.cx + h))
+        by0, by1 = int(max(0, cam.cy - h)), int(min(sh - 1, cam.cy + h))
+        col_run = (gx[by0:by1, :] >= CAM_EDGE).mean(axis=0)   # per column
+        row_run = (gy[:, bx0:bx1] >= CAM_EDGE).mean(axis=1)   # per row
+
+        def nearest(run, start, step, limit, edge):
+            i = int(start)
+            while 0 <= i < len(run) and abs(i - start) <= reach:
+                if run[i] >= CAM_EDGE_RUN:
+                    return i
+                i += step
+            return edge if abs(edge - start) <= reach else None
+
+        x0 = nearest(col_run, cam.cx - h * 0.7, -1, sw, 0)
+        x1 = nearest(col_run, cam.cx + h * 0.7, 1, sw, sw - 1)
+        y0 = nearest(row_run, cam.cy - h * 0.8, -1, sh, 0)
+        y1 = nearest(row_run, cam.cy + h * 0.8, 1, sh, sh - 1)
+        if None in (x0, x1, y0, y1):
+            return None
+        if x1 - x0 < CAM_MIN * h or y1 - y0 < CAM_MIN * h:
+            return None
+        return int(x0) + 5, int(y0) + 5, int(x1) - 2, int(y1) - 2
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _cam_box(cam, sw: int, sh: int, panel_h: int,
+             face_heights: float, rect: tuple | None = None) -> tuple | None:
+    """(w, h, x, y) of the facecam crop for a `panel_h` tall panel, or None
+    when it would have to be blown up to mush (Law 8)."""
+    aspect = CANVAS_W / panel_h
+    if rect is not None:
+        # the cam's own box: the largest panel-shaped window inside it,
+        # over the face
+        rx0, ry0, rx1, ry1 = rect
+        rw, rh = rx1 - rx0, ry1 - ry0
+        ch = min(rh, rw / aspect)
+        cw = ch * aspect
+        if cw > 0 and CANVAS_W / cw <= CAM_RECT_UPSCALE:
+            cx = min(max(cam.cx - cw / 2, rx0), rx1 - cw)
+            cy = min(max(cam.cy - ch * 0.45, ry0), ry1 - ch)
+            return (int(cw) - int(cw) % 2, int(ch) - int(ch) % 2,
+                    int(cx), int(cy))
+    ch = cam.med_h() * face_heights
+    cw = ch * aspect
+    if cw > sw or ch > sh or CANVAS_W / cw > MAX_UPSCALE:
         return None
     cx = min(max(cam.cx - cw / 2, 0), sw - cw)
     cy = min(max(cam.cy - ch / 2, 0), sh - ch)
+    return int(cw) - int(cw) % 2, int(ch) - int(ch) % 2, int(cx), int(cy)
+
+
+def game_window(an: dict, cam_box: tuple) -> tuple | None:
+    """(w, h, x, y): the part of the stream that fills the panel under the
+    cam: a GAME_PANEL-shaped window over where the picture MOVES, with the
+    facecam's own columns left out of the count so the window leans away
+    from the corner the cam sits in (the face is already the top panel;
+    showing it twice was half of what made the old layout read as a
+    repost). None when the source is too square for the crop to buy
+    anything; the caller then fits the whole frame as before."""
+    sw = int(an.get("sw") or 0)
+    col = [float(v) for v in (an.get("col_energy") or [])]
+    if len(col) == sw and sw:
+        cw, _ch, cx, _cy = cam_box
+        for i in range(max(0, int(cx)), min(sw, int(cx + cw))):
+            col[i] = 0.0
+    return action_window(dict(an, col_energy=col),
+                         aspect=(CANVAS_W, GAME_PANEL_H))
+
+
+def _render_stacked(video: Path, shot: Shot, an: dict,
+                    out: Path, summary: dict | None = None) -> Path | None:
+    """Facecam panel on top, the GAME filling everything under it, cropped
+    to where it moves. No blurred fill anywhere in the frame. A source too
+    square to crop keeps the old fitted layout (`_render_stacked_fit`)."""
+    sw, sh = an["sw"], an["sh"]
+    cam = shot.subjects[0]
+    rect = cam_rect(video, cam, sw, sh, float(an.get("dur") or 0))
+    box = _cam_box(cam, sw, sh, CAM_PANEL_H, CAM_FACE_HEIGHTS, rect)
+    # the game window leans away from the whole cam, not just our crop of it
+    away = ((rect[2] - rect[0], rect[3] - rect[1], rect[0], rect[1])
+            if rect else box)
+    win = game_window(an, away) if box else None
+    if box is None or win is None:
+        return _render_stacked_fit(video, shot, an, out, summary)
+    cw, ch, cx, cy = box
+    gw, gh, gx, gy = win
+    fc = (
+        f"[0:v]split=2[c][g];"
+        f"[c]crop={cw}:{ch}:{cx}:{cy},"
+        f"scale={CANVAS_W}:{CAM_PANEL_H}:flags=lanczos,setsar=1[cam];"
+        f"[g]crop={gw}:{gh}:{gx}:{gy},"
+        f"scale={CANVAS_W}:{GAME_PANEL_H}:flags=lanczos,setsar=1[game];"
+        f"[cam][game]vstack=inputs=2[vout]"
+    )
+    if summary is not None:
+        summary.update(seam=CAM_PANEL_H, fill="full",
+                       cam_rect=list(rect) if rect else None,
+                       cam_box=[cw, ch, cx, cy], game_box=[gw, gh, gx, gy])
+    return _ff_complex(video, fc, out)
+
+
+def _render_stacked_fit(video: Path, shot: Shot, an: dict, out: Path,
+                        summary: dict | None = None) -> Path | None:
+    """The layout before 2026-12-15: cam on top, the WHOLE frame fitted
+    under it, blurred fill below. Only for a source the full-frame layout
+    cannot take (too square to crop, or a cam too small for the tall
+    panel)."""
+    sw, sh = an["sw"], an["sh"]
+    cam = shot.subjects[0]
+    box = _cam_box(cam, sw, sh, FIT_CAM_PANEL_H, 2.4)
+    if box is None:
+        return None
+    cw, ch, cx, cy = box
     game_h = int(round(sh * CANVAS_W / sw))         # fit full width
     game_h -= game_h % 2
-    game_y = CAM_PANEL_H
     fc = (
         f"[0:v]split=3[c][g][b];"
-        f"[c]crop={int(cw)}:{int(ch)}:{int(cx)}:{int(cy)},"
-        f"scale={CANVAS_W}:{CAM_PANEL_H}[cam];"
+        f"[c]crop={cw}:{ch}:{cx}:{cy},"
+        f"scale={CANVAS_W}:{FIT_CAM_PANEL_H}[cam];"
         f"[g]scale={CANVAS_W}:{game_h}[game];"
         f"[b]crop=iw:ih*{BG_TOP}:0:0,"
         f"scale={CANVAS_W}:{CANVAS_H}:force_original_aspect_ratio="
         f"increase,crop={CANVAS_W}:{CANVAS_H},gblur=sigma=24,"
         f"eq=brightness=-0.12:saturation=1.15[bg];"
         f"[bg][cam]overlay=0:0[t1];"
-        f"[t1][game]overlay=0:{game_y}[vout]"
+        f"[t1][game]overlay=0:{FIT_CAM_PANEL_H}[vout]"
     )
+    if summary is not None:
+        summary.update(seam=FIT_CAM_PANEL_H, fill="fit")
     return _ff_complex(video, fc, out)
 
 
@@ -1505,7 +1664,7 @@ def build(video: Path, work: Path,
         elif shot.mode == "split":
             rendered = _render_split(video, shot, an, out)
         elif shot.mode == "stacked":
-            rendered = _render_stacked(video, shot, an, out)
+            rendered = _render_stacked(video, shot, an, out, summary)
         else:
             rendered = None
         if rendered is None:
@@ -1515,6 +1674,9 @@ def build(video: Path, work: Path,
                 return _wide_fallback(video, work, an, summary)
         elif not widened:
             summary["face_bands"] = _face_bands(shot, an)
+            if shot.mode == "stacked" and summary.get("seam"):
+                summary["face_bands"] = [
+                    [0.0, round(summary["seam"] / CANVAS_H, 3)]]
         return rendered, summary
     except Exception as e:  # noqa: BLE001
         summary["reason"] = f"shot_plan error (fell back): " \

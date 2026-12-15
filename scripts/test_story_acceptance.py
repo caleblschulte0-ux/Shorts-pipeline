@@ -657,7 +657,7 @@ def main() -> int:  # noqa: C901
                             "yo what the hell is that bro he actually did it")
     check("hype title replaced", not _au.title_is_low_signal(_t)
           and "WWWW" not in _t)
-    check("replacement names the streamer", "Stableronaldo" in _t)
+    check("replacement names the streamer", "Stable Ronaldo" in _t)
     # a good raw title is left alone
     _good = "Kai Cenat Gives Out The First Streamer University Diploma"
     check("good raw title passes through untouched",

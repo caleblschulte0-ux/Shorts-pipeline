@@ -276,8 +276,11 @@ def test_the_stacked_and_action_layouts_leave_them_out_too():
     blurred fill; it is cut from the same top share."""
     import inspect as _inspect
     from third_capture import shot_plan as _sp
-    for fn in (_sp._render_stacked, _sp._render_action_crop):
+    for fn in (_sp._render_stacked_fit, _sp._render_action_crop):
         assert "crop=iw:ih*{BG_TOP}:0:0," in _inspect.getsource(fn), fn
+    # the facecam-over-game stack itself fills the frame since 2026-12-15:
+    # no blurred fill at all, so nothing to cut it from
+    assert "gblur" not in _inspect.getsource(_sp._render_stacked)
 
 
 class TheBoomIsAWhoaNotAZoom(unittest.TestCase):

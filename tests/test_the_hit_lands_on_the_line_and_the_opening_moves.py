@@ -13,7 +13,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-import pytest
+import inspect
+import tempfile
+import unittest
 
 from third_capture import emphasis, moves
 
@@ -267,13 +269,14 @@ def _frame(mp4, t):
     return np.frombuffer(raw, np.uint8).astype(float)
 
 
-@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="no ffmpeg")
 def test_the_renderer_moves_a_static_talking_head_from_the_first_frame(
         tmp_path, monkeypatch):
     """The real `clip_edit.edit` on a picture that never moves (a podium
     shot, to the encoder): with the push the first second and a half
     already differ; the punch-in still lands on its second; without the
     push the opening is the same frame held."""
+    if shutil.which("ffmpeg") is None:
+        raise unittest.SkipTest("no ffmpeg")
     import numpy as np
     from third_capture import clip_edit, shot_plan
     src = tmp_path / "still.mp4"
@@ -316,3 +319,48 @@ def test_the_renderer_moves_a_static_talking_head_from_the_first_frame(
     assert led2["moves"] == ["zoom@6.0"]
     assert np.abs(_frame(out2, 0.1) - _frame(out2, 1.5)).mean() < 1.0
     assert np.abs(_frame(out2, 5.7) - _frame(out2, 6.5)).mean() > 8.0
+
+
+# The suite runs under `unittest discover`, which collects no module-level
+# function and has no pytest to import: for a day none of the tests above
+# ran in CI and the import alone turned the suite red. Each one is run
+# here with the two fixtures it may ask for; pytest still collects the
+# functions themselves.
+class _Patch:
+    def __init__(self):
+        self._undo = []
+
+    def setattr(self, obj, name, value):
+        self._undo.append((obj, name, getattr(obj, name)))
+        setattr(obj, name, value)
+
+    def undo(self):
+        for obj, name, old in reversed(self._undo):
+            setattr(obj, name, old)
+
+
+def _case(fn):
+    def run(self):
+        want = inspect.signature(fn).parameters
+        patch = _Patch()
+        with tempfile.TemporaryDirectory() as td:
+            kw = {}
+            if "tmp_path" in want:
+                kw["tmp_path"] = Path(td)
+            if "monkeypatch" in want:
+                kw["monkeypatch"] = patch
+            try:
+                fn(**kw)
+            finally:
+                patch.undo()
+    run.__doc__ = fn.__doc__
+    return run
+
+
+class TheHitLandsOnTheLine(unittest.TestCase):
+    __test__ = False            # pytest runs the functions themselves
+
+
+for _name, _fn in list(globals().items()):
+    if _name.startswith("test_") and inspect.isfunction(_fn):
+        setattr(TheHitLandsOnTheLine, _name, _case(_fn))

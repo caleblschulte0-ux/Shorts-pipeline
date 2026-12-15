@@ -309,6 +309,17 @@ def helix_video_titles(ids) -> dict:
     return {str(i): _HELIX_VIDEOS.get(str(i), "") for i in ids or [] if i}
 
 
+def _note_name(c: dict, channel: str = "") -> None:
+    """Twitch's own casing of a channel name, for titles
+    (third_capture/names.py). Never raises."""
+    try:
+        from third_capture import names
+        shown = str(c.get("broadcaster_name") or "")
+        names.remember(channel or shown, shown)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _discover_helix(channel: str, top: int, hours: int = 24) -> list[dict]:
     import time
     import requests
@@ -326,6 +337,7 @@ def _discover_helix(channel: str, top: int, hours: int = 24) -> list[dict]:
     clips = []
     now = time.time()
     for c in r.json().get("data", [])[:top]:   # helix returns views desc
+        _note_name(c, channel)
         created = datetime.fromisoformat(
             c["created_at"].replace("Z", "+00:00")).timestamp()
         clips.append({"url": c["url"], "views": int(c["view_count"]),
@@ -376,6 +388,7 @@ def history(channel: str, *, years: float = 3.0, window_days: int = 90,
                   f"{start:%Y-%m}: {type(e).__name__}", flush=True)
             data = []
         for c in data[:top]:
+            _note_name(c)
             created = datetime.fromisoformat(
                 c["created_at"].replace("Z", "+00:00")).timestamp()
             out.append({"url": c["url"], "views": int(c["view_count"]),
@@ -424,6 +437,7 @@ def top_by_category(game_ids=None, *, days: int = 7,
                   f"({type(e).__name__})", flush=True)
             continue
         for c in r.json().get("data", [])[:top]:
+            _note_name(c)
             created = datetime.fromisoformat(
                 c["created_at"].replace("Z", "+00:00")).timestamp()
             out.append({"url": c["url"], "views": int(c["view_count"]),
@@ -489,6 +503,7 @@ def helix_clips(ids) -> list[dict]:
         return []
     out, now = [], time.time()
     for c in r.json().get("data", []):
+        _note_name(c)
         created = datetime.fromisoformat(
             c["created_at"].replace("Z", "+00:00")).timestamp()
         out.append({"url": c["url"], "views": int(c["view_count"]),
@@ -1105,7 +1120,8 @@ def _spot_times(dur: float, samples: int,
 def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
               samples: int = 8, speech: bool = False,
               said_at: list[float] | None = None,
-              line_w: int | None = None):
+              line_w: int | None = None,
+              top_y: int | None = None):
     """(y, why) for the one line of text: the bottom third, unless the
     footage already has something THERE.
 
@@ -1149,10 +1165,18 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
     times, frames are read there AND evenly across the cut.
 
     `line_w`: how wide our line is drawn (it is centred); graphics and
-    faces are measured under it, not in the corners it never reaches."""
+    faces are measured under it, not in the corners it never reaches.
+
+    `top_y`: where the line goes INSTEAD of the bottom third, when the
+    layout has a better place than the top of the frame. On a cam-over-
+    game stack the top of the frame is the streamer's forehead; the seam
+    between the two panels is where a clip channel puts its line, so it
+    is the only other zone."""
     import shutil
     from third_capture import caption_line as cl
-    zones = dict(cl.ZONES)
+    zone_list = (tuple(cl.ZONES) if top_y is None
+                 else (("bottom", cl.LINE_Y), ("top", int(top_y))))
+    zones = dict(zone_list)
     bands = dict(zones)
     if speech:
         bands["speech"] = max(0, cl.SPEECH_Y - line_h // 2)
@@ -1294,7 +1318,7 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
                      graphic={k: round(v, 4) for k, v in graphic.items()},
                      still_frame=round(still_frame, 4),
                      captioned=captioned)
-    others = [n for n, _ in cl.ZONES if n != "bottom"]
+    others = [n for n, _ in zone_list if n != "bottom"]
     free = [n for n in others if not taken(n)]
     if not taken("bottom"):
         # The footage's own words sit RIGHT ABOVE the line: a fan video's
@@ -1303,17 +1327,17 @@ def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
         # goes to the top when the top is free.
         if speech and (text("speech") or "speech" in captioned) \
                 and not taken("top"):
-            return done(cl.TOP_Y,
+            return done(zones["top"],
                         (f"footage text right above the line "
                          f"({hits['speech']}/{read} frames)"), speech_taken)
         return done(cl.LINE_Y, "bottom free", speech_taken)
     if free:
         return done(zones[free[0]],
                     f"the bottom third has {what('bottom')}", speech_taken)
-    best = min((n for n, _ in cl.ZONES), key=cover)   # ties: the bottom
+    best = min((n for n, _ in zone_list), key=cover)   # ties: the bottom
     return done(zones[best],
                 "every zone is taken: " + "; ".join(
-                    f"{n} {what(n)}" for n, _ in cl.ZONES), speech_taken)
+                    f"{n} {what(n)}" for n, _ in zone_list), speech_taken)
 
 
 def transcribe_words(video: Path, model_name: str = "small") -> list[dict]:
@@ -2021,17 +2045,24 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # footage's own captions are only up then, and this call
                 # never passed the times (every sample could land in a
                 # pause)
+                # a cam-over-game stack: the other place for the line is
+                # the seam between the panels, never the streamer's face
+                _seam = (sp_summary or {}).get("seam") \
+                    if reframed is not None else None
+                _alt_y = (max(0, int(_seam) - _lh // 2) if _seam
+                          else None)
                 _said = [float(w["s"]) for w in words or []]
                 line_y, _why, _speech_taken = line_spot(src, plain_vf, dur,
                                                         _lh, speech=True,
                                                         line_w=_lw,
+                                                        top_y=_alt_y,
                                                         said_at=_said)
                 ledger_ae["line_spot"] = dict(LAST_SPOT)
                 if direct and str(direct.get("line") or "") == "top":
                     # a repair: the judge saw our line over a graphic the
                     # footage carries with no words in it, which OCR
                     # cannot read (the Ovechkin banner, 2026-10-14)
-                    line_y, _why = caption_line.TOP_Y, "the judge asked"
+                    line_y, _why = (_alt_y if _alt_y is not None else caption_line.TOP_Y), "the judge asked"
                 ledger_ae["line_y"] = line_y
                 if line_y != caption_line.LINE_Y:
                     print(f"[edit] the line goes on top: {_why}", flush=True)
