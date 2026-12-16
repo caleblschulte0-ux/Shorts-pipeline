@@ -280,8 +280,12 @@
   "why": "showrunner_block: showrunner BLOCK: Reposted interview clips do not count as data demonstrations under channel rules."
  },
  "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking": {
   "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The hook promises Jordan's LeBron-or-Kobe answer and the clip ends before he gives it, on a watermarked screen-capture of an"
+  "why": "showrunner_block: showrunner BLOCK: A repost of someone else's finished edit with its title, captions and watermark burned in, plus a second caption track and o"
  },
  "https://www.reddit.com/r/NFLv2/comments/1yggmhu/a_makeawish_kid_showed_patrick_mahomes_a_play": {
   "n": 2,
@@ -823,6 +827,22 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1yl7w64/highlight_josh_hart_stares_in_pure_fascination": {
+  "n": 2,
+  "why": "too short: the post runs 10.0s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yl9nj8/steven_adams_hits_a_euro_step_kiwi_stomp": {
+  "n": 2,
+  "why": "too short: the post runs 12.7s (< 15s)"
+ },
+ "https://www.reddit.com/r/nba/comments/1yln1bb/erik_spoelstra_on_giannis_playmaking_his_passing": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1yltk3v/john_ukomadu_went_from_paying_250_for_an_open_g": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/nba/comments/1ylx6kd/highlight_bears_qb_caleb_williams_names_steph": {
   "n": 2,
   "why": "too short: the post runs 4.3s (< 15s)"
@@ -1160,8 +1180,16 @@
   "why": "showrunner_block: showrunner BLOCK: The line promises the dad spotting the money guy, but Tillis is never shown and the middle is unrelated game b-roll."
  },
  "https://www.reddit.com/r/nfl/comments/1ylvnbv/highlight_bryce_young_lights_up_when_asked_about": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The reaction is real, but the sneakers the line says 'these' about are never shown up close, and a random game cutaway at 12"
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/soccer/comments/1xujafu/alternate_angles_of_arda_g\u00fclers_stunning_freekick": {
   "n": 2,
@@ -1347,6 +1375,10 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/soccer/comments/1yj8n16/cristiano_ronaldo_asks_ali_albulaihi_to_look_at": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/soccer/comments/1yjbvx4/xabi_alonso_and_enzo_maresca_reaction_to_haalands": {
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
@@ -1354,6 +1386,10 @@
  "https://www.reddit.com/r/soccer/comments/1yk5b8i/bruno_guimaraes_the_same_guy_carragher_who_used": {
   "n": 2,
   "why": "not English (English p=0.02, 52% English words)"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yk9qzn/massimiliano_allegri_lost_patience_and_shouted": {
+  "n": 2,
+  "why": "not English (English p=0.04, 34% English words)"
  },
  "https://www.reddit.com/r/soccer/comments/1ykxtc0/jamie_oharas_reaction_on_talksport_radio_when_he": {
   "n": 2,
