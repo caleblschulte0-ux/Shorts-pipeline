@@ -255,3 +255,173 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
     return {"secs": round(total, 2), "cuts": n, "captions": len(caps),
             "popups": ledger_pops,
             "source_secs_cut": round(keep[-1][1] - keep[0][0] - total, 2)}
+
+
+# ---- the plan is a brain's, the rules are code's --------------------------
+MIN_S, MAX_S = 8.0, 45.0        # an edit this short or long is not one
+MAX_GAP = 0.45                  # silence longer than this is cut
+PAD = 0.10                      # air kept round a kept word
+MAX_LOUD_SHARE = 0.25           # more yellow than this and nothing is loud
+MAX_POPUPS = 4
+MAX_PLAN_HITS = 3
+HIT_GAP = 2.0
+
+PLAN_SYSTEM = """You are the editor of a streamer EDIT channel. You are \
+given ONE clip's transcript, word by word with times. You do not post the \
+clip: you edit it, the way a big streamer's own editor would. Keep the \
+moment WHOLE and in order: the setup, the turn, the payoff. Cut what is \
+not the joke: dead air, stutters, false starts, repeats, a tangent.
+
+Answer with one JSON object:
+{"fix": {"<index>": "<word>"},   // ONLY a word the transcript misheard (a
+                                 // name, a brand); the index is the word's
+ "drop": [[i, j], ...],          // word index ranges (inclusive) to CUT
+ "loud": [i, ...],               // the few words that carry the joke
+ "popups": [{"at": i, "thing": "<name>", "look": "<what the picture must
+             show>"}],           // a real, named, picturable thing, at the
+                                 // word that names it
+ "hits": [i, ...],               // the word a reaction lands on (at most 3)
+ "line": "<one line, sentence case, who + what happens, one emoji>"}
+
+Rules: never reorder; never drop the first line of the setup or the last \
+word of the payoff; never invent a word; a popup only for a thing that is \
+SAID; no popup for the streamer themself; the line promises only what the \
+clip shows."""
+
+
+def gaps(words: list, drop: list | None = None, dur: float | None = None,
+         max_gap: float = MAX_GAP, pad: float = PAD) -> list:
+    """The `keep` segments: every word not dropped, joined across pauses
+    shorter than `max_gap`, a little air either side. Pure."""
+    gone = set()
+    for a, b in drop or []:
+        gone.update(range(int(a), int(b) + 1))
+    keep: list = []
+    for i, w in enumerate(words):
+        if i in gone:
+            continue
+        s, e = max(0.0, w["s"] - pad), w["e"] + pad
+        if dur:
+            e = min(e, dur)
+        prev_gone = (i - 1) in gone
+        if keep and not prev_gone and s - keep[-1][1] <= max_gap:
+            keep[-1][1] = max(keep[-1][1], e)
+        elif keep and s < keep[-1][1]:
+            # a dropped word sat between: cut hard at the new word
+            keep.append([max(s, keep[-1][1]), e])
+        else:
+            keep.append([s, e])
+    return [[round(a, 2), round(b, 2)] for a, b in keep if b - a >= 0.15]
+
+
+def problems(answer: dict, words: list) -> list[str]:
+    """Why a brain's plan cannot be drawn. Empty means it can."""
+    n, out = len(words), []
+    if not isinstance(answer, dict):
+        return ["not an object"]
+
+    def idx(v):
+        try:
+            return 0 <= int(v) < n
+        except (TypeError, ValueError):
+            return False
+
+    drop = answer.get("drop") or []
+    if any(not (isinstance(r, (list, tuple)) and len(r) == 2
+                and idx(r[0]) and idx(r[1]) and int(r[0]) <= int(r[1]))
+           for r in drop):
+        out.append("a drop range is not two word indexes in order")
+        drop = []
+    gone = set()
+    for a, b in drop:
+        gone.update(range(int(a), int(b) + 1))
+    if n and (0 in gone or n - 1 in gone) and len(gone) > n * 0.5:
+        out.append("more than half the clip is dropped")
+    if n and n - 1 in gone:
+        out.append("the last word of the payoff is dropped")
+    kept = n - len(gone)
+    secs = sum(b - a for a, b in gaps(words, drop))
+    if not MIN_S <= secs <= MAX_S:
+        out.append(f"the edit would run {secs:.1f}s "
+                   f"(it must be {MIN_S:.0f}-{MAX_S:.0f}s)")
+    loud = answer.get("loud") or []
+    if any(not idx(i) for i in loud):
+        out.append("a loud word is not a word index")
+    elif kept and len(loud) > max(2, kept * MAX_LOUD_SHARE):
+        out.append("too many loud words: when everything is yellow "
+                   "nothing is")
+    for k, v in (answer.get("fix") or {}).items():
+        if not idx(k) or not str(v).strip() or len(str(v).split()) != 1:
+            out.append("a fix must be one word at a word index")
+            break
+    pops = answer.get("popups") or []
+    if len(pops) > MAX_POPUPS:
+        out.append(f"more than {MAX_POPUPS} popups")
+    for p in pops:
+        if not (isinstance(p, dict) and idx(p.get("at"))
+                and str(p.get("thing") or "").strip()):
+            out.append("a popup needs a word index and a thing")
+            break
+        if int(p["at"]) in gone:
+            out.append("a popup sits on a dropped word")
+            break
+    hits = answer.get("hits") or []
+    if len(hits) > MAX_PLAN_HITS or any(not idx(i) or int(i) in gone
+                                        for i in hits):
+        out.append(f"hits are at most {MAX_PLAN_HITS} kept word indexes")
+    line = str(answer.get("line") or "").strip()
+    if not line or len(line) > 70:
+        out.append("the line is missing or over 70 characters")
+    return out
+
+
+def to_plan(answer: dict, words: list, dur: float | None = None) -> dict:
+    """A checked answer as the plan `render` draws (no crops, no images:
+    those come from the picture, not the words)."""
+    fix = {int(k): str(v).strip() for k, v in (answer.get("fix") or {}).items()}
+    loud = {int(i) for i in answer.get("loud") or []}
+    drop = [[int(a), int(b)] for a, b in answer.get("drop") or []]
+    gone = set()
+    for a, b in drop:
+        gone.update(range(a, b + 1))
+    out_words = [dict(w, w=fix.get(i, w["w"]), loud=i in loud)
+                 for i, w in enumerate(words) if i not in gone]
+    hits, last = [], -HIT_GAP
+    for i in sorted(int(i) for i in answer.get("hits") or []):
+        at = words[i]["s"]
+        if at - last >= HIT_GAP:
+            hits.append({"at": at, "sound": "boom", "gain": 0.8})
+            last = at
+    if hits:
+        hits[-1].update(sound="vine_boom", gain=0.9)   # the payoff's
+    return {"keep": gaps(words, drop, dur), "words": out_words,
+            "popups": [{"at": words[int(p["at"])]["s"],
+                        "thing": str(p["thing"]).strip(),
+                        "look": str(p.get("look") or "").strip(),
+                        "secs": 1.6} for p in answer.get("popups") or []],
+            "hits": hits, "line": str(answer.get("line") or "").strip()}
+
+
+def author_plan(streamer: str, title: str, words: list,
+                dur: float | None = None, tries: int = 2) -> dict | None:
+    """The brain's edit of this clip, checked; its own problems are fed
+    back once. None when no brain answers or it cannot write one that
+    draws: the clip is then cut the old way, never from a stock plan."""
+    from third_capture import author
+    listing = "\n".join(f"{i} [{w['s']:.2f}-{w['e']:.2f}] {w['w']}"
+                        for i, w in enumerate(words))
+    user = (f"Streamer: {streamer}\nClip title: {title}\n\n"
+            f"Words (index [start-end] word):\n{listing}")
+    said = ""
+    for _ in range(max(1, tries)):
+        ans = author._call_claude(user + said, PLAN_SYSTEM) \
+            or author._call_text_fallback(user + said, PLAN_SYSTEM,
+                                          tag="hard_edit")
+        if not ans:
+            return None
+        why = problems(ans, words)
+        if not why:
+            return to_plan(ans, words, dur)
+        said = ("\n\nYOUR LAST PLAN COULD NOT BE DRAWN: " + "; ".join(why)
+                + ". Fix exactly that.")
+    return None
