@@ -27678,13 +27678,48 @@
       "director_cut": true
     },
     "clip-20261216-4": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-7cad3bd8d717e2d5",
-      "streamer": "\u30dc\u30c9\u30ab\u3055\u3093",
+      "url": "https://youtube.com/shorts/SfpQOksOIFU",
       "title": "\u30dc\u30c9\u30ab\u3055\u3093: Bodoka walks into a GTA RP store and gets called Higewine",
       "kind": "story",
-      "ts": "2026-12-16T20:04:26.072341+00:00",
+      "ts": "2026-12-16T20:04:38.405237+00:00",
+      "uploaded_at": "2026-12-16T20:04:38.405252+00:00",
+      "publish_at": "2026-12-16T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261216-bodoka-walks-into-a-gta-rp-store-and-gets-called-38dc707c",
+        "tiktok": "queued for 2026-12-16T21:30:00Z"
+      },
+      "story_key": "story-7cad3bd8d717e2d5",
+      "member_keys": [
+        "vodmine://2957485188/4913-5153",
+        "https://www.twitch.tv/vodkavdk/clip/SpeedyModernCarabeefDeIlluminati-VYWCqepDmfs1g4K_"
+      ],
+      "streamer": "\u30dc\u30c9\u30ab\u3055\u3093",
+      "who": [
+        ""
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 2,
+      "story_structure": "chronological",
+      "duration_s": 27.8,
+      "narrative_score": 0,
+      "narrative_summary": "Bodoka is greeted in a GTA roleplay store, someone asks 'is that Bodoka?', and he answers by reading out a joking description of Higewine, who slides in and talks about himself.",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 0,
+      "replay_count": 0
+    },
+    "clip-20261216-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tminnzy/clip/BlindingProtectiveOkapiBleedPurple-N66JI6pnbfm8xiFv",
+      "story_key": null,
+      "streamer": "tminnzy",
+      "title": "Tminnzy Reacts To GTA 6's Ending And Can't Believe It",
+      "kind": "twitch_clip",
+      "ts": "2026-12-16T20:09:18.617035+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
