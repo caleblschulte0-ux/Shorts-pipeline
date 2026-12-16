@@ -204,6 +204,11 @@ def description(meta: dict, c: dict, music: list | None = None) -> str:
     parts = [meta.get("caption") or c.get("post_title") or "",
              meta.get("cta") or ""]
     parts.append(f"Via r/{c.get('sub')}: {permalink_key(c)}")
+    orig = c.get("original") if isinstance(c.get("original"), dict) else {}
+    if orig.get("url"):
+        # the cut is made from the uncaptioned original, and says so
+        parts.append(f"Footage: {orig.get('channel') or 'YouTube'}: "
+                     f"{orig['url']}")
     parts += [m["credit"] for m in music or []
               if isinstance(m, dict) and m.get("credit")]
     tags = " ".join(f"#{t.lstrip('#')}" for t in meta.get("hashtags") or [])
@@ -554,6 +559,16 @@ def main() -> int:
         # the render are spent on it
         short = (ss.unfit(info) or ss.too_short(info)
                  or ss.not_english(info) or ss.their_edit(info))
+        if short == ss.THEIR_EDIT:
+            # THE CLEAN ORIGINAL (funnel/clean_source.py): a captioned
+            # re-edit of a real press conference or broadcast is still
+            # refused, but the same moment, proven word for word in an
+            # uncaptioned original, is cut in its place. The Reddit post
+            # stays the topic; none found, the refusal stands.
+            clean = ss.clean_source(c, info, work)
+            if clean:
+                info, short = clean, ""
+                row["original"] = clean.get("original")
         if short:
             row["skipped"] = short
             continue

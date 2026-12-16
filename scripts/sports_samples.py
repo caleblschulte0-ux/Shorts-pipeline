@@ -1091,6 +1091,47 @@ def their_edit(info: dict) -> str:
         return ""
 
 
+def clean_source(c: dict, info: dict, work: Path) -> dict | None:
+    """The CLEAN ORIGINAL of a post refused as `THEIR_EDIT`, as an `info`
+    to cut in the post's place, or None (the refusal stands). 2026-12-16:
+    7 of a run's 14 skipped posts were team and fan accounts' captioned
+    re-edits of real press conferences and broadcasts (Jordan, Spoelstra,
+    Bryce Young, Canales). `funnel/clean_source.py` searches for the
+    original and uses one only when its own transcript PROVES it is the
+    same moment; here it must also pass every check the post had to, and
+    the caption check STRICTLY: a candidate whose frames cannot be read is
+    not used (the post's own unread frames are left to the render). The
+    original's address goes on `c["original"]`, for the description and
+    the run's report. Never raises."""
+    def fit(cand: dict) -> str:
+        why = unfit(cand) or too_short(cand) or not_english(cand)
+        if why:
+            return why
+        try:
+            raw = Path(cand["path"])
+            if clip_edit.own_captions(raw, clip_edit.transcribe_words(raw)):
+                return THEIR_EDIT
+        except Exception as e:  # noqa: BLE001
+            return f"unread: its captions could not be checked ({type(e).__name__})"
+        return ""
+    try:
+        from funnel import clean_source as cs
+        got = cs.find(c.get("post_title") or "", c.get("who") or "",
+                      clip_edit.transcribe_words(Path(info["path"])), work,
+                      transcribe=clip_edit.transcribe_words, fit=fit,
+                      avoid=[c.get("url"), c.get("media"),
+                             c.get("permalink")],
+                      max_s=MAX_SOURCE_S)
+    except Exception as e:  # noqa: BLE001
+        print(f"[source] no clean original for "
+              f"{str(c.get('post_title'))[:60]!r}: {type(e).__name__}",
+              flush=True)
+        return None
+    if got:
+        c["original"] = got["original"]
+    return got
+
+
 def too_short(info: dict) -> str:
     """Why a downloaded post is too short to cut, or ''."""
     secs = _dur(Path(info["path"]))
@@ -1684,7 +1725,10 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
         perm = str(c.get("permalink") or "")
         o["avoid"] = [x for x in (c.get("url"), c.get("media"), perm,
                                   re.sub(r"^https?://[^/]+", "", perm),
-                                  c.get("post_title")) if x]
+                                  c.get("post_title"),
+                                  # the clean original the cut is made from
+                                  (c.get("original") or {}).get("url"))
+                      if x]
     hook = (meta or {}).get("hook") or c["post_title"][:60]
     led = clip_edit.edit(raw, out_mp4, credit=c.get("credit")
                          or f"r/{c['sub']}", hook=hook,
