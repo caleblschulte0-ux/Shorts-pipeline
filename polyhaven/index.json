@@ -32490,6 +32490,29 @@
 ],
 "type": "hdri"
 },
+"purple_foil_room": {
+"categories": [
+"indoor",
+"urban",
+"artificial light",
+"high contrast"
+],
+"name": "Purple Foil Room",
+"tags": [
+"uv light",
+"elevator",
+"stairs",
+"wooden floor",
+"event venue",
+"black curtain",
+"steel pillar",
+"aluminium foil",
+"art gallery",
+"exhibition space",
+"lamp"
+],
+"type": "hdri"
+},
 "pylons": {
 "categories": [
 "outdoor",
