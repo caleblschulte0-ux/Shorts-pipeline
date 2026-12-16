@@ -241,14 +241,14 @@ def shot2():
         r, _ = stilt_house(f"row house {k}", -2.4 - 0.15 * (k % 2), yy, z0=1.5, w=3.4, d=3.0, seed=30 + k, pivot=(-0.5, 0.0))
         hs.append(r)
         if k in (0, 1, 2): falls.append(r)
-    slaps = (0.27, 0.53, 0.79)
+    slaps = (0.25, 0.48, 0.71)
     for k, (r, t) in enumerate(zip(falls, slaps)):
         tip(s, r, t + 0.02, t + 0.13, ang=80.0, drop=1.3, axis=1)
         p = Vector(r.location)
         burst(s, (p.x - 1.4, p.y, 0.3), t + 0.12, w=3.6, h=3.0)
         drops(s, (p.x - 1.6, p.y, 0.4), t + 0.12, n=50, speed=4.5, spread=1.8, up=3.0, ground_z=-0.2, seed=5 + k)
     # the tally board on its post at his right hand: a dark board, FALLEN SINCE 2020, and the big number
-    s.act([(0.02, "turn", 45, 0.7)])                      # he turns to the board at his right first; his hand is placed on the turned body
+    s.act([(0.02, "turn", 45, 1.0)])                      # he turns to the board at his right first; his hand is placed on the turned body
     pp = s.hand_point("R", (0.65, 0.5, -0.2), 0.2)
     bx, by = pp.x + 0.36, pp.y + 0.06
     yaw = 0.0
@@ -268,13 +268,13 @@ def shot2():
         if k > 0: s.appear(o, slaps[k - 1] + 0.01, show=True)
         if k < 3: s.appear(o, slaps[k] + 0.01, show=False)
     bpy.context.view_layer.update()
-    s.press(plate, list(slaps), side="R", depth=0.01, lift=0.12, dur=0.03, back=0.05, lead=0.5)
+    s.press(plate, list(slaps), side="R", depth=0.01, lift=0.12, dur=0.03, back=0.7, lead=0.8)
     bpy.context.view_layer.update()
     ptop = plate.matrix_world.translation + Vector((0, 0, 0.1))
     rest = _E("hand rest", loc=tuple(ptop))              # then his hand comes off the flip and out to his side, not through his coat
-    s.handle(rest, [(slaps[-1] + 0.15, s.hand_point("R", (0.45, 0.8, -0.35), slaps[-1] + 0.15)), (slaps[-1] + 0.2, s.hand_point("R", (0.35, 0.9, -0.45), slaps[-1] + 0.2))], side="R", back=None, both=False, lead=0.45)
-    s.act([(0.04, "look", plate, 0.8), (0.06, "face", "sad"), (slaps[0] + 0.03, "look", falls[0], 0.7), (0.42, "look", plate, 0.6), (slaps[1] + 0.03, "look", falls[1], 0.7),
-           (0.68, "look", plate, 0.6), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    # (the hand falls back off the flip on the press's own slow return)
+    s.act([(0.04, "look", plate, 0.8), (0.06, "face", "sad"), (slaps[0] + 0.03, "look", falls[0], 0.7), (0.39, "look", plate, 0.6), (slaps[1] + 0.03, "look", falls[1], 0.7),
+           (0.62, "look", plate, 0.6), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
     s.touch = house_touch("row house") + ("row house piling:rodanthe beach", "row house piling:atlantic", "row house:rodanthe beach", "row house:atlantic", "sea spray:atlantic",
                "sea spray:row house", "sea spray:rodanthe beach", "sea spray:sea spray", "dust:row house", "dust:atlantic", "dunes:rodanthe beach", "atlantic:rodanthe beach",
                "row house:sea spray", "row house:dust", "tally post:rodanthe beach", "tally board:tally post", "tally head:tally board", "tally head 2:tally board",
