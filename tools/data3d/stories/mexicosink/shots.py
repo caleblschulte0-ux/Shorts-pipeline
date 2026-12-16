@@ -210,10 +210,10 @@ def shot2():
     s.move(tr, keys, by="water")
     caused(s, tr)
     s.act([(0.02, "turn", 30, 1.0)])
-    f0 = s.hand_point("R", (0.5, 0.95, 0.05), 0.0); fa = s.hand_point("R", (0.45, 1.0, 0.3), 0.3); fb = s.hand_point("R", (0.6, 0.85, 0.25), 0.3)
-    lev = _E("signal flag", loc=tuple(f0))                # a railwayman's red flag, waved at the train to stop it
-    K.cyl("flag stick", (0, 0, 0.12), 0.012, 0.32, _mat("flag stick wood", "#8A6A44", rough=0.6), v=8, parent=lev)
-    K.box("flag cloth", (0.11, 0, 0.21), (0.2, 0.012, 0.14), _mat("flag red", "#D62A1E", rough=0.7), bev=0.0, parent=lev)
+    f0 = s.hand_point("R", (0.7, 0.95, 0.2), 0.3); fa = s.hand_point("R", (0.6, 1.0, 0.35), 0.3); fb = s.hand_point("R", (0.75, 0.85, 0.3), 0.3)
+    lev = _E("signal flag")                               # a railwayman's red flag, waved at the train to stop it (built at the origin: the kit places parts in world terms)
+    K.cyl("flag stick", (0, 0, 0.16), 0.012, 0.3, _mat("flag stick wood", "#8A6A44", rough=0.6), v=8, parent=lev)
+    K.box("flag cloth", (0.11, 0, 0.24), (0.2, 0.012, 0.14), _mat("flag red", "#D62A1E", rough=0.7), bev=0.0, parent=lev)
     s.handle(lev, [(0.0, f0), (0.3, f0), (0.38, fa), (0.46, fb), (0.54, fa), (0.62, fb), (0.7, fa), (1.0, fa)], side="R", back=None, both=False, under=0.0, lead=0.9)
     s.dust(Vector((0.7, Y, 0.05)), T0 + 0.05, w=2.4, h=0.5, dur=1.6, col=(0.6, 0.58, 0.55), dens=1.4, seed=2.0)
     s.shake(0.6, amp=0.02, dur=0.5)
@@ -246,7 +246,7 @@ def shot3():
     city(s, 4.5, 10.0, -9, 9, seed=5, name="street house")
     s.act([(0.02, "turn", 40, 1.0)])
     TA = 0.16
-    lo = s.hand_point("R", (0.7, 0.75, -0.48), TA); hi = s.hand_point("R", (0.55, 0.95, 0.3), 0.6)
+    lo = s.hand_point("R", (0.7, 0.75, -0.48), TA); hi = s.hand_point("R", (0.65, 1.0, 0.24), 0.6)
     hole = K.cyl("core hole", (lo.x, lo.y, 0.004), 0.12, 0.01, _mat("hole dark", "#141210", rough=0.9), v=24)
     tube = _E("core tube")
     LT = 0.34; RT = 0.09
@@ -255,7 +255,7 @@ def shot3():
     band = _mat("clay band dark", "#4F4A43", rough=0.3)
     for j, z in enumerate((-0.08, -0.19, -0.29)):          # darker wet layers of the old lakebed
         K.cyl("clay band", (0, 0, z), RT + 0.002, 0.025 + 0.01 * j, band, v=28, parent=tube)
-    K.cyl("core cap", (0, 0, 0.0), RT + 0.008, 0.03, _mat("core cap", "#C0392B", rough=0.4), v=28, parent=tube)
+    K.cyl("core cap", (0, 0, 0.0), RT + 0.004, 0.03, _mat("core cap", "#C0392B", rough=0.4), v=28, parent=tube)
     bone = _mat("fish bone", "#F4EEDC", rough=0.45)
     FY = -RT - 0.002
     K.cyl("fish spine", (0, FY, -0.17), 0.006, 0.2, bone, v=6, parent=tube)
@@ -393,6 +393,7 @@ def shot5():
             t0 = 0.3 + 0.5 * (math.hypot(x - 4.0, y - 20.0) / 26.0)
             _keyloc(s, r, [(0.0, tuple(r.location)), (t0, tuple(r.location)), (t0 + 0.08, (x, y, ZC - 0.5)), (1.0, (x, y, ZC - 0.5))])
             mk = K.box("radar paint", (x, y - 1.3, ZC + 0.01), (2.6, 0.9, 0.01), red, bev=0.0)
+            bpy.context.view_layer.update()
             tops = [(c.matrix_world @ Vector(v)).z for c in r.children_recursive if c.type == "MESH" for v in c.bound_box]
             if tops:                                     # the radar paints the roof of every block it caught dropping
                 rf = K.box("radar roof", (x, y, max(tops) + 0.03), (1.4, 1.6, 0.04), red, bev=0.0); hang(r, [rf])
