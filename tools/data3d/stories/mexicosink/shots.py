@@ -140,7 +140,7 @@ def shot1():
     tm = _E("tamper")
     K.cyl("tamper shaft", (0, 0, -L / 2), 0.02, L, _mat("tamper wood", "#9A6B3E", rough=0.6), v=10, parent=tm)
     K.box("tamper foot", (0, 0, -L), (0.16, 0.16, 0.04), _mat("tamper iron", "#3A3D40", rough=0.4, metal=0.8), bev=0.004, parent=tm)
-    up = [h + Vector((0, 0, 0.22)) for h in hits]
+    up = [h + Vector((0, 0, 0.14)) for h in hits]
     s.handle(tm, [(0.0, s.hand_point("R", (0.5, 0.9, -0.45), 0.0)), (TA, up[0]), (0.24, hits[0]), (0.29, up[1]), (0.34, hits[1]), (0.39, up[2]), (0.44, hits[2]),
                   (0.5, up[2]), (1.0, up[2])], side="R", back=None, both=False, under=0.0, lead=0.6)
     for k, t in enumerate((0.24, 0.34, 0.44)):
