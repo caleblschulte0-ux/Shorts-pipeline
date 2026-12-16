@@ -10,6 +10,8 @@ name: Christmas channel - one-time YouTube sign-in on the PC (no upload)
 # .github/triggers/christmas_yt_signin: any change to the file starts one sign-in. Push it only when he is at the PC.
 #   mode=browser (default)  Google's page opens in his browser
 #   mode=device             a code on his screen to type at google.com/device, if the browser page refuses the app
+#   mode=phone              the same code left in ~/.yt/phone_code.txt for him to type on his phone (he is away)
+#   mode=probe              only asks Google whether the code sign-in is available; shows and saves nothing
 on:
   push:
     branches: ['claude/christmas-yt-signin']

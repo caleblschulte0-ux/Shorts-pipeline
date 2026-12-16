@@ -57,6 +57,20 @@ def browser_flow():
                                  success_message="Done. You can close this tab.")
 
 
+def probe(client):
+    """Can this app sign in with a code typed on a phone? Ask Google for one and throw it away: nothing is shown,
+    nothing is saved, and the code is never printed."""
+    import requests
+    r = requests.post("https://oauth2.googleapis.com/device/code",
+                      data={"client_id": client["client_id"], "scope": " ".join(DEVICE_SCOPES)}, timeout=30)
+    try:
+        err = r.json().get("error", "")
+    except Exception:
+        err = "not json"
+    print(f"PROBE device sign-in: {'available' if r.status_code == 200 else 'refused'} "
+          f"(http {r.status_code}{', ' + str(err) if err else ''})")
+
+
 def device_flow(client):
     import requests
     from google.oauth2.credentials import Credentials
@@ -65,6 +79,12 @@ def device_flow(client):
     if r.status_code != 200:
         sys.exit(f"device flow refused ({r.status_code}: {r.json().get('error', '?')})")
     d = r.json()
+    if MODE == "phone":
+        # He is away from the PC: the code waits in ~/.yt for the session on the PC to hand to him, he types it at
+        # google.com/device on his phone. Nothing opens on the PC and the code is never in this (public) log.
+        (HOME / "phone_code.txt").write_text(f"{d['user_code']}\n{d['verification_url']}\n", encoding="utf-8")
+        print("phone sign-in started: the code is in ~/.yt/phone_code.txt on the PC, not in this log")
+        return _wait_for_device(requests, Credentials, client, d, HOME / "phone_code.txt")
     note = HOME / "Christmas sign-in code.txt"   # his Desktop is in OneDrive; ~/.yt is his alone
     try:
         note.write_text("Type this code on the Google page that just opened, then pick OpenRangeAmbiance and Allow:\n\n"
@@ -74,6 +94,10 @@ def device_flow(client):
         print(f"could not show the code file ({type(e).__name__})")
     webbrowser.open(d["verification_url"])
     print("device sign-in started: the code is in a text file opened on his screen, not in this log")
+    return _wait_for_device(requests, Credentials, client, d, note)
+
+
+def _wait_for_device(requests, Credentials, client, d, note):
     end = time.time() + min(WAIT_S, int(d.get("expires_in", WAIT_S)))
     while time.time() < end:
         time.sleep(int(d.get("interval", 5)))
@@ -103,7 +127,11 @@ def main():
     client = place_client()
     # One page, one way, per run. The browser page is the default; `mode=device` in the trigger file is the
     # code-on-screen sign-in, for when Google's page refuses this app's browser sign-in.
-    if MODE == "device":
+    if MODE == "probe":
+        probe(client)
+        CLIENT.unlink(missing_ok=True)   # a probe leaves nothing on the PC
+        return
+    if MODE in ("device", "phone"):
         creds = device_flow(client)
     else:
         try:
