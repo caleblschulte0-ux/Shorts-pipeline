@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261215",
-  "generated_at": "2026-12-15T23:31:04Z",
+  "generated_at": "2026-12-16T00:30:56Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 82.76,
+          "days": 82.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1773,10 +1773,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "23f1be5",
-    "commits_since": "2026-12-14",
+    "head": "ff8ac52",
+    "commits_since": "2026-12-15",
     "commit_count": 50,
     "commits": [
+      "ff8ac52 claim: mailbox verdicts 2026-12-15T23:47Z [skip ci]",
+      "07a6979 retro: brief + triage for 20261215 [skip ci]",
       "23f1be5 claim: mailbox verdicts 2026-12-15T22:48Z [skip ci]",
       "c2241a0 claim: mailbox verdicts 2026-12-15T22:01Z [skip ci]",
       "27ec3e5 claim: mailbox verdicts 2026-12-15T21:47Z [skip ci]",
@@ -1814,9 +1816,7 @@
       "fd1f1e8 exchange: mailbox round 20261215",
       "51d1453 exchange: mailbox round 20261215",
       "90bd19d exchange: mailbox round 20261215",
-      "3aff156 exchange: mailbox round 20261215",
-      "75232ef exchange: mailbox round 20261215",
-      "37fec63 exchange: mailbox round 20261215"
+      "3aff156 exchange: mailbox round 20261215"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
