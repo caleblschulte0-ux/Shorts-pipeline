@@ -265,5 +265,8 @@ def splice(title: str, raw: Path, words: list[dict], dur: float,
     edit["spliced"] = {k: [round(x, 2) for x in p[k]]
                        for k in ("setup", "closer") if p.get(k)}
     edit["spliced"]["spans"] = [[round(a, 3), round(b, 3)] for a, b in spans]
+    # the video the spans were taken from: what lies between them is not
+    # in the cut (third_capture/take.py may play a closing line over it)
+    edit["spliced"]["source"] = str(raw)
     return out, shift_words(words, spans), new_dur, edit
 

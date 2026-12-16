@@ -643,6 +643,34 @@ it. **Those are the current values, not a rule — read the registry.**
   checked moment (`TAIL_PIECES`) or a smaller margin, never a dropped
   line. The voice is still paid for last.
   `tests/test_the_take_is_read_quick_and_the_close_always_has_room.py`.
+  And it is AN OPINION, READ TWICE, AND ITS CLOSE HAS A HOME (2026-12-16,
+  the third dry run, sports.yml 49483016611: opens that gave the ending
+  away in the first second, a description of the picture, a line wrong
+  about the clip, closes that were poster slogans, all written by a
+  fallback text model after the Claude brain ran out mid-run and read by
+  nobody; nine of about sixteen closes dropped on "no footage of X was
+  found"). The open is the QUESTION or the STAKES and never the ending;
+  the close is a judgment, a comparison, a prediction or what it says
+  about the person, something a viewer could disagree with (the prompt
+  shows good and bad shapes, no names). A draft the code lets through is
+  read by a SECOND call (`take.check`, `CHECK_SYSTEM`): does the open
+  give the payoff away, does a line describe the screen, is a line
+  untrue, is the close an opinion; code decides from the four answers
+  (`VERDICT`), its reasons go back for the remaining drafts, and no pass
+  is no take. WHOEVER WRITES, THE SAME CHECKS APPLY: the Claude brain
+  reads when it answers, else a fallback model that did not write the
+  lines (`sports_samples._take_judge`); nobody left to read, half an
+  answer or no answer means no take, never an unchecked one, and the
+  ledger carries who wrote and who read (`by`). The close lives, in
+  order (`take.CLOSE_HOMES`, the ledger's `close_home`): on footage after
+  the payoff; on seconds of the SAME source the cut does not show
+  (`take.own_footage`: `OWN_MARGIN_S` clear of every shown span, never
+  past the broadcast card, measured for black, frozen frames and
+  silence, refused when its frames do not move, its own sound ducked
+  under the voice; it needs no finder and no brain); on the checked
+  b-roll tail; nowhere. A name is known by its parts (O'Hara, D'Angelo,
+  Gilgeous-Alexander: `take._known`).
+  `tests/test_the_take_is_an_opinion_and_its_close_has_a_home.py`.
 
 ## Repo layout: the funnel (reorg 2026-07-30 — docs/PIPELINE_LAYOUT.md)
 
