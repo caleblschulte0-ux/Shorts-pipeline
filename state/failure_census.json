@@ -2,181 +2,61 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 11,
-   "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_ted_williams_take_batting": 1,
-    "sports_steph_curry__straight_3s": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_trevor_lawrence_rs_played_on": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_trent_williams_he_49ers_are": 2,
-    "sports_tristan_da_silva_ebron_before": 1,
-    "sports_tom_brady_ron_the_goat": 1
-   },
-   "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T07:52:02+00:00",
-    "2026-12-15T08:06:57+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T08:22:46+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T09:53:57+00:00",
-    "2026-12-15T10:07:56+00:00",
-    "2026-12-15T11:42:49+00:00",
-    "2026-12-15T12:01:04+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.junk_imagery.evidence missing or empty",
-    "malformed_judge_response: checks.junk_imagery.evidence missing or empty",
-    "junk_imagery: This is a restream of NBA basketball footage rather than an original demonstration of data."
-   ],
-   "recurred_after_fix": false
-  },
-  "bare_number": {
    "count": 9,
    "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_ted_williams_take_batting": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_trevor_lawrence_rs_played_on": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_trent_williams_he_49ers_are": 2,
-    "sports_tristan_da_silva_ebron_before": 1
+    "sports_peyton_manning_d_ball_jokes": 1,
+    "sports_anthony_richardson_emotional_on": 3,
+    "sports_bones_hyland_ns_assistant": 1,
+    "sports_demar_derozan_trated_for_a": 1,
+    "sports_bobby_portis_age_to_teams": 1,
+    "sports_nikola_jokic_kwards_at_ja": 2
    },
    "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T07:52:02+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T08:22:46+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T09:53:57+00:00",
-    "2026-12-15T10:07:56+00:00",
-    "2026-12-15T11:42:49+00:00"
+    "2026-12-16T20:23:47+00:00",
+    "2026-12-16T20:26:56+00:00",
+    "2026-12-16T20:29:57+00:00",
+    "2026-12-16T20:39:45+00:00",
+    "2026-12-16T20:46:39+00:00",
+    "2026-12-16T20:54:30+00:00",
+    "2026-12-16T21:07:08+00:00",
+    "2026-12-16T22:12:22+00:00",
+    "2026-12-16T22:15:28+00:00"
    ],
    "examples": [
-    "malformed_judge_response: checks.bare_number_card.evidence missing or empty",
-    "malformed_judge_response: checks.bare_number_card.evidence missing or empty",
-    "malformed_judge_response: checks.bare_number_card.evidence missing or empty"
-   ],
-   "recurred_after_fix": false
-  },
-  "empty_void": {
-   "count": 9,
-   "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_ted_williams_take_batting": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_trevor_lawrence_rs_played_on": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_trent_williams_he_49ers_are": 2,
-    "sports_tristan_da_silva_ebron_before": 1
-   },
-   "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T07:52:02+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T08:22:46+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T09:53:57+00:00",
-    "2026-12-15T10:07:56+00:00",
-    "2026-12-15T11:42:49+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.empty_void.evidence missing or empty",
-    "malformed_judge_response: checks.empty_void.evidence missing or empty",
-    "malformed_judge_response: checks.empty_void.evidence missing or empty"
-   ],
-   "recurred_after_fix": false
-  },
-  "decorative_mascot": {
-   "count": 8,
-   "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_ted_williams_take_batting": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_stuff_the_magic_dragon_magic_drag": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_trent_williams_he_49ers_are": 1,
-    "sports_tristan_da_silva_ebron_before": 1
-   },
-   "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T07:52:02+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:15:12+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T09:53:57+00:00",
-    "2026-12-15T10:07:56+00:00"
-   ],
-   "examples": [
-    "malformed_judge_response: checks.decorative_mascot.evidence missing or empty",
-    "malformed_judge_response: checks.decorative_mascot.evidence missing or empty",
-    "malformed_judge_response: checks.decorative_mascot.evidence missing or empty"
+    "junk_imagery: mid0 (2.5s): Peyton, the person speaking, is cut off at the right edge with his head out of frame. In mid1 and mid2 the top of his head touches the crop line. The listener panel (Eli) is",
+    "junk_imagery: mid5 (t=17.47s) and payoff@-1.8 (t=17.67s): the crop centres on the back of #71's head and an empty bench while Richardson, who the clip is about, is cut to a sliver of face at the left ",
+    "junk_imagery: mid4 (16.5s) crops Richardson's face off above the nose, so the shot is his shoulder and jersey. mid2 (9.5s) shows Watkins #9 from behind and a staffer while Richardson is out of frame. "
    ],
    "recurred_after_fix": false
   },
   "other": {
-   "count": 8,
+   "count": 2,
    "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_ted_williams_take_batting": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_tristan_da_silva_ebron_before": 1,
-    "sports_trent_williams_he_49ers_are": 1,
-    "sports_matt_lafleur_d_field_goal": 1
+    "sports_anthony_richardson_emotional_on": 2
    },
    "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T07:52:02+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T10:07:56+00:00",
-    "2026-12-15T11:42:49+00:00",
-    "2026-12-15T12:02:25+00:00"
+    "2026-12-16T20:26:56+00:00",
+    "2026-12-16T20:29:57+00:00"
    ],
    "examples": [
-    "malformed_judge_response: checks.unreadable.evidence missing or empty",
-    "malformed_judge_response: checks.unreadable.evidence missing or empty",
-    "malformed_judge_response: checks.unreadable.evidence missing or empty"
+    "unreadable: hook@0.3 to mid0 (t=0.3-2.5s): our white hook line 'Anthony Richardson finally gets a win' is printed directly over the source's own lower-third graphic 'AN EMOTIONAL ANTHONY RICHARDSON AT",
+    "unreadable: From hook@0.3 to mid1, our line 'Richardson emotional on the sideline' sits directly above the source's own white repost caption box, so two text layers stack in the middle of the frame. T"
    ],
    "recurred_after_fix": false
   },
-  "dead_air": {
-   "count": 7,
+  "empty_void": {
+   "count": 2,
    "stories": {
-    "sports_justice_haynes_nes_presents": 1,
-    "sports_victor_wembanyama_15_reb_8_ast": 1,
-    "sports_haudenosaunee_nationals_story_of_": 1,
-    "sports_trevor_lawrence_rs_played_on": 1,
-    "sports_kylian_mbappe__missing_the": 1,
-    "sports_tristan_da_silva_ebron_before": 1,
-    "sports_trent_williams_he_49ers_are": 1
+    "sports_bones_hyland_ns_assistant": 1,
+    "sports_paul_george_rent_free_in": 1
    },
    "timestamps": [
-    "2026-12-15T07:45:07+00:00",
-    "2026-12-15T08:11:08+00:00",
-    "2026-12-15T08:18:00+00:00",
-    "2026-12-15T08:22:46+00:00",
-    "2026-12-15T09:31:44+00:00",
-    "2026-12-15T10:07:56+00:00",
-    "2026-12-15T11:42:49+00:00"
+    "2026-12-16T20:46:39+00:00",
+    "2026-12-16T22:23:55+00:00"
    ],
    "examples": [
-    "malformed_judge_response: checks.dead_air.evidence missing or empty",
-    "malformed_judge_response: checks.dead_air.evidence missing or empty",
-    "malformed_judge_response: checks.dead_air.evidence missing or empty"
+    "empty_void: In hook@1.5 the frame is a blurred red smear with no content. In mid1-mid3 the footage fills only the middle band, with large blurred letterbox areas above and below.",
+    "empty_void: In hook@0.3, mid4 and payoff@-0.4, the 16:9 broadcast sits in a thin band (about y=275-490) with blurred fill above and below. Roughly 60% of the 9:16 frame is wasted, and the split-screen"
    ],
    "recurred_after_fix": false
   }
@@ -184,31 +64,31 @@
  "weak_dims": {
   "hook": {
    "median": 2,
-   "min": 0,
+   "min": 1,
    "max": 3
   },
   "data_demo": {
-   "median": 0,
-   "min": 0,
+   "median": 3,
+   "min": 1,
    "max": 4
   },
   "mascot": {
    "median": 4,
-   "min": 0,
+   "min": 4,
    "max": 4
   },
   "craft": {
    "median": 1,
-   "min": 0,
-   "max": 2
+   "min": 1,
+   "max": 3
   },
   "pace": {
-   "median": 1,
-   "min": 0,
+   "median": 2,
+   "min": 1,
    "max": 2
   },
   "payoff": {
-   "median": 0,
+   "median": 1,
    "min": 0,
    "max": 2
   },
@@ -219,25 +99,25 @@
   }
  },
  "scores": [
-  14,
-  14,
+  62,
+  70,
+  66,
+  79,
+  75,
+  49,
   74,
-  83,
-  53,
-  14,
-  48,
-  14,
-  14,
-  83,
-  14,
-  14,
-  14,
+  57,
+  70,
   87,
+  66,
+  58,
+  70,
+  66,
+  66,
+  79,
   87,
-  14,
-  54,
-  53,
-  53,
+  83,
+  57,
   87
  ]
 }
