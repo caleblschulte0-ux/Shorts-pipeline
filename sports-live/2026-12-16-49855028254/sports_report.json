@@ -1,0 +1,642 @@
+{
+ "date": "2026-12-16",
+ "format": "sports_moment",
+ "want": 2,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Pat McAfee",
+   "why": "McAfee tells Troy Aikman he loves him, Aikman stares back blank, and McAfee deadpans the punchline.",
+   "post_title": "[Highlight] Pat McAfee: \"You're the man, Troy. We love you, Troy\u201d *Aikman just stares with ZERO expression* McAfee: \u201cHe didn't say he loves us back.\"",
+   "upvotes": 10272,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love",
+   "title": "Pat McAfee Tells Troy Aikman \"We Love You\" And Gets Stone Silence",
+   "hook": "Aikman just stares back \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@3.74",
+     "zoom@8.06"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.806,
+      0.806,
+      0.806,
+      0.656,
+      0.749
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "gemini",
+     "voice": "Fenrir",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody knows he can't stand being the center of the joke.",
+       "at": 0.15,
+       "secs": 3.43,
+       "duck": [
+        0.0,
+        3.78
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Aikman staying stone cold is the funniest answer he could give.",
+       "at": 9.7,
+       "secs": 4.09,
+       "duck": [
+        9.3,
+        14.14
+       ],
+       "over": "footage of Pat McAfee",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=Td3R1vppAlk",
+       "from_s": 110.4,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment is a tiny inset that never clearly shows the stare, and the last 7 seconds are an unrelated MNF promo graphic, so the payoff never lands.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment is a tiny inset that never clearly shows the stare, and the last 7 seconds are an unrelated MNF promo graphic, so the payoff never lands."
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "Metcalf and Travis Hunter face off after the game in a live confrontation, and the whole tension plays out on camera.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6305,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Travis Hunter",
+   "why": "Hunter gets asked about the Metcalf confrontation right after it happens and has to answer on camera.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3403,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nba",
+   "who": "Baylor Scheierman",
+   "why": "He cracks a self-aware joke about how he gets guarded, and the quirky answer makes a stranger stay.",
+   "post_title": "Baylor Scheierman jokes about his defense last night: \u201cObviously being a white male in the NBA they\u2019re going to come at me.\u201d",
+   "upvotes": 3112,
+   "url": "https://streamable.com/mef0vu",
+   "topic": "https://www.reddit.com/r/nba/comments/1yj3aij/baylor_scheierman_jokes_about_his_defense_last",
+   "title": "Baylor Scheierman Jokes About Guarding San Antonio's Guards",
+   "hook": "Baylor says they target him on defense \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@7.42",
+     "zoom@15.28"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.938,
+      0.703,
+      0.777,
+      0.571,
+      0.898
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Baylor Scheierman@11.08"
+    ],
+    "cut_in_s": 2.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody knew they'd go after him, so how did he answer?",
+       "at": 0.15,
+       "secs": 3.42,
+       "duck": [
+        0.0,
+        3.77
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Turning the target on his back into fuel is why he sticks.",
+       "at": 18.52,
+       "secs": 3.73,
+       "duck": [
+        18.37,
+        22.37
+       ],
+       "over": "footage of Baylor Scheierman",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=0MyvUI8hQkA",
+       "from_s": 86.3,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: Real moment and right person, but our line lands on the broadcast lower third in the close-up, and the wide panel opening leaves Baylor tiny at the frame's left edge."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Anthony Richardson",
+   "why": "Richardson breaks down on the sideline after his first win in two years, and the reaction is raw.",
+   "post_title": "[Highlight] Anthony Richardson emotional on sidelines after first win since 2024",
+   "upvotes": 18375,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk5a5p/highlight_anthony_richardson_emotional_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk5a5p/highlight_anthony_richardson_emotional_on",
+   "title": "Anthony Richardson Gets Emotional After First Win Since 2024",
+   "hook": "Anthony Richardson gets emotional after the win \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "zoom@1.46",
+     "zoom@13.46"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Was this the audition he needed, or just a nice night?",
+       "at": 0.15,
+       "secs": 3.41,
+       "duck": [
+        0.0,
+        3.76
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Three touchdowns is the right way to make them keep him.",
+       "at": 18.7,
+       "secs": 3.43,
+       "duck": [
+        18.3,
+        22.47
+       ],
+       "over": "footage of Anthony Richardson",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=nc2IRc4lNlo",
+       "from_s": 42.0,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The emotion is real and well framed early, but our line is stamped over the source's own caption box in the hook, and the cut ends on a random 2nd-quarter sack instead of the reaction."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The emotion is real and well framed early, but our line is stamped over the source's own caption box in the hook, and the cut ends on a random 2nd-quarter sack instead of the reaction.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The emotion is real and well framed early, but our line is stamped over the source's own caption box in the hook, and the cut ends on a random 2nd-quarter sack instead of the reaction."
+  },
+  {
+   "sub": "nfl",
+   "who": "Peyton Manning",
+   "why": "Peyton and Eli crack up making dumb jokes while breaking down plays on the Manningcast.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 2803,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "title": "Peyton Manning And Eli Decode Their Old Call Sheet Code Words On The Manningcast",
+   "hook": "Peyton's call sheet had a code word for everything \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@7.29",
+     "whoa@32.25"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.2,
+       "reason": "the framer: Peyton in the tan jacket, gesturing at the call sheet, with the sheet's code words beside him \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        404,
+        720,
+        198,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.2,
+       "t1": 36.57,
+       "reason": "the framer: Peyton standing at the left of the screen, with the highlighted call-sheet rows (Ice Cream, On Balls) to his right",
+       "crop": [
+        540,
+        720,
+        242,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.701,
+      0.183,
+      0.183,
+      0.554,
+      0.182
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Manningcast@3.25",
+     "Peyton Manning Broncos no huddle offense@11.73",
+     "Peyton Manning@16.19",
+     "Eli Manning@21.99"
+    ],
+    "cut_in_s": 9.4,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused: open: 15 words, the cap is 14 (cut 1); close: makes an accusation the clip does not ('dirty')"
+    }
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: A real, funny Manningcast moment with the '(ON BALLS)' row visible, but the opening crops Peyton to a shoulder, our line sits on the call sheet's own text, and Eli, named in the title, is never seen."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A real, funny Manningcast moment with the '(ON BALLS)' row visible, but the opening crops Peyton to a shoulder, our line sits on the call sheet's own text, and Eli, named in the title, is never seen.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A real, funny Manningcast moment with the '(ON BALLS)' row visible, but the opening crops Peyton to a shoulder, our line sits on the call sheet's own text, and Eli, named in the title, is never seen."
+  },
+  {
+   "sub": "nba",
+   "who": "Donovan Mitchell",
+   "why": "Mitchell answers for the heated bench talk with James Harden that went viral.",
+   "post_title": "Donovan Mitchell on the clip of him and James Harden having a spirited bench conversation tonight: \u201cPeople are going to say whatever, but we were literally discussing the situation. That\u2019s what you do",
+   "upvotes": 115,
+   "url": "https://streamable.com/foi62k",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjnwj6/donovan_mitchell_on_the_clip_of_him_and_james",
+   "title": "Donovan Mitchell Says His Bench Talk With James Harden Is Being Blown Up By The Internet",
+   "hook": "Mitchell shuts down the Harden bench rumors",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@18.15",
+     "whoa@27.81"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.259
+      ],
+      [
+       0.616,
+       0.784
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Donovan Mitchell@23.35"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody wants to know what that timeout talk was really about.",
+       "at": 0.15,
+       "secs": 3.42,
+       "duck": [
+        0.0,
+        3.77
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Mitchell is right, a timeout chat is not a scandal.",
+       "at": 30.35,
+       "secs": 3.23,
+       "duck": [
+        30.1,
+        33.79
+       ],
+       "over": "seconds of this video the cut does not show",
+       "home": "own_footage",
+       "url": null,
+       "from_s": 7.07,
+       "pieces": 1
+      }
+     ],
+     "close_home": "own_footage",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The hook line is printed over by the word captions for the first two seconds, and the bench moment the internet 'blew up' is never shown. The viewer only hears Mitchell describe it, as a stacked double-angle presser.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The hook line is printed over by the word captions for the first two seconds, and the bench moment the internet 'blew up' is never shown. The viewer only hears Mitchell describe it, as a stacked double-angle presser."
+  },
+  {
+   "sub": "nba",
+   "who": "Bones Hyland",
+   "why": "Hyland trades words with a Suns assistant coach while he's hot from three, and you can see the trash talk.",
+   "post_title": "[Highlight] Bones Hyland and Phoenix Suns assistant coach Jesse Mermuys having word exchanges. Hyland has 23pt on 8/12 FG and 6/10 3pt shooting so far",
+   "upvotes": 278,
+   "url": "https://streamable.com/r2ac9r",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjlbzl/highlight_bones_hyland_and_phoenix_suns_assistant",
+   "title": "Bones Hyland Trades Words With Suns Assistant Coach Jesse Mermuys",
+   "hook": "Bones Hyland gets into it with a Suns coach \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@22.32",
+     "zoom@25.08"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "8 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.27,
+       "reason": "the framer: Intro graphic of a glowing basketball with the Suns logo, centred in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.27,
+       "t1": 7.05,
+       "reason": "the framer: Wide shot of the free throw: the #8 shooter in white and the #22 Suns player, with the ball in the air.",
+       "crop": [
+        540,
+        720,
+        626,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.05,
+       "t1": 7.93,
+       "reason": "the framer: Bones Hyland (#8) gesturing with his arm out. His face is at columns 5-6 and his outstretched hand reaches back to column 3.",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.93,
+       "t1": 8.57,
+       "reason": "the framer: Intro graphic of the Suns logo with a basketball, centred in columns 3-6.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.57,
+       "t1": 10.63,
+       "reason": "the framer: Hyland (#8) pressed against a Suns player, with the Minnesota staffer at left. Their faces sit at columns 2-3 and 5-6, so the shot is wider than a normal crop. \u2014 overruled: every face in the shot fits a tall crop on them \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        404,
+        720,
+        522,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.63,
+       "t1": 11.4,
+       "reason": "the framer: Suns coach in profile at columns 3-5 and a second staffer with a visible face at columns 6-7. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        642,
+        720,
+        92,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.4,
+       "t1": 22.8,
+       "reason": "the framer: Suns staff huddled with their backs turned. The coach's face is at columns 5-7, and the others show mostly their backs. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        1154,
+        720,
+        96,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.8,
+       "t1": 30.02,
+       "reason": "the framer: Hyland (#8) from behind and in profile, in front of the rim at columns 2-5. The bald Minnesota player at columns 7-9 is a separate subject. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        534,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.036,
+      0.014,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.0,
+       0.497
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "When you are this hot, do you really need to argue?",
+       "at": 0.15,
+       "secs": 3.42,
+       "duck": [
+        0.0,
+        3.77
+       ]
+      }
+     ],
+     "close_home": "none",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     },
+     "close_skipped": "the footage of 'Bones Hyland' runs 3.0s, the take needs 3.5s"
+    }
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The coach exchange we promise is never clearly shown, one crop lands on a chair, and our line sits on the scorebug and under someone else's burned-in captions."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The coach exchange we promise is never clearly shown, one crop lands on a chair, and our line sits on the scorebug and under someone else's burned-in captions.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The coach exchange we promise is never clearly shown, one crop lands on a chair, and our line sits on the scorebug and under someone else's burned-in captions."
+  }
+ ],
+ "already_today": 3,
+ "pool": 77,
+ "already_posted": 5,
+ "refused_before": 6,
+ "shipped": 0
+}
