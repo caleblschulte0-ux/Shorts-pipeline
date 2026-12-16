@@ -6121,6 +6121,14 @@
         "score": 48,
         "reason": "showrunner BLOCK: A lovely 3D world, but nothing happens in it: the houses never float, the water never rises to the door, the sea never runs inland, and Data just stands around holding props."
       }
+    },
+    "greenland-ice-lake-exploded-3d": {
+      "claimed_at": "2026-12-16T14:53:59.840033+00:00",
+      "title": "A Hidden Lake Exploded Up Through Greenland's Ice",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d"
     }
   },
   "uploads": [
@@ -7968,6 +7976,15 @@
       "style_arm": "3d",
       "slug": "alaska-storm-floated-houses-3d",
       "at": "2026-12-12T00:13:02.951639+00:00"
+    },
+    {
+      "claimed_at": "2026-12-16T14:53:59.840033+00:00",
+      "title": "A Hidden Lake Exploded Up Through Greenland's Ice",
+      "publish_at": null,
+      "url": null,
+      "state": "uploading",
+      "style_arm": "3d",
+      "slug": "greenland-ice-lake-exploded-3d"
     }
   ]
 }
