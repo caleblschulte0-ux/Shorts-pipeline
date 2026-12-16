@@ -43,6 +43,8 @@ MAX_WORDS = 3                   # words on screen at once
 HIT_ZOOM = 0.22                 # the punch-in on the faces
 HIT_S = 1.3
 POP_W = 400                     # a popup picture's width
+WORD_ROOM = 110                 # the words' half height and a little air
+FULL_WORDS_Y = 1240             # the words on a single picture: under the middle
 LINE_Y = 1610                   # the one line: under the faces, never on them
 VOICE_PEAK = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
@@ -160,19 +162,34 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     keep = [[float(a), float(b)] for a, b in plan["keep"]]
     total = sum(b - a for a, b in keep)
-    tx, ty, tw, th = plan["top"]
-    bx, by, bw, bh = plan["bottom"]
-
-    # 1. the stack, on the source's own clock, the faces punching in
-    z = "1" + "".join(
+    hits_z = "".join(
         f"+{HIT_ZOOM}*between(t,{h['at']:.2f},{h['at'] + HIT_S:.2f})"
         f"*exp(-2.2*(t-{h['at']:.2f}))" for h in plan.get("hits", []))
-    stack = (f"[0:v]split[a][b];"
-             f"[a]crop={tw}:{th}:{tx}:{ty},scale={W}:{TOP_H},{plan.get('top_look', 'null')},setsar=1[top];"
-             f"[b]crop={bw}:{bh}:{bx}:{by},"
-             f"scale=w='trunc({W}*({z})/2)*2':h='trunc({BOT_H}*({z})/2)*2'"
-             f":eval=frame,crop={W}:{BOT_H},setsar=1[bot];"
-             f"[top][bot]vstack,fps={FPS}[v]")
+    z = "1" + hits_z
+    if plan.get("full"):
+        # ONE picture, the whole frame: no facecam to stack, never a
+        # letterbox. The punch-in is on the whole picture, aimed where
+        # the plan says the subject is.
+        fx, fy, fw, fh = plan["full"]
+        ax = min(max(float(plan.get("aim_x", 0.5)), 0.0), 1.0)
+        stack = (f"[0:v]crop={fw}:{fh}:{fx}:{fy},"
+                 f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2'"
+                 f":eval=frame,crop={W}:{H}:x='(iw-ow)*{ax:.3f}'"
+                 f":y='(ih-oh)*0.35',setsar=1,fps={FPS}[v]")
+        words_y = int(plan.get("words_y", FULL_WORDS_Y))
+    else:
+        # 1. the stack, on the source's own clock, the faces punching in
+        tx, ty, tw, th = plan["top"]
+        bx, by, bw, bh = plan["bottom"]
+        stack = (f"[0:v]split[a][b];"
+                 f"[a]crop={tw}:{th}:{tx}:{ty},scale={W}:{TOP_H},"
+                 f"{plan.get('top_look', 'null')},setsar=1[top];"
+                 f"[b]crop={bw}:{bh}:{bx}:{by},"
+                 f"scale=w='trunc({W}*({z})/2)*2':"
+                 f"h='trunc({BOT_H}*({z})/2)*2'"
+                 f":eval=frame,crop={W}:{BOT_H},setsar=1[bot];"
+                 f"[top][bot]vstack,fps={FPS}[v]")
+        words_y = TOP_H
     stacked = work / "stacked.mp4"
     _run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
           "-filter_complex", stack, "-map", "[v]", "-map", "0:a",
@@ -198,7 +215,7 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
 
     # 3. the words, the popups, the line, the sounds
     caps = captions(plan.get("words", []), keep)
-    sub = ass(caps, work / "words.ass", TOP_H)
+    sub = ass(caps, work / "words.ass", words_y)
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(cut)]
     vf = (f"[0:v]subtitles={sub}:fontsdir={FONT_DIR}[v0]")
     last, k = "v0", 1
@@ -507,6 +524,43 @@ def crops(an: dict | None) -> dict | None:
     return {"top": box(tx, ty, tw, th), "bottom": box(bx, by, bw, bh)}
 
 
+def full(an: dict | None) -> dict | None:
+    """{"full": [x, y, w, h], "aim_x": 0..1} for a source with no facecam
+    to stack: the tallest 9:16 window, over the face that talks most when
+    there is one, else over the middle. None when the picture cannot be
+    read at all."""
+    if not an:
+        return None
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    if sw <= 0 or sh <= 0:
+        return None
+    w = min(float(sw), sh * W / H)
+    h = min(float(sh), w * H / W)
+    faces = [s for s in an.get("subjects") or []
+             if getattr(s, "presence", 0) >= PRESENT
+             and s.med_h() >= FACE_MIN * sh]
+    most = max((f.talk for f in faces), default=0.0)
+    live = [f for f in faces if most > 0 and f.talk >= LIVE * most]
+    cx = max(live, key=lambda f: f.talk).cx if live else sw / 2.0
+    x = min(max(cx - w / 2, 0.0), sw - w)
+    y = (sh - h) / 2
+    aim = (cx - x) / w if w else 0.5
+    out = {"full": [int(x), int(y), int(w) // 2 * 2, int(h) // 2 * 2],
+           "aim_x": round(float(min(max(aim, 0.0), 1.0)), 3)}
+    # THE WORDS ARE NEVER ON THE FACE: when the one who talks sits where
+    # the words go, the words go above their head (or, with no room
+    # there, under their chin)
+    if live:
+        f = max(live, key=lambda f: f.talk)
+        k = H / h
+        top, bot = (f.cy - y - f.med_h() * 0.7) * k, (f.cy - y + f.med_h() * 0.7) * k
+        if top - WORD_ROOM < FULL_WORDS_Y < bot + WORD_ROOM:
+            above = top - WORD_ROOM
+            out["words_y"] = int(above if above >= 260
+                                 else min(bot + WORD_ROOM, LINE_Y - 150))
+    return out
+
+
 def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
          credit: str, work: Path, start: float = 0.0, end: float = 0.0,
          an: dict | None = None) -> dict | None:
@@ -521,10 +575,15 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
         if len(ws) < 12:
             print("[hard_edit] too few words to edit around", flush=True)
             return None
-        cr = crops(an if an is not None else shot_plan.analyze(Path(raw)))
+        an = an if an is not None else shot_plan.analyze(Path(raw))
+        cr = crops(an)
         if cr is None:
-            print("[hard_edit] not a face beside something to look at",
-                  flush=True)
+            # no facecam to stack: the same edit on ONE full-frame
+            # picture (the old cut letterboxed these, and the QA refused
+            # them as "a thin 16:9 strip": dry run 49718759384)
+            cr = full(an)
+        if cr is None:
+            print("[hard_edit] the picture could not be read", flush=True)
             return None
         plan = author_plan(streamer, title, ws, dur=end or None)
         if plan is None:
@@ -569,10 +628,11 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
                 "cut": [keep[0][0], keep[-1][1]],
                 "duration_s": led["secs"], "opening_trim_s": 0.0,
                 "closing_trim_s": 0.0, "caption_words": len(final),
-                "hook": plan["line"], "reframe": "hard_edit_stack",
+                "hook": plan["line"],
+                "reframe": ("hard_edit_full" if "full" in cr
+                            else "hard_edit_stack"),
                 "music": [], "auto_edit": True, "final_words": final,
-                "hard_edit": {"keep": keep, "top": cr["top"],
-                              "bottom": cr["bottom"], **led,
+                "hard_edit": {"keep": keep, **cr, **led,
                               "hits": [h["at"] for h in plan["hits"]],
                               "popups": [{"thing": p["thing"],
                                           "source": p.get("source")}

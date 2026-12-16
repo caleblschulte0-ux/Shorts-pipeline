@@ -185,6 +185,37 @@ class ThePictureIsFacesBelowAndWhatTheyWatchOnTop(unittest.TestCase):
             _Face(640, 360, 420, 1.0, 900)])))       # the face IS the frame
 
 
+class AClipWithNoFacecamGetsTheSameEditOnOnePicture(unittest.TestCase):
+    def test_the_window_is_nine_by_sixteen_and_full_height(self):
+        f = he.full({"sw": 1280, "sh": 720, "subjects": []})
+        x, y, w, h = f["full"]
+        self.assertEqual(h, 720)
+        self.assertAlmostEqual(w / h, he.W / he.H, delta=0.01)
+        self.assertAlmostEqual(x + w / 2, 640, delta=2)
+        self.assertNotIn("words_y", f)
+
+    def test_it_follows_the_face_that_talks_not_the_one_on_a_poster(self):
+        f = he.full({"sw": 1280, "sh": 720, "subjects": [
+            _Face(1000, 300, 90, 1.0, 10), _Face(300, 300, 90, 0.8, 2000)]})
+        x, y, w, h = f["full"]
+        self.assertTrue(x < 300 < x + w)
+        self.assertFalse(x < 1000 < x + w)
+
+    def test_the_words_are_never_on_the_face(self):
+        # a face right where the words would go
+        cy = he.FULL_WORDS_Y / he.H * 720
+        f = he.full({"sw": 1280, "sh": 720, "subjects": [
+            _Face(640, cy, 120, 0.9, 2000)]})
+        top = (cy - 120 * 0.7) / 720 * he.H
+        bot = (cy + 120 * 0.7) / 720 * he.H
+        self.assertTrue(f["words_y"] <= top - he.WORD_ROOM + 1
+                        or f["words_y"] >= bot + he.WORD_ROOM - 1)
+
+    def test_a_picture_nobody_could_read_is_no_edit(self):
+        self.assertIsNone(he.full(None))
+        self.assertIsNone(he.full({"sw": 0, "sh": 0}))
+
+
 class TheRegistrySaysWhenEditsAreMade(unittest.TestCase):
     def test_sample_is_dry_runs_only(self):
         from shared import channel_registry as cr
