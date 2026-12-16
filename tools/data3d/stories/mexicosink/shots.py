@@ -1,0 +1,413 @@
+"""Mexico City is sinking (NASA JPL, NISAR, April 2026: parts of the city drop more than half an inch a month; the Angel
+of Independence, built in 1910, has had fourteen steps added to its base; groundwater pumped out of the old lakebed clay
+makes it compact). Five built places, a planned size and move each, and Data does the work in every one: the Angel's
+column, where he tamps a new bottom step into place and the whole monument heaves up out of the street again, leaving
+his step a step short (medium-wide, crane up to the angel); a subway line, where he throws the signal lever to stop a
+train as the ground sags under the track and the rails bend (medium, push); a street, where he pulls a core out of the
+pavement and it comes up dripping grey lake clay with a fish skeleton in it (close, push); a cutaway under the city,
+where he presses the pump button and the water drains out of the clay, the clay shrinks and the block of houses on it
+sinks while his pad on its deep pile stays (medium, crane); a rooftop over the city, where he turns the radar on and
+block after block below drops a curb's height and glows red (wide, orbit)."""
+import math, random
+import bpy
+from mathutils import Vector
+import director as D
+import scene_kit as K, fx_kit as FX
+
+RAD = math.radians
+STONE = "#B9B2A6"
+
+
+def _mat(name, hexc, rough=0.5, metal=0.0, emit=0.0):
+    return bpy.data.materials.get(name) or K.mat(name, hexc, rough=rough, metal=metal, emit=emit)
+
+
+def _E(name, parent=None, loc=(0, 0, 0)):
+    o = bpy.data.objects.new(name, None); bpy.context.collection.objects.link(o); o.location = loc
+    if parent: o.parent = parent
+    return o
+
+
+def _keyscale(s, o, keys):
+    for t, v in keys:
+        o.scale = v; o.keyframe_insert("scale", frame=D._F(s.T(t)))
+
+
+def _keyloc(s, o, keys):
+    for t, v in keys:
+        o.location = v; o.keyframe_insert("location", frame=D._F(s.T(t)))
+
+
+def caused(s, *objs):
+    flat = []
+    for o in objs:
+        if isinstance(o, dict): flat += [x for v in o.values() for x in (v if isinstance(v, (list, tuple)) else [v]) if hasattr(x, "name")]
+        elif isinstance(o, (list, tuple)): flat += [x for x in o if hasattr(x, "name")]
+        elif hasattr(o, "name"): flat.append(o)
+    s._caused = getattr(s, "_caused", set()) | {o.name for o in flat}
+
+
+def hang(parent, parts):
+    """hang parts built in world place on a parent, keeping where they are"""
+    bpy.context.view_layer.update()
+    for o in parts:
+        mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted(); o.matrix_world = mw
+
+
+def pave(name, area, aid="concrete_floor_02", tint=None, scale=1.2, z=0.0):
+    m = FX.ph_mat(aid, scale=scale, tint=tint, name=f"{name} {aid}", bump=1.0)
+    o = FX.grid(name, area[0], area[1], area[2], area[3], lambda x, y: 0.0, m, step=max(0.5, (area[1] - area[0]) / 60))
+    o.location.z = z
+    return o
+
+
+def clay_mat():
+    return FX.ph_mat("brown_mud", scale=0.8, tint="#8E8578", name="lake clay", bump=1.4)
+
+
+def city(s, y0, y1, x0, x1, z=0.0, seed=0, gap=0.35, name="block"):
+    """rows of houses in Mexico City's colours"""
+    rnd = random.Random(seed); out = []; y = y0; k = 0
+    walls = ["#E7C9A0", "#D98C6A", "#F1E3C8", "#B8C9D6", "#E3B04B", "#C96F5A", "#EDE6DA"]
+    while y < y1:
+        x = x0
+        while x < x1:
+            w = rnd.uniform(1.4, 2.4)
+            hs = FX.house(name=f"{name} {k}", loc=(x + w / 2, y, z), yaw=0.0, w=w, d=rnd.uniform(1.6, 2.4), h=rnd.uniform(1.2, 2.8),
+                          wall=walls[rnd.randrange(len(walls))], roof=None, seed=seed * 100 + k, storeys=rnd.choice([1, 2, 2, 3]), pitch=0.0)
+            out.append(hs); x += w + gap; k += 1
+        y += 3.0
+    return out
+
+
+# ============================================================ 1: the Angel's new step
+def shot1():
+    """FEELING: wonder. TECHNIQUE: MEDIUM-WIDE (Data about 0.2), a crane up to the angel. Blocking: Data at frame left on
+    the paved roundabout at the foot of the Angel of Independence: its stone stairs climb to a tall column, the golden
+    angel on top. Performance: he tamps a new stone step into place under the stairs with a long tamper, three blows,
+    dust each time; then the whole monument heaves up out of the street again, leaving a gap under his new step; he looks
+    at it, then up the column to the angel as the lens rises."""
+    s = D.Shot(globals(), "angel_monument_new_steps")
+    s.sky("day", sun_az=-40, strength=1.1)
+    s.hero(u=0.26, height=0.2, face_v=0.3, cam_h=0.4, yaw=12)
+    pave("plaza", (-40, 40, -8, 60), aid="concrete_floor_02", tint="#C9C2B6", scale=1.6)
+    m = s.at(0.68, 10.0); m.z = 0.0
+    mon = _E("monument", loc=(m.x, m.y, 0.0)); parts = []
+    sm = FX.ph_mat("concrete_wall_008", scale=1.0, tint=STONE, name="monument stone", bump=0.8)
+    W = 4.6; H = 0.11
+    for k in range(14):                                  # the fourteen steps the street has fallen away from
+        w = W - 0.22 * k
+        parts.append(K.box("angel step", (m.x, m.y, H * k + H / 2), (w, w, H), sm, bev=0.01))
+    top = H * 14
+    parts.append(K.box("angel pedestal", (m.x, m.y, top + 1.1), (1.7, 1.7, 2.2), sm, bev=0.04))
+    parts.append(K.cyl("angel column", (m.x, m.y, top + 2.2 + 3.5), 0.42, 7.0, sm, v=40))
+    gold = _mat("angel gold", "#D4A93A", rough=0.3, metal=1.0)
+    parts.append(K.cyl("column gold ring", (m.x, m.y, top + 2.2 + 3.0), 0.47, 0.25, gold, v=40))
+    parts.append(K.cyl("column capital", (m.x, m.y, top + 2.2 + 7.2), 0.62, 0.45, sm, v=40))
+    ang = s.real("angel", at=(m.x, m.y, top + 2.2 + 7.45), yaw=180, height=2.6, name="golden angel")
+    hang(mon, parts + [ang])
+    lift = 0.12                                          # the street drops one more step's height: the monument rises out of it
+    _keyloc(s, mon, [(0.0, (m.x, m.y, 0.0)), (0.5, (m.x, m.y, 0.0)), (0.62, (m.x, m.y, lift)), (1.0, (m.x, m.y, lift))])
+    caused(s, mon)
+    s.act([(0.02, "turn", 40, 1.0)])
+    TA = 0.18
+    hits = [s.hand_point("R", (0.65, 0.9, -0.45), 0.24), s.hand_point("R", (0.65, 0.9, -0.42), 0.34), s.hand_point("R", (0.65, 0.9, -0.45), 0.44)]
+    L = 0.3                                              # the tamper's shaft: his hand on top, the iron foot on the step
+    foot = hits[0] - Vector((0, 0, L))
+    ns = K.box("new step", (foot.x, foot.y, H / 2 - 0.004), (0.9, 0.5, H), sm, bev=0.01)
+    ns.rotation_euler = (0, 0, math.atan2(foot.y - m.y, foot.x - m.x) + math.pi / 2)
+    _keyloc(s, ns, [(0.0, (foot.x, foot.y, H / 2 + 0.02)), (0.24, (foot.x, foot.y, H / 2 + 0.013)), (0.34, (foot.x, foot.y, H / 2 + 0.006)), (0.44, (foot.x, foot.y, H / 2 - 0.004)), (1.0, (foot.x, foot.y, H / 2 - 0.004))])
+    caused(s, ns)
+    tm = _E("tamper")
+    K.cyl("tamper shaft", (0, 0, -L / 2), 0.02, L, _mat("tamper wood", "#9A6B3E", rough=0.6), v=10, parent=tm)
+    K.box("tamper foot", (0, 0, -L), (0.16, 0.16, 0.04), _mat("tamper iron", "#3A3D40", rough=0.4, metal=0.8), bev=0.004, parent=tm)
+    up = [h + Vector((0, 0, 0.08)) for h in hits]
+    s.handle(tm, [(0.0, s.hand_point("R", (0.5, 0.9, -0.45), 0.0)), (TA, up[0]), (0.24, hits[0]), (0.29, up[1]), (0.34, hits[1]), (0.39, up[2]), (0.44, hits[2]),
+                  (0.5, up[2]), (1.0, up[2])], side="R", back=None, both=False, under=0.0, lead=0.6)
+    for k, t in enumerate((0.24, 0.34, 0.44)):
+        s.dust(foot + Vector((0, 0, 0.02)), t, w=0.4, h=0.25, dur=0.9, col=(0.82, 0.8, 0.76), dens=1.6, seed=1.0 + k)
+    s.dust(Vector((m.x, m.y, 0.05)), 0.52, w=W + 0.6, h=0.5, dur=1.4, col=(0.8, 0.78, 0.74), dens=1.4, seed=7.0)
+    s.shake(0.52, amp=0.02, dur=0.5)
+    rnd = random.Random(2)
+    for k in range(6):                                   # the roundabout's palms and lamps
+        a = 2 * math.pi * k / 6 + 0.4; r = 9.5
+        s.real("palm", at=(m.x + r * math.cos(a), m.y + r * math.sin(a), 0.0), yaw=rnd.uniform(0, 360), name=f"plaza palm {k}")
+    for k in range(4):
+        s.model("street_lamp_01", at=(m.x - 6.0 + 4.0 * k, m.y + 5.5, 0.0), yaw=180, name=f"plaza lamp {k}")
+    s.act([(0.04, "look", ns, 0.7), (0.05, "face", "determined"), (0.52, "face", "surprised", 0.6), (0.56, "look", Vector((m.x, m.y, 0.3)), 0.7),
+           (0.7, "look", Vector((m.x, m.y, 6.0)), 0.9), (0.86, "look", "lens", 1.0), (0.88, "face", "wry")])
+    s.touch = ("angel step:angel step", "angel step:plaza", "angel pedestal:angel step", "angel column:angel pedestal", "column gold ring:angel column",
+               "column capital:angel column", "golden angel:column capital", "new step:plaza", "new step:angel step", "tamper foot:new step", "tamper shaft:tamper foot",
+               "dust:plaza", "dust:angel step", "dust:new step", "plaza palm:plaza", "plaza lamp:plaza")
+    s.happens("at the foot of the Angel of Independence he tamps a new stone step into place under its stairs, three blows; then the whole monument heaves up out of the street again and leaves a gap under his new step",
+              [tm, ns, mon], 0.15, 0.7, moves=[tm])
+    s.crane(0.55, 1.0, 0.7, look=Vector((m.x, m.y, 5.0)))
+    return s.done()
+
+
+# ============================================================ 2: the subway track bends
+def shot2():
+    """FEELING: danger (the cold open). TECHNIQUE: MEDIUM (about 0.3), a push to the train. Blocking: Data at frame left
+    by a signal lever beside a surface subway line that runs across the frame behind him, an orange-and-white train on
+    it. Performance: as the train rolls in, the ground under the middle of the track sags: the rails bend down into a
+    dip and the train's nose drops into it; he hauls the signal lever down to stop it, then looks under the track: nothing
+    is pushing on it."""
+    s = D.Shot(globals(), "subway_track_bending")
+    s.sky("afternoon", sun_az=-70, strength=1.1)
+    s.hero(u=0.24, height=0.3, face_v=0.3, cam_h=0.5, yaw=10)
+    pave("street", (-30, 30, -8, 40), aid="worn_asphalt", tint="#8D8A86", scale=1.4)
+    Y = 2.6                                              # the track, across the frame behind him
+    sag = lambda x, k: -k * math.exp(-((x - 1.2) ** 2) / 2.2)
+    bed = FX.ph_mat("gravel_floor_02", scale=1.0, tint="#7B746B", name="track ballast", bump=1.0)
+    ballast = FX.grid("track ballast", -14, 14, Y - 0.6, Y + 0.6, lambda x, y: 0.22 * max(0.0, 1 - abs(y - Y) / 0.9), bed, step=0.15)
+    rail = _mat("rail steel", "#6E6A66", rough=0.3, metal=0.9)
+    ties = []; rails = []
+    N = 56
+    for i in range(N):                                   # rails in short pieces, each keyed down the sag
+        x = -14 + 28 * (i + 0.5) / N
+        for side in (-0.28, 0.28):
+            o = K.box("rail", (x, Y + side, 0.3), (28 / N + 0.01, 0.06, 0.09), rail, bev=0.0); rails.append((o, x))
+        if i % 2 == 0:
+            t = K.box("track tie", (x, Y, 0.235), (0.16, 0.95, 0.05), _mat("tie concrete", "#9C9890", rough=0.8), bev=0.008); ties.append((t, x))
+    T0, T1 = 0.3, 0.62
+    for o, x in rails + ties:
+        z0 = o.location.z
+        _keyloc(s, o, [(0.0, (x, o.location.y, z0)), (T0, (x, o.location.y, z0)), (T1, (x, o.location.y, z0 + sag(x, 0.55))), (1.0, (x, o.location.y, z0 + sag(x, 0.58)))])
+    caused(s, [o for o, _ in rails + ties])
+    gb = FX.grid("track dip", -4, 6, Y - 0.9, Y + 0.9, lambda x, y: 0.23 + sag(x, 1.0) * math.exp(-((y - Y) ** 2) / 0.6), bed, step=0.15)
+    _keyscale(s, gb, [(0.0, (1, 1, 0.0)), (T0, (1, 1, 0.0)), (T1, (1, 1, 0.55)), (1.0, (1, 1, 0.58))])
+    caused(s, gb)
+    tr = s.real("subway", at=(9.0, Y, 0.35), yaw=0, height=1.95, name="subway train")
+    xs = [(0.0, 9.0), (0.25, 5.2), (0.5, 3.0), (0.62, 2.7)]
+    keys = []
+    for t, x in xs:
+        dz = sag(x - 3.0, 0.55) if t >= T0 else 0.0
+        keys.append((t, (x, Y, 0.35 + dz * 0.5), (0, (-5 if t >= 0.55 else 0), 0)))
+    keys.append((1.0, (2.7, Y, 0.35 + sag(-0.3, 0.58) * 0.5), (0, -6, 0)))
+    s.move(tr, keys, by="water")
+    caused(s, tr)
+    s.act([(0.02, "turn", 30, 1.0)])
+    TA = 0.2
+    g0 = s.hand_point("R", (0.6, 0.7, 0.0), TA); g1 = s.hand_point("R", (0.65, 0.75, -0.42), 0.5)
+    piv = Vector((g0.x, g0.y, 0.0)) + (Vector((g0.x, g0.y, 0)).normalized() * 0.1)
+    K.box("signal stand", (piv.x, piv.y, 0.09), (0.16, 0.12, 0.18), _mat("signal grey", "#5B6066", rough=0.5, metal=0.4), bev=0.01)
+    lev = _E("signal lever", loc=tuple(g0))
+    rod = K.cyl("lever rod", tuple((g0 + Vector((piv.x, piv.y, 0.17))) / 2), 0.012, (g0 - Vector((piv.x, piv.y, 0.17))).length, _mat("lever red", "#C0392B", rough=0.4), v=10)
+    rod.rotation_mode = 'QUATERNION'; rod.rotation_quaternion = (g0 - Vector((piv.x, piv.y, 0.17))).to_track_quat('Z', 'Y')
+    hang(lev, [rod])
+    s.handle(lev, [(TA, g0), (0.36, g0), (0.5, g1), (1.0, g1)], side="R", back=None, both=False, under=0.0, lead=0.9)
+    lamp = K.sph("signal lamp", (piv.x - 0.05, piv.y + 0.08, 0.55), 0.05, _mat("signal red lamp", "#FF2A12", rough=0.2, emit=6.0), seg=12, ring=8)
+    K.cyl("signal post", (piv.x - 0.05, piv.y + 0.08, 0.26), 0.02, 0.52, _mat("signal grey", "#5B6066"), v=8)
+    s.appear(lamp, 0.48)
+    s.glow(Vector((piv.x - 0.05, piv.y + 0.0, 0.58)), power=8.0, col=(1.0, 0.15, 0.08), r=0.05, keys=[(0.0, 0.0), (0.47, 0.0), (0.5, 1.0), (1.0, 1.0)], name="signal glow")
+    s.dust(Vector((1.2, Y, 0.05)), T0 + 0.05, w=2.4, h=0.5, dur=1.6, col=(0.6, 0.58, 0.55), dens=1.4, seed=2.0)
+    s.shake(0.6, amp=0.02, dur=0.5)
+    for k in range(5):
+        s.model("street_lamp_01", at=(-8.0 + 4.5 * k, Y + 2.4, 0.0), yaw=180, name=f"track lamp {k}")
+    city(s, Y + 5.0, Y + 12.0, -16, 16, seed=3, name="track house")
+    s.act([(0.04, "look", tr, 0.8), (0.05, "face", "worried"), (0.4, "look", Vector((1.2, Y, 0.0)), 0.6), (0.42, "face", "alarmed", 0.6),
+           (0.68, "look", Vector((1.2, Y, -0.2)), 0.7), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    s.touch = ("rail:track tie", "rail:rail", "track tie:track ballast", "track tie:track tie", "rail:track ballast", "track dip:track ballast", "track dip:street",
+               "track tie:track dip", "rail:track dip", "subway train:rail", "subway train:track tie", "subway train:track ballast", "subway train:track dip", "track ballast:street",
+               "signal stand:street", "lever rod:signal stand", "signal post:signal stand", "signal lamp:signal post", "signal post:street", "dust:track ballast", "dust:street", "dust:rail", "dust:track tie",
+               "track lamp:street", "track house:street", "track house:track house")
+    s.happens("as a subway train rolls in behind him the ground under the middle of the track sags: the rails bend down into a dip and the train's nose drops into it; he hauls the red signal lever down to stop it",
+              [lev, tr] + [o for o, _ in rails[:4]], 0.12, 0.7, moves=[lev, tr])
+    s.crane(0.4, 1.0, 0.9, look=Vector((1.2, Y, 0.0)))
+    return s.done()
+
+
+# ============================================================ 3: the core of lake clay
+def shot3():
+    """FEELING: curiosity. TECHNIQUE: CLOSE (about 0.48), a push in. Blocking: Data close at frame left in a cracked street,
+    a round hole cut in the asphalt by his feet with a core drill beside it. Performance: he pulls a core of clay up out
+    of the hole: it is packed with wet grey clay, dripping, and a little fish skeleton lies in the clay; he holds it up,
+    stares at the fish, then at us."""
+    s = D.Shot(globals(), "street_core_sample_lake_clay")
+    s.sky("day", sun_az=30, strength=1.1)
+    s.hero(u=0.3, height=0.48, face_v=0.4, cam_h=0.6, yaw=16)
+    pave("cracked street", (-20, 20, -6, 30), aid="road_damaged", tint="#B5AFA6", scale=1.2)
+    city(s, 4.5, 10.0, -9, 9, seed=5, name="street house")
+    s.act([(0.02, "turn", 40, 1.0)])
+    TA = 0.16
+    lo = s.hand_point("R", (0.7, 0.75, -0.48), TA); hi = s.hand_point("R", (0.55, 0.95, 0.15), 0.6)
+    hole = K.cyl("core hole", (lo.x, lo.y, 0.004), 0.075, 0.01, _mat("hole dark", "#141210", rough=0.9), v=24)
+    tube = _E("core tube")
+    LT = 0.46; RT = 0.055
+    cm = clay_mat()
+    K.cyl("core clay", (0, 0, -LT / 2), RT, LT, cm, v=28, parent=tube)
+    band = _mat("clay band dark", "#4F4A43", rough=0.3)
+    for j, z in enumerate((-0.1, -0.24, -0.37)):          # darker wet layers of the old lakebed
+        K.cyl("clay band", (0, 0, z), RT + 0.002, 0.025 + 0.01 * j, band, v=28, parent=tube)
+    K.cyl("core cap", (0, 0, 0.0), RT + 0.008, 0.03, _mat("core cap", "#C0392B", rough=0.4), v=28, parent=tube)
+    bone = _mat("fish bone", "#F4EEDC", rough=0.45)
+    FY = -RT - 0.002
+    K.cyl("fish spine", (0, FY, -0.2), 0.005, 0.17, bone, v=6, parent=tube)
+    for j in range(7):
+        K.cyl("fish rib", (0.0, FY, -0.15 - 0.018 * j), 0.0028, 0.07 - 0.005 * j, bone, rot=(0, RAD(90), 0), v=6, parent=tube)
+    K.sph("fish skull", (0, FY, -0.105), 0.02, bone, scale=(1.0, 0.45, 1.4), seg=10, ring=6, parent=tube)
+    K.cyl("fish tail", (0, FY, -0.3), 0.022, 0.004, bone, rot=(RAD(90), 0, 0), v=3, parent=tube)
+    start = lo + Vector((0, 0, -0.06))
+    s.handle(tube, [(0.0, start), (TA, start), (0.36, lo + Vector((0, 0, 0.1))), (0.6, hi), (1.0, hi)], side="R", back=None, both=False, under=0.0, lead=0.8)
+    drips = []
+    rd = random.Random(4); dm = _mat("clay water drip", "#8C8578", rough=0.1)
+    for k in range(10):                                  # wet clay drips off the bottom of the tube as it comes up
+        t0 = 0.45 + 0.05 * k
+        o = K.sph("clay drip", (0, 0, 0), 0.012, dm, seg=8, ring=6)
+        s.sc.frame_set(D._F(s.T(t0))); bpy.context.view_layer.update()
+        p0 = tube.matrix_world.translation + Vector((rd.uniform(-0.03, 0.03), rd.uniform(-0.03, 0.03), -LT))
+        _keyloc(s, o, [(0.0, tuple(p0)), (t0, tuple(p0)), (min(1.0, t0 + 0.06), (p0.x, p0.y, 0.01)), (1.0, (p0.x, p0.y, 0.01))])
+        s.appear(o, t0); drips.append(o)
+    caused(s, drips)
+    s.real("drill_rig", at=(lo.x + 1.1, lo.y + 1.6, 0.0), yaw=200, height=1.5, name="core drill rig")
+    rc = random.Random(9)
+    for k in range(5):                                   # the cores already pulled, lying on the road
+        K.cyl("old core", (lo.x - 0.5 + 0.12 * k, lo.y + 0.55 + rc.uniform(-0.05, 0.05), 0.036), 0.034, 0.3, cm, rot=(0, RAD(90), RAD(rc.uniform(-20, 20))), v=16)
+    K.box("cone base", (lo.x + 0.9, lo.y - 0.2, 0.01), (0.2, 0.2, 0.02), _mat("cone orange", "#E8641E", rough=0.5), bev=0.0)
+    K.cyl("traffic cone", (lo.x + 0.9, lo.y - 0.2, 0.15), 0.06, 0.26, _mat("cone orange", "#E8641E"), v=16)
+    s.act([(0.04, "look", hole, 0.7), (0.05, "face", "determined"), (0.55, "look", tube, 0.6), (0.62, "face", "surprised", 0.7),
+           (0.84, "look", "lens", 1.0), (0.86, "face", "wry")])
+    s.touch = ("core hole:cracked street", "clay band:core clay", "core cap:clay band", "fish tail:core clay", "fish tail:fish spine", "fish tail:clay band", "fish spine:clay band", "fish rib:clay band", "fish skull:clay band", "clay band:core hole", "clay band:cracked street", "clay drip:clay band", "core cap:core clay", "fish spine:core clay", "fish rib:core clay",
+               "fish skull:core clay", "fish rib:fish spine", "fish skull:fish spine", "fish rib:fish rib",
+               "core clay:core hole", "core clay:cracked street", "clay drip:cracked street", "clay drip:core clay",
+               "core drill rig:cracked street", "street house:cracked street", "street house:street house", "old core:cracked street", "old core:old core",
+               "cone base:cracked street", "traffic cone:cone base")
+    s.happens("in a cracked street he pulls a core of clay up out of a hole in the pavement: it comes up packed with wet grey lake clay, dripping, with a little fish skeleton lying in it",
+              [tube] + drips, 0.15, 0.7, moves=[tube])
+    s.push(0.3, 1.0, Vector((hi.x, hi.y, hi.z - 0.15)), k=0.15)
+    return s.done()
+
+
+# ============================================================ 4: the clay squeezed out, cut away
+def shot4():
+    """FEELING: dread. TECHNIQUE: MEDIUM (about 0.3), a crane down into the cut. Blocking: Data on a concrete pad at frame
+    left that stands on a deep pile; frame right a block of houses on the street; the near side of the world is cut away:
+    under the street a thick layer of wet grey clay full of water, a well pipe down through it to a pump at his pad.
+    Performance: he hits the pump's big button; water drains out of the clay down the pipe, the clay layer shrinks, and
+    the street and its houses sink a whole storey's height past his pad; he looks down the gap, then at us."""
+    s = D.Shot(globals(), "lakebed_well_cutaway_squeeze")
+    s.sky("afternoon", sun_az=50, strength=1.0)
+    s.hero(u=0.3, height=0.3, face_v=0.55, cam_h=0.9, yaw=-8)
+    Y0 = -0.5; CL = 1.3; DROP = 0.45
+    pad = K.box("pile pad", (-1.2, Y0 + 4.0, -0.15), (4.0, 8.0, 0.3), FX.ph_mat("concrete_floor_02", scale=1.2, tint="#B8B4AC", name="pad concrete", bump=0.8), bev=0.02)
+    K.cyl("deep pile", (-0.6, Y0 + 0.35, -0.3 - (CL + 1.0) / 2), 0.16, CL + 1.0, _mat("pile concrete", "#9E9A92", rough=0.7), v=20)
+    blk = _E("sinking block")
+    st = []
+    st.append(K.box("street slab", (11.0, Y0 + 4.0, -0.15), (20.0, 8.0, 0.3), FX.ph_mat("worn_asphalt", scale=1.2, tint="#8D8A86", name="street asphalt", bump=0.8), bev=0.02))
+    hs = city(s, Y0 + 1.6, Y0 + 7.0, 1.6, 16.0, seed=7, gap=0.2, name="block house")
+    hang(blk, st + [h["root"] for h in hs])
+    clay = K.box("lake clay layer", (8.0, Y0 + 4.0, -0.3 - CL / 2), (22.0, 8.0, CL), FX.ph_mat("brown_mud", scale=0.8, tint="#8E8578", name="lake clay", bump=1.4), bev=0.0)
+    K.box("deep sand", (8.0, Y0 + 4.0, -0.3 - CL - 0.6), (22.0, 8.0, 1.2), FX.ph_mat("sand_01", scale=0.8, tint="#A08C6A", name="deep sand", bump=1.0), bev=0.0)
+    T0, T1 = 0.32, 0.8
+    # the clay under the block shrinks from the top; under his pad the pile holds him where he is
+    clay.location.z = -0.3 - CL / 2
+    top0 = -0.3
+    sq = (CL - DROP) / CL
+    _keyscale(s, clay, [(0.0, (1, 1, 1)), (T0, (1, 1, 1)), (T1, (1, 1, sq)), (1.0, (1, 1, sq))])
+    _keyloc(s, clay, [(0.0, (8.0, Y0 + 4.0, -0.3 - CL / 2)), (T0, (8.0, Y0 + 4.0, -0.3 - CL / 2)), (T1, (8.0, Y0 + 4.0, -0.3 - CL + CL * sq / 2)), (1.0, (8.0, Y0 + 4.0, -0.3 - CL + CL * sq / 2))])
+    _keyloc(s, blk, [(0.0, (0, 0, 0)), (T0, (0, 0, 0)), (T1, (0, 0, -DROP)), (1.0, (0, 0, -DROP))])
+    caused(s, clay, blk)
+    wm = _mat("clay water", "#3E7FA6", rough=0.05)
+    rw = random.Random(5); pockets = []
+    for k in range(26):                                  # water held in the clay, on the cut face
+        p = (rw.uniform(1.2, 10.0), Y0 - 0.005, rw.uniform(-0.3 - CL + 0.15, -0.45))
+        o = K.sph("clay water", p, rw.uniform(0.05, 0.11), wm, scale=(1.6, 0.2, 0.8), seg=12, ring=8)
+        t0 = T0 + (T1 - T0) * rw.uniform(0.0, 0.6)
+        z1 = p[2] - DROP * (p[2] - (-0.3 - CL)) / CL * -1.0
+        _keyscale(s, o, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (t0 + 0.15, (0.05, 0.05, 0.05)), (1.0, (0.05, 0.05, 0.05))])
+        pockets.append(o)
+    caused(s, pockets)
+    pipe_x = 0.9
+    K.cyl("well pipe", (pipe_x, Y0 + 0.12, -0.3 - (CL + 1.2) / 2), 0.05, CL + 1.2, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), v=16)
+    s.act([(0.02, "turn", 30, 0.9)])
+    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
+    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
+    pc = Vector((hp.x, hp.y, 0)) + ob * 0.05
+    K.box("pump body", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.16, 0.16, hp.z - 0.06), _mat("pump blue", "#2C5D8A", rough=0.45, metal=0.3), bev=0.015)
+    btn = K.cyl("pump button", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button red", "#C8281E", rough=0.35), v=20)
+    K.cyl("pump outlet", (pc.x, pc.y + 0.12, 0.25), 0.03, 0.18, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), rot=(RAD(90), 0, 0), v=12)
+    s.press(btn, [0.3], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
+    flow = []
+    fm = _mat("pumped water", "#5FA3C8", rough=0.05)
+    for k in range(14):                                  # the clay's water pouring out of the pump's spout
+        t0 = 0.33 + 0.035 * k; o = K.sph("pumped water", (pc.x, pc.y + 0.22, 0.25), 0.025, fm, seg=8, ring=6)
+        _keyloc(s, o, [(0.0, (pc.x, pc.y + 0.22, 0.25)), (t0, (pc.x, pc.y + 0.22, 0.25)), (min(1.0, t0 + 0.06), (pc.x, pc.y + 0.4, 0.02)), (1.0, (pc.x, pc.y + 0.4, 0.02))])
+        s.appear(o, t0); flow.append(o)
+    caused(s, flow)
+    pool = K.cyl("pump puddle", (pc.x, pc.y + 0.42, 0.003), 0.22, 0.006, fm, v=24)
+    _keyscale(s, pool, [(0.0, (0.02, 0.02, 1)), (0.35, (0.02, 0.02, 1)), (0.9, (1, 1, 1)), (1.0, (1, 1, 1))])
+    caused(s, pool)
+    s.dust(Vector((1.4, Y0 + 2.0, 0.0)), 0.55, w=1.5, h=0.6, dur=1.6, col=(0.7, 0.68, 0.64), dens=1.3, seed=4.0)
+    s.shake(0.5, amp=0.015, dur=0.6)
+    s.act([(0.04, "look", btn, 0.7), (0.05, "face", "determined"), (0.38, "look", Vector((4.0, Y0 + 2.5, 0.6)), 0.8), (0.46, "face", "surprised", 0.6),
+           (0.62, "look", Vector((1.4, Y0 + 1.0, -0.4)), 0.8), (0.84, "look", "lens", 1.0), (0.86, "face", "worried")])
+    s.touch = ("pile pad:deep pile", "deep pile:lake clay layer", "deep pile:deep sand", "pile pad:lake clay layer", "street slab:lake clay layer", "lake clay layer:deep sand",
+               "block house:street slab", "block house:block house", "clay water:lake clay layer", "clay water:clay water", "well pipe:lake clay layer", "well pipe:deep sand", "well pipe:pile pad",
+               "well pipe:street slab", "pump body:pile pad", "pump button:pump body", "pump outlet:pump body", "pumped water:pump outlet", "pumped water:pile pad", "pumped water:pumped water",
+               "pump puddle:pile pad", "pumped water:pump puddle", "dust:street slab", "dust:pile pad", "street slab:pile pad", "block house:pile pad", "clay water:deep sand", "clay water:well pipe")
+    s.happens("on a concrete pad on a deep pile he hits the pump's button; the water drains out of the wet clay under the street and gushes from the pump, the clay shrinks, and the street and its houses sink a storey past his pad",
+              [btn, blk, clay] + pockets[:6], 0.15, 0.85, moves=[blk])
+    s.orbit(0.1, 1.0, -9)
+    return s.done()
+
+
+# ============================================================ 5: the radar on the roof
+def shot5():
+    """FEELING: unease (the question). TECHNIQUE: WIDE (about 0.14), a slow orbit. Blocking: Data small at frame left on a
+    flat rooftop by a radar dish, the city spread out below to the mountains. Performance: he hits the radar's switch; its
+    dish swings round, and block after block of the city below drops a curb's height and is painted red as it goes; the
+    satellite slides across the sky overhead; he turns to us."""
+    s = D.Shot(globals(), "rooftop_radar_over_sinking_blocks")
+    s.sky("dusk", sun_az=-110, strength=0.9)
+    s.hero(u=0.28, height=0.14, face_v=0.3, cam_h=1.6, yaw=-8)
+    pave("rooftop", (-6, 6, -6, 4.0), aid="concrete_floor_worn_001", tint="#B5AFA6", scale=1.0)
+    K.box("roof parapet", (0.0, 4.05, 0.12), (12.0, 0.15, 0.24), _mat("parapet plaster", "#E3D3B8", rough=0.8), bev=0.01)
+    ZC = -3.5
+    tk = _mat("water tank black", "#1E1F21", rough=0.55)
+    for k, (x, y) in enumerate(((2.4, 2.9), (3.6, 3.0))):   # the black water tanks on every Mexico City roof
+        K.cyl("roof tank", (x, y, 0.45), 0.42, 0.9, tk, v=28); K.cyl("roof tank lid", (x, y, 0.93), 0.2, 0.06, tk, v=20)
+    pave("city floor", (-80, 80, 4.2, 120), aid="worn_asphalt", tint="#7E7A74", scale=3.0, z=ZC)
+    blocks = city(s, 8.0, 40.0, -30, 30, z=ZC, seed=11, gap=0.6, name="city house")
+    red = _mat("radar red", "#E0402A", rough=0.6, emit=0.6)
+    rr = random.Random(12); sunk = []
+    for hsd in blocks:
+        r = hsd["root"]; x, y = r.location.x, r.location.y
+        if abs(x - 4.0) < 14 and rr.random() < 0.55:
+            t0 = 0.3 + 0.5 * (math.hypot(x - 4.0, y - 20.0) / 26.0)
+            _keyloc(s, r, [(0.0, tuple(r.location)), (t0, tuple(r.location)), (t0 + 0.08, (x, y, ZC - 0.15)), (1.0, (x, y, ZC - 0.15))])
+            mk = K.box("radar paint", (x, y - 1.3, ZC + 0.01), (2.6, 0.5, 0.01), red, bev=0.0)
+            _keyscale(s, mk, [(0.0, (0.02, 1, 1)), (t0, (0.02, 1, 1)), (t0 + 0.06, (1, 1, 1)), (1.0, (1, 1, 1))])
+            sunk.append(r); sunk.append(mk)
+    caused(s, sunk)
+    sat = s.real("satellite", at=(-14.0, 30.0, 13.0), yaw=90, height=4.0, name="radar satellite")
+    s.move(sat, [(0.0, (-14.0, 30.0, 13.0), (0, 0, 90)), (1.0, (14.0, 30.0, 14.0), (0, 0, 90))], ease=False, by="water")
+    caused(s, sat)
+    s.act([(0.02, "turn", 20, 0.9)])
+    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
+    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
+    pc = Vector((hp.x, hp.y, 0)) + ob * 0.05
+    K.box("radar console", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.18, 0.14, hp.z - 0.06), _mat("console white", "#DADDE0", rough=0.4, metal=0.2), bev=0.015)
+    btn = K.cyl("radar switch", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button green", "#2EA043", rough=0.35), v=20)
+    s.press(btn, [0.28], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
+    dc = Vector((-0.9, 2.2, 0.0))
+    dish = _E("radar dish", loc=(dc.x, dc.y, 0.9))
+    K.cyl("radar mast", (dc.x, dc.y, 0.45), 0.05, 0.9, _mat("mast grey", "#8A9096", rough=0.4, metal=0.6), v=12)
+    d1 = K.sph("radar bowl", (dc.x, dc.y + 0.1, 1.05), 0.45, _mat("dish white", "#EEF0F2", rough=0.4), scale=(1, 0.3, 1), seg=24, ring=12)
+    d2 = K.cyl("radar feed", (dc.x, dc.y - 0.1, 1.05), 0.015, 0.4, _mat("mast grey", "#8A9096"), rot=(RAD(90), 0, 0), v=8)
+    hang(dish, [d1, d2])
+    dish.rotation_mode = 'XYZ'
+    for t, a in ((0.0, 160), (0.3, 160), (0.45, 200), (0.7, 160), (0.9, 190), (1.0, 190)):
+        dish.rotation_euler = (RAD(-15), 0, RAD(a - 180)); dish.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
+    caused(s, dish)
+    s.glow(Vector((4.0, 20.0, ZC + 2.0)), power=3000.0, col=(1.0, 0.3, 0.2), r=6.0, keys=[(0.0, 0.0), (0.3, 0.0), (0.8, 1.0), (1.0, 1.0)], name="radar city glow")
+    s.act([(0.04, "look", btn, 0.6), (0.06, "face", "determined"), (0.34, "look", Vector((4.0, 18.0, ZC)), 0.9), (0.4, "face", "worried"),
+           (0.72, "look", "lens", 1.0), (0.74, "face", "wry")])
+    s.touch = ("roof parapet:rooftop", "city house:city floor", "city house:city house", "radar paint:city floor", "radar paint:city house", "radar console:rooftop", "radar switch:radar console",
+               "radar mast:rooftop", "roof tank:rooftop", "roof tank lid:roof tank", "radar bowl:radar mast", "radar feed:radar bowl", "radar feed:radar mast")
+    s.happens("on a rooftop over Mexico City he hits the radar's switch; its dish swings round, and block after block of the city below drops a curb's height and is painted red as it goes, while the satellite slides across the sky",
+              [btn, dish] + sunk[:6], 0.12, 0.9, moves=[dish])
+    s.orbit(0.0, 1.0, 10)
+    return s.done()
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
