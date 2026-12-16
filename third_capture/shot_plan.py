@@ -600,6 +600,16 @@ def plan(an: dict, layout: str, subs: list, reason: str) -> list[Shot] | None:
                 return None               # MIDPOINT_TRAP / subject outside
         return (crop_w, sh, int(x), 0)
 
+    def _split_or_one(why: str) -> list[Shot] | None:
+        if split_boxes(sw, sh, subs) is not None:
+            return [Shot("split", why, subs)]
+        # two halves that would be the same picture: the one who leads
+        # (talk, presence, size) gets the frame alone
+        crop = guarded(subs[0].cx, subs[:1])
+        return [Shot("closeup", why + " — the two halves would show the "
+                     "same picture twice, so the frame is the one who "
+                     "leads", subs[:1], crop)] if crop else None
+
     if layout == "closeup":
         crop = guarded(subs[0].cx, subs)
         return [Shot("closeup", reason, subs, crop)] if crop else None
@@ -608,10 +618,10 @@ def plan(an: dict, layout: str, subs: list, reason: str) -> list[Shot] | None:
         crop = guarded(pair_cx, subs)
         if crop:
             return [Shot("two_shot", reason, subs, crop)]
-        return [Shot("split", reason + " (pair crop failed the subject-"
-                     "containment guard)", subs)]
+        return _split_or_one(reason + " (pair crop failed the subject-"
+                             "containment guard)")
     if layout == "split":
-        return [Shot("split", reason, subs)]
+        return _split_or_one(reason)
     if layout == "facecam_gameplay":
         return [Shot("stacked", reason, subs)]
     return None
@@ -1197,15 +1207,60 @@ def _render_action_crop(video: Path, shot: Shot, out: Path) -> Path | None:
     return _ff_complex(video, fc, out)
 
 
+# THE TWO HALVES OF A SPLIT ARE TWO PICTURES (2026-12-16: a Donovan
+# Mitchell presser and a Dan Hurley presser were each "stacked twice" —
+# the judge: "use one full-frame angle of the presser instead of the
+# duplicated stack"). A half was always the full height of the source and
+# 9:8 wide, so two faces half a frame-height apart got two halves that
+# each showed both of them. A half that would hold the OTHER face too is
+# made tighter, round its own face; when it cannot be (its face would not
+# fit, or the picture would be blown up past MAX_UPSCALE) there is no
+# split.
+SPLIT_REACH = 0.8             # a tight half reaches this far to the other
+SPLIT_FACE_MIN = 2.0          # a half is at least this many face heights
+
+
+def split_boxes(sw: float, sh: float, subs: list) -> list | None:
+    """[(w, h, x, y), (w, h, x, y)] left to right for a split's two
+    halves, or None when they would be the same picture twice."""
+    pair = sorted(subs[:2], key=lambda s: s.cx)
+    if len(pair) < 2:
+        return None
+    aspect = CANVAS_W / (CANVAS_H // 2)
+    dx = pair[1].cx - pair[0].cx
+
+    def xs(w):
+        return [min(max(s.cx - w / 2, 0.0), sw - w) for s in pair]
+
+    def both(w):
+        """Does either half hold the other one's face as well?"""
+        x0, x1 = xs(w)
+        return (x0 < pair[1].cx < x0 + w) or (x1 < pair[0].cx < x1 + w)
+
+    pw, ph = min(float(sw), sh * aspect), float(sh)
+    if both(pw):
+        pw = 2 * SPLIT_REACH * dx
+        ph = pw / aspect
+        tallest = max(s.med_h() for s in pair)
+        if (pw <= 0 or ph > sh or ph < SPLIT_FACE_MIN * tallest
+                or CANVAS_W / pw > MAX_UPSCALE or both(pw)):
+            return None
+    out = []
+    for s, x in zip(pair, xs(pw)):
+        y = min(max(s.cy - ph / 2, 0.0), sh - ph)
+        out.append(tuple(int(v) - int(v) % 2 for v in (pw, ph, x, y)))
+    return out
+
+
 def _render_split(video: Path, shot: Shot, an: dict, out: Path) -> Path | None:
     """Designed stacked split-screen: two 1080x960 panels, one per subject."""
     sw, sh = an["sw"], an["sh"]
-    pw = min(sw, int(round(sh * 1080 / 960)))       # panel crop, full height
+    boxes = split_boxes(sw, sh, shot.subjects)
+    if boxes is None:
+        return None
     parts, labels = [], []
-    subs = sorted(shot.subjects[:2], key=lambda s: s.cx)
-    for i, s in enumerate(subs):
-        x = int(min(max(s.cx - pw / 2, 0), sw - pw))
-        parts.append(f"[v{i}]crop={pw}:{sh}:{x}:0,"
+    for i, (pw, ph, x, y) in enumerate(boxes):
+        parts.append(f"[v{i}]crop={pw}:{ph}:{x}:{y},"
                      f"scale={CANVAS_W}:{CANVAS_H // 2}[p{i}]")
         labels.append(f"[p{i}]")
     fc = (f"[0:v]split=2[v0][v1];{parts[0]};{parts[1]};"
@@ -1452,10 +1507,12 @@ def _face_bands(shot: Shot, an: dict) -> list:
                           min(1.0, (s.cy + h) / sh)])
     elif shot.mode == "split":
         subs = sorted(shot.subjects[:2], key=lambda s: s.cx)
+        boxes = split_boxes(an["sw"], sh, subs) or [(0, sh, 0, 0)] * 2
         for i, s in enumerate(subs):
             h = s.med_h()
-            y0 = max(0.0, (s.cy - h) / sh) * 0.5 + i * 0.5
-            y1 = min(1.0, (s.cy + h) / sh) * 0.5 + i * 0.5
+            _, bh, _, by = boxes[i]
+            y0 = min(1.0, max(0.0, (s.cy - h - by) / bh)) * 0.5 + i * 0.5
+            y1 = min(1.0, max(0.0, (s.cy + h - by) / bh)) * 0.5 + i * 0.5
             bands.append([y0, y1])
     elif shot.mode == "stacked":
         bands.append([0.0, CAM_PANEL_H / CANVAS_H])   # whole cam panel
