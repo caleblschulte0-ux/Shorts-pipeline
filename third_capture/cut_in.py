@@ -23,6 +23,15 @@ GAP = 3.0               # seconds between two cut-ins
 FILL_GAP = 6.0          # a filler b-roll keeps this clear of any cut-in
 FILL_EVERY = 9.0        # a talking cut wants a cut-in about this often
 STILL_S = 2.2           # a picture of who they name, when no footage checks
+# A PICTURE MOVES, AND A CUT-IN THAT DOES NOT IS NOT CUT IN (2026-12-16:
+# the gate held two renders before any judge saw them, "a frozen stretch
+# ... ~2.2s frozen" under a still of Teddy Atlas's subject and "~4.4s
+# frozen" under found footage that was one product shot held). The still
+# is pushed in on, far enough that every frame differs, and the seconds
+# of a found cut are measured the way the gate measures the render.
+STILL_ZOOM = 0.22       # how far a still is pushed in over its seconds
+FROZEN_DIFF = 1.5       # block-mean grey step under which two frames are one
+FROZEN_MAX_S = 1.0      # the longest a cut-in may hold one frame
 # A CUT-IN IS SHORT AND NEVER THE VIDEO (2026-12-15, ten days of holds:
 # "Over half the runtime is unrelated college football footage", "about 8s
 # of ... gameplay with nobody speaking"). Each ran up to MAX_MOMENT (10s),
@@ -211,8 +220,18 @@ def must_show(it: dict, loose: str = "") -> str:
     their team in their sport (`find_footage.play_look`)."""
     from funnel import find_footage
     if loose:
-        return find_footage.play_look(loose, it.get("team") or "",
+        look = find_footage.play_look(loose, it.get("team") or "",
                                       it.get("sport") or "")
+        said = re.sub(r"\s+", " ", str(it.get("said") or "")).strip()
+        if it.get("game") is False and said:
+            # STANDING IN FOR A THING THAT IS NOT A PLAY (the judge,
+            # 2026-12-16, of game footage under Bryce Young on his
+            # sneakers: "a random game cutaway at 12s breaks the
+            # moment"): it must also sit under the words it plays over.
+            look += (f". It plays while the speaker says: \"{said[:220]}\" "
+                     "-- and it must fit those words: NOT a play that has "
+                     "nothing to do with what is being said")
+        return look
     return f"{it['look']} (it is of: {it['who']})"
 
 
@@ -239,6 +258,11 @@ def verify(hit: dict, it: dict, work: Path, title: str = "",
         if not frames:
             print(f"[cut-in] {it['who']!r}: its frames could not be read "
                   "— not cut in", flush=True)
+            return False
+        held = frozen_s(hit["path"], secs)
+        if held > FROZEN_MAX_S:
+            print(f"[cut-in] {it['who']!r}: the cut holds one frame for "
+                  f"{held}s — not cut in", flush=True)
             return False
         line = f"{must_show(it, loose)} -- {QUALITY}"
         got = shot_relevance.judge_panels(
@@ -339,6 +363,71 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
     return out
 
 
+#: A PICTURE IS OF THE THING AS IT IS NOW (the judge, 2026-12-16, of a
+#: Library of Congress print laid under Bucky Irving on where he grew up:
+#: "an archival stock photo of tenements that pretends to be his
+#: neighborhood"). The finder's judge is asked for it in these words.
+TODAY = ("as it looks today: a colour photograph of that very thing, NOT "
+         "an old archival, black-and-white or historical picture, and NOT "
+         "a generic stock picture standing in for it")
+
+
+def push_in(secs: float, w: int, h: int) -> str:
+    """Filter turning one `w` by `h` picture into `secs` of a steady
+    push-in at its own shape: scaled up first so the zoom moves whole
+    pixels every frame, never a sub-pixel glide the gate reads as a
+    freeze."""
+    n = max(2, int(round(float(secs) * 30)))
+    return (f"scale={w * 2}:{h * 2},"
+            f"zoompan=z='1+{STILL_ZOOM}*on/{n}':d=1:"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"s={w}x{h}:fps=30,format=yuv420p")
+
+
+def _size(pic, cap: int = 1280) -> tuple[int, int]:
+    """The even width and height a picture is shown at (`cap` wide at
+    most)."""
+    import subprocess
+    got = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0",
+         "-show_entries", "stream=width,height", "-of", "csv=p=0",
+         str(pic)], capture_output=True, text=True, timeout=30).stdout
+    w, h = (int(x) for x in got.strip().split(",")[:2])
+    k = min(1.0, cap / float(w))
+    return max(2, int(w * k) // 2 * 2), max(2, int(h * k) // 2 * 2)
+
+
+def frozen_s(mp4, secs: float, from_s: float = 0.0) -> float:
+    """The longest stretch, in seconds, over which `secs` of `mp4` hold
+    ONE frame: the gate's own measure (24 frames a second, 192 wide,
+    grey, the most any block of a 12 by 12 grid changed). 0.0 when it
+    cannot be read: an unreadable cut fails its frame check anyway."""
+    import subprocess
+    try:
+        import numpy as np
+        w = 192
+        raw = subprocess.run(
+            ["ffmpeg", "-v", "error", "-ss", f"{max(0.0, from_s):.2f}",
+             "-t", f"{max(0.1, float(secs)):.2f}", "-i", str(mp4), "-vf",
+             f"fps=24,scale={w}:108,format=gray", "-f", "rawvideo", "-"],
+            capture_output=True, check=True, timeout=120).stdout
+        f = np.frombuffer(raw, np.uint8)
+        n = len(f) // (w * 108)
+        if n < 3:
+            return 0.0
+        f = f[:n * w * 108].reshape(n, 108, w).astype(np.int16)
+        d = np.abs(f[1:] - f[:-1])
+        blocks = d[:, :108 // 9 * 9, :w // 16 * 16].reshape(
+            n - 1, 12, 9, 12, 16).mean(axis=(2, 4)).max(axis=(1, 2))
+        run = best = 0
+        for same in blocks < FROZEN_DIFF:
+            run = run + 1 if same else 0
+            best = max(best, run)
+        return round((best + 1) / 24.0, 2) if best else 0.0
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
 def still(it: dict, work: Path) -> dict | None:
     """A checked picture of `who` (the shared finder,
     `funnel/find_image.py`), as a STILL_S clip the overlay lays like
@@ -349,7 +438,7 @@ def still(it: dict, work: Path) -> dict | None:
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     try:
-        pic = find_image.find(it["who"], f"{it['who']} photo",
+        pic = find_image.find(it["who"], f"{it['who']} photo, {TODAY}",
                               work=work, about=it["who"])
     except Exception as e:  # noqa: BLE001
         print(f"[cut-in] {it['who']!r}: picture search failed ({e})",
@@ -364,9 +453,12 @@ def still(it: dict, work: Path) -> dict | None:
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate",
              "30", "-t", f"{secs:.2f}", "-i", str(pic["path"]), "-vf",
-             "scale='min(1280,iw)':-2,pad=ceil(iw/2)*2:ceil(ih/2)*2,"
-             "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast",
+             push_in(secs, *_size(pic["path"])), "-c:v", "libx264", "-preset", "veryfast",
              "-an", str(out)], check=True, timeout=120)
+        if frozen_s(out, secs) > FROZEN_MAX_S:
+            print(f"[cut-in] {it['who']!r}: its picture does not move "
+                  "— not cut in", flush=True)
+            return None
     except Exception as e:  # noqa: BLE001
         print(f"[cut-in] {it['who']!r}: picture would not render ({e})",
               flush=True)

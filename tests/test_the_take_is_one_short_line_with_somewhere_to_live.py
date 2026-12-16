@@ -125,8 +125,11 @@ class TheCloseIsOneShortSentence(unittest.TestCase):
         take.write(POST, SAID, lambda u, s: seen.update(s=s) or None,
                    cfg=CFG)
         s = seen["s"]
-        self.assertIn(f"AT MOST {CFG['open_words']} WORDS", s)
-        self.assertIn(f"{CFG['close_min_words']} TO {CFG['close_words']} "
+        # the writer is ASKED for fewer than the cap (take.ASK_UNDER)
+        ask = take.asked(CFG)
+        self.assertLess(ask["close"], CFG["close_words"])
+        self.assertIn(f"AT MOST {ask['open']} WORDS", s)
+        self.assertIn(f"{CFG['close_min_words']} TO {ask['close']} "
                       "WORDS", s)
         self.assertIn("ONE sentence", s)
         self.assertIn("COUNT YOUR WORDS", s)
@@ -156,7 +159,7 @@ class TheCloseIsOneShortSentence(unittest.TestCase):
         n = len(take._wordlist(LONG))
         self.assertIn(f"close: {n} words, the cap is {CFG['close_words']}",
                       asks[1])
-        self.assertIn(f"at most {CFG['close_words']} words", asks[1])
+        self.assertIn(f"at most {take.asked(CFG)['close']} words", asks[1])
         self.assertTrue(got["close"].startswith("That is how"))
 
     def test_the_registry_says_how_many_rounds(self):
