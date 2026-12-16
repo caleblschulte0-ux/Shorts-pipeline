@@ -2630,10 +2630,24 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
             if _outro:
                 _take_why = "the cut ends on its tribute montage"
             else:
+                # first over seconds of THIS video the cut does not show
+                # (measured, never a frame the cut shows), then b-roll
+                _sp = (direct or {}).get("spliced") or {}
+                if _sp.get("source") and _sp.get("spans") \
+                        and Path(str(_sp["source"])).exists():
+                    # a spliced cut: what lies between and before its
+                    # spans, in the video they were taken from
+                    _own = {"path": str(_sp["source"]),
+                            "shown": [list(x) for x in _sp["spans"]],
+                            "after": False}
+                else:
+                    _own = {"path": str(raw), "shown": [[t0, t1]],
+                            "dur": src_dur,
+                            "card_at": (direct or {}).get("card_at")}
                 _take_tail, _take_why = take_mod.tail(
                     out_path, _laid, tmp / "take_tail", w=CANVAS_W,
                     h=CANVAS_H, used=cuts, title=hook,
-                    y=take_mod.ALT_Y if own_subs else None)
+                    y=take_mod.ALT_Y if own_subs else None, source=_own)
             if _take_tail:
                 dur += _take_tail["duck"][1] - _take_tail["duck"][0]
             else:

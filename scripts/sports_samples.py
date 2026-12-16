@@ -560,11 +560,50 @@ def _isnum(v) -> bool:
         return False
 
 
+#: Which backend answered the last `_brain` call ("claude", "groq",
+#: "gemini", or "" when none did): the take is checked by a different one
+#: when a fallback model wrote it (`_take_judge`).
+_LAST_BRAIN: dict = {"by": ""}
+
+
 def _brain(user: str, system: str) -> dict | None:
+    _LAST_BRAIN["by"] = ""
     out = author._call_claude(user, system=system)
-    if out is None:
-        out = author._call_text_fallback(user, system=system, tag="sports")
+    if out is not None:
+        _LAST_BRAIN["by"] = "claude"
+        return out
+    out = author._call_text_fallback(user, system=system, tag="sports")
+    if out is not None:
+        _LAST_BRAIN["by"] = author._LAST_FALLBACK.get("provider") or "fallback"
     return out
+
+
+def _take_judge(user: str, system: str, wrote: str = ""
+                ) -> tuple[dict | None, str]:
+    """(verdict, backend): the take's SECOND READ (take.check), a call of
+    its own. WHOEVER WRITES, THE SAME CHECKS APPLY (2026-12-16, sports.yml
+    49483016611: the brain ran out mid-run, a fallback text model wrote
+    "future greatness looming" and "stakes are massive", and nothing read
+    them): the Claude brain reads when it answers; when it does not, a
+    fallback model reads, and never the one that wrote the lines (one
+    model proposes, a DIFFERENT model confirms). Nobody left to read
+    means (None, ""), and the take is not spoken."""
+    out = author._call_claude(user, system=system)
+    if out is not None:
+        return out, "claude"
+    for name, fn in (("gemini", author._call_gemini),
+                     ("groq", author._call_groq)):
+        if name == wrote:
+            continue
+        try:
+            out = fn(user, system=system)
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::[take] the second read on {name} failed "
+                  f"({e})", flush=True)
+            continue
+        if out:
+            return out, name
+    return None, ""
 
 
 def discover(period: str) -> list[dict]:
@@ -1700,8 +1739,12 @@ def add_take(c: dict, edit: dict, words: list[dict], dur: float,
     payoff = str(c.get("story") or "") or (
         " ".join(str(w["w"]) for w in said
                  if sents and float(w["s"]) >= sents[-1]["s"] - 0.01))
+    # written by the brain, then READ A SECOND TIME by a different call
+    # (does the open give the payoff away, is a line a description of the
+    # screen or untrue, is the close an opinion): no second read, no take
     wrote, why = take.write(c, " ".join(str(w["w"]) for w in said), _brain,
-                            payoff=payoff, cfg=cfg)
+                            payoff=payoff, cfg=cfg, judge=_take_judge,
+                            by=lambda: _LAST_BRAIN["by"])
     if not wrote:
         print(f"[take] no take: {why}", flush=True)
         return why or "no take"

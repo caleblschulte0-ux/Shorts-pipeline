@@ -47,6 +47,13 @@ CFG = {"state": "on", "voice": {"gemini": "Fenrir"}, "open_words": 14,
        "caption_colour": "#FF7A1A"}
 # the close is ONE sentence since 2026-12-15 (it was one or two, to 26
 # words: tests/test_the_take_is_one_short_line_with_somewhere_to_live.py)
+
+def PASSES(user, system, wrote=""):
+    """The take's second read (take.check), answering that the lines
+    hold: these tests are about the rest."""
+    return ({"open_reveals_payoff": False, "describes_screen": False,
+             "untrue": False, "close_is_opinion": True, "why": ""}, "test")
+
 GOOD = {"open": "Tony Gonzalez has been holding this in for two years.",
         "close": "that is how you give a guy his flowers, straight to his "
                  "face."}
@@ -145,7 +152,8 @@ class NoBrainNoTake(unittest.TestCase):
     def test_a_second_draft_that_holds_is_used(self):
         answers = [dict(GOOD, open="Brady never got this."), GOOD]
         got, why = take.write(self.c, SAID,
-                              lambda u, s: answers.pop(0), cfg=CFG)
+                              lambda u, s: answers.pop(0), cfg=CFG,
+                              judge=PASSES)
         self.assertEqual(why, "")
         self.assertTrue(got["close"].startswith("That is how"))
 
