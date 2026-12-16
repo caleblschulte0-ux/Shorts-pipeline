@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261216",
-  "written_at": "2026-12-16T12:29:00Z",
+  "written_at": "2026-12-16T12:33:00Z",
   "status": "blocked",
   "exact_failed_step": "The explicitly dispatched Daily Shorts workflow was cancelled before any job steps ran, so the remaining Third clips were not rendered or uploaded.",
   "attempts": [
@@ -26,6 +26,11 @@
       "step": "output_verification",
       "result": "short",
       "detail": "Accepted posted logs prove Trending 3 of 3 and Third 3 of 6 for production date 20261216."
+    },
+    {
+      "step": "second_mailbox_round",
+      "result": "answered",
+      "detail": "Read the refreshed direct rewrite index and committed answers for every unanswered request in the top ten; all top-ten paths are covered."
     }
   ],
   "pending_mailboxes": {
@@ -39,12 +44,13 @@
       "reason": "The index is stale; every selected key already existed in its answer file."
     },
     "rewrites": {
-      "open_index": 87,
+      "open_index": 86,
       "first_round_answered": 10,
-      "second_round_new_answers": 3,
       "second_round_top_ten_covered": 10,
-      "claim_run_id": 49795430358,
-      "claim_status": "in_progress"
+      "second_round_new_revision_answers": 9,
+      "additional_top_ten_answered_from_existing_paths": 1,
+      "latest_claim_run_id": 49795430358,
+      "latest_claim_status": "in_progress"
     }
   },
   "remaining_shortfall": {
