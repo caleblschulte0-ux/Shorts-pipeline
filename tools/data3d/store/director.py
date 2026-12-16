@@ -258,6 +258,7 @@ class Shot:
         self._n += 1
         o = FX.ph_model(aid, loc=tuple(p), rot=(0, 0, math.radians(yaw)), scale=U * scale, name=name or f"{aid} {self._n}", only=only)
         self.things[o.name] = o
+        for x in [o] + list(o.children_recursive): x["scanned"] = True
         return o
 
     def real(self, what, u=0.7, depth=3.0, yaw=0.0, height=None, z=0.0, name=None, at=None, pick=0, snow=False):
@@ -276,6 +277,7 @@ class Shot:
         o = FX.ov_model(e["uid"], loc=tuple(p), yaw=math.radians(yaw + e.get("turn", 0)), height=(height or e["height"]) * U,
                         name=name or f"{what} {self._n}", drop=tuple(e.get("drop", ())), snow=snow)
         self.things[o.name] = o
+        for x in [o] + list(o.children_recursive): x["scanned"] = True     # surface.py leaves a real model as it is
         return o
 
     def grove(self, models, n, u=(-0.4, 1.4), depth=(2.0, 20.0), scale=(0.8, 1.2), clear=1.0, seed=0, name="grove"):
@@ -752,6 +754,10 @@ class Shot:
         self._key_tethers()
         self.cam.data.dof.focus_distance = (d.pos() + Vector((0, 0, 0.5)) - self.C).length
         self._cam_path()                                    # the director's moves (reveal, push, crane, orbit, dolly zoom, rack) and the shudders
+        import surface                                       # the event is the richest surface in the frame, never a flat block (surface.py)
+        heroes = []
+        for _w, ps, *_r in self.conseq: heroes += [p for p in ps if hasattr(p, "type")]
+        surface.dress(heroes, d)
         fl = self._float_props()
         print(f"FLOAT {self.name}: " + ("; ".join(f"{n} travels {tr:.2f} m with nothing moving it" for n, tr in fl) + " -> FAIL: a hand, a machine or gravity moves a prop, never nothing (s.move(..., by=...), s.handle, s.fall)" if fl else "every moving prop has a cause -> OK"), flush=True)
         return dict(lanes=[], kiosks=[], place=self.name, light=self._light, data=d, rest=1, grips=self.grips, cutaway=None,
