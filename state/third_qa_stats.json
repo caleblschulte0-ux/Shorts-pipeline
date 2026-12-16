@@ -3,58 +3,6 @@
     {
       "date": "20261208",
       "dry_run": false,
-      "ts": "2026-12-08T16:42:15+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 149,
-        "with_retention": 94,
-        "with_curve": 15,
-        "fetched_at": "2026-12-08T12:48:10.036436+00:00"
-      },
-      "brain": {
-        "ok": 0,
-        "fail": 0
-      },
-      "dead_sources": {},
-      "clips": [
-        {
-          "slug": "clip-20261208-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261208-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261208-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261208-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261208-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261208-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261208",
-      "dry_run": false,
       "ts": "2026-12-08T22:20:46+00:00",
       "feedback": {
         "snapshot": true,
@@ -6245,6 +6193,289 @@
             }
           },
           "took_s": 18.9
+        }
+      ]
+    },
+    {
+      "date": "20261216",
+      "dry_run": false,
+      "ts": "2026-12-16T21:41:00+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 13,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 165,
+        "with_retention": 98,
+        "with_curve": 10,
+        "fetched_at": "2026-12-16T19:04:12.421909+00:00"
+      },
+      "brain": {
+        "ok": 8,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tarik": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:moistcr1tikal": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ironmouse": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:brucedropemoff": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:atrioc": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:dougdoug": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nymn": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:tenz": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:disguisedtoast": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:sykkuno": {
+          "ok": 1,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261216-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261216-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261216-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261216-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261216-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261216-6",
+          "ok": false,
+          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (WoW gameplay, unclear event, needs conte)",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 166,
+                "refused_shown": 18,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's Marvel stream: he gets Kevin Feige to sit down, tries to impress the Avengers cast, then Robert Downey Jr. a",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat announces a Marvel movie marathon on Twitch, then xQc rants at viewers who call him out over it, then rants ag",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat's Marvel Movie Night run: he makes history on the first night, hits peak aura, gets emotional over his V1 thum",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "ohnePixel's GTA 6 stream goes from a sink repair visit from Mandy to an accidental private dance that costs him almost a",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "xQc's GTA 6 run across about three days: first steal, an NPC calling him out, his 24-hour review, and his final 62-hour ",
+                    "shape": "one_stream",
+                    "n": 4
+                  }
+                ],
+                "vod_arcs": 330,
+                "moments": 40,
+                "candidates": 534,
+                "pool": 2929,
+                "pool_with_vod": 2046,
+                "arc_sizes": [
+                  3,
+                  4,
+                  4,
+                  2,
+                  4,
+                  4,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-menu-ohnepixel-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:kaicenat/kaicenat-aveng-cast-2026w51",
+                  "outcome": "narrative_failed",
+                  "why": "scores [58, 62, 66] after 2 revision(s) \u2014 @35s pacing: The cut ends mid-sentence on 'Don't'. Extend the last segment to the end of Kai's sentence or reaction, or trim back to a clean line break, so it doesn't stop mid-word.; @28s confusing: 'You call. I don't like sitting there' is a fragment from t"
+                },
+                {
+                  "cluster": "kaicenat@momentexquisiteinnocentgaragepoooound-mldj-ot7fg9jj",
+                  "outcome": "already_refused",
+                  "why": "2026-12-15: director judged: not a story \u2014 The sources show Kai Cenat playing Grand Theft Auto VI and reacting to random in-game events, but there is no overarching narrati"
+                },
+                {
+                  "cluster": "ohnepixel@vod2932275268",
+                  "outcome": "already_refused",
+                  "why": "2026-11-19: director judged: not a story \u2014 The only change in these clips is ohnePixel spending his in-game money on a lap dance until he has about 300 left, and the footag"
+                },
+                {
+                  "cluster": "scout:kaicenat+xqc/kaicenat-xqc-about-cenat-2026w50",
+                  "outcome": "narrative_failed",
+                  "why": "scores [55, 66, 70] after 2 revision(s) \u2014 @27s repetition: The xQc clip says 'who thought of this' twice, once near 20s and again at 27s. Trim the earlier run, or end the clip on the 27s line so the joke is told once.; @13s confusing: The cut from Kai's setup to xQc's rambling ('Everybody said this "
+                },
+                {
+                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
+                  "outcome": "already_refused",
+                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
+                },
+                {
+                  "cluster": "kaicenat@vod2932305259",
+                  "outcome": "already_refused",
+                  "why": "2026-12-15: rendered; critic scored -1 after 0 revision(s)"
+                },
+                {
+                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
+                  "outcome": "already_refused",
+                  "why": "2026-11-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "ishowspeed@vod2932319814",
+                  "outcome": "already_refused",
+                  "why": "2026-12-15: director judged: not a story \u2014 The sources consist of disjointed speech fragments and disconnected game reactions from a single stream without a clear narrative"
+                },
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-club-dance-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 66, 70] after 2 revision(s) \u2014 @31s weak_payoff: The cut ends mid-sentence on 'You know you can get a feel,'. End the last clip right after 'We don't have enough anymore.' at about 28.3s so the reveal is the final beat.; @18s pacing: The first clip repeats 'I did not mean to do that' twic"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "upvoted but insider meme",
+              "blind": false
+            },
+            "content": {
+              "score": 0.3,
+              "why": "WoW gameplay, unclear event, needs conte",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "reject"
+            }
+          },
+          "took_s": 27.2
         }
       ]
     }

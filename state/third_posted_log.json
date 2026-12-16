@@ -27757,6 +27757,24 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (Game update talk, thirsty bait, no event)",
       "ts": "2026-12-16T20:32:34.423777+00:00"
+    },
+    "rejected-importantbovinelaptopfunrun-f4qdblzdbdcjoone": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/ImportantBovineLaptopFunRun-F4QdblZDBdcjOonE",
+      "streamer": "caseoh_",
+      "title": "Caseoh walks into a dookie explosion \ud83d\udca9\ud83e\udd22\ud83e\udd23\ud83e\udd23",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.22 < 0.35 (No explosion shown; pause menu most of c)",
+      "ts": "2026-12-16T21:40:33.150811+00:00"
+    },
+    "rejected-delightfulflaccidarmadillominglee-hkeltm067zlsfxku": {
+      "source_url": "https://www.twitch.tv/forsen/clip/DelightfulFlaccidArmadilloMingLee-HkEltm067ZlSFxku",
+      "streamer": "forsen",
+      "title": "TEAM PEPEJA",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (WoW gameplay, unclear event, needs conte)",
+      "ts": "2026-12-16T21:41:00.338745+00:00"
     }
   }
 }
