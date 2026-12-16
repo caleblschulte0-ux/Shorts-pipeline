@@ -125,7 +125,7 @@ class NoBrainNoPlan(unittest.TestCase):
         asked = []
         old = author._call_claude
         author._call_claude = lambda user, system=None, **k: (
-            asked.append(user) or {"drop": [[36, 39]], "line": "x"})
+            asked.append(user) or {"drop": [[36, 39]], "line": ""})
         try:
             self.assertIsNone(he.author_plan("IShowSpeed", "t", _words(40)))
         finally:
@@ -136,9 +136,12 @@ class NoBrainNoPlan(unittest.TestCase):
 
 
 class _Face:
-    def __init__(self, cx, cy, h, presence, talk):
+    def __init__(self, cx, cy, h, presence, talk, sway=0.2):
         self.cx, self.cy, self._h = cx, cy, h
-        self.presence, self.talk = presence, talk
+        self.presence, self.talk, self._sway = presence, talk, sway
+
+    def jitter(self):
+        return self._sway * self._h
 
     def med_h(self):
         return self._h
@@ -183,6 +186,54 @@ class ThePictureIsFacesBelowAndWhatTheyWatchOnTop(unittest.TestCase):
             _Face(132, 377, 67, 0.73, 1902)])))      # a 6x blow-up
         self.assertIsNone(he.crops(dict(self.AN, subjects=[
             _Face(640, 360, 420, 1.0, 900)])))       # the face IS the frame
+
+
+class AWatchAlongFramesTheStreamerNotTheShow(unittest.TestCase):
+    """Cinna's award-show watch-along, as analysed on 2026-12-16: the
+    winner at the microphone talks three times as much as the cam."""
+    AN = {"sw": 2560, "sh": 1440, "cuts": [], "subjects": [
+        _Face(562, 118, 128, 0.83, 497, 0.06),      # on the facecam
+        _Face(1213, 289, 262, 0.81, 1457, 0.21),    # on the show
+        _Face(225, 226, 158, 0.14, 178, 0.25)]}     # the streamer, hooded
+
+    def test_the_panel_is_the_facecam(self):
+        c = he.crops(self.AN)
+        x, y, w, h = c["bottom"]
+        self.assertTrue(x < 562 < x + w and y < 118 < y + h)
+        self.assertFalse(x < 1213 < x + w)
+
+    def test_the_seat_mate_the_finder_glimpsed_is_in_it(self):
+        x, y, w, h = he.crops(self.AN)["bottom"]
+        self.assertTrue(x < 225 < x + w and y < 226 < y + h)
+
+    def test_the_show_is_the_picture_above(self):
+        x, y, w, h = he.crops(self.AN)["top"]
+        self.assertTrue(x < 1213 < x + w and y < 289 < y + h)
+
+
+class TheFacesPanelEndsWhereTheCamEnds(unittest.TestCase):
+    AN = AWatchAlongFramesTheStreamerNotTheShow.AN
+
+    def test_no_strip_of_the_show_under_a_small_cam(self):
+        cr = he.to_the_cam(he.crops(self.AN), (5, 5, 736, 412))
+        bx, by, bw, bh = cr["bottom"]
+        self.assertLessEqual(by + bh, 412)
+        tx, ty, tw, th = cr["top"]
+        self.assertAlmostEqual(tw / th, he.W / cr["top_h"], delta=0.02)
+        self.assertAlmostEqual(bw / bh, he.W / (he.H - cr["top_h"]),
+                               delta=0.02)
+        self.assertLessEqual(cr["top_h"], he.MAX_TOP_H)
+
+    def test_no_edge_found_or_a_tall_cam_changes_nothing(self):
+        cr = he.crops(self.AN)
+        self.assertEqual(he.to_the_cam(cr, None), cr)
+        self.assertEqual(he.to_the_cam(cr, (0, 0, 900, 1400)), cr)
+        # an "edge" through the face is not the cam's floor
+        self.assertEqual(he.to_the_cam(cr, (0, 0, 900, 150)), cr)
+
+    def test_the_render_draws_the_heights_the_plan_gives(self):
+        import inspect
+        self.assertIn('plan.get("top_h"', inspect.getsource(he.render))
 
 
 class AClipWithNoFacecamGetsTheSameEditOnOnePicture(unittest.TestCase):
@@ -252,6 +303,47 @@ class TheRegistrySaysWhenEditsAreMade(unittest.TestCase):
         self.assertIn(("hard_edit", "make"), names)
         self.assertIn(("clip_edit", "edit"), names)
 
+
+
+class ABadDetailIsLeftOutNotTheWholeEdit(unittest.TestCase):
+    """Dry run 49738007327: two of four clips lost their edit with a
+    brain answering. A popup off the words is no reason to cut a clip
+    the old way."""
+
+    def _ask(self, ans, n=40):
+        from third_capture import author
+        old = author._call_claude, author._call_text_fallback
+        author._call_claude = lambda *a, **k: ans
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            return he.author_plan("jynxzi", "t", _words(n))
+        finally:
+            author._call_claude, author._call_text_fallback = old
+
+    def test_a_popup_and_a_hit_off_the_words_are_left_out(self):
+        plan = self._ask({"drop": [[3, 4]], "loud": [1, 999],
+                          "popups": [{"at": 999, "thing": "KFC"},
+                                     {"at": 4, "thing": "dropped"},
+                                     {"at": 8, "thing": "GTA 6"}],
+                          "hits": [3, 10, 500], "line": "Jynxzi lost it"})
+        self.assertIsNotNone(plan)
+        self.assertEqual([p["thing"] for p in plan["popups"]], ["GTA 6"])
+        self.assertEqual(len(plan["hits"]), 1)
+
+    def test_a_cut_that_is_no_edit_is_still_refused(self):
+        self.assertIsNone(self._ask({"drop": [[0, 30]], "line": "x"}))
+        self.assertIsNone(self._ask({"drop": [], "line": ""}))
+
+    def test_a_minute_long_clip_can_be_edited(self):
+        self.assertIsNotNone(self._ask({"line": "Jynxzi lost it"}, n=110))
+
+
+class OurWordsAreNeverOverTheStreamsOwn(unittest.TestCase):
+    def test_no_word_captions_when_the_video_captions_itself(self):
+        import inspect
+        src = inspect.getsource(he.render)
+        self.assertIn('plan.get("own_captions")', src)
+        self.assertIn("own_captions", inspect.getsource(he.make))
 
 
 class TheLineSaysTheNamePeopleType(unittest.TestCase):
