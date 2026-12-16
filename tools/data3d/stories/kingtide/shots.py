@@ -170,9 +170,9 @@ def shot2():
     wood = FX.ph_mat("weathered_planks", scale=0.9, tint="#B9AC98", name="deck timber", bump=1.6)
     boards = {}
     for k in range(-30, 31):                                 # deck planks running out to sea, a finger's gap apart
-        boards[k] = K.box(f"deck plank {k}", (k * 0.2, -0.6, -0.03), (0.18, 3.2, 0.06), pl, bev=0.004)
-    K.box("deck fascia", (0.0, 1.03, -0.12), (12.2, 0.06, 0.18), wood, bev=0.006)
-    for y in (-2.0, -0.6, 0.85):
+        boards[k] = K.box(f"deck plank {k}", (k * 0.2, -0.65, -0.03), (0.18, 3.0, 0.06), pl, bev=0.004)
+    K.box("deck fascia", (0.0, 0.88, -0.12), (12.2, 0.06, 0.18), wood, bev=0.006)
+    for y in (-2.0, -0.6, 0.78):
         K.box(f"deck stringer {y}", (0.0, y, -0.18), (12.2, 0.16, 0.24), wood, bev=0.01)
     for k in range(-2, 3):
         for y in (-2.0, 0.85):
@@ -278,7 +278,7 @@ def shot4():
     """FEELING: the proof. TECHNIQUE: CLOSE (about 0.45) on a piling under the pier in green shade; a crane up the
     tall tide gauge. Blocking: Data knee-deep in calm water at the pile's foot at frame left; the gauge on the pile at
     frame right with a black 1880 line and a red NOW line a hand-span above it, a +9 IN bracket between them, both well
-    above the water. Performance: he turns to the gauge and holds a ruler up beside the gap, looks from it to us."""
+    above the water, a yellow rule pinned across the gap. Performance: he turns to the gauge, takes it in, and shrugs to us."""
     s = D.Shot(globals(), "under_pier_piling_marks")
     s.sky("day", sun_az=-35, strength=1.0)
     s.hero(u=0.5, height=0.45, face_v=0.56, cam_h=0.4, yaw=15)
@@ -328,15 +328,15 @@ def shot4():
     for j in range(3):
         K.box(f"pile cap {j}", (0.0, 0.5 + j * 2.6, 3.08), (30.0, 0.3, 0.2), concrete(), bev=0.02)
     w = sea((-40, 40, -8, 60), 0.15, name="pile sea", wave=0.5)
-    ruler = K.box("ruler", (0.3, 0.3, 0.6), (0.035, 0.006, 0.32), _mat("ruler yellow", "#E8C21E", rough=0.4), bev=0.002)
-    s.act([(0.02, "turn", 40, 1.8)])                         # square to the gauge first, then the ruler comes up
-    s.handle(ruler, [(0.3, "out"), (1.0, "out")], side="R", back=None, both=False, lead=1.0)
-    s.act([(0.02, "look", Vector((0.5, 0.3, 0.86)), 0.6), (0.04, "face", "worried"), (0.55, "look", Vector((0.5, 0.3, 0.72)), 0.8), (0.7, "face", "sad", 0.9), (0.84, "look", "lens", 0.9)])
+    rq = fr + bd * 0.006 + rt * 0.06                          # a yellow folding rule pinned across the gap, 1880 to NOW
+    ruler = K.box("ruler", (rq.x, rq.y, 0.86), (0.035, 0.006, 0.3), _mat("ruler yellow", "#E8C21E", rough=0.4), bev=0.002); ruler.rotation_euler = (0, 0, yaw)
+    s.act([(0.02, "turn", 40, 1.8)])                         # he turns square to the gauge
+    s.act([(0.02, "look", Vector((0.5, 0.3, 0.86)), 0.6), (0.04, "face", "worried"), (0.55, "look", Vector((0.5, 0.3, 0.72)), 0.8), (0.7, "face", "sad", 0.9), (0.84, "look", "lens", 0.9), (0.88, "shrug", None, 0.8)])
     s.touch = ("big pile:pile rocks", "big pile:pile sea", "tide board:big pile", "tide tick:tide board", "board grime:tide board", "board stain:tide board", "board stain:tide tick", "board stain:tide word", "board stain:board stain", "board grime:pile sea", "board grime:tide tick", "board grime:mussel", "tide word:tide board", "1880 line:tide board", "now line:tide board", "gap bracket:tide board", "tide word:gap bracket", "tide word:1880 line", "tide word:now line", "gap bracket:1880 line", "gap bracket:now line", "tide tick:1880 line", "tide tick:now line", "tide tick:gap bracket",
                "tide board:mussel", "tide board:pile sea", "mussel:big pile", "mussel:mussel", "mussel:pile sea", "under pile:pile sea", "under pile:pile rocks", "far hills:pile sea", "under pile:far hills", "pile rocks:pile sea",
                "deck overhead:under pile", "deck joist:deck overhead", "deck joist:pile cap", "pile cap:deck joist", "pile cap:under pile", "pile cap:big pile", "pile cap:deck overhead", "deck joist:deck joist", "deck overhead:big pile", "ruler:tide board", "ruler:big pile", "ruler:pile sea")
-    s.happens("under the pier, on a tall tide gauge on a pile, the red NOW line sits a hand-span above the black 1880 line, +9 IN between them; he holds a ruler up to the gap",
-              [ruler], 0.25, 0.6, moves=[ruler])
+    s.happens("under the pier, on a tall tide gauge on a pile, the red NOW line sits a hand-span above the black 1880 line, +9 IN and a yellow rule between them; he turns to it, takes it in, and shrugs to us",
+              [ruler], 0.05, 0.6)
     s.crane(0.1, 1.0, 0.3, look=Vector((0.5, 0.3, 0.85)))
     return s.done()
 
@@ -398,7 +398,7 @@ def shot5():
                "dock plank:dock beach", "dock beam:dock beach", "dock beach:dock sea", "far hills:dock sea", "dock sea:dock plank", "dock sea:dock beam", "dock sea:dock rail post", "dock sea:dock rail", "sea spray:dock sea", "sea spray:dock plank", "sea spray:sea spray", "sea spray:dock beam",
                "sea spray:dock rail", "sea spray:dock pile", "pacifica pier:dock sea", "pacifica pier:pacifica pier", "pacifica pier:dock beach", "breaker:dock pile", "breaker:dock sea", "breaker:dock beach", "breaker:dock beam", "breaker:dock plank", "breaker:breaker", "breaker:pacifica pier", "breaker:dock rail",
                "dust:dock plank", "dust:dock beam", "dust:dock sea", "dust:breaker", "dock plank 12:dock rail post", "dock plank 12:dock rail",
-               "hill house:far hills", "beach palm:dock beach", "beach palm:beach palm", "hill house:hill house", "rebuild post:dock beach", "rebuild sign:rebuild post", "hammer:rebuild post", "hammer:rebuild sign", "hammer:dock beach", "flag pole:dock beach", "let it go flag:flag pole")
+               "hill house:far hills", "beach palm:dock beach", "beach palm:beach palm", "dock sea:beach palm", "beach palm:dock sea", "hill house:hill house", "rebuild post:dock beach", "rebuild sign:rebuild post", "hammer:rebuild post", "hammer:rebuild sign", "hammer:dock beach", "flag pole:dock beach", "let it go flag:flag pole")
     s.happens("waves roll in and slam straight into the low pier's planks, white water bursting up through them and kicking one plank loose",
               [loose], 0.06, 0.84, moves=[loose])
     s.orbit(0.05, 1.0, 16)
