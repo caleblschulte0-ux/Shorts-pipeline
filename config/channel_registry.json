@@ -484,6 +484,10 @@
       "target_count": 6,
       "formats": {
         "clip": {
+          "hard_edit": {
+            "state": "sample",
+            "ruled": "2026-12-14 operator: 'We need to change from a clip channel to an edit channel.' One moment kept whole, edited hard (third_capture/hard_edit.py). sample = dry runs only, until the operator has watched one and said yes; then on."
+          },
           "state": "active",
           "target": 6,
           "renderer": "scripts/run_third.py",

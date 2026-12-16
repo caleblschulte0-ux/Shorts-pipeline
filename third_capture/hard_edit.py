@@ -425,3 +425,152 @@ def author_plan(streamer: str, title: str, words: list,
         said = ("\n\nYOUR LAST PLAN COULD NOT BE DRAWN: " + "; ".join(why)
                 + ". Fix exactly that.")
     return None
+
+
+# ---- the picture: faces below, what they are looking at on top ------------
+FACE_PANEL = 2.4                # the faces' panel is this many face heights
+EDGE = 0.05                     # the source's top overlays
+FOOT = 0.12                     # its bottom bar: socials, its own captions
+MAX_UP = 4.0                    # never blow a panel up past this
+PRESENT = 0.35                  # a streamer who jumps about is still there
+FACE_MIN = 0.08
+NEAR = 2.5                      # face heights: sitting with the lead
+LIVE = 0.15                     # a live face talks this much of the most
+
+
+def crops(an: dict | None) -> dict | None:
+    """{"top": [x, y, w, h], "bottom": [...]} in source pixels, or None
+    when this picture is not a face beside something worth seeing (the
+    clip is then cut the old way). The bottom panel holds every face that
+    stays; the top is the biggest window of the rest of the frame."""
+    if not an:
+        return None
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    # cuts in the picture are the GAME's (a face that stays through them
+    # is a facecam); a source that cuts between cameras has no face that
+    # stays
+    if sw <= 0 or sh <= 0 or sw / sh < 1.3:
+        return None
+    faces = [s for s in an.get("subjects") or []
+             if getattr(s, "presence", 0) >= PRESENT
+             and s.med_h() >= FACE_MIN * sh]
+    # A LIVE face talks. A face in the game or on a poster is found just
+    # as well and never moves its mouth (the GTA 6 trailer, 2026-12-15:
+    # two characters at presence 1.0, talk 11, beside the streamers at
+    # 2,600): the panel is built round the ones that do.
+    most = max((f.talk for f in faces), default=0.0)
+    faces = [f for f in faces if most > 0 and f.talk >= LIVE * most]
+    if not faces:
+        return None
+    # the panel is the one who talks most and whoever sits WITH them; a
+    # second cam across the frame (a call, a guest) stays in the picture
+    # above
+    lead = max(faces, key=lambda f: f.talk)
+    near = NEAR * lead.med_h()
+    faces = [f for f in faces
+             if abs(f.cx - lead.cx) <= near and abs(f.cy - lead.cy) <= near]
+    asp_b, asp_t = W / BOT_H, W / TOP_H
+    big = max(f.med_h() for f in faces)
+    x0 = min(f.cx - f.med_h() * 0.6 for f in faces)
+    x1 = max(f.cx + f.med_h() * 0.6 for f in faces)
+    y0 = min(f.cy - f.med_h() * 0.75 for f in faces)
+    y1 = max(f.cy + f.med_h() * 0.75 for f in faces)
+    bh = max(big * FACE_PANEL, (y1 - y0) * 1.15, (x1 - x0) * 1.08 / asp_b)
+    bh = min(bh, float(sh))
+    bw = bh * asp_b
+    if bw > sw * 0.62 or W / bw > MAX_UP:
+        return None                 # the faces ARE the frame, or a speck
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + big * 0.15
+    bx = min(max(cx - bw / 2, 0.0), sw - bw)
+    by = min(max(cy - bh / 2, 0.0), sh - bh)
+    # the rest of the frame: beside the faces, or above them
+    top_y0, top_y1 = sh * EDGE, sh * (1 - FOOT)
+    spans = [(bx + bw, float(sw), top_y0, top_y1),      # right of the faces
+             (0.0, bx, top_y0, top_y1),                 # left of them
+             (0.0, float(sw), top_y0, by)]              # above them
+    best = None
+    for a, b, c, d in spans:
+        w, h = b - a, d - c
+        if w <= 0 or h <= 0:
+            continue
+        tw = min(w, h * asp_t)
+        th = tw / asp_t
+        if best is None or tw * th > best[0]:
+            best = (tw * th, a + (w - tw) / 2, c + (h - th) / 2, tw, th)
+    if best is None or W / best[3] > MAX_UP:
+        return None
+    _, tx, ty, tw, th = best
+
+    def box(x, y, w, h):
+        w, h = int(w) // 2 * 2, int(h) // 2 * 2
+        return [int(x), int(y), w, h]
+    return {"top": box(tx, ty, tw, th), "bottom": box(bx, by, bw, bh)}
+
+
+def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
+         credit: str, work: Path, start: float = 0.0, end: float = 0.0,
+         an: dict | None = None) -> dict | None:
+    """The whole hard edit of one clip: plan, picture, pictures of what is
+    named, render. Returns a ledger shaped like `clip_edit.edit`'s, or None
+    with the reason printed: the caller then cuts the clip the old way.
+    NEVER raises."""
+    try:
+        from third_capture import shot_plan
+        ws = [w for w in words or []
+              if w["s"] >= start and (not end or w["e"] <= end)]
+        if len(ws) < 12:
+            print("[hard_edit] too few words to edit around", flush=True)
+            return None
+        cr = crops(an if an is not None else shot_plan.analyze(Path(raw)))
+        if cr is None:
+            print("[hard_edit] not a face beside something to look at",
+                  flush=True)
+            return None
+        plan = author_plan(streamer, title, ws, dur=end or None)
+        if plan is None:
+            print("[hard_edit] no plan (no brain, or none that draws)",
+                  flush=True)
+            return None
+        plan.update(cr)
+        shown = []
+        for p in plan["popups"]:
+            try:
+                from funnel import find_image
+                got = find_image.find(p["thing"], p.get("look") or "",
+                                      work=work, title=title, about=streamer)
+            except Exception as e:  # noqa: BLE001
+                got = None
+                print(f"[hard_edit] no picture of {p['thing']!r} "
+                      f"({type(e).__name__})", flush=True)
+            if got and got.get("path"):
+                shown.append(dict(p, image=str(got["path"]),
+                                  source=got.get("source")))
+        plan["popups"] = shown
+        led = render(Path(raw), plan, Path(out), Path(work) / "hard_edit")
+        keep = plan["keep"]
+        final = []
+        for w in plan["words"]:
+            s, e = out_time(keep, w["s"]), out_time(keep, w["e"])
+            if s is not None:
+                final.append({"w": w["w"], "s": round(s, 2),
+                              "e": round(e if e is not None else s + 0.3, 2)})
+        print(f"[hard_edit] {led['secs']}s, {led['cuts']} cuts, "
+              f"{led['source_secs_cut']}s cut out, "
+              f"{len(shown)} popups, {len(plan['hits'])} hits", flush=True)
+        return {"kind": "twitch_clip", "credit": credit,
+                "render_level": "hard_edit",
+                "cut": [keep[0][0], keep[-1][1]],
+                "duration_s": led["secs"], "opening_trim_s": 0.0,
+                "closing_trim_s": 0.0, "caption_words": len(final),
+                "hook": plan["line"], "reframe": "hard_edit_stack",
+                "music": [], "auto_edit": True, "final_words": final,
+                "hard_edit": {"keep": keep, "top": cr["top"],
+                              "bottom": cr["bottom"], **led,
+                              "hits": [h["at"] for h in plan["hits"]],
+                              "popups": [{"thing": p["thing"],
+                                          "source": p.get("source")}
+                                         for p in shown]}}
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::[hard_edit] failed ({type(e).__name__}: {e}) "
+              f"- the clip is cut the old way", flush=True)
+        return None

@@ -4,6 +4,7 @@ is ONE moment kept whole: dead air cut, the words on screen, the named
 thing shown, the reaction hit. The brain writes the plan; these hold the
 rules it is checked against, all offline."""
 import unittest
+import unittest.mock
 
 from third_capture import hard_edit as he
 
@@ -131,6 +132,94 @@ class NoBrainNoPlan(unittest.TestCase):
             author._call_claude = old
         self.assertEqual(len(asked), 2)
         self.assertIn("COULD NOT BE DRAWN", asked[1])
+
+
+
+class _Face:
+    def __init__(self, cx, cy, h, presence, talk):
+        self.cx, self.cy, self._h = cx, cy, h
+        self.presence, self.talk = presence, talk
+
+    def med_h(self):
+        return self._h
+
+
+class ThePictureIsFacesBelowAndWhatTheyWatchOnTop(unittest.TestCase):
+    # the GTA 6 trailer reaction, as analysed on 2026-12-15
+    AN = {"sw": 1280, "sh": 720, "cuts": [], "subjects": [
+        _Face(674, 120, 77, 1.0, 12), _Face(327, 319, 68, 0.99, 11),
+        _Face(249, 502, 109, 0.83, 2672), _Face(420, 578, 82, 0.67, 2611)]}
+
+    def test_the_panel_is_built_round_the_faces_that_talk(self):
+        c = he.crops(self.AN)
+        x, y, w, h = c["bottom"]
+        for f in self.AN["subjects"][2:]:
+            self.assertTrue(x < f.cx < x + w and y < f.cy < y + h)
+        for f in self.AN["subjects"][:2]:      # the game's own faces
+            self.assertFalse(x < f.cx < x + w and y < f.cy < y + h)
+
+    def test_the_two_panels_fill_the_frame_and_never_overlap(self):
+        c = he.crops(self.AN)
+        tx, ty, tw, th = c["top"]
+        bx, by, bw, bh = c["bottom"]
+        self.assertAlmostEqual(tw / th, he.W / he.TOP_H, delta=0.02)
+        self.assertAlmostEqual(bw / bh, he.W / he.BOT_H, delta=0.02)
+        self.assertEqual(he.TOP_H + he.BOT_H, he.H)
+        self.assertTrue(tx >= bx + bw or tx + tw <= bx or ty + th <= by)
+        # the source's bottom bar (socials, its own captions) is left out
+        self.assertLessEqual(ty + th, 720 * (1 - he.FOOT) + 2)
+
+    def test_a_guest_across_the_frame_stays_in_the_picture(self):
+        an = dict(self.AN, subjects=[_Face(1172, 218, 64, 0.5, 579),
+                                     _Face(241, 522, 110, 0.43, 2292)])
+        x, y, w, h = he.crops(an)["bottom"]
+        self.assertTrue(x < 241 < x + w)
+        self.assertFalse(x < 1172 < x + w)
+
+    def test_no_live_face_or_a_speck_of_one_is_not_this_edit(self):
+        self.assertIsNone(he.crops(None))
+        self.assertIsNone(he.crops(dict(self.AN, subjects=[])))
+        self.assertIsNone(he.crops(dict(self.AN, subjects=[
+            _Face(132, 377, 67, 0.73, 1902)])))      # a 6x blow-up
+        self.assertIsNone(he.crops(dict(self.AN, subjects=[
+            _Face(640, 360, 420, 1.0, 900)])))       # the face IS the frame
+
+
+class TheRegistrySaysWhenEditsAreMade(unittest.TestCase):
+    def test_sample_is_dry_runs_only(self):
+        from shared import channel_registry as cr
+        reg = {"channels": {"third": {"formats": {"clip": {
+            "state": "active", "hard_edit": {"state": "sample"}}}}}}
+        for state, dry, want in (("sample", True, True),
+                                 ("sample", False, False),
+                                 ("on", False, True), ("off", True, False),
+                                 ("whatever", True, False)):
+            with unittest.mock.patch.object(
+                    cr, "format_spec",
+                    lambda c, f, r=None, s=state: {"hard_edit": {"state": s}}):
+                self.assertEqual(cr.hard_edit_now("third", dry), want,
+                                 (state, dry))
+        with unittest.mock.patch.object(cr, "format_spec",
+                                        lambda c, f, r=None: {}):
+            self.assertEqual(cr.hard_edit("third"), "off")
+
+    def test_the_live_registry_names_a_real_state(self):
+        from shared import channel_registry as cr
+        self.assertIn(cr.hard_edit("third"), cr.HARD_EDIT_STATES)
+        self.assertEqual(cr.hard_edit("trending", "sports_moment"), "off")
+
+    def test_the_run_asks_the_registry_and_keeps_the_old_cut_behind_it(self):
+        import ast
+        from pathlib import Path
+        src = (Path(__file__).resolve().parent.parent
+               / "scripts" / "run_third.py").read_text()
+        calls = [n for n in ast.walk(ast.parse(src))
+                 if isinstance(n, ast.Call)
+                 and isinstance(n.func, ast.Attribute)]
+        names = {(getattr(c.func.value, "id", ""), c.func.attr) for c in calls}
+        self.assertIn(("channel_registry", "hard_edit_now"), names)
+        self.assertIn(("hard_edit", "make"), names)
+        self.assertIn(("clip_edit", "edit"), names)
 
 
 if __name__ == "__main__":

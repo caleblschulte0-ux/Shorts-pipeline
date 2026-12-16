@@ -390,6 +390,28 @@ def take(cid: str, fid: str, reg=None) -> dict:
             for k, v in t.items() if k != "ruled"}
 
 
+HARD_EDIT_STATES = ("off", "sample", "on")
+
+
+def hard_edit(cid: str, fid: str = "clip", reg=None) -> str:
+    """A clip format's `hard_edit.state`: "off", "sample" (dry runs only)
+    or "on". No block, or a state nobody defined, is "off": a channel's
+    whole look is never switched by a guess."""
+    try:
+        h = format_spec(cid, fid, reg).get("hard_edit")
+    except Exception:  # noqa: BLE001
+        h = None
+    state = h.get("state") if isinstance(h, dict) else None
+    return state if state in HARD_EDIT_STATES else "off"
+
+
+def hard_edit_now(cid: str, dry_run: bool, fid: str = "clip",
+                  reg=None) -> bool:
+    """Does THIS run make hard edits? "on" always; "sample" on a dry run."""
+    state = hard_edit(cid, fid, reg)
+    return state == "on" or (state == "sample" and bool(dry_run))
+
+
 def target_mix(cid: str, reg=None) -> dict:
     """{format: how many today}. Active formats only — a retired format is
     absent entirely, not present with a zero, so a caller iterating the mix
