@@ -238,7 +238,9 @@ class APressConferenceIsNotAStream(unittest.TestCase):
                          "cam panel, the whole frame in a band, then blur")
         seen, summary = _built(an, broadcast=True)
         name, crop = seen[0]
-        self.assertEqual(name, "window")
+        # a window on him until 2026-12-16; alone for the whole clip he
+        # now gets the tall crop (ALONE_H), still never a facecam layout
+        self.assertEqual(name, "tall")
         self.assertFalse(_sliced(crop, 700, 130))
         self.assertTrue(crop[2] < 700 < crop[2] + crop[0])
         self.assertNotIn("facecam +", summary["reason"])
@@ -304,6 +306,26 @@ class APressConferenceIsNotAStream(unittest.TestCase):
             self.assertEqual(crop[0], TALL)
             self.assertTrue(crop[2] < 940 < crop[2] + TALL)
             self.assertFalse(_sliced(crop, 940, 250))
+
+    def test_a_podium_filmed_from_the_back_of_the_room_fills_it_too(self):
+        # sports.yml 49914996067: De'Aaron Fox alone at the podium, his
+        # face 0.15 of the frame, laid as a 16:9 box on a blur ("keeps his
+        # face small"); under TWOSHOT_H he was nobody's close-up
+        h = int(SH * 0.14)
+        self.assertLess(h, sp.TWOSHOT_H * SH)
+        him = _subject(940, h=h, talk=120.0, presence=1.0)
+        an = _an([(0, 10, 940, 940, h, 1.0)], subjects=[him])
+        self.assertTrue(sp.alone_at_a_mic(an, [him]))
+        seen, summary = _built(an, broadcast=True)
+        name, crop = seen[0]
+        self.assertEqual(name, "tall", summary["reason"])
+        self.assertTrue(crop[2] < 940 < crop[2] + TALL)
+        old, _ = _built(an, broadcast=False)
+        self.assertNotEqual(old[0][0], "tall", "Twitch: as it was")
+        speck = _subject(940, h=int(SH * 0.06), talk=120.0, presence=1.0)
+        an = _an([(0, 10, 940, 940, int(SH * 0.06), 1.0)], subjects=[speck])
+        self.assertFalse(sp.alone_at_a_mic(an, [speck]),
+                         "a face in a crowd shot is not a talker")
 
     def test_a_face_there_for_half_the_clip_does_not_take_the_frame(self):
         him = _subject(940, h=250, talk=120.0, presence=0.5)

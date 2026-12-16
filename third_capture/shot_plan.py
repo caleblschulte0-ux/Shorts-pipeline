@@ -876,6 +876,10 @@ WHOLE_ASPECT = (1, 1)     # a shot a look said to show whole: a square of it
 STILL_TALK = 0.6          # mean mouth change a sample under which a "face"
 STILL_SHARE = 0.2         # ...this far under the liveliest one is a still
 ALONE_PRESENCE = 0.8      # a face in this share of the clip holds it alone
+ALONE_H = 0.10            # ...when at least this tall: a podium shot from the
+#                           back of the room (a Fox presser at 0.15 of the
+#                           frame was laid as a box on a blur, judged "keeps
+#                           his face small", sports.yml 49914996067)
 STILL_NEAR = 0.12         # a detection this near a still (share of width) is it
 FLAT_STD = 2.5            # a line this even, in every sample, is a flat bar
 FLAT_DRIFT = 4.0          # ...whose level never moves
@@ -1024,7 +1028,7 @@ def alone_at_a_mic(an: dict, subs: list) -> bool:
         return False
     top = subs[0]
     if getattr(top, "presence", 0) < ALONE_PRESENCE \
-            or top.med_h() < TWOSHOT_H * sh:
+            or top.med_h() < ALONE_H * sh:
         return False
     faces = face_extents(an)
     if not faces or not any(lo <= top.cx <= hi for lo, hi in faces):
