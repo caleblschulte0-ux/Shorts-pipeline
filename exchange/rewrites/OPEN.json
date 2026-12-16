@@ -1,11 +1,23 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-16T12:23:17Z",
+ "updated": "2026-12-16T12:26:24Z",
  "open": [
+  {
+   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r26",
+   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+   "filed": "2026-12-16T12:26:23Z",
+   "why": [
+    "narration: beat 1 reads off 3 numbers: say one, and what it means",
+    "narration: beat 2 reads off 2 numbers: say one, and what it means",
+    "narration: beat 3 reads off 3 numbers: say one, and what it means"
+   ],
+   "request": "exchange/rewrites/20261216/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r26.request.json",
+   "answer_path": "exchange/rewrites/20261216/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r26.answer.json"
+  },
   {
    "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r27",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-16T12:23:17Z",
+   "filed": "2026-12-16T12:26:19Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
@@ -15,7 +27,7 @@
   {
    "id": "pakistan-has-more-teachers-than-america__496d1940_r20",
    "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-16T12:23:14Z",
+   "filed": "2026-12-16T12:26:18Z",
    "why": [
     "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
     "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
@@ -24,21 +36,9 @@
    "answer_path": "exchange/rewrites/20261216/pakistan-has-more-teachers-than-america__496d1940_r20.answer.json"
   },
   {
-   "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r25",
-   "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-16T12:23:14Z",
-   "why": [
-    "narration: beat 1 reads off 3 numbers: say one, and what it means",
-    "narration: beat 2 reads off 2 numbers: say one, and what it means",
-    "narration: beat 3 reads off 3 numbers: say one, and what it means"
-   ],
-   "request": "exchange/rewrites/20261216/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r25.request.json",
-   "answer_path": "exchange/rewrites/20261216/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r25.answer.json"
-  },
-  {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r15",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-16T12:23:13Z",
+   "filed": "2026-12-16T12:26:14Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
@@ -48,7 +48,7 @@
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r14",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-16T12:23:13Z",
+   "filed": "2026-12-16T12:26:14Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -59,7 +59,7 @@
   {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r19",
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-16T12:23:13Z",
+   "filed": "2026-12-16T12:26:14Z",
    "why": [
     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
    ],
@@ -69,7 +69,7 @@
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r17",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-16T12:22:48Z",
+   "filed": "2026-12-16T12:26:13Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
@@ -79,7 +79,7 @@
   {
    "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r3",
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
-   "filed": "2026-12-16T12:22:48Z",
+   "filed": "2026-12-16T12:26:12Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual, missing_payoff — fix the words so it is true and pays off what it promises"
    ],
@@ -89,32 +89,12 @@
   {
    "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r5",
    "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
-   "filed": "2026-12-16T12:22:47Z",
+   "filed": "2026-12-16T12:26:12Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
    ],
    "request": "exchange/rewrites/20261216/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r5.request.json",
    "answer_path": "exchange/rewrites/20261216/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r5.answer.json"
-  },
-  {
-   "id": "tiny-places-are-out-polluting-america-s-growth__4306c134_r3",
-   "slug": "tiny-places-are-out-polluting-america-s-growth",
-   "filed": "2026-12-15T12:27:59Z",
-   "why": [
-    "story: fatal: invented_fact, unrenderable_visual — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261215/tiny-places-are-out-polluting-america-s-growth__4306c134_r3.request.json",
-   "answer_path": "exchange/rewrites/20261215/tiny-places-are-out-polluting-america-s-growth__4306c134_r3.answer.json"
-  },
-  {
-   "id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r19",
-   "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
-   "filed": "2026-12-15T12:27:56Z",
-   "why": [
-    "story: fatal: invented_fact, missing_payoff, confusing — fix the words so it is true and pays off what it promises"
-   ],
-   "request": "exchange/rewrites/20261215/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r19.request.json",
-   "answer_path": "exchange/rewrites/20261215/global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r19.answer.json"
   },
   {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r4",
