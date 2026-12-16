@@ -215,6 +215,10 @@
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
  },
+ "https://www.reddit.com/r/MMA/comments/1ygzjsc/do_your_f_job_dana_white_vs_eddie_hearn_full": {
+  "n": 1,
+  "why": "download failed"
+ },
  "https://www.reddit.com/r/MMA/comments/1yh13mb/dana_humbled_by_hearn_dips_out_mid_interview": {
   "n": 2,
   "why": "download failed"
@@ -295,19 +299,27 @@
   "n": 2,
   "why": "author: no setup or no payoff in the clip"
  },
+ "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The celebration and the pin reaction are real and fit the line, but about 17 of the 26 seconds are the back of a man jogging"
+ },
  "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: A repost of someone else's finished edit with its title, captions and watermark burned in, plus a second caption track and o"
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/NFLv2/comments/1yggmhu/a_makeawish_kid_showed_patrick_mahomes_a_play": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/NFLv2/comments/1ygprpw/the_nfl_micd_up_jahmyr_gibbs_just_for_him_to_say": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/NFLv2/comments/1yl35sr/nfc_west_divisionwinning_postgame_speech": {
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
@@ -410,6 +422,10 @@
  "https://www.reddit.com/r/baseball/comments/1ygs60n/tensions_finally_boil_over_after_carlos_guillen": {
   "n": 1,
   "why": "showrunner_block: showrunner BLOCK: A real 2005 brawl with strong raw material, but the tackle the title promises is cropped down to pant legs and the hook open"
+ },
+ "https://www.reddit.com/r/baseball/comments/1yh8dbq/the_brett_lawrie_helmet_spike_ejection_of_2012": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/baseball/comments/1yhxumh/ted_williams_watching_mike_piazza_take_batting": {
   "n": 2,
@@ -735,9 +751,25 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nba/comments/1ygo60t/kawhi_surprised_30_kids_from_launchpad_mlses": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/nba/comments/1ygu60h/highlight_kevin_harlan_makes_chicken_noises_as_he": {
+  "n": 2,
+  "why": "download failed"
+ },
+ "https://www.reddit.com/r/nba/comments/1ygv3ul/st_brown_podcast_cade_cunningham_says_the_nfl_is": {
   "n": 1,
   "why": "download failed"
+ },
+ "https://www.reddit.com/r/nba/comments/1ygvfub/st_brown_podcast_cade_cunningham_says_the_nfl_is": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nba/comments/1ygz6yl/draymond_green_compares_dejounte_murray_to_chris": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
  "https://www.reddit.com/r/nba/comments/1yi387t/head_coach_kenny_atkinson_after_50pt_loss_were_a": {
   "n": 1,
@@ -1223,9 +1255,17 @@
   "n": 2,
   "why": "someone else's edit: the footage already carries burned-in captions of what is said"
  },
+ "https://www.reddit.com/r/nfl/comments/1ylt95f/highlight_bijan_robinsons_humble_response_to": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
+ "https://www.reddit.com/r/nfl/comments/1ylun63/highlight_panthers_hc_dave_canales_lets_out_a": {
+  "n": 2,
+  "why": "someone else's edit: the footage already carries burned-in captions of what is said"
+ },
  "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The line promises the dad spotting the money guy, but Tillis is never shown and the middle is unrelated game b-roll."
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK:"
  },
  "https://www.reddit.com/r/nfl/comments/1ylvnbv/highlight_bryce_young_lights_up_when_asked_about": {
   "n": 2,
@@ -1410,6 +1450,10 @@
  "https://www.reddit.com/r/soccer/comments/1yh4isi/mbapp\u00e9_responding_to_micah_about_missing_the": {
   "n": 2,
   "why": "showrunner_block: showrunner BLOCK: blocked: judge response failed schema validation"
+ },
+ "https://www.reddit.com/r/soccer/comments/1yh535u/marca_dean_huijsen_left_stranded_at_the_emirates": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The premise is fun, but we never see the bus leave him, the ending is fan selfies with no punchline, and the opening line co"
  },
  "https://www.reddit.com/r/soccer/comments/1yhd09y/jose_mourinho_remember_arsene_wengers_1000th_game": {
   "n": 2,
