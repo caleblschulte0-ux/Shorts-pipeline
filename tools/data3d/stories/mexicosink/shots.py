@@ -54,6 +54,24 @@ def hang(parent, parts):
         mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = parent.matrix_world.inverted(); o.matrix_world = mw
 
 
+def hand_lever(s, name, keys, body_name, body_mat, knob_mat, out=0.06, drop=0.16, body_w=(0.16, 0.16)):
+    """a handle his hand holds from the first frame (no reach from rest): a body standing under the grip, a rod from
+    the body's top to the grip that rides with his hand. keys: [(t, Vector grip point)]"""
+    g0 = keys[0][1]
+    ob = Vector((g0.x, g0.y, 0)); ob.normalize()
+    pc = Vector((g0.x, g0.y, 0)) + ob * out
+    top = g0.z - drop
+    body = K.box(body_name, (pc.x, pc.y, top / 2), (body_w[0], body_w[1], top), body_mat, bev=0.015)
+    lev = _E(name, loc=tuple(g0))
+    a = Vector((pc.x, pc.y, top)); d = g0 - a
+    rod = K.cyl(f"{name} rod", tuple((g0 + a) / 2), 0.012, d.length, _mat("lever steel", "#8A9096", rough=0.3, metal=0.8), v=10)
+    rod.rotation_mode = 'QUATERNION'; rod.rotation_quaternion = d.to_track_quat('Z', 'Y')
+    knob = K.sph(f"{name} knob", tuple(g0 + Vector((0, 0, 0.03))), 0.03, knob_mat, seg=12, ring=8)
+    hang(lev, [rod, knob])
+    s.handle(lev, keys, side="R", back=None, both=False, under=0.0, lead=0.9)
+    return lev, body, pc
+
+
 def pave(name, area, aid="concrete_floor_02", tint=None, scale=1.2, z=0.0):
     m = FX.ph_mat(aid, scale=scale, tint=tint, name=f"{name} {aid}", bump=1.0)
     o = FX.grid(name, area[0], area[1], area[2], area[3], lambda x, y: 0.0, m, step=max(0.5, (area[1] - area[0]) / 60))
@@ -195,7 +213,7 @@ def shot2():
     rod = K.cyl("lever rod", tuple((g0 + Vector((piv.x, piv.y, 0.17))) / 2), 0.012, (g0 - Vector((piv.x, piv.y, 0.17))).length, _mat("lever red", "#C0392B", rough=0.4), v=10)
     rod.rotation_mode = 'QUATERNION'; rod.rotation_quaternion = (g0 - Vector((piv.x, piv.y, 0.17))).to_track_quat('Z', 'Y')
     hang(lev, [rod])
-    s.handle(lev, [(TA, g0), (0.36, g0), (0.5, g1), (1.0, g1)], side="R", back=None, both=False, under=0.0, lead=0.9)
+    s.handle(lev, [(0.0, g0), (0.36, g0), (0.5, g1), (1.0, g1)], side="R", back=None, both=False, under=0.0, lead=0.9)
     lamp = K.sph("signal lamp", (piv.x - 0.05, piv.y + 0.08, 0.55), 0.05, _mat("signal red lamp", "#FF2A12", rough=0.2, emit=6.0), seg=12, ring=8)
     K.cyl("signal post", (piv.x - 0.05, piv.y + 0.08, 0.26), 0.02, 0.52, _mat("signal grey", "#5B6066"), v=8)
     s.appear(lamp, 0.48)
@@ -321,14 +339,13 @@ def shot4():
     caused(s, pockets)
     pipe_x = 0.9
     K.cyl("well pipe", (pipe_x, Y0 + 0.12, -0.06 - (CL + 1.2) / 2), 0.05, CL + 1.2, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), v=16)
-    s.act([(0.02, "turn", 30, 0.9)])
-    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
-    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
-    pc = Vector((hp.x, hp.y, 0)) + ob * 0.05
-    K.box("pump body", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.16, 0.16, hp.z - 0.06), _mat("pump blue", "#2C5D8A", rough=0.45, metal=0.3), bev=0.015)
-    btn = K.cyl("pump button", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button red", "#C8281E", rough=0.35), v=20)
+    s.act([(0.02, "turn", 18, 0.9)])
+    g0 = s.hand_point("R", (0.6, 0.7, -0.22), 0.3); dn = g0 - Vector((0, 0, 0.09))
+    pk = [(0.0, g0), (0.3, g0)]
+    for k in range(4): pk += [(0.36 + 0.12 * k, dn), (0.42 + 0.12 * k, g0)]
+    pk += [(1.0, g0)]
+    btn, _pb, pc = hand_lever(s, "pump handle", pk, "pump body", _mat("pump blue", "#2C5D8A", rough=0.45, metal=0.3), _mat("button red", "#C8281E", rough=0.35), drop=0.3)
     K.cyl("pump outlet", (pc.x, pc.y + 0.12, 0.25), 0.03, 0.18, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), rot=(RAD(90), 0, 0), v=12)
-    s.press(btn, [0.3], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
     flow = []
     fm = _mat("pumped water", "#5FA3C8", rough=0.05)
     for k in range(14):                                  # the clay's water pouring out of the pump's spout
@@ -345,7 +362,7 @@ def shot4():
            (0.62, "look", Vector((1.4, Y0 + 1.0, -0.4)), 0.8), (0.84, "look", "lens", 1.0), (0.86, "face", "worried")])
     s.touch = ("pile pad:deep pile", "deep pile:lake clay layer", "deep pile:deep sand", "pile pad:lake clay layer", "street slab:lake clay layer", "lake clay layer:deep sand",
                "block house:street slab", "block house:block house", "clay water:lake clay layer", "clay water:clay water", "well pipe:lake clay layer", "well pipe:deep sand", "well pipe:pile pad",
-               "well pipe:street slab", "pump body:pile pad", "pump button:pump body", "pump outlet:pump body", "pumped water:pump outlet", "pumped water:pile pad", "pumped water:pumped water",
+               "well pipe:street slab", "pump body:pile pad", "pump handle rod:pump body", "pump handle knob:pump handle rod", "pump outlet:pump body", "pumped water:pump outlet", "pumped water:pile pad", "pumped water:pumped water",
                "pump puddle:pile pad", "pumped water:pump puddle", "dust:street slab", "dust:pile pad", "street slab:pile pad", "block house:pile pad", "clay water:deep sand", "clay water:well pipe")
     s.happens("on a concrete pad on a deep pile he hits the pump's button; the water drains out of the wet clay under the street and gushes from the pump, the clay shrinks, and the street and its houses sink a storey past his pad",
               [btn, blk, clay] + pockets[:6], 0.15, 0.85, moves=[blk])
@@ -385,12 +402,9 @@ def shot5():
     s.move(sat, [(0.0, (-10.0, 22.0, 9.0), (0, 0, 90)), (1.0, (10.0, 22.0, 10.0), (0, 0, 90))], ease=False, by="water")
     caused(s, sat)
     s.act([(0.02, "turn", 20, 0.9)])
-    hp = s.hand_point("R", (0.8, 0.85, -0.45), 0.3)
-    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
-    pc = Vector((hp.x, hp.y, 0)) + ob * 0.05
-    K.box("radar console", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.18, 0.14, hp.z - 0.06), _mat("console white", "#DADDE0", rough=0.4, metal=0.2), bev=0.015)
-    btn = K.cyl("radar switch", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button green", "#2EA043", rough=0.35), v=20)
-    s.press(btn, [0.28], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
+    g0 = s.hand_point("R", (0.6, 0.7, -0.22), 0.3); sx = Vector((0.045, 0, 0))
+    btn, _rc, pc = hand_lever(s, "radar stick", [(0.0, g0), (0.3, g0), (0.45, g0 + sx), (0.7, g0 - sx), (0.9, g0 + sx * 0.6), (1.0, g0 + sx * 0.6)],
+                              "radar console", _mat("console white", "#DADDE0", rough=0.4, metal=0.2), _mat("button green", "#2EA043", rough=0.35), drop=0.22, body_w=(0.2, 0.16))
     dc = Vector((-0.7, 1.2, 0.0))
     dish = _E("radar dish", loc=(dc.x, dc.y, 0.0))
     rd = s.real("radar_dish", at=(dc.x, dc.y, 0.0), yaw=200, height=1.5, name="radar dish model")
@@ -402,7 +416,7 @@ def shot5():
     s.glow(Vector((4.0, 20.0, ZC + 2.0)), power=3000.0, col=(1.0, 0.3, 0.2), r=6.0, keys=[(0.0, 0.0), (0.3, 0.0), (0.8, 1.0), (1.0, 1.0)], name="radar city glow")
     s.act([(0.04, "look", btn, 0.6), (0.06, "face", "determined"), (0.34, "look", Vector((4.0, 18.0, ZC)), 0.9), (0.4, "face", "worried"),
            (0.72, "look", "lens", 1.0), (0.74, "face", "wry")])
-    s.touch = ("roof parapet:rooftop", "radar paint:radar paint", "city house:city floor", "city house:city house", "radar paint:city floor", "radar paint:city house", "radar console:rooftop", "radar switch:radar console",
+    s.touch = ("roof parapet:rooftop", "radar paint:radar paint", "radar dish model:radar dish model", "radar satellite:radar satellite", "city house:city floor", "city house:city house", "radar paint:city floor", "radar paint:city house", "radar console:rooftop", "radar stick rod:radar console", "radar stick knob:radar stick rod",
                "radar dish model:rooftop", "roof tank:rooftop", "roof tank lid:roof tank")
     s.happens("on a rooftop over Mexico City he hits the radar's switch; its dish swings round, and block after block of the city below drops a curb's height and is painted red as it goes, while the satellite slides across the sky",
               [btn, dish] + sunk[:6], 0.12, 0.9, moves=[dish])
