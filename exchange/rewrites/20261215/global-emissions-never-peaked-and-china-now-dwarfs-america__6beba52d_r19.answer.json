@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "global-emissions-never-peaked-and-china-now-dwarfs-america__6beba52d_r19",
+  "slug": "global-emissions-never-peaked-and-china-now-dwarfs-america",
+  "by": "chatgpt",
+  "written_at": "2026-12-16T12:24:00Z",
+  "title": "Greenhouse Gas Emissions Doubled As China Passed United States",
+  "hook": "The global total kept climbing while the largest national source shifted.",
+  "closing": "Flat emissions in one country cannot offset rapid growth across the world.",
+  "question": "Who must cut fastest?",
+  "segments": [
+    {
+      "topic": "greenhouse gas world",
+      "say": "Global greenhouse gas emissions reached 53,206 megatonnes. The total more than doubled across generations."
+    },
+    {
+      "topic": "greenhouse gas ranking",
+      "say": "China emitted 15,536 megatonnes. It now leads the listed countries by a wide margin."
+    },
+    {
+      "topic": "greenhouse gas China",
+      "say": "China reached 15,536 megatonnes. Its long rise explains the change in global leadership."
+    },
+    {
+      "topic": "greenhouse gas United States",
+      "say": "United States emissions were 5,913 megatonnes. They ended near their earlier level while the global total climbed."
+    }
+  ]
+}
