@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-16",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Travis Hunter",
+   "why": "Hunter gets asked on camera about his run-in with DK Metcalf, and you watch how he answers.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3105,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "Metcalf and Hunter meet after the game, right after their confrontation on the field.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6021,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nba",
+   "who": "Nikola Jokic",
+   "why": "Jokic swings a foot back toward Ja Morant's groin, and Ja reacts.",
+   "post_title": "Nikola Jokic swings his foot backwards at Ja Morant's groin",
+   "upvotes": 2127,
+   "url": "https://streamable.com/eexmjx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym3ckh/nikola_jokic_swings_his_foot_backwards_at_ja",
+   "title": "Nikola Jokic Swings His Foot Back At Ja Morant's Groin And Players Pile In",
+   "hook": "Jokic's foot catches Morant \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@1.91",
+     "whoa@29.71",
+     "line2@29.75"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      90,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The kick the line promises is never in frame: Jokic is cut in half at the edge, the clip is someone else's captioned repost, and our line sits on the scorebug.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The kick the line promises is never in frame: Jokic is cut in half at the edge, the clip is someone else's captioned repost, and our line sits on the scorebug."
+  },
+  {
+   "sub": "nfl",
+   "who": "Deion Sanders",
+   "why": "Deion hugs his son Shedeur after the Browns win, and both are emotional.",
+   "post_title": "[Highlight] Deion Sanders hugs and congratulates Shedeur Sanders after Browns win",
+   "upvotes": 3717,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates",
+   "title": "Deion Sanders Hugs And Congratulates Shedeur Sanders After Browns Win",
+   "hook": "Deion hugs Shedeur after the Browns win",
+   "ledger": {
+    "moves": [
+     "zoom@8.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/iUI_XXScDVo",
+   "ok": true,
+   "publish_at": "2026-12-17T00:00:00Z",
+   "seconds": 139,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261216-deion-sanders-hugs-and-congratulates-shedeur-san-74b65076",
+    "tiktok": "queued for 2026-12-17T00:00:00Z"
+   }
+  }
+ ],
+ "already_today": 2,
+ "pool": 271,
+ "already_posted": 12,
+ "refused_before": 37,
+ "shipped": 1
+}
