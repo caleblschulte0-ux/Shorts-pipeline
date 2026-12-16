@@ -45,6 +45,7 @@ HIT_S = 1.3
 POP_W = 400                     # a popup picture's width
 WORD_ROOM = 110                 # the words' half height and a little air
 FULL_WORDS_Y = 1240             # the words on a single picture: under the middle
+LINE_TOP_Y = 230                # the line when the foot is the stream's own
 LINE_Y = 1610                   # the one line: under the faces, never on them
 VOICE_PEAK = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
@@ -738,6 +739,14 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
         if plan["own_captions"]:
             print("[hard_edit] the video captions itself: no word captions",
                   flush=True)
+            if "full" in cr:
+                # the stream's captions sit low in its own frame, and on
+                # one full picture that is where our line goes: the line
+                # moves to the top (the QA, dry run 49769092657: "the
+                # hook line is drawn on top of the source video's own
+                # burned-in captions"). A stack leaves the source's foot
+                # out of both panels.
+                plan["line_y"] = LINE_TOP_Y
         from third_capture import names
         shown_name = names.display(streamer)
         if shown_name and shown_name.lower() != str(streamer).lower() \
