@@ -4346,8 +4346,8 @@
     }
   },
   "recent_commits": [
-    "5fe1e1b 2026-12-16 claim: mailbox verdicts 2026-12-16T00:48Z [skip ci]",
-    "193f4d8 2026-12-16 retro: brief + triage for 20261215 [skip ci]"
+    "fc5cdd1 2026-12-16 watchdog: phase A readiness 20261216 [skip ci]",
+    "94004f8 2026-12-16 claim: mailbox verdicts 2026-12-16T04:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4448,32 +4448,32 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 166,
+      "videos": 164,
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.21,
+          "vph": 1.2,
           "views": 749
         },
         {
           "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-          "vph": 0.84,
+          "vph": 0.75,
           "views": 58
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.61,
+          "vph": 0.59,
           "views": 175
         },
         {
-          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.35,
-          "views": 132
+          "title": "Lacy Crashed LOL",
+          "vph": 0.53,
+          "views": 5
         },
         {
-          "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
-          "vph": 0.35,
-          "views": 98
+          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
+          "vph": 0.34,
+          "views": 133
         }
       ],
       "full_data": "state/analytics_third/latest.json"
