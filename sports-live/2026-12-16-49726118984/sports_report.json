@@ -1,0 +1,670 @@
+{
+ "date": "2026-12-16",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "NBATalk",
+   "who": "Michael Jordan",
+   "why": "MJ is asked to rank LeBron against Kobe, and his answer is the whole clip.",
+   "post_title": "Michael Jordan was asked whether LeBron ranks higher than Kobe all-time",
+   "upvotes": 189,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk9ksv/michael_jordan_was_asked_whether_lebron_ranks",
+   "title": "Michael Jordan Is Asked If LeBron Ranks Above Kobe All-Time",
+   "hook": "Jordan gets asked LeBron or Kobe \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@5.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.734,
+      0.734,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "LeBron James@6.34"
+    ],
+    "cut_in_s": 5.0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Kobe Bryant",
+   "why": "Kobe calls out LeBron for ducking the smoke, which is spicy and easy to argue about.",
+   "post_title": "Kobe Bryant calling out LeBron James for ducking the smoke",
+   "upvotes": 199,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking",
+   "title": "Kobe Bryant Calls Out LeBron James For Ducking The Smoke",
+   "hook": "Kobe says LeBron wouldn't go one-on-one \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "zoom@3.46",
+     "whoa@20.64"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      862,
+      1150,
+      108,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A repost of someone else's finished edit with its title, captions and watermark burned in, plus a second caption track and our line on the scorebug. It is a video inside a video, not the moment."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A repost of someone else's finished edit with its title, captions and watermark burned in, plus a second caption track and our line on the scorebug. It is a video inside a video, not the moment.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A repost of someone else's finished edit with its title, captions and watermark burned in, plus a second caption track and our line on the scorebug. It is a video inside a video, not the moment."
+  },
+  {
+   "sub": "nba",
+   "who": "Erik Spoelstra",
+   "why": "Spo calls Giannis 'Magic Antetokounmpo' and says he could score 40 or 50 if he wanted.",
+   "post_title": "Erik Spoelstra on Giannis' playmaking: \"His passing was 'Magic Antetokounmpo' - I think he had 8 assists in that 2nd quarter. He's just a brilliant passer ... He could score 40 or 50 if he put his hea",
+   "upvotes": 794,
+   "url": "https://streamable.com/hw30vk",
+   "topic": "https://www.reddit.com/r/nba/comments/1yln1bb/erik_spoelstra_on_giannis_playmaking_his_passing",
+   "title": "Erik Spoelstra Calls Giannis 'Magic Antetokounmpo' After 8 Second-Quarter Assists",
+   "hook": "Spoelstra on Giannis's passing \ud83e\udde0",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@0.88",
+     "zoom@13.32"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.968,
+      0.968,
+      0.968,
+      0.968,
+      0.968
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Giannis Antetokounmpo@4.92"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [
+     "Chessboard@5.98"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Young admits he watches Chuba Hubbard run during plays and jokes 'don't tell my QB coach'.",
+   "post_title": "[Highlight] Bryce Young speaks glowingly about taking opportunities to watch Chuba Hubbard run the ball during plays: \"You know, honestly, I do sometimes. Don't tell my QB coach about that.\"",
+   "upvotes": 372,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about",
+   "title": "Bryce Young Admits He Zones In Watching Chuba Hubbard Run",
+   "hook": "Bryce Young's QB coach won't like this \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@17.33"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 31.3,
+       "reason": "the framer: The speaker (Bryce Young) at the podium. His face spans columns 3.6-5 and his shoulders and torso fill columns 3-6.",
+       "crop": [
+        742,
+        990,
+        492,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Chuba Hubbard@10.63"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Josh Hart",
+   "why": "Hart stares in pure fascination as OG Anunoby puts in his contacts.",
+   "post_title": "[Highlight] Josh Hart stares in pure fascination while watching OG Anunoby put his contacts in",
+   "upvotes": 1593,
+   "url": "https://streamable.com/szpvz6",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl7w64/highlight_josh_hart_stares_in_pure_fascination",
+   "skipped": "too short: the post runs 10.0s (< 15s)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Massimiliano Allegri",
+   "why": "Allegri loses patience and shouts 'I don't give a f*ck' in the background of Amorim's live TV analysis.",
+   "post_title": "Massimiliano Allegri lost patience and shouted because Ruben Amorim was taking his time analysing the match live on DAZN. Allegri could be heard shouting in the background: \u201cI DON\u2019T GIVE A F*CK!\u201d Afte",
+   "upvotes": 4228,
+   "url": "https://www.reddit.com/r/soccer/comments/1yk9qzn/massimiliano_allegri_lost_patience_and_shouted/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yk9qzn/massimiliano_allegri_lost_patience_and_shouted",
+   "skipped": "not English (English p=0.04, 34% English words)"
+  },
+  {
+   "sub": "soccer",
+   "who": "Cristiano Ronaldo",
+   "why": "Ronaldo makes a defender look him in the eyes during the handshake.",
+   "post_title": "Cristiano Ronaldo asks Ali Al-Bulaihi to look at him into the eyes as they shake hands",
+   "upvotes": 4360,
+   "url": "https://www.reddit.com/r/soccer/comments/1yj8n16/cristiano_ronaldo_asks_ali_albulaihi_to_look_at/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yj8n16/cristiano_ronaldo_asks_ali_albulaihi_to_look_at",
+   "title": "Cristiano Ronaldo Asks Ali Al-Bulaihi To Look Him In The Eyes During Handshake",
+   "hook": "Ronaldo wants eye contact \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "whoa@3.0",
+     "zoom@8.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Steven Adams",
+   "why": "Adams's Euro step turns into a goofy 'kiwi stomp'.",
+   "post_title": "Steven Adams hits a e\u0336u\u0336r\u0336o\u0336 s\u0336t\u0336e\u0336p\u0336  KIWI STOMP",
+   "upvotes": 1966,
+   "url": "https://streamable.com/omlc9w",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl9nj8/steven_adams_hits_a_euro_step_kiwi_stomp",
+   "skipped": "too short: the post runs 12.7s (< 15s)"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "LeBron James",
+   "why": "LeBron gets his first hole in one and reacts.",
+   "post_title": "LeBron gets his first hole in one",
+   "upvotes": 858,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one",
+   "title": "LeBron James Gets His First Hole In One",
+   "hook": "Did LeBron just ace it? \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "zoom@6.49",
+     "whoa@18.99"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Real, joyful celebration, but 10s of a back-view run and no shot of the ball in the cup leave the hole in one implied rather than shown."
+    },
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 80"
+  },
+  {
+   "sub": "soccer",
+   "who": "Matt Crooks",
+   "why": "Crooks and McBurnie celebrate Hull's goals by putting on a Jamie O'Hara mask.",
+   "post_title": "Matt Crooks and Oliver McBurnie celebrate Hull City's goals against Tottenham by putting on a Jamie O'Hara mask",
+   "upvotes": 10641,
+   "url": "https://www.reddit.com/r/soccer/comments/1ykxby8/matt_crooks_and_oliver_mcburnie_celebrate_hull/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ykxby8/matt_crooks_and_oliver_mcburnie_celebrate_hull",
+   "title": "Matt Crooks And McBurnie Wear Jamie O'Hara Mask After Hull Goals",
+   "hook": "Crooks and McBurnie troll Jamie O'Hara \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "zoom@5.67",
+     "whoa@13.65"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 9.17,
+       "reason": "the framer: Two faces sit far apart: the masked player in columns 2-4 and the grinning player in columns 8-9, with empty crowd between them. A tall crop would lose one of them. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1568,
+        1080,
+        146,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 9.17,
+       "t1": 15.83,
+       "reason": "the framer: A single player in columns 3-6 holds a mask to his face, and the rest of the frame is empty pitch.",
+       "crop": [
+        810,
+        1080,
+        554,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/U4lhLW7NbNw",
+   "ok": true,
+   "publish_at": "2026-12-16T14:00:00Z",
+   "seconds": 205,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261216-matt-crooks-and-mcburnie-wear-jamie-o-hara-mask--0baf6127",
+    "tiktok": "queued for 2026-12-16T14:00:00Z"
+   }
+  },
+  {
+   "sub": "nba",
+   "who": "John Ukomadu",
+   "why": "He paid $250 for an open G League tryout and made his NBA debut, which is a great underdog story.",
+   "post_title": "John Ukomadu went from paying $250 for an open G League tryout with the Motor City Cruise (Detroit Pistons' G League team) to making his NBA DEBUT last night for the Washington WizardsHe grinded three",
+   "upvotes": 3556,
+   "url": "https://streamable.com/cfmdt1",
+   "topic": "https://www.reddit.com/r/nba/comments/1yltk3v/john_ukomadu_went_from_paying_250_for_an_open_g",
+   "title": "John Ukomadu Goes From $250 Open Tryout To NBA Debut With Wizards",
+   "hook": "He paid $250 to try out \ud83e\udd79",
+   "ledger": {
+    "moves": [
+     "whoa@17.29",
+     "zoom@21.17",
+     "line2@17.33"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dave Canales",
+   "why": "Canales tears up over Jonathan Brooks' first NFL touchdown three years after he was drafted.",
+   "post_title": "[Highlight] Dave Canales on field reaction to Jonathan Brooks\u2019 first NFL TD, three years after being drafted: \u201cIf that don\u2019t get your eyes watery, I don\u2019t know what will.\u201d After multiple season-ending",
+   "upvotes": 368,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylvtn8/highlight_dave_canales_on_field_reaction_to",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Erik Spoelstra",
+   "why": "Spo tells his six degrees of separation story with Klay Thompson and Portland.",
+   "post_title": "Spo: \"Klay & I have this 6 degrees of separation from the Blazers/Portland, OR...coach Jack Ramsey used to have this basketball camp in the summer [that I went to] & my very first head coach [there] w",
+   "upvotes": 124,
+   "url": "https://streamable.com/2lbtnl",
+   "topic": "https://www.reddit.com/r/nba/comments/1ylukmc/spo_klay_i_have_this_6_degrees_of_separation_from",
+   "title": "Erik Spoelstra Reveals Klay Thompson's Uncle Was His First Head Coach",
+   "hook": "Spo's first coach was Klay's uncle \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@18.14"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 21.07,
+       "reason": "the framer: Spo in the black shirt (cols 2-4) is being interviewed by a man in a hat holding the mic (cols 5-7). Both faces matter and they span about six columns, so the shot stays uncropped. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        360,
+        360,
+        142,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Jack Ramsey@4.58"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Young lights up when asked about his Off-White Jordan 4 sneakers at his own sneaker ball.",
+   "post_title": "[Highlight] Bryce Young lights up when asked about his Off-White Jordan 4 \u201cSail\u201d sneakers at his Sneaker Ball for Mental Wellness: \u201cThank you for asking!\u201d The Panthers QB explains why he chose them an",
+   "upvotes": 326,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylvnbv/highlight_bryce_young_lights_up_when_asked_about/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylvnbv/highlight_bryce_young_lights_up_when_asked_about",
+   "title": "Bryce Young Explains His Off-White Jordan 4 Sail Sneakers At Sneaker Ball For Mental Wellness",
+   "hook": "Bryce Young lights up when asked about his kicks \ud83d\udc5f",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@3.09",
+     "zoom@19.67"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Off-White Air Jordan 4 Sail sneakers@6.73",
+     "Off-White x Air Jordan collaboration@13.53"
+    ],
+    "cut_in_s": 9.18,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": null
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "soccer",
+   "who": "Anthony Gordon",
+   "why": "Gordon says Bar\u00e7a's training ground has no boot steamer and he is trying to get one.",
+   "post_title": "Anthony Gordon: \u201cIn England, I always steamed my boots before every training session. In Bar\u00e7a, they don\u2019t have a steamer at the training ground. I am trying to influence them to get a steamer at the ",
+   "upvotes": 5555,
+   "url": "https://www.reddit.com/r/soccer/comments/1yju7og/anthony_gordon_in_england_i_always_steamed_my/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yju7og/anthony_gordon_in_england_i_always_steamed_my",
+   "title": "Anthony Gordon Wants Bar\u00e7a To Get A Boot Steamer",
+   "hook": "Gordon's one demand at Bar\u00e7a \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@13.06",
+     "zoom@22.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 23.3,
+       "reason": "the framer: The seated speaker's head, face and upper body span columns 5-7, with his hands in the middle of that range.",
+       "crop": [
+        608,
+        1080,
+        944,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Anthony Gordon@2.4",
+     "Football boots steamer@6.66",
+     "Steam room@10.54"
+    ],
+    "cut_in_s": 7.76,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A cleanly framed, likeable interview anecdote, but it is a single static talking head with a mild payoff and the steamer is never shown."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 82
+   },
+   "video_url": "https://youtube.com/shorts/hTwzR54i_OE",
+   "ok": true,
+   "publish_at": "2026-12-16T19:00:00Z",
+   "seconds": 1210,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261216-anthony-gordon-wants-bar-a-to-get-a-boot-steamer-4d46abbd",
+    "tiktok": "queued for 2026-12-16T19:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "His dad brags about his season just as the exec who negotiates his contract walks past.",
+   "post_title": "[Highlight] Bryce Young\u2019s dad praises his son\u2019s incredible season at Bryce\u2019s Sneaker Ball\u2014just as Panthers EVP of Football Operations and lead contract negotiator Brandt Tillis walks by.",
+   "upvotes": 113,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons",
+   "title": "Bryce Young's Dad Praises His Son's Season As Panthers' Brandt Tillis Walks By",
+   "hook": "Bryce's dad spots the money guy \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@1.91",
+     "zoom@7.28"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Brandt Tillis Panthers@3.95",
+     "Bryce Young@15.3"
+    ],
+    "cut_in_s": 7.73,
+    "shown": [
+     "Bryce Young's 2026 stats@12.86"
+    ],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The dad's praise is on screen, but the exec walking by, which is the whole joke, is never clearly shown, so the moment doesn't land."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  }
+ ],
+ "already_today": 0,
+ "pool": 230,
+ "already_posted": 4,
+ "refused_before": 17,
+ "shipped": 2
+}
