@@ -1,0 +1,112 @@
+{
+  "score": 74,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is consistent lit 3D beach, stilt houses and water; no stock or AI cutouts (hook@0.3 through payoff@-0.4)."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data presses the counter plunger as houses fall (seg0:mid, seg0:end), drives a piling with a mallet (seg1:start to seg1:end) and holds the tape between the 2005 and 2025 shoreline posts (seg2). In the payoff frames he is small and only gestures."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The Rodanthe counter ticks 8 to 11 while a house topples behind it (seg0:mid), so the number is shown happening, not just printed."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0 and max_dup_run is 32 frames (about 1.3s). payoff@-1.8 and payoff@-0.4 are nearly the same picture, but only the sign is shown sinking, and the run stays under 4s."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction 0.0. In the payoff, the bottom third is empty sand with a tiny Data, which wastes space but is not a void (payoff@-0.4)."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook headline, captions, the RODANTHE sign and the SHORELINE 2005/2025 signs can all be read at phone size. The caption sits over Data's face in seg2:start and seg2:end but the text itself is clear."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 87
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.291,
+    "effective_fps": 17.0,
+    "max_dup_run": 32,
+    "measured": true,
+    "frozen_ratio": 0.026,
+    "frozen_fps": 23.4,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 5.75,
+    "max_dup_at_s": 20.58,
+    "duration_s": 28.96
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "claim_not_shown",
+    "visible_evidence": "seg1:start to seg1:end show Data tapping a mallet on a lone stump in front of a bare house frame. No waterline appears, so nothing shows the stilts standing on wide dry sand far back from the waves.",
+    "root_cause": "The scene illustrates 'building' with a generic carpentry act instead of the beat's real claim, which is how far the houses once stood from the water.",
+    "repair_goal": "Show the same stilt house standing on wide dry sand with the surf line far away in the shot, and Data pacing out or measuring the broad gap from the stilts to the water. That sets up the receding shoreline in seg2 as a direct before and after."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A real house topples while Data clicks the Rodanthe tally from 8 to 11. It is strong, but a generic counter sign carries the number."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Data hammers a stump in front of a house frame. There is no shore or distance shown, so it asserts nothing about wide dry sand."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The 2005 shoreline post stands out in the water with stilt houses offshore, the 2025 post is on land, Data holds the tape between them, and the water advances toward camera. The retreat is made of the subject."
+    }
+  ],
+  "one_line": "Strong 3D world, and the shoreline-receding beat lands, but the stilts beat never shows the water and the closing is a dark, near-static shot with a tiny Data.",
+  "problems": [
+    "seg1 shows a mallet on a stump, with no distance to the waves, so the 'far back from the waves' setup is never drawn.",
+    "The payoff frames are dark and nearly static. Data is tiny in the bottom corner with empty sand around him, and the next house in line is not shown being hit by swell.",
+    "The hook repeats its line twice on screen (a headline plus a karaoke caption of the same words), and no house falls until seg0:mid, so the opening shows a counter instead of the collapse.",
+    "In seg2 the narration caption sits across Data's face."
+  ],
+  "fixes": [
+    "Redraw seg1 as the same stilt house on wide sand, with the surf far off and Data pacing out the gap.",
+    "Make the closing show a storm swell breaking against the stilts of the next house while Data, larger in frame, braces a piling or sandbags it. Lift the exposure.",
+    "Open on the toppling house from seg0 (flash-forward) and keep one hook text block.",
+    "Move the seg2 caption band above or below Data's head."
+  ],
+  "run": "49755890081",
+  "best_take": {
+    "run": "49755890081",
+    "verdict": "ship",
+    "score": 74
+  }
+}

@@ -1,0 +1,39 @@
+{
+ "slug": "beachhouses",
+ "lines": [
+  "Beach houses in North Carolina keep falling into the ocean, one after another.",
+  "In Rodanthe, on the Outer Banks, the Park Service has watched eleven topple into the surf since 2020.",
+  "When families built them, the stilts stood on wide dry sand, far back from the waves.",
+  "But the island is just drifting sand, and this beach has slid back two hundred feet in twenty years.",
+  "Now every storm swell reaches the stilts of the next house in line. Should towns keep building on sand that's walking away?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.892833
+  ],
+  [
+   4.892833,
+   9.94475
+  ],
+  [
+   9.94475,
+   14.601042000000001
+  ],
+  [
+   14.601042000000001,
+   20.596542
+  ],
+  [
+   20.596542,
+   28.1955
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

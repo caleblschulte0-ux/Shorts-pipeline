@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 865,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 869,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 28.967,
+ "bytes": 25269474,
+ "last_word_s": 28.063,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Beach houses in North Carolina keep falling into the ocean, one after another.",
+  "In Rodanthe, on the Outer Banks, the Park Service has watched eleven topple into the surf since 2020.",
+  "When families built them, the stilts stood on wide dry sand, far back from the waves.",
+  "But the island is just drifting sand, and this beach has slid back two hundred feet in twenty years.",
+  "Now every storm swell reaches the stilts of the next house in line. Should towns keep building on sand that's walking away?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.892833
+  ],
+  [
+   4.892833,
+   9.94475
+  ],
+  [
+   9.94475,
+   14.601042000000001
+  ],
+  [
+   14.601042000000001,
+   20.596542
+  ],
+  [
+   20.596542,
+   28.1955
+  ]
+ ]
+}
