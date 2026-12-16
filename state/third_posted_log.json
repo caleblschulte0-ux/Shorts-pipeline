@@ -27713,14 +27713,50 @@
       "replay_count": 0
     },
     "clip-20261216-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tminnzy/clip/BlindingProtectiveOkapiBleedPurple-N66JI6pnbfm8xiFv",
-      "story_key": null,
-      "streamer": "tminnzy",
+      "url": "https://youtube.com/shorts/4hE2ACxQa94",
       "title": "Tminnzy Reacts To GTA 6's Ending And Can't Believe It",
       "kind": "twitch_clip",
-      "ts": "2026-12-16T20:09:18.617035+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-16T20:09:27.933985+00:00",
+      "uploaded_at": "2026-12-16T20:09:27.934002+00:00",
+      "publish_at": "2026-12-16T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261216-tminnzy-reacts-to-gta-6-s-ending-and-can-t-belie-eaf099f4",
+        "tiktok": "queued for 2026-12-16T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tminnzy/clip/BlindingProtectiveOkapiBleedPurple-N66JI6pnbfm8xiFv",
+      "streamer": "tminnzy",
+      "series": "chaos",
+      "hook": "Tminnzy was not ready for this \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 99671,
+      "banger": 0.82,
+      "cut": {
+        "start": 0.0,
+        "end": 52.0
+      },
+      "director_cut": true
+    },
+    "rejected-nurturingbombasticwoodcockripepperonis-n-82fphwj7wahwfs": {
+      "source_url": "https://www.twitch.tv/xqc/clip/NurturingBombasticWoodcockRiPepperonis-n-82fPhWJ7wAhwfs",
+      "streamer": "xqc",
+      "title": "AI Metldown",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Streamer staring at Claude terminal; not)",
+      "ts": "2026-12-16T20:31:44.144857+00:00"
+    },
+    "rejected-betterinventiveemubabyrage-5cex898fk30i4gkb": {
+      "source_url": "https://www.twitch.tv/xalisa/clip/BetterInventiveEmuBabyRage-5ceX898FK30i4Gkb",
+      "streamer": "xalisa",
+      "title": "The First Descendant\u2019s NEW Update Looks CRAZY, Nlpple PASTIES & Strip Club In TFD! om",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Game update talk, thirsty bait, no event)",
+      "ts": "2026-12-16T20:32:34.423777+00:00"
     }
   }
 }
