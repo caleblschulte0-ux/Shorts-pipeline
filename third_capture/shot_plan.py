@@ -706,6 +706,22 @@ def fill_crop(video: Path) -> tuple | None:
                 return None
             return (sw - sw % 2, h - h % 2, 0, y0 - y0 % 2)
         w, wh, x, _ = win
+        # ...AND NOBODY IN IT IS CUT BY ITS EDGE (the judge, 2026-12-16,
+        # of a news clip cut in under Dan Hurley: "cropped onto an empty
+        # red wall with a head and a news chyron cut off at the edge").
+        # The window was put on the motion alone; the clip's own framing
+        # has kept faces whole since 2026-12-15 (`keep_faces`).
+        live = live_subjects(an)
+        faces = face_extents(live)
+        if faces:
+            together = faces[-1][1] - faces[0][0] <= WIDE_SPAN * sw
+            kw, _kh, kx, _ky = keep_faces(
+                {**live, "sh": h}, (w, wh, x, 0),
+                must=faces if together else None)
+            if kw >= sw * 0.98:
+                return None if h == sh else (
+                    sw - sw % 2, h - h % 2, 0, y0 - y0 % 2)
+            w, x = kw, kx
         return (w, wh, x, y0 - y0 % 2)
     except Exception:  # noqa: BLE001
         return None
@@ -849,6 +865,8 @@ WIDE_SPAN = 0.8           # faces spread wider than this share: not one window
 WHOLE_ASPECT = (1, 1)     # a shot a look said to show whole: a square of it
 STILL_TALK = 0.6          # mean mouth change a sample under which a "face"
 STILL_SHARE = 0.2         # ...this far under the liveliest one is a still
+ALONE_PRESENCE = 0.8      # a face in this share of the clip holds it alone
+STILL_NEAR = 0.12         # a detection this near a still (share of width) is it
 FLAT_STD = 2.5            # a line this even, in every sample, is a flat bar
 FLAT_DRIFT = 4.0          # ...whose level never moves
 BORDER_MIN = 0.04         # a bar at least this share of the frame is trimmed
@@ -964,7 +982,44 @@ def live_subjects(an: dict) -> dict:
     top = max(rate, default=0.0)
     live = [s for s, r in zip(subs, rate)
             if not (r < STILL_TALK and r < STILL_SHARE * top)]
-    return an if len(live) == len(subs) else {**an, "subjects": live}
+    if len(live) == len(subs):
+        return an
+    # ...AND ITS DETECTIONS GO WITH IT (the judge, 2026-12-16, three times
+    # of Bucky Irving alone at a podium: "a letterboxed strip ... crop to
+    # fill the 9:16 frame on his face"). The team logo either side of him
+    # was dropped here as a subject, but `keep_faces` reads the raw
+    # detections: the tall crop on his face was widened until both logos
+    # were "whole", and the presser went out as a band over blur.
+    sw = float(an.get("sw") or 0)
+    stills = [s for s in subs if all(s is not v for v in live)]
+    near = sw * STILL_NEAR
+
+    def of_a_still(d) -> bool:
+        return any(abs(d[1] - s.cx) < near and abs(d[2] - s.cy) < near
+                   for s in stills) and not any(
+            abs(d[1] - s.cx) < near and abs(d[2] - s.cy) < near
+            for s in live)
+
+    dets = [d for d in an.get("dets") or [] if not of_a_still(d)]
+    return {**an, "subjects": live, "dets": dets}
+
+
+def alone_at_a_mic(an: dict, subs: list) -> bool:
+    """One party-sized face holds the clip (ALONE_PRESENCE of its samples)
+    and every face seen fits a 9:16 crop: a presser, a sit-down, a locker
+    room answer. The face is smaller than a close-up's, and `classify`
+    calls that "wide"; on a broadcast it is the whole point of the shot."""
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    if not subs or sw <= sh:
+        return False
+    top = subs[0]
+    if getattr(top, "presence", 0) < ALONE_PRESENCE \
+            or top.med_h() < TWOSHOT_H * sh:
+        return False
+    faces = face_extents(an)
+    if not faces or not any(lo <= top.cx <= hi for lo, hi in faces):
+        return False
+    return faces[-1][1] - faces[0][0] <= sh * 9 / 16 * 0.92
 
 
 def dead_borders(video: Path, samples: int = 8) -> tuple | None:
@@ -1586,6 +1641,11 @@ def build(video: Path, work: Path,
             layout = "wide"
             reason = ("a small face in a broadcast is a person in the "
                       "shot, not a facecam — one window that keeps them")
+        if broadcast and layout == "wide" and alone_at_a_mic(an, subs):
+            layout = "closeup"
+            reason = ("one person talking for the whole clip and nobody "
+                      "else in the shot — a tall window on them, not a "
+                      "band of the frame on a blur")
         summary.update(layout=layout, reason=reason,
                        n_subjects=len([s for s in an["subjects"]
                                        if getattr(s, "presence", 0)

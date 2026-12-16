@@ -110,6 +110,26 @@ class TheLastPassReadsTheWords(unittest.TestCase):
         self.assertEqual(_last_word(COACH, edit["cut"]["end"]),
                          "ourselves.")
 
+    def test_the_last_word_of_the_video_is_not_past_its_end(self):
+        # Bucky Irving, 2026-12-16: the quote ends 0.1s after the file
+        # does by the transcript's clock; the cut went back to "man."
+        said = _say(["I live and breathe football, man.",
+                     "The moment I stop having fun I will walk away",
+                     "because I love what I do each and every day."])
+        dur = said[-1]["e"] - 0.1
+        edit = {"cut": {"start": 0.0, "end": dur}}
+        ss.land_ending(edit, said, dur, min_s=1)
+        self.assertGreaterEqual(edit["cut"]["end"], dur - 0.01)
+
+    def test_a_sentence_that_really_runs_past_the_end_is_not_kept(self):
+        said = _say(["I live and breathe football, man.",
+                     "The moment I stop having fun I will walk away",
+                     "because I love what I do each and every day."])
+        dur = said[-1]["e"] - 1.5         # the file stops mid-sentence
+        edit = {"cut": {"start": 0.0, "end": dur}}
+        ss.land_ending(edit, said, dur, min_s=1)
+        self.assertEqual(_last_word(said, edit["cut"]["end"]), "man.")
+
     def test_an_end_on_but_goes_back_to_the_line_that_landed(self):
         # nothing closes within reach after "but" (a card cuts it off)
         but = next(w for w in COACH if w["w"] == "but")

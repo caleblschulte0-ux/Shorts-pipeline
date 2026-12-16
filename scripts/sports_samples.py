@@ -1334,6 +1334,7 @@ HOLD_MAX_S = 2.5
 AFTER_PAYOFF_S = 4.0
 # how far an end may move later to finish the sentence it is in
 FINISH_S = 5.0
+END_SLOP_S = 0.4         # a word "ends" this far past the file: timing error
 # wordless footage a talking cut keeps after its last word or its last hit
 TAIL_MAX_S = 3.0
 # a cut with fewer words than this is not someone talking: its payoff is
@@ -1548,8 +1549,15 @@ def land_ending(edit: dict, words: list[dict], dur: float,
     if ws[k]["e"] > hi + 0.05 or not _closes(ws, k):
         fwd = next((i for i in range(k, len(ws))
                     if _closes(ws, i) or ws[i]["e"] > hi + FINISH_S), None)
+        # THE LAST WORD OF THE VIDEO IS NOT PAST ITS END (2026-12-16,
+        # Bucky Irving: the quote the post is named for ended on "...each
+        # and every day." 0.1s after the file did by the transcript's
+        # clock, so the sentence "could not be finished" and the cut went
+        # BACK 5.7s to "man."; the judge, three times: "ends ... instead
+        # of the walk-away quote it promises"). A word's end is the
+        # transcript's guess to within END_SLOP_S.
         if fwd is not None and (ws[fwd]["e"] > hi + FINISH_S
-                                or ws[fwd]["e"] + 0.05 > cap
+                                or ws[fwd]["e"] > cap + END_SLOP_S
                                 or after(fwd) - lo > longest):
             fwd = None
         back = next((i for i in range(k - 1, inside[0] - 1, -1)
@@ -1638,6 +1646,90 @@ def end_card(raw: Path, edit: dict, work: Path) -> dict:
     return edit
 
 
+# THE CAPTION SAYS THE WORD THAT WAS SAID (the judge, 2026-12-16, four
+# times of Damian Lillard on a blood clot he does not have: "the payoff
+# caption says 'CLOCK' instead of 'clot'"). The transcript is a machine's,
+# and what it mishears is what the clip is ABOUT: a name, a team, the
+# title's own word. The title is read beside it once a post, and a phrase
+# is respelled only where code agrees it is the same sounds.
+HEARD_SYSTEM = """You proofread the MACHINE transcript of a sports clip
+against the post's title. Speech-to-text mishears names (players, coaches,
+teams, places) and the words the story turns on ("blood clock" for "blood
+clot"). Find ONLY those: a word you are sure was misheard, from the title
+or from who and what the clip is about.
+- "heard": two to four words copied EXACTLY from the transcript, the wrong
+  word among them. "right": the same words with only the misheard word
+  respelled. The same number of words.
+- Never rephrase, never fix grammar, slang, filler or a swear word, never
+  add or drop a word. A word that is merely odd stays.
+- Nothing misheard: an empty list. That is the usual answer.
+Return ONLY JSON: {"fixes": [{"heard": "...", "right": "..."}]}"""
+HEARD_MAX = 6            # more respellings than this is a rewrite
+HEARD_ALIKE = 0.5        # how alike the two spellings sound, 0-1
+_BARE = re.compile(r"[^a-z0-9']+")
+
+
+def _bare(w) -> str:
+    return _BARE.sub("", str(w).lower())
+
+
+def respell(words: list[dict], fixes) -> tuple[list[dict], list]:
+    """`words` with each checked fix applied wherever its phrase is said,
+    and what was changed [(heard, right)]. A fix is kept only when it is
+    2-4 words, the same count both sides, and every word it changes is
+    spelled like the one it replaces (HEARD_ALIKE): a respelling of what
+    was heard, never a new word."""
+    import difflib
+    out = [dict(w) for w in words or []]
+    bare = [_bare(w["w"]) for w in out]
+    done = []
+    for f in (fixes if isinstance(fixes, list) else [])[:HEARD_MAX]:
+        if not isinstance(f, dict):
+            continue
+        h = [_bare(x) for x in str(f.get("heard") or "").split()]
+        r = [x.strip(" .,!?;:\"") for x in str(f.get("right") or "").split()]
+        if not (2 <= len(h) == len(r) <= 4) or not all(h) or not all(r):
+            continue
+        diff = [(a, b) for a, b in zip(h, r) if a != _bare(b)]
+        if not diff or any(difflib.SequenceMatcher(
+                None, a, _bare(b)).ratio() < HEARD_ALIKE for a, b in diff):
+            continue
+        hit = False
+        for i in range(len(bare) - len(h) + 1):
+            if bare[i:i + len(h)] != h:
+                continue
+            for j, new in enumerate(r):
+                if bare[i + j] == _bare(new):
+                    continue
+                old = str(out[i + j]["w"])
+                lead = old[:len(old) - len(old.lstrip())]
+                core = old.strip()
+                tail = core[len(core.rstrip(".,!?;:\"")):]
+                out[i + j]["w"] = lead + new + tail
+                bare[i + j] = _bare(new)
+            hit = True
+        if hit:
+            done.append((" ".join(h), " ".join(r)))
+    return out, done
+
+
+def heard_right(c: dict, words: list[dict]) -> list[dict]:
+    """The transcript with what it misheard respelled, asked once a post
+    (the answer rides on the post). No brain, no answer: as it was."""
+    if not words:
+        return words
+    if "_heard" not in c:
+        got = _brain(f"TITLE: {c.get('post_title')}\nWHO: {c.get('who')}\n\n"
+                     "TRANSCRIPT:\n" + " ".join(
+                         str(w["w"]).strip() for w in words), HEARD_SYSTEM)
+        c["_heard"] = (got or {}).get("fixes") if isinstance(got, dict) \
+            else None
+    fixed, done = respell(words, c.get("_heard"))
+    for a, b in done:
+        print(f"[heard] \"{a}\" is \"{b}\"", flush=True)
+    return fixed
+
+
 def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
          line_top: bool = False, used_songs: list | None = None,
          no_words: bool = False, carry: dict | None = None) -> dict:
@@ -1645,7 +1737,7 @@ def make(c: dict, info: dict, out_mp4: Path, notes: str = "",
     author to repair from; `line_top` puts our line at the top because
     the judge saw it over the footage's own graphic."""
     raw = Path(info["path"])
-    words = clip_edit.transcribe_words(raw)
+    words = heard_right(c, clip_edit.transcribe_words(raw))
     dur = _dur(raw)
     story = (f"\n\nTHE STORY'S ENDING: the picker saw a story here whose "
              f"ending shows \"{c['story']}\". Give the outro for it unless "

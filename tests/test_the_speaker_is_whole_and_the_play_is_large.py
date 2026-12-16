@@ -261,6 +261,80 @@ class APressConferenceIsNotAStream(unittest.TestCase):
         self.assertEqual(seen[0][0], "tall")
         self.assertTrue(seen[0][1][2] < 600 < seen[0][1][2] + TALL)
 
+    def _podium(self, logos=True):
+        """Bucky Irving, 2026-12-16: a medium face at a podium, the team
+        logo on the wall either side of him found as a face in every
+        sample."""
+        him = _subject(940, h=250, talk=120.0, presence=1.0)
+        walls = [_subject(420, h=220, talk=2.0, presence=1.0),
+                 _subject(1460, h=220, talk=2.0, presence=1.0)]
+        faces = [(0, 10, 940, 940, 250, 1.0)]
+        if logos:
+            faces += [(0, 10, 420, 420, 220, 1.0),
+                      (0, 10, 1460, 1460, 220, 1.0)]
+        return _an(faces, subjects=[him] + (walls if logos else []))
+
+    def test_a_still_logo_does_not_widen_the_window_on_the_speaker(self):
+        an = self._podium()
+        live = sp.live_subjects(an)
+        self.assertEqual(len(live["subjects"]), 1)
+        (lo, hi), = sp.face_extents(live)
+        self.assertTrue(lo < 940 < hi)
+        self.assertEqual(len(sp.face_extents(an)), 3, "the raw detections")
+        w34 = SH * 3 // 4
+        self.assertEqual(sp.wide_window(live)[0], w34)
+        self.assertGreater(sp.wide_window(an)[0], SH,
+                           "with the logos' detections: a band on a blur")
+
+    def test_a_live_face_keeps_its_detections_beside_a_still(self):
+        a = _subject(600, h=300, talk=120.0)
+        logo = _subject(700, h=300, talk=1.0)       # behind his shoulder
+        an = _an([(0, 10, 600, 600, 300, 1.0)], subjects=[a, logo])
+        self.assertEqual(len(sp.live_subjects(an)["dets"]), len(an["dets"]))
+
+    def test_one_person_at_a_podium_fills_the_frame(self):
+        for logos in (True, False):
+            an = self._podium(logos)
+            self.assertEqual(sp.classify(sp.live_subjects(an))[0], "wide")
+            old, _ = _built(an, broadcast=False)
+            self.assertNotEqual(old[0][0], "tall", "Twitch: as it was")
+            seen, summary = _built(an, broadcast=True)
+            name, crop = seen[0]
+            self.assertEqual(name, "tall", summary["reason"])
+            self.assertEqual(crop[0], TALL)
+            self.assertTrue(crop[2] < 940 < crop[2] + TALL)
+            self.assertFalse(_sliced(crop, 940, 250))
+
+    def test_a_face_there_for_half_the_clip_does_not_take_the_frame(self):
+        him = _subject(940, h=250, talk=120.0, presence=0.5)
+        an = _an([(0, 5, 940, 940, 250, 1.0)], subjects=[him])
+        self.assertFalse(sp.alone_at_a_mic(an, [him]))
+        seen, _ = _built(an, broadcast=True)
+        self.assertEqual(seen[0][0], "window")
+
+    def test_two_people_talking_are_not_one_at_a_mic(self):
+        a = _subject(500, h=250, talk=120.0, presence=1.0)
+        an = _an([(0, 10, 500, 500, 250, 1.0), (0, 10, 1400, 1400, 250, 1.0)],
+                 subjects=[a, _subject(1400, h=250, talk=90.0, presence=1.0)])
+        self.assertFalse(sp.alone_at_a_mic(an, [a]))
+
+    def test_footage_cut_in_keeps_the_face_in_it_whole(self):
+        # a news clip: the motion is a ticker on the left, the anchor sits
+        # right of it, and the window on the motion ran through her head
+        anchor = _subject(900, h=300, talk=90.0, presence=1.0)
+        an = _an([(0, 10, 900, 900, 300, 1.0)], subjects=[anchor])
+        an["col_energy"] = [9.0] * 700 + [0.1] * (SW - 700)
+        on_motion = sp.action_window(an)
+        self.assertTrue(_sliced(on_motion, 900, 300), on_motion)
+        with mock.patch.object(sp, "analyze", return_value=an):
+            crop = sp.fill_crop(Path("news.mp4"))
+        self.assertFalse(_sliced(crop, 900, 300), crop)
+        self.assertLess(crop[0], SW * 0.6, "still a tall window")
+        an["dets"], an["subjects"] = [], []
+        with mock.patch.object(sp, "analyze", return_value=an):
+            self.assertEqual(sp.fill_crop(Path("news.mp4"))[:3],
+                             on_motion[:3], "no face: as it was")
+
     def test_two_people_who_both_move_are_both_kept(self):
         a, b = _subject(600, talk=120.0), _subject(1500, talk=40.0)
         an = _an([], subjects=[a, b])
