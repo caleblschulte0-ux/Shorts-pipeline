@@ -6137,12 +6137,18 @@
       }
     },
     "outer-banks-houses-falling-into-sea-3d": {
-      "claimed_at": "2026-12-16T15:02:14.975485+00:00",
+      "url": "https://youtube.com/shorts/WxXbnynMqJA",
       "title": "Beach Houses in North Carolina Keep Falling Into the Ocean",
+      "at": "2026-12-16T15:02:26.105798+00:00",
       "publish_at": "2026-12-16T17:54:09Z",
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 29.0,
+      "operator_overruled_showrunner": {
+        "operator_said": "the 3d videos get them posted (caaleb 2026-12-16)",
+        "score": 69,
+        "reason": "showrunner BLOCK: The shoreline-retreat and storm closing scenes are strong and made of the subject, but the opening count is a signboard counter beside houses that never fall, and it lags the narration's 'eleven'."
+      }
     }
   },
   "uploads": [
@@ -8005,10 +8011,11 @@
       "claimed_at": "2026-12-16T15:02:14.975485+00:00",
       "title": "Beach Houses in North Carolina Keep Falling Into the Ocean",
       "publish_at": "2026-12-16T17:54:09Z",
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/WxXbnynMqJA",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "outer-banks-houses-falling-into-sea-3d"
+      "slug": "outer-banks-houses-falling-into-sea-3d",
+      "at": "2026-12-16T15:02:26.105798+00:00"
     }
   ]
 }
