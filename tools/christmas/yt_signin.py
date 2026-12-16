@@ -22,7 +22,8 @@ TOKEN = HOME / "token_christmas.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 # The device flow (TV-type clients) is not allowed youtube.upload; `youtube` is the narrowest scope it may ask for.
 DEVICE_SCOPES = ["https://www.googleapis.com/auth/youtube"]
-WAIT_S = 600
+WAIT_S = 480
+MODE = os.environ.get("YT_SIGNIN_MODE", "browser").strip().lower() or "browser"
 
 
 def _clean(o):
@@ -50,7 +51,7 @@ def place_client():
 def browser_flow():
     from google_auth_oauthlib.flow import InstalledAppFlow
     flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES)
-    print("opening the Google sign-in page on the PC; waiting up to 10 minutes for Allow")
+    print("opening the Google sign-in page on the PC; waiting up to 8 minutes for Allow")
     return flow.run_local_server(port=0, open_browser=True, timeout_seconds=WAIT_S, access_type="offline",
                                  prompt="consent", authorization_prompt_message="",
                                  success_message="Done. You can close this tab.")
@@ -64,16 +65,15 @@ def device_flow(client):
     if r.status_code != 200:
         sys.exit(f"device flow refused ({r.status_code}: {r.json().get('error', '?')})")
     d = r.json()
-    note = Path(os.path.expanduser("~")) / "Desktop" / "Christmas sign-in code.txt"
+    note = HOME / "Christmas sign-in code.txt"   # his Desktop is in OneDrive; ~/.yt is his alone
     try:
-        note.parent.mkdir(parents=True, exist_ok=True)
         note.write_text("Type this code on the Google page that just opened, then pick OpenRangeAmbiance and Allow:\n\n"
                         f"    {d['user_code']}\n", encoding="utf-8")
         os.startfile(str(note))  # noqa: the PC is Windows
     except Exception as e:
         print(f"could not show the code file ({type(e).__name__})")
     webbrowser.open(d["verification_url"])
-    print("device sign-in started: the code is in a text file on his desktop, not in this log")
+    print("device sign-in started: the code is in a text file opened on his screen, not in this log")
     end = time.time() + min(WAIT_S, int(d.get("expires_in", WAIT_S)))
     while time.time() < end:
         time.sleep(int(d.get("interval", 5)))
@@ -101,13 +101,18 @@ def channel_of(creds):
 
 def main():
     client = place_client()
-    try:
-        creds = browser_flow()
-    except SystemExit:
-        raise
-    except Exception as e:
-        print(f"browser sign-in did not complete ({type(e).__name__}); trying the code sign-in")
+    # One page, one way, per run. The browser page is the default; `mode=device` in the trigger file is the
+    # code-on-screen sign-in, for when Google's page refuses this app's browser sign-in.
+    if MODE == "device":
         creds = device_flow(client)
+    else:
+        try:
+            creds = browser_flow()
+        except SystemExit:
+            raise
+        except Exception as e:
+            sys.exit(f"the browser sign-in did not finish ({type(e).__name__}); nothing was saved. If Google showed "
+                     "an error page, run again with mode=device.")
     if not creds.refresh_token:
         sys.exit("Google returned no refresh token; nothing was saved")
     title = channel_of(creds)

@@ -8,6 +8,8 @@ name: Christmas channel - one-time YouTube sign-in on the PC (no upload)
 #
 # It lives on this branch alone, like data3d_ship.yml lives on its own: never merged, no PR (auto-merge would take it).
 # .github/triggers/christmas_yt_signin: any change to the file starts one sign-in. Push it only when he is at the PC.
+#   mode=browser (default)  Google's page opens in his browser
+#   mode=device             a code on his screen to type at google.com/device, if the browser page refuses the app
 on:
   push:
     branches: ['claude/christmas-yt-signin']
@@ -37,6 +39,7 @@ jobs:
           YT_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
           YT_EXPECTED_CHANNEL: OpenRangeAmbiance
         run: |
+          export YT_SIGNIN_MODE="$(sed -n 's/^mode=//p' .github/triggers/christmas_yt_signin | tr -cd 'a-z' | head -c 12)"
           py="$HOME/PCWork/ytvenv/Scripts/python.exe"
           test -x "$py" || { echo "::error::the upload libraries are not installed yet ($py)"; exit 1; }
           "$py" tools/christmas/yt_signin.py
