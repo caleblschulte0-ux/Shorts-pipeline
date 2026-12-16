@@ -120,6 +120,23 @@ def wanted(cfg: dict | None = None, publishing: bool | None = None) -> bool:
 
 # --------------------------------------------------------------------------
 # The words: written by the brain, held to the post by code.
+#: A WRITER ASKED FOR THE CAP WRITES ONE WORD OVER IT (run 49720318681:
+#: eleven drafts thrown away as "15 words, the cap is 14", and three
+#: clips lost their take to nothing else). The brain is asked for this
+#: many fewer than the registry's cap; the cap a line is held to is the
+#: registry's, unchanged.
+ASK_UNDER = 2
+
+
+def asked(cfg: dict) -> dict:
+    """The word counts the writer is ASKED for: each registry cap less
+    ASK_UNDER, never under the close's floor."""
+    floor = int(cfg.get("close_min_words") or 0)
+    return {"open": max(4, int(cfg.get("open_words") or 14) - ASK_UNDER),
+            "close": max(floor + 1,
+                         int(cfg.get("close_words") or 14) - ASK_UNDER)}
+
+
 # --------------------------------------------------------------------------
 SYSTEM = """You are Baller Bro, a sports Shorts channel. VOICE_LINE
 You are adding YOUR OWN commentary to a clip: two short spoken lines that
@@ -564,10 +581,11 @@ def write(c: dict, transcript: str, brain, *, payoff: str = "",
                      or {}).get("voice") or "")
     except Exception:  # noqa: BLE001
         voice = ""
+    ask = asked(cfg)
     system = (SYSTEM.replace("VOICE_LINE", voice)
-              .replace("OPEN_WORDS", str(cfg.get("open_words")))
+              .replace("OPEN_WORDS", str(ask["open"]))
               .replace("CLOSE_MIN", str(cfg.get("close_min_words")))
-              .replace("CLOSE_WORDS", str(cfg.get("close_words")))
+              .replace("CLOSE_WORDS", str(ask["close"]))
               .replace("CLOSE_SECS", f"{float(cfg.get('close_max_s') or 6):g}"))
     user = (f"POST TITLE: {title}\nSUBREDDIT: r/{c.get('sub') or ''}\n"
             f"WHO: {c.get('who') or ''}\n"
@@ -610,8 +628,8 @@ def write(c: dict, transcript: str, brain, *, payoff: str = "",
             user += ("\n\nYOUR LAST DRAFT WAS THROWN AWAY: " + "; ".join(bad)
                      + f"\nIt was: {json.dumps(draft)[:400]}\nWrite it "
                      f"again, SHORTER: the open at most "
-                     f"{cfg.get('open_words')} words, the close ONE "
-                     f"sentence of at most {cfg.get('close_words')} words. "
+                     f"{ask['open']} words, the close ONE "
+                     f"sentence of at most {ask['close']} words. "
                      "Count them.")
             continue
         read, checked_by = check(c, transcript, payoff, draft, judge,
