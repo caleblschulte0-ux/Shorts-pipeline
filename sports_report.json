@@ -1,8 +1,674 @@
 {
  "date": "2026-12-16",
  "format": "sports_moment",
- "want": 3,
- "dry_run": false,
- "slots": [],
- "already_today": 3
+ "want": 2,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Pat McAfee",
+   "why": "McAfee gushes over Troy Aikman, who stares back blank, and McAfee's deadpan 'He didn't say he loves us back' lands as the punchline.",
+   "post_title": "[Highlight] Pat McAfee: \"You're the man, Troy. We love you, Troy\u201d *Aikman just stares with ZERO expression* McAfee: \u201cHe didn't say he loves us back.\"",
+   "upvotes": 10272,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl5msk/highlight_pat_mcafee_youre_the_man_troy_we_love",
+   "title": "Pat McAfee Tells Troy Aikman \"We Love You\" And Gets Silence",
+   "hook": "Aikman stares back with zero expression \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@6.51",
+     "zoom@10.61",
+     "line2@8.79"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.806,
+      0.806,
+      0.806,
+      0.749,
+      0.656
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Troy Aikman@3.73"
+    ],
+    "cut_in_s": 2.18,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused by the second read: a line is untrue to the clip or means nothing; say only what the title and the transcript support (the reader: The CLOSE claims Aikman's silence beat any joke, but the transcript has Aikman saying nothing on the record and McAfee's joke is the payoff, so the claim is uns); the close is not an opinion anyone could disagree with; make a judgment, a comparison or a prediction and take a side"
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The moment never lands: the stare is a small inset, McAfee is never seen, and the last 7+ seconds are a frozen MNF promo graphic under the punchline.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The moment never lands: the stare is a small inset, McAfee is never seen, and the last 7+ seconds are a frozen MNF promo graphic under the punchline."
+  },
+  {
+   "sub": "nfl",
+   "who": "Travis Hunter",
+   "why": "Hunter gets asked on camera about his run-in with DK Metcalf, and his answer is the whole clip.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3403,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "Metcalf and Travis Hunter talk after the game, right after their heated confrontation.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6305,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Peyton Manning",
+   "why": "Peyton and Eli crack up over rhyming jokes while breaking down plays on the Manningcast.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 2803,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "title": "Peyton Manning Explains The 'Balls' Snap Count Code Word To Eli On The Manningcast",
+   "hook": "Peyton's no-huddle code word \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@7.63",
+     "zoom@32.75"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.2,
+       "reason": "the framer: Peyton in the tan jacket, gesturing at the playbook board, spans columns 3-5 with his face at column 4 and his hands at column 5. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        404,
+        720,
+        198,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.2,
+       "t1": 35.47,
+       "reason": "the framer: Peyton, standing and talking, sits in columns 3-4 and his face is at column 3; column 2 gives margin on the left.",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.553,
+      0.554,
+      0.183,
+      0.184,
+      0.183
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Peyton Manning@5.33",
+     "Eli Manning@11.73",
+     "Peyton Manning@15.61"
+    ],
+    "cut_in_s": 7.4,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Why would two Mannings put a code word on the call sheet?",
+       "at": 0.15,
+       "secs": 3.58,
+       "duck": [
+        0.0,
+        3.93
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Balls on two is the best no huddle call ever made.",
+       "at": 35.87,
+       "secs": 3.43,
+       "duck": [
+        35.47,
+        39.65
+       ],
+       "over": "seconds of this video the cut does not show",
+       "home": "own_footage",
+       "url": null,
+       "from_s": 21.73,
+       "pieces": 1
+      }
+     ],
+     "close_home": "own_footage",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: This repost of someone else's narrated edit never shows the promised code-word joke landing and ends on the narrator's summary."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Anthony Richardson",
+   "why": "Richardson is visibly emotional on the sideline after his first win since 2024.",
+   "post_title": "[Highlight] Anthony Richardson emotional on sidelines after first win since 2024",
+   "upvotes": 18375,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk5a5p/highlight_anthony_richardson_emotional_on/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk5a5p/highlight_anthony_richardson_emotional_on",
+   "title": "Anthony Richardson Tears Up After Three-Touchdown Win, His First Since 2024",
+   "hook": "Richardson's first win since 2024 \ud83e\udd79",
+   "ledger": {
+    "moves": [
+     "whoa@13.46"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody had written him off before this game.",
+       "at": 0.15,
+       "secs": 2.49,
+       "duck": [
+        0.0,
+        2.84
+       ]
+      },
+      {
+       "name": "close",
+       "text": "That audition earned him a real look, wherever he ends up next year.",
+       "at": 28.4,
+       "secs": 4.05,
+       "duck": [
+        28.0,
+        32.77
+       ],
+       "over": "footage of Anthony Richardson",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=nc2IRc4lNlo",
+       "from_s": 41.4,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: A real and moving sideline moment, but our hook line is printed over the source's own lower-third caption for the first 2.5 seconds and the late crop loses Richardson."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The opening seconds of a teary Richardson do hook, but the middle crops him out or cuts his face off, and the footage carries another account's burned-in caption under ours."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Bones Hyland",
+   "why": "Hyland trades words with a Suns assistant coach in the middle of a hot shooting night.",
+   "post_title": "[Highlight] Bones Hyland and Phoenix Suns assistant coach Jesse Mermuys having word exchanges. Hyland has 23pt on 8/12 FG and 6/10 3pt shooting so far",
+   "upvotes": 278,
+   "url": "https://streamable.com/r2ac9r",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjlbzl/highlight_bones_hyland_and_phoenix_suns_assistant",
+   "title": "Bones Hyland Trades Words With Suns Assistant Coach Jesse Mermuys",
+   "hook": "Bones got into it with the Suns coach \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@22.32"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "8 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 1.27,
+       "reason": "the framer: Intro graphic of a glowing basketball with the Suns logo; the centre of the ball is the subject.",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 1.27,
+       "t1": 7.05,
+       "reason": "the framer: The play: #8 in white shoots a three, with the defender #22 contesting beside him.",
+       "crop": [
+        404,
+        720,
+        630,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.05,
+       "t1": 7.93,
+       "reason": "the framer: Bones (#8 Wolves) gesturing with his arm out, his face and upper body in the right half.",
+       "crop": [
+        540,
+        720,
+        626,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.93,
+       "t1": 8.57,
+       "reason": "the framer: Suns logo transition graphic, with the sun and ball at the centre. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 8.57,
+       "t1": 10.63,
+       "reason": "the framer: Hyland #8 face to face with the Suns player; his head is at columns 4-5 and the other player's face at columns 5-6. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        386,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.63,
+       "t1": 11.4,
+       "reason": "the framer: Suns coach (short hair, left-centre) and the second staffer in profile at columns 6-7; both faces stay whole. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        642,
+        720,
+        92,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.4,
+       "t1": 22.8,
+       "reason": "the framer: Staff standing in a huddle, with the coach's face at columns 5-7 looking right and a staffer's back of head at columns 4-5. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        1154,
+        720,
+        96,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 22.8,
+       "t1": 27.07,
+       "reason": "the framer: A teammate patting Hyland #8 on the head; both faces/heads are in these columns. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        100,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody thought the coach was the one losing his cool here.",
+       "at": 0.15,
+       "secs": 3.41,
+       "duck": [
+        0.0,
+        3.76
+       ]
+      }
+     ],
+     "close_home": "none",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     },
+     "close_skipped": "the footage of 'Bones Hyland' runs 3.5s, the take needs 4.3s"
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a reposted, narrated edit from another creator, and it never shows Bones and the Suns coach actually exchanging words.",
+    "score": 49
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a reposted, narrated edit from another creator, and it never shows Bones and the Suns coach actually exchanging words."
+  },
+  {
+   "sub": "nba",
+   "who": "DeMar DeRozan",
+   "why": "DeRozan flings the ball at the stanchion over a no-call, and Aaron Gordon picks up a tech for complaining too.",
+   "post_title": "[Highlight] DeMar DeRozan scores, frustrated for a no foul call for the And-1, throws the ball at the basketball stanchion, receives a technical; then Aaron Gordon receives a technical foul for compla",
+   "upvotes": 414,
+   "url": "https://streamable.com/1685kw",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjlulk/highlight_demar_derozan_scores_frustrated_for_a",
+   "title": "DeMar DeRozan Gets A Technical After Throwing The Ball At The Stanchion",
+   "hook": "DeRozan didn't get the and-1 \ud83d\ude24",
+   "ledger": {
+    "moves": [
+     "whoa@6.51",
+     "line2@18.75"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.17,
+       "reason": "the framer: Players in the Denver #3 and white-jersey #19 group near the three-point arc, after the play",
+       "crop": [
+        202,
+        360,
+        378,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.17,
+       "t1": 5.47,
+       "reason": "the framer: Players #19 and the Denver players walking up court, past the ref",
+       "crop": [
+        202,
+        360,
+        378,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.47,
+       "t1": 6.2,
+       "reason": "the framer: White-jersey players #11, #24, #19 and the ref mid-court, bench behind",
+       "crop": [
+        202,
+        360,
+        186,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.2,
+       "t1": 7.53,
+       "reason": "the framer: Three Denver players, #3, the player between, and DeRozan #10, faces and numbers visible; #27 at far left is less important (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        360,
+        360,
+        140,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.53,
+       "t1": 28.2,
+       "reason": "the framer: Staff in black walking along the sideline; the group spans about 4 columns (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        360,
+        360,
+        140,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.066,
+      0.036,
+      0.0,
+      0.036,
+      0.036
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody wants refs to let the players play until it gets this ugly.",
+       "at": 0.15,
+       "secs": 4.06,
+       "duck": [
+        0.0,
+        4.41
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Calling four techs in a minute is the refs losing the room.",
+       "at": 28.6,
+       "secs": 3.74,
+       "duck": [
+        28.2,
+        32.69
+       ],
+       "over": "seconds of this video the cut does not show",
+       "home": "own_footage",
+       "url": null,
+       "from_s": 69.19,
+       "pieces": 1
+      }
+     ],
+     "close_home": "own_footage",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Bobby Portis",
+   "why": "Portis warns every team coming to Miami to get their rest, with total swagger.",
+   "post_title": "Watch Bobby Portis sends a message to teams coming to Miami after the Heat\u2019s 10th straight home win: \u201cDon\u2019t come down here trying to hang out, man. Get your rest, baby.\u201d \ud83d\udd25",
+   "upvotes": 772,
+   "url": "https://streamable.com/ysfig3",
+   "topic": "https://www.reddit.com/r/nba/comments/1yjt1cv/watch_bobby_portis_sends_a_message_to_teams",
+   "title": "Bobby Portis Tells Teams Coming To Miami To Get Their Rest",
+   "hook": "Portis warns teams coming to Miami \ud83d\udd25",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@12.97"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [
+     "Bobby Portis@6.37"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody wants to know what a ten game home streak does to a guy.",
+       "at": 0.15,
+       "secs": 4.36,
+       "duck": [
+        0.0,
+        4.71
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Talking trash that calm is why Miami is the toughest stop.",
+       "at": 20.1,
+       "secs": 4.06,
+       "duck": [
+        19.7,
+        24.51
+       ],
+       "over": "seconds of this video the cut does not show",
+       "home": "own_footage",
+       "url": null,
+       "from_s": 57.31,
+       "pieces": 1
+      }
+     ],
+     "close_home": "own_footage",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: Portis's 'get your rest' line comes through, but a stock Miami sunset card covers him at the payoff and an unrelated second video plays in the bottom strip the whole time."
+    }
+   ],
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "08_bobby-portis.mp4"
+  }
+ ],
+ "already_today": 3,
+ "pool": 77,
+ "already_posted": 5,
+ "refused_before": 6,
+ "shipped": 1
 }
