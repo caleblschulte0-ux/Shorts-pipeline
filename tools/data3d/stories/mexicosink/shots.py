@@ -246,7 +246,7 @@ def shot3():
     city(s, 4.5, 10.0, -9, 9, seed=5, name="street house")
     s.act([(0.02, "turn", 40, 1.0)])
     TA = 0.16
-    lo = s.hand_point("R", (0.7, 0.75, -0.48), TA); hi = s.hand_point("R", (0.65, 1.0, 0.24), 0.6)
+    lo = s.hand_point("R", (0.7, 0.75, -0.48), TA); hi = s.hand_point("R", (0.7, 1.0, 0.08), 0.6)
     hole = K.cyl("core hole", (lo.x, lo.y, 0.004), 0.12, 0.01, _mat("hole dark", "#141210", rough=0.9), v=24)
     tube = _E("core tube")
     LT = 0.34; RT = 0.09
@@ -255,7 +255,6 @@ def shot3():
     band = _mat("clay band dark", "#4F4A43", rough=0.3)
     for j, z in enumerate((-0.08, -0.19, -0.29)):          # darker wet layers of the old lakebed
         K.cyl("clay band", (0, 0, z), RT + 0.002, 0.025 + 0.01 * j, band, v=28, parent=tube)
-    K.cyl("core cap", (0, 0, 0.0), RT + 0.004, 0.03, _mat("core cap", "#C0392B", rough=0.4), v=28, parent=tube)
     bone = _mat("fish bone", "#F4EEDC", rough=0.45)
     FY = -RT - 0.002
     K.cyl("fish spine", (0, FY, -0.17), 0.006, 0.2, bone, v=6, parent=tube)
