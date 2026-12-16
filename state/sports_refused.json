@@ -603,6 +603,14 @@
   "n": 1,
   "why": "download failed"
  },
+ "https://www.reddit.com/r/nba/comments/1yhqy08/iman_shumpert_says_jalen_brunsons_dad_was": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: The line promises Shumpert's wild claim, but the opening is the host's lead-in, the grab is never shown, and the last 9s is "
+ },
+ "https://www.reddit.com/r/nba/comments/1yhtvcd/highlight_paul_george_wembys_living_rent_free_in": {
+  "n": 1,
+  "why": "showrunner_block: showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quo"
+ },
  "https://www.reddit.com/r/nba/comments/1yhznfu/karlanthony_towns_expression_after_moussa_diabate": {
   "n": 2,
   "why": "too short: the post runs 6.6s (< 15s)"
@@ -620,12 +628,12 @@
   "why": "showrunner_block: showrunner BLOCK: blocked before vision review: max_dup_run 52 frames > 45 (phase-1 ceiling) \u2014 a frozen stretch outside any intentional hold s"
  },
  "https://www.reddit.com/r/nba/comments/1yid3dn/get_to_the_point_max_kellerman_on_leaving_first": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The real Max Kellerman interview is cropped well, but our word captions are stacked over the footage's own burned-in caption"
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yil73n/the_utah_jazz_radio_announcer_david_locke": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The fist-pump call at ~8s is a real moment, but the opening crop cuts the announcer in half, and the last 20s are a flat rep"
+  "n": 2,
+  "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1yiuwax/darius_acuff_walking_through_the_streets_of": {
   "n": 2,
@@ -732,8 +740,8 @@
   "why": "author: no setup or no payoff in the clip"
  },
  "https://www.reddit.com/r/nba/comments/1ym3ckh/nikola_jokic_swings_his_foot_backwards_at_ja": {
-  "n": 1,
-  "why": "showrunner_block: showrunner BLOCK: The kick the line promises is never in frame: Jokic is cut in half at the edge, the clip is someone else's captioned repost,"
+  "n": 2,
+  "why": "showrunner_block: showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of t"
  },
  "https://www.reddit.com/r/nfl/comments/1xsbbcf/highlight_a_frustrated_josh_allen_slams_his": {
   "n": 2,

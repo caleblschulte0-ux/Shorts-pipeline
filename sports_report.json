@@ -1,8 +1,393 @@
 {
  "date": "2026-12-16",
  "format": "sports_moment",
- "want": 3,
- "dry_run": false,
- "slots": [],
- "already_today": 3
+ "want": 2,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Nikola Jokic",
+   "why": "Jokic swings a foot at Ja Morant's groin and the two soon get tangled and ejected.",
+   "post_title": "Nikola Jokic swings his foot backwards at Ja Morant's groin",
+   "upvotes": 9877,
+   "url": "https://streamable.com/eexmjx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym3ckh/nikola_jokic_swings_his_foot_backwards_at_ja",
+   "title": "Nikola Jokic Swings His Foot At Ja Morant's Groin As Scuffle Erupts",
+   "hook": "Jokic's foot catches Morant \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@9.01",
+     "line2@9.05"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      90,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads.",
+    "score": 66
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads."
+  },
+  {
+   "sub": "nba",
+   "who": "Max Kellerman",
+   "why": "Kellerman candidly explains what Stephen A. Smith said that ended their First Take partnership.",
+   "post_title": "[Get to the Point] Max Kellerman on leaving First Take: \u201c[Stephen A Smith] said something that led me to believe that the kind of partner he needed was a partner who would give a certain perspective t",
+   "upvotes": 3144,
+   "url": "https://streamable.com/pmtj8g",
+   "topic": "https://www.reddit.com/r/nba/comments/1yid3dn/get_to_the_point_max_kellerman_on_leaving_first",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Paul George",
+   "why": "Paul George admits Wemby is living rent free in his head and he doesn't know how to attack him.",
+   "post_title": "[Highlight] Paul George: Wemby's living rent free in my head right now. I really need to figure out how to attack him",
+   "upvotes": 1279,
+   "url": "https://streamable.com/sn5doy",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhtvcd/highlight_paul_george_wembys_living_rent_free_in",
+   "title": "Paul George Says Wembanyama Is Living Rent Free In His Head",
+   "hook": "Paul George can't stop thinking about Wemby \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@4.78",
+     "zoom@19.2"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.894,
+      0.821,
+      0.822,
+      0.822,
+      0.817
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Paul George vs Spurs@10.18",
+     "Paul George@24.08"
+    ],
+    "cut_in_s": 5.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: Real, correctly attributed interview with a quote worth sharing, but it opens on a small static TV split-screen with the host's intro, and the 'rent free' moment is buried with no punch-in or reaction beat to make it land."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone.",
+    "score": 70
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone."
+  },
+  {
+   "sub": "nba",
+   "who": "De'Aaron Fox",
+   "why": "Fox jokes that a watch and a truck were basically free once Stephon Castle told him a win would cover them.",
+   "post_title": "[Highlight] De\u2019Aaron Fox on his motivation to win the NBA cup: I bought a watch, and then I got a truck, and then Stephon Castle told me that if we win, it\u2019s basically like it was free. That\u2019s Stephon",
+   "upvotes": 4911,
+   "url": "https://streamable.com/l6k7x4",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhs9ed/highlight_deaaron_fox_on_his_motivation_to_win",
+   "title": "De'Aaron Fox Calls It Stephon Castle Math After Buying A Watch And A Truck",
+   "hook": "Fox bought a watch, then a truck \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@5.94",
+     "whoa@8.88",
+     "line2@4.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.458,
+      0.511,
+      0.766,
+      0.703,
+      0.766
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "too short: the cut runs 14.4s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "David Locke",
+   "why": "The Jazz radio call of the game-winner plays beside a clearly devastated Lakers fan in the background.",
+   "post_title": "The Utah Jazz radio announcer David Locke, reacting to the game-winner by Keyonte George against the Lakers last night. A Lakers fan in the background, wearing black clothes, is utterly upset",
+   "upvotes": 1603,
+   "url": "https://streamable.com/42slko",
+   "topic": "https://www.reddit.com/r/nba/comments/1yil73n/the_utah_jazz_radio_announcer_david_locke",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "VJ Edgecombe",
+   "why": "A rookie tackles Jaylen Brown in practice and everyone reacts.",
+   "post_title": "VJ Edgecombe tackles Jaylen Brown in practise",
+   "upvotes": 1327,
+   "url": "https://streamable.com/pgaeor",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhpvr4/vj_edgecombe_tackles_jaylen_brown_in_practise",
+   "title": "VJ Edgecombe Tackles Jaylen Brown In Practice And Keeps Apologizing",
+   "hook": "VJ Edgecombe tackles Jaylen Brown \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@7.97",
+     "zoom@16.35"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "06_vj-edgecombe.mp4"
+  },
+  {
+   "sub": "nba",
+   "who": "Iman Shumpert",
+   "why": "Shumpert says Jalen Brunson's dad taught players to pierce Spurs players' skin through their jerseys.",
+   "post_title": "Iman Shumpert says Jalen Brunson's dad was teaching his son and their players to grab and pierce Spurs players' skin through their jerseys as defense.",
+   "upvotes": 783,
+   "url": "https://streamable.com/j9osmz",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhqy08/iman_shumpert_says_jalen_brunsons_dad_was",
+   "title": "Iman Shumpert Says Jalen Brunson's Dad Taught Them To Pierce Skin Through Jerseys",
+   "hook": "Shumpert says Brunson's dad taught this \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@7.32",
+     "zoom@12.88"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.53,
+       "reason": "the framer: Shaq (glasses, black shirt), the speaker, with his whole face in columns 6-8. The host's face at column 1-2 is too far away to fit in the same crop.",
+       "crop": [
+        332,
+        590,
+        622,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.53,
+       "t1": 14.32,
+       "reason": "the framer: Iman Shumpert in a white tee, talking, with his face at columns 5-6 and his gesturing hands at column 6.",
+       "crop": [
+        332,
+        590,
+        412,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.32,
+       "t1": 19.93,
+       "reason": "the framer: Wide shot of all three people: the host at columns 1-2, Shaq at 4-5 and Shumpert at 8-9. They are too far apart for a tall crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        640,
+        590,
+        410,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": [
+      [
+       0.0,
+       0.529
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Jalen Brunson@2.9"
+    ],
+    "cut_in_s": 3.82,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Shumpert's wild claim, but the opening is the host's lead-in, the grab is never shown, and the last 9s is a tiny letterboxed wide shot.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Shumpert's wild claim, but the opening is the host's lead-in, the grab is never shown, and the last 9s is a tiny letterboxed wide shot."
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Young admits he sometimes watches Chuba Hubbard run mid-play and tells the room not to tell his QB coach.",
+   "post_title": "[Highlight] Bryce Young speaks glowingly about taking opportunities to watch Chuba Hubbard run the ball during plays: \"You know, honestly, I do sometimes. Don't tell my QB coach about that.\"",
+   "upvotes": 787,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about",
+   "title": "Bryce Young Admits He Watches Chuba Hubbard Run Instead Of Handing Off",
+   "hook": "Bryce Young's secret about Chuba \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@8.51",
+     "zoom@22.61"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 26.77,
+       "reason": "the framer: Bryce Young at the podium: his face spans columns 4-5, and the shoulders and mics sit around them. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        608,
+        1080,
+        644,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.082,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": [
+      [
+       0.054,
+       0.561
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Chuba Hubbard@5.75"
+    ],
+    "cut_in_s": 2.16,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "08_bryce-young.mp4"
+  }
+ ],
+ "already_today": 3,
+ "pool": 239,
+ "already_posted": 7,
+ "refused_before": 16,
+ "shipped": 2
 }
