@@ -366,6 +366,12 @@ class OurWordsAreNeverOverTheStreamsOwn(unittest.TestCase):
         self.assertIn('plan.get("own_captions")', src)
         self.assertIn("own_captions", inspect.getsource(he.make))
 
+    def test_on_one_picture_our_line_leaves_the_streams_captions(self):
+        import inspect
+        src = inspect.getsource(he.make)
+        self.assertIn('plan["line_y"] = LINE_TOP_Y', src)
+        self.assertLess(he.LINE_TOP_Y, he.H / 3)
+
 
 class TheLineSaysTheNamePeopleType(unittest.TestCase):
     def test_the_brain_is_given_the_name_not_the_handle(self):
