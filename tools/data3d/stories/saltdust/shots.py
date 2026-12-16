@@ -293,7 +293,7 @@ def shot2():
     mountains("wasatch ridge", 170.0, 240.0, h=48.0, seed=5)
     wat = FX.water(area=(-200, 200, 0, 220), z=-0.02, col="#3E6E78", wave=0.25, name="great salt lake")
     lake = wat["water"] if isinstance(wat, dict) else wat
-    _keyloc(s, lake, [(0.0, (0, 9.0, 0.03)), (0.15, (0, 9.0, 0.03)), (0.85, (0, 70.0, 0.03)), (1.0, (0, 72.0, 0.03))])
+    _keyloc(s, lake, [(0.0, (0, 2.5, 0.03)), (0.15, (0, 2.5, 0.03)), (0.85, (0, 70.0, 0.03)), (1.0, (0, 72.0, 0.03))])
     caused(s, lake)
     # the marina pier: planks on pilings running from behind him out toward where the water was
     pm = FX.ph_mat("weathered_planks", scale=1.4, tint="#9C8A72", name="pier planks", bump=1.0)
@@ -309,7 +309,7 @@ def shot2():
     K.cyl("water gauge post", (gp.x, gp.y, GH / 2), 0.09, GH, _mat("gauge post wood", "#6A5440", rough=0.8), v=16)
     for k in range(12):
         K.cyl("water gauge band", (gp.x, gp.y, 0.15 + 0.3 * k), 0.093, 0.04, _mat("gauge band white" if k % 2 else "gauge band red", "#E8E4DA" if k % 2 else "#B8261C", rough=0.5), v=16)
-    K.cyl("old water line", (gp.x, gp.y, GH - 0.35), 0.095, 0.5, _mat("old waterline algae", "#3E5A3A", rough=0.7), v=16)
+    K.cyl("old water line", (gp.x, gp.y, GH - 0.3), 0.11, 0.45, _mat("old waterline salt ring", "#F2EFE6", rough=0.9), v=16)
     for dx in (0.25, 1.55):
         for k in range(10):
             K.cyl("piling bathtub ring", (dx, 1.2 + 1.6 * k - 0.6, 0.66), 0.088, 0.04, _mat("piling ring white", "#D8D4C8", rough=0.6), v=12)
@@ -343,7 +343,7 @@ def shot3():
     to the right; he looks at the mud, at the dust going, at us."""
     s = D.Shot(globals(), "dry_marina_crust_storm")
     s.sky("evening", sun_az=-30, strength=1.0)
-    s.hero(u=0.32, height=0.46, face_v=0.3, cam_h=0.9, yaw=16)
+    s.hero(u=0.3, height=0.43, face_v=0.52, cam_h=0.9, yaw=16)
     pave("lakebed crust", (-40, 40, -6, 60), "snow_02", tint=CRUST, scale=1.6, bump=1.0, zfn=lambda x, y: 0.03 * FX.fbm(x * 0.6, y * 0.6, seed=4))
     mountains("wasatch ridge", 60.0, 120.0, h=26.0, seed=7)
     s.grove(["searsia_lucida", "wild_rooibos_bush"], 10, u=(-0.3, 1.3), depth=(3.0, 30.0), scale=(0.5, 0.9), clear=1.5, seed=8, name="dead brush")
@@ -373,6 +373,8 @@ def shot3():
     tm = hand_tool(s, "rock hammer", [(0.0, s.hand_point("R", (0.5, 0.85, -0.42), 0.0)), (0.18, hits[0] + Vector((0, 0, 0.16))), (0.24, hits[0]),
                                        (0.3, hits[1] + Vector((0, 0, 0.16))), (0.36, hits[1]), (0.42, hits[2] + Vector((0, 0, 0.16))), (0.48, hits[2]),
                                        (0.54, hits[2] + Vector((0, 0, 0.16))), (1.0, hits[2] + Vector((0, 0, 0.16)))], length=L, head=(0.12, 0.04, 0.04))
+    _keyrot(s, tm, [(0.0, (0, 0, 0)), (0.12, (0, 0, 0)), (0.18, (-55, 0, 0)), (0.24, (0, 0, 0)), (0.3, (-55, 0, 0)), (0.36, (0, 0, 0)),
+                    (0.42, (-55, 0, 0)), (0.48, (0, 0, 0)), (0.56, (-30, 0, 0)), (1.0, (-30, 0, 0))])     # each blow is a swing: wound back, then down on the crust
     for k, t in enumerate((0.24, 0.36, 0.48)):
         s.dust(Vector((c.x, c.y, 0.03)), t, w=0.35, h=0.2, dur=0.8, col=(0.9, 0.88, 0.84), dens=1.4, seed=1.0 + k)
     # the wind takes it: flakes of crust and the dark dust under them go streaming off to the right
@@ -419,7 +421,7 @@ def shot4():
     K.box("canal floor", (0.0, 7.0, -0.55), (80.0, 2.2, 0.1), cc, bev=0.0)
     for y in (5.85, 8.15):
         K.box("canal wall", (0.0, y, -0.25), (80.0, 0.12, 0.7), cc, bev=0.01)
-    river = FX.water(area=(-40, 40, 5.95, 8.05), z=-0.12, col="#3D6A6E", wave=0.4, drift=(0.8, 0.0), name="canal river")
+    river = FX.water(area=(-40, 40, 5.95, 8.05), z=-0.04, col="#3A7FA0", wave=0.4, drift=(0.8, 0.0), name="canal river")
     # the branch to the lake: a channel running off to the white bed, its water draining away
     K.box("lake channel floor", (5.0, 12.0, -0.5), (2.0, 8.0, 0.1), cc, bev=0.0)
     lw = FX.water(area=(4.0, 6.0, 8.2, 16.0), z=-0.2, col="#3D6A6E", wave=0.3, name="lake channel water")
