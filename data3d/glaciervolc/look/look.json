@@ -3,192 +3,183 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands at the bottom left holding a yellow-handled stick. Behind him a big smooth white mound slowly sinks into a grey cone with a faint glow in the haze, beside a brown hill, a green tent and a small red flag.",
+   "sees": "Data stands in the snow in front of a big white snow pile. The pile shrinks away to show a dark gravel cone that starts glowing and sends up a column of black smoke.",
    "props": [
     {
      "name": "melting glacier",
      "visible": true,
-     "reads_as": "shiny white blob or snow pile",
+     "reads_as": "white snow pile / sugar mound",
      "size_reads": true
     },
     {
      "name": "volcano buried underneath",
      "visible": true,
-     "reads_as": "small grey rock heap with a hazy sun behind it",
-     "size_reads": null
-    },
-    {
-     "name": "volcano waking up (glow, smoke, eruption)",
-     "visible": false,
-     "reads_as": "soft orange haze that looks like the sun",
+     "reads_as": "dark gravel heap with a glow on top (only in stills 3-4)",
      "size_reads": null
     }
    ],
-   "he_does": "stands with his back to the event holding a yellow-topped pole that does nothing",
+   "he_does": "stands at the bottom left holding a yellow-topped pole and reacts",
    "problems": [
-    "The glacier is a smooth, featureless white lump with no crevasses, blue ice or layers, so it reads as a snow pile.",
-    "The volcano never wakes: the only sign is a hazy orange glow that reads as the sun. There is no lava, no ash plume and no crack.",
-    "The melt happens as a slow sink-and-swap and nothing drips, runs or pools, so it does not read as ice melting.",
+    "Still 1 is a white snow pile against blue sky, and nothing in it would stop a scrolling thumb in one second.",
+    "The glacier reads as a smooth snow pile with no ice texture, no blue crevasses and no meltwater.",
+    "The melting happens between stills with no visible dripping, slumping or water running off, so the mound just shrinks.",
+    "The volcano only shows up in stills 3-4, and at that size it reads as a gravel heap more than a volcano.",
     "Data holds a pole that does nothing while the event happens behind him without him.",
-    "The top half of the frame is empty sky, and the event is a small grey heap in the middle distance.",
-    "This would not stop a scrolling thumb in one second: nothing alarming happens in still 1 or still 2.",
-    "volcano waking up (glow, smoke, eruption): not visible"
+    "The top half of the frame is empty sky."
    ],
-   "fix": "Frame tight and low. A craggy blue-white glacier with visible crevasses fills the top two-thirds (kept below the 28% line). Data is at bottom left with a hand on the ice. In stills 1\u20132 meltwater streams off its face and the glacier visibly shrinks. By still 3 a red crack splits the ice, and in still 4 a cone pokes through with a bright orange lava spurt and a dark ash plume. Data jumps back with his mouth open. Drop the pole.",
+   "fix": "Open on a tight shot of a blue, cracked glacier that fills the bottom 60% of the frame, with lava glowing red through the cracks and steam hissing out in still 1. Over stills 2-4 the ice slumps and pours meltwater down the sides while a cone pushes up and bursts out with a fireball. Put Data beside it, low in frame below the 28% line, jumping back as the ice under his boots cracks. Drop the pole.",
    "line": "Melting glaciers could wake up the volcanoes buried underneath them."
   },
   {
    "shot": 2,
-   "sees": "Data stands at a towering dark rock wall with tan stripes and taps it with a small wooden-handled hammer while a chunk comes loose.",
+   "sees": "Data holds a small hammer against a dark gravel wall striped with thin tan bands. A grey chip comes loose, and a sign at the right edge is cut off after 'ICE A'.",
    "props": [
     {
      "name": "layers of old lava",
      "visible": true,
-     "reads_as": "grey gravel wall with brown stripes",
+     "reads_as": "grey gravel wall with brown stripes, like a road cut or a cliff",
      "size_reads": null
     },
     {
-     "name": "chipping tool (hammer/pick)",
+     "name": "hammer chipping",
      "visible": true,
-     "reads_as": "small hammer, head hidden against dark rock",
+     "reads_as": "small orange-and-yellow hammer",
      "size_reads": null
     },
     {
-     "name": "eruptions nearly stopped during the ice age (the finding)",
+     "name": "eruptions nearly stopped during the ice age (gap in layers)",
      "visible": false,
-     "reads_as": "nothing shows it",
+     "reads_as": "nothing, because every band looks the same",
      "size_reads": false
     },
     {
-     "name": "2025 / Chile",
-     "visible": false,
-     "reads_as": "nothing shows it",
+     "name": "ICE AGE label",
+     "visible": true,
+     "reads_as": "sign cut off at 'ICE A' / 'IC'",
      "size_reads": null
     }
    ],
-   "he_does": "holds a hammer against the rock wall; a grey chunk seems to pop out beside it",
+   "he_does": "taps the wall with the hammer, which touches the rock in some stills",
    "problems": [
-    "The hammer head is dark grey on dark grey rock and barely reads. Its contact with the rock as the chunk breaks off is not clear in any still.",
-    "The layers look like gravel and sandstone, not lava: no black glassy flow tops, no red or orange cooled-lava texture.",
-    "The actual finding, eruptions nearly stopping during the ice age, is never shown. Nothing marks thick lava layers before and after against thin or missing layers in an ice-age band.",
-    "No comparison is visible. The line implies many eruptions, then almost none, then many, but every stripe looks the same.",
-    "Nothing changes across the four stills except Data's eye angle, so the shot is static.",
-    "Nothing signals 2025 or Chile.",
-    "eruptions nearly stopped during the ice age (the finding): not visible",
-    "eruptions nearly stopped during the ice age (the finding): its size does not read",
-    "2025 / Chile: not visible"
+    "The 'ICE AGE' sign is cut off by the right edge of the frame in every still.",
+    "The finding that eruptions nearly stopped is never shown: no band is missing or thinned out, so the layers all look the same.",
+    "The layers read as gravel and dirt, not as lava (no black glassy basalt, no red baked layers).",
+    "The chip breaking off is a tiny grey flake that is hard to see.",
+    "Data's huge head covers the left third of the wall.",
+    "Nothing places this in Chile in 2025.",
+    "All four stills are almost identical, so nothing happens.",
+    "eruptions nearly stopped during the ice age (gap in layers): not visible",
+    "eruptions nearly stopped during the ice age (gap in layers): its size does not read"
    ],
-   "fix": "Pull back so the wall is a clear cross-section. Make thick black-and-red lava bands at the bottom and top, and a wide pale blue ice-age band in the middle with only one hairline of lava, labelled 'ICE AGE' in big white-on-dark text clear of Data's body. Give Data a bright orange rock pick. In still 1 the pick strikes a black lava band with sparks and flying chips. In still 2 a slab falls away. By still 3 he points from the fat lava bands to the empty ice-age band, and in still 4 a small 'Chile 2025' flag is pinned beside it.",
+   "fix": "Turn this into a side-on cliff of thick black lava bands that are close together at the bottom and top, with one wide pale band of ice-age sediment in the middle that has almost no lava. Label it 'ICE AGE: QUIET' in high-contrast text, fully inside the frame. Put Data on the right of the cliff, swinging a big rock hammer: still 2 shows the hammer on the rock, still 3 shows a chunk breaking out, and in still 4 he holds the chunk up next to the gap. Add a small Chile flag and a '2025' tag on his sample bag.",
    "line": "In 2025, scientists in Chile chipped through layers of old lava and found eruptions nearly stopped during the ice age."
   },
   {
    "shot": 3,
-   "sees": "A cutaway shows Data on a white slab beside a white cube, above dark ground with a glowing orange blob of magma. A thin magma pipe sinks down and vanishes while Data smiles.",
+   "sees": "Data stands on a white slab with his hand on an ice cube. In a cut-away below, a glowing orange chamber's pipe shrinks down over time.",
    "props": [
     {
      "name": "thick glaciers",
      "visible": true,
-     "reads_as": "flat white tabletop slab plus a white sugar cube",
+     "reads_as": "white tabletop slab and a small ice cube",
      "size_reads": false
     },
     {
      "name": "volcanoes",
      "visible": false,
-     "reads_as": "no cone at all, just an orange ball underground",
+     "reads_as": "no volcano shape, only an orange blob underground",
      "size_reads": null
     },
     {
-     "name": "magma",
+     "name": "magma pressed down",
      "visible": true,
-     "reads_as": "glowing orange balloon or egg",
-     "size_reads": null
+     "reads_as": "glowing orange egg with a pipe that shrinks",
+     "size_reads": true
     },
     {
-     "name": "weight pressing down like a lid",
-     "visible": true,
-     "reads_as": "the magma pipe shrinks downward, but no force or weight is shown",
-     "size_reads": false
+     "name": "lid / weight",
+     "visible": false,
+     "reads_as": "nothing pressing on anything",
+     "size_reads": null
     }
    ],
-   "he_does": "rests a hand on the white cube and smiles",
+   "he_does": "rests a hand on an ice cube and smiles",
    "problems": [
-    "There is no volcano. The ice sits on flat ground, so 'sat on top of the volcanoes' is not shown.",
-    "The white cube is a smooth, featureless lump that reads as a sugar cube or box, not ice, and its role is unclear.",
-    "The glacier reads as a table slab, and its thickness and weight are not felt: no heaviness, no squash, no downward arrows.",
-    "The lid idea is not visible. Nothing presses on a vent, and the magma pipe just retracts on its own.",
-    "Data only leans on a cube while the event happens below him without him.",
-    "The magma blob is cropped by the bottom frame edge in stills 3\u20134.",
-    "The top third is empty grey sky.",
+    "The 'thick glacier' reads as a small ice cube on a white table, and the slab does not read as ice.",
+    "There is no volcano, only a magma blob with no cone or crater above it.",
+    "The weight pressing down is never shown: the cube does not move or push, and the slab does not bend, so the 'lid' idea does not come across.",
+    "Data only stands beside it and pats a cube.",
+    "The pipe shrinking is the only change, and it is small.",
+    "The magma chamber reads as an orange egg or brain more than as magma.",
     "thick glaciers: its size does not read",
     "volcanoes: not visible",
-    "weight pressing down like a lid: its size does not read"
+    "lid / weight: not visible"
    ],
-   "fix": "Make a cutaway of a volcano cone with a thick, craggy blue glacier sitting in its crater like a lid, and the magma chamber fully in frame mid-height. Data stands on top of the glacier and stomps (or drops a giant '1,000,000 TONS' weight block). With each stomp the ice visibly squashes down and the glowing magma column is pushed back down the pipe. A big lid-shaped crack outline and down arrows sell 'lid'.",
+   "fix": "Show a cross-section with a volcano cone buried under a towering blue glacier that is at least twice the height of the cone. Data stacks ice blocks on top, and with each block the cone squashes down a little and the glowing magma column visibly drops. Add a big downward arrow labelled 'WEIGHT'. Or have Data press a giant pot lid onto a bubbling pot of lava labelled 'MAGMA' while ice blocks pile onto the lid.",
    "line": "Thick glaciers sat on top of the volcanoes, and their weight pressed the magma down like a lid."
   },
   {
    "shot": 4,
-   "sees": "On brown desert ground, Data pokes a stick at a large white faceted boulder sitting on a lava bed. The boulder lifts away, then a glowing lava mound erupts a huge white plume with orange flecks while Data gapes.",
+   "sees": "Data holds a stick next to a crumpled white sheet lying on a glowing rock. The sheet slides off and a lava mound blasts a white plume and orange sparks into the sky.",
    "props": [
     {
-     "name": "ice (lid) melting",
+     "name": "ice (melting lid)",
      "visible": true,
-     "reads_as": "white crumpled paper or a white rock",
+     "reads_as": "crumpled white paper or tarp",
      "size_reads": null
     },
     {
-     "name": "the lid coming off",
+     "name": "lid coming off",
      "visible": true,
-     "reads_as": "white rock tilting aside",
+     "reads_as": "white sheet slides off to the right",
      "size_reads": null
     },
     {
      "name": "magma blasting out",
      "visible": true,
-     "reads_as": "white smoke column with orange sparks",
+     "reads_as": "glowing cracked lava mound with a white steam column",
      "size_reads": null
     },
     {
      "name": "harder than before (comparison)",
      "visible": false,
-     "reads_as": "nothing to compare to",
+     "reads_as": "nothing to compare against",
      "size_reads": false
     }
    ],
-   "he_does": "pries at the white lump with a thin stick, then stares open-mouthed",
+   "he_does": "holds a stick near the rock and gasps",
    "problems": [
-    "The ice reads as a crumpled white paper bag or a white low-poly rock. It has no ice surface, translucency or meltwater.",
-    "The ice does not melt. It lifts or tilts off whole, so 'when the ice melted' is not shown.",
-    "Data pries with a stick, which suggests he caused it, and the stick has no clear contact as the lid comes off.",
-    "'Harder than before' has no comparison: no earlier small eruption beside this big one.",
-    "The eruption is mostly a white glow that reads as steam rather than magma, and it is cropped at the top and right edges.",
-    "The setting has switched to a brown desert with a white wall, so it no longer connects to the glacier world.",
+    "The ice reads as crumpled paper or a white tarp, not ice, and it never melts: it slides away.",
+    "'Harder than before' is a comparison with nothing shown next to it, so there is no smaller 'before' eruption.",
+    "Data holds a stick that does nothing; it never clearly pries the lid.",
+    "The plume is white steam, not magma blasting, and it is washed out against the sky.",
+    "The glacier wall in the background is a flat white strip with no texture.",
     "harder than before (comparison): not visible",
     "harder than before (comparison): its size does not read"
    ],
-   "fix": "Keep the same cutaway volcano as shot 3. In still 1 the blue glacier lid drips and shrinks with puddles running off. In still 2 it cracks and slides off the crater. In stills 3\u20134 a fat red-orange lava fountain with black ash shoots up, framed fully. A ghosted small 'BEFORE' puff sits on the left beside a giant 'AFTER' fountain, each labelled. Data dives sideways with his coat flapping.",
+   "fix": "Use a split screen: on the left, a small 'BEFORE' puff from a cone; on the right, the same cone with the blue ice cap melting into puddles over stills 1-2, then in stills 3-4 a huge red lava fountain three times taller. Label both sides. Data dives behind a rock as lava bombs land near him, instead of holding a stick.",
    "line": "When the ice melted, the lid came off, and the magma blasted out harder than before."
   },
   {
    "shot": 5,
-   "sees": "Penguins mill around a snow mound with a small wooden cabin on top. Glowing lava cracks and steam vents open in the snow nearby while Data, small in the foreground, holds a yellow stick.",
+   "sees": "Penguins and Data stand near an orange research hut on stilts. Glowing rubble and steam swamp the hut as the penguins waddle away and Data stays on the left holding a pole.",
    "props": [
     {
-     "name": "thinning ice",
-     "visible": true,
-     "reads_as": "smooth snow mound that does not change size",
+     "name": "thinning ice over volcano",
+     "visible": false,
+     "reads_as": "flat snow ground and a dark hill",
      "size_reads": false
     },
     {
      "name": "volcano buried in Antarctica",
      "visible": true,
-     "reads_as": "dark rock hill behind the mound",
+     "reads_as": "dark hill behind the hut",
      "size_reads": null
     },
     {
      "name": "research station",
      "visible": true,
-     "reads_as": "small wooden shed or cabin",
+     "reads_as": "orange box on legs",
      "size_reads": null
     },
     {
@@ -198,26 +189,26 @@
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, holding a yellow pole that does nothing",
+   "he_does": "stands far to the left holding a pole with a pink light and reacts",
    "problems": [
-    "The ice is not seen thinning: the mound stays the same size across all four stills.",
-    "The research station reads as an old wooden cabin, not a modern research station (no red or orange module, antennas or flag).",
-    "The lava cracks appear beside the mound, not under the station, so the danger to the station is not shown.",
-    "Data is tiny and holds a useless pole while the event happens without him.",
-    "Half the frame is empty sky and flat snow.",
-    "The penguins disappear between stills 2 and 4.",
-    "The ending does not show the answer: the station never gets threatened, so the question has no visual payoff.",
-    "thinning ice: its size does not read"
+    "The ice thinning is never shown: there is no ice sheet getting thinner over a volcano.",
+    "The volcano is not under the station; it is a distant dark hill and does not read as being buried under ice.",
+    "Data stands far from the event with a pole that does nothing.",
+    "The top half and more of every still is sky, and the hut is small and off to the right.",
+    "The answer (the station gets swamped) reads as small bits of rubble and steam, not an alarming eruption.",
+    "The pole with a pink ball can read as a lollipop or a silly object.",
+    "thinning ice over volcano: not visible",
+    "thinning ice over volcano: its size does not read"
    ],
-   "fix": "Frame a bright orange modern research station (stilts, satellite dish, flag) sitting on a thick blue ice sheet over a visible cutaway volcano. In stills 1\u20133 the ice visibly shrinks under it with a depth gauge dropping, glowing cracks spread directly under the stilts and steam hisses up. In still 4 a stilt tilts. Data in the midground grabs a penguin and backs away, looking at the camera with a 'would you?' shrug.",
+   "fix": "Use a cross-section: the orange station sits on a thin ice sheet that shrinks over the four stills, with a glowing volcano directly below it rising toward the surface. In the last still the ice cracks under the station's legs and lava glows through. Put Data at the station door with a suitcase, looking down at the camera as the question lands, with the station big in the lower half of the frame. Have the penguins flee at the moment of the crack.",
    "line": "Now the ice is thinning over volcanoes buried in Antarctica. Would you keep a research station parked on top of one?"
   }
  ],
  "unjudged": [],
- "worst": 3,
+ "worst": 2,
  "repeats": [
   {
-   "what": "Ice disappears to reveal a glowing or smoking volcano underneath (the same reveal of ice giving way to volcano)",
+   "what": "A mound with white smoke or steam erupting behind Data while he watches",
    "shots": [
     1,
     4,
@@ -225,7 +216,7 @@
    ]
   },
   {
-   "what": "Data stands beside the event holding a useless pole or stick",
+   "what": "Data holding a pole or stick that does nothing",
    "shots": [
     1,
     4,
@@ -233,9 +224,10 @@
    ]
   },
   {
-   "what": "Snowy plain with a white mound and a rock hill behind; shots 1 and 5 are hard to tell apart at a glance",
+   "what": "A wide snowy landscape with half the frame empty blue sky and clouds",
    "shots": [
     1,
+    4,
     5
    ]
   }
@@ -243,21 +235,18 @@
  "dull": [
   {
    "shot": 2,
-   "why": "Data holds a hammer against a wall and nothing visibly breaks or changes; no finding is shown."
+   "sees_nothing": true,
+   "why": "The four stills are almost identical: Data taps a striped wall and no layer, gap or discovery is revealed."
   },
   {
    "shot": 3,
-   "why": "Data smiles beside a white cube while a small orange pipe quietly retracts; nothing alarming happens."
-  },
-  {
-   "shot": 1,
-   "why": "A white mound slowly fades into a grey heap with a sun-like glow; nothing erupts, so there is no hook."
+   "why": "Data pats an ice cube while a small pipe shrinks underground, so nothing is pressed, crushed or pushed."
   }
  ],
- "repeat_fix": "Shot 1 should be the hook, a sudden lava crack splitting a glacier, with no gradual mound-to-heap swap. Shot 4 should be the cutaway lid melting and a lava fountain, the only big eruption. Shot 5 should not repeat the melt-and-reveal. Instead, show a research station on stilts while a gauge shows the ice thickness dropping and cracks glow directly under the station, and end on the stilt tilting. Give Data a different physical act in each shot (touching the ice, swinging a pick, stomping on the lid, diving away, grabbing a penguin) instead of holding a pole.",
- "one_line": "The story is right but the pictures don't carry it: ice reads as white blobs and paper, the volcano never truly wakes in the hook, shots 2\u20133 show neither the finding nor the lid, and the same melt-reveal plus pole-holding Data repeats in shots 1, 4 and 5.",
- "shots_hash": "ebd47fba930d3ce2",
- "round": 2,
- "rev": "2",
- "sha": "a17021af0f996b9263c9bd3d3c967daa8aca4ace"
+ "repeat_fix": "Shot 1: make the hook a close shot of a glacier cracking with red glowing through, with no full eruption yet, and save the big blast for shot 4. Shot 4: keep the one big lava fountain, shown as a before/after side by side. Shot 5: instead of another eruption, show a cross-section of the ice thinning under the station's legs until it cracks and lava glows through, with Data packing to leave. Drop the pole in shots 1 and 5 and give Data a real action (jumping back, prying, fleeing).",
+ "one_line": "The eruption shows up three times while the key ideas (the missing lava layers, the ice weight acting as a lid, 'harder than before', the thinning ice under the station) are never drawn. Data mostly holds a useless pole beside the action.",
+ "shots_hash": "97a2071ecdcb99c3",
+ "round": 3,
+ "rev": "3",
+ "sha": "80ed73a972d2ca0928854862256c2f798eb60b0a"
 }
