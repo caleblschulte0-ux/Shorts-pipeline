@@ -76,6 +76,8 @@ def parse(raw, clip_dur: float = 0.0) -> list[dict]:
                            if r.get("team") else {}),
                         **({"sport": _text(r.get("sport"), 40)}
                            if r.get("sport") else {}),
+                        **({"one": True} if r.get("one") is True
+                           and r.get("game") is not False else {}),
                         **({"filler": True} if r.get("filler") else {})})
     return out
 
@@ -313,6 +315,18 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
                                     avoid=avoid())
             if hit and not verify(hit, it, work, title):
                 hit = None
+        if not hit and it.get("one"):
+            # ONE PLAY IS THAT PLAY OR NOTHING (the judge, 2026-12-16,
+            # four renders of D.J. Moore explaining why he stayed down
+            # short of the end zone, each with another game cut in: "the
+            # cut never shows the play he is explaining", "an unrelated
+            # Bears/Browns clip", "a watermarked college stock photo",
+            # "years-old Panthers footage from an unrelated game"). The
+            # interview alone was "clear and well framed".
+            print(f"[cut-in] {it['who']!r} @{it['at']}: that one play "
+                  "was not found, and another play is not it — not cut "
+                  "in", flush=True)
+            continue
         if not hit and it.get("game") is not False:
             # any play of theirs is enough — only for a PLAY: a show, a
             # stream or a fan they talk about is that thing or nothing,
@@ -369,7 +383,9 @@ def ready(items: list[dict], work: Path, title: str = "") -> list[dict]:
 #: neighborhood"). The finder's judge is asked for it in these words.
 TODAY = ("as it looks today: a colour photograph of that very thing, NOT "
          "an old archival, black-and-white or historical picture, and NOT "
-         "a generic stock picture standing in for it")
+         "a generic stock picture standing in for it, NOT a picture with a "
+         "watermark across it, and NOT of them at another level or on a "
+         "team they no longer play for")
 
 
 def push_in(secs: float, w: int, h: int) -> str:

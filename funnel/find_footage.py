@@ -372,7 +372,8 @@ def play_look(who: str, team: str = "", sport: str = "") -> str:
             f"jersey, team colours or the broadcast's scoreboard must show "
             f"it is them. NOT a different sport, NOT other teams, NOT a "
             f"different level (college or high school for a pro, or the "
-            f"other way round), NOT a video game")
+            f"other way round), NOT a video game, and NOT them in the "
+            f"uniform of a team they no longer play for")
 
 
 #: Words in a reel's title that say it is another level or not real, when
