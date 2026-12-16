@@ -2145,6 +2145,13 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # NO CAPTIONS OVER CAPTIONS (operator, 2026-10-09): a stream that
         # already shows what is said gets no second copy on top of it
         own_subs = own_captions(cut, words) if auto else False
+        # A GRAPHIC WHERE OUR WORDS GO IS NOT THEIR CAPTIONS (2026-12-16:
+        # five real press conferences in one run, a name bar or a sponsor
+        # wall behind each, were refused for good as "someone else's
+        # edit" with no caption on any of them). `band_taken` only takes
+        # our word captions off; `own_subs` stays what was read: the
+        # footage shows the words while they are said.
+        band_taken = False
         if direct and str(direct.get("speech") or "") == "off":
             # a repair: the judge saw our word captions on the footage's
             # own (2026-11-14 audit: Kerr, Jameis, Lewandowski, Shough all
@@ -2336,7 +2343,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                     # the footage's own graphics sit where the words pop:
                     # rewrite the captions file with no words in it
                     build_ass([], credit, dur, tmp / "caps.ass")
-                    own_subs = True
+                    band_taken = True
                     print("[edit] the footage has its own text or "
                           "graphics where the words go, or captions "
                           "itself — no speech captions", flush=True)
@@ -2413,7 +2420,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 print(f"::warning::[edit] line room failed "
                       f"({type(e).__name__}) — the line steps off",
                       flush=True)
-        if cuts and _spoken and not own_subs:
+        if cuts and _spoken and not (own_subs or band_taken):
             # NOTHING OF OURS ON THE CUT-IN (2026-12-04: the judge held
             # Baker Mayfield, Joey McGuire and Herbstreit for "our line is
             # printed over the TV scorebug during the game b-roll"). A
@@ -2432,6 +2439,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         print(f"[edit] moves: {', '.join(ledger_ae['moves']) or 'none'}",
               flush=True)
         ledger_ae["own_captions"] = own_subs
+        ledger_ae["band_taken"] = band_taken
         take_ass = None
         if tk:
             # THE VOICE IS PAID FOR HERE, LAST: the footage has been read
@@ -2457,7 +2465,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 print(f"[take] the cut ends {_back:.1f}s sooner: the "
                       "closing line did not need them", flush=True)
             if not (tk and tk["lines"]) and words is not _take_words \
-                    and not own_subs:
+                    and not (own_subs or band_taken):
                 # no voice came up over the cut after all: the clip's own
                 # words go back where they stepped off for it
                 words = _take_words
@@ -2469,7 +2477,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # when the footage carries its own words there
                 take_ass = take_mod.build_ass(
                     tk, tmp / "take.ass",
-                    y=take_mod.ALT_Y if own_subs else None)
+                    y=take_mod.ALT_Y if (own_subs or band_taken) else None)
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::[edit] the take's captions failed "
                       f"({type(e).__name__}) — no take", flush=True)
@@ -2647,7 +2655,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 _take_tail, _take_why = take_mod.tail(
                     out_path, _laid, tmp / "take_tail", w=CANVAS_W,
                     h=CANVAS_H, used=cuts, title=hook,
-                    y=take_mod.ALT_Y if own_subs else None, source=_own)
+                    y=take_mod.ALT_Y if (own_subs or band_taken) else None,
+                    source=_own)
             if _take_tail:
                 dur += _take_tail["duck"][1] - _take_tail["duck"][0]
             else:
