@@ -98,7 +98,9 @@ def device_flow(client):
 
 
 def _wait_for_device(requests, Credentials, client, d, note):
-    end = time.time() + min(WAIT_S, int(d.get("expires_in", WAIT_S)))
+    # On the phone the code has to travel to him first: give it most of the code's own life.
+    wait = 1500 if MODE == "phone" else WAIT_S
+    end = time.time() + min(wait, int(d.get("expires_in", wait)))
     while time.time() < end:
         time.sleep(int(d.get("interval", 5)))
         t = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
