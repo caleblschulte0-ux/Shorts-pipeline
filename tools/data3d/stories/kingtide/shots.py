@@ -328,7 +328,7 @@ def shot4():
     for j in range(3):
         K.box(f"pile cap {j}", (0.0, 0.5 + j * 2.6, 3.08), (30.0, 0.3, 0.2), concrete(), bev=0.02)
     w = sea((-40, 40, -8, 60), 0.15, name="pile sea", wave=0.5)
-    rq = fr + bd * 0.006 + rt * 0.06                          # a yellow folding rule pinned across the gap, 1880 to NOW
+    rq = fr + bd * 0.006 + rt * 0.165                         # a yellow folding rule pinned across the gap, 1880 to NOW
     ruler = K.box("ruler", (rq.x, rq.y, 0.86), (0.035, 0.006, 0.3), _mat("ruler yellow", "#E8C21E", rough=0.4), bev=0.002); ruler.rotation_euler = (0, 0, yaw)
     s.act([(0.02, "turn", 40, 1.8)])                         # he turns square to the gauge
     s.act([(0.02, "look", Vector((0.5, 0.3, 0.86)), 0.6), (0.04, "face", "worried"), (0.55, "look", Vector((0.5, 0.3, 0.72)), 0.8), (0.7, "face", "sad", 0.9), (0.84, "look", "lens", 0.9), (0.88, "shrug", None, 0.8)])
