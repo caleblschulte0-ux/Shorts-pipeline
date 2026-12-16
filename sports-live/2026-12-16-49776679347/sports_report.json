@@ -1,0 +1,731 @@
+{
+ "date": "2026-12-16",
+ "format": "sports_moment",
+ "want": 4,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Cade Cunningham",
+   "why": "A star says the NFL is easier than the NBA and that he could play quarterback, which fans will argue about.",
+   "post_title": "[St. Brown Podcast] Cade Cunningham says the NFL is easier than the NBA \u201c100% easier for us to go play football\u2026I think if I had enough time, I could go play some quarterback\u201d",
+   "upvotes": 1,
+   "url": "https://streamable.com/x9beg3",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygvfub/st_brown_podcast_cade_cunningham_says_the_nfl_is",
+   "title": "Cade Cunningham Says The NFL Is Easier Than The NBA, Wants To Play Quarterback",
+   "hook": "Cade says he could play QB \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@3.72",
+     "line2@41.57"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.084,
+      0.084
+     ],
+     "n_subjects": 3,
+     "face_bands": [
+      [
+       0.023,
+       0.428
+      ],
+      [
+       0.514,
+       0.95
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Jimmy Graham@10.49",
+     "NFL quarterback throwing a pass@15.17"
+    ],
+    "cut_in_s": 5.1,
+    "shown": [
+     "Jimmy Graham@13.37"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Draymond Green",
+   "why": "Draymond compares Dejounte Murray to Chris Paul and brings Devin Booker into it.",
+   "post_title": "Draymond Green compares Dejounte Murray to Chris Paul: \"When D-Book had a guy like that with him, he went to the NBA Finals. So, not saying they're going to go to the NBA Finals right now, I don't kno",
+   "upvotes": 0,
+   "url": "https://streamable.com/f87q8t",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygz6yl/draymond_green_compares_dejounte_murray_to_chris",
+   "title": "Draymond Green Calls Out Devin Booker, Says Dejounte Murray Is His Chris Paul",
+   "hook": "Draymond calls Book out \ud83d\udd25",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@26.23"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.733,
+      0.733,
+      0.733,
+      0.733,
+      0.733
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Devin Booker@7.77"
+    ],
+    "cut_in_s": 4.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Kobe Bryant",
+   "why": "Kobe calls LeBron out for ducking the smoke, a spicy line about another star.",
+   "post_title": "Kobe Bryant calling out LeBron James for ducking the smoke",
+   "upvotes": 199,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1ylykxy/kobe_bryant_calling_out_lebron_james_for_ducking",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Kevin Harlan",
+   "why": "Harlan makes chicken noises as a crowd wins free chicken, and the arena reacts.",
+   "post_title": "[Highlight] Kevin Harlan makes chicken noises as he gets exciting for the Memphis crowd getting free chicken after Harrison Barnes missed both free throws",
+   "upvotes": 1734,
+   "url": "https://streamable.com/636w7x",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygu60h/highlight_kevin_harlan_makes_chicken_noises_as_he",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Dave Canales",
+   "why": "The coach lets out a joyful 'Yahoo!' as the TD pass threads through a defender's hands.",
+   "post_title": "[Highlight] Panthers HC Dave Canales lets out a \u201cYahoo!\u201d after Bryce Young threads a TD pass through a defender\u2019s hands to Tommy Tremble: \u201cIt\u2019s gonna be tight sometimes.\u201d",
+   "upvotes": 218,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylun63/highlight_panthers_hc_dave_canales_lets_out_a/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylun63/highlight_panthers_hc_dave_canales_lets_out_a",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "MMA",
+   "who": "Dana White",
+   "why": "Dana White and Eddie Hearn argue in a tense live interview, with 'Do your job!' as the line.",
+   "post_title": "\"Do Your F****** JOB!\" Dana White vs Eddie Hearn Full Interview",
+   "upvotes": 203,
+   "url": "https://youtu.be/iVyWhLaYElk?si=BneKQ6LOWchGzMYF",
+   "topic": "https://www.reddit.com/r/MMA/comments/1ygzjsc/do_your_f_job_dana_white_vs_eddie_hearn_full",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "His dad praises his season just as the team's contract negotiator walks past, which is awkward and funny.",
+   "post_title": "[Highlight] Bryce Young\u2019s dad praises his son\u2019s incredible season at Bryce\u2019s Sneaker Ball\u2014just as Panthers EVP of Football Operations and lead contract negotiator Brandt Tillis walks by.",
+   "upvotes": 113,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylv65f/highlight_bryce_youngs_dad_praises_his_sons",
+   "title": "Bryce Young's Dad Praises His Season As Panthers' Brandt Tillis Walks By",
+   "hook": "Bryce's dad spots the Panthers' money guy \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@36.03"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Bryce Young@3.71",
+     "Carolina Panthers@23.69"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused by the second read: a line is untrue to the clip or means nothing; say only what the title and the transcript support (the reader: The OPEN's 'is it really him?' and the CLOSE's 'only counts if the team keeps winning with him' are not supported by the transcript, where the dad credits play ); the close is not an opinion anyone could disagree with; make a judgment, a comparison or a prediction and take a side"
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK:",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK:"
+  },
+  {
+   "sub": "nba",
+   "who": "Kawhi Leonard",
+   "why": "Kawhi surprises 30 kids and their families with a holiday shopping spree.",
+   "post_title": "Kawhi surprised 30 kids from LaunchPad (MLSE\u2019s sport-for-development facility) and their families with a $600 (per child) shopping spree at Mastermind Toys and $250 grocery gift cards for the holidays",
+   "upvotes": 902,
+   "url": "https://streamable.com/0ut7h5",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygo60t/kawhi_surprised_30_kids_from_launchpad_mlses",
+   "title": "Kawhi Leonard Surprises 30 Kids With A $600 Mastermind Toys Shopping Spree",
+   "hook": "Kawhi surprises 30 kids for the holidays \ud83c\udf81",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@7.46"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Transformers toy@8.18",
+     "Bicycle@16.68"
+    ],
+    "cut_in_s": 4.39,
+    "shown": [
+     "Transformers toy@13.42"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "refused by the second read: a line is untrue to the clip or means nothing; say only what the title and the transcript support (the reader: The CLOSE 'a bike beats any toy' is unsupported (he wanted both a transformer toy and a bike, and never ranks them), and 'still lights up' is invented; the OPEN); the close is not an opinion anyone could disagree with; make a judgment, a comparison or a prediction and take a side"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "baseball",
+   "who": "Brett Lawrie",
+   "why": "Lawrie spikes his helmet in anger and gets ejected.",
+   "post_title": "The Brett Lawrie helmet spike ejection of 2012",
+   "upvotes": 1260,
+   "url": "https://www.reddit.com/r/baseball/comments/1yh8dbq/the_brett_lawrie_helmet_spike_ejection_of_2012/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yh8dbq/the_brett_lawrie_helmet_spike_ejection_of_2012",
+   "title": "Brett Lawrie Throws Helmet Off Umpire Bill Miller And Gets Ejected",
+   "hook": "Lawrie spikes his helmet off the ump \ud83d\udc80",
+   "ledger": {
+    "moves": [
+     "whoa@17.85"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 26.8,
+       "reason": "the framer: Lawrie (#13) is in columns 2-3 and the umpire and catcher are in columns 6.5-8.5. That is more than four columns apart, so the shot is shown uncropped. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        882,
+        882,
+        348,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "LeBron James",
+   "why": "LeBron's reaction to his first hole in one.",
+   "post_title": "LeBron gets his first hole in one",
+   "upvotes": 858,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yk8v9u/lebron_gets_his_first_hole_in_one",
+   "title": "LeBron James Gets His First Hole In One",
+   "hook": "LeBron finally gets his hole in one \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@11.51"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "gemini",
+     "voice": "Fenrir",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "He has played everywhere, so can he finally pull this one off?",
+       "at": 0.15,
+       "secs": 3.73,
+       "duck": [
+        0.0,
+        4.08
+       ]
+      },
+      {
+       "name": "close",
+       "text": "A hole in one beats any highlight he has, and I will argue it.",
+       "at": 21.55,
+       "secs": 4.35,
+       "duck": [
+        21.35,
+        26.25
+       ]
+      }
+     ],
+     "close_home": "after_payoff",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The celebration and the pin reaction are real and fit the line, but about 17 of the 26 seconds are the back of a man jogging, and the shot itself is never seen.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The celebration and the pin reaction are real and fit the line, but about 17 of the 26 seconds are the back of a man jogging, and the shot itself is never seen."
+  },
+  {
+   "sub": "nba",
+   "who": "Cade Cunningham",
+   "why": "A household-name NBA star says on a podcast that football is 100% easier than basketball and that he could play quarterback.",
+   "post_title": "[St. Brown Podcast] Cade Cunningham says the NFL is easier than the NBA \u201c100% easier for us to go play football\u2026I think if I had enough time, I could go play some quarterback\u201d",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/nba/comments/1ygv3ul/st_brown_podcast_cade_cunningham_says_the_nfl_is/",
+   "topic": "https://www.reddit.com/r/nba/comments/1ygv3ul/st_brown_podcast_cade_cunningham_says_the_nfl_is",
+   "skipped": "download failed"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bijan Robinson",
+   "why": "A star running back gives a humble, candid answer about his team missing the playoffs.",
+   "post_title": "[Highlight] Bijan Robinson's Humble Response to Missing the Playoffs",
+   "upvotes": 102,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylt95f/highlight_bijan_robinsons_humble_response_to/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylt95f/highlight_bijan_robinsons_humble_response_to",
+   "title": "Bijan Robinson Responds To Falcons Missing The Playoffs",
+   "hook": "Bijan on missing the playoffs \ud83e\udd40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@2.65",
+     "zoom@10.47"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.832,
+      0.833,
+      0.832,
+      0.0,
+      0.833
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Bijan Robinson@5.97",
+     "Bijan Robinson@14.87",
+     "Bijan Robinson@24.27"
+    ],
+    "cut_in_s": 10.5,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "hockey",
+   "who": "Macklin Celebrini",
+   "why": "Celebrini flies in to defend a teammate after a hard hit and a scuffle breaks out.",
+   "post_title": "Mikey Anderson lays a hard hit on Will Smith along the boards and Macklin Celebrini comes flying in to defend his teammate",
+   "upvotes": 2221,
+   "url": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith",
+   "title": "Macklin Celebrini Snaps His Stick Going After Mikey Anderson For Hitting Will Smith",
+   "hook": "Anderson hit Smith, Celebrini snapped \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@20.41"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "5 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.53,
+       "reason": "the framer: Wide play shot: the Sharks player at center (col 5) with the scrum forming beside him near the boards, cols 4-6. The skaters and the net sit further right.",
+       "crop": [
+        604,
+        1076,
+        754,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.53,
+       "t1": 11.87,
+       "reason": "the framer: Close-up of the tangle of players against the boards: purple and teal jerseys grappling in cols 3-6.",
+       "crop": [
+        806,
+        1076,
+        556,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.87,
+       "t1": 15.13,
+       "reason": "the framer: Number 12 Moore in purple grappling a Sharks player, in cols 2-5. The referee at cols 7-8 is secondary, so this crop keeps the fight whole. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.13,
+       "t1": 20.17,
+       "reason": "the framer: Scrums spread across the ice: a pile at the boards (cols 3-4), players at cols 4-5, and a pair with a referee at col 7. Too wide to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.17,
+       "t1": 22.87,
+       "reason": "the framer: Several separate scrums: boards pile at cols 3-4, pairs at cols 5-6, and a pair at cols 4-5, with a referee at col 8. Too wide to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "skipped": "refused by the second read: the open gives away the ending; say the question or the stakes, never how it ends (the reader: The open 'the whole bench knew who was coming' gives away that Celebrini responds, which is the payoff; the close is a debatable judgment about him as a teammat)"
+    }
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "soccer",
+   "who": "Dean Huijsen",
+   "why": "A Real Madrid defender is left stranded at the stadium as his team's bus drives off without him, which is funny to watch.",
+   "post_title": "[MARCA] Dean Huijsen left stranded at the Emirates by Madrid\u2019s team bus",
+   "upvotes": 5842,
+   "url": "https://www.reddit.com/r/soccer/comments/1yh535u/marca_dean_huijsen_left_stranded_at_the_emirates/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1yh535u/marca_dean_huijsen_left_stranded_at_the_emirates",
+   "title": "Dean Huijsen Left Stranded At The Emirates By Madrid's Team Bus",
+   "hook": "Huijsen gets left behind by the team bus \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "whoa@6.0",
+     "zoom@12.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "How does Huijsen end up stranded at the Emirates?",
+       "at": 0.15,
+       "secs": 2.8,
+       "duck": [
+        0.0,
+        3.15
+       ]
+      },
+      {
+       "name": "close",
+       "text": "A taxi to the Emirates beats waiting around, fair play to him.",
+       "at": 24.1,
+       "secs": 3.74,
+       "duck": [
+        23.9,
+        28.19
+       ]
+      }
+     ],
+     "close_home": "after_payoff",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The premise is fun, but we never see the bus leave him, the ending is fan selfies with no punchline, and the opening line collides with MARCA's own burned-in title."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The premise is fun, but we never see the bus leave him, the ending is fan selfies with no punchline, and the opening line collides with MARCA's own burned-in title.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The premise is fun, but we never see the bus leave him, the ending is fan selfies with no punchline, and the opening line collides with MARCA's own burned-in title."
+  },
+  {
+   "sub": "NFLv2",
+   "who": "NFC West champions",
+   "why": "A locker-room speech after a division-clinching win shows the emotion of the moment.",
+   "post_title": "NFC West division-winning post-game speech",
+   "upvotes": 80,
+   "url": "https://www.reddit.com/r/NFLv2/comments/1yl35sr/nfc_west_divisionwinning_postgame_speech/",
+   "topic": "https://www.reddit.com/r/NFLv2/comments/1yl35sr/nfc_west_divisionwinning_postgame_speech",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nfl",
+   "who": "D.J. Moore",
+   "why": "Moore explains why he stayed down after a late catch on Sunday night, and viewers get the player's own account of a controversial moment.",
+   "post_title": "[Highlight] D.J. Moore says he did not intentionally give himself up on his catch late in the fourth quarter on Sunday night, but did make the decision to stay down instead of getting up to go for a t",
+   "upvotes": 261,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylymfy/highlight_dj_moore_says_he_did_not_intentionally/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylymfy/highlight_dj_moore_says_he_did_not_intentionally",
+   "title": "D.J. Moore Explains Why He Stayed Down Short Of The Goal Line",
+   "hook": "D.J. Moore on staying down \ud83e\udd14",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@19.83",
+     "whoa@31.25"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 34.03,
+       "reason": "the framer: D.J. Moore, the speaker, in a hoodie. His face is in columns 4-6 and the hood runs into column 7.",
+       "crop": [
+        540,
+        720,
+        354,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "D.J. Moore@8.95",
+     "D.J. Moore Chicago Bears@13.83"
+    ],
+    "cut_in_s": 8.08,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Did he really know what he was doing on that catch?",
+       "at": 0.15,
+       "secs": 3.3,
+       "duck": [
+        0.0,
+        3.65
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Staying down instead of chasing the score was the smart play.",
+       "at": 34.43,
+       "secs": 3.63,
+       "duck": [
+        34.03,
+        38.41
+       ],
+       "over": "footage of D.J. Moore",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=oWfCWlobQCI",
+       "from_s": 358.1,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": "showrunner BLOCK: The interview is clear and well framed, but the cut never clearly shows the play he stayed down on and ends on an unrelated Panthers touchdown."
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: The interview is well framed, but the only footage of 'the catch' is a watermarked college stock photo and an unrelated Bears/Browns clip, so a viewer never sees the moment he stayed down."
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  }
+ ],
+ "already_today": 3,
+ "pool": 218,
+ "already_posted": 8,
+ "refused_before": 21,
+ "shipped": 0
+}
