@@ -100,11 +100,11 @@ def shot1():
         parts.append(K.box("angel step", (m.x, m.y, H * k + H / 2), (w, w, H), sm, bev=0.01))
     top = H * 14
     parts.append(K.box("angel pedestal", (m.x, m.y, top + 1.1), (1.7, 1.7, 2.2), sm, bev=0.04))
-    parts.append(K.cyl("angel column", (m.x, m.y, top + 2.2 + 3.5), 0.42, 7.0, sm, v=40))
+    parts.append(K.cyl("angel column", (m.x, m.y, top + 2.2 + 2.5), 0.42, 5.0, sm, v=40))
     gold = _mat("angel gold", "#D4A93A", rough=0.3, metal=1.0)
     parts.append(K.cyl("column gold ring", (m.x, m.y, top + 2.2 + 3.0), 0.47, 0.25, gold, v=40))
-    parts.append(K.cyl("column capital", (m.x, m.y, top + 2.2 + 7.2), 0.62, 0.45, sm, v=40))
-    ang = s.real("angel", at=(m.x, m.y, top + 2.2 + 7.45), yaw=180, height=2.6, name="golden angel")
+    parts.append(K.cyl("column capital", (m.x, m.y, top + 2.2 + 5.2), 0.62, 0.45, sm, v=40))
+    ang = s.real("angel", at=(m.x, m.y, top + 2.2 + 5.45), yaw=180, height=2.6, name="golden angel")
     hang(mon, parts + [ang])
     lift = 0.12                                          # the street drops one more step's height: the monument rises out of it
     _keyloc(s, mon, [(0.0, (m.x, m.y, 0.0)), (0.5, (m.x, m.y, 0.0)), (0.62, (m.x, m.y, lift)), (1.0, (m.x, m.y, lift))])
@@ -122,7 +122,7 @@ def shot1():
     tm = _E("tamper")
     K.cyl("tamper shaft", (0, 0, -L / 2), 0.02, L, _mat("tamper wood", "#9A6B3E", rough=0.6), v=10, parent=tm)
     K.box("tamper foot", (0, 0, -L), (0.16, 0.16, 0.04), _mat("tamper iron", "#3A3D40", rough=0.4, metal=0.8), bev=0.004, parent=tm)
-    up = [h + Vector((0, 0, 0.08)) for h in hits]
+    up = [h + Vector((0, 0, 0.22)) for h in hits]
     s.handle(tm, [(0.0, s.hand_point("R", (0.5, 0.9, -0.45), 0.0)), (TA, up[0]), (0.24, hits[0]), (0.29, up[1]), (0.34, hits[1]), (0.39, up[2]), (0.44, hits[2]),
                   (0.5, up[2]), (1.0, up[2])], side="R", back=None, both=False, under=0.0, lead=0.6)
     for k, t in enumerate((0.24, 0.34, 0.44)):
@@ -381,31 +381,29 @@ def shot5():
             _keyscale(s, mk, [(0.0, (0.02, 1, 1)), (t0, (0.02, 1, 1)), (t0 + 0.06, (1, 1, 1)), (1.0, (1, 1, 1))])
             sunk.append(r); sunk.append(mk)
     caused(s, sunk)
-    sat = s.real("satellite", at=(-14.0, 30.0, 13.0), yaw=90, height=4.0, name="radar satellite")
-    s.move(sat, [(0.0, (-14.0, 30.0, 13.0), (0, 0, 90)), (1.0, (14.0, 30.0, 14.0), (0, 0, 90))], ease=False, by="water")
+    sat = s.real("satellite", at=(-10.0, 22.0, 9.0), yaw=90, height=5.0, name="radar satellite")
+    s.move(sat, [(0.0, (-10.0, 22.0, 9.0), (0, 0, 90)), (1.0, (10.0, 22.0, 10.0), (0, 0, 90))], ease=False, by="water")
     caused(s, sat)
     s.act([(0.02, "turn", 20, 0.9)])
-    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
+    hp = s.hand_point("R", (0.8, 0.85, -0.45), 0.3)
     ob = Vector((hp.x, hp.y, 0)); ob.normalize()
     pc = Vector((hp.x, hp.y, 0)) + ob * 0.05
     K.box("radar console", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.18, 0.14, hp.z - 0.06), _mat("console white", "#DADDE0", rough=0.4, metal=0.2), bev=0.015)
     btn = K.cyl("radar switch", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button green", "#2EA043", rough=0.35), v=20)
     s.press(btn, [0.28], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
     dc = Vector((-0.7, 1.2, 0.0))
-    dish = _E("radar dish", loc=(dc.x, dc.y, 0.9))
-    K.cyl("radar mast", (dc.x, dc.y, 0.45), 0.05, 0.9, _mat("mast grey", "#8A9096", rough=0.4, metal=0.6), v=12)
-    d1 = K.sph("radar bowl", (dc.x, dc.y + 0.1, 1.05), 0.45, _mat("dish white", "#EEF0F2", rough=0.4), scale=(1, 0.3, 1), seg=24, ring=12)
-    d2 = K.cyl("radar feed", (dc.x, dc.y - 0.1, 1.05), 0.015, 0.4, _mat("mast grey", "#8A9096"), rot=(RAD(90), 0, 0), v=8)
-    hang(dish, [d1, d2])
+    dish = _E("radar dish", loc=(dc.x, dc.y, 0.0))
+    rd = s.real("radar_dish", at=(dc.x, dc.y, 0.0), yaw=200, height=1.5, name="radar dish model")
+    hang(dish, [rd])
     dish.rotation_mode = 'XYZ'
-    for t, a in ((0.0, 160), (0.3, 160), (0.45, 200), (0.7, 160), (0.9, 190), (1.0, 190)):
-        dish.rotation_euler = (RAD(-15), 0, RAD(a - 180)); dish.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
+    for t, a in ((0.0, 0), (0.3, 0), (0.45, 50), (0.7, -10), (0.9, 30), (1.0, 30)):
+        dish.rotation_euler = (0, 0, RAD(a)); dish.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
     caused(s, dish)
     s.glow(Vector((4.0, 20.0, ZC + 2.0)), power=3000.0, col=(1.0, 0.3, 0.2), r=6.0, keys=[(0.0, 0.0), (0.3, 0.0), (0.8, 1.0), (1.0, 1.0)], name="radar city glow")
     s.act([(0.04, "look", btn, 0.6), (0.06, "face", "determined"), (0.34, "look", Vector((4.0, 18.0, ZC)), 0.9), (0.4, "face", "worried"),
            (0.72, "look", "lens", 1.0), (0.74, "face", "wry")])
-    s.touch = ("roof parapet:rooftop", "city house:city floor", "city house:city house", "radar paint:city floor", "radar paint:city house", "radar console:rooftop", "radar switch:radar console",
-               "radar mast:rooftop", "roof tank:rooftop", "roof tank lid:roof tank", "radar bowl:radar mast", "radar feed:radar bowl", "radar feed:radar mast")
+    s.touch = ("roof parapet:rooftop", "radar paint:radar paint", "city house:city floor", "city house:city house", "radar paint:city floor", "radar paint:city house", "radar console:rooftop", "radar switch:radar console",
+               "radar dish model:rooftop", "roof tank:rooftop", "roof tank lid:roof tank")
     s.happens("on a rooftop over Mexico City he hits the radar's switch; its dish swings round, and block after block of the city below drops a curb's height and is painted red as it goes, while the satellite slides across the sky",
               [btn, dish] + sunk[:6], 0.12, 0.9, moves=[dish])
     s.orbit(0.0, 1.0, 10)

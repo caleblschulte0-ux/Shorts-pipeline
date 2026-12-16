@@ -17,6 +17,13 @@ So the director dresses every hand-built part of every s.happens() event at done
   has a silhouette of its own, never a faceted lump; a manufactured box with no bevel gets one, so its edges catch the
   key light.
 
+ONE WORLD (caaleb, same morning: "we should be giving everything more texture and feel and a better look ... we just
+have random assets that look really good but out of place with the rest of the shit world"): the scanned models are
+then pulled into the same world (`unify`): their colour is brought to the scene's saturation and value, and the same
+weathering the hand-built surfaces wear (a broad grime and a fine grit in object space) is laid over them, with a
+roughness floor so a glossy toy-like scan does not shine like plastic beside matte plaster. Everything in the frame
+then reads as made of the same light, the same dust and the same age.
+
 It never touches Data (his rig and coat are approved and fixed), a scanned model (it already has image textures), an
 emitter, glass, a printed board or label, smoke or fluid, or anything already dressed. It is not a check and holds
 nothing: it makes the surface, every time, for every story (no new gates, caaleb 2026-12-12)."""
@@ -34,7 +41,7 @@ KINDS = (   # first match wins; read from the material name, then the object nam
     ("wood", ("wood", "timber", "plank", "log", "shaft", "crate", "board")),
 )
 NATURAL = {"ice", "snow", "clay", "rock", "lava"}
-SKIP_MAT = ("glass", "water", "glow", "flame", "fire", "smoke", "steam", "dust", "spark", "ember", "lamp", "light",
+SKIP_MAT = ("glass", "pane", "window", "water", "glow", "flame", "fire", "smoke", "steam", "dust", "spark", "ember", "lamp", "light",
             "screen", "label", "sign", "board ink", "ink", "text", "decal", "shadow")
 
 
@@ -147,5 +154,44 @@ def dress(heroes, data=None):
             if _flat(m): dress_material(m, _kind(m.name, o.name)); mats += 1
         if o.name in hero and all(m.get("dressed") or not _flat(m) for m in ms):
             dress_shape(o, _kind(ms[0].name, o.name)); shaped.append(o.name)
-    print(f"SURFACE: {mats} flat materials given a surface; {len(shaped)} hand-built hero parts shaped" + (": " + ", ".join(shaped[:8]) if shaped else ""), flush=True)
+    nu = unify(mine)
+    print(f"SURFACE: {nu} scanned materials pulled into the world's look; {mats} flat materials given a surface; {len(shaped)} hand-built hero parts shaped" + (": " + ", ".join(shaped[:8]) if shaped else ""), flush=True)
     return shaped
+
+
+GRADE = dict(sat=0.86, val=0.94, grime=(0.8, 1.0), rough_floor=0.38)
+
+
+def unify(mine=()):
+    """pull every scanned model's materials into the world's look (see the module note). Returns how many."""
+    done = 0; seen = set()
+    for o in bpy.context.scene.objects:
+        if o.type != 'MESH' or o.name in mine or not o.get("scanned"): continue
+        for sl in o.material_slots:
+            m = sl.material
+            if m is None or m.name in seen or m.get("unified") or not m.use_nodes: continue
+            seen.add(m.name)
+            nt = m.node_tree; N = nt.nodes; L = nt.links
+            b = next((n for n in N if n.type == 'BSDF_PRINCIPLED'), None)
+            if b is None: continue
+            if b.inputs["Emission Strength"].default_value > 0.05 or ("Transmission Weight" in b.inputs and b.inputs["Transmission Weight"].default_value > 0.3): continue
+            bc = b.inputs["Base Color"]
+            src = bc.links[0].from_socket if bc.is_linked else None
+            hs = N.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = GRADE["sat"]; hs.inputs["Value"].default_value = GRADE["val"]
+            if src is not None: L.new(src, hs.inputs["Color"])
+            else: hs.inputs["Color"].default_value = tuple(bc.default_value)
+            tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.5; nz.inputs["Detail"].default_value = 6.0
+            L.new(tc.outputs["Object"], nz.inputs["Vector"])
+            mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = GRADE["grime"]
+            L.new(nz.outputs["Fac"], mr.inputs["Value"])
+            mx = N.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs["Factor"].default_value = 1.0
+            L.new(hs.outputs["Color"], mx.inputs[6]); L.new(mr.outputs["Result"], mx.inputs[7])
+            L.new(mx.outputs[2], bc)
+            if b.inputs["Metallic"].default_value < 0.5 and not b.inputs["Metallic"].is_linked:
+                rg = b.inputs["Roughness"]
+                if rg.is_linked:
+                    mm = N.new("ShaderNodeMath"); mm.operation = 'MAXIMUM'; mm.inputs[1].default_value = GRADE["rough_floor"]
+                    L.new(rg.links[0].from_socket, mm.inputs[0]); L.new(mm.outputs["Value"], rg)
+                else: rg.default_value = max(rg.default_value, GRADE["rough_floor"])
+            m["unified"] = True; done += 1
+    return done
