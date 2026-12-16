@@ -27650,14 +27650,32 @@
       "ts": "2026-12-16T06:05:01.798305+00:00"
     },
     "clip-20261216-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/chiblee/clip/PiliableDistinctMochaRiPepperonis-44-iNPiqFHzxGHpZ",
-      "story_key": null,
-      "streamer": "chiblee",
+      "url": "https://youtube.com/shorts/BBfo3NLU1nE",
       "title": "Chiblee Tries To Meet Chatter's Mom After Seeing Her Mom Fit",
       "kind": "twitch_clip",
-      "ts": "2026-12-16T06:07:38.031164+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-16T06:07:45.917630+00:00",
+      "uploaded_at": "2026-12-16T06:07:45.917643+00:00",
+      "publish_at": "2026-12-16T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261216-chiblee-tries-to-meet-chatter-s-mom-after-seeing-4cf97ced",
+        "tiktok": "queued for 2026-12-16T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/chiblee/clip/PiliableDistinctMochaRiPepperonis-44-iNPiqFHzxGHpZ",
+      "streamer": "chiblee",
+      "series": "chaos",
+      "hook": "Chiblee clocks chatter's mom's outfit \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1642,
+      "banger": 0.45,
+      "cut": {
+        "start": 0.0,
+        "end": 14.07
+      },
+      "director_cut": true
     }
   }
 }
