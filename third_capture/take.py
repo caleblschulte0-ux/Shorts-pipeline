@@ -10,16 +10,27 @@ Shorts-feed views: the channel was a clip with one line of text on it.
 
 What it is. Two voiced lines, written by the brain for THIS clip:
 
-  * a COLD OPEN, one sentence over the cut's first seconds, saying the
-    stakes or the claim;
+  * a COLD OPEN, one sentence over the cut's first seconds: the question
+    or the stakes, in a fan's voice. NEVER the ending, never play-by-play;
   * the moment, with its own sound;
-  * a TAKE, ONE short sentence after the payoff: an opinion with a
-    reason. It lives on footage that goes on after the payoff; when the
-    source ends on its payoff, on CHECKED footage of the person the cut
-    is about, joined after it (`tail`: the cut-in finder and the cut-in
-    check, never a shot this cut already used); when neither is there,
-    there is no closing line. Never a held frame, never slow motion,
-    never over the payoff.
+  * a TAKE, ONE short sentence after the payoff: a real opinion (a
+    judgment, a comparison, a prediction, what it says about the person)
+    a viewer could disagree with. It lives, in order (`CLOSE_HOMES`): on
+    footage that goes on after the payoff; on seconds of the SAME video
+    the cut does not show, measured (`own_footage`: never a frame the cut
+    shows, never black, frozen or held), its own sound ducked under the
+    voice; on CHECKED footage of the person the cut is about, joined
+    after it (`tail`: the cut-in finder and the cut-in check, never a
+    shot this cut already used); else there is no closing line. Never a
+    held frame, never slow motion, never over the payoff.
+
+Every draft is READ TWICE. Code holds its names, numbers and length
+(`problems`); then a second call, never the writer's own, answers four
+questions (`check`: does the open give the payoff away, does a line
+describe the screen, is a line untrue to the clip, is the close an
+opinion) and code decides from the answers. Whoever writes, the same
+checks apply; lines a fallback model wrote are read by a different
+backend; an unchecked take is not spoken.
 
 The source is ducked under the voice, the narrator's words are captioned in
 the channel's colour so a muted viewer reads them as OURS, and the clip
@@ -113,19 +124,50 @@ def wanted(cfg: dict | None = None, publishing: bool | None = None) -> bool:
 SYSTEM = """You are Baller Bro, a sports Shorts channel. VOICE_LINE
 You are adding YOUR OWN commentary to a clip: two short spoken lines that
 are yours alone. The clip is the evidence; you are the fan with a take.
+A voice that only says what the picture shows is worth nothing here: the
+platform does not count it as original, and neither does a viewer.
 
 Return JSON only:
 {"open": "...", "close": "...", "sport": "...", "team": "...", "no_take": ""}
 
 "open": ONE sentence, AT MOST OPEN_WORDS WORDS, spoken over the clip's
-first seconds. It says the STAKES or the CLAIM: why this moment matters,
-what was riding on it, what is about to be said. It makes a stranger need
-the next ten seconds.
+first seconds. Its ONE job: why should a stranger care for the next
+fifteen seconds? It is the QUESTION or the STAKES, in a fan's voice: what
+everybody believed, what was riding on this, what nobody expected.
+IT NEVER GIVES AWAY THE ENDING. You are told THE PAYOFF below: the open
+may not say it, hint at who wins, or name the thing that happens. And it
+is never play-by-play of what is about to be seen.
 
 "close": ONE sentence, CLOSE_MIN TO CLOSE_WORDS WORDS, never more, spoken
-after the payoff in about CLOSE_SECS seconds. It is an OPINION with its
-REASON in the same breath: who was right, what it means, why it lands.
-Take a side. One thought, not two.
+after the payoff in about CLOSE_SECS seconds. It is a REAL OPINION,
+something a viewer could type "nah" under: a JUDGMENT (who was right, who
+was not), a COMPARISON, a PREDICTION, or what this says ABOUT THE PERSON,
+with its reason in the same breath. Take a side. One thought, not two.
+A poster slogan is not an opinion: if nobody could disagree with it, it
+is thrown away.
+
+HOW THE GOOD ONES SOUND (the shape only; the words are never yours to
+reuse, and yours must be true of THIS clip):
+  open:  "everybody calls this team unstoppable and he just shut it down."
+         (what everyone believed, turned; it does not say how it ends)
+  close: "owning the loss instead of the hype is why he is respected."
+         (a judgment about the person, with its reason)
+
+HOW THE BAD ONES SOUND (each of these was thrown away):
+  open:  "the team is on the brink, and his sack decides the game."
+         GIVES AWAY THE ENDING. Nobody needs the clip after that.
+  open:  "his ladder flip is about to crush the logo."  Same: the ending.
+  open:  "a legend just crowned him the greatest, the stakes are massive."
+         The ending, then filler. "The stakes are massive" says nothing.
+  open:  "an old great sees a teenager crushing pitches, future greatness
+         looming."  A DESCRIPTION OF THE PICTURE. The viewer has eyes.
+  open:  "his cold streak could flip the game."  UNTRUE OF THE CLIP (he
+         was hot). If you are not sure what happened, say less.
+  open:  "the upset hinges on this celebration."  Nonsense: it sounds
+         like stakes and means nothing.
+  close: "he proved that defense can win championships."
+  close: "paying it forward fuels team unity and gratitude."
+         POSTER SLOGANS. No fan says these and nobody could argue.
 
 COUNT YOUR WORDS BEFORE YOU ANSWER. A line over its cap is thrown away,
 and so is a close with a second sentence. This is the SIZE (the words are
@@ -159,6 +201,51 @@ HARD RULES (a line that breaks one is thrown away):
 - If the clip gives you nothing true to say, return {"open": "", "close":
   ""}. No take is better than a generic one."""
 
+#: THE SECOND READ (2026-12-16, sports.yml 49483016611: opens that gave
+#: away the ending, a description of the picture, a line that was wrong
+#: about the clip, closes that were poster slogans; all of them passed
+#: every code check). A DIFFERENT call from the writer's is shown the
+#: title, the transcript, the payoff and the two lines and answers four
+#: questions. Code decides from its answers (`verdict_problems`).
+CHECK_SYSTEM = """You check two lines a sports Shorts channel wants to
+speak over a clip: an OPEN said over the clip's first seconds, before
+anything has happened, and a CLOSE said after the payoff. You did not
+write them. You are given the post title, the transcript of the cut and
+THE PAYOFF (how the clip ends). Be strict: a line that fails is simply
+not spoken, and a bad line spoken costs the channel.
+
+Answer four questions, JSON only:
+{"open_reveals_payoff": true/false,
+ "describes_screen": true/false,
+ "untrue": true/false,
+ "close_is_opinion": true/false,
+ "why": "one short sentence naming the line and what is wrong, or ''"}
+
+"open_reveals_payoff": true when the OPEN tells or plainly hints how the
+clip ends: who wins, what is said, the thing that happens. The open may
+say what was believed or what is at stake; it may not say the result.
+  "the team is on the brink, and his sack decides the game" -> true
+  "everybody calls this team unstoppable and he just shut it down" ->
+  false when the payoff is HOW he did it or what he said about it.
+
+"describes_screen": true when EITHER line mostly says what the viewer is
+about to see or has just seen (who is in the picture, what they do),
+with no judgment of its own.
+  "an old great sees a teenager crushing pitches" -> true
+
+"untrue": true when EITHER line says something the title and the
+transcript contradict or do not support, or means nothing at all.
+  "his cold streak could flip the game", of a player who is hot -> true
+  "the upset hinges on this celebration" -> true (it means nothing)
+
+"close_is_opinion": true ONLY when the CLOSE is a judgment, a
+comparison, a prediction, or says something about the person, that a
+viewer could disagree with in the comments. A slogan nobody could argue
+with is false.
+  "owning the loss instead of the hype is why he is respected" -> true
+  "he proved that defense can win championships" -> false
+  "paying it forward fuels team unity and gratitude" -> false"""
+
 #: Saying what is on screen: the thing YouTube names as not original.
 _PICTURE = re.compile(
     r"\b(you can see|as you can see|we (?:can )?see|you(?:'ll| will) see|"
@@ -171,7 +258,9 @@ _PICTURE = re.compile(
 _GENERIC = re.compile(
     r"\b(in the comments|comment below|let (?:me|us) know|subscribe|"
     r"follow for more|like and|smash (?:that|the)|stay tuned|"
-    r"what a (?:moment|play|game)\s*[.!]?$|you won'?t believe)\b", re.I)
+    r"what a (?:moment|play|game)\s*[.!]?$|you won'?t believe|"
+    r"the stakes (?:are|were|could ?n[o']t be) (?:\w+ )?(?:massive|huge|"
+    r"high|higher|enormous|sky[- ]high)|greatness (?:is )?looming)\b", re.I)
 #: A charge against a person. Sayable only when the post or the clip says it.
 _CHARGES = ("cheat", "fraud", "liar", "lied", "lying", "rigged", "steroid",
             "juiced", "doping", "racist", "abus", "assault", "criminal",
@@ -229,6 +318,20 @@ def _wordlist(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", str(text or "").lower())
 
 
+def _known(source: str) -> set[str]:
+    """Every word the post says, as a name in a line may be written: a
+    name is looked up whole AND by its parts (2026-12-16: "names 'hara',
+    which neither the post title nor the transcript does", three drafts,
+    of a post titled with Jamie O'Hara; `_wordlist` reads "o'hara" as one
+    word and the name finder reads "Hara"). So O'Hara, D'Angelo and
+    Gilgeous-Alexander are each known by every part, whichever
+    apostrophe or dash the title used."""
+    ws = set(_wordlist(re.sub(r"[\u2018\u2019\u02bc`]", "'",
+                              str(source or ""))))
+    ws |= {part for w in ws if "'" in w for part in w.split("'") if part}
+    return ws | {w.rstrip("s") for w in ws}
+
+
 def _numbers(text: str) -> set[str]:
     """Every number a text states, digits and number words alike."""
     from shared import punchup_guard
@@ -253,7 +356,7 @@ def problems(take: dict, *, title: str, transcript: str, who: str = "",
     if not opened and not close:
         return ["the brain had nothing to say"]
     source = " ".join(str(x or "") for x in (title, transcript, who, sub))
-    known = set(_wordlist(source)) | {w.rstrip("s") for w in _wordlist(source)}
+    known = _known(source)
     known_nums = _numbers(source)
     caps = {"open": int(cfg.get("open_words") or 14),
             "close": int(cfg.get("close_words") or 26)}
@@ -360,14 +463,86 @@ def _sized(text: str, known: set, n: int = 60) -> str:
                               for w in ws) else ""
 
 
+#: The four answers the second read must give, and the one that passes.
+VERDICT = (("open_reveals_payoff", False,
+            "the open gives away the ending; say the question or the "
+            "stakes, never how it ends"),
+           ("describes_screen", False,
+            "a line describes what is on screen; say what you think of "
+            "it, not what it shows"),
+           ("untrue", False,
+            "a line is untrue to the clip or means nothing; say only "
+            "what the title and the transcript support"),
+           ("close_is_opinion", True,
+            "the close is not an opinion anyone could disagree with; "
+            "make a judgment, a comparison or a prediction and take a "
+            "side"))
+#: The brain whose own second call may check what it wrote. Any other
+#: writer is checked by a DIFFERENT backend, or not spoken.
+STRONG = "claude"
+
+
+def verdict_problems(v) -> list[str] | None:
+    """What the second read found wrong (empty = the lines pass), or None
+    when it did not answer all four questions with a plain true or false:
+    half an answer is no answer, and an unchecked take is not spoken."""
+    if not isinstance(v, dict):
+        return None
+    if any(not isinstance(v.get(k), bool) for k, _want, _say in VERDICT):
+        return None
+    note = re.sub(r"\s+", " ", str(v.get("why") or "")).strip()[:160]
+    bad = [say for k, want, say in VERDICT if v[k] is not want]
+    if bad and note:
+        bad[0] += f" (the reader: {note})"
+    return bad
+
+
+def check(c: dict, transcript: str, payoff: str, draft: dict, judge,
+          wrote_by: str = "") -> tuple[list[str] | None, str]:
+    """(problems, who checked). The SECOND READ of a draft the code
+    checks let through: `judge(user, system, wrote_by)` is a different
+    call from the writer's and returns its verdict, or (verdict, backend).
+    None for problems means nobody checked it: no judge, no answer, half
+    an answer, or the only backend left to check a fallback model's lines
+    is the one that wrote them. Never raises."""
+    if judge is None:
+        return None, ""
+    user = (f"POST TITLE: {c.get('post_title') or ''}\n"
+            f"WHO: {c.get('who') or ''}\n"
+            f"THE PAYOFF (how the clip ends): {payoff or '(not given)'}\n"
+            f"\nTRANSCRIPT OF THE CUT:\n{transcript}\n"
+            f"\nOPEN: {draft.get('open') or ''}\n"
+            f"CLOSE: {draft.get('close') or ''}\n")
+    try:
+        got = judge(user, CHECK_SYSTEM, wrote_by)
+    except Exception:  # noqa: BLE001
+        return None, ""
+    v, by = got if isinstance(got, tuple) and len(got) == 2 else (got, "")
+    by = str(by or "")
+    if wrote_by and by == wrote_by and by != STRONG:
+        return None, by
+    return verdict_problems(v), by
+
+
 def write(c: dict, transcript: str, brain, *, payoff: str = "",
-          cfg: dict | None = None) -> tuple[dict | None, str]:
+          cfg: dict | None = None, judge=None, by=None
+          ) -> tuple[dict | None, str]:
     """(take, "") or (None, why). `brain(user, system)` is the sports
     author's own brain call; it gets the registry's `tries` drafts, each
     after the first with the last one's refusals (the exact count beside
     the cap). A draft over only by a second sentence keeps its first
     (`first_sentences`). A clip about someone's worst day is never asked
     about (`heavy`), and the brain may say so itself (`no_take`).
+
+    A draft the code lets through is READ A SECOND TIME (`check`) by
+    `judge`, a different call: does the open give away the payoff, does a
+    line describe the screen, is a line untrue to the clip, is the close
+    an opinion someone could disagree with. Its reasons go back to the
+    writer for the drafts that remain. WHOEVER WRITES, THE SAME CHECKS
+    APPLY: `by()` names the backend that answered the writer's last call,
+    and lines a fallback model wrote are checked by a different backend
+    or not spoken. No check, no take, and the why says so.
+
     Remembered per post and cut, so a repair that keeps its cut keeps its
     take."""
     cfg = config() if cfg is None else cfg
@@ -396,16 +571,16 @@ def write(c: dict, transcript: str, brain, *, payoff: str = "",
               .replace("CLOSE_SECS", f"{float(cfg.get('close_max_s') or 6):g}"))
     user = (f"POST TITLE: {title}\nSUBREDDIT: r/{c.get('sub') or ''}\n"
             f"WHO: {c.get('who') or ''}\n"
-            + (f"THE PAYOFF (never talk over it, never repeat it): {payoff}\n"
-               if payoff else "")
+            + (f"THE PAYOFF (the open NEVER gives it away; never talk over "
+               f"it, never repeat it): {payoff}\n" if payoff else "")
             + f"\nTRANSCRIPT OF THE CUT:\n{transcript}\n")
     who, sub = str(c.get("who") or ""), str(c.get("sub") or "")
 
-    def check(d):
+    def code_check(d):
         return problems(d, title=title, transcript=transcript, who=who,
                         sub=sub, cfg=cfg)
     source = " ".join((title, transcript, who, sub))
-    known = set(_wordlist(source)) | {w.rstrip("s") for w in _wordlist(source)}
+    known = _known(source)
     why, got = "the brain did not answer", (None, "")
     for attempt in range(int(cfg.get("tries") or TRIES)):
         try:
@@ -414,30 +589,65 @@ def write(c: dict, transcript: str, brain, *, payoff: str = "",
             draft, why = None, f"the brain failed ({type(e).__name__})"
         if not isinstance(draft, dict):
             break                              # no brain: no second ask
+        try:
+            wrote_by = str((by() if callable(by) else by) or "")
+        except Exception:  # noqa: BLE001
+            wrote_by = ""
         declined = re.sub(r"\s+", " ", str(draft.get("no_take") or "")).strip()
         if declined and declined.lower() not in ("no", "none", "false"):
             why = f"no take on this clip: the brain said {declined[:120]!r}"
             break                              # its call, not a bad draft
-        bad = check(draft)
+        bad = code_check(draft)
         if bad:
-            kept = first_sentences(draft, check)
+            kept = first_sentences(draft, code_check)
             if kept:
                 print(f"[take] draft {attempt + 1} ran on; its first "
                       "sentences hold and are kept", flush=True)
                 draft, bad = kept, []
-        if not bad:
+        if bad:
+            why = "refused: " + "; ".join(bad)[:400]
+            print(f"[take] draft {attempt + 1} {why}", flush=True)
+            user += ("\n\nYOUR LAST DRAFT WAS THROWN AWAY: " + "; ".join(bad)
+                     + f"\nIt was: {json.dumps(draft)[:400]}\nWrite it "
+                     f"again, SHORTER: the open at most "
+                     f"{cfg.get('open_words')} words, the close ONE "
+                     f"sentence of at most {cfg.get('close_words')} words. "
+                     "Count them.")
+            continue
+        read, checked_by = check(c, transcript, payoff, draft, judge,
+                                 wrote_by)
+        if read is None:
+            # NOBODY CHECKED IT: an unchecked take is not spoken, and a
+            # second draft would be no better checked than the first
+            why = ("not checked: " + (
+                "no second brain was given to read it" if judge is None
+                else f"the only brain left to read it ({checked_by}) is "
+                     "the one that wrote it" if checked_by
+                     and checked_by == wrote_by
+                else "the second read did not answer")
+                + (f" (written by {wrote_by})" if wrote_by else "")
+                + "; an unchecked take is not spoken")
+            print(f"[take] draft {attempt + 1} {why}", flush=True)
+            break
+        if not read:
+            print(f"[take] draft {attempt + 1} passed the second read"
+                  + (f" (written by {wrote_by}" if wrote_by else "")
+                  + (f", read by {checked_by})" if wrote_by and checked_by
+                     else ")" if wrote_by else ""), flush=True)
             got = ({"open": _tidy(draft["open"]),
                     "close": _tidy(draft["close"]),
                     "sport": _sized(draft.get("sport"), known, 40),
-                    "team": _sized(draft.get("team"), known)}, "")
+                    "team": _sized(draft.get("team"), known),
+                    "by": {"wrote": wrote_by, "checked": checked_by}}, "")
             break
-        why = "refused: " + "; ".join(bad)[:400]
+        why = "refused by the second read: " + "; ".join(read)[:400]
         print(f"[take] draft {attempt + 1} {why}", flush=True)
-        user += ("\n\nYOUR LAST DRAFT WAS THROWN AWAY: " + "; ".join(bad)
-                 + f"\nIt was: {json.dumps(draft)[:400]}\nWrite it again, "
-                 f"SHORTER: the open at most {cfg.get('open_words')} words, "
-                 f"the close ONE sentence of at most "
-                 f"{cfg.get('close_words')} words. Count them.")
+        user += ("\n\nA SECOND READER THREW YOUR LAST DRAFT AWAY: "
+                 + "; ".join(read)
+                 + f"\nIt was: {json.dumps(draft)[:400]}\nWrite BOTH lines "
+                 "again, differently: the open is the question or the "
+                 "stakes and never the ending; the close is an opinion "
+                 "someone could argue with. Same caps. Count the words.")
     if got[0] is None:
         got = (None, why)
     _WRITTEN[key] = got
@@ -851,6 +1061,8 @@ def draft_lines(wrote: dict, cfg: dict, work: Path, *,
     someone else's edit)."""
     out = {"pending": {"work": str(work),
                        "unless_captioned": bool(unless_captioned)}}
+    if isinstance(wrote.get("by"), dict):
+        out["by"] = dict(wrote["by"])
     for name in ("open", "close"):
         text = str(wrote.get(name) or "").strip()
         if text:
@@ -865,15 +1077,19 @@ def make_room(edit: dict, words: list[dict], dur: float,
     """Find the closing line somewhere to live and write the spec the
     editor reads into `edit["take"]`. In order: (a) footage that goes on
     after the payoff's last word: the cut's end is carried far enough for
-    the line; (b) the source ends on its payoff and `tail` names who the
-    cut is about ({"who", "team", "sport", "title"}): the line is spoken
-    over checked footage of them, joined after the cut (`tail`, at render
-    time); (c) neither: the closing line is dropped and the spec says so.
-    Never over the payoff, never over a held frame. Clock: the source's."""
+    the line; (b) the source ends on its payoff: the line is joined after
+    the cut (`tail`, at render time), over seconds of this same video the
+    cut does not show (`close_on["own"]`: there are some) and, failing
+    that, over checked footage of who `tail` names ({"who", "team",
+    "sport", "title"}); (c) neither: the closing line is dropped and the
+    spec says so. Never over the payoff, never over a held frame. Clock:
+    the source's."""
     cut = edit.get("cut") or {"start": 0.0, "end": dur}
     lo = float(cut.get("start") or 0.0)
     hi = float(cut.get("end") or dur)
     spec = {"engine": voiced.get("engine"), "voice": voiced.get("voice")}
+    if isinstance(voiced.get("by"), dict):
+        spec["by"] = dict(voiced["by"])
     if voiced.get("pending"):
         spec["pending"] = dict(voiced["pending"])
     if voiced.get("open"):
@@ -895,11 +1111,25 @@ def make_room(edit: dict, words: list[dict], dur: float,
     need = GAP_S + float(close.get("most") or close["secs"]) + END_PAD_S
     cap = min(dur, float(edit.get("card_at") or dur), lo + MAX_CUT_S)
     who = str((tail or {}).get("who") or "").strip()
+    # SOMEWHERE RELIABLE (2026-12-16, sports.yml 49483016611: nine of
+    # about sixteen closes dropped on "no footage of X was found"; the
+    # finder's converters time out from the runner and its check needs a
+    # brain that had run out). Before the finder is asked, the closing
+    # line may live on seconds of THIS video the cut does not show
+    # (`own_footage`, measured at render time on the cut as it then is).
+    end = max(hi, min(cap, last + need))
+    shown = (edit.get("spliced") or {}).get("spans") or [[lo, end]]
+    spliced = bool((edit.get("spliced") or {}).get("spans"))
+    own = any(b - a >= OWN_LEAST_S for a, b in own_gaps(
+        shown, None if spliced else dur,
+        None if spliced else edit.get("card_at")))
     on = {"who": who, "team": str((tail or {}).get("team") or ""),
           "sport": str((tail or {}).get("sport") or ""),
-          "title": str((tail or {}).get("title") or "")} \
-        if who and (hi - lo) + need <= MAX_CUT_S else None
-    end = max(hi, min(cap, last + need))
+          "title": str((tail or {}).get("title") or ""), "own": own} \
+        if (who or own) and (hi - lo) + need <= MAX_CUT_S else None
+    where = " or ".join(x for x in (
+        "seconds of this video the cut does not show" if own else "",
+        f"checked footage of {who!r}" if who else "") if x)
     if last + least <= end + 0.01:
         spec["close"] = dict(close)
         spec["close_after"] = round(last, 2)
@@ -919,8 +1149,8 @@ def make_room(edit: dict, words: list[dict], dur: float,
     if on:
         spec["close"] = dict(close)
         spec["close_on"] = dict(on, why=short)
-        print(f"[take] {short}: the closing line goes over checked "
-              f"footage of {who!r}, after the cut", flush=True)
+        print(f"[take] {short}: the closing line goes over {where}, "
+              "after the cut", flush=True)
         return edit
     spec["close_skipped"] = short
     print(f"[take] closing line dropped: {short}", flush=True)
@@ -1010,7 +1240,7 @@ def plan(spec: dict | None, dur: float, t0: float = 0.0,
                                  - float(t0 or 0.0), 2),
             "close_else": (dict(spec["close_else"]) if isinstance(
                 spec.get("close_else"), dict) else None),
-            "engine": spec.get("engine"),
+            "engine": spec.get("engine"), "by": spec.get("by"),
             "voice": spec.get("voice"), "close_skipped": dropped,
             "duck_db": float(cfg.get("duck_db") or -14),
             "colour": str(cfg.get("caption_colour") or "#FF7A1A")}
@@ -1065,9 +1295,8 @@ def voice(p: dict | None, *, captioned: bool = False,
                 out["tail"] = {"name": "close", "text": ln["text"],
                                "wav": v["wav"], "secs": float(v["secs"]),
                                **dict(p["close_else"], why=short)}
-                print(f"[take] {short}: it goes over checked footage of "
-                      f"{p['close_else'].get('who')!r}, after the cut",
-                      flush=True)
+                print(f"[take] {short}: it goes over other footage, "
+                      "after the cut", flush=True)
             else:
                 got["dropped"]["close"] = short
                 print(f"[take] {short} — left out", flush=True)
@@ -1138,27 +1367,237 @@ def handed_back(before: dict | None, after: dict | None) -> float:
 # The closing line over footage of who the cut is about, joined AFTER a
 # source that ends on its payoff. The cut-in finder, the cut-in check.
 # --------------------------------------------------------------------------
+#: SECONDS OF THIS VIDEO THE CUT DOES NOT SHOW (`own_footage`): kept this
+#: clear of anything the cut shows, so no frame plays twice...
+OWN_MARGIN_S = 0.5
+#: ...none shorter than this is worth asking for (`make_room`)...
+OWN_LEAST_S = 3.0
+#: ...looked for this close to the cut (the nearest seconds are the same
+#: scene and the same people)...
+OWN_SCAN_S = 40.0
+#: ...and of its frames at least this share must differ from the one
+#: before: fewer is a held frame, a card or a replay slowed by repeating
+#: frames.
+OWN_MOVING = 0.6
+#: A stretch this dark, this still or this quiet is dead.
+OWN_BLACK, OWN_FREEZE, OWN_QUIET = (
+    "blackdetect=d=0.1:pic_th=0.90", "freezedetect=n=-50dB:d=0.4",
+    "silencedetect=n=-45dB:d=0.5")
+
+
+def own_gaps(shown, src_dur: float | None = None,
+             card_at: float | None = None) -> list[tuple[float, float]]:
+    """The spans of a source its cut does NOT show, nearest the end of
+    the cut first: after the last shown span (never past `card_at`, the
+    broadcast's own card; only when `src_dur` is known), before the
+    first, between two. Each is OWN_MARGIN_S clear of what is shown
+    (operator: "never replay the same footage twice in a clip")."""
+    spans = sorted((float(a), float(b)) for a, b in shown or [] if b > a)
+    if not spans:
+        return []
+    out = []
+    if src_dur:
+        stop = min(float(src_dur), float(card_at or src_dur))
+        out.append((spans[-1][1] + OWN_MARGIN_S, stop))
+    out.append((0.0, spans[0][0] - OWN_MARGIN_S))
+    out += [(a[1] + OWN_MARGIN_S, b[0] - OWN_MARGIN_S)
+            for a, b in zip(spans, spans[1:])][::-1]
+    return [(round(a, 2), round(b, 2)) for a, b in out if b - a > 0.05]
+
+
+def _runs(err: str, start: str, end: str, total: float
+          ) -> list[tuple[float, float]]:
+    """(from, to) of every run an ffmpeg detector logged; one still open
+    when the probe ended runs to `total`."""
+    out, open_at = [], None
+    for m in re.finditer(rf"({start}|{end}):\s*(-?[\d.]+)", err):
+        if m.group(1) == start:
+            open_at = float(m.group(2))
+        elif open_at is not None:
+            out.append((open_at, float(m.group(2))))
+            open_at = None
+    if open_at is not None:
+        out.append((open_at, total))
+    return out
+
+
+def _dead(path: Path, a: float, secs: float) -> dict | None:
+    """What is dead in `secs` of `path` from `a`, on that stretch's own
+    clock: {"black", "frozen", "quiet"} runs, or None when it could not
+    be read (then it is not used: nothing unmeasured is joined on)."""
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-v", "info", "-ss", f"{a:.2f}",
+             "-t", f"{secs:.2f}", "-i", str(path), "-vf",
+             f"{OWN_BLACK},{OWN_FREEZE}", "-af", OWN_QUIET,
+             "-f", "null", "-"],
+            capture_output=True, text=True, timeout=180)
+    except Exception:  # noqa: BLE001
+        return None
+    err = r.stderr or ""
+    if r.returncode != 0:
+        # a source with no sound: the picture is still measured, and the
+        # whole of it counts as quiet
+        try:
+            r = subprocess.run(
+                ["ffmpeg", "-hide_banner", "-v", "info", "-ss", f"{a:.2f}",
+                 "-t", f"{secs:.2f}", "-i", str(path), "-an", "-vf",
+                 f"{OWN_BLACK},{OWN_FREEZE}", "-f", "null", "-"],
+                capture_output=True, text=True, timeout=180)
+        except Exception:  # noqa: BLE001
+            return None
+        if r.returncode != 0:
+            return None
+        err = (r.stderr or "") + f"\nsilence_start: 0\nsilence_end: {secs}"
+    return {"black": _runs(err, "black_start", "black_end", secs),
+            "frozen": _runs(err, "freeze_start", "freeze_end", secs),
+            "quiet": _runs(err, "silence_start", "silence_end", secs)}
+
+
+def _frames(path: Path, vf: str = "") -> int:
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-v", "info", "-i", str(path), "-an",
+         "-vf", (vf + "," if vf else "") + "showinfo", "-f", "null", "-"],
+        capture_output=True, text=True, timeout=180)
+    return len(re.findall(r"pts_time:", r.stderr or "")) \
+        if r.returncode == 0 else 0
+
+
+def moving(path: Path) -> float:
+    """The share of a piece's frames that differ from the frame before
+    (0..1; 0 when it could not be read). A held frame, a card and a
+    replay slowed by repeating frames all come out low."""
+    try:
+        n = _frames(Path(path))
+        return round(_frames(Path(path), "mpdecimate") / n, 3) if n else 0.0
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def _overlap(runs, a: float, b: float) -> float:
+    return sum(max(0.0, min(b, y) - max(a, x)) for x, y in runs)
+
+
+def own_footage(source: dict | None, need: float, least: float, work: Path
+                ) -> tuple[dict | None, str]:
+    """Seconds of THIS video that its cut does not show, for the closing
+    line to play over: ({"path", "secs", "from_s", "sound"}, "") or
+    (None, why). `source` is {"path", "shown": [(from, to), ...]} on the
+    source's own clock, with "dur" and "card_at" when known and "after":
+    False when nothing after the last shown span may be used. A window is
+    taken from an `own_gaps` span, as long as the voiced line needs
+    (`need`, never under `least`), and it is MEASURED before it is used:
+    no black, no frozen frame anywhere in it (a card, a still, a paused
+    stream), then the least silence (the crowd or someone talking, not
+    dead air), then the nearest to where the cut ends; and the piece as
+    cut must move (`moving`: a held frame or frame-repeated slow motion
+    is refused). It plays once, at its own speed, with its own sound.
+    Never raises."""
+    try:
+        if not source or not source.get("path"):
+            return None, "no source to look in"
+        path = Path(source["path"])
+        # "after": False when what follows the last shown span is not
+        # known to be clear of the broadcast's own card (a spliced cut)
+        dur = (float(source.get("dur") or 0.0) or _media_secs(path)) \
+            if source.get("after", True) else None
+        gaps = [g for g in own_gaps(source.get("shown"), dur,
+                                    source.get("card_at"))
+                if g[1] - g[0] + 0.05 >= least]
+        if not gaps:
+            return None, (f"the cut leaves no {least:.1f}s of its own "
+                          "video unshown")
+        ends = [float(b) for _a, b in source.get("shown") or []]
+        cut_end = max(ends) if ends else 0.0
+        work = Path(work)
+        work.mkdir(parents=True, exist_ok=True)
+        why, picks = "", []
+        for a, b in gaps:
+            # the OWN_SCAN_S of the gap nearest the cut
+            if b - a > OWN_SCAN_S:
+                a, b = (a, a + OWN_SCAN_S) if a >= cut_end \
+                    else (b - OWN_SCAN_S, b)
+            dead = _dead(path, a, b - a)
+            if dead is None:
+                why = why or "its own video could not be measured"
+                continue
+            want = min(need, b - a)
+            k, found = 0.0, False
+            while k + want <= (b - a) + 0.01:
+                if _overlap(dead["black"] + dead["frozen"], k, k + want) \
+                        < 0.05:
+                    at = a + k
+                    picks.append((round(_overlap(dead["quiet"], k,
+                                                 k + want), 1),
+                                  round(abs((at if at >= cut_end
+                                             else at + want) - cut_end), 1),
+                                  at, want))
+                    found = True
+                k += 0.5
+            if not found:
+                why = why or ("what the cut does not show of its own video "
+                              "is black or a frozen frame")
+        for n, (_quiet, _far, at, want) in enumerate(sorted(picks)[:3]):
+            out = work / f"own{n}.mp4"
+            r = subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-ss", f"{at:.2f}", "-t",
+                 f"{want:.2f}", "-i", str(path), "-c:v", "libx264",
+                 "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", "-b:a", "160k", str(out)],
+                capture_output=True, text=True, timeout=300)
+            got = _media_secs(out) if r.returncode == 0 else 0.0
+            if got + 0.15 < least:
+                why = why or "its own video would not cut"
+                continue
+            share = moving(out)
+            if share < OWN_MOVING:
+                why = why or (f"what the cut does not show of its own video "
+                              f"is held or slowed ({share:.0%} of its "
+                              "frames move)")
+                continue
+            sound = "audio" in subprocess.run(
+                ["ffprobe", "-v", "quiet", "-select_streams", "a",
+                 "-show_entries", "stream=codec_type", "-of", "csv=p=0",
+                 str(out)], capture_output=True, text=True,
+                timeout=30).stdout
+            return ({"path": str(out), "secs": round(min(got, want), 2),
+                     "from_s": round(at, 2), "sound": sound, "own": True},
+                    "")
+        return None, why or "nothing its cut does not show could be used"
+    except Exception as e:  # noqa: BLE001
+        return None, f"its own video could not be used ({type(e).__name__})"
+
+
 def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
          used: list[dict] | None = None, title: str = "",
-         y: int | None = None) -> tuple[dict | None, str]:
-    """Join the closing line to `clip` IN PLACE, spoken over footage of
-    the person the cut is about: ({"name", "text", "at", "secs", "over",
-    "url"}, "") or (None, why), leaving `clip` as it was. The footage is
+         y: int | None = None, source: dict | None = None
+         ) -> tuple[dict | None, str]:
+    """Join the closing line to `clip` IN PLACE, spoken over footage that
+    is not in the cut: ({"name", "text", "at", "secs", "over", "home",
+    "url"}, "") or (None, leaving `clip` as it was, why). In order:
+
+    OWN FOOTAGE (`home: "own_footage"`): seconds of the SAME source video
+    the cut does not show (`own_footage` over `source`), measured, with
+    the source's own sound ducked under the voice as the cold open's is.
+    It needs no finder, no converter and no brain.
+
+    B-ROLL (`home: "broll"`): footage of the person the cut is about.
     `find_footage.any_play` (a reel titled with their name), then
     `cut_in.verify` on the very seconds that play, every frame: the same
     two checks a loose cut-in passes. It is asked for at the VOICED
     line's length plus margin, and a second checked moment makes up what
-    the first leaves short (`TAIL_PIECES`). `used` are the cut-ins this video
-    already shows ({"url", "from_s"}): never the same footage twice in a
-    clip. It plays at its own speed for its own length; nothing is held,
+    the first leaves short (`TAIL_PIECES`). `used` are the cut-ins this
+    video already shows ({"url", "from_s"}): never the same footage twice
+    in a clip.
+
+    Either plays at its own speed for its own length; nothing is held,
     slowed or looped. Never raises."""
-    from funnel import find_footage
-    from third_capture import cut_in
     from third_capture.shot_plan import crop_vf, fill_crop
     t = (p or {}).get("tail")
     if not t or not t.get("wav"):
         return None, "no closing line to place"
     try:
+        from third_capture import cut_in
         work = Path(work)
         work.mkdir(parents=True, exist_ok=True)
         voiced = float(t["secs"])
@@ -1168,57 +1607,23 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
         if clip_s <= 0 or clip_s + need > MAX_CUT_S + 1.0:
             return None, (f"the cut runs {clip_s:.1f}s; {need:.1f}s more "
                           "is past a Short")
-        avoid = [{"url": u["url"], "from_s": u.get("from_s")}
-                 for u in used or [] if u.get("url")]
-        # THE FOOTAGE IS AS LONG AS THE VOICED LINE (2026-12-15: "the
-        # footage of 'Tristan da Silva' runs 5.5s, the take needs 6.2s"
-        # dropped a 5.5s line): the finder is asked for the measured
-        # line plus its margin; a watched moment that ends sooner is kept
-        # and a SECOND checked moment makes up the length; and footage
-        # that covers the line with less margin than asked still carries
-        # it. Each piece plays once, at its own speed.
-        pieces, have, why = [], 0.0, ""
-        for k in range(TAIL_PIECES):
-            want = round(need - have, 2)
-            hit = find_footage.any_play(
-                t["who"], team=t.get("team") or "",
-                sport=t.get("sport") or "", secs=max(want, TAIL_PIECE_S),
-                work=work if not k else work / f"more{k}",
-                title=title or t.get("title") or "", context=t["text"],
-                avoid=list(avoid))
-            if not hit:
-                why = why or f"no footage of {t['who']!r} was found"
-                break
-            if any(hit.get("url") == a["url"]
-                   and (a.get("from_s") is None or hit.get("from_s") is None
-                        or abs(float(hit["from_s"]) - float(a["from_s"]))
-                        < need + cut_in.MAX_CUT_S) for a in avoid):
-                why = why or "the footage found is already in this cut"
-                break
-            got = min(_media_secs(Path(hit["path"])), want)
-            if got < TAIL_PIECE_S:
-                why = why or (f"the footage of {t['who']!r} runs "
-                              f"{got:.1f}s, the take needs {least:.1f}s")
-                break
-            it = {"who": t["who"], "look": find_footage.PLAY_LOOK,
-                  "at": 0.0, "secs": got, "team": t.get("team") or "",
-                  "sport": t.get("sport") or ""}
-            if not cut_in.verify(dict(hit, secs=got), it,
-                                 work if not k else work / f"more{k}",
-                                 title or t.get("title") or "",
-                                 loose=t["who"]):
-                why = why or (f"the footage of {t['who']!r} did not pass "
-                              "the cut-in check")
-                break
-            pieces.append((hit, got))
-            have = round(have + got, 2)
-            avoid.append({"url": hit.get("url"), "from_s": hit.get("from_s")})
-            if have + 0.05 >= need:
-                break
+        who = str(t.get("who") or "").strip()
+        pieces, have, why, own = [], 0.0, "", None
+        if t.get("own", True) and source:
+            own, why = own_footage(source, need, least, work / "own")
+            if own:
+                pieces, have = [(own, float(own["secs"]))], float(own["secs"])
+            else:
+                print(f"[take] no seconds of its own video for the closing "
+                      f"line: {why}", flush=True)
+        if not pieces and not who:
+            return None, why or "nobody to find footage of"
+        if not pieces:
+            pieces, have, why = _broll(t, need, least, work, used, title)
         if not pieces:
             return None, why
         if have + 0.05 < least:
-            return None, (f"the footage of {t['who']!r} runs {have:.1f}s, "
+            return None, (f"the footage of {who!r} runs {have:.1f}s, "
                           f"the take needs {least:.1f}s")
         total = round(min(have, need), 2)
         # less footage than asked: the margin shrinks, the line does not
@@ -1237,6 +1642,7 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
                 f"trim=0:{got:.2f},setpts=PTS-STARTPTS,fps=30,setsar=1,"
                 f"{cut_in._lay(f'tk{i}', w, h)};"
                 f"[tk{i}]fps=30,format=yuv420p,setsar=1,settb=1/30[tq{i}];")
+        voice_in = "ta" if not (own and own.get("sound")) else "tvo"
         graph += "".join(f"[tq{i}]" for i in range(1, n + 1)) + (
             f"concat=n={n}:v=1:a=0[tk];"
             f"[tk]ass={ass}:fontsdir={clip_edit.FONTS_DIR},fps=30,"
@@ -1246,7 +1652,20 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
             f"[{n + 1}:a]aresample=48000,aformat=channel_layouts=stereo,"
             f"loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000,"
             f"afade=t=in:d=0.03,adelay={ms}:all=1,"
-            f"apad=whole_dur={total:.2f},atrim=0:{total:.2f}[ta];"
+            f"apad=whole_dur={total:.2f},atrim=0:{total:.2f}[{voice_in}];")
+        if voice_in == "tvo":
+            # ITS OWN SOUND, DUCKED UNDER OUR VOICE, as the cold open's is:
+            # the crowd stays in the room, it does not go silent
+            g = 10 ** (float(p.get("duck_db") or -14) / 20.0)
+            graph += (
+                f"[1:a]aresample=48000,aformat=channel_layouts=stereo,"
+                f"atrim=0:{total:.2f},asetpts=PTS-STARTPTS,"
+                f"volume={g:.4f},afade=t=in:d={FADE_S},"
+                f"afade=t=out:st={max(0.0, total - FADE_S):.2f}:d={FADE_S},"
+                f"apad=whole_dur={total:.2f},atrim=0:{total:.2f}[tso];"
+                f"[tso][tvo]amix=inputs=2:normalize=0:dropout_transition=0"
+                f":duration=first[ta];")
+        graph += (
             f"[0:a]aresample=48000,aformat=channel_layouts=stereo,"
             f"atrim=0:{clip_s:.3f},apad=whole_dur={clip_s:.3f}[ca];"
             f"[ca][ta]concat=n=2:v=0:a=1[aout]")
@@ -1264,18 +1683,77 @@ def tail(clip: Path, p: dict, work: Path, *, w: int, h: int,
             err = " | ".join((r.stderr or "").strip().splitlines()[-2:])
             return None, f"the footage would not join ({err[:160]})"
         out.replace(clip)
-        print(f"[take] the closing line plays over {total:.1f}s of checked "
-              f"footage of {t['who']!r}"
+        over = ("seconds of this video the cut does not show" if own
+                else f"footage of {who}")
+        print(f"[take] the closing line plays over {total:.1f}s of "
+              + (over if own else f"checked footage of {who!r}")
               + (f" ({n} moments)" if n > 1 else "") + ", after the cut",
               flush=True)
         hit = pieces[0][0]
         return ({"name": "close", "text": t["text"],
                  "at": round(clip_s + gap, 2), "secs": voiced,
                  "duck": [round(clip_s, 2), round(clip_s + total, 2)],
-                 "over": f"footage of {t['who']}", "url": hit.get("url"),
+                 "over": over, "home": "own_footage" if own else "broll",
+                 "url": hit.get("url"),
                  "from_s": hit.get("from_s"), "pieces": n}, "")
     except Exception as e:  # noqa: BLE001
         return None, f"the footage could not be joined ({type(e).__name__})"
+
+
+def _broll(t: dict, need: float, least: float, work: Path,
+           used: list[dict] | None, title: str
+           ) -> tuple[list, float, str]:
+    """(pieces, seconds, why): checked footage of who the cut is about,
+    for `tail`. THE FOOTAGE IS AS LONG AS THE VOICED LINE (2026-12-15:
+    "the footage of 'Tristan da Silva' runs 5.5s, the take needs 6.2s"
+    dropped a 5.5s line): the finder is asked for the measured line plus
+    its margin; a watched moment that ends sooner is kept and a SECOND
+    checked moment makes up the length; and footage that covers the line
+    with less margin than asked still carries it. Each piece plays once,
+    at its own speed."""
+    from funnel import find_footage
+    from third_capture import cut_in
+    avoid = [{"url": u["url"], "from_s": u.get("from_s")}
+             for u in used or [] if u.get("url")]
+    pieces, have, why = [], 0.0, ""
+    for k in range(TAIL_PIECES):
+        want = round(need - have, 2)
+        hit = find_footage.any_play(
+            t["who"], team=t.get("team") or "",
+            sport=t.get("sport") or "", secs=max(want, TAIL_PIECE_S),
+            work=work if not k else work / f"more{k}",
+            title=title or t.get("title") or "", context=t["text"],
+            avoid=list(avoid))
+        if not hit:
+            why = why or f"no footage of {t['who']!r} was found"
+            break
+        if any(hit.get("url") == a["url"]
+               and (a.get("from_s") is None or hit.get("from_s") is None
+                    or abs(float(hit["from_s"]) - float(a["from_s"]))
+                    < need + cut_in.MAX_CUT_S) for a in avoid):
+            why = why or "the footage found is already in this cut"
+            break
+        got = min(_media_secs(Path(hit["path"])), want)
+        if got < TAIL_PIECE_S:
+            why = why or (f"the footage of {t['who']!r} runs "
+                          f"{got:.1f}s, the take needs {least:.1f}s")
+            break
+        it = {"who": t["who"], "look": find_footage.PLAY_LOOK,
+              "at": 0.0, "secs": got, "team": t.get("team") or "",
+              "sport": t.get("sport") or ""}
+        if not cut_in.verify(dict(hit, secs=got), it,
+                             work if not k else work / f"more{k}",
+                             title or t.get("title") or "",
+                             loose=t["who"]):
+            why = why or (f"the footage of {t['who']!r} did not pass "
+                          "the cut-in check")
+            break
+        pieces.append((hit, got))
+        have = round(have + got, 2)
+        avoid.append({"url": hit.get("url"), "from_s": hit.get("from_s")})
+        if have + 0.05 >= need:
+            break
+    return pieces, have, why
 
 
 #: The closing line over joined footage: the least footage outside the
@@ -1409,9 +1887,19 @@ def summary(p: dict | None, spec: dict | None = None,
         lines.append(dict(tail_line))
     skipped = p.get("close_skipped") or (why if not any(
         ln["name"] == "close" for ln in lines) else "")
+    close = next((ln for ln in lines if ln["name"] == "close"), None)
     return {"engine": p.get("engine"), "voice": p.get("voice"),
             "duck_db": p.get("duck_db"), "lines": lines,
+            # where the closing line lives: one of CLOSE_HOMES
+            "close_home": (close.get("home") or CLOSE_HOMES[0]) if close
+            else CLOSE_HOMES[-1],
+            **({"by": dict(p["by"])} if isinstance(p.get("by"), dict)
+               else {}),
             **({"close_skipped": skipped} if skipped else {})}
+
+
+#: Where a closing line may live, in the order they are tried.
+CLOSE_HOMES = ("after_payoff", "own_footage", "broll", "none")
 
 
 def sidecar(mp4: Path, ledger_take: dict | None, post: dict | None = None,

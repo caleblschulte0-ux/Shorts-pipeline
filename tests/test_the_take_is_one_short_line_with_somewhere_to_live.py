@@ -45,6 +45,13 @@ from third_capture import take                        # noqa: E402
 
 REG = reg.take("trending", "sports_moment")
 CFG = dict(REG, state="on")
+
+
+def PASSES(user, system, wrote=""):
+    """The take's second read (take.check), answering that the lines
+    hold: these tests are about the rest."""
+    return ({"open_reveals_payoff": False, "describes_screen": False,
+             "untrue": False, "close_is_opinion": True, "why": ""}, "test")
 TITLE = "Tony Gonzalez tells Aaron Rodgers he has waited two years to say this"
 SAID = ("I have been waiting two years to say this to your face. You "
         "changed the way I saw the position. Thank you, man. That means a "
@@ -143,7 +150,7 @@ class TheCloseIsOneShortSentence(unittest.TestCase):
         def brain(user, system):
             asks.append(user)
             return answers[len(asks) - 1]
-        got, why = take.write(POST, SAID, brain, cfg=CFG)
+        got, why = take.write(POST, SAID, brain, cfg=CFG, judge=PASSES)
         self.assertEqual(why, "")
         self.assertEqual(len(asks), 3)          # the old code stopped at 2
         n = len(take._wordlist(LONG))
@@ -178,7 +185,7 @@ class TheCloseIsOneShortSentence(unittest.TestCase):
             asks.append(1)
             return {"open": OPEN, "close": CLOSE + " respect to Gonzalez "
                     "for saying it out loud where everybody could hear."}
-        got, why = take.write(POST, SAID, brain2, cfg=CFG)
+        got, why = take.write(POST, SAID, brain2, cfg=CFG, judge=PASSES)
         self.assertEqual(why, "")
         self.assertEqual(len(asks), 1)          # kept, not asked again
         self.assertEqual(got["close"], take._tidy(CLOSE))
@@ -547,7 +554,8 @@ class TheVoiceIsPaidForLast(unittest.TestCase):
 
     def test_writing_the_take_voices_nothing(self):
         import sports_samples as ss
-        old = (ss._brain, take.config, dict(take.ENGINES))
+        old = (ss._brain, take.config, dict(take.ENGINES), ss._take_judge)
+        ss._take_judge = PASSES
         heard = []
 
         def engine(text, out, voice):
@@ -579,6 +587,7 @@ class TheVoiceIsPaidForLast(unittest.TestCase):
                                  ("Tony Gonzalez", "", ""))
         finally:
             ss._brain, take.config = old[0], old[1]
+            ss._take_judge = old[3]
             take.ENGINES.clear()
             take.ENGINES.update(old[2])
             take.set_run(publishing=True)
