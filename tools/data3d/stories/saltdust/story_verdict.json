@@ -1,0 +1,79 @@
+{
+ "retell": "Salt Lake City's Great Salt Lake has dropped more than twenty feet, and its dried-out bed is arsenic mud that the wind blows onto the city. The cause isn't drought: the rivers that should fill the lake are pumped onto farms and lawns first.",
+ "twist": "It isn't drought drying the lake. The rivers are being pumped onto farms and green lawns before they ever reach it.",
+ "payoff": "Yes. The title promises to explain why the lake is turning into poison dust. Lines 3 and 4 give the mechanism (the crust dries, crumbles and lifts) and the real cause (the rivers are diverted), and line 5 gives the fix: let the river through and the crust stays wet and the poison stays down. The closing question then makes the viewer weigh that fix against their own lawn.",
+ "chain": "Each line follows from the one before. Line 1 sets the threat. Line 2 shows the drop that exposed the bed. Line 3 explains how that bare bed becomes dust over the city. Line 4 turns against the obvious guess of drought and names the real cause. Line 5 follows from that cause to the fix. None of the lines is just another fact added on.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wide shot of the Salt Lake City skyline under a brown wall of dust rolling in off a cracked white lakebed, with the wind visibly carrying it toward the houses.",
+  "An old marina with the boats sitting on dry white salt flat, the dock ending in mid-air about twenty feet (several people tall) above the far-off waterline, and miles of white bed between them.",
+  "A cutaway through the lakebed: a thin white crust over black mud. The crust dries, cracks and crumbles, and a gust lifts it into a dust plume heading toward the city.",
+  "A river splitting at a pump station, most of its water running off into green farm fields and suburban sprinklers while only a trickle runs on toward the dry lake.",
+  "The same river now flowing full into the lake: the white crust darkens with water, and the air over the city behind it is clear."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Utah scientists and the people of Salt Lake City",
+  "what": "The Great Salt Lake has dropped over twenty feet, exposing an arsenic-laden bed that dries and blows over the city as dust",
+  "when": "By 2025",
+  "where": "The Great Salt Lake and Salt Lake City, Utah",
+  "why": "The rivers that feed the lake are pumped onto farms and lawns before they reach it"
+ },
+ "learned": "When upstream water use drops a salt lake more than twenty feet, the exposed bed's salt crust dries and crumbles, and the arsenic mud under it blows onto the nearby city as dust. Keeping the crust wet keeps that dust down.",
+ "loop": "How does a drying lake end up blowing poison onto the city, and why is it drying?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 81,
+ "pass": true,
+ "problems": [
+  "Line 2 starts with \"By 2025 Utah scientists had watched\", which is a little written. \"Utah scientists have watched...\" would sound more like someone talking.",
+  "Line 4 opens with \"But\". Here it carries the real turn rather than acting as filler, but a judge reading the rules strictly could flag it."
+ ],
+ "scores": [
+  80,
+  81,
+  81
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is the lake drying up, and how does a dry lakebed end up poisoning a city?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 81,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How does a drying lake end up blowing poison onto the city, and why is it drying?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 81,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is the lake drying up badly enough to blow poison onto a city?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "e400729bddcc55f6"
+}
