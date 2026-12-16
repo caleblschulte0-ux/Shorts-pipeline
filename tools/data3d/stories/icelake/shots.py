@@ -210,8 +210,8 @@ def shot1():
     s.dust(c + Vector((0, 0, 0.6)), t_b + 0.02, w=3.4, h=2.6, dur=1.4, col=(0.93, 0.96, 0.98), dens=1.6)
     s.fall(tri, tuple(tri.location), tuple(tri.location), t_b + 0.12, t_b + 0.3, spin=(0, -80, 0))
     s.shake(t_b, amp=0.03, dur=0.7)
-    s.act([(0.01, "look", btn), (0.02, "face", "determined"), (0.12, "look", dome, 0.5), (t_b + 0.05, "whoa", None, 0.6), (0.42, "turn", 25, 0.7),
-           (t_b + 0.05, "face", "alarmed"), (0.78, "look", "lens", 0.6)])
+    s.act([(0.01, "look", dome, 1.2), (0.02, "face", "determined"), (t_b + 0.05, "whoa", None, 0.6), (0.42, "turn", 25, 0.7),
+           (t_b + 0.05, "face", "alarmed"), (0.72, "look", "lens", 1.0)])
     s.touch = ("ice slab:ice rubble", "ice rubble:ice rubble", "ice slab:sastrugi", "ice rubble:sastrugi", "ice slab:blast hole", "ice rubble:blast hole",
                "ice slab:far nunataks", "ice rubble:ice sheet", "sastrugi:ice sheet", "ice slab:ice sheet", "ice slab:ice slab", "ice dome:ice sheet",
                "ice dome:ice rubble", "ice dome:sastrugi", "water column:ice sheet", "water column:blast hole", "water column:ice slab", "water column:ice rubble",
