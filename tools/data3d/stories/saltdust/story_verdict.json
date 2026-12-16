@@ -1,79 +1,80 @@
 {
- "retell": "Salt Lake City's Great Salt Lake has dropped more than twenty feet, and its dried-out bed is arsenic mud that the wind blows onto the city. The cause isn't drought: the rivers that should fill the lake are pumped onto farms and lawns first.",
- "twist": "It isn't drought drying the lake. The rivers are being pumped onto farms and green lawns before they ever reach it.",
- "payoff": "Yes. The title promises to explain why the lake is turning into poison dust. Lines 3 and 4 give the mechanism (the crust dries, crumbles and lifts) and the real cause (the rivers are diverted), and line 5 gives the fix: let the river through and the crust stays wet and the poison stays down. The closing question then makes the viewer weigh that fix against their own lawn.",
- "chain": "Each line follows from the one before. Line 1 sets the threat. Line 2 shows the drop that exposed the bed. Line 3 explains how that bare bed becomes dust over the city. Line 4 turns against the obvious guess of drought and names the real cause. Line 5 follows from that cause to the fix. None of the lines is just another fact added on.",
+ "retell": "Salt Lake City is breathing arsenic dust off its own shrinking lake, and the twist is that it isn't drought: the rivers that should fill the lake are pumped onto farms and lawns first.",
+ "twist": "Line 4: the lake isn't drying up because of drought. The water is being taken on purpose for farms and green lawns before it gets there.",
+ "payoff": "Yes. The title and line 1 promise to explain why a lake is becoming poison dust that blows onto a city. Line 3 gives the mechanism (arsenic mud under a crust that crumbles in the wind), line 4 gives the real cause (river water taken for farms and lawns), and line 5 gives the fix (let the river through, the crust stays wet, the poison stays down). The closing question turns that fix into a choice the viewer has to make.",
+ "chain": "Each line follows from the one before. 1 is the hook (poison dust on the city). 2 follows from it: the lake dropped, so the lakebed is exposed. 3 follows from 2: the exposed bed is arsenic mud under a crust that the wind breaks up. 4 turns against what the viewer assumed: it isn't drought, the water is being diverted. 5 follows from 4: send the water back and the problem stops. No line is just another fact.",
  "cut": [],
  "physical": [],
  "pictures": [
-  "A wide shot of the Salt Lake City skyline under a brown wall of dust rolling in off a cracked white lakebed, with the wind visibly carrying it toward the houses.",
-  "An old marina with the boats sitting on dry white salt flat, the dock ending in mid-air about twenty feet (several people tall) above the far-off waterline, and miles of white bed between them.",
-  "A cutaway through the lakebed: a thin white crust over black mud. The crust dries, cracks and crumbles, and a gust lifts it into a dust plume heading toward the city.",
-  "A river splitting at a pump station, most of its water running off into green farm fields and suburban sprinklers while only a trickle runs on toward the dry lake.",
-  "The same river now flowing full into the lake: the white crust darkens with water, and the air over the city behind it is clear."
+  "A brown dust storm rolling off a pale, cracked lakebed toward the Salt Lake City skyline and the Wasatch mountains, with the haze swallowing the buildings.",
+  "Boats sitting on cracked dry ground next to a marina dock that ends in the air, with the old waterline marked on the rocks high above a person standing below for scale, about four people tall.",
+  "A cutaway through the lakebed: a thin white salt crust over dark grey mud. The crust crumbles, wind lifts the grey dust in a visible plume, and the plume heads toward the city on the horizon.",
+  "A river splitting into canals: most of the water goes onto green crop fields and sprinkler-watered suburban lawns, and only a dry trickle in a cracked channel reaches the shrinking lake.",
+  "The same lakeshore twice: on the dry side the crust cracks and dust rises; on the wet side the river runs in, the crust is dark and damp, and the air is clear over the city."
  ],
  "unshowable": [],
  "stiff": [],
  "context": {
-  "who": "Utah scientists and the people of Salt Lake City",
-  "what": "The Great Salt Lake has dropped over twenty feet, exposing an arsenic-laden bed that dries and blows over the city as dust",
-  "when": "By 2025",
-  "where": "The Great Salt Lake and Salt Lake City, Utah",
-  "why": "The rivers that feed the lake are pumped onto farms and lawns before they reach it"
+  "who": "The Great Salt Lake, the people of Salt Lake City, and Utah scientists who have tracked it",
+  "what": "The lake has dropped more than twenty feet, exposing arsenic mud that storm winds blow into the city",
+  "when": "Since the 1980s",
+  "where": "Utah: the Great Salt Lake and Salt Lake City",
+  "why": "River water that should refill the lake is pumped onto farms and lawns first; it matters because the exposed lakebed blows poison dust onto the city"
  },
- "learned": "When upstream water use drops a salt lake more than twenty feet, the exposed bed's salt crust dries and crumbles, and the arsenic mud under it blows onto the nearby city as dust. Keeping the crust wet keeps that dust down.",
- "loop": "How does a drying lake end up blowing poison onto the city, and why is it drying?",
+ "learned": "A lake can turn into a poison-dust source without any drought: taking its rivers for farms and lawns dropped the Great Salt Lake more than twenty feet since the 1980s and exposed arsenic mud that the wind carries into Salt Lake City.",
+ "loop": "Why is a lake turning into poison, and why is it blowing onto a city?",
  "answered_at": 4,
  "repeats": [],
  "generic_question": false,
- "score": 81,
+ "score": 84,
  "pass": true,
  "problems": [
-  "Line 2 starts with \"By 2025 Utah scientists had watched\", which is a little written. \"Utah scientists have watched...\" would sound more like someone talking.",
-  "Line 4 opens with \"But\". Here it carries the real turn rather than acting as filler, but a judge reading the rules strictly could flag it."
+  "Arsenic can't be recognised by sight. Line 3's picture has to carry it as grey mud under a white crust becoming a dust plume, so the voice alone has to say 'arsenic'.",
+  "Line 4's 'But this isn't drought' answers an assumption the lines never state. It still works as spoken English because a viewer would assume drought, but having line 2 hint at 'no rain' would make the turn land harder.",
+  "Line 2 says 'this lake' and never names the Great Salt Lake out loud. Only the title does, so a viewer with the sound on who never reads the title only gets 'Salt Lake City' from line 1."
  ],
  "scores": [
-  80,
-  81,
-  81
+  82,
+  84,
+  84
  ],
  "panel": [
   {
-   "score": 80,
+   "score": 82,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a dried-up lake blowing poison onto a city, and where is the poison coming from?",
+   "answered_at": 3,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 84,
    "pass": true,
    "cut": [],
    "physical": [],
    "unshowable": [],
    "stiff": [],
-   "loop": "Why is the lake drying up, and how does a dry lakebed end up poisoning a city?",
+   "loop": "Why is a lake turning into poison, and why is it blowing onto a city?",
    "answered_at": 4,
    "repeats": [],
    "generic_question": false
   },
   {
-   "score": 81,
+   "score": 84,
    "pass": true,
    "cut": [],
    "physical": [],
    "unshowable": [],
    "stiff": [],
-   "loop": "How does a drying lake end up blowing poison onto the city, and why is it drying?",
-   "answered_at": 4,
-   "repeats": [],
-   "generic_question": false
-  },
-  {
-   "score": 81,
-   "pass": true,
-   "cut": [],
-   "physical": [],
-   "unshowable": [],
-   "stiff": [],
-   "loop": "Why is the lake drying up badly enough to blow poison onto a city?",
+   "loop": "What poison is a dried-up lake blowing onto Salt Lake City, and why did the lake dry up?",
    "answered_at": 4,
    "repeats": [],
    "generic_question": false
   }
  ],
- "key": "e400729bddcc55f6"
+ "key": "2258f473280a65b8"
 }
