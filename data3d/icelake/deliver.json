@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "seg0: draw the crater in cross-section and have Data lower a readable tower into it on a crane cable until it vanishes below the rim, with no motion blur.",
+    "seg1: have Data pour or channel the meltwater (a bucket or a pickaxe opening the crack) so he causes the flow.",
+    "seg2: Data strikes the ice with the hammer, or works a pressure pump, on the beat when the crack shoots upward.",
+    "payoff: replay the blast with ice blocks thrown up and landing beside the house, so 'taller than houses' is seen. Data shields himself or reacts with a bit, not a static clock hold."
+  ],
+  "best_take": {
+    "run": "49735271127",
+    "verdict": "block",
+    "score": 61
+  }
+}

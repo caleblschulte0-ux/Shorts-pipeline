@@ -1,0 +1,115 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: Data mostly just stands and holds a prop. He holds an alarm clock in hook@0.3 and payoff@-0.4, a limp string in seg0:mid while the building moves without him, and a yellow stick on the ice surface in seg1:mid while the meltwater runs down by itself. Only in seg2:mid does his hammer sit near the crack."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "No stock or AI photos. Every scene is the same rendered 3D ice world (hook@0.8, seg1:mid, seg2:mid)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "Data mostly just stands and holds a prop. He holds an alarm clock in hook@0.3 and payoff@-0.4, a limp string in seg0:mid while the building moves without him, and a yellow stick on the ice surface in seg1:mid while the meltwater runs down by itself. Only in seg2:mid does his hammer sit near the crack."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The 'twenty-five storey' figure is shown as a building (seg0:end), not as a number card."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. Water flows in seg1 and the crack grows in seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a full scene with sky, ice and terrain. No black voids (dark_fraction 0.0)."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The captions are large white text with a black outline and stay readable in every frame (seg0:end, seg2:end). The hook title at hook@1.5 sits over the flying ice block but is still legible."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 81
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.065,
+    "effective_fps": 22.4,
+    "max_dup_run": 12,
+    "measured": true,
+    "frozen_ratio": 0.02,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.003,
+    "judder_fps": 23.9,
+    "held_s": 0.92,
+    "max_dup_at_s": 8.92,
+    "duration_s": 27.0
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 1,
+    "failure_class": "unclear_depiction_and_decorative_mascot",
+    "visible_evidence": "In seg0:start and seg0:mid the building is a motion-blurred black-and-white striped slab that reads as a zebra barrier, not as a 25-storey tower. By seg0:end it has sunk to a 2-storey stub. No hole in the ice is ever visible. Data stands at the bottom holding a slack white string that connects to nothing.",
+    "root_cause": "The scale comparison drops the building in fast with heavy motion blur and never shows the HOLE it is being compared to. Data's line is a meaningless prop rather than the thing that measures or lowers the building.",
+    "repair_goal": "Show the crater as a hole in the ice sheet seen in cross-section. Data lowers a clearly drawn 25-storey tower (windows, floors) into it on a crane cable, slowly enough to read with no motion blur, until it disappears below the rim. The size lands on the hole, not on a sinking slab."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A building used as a scale ruler, but it is blurred into stripes and the hole it should fill is never drawn, so the depth comparison does not read."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A cutaway of the ice with meltwater running down a crack and pooling at the bed. A real form made of the subject, but Data stands on top rather than causing the flow."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Under the ice, a lit crack shoots up from the trapped lake. The subject's own physics, and Data holds a hammer near it, but it is unclear he is causing the crack or that the ice is frozen to the ground."
+    }
+  ],
+  "one_line": "The ice cutaway and the crack under the ice are strong, but the building-in-hole beat is a blurred striped slab with no hole, and Data mostly just stands holding props instead of causing the action.",
+  "problems": [
+    "seg0: the 25-storey building is a motion-blurred striped slab that sinks to a stub, and the hole it measures is never shown.",
+    "seg0: Data holds a slack string tied to nothing, which is a decorative prop.",
+    "seg1: the meltwater flows on its own while Data stands on the surface holding a yellow stick; he should be causing it.",
+    "hook and payoff: Data stands still holding an alarm clock. The payoff reuses the hook's location with a static ice block, so there is no blast and no 'ice blocks taller than houses' moment.",
+    "The closing's 'ice blocks taller than houses' is not demonstrated, because the block and the house never get a size comparison that moves."
+  ],
+  "fixes": [
+    "seg0: draw the crater in cross-section and have Data lower a readable tower into it on a crane cable until it vanishes below the rim, with no motion blur.",
+    "seg1: have Data pour or channel the meltwater (a bucket or a pickaxe opening the crack) so he causes the flow.",
+    "seg2: Data strikes the ice with the hammer, or works a pressure pump, on the beat when the crack shoots upward.",
+    "payoff: replay the blast with ice blocks thrown up and landing beside the house, so 'taller than houses' is seen. Data shields himself or reacts with a bit, not a static clock hold."
+  ],
+  "run": "49735271127",
+  "best_take": {
+    "run": "49735271127",
+    "verdict": "block",
+    "score": 61
+  }
+}

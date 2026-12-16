@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 805,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 810,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 27.0,
+ "bytes": 23031467,
+ "last_word_s": 26.085,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A hidden lake exploded straight up through Greenland's ice.",
+  "Last year, scientists using satellites found the hole it left in northern Greenland, deep enough to swallow a twenty-five storey building.",
+  "It started as summer meltwater that ran down cracks and pooled in the dark under the ice.",
+  "Water like that usually leaks out underneath. But here the ice was frozen to the ground, so the pressure cracked a path straight up.",
+  "The blast tore up ice blocks taller than houses. Should scientists be watching every hidden lake before the next one blows?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.069792
+  ],
+  [
+   3.069792,
+   9.52575
+  ],
+  [
+   9.52575,
+   13.313708
+  ],
+  [
+   13.313708,
+   20.026625
+  ],
+  [
+   20.026625,
+   26.205125
+  ]
+ ]
+}
