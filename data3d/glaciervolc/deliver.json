@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Pull the ICE label fully inside the frame in seg0, and make the ice-age band visibly free of lava layers.",
+    "Redraw seg1 so Data piles ice onto the lid while the conduit pinches shut and the chamber dims under the load.",
+    "Give seg2 a framing that differs from the hook, for example a wider eruption shot with ice chunks flung off, and have Data pull away the last ice slab himself.",
+    "Reframe the closing so the station sits whole on ice over a glowing buried volcano, with Data visibly reacting to the steam vents."
+  ],
+  "best_take": {
+    "run": "49806943544",
+    "verdict": "block",
+    "score": 70
+  }
+}

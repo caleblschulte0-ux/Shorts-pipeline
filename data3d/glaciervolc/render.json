@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 811,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 815,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 27.167,
+ "bytes": 48522032,
+ "last_word_s": 26.267,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "Melting glaciers could wake up the volcanoes buried underneath them.",
+  "In 2025, scientists in Chile chipped through layers of old lava and found eruptions nearly stopped during the ice age.",
+  "Thick glaciers sat on top of the volcanoes, and their weight pressed the magma down like a lid.",
+  "When the ice melted, the lid came off, and the magma blasted out harder than before.",
+  "Now the ice is thinning over volcanoes buried in Antarctica. Would you keep a research station parked on top of one?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.077833
+  ],
+  [
+   4.077833,
+   10.980333
+  ],
+  [
+   10.980333,
+   16.206916
+  ],
+  [
+   16.206916,
+   20.434499
+  ],
+  [
+   20.434499,
+   26.387166
+  ]
+ ]
+}

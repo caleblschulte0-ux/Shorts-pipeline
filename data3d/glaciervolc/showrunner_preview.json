@@ -1,0 +1,116 @@
+{
+  "score": 70,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "unreadable: In seg0:mid and seg0:end the 'ICE' layer label is cut off by the right edge and reads 'IC'. In hook@0.3 and hook@0.8 the caption 'MELTING GLACIERS COULD' is printed across Data's face. In payoff@-0.4 the station is cropped at the right edge."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent 3D look: an ice cap on a volcano (hook@0.3), rock strata (seg0:mid), an ice slab over a magma chamber (seg1:mid) and a polar station (payoff@-0.4). Nothing is off-topic."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "In seg0:start and seg0:mid Data really strikes the strata with a hammer. That is his only real bit, though. In seg1:mid he just rests a hand on an ice cube, and in seg2:mid he stands at the side while the volcano erupts."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. Every beat is a scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s and the longest held stretch is 1.62s. Steam, lava and Data keep moving in every segment."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "The frames are filled. The payoff frames (payoff@-1.8 and payoff@-0.4) are the emptiest, with a wide bare snowfield, but they are not a void."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "In seg0:mid and seg0:end the 'ICE' layer label is cut off by the right edge and reads 'IC'. In hook@0.3 and hook@0.8 the caption 'MELTING GLACIERS COULD' is printed across Data's face. In payoff@-0.4 the station is cropped at the right edge."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 82
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.137,
+    "effective_fps": 20.7,
+    "max_dup_run": 21,
+    "measured": true,
+    "frozen_ratio": 0.009,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.002,
+    "judder_fps": 24.0,
+    "held_s": 1.62,
+    "max_dup_at_s": 26.29,
+    "duration_s": 27.17
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 1,
+    "failure_class": "weak_metaphor_decorative_mascot",
+    "visible_evidence": "seg1:start to seg1:end show a small ice cube sitting on a flat white slab, with a glowing magma pocket and a thin conduit below. The cube never presses down, the magma never gets squeezed or held back, and Data just stands with a hand on the cube.",
+    "root_cause": "'Weight pressed the magma down like a lid' is drawn as a static cross-section. Nothing shows the weight acting: no load, no compression, no capped pressure. Data is beside the cause rather than being it.",
+    "repair_goal": "Show the ice as a massive lid that Data piles on or pushes down. As the ice thickens, the slab visibly bows down and the magma conduit squeezes shut and the chamber's glow dims, so the viewer sees weight holding the magma back. One short label at most, kept inside the frame."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Data chips at rock strata, which suits a lava-layer dig. But nothing shows eruptions stopping during the ice age, and the ICE label is cut off."
+    },
+    {
+      "id": "seg1",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "A small cube on a slab over a magma pocket. The lid idea is stated but the weight never visibly presses anything."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "The ice cap melts off the volcano and lava bursts out, so the lid coming off is shown. It reuses the hook's scene."
+    }
+  ],
+  "one_line": "Strong eruption payoff and a real hammer bit, but the key 'ice is a lid' beat is a static cube, the ICE label is cut off at the frame edge, and the closing station scene is weak.",
+  "problems": [
+    "In seg0:mid and seg0:end the 'ICE' strata label is cut off by the right frame edge.",
+    "In hook@0.3 and hook@0.8 the caption covers Data's face.",
+    "In seg1 the lid metaphor is static: a small cube, no visible pressure, and the magma does not respond.",
+    "In seg1 and seg2 Data mostly stands beside the action instead of causing it.",
+    "seg2 repeats the hook scene almost exactly, so there is no new picture at the climax.",
+    "In the payoff frames the research station is small and cropped at the right, a dark object is cut off at the left edge, and the stakes do not read."
+  ],
+  "fixes": [
+    "Pull the ICE label fully inside the frame in seg0, and make the ice-age band visibly free of lava layers.",
+    "Redraw seg1 so Data piles ice onto the lid while the conduit pinches shut and the chamber dims under the load.",
+    "Give seg2 a framing that differs from the hook, for example a wider eruption shot with ice chunks flung off, and have Data pull away the last ice slab himself.",
+    "Reframe the closing so the station sits whole on ice over a glowing buried volcano, with Data visibly reacting to the steam vents."
+  ],
+  "run": "49806943544",
+  "best_take": {
+    "run": "49806943544",
+    "verdict": "block",
+    "score": 70
+  }
+}
