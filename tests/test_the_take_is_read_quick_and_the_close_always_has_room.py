@@ -354,7 +354,7 @@ class TheRegistrySaysHowManyReadsAndHowMuchStretch(unittest.TestCase):
         self.assertLess(REG["max_tempo"], 1.4)
         self.assertLessEqual(REG["reread_tempo"], 1.2)
         self.assertLessEqual(REG["reread_tempo"], REG["max_tempo"])
-        self.assertEqual(REG["state"], "sample")
+        self.assertEqual(REG["state"], "off")
 
     def test_a_block_without_voice_tries_is_refused(self):
         raw = reg.format_spec("trending", "sports_moment")["take"]

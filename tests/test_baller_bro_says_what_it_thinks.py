@@ -260,9 +260,11 @@ class SampleIsNeverPublished(unittest.TestCase):
         take.set_run(publishing=False)
         self.assertTrue(take.wanted({"state": "sample"}))
 
-    def test_the_registry_says_sample_and_is_valid(self):
+    def test_the_registry_says_off_and_is_valid(self):
+        # operator, 2026-12-16, of a finished sample with the voiced open
+        # and close: "No". The narrator is off, dry runs included.
         self.assertEqual(reg.take("trending", "sports_moment")["state"],
-                         "sample")
+                         "off")
         self.assertEqual(reg.validate(reg.load()), [])
         self.assertEqual(reg.take_problems(dict(CFG, state="maybe"))[0][:10],
                          "take.state")

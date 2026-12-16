@@ -595,7 +595,10 @@ it. **Those are the current values, not a rule — read the registry.**
   brain, a refused draft or no voice engine means the cut is made without
   one and the row says why, never a stock line. Policy is the registry's
   `take` block under `sports_moment` (`channel_registry.take`): state
-  `sample` makes it on a dry run only. The showrunner judges the cut as
+  `sample` makes it on a dry run only. It is OFF (operator, 2026-12-16, of
+  a finished sample with the voiced open and close, judged 87: *"No"*):
+  the registry says `off`, dry runs included, and it goes back to
+  `sample` or `on` only on his word. The showrunner judges the cut as
   ever. `tests/test_baller_bro_says_what_it_thinks.py`.
   And it is ONE SHORT LINE WITH SOMEWHERE TO LIVE (same day, the first
   dry run: of about twelve cuts none got a full take — drafts refused at
