@@ -184,8 +184,8 @@ def shot2():
     for k in range(-4, 6, 3):
         K.cyl(f"deck lamp post {k}", (k * 1.2 - 0.58, 1.0, 0.95), 0.025, 1.9, r, v=12)
         K.box(f"deck lamp head {k}", (k * 1.2 - 0.58, 0.85, 1.9), (0.08, 0.34, 0.06), r, bev=0.01)
-    K.board("pier sign", ["PACIFICA PIER"], (-0.75, 0.9, 0.72), 0.0, w=1.0, h=0.2, col="#1F4E79", ink="#FFFFFF")
-    K.board("closed sign", ["PIER CLOSED", "NOV 25 2026"], (-0.75, 0.9, 0.34), 0.0, w=0.6, h=0.2, col="#F4F1E6", ink="#B3261E")
+    K.board("pier sign", ["PACIFICA PIER"], (-0.35, 0.9, 0.72), 0.0, w=1.0, h=0.2, col="#1F4E79", ink="#FFFFFF")
+    K.board("closed sign", ["PIER CLOSED", "NOV 25 2026"], (-0.35, 0.9, 0.34), 0.0, w=0.6, h=0.2, col="#F4F1E6", ink="#B3261E")
     for k in range(-6, 8):
         K.cyl(f"far pile {k}", (k * 2.4, 10.0, -2.0), 0.16, 4.0, c, v=20)
     s.real("house", at=(-14.0, 40.0, 3.0), yaw=160, height=6.0, name="far house")
@@ -233,8 +233,8 @@ def shot3():
     K.box("seawall cap", (0.0, -0.56, -0.03), (60.0, 0.32, 0.08), _mat("cap concrete", "#BDB7AC", rough=0.7), bev=0.02)
     red = _mat("tide red", "#C8281E", rough=0.5)
     K.box("high tide line", (0.0, -0.825, -0.72), (60.0, 0.02, 0.08), red, bev=0.0)
-    for k, x in enumerate((-0.05, 2.6)):
-        K.board(f"tide sign {k}", ["NORMAL HIGH TIDE"], (x, -0.84, -0.2), 0.0, w=0.62, h=0.13, col="#F4F1E6", ink="#B3261E")
+    for k, x in enumerate((0.05, 2.6)):
+        K.board(f"tide sign {k}", ["NORMAL HIGH TIDE"], (x, -0.84, -0.2), 0.0, w=0.95, h=0.13, col="#F4F1E6", ink="#B3261E")
         K.box(f"tide arrow {k}", (x, -0.83, -0.47), (0.03, 0.02, 0.38), red, bev=0.0)
         hd = K.box(f"tide arrow head {k}", (x, -0.83, -0.66), (0.1, 0.02, 0.1), red, bev=0.0); hd.rotation_euler = (0, RAD(45), 0)
     joint = _mat("wall joint", "#7C776E", rough=0.9); streak = _mat("wall streak", "#6E6A60", rough=0.9); rnd3 = random.Random(5)
@@ -258,8 +258,8 @@ def shot3():
         s.real("palm", at=(x, y, 0.0), height=7.0, name=f"promenade palm {k}")
     for k, (x, y) in enumerate(((-6.0, 8.0), (-1.5, 9.5), (3.5, 8.0), (8.0, 9.5))):
         s.real("house", at=(x, y, 0.0), yaw=180, height=6.0, pick=k, name=f"beach house {k}")
-    gull = s.real(GULL, at=(0.7, -0.5, 0.0), yaw=-100, name="gull")
-    s.move(gull, [(0.0, (0.7, -0.5, 0.0), (0, 0, -100)), (0.71, (0.7, -0.5, 0.0), (0, 0, -100)), (0.74, (0.8, -0.4, 0.25), (0, 0, -60)),
+    gull = s.real(GULL, at=(0.5, -0.5, 0.0), yaw=-100, name="gull")
+    s.move(gull, [(0.0, (0.5, -0.5, 0.0), (0, 0, -100)), (0.71, (0.5, -0.5, 0.0), (0, 0, -100)), (0.74, (0.6, -0.4, 0.25), (0, 0, -60)),
                   (0.84, (1.6, 0.4, 0.9), (0, 0, 40)), (1.0, (2.8, 1.6, 1.6), (0, 0, 50))], by="self")
     sea_pt = Vector((0.3, -0.9, -0.9))
     s.act([(0.02, "look", sea_pt), (0.04, "face", "worried"), (0.36, "look", gull, 0.6), (0.4, "face", "wry", 1.0), (0.5, "look", sea_pt, 0.8),
@@ -302,8 +302,8 @@ def shot4():
     o = K.box("board grime", (gq.x, gq.y, 0.3), (0.42, 0.004, 0.16), grime, bev=0.0); o.rotation_euler = (0, 0, yaw)
     rnd4 = random.Random(4)
     for k in range(7):
-        h = rnd4.uniform(0.15, 0.45); q3 = gq + rt * rnd4.uniform(-0.17, 0.17)
-        o = K.box(f"board stain {k}", (q3.x, q3.y, 1.5 - h / 2), (rnd4.uniform(0.01, 0.03), 0.004, h), stain, bev=0.0); o.rotation_euler = (0, 0, yaw)
+        h = rnd4.uniform(0.15, 0.45); q3 = gq + rt * rnd4.choice((-0.19, -0.17, 0.17, 0.19))
+        o = K.box(f"board stain {k}", (q3.x, q3.y, 1.5 - h / 2), (0.012, 0.004, h), stain, bev=0.0); o.rotation_euler = (0, 0, yaw)
     for nm, z, m in (("1880 line", 0.72, ink), ("now line", 1.0, red)):
         o = K.box(nm, (fr.x, fr.y, z), (0.42, 0.006, 0.025), m, bev=0.0); o.rotation_euler = (0, 0, yaw)
     br = fr + rt * 0.12
@@ -375,15 +375,15 @@ def shot5():
     burst(s, (3.4, Y, 0.0), 0.28, w=2.4, h=1.8); burst(s, (p0.x, Y, 0.0), 0.67, w=2.6, h=2.2)
     drops(s, (p0.x, Y, DZ), 0.68, n=50, speed=4.0, spread=1.0, up=2.6, ground_z=0.0, seed=51)
     post = _mat("sign post", "#6B5640", rough=0.8)
-    zl = beach(-0.3, 0.35); zr = beach(0.55, 0.45)
-    K.box("rebuild post", (-0.3, 0.35, zl + 0.3), (0.04, 0.04, 0.6), post, bev=0.004)
-    K.board("rebuild sign", ["REBUILD"], (-0.3, 0.33, zl + 0.62), RAD(-15), w=0.5, h=0.16, col="#C9A16A", ink="#1A1A1A")
-    hm = _E("hammer", loc=(-0.3, 0.3, zl + 0.36))
-    K.box("hammer handle", (-0.3, 0.3, zl + 0.36), (0.022, 0.022, 0.26), _mat("hammer wood", "#A97C50", rough=0.6), bev=0.004, parent=hm)
-    K.box("hammer head", (-0.3, 0.3, zl + 0.5), (0.11, 0.035, 0.035), _mat("hammer steel", "#6F7477", rough=0.35, metal=0.9), bev=0.004, parent=hm)
+    zl = beach(-0.5, 0.35); zr = beach(0.55, 0.45)
+    K.box("rebuild post", (-0.5, 0.35, zl + 0.3), (0.04, 0.04, 0.6), post, bev=0.004)
+    K.board("rebuild sign", ["REBUILD"], (-0.5, 0.33, zl + 0.62), RAD(-15), w=0.5, h=0.16, col="#C9A16A", ink="#1A1A1A")
+    hm = _E("hammer", loc=(-0.5, 0.3, zl + 0.36))
+    K.box("hammer handle", (-0.5, 0.3, zl + 0.36), (0.022, 0.022, 0.26), _mat("hammer wood", "#A97C50", rough=0.6), bev=0.004, parent=hm)
+    K.box("hammer head", (-0.5, 0.3, zl + 0.5), (0.11, 0.035, 0.035), _mat("hammer steel", "#6F7477", rough=0.35, metal=0.9), bev=0.004, parent=hm)
     hm.rotation_euler = (0, RAD(12), RAD(-15))
-    K.cyl("flag pole", (0.55, 0.45, zr + 0.42), 0.012, 0.84, post, v=10)
-    K.board("let it go flag", ["LET IT GO"], (0.72, 0.45, zr + 0.72), RAD(10), w=0.36, h=0.22, col="#FAFAF6", ink="#1A1A1A", th=0.008)
+    K.cyl("flag pole", (0.6, 0.45, zr + 0.42), 0.012, 0.84, post, v=10)
+    K.board("let it go flag", ["LET IT GO"], (0.8, 0.45, zr + 0.72), RAD(10), w=0.36, h=0.22, col="#FAFAF6", ink="#1A1A1A", th=0.008)
     fh = lambda x, y: -1.0 + min(1.0, max(0.0, (y - 24) / 14)) * (5.0 + 14.0 * FX.fbm(x * 0.02, y * 0.03, 5))
     s.ground("grass", area=(-160, 160, 22, 170), zfn=fh, step=2.0, relief=0.0, tint="#8A9472", name="far hills")
     pier("pacifica pier", 2.4, 2.6, 60.0, 2.6, w=2.6, seabed=-1.4)
@@ -393,7 +393,7 @@ def shot5():
         s.real("house", at=(x, y, z), yaw=170, height=5.0, pick=k, name=f"hill house {k}")
     s.shake(0.68, amp=0.012, dur=0.4)
     s.act([(0.02, "look", Vector((3.4, Y, 0.2))), (0.04, "face", "worried"), (0.29, "face", "alarmed", 0.8), (0.66, "look", loose, 0.8), (0.69, "face", "surprised", 1.0),
-           (0.76, "turn", -10, 1.8), (0.8, "look", Vector((-0.3, 0.33, 0.62)), 0.6), (0.88, "look", Vector((0.72, 0.45, 0.7)), 0.5), (0.94, "look", "lens", 1.0), (0.95, "face", "determined")])
+           (0.76, "turn", -10, 1.8), (0.8, "look", Vector((-0.5, 0.33, 0.62)), 0.6), (0.88, "look", Vector((0.72, 0.45, 0.7)), 0.5), (0.94, "look", "lens", 1.0), (0.95, "face", "determined")])
     s.touch = ("dock plank:dock beam", "dock plank:dock plank", "dock beam:dock pile", "dock pile:dock sea", "dock pile:dock beach", "dock rail post:dock plank", "dock rail post:dock rail", "dock rail post:dock beam",
                "dock plank:dock beach", "dock beam:dock beach", "dock beach:dock sea", "far hills:dock sea", "dock sea:dock plank", "dock sea:dock beam", "dock sea:dock rail post", "dock sea:dock rail", "sea spray:dock sea", "sea spray:dock plank", "sea spray:sea spray", "sea spray:dock beam",
                "sea spray:dock rail", "sea spray:dock pile", "pacifica pier:dock sea", "pacifica pier:pacifica pier", "pacifica pier:dock beach", "breaker:dock pile", "breaker:dock sea", "breaker:dock beach", "breaker:dock beam", "breaker:dock plank", "breaker:breaker", "breaker:pacifica pier", "breaker:dock rail",
