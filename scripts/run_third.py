@@ -3510,7 +3510,25 @@ def process(pkg: dict, pkg_path: Path | None, *,
             edit_mode = bool(pkg.get("edit_mode"))
             attempts = [True, False] if auto_first else [False]
             for auto_flag in attempts:
-                led = clip_edit.edit(
+                # THE HARD EDIT (operator, 2026-12-14: "change from a clip
+                # channel to an edit channel"): one moment kept whole,
+                # edited around the joke. The registry says whether this
+                # run makes them; when it cannot be made (no brain, no
+                # face beside something to look at) the clip is cut as
+                # ever, and the row says which it got.
+                led = None
+                if auto_flag and channel_registry.hard_edit_now(
+                        "third", dry_run):
+                    from third_capture import hard_edit
+                    led = hard_edit.make(
+                        info["path"], out_mp4, streamer=streamer,
+                        title=info.get("title") or "", words=words or [],
+                        credit=clip_edit.credit_label(platform, streamer),
+                        work=Path(out_mp4).parent,
+                        start=float(spec.get("start", 0.0) or 0.0),
+                        end=float(spec.get("end", 0.0) or 0.0))
+                if led is None:
+                  led = clip_edit.edit(
                     info["path"], out_mp4,
                     credit=clip_edit.credit_label(platform, streamer),
                     hook=hook, words=words,
