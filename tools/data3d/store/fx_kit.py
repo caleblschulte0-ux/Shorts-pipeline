@@ -1299,6 +1299,8 @@ def _arcs(name, vent, n, speed, cone, t0, t1, period, size, seed, m, ground_z=No
             sl = point(f"{name} splat light {k}", (pl.x, pl.y, gz + rr + 0.25), splat_power, col=(1.0, 0.5, 0.14), r=rr * 0.6)
             sl["fx_power"] = splat_power; sp_objs.append(splat); sp_lights.append(sl)
         prev_hidden = None; landed = False
+        if f0 > 1:                                        # nothing is thrown before t0: hidden up to then (it used to hang at its first position)
+            o.hide_render = True; o.keyframe_insert("hide_render", frame=1); o.keyframe_insert("hide_render", frame=f0 - 1)
         for f in range(f0, f1 + 1):
             t = (f - 1) / FPS - t0 + ph; s = t % P; flying = s <= s_land
             if splat is not None:
