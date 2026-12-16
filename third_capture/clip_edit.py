@@ -1239,6 +1239,25 @@ def _spot_times(dur: float, samples: int,
     return out
 
 
+def take_y(taken: bool, line_y: int | None, line_h: int) -> int | None:
+    """Where the narrator's words go, clear of OUR OWN LINE (2026-12-16,
+    a Donovan Mitchell cut: the line had gone to the upper third and the
+    narrator's words, moved off a taken speech band to `take.ALT_Y`, were
+    printed across it — "the hook line is printed over by the word
+    captions for the first two seconds"). None is the speech band."""
+    from third_capture import caption_line, take as _tk
+    half = _tk.CAPTION_SIZE
+    y = _tk.ALT_Y if taken else caption_line.SPEECH_Y
+    if line_y is not None and (y + half > line_y - TAKE_GAP
+                               and y - half < line_y + line_h + TAKE_GAP):
+        y = line_y + line_h + TAKE_GAP + half
+    return None if y == caption_line.SPEECH_Y else int(y)
+
+
+#: Clear space kept between our line and the narrator's words.
+TAKE_GAP = 40
+
+
 def line_spot(src: Path, picture_vf: str, dur: float, line_h: int,
               samples: int = 8, speech: bool = False,
               said_at: list[float] | None = None,
@@ -2265,6 +2284,7 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
         # clip's burned-in title or a show's subtitles sit right where the
         # line goes; the line moves to the top when they do
         line_y = caption_line.LINE_Y
+        _lh = 0
         if auto and line_png:
             try:
                 from PIL import Image as _Img
@@ -2477,7 +2497,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 # when the footage carries its own words there
                 take_ass = take_mod.build_ass(
                     tk, tmp / "take.ass",
-                    y=take_mod.ALT_Y if (own_subs or band_taken) else None)
+                    y=take_y(own_subs or band_taken,
+                             line_y if line_png else None, _lh))
             except Exception as e:  # noqa: BLE001
                 print(f"::warning::[edit] the take's captions failed "
                       f"({type(e).__name__}) — no take", flush=True)
@@ -2655,7 +2676,8 @@ def edit(raw: Path, out_path: Path, *, credit: str, hook: str = "",
                 _take_tail, _take_why = take_mod.tail(
                     out_path, _laid, tmp / "take_tail", w=CANVAS_W,
                     h=CANVAS_H, used=cuts, title=hook,
-                    y=take_mod.ALT_Y if (own_subs or band_taken) else None,
+                    y=take_y(own_subs or band_taken,
+                             line_y if line_png else None, _lh),
                     source=_own)
             if _take_tail:
                 dur += _take_tail["duck"][1] - _take_tail["duck"][0]

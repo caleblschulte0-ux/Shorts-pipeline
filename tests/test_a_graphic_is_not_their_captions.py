@@ -56,7 +56,7 @@ class AGraphicIsNotTheirCaptions(unittest.TestCase):
         src = ast.unparse(_edit())
         self.assertIn("build_ass([], credit, dur", src)
         self.assertIn("not (own_subs or band_taken)", src)
-        self.assertIn("ALT_Y if own_subs or band_taken", src)
+        self.assertIn("take_y(own_subs or band_taken", src)
 
     def test_the_ledger_says_which_it_was(self):
         src = ast.unparse(_edit())
