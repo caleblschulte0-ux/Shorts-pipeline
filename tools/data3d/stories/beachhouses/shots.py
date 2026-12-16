@@ -248,16 +248,16 @@ def shot2():
         r, _ = stilt_house(f"row house {k}", 4.2 + 0.15 * (k % 2), yy, z0=1.5, w=3.4, d=3.0, seed=30 + k, pivot=(0.5, 0.0))
         hs.append(r)
         if k in (0, 1, 2): falls.append(r)
-    slaps = (0.25, 0.52, 0.79)
+    slaps = (0.27, 0.53, 0.79)
     for k, (r, t) in enumerate(zip(falls, slaps)):
         tip(s, r, t + 0.02, t + 0.13, ang=-80.0, drop=1.3, axis=1)
         p = Vector(r.location)
         burst(s, (p.x + 1.4, p.y, 0.3), t + 0.12, w=3.6, h=3.0)
         drops(s, (p.x + 1.6, p.y, 0.4), t + 0.12, n=50, speed=4.5, spread=1.8, up=3.0, ground_z=-0.2, seed=5 + k)
     # the tally board on its post at his right hand: a dark board, FALLEN SINCE 2020, and the big number
-    s.act([(0.02, "turn", 60, 1.0)])                      # he turns to the board at his right first; his hand is placed on the turned body
-    pp = s.hand_point("R", (0.7, 0.45, -0.05), 0.2)
-    bx, by = pp.x + 0.22, pp.y + 0.06
+    s.act([(0.02, "turn", 45, 0.7)])                      # he turns to the board at his right first; his hand is placed on the turned body
+    pp = s.hand_point("R", (0.65, 0.5, -0.2), 0.2)
+    bx, by = pp.x + 0.36, pp.y + 0.06
     yaw = 0.0
     tally = _E("tally")
     dark = _mat("tally board", "#1F2A2E", rough=0.7); ink = _mat("tally ink", "#F4F1E8", rough=0.5)
@@ -265,7 +265,8 @@ def shot2():
     K.box("tally board", (0, 0, pp.z + 0.22), (0.52, 0.04, 0.6), dark, bev=0.01, parent=tally)
     K.text("tally head", "FALLEN", (0, -0.025, pp.z + 0.45), 0.08, (RAD(90), 0, 0), ink, extrude=0.003, parent=tally)
     K.text("tally head 2", "SINCE 2020", (0, -0.025, pp.z + 0.37), 0.06, (RAD(90), 0, 0), ink, extrude=0.003, parent=tally)
-    plate = K.box("tally plate", (0, -0.025, pp.z + 0.13), (0.34, 0.02, 0.26), _mat("tally plate", "#2E3B40", rough=0.6), bev=0.006, parent=tally)
+    K.box("tally plate", (0, -0.025, pp.z + 0.13), (0.34, 0.02, 0.26), _mat("tally plate", "#2E3B40", rough=0.6), bev=0.006, parent=tally)
+    plate = K.box("tally flip", (-0.33, 0.0, pp.z - 0.03), (0.15, 0.08, 0.04), _mat("tally flip red", "#C23A2B", rough=0.5), bev=0.01, parent=tally)
     nums = []
     for k, n in enumerate(("8", "9", "10", "11")):
         o = K.text(f"tally number {n}", n, (0, -0.037, pp.z + 0.13), 0.2, (RAD(90), 0, 0), ink, extrude=0.004, parent=tally); nums.append(o)
@@ -274,13 +275,17 @@ def shot2():
         if k > 0: s.appear(o, slaps[k - 1] + 0.01, show=True)
         if k < 3: s.appear(o, slaps[k] + 0.01, show=False)
     bpy.context.view_layer.update()
-    s.press(plate, list(slaps), side="R", depth=0.01, lift=0.12, dur=0.06, back=0.6, lead=0.4)
+    s.press(plate, list(slaps), side="R", depth=0.01, lift=0.12, dur=0.03, back=0.05, lead=0.5)
+    bpy.context.view_layer.update()
+    ptop = plate.matrix_world.translation + Vector((0, 0, 0.1))
+    rest = _E("hand rest", loc=tuple(ptop))              # then his hand comes off the flip and out to his side, not through his coat
+    s.handle(rest, [(slaps[-1] + 0.15, s.hand_point("R", (0.45, 0.8, -0.35), slaps[-1] + 0.15)), (slaps[-1] + 0.2, s.hand_point("R", (0.35, 0.9, -0.45), slaps[-1] + 0.2))], side="R", back=None, both=False, lead=0.45)
     s.act([(0.04, "look", plate, 0.8), (0.06, "face", "sad"), (slaps[0] + 0.03, "look", falls[0], 0.7), (0.42, "look", plate, 0.6), (slaps[1] + 0.03, "look", falls[1], 0.7),
-           (0.68, "look", plate, 0.6), (slaps[2] + 0.03, "look", falls[2], 0.7), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+           (0.68, "look", plate, 0.6), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
     s.touch = house_touch("row house") + ("row house piling:rodanthe beach", "row house piling:atlantic", "row house:rodanthe beach", "row house:atlantic", "sea spray:atlantic",
                "sea spray:row house", "sea spray:rodanthe beach", "sea spray:sea spray", "dust:row house", "dust:atlantic", "dunes:rodanthe beach", "atlantic:rodanthe beach",
                "row house:sea spray", "row house:dust", "tally post:rodanthe beach", "tally board:tally post", "tally head:tally board", "tally head 2:tally board",
-               "tally plate:tally board", "tally number:tally plate", "tally number:tally board", "row house piling:row house piling")
+               "tally plate:tally board", "tally flip:tally board", "tally number:tally plate", "tally number:tally board", "row house piling:row house piling")
     s.happens("he slaps the tally board on the beach, FALLEN SINCE 2020, and its number turns from 8 to 9 to 10 to 11 as one stilt house after another in the row behind him topples into the surf",
               falls + nums, slaps[0], slaps[2] + 0.15, moves=falls)
     s.rack(0.3, 0.7, Vector(falls[1].location) + Vector((0, 0, 2.0)))
@@ -310,9 +315,9 @@ def shot3():
     TA = 0.22
     top0 = s.hand_point("R", (0.5, 1.0, -0.45), TA); fw = s.hand_point("R", (0.5, 1.4, -0.45), TA) - top0; fw.z = 0; fw.normalize()
     hp = top0 + fw * 0.3; px, py = hp.x, hp.y
-    pz = top0.z + 0.04
+    sink = 0.05
+    pz = top0.z + 0.04 + 2 * sink
     pile = K.cyl("last piling", (px, py, (pz - 0.9) / 2), 0.13, pz + 0.9, timber(), v=14)
-    sink = 0.07
     steps = [(0.0, 0.0), (0.3, 0.0), (0.32, -sink), (0.58, -sink), (0.6, -2 * sink), (0.84, -2 * sink), (0.86, -3 * sink), (1.0, -3 * sink)]
     s.move(pile, [(t, (px, py, (pz - 0.9) / 2 + dz), None) for t, dz in steps], by="hand")
     mal = _E("mallet")
@@ -320,7 +325,7 @@ def shot3():
     K.cyl("mallet head", (0, 0, 0.33), 0.075, 0.24, _mat("mallet rubber", "#2A2A2C", rough=0.7), rot=(0, RAD(90), 0), v=16, parent=mal)
     rest0 = s.hand_point("R", (0.4, 0.9, -0.45), 0.0)
     rest = s.hand_point("R", (0.4, 0.9, -0.45), TA); up = s.hand_point("R", (0.35, 1.05, -0.3), TA)
-    hit = lambda dz: top0 + Vector((0, 0, dz))
+    hit = lambda dz: top0 + Vector((0, 0, 2 * sink + dz))
     s.handle(mal, [(0.0, rest0), (TA, rest), (0.25, up), (0.31, hit(0.0)), (0.42, up), (0.59, hit(-sink)), (0.7, up), (0.85, hit(-2 * sink)), (0.93, rest), (1.0, rest)],
              side="R", back=None, both=False, under=0.0, lead=0.4)
     yaw_t = math.atan2(fw.y, fw.x)
@@ -376,7 +381,7 @@ def shot4():
     s.touch = house_touch("far house") + ("sign 2005 post:wet beach", "sign 2025 post:wet beach", "sign 2005 board:sign 2005 post", "sign 2025 board:sign 2025 post",
                "sign 2005 post:atlantic", "sign 2005 board:atlantic", "tape line:wet beach", "tape line:atlantic", "tape line:sign 2005 post", "tape line:tape measure",
                "far house:wet beach", "far house:atlantic", "atlantic:wet beach", "200 ft tag:wet beach", "200 ft tag:tape line", "200 ft tag:atlantic",
-               "200 ft tag board:wet beach", "dust:wet beach")
+               "200 ft tag board:wet beach", "dust:wet beach", "atlantic:sign 2025 post", "atlantic:sign 2025 board", "atlantic:200 ft tag", "atlantic:200 ft tag board", "atlantic:tape measure")
     s.happens("on the beach today the sea slides in over the sand past the yellow SHORELINE 2005 sign to the SHORELINE 2025 sign near us while he backs away ahead of it, dragging the tape run out from the 2005 sign; a 200 FT tag lands on the tape",
               [w, tape], 0.14, 0.86, moves=[w, tape])
     s.orbit(0.0, 1.0, -14)
@@ -422,20 +427,22 @@ def shot5():
                    (1.0, tuple(p0 + Vector((0.3, 1.2, -0.45))), (0, 35, 10))], by="water"); scour.append(b)
     s.act([(0.02, "turn", 40, 1.0)])                      # he turns to the stilts first; his hands are placed on the turned body
     TA = 0.16
-    dig = s.hand_point("R", (0.55, 0.75, -0.55), TA); lift = s.hand_point("R", (0.5, 0.8, -0.15), TA)
-    hold0 = s.hand_point("R", (0.4, 0.8, -0.35), 0.0); hold = s.hand_point("R", (0.4, 0.8, -0.35), TA)
+    dig = s.hand_point("R", (0.45, 0.6, -0.55), TA); lift = s.hand_point("R", (0.4, 0.65, -0.15), TA)
+    hold0 = s.hand_point("R", (0.35, 0.7, -0.35), 0.0); hold = s.hand_point("R", (0.35, 0.7, -0.35), TA)
     sh = _E("shovel")
     K.cyl("shovel shaft", (0, 0, -0.18), 0.012, 0.42, _mat("shovel wood", "#9A7448", rough=0.6), v=10, parent=sh)
     K.box("shovel blade", (0, 0, -0.42), (0.12, 0.012, 0.15), _mat("shovel steel", "#5E6468", rough=0.35, metal=0.8), bev=0.004, parent=sh)
     keys = [(0.0, hold0), (TA, hold), (0.22, dig), (0.3, lift), (0.36, dig), (0.44, lift), (0.5, hold), (t_s + 0.02, hold)]
-    s.handle(sh, keys, side="R", back=0.6, both=False, lead=0.3)
+    s.handle(sh, keys, side="R", back=0.05, both=False, under=0.0, lead=0.3)
+    rest = _E("hand rest", loc=tuple(hold))              # the swell rips the shovel away: his empty hand stays out at his side
+    s.handle(rest, [(t_s + 0.04, hold + Vector((0, 0, 0.05))), (t_s + 0.16, s.hand_point("R", (0.35, 0.9, -0.45), t_s + 0.16))], side="R", back=None, both=False, lead=0.05)
     sp0 = hold
     s.move(sh, [(t_s + 0.02, tuple(sp0), None), (t_s + 0.1, tuple(sp0 + Vector((0.6, 1.0, -0.2))), (60, 20, 30)),
                 (1.0, tuple(sp0 + Vector((1.2, 2.0, -0.45))), (88, 30, 60))], by="water")
     for k, t in enumerate((0.3, 0.44)):
         s.debris(Vector((dig.x, dig.y, 0.05)), 16, t, _mat("sand grains", "#CDB994", rough=0.9), speed=1.0, size=(0.01, 0.025), seed=60 + k, spread=0.8, up=0.8, ground_z=0.0)
     s.act([(0.02, "look", dig, 0.8), (0.04, "face", "determined"), (t_s - 0.06, "look", root, 0.8), (t_s, "face", "alarmed"), (0.72, "look", sign, 0.8),
-           (0.84, "turn", -15, 0.8), (0.86, "look", "lens", 1.0), (0.88, "shrug", None, 0.8), (0.9, "face", "wry")])
+           (0.86, "look", "lens", 1.0), (0.9, "face", "wry")])
     s.touch = house_touch("next house", "fallen house", "safe house") + ("next house:storm beach", "next house:atlantic", "fallen house:atlantic", "fallen house:storm beach",
                "safe house:storm beach", "next house piling:storm beach", "next house piling:atlantic", "fallen house piling:atlantic", "fallen house piling:storm beach",
                "safe house piling:storm beach", "for sale sign:storm beach", "for sale sign:atlantic", "for sale sign:storm swell", "for sale sign board:storm beach",
