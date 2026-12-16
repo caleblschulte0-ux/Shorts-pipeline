@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "disaster-displacement-is-falling-not-climbing__09bb49c4_r18",
+  "slug": "disaster-displacement-is-falling-not-climbing",
+  "by": "chatgpt",
+  "written_at": "2026-12-16T12:20:00Z",
+  "title": "Disaster Displacement Fell While China Still Led",
+  "hook": "The global total eased, but millions remain concentrated in a few countries.",
+  "closing": "A falling total can hide where displacement still uproots millions of lives.",
+  "question": "Where should aid focus?",
+  "segments": [
+    {
+      "topic": "Disaster World",
+      "say": "Disasters caused 26.4 million displacement cases. The global total fell from its recent peak."
+    },
+    {
+      "topic": "Disaster Ranking",
+      "say": "China recorded 4.7 million cases. The decline still leaves a heavy burden concentrated at the top."
+    },
+    {
+      "topic": "Disaster China",
+      "say": "China recorded 4.7 million cases. Its burden fell sharply yet remained the world's largest."
+    },
+    {
+      "topic": "Disaster America",
+      "say": "The United States recorded 202,000 cases. National declines can be far steeper than the global change."
+    }
+  ]
+}
