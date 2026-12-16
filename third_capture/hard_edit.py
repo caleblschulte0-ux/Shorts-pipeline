@@ -43,6 +43,8 @@ MAX_WORDS = 3                   # words on screen at once
 HIT_ZOOM = 0.22                 # the punch-in on the faces
 HIT_S = 1.3
 POP_W = 400                     # a popup picture's width
+WORD_ROOM = 110                 # the words' half height and a little air
+FULL_WORDS_Y = 1240             # the words on a single picture: under the middle
 LINE_Y = 1610                   # the one line: under the faces, never on them
 VOICE_PEAK = "loudnorm=I=-14:TP=-1.5:LRA=11"
 
@@ -160,19 +162,36 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     keep = [[float(a), float(b)] for a, b in plan["keep"]]
     total = sum(b - a for a, b in keep)
-    tx, ty, tw, th = plan["top"]
-    bx, by, bw, bh = plan["bottom"]
-
-    # 1. the stack, on the source's own clock, the faces punching in
-    z = "1" + "".join(
+    hits_z = "".join(
         f"+{HIT_ZOOM}*between(t,{h['at']:.2f},{h['at'] + HIT_S:.2f})"
         f"*exp(-2.2*(t-{h['at']:.2f}))" for h in plan.get("hits", []))
-    stack = (f"[0:v]split[a][b];"
-             f"[a]crop={tw}:{th}:{tx}:{ty},scale={W}:{TOP_H},{plan.get('top_look', 'null')},setsar=1[top];"
-             f"[b]crop={bw}:{bh}:{bx}:{by},"
-             f"scale=w='trunc({W}*({z})/2)*2':h='trunc({BOT_H}*({z})/2)*2'"
-             f":eval=frame,crop={W}:{BOT_H},setsar=1[bot];"
-             f"[top][bot]vstack,fps={FPS}[v]")
+    z = "1" + hits_z
+    if plan.get("full"):
+        # ONE picture, the whole frame: no facecam to stack, never a
+        # letterbox. The punch-in is on the whole picture, aimed where
+        # the plan says the subject is.
+        fx, fy, fw, fh = plan["full"]
+        ax = min(max(float(plan.get("aim_x", 0.5)), 0.0), 1.0)
+        stack = (f"[0:v]crop={fw}:{fh}:{fx}:{fy},"
+                 f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2'"
+                 f":eval=frame,crop={W}:{H}:x='(iw-ow)*{ax:.3f}'"
+                 f":y='(ih-oh)*0.35',setsar=1,fps={FPS}[v]")
+        words_y = int(plan.get("words_y", FULL_WORDS_Y))
+    else:
+        # 1. the stack, on the source's own clock, the faces punching in
+        tx, ty, tw, th = plan["top"]
+        bx, by, bw, bh = plan["bottom"]
+        TOP_H = int(plan.get("top_h", globals()["TOP_H"]))
+        BOT_H = H - TOP_H
+        stack = (f"[0:v]split[a][b];"
+                 f"[a]crop={tw}:{th}:{tx}:{ty},scale={W}:{TOP_H},"
+                 f"{plan.get('top_look', 'null')},setsar=1[top];"
+                 f"[b]crop={bw}:{bh}:{bx}:{by},"
+                 f"scale=w='trunc({W}*({z})/2)*2':"
+                 f"h='trunc({BOT_H}*({z})/2)*2'"
+                 f":eval=frame,crop={W}:{BOT_H},setsar=1[bot];"
+                 f"[top][bot]vstack,fps={FPS}[v]")
+        words_y = TOP_H
     stacked = work / "stacked.mp4"
     _run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
           "-filter_complex", stack, "-map", "[v]", "-map", "0:a",
@@ -197,8 +216,10 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
           "-c:a", "pcm_s16le", str(cut)])
 
     # 3. the words, the popups, the line, the sounds
-    caps = captions(plan.get("words", []), keep)
-    sub = ass(caps, work / "words.ass", TOP_H)
+    # never our words over the stream's own (operator, 2026-10-09)
+    caps = ([] if plan.get("own_captions")
+            else captions(plan.get("words", []), keep))
+    sub = ass(caps, work / "words.ass", words_y)
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(cut)]
     vf = (f"[0:v]subtitles={sub}:fontsdir={FONT_DIR}[v0]")
     last, k = "v0", 1
@@ -258,7 +279,7 @@ def render(src: Path, plan: dict, out: Path, work: Path) -> dict:
 
 
 # ---- the plan is a brain's, the rules are code's --------------------------
-MIN_S, MAX_S = 8.0, 45.0        # an edit this short or long is not one
+MIN_S, MAX_S = 8.0, 60.0        # a Twitch clip runs up to a minute
 MAX_GAP = 0.45                  # silence longer than this is cut
 PAD = 0.10                      # air kept round a kept word
 MAX_LOUD_SHARE = 0.25           # more yellow than this and nothing is loud
@@ -375,6 +396,52 @@ def problems(answer: dict, words: list) -> list[str]:
     return out
 
 
+def mend(answer: dict, words: list) -> dict:
+    """The same answer without the parts that cannot be drawn: a popup,
+    a hit, a loud word or a fix that is off the words is LEFT OUT, never
+    a reason to throw the whole edit away (dry run 49738007327: two of
+    four clips lost their edit with a brain answering and nothing said
+    why). What it cannot mend, the cut itself and the line, `problems`
+    still refuses."""
+    if not isinstance(answer, dict):
+        return answer
+    n = len(words)
+
+    def idx(v):
+        try:
+            return 0 <= int(v) < n
+        except (TypeError, ValueError):
+            return False
+
+    out = dict(answer)
+    drop = [[int(r[0]), int(r[1])] for r in answer.get("drop") or []
+            if isinstance(r, (list, tuple)) and len(r) == 2
+            and idx(r[0]) and idx(r[1]) and int(r[0]) <= int(r[1])
+            and int(r[1]) != n - 1]
+    gone = set()
+    for a, b in drop:
+        gone.update(range(a, b + 1))
+    out["drop"] = drop
+    kept = n - len(gone)
+    loud = [int(i) for i in answer.get("loud") or []
+            if idx(i) and int(i) not in gone]
+    out["loud"] = loud[:int(max(2, kept * MAX_LOUD_SHARE))]
+    out["fix"] = {k: v for k, v in (answer.get("fix") or {}).items()
+                  if idx(k) and str(v).strip() and len(str(v).split()) == 1} \
+        if isinstance(answer.get("fix"), dict) else {}
+    out["popups"] = [p for p in answer.get("popups") or []
+                     if isinstance(p, dict) and idx(p.get("at"))
+                     and str(p.get("thing") or "").strip()
+                     and int(p["at"]) not in gone][:MAX_POPUPS]
+    out["hits"] = [int(i) for i in answer.get("hits") or []
+                   if idx(i) and int(i) not in gone][:MAX_PLAN_HITS]
+    line = str(answer.get("line") or "").strip()
+    if len(line) > 70:
+        line = line[:70].rsplit(" ", 1)[0]
+    out["line"] = line
+    return out
+
+
 def to_plan(answer: dict, words: list, dur: float | None = None) -> dict:
     """A checked answer as the plan `render` draws (no crops, no images:
     those come from the picture, not the words)."""
@@ -413,15 +480,24 @@ def author_plan(streamer: str, title: str, words: list,
     user = (f"Streamer: {_shown(streamer)}\nClip title: {title}\n\n"
             f"Words (index [start-end] word):\n{listing}")
     said = ""
-    for _ in range(max(1, tries)):
+    tries = max(1, tries)
+    for go in range(tries):
         ans = author._call_claude(user + said, PLAN_SYSTEM) \
             or author._call_text_fallback(user + said, PLAN_SYSTEM,
                                           tag="hard_edit")
         if not ans:
+            print("[hard_edit] no brain answered", flush=True)
             return None
         why = problems(ans, words)
         if not why:
             return to_plan(ans, words, dur)
+        # told once what was wrong; on the last go what can be left
+        # out is left out
+        fixed = mend(ans, words)
+        if go == tries - 1 and not problems(fixed, words):
+            print("[hard_edit] plan mended: " + "; ".join(why), flush=True)
+            return to_plan(fixed, words, dur)
+        print("[hard_edit] plan refused: " + "; ".join(why), flush=True)
         said = ("\n\nYOUR LAST PLAN COULD NOT BE DRAWN: " + "; ".join(why)
                 + ". Fix exactly that.")
     return None
@@ -434,7 +510,11 @@ FOOT = 0.12                     # its bottom bar: socials, its own captions
 MAX_UP = 4.0                    # never blow a panel up past this
 PRESENT = 0.35                  # a streamer who jumps about is still there
 FACE_MIN = 0.08
-NEAR = 2.5                      # face heights: sitting with the lead
+NEAR = 3.0                      # face heights: sitting with the lead
+GLIMPSED = 0.10                 # a seat-mate the finder caught now and then
+STEADY = 2.0                    # as steady as the steadiest, give or take
+SWAY_OK = 0.08                  # face heights: a locked-off camera's face
+SWAY_SEAT = 0.35                # a seat-mate fidgets; a show's face roams
 LIVE = 0.15                     # a live face talks this much of the most
 
 
@@ -458,17 +538,34 @@ def crops(an: dict | None) -> dict | None:
     # as well and never moves its mouth (the GTA 6 trailer, 2026-12-15:
     # two characters at presence 1.0, talk 11, beside the streamers at
     # 2,600): the panel is built round the ones that do.
+    seen = [s for s in an.get("subjects") or []
+            if getattr(s, "presence", 0) >= GLIMPSED
+            and s.med_h() >= FACE_MIN * sh]
     most = max((f.talk for f in faces), default=0.0)
     faces = [f for f in faces if most > 0 and f.talk >= LIVE * most]
     if not faces:
         return None
-    # the panel is the one who talks most and whoever sits WITH them; a
-    # second cam across the frame (a call, a guest) stays in the picture
-    # above
-    lead = max(faces, key=lambda f: f.talk)
+    # THE STREAMER, NOT WHO THEY ARE WATCHING. A facecam is a locked-off
+    # camera: its face holds its place. A face on the show they watch
+    # moves with that show's camera and often talks the most (Cinna's
+    # award-show watch-along, dry run 49718759384: the panel was built
+    # round the winner at the microphone). So the lead is the one who
+    # talks most AMONG THE STEADY; a second cam across the frame (a
+    # call, a guest) is steady too and stays in the picture above
+    def sway(f):
+        return f.jitter() / max(f.med_h(), 1.0)
+    least = min(sway(f) for f in faces)
+    steady = [f for f in faces if sway(f) <= max(least * STEADY, SWAY_OK)]
+    lead = max(steady, key=lambda f: f.talk)
     near = NEAR * lead.med_h()
-    faces = [f for f in faces
-             if abs(f.cx - lead.cx) <= near and abs(f.cy - lead.cy) <= near]
+    # whoever sits WITH them is in the panel, a friend the face finder
+    # only caught now and then included (they talk:
+    # a face in the game beside the cam never does)
+    faces = [f for f in seen
+             if f is lead or (f.talk >= LIVE * lead.talk
+                              and sway(f) <= SWAY_SEAT
+                              and abs(f.cx - lead.cx) <= near
+                              and abs(f.cy - lead.cy) <= near)]
     asp_b, asp_t = W / BOT_H, W / TOP_H
     big = max(f.med_h() for f in faces)
     x0 = min(f.cx - f.med_h() * 0.6 for f in faces)
@@ -504,7 +601,75 @@ def crops(an: dict | None) -> dict | None:
     def box(x, y, w, h):
         w, h = int(w) // 2 * 2, int(h) // 2 * 2
         return [int(x), int(y), w, h]
-    return {"top": box(tx, ty, tw, th), "bottom": box(bx, by, bw, bh)}
+    return {"top": box(tx, ty, tw, th), "bottom": box(bx, by, bw, bh),
+            "lead": [float(lead.cx), float(lead.cy), float(lead.med_h())]}
+
+
+MAX_TOP_H = 1200                # the faces' panel is never under 720 tall
+
+
+def to_the_cam(cr: dict, rect: tuple | None) -> dict:
+    """The same crops with the faces' panel ENDING WHERE THE FACECAM
+    ENDS. A small cam in a corner is shorter than the panel built round
+    its faces, and the panel then carried a strip of the show under it
+    (Cinna, 2026-12-16). The panel is cut at the cam's own bottom edge,
+    drawn as tall as that makes it, and the picture above gets the rest
+    of the frame. Unchanged when no edge was found or it is not short."""
+    if not rect or "bottom" not in cr or "lead" not in cr:
+        return cr
+    bx, by, bw, bh = cr["bottom"]
+    cx, cy, fh = cr["lead"]
+    floor = int(rect[3])
+    if not (cy + fh * 0.8 <= floor < by + bh - 4):
+        return cr
+    nbh = (floor - by) // 2 * 2
+    bot_h = int(W * nbh / bw) // 2 * 2
+    top_h = H - bot_h
+    if nbh <= 0 or top_h > MAX_TOP_H:
+        return cr
+    tx, ty, tw, th = cr["top"]
+    ntw = min(tw, int(th * W / top_h)) // 2 * 2
+    nth = min(th, int(ntw * top_h / W)) // 2 * 2
+    return dict(cr, bottom=[bx, by, bw, nbh],
+                top=[tx + (tw - ntw) // 2, ty + (th - nth) // 2, ntw, nth],
+                top_h=top_h)
+
+
+def full(an: dict | None) -> dict | None:
+    """{"full": [x, y, w, h], "aim_x": 0..1} for a source with no facecam
+    to stack: the tallest 9:16 window, over the face that talks most when
+    there is one, else over the middle. None when the picture cannot be
+    read at all."""
+    if not an:
+        return None
+    sw, sh = int(an.get("sw") or 0), int(an.get("sh") or 0)
+    if sw <= 0 or sh <= 0:
+        return None
+    w = min(float(sw), sh * W / H)
+    h = min(float(sh), w * H / W)
+    faces = [s for s in an.get("subjects") or []
+             if getattr(s, "presence", 0) >= PRESENT
+             and s.med_h() >= FACE_MIN * sh]
+    most = max((f.talk for f in faces), default=0.0)
+    live = [f for f in faces if most > 0 and f.talk >= LIVE * most]
+    cx = max(live, key=lambda f: f.talk).cx if live else sw / 2.0
+    x = min(max(cx - w / 2, 0.0), sw - w)
+    y = (sh - h) / 2
+    aim = (cx - x) / w if w else 0.5
+    out = {"full": [int(x), int(y), int(w) // 2 * 2, int(h) // 2 * 2],
+           "aim_x": round(float(min(max(aim, 0.0), 1.0)), 3)}
+    # THE WORDS ARE NEVER ON THE FACE: when the one who talks sits where
+    # the words go, the words go above their head (or, with no room
+    # there, under their chin)
+    if live:
+        f = max(live, key=lambda f: f.talk)
+        k = H / h
+        top, bot = (f.cy - y - f.med_h() * 0.7) * k, (f.cy - y + f.med_h() * 0.7) * k
+        if top - WORD_ROOM < FULL_WORDS_Y < bot + WORD_ROOM:
+            above = top - WORD_ROOM
+            out["words_y"] = int(above if above >= 260
+                                 else min(bot + WORD_ROOM, LINE_Y - 150))
+    return out
 
 
 def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
@@ -521,17 +686,37 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
         if len(ws) < 12:
             print("[hard_edit] too few words to edit around", flush=True)
             return None
-        cr = crops(an if an is not None else shot_plan.analyze(Path(raw)))
+        an = an if an is not None else shot_plan.analyze(Path(raw))
+        cr = crops(an)
+        if cr is not None:
+            try:
+                cam = max(an["subjects"], key=lambda f: -abs(
+                    f.cx - cr["lead"][0]) - abs(f.cy - cr["lead"][1]))
+                cr = to_the_cam(cr, shot_plan.cam_rect(
+                    Path(raw), cam, an["sw"], an["sh"],
+                    float(an.get("dur") or end or 0)))
+            except Exception:  # noqa: BLE001
+                pass
         if cr is None:
-            print("[hard_edit] not a face beside something to look at",
-                  flush=True)
+            # no facecam to stack: the same edit on ONE full-frame
+            # picture (the old cut letterboxed these, and the QA refused
+            # them as "a thin 16:9 strip": dry run 49718759384)
+            cr = full(an)
+        if cr is None:
+            print("[hard_edit] the picture could not be read", flush=True)
             return None
         plan = author_plan(streamer, title, ws, dur=end or None)
         if plan is None:
-            print("[hard_edit] no plan (no brain, or none that draws)",
-                  flush=True)
             return None
         plan.update(cr)
+        try:
+            from third_capture import clip_edit
+            plan["own_captions"] = bool(clip_edit.own_captions(Path(raw), ws))
+        except Exception:  # noqa: BLE001
+            plan["own_captions"] = False
+        if plan["own_captions"]:
+            print("[hard_edit] the video captions itself: no word captions",
+                  flush=True)
         from third_capture import names
         shown_name = names.display(streamer)
         if shown_name and shown_name.lower() != str(streamer).lower() \
@@ -569,10 +754,11 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
                 "cut": [keep[0][0], keep[-1][1]],
                 "duration_s": led["secs"], "opening_trim_s": 0.0,
                 "closing_trim_s": 0.0, "caption_words": len(final),
-                "hook": plan["line"], "reframe": "hard_edit_stack",
+                "hook": plan["line"],
+                "reframe": ("hard_edit_full" if "full" in cr
+                            else "hard_edit_stack"),
                 "music": [], "auto_edit": True, "final_words": final,
-                "hard_edit": {"keep": keep, "top": cr["top"],
-                              "bottom": cr["bottom"], **led,
+                "hard_edit": {"keep": keep, **cr, **led,
                               "hits": [h["at"] for h in plan["hits"]],
                               "popups": [{"thing": p["thing"],
                                           "source": p.get("source")}
