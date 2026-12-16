@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "52 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the finished shock: a wave bursting up through the deck with planks flying, and Data hanging on or hauling a plank, framed small enough that the pier reads.",
+    "Keep the full Pacifica sign in frame and clear of Data, or drop it.",
+    "In seg1, have Data mark or chalk the normal high-tide line while the water visibly rises past it.",
+    "End on a side view of the planks with waves now slamming into them, and keep both choice signs fully inside the frame."
+  ],
+  "best_take": {
+    "run": "49688108370",
+    "verdict": "block",
+    "score": 52
+  }
+}

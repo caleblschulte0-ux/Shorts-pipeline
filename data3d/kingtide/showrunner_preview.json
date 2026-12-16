@@ -1,0 +1,123 @@
+{
+  "score": 52,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: hook@0.3 through seg0:end: Data stands front and centre on the deck, talking. In seg1:start he stands on the seawall, and in payoff@-0.4 he stands between two signs. He never causes or acts on the water, the waves or the gauge.",
+    "unreadable: hook@0.3 to seg0:end: the pier sign reads 'FICA' and the notice reads 'PIER CL / NOV 2', both cut off by the frame edge and blocked by Data. payoff@-0.4: the 'LET IT GO' sign is cut off at the frame edge ('ET IT G')."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is a consistent 3D pier, seawall and tide gauge scene. No stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "hook@0.3 through seg0:end: Data stands front and centre on the deck, talking. In seg1:start he stands on the seawall, and in payoff@-0.4 he stands between two signs. He never causes or acts on the water, the waves or the gauge."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "seg2:end shows +9 IN as a span on a NOAA tide gauge from 1880 to NOW, set in the water, not a number on a background."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Spray and water move in every segment."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is filled with sky, sea, deck or seawall. dark_fraction is 0.0."
+    },
+    "unreadable": {
+      "present": true,
+      "evidence": "hook@0.3 to seg0:end: the pier sign reads 'FICA' and the notice reads 'PIER CL / NOV 2', both cut off by the frame edge and blocked by Data. payoff@-0.4: the 'LET IT GO' sign is cut off at the frame edge ('ET IT G')."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 71
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.023,
+    "effective_fps": 23.5,
+    "max_dup_run": 6,
+    "measured": true,
+    "frozen_ratio": 0.007,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.38,
+    "max_dup_at_s": 9.08,
+    "duration_s": 23.71
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg0:start to seg0:end: Data's head and body fill the middle of the frame on the deck. The wave hitting the deck from below is a white smear behind him, and the Pacifica sign is cut to 'FICA'. The deck is never shown being torn apart.",
+    "root_cause": "The camera is framed on the mascot as a talking head, not on the event. The waves breaking the deck happen off-subject, and Data plays no part in them.",
+    "repair_goal": "Pull the camera back to a three-quarter view of the pier, with planks lifting and breaking as a wave surges up under the deck. Make Data the one bracing or hauling on a plank as it rips free. Keep the full 'PACIFICA PIER' sign in frame and unblocked."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "The real pier setting and wave spray fit the story, but Data blocks the frame and the deck damage is never clearly shown."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The 'NORMAL HIGH TIDE' marker on the seawall with water rising past it is the right idea, but the overtop is lost in spray and blur."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A NOAA tide gauge on a pier piling with the water at NOW and a marked +9 IN span above 1880 is made of the subject and reads at a glance."
+    },
+    {
+      "id": "closing",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 0,
+      "note": "Two signposts on a sandbar is a generic choice prop. Nothing shows waves now hitting the planks."
+    }
+  ],
+  "one_line": "The tide gauge in seg2 works, but the hook and seg0 are a talking-head mascot in front of the pier, cut-off signs are unreadable, and the ending is two signposts.",
+  "problems": [
+    "The hook never shows the pier being ripped apart. Data fills the frame and the damage is a blur behind him.",
+    "Data stands and talks in every scene. He never causes or handles the tide, the waves or the planks.",
+    "The 'PACIFICA PIER' sign reads 'FICA' and the closure notice reads 'PIER CL NOV 2', both cut off and blocked by Data.",
+    "The payoff's 'LET IT GO' sign is cut off at the right edge.",
+    "The closing line 'waves that once passed under the planks now hit them' is not shown. It is a static choice between two signs."
+  ],
+  "fixes": [
+    "Open on the finished shock: a wave bursting up through the deck with planks flying, and Data hanging on or hauling a plank, framed small enough that the pier reads.",
+    "Keep the full Pacifica sign in frame and clear of Data, or drop it.",
+    "In seg1, have Data mark or chalk the normal high-tide line while the water visibly rises past it.",
+    "End on a side view of the planks with waves now slamming into them, and keep both choice signs fully inside the frame."
+  ],
+  "run": "49688108370",
+  "best_take": {
+    "run": "49688108370",
+    "verdict": "block",
+    "score": 52
+  }
+}

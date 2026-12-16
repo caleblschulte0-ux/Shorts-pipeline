@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 706,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 711,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 23.7,
+ "bytes": 46052268,
+ "last_word_s": 22.785,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "A high tide ripped part of a California pier into the sea.",
+  "That was Pacifica, the day before Thanksgiving twenty twenty-six. Waves were slamming up into the pier's deck from below.",
+  "It was a king tide, and the water climbed far past the usual high-tide line on the seawall.",
+  "The sea itself sits higher now, too. NOAA says it's about nine inches higher than in eighteen eighty.",
+  "Waves that once passed under the planks now hit them. Should Pacifica rebuild the pier, or let the sea take it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   2.965167
+  ],
+  [
+   2.965167,
+   8.35575
+  ],
+  [
+   8.35575,
+   12.190292
+  ],
+  [
+   12.190292,
+   17.323334
+  ],
+  [
+   17.323334,
+   22.904334
+  ]
+ ]
+}
