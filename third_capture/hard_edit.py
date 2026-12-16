@@ -335,6 +335,27 @@ def gaps(words: list, drop: list | None = None, dur: float | None = None,
     return [[round(a, 2), round(b, 2)] for a, b in keep if b - a >= 0.15]
 
 
+MAX_CUT = 0.35                  # of what is kept: more is not dead air
+GAP_STEPS = (MAX_GAP, 1.0, 2.0, 4.0, 1e9)
+
+
+def keeps(words: list, drop: list | None = None,
+          dur: float | None = None) -> list:
+    """`gaps`, but a pause is only dead air when the clip is TALK. In a
+    reaction to a cutscene the streamer is quiet because the thing they
+    are watching is playing: cutting every pause took 34.5s out of a 46s
+    GTA 6 ending and left 11.7s of it (dry run 49753518006). So the
+    pause that counts as dead air grows until at most `MAX_CUT` of the
+    moment is cut for silence."""
+    whole = sum(b - a for a, b in gaps(words, drop, dur, max_gap=1e9))
+    out = []
+    for g in GAP_STEPS:
+        out = gaps(words, drop, dur, max_gap=g)
+        if sum(b - a for a, b in out) >= whole * (1 - MAX_CUT):
+            break
+    return out
+
+
 def problems(answer: dict, words: list) -> list[str]:
     """Why a brain's plan cannot be drawn. Empty means it can."""
     n, out = len(words), []
@@ -361,7 +382,7 @@ def problems(answer: dict, words: list) -> list[str]:
     if n and n - 1 in gone:
         out.append("the last word of the payoff is dropped")
     kept = n - len(gone)
-    secs = sum(b - a for a, b in gaps(words, drop))
+    secs = sum(b - a for a, b in keeps(words, drop))
     if not MIN_S <= secs <= MAX_S:
         out.append(f"the edit would run {secs:.1f}s "
                    f"(it must be {MIN_S:.0f}-{MAX_S:.0f}s)")
@@ -461,7 +482,7 @@ def to_plan(answer: dict, words: list, dur: float | None = None) -> dict:
             last = at
     if hits:
         hits[-1].update(sound="vine_boom", gain=0.9)   # the payoff's
-    return {"keep": gaps(words, drop, dur), "words": out_words,
+    return {"keep": keeps(words, drop, dur), "words": out_words,
             "popups": [{"at": words[int(p["at"])]["s"],
                         "thing": str(p["thing"]).strip(),
                         "look": str(p.get("look") or "").strip(),

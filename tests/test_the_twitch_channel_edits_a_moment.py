@@ -305,6 +305,27 @@ class TheRegistrySaysWhenEditsAreMade(unittest.TestCase):
 
 
 
+class AQuietReactionIsNotDeadAir(unittest.TestCase):
+    """Dry run 49753518006: 34.5s of a 46s GTA 6 ending was cut as
+    silence, because the streamer watched it quietly."""
+
+    def test_a_cutscene_watched_quietly_is_kept(self):
+        ws = [{"w": f"w{i}", "s": i * 3.0, "e": i * 3.0 + 0.4}
+              for i in range(15)]
+        kept = sum(b - a for a, b in he.keeps(ws))
+        self.assertGreaterEqual(kept, 42 * (1 - he.MAX_CUT))
+
+    def test_one_long_pause_in_a_talking_clip_is_still_cut(self):
+        ws = _words(40, pause_at=20, pause=3.0)
+        self.assertEqual(he.keeps(ws), he.gaps(ws))
+        self.assertEqual(len(he.keeps(ws)), 2)
+
+    def test_the_plan_is_drawn_from_it(self):
+        import inspect
+        self.assertIn("keeps(", inspect.getsource(he.to_plan))
+        self.assertIn("keeps(", inspect.getsource(he.problems))
+
+
 class ABadDetailIsLeftOutNotTheWholeEdit(unittest.TestCase):
     """Dry run 49738007327: two of four clips lost their edit with a
     brain answering. A popup off the words is no reason to cut a clip
