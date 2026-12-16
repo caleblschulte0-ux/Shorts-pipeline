@@ -3,196 +3,203 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A small teal cartoon character stands with his back to the camera on a sandy beach while a long grey pier runs out over calm water, and in stills 3\u20134 a slab of the deck drops at an angle into the sea partway along.",
+   "sees": "A wide, low view from the sand under a concrete pier: a white wave rolls in far off, then a dark grey slab tips down into the water in the middle distance while small Data stands in the lower right.",
    "props": [
     {
-     "name": "California pier",
+     "name": "pier",
      "visible": true,
-     "reads_as": "long grey concrete walkway with railings and lamp posts",
+     "reads_as": "concrete freeway overpass with railings, seen from below",
      "size_reads": null
     },
     {
-     "name": "part of the pier ripped away",
+     "name": "high tide / waves",
      "visible": true,
-     "reads_as": "small grey slab tilted into the water mid-frame",
+     "reads_as": "a thin white foam line, then a misty grey-white wall far behind the pilings",
      "size_reads": false
     },
     {
-     "name": "high tide / the sea doing the ripping",
+     "name": "part of the pier falling into the sea",
      "visible": true,
-     "reads_as": "flat calm teal water with no waves",
+     "reads_as": "a dark grey ramp or slab sticking out of the water, small and far away",
      "size_reads": false
     }
    ],
-   "he_does": "stands with his back turned on the sand, small at the bottom of the frame, and never reacts to the collapse",
+   "he_does": "stands and reacts, one arm lifted slightly",
    "problems": [
-    "The water is flat and calm in all four stills. No wave or surge hits the pier, so nothing shows the tide ripping it.",
-    "The broken section is a small grey slab in the middle distance, under 10% of the frame. At thumbnail size it reads as a ramp, not a disaster.",
-    "Nothing is ripped apart on screen. The deck just appears tilted between still 2 and still 3, with no splash and no flying debris.",
-    "Data is a small figure at the bottom with his back to the event. He only stands beside it.",
-    "Still 1 is a calm, empty pier and beach. It would not stop a scrolling thumb in one second.",
-    "The top half of the frame is empty brown hills and sky.",
-    "White specks drift across stills 3\u20134 and read as snow, not spray.",
-    "part of the pier ripped away: its size does not read",
-    "high tide / the sea doing the ripping: its size does not read"
+    "The break is tiny and far away in the middle of the frame, and it is half hidden by the pilings. It would not stop a scrolling thumb in one second.",
+    "The falling piece is a featureless dark slab with no planks, railing or lamp posts, so it does not read as part of a pier deck.",
+    "No still shows the wave hitting the deck as it breaks. The wave in still 2 is behind the pilings, and in still 3 the slab is already down.",
+    "The high tide is not shown: the water sits well below the deck, and nothing shows it rising.",
+    "The pier deck underside fills the 14\u201328% hook-text band, and the hook text will cover the top of the story's prop.",
+    "Data only stands on the sand while the event happens far behind him.",
+    "Most of the frame is pier underside, pilings and empty sand.",
+    "high tide / waves: its size does not read",
+    "part of the pier falling into the sea: its size does not read"
    ],
-   "fix": "Open low and close on the pier, with the deck span filling the middle 40% of the frame (below the 28% line). In still 1 a big wave bursts up under the deck in white spray. In stills 2\u20133 the span cracks, the railings bend, and the slab tears loose and crashes down with a large splash. Put Data in the lower-right foreground facing camera, jumping back with his arms up as the spray reaches him.",
+   "fix": "Put the camera at water level about 15 m off the pier end so the deck, with planks, railings and lamp posts, fills the middle 30\u201375% of the frame. Show a huge wave rising and striking the deck from below in still 2. In stills 3\u20134, a 10 m section with planks and railing cracks, sags and drops into the surf in a big splash. Put Data in the lower-left foreground, waist-deep on a rock at about 80% down, recoiling with his arms up, and keep everything out of the 14\u201328% band except sky.",
    "line": "A high tide ripped part of a California pier into the sea."
   },
   {
    "shot": 2,
-   "sees": "Data fills the left half of the frame on wooden pier planks as white flakes fly past and a plank on the right tilts up.",
+   "sees": "Data in close-up on a wooden pier deck by a railing, looking worried as white bits fly past behind him, mist rolls in, and a board on the right tilts up.",
    "props": [
     {
-     "name": "waves",
-     "visible": false,
-     "reads_as": "only distant calm teal water behind the railing, plus white flakes in the air",
-     "size_reads": null
-    },
-    {
-     "name": "pier's deck",
+     "name": "Pacifica pier (place)",
      "visible": true,
-     "reads_as": "brown wooden plank floor",
+     "reads_as": "wooden boardwalk with a blue sign cut down to 'ER'",
      "size_reads": null
     },
     {
-     "name": "slamming up from below",
+     "name": "waves slamming the deck from below",
      "visible": false,
-     "reads_as": "a plank tilted up on the right with white bits like popcorn or paper",
+     "reads_as": "two white chunks flying through the air, then fog",
      "size_reads": null
     },
     {
-     "name": "Pacifica / Thanksgiving 2026 date",
-     "visible": false,
-     "reads_as": "nothing; no sign, place name or date anywhere",
+     "name": "pier deck",
+     "visible": true,
+     "reads_as": "brown plank floor",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts with a worried face while the plank lifts beside him",
+   "he_does": "stands and reacts, gesturing with one hand",
    "problems": [
-    "No wave is ever seen. The line is about waves slamming up from below, but the camera never shows the underside of the deck or the water hitting it.",
-    "The spray is a few separate white chunks that read as popcorn, paper scraps or snow, not water.",
-    "Data's head and body cover about half the frame and hide the plank that lifts behind him.",
-    "Nothing shows the place or date (Pacifica, the day before Thanksgiving 2026).",
-    "Data only stands beside the event. He does not stagger, brace or get soaked.",
-    "waves: not visible",
-    "slamming up from below: not visible",
-    "Pacifica / Thanksgiving 2026 date: not visible"
+    "The waves are never seen hitting the deck from below. Only some white debris and mist appear, so the slam itself is missing.",
+    "Data's body fills half the frame and blocks the event behind him.",
+    "The blue sign is cut by the left frame edge down to 'ER', so the place name Pacifica is unreadable.",
+    "Nothing shows the day before Thanksgiving 2026, such as a date card or calendar.",
+    "The flying white chunks read as paper or ice cubes, not water or splintered wood.",
+    "The board lifting on the right is at the frame edge and only partly visible.",
+    "waves slamming the deck from below: not visible"
    ],
-   "fix": "Use a low camera under the deck edge: the planks fill the top third, and a wave in the bottom third surges up and blasts through the gaps in one continuous sheet of spray. On the deck, Data stumbles as the plank under his feet bucks upward, and spray soaks his coat. Hang a 'PACIFICA PIER' sign on the railing in clear view, plus a small turkey-and-date card ('Nov 25, 2026') pinned beside it.",
+   "fix": "Put the camera low on the deck with Data small at the left, about 30% frame height. Make the centre of the frame the planks just ahead of him: in still 2 a wave bursts up between the boards, in still 3 the planks buckle upward with spray, and in still 4 a plank snaps loose. Mount a full 'PACIFICA PIER' sign on the railing, wholly in frame, white text on dark blue. Put a small 'NOV 25, 2026' calendar card on the sign post.",
    "line": "That was Pacifica, the day before Thanksgiving twenty twenty-six. Waves were slamming up into the pier's deck from below."
   },
   {
    "shot": 3,
-   "sees": "Data stands on a seaside promenade with a seagull beside him, above a concrete seawall labelled 'NORMAL HIGH TIDE', and the water rises over the label until it nearly reaches the top of the wall.",
+   "sees": "A cutaway of a seawall: Data stands on the sidewalk above, a 'NORMAL HIGH TIDE' sign and a red marker line are on the wall face, and green water rises from the bottom to about three-quarters of the way up the frame.",
    "props": [
     {
      "name": "king tide water",
      "visible": true,
-     "reads_as": "teal water rising up a wall",
+     "reads_as": "dark green water rising from the bottom",
      "size_reads": true
     },
     {
      "name": "usual high-tide line on the seawall",
      "visible": true,
-     "reads_as": "white stripe with black text 'NORMAL HIGH TIDE'",
-     "size_reads": false
+     "reads_as": "red horizontal stripe near the bottom with a sign above it",
+     "size_reads": true
     },
     {
      "name": "seawall",
      "visible": true,
-     "reads_as": "grey concrete wall",
+     "reads_as": "grey wall in cross-section",
      "size_reads": null
     }
    ],
-   "he_does": "stands holding a small unreadable object at his chest and smiles, then watches",
+   "he_does": "stands and reacts on top of the wall",
    "problems": [
-    "The 'NORMAL HIGH TIDE' label is underwater from still 2 onward. The viewer loses the reference line, so 'far past' can't be measured against it.",
-    "The label sits at the very bottom of the frame, and the water edge cuts into it even in still 1.",
-    "Data holds a tiny unidentifiable object at his chest that does nothing.",
-    "Data smiles while the water floods toward him. The reaction is wrong and he only stands there.",
-    "The rise is a slow calm fill with no surge or splash. Nothing is alarming.",
-    "usual high-tide line on the seawall: its size does not read"
+    "The 'NORMAL HIGH TIDE' sign sits far above the red line it labels, so at a glance the water looks like it never reaches the normal line, which reverses the meaning.",
+    "The red 'NORMAL HIGH TIDE' letters run past both ends of the white plate onto the grey wall, where they have little contrast, and the left 'N' touches the frame edge.",
+    "Data only stands above and never looks down at or points to the rising water.",
+    "The water never reaches the top, so the words 'far past' feel small, and no second mark shows the king-tide level.",
+    "The seagull is cut by the right frame edge."
    ],
-   "fix": "Frame the seawall in the middle third, with a bright red painted line and 'NORMAL HIGH TIDE' sign mounted ABOVE the water so the water rises past it and the sign stays readable. Water surges over the line with a slosh, and a big red arrow or rising tape shows the gap growing to about knee height on Data. Data stands on the wall top pointing down at the line, then jumps back as water spills over onto his shoes. Drop the held object.",
+   "fix": "Put the 'NORMAL HIGH TIDE' label right on the red line, at about 80% down, with white text on a red tag, fully in frame. Over the four stills, have the water surge from below the line to the lip of the wall at about 45% down and slop over onto the sidewalk. Show a second tag, 'KING TIDE', riding on the water surface. Data kneels at the edge pointing down at the line, then jumps back as water washes over his shoes.",
    "line": "It was a king tide, and the water climbed far past the usual high-tide line on the seawall."
   },
   {
    "shot": 4,
-   "sees": "Data stands in the sea under a pier beside a wooden piling with a white sign reading 'NOAA / NOW / 1880', and the water rises until he and the sign are half submerged.",
+   "sees": "Data stands in shallow water under a pier holding a yellow ruler next to a tall white gauge board marked NOAA, NOW, 1880 and +9 IN, and the camera pushes in on the board.",
    "props": [
     {
-     "name": "sea level (now vs 1880)",
-     "visible": true,
-     "reads_as": "rising teal water",
-     "size_reads": false
-    },
-    {
-     "name": "NOAA gauge board",
-     "visible": true,
-     "reads_as": "white board with tick marks and the words NOAA, NOW, 1880",
-     "size_reads": false
-    },
-    {
-     "name": "nine inches",
+     "name": "sea level (the sea itself higher)",
      "visible": false,
-     "reads_as": "nothing; no '9 in' label, no ruler numbers",
+     "reads_as": "flat calm water far below both marks",
      "size_reads": false
+    },
+    {
+     "name": "NOAA source",
+     "visible": true,
+     "reads_as": "thin black 'NOAA' half-covered by grey bars on the board",
+     "size_reads": null
+    },
+    {
+     "name": "nine-inch difference 1880 vs now",
+     "visible": true,
+     "reads_as": "short red bracket between a black line and a red line",
+     "size_reads": false
+    },
+    {
+     "name": "yellow ruler",
+     "visible": true,
+     "reads_as": "yellow stick",
+     "size_reads": null
     }
    ],
-   "he_does": "stands beside the board holding a thin yellow cord or stick hanging from his glasses while the water climbs to his chest",
+   "he_does": "holds a yellow ruler up beside the board",
    "problems": [
-    "'1880' disappears underwater by still 2, so 1880 and NOW are only in one still together. After that the comparison is gone.",
-    "Nothing shows nine inches: no '9 in' label and no numbered scale. Meanwhile the water climbs roughly three feet on Data, which reads as a far bigger rise and contradicts the line.",
-    "Water and Data's body cut into the word 'NOW' in stills 3\u20134. The red-on-white 'NOW' is also thin and in still 1 it sits behind the tick marks.",
-    "The frame edge cuts into Data's head and body in stills 3\u20134.",
-    "Data holds a yellow stick or cord that does nothing while the water rises without him.",
-    "The water rising and swallowing things repeats shot 3.",
-    "sea level (now vs 1880): its size does not read",
-    "NOAA gauge board: its size does not read",
-    "nine inches: not visible",
-    "nine inches: its size does not read"
+    "The water sits far below both the 1880 and NOW lines, so the sea is never seen higher. The marks float in the air with no water at either level.",
+    "The gap between 1880 and NOW is small against a huge board and has no known-size object beside it, so 'nine inches' does not read.",
+    "Data's head and glasses cover the '1880' label in still 2, and it is cramped against his ruler in stills 3\u20134.",
+    "'NOAA' is thin black type overlapped by grey bars, so it has low contrast and is hard to read.",
+    "The board is cut by the right frame edge in still 1, so the marks are clipped.",
+    "The ruler does nothing: it never touches the board or spans the gap, which matches the plastic-brain 'holding a stick' failure.",
+    "Nothing changes across the four stills except the camera push.",
+    "sea level (the sea itself higher): not visible",
+    "sea level (the sea itself higher): its size does not read",
+    "nine-inch difference 1880 vs now: its size does not read"
    ],
-   "fix": "Make the board a tall gauge filling the right half of the frame, with a black line labelled '1880' and a red line labelled 'NOW' about a hand-span above it. Put a bold '+9 in' bracket between the two lines, and keep both lines above the water the whole time. Data stands knee-deep on the left and holds a ruler flat against the gap between the lines; it reads '9'. A small 1880 photo card and a 2026 card hang beside the two lines. Keep the water still and calm. The point is a small, permanent rise, not a flood.",
+   "fix": "Make the gauge a short board, half in the water and fully in frame at the centre. In still 1 the water surface sits on a black '1880' line. In stills 2\u20133 the water visibly climbs to a red 'NOW' line nine inches higher. Data presses a big yellow 12-inch ruler flat against the board from line to line so the 9-inch span is seen on a known scale, standing to the left so his head is below the labels. Show a bold 'NOAA' tag in white on navy at the top of the board.",
    "line": "The sea itself sits higher now, too. NOAA says it's about nine inches higher than in eighteen eighty."
   },
   {
    "shot": 5,
-   "sees": "Data stands on a sandy rock beside a small low wooden dock with a long pier in the distance under a huge dark hill, and the water rises until the rock is gone and the dock planks barely clear the surface.",
+   "sees": "Data stands on a sandy spit beside a 'REBUILD' sign on the left and a 'LET IT GO' sign on the right, with the pier deck behind and a distant white wave on the right in one still.",
    "props": [
     {
-     "name": "waves",
+     "name": "waves hitting the planks",
      "visible": false,
-     "reads_as": "flat calm water rising, no waves",
+     "reads_as": "a distant white hump of foam in one still, far from the deck",
      "size_reads": null
     },
     {
-     "name": "the pier's planks",
+     "name": "planks / pier deck",
      "visible": true,
-     "reads_as": "a small separate wooden dock, not the pier from shot 1",
-     "size_reads": false
+     "reads_as": "concrete deck on pilings plus a small wooden dock",
+     "size_reads": null
     },
     {
-     "name": "rebuild vs let the sea take it (the choice)",
-     "visible": false,
-     "reads_as": "nothing",
+     "name": "REBUILD sign",
+     "visible": true,
+     "reads_as": "wooden sign cut by Data's head to 'REBUIL'",
+     "size_reads": null
+    },
+    {
+     "name": "LET IT GO sign",
+     "visible": true,
+     "reads_as": "white sign cut by Data's glasses or the edge to 'ET IT GO' / 'T IT GO'",
+     "size_reads": null
+    },
+    {
+     "name": "hammer",
+     "visible": true,
+     "reads_as": "thin grey T-shaped stake",
      "size_reads": null
     }
    ],
-   "he_does": "stands on the rock, then stands in the water as it rises around his feet",
+   "he_does": "stands and reacts between the two signs",
    "problems": [
-    "No wave ever hits the planks. The line says waves that once passed under now hit them, and the water just fills up calmly.",
-    "The planks belong to a small separate dock, not the broken Pacifica pier. The real pier is a thin strip in the far background.",
-    "Nothing shows the then-versus-now (waves passing under, then waves hitting) side by side.",
-    "The final question has no picture: no rebuild option versus no let-it-go option. The last shot does not show the stakes.",
-    "Half the frame is a featureless dark hill and sky, and the hill reads as a giant black blob.",
-    "Data only stands while the water rises around him.",
-    "This is the third shot in a row of water calmly rising (3, 4, 5).",
-    "waves: not visible",
-    "the pier's planks: its size does not read",
-    "rebuild vs let the sea take it (the choice): not visible"
+    "Waves hitting the planks, which is the then-versus-now point, are never shown: no wave passes under the planks and no wave strikes them.",
+    "Both sign words are cut, 'REBUILD' by Data's head and 'LET IT GO' by his glasses and the pier, so the question's choices are unreadable.",
+    "The hammer is a thin stake that does nothing, and Data never touches it.",
+    "Data only stands still while nothing happens.",
+    "The bottom third of the frame is empty sand and water.",
+    "The 'then versus now' comparison is never in one still: there is no old wave passing under next to a new wave hitting.",
+    "waves hitting the planks: not visible"
    ],
-   "fix": "Use a split screen on the broken pier. Left half, labelled 'THEN': a wave rolls harmlessly under the planks with a clear gap. Right half, labelled 'NOW': the same wave slams into the plank undersides and throws spray. Then pull out to Data on the beach holding two signs, a hammer and plank labelled 'REBUILD' in one hand and a white flag labelled 'LET IT GO' in the other. He lifts each in turn and looks at the camera.",
+   "fix": "In stills 1\u20132, use a split frame: at the left, labelled 'THEN', a wave rolls cleanly under the deck with a clear gap; at the right, labelled 'NOW', the same wave hits the planks and throws spray. In stills 3\u20134, cut to Data at the bottom centre, small, between two full, readable signs set well apart at about 55% down: 'REBUILD' in black on wood at the left and 'LET IT GO' in black on white at the right. He looks from one to the other and shrugs to the viewer while a wave smashes the deck behind him.",
    "line": "Waves that once passed under the planks now hit them. Should Pacifica rebuild the pier, or let the sea take it?"
   }
  ],
@@ -200,39 +207,52 @@
  "worst": 4,
  "repeats": [
   {
-   "what": "Water level slowly rising and swallowing a marker or the ground around Data",
+   "what": "A white wave or spray hits the pier far behind a standing Data as the main event.",
    "shots": [
-    3,
-    4,
+    1,
+    2,
     5
    ]
   },
   {
-   "what": "Wide shot of a long pier over calm water with a small Data on the shore; shots 1 and 5 are hard to tell apart at a glance",
+   "what": "Shots 3 and 4 both measure water against a labelled board with a red line and look like the same chart gag.",
+   "shots": [
+    3,
+    4
+   ]
+  },
+  {
+   "what": "Data stands still and reacts with a worried face while the event happens around him.",
    "shots": [
     1,
+    2,
+    3,
+    4,
     5
    ]
   }
  ],
  "dull": [
   {
-   "shot": 1,
-   "why": "Calm water and a small far-off slab tilting with no splash. The hook has no violence or surprise."
+   "shot": 3,
+   "sees": "",
+   "why": "Water slowly rises in a cross-section and Data just stands on top; there is no splash, flood or reaction."
   },
   {
-   "shot": 3,
-   "why": "Water fills calmly up a wall while Data smiles. Nothing crashes or spills over."
+   "shot": 4,
+   "sees": "",
+   "why": "A static board with a camera push-in, and the water never moves."
   },
   {
    "shot": 5,
-   "why": "Flat water rises around a little dock under a dark hill, with no wave strike and no visual for the question."
+   "sees": "",
+   "why": "Data stands between two cut signs on empty sand and nothing happens."
   }
  ],
- "repeat_fix": "Keep the slow rise only in shot 3, where it becomes a surge spilling over the red NORMAL HIGH TIDE line onto Data's shoes. Shot 4 becomes a still comparison: a gauge with 1880 and NOW lines kept above water and Data measuring the 9-inch gap with a ruler. Shot 5 becomes a split THEN/NOW of a wave passing under the planks versus smashing into them, ending on Data holding up a REBUILD hammer and a LET IT GO white flag.",
- "one_line": "The story is a wave ripping a pier apart, but no wave ever hits anything. Three shots show calm water rising, the 9-inch figure and 1880 line drown out of view, and the hook and ending show neither the destruction nor the choice.",
- "shots_hash": "8c94b68f3b502e48",
- "round": 2,
- "rev": "2",
- "sha": "dd694568c86400850bda53bb3d9d4608acdd2707"
+ "repeat_fix": "Shot 1 should be the only big deck collapse. In shot 2, show the slam from below as a plank-level burst between the boards, close and at Data's feet, not debris in the distance. In shot 5, replace the distant wave with a side-by-side 'THEN' gap versus 'NOW' impact. Separate shots 3 and 4 by event: in shot 3 the king tide overtops the seawall and floods Data's shoes, and in shot 4 a 12-inch ruler spans the climb from the 1880 line to the NOW line as the water rises. Give Data a different physical action in each shot: dodging, ducking, kneeling to point, measuring and shrugging.",
+ "one_line": "The story is there, but the hero events are never shown up close: the pier break is tiny and far off, the waves never hit the deck, the sea never rises to its marks, sign text is cut, and Data stands and reacts in all five shots.",
+ "shots_hash": "f706e4634f6ff329",
+ "round": 3,
+ "rev": "3",
+ "sha": "e7c89da0ba83ce1f24d48c5181ce500484cddf1a"
 }
