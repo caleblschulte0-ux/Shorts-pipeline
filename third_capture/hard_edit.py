@@ -410,7 +410,7 @@ def author_plan(streamer: str, title: str, words: list,
     from third_capture import author
     listing = "\n".join(f"{i} [{w['s']:.2f}-{w['e']:.2f}] {w['w']}"
                         for i, w in enumerate(words))
-    user = (f"Streamer: {streamer}\nClip title: {title}\n\n"
+    user = (f"Streamer: {_shown(streamer)}\nClip title: {title}\n\n"
             f"Words (index [start-end] word):\n{listing}")
     said = ""
     for _ in range(max(1, tries)):
@@ -532,6 +532,13 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
                   flush=True)
             return None
         plan.update(cr)
+        from third_capture import names
+        shown_name = names.display(streamer)
+        if shown_name and shown_name.lower() != str(streamer).lower() \
+                or shown_name != streamer:
+            import re as _re
+            plan["line"] = _re.sub(_re.escape(str(streamer)), shown_name,
+                                   plan["line"], flags=_re.I)
         shown = []
         for p in plan["popups"]:
             try:
@@ -574,3 +581,8 @@ def make(raw: Path, out: Path, *, streamer: str, title: str, words: list,
         print(f"::warning::[hard_edit] failed ({type(e).__name__}: {e}) "
               f"- the clip is cut the old way", flush=True)
         return None
+
+
+def _shown(streamer: str) -> str:
+    from third_capture import names
+    return names.display(streamer) or streamer

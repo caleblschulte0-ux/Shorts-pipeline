@@ -222,5 +222,21 @@ class TheRegistrySaysWhenEditsAreMade(unittest.TestCase):
         self.assertIn(("clip_edit", "edit"), names)
 
 
+
+class TheLineSaysTheNamePeopleType(unittest.TestCase):
+    def test_the_brain_is_given_the_name_not_the_handle(self):
+        from third_capture import author
+        asked = []
+        old = author._call_claude, author._call_text_fallback
+        author._call_claude = lambda user, system=None, **k: (
+            asked.append(user) or None)
+        author._call_text_fallback = lambda *a, **k: None
+        try:
+            he.author_plan("jynxzi", "t", _words(40))
+        finally:
+            author._call_claude, author._call_text_fallback = old
+        self.assertIn("Streamer: Jynxzi", asked[0])
+
+
 if __name__ == "__main__":
     unittest.main()
