@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r27",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "title": "School Enrollment Reached 780.9 Million As Learning Expanded",
+  "hook": "School now starts earlier, lasts longer, and leaves fewer readers behind.",
+  "closing": "Education expanded at every stage, changing how long childhood learning lasts.",
+  "question": "Which school stage changed most?",
+  "segments": [
+    {
+      "topic": "school primary",
+      "say": "Primary school reached 780.9 million pupils. The foundation now serves nearly twice its earlier scale."
+    },
+    {
+      "topic": "school secondary",
+      "say": "India has 133.2 million secondary pupils. The next stage is concentrated in one enormous school system."
+    },
+    {
+      "topic": "school tertiary",
+      "say": "Tertiary school enrollment reached 43.6 percent. Advanced study became accessible to far more people."
+    },
+    {
+      "topic": "school literacy",
+      "say": "Youth literacy reached 93.1 percent. Longer education now ends with reading skills for nearly everyone."
+    },
+    {
+      "topic": "school preprimary",
+      "say": "Preprimary school enrollment reached 60.9 percent. Education also expanded to children before first grade."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-16T12:32:00Z"
+}
