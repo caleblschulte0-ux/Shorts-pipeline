@@ -1,0 +1,763 @@
+{
+ "date": "2026-12-16",
+ "format": "sports_moment",
+ "want": 4,
+ "dry_run": true,
+ "slots": [
+  {
+   "sub": "nba",
+   "who": "Paul George",
+   "why": "A star admits Wemby is living in his head and he can't figure out how to attack him.",
+   "post_title": "[Highlight] Paul George: Wemby's living rent free in my head right now. I really need to figure out how to attack him",
+   "upvotes": 1279,
+   "url": "https://streamable.com/sn5doy",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhtvcd/highlight_paul_george_wembys_living_rent_free_in",
+   "title": "Paul George Says Victor Wembanyama Is Living Rent Free In His Head",
+   "hook": "Paul George can't stop thinking about Wemby \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@16.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.894,
+      0.821,
+      0.822,
+      0.822,
+      0.817
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "De'Aaron Fox",
+   "why": "He jokes that Stephon Castle talked him into chasing the NBA Cup by saying the truck would basically be free.",
+   "post_title": "[Highlight] De\u2019Aaron Fox on his motivation to win the NBA cup: I bought a watch, and then I got a truck, and then Stephon Castle told me that if we win, it\u2019s basically like it was free. That\u2019s Stephon",
+   "upvotes": 4911,
+   "url": "https://streamable.com/l6k7x4",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhs9ed/highlight_deaaron_fox_on_his_motivation_to_win",
+   "title": "De'Aaron Fox Explains Buying A Watch And A Truck Over Stephon Castle's NBA Cup Math",
+   "hook": "Fox bought a watch, then a truck \ud83d\ude2d",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@8.84",
+     "zoom@13.36"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.49,
+      0.448,
+      0.703,
+      0.703,
+      0.448
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NBA Cup@5.18"
+    ],
+    "cut_in_s": 3.06,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Iman Shumpert",
+   "why": "He claims Brunson's dad taught players to dig into Spurs players' skin through their jerseys.",
+   "post_title": "Iman Shumpert says Jalen Brunson's dad was teaching his son and their players to grab and pierce Spurs players' skin through their jerseys as defense.",
+   "upvotes": 783,
+   "url": "https://streamable.com/j9osmz",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhqy08/iman_shumpert_says_jalen_brunsons_dad_was",
+   "title": "Iman Shumpert Says Jalen Brunson's Dad Taught Them To Pierce Skin Through Jerseys",
+   "hook": "Shumpert says Brunson's dad taught it \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@8.94"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 5.53,
+       "reason": "the framer: Shaq (talking, in glasses) fills columns 6-9. The host on the left is at columns 0-2, too far away to fit in the same crop.",
+       "crop": [
+        442,
+        590,
+        610,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 5.53,
+       "t1": 14.32,
+       "reason": "the framer: Shumpert, the speaker, with his face at columns 5-6, his torso and gesturing hands at columns 4-7.",
+       "crop": [
+        442,
+        590,
+        410,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 14.32,
+       "t1": 17.33,
+       "reason": "the framer: Wide shot of all three: the host at columns 1-2, Shaq at 3-5, Shumpert at 7-9. They are too far apart to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        662,
+        590,
+        388,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Brunson's dad@11.72"
+    ],
+    "cut_in_s": 2.44,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "gemini",
+     "voice": "Fenrir",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "What did Brunson's dad really teach these guys about defense?",
+       "at": 0.15,
+       "secs": 3.11,
+       "duck": [
+        0.0,
+        3.46
+       ]
+      }
+     ],
+     "close_home": "none",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     },
+     "close_skipped": "the footage of 'Iman Shumpert' did not pass the cut-in check"
+    }
+   },
+   "repairs": [
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Karl-Anthony Towns",
+   "why": "The ref nearly hands out a double tech, then realizes it would be Towns' second.",
+   "post_title": "[Highlight] Ref begins to give out a double tech to Towns and Diabate before realizing that it would be Towns' 2nd technical",
+   "upvotes": 12102,
+   "url": "https://streamable.com/gjo287",
+   "topic": "https://www.reddit.com/r/nba/comments/1yi0lrs/highlight_ref_begins_to_give_out_a_double_tech_to",
+   "skipped": "too short: the post runs 8.7s (< 15s)"
+  },
+  {
+   "sub": "nba",
+   "who": "Joe Mazzulla",
+   "why": "He answers a question about the season by quoting Hamlet.",
+   "post_title": "Joe Mazzulla gets philosophical explaining the celtics\u2019 approach to their season at emirates NBA cup championship media day in Indianapolis \u201cDid you not read Hamlet? Scene 2 Act 2? There is no good or",
+   "upvotes": 1101,
+   "url": "https://streamable.com/b333hs",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhsdel/joe_mazzulla_gets_philosophical_explaining_the",
+   "title": "Joe Mazzulla Quotes Hamlet To Explain Celtics' Approach At NBA Cup Media Day",
+   "hook": "Mazzulla quotes Hamlet at media day",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@8.96",
+     "zoom@38.84"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "face too big for a facecam \u2014 the camera IS the content, show the whole frame",
+     "shots": [],
+     "n_subjects": 1
+    },
+    "outro": null,
+    "cut_in": [
+     "Joe Mazzulla@11.22"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [
+     "Hamlet@0.32",
+     "Fortune cookie@10.58"
+    ],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Yaxel Lendeborg",
+   "why": "Santa asks what he wants for Christmas and he answers with a request for four more Steph Currys.",
+   "post_title": "Yaxel and Santa Tell Each Other What They Want For Christmas: \"If we can get about 4 more Steph Curry's, that would be great. I need some kind of help.\" - \"I would like a Rolls-Royce and maybe a priva",
+   "upvotes": 1925,
+   "url": "https://streamable.com/20os0e",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhoe2i/yaxel_and_santa_tell_each_other_what_they_want",
+   "title": "Yaxel Lendeborg Asks Santa For 4 More Steph Curry's For Christmas",
+   "hook": "Yaxel's Christmas list for Santa \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "whoa@5.78",
+     "zoom@16.76"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 13.13,
+       "reason": "the framer: Santa's face (cols 3-4) and Yaxel's head and torso leaning in to talk (cols 4-6)",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 13.13,
+       "t1": 21.9,
+       "reason": "the framer: Yaxel laughing (cols 4-5) and Santa's face and beard (cols 5-7) sit side by side on the sleigh seat \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        568,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.434,
+      0.31,
+      0.585,
+      0.585,
+      0.585
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "VJ Edgecombe",
+   "why": "A rookie tackles Jaylen Brown in practice.",
+   "post_title": "VJ Edgecombe tackles Jaylen Brown in practise",
+   "upvotes": 1327,
+   "url": "https://streamable.com/pgaeor",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhpvr4/vj_edgecombe_tackles_jaylen_brown_in_practise",
+   "skipped": "same story (brain): repeats \"VJ Edgecombe Can't Believe LeBron Is Old Enough To Be His Dad\" (2026-10-21, https://youtube.com/shorts/GcagQ2ajkdY)"
+  },
+  {
+   "sub": "nba",
+   "who": "Karl-Anthony Towns",
+   "why": "His face changes the moment Diabate says something to him.",
+   "post_title": "Karl-Anthony Towns' expression after Moussa Diabate said something to him",
+   "upvotes": 211,
+   "url": "https://streamable.com/ncdeo2",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhznfu/karlanthony_towns_expression_after_moussa_diabate",
+   "skipped": "too short: the post runs 6.6s (< 15s)"
+  },
+  {
+   "sub": "baseball",
+   "who": "Mike Piazza",
+   "why": "The Hall of Fame catcher turns out to have briefly worked as a lifeguard.",
+   "post_title": "Mike Piazza quick stint as a lifeguard in 1994",
+   "upvotes": 1147,
+   "url": "https://www.reddit.com/r/baseball/comments/1yifuot/mike_piazza_quick_stint_as_a_lifeguard_in_1994/",
+   "topic": "https://www.reddit.com/r/baseball/comments/1yifuot/mike_piazza_quick_stint_as_a_lifeguard_in_1994",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nfl",
+   "who": "D.J. Moore",
+   "why": "He explains why he stayed down on that late catch.",
+   "post_title": "[Highlight] D.J. Moore says he did not intentionally give himself up on his catch late in the fourth quarter on Sunday night, but did make the decision to stay down instead of getting up to go for a t",
+   "upvotes": 261,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylymfy/highlight_dj_moore_says_he_did_not_intentionally/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylymfy/highlight_dj_moore_says_he_did_not_intentionally",
+   "title": "D.J. Moore Explains Why He Stayed Down Short Of The Goal Line",
+   "hook": "Moore stayed down on purpose \ud83e\udd14",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@19.83",
+     "whoa@31.25"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 34.03,
+       "reason": "the framer: The speaker (Moore) in the dark hoodie, face and hood fully inside columns 4-7. The reporter at the far left is cut off and not essential.",
+       "crop": [
+        540,
+        720,
+        354,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "D.J. Moore@5.77",
+     "D.J. Moore@12.71"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody saw him go down and nobody knew why.",
+       "at": 0.15,
+       "secs": 2.8,
+       "duck": [
+        0.0,
+        3.15
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Staying down was smart, and he owned it without any excuses.",
+       "at": 34.43,
+       "secs": 3.64,
+       "duck": [
+        34.03,
+        38.42
+       ],
+       "over": "footage of D.J. Moore",
+       "home": "broll",
+       "url": "https://www.youtube.com/watch?v=E5-ApNnq7OU",
+       "from_s": 146.1,
+       "pieces": 1
+      }
+     ],
+     "close_home": "broll",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "hockey",
+   "who": "Macklin Celebrini",
+   "why": "A hard hit on the boards and Celebrini flies in to defend his teammate, so a scuffle breaks out.",
+   "post_title": "Mikey Anderson lays a hard hit on Will Smith along the boards and Macklin Celebrini comes flying in to defend his teammate",
+   "upvotes": 2221,
+   "url": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yhauv4/mikey_anderson_lays_a_hard_hit_on_will_smith",
+   "title": "Macklin Celebrini Rushes In To Defend Will Smith After Mikey Anderson Hit",
+   "hook": "Celebrini snaps his stick defending Will Smith \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@19.97"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "6 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 7.53,
+       "reason": "the framer: Wide shot: the net, the Kings players and the Sharks skater near the right boards, plus the scrum at bottom center; too spread out to crop (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.53,
+       "t1": 11.87,
+       "reason": "the framer: Close-up tangle of the purple and teal players grappling at the boards; the action sits in columns 3-7 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 11.87,
+       "t1": 15.13,
+       "reason": "the framer: Kings #12 Moore in purple wrapped up with a Sharks player; the whole grapple is in columns 1-5 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 15.13,
+       "t1": 20.17,
+       "reason": "the framer: Wide view of several scrums on the ice, with players and refs spread from column 3 to 7; too wide to crop (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        1076,
+        1076,
+        422,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.17,
+       "t1": 27.17,
+       "reason": "the framer: Wide view of players and refs in several groups across the ice, columns 4-7; too spread out to crop \u2014 overruled: what it names fits a tall window \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        806,
+        1076,
+        694,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 27.17,
+       "t1": 30.67,
+       "reason": "the framer: Close-up of the ref #58 and a helmeted player with a Sharks player's head behind them, columns 3-6",
+       "crop": [
+        806,
+        1076,
+        556,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": {
+     "engine": "speechify",
+     "voice": "henry",
+     "duck_db": -14.0,
+     "lines": [
+      {
+       "name": "open",
+       "text": "Everybody knows Celebrini has a short fuse, and this time somebody lit it.",
+       "at": 0.15,
+       "secs": 4.38,
+       "duck": [
+        0.0,
+        4.73
+       ]
+      },
+      {
+       "name": "close",
+       "text": "Defending your teammate without a second thought is exactly why he is loved.",
+       "at": 24.29,
+       "secs": 4.37,
+       "duck": [
+        24.09,
+        29.01
+       ]
+      }
+     ],
+     "close_home": "after_payoff",
+     "by": {
+      "wrote": "claude",
+      "checked": "claude"
+     }
+    }
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: A re-upload of another creator's narrated edit with their captions stacked over ours, a dead wide-shot opening, and an ending that sits on the referee's back instead of the moment.",
+    "score": 57
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: A re-upload of another creator's narrated edit with their captions stacked over ours, a dead wide-shot opening, and an ending that sits on the referee's back instead of the moment."
+  },
+  {
+   "sub": "MMA",
+   "who": "Alex Pereira",
+   "why": "The winner shuts down Josh Hokit's callout right after the fight.",
+   "post_title": "Pereira vs Pavlovich Winner Rejects Josh Hokit's Callout",
+   "upvotes": 377,
+   "url": "https://streamable.com/r292jv",
+   "topic": "https://www.reddit.com/r/MMA/comments/1yjp0w1/pereira_vs_pavlovich_winner_rejects_josh_hokits",
+   "skipped": "too short: the post runs 11.3s (< 15s)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Rodney Peete",
+   "why": "Peete tells the story of handing off to Barry Sanders, and we can show Sanders running after it.",
+   "post_title": "Rodney Peete talks about handing off to Barry Sanders, similar to Bryce Young's comments yesterday",
+   "upvotes": 1,
+   "url": "https://youtu.be/TcW18dSyrd0",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ym9l6l/rodney_peete_talks_about_handing_off_to_barry",
+   "title": "Rodney Peete Says Barry Sanders Made Him The Worst Faking Quarterback",
+   "hook": "Barry made him forget the fake \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@15.25",
+     "zoom@21.21"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 4.72,
+       "reason": "the framer: The guest in the chair, sitting in columns 1-4 with his face at about column 1-2. The host at the desk is in columns 6-8, too far away to fit in the same crop.",
+       "crop": [
+        540,
+        720,
+        114,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 4.72,
+       "t1": 28.08,
+       "reason": "the framer: Close-up of the guest talking. His face is in columns 3-5 and his gesturing hand is in column 1-2. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        314,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 28.08,
+       "t1": 31.24,
+       "reason": "the framer: A graphic with a small guest inset on the left and a photo of the football play in columns 3-9. The runner is in columns 3-6 and the diving tackler is in columns 6-9, so the play is too wide to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        116,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Rodney Peete@16.01"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": {
+     "skipped": "refused by the second read: a line is untrue to the clip or means nothing; say only what the title and the transcript support (the reader: The OPEN says people figured blocking was the hard part, which the transcript does not support (it is about handing off and watching him), so it is unsupported.)"
+    }
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 80"
+  },
+  {
+   "sub": "CollegeBasketball",
+   "who": "Dan Hurley",
+   "why": "A well-known coach goes off on the coaches and players in the Kentucky eligibility ruling.",
+   "post_title": "Dan Hurley on today\u2019s Kentucky ruling: \u201cThese coaches all knew these players were illegal\u2026 But they all took the risk of going into this court thing\u2026 None of them should play. But what they should do ",
+   "upvotes": 526,
+   "url": "https://streamable.com/k6m4p8?src=player-page-share",
+   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1ym1jh0/dan_hurley_on_todays_kentucky_ruling_these",
+   "title": "Dan Hurley Says None Of The Illegal Kentucky Ruling Players Should Play",
+   "hook": "Hurley: none of them should play",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@21.84"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.316,
+       0.48
+      ],
+      [
+       0.534,
+       0.801
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NCAA@6.08",
+     "college basketball players@27.9"
+    ],
+    "cut_in_s": 6.44,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": true,
+    "take": {
+     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
+    }
+   },
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  }
+ ],
+ "already_today": 3,
+ "pool": 229,
+ "already_posted": 6,
+ "refused_before": 25,
+ "shipped": 0
+}
