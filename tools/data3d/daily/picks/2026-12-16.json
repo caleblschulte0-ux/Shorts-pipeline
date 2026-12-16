@@ -1,38 +1,102 @@
 {
  "date": "2026-12-16",
- "note": "Seven unused candidates carried from the 2026-12-15 batch (too_hot_to_fly dropped: failed the story gate 14 times) and three new ones. Scoreboard: every posted 3D short STALLED near the 930 median except the Iceland walls (FLOP, slow geology) and two older FLOPs; none here is most like a FLOP (siberia_craters and coral are visible blasts/changes, unlike the static lava walls).",
+ "note": "Second batch for 2026-12-16 (the first is 2026-12-16.a.json: its pick rodanthe is being made as beachhouses, and its second, siberia_craters, repeats the yamal short of 2026-12-10). phoenix_twin_haboobs dropped as most like chicagodust. Three new: michigan_ice_shove, a23a_iceberg, folly_waterspouts. Scoreboard: posted 3D shorts mostly STALLED near the median; none here is most like a FLOP.",
  "candidates": [
   {
-   "id": "rodanthe_houses_falling",
+   "id": "michigan_ice_shove",
    "stake": "threat",
-   "when": 2025,
-   "hook": "Beach houses in North Carolina keep falling into the ocean, and eleven are already gone.",
-   "story": "Families bought stilt houses on the beach at Rodanthe on North Carolina's Outer Banks when the sand stretched far in front of them. The shore kept moving back, about six to twelve feet a year near the collapses. Since 2020 at least eleven houses have toppled into the surf, seven in 2024 alone, and in August 2025 Hurricane Erin's waves pounded the pilings of two more. The why: the Outer Banks are barrier islands that naturally roll toward the mainland, and rising seas plus stronger storm swells speed up the erosion, so houses built on the old shoreline end up standing in the ocean.",
-   "seen": "A two-storey beach house on stilts leaning and crashing into the waves.",
-   "question": "Why are beach houses in North Carolina falling into the ocean?",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
    "data": {
-    "finding": "The National Park Service says at least 11 Rodanthe houses have toppled into the surf in the past five years; two more were near collapse as Hurricane Erin's waves hit in August 2025.",
-    "publisher": "Associated Press via CBS News",
-    "url": "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin"
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
    },
    "w5": {
-    "who": "Homeowners in Rodanthe, NC; the National Park Service at Cape Hatteras",
-    "what": "Beach houses collapsing into the Atlantic",
-    "when": "2020 to August 2025",
-    "where": "Rodanthe, Outer Banks, North Carolina",
-    "why": "Barrier-island erosion sped up by rising seas and storm swells"
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
    },
    "sources": [
-    "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin",
-    "https://www.npr.org/2024/11/16/nx-s1-5193808/house-collapse-outer-banks-rodanthe-north-carolina",
-    "https://www.smithsonianmag.com/smart-news/why-homes-are-collapsing-on-cape-hatteras-national-seashore-180980077/"
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
    ],
    "beats": [
-    "Waves smash the pilings under a beach house until it tips into the surf",
-    "An old photo-style beach shows the house far back from the water, then the sand slides away",
-    "The whole island creeps toward the mainland like a conveyor",
-    "A storm swell climbs the stilts of the next house",
-    "Debris from a house washes up miles down the beach"
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  },
+  {
+   "id": "a23a_iceberg",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "The biggest iceberg on Earth, the size of a city, is falling apart.",
+   "story": "A23a broke off Antarctica in 1986 and sat stuck on the seabed for over thirty years. Freed, it drifted north and in March 2025 grounded near South Georgia, an island full of penguins and seals. Then it hit water well above freezing and began rapidly breaking into very large chunks, shrinking toward the size of London, about 600 square miles. The why: warm water eats the berg from below and waves crack its edges, so a slab that survived decades in the cold falls apart in months.",
+   "seen": "A flat-topped iceberg as big as a city cracking into huge blocks beside a penguin island.",
+   "question": "Why is the world's biggest iceberg suddenly falling apart?",
+   "data": {
+    "finding": "Once near the size of Rhode Island, A23a shrank to just over 600 square miles, about the size of London, as it broke apart in 2025.",
+    "publisher": "FOX Weather",
+    "url": "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic"
+   },
+   "w5": {
+    "who": "British Antarctic Survey scientists watching the berg",
+    "what": "The world's largest iceberg breaking up",
+    "when": "2025",
+    "where": "The South Atlantic near South Georgia",
+    "why": "Water well above freezing melts it from below and waves crack its edges"
+   },
+   "sources": [
+    "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic",
+    "https://www.npr.org/2025/09/05/nx-s1-5527058/largest-iceberg-a23a-breaking-up"
+   ],
+   "beats": [
+    "A city-sized iceberg cracks into giant blocks",
+    "It sat stuck on the seabed for thirty years",
+    "It drifts north toward a penguin island",
+    "Warm water carves it from underneath",
+    "Waves snap off chunks the size of towns"
+   ]
+  },
+  {
+   "id": "folly_waterspouts",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
+   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
+   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
+   "question": "How does a tornado grow out of the ocean and land on a beach?",
+   "data": {
+    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
+    "publisher": "National Weather Service Charleston (via AccuWeather)",
+    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
+   },
+   "w5": {
+    "who": "Beachgoers at Folly Beach and the National Weather Service",
+    "what": "Waterspouts coming ashore as tornadoes",
+    "when": "August 2026",
+    "where": "Folly Beach, South Carolina",
+    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
+    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
+   ],
+   "beats": [
+    "A waterspout crosses the surf onto a crowded beach",
+    "Warm water heats the air over the ocean",
+    "A shower's updraft stretches the spinning air",
+    "The funnel tightens and touches the water",
+    "It rolls ashore and umbrellas fly"
    ]
   },
   {
@@ -164,38 +228,6 @@
    ]
   },
   {
-   "id": "phoenix_twin_haboobs",
-   "stake": "threat",
-   "when": 2026,
-   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
-   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
-   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
-   "question": "How does a thunderstorm build a mile-high wall of dust?",
-   "data": {
-    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
-    "publisher": "Associated Press",
-    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
-   },
-   "w5": {
-    "who": "Drivers and residents of Phoenix",
-    "what": "Two Category 5 dust storms blacked out the city",
-    "when": "August 2026",
-    "where": "Phoenix, Arizona",
-    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
-   },
-   "sources": [
-    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
-    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
-   ],
-   "beats": [
-    "A dust wall rolls over a Phoenix freeway and turns noon dark",
-    "A thunderstorm's cold air crashes down and spreads along the ground",
-    "Dry cracked desert dirt is ripped up into the wind",
-    "A car's headlights vanish a few feet ahead in the brown-out",
-    "A second wall comes back days later, bigger"
-   ]
-  },
-  {
    "id": "sargassum_record",
    "stake": "extreme",
    "when": 2026,
@@ -257,38 +289,6 @@
     "Coral spits out its algae",
     "The bare skeleton shows through",
     "Will it recover before the next heatwave?"
-   ]
-  },
-  {
-   "id": "siberia_craters",
-   "stake": "extreme",
-   "when": 2024,
-   "hook": "The ground in Siberia keeps exploding and leaving giant holes.",
-   "story": "Since 2013 about 17 giant craters have blasted open in the tundra of Siberia's Yamal and Gydan peninsulas, some deep enough to swallow a building. A 2024 Cambridge study in Geophysical Research Letters proposed how: summer meltwater seeps down into a salty unfrozen pocket in the permafrost, the pocket swells and cracks the ground above, the pressure drops, and frozen methane underneath turns to gas and blows the lid off.",
-   "seen": "A grassy mound on the tundra bursting open in a blast of dirt and gas, leaving a deep round hole.",
-   "question": "How does the ground in Siberia explode?",
-   "data": {
-    "finding": "About 17 giant craters have blasted open on Siberia's Yamal and Gydan peninsulas since 2013.",
-    "publisher": "AGU / University of Cambridge",
-    "url": "https://news.agu.org/press-release/new-yamal-craters-explanation/"
-   },
-   "w5": {
-    "who": "Scientists at the University of Cambridge",
-    "what": "Giant craters blasting open in the tundra",
-    "when": "Since 2013; explained in 2024",
-    "where": "The Yamal and Gydan peninsulas, northern Siberia",
-    "why": "Meltwater swells a salty pocket in the permafrost, the pressure drops and methane bursts out"
-   },
-   "sources": [
-    "https://news.agu.org/press-release/new-yamal-craters-explanation/",
-    "https://www.livescience.com/planet-earth/geology/we-re-one-step-closer-to-finding-out-why-siberia-is-riddled-with-exploding-craters"
-   ],
-   "beats": [
-    "A tundra mound blows open",
-    "Craters keep appearing since 2013",
-    "Meltwater seeps into a salty pocket",
-    "Pressure drops and methane bursts out",
-    "Which mound is next?"
    ]
   },
   {
