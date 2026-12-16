@@ -7302,7 +7302,7 @@
       "published_versions": [
         "story-1794c32013df5ea7"
       ],
-      "last_updated": "2026-12-12"
+      "last_updated": "2026-12-16"
     },
     "caseoh-amusement-caseoh-2026w47": {
       "event_id": "caseoh-amusement-caseoh-2026w47",
@@ -7525,6 +7525,30 @@
       ],
       "published_versions": [],
       "last_updated": "2026-12-15"
+    },
+    "about-charact-2026w50": {
+      "event_id": "about-charact-2026w50",
+      "people": [
+        ""
+      ],
+      "actions": [
+        "about",
+        "charact",
+        "japanese",
+        "store"
+      ],
+      "event_type": "storyline",
+      "first_seen": "2026-12-16",
+      "known_claims": [],
+      "candidate_sources": [
+        "vodmine://2957485188/4913-5153",
+        "https://www.twitch.tv/vodkavdk/clip/SpeedyModernCarabeefDeIlluminati-VYWCqepDmfs1g4K_",
+        "vodmine://2957485188/5166-5406"
+      ],
+      "published_versions": [
+        "story-7cad3bd8d717e2d5"
+      ],
+      "last_updated": "2026-12-16"
     }
   }
 }
