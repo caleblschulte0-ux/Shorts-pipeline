@@ -3,211 +3,205 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands on a flat snowfield beside a yellow gadget on a tripod; a dark puddle opens behind him and a tall column of stacked white and pale-blue balloon-like blobs shoots into the sky while small chunks fly off.",
+   "sees": "A teal cartoon scientist stands on a flat snowfield beside a yellow survey instrument on a tripod. A low white mound sits behind him. In the next three stills a pile of pale low-poly boulders shoots up a tall grey column of white and pale-blue balls into the sky, while he shrinks toward the bottom edge until only his head is left.",
    "props": [
     {
-     "name": "hidden lake / water",
-     "visible": true,
-     "reads_as": "flat dark-blue puddle on the snow",
+     "name": "hidden lake (water)",
+     "visible": false,
+     "reads_as": "nothing; the column is made of white and blue balls that read as popcorn, hail or eggs, not water",
      "size_reads": null
     },
     {
-     "name": "explosion up through the ice",
+     "name": "Greenland's ice / ice sheet",
      "visible": true,
-     "reads_as": "tower of stacked white and blue balloons or marshmallows",
+     "reads_as": "flat white snow plain with a pile of glassy pale-blue boulders",
      "size_reads": null
     },
     {
-     "name": "Greenland's ice",
+     "name": "the explosion straight up through the ice",
      "visible": true,
-     "reads_as": "flat white snowfield with a brown hill behind",
+     "reads_as": "a smoky column of floating white balls rising from a boulder pile",
      "size_reads": null
     }
    ],
-   "he_does": "stands beside a yellow gadget on a tripod and turns to look; the gadget measures nothing and tips over by itself",
+   "he_does": "Stands with one hand on the yellow tripod instrument, which does nothing, then sinks out of frame looking worried.",
    "problems": [
-    "Still 1 is an almost empty snowfield with a small Data and a tripod, so nothing stops a scrolling thumb in the first second.",
-    "The blast reads as a stack of smooth balloons with no spray, foam, water or shattered ice: a smooth featureless lump, not an explosion.",
-    "The ice is never seen breaking: no slab cracks or lifts, the puddle just sits there and the column rises out of it.",
-    "There is no thick ice sheet, so 'up through the ice' cannot read; the ground looks like a thin layer of snow.",
-    "The top of the column fills the 14-28% band in stills 3-4, where the hook text will cover it.",
-    "Data only stands beside the event and the tripod gadget does nothing.",
-    "Data is small (about 15% of frame height) and the top half of every still is empty sky."
+    "Still 1 has no event, just a white mound and a tripod on an empty plain, so nothing stops the thumb in the first second.",
+    "The eruption is made of round white balls, so it reads as popcorn or hail, not a water blast.",
+    "You never see the ice cracking open or a hole in a sheet; the boulders are already lying there when the column appears.",
+    "No lake or water is ever visible, though the line is about a lake.",
+    "The plume and boulder tops sit in the 14\u201328% band in stills 2\u20134, so the hook text will cover the story's event.",
+    "Data holds a survey instrument that measures nothing, and the blast happens without him.",
+    "By still 4 the bottom edge has cut Data down to a head, and the tripod is gone.",
+    "Half of every frame is empty sky and flat snow.",
+    "hidden lake (water): not visible"
    ],
-   "fix": "Open mid-blast: a low camera at the edge of a thick ice sheet with a visible blue cut face. A white-water geyser full of spray, mist and jagged angular ice slabs blasts through a cracked hole in the frame's lower-middle, and the slabs fly past the camera. Data, large in the lower third, is knocked back onto his bottom with his glasses flying off. Keep the geyser's bright core below 30% down the frame or behind the hook band, with only spray above it.",
+   "fix": "Open close on a flat, unbroken ice sheet that fills the lower 60% of the frame, with Data at the bottom left (below 30%) kneeling with his ear on the ice. In still 2 a glowing crack zigzags across the ice under him. In still 3 the sheet bursts upward into slabs, with a jet of dark-blue water and spray shooting out of a visible hole. Keep the jet's top below 14% or above 28% and the hole lower in the frame. In still 4 Data is blown back onto his rear, slabs raining down around him.",
    "line": "A hidden lake exploded straight up through Greenland's ice."
   },
   {
    "shot": 2,
-   "sees": "A big close-up of Data holding a thin white stick, with a blue box shape behind him that looks like empty shelves or a staircase cut into a white wall, and a tiny dark speck in the sky.",
+   "sees": "Data stands on a grey ice ledge with a ridge of ice blocks behind him, pointing a long white pole. A grey-and-black striped tower appears behind him, then shrinks to a squat three-band box.",
    "props": [
     {
-     "name": "satellite",
+     "name": "satellites",
      "visible": false,
-     "reads_as": "tiny dark speck at the top edge in two stills",
+     "reads_as": "absent; only a tiny grey speck in the top sky",
      "size_reads": null
     },
     {
      "name": "the hole",
-     "visible": true,
-     "reads_as": "blue shelving unit or stepped swimming pool",
-     "size_reads": false
+     "visible": false,
+     "reads_as": "absent; the ledge he stands on looks like a flat grey rooftop",
+     "size_reads": true
     },
     {
      "name": "twenty-five storey building",
-     "visible": false,
-     "reads_as": "not present",
+     "visible": true,
+     "reads_as": "blurry striped grey and black tower or barcode slab, about 7 bands",
      "size_reads": false
     }
    ],
-   "he_does": "holds up a white pole that does nothing and talks",
+   "he_does": "Holds a long white pole up at the building; the pole does nothing.",
    "problems": [
-    "The satellite is a speck at the frame edge and cannot be recognized.",
-    "The hole reads as blue shelves or steps, not a deep crater in ice, and Data's head and body block most of it.",
-    "The line's size claim (a 25-storey building fits inside) is not shown: there is no building and nothing of known size beside the hole.",
-    "Data holds a stick that does nothing.",
-    "Still 1 is mostly Data's face, so the subject of the line is barely in frame.",
-    "satellite: not visible",
-    "the hole: its size does not read",
-    "twenty-five storey building: not visible",
+    "No hole is visible. The building stands in front of an ice wall instead of sinking into a crater.",
+    "No satellite is visible, though the line names it.",
+    "The tower has about 7 blurry bands, so it reads as a striped box, not 25 storeys.",
+    "In stills 3\u20134 the building has shrunk to a squat box, and nobody can tell whether it sank or just got smaller.",
+    "Data holds a pole that does nothing while the scene changes without him.",
+    "Still 1 is mostly empty ice ledge and pale sky with no event.",
+    "There is no thing of known size, like a person or car, next to the hole to show its depth.",
+    "satellites: not visible",
+    "the hole: not visible",
     "twenty-five storey building: its size does not read"
    ],
-   "fix": "Show a top-down satellite view: a recognizable satellite with solar panels and a dish in the top third sends a scan beam onto a jagged black crater in the white ice. Then tilt to the crater's rim. A tall grey office tower with window rows slowly sinks into the crater until even its roof is below the rim, with a '25 FLOORS' label in black on a white plate. Data, small at the rim for scale, leans over and peers down.",
+   "fix": "Shoot from high above at a crater hole torn into white ice, filling 70% of the frame, with Data a small figure at the rim. A grey satellite with solar panels crosses the top of the frame, shooting a beam onto the hole. A 25-storey tower with clearly countable windows and a '25' sign on it lowers into the hole, its roof ending below the rim. Data leans over the edge, dropping a pebble in.",
    "line": "Last year, scientists using satellites found the hole it left in northern Greenland, deep enough to swallow a twenty-five storey building."
   },
   {
    "shot": 3,
-   "sees": "A cutaway of a pale ice slab with Data standing on top; a rubber duck slides down a zigzag crack full of blue beads into the dark layer at the bottom.",
+   "sees": "A cutaway of an ice slab with a dark zigzag crack. Data stands on top holding a small yellow stick. Pale-blue water pours down the crack like a thick tube and fills a blue layer at the bottom that grows deeper.",
    "props": [
     {
      "name": "summer meltwater",
      "visible": true,
-     "reads_as": "string of pale-blue beads and a yellow rubber duck in a dark tube",
-     "size_reads": null
+     "reads_as": "pale-blue glossy tube or worm sliding down a crack",
+     "size_reads": true
     },
     {
      "name": "cracks",
      "visible": true,
-     "reads_as": "dark zigzag pipe through a glass block",
-     "size_reads": null
-    },
-    {
-     "name": "ice",
-     "visible": true,
-     "reads_as": "frosted glass slab",
+     "reads_as": "dark zigzag line in a white cutaway block",
      "size_reads": null
     },
     {
      "name": "pool in the dark under the ice",
-     "visible": false,
-     "reads_as": "plain dark-blue stripe; no water collects",
-     "size_reads": false
+     "visible": true,
+     "reads_as": "bright blue band at the bottom of a cutaway, getting thicker",
+     "size_reads": true
     }
    ],
-   "he_does": "stands on top of the ice and lets a rubber duck go, then watches it slide down",
+   "he_does": "Stands on top holding a little yellow stick (thermometer?) that does nothing, and reacts.",
    "problems": [
-    "The meltwater reads as beads and a toy duck, not a flow of water. There is no stream on the surface and no water running into the crack.",
-    "The pool never forms: the dark band at the bottom stays the same, and the 'grows' change in the line is not visible.",
-    "There is no sign of summer (no sun, no surface melt ponds).",
-    "The ice is a smooth frosted slab with no layering or texture.",
-    "Data only watches from the top.",
-    "pool in the dark under the ice: not visible",
-    "pool in the dark under the ice: its size does not read"
+    "The meltwater column is a smooth, featureless blue tube that reads as a worm or a hose, not running water.",
+    "Summer is never shown: no sun, no melt ponds forming.",
+    "The pool under the ice is a bright light blue, not dark.",
+    "Data holds a yellow stick that does nothing and stands beside the event.",
+    "The water only gets a little deeper between stills 2\u20134, so the growth is weak."
    ],
-   "fix": "Keep the cutaway, but have the sun come out over the top surface. Bright blue melt streams form on the ice and pour as visible water down two or three cracks. At the bottom, a glowing blue lake visibly fills a dark cavity until it is a wide lens across half the frame width. Data kneels at the surface with a watering can that is itself pouring, or points a flashlight down the crack to light up the growing pool.",
+   "fix": "Keep the cutaway, but put a big blazing sun in the top corner and puddles on the surface. Data pours a bucket of melt into the crack, so his bucket touches the stream. The stream is thin and broken into droplets with foam as it falls. At the bottom, a dark navy pool visibly rises from a thin line to a third of the cutaway's height, with a bright ruler on the side to mark the level.",
    "line": "It started as summer meltwater that ran down cracks and pooled in the dark under the ice."
   },
   {
    "shot": 4,
-   "sees": "Data stands on a rocky ledge in a dim ice cave over dark water, holding a hammer, while a white zigzag lightning-like crack appears far off in the distance.",
+   "sees": "In a dark cave under an ice ceiling beside black water, Data's huge head fills the left half as he holds a small hammer. A white jagged lightning-bolt shape climbs from the water to the ceiling, which glows where it hits.",
    "props": [
     {
-     "name": "water under the ice",
+     "name": "water / lake",
      "visible": true,
-     "reads_as": "dark still lake in a cave",
+     "reads_as": "dark still water in a cave",
      "size_reads": null
     },
     {
      "name": "ice frozen to the ground",
      "visible": false,
-     "reads_as": "grey cave ceiling; no join to the ground is shown",
+     "reads_as": "not shown; the ceiling and the rocky shore read as a cave",
      "size_reads": null
     },
     {
      "name": "pressure",
      "visible": false,
-     "reads_as": "nothing; the water stays flat",
+     "reads_as": "not shown; only a dark dome bulge in still 3",
      "size_reads": null
     },
     {
-     "name": "crack going up",
+     "name": "crack path straight up",
      "visible": true,
-     "reads_as": "small white lightning bolt in the distance",
+     "reads_as": "a white lightning bolt",
      "size_reads": null
     },
     {
      "name": "hammer",
      "visible": true,
-     "reads_as": "hammer",
+     "reads_as": "small hammer",
      "size_reads": null
     }
    ],
-   "he_does": "holds a hammer in the air and looks worried; the hammer never touches anything",
+   "he_does": "Holds a hammer out in the air; it never touches anything.",
    "problems": [
-    "The hammer is raised while the crack appears far away, and its contact with the ice is never shown (the operator's exact complaint).",
-    "'Usually leaks out underneath' is never shown: no water escapes along the bed.",
-    "'Frozen to the ground' is not shown: no frozen seal or blocked exit is visible.",
-    "Pressure building is not visible: the water stays flat and calm.",
-    "The crack is a tiny white bolt in the background and reads as lightning, not ice splitting upward.",
-    "In still 4, Data's body is cut off by the left frame edge, and he takes up the left third without doing anything.",
+    "The crack is a glowing zigzag that reads as a lightning bolt, not a crack through ice.",
+    "The hammer never touches the ice or the crack, so it is a held tool with no contact.",
+    "'Usually leaks out underneath' is never shown: no water seeps out along the bed.",
+    "Ice frozen to the ground isn't shown, and neither is any pressure building up.",
+    "Data's big head blocks the left half of the frame in stills 1\u20132.",
+    "The dark dome in the water in still 3 reads as a whale's back or a seal.",
+    "It's dim, murky and hard to read on a phone.",
     "ice frozen to the ground: not visible",
     "pressure: not visible"
    ],
-   "fix": "Use a side cutaway. On the left, water squirts out of an open gap under the ice edge ('usually'). On the right, the same gap is sealed with frosty white ice bonded to the rock, and Data hammers on it. Show the hammer clanging off and bouncing back. The trapped lake then bulges and swells with rising bubbles, and a jagged crack rips upward from the lake through the full height of the ice to the surface, large and center-frame.",
+   "fix": "Use a split cutaway. Left half: water seeps out from under the ice along the bed, with green arrows and the label USUALLY. Right half: the ice edge is welded to the rock with icicle 'bolts', the water bulges upward, and pressure gauges in the pool spin into the red. Data, small and lower-left, hammers on the ice ceiling with the hammer head touching it as cracks spider out from the point of contact. Then a white crack splits all the way up through the ice to the sky.",
    "line": "Water like that usually leaks out underneath. But here the ice was frozen to the ground, so the pressure cracked a path straight up."
   },
   {
    "shot": 5,
-   "sees": "Data stands on a snowfield beside a small wooden cabin while the same tall column of stacked white balloons rises behind him, then holds up a rubber duck beside a pale-blue pool with a few rounded ice lumps.",
+   "sees": "Data stands on a snowfield holding an alarm clock, with a distant white plume and a wooden cabin behind him. A huge faceted pale-blue block drops from the sky and lands next to the cabin, towering over it.",
    "props": [
-    {
-     "name": "blast",
-     "visible": true,
-     "reads_as": "tower of stacked white and blue balloons",
-     "size_reads": null
-    },
     {
      "name": "ice blocks",
      "visible": true,
-     "reads_as": "small rounded white lumps and one big pale slab at the edge",
-     "size_reads": false
+     "reads_as": "one giant smooth faceted pale crystal or iceberg; only one, not blocks",
+     "size_reads": true
     },
     {
      "name": "houses",
      "visible": true,
      "reads_as": "small wooden cabin",
-     "size_reads": false
+     "size_reads": true
     },
     {
-     "name": "hidden lakes",
+     "name": "the blast",
+     "visible": true,
+     "reads_as": "faint distant white smoke column in still 1 only",
+     "size_reads": null
+    },
+    {
+     "name": "hidden lakes / the next one",
      "visible": false,
-     "reads_as": "not shown; only one shallow pale-blue pool",
+     "reads_as": "absent",
      "size_reads": null
     }
    ],
-   "he_does": "stands and reacts, then holds up a rubber duck",
+   "he_does": "Holds up an alarm clock and stands still, reacting.",
    "problems": [
-    "The size claim fails: the ice blocks near the pool are smaller than the cabin. The one big slab is far off to the side and is never seen being torn up.",
-    "The blast is the same balloon column as shot 1, shown again with no new event.",
-    "No block is seen torn loose or thrown; nothing tears up.",
-    "The question ('watch every hidden lake') has no picture: no other lakes and no monitoring.",
-    "Data holds a rubber duck that does nothing here.",
-    "In stills 3-4 the column is cut off by the right frame edge.",
-    "ice blocks: its size does not read",
-    "houses: its size does not read",
-    "hidden lakes: not visible"
+    "Only one block appears, and it is a smooth featureless low-poly lump with no ice texture, cracks or bubbles.",
+    "The blast tearing the blocks up is not shown. The plume is tiny and far away in still 1, and the block just drops from the sky.",
+    "Hidden lakes are never shown, so the question 'watching every hidden lake' has no picture.",
+    "Data holds an alarm clock that does nothing.",
+    "The block lands beside the cabin and never threatens it. Stills 3 and 4 look almost the same, so the ending goes static.",
+    "The top half of the frame is empty blue sky.",
+    "hidden lakes / the next one: not visible"
    ],
-   "fix": "Start with a jagged ice block, clearly taller than the cabin, being flung through the air and crashing down right beside the cabin, so the two sit side by side for size. Then cut wide: a map of Greenland's ice with dozens of glowing blue dots (hidden lakes). One dot pulses red, and Data, holding a big ringing alarm clock, hurries toward it.",
+   "fix": "Give Data a pair of binoculars, with a row of monitors next to him showing three glowing blue lakes under ice, each labelled. One screen flashes red and its lake bursts in the background. Three cracked, bubbly ice blocks tumble through the air, and one smashes down beside a cabin that is less than half its height. Data's alarm clock rings and shakes in his hand as he turns to the camera.",
    "line": "The blast tore up ice blocks taller than houses. Should scientists be watching every hidden lake before the next one blows?"
   }
  ],
@@ -215,16 +209,28 @@
  "worst": 2,
  "repeats": [
   {
-   "what": "The same stacked-balloon plume, seen from the same snowfield with Data standing in front; a stranger could not tell shots 1 and 5 apart at a glance.",
+   "what": "Ice bursting upward out of the ground (plume, crack jet, block flung skyward) is the climax of three shots",
    "shots": [
     1,
+    4,
     5
    ]
   },
   {
-   "what": "The rubber duck gag is reused as a stand-in for water and then carried for no reason.",
+   "what": "Data stands holding a prop that does nothing (tripod, pole, yellow stick, hammer, clock) while the event happens beside him",
    "shots": [
+    1,
+    2,
     3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Giant faceted pale-blue low-poly ice boulders as the main visual",
+   "shots": [
+    1,
+    2,
     5
    ]
   }
@@ -232,21 +238,21 @@
  "dull": [
   {
    "shot": 2,
-   "why": "It is a talking-head close-up with a stick, in front of a blue shelf shape; there is no reveal of how deep the hole is."
+   "why": "A striped box appears and shrinks behind a man holding a pole. There is no hole, no drop and no danger."
   },
   {
-   "shot": 4,
-   "why": "Data holds a hammer while a small white line appears far away in a dark, still cave; nothing bursts or moves near the camera."
+   "shot": 3,
+   "why": "A tidy diagram of a blue tube sliding into a slab while Data stands still; nothing is at stake."
   },
   {
    "shot": 5,
-   "why": "It repeats shot 1's plume while Data stands still; nothing is torn up or thrown."
+   "why": "After the block lands, stills 3\u20134 are the same static frame, with Data holding a clock in front of a calm iceberg."
   }
  ],
- "repeat_fix": "Shot 5 should drop the plume and show its own event: one huge jagged ice block flung through the air and slamming down next to the cabin, dwarfing it, then a map of many glowing hidden lakes with one turning red. Shot 3 should use real flowing water filling a growing pool instead of the duck, so the duck never needs to come back in shot 5.",
- "one_line": "Every event is a smooth balloon stand-in. The explosion, the hole's depth, the pressure crack and the house-sized blocks never read, Data stands beside things holding props that do nothing, and shot 5 replays shot 1's plume.",
- "shots_hash": "8e4aeb0c2a1ba08b",
- "round": 2,
- "rev": "2",
- "sha": "de44ca95d11e74c7cd1673e604606b46d70a16f7"
+ "repeat_fix": "Shot 1 keeps the real blast: the sheet bursts with a water jet. Shot 4 should show the cause instead: a water dome swelling under ice that is bolted to the bed, Data's hammer contact starting the crack, and gauges in the red, with no second eruption. Shot 5 should be the aftermath and stakes rather than another launch: a crater rim littered with house-sized broken blocks next to a cabin, plus Data's wall of monitors watching many hidden lakes, one turning red. Give Data a working tool in each shot: a seismograph needle jumping in shot 1, dropping a pebble into the hole in shot 2, pouring meltwater in shot 3, hammer contact in shot 4, binoculars on the monitors in shot 5.",
+ "one_line": "The plume is made of round balls, there's no visible hole or lake, the crack is a lightning bolt, the size claims are mostly unreadable, Data holds a useless prop in every shot, and the ice-bursting-up event is used three times.",
+ "shots_hash": "9dbcc6d1177d5032",
+ "round": 3,
+ "rev": "3",
+ "sha": "8ad7c38a4606b405ddd6189fd538e817493b627e"
 }
