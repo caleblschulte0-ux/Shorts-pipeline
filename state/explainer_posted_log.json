@@ -6151,12 +6151,18 @@
       }
     },
     "melting-glaciers-waking-volcanoes-3d": {
-      "claimed_at": "2026-12-16T22:00:20.631134+00:00",
+      "url": "https://youtube.com/shorts/rQsCVkjo814",
       "title": "Melting Glaciers Could Wake Up Buried Volcanoes",
+      "at": "2026-12-16T22:00:32.253569+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 27.2,
+      "operator_overruled_showrunner": {
+        "operator_said": "Mid but whatever post it (caaleb 2026-12-16)",
+        "score": 65,
+        "reason": "showrunner BLOCK: The hook is strong (hammer cracks the ice to reveal lava, then a plume), but the 'ice is a lid' scene is a toy cube on a slab, the lid-comes-off blast never clearly shows, and the closing looks like a demolition."
+      }
     }
   },
   "uploads": [
@@ -8029,10 +8035,11 @@
       "claimed_at": "2026-12-16T22:00:20.631134+00:00",
       "title": "Melting Glaciers Could Wake Up Buried Volcanoes",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/rQsCVkjo814",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "melting-glaciers-waking-volcanoes-3d"
+      "slug": "melting-glaciers-waking-volcanoes-3d",
+      "at": "2026-12-16T22:00:32.253569+00:00"
     }
   ]
 }
