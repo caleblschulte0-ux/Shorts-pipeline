@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r18",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-16T12:20:00Z",
+  "title": "Undernourished People Rose Back To 685.6 Million",
+  "hook": "Years of hunger progress reversed, and India carries the largest burden.",
+  "closing": "The reversal shows that earlier hunger gains can disappear instead of compounding.",
+  "question": "Can hunger fall again?",
+  "segments": [
+    {
+      "topic": "Undernourished World",
+      "say": "Undernourished people rose to 685.6 million. A long decline turned into a global reversal."
+    },
+    {
+      "topic": "Undernourished Ranking",
+      "say": "India has 172.1 million undernourished people. The largest national burden now shapes the world total."
+    },
+    {
+      "topic": "Undernourished India",
+      "say": "India reached 172.1 million undernourished people. Its earlier progress has stalled and begun reversing."
+    }
+  ]
+}
