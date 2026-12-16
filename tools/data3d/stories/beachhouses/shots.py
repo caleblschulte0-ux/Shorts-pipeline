@@ -139,285 +139,315 @@ def dunes(s, y0=-12.0, seed=0):
     s.ground("sand", area=(-60, 60, y0 - 30, y0 + 1), zfn=lambda x, y: max(0.0, 1.4 * FX.fbm(x * 0.12, y * 0.12, seed) + 0.6) * min(1.0, (y0 + 1 - y) / 4.0), step=0.6, relief=0.0, tint="#E6D6B4", name="dunes")
 
 
+def frame_house(name, x, y, z0=1.7, w=3.6, d=3.0, seed=0):
+    """a beach house going up: its grid of tall pilings, the floor deck on them, and the bare stud walls of the first
+    storey with a top plate, no siding or roof yet"""
+    tm = timber(); dm = FX.ph_mat("weathered_planks", scale=0.6, tint="#D9CDB6", name="new deck boards", bump=1.2)
+    root = _E(name, loc=(x, y, 0.0))
+    for i in range(4):
+        for j in range(3):
+            cx = x - w / 2 + 0.2 + i * (w - 0.4) / 3; cy = y - d / 2 + 0.2 + j * (d - 0.4) / 2
+            K.cyl(f"{name} piling", (cx, cy, (z0 - 0.9) / 2), 0.11, z0 + 0.9, tm, v=14, parent=root)
+    K.box(f"{name} floor", (x, y, z0 + 0.04), (w + 0.1, d + 0.1, 0.08), dm, bev=0.005, parent=root)
+    st = FX.ph_mat("weathered_planks", scale=0.5, tint="#E3D2AE", name="new studs", bump=0.8)
+    for k in range(9):                                     # the stud walls: front and back
+        xx = x - w / 2 + 0.05 + k * (w - 0.1) / 8
+        for yy in (y - d / 2 + 0.05, y + d / 2 - 0.05):
+            K.box(f"{name} stud", (xx, yy, z0 + 0.08 + 1.0), (0.05, 0.1, 2.0), st, bev=0.003, parent=root)
+    for k in range(7):                                     # and the two ends
+        yy = y - d / 2 + 0.05 + k * (d - 0.1) / 6
+        for xx in (x - w / 2 + 0.05, x + w / 2 - 0.05):
+            K.box(f"{name} stud", (xx, yy, z0 + 0.08 + 1.0), (0.1, 0.05, 2.0), st, bev=0.003, parent=root)
+    for yy in (y - d / 2 + 0.05, y + d / 2 - 0.05):
+        K.box(f"{name} top plate", (x, yy, z0 + 2.11), (w, 0.1, 0.05), st, bev=0.003, parent=root)
+    for xx in (x - w / 2 + 0.05, x + w / 2 - 0.05):
+        K.box(f"{name} top plate", (xx, y, z0 + 2.11), (0.1, d, 0.05), st, bev=0.003, parent=root)
+    return root
+
+
+def house_touch(*names):
+    out = []
+    for n in names:
+        out += [f"{n} piling:{n} piling", f"{n} house:{n} deck", f"{n} deck:{n} piling", f"{n} floor beam:{n} piling", f"{n} rail post:{n} deck",
+                f"{n} deck rail:{n} rail post", f"{n} house:{n} piling", f"{n} house:{n} floor beam"]
+    return tuple(out)
+
+
 def shot1():
-    """FEELING: danger. TECHNIQUE: MEDIUM (Data about 0.3), a push in. Blocking: Data on the wet sand right under the
-    land-side edge of a beach house on stilts; the surf already round its seaward pilings. Performance: he braces a long
-    plank up under the house's floor beam to hold it up; a big wave rolls in and smashes the pilings; the house shudders,
-    leans out to sea and topples into the surf away from him; he is left holding his plank up under nothing."""
+    """FEELING: danger. TECHNIQUE: MEDIUM (Data about 0.3), low on the sand, a push in. Blocking: three stilt houses in a
+    row standing in the surf across the lower middle of the frame, sky above them; Data at the left edge, turned to
+    them, hauling on a thick orange rope tied to the second house. Performance: a wave smashes the first house; it
+    leans, its stilts snapping, and falls into the surf in a big splash; then the second house goes too, dragging his
+    rope out of his hands while he leans back on it."""
     s = D.Shot(globals(), "rodanthe_stilt_house_surf")
     s.sky("overcast", sun_az=-40, strength=0.9)
-    s.hero(u=0.34, height=0.3, face_v=0.45, cam_h=0.6, yaw=20)
-    zf = beach(shore=1.4, slope=0.14)
+    s.hero(u=0.27, height=0.3, face_v=0.3, cam_h=0.35, yaw=35)
+    zf = beach(shore=3.0, slope=0.12)
     s.ground("sand", area=(-40, 40, -10, 40), zfn=zf, relief=0.02, tint="#D9C8A6", name="rodanthe beach")
     dunes(s, y0=-9.0, seed=2)
-    w = sea((-80, 80, 1.2, 120), -0.25, wave=1.4)
-    s.move(w, [(0.0, (0, 0, 0), None), (0.25, (0, 0, 0.12), None), (0.4, (0, 0, 0.02), None), (1.0, (0, 0, 0.1), None)], by="water")
-    hx, hy = 1.6, 4.4
-    root, pil = stilt_house("beach house", hx, hy, z0=1.45, w=3.4, d=2.8, seed=3, wall="#9FB7C4")
-    t0, t1 = 0.4, 0.78
-    tip(s, root, t0, t1, ang=-80.0, drop=1.3)
-    for k, (x, y) in enumerate(((-7.0, 5.5), (8.5, 6.0))):              # the rest of the row, further along
-        stilt_house(f"row house {k}", x, y, z0=1.5, w=3.4, d=3.0, seed=11 + k)
-    breaker(s, "breaker one", 16.0, -0.25, 18.0, 3.4, 0.02, 0.26, h0=0.4, h1=1.3, cross=0.5)
-    breaker(s, "breaker two", 16.0, -0.25, 20.0, 3.0, 0.2, t0, h0=0.5, h1=1.7, cross=0.5)
-    burst(s, (hx, hy + 1.3, 0.3), 0.26, w=3.0, h=2.4)
-    burst(s, (hx, hy + 1.0, 0.4), t0, w=3.6, h=3.0)
-    drops(s, (hx, hy + 1.2, 0.8), t0 + 0.01, n=60, speed=5.0, spread=1.6, up=3.0, ground_z=-0.2, seed=3)
-    drops(s, (hx, hy + 2.6, 0.2), t1 - 0.02, n=70, speed=5.0, spread=2.0, up=3.2, ground_z=-0.2, seed=4)
-    s.shake(t0, amp=0.02, dur=0.4); s.shake(t1 - 0.02, amp=0.035, dur=0.6)
-    # his rope: tied to the house's deck rail, its end in his right hand; he leans back on it to hold the house
-    post = bpy.data.objects.get("beach house deck rail")
-    knot = _E("rope knot", parent=None, loc=(hx - 0.6, hy - 1.4 - 1.08, 1.45 + 0.5))
-    mw = knot.matrix_world.copy(); knot.parent = root; knot.matrix_parent_inverse = root.matrix_basis.inverted()
+    w = sea((-80, 80, 2.8, 120), -0.25, wave=1.4)
+    s.move(w, [(0.0, (0, 0, 0), None), (0.2, (0, 0, 0.12), None), (0.4, (0, 0, 0.02), None), (0.6, (0, 0, 0.12), None), (1.0, (0, 0, 0.06), None)], by="water")
+    xs = (0.6, 5.0, 9.4); y = 9.0
+    r1, _ = stilt_house("first house", xs[0], y, z0=1.45, w=3.4, d=2.8, seed=3, wall="#9FB7C4", pivot=(0.0, 0.5))
+    r2, _ = stilt_house("second house", xs[1], y, z0=1.45, w=3.4, d=2.8, seed=4, wall="#D8CDB4", pivot=(0.0, 0.5))
+    stilt_house("third house", xs[2], y, z0=1.45, w=3.4, d=2.8, seed=5, wall="#A9B89A")
+    ta0, ta1 = 0.18, 0.52
+    tb0, tb1 = 0.5, 0.84
+    tip(s, r1, ta0, ta1, ang=-80.0, drop=1.3)
+    tip(s, r2, tb0, tb1, ang=-80.0, drop=1.3)
+    breaker(s, "breaker one", 14.0, -0.25, 22.0, y + 1.4, 0.02, ta0, h0=0.5, h1=1.6, cross=xs[0])
+    breaker(s, "breaker two", 14.0, -0.25, 22.0, y + 1.4, 0.32, tb0, h0=0.5, h1=1.7, cross=xs[1])
+    for k, (x, t) in enumerate(((xs[0], ta0), (xs[1], tb0))):
+        burst(s, (x, y + 1.2, 0.3), t, w=3.4, h=2.8)
+    for k, (x, t) in enumerate(((xs[0], ta1), (xs[1], tb1))):
+        burst(s, (x, y + 2.6, 0.2), t - 0.02, w=4.2, h=3.4)
+        drops(s, (x, y + 2.6, 0.3), t - 0.02, n=70, speed=5.0, spread=2.0, up=3.2, ground_z=-0.2, seed=3 + k)
+    s.shake(ta1 - 0.02, amp=0.03, dur=0.5); s.shake(tb1 - 0.02, amp=0.035, dur=0.6)
+    # his rope: tied to the second house's deck rail, its end in his right hand; he leans back on it to hold the house
+    knot = _E("rope knot", loc=(xs[1] - 1.2, y - 1.4 - 1.08, 1.45 + 0.5))
+    knot.parent = r2; knot.matrix_parent_inverse = r2.matrix_basis.inverted()
     grip = _E("rope end")
     s.act([(0.02, "turn", -8, 1.0)])                     # he turns to haul on the rope first; his hands are placed on the turned body
     a00 = s.hand_point("R", (0.45, 0.7, 0.05), 0.0)
     ay = s.hand_point("R", (0.45, 0.85, 0.2), 0.3); a0 = s.hand_point("R", (0.45, 0.7, 0.05), 0.3); a1 = s.hand_point("R", (0.15, 0.8, -0.05), 0.3)
-    s.handle(grip, [(0.0, a00), (0.28, a0), (0.33, a1), (0.37, a0), (t0, a1), (t0 + 0.1, ay), (1.0, ay)],
+    s.handle(grip, [(0.0, a00), (0.28, a0), (0.33, a1), (0.38, a0), (tb0, a1), (tb0 + 0.1, ay), (1.0, ay)],
              side="R", back=None, both=False, under=0.0, lead=0.3)
-    s.tether("rope", grip, knot, r=0.016, sag=0.2, n=14, m=_mat("rope hemp", "#C9B48A", rough=0.9))
-    head = Vector(knot.matrix_world.translation)
-    s.act([(0.02, "look", head, 0.8), (0.04, "face", "determined"), (0.26, "face", "worried", 0.6), (t0 + 0.02, "look", root, 0.8), (t0 + 0.04, "face", "alarmed"),
-           (0.84, "look", "lens", 0.9), (0.88, "face", "wry")])
-    s.touch = ("rope:beach house", "rope:rodanthe beach", "rope:atlantic", "rope:breaker", "beach house piling:rodanthe beach", "beach house piling:atlantic", "row house:rodanthe beach", "row house:atlantic",
-               "row house piling:row house piling", "beach house piling:beach house piling", "beach house house:beach house deck", "beach house deck:beach house piling",
-               "beach house floor beam:beach house piling", "beach house rail post:beach house deck", "beach house deck rail:beach house rail post", "beach house house:beach house piling",
-               "beach house house:beach house floor beam", "row house house:row house deck", "row house deck:row house piling", "row house floor beam:row house piling",
-               "row house rail post:row house deck", "row house deck rail:row house rail post", "row house house:row house piling", "row house house:row house floor beam",
-               "breaker:atlantic", "breaker:beach house", "breaker:rodanthe beach", "breaker:row house", "breaker:breaker", "beach house:atlantic", "beach house:rodanthe beach",
-               "sea spray:atlantic", "sea spray:beach house", "sea spray:rodanthe beach", "sea spray:sea spray", "dust:beach house", "dust:atlantic", "dunes:rodanthe beach",
-               "beach house:breaker", "beach house:sea spray", "beach house:dust", "atlantic:rodanthe beach")
-    s.happens("he hauls on a rope tied to a beach house on stilts to hold it; a big wave smashes its pilings and the whole house leans out and topples into the surf, dragging his rope after it",
-              [root, grip], 0.02, t1, moves=[root, grip])
-    s.push(0.08, 0.95, Vector((hx * 0.6, hy * 0.7, 1.4)), k=0.06)
+    s.tether("rope", grip, knot, r=0.026, sag=0.18, n=18, m=_mat("rope orange", "#E0701E", rough=0.8))
+    s.act([(0.02, "look", r1, 0.8), (0.04, "face", "worried"), (ta0 + 0.04, "face", "alarmed"), (0.4, "look", r2, 0.8), (0.42, "face", "determined"),
+           (tb0 + 0.04, "face", "alarmed"), (0.86, "look", "lens", 0.9), (0.9, "face", "sad")])
+    s.touch = house_touch("first house", "second house", "third house") + (
+               "rope:second house", "rope:rodanthe beach", "rope:atlantic", "rope:breaker", "first house piling:rodanthe beach", "first house piling:atlantic",
+               "second house piling:rodanthe beach", "second house piling:atlantic", "third house piling:rodanthe beach", "third house piling:atlantic",
+               "breaker:atlantic", "breaker:first house", "breaker:second house", "breaker:third house", "breaker:rodanthe beach", "breaker:breaker",
+               "first house:atlantic", "second house:atlantic", "third house:atlantic", "first house:rodanthe beach", "second house:rodanthe beach", "third house:rodanthe beach",
+               "sea spray:atlantic", "sea spray:first house", "sea spray:second house", "sea spray:rodanthe beach", "sea spray:sea spray", "dust:first house", "dust:second house",
+               "dust:atlantic", "dunes:rodanthe beach", "first house:breaker", "second house:breaker", "first house:sea spray", "second house:sea spray", "first house:dust",
+               "second house:dust", "atlantic:rodanthe beach", "first house:second house")
+    s.happens("a wave smashes the first of three stilt houses standing in the surf and it leans and falls into the sea in a splash; then the second goes too, dragging the orange rope he hauls on to hold it",
+              [r1, r2, grip], ta0, tb1, moves=[r1, r2, grip])
+    s.push(0.06, 0.95, Vector((xs[1] * 0.4, y * 0.5, 1.0)), k=0.06)
     return s.done()
 
 
 def shot2():
-    """FEELING: dread (the cold open). TECHNIQUE: WIDE (about 0.15), a crane up. Blocking: the Rodanthe beach row
-    receding down the shore at frame right, the sea beyond; gaps in the row where only snapped pilings stand in the
-    surf; Data on the sand at frame left with a storm siren on a post at his hand. Performance: he cranks the siren as
-    a wave surges through the row; the next house leans and falls into the surf, the gull on its roof flapping off."""
+    """FEELING: dread (the cold open). TECHNIQUE: CLOSE (about 0.43), a rack to the row. Blocking: Data close at frame
+    left beside a big dark tally board on a post, 'FALLEN SINCE 2020' over a big white number; behind him the Rodanthe
+    row of stilt houses runs down the shore into the surf. Performance: he slaps the board and the number turns from 8
+    to 9, and a house in the row behind him topples into the surf; again, 10, and again, 11."""
     s = D.Shot(globals(), "outer_banks_beach_row")
     s.sky("overcast", sun_az=60, strength=0.85)
-    s.hero(u=0.3, height=0.15, face_v=0.32, cam_h=1.4, yaw=15)
+    s.hero(u=0.3, height=0.43, face_v=0.45, cam_h=0.6, yaw=-25)
     zf = lambda x, y: (0.02 * math.sin(x * 0.7)) - 0.12 * max(0.0, x - 3.2)
     s.ground("sand", area=(-30, 60, -10, 90), zfn=zf, relief=0.02, tint="#D9C8A6", name="rodanthe beach")
     w = sea((3.0, 120, -40, 140), -0.22, wave=1.3)
     s.move(w, [(0.0, (0, 0, 0), None), (0.3, (0, 0, 0.12), None), (0.5, (0, 0, 0.03), None), (1.0, (0, 0, 0.1), None)], by="water")
     s.ground("sand", area=(-80, -6, -20, 120), zfn=lambda x, y: max(0.0, 1.6 * FX.fbm(x * 0.1, y * 0.1, 7) + 0.5) * min(1.0, (-6 - x) / 5.0), step=0.7, relief=0.0, tint="#E6D6B4", name="dunes")
-    rnd = random.Random(21); houses = []; fall = None
-    ys = [6.0, 11.0, 16.0, 21.0, 26.0, 31.0, 36.0, 41.0, 46.0, 51.0, 56.0]
-    gone = {1, 3, 4, 7}
-    for k, y in enumerate(ys):
-        x = 4.0 + 0.15 * (k % 3)
-        if k in gone:                                         # only snapped pilings left in the surf
-            tm = timber()
-            for i in range(4):
-                for j in range(2):
-                    hgt = rnd.uniform(0.3, 1.1)
-                    o = K.cyl(f"snapped piling", (x - 1.4 + i * 0.95, y - 1.0 + j * 2.0, -0.6 + hgt / 2), 0.1, 0.6 + hgt, tm, v=12)
-                    o.rotation_euler = (rnd.uniform(-0.2, 0.2), rnd.uniform(-0.25, 0.25), 0)
-            continue
-        r, _ = stilt_house(f"row house {k}", x, y, z0=1.5, w=3.4, d=3.0, seed=30 + k, pivot=(0.5, 0.0))
-        houses.append(r)
-        if k == 2: fall = r
-    t0, t1 = 0.34, 0.72
-    tip(s, fall, t0, t1, ang=-80.0, drop=1.3, axis=1)
-    breaker(s, "breaker one", 30.0, -0.22, 26.0, 5.6, 0.1, t0, h0=0.5, h1=1.6, axis="x", cross=20.0)
-    burst(s, (5.5, 16.0, 0.3), t0, w=3.6, h=3.0)
-    drops(s, (6.0, 16.0, 0.6), t1 - 0.02, n=70, speed=5.0, spread=2.0, up=3.2, ground_z=-0.2, seed=5)
-    gull = s.real(GULL, at=(4.0, 16.0, 1.5 + 2.6 + 0.9), yaw=-60, height=0.42, name="roof gull")
-    gp = Vector(gull.location)
-    s.move(gull, [(0.0, tuple(gp), (0, 0, -60)), (t0 + 0.02, tuple(gp), (0, 0, -60)), (t0 + 0.12, tuple(gp + Vector((-1.5, -1.0, 1.4))), (0, -20, -90)),
-                  (t0 + 0.3, tuple(gp + Vector((-5.0, -2.0, 3.5))), (0, -15, -110)), (1.0, tuple(gp + Vector((-16.0, -4.0, 7.0))), (0, -10, -120))], ease=False, by="self")
-    s.shake(t1 - 0.02, amp=0.025, dur=0.5)
-    # the storm siren on its post, its crank at his right hand; he winds it round
-    hub = s.hand_point("R", (0.55, 0.85, 0.0), 0.0) + Vector((0.0, 0.0, 0.0))
-    post = K.cyl("siren post", (hub.x + 0.12, hub.y + 0.05, hub.z / 2), 0.03, hub.z + 0.25, _mat("siren steel", "#6E7478", rough=0.4, metal=0.8), v=12)
-    sr = _E("storm siren", loc=(hub.x + 0.12, hub.y + 0.05, hub.z + 0.32))
-    K.cyl("storm siren horn", (hub.x + 0.12, hub.y + 0.05, hub.z + 0.32), 0.09, 0.2, _mat("siren red", "#B8322A", rough=0.4), rot=(0, RAD(90), 0), v=24, parent=sr)
-    K.cyl("storm siren bell", (hub.x + 0.25, hub.y + 0.05, hub.z + 0.32), 0.13, 0.08, _mat("siren steel", "#6E7478", rough=0.4, metal=0.8), rot=(0, RAD(90), 0), v=24, parent=sr)
-    K.cyl("storm siren mouth", (hub.x + 0.29, hub.y + 0.05, hub.z + 0.32), 0.1, 0.01, _mat("siren mouth", "#151517", rough=0.6), rot=(0, RAD(90), 0), v=24, parent=sr)
-    crank = _E("siren crank")
-    K.cyl("siren crank knob", (0, 0, 0), 0.018, 0.05, _mat("crank black", "#1E1E20", rough=0.4), v=10, parent=crank)
-    keys = []; n = 16
-    for k in range(n + 1):
-        t = 0.06 + 0.56 * k / n; a = 2 * math.pi * 2.0 * k / n
-        keys.append((t, Vector((hub.x, hub.y + 0.07 * math.cos(a), hub.z + 0.07 * math.sin(a)))))
-    s.handle(crank, [(0.0, keys[0][1])] + keys, side="R", back=0.5, both=False, under=0.0, lead=0.3)
-    s.act([(0.02, "look", fall, 0.9), (0.04, "face", "worried"), (t0 + 0.04, "face", "alarmed"), (0.7, "turn", 45, 0.9), (0.8, "look", "lens", 1.0), (0.86, "face", "sad")])
-    s.touch = ("snapped piling:rodanthe beach", "snapped piling:atlantic", "row house piling:rodanthe beach", "row house piling:atlantic", "row house:rodanthe beach", "row house:atlantic",
-               "row house house:row house deck", "row house deck:row house piling", "row house floor beam:row house piling", "row house rail post:row house deck",
-               "row house deck rail:row house rail post", "row house house:row house piling", "row house house:row house floor beam", "row house piling:row house piling",
-               "breaker:atlantic", "breaker:row house", "breaker:rodanthe beach", "breaker:snapped piling", "breaker:breaker", "sea spray:atlantic", "sea spray:row house",
-               "sea spray:rodanthe beach", "sea spray:sea spray", "dust:row house", "dust:atlantic", "dunes:rodanthe beach", "atlantic:rodanthe beach", "row house:breaker",
-               "siren post:rodanthe beach", "storm siren horn:storm siren bell", "storm siren horn:siren post", "storm siren bell:siren post", "row house:snapped piling",
-               "roof gull:row house", "snapped piling:snapped piling", "row house:sea spray", "row house:dust")
-    s.happens("he cranks a storm siren on the beach as a wave surges through a row of stilt houses with gaps of snapped pilings; the next house leans out and topples into the surf and the gull on its roof flaps away",
-              [fall, gull, crank], 0.06, t1 + 0.05, moves=[fall, crank])
-    s.crane(0.06, 1.0, 0.15, look=Vector((2.5, 10.0, 0.2)))
+    ys = [4.0, 8.5, 13.0, 17.5, 22.0, 26.5, 31.0]
+    falls = []; hs = []
+    for k, yy in enumerate(ys):
+        r, _ = stilt_house(f"row house {k}", 4.2 + 0.15 * (k % 2), yy, z0=1.5, w=3.4, d=3.0, seed=30 + k, pivot=(0.5, 0.0))
+        hs.append(r)
+        if k in (0, 1, 2): falls.append(r)
+    slaps = (0.25, 0.52, 0.79)
+    for k, (r, t) in enumerate(zip(falls, slaps)):
+        tip(s, r, t + 0.02, t + 0.13, ang=-80.0, drop=1.3, axis=1)
+        p = Vector(r.location)
+        burst(s, (p.x + 1.4, p.y, 0.3), t + 0.12, w=3.6, h=3.0)
+        drops(s, (p.x + 1.6, p.y, 0.4), t + 0.12, n=50, speed=4.5, spread=1.8, up=3.0, ground_z=-0.2, seed=5 + k)
+    # the tally board on its post at his right hand: a dark board, FALLEN SINCE 2020, and the big number
+    s.act([(0.02, "turn", 60, 1.0)])                      # he turns to the board at his right first; his hand is placed on the turned body
+    pp = s.hand_point("R", (0.7, 0.45, -0.05), 0.2)
+    bx, by = pp.x + 0.22, pp.y + 0.06
+    yaw = 0.0
+    tally = _E("tally")
+    dark = _mat("tally board", "#1F2A2E", rough=0.7); ink = _mat("tally ink", "#F4F1E8", rough=0.5)
+    K.cyl("tally post", (0, 0.06, 0.5), 0.035, 1.0, timber(), v=10, parent=tally)
+    K.box("tally board", (0, 0, pp.z + 0.22), (0.52, 0.04, 0.6), dark, bev=0.01, parent=tally)
+    K.text("tally head", "FALLEN", (0, -0.025, pp.z + 0.45), 0.08, (RAD(90), 0, 0), ink, extrude=0.003, parent=tally)
+    K.text("tally head 2", "SINCE 2020", (0, -0.025, pp.z + 0.37), 0.06, (RAD(90), 0, 0), ink, extrude=0.003, parent=tally)
+    plate = K.box("tally plate", (0, -0.025, pp.z + 0.13), (0.34, 0.02, 0.26), _mat("tally plate", "#2E3B40", rough=0.6), bev=0.006, parent=tally)
+    nums = []
+    for k, n in enumerate(("8", "9", "10", "11")):
+        o = K.text(f"tally number {n}", n, (0, -0.037, pp.z + 0.13), 0.2, (RAD(90), 0, 0), ink, extrude=0.004, parent=tally); nums.append(o)
+    tally.location = (bx, by, 0.0); tally.rotation_euler = (0, 0, yaw)
+    for k, o in enumerate(nums):
+        if k > 0: s.appear(o, slaps[k - 1] + 0.01, show=True)
+        if k < 3: s.appear(o, slaps[k] + 0.01, show=False)
+    bpy.context.view_layer.update()
+    s.press(plate, list(slaps), side="R", depth=0.01, lift=0.12, dur=0.06, back=0.6, lead=0.4)
+    s.act([(0.04, "look", plate, 0.8), (0.06, "face", "sad"), (slaps[0] + 0.03, "look", falls[0], 0.7), (0.42, "look", plate, 0.6), (slaps[1] + 0.03, "look", falls[1], 0.7),
+           (0.68, "look", plate, 0.6), (slaps[2] + 0.03, "look", falls[2], 0.7), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    s.touch = house_touch("row house") + ("row house piling:rodanthe beach", "row house piling:atlantic", "row house:rodanthe beach", "row house:atlantic", "sea spray:atlantic",
+               "sea spray:row house", "sea spray:rodanthe beach", "sea spray:sea spray", "dust:row house", "dust:atlantic", "dunes:rodanthe beach", "atlantic:rodanthe beach",
+               "row house:sea spray", "row house:dust", "tally post:rodanthe beach", "tally board:tally post", "tally head:tally board", "tally head 2:tally board",
+               "tally plate:tally board", "tally number:tally plate", "tally number:tally board", "row house piling:row house piling")
+    s.happens("he slaps the tally board on the beach, FALLEN SINCE 2020, and its number turns from 8 to 9 to 10 to 11 as one stilt house after another in the row behind him topples into the surf",
+              falls + nums, slaps[0], slaps[2] + 0.15, moves=falls)
+    s.rack(0.3, 0.7, Vector(falls[1].location) + Vector((0, 0, 2.0)))
     return s.done()
 
 
 def shot3():
-    """FEELING: wonder (then). TECHNIQUE: MEDIUM-WIDE (about 0.22), a dolly along. Blocking: a bright summer build day on
-    wide dry sand, a new beach house up on its pilings behind him, the sea a thin line far off; a beach chair and an
-    umbrella. Performance: he drives the last piling with a big mallet, three swings, and it sinks into the sand with
-    each blow; he looks out at the far-off water, pleased."""
+    """FEELING: wonder (then). TECHNIQUE: WIDE (about 0.15), a crane up. Blocking: a warm build day on wide dry sand,
+    a new house going up behind him, stud walls on tall pilings; the sea small and far off up the frame, a line of
+    flagged survey stakes running out across the sand toward it. Performance: he drives the last piling with a big
+    mallet, three blows, and it drops a notch into the sand with each one; he looks out at the far-off water, pleased."""
     s = D.Shot(globals(), "dune_build_day_dry_sand")
-    s.sky("day", sun_az=-120, strength=1.1)
-    s.hero(u=0.36, height=0.22, face_v=0.38, cam_h=0.9, yaw=12)
-    zf = beach(shore=34.0, slope=0.08)
-    s.ground("sand", area=(-60, 60, -12, 90), zfn=zf, relief=0.02, tint="#E8DABA", name="dry sand")
+    s.sky("afternoon", sun_az=-120, strength=1.0)
+    s.hero(u=0.42, height=0.15, face_v=0.3, cam_h=1.2, yaw=12)
+    zf = beach(shore=40.0, slope=0.08)
+    s.ground("sand", area=(-60, 60, -12, 110), zfn=zf, relief=0.02, tint="#E8DABA", name="dry sand")
     dunes(s, y0=-10.0, seed=4)
-    sea((-120, 120, 33.0, 200), -0.3, wave=0.7, name="far sea")
-    root, _ = stilt_house("new house", -1.2, 5.0, z0=1.5, w=3.6, d=3.0, seed=7, wall="#D8CDB4")
-    stilt_house("neighbour house", 6.5, 7.0, z0=1.5, w=3.4, d=3.0, seed=8, wall="#A9B89A")
-    um = _E("beach umbrella", loc=(2.4, 3.0, 0.0))
-    K.cyl("umbrella pole", (2.4, 3.0, 0.8), 0.015, 1.7, _mat("pole white", "#EDEDE8", rough=0.4), v=8, parent=um)
-    K.cyl("umbrella canopy", (2.4, 3.0, 1.62), 0.75, 0.06, _mat("canopy stripe", "#D8543E", rough=0.6), v=24, parent=um)
-    # the last piling, low at his right hand, and his mallet
+    sea((-120, 120, 39.0, 220), -0.3, wave=0.7, name="far sea")
+    frame_house("new house", -0.6, 6.0, z0=1.7, w=3.6, d=3.0, seed=7)
+    stilt_house("neighbour house", 6.5, 8.0, z0=1.5, w=3.4, d=3.0, seed=8, wall="#A9B89A")
+    flag = _mat("survey flag", "#F26B1D", rough=0.6); stk = _mat("survey stake", "#C8B28A", rough=0.8)
+    for k in range(9):                                     # flagged stakes paced out across the dry sand toward the far sea
+        yy = 9.0 + k * 3.6; xx = 1.6 + 0.08 * k
+        K.cyl("survey stake", (xx, yy, 0.25), 0.02, 0.5, stk, v=8)
+        K.box("survey flag", (xx + 0.07, yy, 0.45), (0.13, 0.005, 0.08), flag, bev=0.0)
     s.act([(0.02, "turn", 38, 1.0)])                      # he turns to the piling first; his hands are placed on the turned body
     TA = 0.22
     top0 = s.hand_point("R", (0.5, 1.0, -0.45), TA); fw = s.hand_point("R", (0.5, 1.4, -0.45), TA) - top0; fw.z = 0; fw.normalize()
-    hp = top0 + fw * 0.26; px, py = hp.x, hp.y
+    hp = top0 + fw * 0.3; px, py = hp.x, hp.y
     pz = top0.z + 0.04
-    pile = K.cyl("last piling", (px, py, (pz - 0.9) / 2), 0.11, pz + 0.9, timber(), v=14)
-    steps = [(0.0, 0.0), (0.33, 0.0), (0.35, -0.035), (0.51, -0.035), (0.53, -0.07), (0.69, -0.07), (0.71, -0.1), (1.0, -0.1)]
+    pile = K.cyl("last piling", (px, py, (pz - 0.9) / 2), 0.13, pz + 0.9, timber(), v=14)
+    sink = 0.07
+    steps = [(0.0, 0.0), (0.3, 0.0), (0.32, -sink), (0.58, -sink), (0.6, -2 * sink), (0.84, -2 * sink), (0.86, -3 * sink), (1.0, -3 * sink)]
     s.move(pile, [(t, (px, py, (pz - 0.9) / 2 + dz), None) for t, dz in steps], by="hand")
     mal = _E("mallet")
-    K.cyl("mallet handle", (0, 0, 0.12), 0.012, 0.3, _mat("mallet wood", "#8A5E36", rough=0.6), v=10, parent=mal)
-    K.cyl("mallet head", (0, 0, 0.28), 0.05, 0.16, _mat("mallet rubber", "#2A2A2C", rough=0.7), rot=(0, RAD(90), 0), v=16, parent=mal)
+    K.cyl("mallet handle", (0, 0, 0.14), 0.014, 0.34, _mat("mallet wood", "#8A5E36", rough=0.6), v=10, parent=mal)
+    K.cyl("mallet head", (0, 0, 0.33), 0.075, 0.24, _mat("mallet rubber", "#2A2A2C", rough=0.7), rot=(0, RAD(90), 0), v=16, parent=mal)
     rest0 = s.hand_point("R", (0.4, 0.9, -0.45), 0.0)
     rest = s.hand_point("R", (0.4, 0.9, -0.45), TA); up = s.hand_point("R", (0.35, 1.05, -0.3), TA)
     hit = lambda dz: top0 + Vector((0, 0, dz))
-    s.handle(mal, [(0.0, rest0), (TA, rest), (0.27, up), (0.34, hit(0.0)), (0.42, up), (0.52, hit(-0.035)), (0.6, up), (0.7, hit(-0.07)), (0.8, rest), (1.0, rest)],
+    s.handle(mal, [(0.0, rest0), (TA, rest), (0.25, up), (0.31, hit(0.0)), (0.42, up), (0.59, hit(-sink)), (0.7, up), (0.85, hit(-2 * sink)), (0.93, rest), (1.0, rest)],
              side="R", back=None, both=False, under=0.0, lead=0.4)
     yaw_t = math.atan2(fw.y, fw.x)
     mal.rotation_mode = 'XYZ'
-    for t, a in ((0.0, 20), (TA, 20), (0.27, 15), (0.34, 70), (0.42, 15), (0.52, 70), (0.6, 15), (0.7, 70), (0.8, 20), (1.0, 20)):
+    for t, a in ((0.0, 20), (TA, 20), (0.25, 15), (0.31, 70), (0.42, 15), (0.59, 70), (0.7, 15), (0.85, 70), (0.93, 20), (1.0, 20)):
         mal.rotation_euler = (0, RAD(a), yaw_t); mal.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
-    for k, t in enumerate((0.34, 0.52, 0.7)):
-        s.debris(Vector((px, py, 0.02)), 18, t, _mat("sand grains", "#D9C8A6", rough=0.9), speed=0.9, size=(0.01, 0.025), seed=40 + k, spread=1.0, up=0.6, ground_z=0.0)
-    s.act([(0.02, "look", pile, 0.8), (0.04, "face", "determined"), (0.78, "look", Vector((0.0, 34.0, 0.0)), 1.0), (0.8, "happy", None, 1.0), (0.92, "look", "lens", 0.8)])
-    s.touch = ("last piling:dry sand", "new house:dry sand", "neighbour house:dry sand", "new house piling:new house piling", "neighbour house piling:neighbour house piling",
-               "new house house:new house deck", "new house deck:new house piling", "new house floor beam:new house piling", "new house rail post:new house deck",
-               "new house deck rail:new house rail post", "new house house:new house piling", "new house house:new house floor beam",
-               "neighbour house house:neighbour house deck", "neighbour house deck:neighbour house piling", "neighbour house floor beam:neighbour house piling",
-               "neighbour house rail post:neighbour house deck", "neighbour house deck rail:neighbour house rail post", "neighbour house house:neighbour house piling",
-               "neighbour house house:neighbour house floor beam", "umbrella pole:dry sand", "umbrella canopy:umbrella pole", "dunes:dry sand", "far sea:dry sand",
+    for k, t in enumerate((0.31, 0.59, 0.85)):
+        s.debris(Vector((px, py, 0.02)), 22, t, _mat("sand grains", "#D9C8A6", rough=0.9), speed=1.0, size=(0.01, 0.025), seed=40 + k, spread=1.0, up=0.7, ground_z=0.0)
+    s.act([(0.02, "look", pile, 0.8), (0.04, "face", "determined"), (0.9, "look", Vector((1.6, 40.0, 0.0)), 0.6), (0.9, "face", "pleased", 1.0)])
+    s.touch = house_touch("neighbour house") + ("last piling:dry sand", "new house:dry sand", "neighbour house:dry sand", "neighbour house piling:neighbour house piling",
+               "new house piling:new house piling", "new house floor:new house piling", "new house stud:new house floor", "new house stud:new house stud",
+               "new house top plate:new house stud", "new house top plate:new house top plate", "new house piling:dry sand", "neighbour house piling:dry sand",
+               "survey stake:dry sand", "survey flag:survey stake", "dunes:dry sand", "far sea:dry sand",
                "sand grains:dry sand", "sand grains:last piling", "sand grains:sand grains", "mallet head:last piling", "mallet head:mallet handle")
-    s.happens("on a sunny build day, on wide dry sand with the sea far off, he drives the last piling of a new beach house with a mallet, three blows, and it sinks into the sand with each one",
-              [pile, mal], 0.1, 0.72, moves=[pile, mal])
-    s.dolly(0.05, 1.0, 1.2) if hasattr(s, "dolly") else s.push(0.05, 1.0, Vector((0.0, 2.0, 0.8)), k=0.15)
+    s.happens("on a warm build day, on wide dry sand with the sea far off past a line of survey stakes, he drives the last piling of a new beach house with a big mallet, three blows, and it drops into the sand with each one",
+              [pile, mal], 0.1, 0.88, moves=[pile, mal])
+    s.orbit(0.0, 1.0, 12)
     return s.done()
 
 
 def shot4():
-    """FEELING: mystery (now). TECHNIQUE: CLOSE (about 0.45), a rack from him to the old stake. Blocking: Data on the
-    narrow wet beach today, the water's edge right at his feet; far behind him, up the beach, the weathered stake that
-    marked the dune line twenty years ago. Performance: he pulls the tape out from the old stake: the tape runs back up
-    the beach to it; the sea washes in over the sand at his feet and a lip of sand slumps away into it; he looks back
-    up the tape at how far the stake is, then to us."""
+    """FEELING: mystery (now). TECHNIQUE: MEDIUM (about 0.28), high, a push down. Blocking: a high three-quarter look
+    down the beach today: a yellow SHORELINE 2005 sign far out on the sand, a yellow SHORELINE 2025 sign near the lens,
+    Data between them with a tape run back to the 2005 sign. Performance: the sea slides in over the sand toward us,
+    past the 2005 sign, and he backs away ahead of it dragging the tape, until the water stops at the 2025 sign; the
+    tape lies along the 200 feet, and a 200 FT tag on it."""
     s = D.Shot(globals(), "barrier_island_cutaway")
     s.sky("overcast", sun_az=120, strength=0.95)
-    s.hero(u=0.66, height=0.43, face_v=0.55, cam_h=0.7, yaw=-20)
-    zf = lambda x, y: 0.02 * math.sin(x * 0.9) - 0.25 * max(0.0, x - 0.3)
-    s.ground("sand", area=(-60, 40, -10, 60), zfn=zf, relief=0.02, tint="#CDB994", name="wet beach")
-    w = sea((0.4, 120, -40, 120), -0.12, wave=1.0)
-    s.move(w, [(0.0, (0, 0, 0), None), (0.3, (0.0, 0, 0.05), None), (0.55, (-0.45, 0, 0.1), None), (1.0, (-0.55, 0, 0.12), None)], by="water")
-    breaker(s, "swash", 20.0, -0.12, 8.0, 0.9, 0.3, 0.55, h0=0.15, h1=0.35, axis="x", cross=4.0)
-    rnd = random.Random(5); lips = []
-    for k in range(6):                                    # a lip of sand at the water's edge slumps away into the swash
-        b = FX.block(f"sand lip {k}", (0.55, 0.0 + k * 0.45, -0.06), 0.16, FX.ph_mat("sand_01", scale=2.0, tint="#BFA987", name="lip sand", bump=1.0) if FX.have("sand_01") else _mat("wet sand", "#BFA987", rough=0.9), rnd, squash=0.35)
-        p0 = Vector(b.location)
-        s.move(b, [(0.0, tuple(p0), (0, 0, 0)), (0.5 + 0.03 * k, tuple(p0), (0, 0, 0)), (0.62 + 0.03 * k, tuple(p0 + Vector((0.4, 0.1, -0.25))), (0, 40, 10)),
-                   (1.0, tuple(p0 + Vector((0.5, 0.1, -0.3))), (0, 45, 10))], by="water"); lips.append(b)
-    stake = Vector((-1.9, 5.0, 0.0))                     # the old dune-line stake, far up the beach behind him
-    K.cyl("old dune stake", (stake.x, stake.y, 0.75), 0.05, 1.6, timber(), v=12)
-    K.board("stake sign", ["DUNE LINE", "2005"], (stake.x, stake.y - 0.06, 1.45), 0.0, w=1.0, h=0.5, col="#F2EBDD", ink="#3A2E22")
+    s.hero(u=0.6, height=0.28, face_v=0.5, cam_h=1.5, yaw=-10)
+    zf = lambda x, y: 0.015 * math.sin(x * 0.9) - 0.04 * max(0.0, y + 0.5)
+    s.ground("sand", area=(-60, 60, -12, 80), zfn=zf, relief=0.02, tint="#CDB994", name="wet beach")
+    w = sea((-80, 80, -2.0, 120), -0.34, wave=1.0)
+    s.move(w, [(0.0, (0, 0, 0), None), (0.12, (0, 0, 0.02), None), (0.8, (0, 0, 0.278), None), (1.0, (0, 0, 0.284), None)], by="water")
+    yel = "#F2C230"
+    old = Vector((-0.4, 5.5, 0.0)); now = Vector((-0.5, 0.6, 0.0))
+    for nm, p, yrs in (("sign 2005", old, "2005"), ("sign 2025", now, "2025")):
+        big = nm == "sign 2005"; bw, bh, bz = (1.5, 0.8, 1.5) if big else (0.6, 0.34, 0.62)
+        b = K.board(nm, ["SHORELINE", yrs], (p.x, p.y, bz), 0.0, w=bw, h=bh, col=yel, ink="#141414")
+        K.cyl(nm + " post", (p.x, p.y + 0.05, (bz - 0.2) / 2), 0.035 if not big else 0.06, bz + 0.2, timber(), v=10)
     for k in range(5):
-        stilt_house(f"far house {k}", -12.0 + 5.2 * k, 30.0 + 1.5 * k, z0=1.5, w=3.4, d=3.0, seed=50 + k)
+        stilt_house(f"far house {k}", -14.0 + 6.0 * k, 22.0 + 1.0 * k, z0=1.5, w=3.4, d=3.0, seed=50 + k)
     tape = s.real(TAPE, at=(0, 0, 0), height=0.07, name="tape measure")
-    s.act([(0.02, "turn", 6, 1.0)])                       # he turns up the beach to the stake first; his hand is placed on the turned body
-    hold0 = s.hand_point("L", (0.6, 0.6, -0.05), 0.0); hold = s.hand_point("L", (0.6, 0.6, -0.05), 0.25)
-    s.handle(tape, [(0.0, hold0), (0.25, hold), (1.0, hold)], side="L", back=None, both=False, lead=0.3)
-    s.tether("tape line", tape, stake + Vector((0.0, 0.0, 0.3)), r=0.006, sag=0.02, n=10, m=_mat("tape yellow", "#E8C21E", rough=0.4))
-    s.act([(0.02, "look", Vector(stake) + Vector((0, 0, 0.6)), 0.9), (0.04, "face", "surprised"), (0.42, "look", lips[2], 0.8), (0.46, "face", "worried"),
-           (0.78, "look", "lens", 1.0), (0.82, "face", "wry")])
-    s.touch = ("sand lip:wet beach", "sand lip:atlantic", "sand lip:sand lip", "sand lip:swash", "swash:atlantic", "swash:wet beach", "atlantic:wet beach",
-               "old dune stake:wet beach", "stake sign:old dune stake", "tape line:wet beach", "far house:wet beach", "far house piling:far house piling",
-               "far house house:far house deck", "far house deck:far house piling", "far house floor beam:far house piling", "far house rail post:far house deck",
-               "far house deck rail:far house rail post", "far house house:far house piling", "far house house:far house floor beam", "tape line:old dune stake",
-               "tape line:stake sign", "tape line:tape measure", "atlantic:far house", "swash:far house", "sand lip:far house")
-    s.happens("on today's narrow beach he holds a tape run out from the old 2005 dune-line stake far up the beach to the water's edge at his feet; the sea washes in and the lip of sand at his feet slumps away into it",
-              lips + [w], 0.3, 0.9, moves=lips)
-    s.rack(0.4, 0.75, Vector(stake) + Vector((0, 0, 0.7)))
+    s.act([(0.02, "turn", 10, 1.0)])   # he faces the sea, and backs off a step as it comes in
+    hs = [(0.0, s.hand_point("L", (0.6, 0.6, -0.05), 0.0))] + [(t, s.hand_point("L", (0.55, 0.65, -0.1), t)) for t in (0.2, 0.4, 0.6, 0.7, 0.8, 0.9, 1.0)]
+    s.handle(tape, hs, side="L", back=None, both=False, lead=0.3)
+    s.tether("tape line", tape, old + Vector((0.0, 0.0, 0.25)), r=0.008, sag=0.0, n=12, m=_mat("tape yellow", "#E8C21E", rough=0.4))
+    tag = K.board("200 ft tag", ["200 FT"], (now.x, now.y - 0.03, 0.3), 0.0, w=0.5, h=0.2, col="#F7F4EA", ink="#141414")
+    s.appear(tag, 0.82)
+    for k in range(4):
+        s.dust(Vector((-2.5 + 1.6 * k, 4.0 - 1.2 * k, 0.05)), 0.2 + 0.18 * k, w=1.4, h=0.3, dur=1.2, col=(0.82, 0.75, 0.6), dens=1.0, seed=k)
+    s.act([(0.02, "look", old + Vector((0, 0, 0.8)), 0.9), (0.04, "face", "surprised"), (0.4, "look", w, 0.8), (0.42, "face", "alarmed"),
+           (0.86, "look", "lens", 1.0), (0.88, "face", "wry")])
+    s.touch = house_touch("far house") + ("sign 2005 post:wet beach", "sign 2025 post:wet beach", "sign 2005 board:sign 2005 post", "sign 2025 board:sign 2025 post",
+               "sign 2005 post:atlantic", "sign 2005 board:atlantic", "tape line:wet beach", "tape line:atlantic", "tape line:sign 2005 post", "tape line:tape measure",
+               "far house:wet beach", "far house:atlantic", "atlantic:wet beach", "200 ft tag:wet beach", "200 ft tag:tape line", "200 ft tag:atlantic",
+               "200 ft tag board:wet beach", "dust:wet beach")
+    s.happens("on the beach today the sea slides in over the sand past the yellow SHORELINE 2005 sign to the SHORELINE 2025 sign near us while he backs away ahead of it, dragging the tape run out from the 2005 sign; a 200 FT tag lands on the tape",
+              [w, tape], 0.14, 0.86, moves=[w, tape])
+    s.orbit(0.0, 1.0, -14)
     return s.done()
 
 
 def shot5():
-    """FEELING: epic (the storm). TECHNIQUE: MEDIUM (about 0.28), a slow orbit. Blocking: grey storm light under the
-    next house in line, its seaward pilings already in the surf; a short wall of sandbags at his side, at hand height on
-    a pallet. Performance: he lifts a sandbag off the stack and sets it on the wall; a swell surges in under the house,
-    knocks the top bags off the wall and washes round the pilings, and the FOR SALE sign on the deck rail is knocked off
-    and floats away; he looks to us."""
+    """FEELING: epic (the storm). TECHNIQUE: MEDIUM-WIDE (about 0.2), a slow orbit. Blocking: side on along the shore in
+    storm light: a toppled house in the surf at frame left, the next house in line whole at centre with the sea at its
+    stilts, a third house safe on dry sand at right; Data at the centre house's front stilts with a shovel; a yellow
+    FOR SALE sign in front. Performance: he shovels sand round the stilts; a big swell rolls in and smashes white over
+    them, rips the shovel from his hands and scours the sand away; the house leans and the FOR SALE sign sinks; he
+    turns to us and shrugs."""
     s = D.Shot(globals(), "storm_swell_next_house")
     s.sky("overcast", sun_az=-150, strength=0.7)
-    s.hero(u=0.36, height=0.28, face_v=0.4, cam_h=0.9, yaw=-15)
-    zf = beach(shore=0.9, slope=0.12)
+    s.hero(u=0.3, height=0.2, face_v=0.24, cam_h=1.0, yaw=-10)
+    zf = beach(shore=2.2, slope=0.12)
     s.ground("sand", area=(-40, 40, -10, 50), zfn=zf, relief=0.02, tint="#CDB994", name="storm beach")
-    w = sea((-80, 80, 0.6, 120), -0.15, wave=1.8)
-    s.move(w, [(0.0, (0, 0, 0), None), (0.3, (0, 0, 0.1), None), (0.5, (0, 0, 0.22), None), (0.7, (0, 0, 0.08), None), (1.0, (0, 0, 0.14), None)], by="water")
-    hx, hy = 1.4, 3.2
-    root, pil = stilt_house("next house", hx, hy, z0=1.5, w=3.4, d=3.0, seed=61, wall="#C9A98E")
-    for k, (x, y) in enumerate(((-6.5, 4.0), (8.0, 4.5))):
-        stilt_house(f"storm row {k}", x, y, z0=1.5, w=3.4, d=3.0, seed=70 + k)
-    sign = K.board("for sale sign", ["FOR SALE"], (hx - 0.45, hy - 1.9, 0.75), 0.0, w=0.62, h=0.3, col="#F2F0EA", ink="#B3261E")
-    K.cyl("for sale sign post", (hx - 0.45, hy - 1.86, 0.3), 0.025, 0.9, timber(), v=8, parent=sign)
+    w = sea((-80, 80, 2.0, 120), -0.2, wave=1.8)
+    s.move(w, [(0.0, (0, 0, 0), None), (0.3, (0, 0, 0.08), None), (0.6, (0, 0, 0.24), None), (0.8, (0, 0, 0.12), None), (1.0, (0, 0, 0.16), None)], by="water")
+    hx, hy = 1.6, 5.0
+    root, pil = stilt_house("next house", hx, hy, z0=1.5, w=3.4, d=3.0, seed=61, wall="#C9A98E", pivot=(0.0, 0.5))
+    gone, _ = stilt_house("fallen house", -5.2, 5.2, z0=1.45, w=3.4, d=2.8, seed=62, wall="#9FB7C4", pivot=(0.0, 0.5))
+    gone.location.z -= 1.3; gone.rotation_euler = (RAD(-80), 0, RAD(6))
+    stilt_house("safe house", 6.6, 0.6, z0=1.5, w=3.4, d=3.0, seed=63, wall="#A9B89A")
+    t_s = 0.56
+    tip(s, root, 0.7, 0.98, ang=-24.0, drop=0.35)
+    sign = K.board("for sale sign", ["FOR SALE"], (hx - 0.1, hy - 2.4, 0.62), 0.0, w=0.8, h=0.36, col="#F2C230", ink="#141414")
+    K.cyl("for sale sign post", (hx - 0.1, hy - 2.35, 0.2), 0.025, 0.8, timber(), v=8, parent=sign)
     sp = Vector(sign.location)
-    t_s = 0.5
-    s.move(sign, [(0.0, tuple(sp), (0, 0, 0)), (t_s, tuple(sp), (0, 0, 0)), (t_s + 0.06, tuple(sp + Vector((0.2, 0.3, -0.6))), (30, 10, 20)),
-                  (t_s + 0.12, tuple(sp + Vector((0.4, 0.6, -0.62))), (80, 15, 30)), (1.0, tuple(sp + Vector((1.6, 2.6, -0.85))), (85, 20, 70))], by="water")
-    breaker(s, "storm swell", 18.0, -0.15, 16.0, 1.6, 0.25, t_s, h0=0.6, h1=1.8, cross=hx)
-    burst(s, (hx, hy, 0.4), t_s - 0.02, w=4.0, h=3.0)
-    drops(s, (hx, hy - 0.6, 0.8), t_s, n=70, speed=5.0, spread=2.0, up=3.0, ground_z=-0.1, seed=8)
+    s.move(sign, [(0.0, tuple(sp), (0, 0, 0)), (0.66, tuple(sp), (0, 0, 0)), (0.8, tuple(sp + Vector((0.1, 0.2, -0.25))), (12, 6, 0)),
+                  (1.0, tuple(sp + Vector((0.2, 0.3, -0.45))), (22, 10, 4))], by="water")
+    breaker(s, "storm swell", 18.0, -0.2, 18.0, hy + 0.8, 0.3, t_s, h0=0.6, h1=1.9, cross=hx)
+    burst(s, (hx, hy - 0.4, 0.4), t_s - 0.02, w=4.4, h=3.2)
+    drops(s, (hx, hy - 1.0, 0.8), t_s, n=80, speed=5.0, spread=2.2, up=3.2, ground_z=-0.1, seed=8)
     s.shake(t_s, amp=0.03, dur=0.6)
-    # the sandbag wall at his side: a pallet stack at hand height, and the bag he lifts onto it
-    bm = FX.ph_mat("fabric_pattern_07", scale=0.6, tint="#8C7A55", name="sandbag burlap", bump=1.0) if FX.have("fabric_pattern_07") else _mat("sandbag burlap", "#8C7A55", rough=0.95)
-    s.act([(0.02, "turn", 12, 1.0)])                      # he turns to the wall first; his hands are placed on the turned body
-    put = s.hand_point("R", (0.5, 0.95, -0.32), 0.3)
-    ph = Vector(put); wx, wy = put.x + 0.2, put.y + 0.12
-    top = put.z - 0.08
-    K.box("sandbag pallet", (wx + 0.05, wy, top / 2), (0.5, 0.36, top), timber(), bev=0.01)
-    bags = []
-    for k in range(3):
-        b = K.box("sandbag", (wx - 0.05 + 0.13 * k, wy + 0.02, top + 0.035), (0.15, 0.32, 0.07), bm, bev=0.03); bags.append(b)
-    nb = K.box("sandbag lifted", (0, 0, 0), (0.14, 0.24, 0.09), bm, bev=0.03)
-    src0 = s.hand_point("R", (0.6, 0.55, -0.2), 0.0); src = s.hand_point("R", (0.6, 0.55, -0.2), 0.2); put = Vector((ph.x, ph.y, ph.z)); seat = Vector((ph.x, ph.y, top + 0.045))
-    s.handle(nb, [(0.0, src0), (0.2, src), (0.3, put)], side="R", back=0.05, both=False, lead=0.4)
-    rest = _E("hand rest", loc=tuple(put))                    # then his hand comes off the bag up and out to his side, not through his coat
-    s.handle(rest, [(0.32, put + Vector((0.0, 0.0, 0.06))), (0.46, s.hand_point("R", (0.35, 0.9, -0.45), 0.46))], side="R", back=None, both=False, lead=0.05)
-    for k, b in enumerate(bags[1:] + [nb]):                # the swell knocks the top bags off the wall, into the wash
-        p0 = Vector(b.location) if b is not nb else seat
-        s.move(b, ([(0.0, tuple(p0), (0, 0, 0))] if b is not nb else [(0.0, tuple(put), (0, 0, 0)), (0.31, tuple(put), (0, 0, 0)), (0.36, tuple(seat), (0, 0, 0))]) + [(t_s + 0.02, tuple(p0), (0, 0, 0)), (t_s + 0.08 + 0.02 * k, tuple(p0 + Vector((0.3, 0.2 + 0.1 * k, -0.15))), (0, 50, 20)),
-                       (t_s + 0.16 + 0.02 * k, tuple(Vector((p0.x + 0.5 + 0.2 * k, p0.y + 0.5, -0.05))), (0, 90, 40)), (1.0, tuple(Vector((p0.x + 0.6 + 0.2 * k, p0.y + 0.7, -0.08))), (0, 92, 45))], by="water")
-    s.act([(0.02, "look", nb, 0.8), (0.04, "face", "determined"), (0.34, "look", root, 0.9), (t_s, "face", "alarmed"), (t_s + 0.06, "look", sign, 0.9),
-           (0.82, "look", "lens", 1.0), (0.86, "face", "sad")])
-    s.touch = ("next house:storm beach", "next house:atlantic", "storm row:storm beach", "storm row:atlantic", "next house piling:next house piling", "storm row piling:storm row piling",
-               "next house house:next house deck", "next house deck:next house piling", "next house floor beam:next house piling", "next house rail post:next house deck",
-               "next house deck rail:next house rail post", "next house house:next house piling", "next house house:next house floor beam",
-               "storm row house:storm row deck", "storm row deck:storm row piling", "storm row floor beam:storm row piling", "storm row rail post:storm row deck",
-               "storm row deck rail:storm row rail post", "storm row house:storm row piling", "storm row house:storm row floor beam",
-               "for sale sign:next house deck rail", "for sale sign:next house rail post", "for sale sign:atlantic", "for sale sign:storm beach", "for sale sign:storm swell",
-               "storm swell:atlantic", "storm swell:next house", "storm swell:storm beach", "storm swell:storm row", "storm swell:sandbag", "sea spray:atlantic", "sea spray:next house",
-               "sea spray:storm beach", "sea spray:sea spray", "sea spray:sandbag", "dust:next house", "dust:atlantic", "atlantic:storm beach", "sandbag:sandbag pallet",
-               "sandbag:sandbag", "sandbag pallet:storm beach", "sandbag:storm beach", "sandbag:atlantic", "sandbag lifted:sandbag", "sandbag lifted:sandbag pallet",
-               "sandbag lifted:storm beach", "sandbag lifted:atlantic", "for sale sign:sea spray", "for sale sign:next house piling")
-    s.happens("under the next beach house in the storm he lifts a sandbag onto his little wall; a swell surges in under the house, knocks the top bags off and washes round the pilings, and the FOR SALE sign is knocked off the deck rail and floats away",
-              [nb, sign] + bags, 0.12, 0.8, moves=[nb, sign] + bags[1:])
-    s.orbit(0.0, 1.0, 22)
+    scour = []
+    rnd = random.Random(9)
+    for k in range(8):                                    # the sand banked round the front stilts scours away under the swell
+        b = FX.block(f"scour sand {k}", (hx - 1.4 + 0.4 * k, hy - 1.35 + rnd.uniform(-0.1, 0.1), 0.0), 0.2, _mat("wet sand", "#BFA987", rough=0.9), rnd, squash=0.4)
+        p0 = Vector(b.location)
+        s.move(b, [(0.0, tuple(p0), (0, 0, 0)), (t_s + 0.01 * k, tuple(p0), (0, 0, 0)), (t_s + 0.12, tuple(p0 + Vector((0.2, 0.8, -0.3))), (0, 30, 10)),
+                   (1.0, tuple(p0 + Vector((0.3, 1.2, -0.45))), (0, 35, 10))], by="water"); scour.append(b)
+    s.act([(0.02, "turn", 40, 1.0)])                      # he turns to the stilts first; his hands are placed on the turned body
+    TA = 0.16
+    dig = s.hand_point("R", (0.55, 0.75, -0.55), TA); lift = s.hand_point("R", (0.5, 0.8, -0.15), TA)
+    hold0 = s.hand_point("R", (0.4, 0.8, -0.35), 0.0); hold = s.hand_point("R", (0.4, 0.8, -0.35), TA)
+    sh = _E("shovel")
+    K.cyl("shovel shaft", (0, 0, -0.18), 0.012, 0.42, _mat("shovel wood", "#9A7448", rough=0.6), v=10, parent=sh)
+    K.box("shovel blade", (0, 0, -0.42), (0.12, 0.012, 0.15), _mat("shovel steel", "#5E6468", rough=0.35, metal=0.8), bev=0.004, parent=sh)
+    keys = [(0.0, hold0), (TA, hold), (0.22, dig), (0.3, lift), (0.36, dig), (0.44, lift), (0.5, hold), (t_s + 0.02, hold)]
+    s.handle(sh, keys, side="R", back=0.6, both=False, lead=0.3)
+    sp0 = hold
+    s.move(sh, [(t_s + 0.02, tuple(sp0), None), (t_s + 0.1, tuple(sp0 + Vector((0.6, 1.0, -0.2))), (60, 20, 30)),
+                (1.0, tuple(sp0 + Vector((1.2, 2.0, -0.45))), (88, 30, 60))], by="water")
+    for k, t in enumerate((0.3, 0.44)):
+        s.debris(Vector((dig.x, dig.y, 0.05)), 16, t, _mat("sand grains", "#CDB994", rough=0.9), speed=1.0, size=(0.01, 0.025), seed=60 + k, spread=0.8, up=0.8, ground_z=0.0)
+    s.act([(0.02, "look", dig, 0.8), (0.04, "face", "determined"), (t_s - 0.06, "look", root, 0.8), (t_s, "face", "alarmed"), (0.72, "look", sign, 0.8),
+           (0.84, "turn", -15, 0.8), (0.86, "look", "lens", 1.0), (0.88, "shrug", None, 0.8), (0.9, "face", "wry")])
+    s.touch = house_touch("next house", "fallen house", "safe house") + ("next house:storm beach", "next house:atlantic", "fallen house:atlantic", "fallen house:storm beach",
+               "safe house:storm beach", "next house piling:storm beach", "next house piling:atlantic", "fallen house piling:atlantic", "fallen house piling:storm beach",
+               "safe house piling:storm beach", "for sale sign:storm beach", "for sale sign:atlantic", "for sale sign:storm swell", "for sale sign board:storm beach",
+               "for sale sign post:storm beach", "for sale sign post:atlantic", "for sale sign board:atlantic",
+               "storm swell:atlantic", "storm swell:next house", "storm swell:storm beach", "storm swell:fallen house", "storm swell:scour sand", "sea spray:atlantic",
+               "sea spray:next house", "sea spray:storm beach", "sea spray:sea spray", "sea spray:scour sand", "dust:next house", "dust:atlantic", "atlantic:storm beach",
+               "scour sand:storm beach", "scour sand:atlantic", "scour sand:scour sand", "scour sand:next house piling", "shovel blade:storm beach", "shovel:storm beach",
+               "shovel blade:atlantic", "shovel shaft:atlantic", "shovel blade:shovel shaft", "sand grains:storm beach", "sand grains:sand grains", "sand grains:shovel blade",
+               "next house:fallen house")
+    s.happens("he shovels sand round the stilts of the next beach house in line, a toppled one in the surf beside it; a storm swell smashes in, rips the shovel away and scours the sand from the stilts, the house leans and its FOR SALE sign sinks",
+              [sh, root, sign] + scour, 0.16, 0.95, moves=[sh, root, sign] + scour)
+    s.orbit(0.0, 1.0, 10)
     return s.done()
 
 

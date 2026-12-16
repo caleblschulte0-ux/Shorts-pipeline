@@ -1,0 +1,283 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A blue two-storey house on wooden stilts sits at the water's edge; a big grey-white wave rolls in behind it, and then the house is lying tipped over in the sea with its stilts sticking out sideways, while Data stands in front on the sand holding a stick that turns into a floppy rope.",
+   "props": [
+    {
+     "name": "beach house",
+     "visible": true,
+     "reads_as": "blue wooden house on stilts",
+     "size_reads": null
+    },
+    {
+     "name": "ocean / surf",
+     "visible": true,
+     "reads_as": "grey sea with a white wave wall",
+     "size_reads": null
+    },
+    {
+     "name": "other houses falling one after another",
+     "visible": false,
+     "reads_as": "only one house is ever shown",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Stands in front holding a stick that turns into a limp rope while the house falls behind him; the stick does nothing.",
+   "problems": [
+    "The fall itself is never caught: still 2 shows the house standing and still 3 shows it already down, so no still has the house mid-topple.",
+    "'One after another' is not shown; only one house falls.",
+    "Data holds a pole that does nothing, and it wobbles into a floppy rope that looks silly.",
+    "In stills 1 and 2 the house windows and balcony fill the 14\u201328% band where the hook text goes, so the text will cover the story prop.",
+    "The tipped house shows its flat grey underside and bare posts, so it reads as an upturned table or box, not a house; its windows and roof can no longer be seen.",
+    "Data stands in the foreground with his back to the event and just reacts.",
+    "other houses falling one after another: not visible",
+    "other houses falling one after another: its size does not read"
+   ],
+   "fix": "Put the camera low on the beach, with three houses in a row on stilts standing in the surf in the lower-middle of the frame (35\u201370% down), so the band above them is sky. In still 1 a wave hits the nearest house. In still 2 it leans 30\u00b0 with its stilts snapping. In still 3 it hits the water in a big splash while the second house starts to lean. In still 4 the second house is mid-fall. Data stands at the left edge, drops the stick and grabs his head, and is turned toward the houses.",
+   "line": "Beach houses in North Carolina keep falling into the ocean, one after another."
+  },
+  {
+   "shot": 2,
+   "sees": "A long row of grey stilt houses runs along the beach toward the sea; houses in the middle of the row quietly disappear, while Data gets smaller and slides out the bottom of the frame next to a red drum on a post.",
+   "props": [
+    {
+     "name": "eleven houses toppling",
+     "visible": true,
+     "reads_as": "row of grey houses on stilts that thins out",
+     "size_reads": false
+    },
+    {
+     "name": "the number eleven / a count",
+     "visible": false,
+     "reads_as": "nothing; the red thing on a post has no number on it",
+     "size_reads": false
+    },
+    {
+     "name": "surf",
+     "visible": true,
+     "reads_as": "thin strip of water behind the houses on the right",
+     "size_reads": null
+    },
+    {
+     "name": "red counter on a post",
+     "visible": true,
+     "reads_as": "red mallet head or fire alarm bell on a stick",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands beside a red drum on a pole without touching it, then sinks out of the bottom of the frame.",
+   "problems": [
+    "The houses vanish between stills instead of being seen toppling into the surf; nothing falls.",
+    "The number eleven appears nowhere; the red drum shows no digits, so the 'counter' reads as a mallet or bell.",
+    "Data is tiny and gets cut by the bottom edge in stills 3 and 4, until only his head shows.",
+    "Most of the frame is empty sand and grey sky.",
+    "Rodanthe and the Park Service are never shown (no sign, no ranger, no marker).",
+    "The gaps left in the row are far away and small, so a stranger cannot count the losses.",
+    "eleven houses toppling: its size does not read",
+    "the number eleven / a count: not visible",
+    "the number eleven / a count: its size does not read"
+   ],
+   "fix": "Use a side view of the row of 11 houses filling the middle third of the frame, with the surf at their stilts. Data stands at the front left beside a big flip-board tally marked 'RODANTHE \u2013 FALLEN SINCE 2020', with white digits on a dark board. Across the four stills, three houses topple one by one into the white surf as Data slaps the board from 8 to 9 to 10 to 11. Keep Data whole and at least a quarter of the frame tall.",
+   "line": "In Rodanthe, on the Outer Banks, the Park Service has watched eleven topple into the surf since 2020."
+  },
+  {
+   "shot": 3,
+   "sees": "On a sunny beach with blue sky, Data hammers a dark wooden post into the sand with a black mallet; stilt houses stand behind him and a red beach umbrella is to the right.",
+   "props": [
+    {
+     "name": "stilts",
+     "visible": true,
+     "reads_as": "short dark log or tree stump",
+     "size_reads": null
+    },
+    {
+     "name": "wide dry sand",
+     "visible": true,
+     "reads_as": "sunny sandy beach",
+     "size_reads": false
+    },
+    {
+     "name": "waves far back",
+     "visible": true,
+     "reads_as": "thin blue line on the horizon",
+     "size_reads": false
+    },
+    {
+     "name": "families",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Swings a mallet and strikes the top of the post (contact is seen in still 3), then grins.",
+   "problems": [
+    "The 'stilt' reads as a lone stump; no house is going up on it, so the link to building a home is weak.",
+    "'Far back from the waves' has no visible distance: the sea is a thin line and nothing shows how far away it is.",
+    "No families appear although the line names them.",
+    "The bright blue-sky lighting clashes with the grey sky of every other shot, so it reads as a different place rather than the same beach in the past.",
+    "The mallet is small against the post, and the post never sinks visibly into the sand.",
+    "The red umbrella on a thin pole is a distraction that means nothing to the story.",
+    "wide dry sand: its size does not read",
+    "waves far back: its size does not read",
+    "families: not visible"
+   ],
+   "fix": "Use a wide shot with a sepia 'THEN' tag, with a half-built house frame on tall stilts in the centre and a cartoon family of three waving from the deck. A long stretch of dry sand runs to the waves, small at the top of the frame, with a rope or pace markers across it labelled 'FAR FROM WAVES'. Data, in the foreground, drives the last stilt with a big mallet that is seen touching it, and the stilt drops a notch per still. Remove the umbrella.",
+   "line": "When families built them, the stilts stood on wide dry sand, far back from the waves."
+  },
+  {
+   "shot": 4,
+   "sees": "Data fills the right half of the frame in close-up, holding a string tied to a small 'DUNE LINE 2005' sign far behind him; tiny stilt houses sit on the horizon and a strip of water creeps over the sand up to his feet.",
+   "props": [
+    {
+     "name": "sign 'DUNE LINE 2005'",
+     "visible": true,
+     "reads_as": "small white placard on a post",
+     "size_reads": null
+    },
+    {
+     "name": "beach sliding back 200 feet",
+     "visible": true,
+     "reads_as": "a thin blue stripe of water crossing the sand toward Data",
+     "size_reads": false
+    },
+    {
+     "name": "drifting sand island",
+     "visible": false,
+     "reads_as": "plain flat sand",
+     "size_reads": null
+    },
+    {
+     "name": "20 years",
+     "visible": true,
+     "reads_as": "'2005' on the sign only",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Holds a slack string tied to the sign while the water creeps toward his feet; he stands and reacts.",
+   "problems": [
+    "The 200-foot retreat cannot be read: no 'now' marker and no distance label, and the water advance is a narrow stripe at the bottom.",
+    "The 'DUNE LINE 2005' sign is thumbnail-small, its thin dark text on a white board is hard to read, and it is blurry in stills 1 and 2.",
+    "Data's head and body block the houses and most of the beach, the very thing that is changing.",
+    "Nothing shows sand drifting or the island moving.",
+    "Data holds a string that does nothing.",
+    "Then and now are never shown side by side with labels.",
+    "beach sliding back 200 feet: its size does not read",
+    "drifting sand island: not visible",
+    "20 years: its size does not read"
+   ],
+   "fix": "Use a high three-quarter aerial view of the beach. On the left, a large sign 'SHORELINE 2005', with bold black text on yellow, sits deep in dry sand. Across the four stills the waterline slides from beside that sign toward the camera and stops at a second sign 'SHORELINE 2025'. A bright tape measure is stretched between them and reads '200 FT' in large print. Sand visibly streams sideways along the shore. Data, small at the lower right, runs backward ahead of the water, dragging the tape.",
+   "line": "But the island is just drifting sand, and this beach has slid back two hundred feet in twenty years."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands beside a dark crate with sandbags and a red 'FOR SALE' sign in front of a brown house on stilts in the water; a wave rolls behind, then the sign and most of the sandbags are gone and one stilt has broken loose and floats.",
+   "props": [
+    {
+     "name": "storm swell",
+     "visible": true,
+     "reads_as": "grey-white wave wall behind the house",
+     "size_reads": null
+    },
+    {
+     "name": "stilts of the next house",
+     "visible": true,
+     "reads_as": "dark wooden posts standing in water",
+     "size_reads": null
+    },
+    {
+     "name": "next house in line",
+     "visible": true,
+     "reads_as": "brown house on stilts, top cropped",
+     "size_reads": null
+    },
+    {
+     "name": "sandbags",
+     "visible": true,
+     "reads_as": "loaves of bread on a box",
+     "size_reads": null
+    },
+    {
+     "name": "FOR SALE sign",
+     "visible": true,
+     "reads_as": "white sign with red text",
+     "size_reads": null
+    },
+    {
+     "name": "sand walking away",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands with one hand on the crate and looks up at the wave; he does nothing to the stilts or bags.",
+   "problems": [
+    "The swell reaching the stilts is not seen: the stilts are already standing in water in still 1, and the wave in still 2 is behind them, not hitting them.",
+    "The bags and sign vanish between stills instead of being seen washing away.",
+    "The sandbags read as bread loaves on a box.",
+    "The house's roof and upper floor are cut off by the top edge, so it barely reads as the 'next house'.",
+    "There is no 'in line' row, so we cannot see it is next.",
+    "The thin red 'FOR SALE' text sits on a grey-white board and Data's head nearly overlaps it in still 1.",
+    "The ending gives no clear answer image to the question; the last still is calm and nearly empty.",
+    "Data only stands beside the event.",
+    "sand walking away: not visible"
+   ],
+   "fix": "Use a side view along the shore: a toppled house lies in the surf at the left, the next house stands centre with all of it in frame, and a third house sits safe on dry sand at the right. In still 1 a big swell rolls in. In still 2 it smashes white foam against the centre house's stilts. In still 3 a stilt snaps and the sand under it pours away, while Data shovels sand at the base and the swell yanks the shovel from his hands. In still 4 the house leans, with a bold 'FOR SALE' sign (dark text on yellow) sinking in front. Data turns to camera with a big question-mark gesture.",
+   "line": "Now every storm swell reaches the stilts of the next house in line. Should towns keep building on sand that's walking away?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "A house on stilts with a white wave wall rolling in behind it while Data stands in front (same staging and camera).",
+   "shots": [
+    1,
+    5
+   ]
+  },
+  {
+   "what": "Houses lost to the sea (falling or vanishing) is the event in three shots.",
+   "shots": [
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "what": "Data holds a useless stick, string or rope while the event happens behind him.",
+   "shots": [
+    1,
+    4
+   ]
+  },
+  {
+   "what": "Shot 1 still 2 and shot 5 still 2 are almost the same picture: a house on stilts, a grey wave behind it, Data at the lower left.",
+   "shots": [
+    1,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "Houses simply disappear from a far-off row with no fall or splash, and Data shrinks out of the frame; nothing to watch."
+  },
+  {
+   "shot": 4,
+   "why": "A close-up of Data talking over a tiny sign while a thin stripe of water creeps in; the 200-foot loss never feels big."
+  },
+  {
+   "shot": 3,
+   "why": "Hammering one stump on a sunny beach is calm, has no stakes and does not read as building a family home."
+  }
+ ],
+ "repeat_fix": "Shot 1 keeps the one big topple (the hook). Shot 2 should be a counting event rather than another fall: a long aerial pan over the empty stilt stumps left in the surf, each with a numbered buoy 1 to 11 popping up as Data ticks a tally board. Shot 5 should show undermining instead of another collapse: the swell sucks sand out from under the next house's stilts until the stilts hang in the air with their bottoms showing, while Data's shovel fails. Drop the stick in shot 1 and the string in shot 4, and give Data a tape measure that he actively uses in shot 4.",
+ "one_line": "The hook topple is strong but never caught mid-fall, eleven, two hundred feet and 'far back' are never made visible, houses simply vanish rather than fall, and Data mostly holds useless sticks beside events he never touches.",
+ "shots_hash": "879bbddfe2ef69c4",
+ "round": 1,
+ "rev": "1",
+ "sha": "24e5bccdffd9c27bc9aedc4c7dfd8a7ab5af48ba"
+}
