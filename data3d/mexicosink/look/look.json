@@ -1,0 +1,266 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A teal cartoon scientist stands in a wide, empty stone plaza holding a sledgehammer upright on a low grey slab, with a tall plain brown column with a gold ring on a stepped base behind him and the camera slowly drifting.",
+   "props": [
+    {
+     "name": "golden angel monument",
+     "visible": true,
+     "reads_as": "plain brown factory chimney / obelisk with one gold ring, no angel on top",
+     "size_reads": null
+    },
+    {
+     "name": "fourteen new steps",
+     "visible": true,
+     "reads_as": "a stepped stone pyramid base, about ten grey steps",
+     "size_reads": false
+    },
+    {
+     "name": "the sinking ground",
+     "visible": false,
+     "reads_as": "flat unchanging paving",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Stands still, resting a sledgehammer head-down on a grey slab; the hammer never strikes anything.",
+   "problems": [
+    "The monument has no angel and no gold figure; it reads as a brown chimney with a ring, not Mexico City's Angel of Independence.",
+    "The gold ring (the only 'golden' part) sits about 17% down the frame, inside the 14\u201328% hook-text band, so the caption will cover the one golden detail.",
+    "The steps are not countable, nothing shows that steps were ADDED, and nothing compares the old ground level with the new one.",
+    "Nothing sinks across the four stills: the plaza, monument and Data are the same in every frame apart from a small camera drift.",
+    "Data holds a sledgehammer that does nothing; it is a prop with no contact and no purpose, and it hints at a smashing gag that never happens.",
+    "Most of the frame is empty paving and sky; Data is small in the lower left.",
+    "As a hook it would not stop a scrolling thumb: a still plaza with a column gives no alarm in the first second.",
+    "fourteen new steps: its size does not read",
+    "the sinking ground: not visible",
+    "the sinking ground: its size does not read"
+   ],
+   "fix": "Frame the column so the gold winged angel statue on top sits above the 28% line, with the base and steps filling the middle third. Across the four stills the plaza paving visibly drops away around the base, and new bright-white steps slide in one by one at the bottom while a big '+14' counter on a dark panel ticks up beside them. Data, mid-frame left, looks up at the column with a measuring stick held against the growing staircase, and the ground at his feet cracks and sinks a step's height.",
+   "line": "Mexico City is sinking so fast, its golden angel monument needed fourteen new steps."
+  },
+  {
+   "shot": 2,
+   "sees": "In a huge close-up foreground, the scientist works a grey box with a red lever that lights up, while behind him the street's curb stones and sidewalk slabs heave and split apart in front of terraced houses, and the nose of a subway train appears at the right edge.",
+   "props": [
+    {
+     "name": "falling ground",
+     "visible": true,
+     "reads_as": "curbs and paving slabs breaking up and lifting, like earthquake rubble",
+     "size_reads": false
+    },
+    {
+     "name": "subway tracks bending",
+     "visible": false,
+     "reads_as": "only a sliver of a grey train car at the right frame edge in stills 3\u20134; no rails visible",
+     "size_reads": false
+    },
+    {
+     "name": "nothing pushing it down from the surface",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "measuring device",
+     "visible": true,
+     "reads_as": "grey box with a red joystick or lever whose tip glows pink",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Pulls a red lever on a grey box; the tip glows while the street breaks behind him.",
+   "problems": [
+    "The subway tracks, which are the headline of the line, are never shown; the train is a cut-off sliver at the frame edge and no rail bends.",
+    "The ground reads as heaving UP and breaking apart like an earthquake, not sinking DOWN.",
+    "Data's giant head and body cover the lower-left half of the frame, which blocks the event.",
+    "The lever box does nothing readable: the lever moves and glows but has no effect on the scene, so it reads as Data pressing a detonator, which wrongly implies he caused the damage.",
+    "The claim that 'nothing on the surface is pushing it down' has no picture at all, such as an empty street with no weight on it.",
+    "The amount of sinking is not readable against anything of known size.",
+    "falling ground: its size does not read",
+    "subway tracks bending: not visible",
+    "subway tracks bending: its size does not read",
+    "nothing pushing it down from the surface: not visible"
+   ],
+   "fix": "Cut away under the street into a subway tunnel side view: the rails run the full width of the frame, and across the four stills their middle sags into a clear V while a train car at left brakes. Above, the empty street (no trucks, no buildings on that spot, a big 'nothing here' empty arrow) drops as one piece. Data stands at the tunnel edge with a long spirit level laid ACROSS the rails, so the bubble swings off-centre as they bend.",
+   "line": "The ground keeps falling, far enough to bend the subway's tracks, and nothing on the surface is pushing it down."
+  },
+  {
+   "shot": 3,
+   "sees": "The scientist fills the left half of the frame in close-up, resting his hand on a short black post with a red cap and a white fish-skeleton symbol, with plain wooden houses and a trailer behind him; his mouth opens as if he is talking.",
+   "props": [
+    {
+     "name": "soft wet clay under the city",
+     "visible": false,
+     "reads_as": "not shown; ground is flat dark asphalt",
+     "size_reads": null
+    },
+    {
+     "name": "dried-up lake",
+     "visible": true,
+     "reads_as": "a black bollard or road sign with a fish skeleton picture",
+     "size_reads": null
+    },
+    {
+     "name": "the whole city standing on it",
+     "visible": false,
+     "reads_as": "a few houses on flat ground, no layer beneath",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Leans one hand on a black post and talks.",
+   "problems": [
+    "The clay, which the line says the city stands on, is never shown; there is no underground at all.",
+    "The dried lake is reduced to a fish-skeleton symbol on a post, which reads as a 'no fishing' sign or a bollard, not a lakebed.",
+    "Nothing happens across the four stills; Data only leans and talks while the camera pushes in.",
+    "Data's head fills the frame and hides most of the setting, so the city in the line is not readable.",
+    "The hand on the red-capped post looks like he is pressing a button, but nothing results.",
+    "soft wet clay under the city: not visible",
+    "the whole city standing on it: not visible"
+   ],
+   "fix": "Show a full-frame cross-section: the city skyline in the top third, a thick glossy grey-brown clay layer filling the middle half, with old lake water shimmering in it and fish bones and shells embedded. In still 1 the scene is a blue lake; by still 4 it has dried and the buildings sit on the clay. Data, at the side at waist height, pushes his hand into the exposed clay and it squishes wetly around his fingers.",
+   "line": "The trouble is underneath: the whole city stands on the soft wet clay of a lake that dried up long ago."
+  },
+  {
+   "shot": 4,
+   "sees": "The scientist stands on a stone slab beside a blue jerry can, while a cut-away below shows a brown underground layer whose light-blue water pool drains away to a few droplets and a dark pipe appears at the right.",
+   "props": [
+    {
+     "name": "pumped drinking water",
+     "visible": true,
+     "reads_as": "light-blue puddle blob underground that shrinks to dots; a blue jerry can on top",
+     "size_reads": true
+    },
+    {
+     "name": "pump",
+     "visible": true,
+     "reads_as": "a grey pipe at the right edge in stills 3\u20134 only, with nothing visibly pumping",
+     "size_reads": null
+    },
+    {
+     "name": "clay",
+     "visible": true,
+     "reads_as": "flat beige-brown wall, no texture",
+     "size_reads": null
+    },
+    {
+     "name": "clay shrinking like a squeezed sponge",
+     "visible": false,
+     "reads_as": "the layer stays the same height; only the water vanishes",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Stands beside the blue jug, then looks worried.",
+   "problems": [
+    "The clay does not shrink: the brown layer and the slab Data stands on stay the same height across all four stills, so the key event is missing.",
+    "There is no sponge, and no squeezing is ever shown, so the comparison has no picture.",
+    "The pump is a cut-off grey pipe that appears only in the last two stills, and no water is seen travelling up it into the jug.",
+    "The clay is a smooth featureless beige wall with no wet, porous surface.",
+    "Data only stands beside the jug; he does not pump or fill anything.",
+    "The water blob dissolving into scattered dots reads as a puddle evaporating rather than as water being drawn out.",
+    "clay shrinking like a squeezed sponge: not visible",
+    "clay shrinking like a squeezed sponge: its size does not read"
+   ],
+   "fix": "Keep the cross-section but make the clay a thick, wet, pitted layer filling the lower half, with a pump pipe running from it up to a hand pump that Data works with both arms. Each stroke sends blue water up the pipe into the jug, which visibly fills. Meanwhile the clay layer visibly compresses: cracks open and it drops by a third of its height, and the slab and Data sink with it. A real yellow sponge in Data's other hand is squeezed flat in the same still for comparison.",
+   "line": "The city pumps the water it drinks out of that clay, and the drained clay shrinks like a squeezed sponge."
+  },
+  {
+   "shot": 5,
+   "sees": "The tiny scientist stands on a dark rooftop beside a small white box, a white satellite dish and black water tanks, looking over a dense colourful town while a small dark winged shape flies across the sky.",
+   "props": [
+    {
+     "name": "NASA satellite",
+     "visible": true,
+     "reads_as": "a small dark bird or drone in the sky, top of frame",
+     "size_reads": null
+    },
+    {
+     "name": "streets dropping",
+     "visible": false,
+     "reads_as": "static rooftops; no street visible",
+     "size_reads": false
+    },
+    {
+     "name": "a whole curb (drop size)",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "pumping water (the question)",
+     "visible": false,
+     "reads_as": "black water tanks only, nothing pumping",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Stands beside a white box with his hand on it and reacts.",
+   "problems": [
+    "The satellite is a thumbnail-sized dark shape that reads as a bird or drone, not a NASA satellite.",
+    "No street is visible and nothing drops; the 'whole curb' drop is not shown against a curb.",
+    "The last shot does not show the answer or the stakes: there is no pump to stop and no before/after.",
+    "Data is tiny in the lower third, and the frame is mostly rooftops and sky.",
+    "The white box he touches does nothing and its purpose is unreadable.",
+    "The question 'should the city stop pumping?' has no picture of the choice, such as a pump with an OFF switch.",
+    "streets dropping: not visible",
+    "streets dropping: its size does not read",
+    "a whole curb (drop size): not visible",
+    "a whole curb (drop size): its size does not read",
+    "pumping water (the question): not visible"
+   ],
+   "fix": "Put a big, clearly winged NASA satellite (gold foil, solar panels, a 'NASA' logo in white on navy) in the top third, sweeping a red scanning beam down onto a street. In the street, a curb with a car parked beside it, last year's level is marked by a painted line and the road visibly drops a full curb-height below it across the stills, with a '-1 curb' tag. Data stands at the street edge with his hand on a big red pump lever marked 'ON/OFF', hesitating, and looks to camera.",
+   "line": "NASA's new satellite just caught streets still dropping, some by a whole curb since last year. Should the city stop pumping its water?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 5,
+ "repeats": [
+  {
+   "what": "Data stands still beside a plain box or block prop with his hand on it while nothing comes of it (sledgehammer on a slab, lever box, red-capped post, blue jug, white box)",
+   "shots": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data simply stands and reacts while the event happens, or fails to happen, without him",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Wooden-clapboard houses as a static backdrop with no sinking visible",
+   "shots": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "A static plaza and a plain column with nothing sinking and a hammer that never swings; no hook."
+  },
+  {
+   "shot": 3,
+   "why": "A talking-head close-up beside a post with a fish sign; nothing moves or changes."
+  },
+  {
+   "shot": 5,
+   "why": "A tiny figure on a static rooftop; the satellite is a speck and no street drops, so the ending has no payoff."
+  }
+ ],
+ "repeat_fix": "Shot 1: the angel column rises out of a sinking plaza as white steps get added (measuring stick against the steps). Shot 2: an underground tunnel where the rails sag into a V under a spirit level. Shot 3: a cut-away of the lake drying into glossy clay that Data squishes by hand. Shot 4: Data working a hand pump while the clay layer and his slab visibly compress, next to a squeezed sponge. Shot 5: a big NASA satellite beam scanning a street that drops a curb-height below last year's painted line, with Data's hand on a red ON/OFF pump lever. Each shot then has a different action and a different stage: column, tunnel, lakebed, pump, satellite.",
+ "one_line": "The city never visibly sinks in any shot. The angel has no angel, the steps, bent tracks, clay, shrinking and the curb-height drop are all missing, and Data just stands beside a box in all five shots, so every key event needs to be shown happening.",
+ "shots_hash": "0737ca97615ad3c1",
+ "round": 1,
+ "rev": "1",
+ "sha": "7bedc4d6301c25bc1ac76d5c2a5bca7148608984"
+}
