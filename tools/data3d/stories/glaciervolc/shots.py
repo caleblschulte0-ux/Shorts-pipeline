@@ -70,7 +70,7 @@ def rock(tint="#4C4642", name=None):
 
 
 def magma_mat():
-    return _mat("magma", MAGMA, rough=0.4, emit=5.0)
+    return FX.lava_mat("magma", heat=2.0, fresh=1.0)
 
 
 def block(name, loc, r, rnd, squash=0.8, mat=None):
@@ -131,18 +131,16 @@ def steam(s, base, keys, w=1.0, h=3.0, seed=0.0, name="steam"):
 
 # ============================================================ 1: the field camp on the glacier
 def shot1():
-    """FEELING: mystery. TECHNIQUE: MEDIUM (Data about 0.28), a push in. Blocking: Data at frame left on a Chilean
-    glacier by a red camp tent, a dark crack in the ice at his feet; a snow-capped volcano fills the top right of the
-    frame. Performance: he pushes a long heat probe down into the crack; steam roars out of it round the probe and he
-    lets go and leans back; behind him a second jet of steam bursts out of the glacier, flinging ice chips, and the
-    volcano's summit starts to puff dark ash; he looks from it to us."""
+    """FEELING: mystery. TECHNIQUE: MEDIUM (Data about 0.28), a crane up. Blocking: Data at frame left on a Chilean
+    glacier by the camp tents, a crack in the ice at his feet; frame right a big hump of glacier ice. Performance: he
+    pushes a heat probe down into the crack and steam roars up; the hump of ice beside him melts and slumps away into
+    meltwater, slabs sliding off it, and a dark volcano that was buried inside it appears, its crater glowing; no
+    eruption yet. He looks from it to us."""
     s = D.Shot(globals(), "andes_volcano_field_camp")
     s.sky("day", sun_az=-60, strength=1.0)
     s.hero(u=0.32, height=0.28, face_v=0.28, cam_h=0.35, yaw=-12)
     glacier(s, (-70, 70, -8, 60), zfn=lambda x, y: 0.08 * FX.fbm(x * 0.3, y * 0.3, 3))
     peaks(s, y0=55.0, seed=2)
-    cone("volcano", 14.0, 48.0, 24.0, 26.0, seed=1)
-    ash(s, (14.0, 48.0, 23.0), 0.52, w=4.0, h=20.0, seed=1.3, name="summit ash")
     s.real("tent", at=(-3.2, 5.0, 0.0), yaw=25, name="camp tent")
     s.act([(0.02, "turn", 30, 1.3)])                      # he turns to the crack first; his hand is placed on the turned body
     g0 = s.hand_point("R", (0.6, 0.75, -0.3), 0.2)
@@ -159,16 +157,30 @@ def shot1():
     rest = _E("hand rest", loc=tuple(down))
     s.handle(rest, [(0.44, down + Vector((0, 0, 0.05))), (0.5, s.hand_point("R", (0.4, 0.85, -0.45), 0.5))], side="R", back=None, both=False, lead=0.3)
     steam(s, (g0.x, g0.y, 0.0), [(0.0, 0.0), (TP, 0.0), (TP + 0.06, 1.0), (1.0, 0.9)], w=0.5, h=1.8, seed=2.2, name="crack steam")
-    jet = s.at(0.66, 11.0)
-    steam(s, (jet.x, jet.y, 0.0), [(0.0, 0.0), (0.42, 0.0), (0.48, 1.0), (1.0, 1.0)], w=1.6, h=7.0, seed=4.4, name="glacier jet")
-    s.debris(Vector((jet.x, jet.y, 0.3)), 60, 0.43, ice_mat(), speed=5.5, size=(0.04, 0.14), seed=7, spread=1.1, up=1.4, ground_z=0.0)
-    hole = K.cyl("jet hole", (jet.x, jet.y, 0.006), 0.8, 0.02, _mat("hole dark", "#16303F", rough=0.1), v=32)
-    s.appear(hole, 0.43)
-    s.shake(0.44, amp=0.02, dur=0.5)
+    m = s.at(0.7, 9.0); m.z = 0.0                          # a hump of glacier ice with a volcano buried in it, melting away
+    def bury(u, v):
+        d = math.hypot(u, v) / 3.0
+        return 2.2 * max(0.0, 1.0 - d) ** 1.25 if d > 0.1 else 1.9
+    bc = FX.grid("buried cone", -3.0, 3.0, -3.0, 3.0, bury, rock("#3A3431", "cone rock"), step=0.12); bc.location = (m.x, m.y, 0.0)
+    crm = FX.lava_pool(centre=(m.x, m.y), r=0.32, z=1.9, seed=5, rim=False, name="crater magma")["lava"]
+    mound = FX.grid("ice mound", -4.2, 4.2, -4.2, 4.2, lambda u, v: 3.4 * math.exp(-(u * u + v * v) / 6.0) + 0.06 * FX.fbm(u, v, 4), ice_mat(), step=0.14)
+    mound.location = (m.x, m.y, 0.0)
+    _keyscale(s, mound, [(0.0, (1, 1, 1)), (0.3, (1, 1, 1)), (0.6, (0.97, 0.97, 0.55)), (0.85, (0.94, 0.94, 0.22)), (1.0, (0.93, 0.93, 0.2))])
+    pool = K.cyl("melt pool", (m.x, m.y, 0.012), 4.6, 0.012, _mat("melt water", "#2F6E96", rough=0.05), v=48)
+    _keyscale(s, pool, [(0.0, (0.6, 0.6, 1)), (0.3, (0.6, 0.6, 1)), (0.9, (1.0, 1.0, 1)), (1.0, (1.0, 1.0, 1))])
+    caused(s, mound, pool)
+    s.glow(Vector((m.x, m.y, 2.6)), power=500.0, col=(1.0, 0.45, 0.12), r=0.6, keys=[(0.0, 0.0), (0.55, 0.0), (0.8, 0.8), (1.0, 1.0)], name="crater glow")
+    steam(s, (m.x, m.y, 0.6), [(0.0, 0.0), (0.3, 0.0), (0.45, 0.8), (1.0, 1.0)], w=3.0, h=3.0, seed=4.4, name="mound steam")
+    rs = random.Random(11)
+    for k in range(7):                                    # slabs of ice slump off the melting hump
+        a_ = rs.uniform(-2.2, 0.6); p0 = m + Vector((2.0 * math.cos(a_), 2.0 * math.sin(a_), 1.4))
+        sl = block(f"slumped ice {k}", tuple(p0), rs.uniform(0.25, 0.5), rs, squash=0.5)
+        t0 = 0.38 + 0.06 * k
+        fly(s, sl, p0, (math.cos(a_) * 1.6, math.sin(a_) * 1.6, 1.0), t0, min(1.0, t0 + 0.12), spin=(rs.uniform(-90, 90), 0, 0), floor=0.15)
     rnd = random.Random(3)
     for k in range(26):                                   # broken ice and dark crevasses all over the glacier
         x, y = rnd.uniform(-12, 12), rnd.uniform(2.5, 22)
-        if abs(x - jet.x) < 2.0 and abs(y - jet.y) < 2.0: continue
+        if math.hypot(x - m.x, y - m.y) < 5.0: continue
         block(f"ice rubble {k}", (x, y, 0.05), rnd.uniform(0.12, 0.5), rnd, squash=0.5)
     for k in range(30):                                   # wind-cut ridges of snow
         o = K.box("sastrugi", (rnd.uniform(-16, 16), rnd.uniform(1.5, 30), 0.03), (rnd.uniform(0.8, 2.6), rnd.uniform(0.12, 0.3), 0.07), _mat("sastrugi", "#F3F7FA", rough=0.8), bev=0.03)
@@ -183,13 +195,13 @@ def shot1():
         K.cyl("flag pole", (x, y, 0.45), 0.012, 0.9, _mat("pole black", "#1E2022"), v=8)
         K.box("route flag", (x + 0.09, y, 0.8), (0.17, 0.005, 0.11), flagm, bev=0.0)
     s.real("tent", at=(-5.4, 9.0, 0.0), yaw=-20, name="second tent")
-    s.act([(0.04, "look", pr, 0.8), (0.06, "face", "determined"), (TP + 0.04, "face", "surprised", 0.6), (0.5, "look", Vector((jet.x, jet.y, 2.5)), 0.7),
-           (0.52, "face", "alarmed"), (0.66, "look", Vector((14.0, 48.0, 24.0)), 0.8), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
-    s.touch = ("probe rod:glacier", "probe rod:ice crack", "ice crack:glacier", "probe grip:probe rod", "probe dial:probe grip", "jet hole:glacier",
-               "crack steam:glacier", "glacier jet:glacier", "glacier ice:glacier", "ice rubble:glacier", "camp tent:glacier", "second tent:glacier", "crevasse:glacier", "flag pole:glacier", "route flag:flag pole", "ice rubble:crevasse", "sastrugi:glacier", "sastrugi:crevasse", "sastrugi:ice rubble", "sastrugi:sastrugi", "sastrugi:flag pole", "volcano:far ridges",
-               "volcano snow:volcano", "summit ash:volcano", "glacier:volcano", "glacier:far ridges", "ice rubble:ice rubble")
-    s.happens("on a Chilean glacier he pushes a heat probe down into a crack and steam roars up out of it; then a jet of steam bursts out of the ice behind him, flinging chips, and the snowy volcano above starts to puff dark ash",
-              [pr, hole], 0.1, 0.6, moves=[pr])
+    s.act([(0.04, "look", pr, 0.8), (0.06, "face", "determined"), (TP + 0.04, "face", "surprised", 0.6), (0.5, "look", Vector((m.x, m.y, 1.6)), 0.7),
+           (0.6, "face", "alarmed"), (0.72, "look", crm, 0.8), (0.86, "look", "lens", 0.9), (0.88, "face", "worried")])
+    s.touch = ("probe rod:glacier", "probe rod:ice crack", "ice crack:glacier", "probe grip:probe rod", "probe dial:probe grip", "buried cone:glacier", "ice mound:glacier", "ice mound:buried cone", "crater magma:buried cone", "crater magma:ice mound",
+               "melt pool:glacier", "melt pool:ice mound", "ice mound:camp tent", "ice mound:second tent", "ice mound:sastrugi", "ice mound:route flag", "ice mound:flag pole", "ice mound:ice rubble", "ice mound:crevasse", "melt pool:camp tent", "melt pool:second tent", "melt pool:route flag", "melt pool:flag pole", "melt pool:buried cone", "mound steam:ice mound", "mound steam:buried cone", "slumped ice:ice mound", "slumped ice:melt pool", "slumped ice:glacier", "slumped ice:buried cone", "slumped ice:slumped ice", "melt pool:ice rubble", "melt pool:crevasse", "melt pool:sastrugi",
+               "crack steam:glacier", "glacier ice:glacier", "ice rubble:glacier", "camp tent:glacier", "second tent:glacier", "crevasse:glacier", "flag pole:glacier", "route flag:flag pole", "ice rubble:crevasse", "sastrugi:glacier", "sastrugi:crevasse", "sastrugi:ice rubble", "sastrugi:sastrugi", "sastrugi:flag pole", "glacier:far ridges", "ice rubble:ice rubble")
+    s.happens("on a Chilean glacier he pushes a heat probe down into a crack and steam roars up; the big hump of glacier ice beside him melts and slumps away into meltwater, and a dark volcano that was buried inside it appears, its crater glowing",
+              [pr, mound], 0.1, 0.85, moves=[pr])
     s.crane(0.3, 1.0, 0.3, look=Vector((6.0, 30.0, 3.5)))
     return s.done()
 
@@ -202,8 +214,8 @@ def shot2():
     and a spray of black chips each time; the third blow, on the pale band, only puffs grey dust; he leans in, then looks
     up the pale band, surprised."""
     s = D.Shot(globals(), "lava_layer_outcrop_sampling")
-    s.sky("afternoon", sun_az=-20, strength=1.1)
-    s.hero(u=0.3, height=0.48, face_v=0.42, cam_h=0.6, yaw=14)
+    s.sky("afternoon", sun_az=60, strength=1.4)
+    s.hero(u=0.22, height=0.42, face_v=0.4, cam_h=0.6, yaw=14)
     s.ground("scree", area=(-40, 40, -10, 60), relief=0.08, tint="#7A716A", name="scree")
     peaks(s, y0=45.0, seed=6)
     s.act([(0.02, "turn", 48, 1.0)])
@@ -211,8 +223,8 @@ def shot2():
     h0 = s.hand_point("R", (0.6, 1.0, -0.15), TA); fw = s.hand_point("R", (0.6, 1.3, -0.15), TA) - h0; fw.z = 0; fw.normalize()
     face = h0 + fw * 0.33                                 # the rock face, a hammer's length past his hand
     wall = _E("outcrop")
-    dark = FX.ph_mat("gray_rocks", scale=0.5, tint="#6A5E56", name="lava band", bump=2.2); tan = FX.ph_mat("gray_rocks", scale=0.4, tint="#F0C894", name="ash band", bump=1.6)
-    pale = FX.ph_mat("gray_rocks", scale=0.35, tint="#FFFFFF", name="till band", bump=1.8)
+    dark = FX.ph_mat("gray_rocks", scale=0.5, tint="#4A2620", name="lava band", bump=2.2); tan = FX.ph_mat("gray_rocks", scale=0.4, tint="#B98A5E", name="ash band", bump=1.6)
+    pale = FX.ph_mat("gray_rocks", scale=0.35, tint="#D9D3C8", name="till band", bump=1.8)
     z = -0.4; bands = []; k = 0
     plan = [(dark, 0.14), (tan, 0.07), (dark, 0.12), (tan, 0.05), (dark, 0.1), (tan, 0.06), (dark, 0.12),
             (pale, 0.7), (dark, 0.1), (tan, 0.06), (dark, 0.14), (tan, 0.08), (dark, 0.12), (tan, 0.06), (dark, 0.18)]
@@ -224,7 +236,7 @@ def shot2():
             pale_lo = z - (h0.z + 0.0)
         o = K.box(f"outcrop band {k}", (0.0, 0.6, z + t / 2), (7.0, 1.2, t + 0.002), m, bev=0.01, parent=wall)
         bands.append(o); zs.append((m, z, z + t)); z += t; k += 1
-    K.box("outcrop top", (0.0, 0.6, z + 0.6), (7.0, 1.2, 1.2), rock("#5E5650", "outcrop top"), bev=0.05, parent=wall)
+    K.box("outcrop top", (0.0, 0.6, z + 1.3), (7.0, 1.2, 2.6), rock("#5E5650", "outcrop top"), bev=0.05, parent=wall)
     rnd = random.Random(5)
     p_lo = [a for m, a, b in zs if m is pale][0]; p_hi = [b for m, a, b in zs if m is pale][0]
     for j in range(22):                                   # glacier boulders stuck in the pale band
@@ -249,9 +261,9 @@ def shot2():
         hm.rotation_euler = (0, RAD(a), ya); hm.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
     blk = _mat("lava chips", "#1E1B19", rough=0.7)
     for k2, t in enumerate(th[:2]):
-        s.flash(marks[k2] - fw * 0.02, t, power=60.0, col=(1.0, 0.85, 0.6), dur=0.2, r=0.04, name=f"hammer spark {k2}")
-        s.debris(marks[k2] - fw * 0.03, 26, t, blk, speed=1.2, size=(0.008, 0.022), seed=20 + k2, spread=1.0, up=0.6, ground_z=0.0)
-    s.dust(marks[2] - fw * 0.05, th[2], w=0.5, h=0.5, dur=1.6, col=(0.75, 0.74, 0.72), dens=2.0, seed=3.0)
+        s.flash(marks[k2] - fw * 0.04, t, power=260.0, col=(1.0, 0.8, 0.5), dur=0.3, r=0.07, name=f"hammer spark {k2}")
+        s.debris(marks[k2] - fw * 0.03, 50, t, blk, speed=1.8, size=(0.008, 0.022), seed=20 + k2, spread=1.0, up=0.6, ground_z=0.0)
+    s.dust(marks[2] - fw * 0.05, th[2], w=0.7, h=0.7, dur=1.8, col=(0.75, 0.74, 0.72), dens=2.0, seed=3.0)
     s.debris(marks[2] - fw * 0.03, 16, th[2], _mat("till grit", "#B3B0AA", rough=0.9), speed=0.8, size=(0.006, 0.016), seed=31, spread=1.0, up=0.4, ground_z=0.0)
     s.act([(0.04, "look", marks[0], 0.8), (0.05, "face", "determined"), (th[1] + 0.04, "look", marks[2], 0.6), (th[2] + 0.04, "face", "surprised", 0.7),
            (0.84, "look", marks[2] + Vector((0, 0, 0.35)), 0.6), (0.9, "face", "wry")])
@@ -266,11 +278,11 @@ def shot2():
 
 # ============================================================ 3: the ice age lid, cut away
 def shot3():
-    """FEELING: dread. TECHNIQUE: MEDIUM-WIDE (about 0.2), high, a crane down. Blocking: Data stands on a thick ice cap;
-    the near side of the world is cut away under him: a deep wall of blue ice, then dark rock, and in the rock a
-    glowing chamber of magma with a pipe running up to the ice. Performance: he pumps a big T-handled plunger set in the
-    ice, three times; each push squeezes the glowing chamber flatter and darker, and the bubbles that were boiling up
-    the pipe stop; he leans on the plunger, satisfied."""
+    """FEELING: dread. TECHNIQUE: MEDIUM-WIDE (about 0.24), high, a push in. Blocking: Data stands on a thick ice cap;
+    the near side of the world is cut away under him: a wall of blue ice, then dark rock, and in the rock a glowing
+    chamber of magma with a pipe running up into the ice. Performance: he leans down hard on a big block of ice set on
+    the cap, three times, a thud and a puff of frost each time; each push squeezes the glowing chamber flatter and the
+    bubbles boiling up the pipe stop; he looks to us, pleased."""
     s = D.Shot(globals(), "ice_age_lid_cutaway")
     s.sky("overcast", sun_az=40, strength=0.8)
     s.hero(u=0.42, height=0.24, face_v=0.74, cam_h=1.3, yaw=-6)
@@ -281,9 +293,16 @@ def shot3():
     K.box("ice wall", (0.0, Y0 + 4.0, -ICE / 2), (16.0, 8.0, ICE), ice_mat(), bev=0.02)
     K.box("rock wall", (0.0, Y0 + 4.0, -ICE - ROCK / 2), (16.0, 8.0, ROCK), rock("#3E3834", "deep rock"), bev=0.02)
     K.box("cut floor", (0.0, Y0 - 6.0, -ICE - ROCK - 0.05), (40.0, 12.0, 0.1), rock("#2C2825", "cut floor"), bev=0.0)
-    cx = 0.15; cz = -ICE - 0.6
+    s.act([(0.02, "turn", 20, 0.9)])
+    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
+    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
+    th = _E("ice weight", loc=(hp.x, hp.y, 0.0))           # a big cracked block of ice set on the cap: he leans his weight on it
+    wc = ob * 0.17
+    wb = K.box("ice weight block", (wc.x, wc.y, (hp.z - 0.01) / 2), (0.36, 0.36, hp.z - 0.01), ice_mat(), bev=0.07)
+    wb.parent = th
+    cx = hp.x + wc.x; cz = -ICE - 0.6
     ch = K.sph("magma chamber", (cx, Y0 + 0.22, cz), 0.42, magma_mat(), scale=(1.9, 1.0, 0.9), seg=32, ring=16)
-    pipe = K.cyl("magma pipe", (cx, Y0 + 0.04, -ICE - 0.12), 0.07, 0.32, magma_mat(), v=16)
+    pipe = K.cyl("magma pipe", (cx, Y0 + 0.04, -ICE - 0.05), 0.07, 0.46, magma_mat(), v=16)
     sq = [(0.0, (1, 1, 1)), (0.2, (1, 1, 1)), (0.24, (1.06, 1, 0.82)), (0.45, (1.06, 1, 0.82)), (0.49, (1.12, 1, 0.66)), (0.7, (1.12, 1, 0.66)), (0.74, (1.18, 1, 0.52)), (1.0, (1.18, 1, 0.52))]
     _keyscale(s, ch, sq)
     _keyscale(s, pipe, [(0.0, (1, 1, 1)), (0.7, (1, 1, 1)), (0.76, (0.4, 0.4, 1)), (1.0, (0.4, 0.4, 1))])
@@ -296,24 +315,15 @@ def shot3():
         s.move(o, [(0.0, tuple(o.location), None), (t0, tuple(o.location), None), (min(1.0, t0 + 0.12), (o.location.x, o.location.y, -ICE + 0.02), None),
                    (1.0, (o.location.x, o.location.y, -ICE + 0.02), None)], ease=False, by="water")
         s.appear(o, t0); s.appear(o, min(1.0, t0 + 0.12), show=False); bubbles.append(o)
-    s.act([(0.02, "turn", 20, 0.9)])
-    hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
-    ob = Vector((hp.x, hp.y, 0)); ob.normalize()
-    pl = _E("plunger", loc=(0, 0, 0))
-    K.box("plunger box", tuple(Vector((hp.x, hp.y, 0.15)) + ob * 0.12), (0.2, 0.2, 0.3), _mat("plunger red", "#A8291F", rough=0.5), bev=0.02)
-    rp = Vector((hp.x, hp.y, 0)) + ob * 0.12             # the rod stands off past his hand; he grips the T's near end
-    K.cyl("plunger rod", (rp.x, rp.y, (hp.z + 0.3) / 2), 0.016, hp.z - 0.3, _mat("probe steel", "#B8BDC2", rough=0.3, metal=0.9), v=10)
-    bc = Vector((hp.x, hp.y, 0)) + ob * 0.08
-    bar = K.cyl("plunger bar", (bc.x, bc.y, hp.z - 0.035), 0.016, 0.09, _mat("plunger black", "#1E2022", rough=0.5), v=12)
-    bar.rotation_euler = (0, RAD(90), math.atan2(ob.y, ob.x))
-    th = K.cyl("plunger handle", (hp.x, hp.y, hp.z - 0.02), 0.026, 0.07, _mat("plunger grip", "#C23A2B", rough=0.5), v=14)
-    s.press(th, [0.3, 0.52, 0.74], side="R", depth=0.02, lift=0.07, dur=0.03, back=1.1, lead=1.0)
+    s.press(th, [0.3, 0.52, 0.74], side="R", depth=0.04, lift=0.07, dur=0.03, back=1.1, lead=1.0)
+    for k, t in enumerate((0.3, 0.52, 0.74)):
+        s.dust(Vector((hp.x + wc.x, hp.y + wc.y, 0.03)), t, w=0.5, h=0.25, dur=0.8, col=(0.92, 0.95, 0.97), dens=2.0, seed=1.0 + k)
+        s.shake(t, amp=0.008, dur=0.25)
     s.act([(0.04, "look", th, 0.7), (0.05, "face", "determined"), (0.3, "look", ch, 0.8), (0.5, "look", th, 0.5), (0.8, "look", ch, 0.7),
            (0.9, "look", "lens", 0.9), (0.9, "face", "pleased", 1.0)])
     s.touch = ("ice wall:rock wall", "ice wall:ice cap", "rock wall:cut floor", "magma chamber:rock wall", "magma pipe:rock wall", "magma pipe:magma chamber",
-               "magma pipe:ice wall", "magma bubble:magma pipe", "magma bubble:rock wall", "magma bubble:magma bubble", "magma bubble:ice wall", "plunger box:ice cap",
-               "plunger rod:plunger box", "plunger handle:plunger rod", "plunger bar:plunger rod", "plunger handle:plunger bar", "plunger bar:plunger handle", "far ridges:ice cap", "ice cap:ice wall")
-    s.happens("he stands on a thick ice cap cut away beneath him and pumps a big plunger set in the ice, three times; each push squeezes the glowing magma chamber in the rock below flatter and darker, and the bubbles boiling up its pipe stop",
+               "magma pipe:ice wall", "magma bubble:magma pipe", "magma bubble:rock wall", "magma bubble:magma bubble", "magma bubble:ice wall", "ice weight block:ice cap", "dust:ice cap", "dust:ice weight block", "far ridges:ice cap", "ice cap:ice wall")
+    s.happens("he stands on a thick ice cap cut away beneath him and leans down hard on a big cracked block of ice, three times; each push squeezes the glowing magma chamber in the rock below flatter and darker, and the bubbles boiling up its pipe stop",
               [ch, pipe] + bubbles, 0.2, 0.8, moves=[ch])
     s.push(0.1, 0.9, Vector((cx * 0.5, Y0, -0.6)), k=0.12)
     return s.done()
@@ -362,7 +372,7 @@ def shot4():
     rod = K.cyl("crowbar rod", tuple((gm + tipp) / 2), 0.016, d.length + 0.1, _mat("crowbar steel", "#3E4448", rough=0.4, metal=0.85), v=10, parent=bar)
     rod.rotation_mode = 'QUATERNION'; rod.rotation_quaternion = d.to_track_quat('Z', 'Y')
     s.handle(bar, [(TA, gm), (0.28, gm), (0.4, gm - Vector((0, 0, 0.16))), (1.0, gm - Vector((0, 0, 0.16)))], side="R", back=None, both=False, under=0.0, lead=1.2)
-    fn = FX.embers(origin=(vc.x, vc.y, 0.4), n=160, speed=5.5, cone=0.35, size=(0.02, 0.05), t0=s.T(0.56), t1=s.T(1.0), period=1.0, seed=2, ground_z=0.0, splats=4, name="vent clots")
+    fn = FX.embers(origin=(vc.x, vc.y, 0.4), n=240, speed=6.2, cone=0.25, size=(0.025, 0.06), wind=(fw.x * 1.2, fw.y * 1.2), t0=s.T(0.56), t1=s.T(1.0), period=1.0, seed=2, ground_z=0.0, splats=4, name="vent clots")
     steam(s, (vc.x, vc.y, 0.2), [(0.0, 0.0), (0.42, 0.0), (0.5, 1.0), (1.0, 1.0)], w=0.9, h=3.5, seed=3.3, name="vent steam")
     caused(s, fn)
     s.glow(Vector((vc.x, vc.y, 1.0)), power=600.0, col=(1.0, 0.5, 0.15), r=1.0, keys=[(0.0, 0.15), (0.42, 0.3), (0.6, 1.0), (1.0, 1.0)], name="vent glow")
@@ -380,37 +390,40 @@ def shot4():
 
 # ============================================================ 5: the station in Antarctica (the cold open)
 def shot5():
-    """FEELING: epic (the cold open). TECHNIQUE: WIDE (about 0.14), a slow orbit. Blocking: Data small at frame left by an
-    alarm post outside a research hut on the Antarctic ice, penguins round him; behind them the ice swells and a volcano
-    blasts up through it. Performance: he slams the alarm; the ice dome behind bursts, slabs of ice are flung, a curtain
-    of glowing lava and a column of ash shoot up; the penguins waddle away fast across the ice; he turns to us."""
+    """FEELING: unease (the question). TECHNIQUE: WIDE (about 0.14), a slow orbit. Blocking: Data small at frame left by an
+    alarm post on the Antarctic ice, penguins round him; behind them a research station sits on a smooth dome of ice.
+    Performance: he slams the alarm; the dome under the station sags, glowing lava cracks split the ice round it and
+    steam hisses out; the station sinks and tilts; the penguins waddle away fast; he turns to us. No eruption."""
     s = D.Shot(globals(), "glacier_blowout_penguin_station")
     s.sky("day", sun_az=-100, strength=1.0)
     s.hero(u=0.3, height=0.14, face_v=0.22, cam_h=0.25, yaw=-10)
     glacier(s, (-80, 80, -10, 80), zfn=lambda x, y: 0.08 * FX.fbm(x * 0.3, y * 0.3, 11), name="antarctic ice")
     peaks(s, y0=60.0, seed=12, tint="#4E4844")
-    hut = s.real(HOUSE, at=(-4.0, 8.0, 0.0), yaw=170, height=3.0, name="station hut")
-    c = s.at(0.62, 26.0)
-    t_b = 0.26
-    dome = FX.grid("ice swell", -5, 5, -5, 5, lambda x, y: 3.0 * math.exp(-(x * x + y * y) / 8.0) + 0.1 * FX.fbm(x, y, 2), ice_mat(), step=0.3)
+    c = s.at(0.62, 15.0); c.z = 0.0
+    t_b = 0.3
+    dome = FX.grid("ice swell", -7, 7, -7, 7, lambda x, y: 2.6 * math.exp(-(x * x + y * y) / 10.0) + 0.05 * FX.fbm(x, y, 2), ice_mat(), step=0.25)
     dome.location = (c.x, c.y, -0.1)
-    _keyscale(s, dome, [(0.0, (1, 1, 0.15)), (0.08, (1, 1, 0.15)), (t_b, (1, 1, 1.0))])
-    s.appear(dome, t_b + 0.01, show=False); caused(s, dome)
-    hole = K.cyl("blast hole", (c.x, c.y, 0.01), 4.0, 0.03, _mat("hole dark", "#16303F", rough=0.1), v=40)
-    s.appear(hole, t_b)
-    fn = FX.lava_fountain(base=(c.x, c.y, 0.2), h=18.0, w=2.6, length=4.0, clots=700, seed=5, t0=s.T(t_b), clot_size=2.5, power=7000.0,
-                          keys=[(0.0, 0.0), (s.T(t_b), 0.0), (s.T(t_b + 0.08), 1.0), (s.T(1.0) + 1.0, 1.0)], t_end=s.T(1.0) + 1.0, name="blast fountain")
-    caused(s, fn)
-    ash(s, (c.x, c.y, 10.0), t_b, w=8.0, h=30.0, seed=2.1, name="blast ash")
-    steam(s, (c.x, c.y, 0.0), [(0.0, 0.0), (t_b, 0.0), (t_b + 0.05, 1.0), (1.0, 1.0)], w=6.0, h=9.0, seed=6.6, name="blast steam")
-    rnd = random.Random(9)
-    for k in range(9):                                    # slabs of the ice sheet tipped up and flung
-        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(1.5, 3.5)
-        p0 = c + Vector((r * math.cos(a), r * math.sin(a), 0.6))
-        b = block(f"flung slab {k}", tuple(p0), rnd.uniform(0.8, 1.6), rnd, squash=0.5)
-        v = Vector((math.cos(a) * rnd.uniform(3, 7), math.sin(a) * rnd.uniform(3, 7) - 2.0, rnd.uniform(9, 15)))
-        fly(s, b, p0, v, t_b, min(1.0, t_b + 0.42), spin=(rnd.uniform(-200, 200), rnd.uniform(-200, 200), 0), floor=0.5)
-    s.shake(t_b, amp=0.05, dur=0.9)
+    _keyscale(s, dome, [(0.0, (1, 1, 1)), (t_b, (1, 1, 1)), (0.6, (1.02, 1.02, 0.72)), (0.9, (1.04, 1.04, 0.5)), (1.0, (1.04, 1.04, 0.48))])
+    hut = s.real(HOUSE, at=(c.x, c.y, 2.45), yaw=200, height=3.0, name="station hut")
+    s.move(hut, [(0.0, (c.x, c.y, 2.45), (0, 0, 200)), (t_b, (c.x, c.y, 2.45), (0, 0, 200)), (0.6, (c.x, c.y, 1.72), (3, 2, 200)), (0.9, (c.x, c.y, 1.15), (6, 4, 200)),
+                 (1.0, (c.x, c.y, 1.1), (6, 4, 200))], by="water")
+    caused(s, dome, hut)
+    rnd = random.Random(9); cracks = []
+    for k in range(12):                                   # glowing cracks split the ice out from under the station
+        a = 2 * math.pi * k / 12 + rnd.uniform(-0.2, 0.2); r = rnd.uniform(3.5, 5.0); ln = rnd.uniform(2.5, 4.5)
+        p = c + Vector((math.cos(a) * (r + ln / 2), math.sin(a) * (r + ln / 2), 0.012))
+        ux, uy = math.cos(a), math.sin(a); w = rnd.uniform(0.12, 0.25); r0 = c + Vector((ux * r, uy * r, 0)); r1 = c + Vector((ux * (r + ln), uy * (r + ln), 0))
+        ol = [(r0.x + uy * w, r0.y - ux * w), (r1.x, r1.y), (r0.x - uy * w, r0.y + ux * w)]
+        lf = FX.lava_flow(ol if (ol[1][0] - ol[0][0]) * (ol[2][1] - ol[0][1]) - (ol[1][1] - ol[0][1]) * (ol[2][0] - ol[0][0]) > 0 else ol[::-1],
+                          z=0.0, thick=0.05, fresh=1.0, glow=20.0, seed=k, name="lava crack")
+        t0 = t_b + 0.02 * k
+        for o in list(lf["objects"]) + list(lf.get("rim") or []):
+            s.appear(o, t0)
+        cracks.append(lf["lava"])
+        if k % 3 == 0: steam(s, tuple(p), [(0.0, 0.0), (t0 + 0.05, 0.0), (t0 + 0.15, 0.9), (1.0, 1.0)], w=1.2, h=4.0, seed=k * 1.7, name="crack steam")
+    caused(s, *cracks)
+    s.glow(Vector((c.x, c.y, 0.5)), power=4000.0, col=(1.0, 0.45, 0.12), r=4.0, keys=[(0.0, 0.0), (t_b, 0.0), (0.7, 0.8), (1.0, 1.0)], name="under glow")
+    s.shake(t_b, amp=0.02, dur=0.6)
     s.act([(0.02, "turn", 20, 0.9)])
     hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
     ob = Vector((hp.x, hp.y, 0)); ob.normalize()
@@ -436,13 +449,12 @@ def shot5():
             q = p0.lerp(goal, j / n); ks.append((t0 + (0.95 - t0) * j / n, tuple(q), (10 if j % 2 else -10, 0, 210)))
         s.move(p, ks, by="self"); pens.append(p)
     s.act([(0.04, "look", btn, 0.6), (0.06, "face", "worried"), (t_b + 0.02, "look", Vector((c.x, c.y, 8.0)), 0.8), (t_b + 0.04, "face", "alarmed"),
-           (0.6, "look", pens[0], 0.7), (0.84, "look", "lens", 0.9), (0.86, "face", "wry")])
-    s.touch = ("alarm post:antarctic ice", "alarm box:alarm post", "alarm button:alarm box", "alarm stalk:alarm box", "alarm button:alarm stalk", "alarm stalk:alarm button", "alarm lamp:alarm box", "station hut:antarctic ice",
-               "penguin:antarctic ice", "penguin:penguin", "flung slab:antarctic ice", "flung slab:flung slab", "flung slab:ice swell", "ice swell:antarctic ice",
-               "blast hole:antarctic ice", "blast fountain:antarctic ice", "blast fountain:ice swell", "blast fountain:flung slab", "blast ash:blast fountain",
-               "blast steam:antarctic ice", "blast steam:flung slab", "fx lava clot:antarctic ice", "blast fountain clot:blast fountain", "blast fountain clot:blast hole", "flung slab:blast ash", "blast ash:flung slab", "flung slab:blast fountain", "flung slab:blast steam", "blast fountain splat:blast fountain", "blast fountain:blast fountain", "blast fountain:blast ash", "blast fountain:blast steam", "blast fountain clot:blast ash", "blast fountain clot:blast steam", "blast fountain clot:antarctic ice", "blast fountain splat:antarctic ice", "blast fountain clot:ice swell", "blast fountain clot:flung slab", "fx lava clot:flung slab", "fx lava clot:fx lava clot", "far ridges:antarctic ice")
-    s.happens("outside an Antarctic research hut he slams the alarm as the ice behind swells and a volcano blasts up through it, flinging slabs of ice, glowing lava and a column of ash; the penguins round him waddle away fast",
-              [btn, dome] + pens, 0.12, 0.9, moves=pens)
+           (0.6, "look", pens[0], 0.7), (0.72, "look", "lens", 0.9), (0.74, "face", "wry")])
+    s.touch = ("alarm post:antarctic ice", "alarm box:alarm post", "alarm button:alarm box", "alarm stalk:alarm box", "alarm button:alarm stalk", "alarm stalk:alarm button", "alarm lamp:alarm box",
+               "station hut:ice swell", "station hut:station hut", "station hut:antarctic ice", "ice swell:antarctic ice", "lava crack:antarctic ice", "lava crack:lava crack", "lava crack:ice swell", "crack steam:lava crack",
+               "crack steam:antarctic ice", "crack steam:ice swell", "penguin:antarctic ice", "penguin:penguin", "penguin:lava crack", "far ridges:antarctic ice")
+    s.happens("on the Antarctic ice he slams the alarm as the ice dome under the research station behind him sags, glowing lava cracks split the ice round it and steam hisses out; the station sinks and tilts, the penguins round him waddle away fast, and he turns to us",
+              [btn, dome, hut] + pens, 0.12, 0.9, moves=pens)
     s.orbit(0.0, 1.0, 12)
     return s.done()
 
