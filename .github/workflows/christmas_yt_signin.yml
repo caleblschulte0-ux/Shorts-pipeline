@@ -1,0 +1,42 @@
+name: Christmas channel - one-time YouTube sign-in on the PC (no upload)
+
+# caaleb 2026-12-16: "How can I set you up to post them for me", then his tap on "Yes, set it up". The Christmas
+# ambience videos (25-55 GB each) are on his PC and are uploaded FROM his PC by PCWork, outside this pipeline: they
+# are not a registered channel's format, no showrunner judges them, and nothing here posts anything. This job only
+# does the part that needs the pipeline's Google app: it puts the app's client file on the PC and opens Google's
+# "choose account, Allow" page on his screen once, for OpenRangeAmbiance. The token is saved on the PC and nowhere else.
+#
+# It lives on this branch alone, like data3d_ship.yml lives on its own: never merged, no PR (auto-merge would take it).
+# .github/triggers/christmas_yt_signin: any change to the file starts one sign-in. Push it only when he is at the PC.
+on:
+  push:
+    branches: ['claude/christmas-yt-signin']
+    paths: ['.github/triggers/christmas_yt_signin']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: christmas-yt-signin
+  cancel-in-progress: true
+
+jobs:
+  signin:
+    if: ${{ github.event_name == 'push' && github.repository == 'caleblschulte0-ux/Shorts-pipeline' }}
+    name: Google Allow page on the PC
+    runs-on: [self-hosted, data3d-gpu]
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 1}
+      - name: Sign in (he picks OpenRangeAmbiance and clicks Allow)
+        env:
+          YT_CLIENT_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YT_EXPECTED_CHANNEL: OpenRangeAmbiance
+        run: |
+          py="$HOME/PCWork/ytvenv/Scripts/python.exe"
+          test -x "$py" || { echo "::error::the upload libraries are not installed yet ($py)"; exit 1; }
+          "$py" tools/christmas/yt_signin.py
