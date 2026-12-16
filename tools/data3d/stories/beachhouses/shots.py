@@ -256,7 +256,7 @@ def shot2():
                "roof gull:row house", "snapped piling:snapped piling", "row house:sea spray", "row house:dust")
     s.happens("he cranks a storm siren on the beach as a wave surges through a row of stilt houses with gaps of snapped pilings; the next house leans out and topples into the surf and the gull on its roof flaps away",
               [fall, gull, crank], 0.06, t1 + 0.05, moves=[fall, crank])
-    s.crane(0.06, 1.0, 0.15, look=Vector((5.0, 18.0, 1.0)))
+    s.crane(0.06, 1.0, 0.15, look=Vector((2.5, 10.0, 0.2)))
     return s.done()
 
 
@@ -374,8 +374,8 @@ def shot5():
     root, pil = stilt_house("next house", hx, hy, z0=1.5, w=3.4, d=3.0, seed=61, wall="#C9A98E")
     for k, (x, y) in enumerate(((-6.5, 4.0), (8.0, 4.5))):
         stilt_house(f"storm row {k}", x, y, z0=1.5, w=3.4, d=3.0, seed=70 + k)
-    sign = K.board("for sale sign", ["FOR SALE"], (hx - 0.9, hy - 1.9, 0.75), 0.0, w=0.62, h=0.3, col="#F2F0EA", ink="#B3261E")
-    K.cyl("for sale sign post", (hx - 0.9, hy - 1.86, 0.3), 0.025, 0.9, timber(), v=8, parent=sign)
+    sign = K.board("for sale sign", ["FOR SALE"], (hx - 0.45, hy - 1.9, 0.75), 0.0, w=0.62, h=0.3, col="#F2F0EA", ink="#B3261E")
+    K.cyl("for sale sign post", (hx - 0.45, hy - 1.86, 0.3), 0.025, 0.9, timber(), v=8, parent=sign)
     sp = Vector(sign.location)
     t_s = 0.5
     s.move(sign, [(0.0, tuple(sp), (0, 0, 0)), (t_s, tuple(sp), (0, 0, 0)), (t_s + 0.06, tuple(sp + Vector((0.2, 0.3, -0.6))), (30, 10, 20)),
