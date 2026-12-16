@@ -114,9 +114,10 @@ def shot1():
     hits = [s.hand_point("R", (0.65, 0.9, -0.45), 0.24), s.hand_point("R", (0.65, 0.9, -0.42), 0.34), s.hand_point("R", (0.65, 0.9, -0.45), 0.44)]
     L = 0.3                                              # the tamper's shaft: his hand on top, the iron foot on the step
     foot = hits[0] - Vector((0, 0, L))
-    ns = K.box("new step", (foot.x, foot.y, H / 2 - 0.004), (0.9, 0.5, H), sm, bev=0.01)
-    ns.rotation_euler = (0, 0, math.atan2(foot.y - m.y, foot.x - m.x) + math.pi / 2)
-    _keyloc(s, ns, [(0.0, (foot.x, foot.y, H / 2 + 0.02)), (0.24, (foot.x, foot.y, H / 2 + 0.013)), (0.34, (foot.x, foot.y, H / 2 + 0.006)), (0.44, (foot.x, foot.y, H / 2 - 0.004)), (1.0, (foot.x, foot.y, H / 2 - 0.004))])
+    od = Vector((foot.x, foot.y, 0)).normalized(); nc = foot + od * 0.16
+    ns = K.box("new step", (nc.x, nc.y, H / 2 - 0.004), (0.55, 0.34, H), sm, bev=0.01)
+    ns.rotation_euler = (0, 0, math.atan2(nc.y - m.y, nc.x - m.x) + math.pi / 2)
+    _keyloc(s, ns, [(0.0, (nc.x, nc.y, H / 2 + 0.02)), (0.24, (nc.x, nc.y, H / 2 + 0.013)), (0.34, (nc.x, nc.y, H / 2 + 0.006)), (0.44, (nc.x, nc.y, H / 2 - 0.004)), (1.0, (nc.x, nc.y, H / 2 - 0.004))])
     caused(s, ns)
     tm = _E("tamper")
     K.cyl("tamper shaft", (0, 0, -L / 2), 0.02, L, _mat("tamper wood", "#9A6B3E", rough=0.6), v=10, parent=tm)
@@ -132,16 +133,18 @@ def shot1():
     for k in range(6):                                   # the roundabout's palms and lamps
         a = 2 * math.pi * k / 6 + 0.4; r = 9.5
         s.real("palm", at=(m.x + r * math.cos(a), m.y + r * math.sin(a), 0.0), yaw=rnd.uniform(0, 360), name=f"plaza palm {k}")
+    for k, (u, d, yw) in enumerate(((0.12, 16.0, 75), (0.9, 14.0, 250), (0.45, 22.0, 100))):   # the roundabout's traffic
+        c = s.at(u, d); s.real("car", at=(c.x, c.y, 0.0), yaw=yw, name=f"roundabout car {k}")
     for k in range(4):
         s.model("street_lamp_01", at=(m.x - 6.0 + 4.0 * k, m.y + 5.5, 0.0), yaw=180, name=f"plaza lamp {k}")
     s.act([(0.04, "look", ns, 0.7), (0.05, "face", "determined"), (0.52, "face", "surprised", 0.6), (0.56, "look", Vector((m.x, m.y, 0.3)), 0.7),
            (0.7, "look", Vector((m.x, m.y, 6.0)), 0.9), (0.86, "look", "lens", 1.0), (0.88, "face", "wry")])
     s.touch = ("angel step:angel step", "angel step:plaza", "angel pedestal:angel step", "angel column:angel pedestal", "column gold ring:angel column",
                "column capital:angel column", "golden angel:column capital", "new step:plaza", "new step:angel step", "tamper foot:new step", "tamper shaft:tamper foot",
-               "dust:plaza", "dust:angel step", "dust:new step", "plaza palm:plaza", "plaza lamp:plaza")
+               "dust:plaza", "dust:angel step", "dust:new step", "plaza palm:plaza", "plaza lamp:plaza", "roundabout car:plaza")
     s.happens("at the foot of the Angel of Independence he tamps a new stone step into place under its stairs, three blows; then the whole monument heaves up out of the street again and leaves a gap under his new step",
               [tm, ns, mon], 0.15, 0.7, moves=[tm])
-    s.crane(0.55, 1.0, 0.7, look=Vector((m.x, m.y, 5.0)))
+    s.orbit(0.5, 1.0, -10)
     return s.done()
 
 
@@ -154,36 +157,33 @@ def shot2():
     is pushing on it."""
     s = D.Shot(globals(), "subway_track_bending")
     s.sky("afternoon", sun_az=-70, strength=1.1)
-    s.hero(u=0.24, height=0.3, face_v=0.3, cam_h=0.5, yaw=10)
+    s.hero(u=0.2, height=0.28, face_v=0.3, cam_h=1.4, yaw=10)
     pave("street", (-30, 30, -8, 40), aid="worn_asphalt", tint="#8D8A86", scale=1.4)
-    Y = 2.6                                              # the track, across the frame behind him
-    sag = lambda x, k: -k * math.exp(-((x - 1.2) ** 2) / 2.2)
-    bed = FX.ph_mat("gravel_floor_02", scale=1.0, tint="#7B746B", name="track ballast", bump=1.0)
-    ballast = FX.grid("track ballast", -14, 14, Y - 0.6, Y + 0.6, lambda x, y: 0.22 * max(0.0, 1 - abs(y - Y) / 0.9), bed, step=0.15)
-    rail = _mat("rail steel", "#6E6A66", rough=0.3, metal=0.9)
+    Y = 2.1                                              # the track, across the frame behind him
+    sag = lambda x, k: -k * math.exp(-((x - 0.7) ** 2) / 2.0)
+    bed = FX.ph_mat("concrete_floor_02", scale=0.6, tint="#6F6A64", name="track ballast", bump=0.3)
+    ballast = FX.grid("track ballast", -14, 14, Y - 1.45, Y + 1.45, lambda x, y: (0.6 + sag(x, 0.6)) * min(1.0, max(0.0, 1.6 - abs(y - Y) / 0.9)), bed, step=0.12)
+    rail = _mat("rail steel", "#C9C6C0", rough=0.25, metal=1.0)
     ties = []; rails = []
     N = 56
     for i in range(N):                                   # rails in short pieces, each keyed down the sag
         x = -14 + 28 * (i + 0.5) / N
         for side in (-0.28, 0.28):
-            o = K.box("rail", (x, Y + side, 0.3), (28 / N + 0.01, 0.06, 0.09), rail, bev=0.0); rails.append((o, x))
+            o = K.box("rail", (x, Y + side, 0.78), (28 / N + 0.01, 0.06, 0.09), rail, bev=0.0); rails.append((o, x))
         if i % 2 == 0:
-            t = K.box("track tie", (x, Y, 0.235), (0.16, 0.95, 0.05), _mat("tie concrete", "#9C9890", rough=0.8), bev=0.008); ties.append((t, x))
+            t = K.box("track tie", (x, Y, 0.65), (0.18, 1.0, 0.12), _mat("tie concrete", "#9C9890", rough=0.8), bev=0.008); ties.append((t, x))
     T0, T1 = 0.3, 0.62
     for o, x in rails + ties:
         z0 = o.location.z
         _keyloc(s, o, [(0.0, (x, o.location.y, z0)), (T0, (x, o.location.y, z0)), (T1, (x, o.location.y, z0 + sag(x, 0.55))), (1.0, (x, o.location.y, z0 + sag(x, 0.58)))])
     caused(s, [o for o, _ in rails + ties])
-    gb = FX.grid("track dip", -4, 6, Y - 0.9, Y + 0.9, lambda x, y: 0.23 + sag(x, 1.0) * math.exp(-((y - Y) ** 2) / 0.6), bed, step=0.15)
-    _keyscale(s, gb, [(0.0, (1, 1, 0.0)), (T0, (1, 1, 0.0)), (T1, (1, 1, 0.55)), (1.0, (1, 1, 0.58))])
-    caused(s, gb)
-    tr = s.real("subway", at=(9.0, Y, 0.35), yaw=0, height=1.95, name="subway train")
-    xs = [(0.0, 9.0), (0.25, 5.2), (0.5, 3.0), (0.62, 2.7)]
+    tr = s.real("subway", at=(11.0, Y, 0.83), yaw=0, height=1.95, name="subway train")
+    xs = [(0.0, 11.0), (0.25, 6.8), (0.5, 4.5), (0.62, 4.1)]
     keys = []
     for t, x in xs:
         dz = sag(x - 3.0, 0.55) if t >= T0 else 0.0
-        keys.append((t, (x, Y, 0.35 + dz * 0.5), (0, (-5 if t >= 0.55 else 0), 0)))
-    keys.append((1.0, (2.7, Y, 0.35 + sag(-0.3, 0.58) * 0.5), (0, -6, 0)))
+        keys.append((t, (x, Y, 0.83 + dz * 0.5), (0, (-6 if t >= 0.55 else 0), 0)))
+    keys.append((1.0, (4.1, Y, 0.66), (0, -6, 0)))
     s.move(tr, keys, by="water")
     caused(s, tr)
     s.act([(0.02, "turn", 30, 1.0)])
@@ -200,21 +200,22 @@ def shot2():
     K.cyl("signal post", (piv.x - 0.05, piv.y + 0.08, 0.26), 0.02, 0.52, _mat("signal grey", "#5B6066"), v=8)
     s.appear(lamp, 0.48)
     s.glow(Vector((piv.x - 0.05, piv.y + 0.0, 0.58)), power=8.0, col=(1.0, 0.15, 0.08), r=0.05, keys=[(0.0, 0.0), (0.47, 0.0), (0.5, 1.0), (1.0, 1.0)], name="signal glow")
-    s.dust(Vector((1.2, Y, 0.05)), T0 + 0.05, w=2.4, h=0.5, dur=1.6, col=(0.6, 0.58, 0.55), dens=1.4, seed=2.0)
+    s.dust(Vector((0.7, Y, 0.05)), T0 + 0.05, w=2.4, h=0.5, dur=1.6, col=(0.6, 0.58, 0.55), dens=1.4, seed=2.0)
     s.shake(0.6, amp=0.02, dur=0.5)
     for k in range(5):
-        s.model("street_lamp_01", at=(-8.0 + 4.5 * k, Y + 2.4, 0.0), yaw=180, name=f"track lamp {k}")
-    city(s, Y + 5.0, Y + 12.0, -16, 16, seed=3, name="track house")
-    s.act([(0.04, "look", tr, 0.8), (0.05, "face", "worried"), (0.4, "look", Vector((1.2, Y, 0.0)), 0.6), (0.42, "face", "alarmed", 0.6),
-           (0.68, "look", Vector((1.2, Y, -0.2)), 0.7), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+        s.model("street_lamp_01", at=(-8.0 + 4.5 * k, Y + 2.0, 0.0), yaw=180, name=f"track lamp {k}")
+    city(s, Y + 4.0, Y + 11.0, -16, 16, seed=3, name="track house")
+    s.act([(0.04, "look", tr, 0.8), (0.05, "face", "worried"), (0.4, "look", Vector((0.7, Y, 0.0)), 0.6), (0.42, "face", "alarmed", 0.6),
+           (0.68, "look", Vector((0.7, Y, -0.2)), 0.7), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
     s.touch = ("rail:track tie", "rail:rail", "track tie:track ballast", "track tie:track tie", "rail:track ballast", "track dip:track ballast", "track dip:street",
                "track tie:track dip", "rail:track dip", "subway train:rail", "subway train:track tie", "subway train:track ballast", "subway train:track dip", "track ballast:street",
                "signal stand:street", "lever rod:signal stand", "signal post:signal stand", "signal lamp:signal post", "signal post:street", "dust:track ballast", "dust:street", "dust:rail", "dust:track tie",
                "track lamp:street", "track house:street", "track house:track house")
     s.happens("as a subway train rolls in behind him the ground under the middle of the track sags: the rails bend down into a dip and the train's nose drops into it; he hauls the red signal lever down to stop it",
               [lev, tr] + [o for o, _ in rails[:4]], 0.12, 0.7, moves=[lev, tr])
-    s.crane(0.4, 1.0, 0.9, look=Vector((1.2, Y, 0.0)))
-    return s.done()
+    s.orbit(0.35, 1.0, 9)
+    _r = s.done()
+    return _r
 
 
 # ============================================================ 3: the core of lake clay
@@ -286,39 +287,40 @@ def shot4():
     Performance: he hits the pump's big button; water drains out of the clay down the pipe, the clay layer shrinks, and
     the street and its houses sink a whole storey's height past his pad; he looks down the gap, then at us."""
     s = D.Shot(globals(), "lakebed_well_cutaway_squeeze")
-    s.sky("afternoon", sun_az=50, strength=1.0)
-    s.hero(u=0.3, height=0.3, face_v=0.55, cam_h=0.9, yaw=-8)
+    s.sky("overcast", sun_az=40, strength=0.9)
+    s.hero(u=0.2, height=0.3, face_v=0.72, cam_h=0.3, yaw=-8)
     Y0 = -0.5; CL = 1.3; DROP = 0.45
-    pad = K.box("pile pad", (-1.2, Y0 + 4.0, -0.15), (4.0, 8.0, 0.3), FX.ph_mat("concrete_floor_02", scale=1.2, tint="#B8B4AC", name="pad concrete", bump=0.8), bev=0.02)
-    K.cyl("deep pile", (-0.6, Y0 + 0.35, -0.3 - (CL + 1.0) / 2), 0.16, CL + 1.0, _mat("pile concrete", "#9E9A92", rough=0.7), v=20)
+    pad = K.box("pile pad", (-1.2, Y0 + 4.0, -0.03), (4.0, 8.0, 0.06), FX.ph_mat("concrete_floor_02", scale=1.2, tint="#B8B4AC", name="pad concrete", bump=0.8), bev=0.02)
+    K.cyl("deep pile", (-0.6, Y0 + 0.35, -0.06 - (CL + 1.0) / 2), 0.16, CL + 1.0, _mat("pile concrete", "#9E9A92", rough=0.7), v=20)
     blk = _E("sinking block")
     st = []
-    st.append(K.box("street slab", (11.0, Y0 + 4.0, -0.15), (20.0, 8.0, 0.3), FX.ph_mat("worn_asphalt", scale=1.2, tint="#8D8A86", name="street asphalt", bump=0.8), bev=0.02))
+    st.append(K.box("street slab", (11.0, Y0 + 4.0, -0.03), (20.0, 8.0, 0.06), FX.ph_mat("worn_asphalt", scale=1.2, tint="#8D8A86", name="street asphalt", bump=0.8), bev=0.02))
     hs = city(s, Y0 + 1.6, Y0 + 7.0, 1.6, 16.0, seed=7, gap=0.2, name="block house")
     hang(blk, st + [h["root"] for h in hs])
-    clay = K.box("lake clay layer", (8.0, Y0 + 4.0, -0.3 - CL / 2), (22.0, 8.0, CL), FX.ph_mat("brown_mud", scale=0.8, tint="#8E8578", name="lake clay", bump=1.4), bev=0.0)
-    K.box("deep sand", (8.0, Y0 + 4.0, -0.3 - CL - 0.6), (22.0, 8.0, 1.2), FX.ph_mat("sand_01", scale=0.8, tint="#A08C6A", name="deep sand", bump=1.0), bev=0.0)
+    clay = K.box("lake clay layer", (8.0, Y0 + 4.0, -0.06 - CL / 2), (22.0, 8.0, CL), _mat("lake clay cut", "#8C7B66", rough=0.9), bev=0.0)
+    s.glow(Vector((3.0, Y0 - 2.8, -0.6)), power=600.0, col=(1.0, 0.97, 0.92), r=1.5, keys=[(0.0, 1.0), (1.0, 1.0)], name="cut fill")
+    K.box("deep sand", (8.0, Y0 + 4.0, -0.06 - CL - 0.6), (22.0, 8.0, 1.2), FX.ph_mat("sand_01", scale=0.8, tint="#A08C6A", name="deep sand", bump=1.0), bev=0.0)
     T0, T1 = 0.32, 0.8
     # the clay under the block shrinks from the top; under his pad the pile holds him where he is
-    clay.location.z = -0.3 - CL / 2
-    top0 = -0.3
+    clay.location.z = -0.06 - CL / 2
+    top0 = -0.06
     sq = (CL - DROP) / CL
     _keyscale(s, clay, [(0.0, (1, 1, 1)), (T0, (1, 1, 1)), (T1, (1, 1, sq)), (1.0, (1, 1, sq))])
-    _keyloc(s, clay, [(0.0, (8.0, Y0 + 4.0, -0.3 - CL / 2)), (T0, (8.0, Y0 + 4.0, -0.3 - CL / 2)), (T1, (8.0, Y0 + 4.0, -0.3 - CL + CL * sq / 2)), (1.0, (8.0, Y0 + 4.0, -0.3 - CL + CL * sq / 2))])
+    _keyloc(s, clay, [(0.0, (8.0, Y0 + 4.0, -0.06 - CL / 2)), (T0, (8.0, Y0 + 4.0, -0.06 - CL / 2)), (T1, (8.0, Y0 + 4.0, -0.06 - CL + CL * sq / 2)), (1.0, (8.0, Y0 + 4.0, -0.06 - CL + CL * sq / 2))])
     _keyloc(s, blk, [(0.0, (0, 0, 0)), (T0, (0, 0, 0)), (T1, (0, 0, -DROP)), (1.0, (0, 0, -DROP))])
     caused(s, clay, blk)
-    wm = _mat("clay water", "#3E7FA6", rough=0.05)
+    wm = _mat("clay water", "#3FA6E8", rough=0.05, emit=1.5)
     rw = random.Random(5); pockets = []
     for k in range(26):                                  # water held in the clay, on the cut face
-        p = (rw.uniform(1.2, 10.0), Y0 - 0.005, rw.uniform(-0.3 - CL + 0.15, -0.45))
-        o = K.sph("clay water", p, rw.uniform(0.05, 0.11), wm, scale=(1.6, 0.2, 0.8), seg=12, ring=8)
+        p = (rw.uniform(-0.8, 3.0), Y0 - 0.005, rw.uniform(-0.06 - CL + 0.15, -0.45))
+        o = K.sph("clay water", p, rw.uniform(0.08, 0.16), wm, scale=(1.6, 0.2, 0.8), seg=12, ring=8)
         t0 = T0 + (T1 - T0) * rw.uniform(0.0, 0.6)
-        z1 = p[2] - DROP * (p[2] - (-0.3 - CL)) / CL * -1.0
-        _keyscale(s, o, [(0.0, (1, 1, 1)), (t0, (1, 1, 1)), (t0 + 0.15, (0.05, 0.05, 0.05)), (1.0, (0.05, 0.05, 0.05))])
+        z1 = p[2] - DROP * (p[2] - (-0.06 - CL)) / CL * -1.0
+        _keyscale(s, o, [(0.0, (1.6, 0.2, 0.8)), (t0, (1.6, 0.2, 0.8)), (t0 + 0.15, (0.08, 0.01, 0.04)), (1.0, (0.08, 0.01, 0.04))])
         pockets.append(o)
     caused(s, pockets)
     pipe_x = 0.9
-    K.cyl("well pipe", (pipe_x, Y0 + 0.12, -0.3 - (CL + 1.2) / 2), 0.05, CL + 1.2, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), v=16)
+    K.cyl("well pipe", (pipe_x, Y0 + 0.12, -0.06 - (CL + 1.2) / 2), 0.05, CL + 1.2, _mat("pipe steel", "#7A8088", rough=0.35, metal=0.8), v=16)
     s.act([(0.02, "turn", 30, 0.9)])
     hp = s.hand_point("R", (0.75, 0.55, -0.45), 0.3)
     ob = Vector((hp.x, hp.y, 0)); ob.normalize()
@@ -347,7 +349,7 @@ def shot4():
                "pump puddle:pile pad", "pumped water:pump puddle", "dust:street slab", "dust:pile pad", "street slab:pile pad", "block house:pile pad", "clay water:deep sand", "clay water:well pipe")
     s.happens("on a concrete pad on a deep pile he hits the pump's button; the water drains out of the wet clay under the street and gushes from the pump, the clay shrinks, and the street and its houses sink a storey past his pad",
               [btn, blk, clay] + pockets[:6], 0.15, 0.85, moves=[blk])
-    s.orbit(0.1, 1.0, -9)
+    s.orbit(0.1, 1.0, -6)
     return s.done()
 
 
@@ -359,23 +361,23 @@ def shot5():
     satellite slides across the sky overhead; he turns to us."""
     s = D.Shot(globals(), "rooftop_radar_over_sinking_blocks")
     s.sky("dusk", sun_az=-110, strength=0.9)
-    s.hero(u=0.28, height=0.14, face_v=0.3, cam_h=1.6, yaw=-8)
-    pave("rooftop", (-6, 6, -6, 4.0), aid="concrete_floor_worn_001", tint="#B5AFA6", scale=1.0)
-    K.box("roof parapet", (0.0, 4.05, 0.12), (12.0, 0.15, 0.24), _mat("parapet plaster", "#E3D3B8", rough=0.8), bev=0.01)
+    s.hero(u=0.3, height=0.14, face_v=0.3, cam_h=1.1, yaw=-8)
+    pave("rooftop", (-6, 6, -6, 1.9), aid="concrete_floor_worn_001", tint="#C0634A", scale=1.0)
+    K.box("roof parapet", (0.0, 1.95, 0.12), (12.0, 0.15, 0.24), _mat("parapet plaster", "#E3D3B8", rough=0.8), bev=0.01)
     ZC = -3.5
     tk = _mat("water tank black", "#1E1F21", rough=0.55)
-    for k, (x, y) in enumerate(((2.4, 2.9), (3.6, 3.0))):   # the black water tanks on every Mexico City roof
+    for k, (x, y) in enumerate(((1.9, 1.4), (2.9, 1.5))):   # the black water tanks on every Mexico City roof
         K.cyl("roof tank", (x, y, 0.45), 0.42, 0.9, tk, v=28); K.cyl("roof tank lid", (x, y, 0.93), 0.2, 0.06, tk, v=20)
-    pave("city floor", (-80, 80, 4.2, 120), aid="worn_asphalt", tint="#7E7A74", scale=3.0, z=ZC)
-    blocks = city(s, 8.0, 40.0, -30, 30, z=ZC, seed=11, gap=0.6, name="city house")
-    red = _mat("radar red", "#E0402A", rough=0.6, emit=0.6)
+    pave("city floor", (-80, 80, 2.1, 120), aid="worn_asphalt", tint="#7E7A74", scale=3.0, z=ZC)
+    blocks = city(s, 4.5, 40.0, -30, 30, z=ZC, seed=11, gap=0.6, name="city house")
+    red = _mat("radar red", "#E0402A", rough=0.6, emit=3.0)
     rr = random.Random(12); sunk = []
     for hsd in blocks:
         r = hsd["root"]; x, y = r.location.x, r.location.y
         if abs(x - 4.0) < 14 and rr.random() < 0.55:
             t0 = 0.3 + 0.5 * (math.hypot(x - 4.0, y - 20.0) / 26.0)
-            _keyloc(s, r, [(0.0, tuple(r.location)), (t0, tuple(r.location)), (t0 + 0.08, (x, y, ZC - 0.15)), (1.0, (x, y, ZC - 0.15))])
-            mk = K.box("radar paint", (x, y - 1.3, ZC + 0.01), (2.6, 0.5, 0.01), red, bev=0.0)
+            _keyloc(s, r, [(0.0, tuple(r.location)), (t0, tuple(r.location)), (t0 + 0.08, (x, y, ZC - 0.5)), (1.0, (x, y, ZC - 0.5))])
+            mk = K.box("radar paint", (x, y - 1.3, ZC + 0.01), (2.6, 0.9, 0.01), red, bev=0.0)
             _keyscale(s, mk, [(0.0, (0.02, 1, 1)), (t0, (0.02, 1, 1)), (t0 + 0.06, (1, 1, 1)), (1.0, (1, 1, 1))])
             sunk.append(r); sunk.append(mk)
     caused(s, sunk)
@@ -389,7 +391,7 @@ def shot5():
     K.box("radar console", (pc.x, pc.y, (hp.z - 0.06) / 2), (0.18, 0.14, hp.z - 0.06), _mat("console white", "#DADDE0", rough=0.4, metal=0.2), bev=0.015)
     btn = K.cyl("radar switch", (hp.x, hp.y, hp.z - 0.05), 0.035, 0.02, _mat("button green", "#2EA043", rough=0.35), v=20)
     s.press(btn, [0.28], side="R", depth=0.01, lift=0.07, dur=0.03, back=0.9, lead=0.6)
-    dc = Vector((-0.9, 2.2, 0.0))
+    dc = Vector((-0.7, 1.2, 0.0))
     dish = _E("radar dish", loc=(dc.x, dc.y, 0.9))
     K.cyl("radar mast", (dc.x, dc.y, 0.45), 0.05, 0.9, _mat("mast grey", "#8A9096", rough=0.4, metal=0.6), v=12)
     d1 = K.sph("radar bowl", (dc.x, dc.y + 0.1, 1.05), 0.45, _mat("dish white", "#EEF0F2", rough=0.4), scale=(1, 0.3, 1), seg=24, ring=12)
