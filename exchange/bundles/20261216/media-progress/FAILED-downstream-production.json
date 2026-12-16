@@ -1,7 +1,7 @@
 {
   "schema": "chatgpt-production-blocker/v1",
   "date": "20261216",
-  "written_at": "2026-12-16T12:33:00Z",
+  "written_at": "2026-12-16T12:35:00Z",
   "status": "blocked",
   "exact_failed_step": "The explicitly dispatched Daily Shorts workflow was cancelled before any job steps ran, so the remaining Third clips were not rendered or uploaded.",
   "attempts": [
@@ -44,13 +44,14 @@
       "reason": "The index is stale; every selected key already existed in its answer file."
     },
     "rewrites": {
-      "open_index": 86,
+      "open_index": 84,
       "first_round_answered": 10,
-      "second_round_top_ten_covered": 10,
-      "second_round_new_revision_answers": 9,
-      "additional_top_ten_answered_from_existing_paths": 1,
-      "latest_claim_run_id": 49795430358,
-      "latest_claim_status": "in_progress"
+      "second_round_answers_committed_across_index_refreshes": 11,
+      "current_top_ten_answered": 8,
+      "current_top_ten_skipped": 2,
+      "skip_reason": "The index refreshed again after answers were committed; the second-round rewrite cap was exhausted, so passenger r26 and vocational-pupils r4 were not answered in this run.",
+      "latest_claim_run_id": 49796445922,
+      "latest_claim_status": "pending"
     }
   },
   "remaining_shortfall": {
