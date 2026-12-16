@@ -337,7 +337,10 @@ jobs:
           # narration, the samples and size), so a run that timed out or was cancelled and is shipped again unchanged
           # picks up at its first missing frame instead of starting over (2026-12-14: zombiefire lost 359 rendered
           # frames that way). render_range.py already skips a frame that is on disk.
-          key=$(printf '%s ' "$(git rev-parse HEAD:tools/data3d)" "${{ needs.plan.outputs.assets_sha }}" "${{ needs.cfg.outputs.narr_run }}" "$SPP" "$PCT" "$FIN" | sha1sum | cut -c1-16)
+          # The code tree WITHOUT the other stories, plus this story's own folder: editing one story must not throw away
+          # another's kept frames (2026-12-16: kingtide edits re-keyed glacierlake at 617/870 and zombiefire).
+          code=$(git ls-tree HEAD tools/data3d/ | awk '$4 != "tools/data3d/stories"' | git hash-object --stdin)
+          key=$(printf '%s ' "$code" "$(git rev-parse HEAD:tools/data3d/stories/$STORY)" "${{ needs.plan.outputs.assets_sha }}" "${{ needs.cfg.outputs.narr_run }}" "$SPP" "$PCT" "$FIN" | sha1sum | cut -c1-16)
           keep="$HOME/data3d-cache/frames/$STORY-$key"; mkdir -p "$keep"
           find "$HOME/data3d-cache/frames" -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} + 2>/dev/null || true
           echo "frames kept in $keep ($(ls "$keep" | wc -l) already rendered)"
