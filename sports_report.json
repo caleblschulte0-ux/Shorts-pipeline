@@ -1,23 +1,13 @@
 {
  "date": "2026-12-16",
  "format": "sports_moment",
- "want": 4,
- "dry_run": true,
+ "want": 3,
+ "dry_run": false,
  "slots": [
   {
    "sub": "nfl",
-   "who": "DK Metcalf",
-   "why": "Metcalf and Travis Hunter speak after their on-field confrontation, so a viewer sees the beef play out.",
-   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
-   "upvotes": 6021,
-   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
-   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
-  },
-  {
-   "sub": "nfl",
    "who": "Travis Hunter",
-   "why": "Hunter answers a sideline reporter about the Metcalf confrontation, and you can see how he reacts.",
+   "why": "Hunter gets asked on camera about his run-in with DK Metcalf, and you watch how he answers.",
    "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
    "upvotes": 3105,
    "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
@@ -26,420 +16,46 @@
   },
   {
    "sub": "nfl",
-   "who": "Dexter Lawrence",
-   "why": "The mic'd-up audio of a first career touchdown gives a raw, funny player reaction.",
-   "post_title": "[Highlight] Sexy Dexy Mic'd up on his first career TD!",
-   "upvotes": 591,
-   "url": "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yku95b/highlight_sexy_dexy_micd_up_on_his_first_career_td",
-   "title": "Dexter Lawrence Recovers Mahomes Fumble In The End Zone For His First Career TD",
-   "hook": "Dexy's first career TD \ud83d\ude2d",
-   "ledger": {
-    "moves": [
-     "zoom@29.5"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": true,
-    "talking": false,
-    "take": {
-     "engine": "gemini",
-     "voice": "Fenrir",
-     "duck_db": -14.0,
-     "lines": [
-      {
-       "name": "open",
-       "text": "Everybody knew this big man wanted the ball, but would he get it?",
-       "at": 0.15,
-       "secs": 4.05,
-       "duck": [
-        0.0,
-        4.4
-       ]
-      },
-      {
-       "name": "close",
-       "text": "A lineman this fun with the mic is why fans love him.",
-       "at": 38.52,
-       "secs": 3.62,
-       "duck": [
-        38.32,
-        42.49
-       ]
-      }
-     ],
-     "close_home": "after_payoff",
-     "by": {
-      "wrote": "claude",
-      "checked": "claude"
-     }
-    }
-   },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The touchdown the line promises is never shown: the cut opens on the aftermath, the mic'd-up audio is thin, and our line plus two other caption bands sit on top of the source's own burned-in captions."
-    },
-    {
-     "score": 74,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+   "who": "DK Metcalf",
+   "why": "Metcalf and Hunter meet after the game, right after their confrontation on the field.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6021,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
   },
   {
    "sub": "nba",
-   "who": "Damian Lillard",
-   "why": "Lillard spends a long opening statement shooting down the report that he has a blood clot, and he sounds fired up.",
-   "post_title": "[Greene] Here is Damian Lillard\u2019s full 4.5 minute opening statement tonight on Charania\u2019s reporting that he may have a blood clot. Lillard went on to say not only does he not have a blood clot, he doe",
-   "upvotes": 988,
-   "url": "https://streamable.com/af7tnc",
-   "topic": "https://www.reddit.com/r/nba/comments/1ym0i3i/greene_here_is_damian_lillards_full_45_minute",
-   "title": "Damian Lillard Explains Calf Scare, Says He Has No Blood Clot",
-   "hook": "Lillard answers the blood clot report",
+   "who": "Nikola Jokic",
+   "why": "Jokic swings a foot back toward Ja Morant's groin, and Ja reacts.",
+   "post_title": "Nikola Jokic swings his foot backwards at Ja Morant's groin",
+   "upvotes": 2127,
+   "url": "https://streamable.com/eexmjx",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym3ckh/nikola_jokic_swings_his_foot_backwards_at_ja",
+   "title": "Nikola Jokic Swings His Foot Back At Ja Morant's Groin And Players Pile In",
+   "hook": "Jokic's foot catches Morant \ud83d\ude33",
    "ledger": {
     "moves": [
-     "push@0",
-     "zoom@42.36"
+     "zoom@1.91",
+     "whoa@29.71",
+     "line2@29.75"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [
-     "Damian Lillard@18.29"
-    ],
-    "cut_in_s": 5.0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": {
-     "skipped": "no take on this clip: the brain said 'health scare, a possible blood clot'"
-    }
-   },
-   "repairs": [
-    {
-     "score": 74,
-     "reason": ""
-    },
-    {
-     "score": 79,
-     "reason": ""
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
-  },
-  {
-   "sub": "nfl",
-   "who": "Tommy Tremble",
-   "why": "Tremble credits a necklace Chuba Hubbard's mom made him for his good luck, a sweet and funny locker-room detail.",
-   "post_title": "[Highlight] Panthers TE Tommy Tremble says the necklace RB Chuba Hubbard's mom made for him gave him good luck against the Saints.",
-   "upvotes": 609,
-   "url": "https://www.reddit.com/r/nfl/comments/1yl7ymh/highlight_panthers_te_tommy_tremble_says_the/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yl7ymh/highlight_panthers_te_tommy_tremble_says_the",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "hockey",
-   "who": "Ryan Hartman",
-   "why": "Hartman calls out William Nylander for \"cheating the game\" during the intermission, so it's a spicy callout on a named star.",
-   "post_title": "During the second intermission, Ryan Hartman called out William Nylander for \u201ccheating the game\u201d and not wanting to play defence",
-   "upvotes": 494,
-   "url": "https://www.reddit.com/r/hockey/comments/1ym04uz/during_the_second_intermission_ryan_hartman/",
-   "topic": "https://www.reddit.com/r/hockey/comments/1ym04uz/during_the_second_intermission_ryan_hartman",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Giannis Antetokounmpo",
-   "why": "Giannis is still shooting free throws half an hour after the game ended, which shows how obsessed he is.",
-   "post_title": "Watch Giannis Antetokounmpo practicing free throws almost half an hour after the game ended, which Miami won 125-120. Antetokounmpo with his third triple-double of the season. 30 pts-14 reb-10 ast. DE",
-   "upvotes": 1568,
-   "url": "https://streamable.com/ajlxja",
-   "topic": "https://www.reddit.com/r/nba/comments/1ylkkib/watch_giannis_antetokounmpo_practicing_free",
-   "title": "Giannis Antetokounmpo Practices Free Throws Half An Hour After Miami Game",
-   "hook": "Giannis stays behind to shoot free throws",
-   "ledger": {
-    "moves": [
-     "whoa@3.3",
-     "zoom@9.0"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": {
-     "engine": "gemini",
-     "voice": "Fenrir",
-     "duck_db": -14.0,
-     "lines": [
-      {
-       "name": "open",
-       "text": "Everybody saw the box score, but nobody saw what he did after.",
-       "at": 0.15,
-       "secs": 3.68,
-       "duck": [
-        0.0,
-        4.03
-       ]
-      },
-      {
-       "name": "close",
-       "text": "That is why he is the hardest worker in the league.",
-       "at": 15.9,
-       "secs": 3.25,
-       "duck": [
-        15.7,
-        19.5
-       ]
-      }
-     ],
-     "close_home": "after_payoff",
-     "by": {
-      "wrote": "claude",
-      "checked": "claude"
-     }
-    }
-   },
-   "repairs": [
-    {
-     "score": 66,
-     "reason": "showrunner BLOCK: The moment is real and matches the line, but a distant, static fan shot with no punch-in and no visible make means the hook and payoff barely land."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The moment is real and matches the line, but a distant, static fan shot with no punch-in and no visible make means the hook and payoff barely land.",
-    "score": 66
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The moment is real and matches the line, but a distant, static fan shot with no punch-in and no visible make means the hook and payoff barely land."
-  },
-  {
-   "sub": "NBATalk",
-   "who": "Shaq",
-   "why": "Shaq chats with an AI, and his personality makes it funny.",
-   "post_title": "Shaq talks to AI",
-   "upvotes": 104,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1ygzyuo/shaq_talks_to_ai/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1ygzyuo/shaq_talks_to_ai",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Tyus Stewart",
-   "why": "The Memphis crowd breaks into \"Beef Stew\" chants after he finishes through a flagrant foul.",
-   "post_title": "[Highlight] Beef Stew chants break out at FedEx Forum after Stewart finished through the flagrant foul",
-   "upvotes": 346,
-   "url": "https://streamable.com/57u8m6",
-   "topic": "https://www.reddit.com/r/nba/comments/1ylhiu2/highlight_beef_stew_chants_break_out_at_fedex",
-   "title": "Tyus Stewart Finishes Through Flagrant Foul As FedEx Forum Chants Beef Stew",
-   "hook": "Beef Stew chants shake FedEx Forum \ud83d\udd25",
-   "ledger": {
-    "moves": [
-     "whoa@7.37",
-     "zoom@19.53",
-     "hype@19.49(silent)"
-    ],
-    "mood": "hype",
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "12 camera shots, each framed on its own \u2014 one crop (wide) cut a face off",
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
      "shots": [
       {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 1.12,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 1.12,
-       "t1": 3.49,
-       "reason": "no face to frame \u2014 the clip's own window \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        540,
-        720,
-        410,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.49,
-       "t1": 4.24,
-       "reason": "framed on this shot's face",
-       "crop": [
-        404,
-        720,
-        378,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.24,
-       "t1": 5.02,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.02,
-       "t1": 7.12,
-       "reason": "no face to frame \u2014 the clip's own window \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        540,
-        720,
-        332,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 7.12,
-       "t1": 8.98,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 8.98,
-       "t1": 11.49,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 11.49,
-       "t1": 16.0,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 16.0,
-       "t1": 17.15,
-       "reason": "no face to frame \u2014 the clip's own window",
-       "crop": [
-        540,
-        720,
-        370,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 17.15,
-       "t1": 19.59,
-       "reason": "framed on this shot's face",
-       "crop": [
-        404,
-        720,
-        8,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 19.59,
-       "t1": 21.8,
-       "reason": "framed on this shot's face \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        880,
-        720,
-        342,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 21.8,
-       "t1": 26.03,
-       "reason": "framed on this shot's face",
-       "crop": [
-        404,
-        720,
-        410,
-        0
-       ]
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
       }
      ],
-     "subtitle_spans": [
-      0.071,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
      "n_subjects": 0,
-     "face_bands": [
-      [
-       0.585,
-       0.943
-      ],
-      [
-       0.245,
-       0.762
-      ],
-      [
-       0.0,
-       0.62
-      ]
+     "crop": [
+      540,
+      720,
+      90,
+      0
      ]
     },
     "outro": null,
@@ -449,463 +65,63 @@
     "music": [],
     "own_captions": false,
     "talking": false,
-    "take": {
-     "engine": "gemini",
-     "voice": "Fenrir",
-     "duck_db": -14.0,
-     "lines": [
-      {
-       "name": "open",
-       "text": "Everybody figured that foul would stop him cold.",
-       "at": 0.15,
-       "secs": 2.49,
-       "duck": [
-        0.0,
-        2.84
-       ]
-      },
-      {
-       "name": "close",
-       "text": "Finishing through that is why Stewart has the whole building behind him.",
-       "at": 21.77,
-       "secs": 3.74,
-       "duck": [
-        21.57,
-        25.86
-       ]
-      }
-     ],
-     "close_home": "after_payoff",
-     "by": {
-      "wrote": "claude",
-      "checked": "claude"
-     }
-    }
+    "take": null
    },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: Stewart's and-one and his reaction land, but a cut to another arena, a blurry leg crop and our line on the broadcast graphic break it up. The chant the title promises is never shown."
-    }
-   ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: Stewart's and-one and his reaction land, but a cut to another arena, a blurry leg crop and our line on the broadcast graphic break it up. The chant the title promises is never shown.",
-    "score": 70
+    "reason": "showrunner BLOCK: The kick the line promises is never in frame: Jokic is cut in half at the edge, the clip is someone else's captioned repost, and our line sits on the scorebug.",
+    "score": 57
    },
-   "skipped": "showrunner_block: showrunner BLOCK: Stewart's and-one and his reaction land, but a cut to another arena, a blurry leg crop and our line on the broadcast graphic break it up. The chant the title promises is never shown."
+   "skipped": "showrunner_block: showrunner BLOCK: The kick the line promises is never in frame: Jokic is cut in half at the edge, the clip is someone else's captioned repost, and our line sits on the scorebug."
   },
   {
-   "sub": "soccer",
-   "who": "Emiliano Martinez",
-   "why": "Martinez gets caught lying about what he said about Birmingham, and it's an awkward moment.",
-   "post_title": "Emi Martinez was caught lying trying to slander BBC, attempting to cover up the fact that he called Birmingham a cemetery",
-   "upvotes": 408,
-   "url": "https://www.reddit.com/r/soccer/comments/1yhhhvq/emi_martinez_was_caught_lying_trying_to_slander/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1yhhhvq/emi_martinez_was_caught_lying_trying_to_slander",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "NBATalk",
-   "who": "Metta Sandiford-Artest",
-   "why": "A former player explains why young LeBron was harder to guard than Kobe, which is a spicy take about two named stars.",
-   "post_title": "Former NBA player Metta Sandiford-Artest on why young LeBron was already harder to guard than Kobe Bryant",
-   "upvotes": 30,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1ygq0q4/former_nba_player_metta_sandifordartest_on_why/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1ygq0q4/former_nba_player_metta_sandifordartest_on_why",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "baseball",
-   "who": "Teoscar Hernandez",
-   "why": "A star slugger haggles over One Piece trading cards, a quirky personality moment.",
-   "post_title": "Teoscar Hernandez does a deal for some One Piece trading cards",
-   "upvotes": 529,
-   "url": "https://www.reddit.com/r/baseball/comments/1ylgzb9/teoscar_hernandez_does_a_deal_for_some_one_piece/",
-   "topic": "https://www.reddit.com/r/baseball/comments/1ylgzb9/teoscar_hernandez_does_a_deal_for_some_one_piece",
-   "skipped": "same story (brain): repeats 'Jazz Chisholm Jr. Shows Off The Blue Jays Jersey For The First Time' (2026-12-01, https://youtube.com/shorts/2_J2ONVQWdo)"
-  },
-  {
-   "sub": "MMA",
-   "who": "Alex Pereira",
-   "why": "Pereira turns down Josh Hokit's callout right after his win.",
-   "post_title": "Pereira vs Pavlovich Winner Rejects Josh Hokit's Callout",
-   "upvotes": 377,
-   "url": "https://streamable.com/r292jv",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yjp0w1/pereira_vs_pavlovich_winner_rejects_josh_hokits",
-   "skipped": "same story (brain): repeats \"Josh Hokit Says He Told Everyone What He'd Do If Gane Fouled Him\" (2026-11-26, https://youtube.com/shorts/BkJicpCtvcs)"
-  },
-  {
-   "sub": "nba",
-   "who": "Cedric Coward",
-   "why": "After a 44-point night, Coward says what it was like to share the court with Steph Curry.",
-   "post_title": "Cedric Coward after dropping 44 on the Warriors: \u201cLast year sharing the court with Steph Curry...it\u2019s like damn, I\u2019m on the court with Steph Curry. Now, you kinda look at it like Steph Curry\u2019s on the ",
-   "upvotes": 3130,
-   "url": "https://streamable.com/8sxoqz",
-   "topic": "https://www.reddit.com/r/nba/comments/1ylf4xz/cedric_coward_after_dropping_44_on_the_warriors",
-   "title": "Cedric Coward Says Steph Curry Is Now On The Court With Him After 44 Points",
-   "hook": "Cedric Coward flips it on Steph Curry \ud83d\ude33",
+   "sub": "nfl",
+   "who": "Deion Sanders",
+   "why": "Deion hugs his son Shedeur after the Browns win, and both are emotional.",
+   "post_title": "[Highlight] Deion Sanders hugs and congratulates Shedeur Sanders after Browns win",
+   "upvotes": 3717,
+   "url": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yk62qv/highlight_deion_sanders_hugs_and_congratulates",
+   "title": "Deion Sanders Hugs And Congratulates Shedeur Sanders After Browns Win",
+   "hook": "Deion hugs Shedeur after the Browns win",
    "ledger": {
     "moves": [
-     "push@0",
-     "whoa@7.66"
+     "zoom@8.0"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 13.45,
-       "reason": "the framer: Cedric Coward speaking at the press-conference mic. His face spans columns 4-5 and his shoulders and body span columns 2-6.",
-       "crop": [
-        270,
-        360,
-        184,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.079,
-      0.0,
-      0.0,
-      0.08
-     ],
-     "n_subjects": 1,
-     "face_bands": []
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [],
     "cut_in_s": 0,
     "shown": [],
     "music": [],
-    "own_captions": true,
-    "talking": true,
-    "take": {
-     "skipped": "not voiced: the footage captions itself, and the run refuses that cut as someone else's edit"
-    }
-   },
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
-  },
-  {
-   "sub": "nfl",
-   "who": "Bucky Irving",
-   "why": "Irving says what would make him walk away from football, an emotional line that raises a bigger question.",
-   "post_title": "[Highlight] Bucky Irving two weeks ago on what would make him step away from football: \u201cThe moment I stop having fun with football, man, I am going to walk away from it.\u201d Irving made a number of posts",
-   "upvotes": 1770,
-   "url": "https://www.reddit.com/r/nfl/comments/1ylkr9h/highlight_bucky_irving_two_weeks_ago_on_what/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ylkr9h/highlight_bucky_irving_two_weeks_ago_on_what",
-   "title": "Bucky Irving Says He'll Walk Away The Day Football Stops Being Fun",
-   "hook": "Bucky Irving would quit the day it stops being fun",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "zoom@5.07",
-     "whoa@14.27"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 17.13,
-       "reason": "the framer: The speaker's whole face, from the cap and forehead down to the chin and ear, with the earring at the right edge of column 7. \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        1032,
-        720,
-        234,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.241,
-      0.236
-     ],
-     "n_subjects": 4,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Bucky Irving neighborhood Chicago@6.53"
-    ],
-    "cut_in_s": 3.5,
-    "shown": [],
-    "music": [],
     "own_captions": false,
-    "talking": true,
-    "take": {
-     "skipped": "refused by the second read: a line is untrue to the clip or means nothing; say only what the title and the transcript support (the reader: The close 'he is not walking away, because football kept him out of trouble' is not supported: he only says he will leave if he stops having fun, and his neighb); the close is not an opinion anyone could disagree with; make a judgment, a comparison or a prediction and take a side"
-    }
+    "talking": false,
+    "take": null
    },
-   "repairs": [
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: A plain press-conference clip in a letterboxed strip under a label-style hook. It ends on 'MUCH IS NOT' instead of the walk-away quote it promises."
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 80"
-  },
-  {
-   "sub": "CFB",
-   "who": "Brian Kelly",
-   "why": "The new coach rolls up to his own introductory press conference in a Ford Bronco, and the crowd's reaction is the fun part.",
-   "post_title": "[WMU Football] Brian Kelly pulled up to his Western Michigan introductory press conference in a Ford Bronco",
-   "upvotes": 714,
-   "url": "https://x.com/wmu_football/status/2132885613833760855?a=jAKCm6WRaucLezkXWRk&s=46",
-   "topic": "https://www.reddit.com/r/CFB/comments/1ylneqd/wmu_football_brian_kelly_pulled_up_to_his_western",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "Chicago Bears fans",
-   "why": "A fan-filmed sideline angle shows the crowd losing its mind in real time over the touchdown.",
-   "post_title": "[Highlight] Sideline angle of the crowd going absolutely wild after the Bears unbelievable touchdown",
-   "upvotes": 761,
-   "url": "https://www.reddit.com/r/nfl/comments/1ykwdpo/highlight_sideline_angle_of_the_crowd_going/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ykwdpo/highlight_sideline_angle_of_the_crowd_going",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Victor Wembanyama",
-   "why": "Wemby's disbelief at the missed foul call is visible on his face, and the replay shows he had a point.",
-   "post_title": "[Highlight] Victor Wembanyama cannot believe he didn't get a foul call here, as Jarrett Allen makes contact with him from behind while Wemby jumps to catch a ball (per replay). The Spurs didn't get to",
-   "upvotes": 75,
-   "url": "https://streamable.com/pstqm6",
-   "topic": "https://www.reddit.com/r/nba/comments/1ylysyr/highlight_victor_wembanyama_cannot_believe_he",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "CollegeBasketball",
-   "who": "Dan Hurley",
-   "why": "A big-name coach says plainly that the players and coaches knew the risk and none of them should play.",
-   "post_title": "Dan Hurley on today\u2019s Kentucky ruling: \u201cThese coaches all knew these players were illegal\u2026 But they all took the risk of going into this court thing\u2026 None of them should play. But what they should do ",
-   "upvotes": 372,
-   "url": "https://streamable.com/k6m4p8?src=player-page-share",
-   "topic": "https://www.reddit.com/r/CollegeBasketball/comments/1ym1jh0/dan_hurley_on_todays_kentucky_ruling_these",
-   "title": "Dan Hurley Says None Of The Illegal Kentucky Ruling Players Should Play",
-   "hook": "Hurley says none of them should play",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@21.84",
-     "zoom@27.71"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 31.43,
-       "reason": "the framer: Speaker (Hurley) at the press-conference table, head in columns 4-5, gesturing hand in column 3-4, shoulders to column 6 \u2014 overruled: every face in the shot fits a tall crop on them \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        318,
-        426,
-        390,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Kentucky basketball@3.64",
-     "NCAA governing body@7.0"
-    ],
-    "cut_in_s": 4.2,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": {
-     "skipped": "refused: close: 15 words, the cap is 14 (cut 1)"
-    }
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: A strong, clearly framed Hurley rant with a real payoff, spoiled by a cut-in at ~8s cropped onto an empty red wall with a head and a news chyron cut off at the edge."
-    }
-   ],
    "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: A strong, clearly framed Hurley rant with a real payoff, spoiled by a cut-in at ~8s cropped onto an empty red wall with a head and a news chyron cut off at the edge.",
-    "score": 70
+    "blocked": false,
+    "reason": "",
+    "score": 87
    },
-   "skipped": "showrunner_block: showrunner BLOCK: A strong, clearly framed Hurley rant with a real payoff, spoiled by a cut-in at ~8s cropped onto an empty red wall with a head and a news chyron cut off at the edge."
-  },
-  {
-   "sub": "MMA",
-   "who": "Alex Pereira",
-   "why": "The ref's warning to Pereira before the fight is a rare behind-the-scenes exchange with a star.",
-   "post_title": "Marc Goddard made sure to speak with Alex Pereira about back of the head shots before his fight against Sergei Pavlovich \u201cIf he gets hurt, I\u2019m gonna let him get into trouble. But I\u2019m gonna let him get",
-   "upvotes": 382,
-   "url": "https://streamable.com/30ww09",
-   "topic": "https://www.reddit.com/r/MMA/comments/1yk9vpf/marc_goddard_made_sure_to_speak_with_alex_pereira",
-   "title": "Alex Pereira Gets Referee Marc Goddard's Back Of The Head Warning Before Pavlovich Fight",
-   "hook": "The ref's warning to Pereira before the fight",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@10.85",
-     "zoom@20.31"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "4 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 4.47,
-       "reason": "the framer: The ref in the black UFC polo is talking and gesturing in columns 1-3. Pereira stands far off in columns 7-9, so keeping both would need a wide crop. \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        404,
-        720,
-        66,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 4.47,
-       "t1": 9.11,
-       "reason": "the framer: The ref reaches up to a fighter in columns 2-4, the fighter's face is in columns 5-6, and Pereira stands shirtless in columns 7-9. That is too wide to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        720,
-        720,
-        274,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 9.11,
-       "t1": 14.56,
-       "reason": "the framer: Pereira, shown by the name on his back, is in columns 4-5, and the ref's head is in columns 5-7. The face in columns 2-3 sits just outside the crop. \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        540,
-        720,
-        238,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 14.56,
-       "t1": 24.88,
-       "reason": "the framer: Shirtless Pereira's face is in columns 2-3 and the ref's face is in columns 5-6, with the ref's hand gesturing between them. That is wider than a tall crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        720,
-        720,
-        274,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": [
-      [
-       0.202,
-       0.569
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Alex Pereira@5.31",
-     "Marc Goddard@13.29"
-    ],
-    "cut_in_s": 6.18,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": {
-     "engine": "gemini",
-     "voice": "Fenrir",
-     "duck_db": -14.0,
-     "lines": [
-      {
-       "name": "open",
-       "text": "Everybody wants to know how long a ref lets a fighter hang.",
-       "at": 0.15,
-       "secs": 3.57,
-       "duck": [
-        0.0,
-        3.92
-       ]
-      },
-      {
-       "name": "close",
-       "text": "Letting him fight out of trouble is the right call, and more refs should.",
-       "at": 25.05,
-       "secs": 4.77,
-       "duck": [
-        24.9,
-        29.9
-       ],
-       "over": "footage of Alex Pereira",
-       "home": "broll",
-       "url": "https://www.youtube.com/watch?v=57ir6gYcu7c",
-       "from_s": 169.1,
-       "pieces": 1
-      }
-     ],
-     "close_home": "broll",
-     "by": {
-      "wrote": "claude",
-      "checked": "claude"
-     }
-    }
-   },
-   "repairs": [
-    {
-     "score": 79,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+   "video_url": "https://youtube.com/shorts/iUI_XXScDVo",
+   "ok": true,
+   "publish_at": "2026-12-17T00:00:00Z",
+   "seconds": 139,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261216-deion-sanders-hugs-and-congratulates-shedeur-san-74b65076",
+    "tiktok": "queued for 2026-12-17T00:00:00Z"
+   }
   }
  ],
  "already_today": 2,
- "pool": 253,
- "already_posted": 6,
- "refused_before": 30,
- "shipped": 0
+ "pool": 271,
+ "already_posted": 12,
+ "refused_before": 37,
+ "shipped": 1
 }
