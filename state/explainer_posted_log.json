@@ -6123,12 +6123,18 @@
       }
     },
     "greenland-ice-lake-exploded-3d": {
-      "claimed_at": "2026-12-16T14:53:59.840033+00:00",
+      "url": "https://youtube.com/shorts/rNS59eUydK8",
       "title": "A Hidden Lake Exploded Up Through Greenland's Ice",
+      "at": "2026-12-16T14:54:09.399887+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 27.0,
+      "operator_overruled_showrunner": {
+        "operator_said": "the 3d videos get them posted (caaleb 2026-12-16)",
+        "score": 57,
+        "reason": "showrunner BLOCK: The flying-ice hook and the meltwater cross-section work, but Data holds an unrelated alarm clock through the hook and the 7s closing, and the 25-storey depth beat is an unreadable striped blur."
+      }
     }
   },
   "uploads": [
@@ -7981,10 +7987,11 @@
       "claimed_at": "2026-12-16T14:53:59.840033+00:00",
       "title": "A Hidden Lake Exploded Up Through Greenland's Ice",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/rNS59eUydK8",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "greenland-ice-lake-exploded-3d"
+      "slug": "greenland-ice-lake-exploded-3d",
+      "at": "2026-12-16T14:54:09.399887+00:00"
     }
   ]
 }
