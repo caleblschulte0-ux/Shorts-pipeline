@@ -262,6 +262,11 @@ def shot1():
     g0 = Vector(gull.location)
     s.move(gull, [(0.0, g0, (0, 0, 200)), (0.42, g0, (0, 0, 200)), (0.6, g0 + Vector((2.0, 3.0, 2.2)), (10, 0, 160)), (1.0, g0 + Vector((7.0, 9.0, 4.5)), (10, 0, 150))], by="self", ease=False)
     caused(s, gull)
+    for k, (u, d, tt) in enumerate(((-0.2, 3.5, 0.12), (0.2, 2.8, 0.22), (0.55, 2.4, 0.32), (0.9, 2.0, 0.42))):     # the first gusts sweep the lawn left to right
+        p = s.at(u, d); s.dust(Vector((p.x, p.y, 0.05)), tt, w=1.0, h=0.4, dur=1.0, col=DUST, dens=1.6, seed=20 + k)
+    s.sc.frame_set(D._F(s.T(0.6))); bpy.context.view_layer.update()
+    s.dust(tray.matrix_world.translation + Vector((0, 0, 0.12)), 0.6, w=0.35, h=0.3, dur=1.0, col=DUST, dens=2.0, seed=31)    # the dust lands on the Jell-O
+    s.sc.frame_set(1)
     for k, (u, d, tt) in enumerate(((0.1, 1.5, 0.58), (0.5, 1.2, 0.66), (0.85, 1.8, 0.74))):
         p = s.at(u, d); s.dust(Vector((p.x, p.y, 0.15)), tt, w=1.8, h=1.2, dur=1.6, col=DUST, dens=1.2, seed=3 + k)
     s.act([(0.02, "look", Vector(rt * -10.0 + fh * 30.0 + Vector((0, 0, 8.0)))), (0.04, "face", "alarmed"), (0.36, "look", gull, 0.6),
@@ -282,7 +287,7 @@ def shot2():
     from the pier into the distance, the white bed growing behind it; he looks at the can, at the lake, at us."""
     s = D.Shot(globals(), "white_lakebed_far_shore_dig")
     s.sky("day", sun_az=40, strength=1.1)
-    s.hero(u=0.28, height=0.15, face_v=0.34, cam_h=0.7, yaw=-10)
+    s.hero(u=0.28, height=0.15, face_v=0.4, cam_h=1.3, yaw=-10)
     pave("lakebed crust", (-120, 120, -10, 140), "snow_02", tint=CRUST, scale=2.6, bump=1.0,
          zfn=lambda x, y: 0.04 * FX.fbm(x * 0.4, y * 0.4, seed=2))
     mountains("wasatch ridge", 170.0, 240.0, h=48.0, seed=5)
@@ -300,6 +305,14 @@ def shot2():
             K.cyl("pier piling", (dx, y - 0.6, 0.4), 0.08, 0.8, pl, v=12)
             K.cyl("pier piling waterline", (dx, y - 0.6, 0.62), 0.085, 0.06, _mat("piling old waterline", "#2E4A4E", rough=0.7), v=12)
     sailboat("stranded sailboat", (4.2, 7.0, 0.0), yaw=20, tilt=16)
+    gp = Vector((-0.4, 3.2, 0.0)); GH = 3.6
+    K.cyl("water gauge post", (gp.x, gp.y, GH / 2), 0.09, GH, _mat("gauge post wood", "#6A5440", rough=0.8), v=16)
+    for k in range(12):
+        K.cyl("water gauge band", (gp.x, gp.y, 0.15 + 0.3 * k), 0.093, 0.04, _mat("gauge band white" if k % 2 else "gauge band red", "#E8E4DA" if k % 2 else "#B8261C", rough=0.5), v=16)
+    K.cyl("old water line", (gp.x, gp.y, GH - 0.35), 0.095, 0.5, _mat("old waterline algae", "#3E5A3A", rough=0.7), v=16)
+    for dx in (0.25, 1.55):
+        for k in range(10):
+            K.cyl("piling bathtub ring", (dx, 1.2 + 1.6 * k - 0.6, 0.66), 0.088, 0.04, _mat("piling ring white", "#D8D4C8", rough=0.6), v=12)
     # THE CAN: in his right hand from the first frame, tipped to pour on the bed
     can = s.real("watering_can", at=(0, 0, 0), yaw=0, height=0.2, name="watering can")
     hold = s.hand_point("R", (0.55, 0.7, -0.15), 0.0)
@@ -314,7 +327,7 @@ def shot2():
     caused(s, wet)
     s.act([(0.02, "turn", 20, 0.9), (0.04, "look", wet, 0.6), (0.05, "face", "determined"), (0.5, "look", Vector((0, 40.0, 0.0)), 0.9), (0.55, "face", "worried", 0.7),
            (0.84, "look", "lens", 1.0), (0.86, "face", "wry")])
-    nm = ["lakebed crust", "wasatch ridge", "great salt lake", "pier", "stranded sailboat", "watering can", "can water", "can wet patch"]
+    nm = ["lakebed crust", "wasatch ridge", "great salt lake", "pier", "stranded sailboat", "water gauge", "old water line", "piling bathtub ring", "watering can", "can water", "can wet patch"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the end of an old marina pier that now stands on dry white lakebed, beside a sailboat lying on its keel, Data tips his watering can over the bed to top the lake up while the lake itself slides away into the distance and the white bed grows behind it",
               [can, lake] + drops[:4], 0.1, 0.9, moves=[can])
@@ -330,11 +343,10 @@ def shot3():
     to the right; he looks at the mud, at the dust going, at us."""
     s = D.Shot(globals(), "dry_marina_crust_storm")
     s.sky("evening", sun_az=-30, strength=1.0)
-    s.hero(u=0.3, height=0.46, face_v=0.4, cam_h=0.7, yaw=16)
+    s.hero(u=0.32, height=0.46, face_v=0.3, cam_h=0.9, yaw=16)
     pave("lakebed crust", (-40, 40, -6, 60), "snow_02", tint=CRUST, scale=1.6, bump=1.0, zfn=lambda x, y: 0.03 * FX.fbm(x * 0.6, y * 0.6, seed=4))
     mountains("wasatch ridge", 60.0, 120.0, h=26.0, seed=7)
     s.grove(["searsia_lucida", "wild_rooibos_bush"], 10, u=(-0.3, 1.3), depth=(3.0, 30.0), scale=(0.5, 0.9), clear=1.5, seed=8, name="dead brush")
-    s.real("pickup", u=0.9, depth=16.0, yaw=35, name="stuck pickup")
     s.real("fence", at=(-14.0, 22.0, 0.0), yaw=8, height=1.0, name="old shore fence")
     s.act([(0.02, "turn", 38, 1.0)])
     hits = [s.hand_point("R", (0.65, 0.85, -0.45), 0.24), s.hand_point("R", (0.65, 0.85, -0.42), 0.36), s.hand_point("R", (0.65, 0.85, -0.45), 0.48)]
@@ -344,7 +356,7 @@ def shot3():
     for i in range(3):
         for j in range(3):
             px = c.x + (i - 1) * 0.28 + rnd.uniform(-0.02, 0.02); py = c.y + (j - 1) * 0.22 + rnd.uniform(-0.02, 0.02)
-            o = K.box("crust plate", (px, py, 0.012), (0.27, 0.21, 0.024), cm, bev=0.006)
+            o = K.box("crust plate", (px, py, 0.008), (0.27, 0.21, 0.014), cm, bev=0.004)
             o.rotation_euler = (0, 0, rnd.uniform(-0.2, 0.2)); plates.append(o)
     for k, o in enumerate(plates):
         p = Vector(o.location); d = Vector((p.x - c.x, p.y - c.y, 0)); d = d.normalized() if d.length > 1e-3 else Vector((1, 0, 0))
@@ -392,10 +404,13 @@ def shot4():
     he looks at the empty channel, then at us."""
     s = D.Shot(globals(), "farm_canal_lawn_sprinklers")
     s.sky("day", sun_az=60, strength=1.1)
-    s.hero(u=0.24, height=0.28, face_v=0.34, cam_h=0.45, yaw=12)
+    s.hero(u=0.24, height=0.28, face_v=0.4, cam_h=1.4, yaw=12)
     pave("green lawn", (-40, 40, -6, 5.0), "leafy_grass", tint="#5E9A3E", scale=1.2)
     pave("canal bank", (-40, 40, 5.0, 9.0), "concrete_floor_02", tint="#B9B4AA", scale=1.0)
-    pave("lakebed crust", (-60, 60, 9.0, 120), "snow_02", tint=CRUST, scale=2.2, bump=1.0)
+    for k in range(5):     # the farm fields the canal waters, strips of green out to the bare white bed
+        pave(f"farm field {k}", (-60 + 12.6 * k, -60 + 12.6 * (k + 1), 9.0, 40.0), "leafy_grass", tint=("#4E8A32" if k % 2 else "#6FA040"), scale=1.0, z=0.0)
+    pave("lakebed crust", (3.0, 60, 9.0, 40.0), "snow_02", tint=CRUST, scale=2.2, bump=1.0)
+    pave("lakebed crust far", (-60, 60, 40.0, 120), "snow_02", tint=CRUST, scale=2.2, bump=1.0)
     s.grove(["grass_medium_02", "grass_bermuda_01"], 14, depth=(1.0, 4.5), seed=3, name="lawn tufts")
     s.grove(["shrub_04"], 4, u=(-0.4, 0.3), depth=(2.5, 4.6), clear=1.5, seed=9, name="lawn shrubs")
     mountains("wasatch ridge", 130.0, 190.0, h=40.0, seed=9)
@@ -422,7 +437,7 @@ def shot4():
         caused(s, head)
         for j in range(3):
             a = 2 * math.pi * (j / 3 + 0.1 * k)
-            spray.append(jet(s, "sprinkler spray", (p.x, p.y, 0.08), (p.x + 0.9 * math.cos(a), p.y + 0.9 * math.sin(a), 0.5), 0.37 + 0.05 * k, 0.95, w=0.04))
+            spray.append(jet(s, "sprinkler spray", (p.x, p.y, 0.08), (p.x + 0.9 * math.cos(a), p.y + 0.9 * math.sin(a), 0.5), 0.37 + 0.05 * k, 0.95, w=0.07))
     caused(s, spray)
     # THE HOSE: the nozzle in his right hand from the first frame, the hose running back to a spigot
     noz = _E("hose nozzle")
@@ -439,7 +454,7 @@ def shot4():
     s.sc.frame_set(1)
     s.act([(0.02, "turn", 34, 0.9), (0.04, "look", hdrops[0], 0.6), (0.05, "face", "happy"), (0.4, "look", Vector((5.0, 12.0, -0.3)), 0.9), (0.46, "surprised"),
            (0.84, "look", "lens", 1.0), (0.86, "face", "worried")])
-    nm = ["green lawn", "canal", "lakebed crust", "wasatch ridge", "lake channel", "field fence", "sprinkler head", "sprinkler spray", "spray water", "hose", "garden hose", "lawn tufts", "lawn shrubs", "channel mud", "hose nozzle", "hose spigot", "nozzle brass"]
+    nm = ["green lawn", "canal", "lakebed crust", "farm field", "wasatch ridge", "lake channel", "field fence", "sprinkler head", "sprinkler spray", "spray water", "hose", "garden hose", "lawn tufts", "lawn shrubs", "channel mud", "hose nozzle", "hose spigot", "nozzle brass"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a bright green lawn beside a canal that carries the river onto the lawns, Data sprays the grass with a garden hose and the sprinklers pop up and spray, while the channel that should carry the river on to the white lakebed drains to mud",
               [noz, lwo] + spray[:4] + hdrops, 0.08, 0.9, moves=[noz])
@@ -456,7 +471,7 @@ def shot5():
     down to the new water; he turns to us."""
     s = D.Shot(globals(), "river_headgate_back_to_lake")
     s.sky("sunset", sun_az=-110, strength=1.0)
-    s.hero(u=0.26, height=0.18, face_v=0.34, cam_h=0.5, yaw=-8)
+    s.hero(u=0.26, height=0.18, face_v=0.4, cam_h=1.2, yaw=-8)
     pave("lakebed crust", (-80, 80, -6, 140), "snow_02", tint=CRUST, scale=2.4, bump=1.0)
     mountains("wasatch ridge", 150.0, 220.0, h=44.0, seed=11)
     FX.water(area=(-200, 200, 90, 220), z=0.02, col="#4A6E78", wave=0.2, name="far lake")
@@ -514,7 +529,7 @@ def shot5():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at a river headgate on the edge of the white lakebed Data spins the big red handwheel; the steel gate lifts and the river pours through and spreads out over the white bed, darkening the crust, and gulls come down to the new water",
               [wheel, gate, sh, wet] + gulls, 0.2, 0.95, moves=[wheel])
-    s.crane(0.3, 1.0, 0.8)
+    s.crane(0.3, 1.0, 0.35)
     return s.done()
 
 
