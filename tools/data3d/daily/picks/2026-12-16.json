@@ -1,7 +1,168 @@
 {
  "date": "2026-12-16",
- "note": "Second batch for 2026-12-16 (the first is 2026-12-16.a.json: its pick rodanthe is being made as beachhouses, and its second, siberia_craters, repeats the yamal short of 2026-12-10). phoenix_twin_haboobs dropped as most like chicagodust. Three new: michigan_ice_shove, a23a_iceberg, folly_waterspouts. Scoreboard: posted 3D shorts mostly STALLED near the median; none here is most like a FLOP.",
+ "note": "Third batch for 2026-12-16 (batch a made beachhouses, batch b made glaciervolc; both kept as 2026-12-16.a/.b). The last three days were all ice and sea (icelake, beachhouses, glaciervolc, kingtide), so five new candidates leave the coast: mexico_city_sinking (most like slidingtown, STALLED near the median), iceland_mosquitoes and atlanta_pollen_record (most like dengue / tickmeat, health-for-you stories), turtles_all_female (an animal with a why), ghost_forests. Carried: michigan_ice_shove, joro_spiders, tornado_alley_east, sargassum_record, folly_waterspouts.",
  "candidates": [
+  {
+   "id": "mexico_city_sinking",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Mexico City is sinking so fast its famous monument needed fourteen extra steps.",
+   "story": "In April 2026 NASA's new NISAR radar satellite mapped Mexico City dropping more than half an inch a month in places. The Angel of Independence, built in 1910 on the old lakebed, has had fourteen steps added to its base as the street around it fell away. The why: the city pumps its drinking water out of the clay under an ancient lake, and the wet clay squeezes flat like a sponge, so the ground drops and cracks the Metro, pipes and buildings.",
+   "seen": "A golden-winged monument standing on a growing stack of new steps while the street around it sinks.",
+   "question": "Why is Mexico City sinking half an inch a month?",
+   "data": {
+    "finding": "NISAR data from October 2025 to January 2026 show parts of Mexico City sinking more than half an inch (2 cm) a month; the Angel of Independence has had 14 steps added since 1910.",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+   },
+   "w5": {
+    "who": "The 22 million people of Mexico City",
+    "what": "The city is sinking, cracking streets, pipes and the Metro",
+    "when": "Mapped October 2025 to January 2026, released April 2026",
+    "where": "Mexico City, built on the bed of ancient Lake Texcoco",
+    "why": "Groundwater pumped out of the old lakebed clay lets it squeeze flat"
+   },
+   "sources": [
+    "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+    "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+   ],
+   "beats": [
+    "Workers bolt another step onto the base of a golden monument",
+    "A radar satellite sweeps over the city painting it red where it drops",
+    "A cutaway of wet lakebed clay squeezing flat as a pump sucks the water out",
+    "A street cracks and a Metro track sags",
+    "A family's front door ends up below the sidewalk"
+   ]
+  },
+  {
+   "id": "iceland_mosquitoes",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Iceland was one of the last places on Earth with no mosquitoes. Not anymore.",
+   "story": "In October 2025 Björn Hjaltason, a moth hobbyist on a farm in Kjós near Reykjavík, checked his red-wine-soaked ropes and found mosquitoes on them, the first ever recorded in the wild in Iceland; the Natural Science Institute confirmed them as Culiseta annulata, a cold-hardy species. The why: Iceland is warming about four times faster than the rest of the Northern Hemisphere, and a mosquito that hitches in on freight can now survive the winter.",
+   "seen": "A mosquito landing on a wine-soaked rope in the Icelandic night, next to a stunned moth hunter.",
+   "question": "How did mosquitoes finally reach the last country without them?",
+   "data": {
+    "finding": "In October 2025 the first mosquitoes recorded in the wild in Iceland (Culiseta annulata) were caught on red wine ropes in Kjós; Iceland is warming about four times faster than the Northern Hemisphere average.",
+    "publisher": "NPR / Natural Science Institute of Iceland",
+    "url": "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time"
+   },
+   "w5": {
+    "who": "Björn Hjaltason, an insect hobbyist",
+    "what": "The first wild mosquitoes ever found in Iceland",
+    "when": "October 2025",
+    "where": "A farm in Kjós, north of Reykjavík",
+    "why": "Fast warming lets cold-hardy mosquitoes that arrive by freight survive"
+   },
+   "sources": [
+    "https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time",
+    "https://www.opb.org/article/2025/10/23/mosquitoes-appear-in-iceland-for-the-first-time/",
+    "https://unric.org/en/the-last-mosquito-free-bastion-has-fallen/"
+   ],
+   "beats": [
+    "A moth hunter's wine-soaked rope in the night with a mosquito on it",
+    "A cargo ship unloads containers with a mosquito riding a crate",
+    "A thermometer on a glacier climbing as the ice runs off",
+    "A mosquito survives a snowy winter tucked in a barn",
+    "Data in a geothermal hot pool swatting the first bite"
+   ]
+  },
+  {
+   "id": "turtles_all_female",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Florida's sea turtles keep hatching almost all girls, and the sand is to blame.",
+   "story": "Florida Atlantic University's sea turtle lab reported in 2025 and 2026 that most of the hatchlings it tracks are female, with leatherbacks only about 11% male and loggerheads about 5%; Jeanette Wyneken has seen whole years with no males at all. The why: a turtle's sex is set by the heat of its nest, and sand over about 31°C (88°F) makes only females, so hotter summers on the beach are making a generation of girls.",
+   "seen": "Hatchlings bursting out of hot sand under a thermometer in the red, every one of them a girl.",
+   "question": "Why are Florida's baby sea turtles nearly all girls?",
+   "data": {
+    "finding": "FAU's lab found 2025 hatchlings only about 11% male for leatherbacks and 5% for loggerheads; nests over about 31°C (88°F) produce all females.",
+    "publisher": "Florida Atlantic University",
+    "url": "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php"
+   },
+   "w5": {
+    "who": "Jeanette Wyneken's sea turtle lab at Florida Atlantic University",
+    "what": "Hatchlings coming out nearly all female",
+    "when": "The 2025 nesting season, reported 2026",
+    "where": "Florida's Atlantic beaches",
+    "why": "Nest heat sets the sex, and sand over 31°C makes only females"
+   },
+   "sources": [
+    "https://biology.fau.edu/news/2025-sea-turtle-hatchling-sex-ratio/index.php",
+    "https://www.fau.edu/news/2026/sea-turtle-release-sex-ratios/"
+   ],
+   "beats": [
+    "Hatchlings boil out of the sand at night and race for the surf",
+    "A thermometer pushed into a nest climbs past the line",
+    "A cutaway of eggs in hot and cool sand",
+    "Shade cloth rigged over a nest to cool it",
+    "A beach of hatchlings with one lone boy"
+   ]
+  },
+  {
+   "id": "atlanta_pollen_record",
+   "stake": "you",
+   "when": 2025,
+   "hook": "Atlanta turned yellow last spring, and it broke the pollen record.",
+   "story": "In March 2025 Atlanta's pollen count broke its all-time record, coating cars, roads and porches in yellow dust; Houston logged its worst counts since its records began in 2013. The why: warmer winters make trees bloom earlier and the season run weeks longer, and more carbon dioxide makes plants pump out more pollen.",
+   "seen": "A yellow cloud blowing off pine trees and burying a parked car in a layer of pollen.",
+   "question": "Why is pollen season getting longer and worse?",
+   "data": {
+    "finding": "Atlanta broke its pollen count record in March 2025; warming has lengthened North American pollen seasons by about 20 days since 1990.",
+    "publisher": "NPR / ABC News, citing a 2021 PNAS study",
+    "url": "https://www.npr.org/2025/03/12/nx-s1-5325953/allergy-season-is-changing-heres-why-symptoms-may-be-hitting-earlier-and-harder"
+   },
+   "w5": {
+    "who": "People in Atlanta and Houston",
+    "what": "Record pollen counts",
+    "when": "March 2025",
+    "where": "Atlanta, Georgia",
+    "why": "Warmer, longer seasons and more CO2 make trees release more pollen"
+   },
+   "sources": [
+    "https://www.npr.org/2025/03/12/nx-s1-5325953/allergy-season-is-changing-heres-why-symptoms-may-be-hitting-earlier-and-harder",
+    "https://abcnews.com/Health/feels-allergy-season-longer-severe/story?id=121511143"
+   ],
+   "beats": [
+    "A yellow cloud blows off pines and buries a car",
+    "A pollen counter's needle pins past the record",
+    "Trees bloom while snow is still on the ground",
+    "A cutaway of a pine cone puffing pollen bigger with more CO2",
+    "Data sneezes a yellow cloud"
+   ]
+  },
+  {
+   "id": "ghost_forests",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Whole forests on the East Coast are dying standing up, and the sea is killing them.",
+   "story": "Along North Carolina's coast, about 59,000 acres of forest turned to marsh, shrub and ghost forest between 1985 and 2021, and the ghost-forest part sped up most, gaining about 18,700 acres after 2010. The why: as the sea rises and storms push salt water inland, salt soaks into the soil and the trees' roots drink it, so they die and stand there as grey trunks.",
+   "seen": "A forest of bleached grey dead trunks standing in a salt marsh as the tide creeps in.",
+   "question": "How is the ocean killing forests miles from the beach?",
+   "data": {
+    "finding": "North Carolina lost about 59,000 acres of coastal forest to marsh, shrub and ghost forest from 1985 to 2021, ghost forest gaining about 18,700 acres between 2010 and 2021.",
+    "publisher": "PLOS One study, reported by Smithsonian",
+    "url": "https://www.smithsonianmag.com/science-nature/why-ecologists-are-haunted-rapid-growth-ghost-forests-180977674/"
+   },
+   "w5": {
+    "who": "Coastal landowners and wildlife refuges in North Carolina",
+    "what": "Forests turning into dead ghost forests",
+    "when": "Accelerating since 2010",
+    "where": "North Carolina's Albemarle-Pamlico peninsula",
+    "why": "Sea rise and storm surge push salt into the soil, poisoning the roots"
+   },
+   "sources": [
+    "https://www.smithsonianmag.com/science-nature/why-ecologists-are-haunted-rapid-growth-ghost-forests-180977674/",
+    "https://oceanservice.noaa.gov/facts/ghost-forest.html"
+   ],
+   "beats": [
+    "Grey dead trunks stand in a marsh as the tide creeps in",
+    "A storm surge pushes sea water through a living forest",
+    "A cutaway of a root drinking salty water",
+    "A farmer's field turns white with salt",
+    "An owl's tree goes grey under it"
+   ]
+  },
   {
    "id": "michigan_ice_shove",
    "stake": "threat",
@@ -33,102 +194,6 @@
     "The ice sheet breaks free of the shore",
     "Wind shoves the whole sheet up the lawn",
     "Ice stacks as high as the roof"
-   ]
-  },
-  {
-   "id": "a23a_iceberg",
-   "stake": "extreme",
-   "when": 2025,
-   "hook": "The biggest iceberg on Earth, the size of a city, is falling apart.",
-   "story": "A23a broke off Antarctica in 1986 and sat stuck on the seabed for over thirty years. Freed, it drifted north and in March 2025 grounded near South Georgia, an island full of penguins and seals. Then it hit water well above freezing and began rapidly breaking into very large chunks, shrinking toward the size of London, about 600 square miles. The why: warm water eats the berg from below and waves crack its edges, so a slab that survived decades in the cold falls apart in months.",
-   "seen": "A flat-topped iceberg as big as a city cracking into huge blocks beside a penguin island.",
-   "question": "Why is the world's biggest iceberg suddenly falling apart?",
-   "data": {
-    "finding": "Once near the size of Rhode Island, A23a shrank to just over 600 square miles, about the size of London, as it broke apart in 2025.",
-    "publisher": "FOX Weather",
-    "url": "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic"
-   },
-   "w5": {
-    "who": "British Antarctic Survey scientists watching the berg",
-    "what": "The world's largest iceberg breaking up",
-    "when": "2025",
-    "where": "The South Atlantic near South Georgia",
-    "why": "Water well above freezing melts it from below and waves crack its edges"
-   },
-   "sources": [
-    "https://www.foxweather.com/earth-space/a23a-iceberg-breaks-apart-antarctic",
-    "https://www.npr.org/2025/09/05/nx-s1-5527058/largest-iceberg-a23a-breaking-up"
-   ],
-   "beats": [
-    "A city-sized iceberg cracks into giant blocks",
-    "It sat stuck on the seabed for thirty years",
-    "It drifts north toward a penguin island",
-    "Warm water carves it from underneath",
-    "Waves snap off chunks the size of towns"
-   ]
-  },
-  {
-   "id": "folly_waterspouts",
-   "stake": "threat",
-   "when": 2026,
-   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
-   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
-   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
-   "question": "How does a tornado grow out of the ocean and land on a beach?",
-   "data": {
-    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
-    "publisher": "National Weather Service Charleston (via AccuWeather)",
-    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
-   },
-   "w5": {
-    "who": "Beachgoers at Folly Beach and the National Weather Service",
-    "what": "Waterspouts coming ashore as tornadoes",
-    "when": "August 2026",
-    "where": "Folly Beach, South Carolina",
-    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
-   },
-   "sources": [
-    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
-    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
-   ],
-   "beats": [
-    "A waterspout crosses the surf onto a crowded beach",
-    "Warm water heats the air over the ocean",
-    "A shower's updraft stretches the spinning air",
-    "The funnel tightens and touches the water",
-    "It rolls ashore and umbrellas fly"
-   ]
-  },
-  {
-   "id": "glacier_volcanoes",
-   "stake": "threat",
-   "when": 2025,
-   "hook": "Melting glaciers could wake up the volcanoes hiding under them.",
-   "story": "Researchers studying six volcanoes in southern Chile found that when the ice sheet sat thick on top of them, eruptions were held down. When the ice melted at the end of the ice age, eruptions became two to six times more frequent and more explosive, because the weight came off the magma chambers. In July 2025 they warned the same thing can happen as glaciers melt now, with hundreds of volcanoes under ice, many in Antarctica.",
-   "seen": "A volcano blasting up through a cracking glacier.",
-   "question": "Why could melting glaciers make volcanoes erupt?",
-   "data": {
-    "finding": "As the Patagonian ice retreated, volcanic activity increased two to six times.",
-    "publisher": "AccuWeather, reporting a University of Wisconsin-Madison study at Goldschmidt 2025",
-    "url": "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005"
-   },
-   "w5": {
-    "who": "Pablo Moreno-Yaeger and UW-Madison researchers",
-    "what": "Ice loss unloads magma chambers and raises eruptions",
-    "when": "Presented July 2025",
-    "where": "Southern Chile, with risk in Antarctica",
-    "why": "Removing the ice's weight lets gas-rich magma rise"
-   },
-   "sources": [
-    "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005",
-    "https://www.livescience.com/planet-earth/volcanos/melting-glaciers-could-trigger-volcanic-eruptions-around-the-globe-study-finds"
-   ],
-   "beats": [
-    "Ice presses down on a glowing magma chamber like a lid",
-    "The glacier melts and retreats",
-    "The lid lifts and magma swells",
-    "The volcano bursts through the ice",
-    "Ash and steam over a white continent"
    ]
   },
   {
@@ -164,67 +229,35 @@
    ]
   },
   {
-   "id": "sahara_lakes",
-   "stake": "extreme",
+   "id": "tornado_alley_east",
+   "stake": "you",
    "when": 2024,
-   "hook": "It rained so hard in the Sahara that the desert grew a lake seven feet deep.",
-   "story": "In September 2024 a storm drenched the northwestern Sahara across Morocco and Algeria. Runoff filled dry lakebeds; NASA satellites showed Algeria's Sebkha el Melah spread over 70 square miles and over 7 feet deep, enough water to last a year. Of hundreds of storms since 2000, only six filled that lake at all. The why: the belt where wet tropical air meets dry desert air is shifting north as the planet warms, scientists say, though they have not proven it caused this storm.",
-   "seen": "Palm trees and sand dunes reflected in a huge blue lake in the middle of the Sahara.",
-   "question": "Why did the Sahara desert suddenly fill with lakes?",
+   "hook": "Tornado Alley is moving, and it is heading for more people.",
+   "story": "A 2024 study in the Journal of Applied Meteorology and Climatology found tornadoes rising most in southern Mississippi, middle Tennessee and southwestern Kentucky and falling most in northern Texas and southern Oklahoma, with the gain in the cold season. The new zone has more trees, more mobile homes and more storms after dark, when people are asleep.",
+   "seen": "A tornado tearing through a wooded Tennessee town at night, far from the open plains.",
+   "question": "Why is Tornado Alley moving east?",
    "data": {
-    "finding": "Sebkha el Melah in Algeria spanned more than 70 square miles and reached more than 7 feet deep after the September 7-8, 2024 storm.",
-    "publisher": "NASA Earth Observatory",
-    "url": "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/"
+    "finding": "Summer tornadoes fell by 37% while the most new tornadoes turned up east, in southern Mississippi, middle Tennessee and southwestern Kentucky.",
+    "publisher": "Journal of Applied Meteorology and Climatology (via PBS NewsHour)",
+    "url": "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
    },
    "w5": {
-    "who": "Desert towns in Morocco and Algeria; NASA scientists",
-    "what": "A storm filled dry desert lakes",
-    "when": "September 7-8, 2024",
-    "where": "Northwestern Sahara, Morocco and Algeria",
-    "why": "Wet tropical air reached unusually far north"
+    "who": "Tornado researchers and the families in the new alley",
+    "what": "Tornado Alley shifting east",
+    "when": "Study published 2024",
+    "where": "From the Texas plains to Mississippi, Tennessee and Kentucky",
+    "why": "Warm moist air now meets storm winds farther east and in the cold season"
    },
    "sources": [
-    "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/",
-    "https://earthobservatory.nasa.gov/images/153475/water-for-a-desert-lake-in-algeria"
+    "https://www.pbs.org/newshour/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds",
+    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
    ],
    "beats": [
-    "Rain pours on red dunes",
-    "A flash flood rushes down a dry canyon",
-    "A lake spreads between the dunes",
-    "Wet air from the south climbs north over the map",
-    "Camels wade where sand was"
-   ]
-  },
-  {
-   "id": "ocean_darkening",
-   "stake": "threat",
-   "when": 2025,
-   "hook": "A fifth of the ocean has gone darker in twenty years, and scientists are worried.",
-   "story": "Scientists at Plymouth used twenty years of satellite data and found that from 2003 to 2022, 21% of the global ocean got darker, its sunlit top layer getting shallower. That layer is where 90% of ocean life lives. Near coasts, heavy rain washes sediment and nutrients into the sea and plankton blooms block the light; in the open ocean, warming and shifting currents are suspected but not proven.",
-   "seen": "A diver's light fading as the blue water turns murky green-brown around them.",
-   "question": "Why is the ocean getting darker?",
-   "data": {
-    "finding": "Between 2003 and 2022, 21% of the global ocean became darker.",
-    "publisher": "Plymouth Marine Laboratory / University of Plymouth",
-    "url": "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/"
-   },
-   "w5": {
-    "who": "Thomas Davies and Tim Smyth, Plymouth",
-    "what": "The sunlit layer of the ocean shrank across 21% of the sea",
-    "when": "2003-2022, published May 2025",
-    "where": "The global ocean",
-    "why": "Runoff and plankton near coasts; warming and currents offshore"
-   },
-   "sources": [
-    "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/",
-    "https://www.plymouth.ac.uk/news/is-the-ocean-getting-darker"
-   ],
-   "beats": [
-    "Sunbeams shrink in deep water",
-    "Muddy river water pours into a bay",
-    "A plankton bloom turns the sea green",
-    "Fish rise toward a light that no longer reaches them",
-    "A satellite paints the dark patches"
+    "A tornado hits a wooded town at night",
+    "The old alley on the plains goes quiet",
+    "Warm air meets storm winds farther east",
+    "Trees and darkness hide the funnel",
+    "Is your town in the new alley?"
    ]
   },
   {
@@ -260,67 +293,35 @@
    ]
   },
   {
-   "id": "coral_ghost_white",
+   "id": "folly_waterspouts",
    "stake": "threat",
-   "when": 2025,
-   "hook": "84 percent of the world's coral reefs just turned ghost white.",
-   "story": "In April 2025 reef scientists announced the worst coral bleaching on record: from January 2023, heat stress reached about 84% of the world's reef area, beating the 2014-17 event's two thirds. Corals evict the algae that feed and colour them when the water stays too hot too long; the white skeleton shows through, and if the heat lasts the coral starves.",
-   "seen": "A bright, colourful reef fading to bone white while fish swim over it.",
-   "question": "Why are coral reefs turning ghost white?",
+   "when": 2026,
+   "hook": "A waterspout walked out of the ocean onto a packed beach, twice in one week.",
+   "story": "On August 1, 2026 a waterspout spun up from a shower off Folly Beach, South Carolina, crossed onto the sand as an EF0 tornado with 55 mph winds, and sent swimmers running; just over a week later a second one did the same. The why: warm summer water heats the air above it so it rises fast, and when a shower's updraft stretches that spinning air it tightens into a funnel that can roll ashore.",
+   "seen": "A spinning column of water crossing the surf onto a crowded beach while umbrellas fly.",
+   "question": "How does a tornado grow out of the ocean and land on a beach?",
    "data": {
-    "finding": "Bleaching-level heat reached about 84% of the world's reef area from 2023 to 2025, up from about two thirds in the 2014-17 event.",
-    "publisher": "NOAA Coral Reef Watch / International Coral Reef Initiative",
-    "url": "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record"
+    "finding": "The August 1, 2026 Folly Beach waterspout came ashore as an EF0 tornado with an estimated 55 mph peak wind, the second to do so in just over a week.",
+    "publisher": "National Weather Service Charleston (via AccuWeather)",
+    "url": "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280"
    },
    "w5": {
-    "who": "Reef scientists with NOAA and the International Coral Reef Initiative",
-    "what": "The worst coral bleaching on record",
-    "when": "Announced April 2025",
-    "where": "Reefs in more than 80 countries, from Florida to the Great Barrier Reef",
-    "why": "Water too hot for too long makes corals expel the algae that feed and colour them"
+    "who": "Beachgoers at Folly Beach and the National Weather Service",
+    "what": "Waterspouts coming ashore as tornadoes",
+    "when": "August 2026",
+    "where": "Folly Beach, South Carolina",
+    "why": "Warm water drives rising air that a shower's updraft stretches into a funnel"
    },
    "sources": [
-    "https://www.pbs.org/newshour/science/84-of-the-worlds-coral-reefs-hit-by-worst-bleaching-event-on-record",
-    "https://www.scientificamerican.com/article/worst-coral-mass-bleaching-on-record-caused-by-warming-oceans/"
+    "https://www.accuweather.com/en/weather-news/waterspout-tears-across-crowded-south-carolina-beach-for-second-time-in-a-week/1922280",
+    "https://www.southcarolinapublicradio.org/sc-news/2026-08-03/nws-confirms-tornado-on-folly-beach"
    ],
    "beats": [
-    "A colourful reef fades to white",
-    "Hot water spreads over the reef",
-    "Coral spits out its algae",
-    "The bare skeleton shows through",
-    "Will it recover before the next heatwave?"
-   ]
-  },
-  {
-   "id": "tornado_alley_east",
-   "stake": "you",
-   "when": 2024,
-   "hook": "Tornado Alley is moving, and it is heading for more people.",
-   "story": "A 2024 study in the Journal of Applied Meteorology and Climatology found tornadoes rising most in southern Mississippi, middle Tennessee and southwestern Kentucky and falling most in northern Texas and southern Oklahoma, with the gain in the cold season. The new zone has more trees, more mobile homes and more storms after dark, when people are asleep.",
-   "seen": "A tornado tearing through a wooded Tennessee town at night, far from the open plains.",
-   "question": "Why is Tornado Alley moving east?",
-   "data": {
-    "finding": "Summer tornadoes fell by 37% while the most new tornadoes turned up east, in southern Mississippi, middle Tennessee and southwestern Kentucky.",
-    "publisher": "Journal of Applied Meteorology and Climatology (via PBS NewsHour)",
-    "url": "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
-   },
-   "w5": {
-    "who": "Tornado researchers and the families in the new alley",
-    "what": "Tornado Alley shifting east",
-    "when": "Study published 2024",
-    "where": "From the Texas plains to Mississippi, Tennessee and Kentucky",
-    "why": "Warm moist air now meets storm winds farther east and in the cold season"
-   },
-   "sources": [
-    "https://www.pbs.org/newshour/nation/tornadoes-are-spinning-up-farther-east-in-u-s-study-finds",
-    "https://www.axios.com/2024/06/10/weather-tornado-alley-east"
-   ],
-   "beats": [
-    "A tornado hits a wooded town at night",
-    "The old alley on the plains goes quiet",
-    "Warm air meets storm winds farther east",
-    "Trees and darkness hide the funnel",
-    "Is your town in the new alley?"
+    "A waterspout crosses the surf onto a crowded beach",
+    "Warm water heats the air over the ocean",
+    "A shower's updraft stretches the spinning air",
+    "The funnel tightens and touches the water",
+    "It rolls ashore and umbrellas fly"
    ]
   }
  ]
