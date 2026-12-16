@@ -27574,6 +27574,25 @@
       "self_healed": false,
       "source_views": 2112,
       "banger": 0.5
+    },
+    "rejected-piliableclumsypicklespanicbasket-eseuiax4cruwxarz": {
+      "source_url": "https://www.twitch.tv/xqc/clip/PiliableClumsyPicklesPanicBasket-eSEuIax4cRuWxaRZ",
+      "streamer": "xqc",
+      "title": "xqc's AI slop anime accidentally turns hasan and asmongold gay",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"but\"",
+      "ts": "2026-12-16T05:54:09.071241+00:00"
+    },
+    "clip-20261216-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/samwitch/clip/NimbleAgileRingSuperVinlin-W_mItDSiHAN8dAid",
+      "story_key": null,
+      "streamer": "samwitch",
+      "title": "Samwitch Reacts To A Close Call On Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-16T05:57:11.736296+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
