@@ -27877,6 +27877,34 @@
         "end": 30.05
       },
       "director_cut": true
+    },
+    "rejected-kawaiitastyleopardgingerpower-nx6iee1uqn7swsqv": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/KawaiiTastyLeopardGingerPower-nX6Iee1UQn7SwsQv",
+      "streamer": "caseoh_",
+      "title": "LEVY SLIDING AWAY LMAOO\ud83d\ude2d\ud83d\ude2d\ud83e\udd23",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.12 < 0.35 (paused game menu, nothing visible happen)",
+      "ts": "2026-12-17T19:35:35.755683+00:00"
+    },
+    "rejected-tamedistinctledmcat-mitrjkwkqhr5paqh": {
+      "source_url": "https://www.twitch.tv/emiru/clip/TameDistinctLEDMcaT-MItrjkwkQhR5PAQH",
+      "streamer": "emiru",
+      "title": "helping a lady",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (sexual game scene, age-restrict risk)",
+      "ts": "2026-12-17T19:36:44.226259+00:00"
+    },
+    "clip-20261217-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/shylily/clip/ElegantLightPieMoreCowbell-UpvFZ7XFpQQxUoNB",
+      "story_key": null,
+      "streamer": "shylily",
+      "title": "Shylily Reacts In Shock: \"What Just Happened\" On Stream",
+      "kind": "twitch_clip",
+      "ts": "2026-12-17T19:40:04.015080+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
