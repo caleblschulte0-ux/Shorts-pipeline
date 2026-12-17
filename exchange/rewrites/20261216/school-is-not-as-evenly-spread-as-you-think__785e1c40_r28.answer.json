@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r28",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "title": "School Enrollment Nearly Doubled While India Holds The Middle",
+  "hook": "Education expanded at both ends, but secondary schooling remains heavily concentrated.",
+  "closing": "A longer school path matters only when every stage can handle the students.",
+  "question": "Where is school most strained?",
+  "segments": [
+    {
+      "topic": "school primary",
+      "say": "Primary pupils reached 780.9 million. The entry stage now carries nearly twice its earlier scale."
+    },
+    {
+      "topic": "school secondary",
+      "say": "India has 133.2 million secondary pupils. One national system carries an extraordinary share of the middle stage."
+    },
+    {
+      "topic": "school tertiary",
+      "say": "Tertiary enrollment reached 43.6 percent. Far more students now expect education beyond secondary school."
+    },
+    {
+      "topic": "school literacy",
+      "say": "Youth literacy reached 93.1 percent. Expanded schooling now produces basic skills for nearly everyone."
+    },
+    {
+      "topic": "school preprimary",
+      "say": "Preprimary enrollment reached 60.9 percent. The education path also begins much earlier."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
