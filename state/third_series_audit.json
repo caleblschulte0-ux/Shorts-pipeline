@@ -2,8 +2,8 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 78,
-      "median_vph": 0.0
+      "n": 79,
+      "median_vph": 0.01
     },
     "fail": {
       "n": 19,
@@ -45,10 +45,6 @@
   "excluded": {
     "story": {
       "n": 5,
-      "median_vph": 0.0
-    },
-    "unknown": {
-      "n": 1,
       "median_vph": 0.0
     }
   }
