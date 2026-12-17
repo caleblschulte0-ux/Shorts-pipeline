@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r16",
+  "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
+  "title": "Belarus Leads Maternal Survival As Other Health Risks Fall",
+  "hook": "One maternal ranking sits beside major declines in three deadly health risks.",
+  "closing": "Health progress matters most when survival improves across several threats at once.",
+  "question": "Which health gain matters most?",
+  "segments": [
+    {
+      "topic": "health tuberculosis incidence",
+      "say": "Tuberculosis incidence fell to 131 per hundred-thousand. One longstanding health threat kept retreating."
+    },
+    {
+      "topic": "health infant mortality",
+      "say": "Infant mortality fell to 27.7 per thousand births. Far more babies now survive their first year."
+    },
+    {
+      "topic": "health maternal risk",
+      "say": "Belarus reached one maternal death risk in 96,213. Its maternal survival leads the listed countries."
+    },
+    {
+      "topic": "health tobacco use",
+      "say": "Tobacco use fell to 20.3 percent. Another major health risk moved in the same direction."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
