@@ -27980,14 +27980,32 @@
       "ts": "2026-12-17T20:27:07.837195+00:00"
     },
     "clip-20261217-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jynxzi/clip/TameKitschyStinkbugArsonNoSexy-mz7zRg44IKnry0TE",
-      "story_key": null,
-      "streamer": "jynxzi",
+      "url": "https://youtube.com/shorts/oRs6AZi47pY",
       "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
       "kind": "twitch_clip",
-      "ts": "2026-12-17T20:29:58.253655+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-17T20:30:09.849894+00:00",
+      "uploaded_at": "2026-12-17T20:30:09.849907+00:00",
+      "publish_at": "2026-12-18T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261217-jynxzi-reacts-to-mbappe-goal-after-he-breaks-def-740764bd",
+        "tiktok": "queued for 2026-12-18T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jynxzi/clip/TameKitschyStinkbugArsonNoSexy-mz7zRg44IKnry0TE",
+      "streamer": "jynxzi",
+      "series": "clutch",
+      "hook": "Jynxzi watches Mbappe break ankles \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 4849,
+      "banger": 0.5,
+      "cut": {
+        "start": 5.0,
+        "end": 30.0
+      },
+      "director_cut": true
     }
   }
 }
