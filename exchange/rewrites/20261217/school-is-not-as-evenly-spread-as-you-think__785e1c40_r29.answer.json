@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r29",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "title": "The School Ladder Widened At Both Ends And Bottlenecked In India",
+  "hook": "School starts younger, climbs higher, and bottlenecks in India.",
+  "closing": "The wider ladder matters because every school rung must carry the surge without becoming the next bottleneck.",
+  "question": "Which school rung breaks first?",
+  "segments": [
+    {
+      "topic": "Primary School",
+      "say": "Primary school reached 780.9 million pupils, nearly double its earlier scale. The ladder's bottom rung widened."
+    },
+    {
+      "topic": "Secondary School",
+      "say": "India's secondary school reached 133.2 million pupils, concentrating the ladder's middle rung in one country."
+    },
+    {
+      "topic": "Tertiary School",
+      "say": "Tertiary school enrollment reached 43.6 percent, turning college study from rare into a common next rung."
+    },
+    {
+      "topic": "Youth School Literacy",
+      "say": "Youth literacy reached 93.1 percent, so the wider school ladder now delivers basic skills to nearly everyone."
+    },
+    {
+      "topic": "Preprimary School",
+      "say": "Preprimary school reached 60.9 percent, stretching the ladder downward before primary school."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:22:00Z"
+}
