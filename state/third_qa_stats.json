@@ -3,417 +3,6 @@
     {
       "date": "20261209",
       "dry_run": false,
-      "ts": "2026-12-09T13:45:34+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 150,
-        "with_retention": 96,
-        "with_curve": 15,
-        "fetched_at": "2026-12-08T22:20:53.748487+00:00"
-      },
-      "brain": {
-        "ok": 37,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:qtcinderella": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:tenz": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:sykkuno": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:marlon": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:squeex": {
-          "ok": 1,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261209-1",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height, with a lot of blurred padding above and below. Th; vision: The strip shows a whole desktop screen capture (Reddit page, b",
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "xQc roasting Hasan, searchable names",
-              "blind": false
-            },
-            "content": {
-              "score": 0.42,
-              "why": "Searched names, but vague reaction, need",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Xqc Roasts Hasan Piker For Being The Biggest Self-Suck Account On Twitter"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin strip, about a third of the canvas height, with a lot of blurred padding above and below. Th",
-                "The strip shows a whole desktop screen capture (Reddit page, browser chrome, sidebars). The text and the Hasan Piker art",
-                "xQc is tiny in the bottom-left corner of the strip, and the other person is small in the middle. No renderer crop toward",
-                "Framing is the same wide, lost view for all 26s, with no tighter crop on xQc's face or on the content being discussed."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 132.9
-        },
-        {
-          "slug": "clip-20261209-2",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 134,
-                "refused_shown": 7,
-                "scouted": [],
-                "vod_arcs": 317,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2911,
-                "pool_with_vod": 2035,
-                "arc_sizes": [
-                  5,
-                  2,
-                  2,
-                  2,
-                  3,
-                  6,
-                  2,
-                  2,
-                  2,
-                  5
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
-                  "outcome": "already_refused",
-                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
-                },
-                {
-                  "cluster": "@momentenjoyablelaconicporcupineargieb8-nfp4pqt_h3m5jq34/abo",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The three sources don't hold a story a stranger could follow. The transcripts are garbled Japanese, and none of them states a premise, a turn or a payoff. The clip shows the streamer holding up a midd"
-                },
-                {
-                  "cluster": "sypherpk@momentexuberantagileladiessobayed-hplcaohuqcbye8dl/",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 2128.4
-        },
-        {
-          "slug": "clip-20261209-3",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about one third of the canvas height, instead of roughly three quarters. The subject ; vision: The first ~6s (the hook) show a distant building and street wi",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "odd visual, unclear payoff",
-              "blind": false
-            },
-            "content": {
-              "score": 0.66,
-              "why": "GTA6 shower jump-scare, streamer laughin",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Samwitch Is Showering With His Jacket On And Chat Can't Believe It"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.8,
-              "problems": [
-                "The sharp picture is a thin strip, about one third of the canvas height, instead of roughly three quarters. The subject ",
-                "The first ~6s (the hook) show a distant building and street with no person. The jacket-in-shower premise isn't visible, ",
-                "From ~7s to ~16s the footage is almost black, and the subject is barely visible in the shower.",
-                "The streamer facecam overlay and chat text take up a large part of the already small sharp area.",
-                "The hook card sits in a large empty blurred area, which makes the framing look like an unedited repost rather than a cro"
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "vision: The bottom third is pure black in many frames (7.4s to 15.8s) rather than the blurred padding. It looks like a broken or",
-                "vision: The game footage is a small, dark strip in the middle. The subject (Samwitch in the jacket) is tiny and hard to read on ",
-                "vision: The facecam crop at the top cuts the streamer's face off at the right edge. The hook text sits over her chin and mic, in",
-                "vision: The framing changes from frame to frame: the bottom is black in some and blurred in others, and the game shot is very da"
-              ]
-            }
-          },
-          "took_s": 232.1
-        },
-        {
-          "slug": "clip-20261209-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.42 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, language barrier",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "Helicopter lands on player, eliminated; ",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Illojuan Parks By The Train Tracks And Instantly Regrets It"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "Game footage is a short, wide strip, so the helicopter and action are fairly small on a phone",
-                "Facecam is a narrow crop with blurred side padding, and the bottom third is mostly dark space beside the hook card",
-                "Burned-in Spanish captions from the source sit next to the English overlay text, which is slightly cluttered"
-              ]
-            }
-          },
-          "took_s": 319.3
-        },
-        {
-          "slug": "clip-20261209-5",
-          "ok": false,
-          "render_level": "full",
-          "self_healed": true,
-          "error": "RuntimeError: qa_rejected: vision: The sharp picture is only about a third of the 9:16 canvas height, a thin strip in the middle. The renderer did not crop; vision: The clip shows a wall of phallic sex-toy objects, and the blur",
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261209-5",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.42 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.35,
-              "why": "vague, likely routine gameplay",
-              "blind": false
-            },
-            "content": {
-              "score": 0.4,
-              "why": "innuendo game bit, age-restrict risk, un",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Aryssa614 Talks Him Into Touching The Secret Lever, And Chat Can't Stop Laughing"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.7,
-              "problems": [
-                "The sharp picture is only about a third of the 9:16 canvas height, a thin strip in the middle. The renderer did not crop",
-                "The clip shows a wall of phallic sex-toy objects, and the blurred padding enlarges them. This is likely to be age-restri",
-                "A faint streamer-logo watermark sits in the corner of the sharp region."
-              ]
-            },
-            "first_render": {
-              "reframe": "facecam_gameplay",
-              "layout": "facecam_gameplay",
-              "problems": [
-                "vision: The main scene shows a wall of shelves full of sex toys, and the 'secret lever' premise is built around them. This is li",
-                "vision: The bottom third of the canvas is mostly blurred black padding with only the caption in it, so the sharp picture fills w",
-                "vision: The game-scene panel is small and its burned-in captions are tiny and unreadable on a phone."
-              ]
-            }
-          },
-          "took_s": 261.2
-        },
-        {
-          "slug": "clip-20261209-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.55,
-              "why": "grenade fail, likely physical comedy",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "Visible grenade fail, death; German-lang",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Baupenner Panics After Granaten Fail And Hears Click Click Click"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Gameplay frames are dark and small in the middle band, with the streamer facecam repeated in the top half",
-                "The hook caption sits low on the facecam, close to the face but not covering it",
-                "Headroom is cropped on the facecam in a few frames"
-              ]
-            }
-          },
-          "took_s": 169.8
-        }
-      ]
-    },
-    {
-      "date": "20261209",
-      "dry_run": false,
       "ts": "2026-12-09T14:44:00+00:00",
       "feedback": {
         "snapshot": true,
@@ -6764,6 +6353,58 @@
             }
           },
           "took_s": 2057.2
+        },
+        {
+          "slug": "clip-20261217-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261217-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261217-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261217",
+      "dry_run": false,
+      "ts": "2026-12-17T11:33:40+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 166,
+        "with_retention": 99,
+        "with_curve": 10,
+        "fetched_at": "2026-12-17T08:46:10.361658+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261217-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-3",
+          "ok": true,
+          "skipped": "already posted"
         },
         {
           "slug": "clip-20261217-4",
