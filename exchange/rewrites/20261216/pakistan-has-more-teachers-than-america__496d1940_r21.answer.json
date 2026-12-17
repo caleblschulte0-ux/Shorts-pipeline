@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "pakistan-has-more-teachers-than-america__496d1940_r21",
+  "slug": "pakistan-has-more-teachers-than-america",
+  "title": "Teacher Growth Collides With Military Spending At 6.63 Percent",
+  "hook": "More teachers do not guarantee more classroom resources when budgets compete.",
+  "closing": "Teacher headcount grows capacity, but spending choices determine what reaches each classroom.",
+  "question": "Should budgets favor teachers?",
+  "segments": [
+    {
+      "topic": "teachers secondary",
+      "say": "Pakistan has 2.04 million secondary teachers. It exceeds the United States despite a far smaller economy."
+    },
+    {
+      "topic": "teachers primary",
+      "say": "Primary teachers reached 34.1 million worldwide. Education systems built a much larger workforce."
+    },
+    {
+      "topic": "military expenditure",
+      "say": "Military expenditure took 6.63 percent of government spending. Teacher growth still competes with other priorities."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
