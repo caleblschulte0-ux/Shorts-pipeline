@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 743,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 747,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 24.906,
+ "bytes": 21602424,
+ "last_word_s": 24.006,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "The wind is blowing a dried-up lake's poison onto Salt Lake City.",
+  "Since the 1980s, Utah scientists have watched this lake drop over twenty feet, leaving boats on dry ground.",
+  "Under a thin salt crust lies arsenic mud, and when the crust crumbles, storm winds carry it to the city.",
+  "But this isn't drought: the rivers that should fill the lake get pumped onto farms and green lawns before they arrive.",
+  "Let more of the river reach the lake and the crust stays wet and the poison stays down. Would you give up your lawn for that?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.255083
+  ],
+  [
+   3.255083,
+   8.17375
+  ],
+  [
+   8.17375,
+   13.509333
+  ],
+  [
+   13.509333,
+   18.754832999999998
+  ],
+  [
+   18.754832999999998,
+   24.133582999999998
+  ]
+ ]
+}

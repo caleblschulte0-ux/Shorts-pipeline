@@ -1,0 +1,115 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All frames are one consistent rendered 3D world (salt flat, pier, sailboat, lawn, sluice gate). There are no stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "seg1:start to seg1:end: Data swings a sledgehammer and the salt crust cracks open to black mud. seg2:mid: he holds the hose that feeds the sprinklers. payoff@-0.4: he works the gate's lever. In seg0, though, he only stands beside the pier (seg0:start to seg0:end)."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. The 'twenty feet' drop is shown by the water receding from the depth pole and the pier in seg0:start to seg0:end."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. The hook frames hook@0.3 to hook@2.2 barely change apart from Data's head and the hammer tilting, but each scene keeps some motion."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Each frame is a full-bleed, lit landscape. The closing (payoff@-1.8, payoff@-0.4) is mostly a flat teal water plane under a blank grey slab, which comes close to an empty frame."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook title and the word captions are large white text with a black outline, readable on a phone. In payoff@-1.8 the caption 'UP YOUR LAWN' sits beside Data's head without covering it."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 75
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.258,
+    "effective_fps": 17.8,
+    "max_dup_run": 20,
+    "measured": true,
+    "frozen_ratio": 0.025,
+    "frozen_fps": 23.4,
+    "max_frozen_run": 8,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.17,
+    "max_dup_at_s": 24.08,
+    "duration_s": 24.92
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg0",
+    "index": 0,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg0:start, seg0:mid and seg0:end: the water recedes from the depth pole and the pier, leaving the sailboat on dry salt, while Data stands small in the bottom-left corner beside the pier, half-hidden under the caption, gesturing at nothing.",
+    "root_cause": "The lake drop is a good bespoke picture, but Data has no agency in it. He is an onlooker rather than the cause of the receding water or the one measuring it, so the beat reads as a set with a sticker in it.",
+    "repair_goal": "Give Data a hand job on the depth pole. For example, he climbs the gauge and moves a red waterline marker down notch by notch as the shoreline recedes, then lands the 'twenty feet' marker at the bottom as the boat tips onto the salt. Raise him out from under the caption band."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A striped depth gauge, a pier left high and dry, and a sailboat beached as the water pulls back. The scene is made of the lake itself, and you can see the drop without reading any label."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Data smashes the salt-crust tiles to reveal black mud, which shows the crust breaking. Nothing shows the arsenic, though, and no wind carries dust toward a city, so half of the claim is unseen."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "Sprinklers fed by Data's hose water a green lawn, but no river is seen being diverted away from the lake. Without the missing-lake half, the theft does not read."
+    }
+  ],
+  "one_line": "The lake-drop scene and the crust-smashing scene are strong and bespoke, but the hook never shows poison dust reaching a city and the closing is a vague sluice gate on an empty water plane.",
+  "problems": [
+    "hook@0.3 to hook@2.2: nearly the same frame throughout. Data leans on a hammer over salt tiles with nothing breaking and no dust blowing, so the 'wind blowing poison onto Salt Lake City' threat is never shown.",
+    "The hook reuses seg1's set (the same tiles, shrubs and hammer), so the opening shot gives away the beat that follows.",
+    "seg0: Data stands in the corner as a bystander while the lake recedes, and sits partly under the caption.",
+    "seg1: the crust breaks, but no dust plume or wind carries anything toward a city, so the cause-and-effect stops halfway.",
+    "seg2: the lawn and sprinklers never connect to a dry lake or a diverted river, so the 'this isn't drought' turn does not land.",
+    "payoff@-1.8 and payoff@-0.4: a blank grey slab and a flat teal plane under dusk light. It is unclear what the gate is doing or that water is reaching the lake, and the ending reads as unfinished."
+  ],
+  "fixes": [
+    "Open on the finished threat: a toxic dust plume rising off the cracked lakebed and rolling toward a city skyline, with Data's hammer strike setting it off in the first second.",
+    "In seg0, have Data move the waterline marker down the depth gauge himself as the water recedes.",
+    "In seg1, have wind lift the broken crust into a tinted dust cloud that drifts toward a city silhouette on the horizon.",
+    "In seg2, show the river splitting: Data turns a valve, water veers onto the lawn and farm, and a dry channel leads to the cracked lake.",
+    "In the closing, Data opens the gate and the water visibly floods across the white crust, darkening it wet, so the 'crust stays wet' payoff is seen and not just said."
+  ],
+  "run": "49936768385",
+  "best_take": {
+    "run": "49936768385",
+    "verdict": "block",
+    "score": 61
+  }
+}

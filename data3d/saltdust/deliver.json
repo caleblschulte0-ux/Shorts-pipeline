@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the finished threat: a toxic dust plume rising off the cracked lakebed and rolling toward a city skyline, with Data's hammer strike setting it off in the first second.",
+    "In seg0, have Data move the waterline marker down the depth gauge himself as the water recedes.",
+    "In seg1, have wind lift the broken crust into a tinted dust cloud that drifts toward a city silhouette on the horizon.",
+    "In seg2, show the river splitting: Data turns a valve, water veers onto the lawn and farm, and a dry channel leads to the cracked lake.",
+    "In the closing, Data opens the gate and the water visibly floods across the white crust, darkening it wet, so the 'crust stays wet' payoff is seen and not just said."
+  ],
+  "best_take": {
+    "run": "49936768385",
+    "verdict": "block",
+    "score": 61
+  }
+}
