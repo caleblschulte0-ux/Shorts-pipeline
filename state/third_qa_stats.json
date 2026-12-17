@@ -1,219 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261209",
-      "dry_run": false,
-      "ts": "2026-12-09T15:32:01+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 11,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 153,
-        "with_retention": 96,
-        "with_curve": 15,
-        "fetched_at": "2026-12-09T13:45:43.166035+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:nmplol": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:atrioc": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261209-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "title hints at escape, unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.68,
-              "why": "Bike escape ends in wasted crash",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Ohnepixel Gets Off The Motorcycle And Pulls Off The Perfect Escape"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The hook caption sits over the streamer's chin and neck in the facecam. It's a minor overlap.",
-                "Several late frames (10\u201318s) show an empty street with no clear subject. This is gameplay driving, not a framing failure"
-              ]
-            }
-          },
-          "took_s": 258.5
-        },
-        {
-          "slug": "clip-20261209-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261209-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261209-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261209-5",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 137,
-                "refused_shown": 7,
-                "scouted": [
-                  {
-                    "premise": "Mandy, the GTA 6 character, fixes a sink and tells streamers what you can learn from scrolling a person's profile, then ",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  },
-                  {
-                    "premise": "The first days of GTA 6 early access, told through streamers: Kai hits 6 stars as Lucia, Lacy gushes over her, SypherPK ",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  },
-                  {
-                    "premise": "After 13 years of waiting for GTA 6, xQc, Banks Atkin and others lose it over the same 13-years moment and the cop car.",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "The Streamer Awards night: DDG crashes Ari's speech, Jynxzi and CaseOh win their awards, and IShowSpeed takes Streamer o",
-                    "shape": "multi_streamer",
-                    "n": 4
-                  }
-                ],
-                "vod_arcs": 316,
-                "moments": 40,
-                "candidates": 518,
-                "pool": 2913,
-                "pool_with_vod": 2036,
-                "arc_sizes": [
-                  5,
-                  2,
-                  2,
-                  2,
-                  3,
-                  6,
-                  2,
-                  2,
-                  2,
-                  5
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-menu-ohnepixel-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:alanzoka+avoidingthepuddle+jynxzi+ohnepixel/alanzoka-a",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 78, 76] after 2 revision(s) \u2014 @22s missing_context: The overlay reads \"Avoidingthep\", which is a cut-off streamer name. Use the full name or drop it, and say plainly that this is the same GTA 6 character in a different player's game.; @22s missing_context: Jason appears without an introd"
-                },
-                {
-                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
-                  "outcome": "already_refused",
-                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
-                },
-                {
-                  "cluster": "kaicenat@vod2872697283/kaicenat-dark-model-2026w37",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 All four clips are silent runway footage from the same stream, 'VIVET 2026 Debut Show'. They share one subject but nothing happens in them. There is no speech, and no frame clearly shows Kai Cenat or "
-                }
-              ]
-            }
-          },
-          "took_s": 2287.1
-        },
-        {
-          "slug": "clip-20261209-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261210",
       "dry_run": false,
       "ts": "2026-12-10T02:49:34+00:00",
@@ -6148,6 +5935,58 @@
         "with_retention": 99,
         "with_curve": 10,
         "fetched_at": "2026-12-17T11:33:48.085093+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261217-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261217-5",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261217-6",
+          "ok": false,
+          "skipped": "next wave"
+        }
+      ]
+    },
+    {
+      "date": "20261217",
+      "dry_run": false,
+      "ts": "2026-12-17T17:12:58+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 166,
+        "with_retention": 99,
+        "with_curve": 10,
+        "fetched_at": "2026-12-17T15:17:26.694252+00:00"
       },
       "brain": {
         "ok": 0,
