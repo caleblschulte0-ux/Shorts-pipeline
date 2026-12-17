@@ -3,303 +3,6 @@
     {
       "date": "20261211",
       "dry_run": false,
-      "ts": "2026-12-11T05:38:59+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 14,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 161,
-        "with_retention": 105,
-        "with_curve": 14,
-        "fetched_at": "2026-12-11T01:49:36.477099+00:00"
-      },
-      "brain": {
-        "ok": 41,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261211-1",
-          "ok": true,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 139,
-                "refused_shown": 9,
-                "scouted": [],
-                "vod_arcs": 336,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2959,
-                "pool_with_vod": 2061,
-                "arc_sizes": [
-                  5,
-                  6,
-                  2,
-                  5,
-                  2,
-                  3,
-                  2,
-                  2,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "ishowspeed@momentobliquecrepuscularbatterypartytime-uwufkveh",
-                  "outcome": "already_refused",
-                  "why": "2026-12-08: extended clip failed its checks: 4.2s of dead air at 6s"
-                },
-                {
-                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                },
-                {
-                  "cluster": "kaicenat@momentrefinedobliquepresidentampenergy-ezfgfdooirpp",
-                  "outcome": "qa_failed",
-                  "why": "vision: A garbled, duplicated scrolling text strip runs across the lower part of the picture in many frames (1.4s, 7.2s, 10.1s, ; vision: At"
-                },
-                {
-                  "cluster": "@momenttemperedbashfulaardvarkraccattack--dnup8nm0ti_b6fi",
-                  "outcome": "already_refused",
-                  "why": "2026-12-10: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "dirubens@momenttolerantswissboarnotatk-nsc31_bbxjwd6euf/diru",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show a streamer ranting at critics of his movies ('morons', 'who is writing all this shit about my movies') during an IRL cooking-challenge stream. Nothing shows who is criticizing him, wh"
-                },
-                {
-                  "cluster": "jynxzi@momentracyboxycardtrihard-kpvb9ijvwa8yehlc/jynxzi-ask",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show Jynxzi getting dressed on stream, with no change or conflict. The clip is a 6.7s 'Where's the bomb?' while he searches for a shirt. The transcript says 'bomb', the subtitle says 'ball"
-                },
-                {
-                  "cluster": "2xrakai@momentfrigidwealthymallardm4xheh-unvqwcdhzjtrh5ry/2x",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                }
-              ]
-            }
-          },
-          "took_s": 3263.2
-        },
-        {
-          "slug": "clip-20261211-2",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (xQc talking, no visible event)",
-          "judges": {
-            "banger": {
-              "score": 0.5,
-              "why": "Searched name, Twitch drama reaction",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "xQc talking, no visible event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 15.9
-        },
-        {
-          "slug": "clip-20261211-3",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (GTA 6 walking, menus; no visible event)",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "Insider banter, vague",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "GTA 6 walking, menus; no visible event",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 61.7
-        },
-        {
-          "slug": "clip-20261211-4",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Talking, no visible event, needs context)",
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261211-4",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.72,
-              "why": "DDG red carpet racism claim, named strea",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "Talking, no visible event, needs context",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 51.2
-        },
-        {
-          "slug": "clip-20261211-5",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.8s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, and no frame is cropped toward the",
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "Visible camping karma fail, searchable-i",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "Gets killed looting; unclear, generic ga",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Coconutb Gets Instant Karma For Camping In This Game"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "render_qa: freeze: 2.8s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "reject",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp picture is a thin 16:9 strip, about one third of the 9:16 canvas, and no frame is cropped toward the action. T",
-                "The players are tiny and hard to see in a dark parking garage. The action is hard to read on a phone.",
-                "A partly cropped face or head sits in the bottom-left corner of the sharp strip in every frame. It looks like a cut-off ",
-                "The captions are small and sit at the very bottom edge of the strip.",
-                "The hook card sits in the blurred top area for the whole clip, which is fine. But the framing as a whole reads as a repo"
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 124.3
-        },
-        {
-          "slug": "clip-20261211-6",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.30 < 0.35 (Boxes tipping in store, little payoff)",
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.4,
-              "why": "vague title, unclear event",
-              "blind": false
-            },
-            "content": {
-              "score": 0.3,
-              "why": "Boxes tipping in store, little payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 24.6
-        }
-      ]
-    },
-    {
-      "date": "20261211",
-      "dry_run": false,
       "ts": "2026-12-11T12:24:59+00:00",
       "feedback": {
         "snapshot": true,
@@ -5835,6 +5538,58 @@
         "with_retention": 102,
         "with_curve": 9,
         "fetched_at": "2026-12-17T20:33:12.188638+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261217-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261217-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261217",
+      "dry_run": false,
+      "ts": "2026-12-17T22:50:40+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 14,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 168,
+        "with_retention": 102,
+        "with_curve": 9,
+        "fetched_at": "2026-12-17T21:12:35.598224+00:00"
       },
       "brain": {
         "ok": 0,
