@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r20",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "title": "World Hunger Reversed After Falling To 567.9 Million",
+  "hook": "A decades-long victory against hunger began running backward.",
+  "closing": "The reversal proves hunger progress can disappear instead of building on itself.",
+  "question": "Can hunger fall again?",
+  "segments": [
+    {
+      "topic": "undernourished people",
+      "say": "Undernourished people rose to 685.6 million. The global decline has reversed."
+    },
+    {
+      "topic": "undernourished people",
+      "say": "India has 172.1 million undernourished people. Its burden heavily shapes the world total."
+    },
+    {
+      "topic": "undernourished people",
+      "say": "India reached 172.1 million undernourished people. Its earlier improvement has stalled and begun reversing."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
