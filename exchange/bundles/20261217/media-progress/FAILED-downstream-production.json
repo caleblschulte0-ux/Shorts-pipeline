@@ -1,0 +1,74 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261217",
+  "status": "blocked",
+  "blocked_step": "Verify actual Third channel output against the frozen six-clip contract.",
+  "observed_at": "2026-12-17T12:24:00Z",
+  "bundle_identity": "d127ed81db8d582f084380142edeb6b6f3768e63a8712611761965430e7863a9",
+  "attempts": [
+    "Committed and read back the fulfilled response with seven Explainer rewrites.",
+    "Committed DONE separately and verified Phase B applied all seven Explainer rewrites with zero envelope, media, checkpoint, or contract refusals.",
+    "Executed the takeover mailbox round from all three direct indexes, committed ten rewrite answers, inspected the claim result, and answered the newly filed school revision r29 in the second round.",
+    "Read state/posted_log.json and verified three 20261217 Trending sports_moment entries with accepted YouTube Shorts URLs.",
+    "Read state/third_posted_log.json and found only clip-20261217-1 through clip-20261217-3 with accepted YouTube Shorts URLs; clip-20261217-4 through clip-20261217-6 are absent."
+  ],
+  "mailboxes": {
+    "reviews": {
+      "open": 0,
+      "answered_this_run": 0,
+      "skipped": 0,
+      "reason": "No open review requests in the direct index."
+    },
+    "asks": {
+      "open_keys": 56,
+      "examined_this_round": 20,
+      "new_answers": 0,
+      "reused_existing_answers": 20,
+      "skipped": 36,
+      "reason": "Per-round cap is 20; every examined key already existed in its merged answer file."
+    },
+    "rewrites": {
+      "open": 84,
+      "answered_this_run": 11,
+      "second_round_new_answers": 1,
+      "reused_existing_in_second_round": 9,
+      "skipped": 74,
+      "reason": "Per-round cap is 10. The first claim rejected school r28 and filed r29; r29 was answered. The remaining top answers await the existing claim/apply workflow."
+    }
+  },
+  "channels": {
+    "trending": {
+      "required": 3,
+      "verified_posted": 3,
+      "pending": 0
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3
+    },
+    "explainer": {
+      "required_posted": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_rewrites_required": 7,
+      "editorial_rewrites_applied": 7
+    }
+  },
+  "remaining_shortfall": [
+    {
+      "channel": "third",
+      "format": "clip",
+      "required": 6,
+      "verified_posted": 3,
+      "pending": 3,
+      "missing_keys": [
+        "clip-20261217-4",
+        "clip-20261217-5",
+        "clip-20261217-6"
+      ]
+    }
+  ],
+  "retryable": true,
+  "day_closed": false
+}
