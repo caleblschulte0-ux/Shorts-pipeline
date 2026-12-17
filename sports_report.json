@@ -6,131 +6,30 @@
  "slots": [
   {
    "sub": "nfl",
-   "who": "Chris Simms",
-   "why": "Simms snaps at Mike Florio live on air and tells him to shut up.",
-   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
-   "upvotes": 665,
-   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
-   "title": "Chris Simms Tells Mike Florio To Shut Up Over A Clock Rant",
-   "hook": "Simms tells Florio to shut up \ud83d\ude33",
+   "who": "Travis Hunter",
+   "why": "Postgame interview right after the DK Metcalf confrontation, with the tension still on his face.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3403,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "title": "Travis Hunter Responds After DK Metcalf Talks Trash To Him All Night",
+   "hook": "Travis Hunter on DK Metcalf's trash talk",
    "ledger": {
     "moves": [
      "push@0",
-     "whoa@20.99"
+     "zoom@5.04",
+     "whoa@20.74"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "split",
-     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
-     "shots": [
-      {
-       "mode": "split",
-       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
-      }
-     ],
-     "subtitle_spans": [
-      0.238,
-      0.238,
-      0.289,
-      0.136,
-      0.289
-     ],
-     "n_subjects": 2,
-     "face_bands": [
-      [
-       0.0,
-       0.314
-      ],
-      [
-       0.5,
-       0.835
-      ]
-     ]
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
     },
     "outro": null,
     "cut_in": [
-     "Mike Florio@9.47"
-    ],
-    "cut_in_s": 2.2,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": ""
-    },
-    {
-     "score": 70,
-     "reason": ""
-    },
-    {
-     "score": 70,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
-  },
-  {
-   "sub": "nba",
-   "who": "Nikola Jokic",
-   "why": "Ja Morant and Jokic tangle, both get ejected, and Jokic hits his signature pose on the way out.",
-   "post_title": "[Highlight] Ja Morant and Nikola Jokic get ejected for their tussle, Jokic hits his signature pose",
-   "upvotes": 2079,
-   "url": "https://streamable.com/s6u433",
-   "topic": "https://www.reddit.com/r/nba/comments/1ym33uc/highlight_ja_morant_and_nikola_jokic_get_ejected",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Cedric Coward",
-   "why": "After scoring 44 on the Warriors, he says he went from sharing a court with Steph Curry to going at him.",
-   "post_title": "Cedric Coward after dropping 44 on the Warriors: \u201cLast year sharing the court with Steph Curry...it\u2019s like damn, I\u2019m on the court with Steph Curry. Now, you kinda look at it like Steph Curry\u2019s on the ",
-   "upvotes": 3505,
-   "url": "https://streamable.com/8sxoqz",
-   "topic": "https://www.reddit.com/r/nba/comments/1ylf4xz/cedric_coward_after_dropping_44_on_the_warriors",
-   "title": "Cedric Coward Explains Why He Treats Steph Curry Like He's On His Court After Dropping 44",
-   "hook": "Cedric Coward flipped the Steph script",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@13.7"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 15.92,
-       "reason": "the framer: Cedric Coward at the press conference: his face is in columns 4-5, with his shoulders and arms spanning columns 3-6.",
-       "crop": [
-        270,
-        360,
-        184,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.079,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Cedric Coward@6.64"
+     "Travis Hunter@9.3"
     ],
     "cut_in_s": 3.5,
     "shown": [],
@@ -141,25 +40,273 @@
    },
    "repairs": [
     {
-     "score": 74,
-     "reason": ""
-    },
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: A decent Coward press clip is broken by a Kobe Bryant Lakers cut-in under 'Coward dropped 44 on Steph's Warriors', and the quote never reaches its punchline before the end."
+     "score": 61,
+     "reason": "showrunner BLOCK: This is a restream of someone else's Instagram edit, with their quote card, emoji, watermark and blurred letterbox, not our cut of the moment."
     }
    ],
-   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: This is a restream of someone else's Instagram edit, with their quote card, emoji, watermark and blurred letterbox, not our cut of the moment.",
+    "score": 61
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: This is a restream of someone else's Instagram edit, with their quote card, emoji, watermark and blurred letterbox, not our cut of the moment."
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "Metcalf and Travis Hunter talk after the game, with a confrontation behind it.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6305,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nba",
+   "who": "Ja Morant",
+   "why": "Ja and Jokic get tangled late in the game and have to be pulled apart.",
+   "post_title": "[Highlight] Ja Morant and Nikola Jokic get tangled late into the game and have to get separated",
+   "upvotes": 2128,
+   "url": "https://streamable.com/fs6a8h",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym32ck/highlight_ja_morant_and_nikola_jokic_get_tangled",
+   "title": "Ja Morant And Nikola Jokic Late Scrum Has To Be Broken Up",
+   "hook": "Late scrum breaks out around Jokic \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@9.69"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 21.3,
+       "reason": "the framer: The scrum spans columns 1-7: a Portland pile-up at the left (2-3) and Johnson #23 and Gordon with staff in the centre (4-6). That is wider than a tall crop holds, so the shot is shown uncropped. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.034,
+      0.037,
+      0.283
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": true,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 61,
+     "reason": "showrunner BLOCK:"
+    },
+    {
+     "score": 66,
+     "reason": "showrunner BLOCK: A real late-game scrum, but the cut never clearly shows Ja and Jokic tangling and ends on a crop of the backs of heads."
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Nikola Jokic",
+   "why": "The refs review a kick to Ja's groin, rule it can't be reviewed, and minutes later the two tangle again.",
+   "post_title": "[Highlight] Refs review Jokic kicking Ja in the balls and determine it can't be reviewed, then a few plays later they get into their entanglement",
+   "upvotes": 1142,
+   "url": "https://streamable.com/chq2ng",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym3aa0/highlight_refs_review_jokic_kicking_ja_in_the",
+   "title": "Nikola Jokic And Ja Morant Get Tangled Up After Refs Won't Review Kick",
+   "hook": "Refs say Jokic's kick on Ja can't be reviewed \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@23.01",
+     "line2@23.05"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "7 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 2.97,
+       "reason": "the framer: Referee facing camera (cols 3-4) and referee #77 (cols 5-6) at the official review",
+       "crop": [
+        540,
+        720,
+        370,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 2.97,
+       "t1": 7.33,
+       "reason": "the framer: Jokic close-up, face and Nuggets jersey \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        828,
+        720,
+        416,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 7.33,
+       "t1": 10.28,
+       "reason": "the framer: Two players face to face, one with his back to the camera and one facing it (likely Ja), faces in cols 4-6 \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        540,
+        720,
+        314,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 10.28,
+       "t1": 17.8,
+       "reason": "the framer: Wide play: ball handler at left (cols 2-3), defender and Jokic #15 under the basket (cols 3-5) (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 17.8,
+       "t1": 20.47,
+       "reason": "the framer: Wide play: Nuggets and Blazers players in the paint (cols 3-5), a Blazers player at col 6 (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 20.47,
+       "t1": 45.07,
+       "reason": "the framer: Scrum with Nuggets players #23, #27 and #32 (cols 3-6), refs and staff around them (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        280,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 45.07,
+       "t1": 45.75,
+       "reason": "the framer: Heads close together: a bald man (cols 5-6) and Jokic's face partly behind him (cols 6-7)",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.193,
+      0.105
+     ],
+     "n_subjects": 0,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 70, the bar is 80"
+  },
+  {
+   "sub": "hockey",
+   "who": "Matvei Michkov",
+   "why": "Michkov says something to Brad Marchand after scoring, answering last week's comment.",
+   "post_title": "Matvei Michkov was not a fan of the comment Brad Marchand made last week. After scoring his goal, Michkov says something to him on his way to the bench.",
+   "upvotes": 2014,
+   "url": "https://www.reddit.com/r/hockey/comments/1yl3idd/matvei_michkov_was_not_a_fan_of_the_comment_brad/",
+   "topic": "https://www.reddit.com/r/hockey/comments/1yl3idd/matvei_michkov_was_not_a_fan_of_the_comment_brad",
+   "title": "Matvei Michkov Says Something To Brad Marchand After Scoring A Goal",
+   "hook": "Michkov had a message for Marchand \ud83d\udc40",
+   "ledger": {
+    "moves": [
+     "whoa@20.0",
+     "zoom@24.0"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "no persistent subject \u2014 show the whole frame",
+     "shots": [],
+     "n_subjects": 0
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The line promises Michkov's message to Marchand, but the distant fan footage never shows or lets you hear it, and the last 12 seconds are players lining up at the bench.",
+    "score": 53
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The line promises Michkov's message to Marchand, but the distant fan footage never shows or lets you hear it, and the last 12 seconds are players lining up at the bench."
   },
   {
    "sub": "nba",
    "who": "Doc Rivers",
-   "why": "Doc Rivers praises Spoelstra and Giannis after earlier criticizing Giannis's playstyle and IQ.",
+   "why": "Doc praises Spoelstra and Giannis after criticizing Giannis's playstyle and IQ.",
    "post_title": "Doc Rivers gives Spoelstra and Giannis credit for making it work in Miami, after previously criticising his playstyle and IQ: \"Spo's done a couple of things that are going unnoticed... Giannis is sett",
-   "upvotes": 352,
+   "upvotes": 652,
    "url": "https://streamable.com/xuggob",
    "topic": "https://www.reddit.com/r/nba/comments/1ymjxtu/doc_rivers_gives_spoelstra_and_giannis_credit_for",
-   "title": "Doc Rivers Credits Spoelstra And Giannis For Making It Work In Miami",
+   "title": "Doc Rivers Says Giannis And Spoelstra Deserve Credit For Making Miami Work",
    "hook": "Doc Rivers gives Spo and Giannis their flowers",
    "ledger": {
     "moves": [
@@ -175,7 +322,7 @@
        "mode": "camera",
        "t0": 0.0,
        "t1": 6.38,
-       "reason": "the framer: Doc Rivers is talking in the white shirt, with his face at columns 7-8 and his gesturing hand at column 6-7.",
+       "reason": "the framer: Doc Rivers talking, face whole at columns 6-8 with his raised hand and mic, in white shirt",
        "crop": [
         500,
         666,
@@ -187,7 +334,7 @@
        "mode": "camera",
        "t0": 6.38,
        "t1": 34.92,
-       "reason": "the framer: Wide three-person shot: Larry David at columns 1-2, Doc Rivers at 4-5 and Bill Simmons at 7-8. They are too far apart to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "reason": "the framer: Wide shot of three people spread far apart: Larry David at left, Doc Rivers in the middle, Bill Simmons at right (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
        "crop": [
         666,
         666,
@@ -199,7 +346,7 @@
        "mode": "camera",
        "t0": 34.92,
        "t1": 37.43,
-       "reason": "the framer: Doc Rivers is talking and gesturing, with his face at columns 7-8 and his raised hand at column 6.",
+       "reason": "the framer: Doc Rivers talking with his hand raised, face whole at columns 7-8, mic in front of him",
        "crop": [
         500,
         666,
@@ -220,10 +367,12 @@
     },
     "outro": null,
     "cut_in": [
-     "Giannis Antetokounmpo@24.1"
+     "Giannis Antetokounmpo@3.52"
     ],
-    "cut_in_s": 3.0,
-    "shown": [],
+    "cut_in_s": 2.0,
+    "shown": [
+     "Erik Spoelstra@8.04"
+    ],
     "music": [],
     "own_captions": false,
     "talking": true,
@@ -231,54 +380,69 @@
    },
    "repairs": [
     {
-     "score": 62,
-     "reason": "showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment."
-    },
-    {
-     "score": 62,
-     "reason": "showrunner BLOCK: An all-talk podcast clip that promises an unguardable Giannis play and never shows it. The middle 15 seconds is a tiny wide shot."
+     "score": 66,
+     "reason": "showrunner BLOCK: A talking-head podcast answer with no captions: the hook names the topic, but a stranger never sees or reads what credit Doc actually gives, and Giannis never appears."
     }
    ],
    "showrunner": {
     "blocked": true,
-    "reason": "showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment.",
-    "score": 62
+    "reason": "showrunner BLOCK: A talking-head podcast answer with no captions: the hook names the topic, but a stranger never sees or reads what credit Doc actually gives, and Giannis never appears.",
+    "score": 66
    },
-   "skipped": "showrunner_block: showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment."
+   "skipped": "showrunner_block: showrunner BLOCK: A talking-head podcast answer with no captions: the hook names the topic, but a stranger never sees or reads what credit Doc actually gives, and Giannis never appears."
   },
   {
-   "sub": "NBATalk",
-   "who": "Isiah Thomas",
-   "why": "Isiah answers Jordan calling the Pistons undeserving champions.",
-   "post_title": "isiah Thomas on Michael Jordan calling the Detroit Pistons \"undeserving champions\" to the media.",
-   "upvotes": 125,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1yhq4rb/isiah_thomas_on_michael_jordan_calling_the/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1yhq4rb/isiah_thomas_on_michael_jordan_calling_the",
+   "sub": "nba",
+   "who": "Jordan Walsh",
+   "why": "He tries to name random celebrities from photos, and it's funny.",
+   "post_title": "Jordan Walsh sees pictures of random celebs and tries to guess their name.",
+   "upvotes": 1280,
+   "url": "https://streamable.com/iyzzzy",
+   "topic": "https://www.reddit.com/r/nba/comments/1ymp9m2/jordan_walsh_sees_pictures_of_random_celebs_and",
    "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
   },
   {
-   "sub": "NBATalk",
-   "who": "Muggsy Bogues",
-   "why": "Muggsy rips into Michael Jordan.",
-   "post_title": "Muggsy Bogues rips Michael Jordan and Robert Parish gets called for illegal defense",
-   "upvotes": 8,
-   "url": "https://www.reddit.com/r/NBATalk/comments/1yhvzbj/muggsy_bogues_rips_michael_jordan_and_robert/",
-   "topic": "https://www.reddit.com/r/NBATalk/comments/1yhvzbj/muggsy_bogues_rips_michael_jordan_and_robert",
-   "title": "Muggsy Bogues Gets Robert Parish Called For Illegal Defense On Michael Jordan",
-   "hook": "Muggsy got Parish called for illegal defense",
+   "sub": "NFLv2",
+   "who": "Chuck Clark",
+   "why": "A Lions safety melts down after being ejected for a punch.",
+   "post_title": "Detroit Lions safety Chuck Clark started crashing out after he got ejected for a punch.",
+   "upvotes": 505,
+   "url": "https://www.reddit.com/r/NFLv2/comments/1yk31bv/detroit_lions_safety_chuck_clark_started_crashing/",
+   "topic": "https://www.reddit.com/r/NFLv2/comments/1yk31bv/detroit_lions_safety_chuck_clark_started_crashing",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Victor Wembanyama",
+   "why": "Wemby explains why he got emotional looking at the crowd, because he grew up watching LeBron play here.",
+   "post_title": "Victor Wembanyama on why he looked emotional looking at the crowd after the Cavs game: \u201cFor a guy my age, grew up watching Bron here, it means a lot to play here.\u201d",
+   "upvotes": 4404,
+   "url": "https://streamable.com/6q2ww4",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym42d4/victor_wembanyama_on_why_he_looked_emotional",
+   "title": "Victor Wembanyama Gets Emotional Playing In Cleveland Where He Grew Up Watching LeBron",
+   "hook": "Wemby got emotional looking at the crowd \ud83e\udd79",
    "ledger": {
     "moves": [
-     "whoa@5.56",
-     "zoom@34.33"
+     "push@0",
+     "whoa@10.95",
+     "zoom@15.03"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 17.1,
+       "reason": "the framer: Wembanyama's whole face (columns 3-5) and the mic he holds at his chest (columns 4-5), with his shoulders filling out the crop to column 6",
+       "crop": [
+        350,
+        468,
+        184,
+        0
+       ]
       }
      ],
      "subtitle_spans": [
@@ -288,39 +452,38 @@
       0.0,
       0.0
      ],
-     "n_subjects": 0,
-     "crop": [
-      360,
-      480,
-      140,
-      0
-     ]
+     "n_subjects": 1,
+     "face_bands": []
     },
     "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
+    "cut_in": [
+     "LeBron James@11.95"
+    ],
+    "cut_in_s": 2.15,
     "shown": [],
     "music": [],
     "own_captions": false,
-    "talking": false,
+    "talking": true,
     "take": null
    },
-   "repairs": [
-    {
-     "score": 74,
-     "reason": ""
-    },
-    {
-     "score": 74,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "video_url": "https://youtube.com/shorts/HujYvUhDKY0",
+   "ok": true,
+   "publish_at": "2026-12-18T00:00:00Z",
+   "seconds": 209,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261217-victor-wembanyama-gets-emotional-playing-in-clev-5f469241",
+    "tiktok": "queued for 2026-12-18T00:00:00Z"
+   }
   }
  ],
  "already_today": 2,
- "pool": 218,
- "already_posted": 4,
- "refused_before": 16,
- "shipped": 0
+ "pool": 231,
+ "already_posted": 5,
+ "refused_before": 19,
+ "shipped": 1
 }
