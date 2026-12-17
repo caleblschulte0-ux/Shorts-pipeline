@@ -1,0 +1,82 @@
+{
+ "retell": "A trapper near Salinas cut open wild pigs and found the meat bright blue, and a state lab worked out why: the pigs are eating blue-dyed rat poison that farms set out, and it turned up in one in twelve pigs the state tested.",
+ "twist": "The blue isn't a disease or a mutation. It's rat poison dyed blue as a warning, and the pigs are eating it.",
+ "payoff": "Yes. The title asks why the pigs are blue inside, and line 4 answers it: rat-poison bait dyed blue. Line 5 then makes it bigger by showing this isn't one odd pig, because one in twelve tested carried the poison. That sets up the closing question about poison you can't see.",
+ "chain": "Every line follows from the one before. Line 1 is the hook, line 2 is the first sighting, line 3 is the lab investigating it, line 4 is what the lab found, and line 5 is how widespread it is. Line 3 holds back the answer for a beat, but it moves the story from the trapper to the lab, so it isn't just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wild pig carcass opened on a tailgate at dusk, its fat and meat glowing neon blue against pink skin.",
+  "A trapper in a field near Salinas, knife in hand, kneeling over a pig in a trap, the meat he has cut open bright blue, with lettuce rows and hills behind him.",
+  "A cutaway of a pig on a steel lab table: the stomach is packed with blue pellets and the liver is stained blue.",
+  "A farm fence line with bright blue bait pellets scattered at its base and a wild pig nosing into them, chewing, with blue crumbs on its snout.",
+  "Twelve wild pigs standing in a row in a dry field, eleven normal brown and one glowing blue through its side."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Trapper Dan Burton, a state lab, and California's wild pigs",
+  "what": "The pigs' meat and fat turned bright blue because they ate rat-poison bait dyed blue",
+  "when": "March 2025",
+  "where": "Near Salinas, California",
+  "why": "Farms set out rat bait dyed blue as a warning, and wild pigs eat it"
+ },
+ "learned": "Rat poison is dyed bright blue as a warning, and in California that poison turned up in one of every twelve wild pigs the state tested.",
+ "loop": "Why would a wild pig be neon blue on the inside?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The danger to people is only hinted at by the question. No line says that hunters and families eat wild pig, so a viewer has to work out the human stakes for themselves.",
+  "Line 3 delays the reveal: 'found the answer sitting in its stomach' is a stall. It works, but it is the weakest beat.",
+  "Line 2 packs a date, a job, a name and a place in front of the action. It is still sayable, but it is the most crowded line."
+ ],
+ "scores": [
+  78,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 78,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why are wild pigs blue on the inside?",
+   "answered_at": 4,
+   "repeats": [
+    2
+   ],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why would a wild pig be neon blue on the inside?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why would a wild pig be neon blue on the inside?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "8591147cdbf0e8ce"
+}
