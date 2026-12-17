@@ -1,6 +1,6 @@
 # Retro — 20261216
 
-generated 2026-12-16T23:31:02Z · 6 video(s) posted today
+generated 2026-12-17T00:30:57Z · 6 video(s) posted today
 
 ## trending
 
@@ -49,7 +49,7 @@ _nothing published today_
 ## Running experiments
 
 - `20260924-third-story-arm-slot-beats-mature-clip-baseline-on` — Third story-arm slot beats mature clip baseline on views-per-hour
-    - 83.76d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
+    - 83.8d, 5 samples, needs 28d / 25 samples · 5/25 samples — not enough videos have run under this change
 
 ## Bespoke pictures vs performance
 
@@ -71,10 +71,10 @@ _views-per-hour percentile vs same-age explainer videos, by style arm, videos >=
 - consecutive failures: 0
 - exchange: {"media": {"fulfilled": 0, "self_filled": 0, "unfilled": 0, "refused": 0}, "punchup": {"applied": 0, "kept": 0, "rejected": 0, "absent": 0}, "done_marker": true, "authored": {"promoted": 0, "rejected"
 - slots: {"note": "no daily_report.json \u2014 the trending run has not reported since this clone was made"}
-- showrunner: {"recent": 40, "blocks": 28, "avg_score": 67.2}
+- showrunner: {"recent": 40, "blocks": 25, "avg_score": 69.8}
 
 ## Repo
 
-- HEAD cbd5466, 50 commit(s) since 2026-12-15
+- HEAD 6b338fe, 50 commit(s) since 2026-12-16
 
 Write proposals per `retro/README.md`. Nothing you write is applied automatically.

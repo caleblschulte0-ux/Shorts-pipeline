@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261216",
-  "generated_at": "2026-12-16T23:31:02Z",
+  "generated_at": "2026-12-17T00:30:57Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 83.76,
+          "days": 83.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1468,67 +1468,42 @@
     },
     "showrunner": {
       "recent": 40,
-      "blocks": 28,
-      "avg_score": 67.2
+      "blocks": 25,
+      "avg_score": 69.8
     },
     "failure_census": {
       "n_verdicts": 20,
       "classes": {
         "junk_imagery": {
-          "count": 9,
+          "count": 5,
           "stories": {
-            "sports_peyton_manning_d_ball_jokes": 1,
-            "sports_anthony_richardson_emotional_on": 3,
-            "sports_bones_hyland_ns_assistant": 1,
-            "sports_demar_derozan_trated_for_a": 1,
-            "sports_bobby_portis_age_to_teams": 1,
-            "sports_nikola_jokic_kwards_at_ja": 2
+            "sports_nikola_jokic_kwards_at_ja": 2,
+            "sports_lebron_james__whats_their": 1,
+            "sports_nikola_jokic__get_tangled": 2
           },
           "timestamps": [
-            "2026-12-16T20:23:47+00:00",
-            "2026-12-16T20:26:56+00:00",
-            "2026-12-16T20:29:57+00:00",
-            "2026-12-16T20:39:45+00:00",
-            "2026-12-16T20:46:39+00:00",
-            "2026-12-16T20:54:30+00:00",
-            "2026-12-16T21:07:08+00:00",
             "2026-12-16T22:12:22+00:00",
-            "2026-12-16T22:15:28+00:00"
+            "2026-12-16T22:15:28+00:00",
+            "2026-12-16T23:38:15+00:00",
+            "2026-12-16T23:41:36+00:00",
+            "2026-12-16T23:49:56+00:00"
           ],
           "examples": [
-            "junk_imagery: mid0 (2.5s): Peyton, the person speaking, is cut off at the right edge with his head out of frame. In mid1 and mid2 the top of his head touches the crop line. The listener panel (Eli) is",
-            "junk_imagery: mid5 (t=17.47s) and payoff@-1.8 (t=17.67s): the crop centres on the back of #71's head and an empty bench while Richardson, who the clip is about, is cut to a sliver of face at the left ",
-            "junk_imagery: mid4 (16.5s) crops Richardson's face off above the nose, so the shot is his shoulder and jersey. mid2 (9.5s) shows Watkins #9 from behind and a staffer while Richardson is out of frame. "
-          ],
-          "recurred_after_fix": false
-        },
-        "other": {
-          "count": 2,
-          "stories": {
-            "sports_anthony_richardson_emotional_on": 2
-          },
-          "timestamps": [
-            "2026-12-16T20:26:56+00:00",
-            "2026-12-16T20:29:57+00:00"
-          ],
-          "examples": [
-            "unreadable: hook@0.3 to mid0 (t=0.3-2.5s): our white hook line 'Anthony Richardson finally gets a win' is printed directly over the source's own lower-third graphic 'AN EMOTIONAL ANTHONY RICHARDSON AT",
-            "unreadable: From hook@0.3 to mid1, our line 'Richardson emotional on the sideline' sits directly above the source's own white repost caption box, so two text layers stack in the middle of the frame. T"
+            "junk_imagery: payoff@-0.4 is a tight crop of the backs of two heads with no player or action visible; mid0 shows Braun and Portland #9 dribbling at half court, not Jokic or Morant, so the promised foo",
+            "junk_imagery: mid0-mid4 show Portland jerseys (AVDIJA 8, CISSOKO 91, HENDERSON 00, 'PORT' on chest), so the title's 'Nuggets Grizzlies Game' names the wrong opponent. In payoff@-0.4 the crop sits on t",
+            "junk_imagery: mid3 (9.68s) and mid4 (12.07s): a staged-looking photo of the trophy on a desk in a White House room, captioned 'The NBA championship trophy', covers LeBron's whole face while he deliver"
           ],
           "recurred_after_fix": false
         },
         "empty_void": {
-          "count": 2,
+          "count": 1,
           "stories": {
-            "sports_bones_hyland_ns_assistant": 1,
             "sports_paul_george_rent_free_in": 1
           },
           "timestamps": [
-            "2026-12-16T20:46:39+00:00",
             "2026-12-16T22:23:55+00:00"
           ],
           "examples": [
-            "empty_void: In hook@1.5 the frame is a blurred red smear with no content. In mid1-mid3 the footage fills only the middle band, with large blurred letterbox areas above and below.",
             "empty_void: In hook@0.3, mid4 and payoff@-0.4, the 16:9 broadcast sits in a thin band (about y=275-490) with blurred fill above and below. Roughly 60% of the 9:16 frame is wasted, and the split-screen"
           ],
           "recurred_after_fix": false
@@ -1536,13 +1511,13 @@
       },
       "weak_dims": {
         "hook": {
-          "median": 2,
+          "median": 3,
           "min": 1,
           "max": 3
         },
         "data_demo": {
           "median": 3,
-          "min": 1,
+          "min": 2,
           "max": 4
         },
         "mascot": {
@@ -1551,7 +1526,7 @@
           "max": 4
         },
         "craft": {
-          "median": 1,
+          "median": 2,
           "min": 1,
           "max": 3
         },
@@ -1572,15 +1547,6 @@
         }
       },
       "scores": [
-        62,
-        70,
-        66,
-        79,
-        75,
-        49,
-        74,
-        57,
-        70,
         87,
         66,
         58,
@@ -1591,7 +1557,16 @@
         87,
         83,
         57,
-        87
+        87,
+        75,
+        70,
+        75,
+        70,
+        79,
+        79,
+        57,
+        83,
+        83
       ]
     }
   },
@@ -1631,10 +1606,15 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "cbd5466",
-    "commits_since": "2026-12-15",
+    "head": "6b338fe",
+    "commits_since": "2026-12-16",
     "commit_count": 50,
     "commits": [
+      "6b338fe trending: posted de_aaron_fox_explains_stephon_castle_mat [skip ci]",
+      "f36b019 trending: claim upload slot de_aaron_fox_explains_stephon_castle_mat [skip ci]",
+      "f15ca27 sports: 2026-12-17 posted log + verdicts [skip ci]",
+      "50344ab claim: mailbox verdicts 2026-12-16T23:48Z [skip ci]",
+      "084be98 retro: brief + triage for 20261216 [skip ci]",
       "cbd5466 A lone talker filmed from the back of the room gets the tall crop too (#850)",
       "07a8f49 sports: 2026-12-16 posted log + verdicts [skip ci]",
       "1e85401 claim: mailbox verdicts 2026-12-16T22:48Z [skip ci]",
@@ -1669,12 +1649,7 @@
       "37ba935 claim: mailbox verdicts 2026-12-16T18:48Z [skip ci]",
       "fdbc5cd sports: 2026-12-16 posted log + verdicts [skip ci]",
       "f004aad claim: mailbox verdicts 2026-12-16T17:48Z [skip ci]",
-      "b34398a A graphic where our words go is not their captions (#847)",
-      "d1f70e0 claim: mailbox verdicts 2026-12-16T16:48Z [skip ci]",
-      "11e17bb sports: 2026-12-16 posted log + verdicts [skip ci]",
-      "ab39d3a doctor: evidence pack + backlog 2026-12-16 [skip ci]",
-      "e178ff7 claim: mailbox verdicts 2026-12-16T15:48Z [skip ci]",
-      "5491db0 watchdog: chatgpt task verdicts 20261216 [skip ci]"
+      "b34398a A graphic where our words go is not their captions (#847)"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
