@@ -1,0 +1,17 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Give the hook its own surface shot: a farm field cracking and dropping into a house-sized sinkhole in the first second.",
+    "In seg2, have Data work the pump that drains the cave, so the water drops with his strokes and the roof falls because of him.",
+    "In seg1, put Data on the rig drilling each new well himself instead of standing beside it.",
+    "In seg0, move Data out of the foreground and have him reacting at the hole's edge, or have him stumble back as the second hole opens.",
+    "Closing: show cracks spreading under the flagged spots while the tractor rolls toward them, so the threat is visible.",
+    "Re-texture the cave ledge floor to remove the stretched-polygon artifacts."
+  ],
+  "best_take": {
+    "run": "50095039553",
+    "verdict": "block",
+    "score": 61
+  }
+}

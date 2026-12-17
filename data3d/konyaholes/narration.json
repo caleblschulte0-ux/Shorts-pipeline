@@ -1,0 +1,39 @@
+{
+ "slug": "konyaholes",
+ "lines": [
+  "Giant holes keep opening under Turkey's farms, some big enough to swallow a house.",
+  "One opened on Mustafa Sik's farm near Karapinar in 2024, just steps from where his brother was working. Then another one opened.",
+  "It started with drought. When the rain failed, farmers drilled wells all over the plain to keep thirsty corn and sugar beets alive.",
+  "But that water was holding up limestone caves under the fields. Drain it, and the roofs fall in.",
+  "Geologists found two more weak spots under Mustafa's fields, and nobody can say when they'll go. Would you still plow them?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.821542
+  ],
+  [
+   4.821542,
+   12.633459
+  ],
+  [
+   12.633459,
+   19.717292
+  ],
+  [
+   19.717292,
+   24.671125
+  ],
+  [
+   24.671125,
+   30.69725
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
