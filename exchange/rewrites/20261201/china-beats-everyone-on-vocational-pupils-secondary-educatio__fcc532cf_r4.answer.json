@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r4",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "title": "China Has 15.9 Million Vocational Pupils Amid Wider National Shifts",
+  "hook": "China's school scale sits beside rising imports and stronger disease detection.",
+  "closing": "National progress is uneven when education, security and health move at different speeds.",
+  "question": "Which national shift matters most?",
+  "segments": [
+    {
+      "topic": "national school access",
+      "say": "Nigeria has 9.1 million primary children out of school. Access still fails millions before vocational training begins."
+    },
+    {
+      "topic": "national vocational pupils",
+      "say": "China has 15.9 million vocational pupils. Its training system operates at unmatched scale."
+    },
+    {
+      "topic": "national arms imports",
+      "say": "Arms imports reached 33,327 million. Security spending remains another major national priority."
+    },
+    {
+      "topic": "national tuberculosis detection",
+      "say": "Tuberculosis detection reached 78 percent. Health systems improved while other national pressures continued."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
