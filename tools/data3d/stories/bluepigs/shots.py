@@ -14,7 +14,7 @@ import director as D
 import scene_kit as K, fx_kit as FX
 
 RAD = math.radians
-GOLD = "#C9B26A"; BLUE = (0.03, 0.32, 1.0)
+GOLD = "#C9B26A"; BLUE = (0.03, 0.32, 1.0); NEON = (0.0, 0.42, 1.0)
 
 def _mat(name, hexc, rough=0.5, metal=0.0, emit=0.0):
     return bpy.data.materials.get(name) or K.mat(name, hexc, rough=rough, metal=metal, emit=emit)
@@ -126,7 +126,7 @@ def yaw_to(a, b):
     return math.degrees(math.atan2(b.y - a.y, b.x - a.x)) + 90
 
 
-def blue_inside(s, o, mode, keys, centre=(0, 0, 0), r=0.3, emit=1.3, col=BLUE):
+def blue_inside(s, o, mode, keys, centre=(0, 0, 0), r=0.3, emit=1.3, col=BLUE, axis=(0, 0, 1), eye=(0, 0, 0), cap=9.0, neon=False):
     """THE BLUE IS IN THE MEAT (look 1: "a shapeless blue blob ... never where the line says it is"). The scan keeps
     its own texture; where the mask is, its colour is the dye's and it glows a little. mode "ball": inside r of
     `centre`, times the keyed value (0..1). mode "above": everything above the keyed height (world z)."""
@@ -148,6 +148,29 @@ def blue_inside(s, o, mode, keys, centre=(0, 0, 0), r=0.3, emit=1.3, col=BLUE):
                 mr.inputs[1].default_value = r * 0.5; mr.inputs[2].default_value = r; mr.inputs[3].default_value = 1.0; mr.inputs[4].default_value = 0.0
                 L(dist.outputs['Value'], mr.inputs[0])
                 mul = N('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L(mr.outputs[0], mul.inputs[0]); L(val.outputs[0], mul.inputs[1]); mask = mul.outputs[0]
+            elif mode == "cone":
+                # what the lens sees THROUGH a ring: inside the cone from the eye along `axis`, r = cos of its half angle
+                sb = N('ShaderNodeVectorMath'); sb.operation = 'SUBTRACT'; sb.inputs[1].default_value = tuple(eye); L(geo.outputs['Position'], sb.inputs[0])
+                nr = N('ShaderNodeVectorMath'); nr.operation = 'NORMALIZE'; L(sb.outputs[0], nr.inputs[0])
+                dt = N('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; dt.inputs[1].default_value = tuple(axis); L(nr.outputs[0], dt.inputs[0])
+                mr.inputs[1].default_value = r - 0.0015; mr.inputs[2].default_value = r + 0.0015; mr.inputs[3].default_value = 0.0; mr.inputs[4].default_value = 1.0
+                L(dt.outputs['Value'], mr.inputs[0])
+                mul = N('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L(mr.outputs[0], mul.inputs[0]); L(val.outputs[0], mul.inputs[1]); mask = mul.outputs[0]
+            elif mode == "slit":
+                # a CUT: a band r wide either side of the plane through `centre` with normal `axis`, from `cap` down to the keyed height
+                sep = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sep.inputs[0])
+                sub = N('ShaderNodeMath'); sub.operation = 'SUBTRACT'; L(sep.outputs['Z'], sub.inputs[0]); L(val.outputs[0], sub.inputs[1])
+                mr.inputs[1].default_value = -0.02; mr.inputs[2].default_value = 0.02; mr.inputs[3].default_value = 0.0; mr.inputs[4].default_value = 1.0
+                L(sub.outputs[0], mr.inputs[0])
+                m2 = N('ShaderNodeMapRange'); m2.clamp = True; m2.inputs[1].default_value = cap - 0.03; m2.inputs[2].default_value = cap; m2.inputs[3].default_value = 1.0; m2.inputs[4].default_value = 0.0
+                L(sep.outputs['Z'], m2.inputs[0])
+                sb = N('ShaderNodeVectorMath'); sb.operation = 'SUBTRACT'; sb.inputs[1].default_value = tuple(centre); L(geo.outputs['Position'], sb.inputs[0])
+                dt = N('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; dt.inputs[1].default_value = tuple(axis); L(sb.outputs[0], dt.inputs[0])
+                ab = N('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L(dt.outputs['Value'], ab.inputs[0])
+                m3 = N('ShaderNodeMapRange'); m3.clamp = True; m3.inputs[1].default_value = r * 0.75; m3.inputs[2].default_value = r; m3.inputs[3].default_value = 1.0; m3.inputs[4].default_value = 0.0
+                L(ab.outputs[0], m3.inputs[0])
+                a1 = N('ShaderNodeMath'); a1.operation = 'MULTIPLY'; L(mr.outputs[0], a1.inputs[0]); L(m2.outputs[0], a1.inputs[1])
+                a2 = N('ShaderNodeMath'); a2.operation = 'MULTIPLY'; L(a1.outputs[0], a2.inputs[0]); L(m3.outputs[0], a2.inputs[1]); mask = a2.outputs[0]
             else:
                 sep = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sep.inputs[0])
                 sub = N('ShaderNodeMath'); sub.operation = 'SUBTRACT'; L(sep.outputs['Z'], sub.inputs[0]); L(val.outputs[0], sub.inputs[1])
@@ -164,7 +187,10 @@ def blue_inside(s, o, mode, keys, centre=(0, 0, 0), r=0.3, emit=1.3, col=BLUE):
             mix = N('ShaderNodeMixRGB'); mix.blend_type = 'MIX'; L(mask, mix.inputs[0]); L(orig, mix.inputs[1]); L(tint.outputs[0], mix.inputs[2]); L(mix.outputs[0], src)
             if 'Emission Color' in b.inputs:
                 em = N('ShaderNodeMath'); em.operation = 'MULTIPLY'; em.inputs[1].default_value = emit; L(mask, em.inputs[0])
-                L(tint.outputs[0], b.inputs['Emission Color']); L(em.outputs[0], b.inputs['Emission Strength'])
+                if neon:
+                    nc = N('ShaderNodeRGB'); nc.outputs[0].default_value = (*col, 1); L(nc.outputs[0], b.inputs['Emission Color'])
+                else: L(tint.outputs[0], b.inputs['Emission Color'])
+                L(em.outputs[0], b.inputs['Emission Strength'])
     for val in vals:
         for t, v in keys:
             val.outputs[0].default_value = v; val.outputs[0].keyframe_insert("default_value", frame=D._F(s.T(t)))
@@ -180,11 +206,12 @@ def held(s, what, keys, height, at=(0, 0, 0), yaw=0, name=None, side="R", tilt=N
     return e, m
 
 
-# ============================================================ 1: the lamp finds the blue
+# ============================================================ 1: the ring shows the blue inside
 def shot1():
-    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.26), a slow orbit. Blocking: Data at frame left in golden oak
-    hills at dawn; a wild pig big in the right foreground, side on. Performance: the pig trots in and stops; he sweeps
-    a hand lamp along its side and where the light passes the pig shows neon blue inside; he looks at us."""
+    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.26), a slow push. Blocking: Data at frame left in golden oak
+    hills at dawn; a wild pig side on at frame right. Performance: the pig trots up and stops; he lifts a scanner ring
+    in front of its side and through the ring the pig's inside glows neon blue while the hide around it stays brown;
+    he looks at us."""
     s = D.Shot(globals(), "oak_hills_corral_trap_dawn")
     s.sky("dawn", sun_az=60, strength=1.0)
     s.hero(u=0.26, height=0.26, face_v=0.44, cam_h=0.55, yaw=50)
@@ -192,24 +219,38 @@ def shot1():
     D0 = Vector((s.C.x, s.C.y, 0)).length
     land(s); hills(seed=4, y0=40.0, y1=110.0, h=14.0)
     oaks(s, [(0.02, D0 + 9), (0.9, D0 + 11), (0.5, D0 + 16), (1.3, D0 + 8), (-0.25, D0 + 14), (0.7, D0 + 24)], seed=2)
-    t0 = 0.34; t1 = 0.62
-    hp = s.hand_point("R", (0.75, 0.55, 0.0), 0.0)
-    stand = Vector((hp.x, hp.y, 0)) + rt * 0.5 - fh * 0.15
-    start = stand + rt * 3.2 + fh * 0.6
-    yp = yaw_to(start, stand)
-    pig = s.real("boar", at=(start.x, start.y, 0.0), yaw=yp, height=1.05, name="wild pig")
-    s.move(pig, [(0.0, Vector((start.x, start.y, 0)), (0, 0, yp)), (0.24, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (t1 + 0.1, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (t1 + 0.18, Vector((stand.x, stand.y, 0)), (-6, 0, yp + 8)), (1.0, Vector((stand.x, stand.y, 0)), (0, 0, yp + 6))], by="self", ease=True)
-    blue_inside(s, pig, "ball", [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], centre=(stand.x, stand.y, 0.3), r=0.3, emit=0.45)
-    s.glow(Vector((stand.x, stand.y, 0.34)) - fh * 0.45, power=10.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.2, name="blue pig glow")
+    t0 = 0.34; t1 = 0.48; RR = 0.11
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    lamp, lm = held(s, "flashlight", [(0.0, (0.5, 0.35, -0.3)), (t0 - 0.1, (0.5, 0.35, -0.3)), (t0, (0.72, 0.2, 0.0)), (t1, (0.72, 0.75, 0.0)), (1.0, (0.7, 0.6, -0.05))], height=0.16, name="hand lamp", tilt=(0, 0, 0))
-    caused(s, pig, lamp, lm)
-    s.act([(0.04, "look", pig, 0.6), (0.06, "face", "determined"), (t0 + 0.14, "face", "surprised", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["golden grass", "salinas hills", "valley oak", "wild pig", "hand lamp"]
+    hold = (0.6, 0.95, -0.5)
+    hp = s.hand_point("R", hold, t0)
+    Pc = hp + Vector((0, 0, RR + 0.03))
+    C = Vector(s.C); d = (Pc - C).normalized(); dh = Vector((d.x, d.y, 0)).normalized()
+    ring = _E("scan ring")
+    st = _mat("scan ring steel", "#2A2D33", rough=0.35, metal=0.9); cy = _mat("scan ring light", "#19B4FF", rough=0.4, emit=4.0)
+    yawr = math.atan2(-dh.x, dh.y)
+    for nm_, R_, r_, m_ in (("scan ring hoop", RR, 0.014, st), ("scan ring rim", RR - 0.016, 0.005, cy)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=R_, minor_radius=r_, major_segments=56, minor_segments=10)
+        tr = bpy.context.object; tr.name = nm_; tr.data.materials.append(m_); tr.parent = ring; tr.location = (0, 0, RR + 0.03); tr.rotation_euler = (RAD(90), 0, yawr)
+        for pl in tr.data.polygons: pl.use_smooth = True
+    K.cyl("scan ring grip", (0, 0, -0.02), 0.014, 0.12, st, parent=ring, v=12)
+    tall = min(0.74, max(0.5, Pc.z / 0.58))
+    stand = Vector((Pc.x, Pc.y, 0)) + dh * 0.42 + rt * 0.52
+    start = stand + rt * 1.5
+    yp = yaw_to(start, stand)
+    pig = s.real("boar", at=(start.x, start.y, 0.0), yaw=yp, height=tall / D.U, name="wild pig")
+    print("RING", [round(v, 2) for v in Pc], "pig tall", round(tall, 2))
+    s.move(pig, [(0.0, Vector((start.x, start.y, 0)), (0, 0, yp)), (0.22, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (0.7, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (0.78, Vector((stand.x, stand.y, 0)), (-5, 0, yp)), (1.0, Vector((stand.x, stand.y, 0)), (0, 0, yp))], by="self", ease=True)
+    cosr = math.cos(math.atan((RR - 0.02) / (Pc - C).length))
+    blue_inside(s, pig, "cone", [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], eye=tuple(C), axis=tuple(d), r=cosr, emit=0.7, col=NEON, neon=True)
+    s.glow(Pc + dh * 0.2, power=8.0, col=(0.1, 0.5, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.15, name="blue pig glow")
+    s.handle(ring, rel([(0.0, (0.74, 0.95, -0.7)), (t0 - 0.14, (0.74, 0.95, -0.7)), (t0, hold), (1.0, hold)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
+    caused(s, pig, ring)
+    s.act([(0.04, "look", pig, 0.6), (0.06, "face", "determined"), (t1 + 0.04, "face", "surprised", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["golden grass", "salinas hills", "valley oak", "wild pig", "scan ring"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dawn in golden oak hills a wild pig trots up and stops; Data sweeps a hand lamp along its side and where the light passes the pig shows neon blue inside",
-              [lamp, pig], 0.1, 0.9, moves=[lamp])
-    s.orbit(0.0, 1.0, 6)
+    s.happens("at dawn in golden oak hills a wild pig trots up and stops; Data lifts a scanner ring in front of its side and through the ring the pig's inside glows neon blue while the hide around it stays brown",
+              [ring, pig], 0.1, 0.9, moves=[ring])
+    s.push(0.0, 1.0, to=Pc, k=0.14)
     return s.done()
 
 
@@ -220,34 +261,40 @@ def shot2():
     carcass and behind the blade the meat and fat are neon blue; he steps back; he looks at us."""
     s = D.Shot(globals(), "ranch_butcher_shed_hanging_pig")
     s.room(floor="concrete_floor_worn_001", wall="weathered_planks", tint="", w=(-1.9, 2.6), d=(-3.6, 1.7), h=1.9, window=(-1.5, -0.7), sky="day", sun_az=-140, lamp=120.0, trim="#6B5A45")
-    s.hero(u=0.2, height=0.42, face_v=0.48, yaw=46)
+    s.hero(u=0.15, height=0.42, face_v=0.48, yaw=46)
     rt, fh, yc = basis(s)
     t0 = 0.28; t1 = 0.74
     hp = s.hand_point("R", (0.72, 0.8, 0.12), 0.0)
     cp = Vector((hp.x, hp.y, 0)) + fh * 0.14 + rt * 0.1
     car = s.real("hanging_carcass", at=(cp.x, cp.y, 0.3), yaw=math.degrees(yc) + 20, height=2.3, name="hanging pig")
     z_top = s.hand_point("R", (0.6, 0.8, 0.6), 0.0).z; z_bot = s.hand_point("R", (0.6, 0.8, -0.25), 0.0).z
-    blue_inside(s, car, "above", [(0.0, 3.0), (t0, 1.7), (t0 + (t1 - t0) * 0.5, 0.95), (t1, 0.2), (1.0, 0.2)], emit=0.3)
     st = _mat("shed rail steel", "#70757B", rough=0.4, metal=0.9)
     K.cyl("meat rail", (cp.x, cp.y, 1.74), 0.025, 3.4, st, rot=(0, RAD(90), yc), v=12)
     s.glow(Vector((cp.x, cp.y, 0.9)) - fh * 0.5 - rt * 0.1, power=12.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.25, name="blue meat glow")
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    kn, km = held(s, "knife", [(0.0, (0.5, 0.5, 0.0)), (t0 - 0.12, (0.5, 0.5, 0.0)), (t0, (0.66, 0.8, 0.6)), (t1, (0.66, 0.8, -0.25)), (t1 + 0.12, (0.5, 0.55, -0.2)), (1.0, (0.5, 0.55, -0.2))], height=0.27, name="butcher knife", lead=1.1)
+    ka = s.hand_point("R", (0.66, 0.8, 0.6), t0); kb = s.hand_point("R", (0.66, 0.8, -0.25), t1); kc = (ka + kb) / 2
+    vd = Vector((kc.x - s.C.x, kc.y - s.C.y, 0)).normalized()
+    blue_inside(s, car, "slit", [(0.0, ka.z + 0.04), (t0, ka.z + 0.04), (t1, kb.z + 0.02), (1.0, kb.z + 0.02)], centre=tuple(kc + rt * 0.16), axis=(-vd.y, vd.x, 0),
+                r=0.024, cap=ka.z + 0.06, emit=0.9, col=NEON, neon=True)
+    kn, km = held(s, "knife", [(0.0, (0.5, 0.5, 0.0)), (t0 - 0.12, (0.5, 0.5, 0.0)), (t0, (0.66, 0.8, 0.6)), (t1, (0.66, 0.8, -0.25)), (t1 + 0.12, (0.5, 0.55, -0.2)), (1.0, (0.5, 0.55, -0.2))], height=0.36, name="butcher knife", lead=1.1)
     caused(s, car, kn, km)
     s.act([(0.04, "look", car, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "alarmed", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
     nm = ["hanging pig", "meat rail", "butcher knife", "room"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a plank butcher shed Data draws a knife down a hanging pig carcass and behind the blade the meat and fat show neon blue from top to bottom",
+    s.happens("in a plank butcher shed Data draws a knife down a hanging pig carcass and the cut it leaves opens neon blue from top to bottom while the skin either side stays pink",
               [kn, car], 0.12, 0.9, moves=[kn])
-    s.push(0.0, 1.0, to=Vector((cp.x, cp.y, 0.9)), k=0.12)
+    s.push(0.0, 1.0, to=Vector((cp.x, cp.y, 0.9)) + rt * 0.5, k=0.07)
     return s.done()
 
 
 # ============================================================ 3: the stomach spills the answer
+PIG_ROLL = 90; PIG_YAW = 90; PIG_Z = 0.14
+
+
 def shot3():
     """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.3), a slow orbit. Blocking: Data at frame left in a white lab; a
-    steel table with a white tray at frame centre-right, a pale pig stomach on the tray. Performance: he lifts the
-    stomach, tips it, and chunky bright blue pellets pour out of it and pile on the tray; he looks at us."""
+    wild pig lies on a steel table at frame centre-right, a white tray in front of it. Performance: he draws a knife
+    along its belly, the cut shows neon blue and a heap of blue pellets pours out onto the tray; he looks at us."""
     s = D.Shot(globals(), "wildlife_lab_steel_bench")
     s.room(floor="concrete_floor_02", wall="white_plaster_02", tint="#EEF2F3", w=(-2.0, 3.0), d=(-3.6, 2.2), h=1.8, window=(1.2, 2.6), sky="overcast", sun_az=-150, lamp=220.0, trim="#D5DBDD")
     s.hero(u=0.24, height=0.33, face_v=0.5, cam_h=0.9, yaw=40)
@@ -261,21 +308,25 @@ def shot3():
     for aid, u_, d_ in (("wooden_bookshelf_worn", 0.6, 2.05), ("metal_toolbox", 0.95, 1.6), ("cardboard_box_01", 0.1, 1.9)):
         q = s.at(u_, Vector((s.C.x, s.C.y, 0)).length + d_); s.model(aid, at=(q.x, min(q.y, 1.95), 0.0), yaw=math.degrees(yc) + 180, scale=1.0, name=f"lab {aid}")
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    sac = _E("pig stomach")
-    sm = s.real("ham", at=(0, 0, -0.09), yaw=0, height=0.3, name="pig stomach model"); sm.parent = sac
-    pour_h = (0.62, 0.62, 0.75)
-    s.handle(sac, rel([(0.0, (0.66, 0.66, 0.2)), (t0 - 0.12, (0.66, 0.66, 0.2)), (t0, pour_h), (0.8, pour_h), (1.0, pour_h)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    _keyrot(s, sm, [(0.0, (0, 0, 0)), (t0 - 0.06, (0, 0, 0)), (t0 + 0.04, (0, 100, 0)), (1.0, (0, 110, 0))])
-    pour = Vector((tp.x, tp.y, top + 0.2)) + rt * 0.17 - fh * 0.05
+    cut0 = (0.62, 0.72, 0.16); cut1 = (0.62, 0.9, 0.16)
+    hk = s.hand_point("R", cut1, t0)
+    pp = Vector((hk.x, hk.y, 0)) + rt * 0.3 + fh * 0.16
+    pg = s.real("boar", at=(pp.x, pp.y, top + PIG_Z), yaw=math.degrees(yc) + PIG_YAW, height=0.5 / D.U, name="lab pig")
+    pg.rotation_mode = 'XYZ'; pg.rotation_euler = (0, RAD(PIG_ROLL), pg.rotation_euler.z)
+    belly = Vector((hk.x, hk.y, hk.z - 0.04)) + rt * 0.12 + fh * 0.08
+    blue_inside(s, pg, "ball", [(0.0, 0.0), (t0, 0.0), (t0 + 0.1, 1.0), (1.0, 1.0)], centre=tuple(belly), r=0.15, emit=0.7, col=NEON, neon=True)
+    tc = Vector((hk.x, hk.y, 0)) + rt * 0.14 - fh * 0.16
+    tray.location = (tc.x, tc.y, top + 0.012)
+    kn, km = held(s, "knife", [(0.0, (0.5, 0.55, 0.3)), (t0 - 0.14, (0.5, 0.55, 0.3)), (t0 - 0.06, cut0), (t0 + 0.04, cut1), (t0 + 0.16, (0.5, 0.6, 0.3)), (1.0, (0.5, 0.6, 0.3))], height=0.3, name="lab knife", lead=1.1)
     for k in range(10):
-        pellets(s, pour, 26, t0 + 0.05 + k * 0.05, seed=30 + k, speed=0.32, spread=0.3, up=0.02, size=(0.016, 0.028), ground_z=top + 0.04)
-    s.glow(Vector((tp.x, tp.y, top + 0.3)), power=5.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.4, 1.0), (1.0, 1.0)], r=0.2, name="blue pellet glow")
-    caused(s, sac, sm)
-    s.act([(0.04, "look", tray, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "surprised", 1.0), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["lab wooden", "lab metal", "lab cardboard", "lab table", "lab tray", "pig stomach", "debris", "room"]
+        pellets(s, Vector((tc.x, tc.y, belly.z + 0.02)) + fh * 0.08, 30, t0 + 0.06 + k * 0.05, seed=30 + k, speed=0.9, spread=0.8, up=0.02, size=(0.032, 0.048), ground_z=top + 0.04)
+    s.glow(Vector((tc.x, tc.y, top + 0.3)), power=5.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.4, 1.0), (1.0, 1.0)], r=0.2, name="blue pellet glow")
+    caused(s, kn, km, pg)
+    s.act([(0.04, "look", pg, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "surprised", 1.0), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["lab wooden", "lab metal", "lab cardboard", "lab table", "lab tray", "lab pig", "lab knife", "debris", "room"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a white lab Data lifts a pale pig stomach off a tray on a steel table and tips it, and chunky bright blue pellets pour out of it and pile up on the tray",
-              [sac], 0.12, 0.9, moves=[sac])
+    s.happens("in a white lab a wild pig lies on a steel table; Data draws a knife along its belly, the cut shows neon blue, and a heap of chunky bright blue pellets pours out of it onto a white tray",
+              [kn, pg], 0.12, 0.9, moves=[kn])
     s.orbit(0.0, 1.0, 6)
     return s.done()
 
@@ -288,7 +339,7 @@ def shot4():
     snout and eats the spilled pellets."""
     s = D.Shot(globals(), "lettuce_farm_edge_bait_station")
     s.sky("afternoon", sun_az=-50, strength=1.0)
-    s.hero(u=0.3, height=0.16, face_v=0.52, cam_h=0.3, yaw=28)
+    s.hero(u=0.3, height=0.16, face_v=0.52, cam_h=0.75, yaw=28)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     land(s, aid="brown_mud", tint="#7A6248", name="farm soil", scale=1.2); hills(seed=7, y0=40.0, y1=110.0, h=14.0)
@@ -298,9 +349,6 @@ def shot4():
         for k in range(18):
             p = s.at(-0.7 + k * 0.14, D0 + 1.3 + r * 0.8)
             s.model("calathea_orbifolia_01", at=(p.x + rnd.uniform(-0.05, 0.05), p.y, 0.0), yaw=rnd.uniform(0, 360), scale=rnd.uniform(1.0, 1.3), name=f"lettuce {r} {k}")
-    for k in range(26):
-        p = s.at(-0.3 + k * 0.065, D0 - 1.6)
-        s.model("calathea_orbifolia_01", at=(p.x, p.y + rnd.uniform(-0.1, 0.1), 0.0), yaw=rnd.uniform(0, 360), scale=rnd.uniform(0.6, 0.8), name=f"lettuce near {k}")
     hp = s.hand_point("R", (0.6, 0.8, -0.2), 0.0)
     bp = Vector((hp.x, hp.y, 0)) + rt * 0.22 - fh * 0.05
     box = _E("bait box", loc=(bp.x, bp.y, 0.0))
@@ -312,7 +360,8 @@ def shot4():
         K.text("bait box label text", body, (bp.x + fh.x * 0.144, bp.y + fh.y * 0.144, 0.27 + dz - 0.03), sz, (RAD(90), 0, yc), ink, extrude=0.002, parent=box)
     t0 = 0.1; t_rat = 0.3; t_pig = 0.52
     for k in range(4):
-        pellets(s, Vector((bp.x, bp.y, 0.42)), 16, t0 + 0.03 + k * 0.05, seed=60 + k, speed=0.25, spread=0.25, up=0.02, size=(0.013, 0.022), ground_z=0.13)
+        pellets(s, Vector((bp.x, bp.y, 0.42)), 16, t0 + 0.03 + k * 0.05, seed=60 + k, speed=0.25, spread=0.25, up=0.02, size=(0.024, 0.036), ground_z=0.13)
+    s.act([(0.02, "step", (0.06, -0.14), 0.9)])
     be = _E("bait bucket")
     bu = s.real("bucket", at=(0, 0, -0.16), yaw=0, height=0.3, name="steel bucket"); bu.parent = be
     s.handle(be, rel([(0.0, (0.5, 0.7, 0.0)), (t0 - 0.06, (0.5, 0.7, 0.0)), (t0, (0.62, 0.8, 0.12)), (t0 + 0.24, (0.62, 0.8, 0.12)), (t0 + 0.32, (0.45, 0.6, -0.05)), (1.0, (0.45, 0.6, -0.05))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
@@ -324,14 +373,14 @@ def shot4():
     far = s.at(1.3, D0 + 5.0); far = Vector((far.x, far.y, 0)); near = Vector((bp.x, bp.y, 0)) + rt * 0.78 - fh * 0.05
     yp = yaw_to(far, near)
     pig = s.real("boar", at=(far.x, far.y, 0.0), yaw=yp, height=1.05, name="wild pig")
-    eat = near - rt * 0.3
-    s.move(pig, [(0.0, far, (0, 0, yp)), (0.36, far, (0, 0, yp)), (t_pig, near, (0, 0, yp)), (t_pig + 0.06, eat, (8, 0, yp)),
-                 (t_pig + 0.16, eat, (16, 0, yp)), (t_pig + 0.24, eat, (9, 0, yp)), (t_pig + 0.32, eat, (16, 0, yp)), (t_pig + 0.4, eat, (10, 0, yp)), (1.0, eat, (16, 0, yp))], by="self", ease=True)
-    s.move(box, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.12, Vector((bp.x, bp.y, 0.04)) - rt * 0.16, (0, -70, 10)), (1.0, Vector((bp.x, bp.y, 0.04)) - rt * 0.16, (0, -70, 10))], by="self", ease=True)
-    pellets(s, Vector((bp.x, bp.y, 0.14)) + rt * 0.05, 60, t_pig + 0.08, seed=77, speed=0.7, spread=0.7, up=0.35, size=(0.014, 0.024))
+    eat = near - rt * 0.34 - fh * 0.06
+    s.move(pig, [(0.0, far, (0, 0, yp)), (0.36, far, (0, 0, yp)), (t_pig, near, (0, 0, yp)), (t_pig + 0.06, eat, (10, 0, yp)),
+                 (t_pig + 0.16, eat, (24, 0, yp)), (t_pig + 0.24, eat, (14, 0, yp)), (t_pig + 0.32, eat, (24, 0, yp)), (t_pig + 0.4, eat, (15, 0, yp)), (1.0, eat, (24, 0, yp))], by="self", ease=True)
+    s.move(box, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.12, Vector((bp.x, bp.y, 0.04)) + rt * 0.04 + fh * 0.1, (0, -55, 10)), (1.0, Vector((bp.x, bp.y, 0.04)) + rt * 0.04 + fh * 0.1, (0, -55, 10))], by="self", ease=True)
+    pellets(s, Vector((bp.x, bp.y, 0.14)) + rt * 0.1 - fh * 0.1, 150, t_pig + 0.08, seed=77, speed=0.6, spread=0.6, up=0.3, size=(0.028, 0.042))
     s.dust(Vector((near.x, near.y, 0.05)), t_pig, w=0.8, h=0.4, dur=1.2, col=(0.6, 0.5, 0.4), dens=0.9, seed=4.0)
     caused(s, be, bu, box, pig, rat)
-    s.act([(0.03, "look", box, 0.6), (0.05, "face", "determined"), (t_rat, "look", rat, 0.7), (0.42, "look", pig, 0.8), (t_pig - 0.03, "face", "alarmed", 1.0), (t_pig, "step", (-0.22, -0.06), 0.6), (0.74, "look", pig, 0.8), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    s.act([(0.03, "look", box, 0.6), (0.05, "face", "determined"), (t_rat, "look", rat, 0.7), (t_pig - 0.03, "face", "alarmed", 1.0), (t_pig + 0.04, "look", box, 0.5), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
     nm = ["farm soil", "salinas hills", "valley oak", "lettuce", "bait box", "bait bucket", "steel bucket", "wild pig", "field rat", "debris", "dust"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the edge of a crop field Data pours bright blue pellets from a bucket into a black bait box labelled RAT POISON; a rat sniffs it and runs off; a wild pig charges up, knocks the box over with its snout and eats the spilled blue pellets",
@@ -343,12 +392,12 @@ def shot4():
 # ============================================================ 5: one chop in a dozen
 def shot5():
     """FEELING: unease (the question). TECHNIQUE: MEDIUM-CLOSE (about 0.36), a slow push to the grill. Blocking: Data
-    at frame left at a backyard grill at dusk, a dozen pork chops on it in two rows of six, a white card on the open
-    lid reading 1 IN 12. Performance: he flips one chop with a spatula and the side that lands up is neon blue among
-    eleven pink ones; he looks at it, then at us."""
+    at frame left at a backyard grill at dusk, a dozen identical pork chops on it in a grid, a white card on the open
+    lid reading 1 IN 12. Performance: he lifts one chop on a spatula and holds it up; it looks like all the others;
+    he looks at it, then at us."""
     s = D.Shot(globals(), "backyard_grill_evening_bear")
     s.sky("dusk", sun_az=-120, strength=1.0)
-    s.hero(u=0.23, height=0.36, face_v=0.46, cam_h=1.3, yaw=26)
+    s.hero(u=0.15, height=0.36, face_v=0.46, cam_h=1.3, yaw=26)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     land(s, aid="leafy_grass", tint="#9DBB6C", name="back lawn", scale=1.4); hills(seed=11, tint="#A89A62")
@@ -357,17 +406,13 @@ def shot5():
     top = hp.z - 0.03
     gr = s.real("grill_open", at=(gp.x, gp.y, 0.0), yaw=math.degrees(yc), height=top / D.U / 0.62, name="backyard grill")
     chops = []
-    for r in range(2):
-        for k in range(6):
-            p = Vector((gp.x, gp.y, top)) + rt * (-0.26 + k * 0.105) + fh * (-0.07 + r * 0.13)
-            chops.append(s.real("pork_slab", at=(p.x, p.y, top), yaw=math.degrees(yc) + 90, height=0.085, name=f"pork chop {r} {k}"))
-    one = chops[2]; p1 = Vector(one.location); y1 = math.degrees(one.rotation_euler.z)
-    bl = s.real("pork_slab", at=(p1.x, p1.y, top), yaw=math.degrees(yc) + 90, height=0.085, name="blue pork chop"); blue(bl, emit=0.5)
-    t0 = 0.34
-    s.move(one, [(0.0, p1, (0, 0, y1)), (t0, p1, (0, 0, y1)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, y1))], by="hand", ease=False)
-    s.appear(one, t0 + 0.05, show=False); s.appear(bl, t0 + 0.05)
-    s.move(bl, [(0.0, p1 + Vector((0, 0, 0.16)), (90, 0, y1)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, y1)), (t0 + 0.1, p1 + Vector((0, 0, 0.03)), (180, 0, y1)), (1.0, p1 + Vector((0, 0, 0.03)), (180, 0, y1))], by="hand", ease=False)
-    s.glow(p1 + Vector((0, 0, 0.14)), power=4.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0 + 0.05, 0.0), (t0 + 0.12, 1.0), (1.0, 1.0)], r=0.1, name="blue chop glow")
+    for r in range(3):
+        for k in range(4):
+            p = Vector((gp.x, gp.y, top)) + rt * (-0.25 + k * 0.165) + fh * (-0.1 + r * 0.1)
+            chops.append(s.real("pork_slab", at=(p.x, p.y, top), yaw=math.degrees(yc), height=0.085, name=f"pork chop {r} {k}"))
+    one = chops[4]; p1 = Vector(one.location); y1 = math.degrees(one.rotation_euler.z)
+    t0 = 0.34; up1 = p1 + Vector((0, 0, 0.17))
+    s.move(one, [(0.0, p1, (0, 0, y1)), (t0, p1, (0, 0, y1)), (t0 + 0.08, up1, (50, 0, y1)), (1.0, up1, (50, 0, y1))], by="hand", ease=False)
     s.glow(Vector((gp.x, gp.y, top - 0.1)), power=10.0, col=(1.0, 0.45, 0.12), r=0.2, name="coals glow")
     card = Vector((gp.x, gp.y, top + 0.17)) + fh * 0.19 + rt * 0.02
     cb = K.box("grill card", tuple(card), (0.34, 0.006, 0.13), _mat("grill card white", "#F5F5F0", rough=0.6), bev=0.002); cb.rotation_euler.z = yc
@@ -377,14 +422,14 @@ def shot5():
         p = Vector(fx).lerp(Vector(fy), k / (n - 1)); s.real("picket", at=(p.x, p.y, 0.0), yaw=math.degrees(yc), height=1.1, name=f"picket fence {k}")
     oaks(s, [(1.15, D0 + 9), (0.1, D0 + 12), (0.62, D0 + 15)], seed=8)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    sp, sx = held(s, "spatula", [(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.05, (0.7, 0.72, 0.28)), (t0 + 0.14, (0.6, 0.6, 0.2)), (1.0, (0.6, 0.6, 0.2))], height=0.045, at=(0, 0, -0.02), yaw=90, name="spatula")
-    caused(s, sp, sx, one, bl)
-    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.12, "face", "alarmed", 1.2), (0.6, "look", bl, 0.8), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill card", "pork chop", "blue pork chop", "picket fence", "spatula"]
+    sp, sx = held(s, "spatula", [(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.08, (0.7, 0.72, 0.34)), (1.0, (0.7, 0.72, 0.34))], height=0.045, at=(0, 0, -0.02), yaw=90, name="spatula")
+    caused(s, sp, sx, one)
+    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.12, "face", "worried", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill card", "pork chop", "picket fence", "spatula"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dusk at a backyard grill with a dozen pork chops in two rows Data flips one with a spatula and the side that lands up is neon blue among eleven pink ones, under a card on the lid that reads 1 IN 12",
-              [sp, bl], 0.12, 0.92, moves=[sp])
-    s.push(0.0, 1.0, to=Vector((gp.x, gp.y, top)), k=0.12)
+    s.happens("at dusk at a backyard grill with a dozen identical pork chops in a grid, under a card on the lid that reads 1 IN 12, Data lifts one chop on a spatula, holds it up and looks at it, then at us: it looks like all the others",
+              [sp, one], 0.12, 0.92, moves=[sp])
+    s.push(0.0, 1.0, to=Vector((gp.x, gp.y, top)) + rt * 0.4, k=0.07)
     return s.done()
 
 
