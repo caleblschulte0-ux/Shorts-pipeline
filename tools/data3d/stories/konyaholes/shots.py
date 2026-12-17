@@ -196,9 +196,9 @@ def shot2():
     bp = s.at(0.6, D0 + 2.0)
     bro = s.real("farmer", at=(bp.x, bp.y, 0.0), yaw=math.degrees(yc) + 20, name="farmer brother")
     yb = math.degrees(bro.rotation_euler.z); away = (Vector((bp.x, bp.y, 0)) - Vector((H.x, H.y, 0))).normalized()
-    away_b = (-rt * 0.3 - fh * 0.95).normalized()
-    s.move(bro, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.12, Vector((bp.x, bp.y, 0.18)) + away_b * 0.35, (0, 0, yb + 10)),
-                 (t0 + 0.2, Vector((bp.x, bp.y, 0)) + away_b * 0.5, (0, 0, yb + 25)), (1.0, Vector((bp.x, bp.y, 0)) + away_b * 0.5, (0, 0, yb + 30))], by="self", ease=False)
+    away_b = (rt * 0.9 - fh * 0.35).normalized()
+    s.move(bro, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.12, Vector((bp.x, bp.y, 0.18)) + away_b * 0.5, (-14, 0, yb + 10)),
+                 (t0 + 0.2, Vector((bp.x, bp.y, 0)) + away_b * 0.8, (-18, 0, yb + 25)), (1.0, Vector((bp.x, bp.y, 0)) + away_b * 0.8, (-18, 0, yb + 30))], by="self", ease=False)
     hoe = _E("farm hoe", loc=(bp.x + rt.x * 0.42, bp.y + rt.y * 0.42, 0.0))
     K.cyl("farm hoe handle", (hoe.location.x, hoe.location.y, 0.36), 0.014, 0.72, _mat("hoe ash wood", "#A8834F", rough=0.6), v=10, parent=hoe)
     K.box("farm hoe blade", (hoe.location.x, hoe.location.y - 0.07, 0.04), (0.16, 0.14, 0.02), _mat("hoe iron", "#4A4E52", rough=0.4, metal=0.8), bev=0.004, parent=hoe)
@@ -216,8 +216,9 @@ def shot2():
     # he is helping with the harvest: he pulls one sugar beet up out of the row
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
     bt = _E("pulled beet")
-    K.sph("pulled beet root", (0, 0, -0.09), 0.07, _mat("beet skin pale", "#D9CDA8", rough=0.7), scale=(1, 1, 1.5), parent=bt)
-    for k in range(3): K.box("pulled beet leaf", (0.03 * (k - 1), 0, 0.07), (0.05, 0.012, 0.16), _mat("beet leaf green", "#3E7A32", rough=0.6), bev=0.004, parent=bt)
+    K.sph("pulled beet root", (0, 0, -0.1), 0.055, _mat("beet skin pale", "#D9CDA8", rough=0.7), scale=(1, 1, 2.2), parent=bt)
+    for k in range(5):
+        lf = K.sph("pulled beet leaf", (0.05 * math.cos(k * 1.26), 0.05 * math.sin(k * 1.26), 0.1), 0.05, _mat("beet leaf green", "#3E7A32", rough=0.6), scale=(0.5, 0.16, 1.7), parent=bt); lf.rotation_euler = (0.5 * math.sin(k * 1.26), -0.5 * math.cos(k * 1.26), k * 1.26)
     s.handle(bt, rel([(0.0, (0.62, 0.85, -0.3)), (0.12, (0.62, 0.85, -0.3)), (0.26, (0.62, 0.88, 0.02)), (1.0, (0.62, 0.88, 0.02))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, bt)
     s.act([(0.03, "look", bt, 0.6), (0.05, "face", "determined"), (t0 + 0.04, "look", Vector((H.x, H.y, 0.3)), 0.9), (t0 + 0.06, "face", "alarmed", 1.0),
@@ -232,64 +233,57 @@ def shot2():
 
 # ============================================================ 3: wells all over the plain
 def shot3():
-    """FEELING: curiosity. TECHNIQUE: CLOSE (about 0.44), a slow push. Blocking: Data close at frame left at a diesel
-    pump, its green start button at his hand; a pipe runs right to a ditch; behind, corn, and well heads. Performance:
-    he presses the button; water gushes from the pipe down the ditch to the corn, and cast-iron well heads pop up out
-    of the field one after another all round; he looks at them, less and less sure."""
+    """FEELING: curiosity turning to unease. TECHNIQUE: MEDIUM-WIDE (about 0.21), a slow orbit. Blocking: Data at frame
+    left at a control post; an orange drill rig at centre; a ditch runs from it; behind, the dry plain and corn.
+    Performance: he presses the green start button; the rig shudders, water gushes from it down the ditch, and old
+    cast-iron hand pumps pop up out of the field one after another, all over the plain; he looks at them, less sure."""
     s = D.Shot(globals(), "corn_field_forest_of_well_pumps")
     s.sky("noon", sun_az=-25, strength=1.05)
-    s.hero(u=0.27, height=0.43, face_v=0.52, cam_h=1.0, yaw=34)
+    s.hero(u=0.25, height=0.21, face_v=0.38, cam_h=0.8, yaw=34)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     field(s, [], aid="brown_mud", tint="#93764F", name="dry field", scale=1.0); hills(seed=5)
-    corn = crop(s, ["grass_medium_02", "grass_medium_01"], 60, [], seed=9, scale=(2.0, 3.0), name="corn plant", depth=(D0 + 7.0, D0 + 18.0), u=(-0.6, 1.6))
+    crop(s, ["grass_medium_02", "grass_medium_01"], 70, [], seed=9, scale=(2.0, 3.0), name="corn plant", depth=(D0 + 8.0, D0 + 18.0), u=(-0.6, 1.6))
     s.act([(0.01, "turn", -40, 1.0)])
     hp = s.hand_point("R", (0.72, 0.36, -0.38), 0.2)
-    steel = FX.ph_mat("green_metal_rust", scale=0.5, name="pump green paint", bump=1.2); dark = FX.ph_mat("rust_coarse_01", scale=0.4, tint="#4A4038", name="pump dark iron", bump=1.4)
+    dark = FX.ph_mat("rust_coarse_01", scale=0.4, tint="#4A4038", name="pump dark iron", bump=1.4)
     bz = hp.z - 0.035
-    od = Vector((hp.x, hp.y, 0)).normalized(); pc = Vector((hp.x, hp.y, 0)) + od * 0.28
-    bh = bz * 0.66; pv = Vector((-od.y, od.x, 0))
-    K.box("diesel pump body", (pc.x, pc.y, bh * 0.62), (0.3, 0.3, bh * 0.76), steel, bev=0.03)
-    for sx in (-0.11, 0.11):
-        for sy in (-0.11, 0.11): K.box("diesel pump skid", (pc.x + sx, pc.y + sy, bh * 0.12), (0.05, 0.05, bh * 0.24), dark, bev=0.004)
-    for k in range(5): K.box("diesel pump fin", (pc.x + 0.155, pc.y - 0.1 + 0.05 * k, bh * 0.62), (0.012, 0.03, bh * 0.6), dark, bev=0.002)
-    K.cyl("diesel pump tank", (pc.x + od.x * 0.04 + pv.x * 0.07, pc.y + od.y * 0.04 + pv.y * 0.07, bh + 0.045), 0.048, 0.2, _mat("pump tank red", "#B5321F", rough=0.4, metal=0.4), v=20, rot=(0, RAD(90), math.atan2(od.y, od.x)))
-    K.cyl("diesel pump flywheel", (pc.x + od.x * 0.17, pc.y + od.y * 0.17, bh * 0.55), 0.1, 0.03, dark, v=24, rot=(0, RAD(90), math.atan2(od.y, od.x)))
-    K.cyl("diesel pump stack", (pc.x + od.x * 0.06 - pv.x * 0.1, pc.y + od.y * 0.06 - pv.y * 0.1, bh + 0.06), 0.02, 0.12, dark, v=12)
     K.cyl("pump control post", (hp.x, hp.y, bz / 2 - 0.04), 0.014, bz - 0.08, dark, v=10)
     btn = K.cyl("pump start button", (hp.x, hp.y, bz - 0.015), 0.034, 0.07, _mat("start button green", "#2FB44A", rough=0.35), v=20)
-    out = Vector((pc.x, pc.y, bh * 0.5)) + fh * 0.6 + rt * 0.1
-    pipe = K.cyl("pump outlet pipe", tuple((Vector((pc.x, pc.y, bh * 0.5)) + out) / 2), 0.04, 0.6, dark, v=14, rot=(0, RAD(90), yc + RAD(80)))
-    t_on = 0.24
-    land = out + fh * 0.25 + rt * 0.04 + Vector((0, 0, -out.z + 0.02))
-    jet = FX.gas("pump gush", (0, 0, 0), w=0.07, h_fire=0.02, h_smoke=max((land - out).length, 0.05), lean=(0.0, 0.0), fire=0.0, flame_d=0.0, smoke_d=9.0,
+    rp = s.at(0.74, D0 + 1.9)
+    rig = s.real("drill_rig", at=(rp.x, rp.y, 0.0), yaw=math.degrees(yc) + 200, height=2.7, name="drill rig")
+    yr = math.degrees(rig.rotation_euler.z); t_on = 0.24; keys = [(0.0, Vector((rp.x, rp.y, 0)), (0, 0, yr)), (t_on, Vector((rp.x, rp.y, 0)), (0, 0, yr))]
+    for i in range(1, 16):
+        tt = t_on + i * 0.045; keys.append((tt, Vector((rp.x, rp.y, 0.012 * (i % 2))), (0.8 * (1 if i % 2 else -1), 0, yr)))
+    keys.append((1.0, Vector((rp.x, rp.y, 0)), (0, 0, yr)))
+    s.move(rig, keys, by="machine", ease=False)
+    out = Vector((rp.x, rp.y, 0.6)) - fh * 0.7
+    land = out - fh * 0.4 + Vector((0, 0, -out.z + 0.02))
+    jet = FX.gas("pump gush", (0, 0, 0), w=0.09, h_fire=0.02, h_smoke=max((land - out).length, 0.05), lean=(0.0, 0.0), fire=0.0, flame_d=0.0, smoke_d=9.0,
                  smoke=(0.8, 0.9, 0.97), rise=4.0, keys=[(0.0, 0.0), (s.T(t_on), 0.0), (s.T(t_on + 0.04), 1.0), (s.T(1.0), 1.0)], spread=0.05, foot=0.02)
     dv = land - out; jet.rotation_mode = 'QUATERNION'; jet.rotation_quaternion = dv.to_track_quat('Z', 'Y'); jet.location = out + dv * 0.5
-    ditch = FX.water(area=(-0.13, 0.13, 0.0, 9.0), z=0.012, col="#5E7F86", wave=0.2, rough=0.1, name="ditch water")
+    ditch = FX.water(area=(-0.1, 0.1, 0.0, 6.0), z=0.012, col="#2F5F70", wave=0.2, rough=0.1, name="ditch water")
     dw = ditch["water"] if isinstance(ditch, dict) else ditch
-    dw.location = (land.x, land.y, 0.0); dw.rotation_euler = (0, 0, yc - RAD(8))
+    dw.location = (land.x, land.y, 0.0); dw.rotation_euler = (0, 0, yc - RAD(100))
     _keyscale(s, dw, [(0.0, (1, 0.01, 1)), (t_on + 0.03, (1, 0.01, 1)), (0.8, (1, 1, 1)), (1.0, (1, 1, 1))])
-    caused(s, jet, dw, btn)
-    spots0 = [(0.86, 1.3), (0.56, 2.0), (1.05, 1.9)]; wellpts = [s.at(u_, D0 + d_) for u_, d_ in spots0]
-    wat = _mat("well water blue", "#8FD0F0", rough=0.05); wat.use_nodes and None
-    crop(s, ["calathea_orbifolia_01", "anthurium_botany_01"], 40, [], seed=15, scale=(0.45, 0.7), name="beet plant", depth=(D0 + 0.4, D0 + 2.4), u=(0.42, 1.5), keep=lambda p: all((Vector((p.x, p.y, 0)) - Vector((q.x, q.y, 0))).length > 0.7 for q in wellpts))
-    wells = []; spots = [(0.86, 1.3, 0.34), (0.56, 2.0, 0.42), (0.95, 2.8, 0.5), (0.74, 3.4, 0.56), (0.48, 3.8, 0.62), (0.9, 4.6, 0.68), (0.62, 5.2, 0.73), (0.4, 5.8, 0.78), (0.8, 6.4, 0.83), (1.05, 1.9, 0.38), (0.68, 2.6, 0.46), (0.5, 3.0, 0.53), (1.1, 3.8, 0.6), (0.3, 4.6, 0.66), (0.72, 4.4, 0.7)]
+    caused(s, rig, jet, dw, btn)
+    s.dust(Vector((rp.x, rp.y, 0.05)), t_on, w=0.8, h=0.5, dur=1.4, col=(0.7, 0.6, 0.45), dens=1.2, seed=1.0)
+    wells = []; spots = [(0.52, 0.5, 0.36), (0.9, 0.1, 0.42), (0.44, 1.8, 0.48), (1.05, 1.2, 0.53), (0.5, 3.4, 0.58), (0.36, 2.6, 0.62), (0.98, 3.0, 0.66), (0.6, 4.6, 0.7),
+                         (1.1, 4.4, 0.73), (0.42, 5.4, 0.76), (0.86, 5.6, 0.79), (0.3, 4.2, 0.82), (1.0, 6.4, 0.85), (0.66, 6.6, 0.88), (0.08, 1.6, 0.6), (0.7, 0.3, 0.5)]
     for k, (u, d, t) in enumerate(spots):
         p = s.at(u, D0 + d)
-        w = s.real("well_pump", at=(p.x, p.y, -1.8), yaw=math.degrees(yc) + 30 * k, height=1.5, name=f"well head {k}")
+        w = s.real("hand_pump", at=(p.x, p.y, -1.8), yaw=math.degrees(yc) + 150 + 25 * (k % 3), height=1.5, name=f"well head {k}")
         yw = math.degrees(w.rotation_euler.z)
         s.move(w, [(0.0, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t + 0.05, Vector((p.x, p.y, 0.06)), (0, 0, yw)), (t + 0.08, Vector((p.x, p.y, 0.0)), (0, 0, yw)), (1.0, Vector((p.x, p.y, 0.0)), (0, 0, yw))], by="machine", ease=False)
         wells.append(w)
     caused(s, wells)
-    for k in (0, 3):
-        p = s.at(spots[k][0], D0 + spots[k][1]); s.dust(Vector((p.x, p.y, 0.05)), spots[k][2], w=0.5, h=0.4, dur=1.0, col=(0.7, 0.6, 0.45), dens=1.2, seed=1.0 + k)
     s.press(btn, [0.2], side="R", back=1.1)
-    s.act([(0.03, "look", btn, 0.6), (0.05, "face", "determined"), (0.3, "look", dw, 0.7), (0.32, "face", "happy", 0.6), (0.46, "look", wells[1], 0.8), (0.5, "face", "surprised", 0.8),
+    s.act([(0.03, "look", btn, 0.6), (0.05, "face", "determined"), (0.3, "look", rig, 0.7), (0.32, "face", "happy", 0.6), (0.46, "look", wells[1], 0.8), (0.5, "face", "surprised", 0.8),
            (0.7, "look", wells[4], 0.7), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
-    nm = ["dry field", "corn plant", "beet plant", "well water spout", "diesel pump", "pump start button", "pump outlet pipe", "pump gush", "ditch water", "well head", "dust", "konya hills"]
+    nm = ["dry field", "corn plant", "drill rig", "pump control post", "pump start button", "pump gush", "ditch water", "well head", "dust", "konya hills"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a dry corn field Data presses the green start button of a diesel pump and water gushes from its pipe down a ditch toward the corn, while cast-iron well heads pop up out of the ground one after another all round him",
-              [btn, jet, dw] + wells[:5], 0.15, 0.9, moves=[btn])
+    s.happens("in a dry corn field Data presses the green start button of an orange drill rig; the rig shudders and water gushes from it down a ditch, while old cast-iron hand pumps pop up out of the ground one after another all over the plain",
+              [btn, rig, jet, dw] + wells[:5], 0.15, 0.9, moves=[btn])
     s.orbit(0.0, 1.0, 8)
     return s.done()
 
@@ -330,17 +324,17 @@ def shot4():
     for k, (i, j) in enumerate(((-0.5, -0.5), (0.5, -0.5), (-0.5, 0.5), (0.5, 0.5), (0.0, 0.0))):
         c = hc0 + rt * (i * hh) + fh * (j * hh)
         o = s.model("boulder_01", at=(c.x, c.y, CH - 0.15 + 0.1 * (k % 2)), yaw=70 * k, scale=2.7, name="cave roof boulder")
-        tf = 0.57 + 0.04 * k
-        s.fall(o, Vector(o.location), Vector((c.x + rnd.uniform(-0.3, 0.3), c.y + rnd.uniform(-0.3, 0.3), -1.5 + 0.25 * (k % 3))), tf, tf + 0.24, spin=(rnd.uniform(-90, 90), rnd.uniform(-90, 90), 0))
+        tf = 0.66 + 0.03 * k
+        s.fall(o, Vector(o.location), Vector((c.x + rnd.uniform(-0.3, 0.3), c.y + rnd.uniform(-0.3, 0.3), -1.5 + 0.25 * (k % 3))), tf, tf + 0.2, spin=(rnd.uniform(-90, 90), rnd.uniform(-90, 90), 0))
         falling.append(o)
     sod = K.box("wheat sod", (hc.x, hc.y, CH + 0.86), (2 * hh + 0.06, 2 * hh + 0.06, 0.08), topm, bev=0.0); sod.rotation_euler = (0, 0, yc)
-    s.fall(sod, Vector(sod.location), Vector((hc.x + 0.3, hc.y - 0.2, -1.0)), 0.64, 0.82, spin=(25, -18, 0))
+    s.fall(sod, Vector(sod.location), Vector((hc.x + 0.3, hc.y - 0.2, -1.0)), 0.72, 0.9, spin=(25, -18, 0))
     wheat = [sod]
     caused(s, falling, wheat)
     wz0, wz1 = -0.08, -1.95
     wa = FX.water(area=(-16, 16, -14, 22), z=0.0, col="#2F6E7A", wave=0.1, rough=0.06, drift=(0.01, 0.0), name="cave water")
     w = wa["water"] if isinstance(wa, dict) else wa
-    _keyloc(s, w, [(0.0, (0, 0, wz0)), (0.12, (0, 0, wz0)), (0.58, (0, 0, wz1)), (1.0, (0, 0, wz1))])
+    _keyloc(s, w, [(0.0, (0, 0, wz0)), (0.1, (0, 0, wz0)), (0.62, (0, 0, wz1)), (1.0, (0, 0, wz1))])
     caused(s, w)
     bp = s.at(0.52, D0 + 2.0)
     boat = s.real("canoe", at=(bp.x, bp.y, wz0), yaw=math.degrees(yc) + 25, name="cave boat")
@@ -358,16 +352,16 @@ def shot4():
         if zf > -0.1: s.model("boulder_01", at=(p.x, p.y, zf), yaw=40 * k, scale=sc, name="cave boulder")
     s.glow(Vector((0.5, -0.5, 1.0)), power=160.0, col=(1.0, 0.72, 0.42), r=0.3, name="lantern glow")
     s.glow(Vector((hc.x, hc.y, 1.6)), power=900.0, col=(0.6, 0.8, 1.0), r=1.5, name="cave fill")
-    s.glow(Vector((hc.x, hc.y, CH + 3.0)), power=9000.0, col=(1.0, 0.96, 0.86), keys=[(0.0, 0.0), (0.62, 0.0), (0.72, 1.0), (1.0, 1.0)], r=1.2, name="daylight shaft")
+    s.glow(Vector((hc.x, hc.y, CH + 3.0)), power=9000.0, col=(1.0, 0.96, 0.86), keys=[(0.0, 0.0), (0.7, 0.0), (0.8, 1.0), (1.0, 1.0)], r=1.2, name="daylight shaft")
     for k in range(2):
-        s.dust(Vector((hc.x + 0.4 * k, hc.y, CH - 0.4 - 1.2 * k)), 0.62 + 0.08 * k, w=1.8, h=1.4, dur=1.8, col=(0.85, 0.82, 0.74), dens=1.2, seed=5.0 + k)
-    s.shake(0.6, amp=0.035, dur=0.7)
+        s.dust(Vector((hc.x + 0.4 * k, hc.y, CH - 0.4 - 1.2 * k)), 0.7 + 0.08 * k, w=1.8, h=1.4, dur=1.8, col=(0.85, 0.82, 0.74), dens=1.2, seed=5.0 + k)
+    s.shake(0.68, amp=0.035, dur=0.7)
     s.act([(0.04, "step", (0.07, -0.15), 0.9)])
     lan = s.model("Lantern_01", at=(0.0, 0.0, 0.0), scale=0.55, name="hand lantern")
     s.handle(lan, rel([(0.0, (0.6, 0.85, -0.12)), (0.14, (0.6, 0.85, -0.12)), (0.3, (0.62, 0.9, 0.06)), (1.0, (0.62, 0.9, 0.06))]), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, lan)
     s.act([(0.03, "look", boat, 0.6), (0.05, "face", "determined"), (0.34, "look", Vector((bp.x, bp.y, wz1)), 0.7), (0.4, "face", "worried", 0.7),
-           (0.6, "look", Vector((hc.x, hc.y, CH)), 0.9), (0.63, "face", "alarmed", 1.0), (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
+           (0.67, "look", Vector((hc.x, hc.y, CH)), 0.9), (0.7, "face", "alarmed", 1.0), (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
     nm = ["cave floor", "cave back wall", "cave side wall", "cave roof", "cave roof boulder", "wheat sod", "cave water", "cave boat", "well pipe", "cave boulder", "hand lantern", "dust"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("inside a flooded limestone cave under a wheat field Data holds up a lantern on a rock ledge; the water sinks down the walls and takes his boat down with it, then the roof cracks and slabs of rock and wheat fall in, letting daylight through",
@@ -384,34 +378,36 @@ def shot5():
     flag; behind him the scarecrow slowly sinks into the ground up to its hat; he turns to look, then to us."""
     s = D.Shot(globals(), "sunset_stubble_survey_flags_scarecrow")
     s.sky("sunset", sun_az=-115, strength=1.0)
-    s.hero(u=0.28, height=0.24, face_v=0.45, cam_h=1.1, yaw=-10)
+    s.hero(u=0.27, height=0.43, face_v=0.5, cam_h=1.0, yaw=-10)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
-    Hs = s.at(0.7, D0 + 2.2); Ho = s.at(0.45, D0 + 11.0)
-    small = (Hs.x, Hs.y, 0.55, 1.9)
-    fm = field(s, [], aid="leafy_grass", tint=STUB, name="stubble field", scale=1.4); hills(seed=13)
-    crop(s, ["grass_medium_01", "grass_medium_02"], 80, [], seed=21, scale=(0.9, 1.4), name="stubble tuft")
-    tp = s.at(0.95, D0 + 12.0); tq = s.at(0.6, D0 + 4.6); trc = s.real("tractor", at=(tp.x, tp.y, 0.0), yaw=math.degrees(math.atan2(tq.y - tp.y, tq.x - tp.x)) + 90, height=2.3, name="red tractor")
+    Hs = s.at(0.74, D0 + 2.0); t_s = 0.74
+    small = (Hs.x, Hs.y, 1.1, 1.9)
+    fm = field(s, [small], aid="leafy_grass", tint=STUB, name="stubble field", scale=1.4); hills(seed=13)
+    crop(s, ["grass_medium_01", "grass_medium_02"], 80, [small], seed=21, scale=(0.9, 1.4), name="stubble tuft")
+    tp = s.at(1.0, D0 + 13.0); tdir = (Vector((tp.x, tp.y, 0)) - Vector((Hs.x, Hs.y, 0))).normalized(); tq = Vector((Hs.x, Hs.y, 0)) + tdir * 2.9; trc = s.real("tractor", at=(tp.x, tp.y, 0.0), yaw=math.degrees(math.atan2(tq.y - tp.y, tq.x - tp.x)) + 90, height=2.3, name="red tractor")
     ytr = math.degrees(trc.rotation_euler.z)
-    s.move(trc, [(0.0, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.3, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.8, Vector((tq.x, tq.y, 0)), (0, 0, ytr)), (1.0, Vector((tq.x, tq.y, 0)), (0, 0, ytr))], by="machine", ease=True)
+    s.move(trc, [(0.0, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.2, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.68, Vector((tq.x, tq.y, 0)), (0, 0, ytr)), (1.0, Vector((tq.x, tq.y, 0)), (0, 0, ytr))], by="machine", ease=True)
     caused(s, trc)
-    t_s = 0.4
-    sc = s.real("scarecrow", at=(Hs.x, Hs.y, 0.0), yaw=math.degrees(yc) + 180, name="field scarecrow")
+    ld = lid(s, small, fm, t_s, name="weak spot sod", tilt=(2, -3), dur=0.07, sink=0.3)
+    s.dust(Vector((Hs.x, Hs.y, 0.05)), t_s, w=1.2, h=0.4, dur=1.4, col=(0.8, 0.7, 0.5), dens=1.0, seed=6.0); s.shake(t_s, amp=0.02, dur=0.4)
     red = _mat("survey flag red", "#D8281C", rough=0.6)
     def pennant(tm): K.box("survey flag cloth", (0.075, 0, -0.05), (0.15, 0.006, 0.1), red, bev=0.0, parent=tm)
-    f1 = s.at(0.6, D0 + 0.5); fl1 = _E("survey flag one", loc=(f1.x, f1.y, 0.5))
+    f1 = Hs; fl1 = _E("survey flag one", loc=(f1.x, f1.y, 0.5))
     K.cyl("survey flag one pole", (f1.x, f1.y, 0.25), 0.01, 0.5, _mat("probe steel", "#8A9096", rough=0.3, metal=0.9), v=10, parent=fl1)
     K.box("survey flag one cloth", (f1.x + 0.075, f1.y, 0.45), (0.15, 0.006, 0.1), red, bev=0.0, parent=fl1)
+    _keyloc(s, fl1, [(0.0, (f1.x, f1.y, 0.5)), (t_s, (f1.x, f1.y, 0.5)), (t_s + 0.07, (f1.x, f1.y, 0.22)), (1.0, (f1.x, f1.y, 0.22))])
+    caused(s, fl1)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
     fl2 = rod(s, "survey flag", rel([(0.0, (0.62, 0.85, -0.1)), (0.16, (0.62, 0.85, -0.1)), (0.32, (0.62, 0.85, -0.26)), (1.0, (0.62, 0.85, -0.26))]), length=0.5, r=0.01, top=pennant)
     caused(s, fl2)
-    s.act([(0.03, "look", fl2, 0.6), (0.05, "face", "determined"), (0.3, "face", "happy", 0.5), (t_s + 0.14, "look", trc, 0.9), (t_s + 0.18, "face", "worried", 0.9),
-           (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
-    nm = ["stubble field", "crater limestone", "stubble tuft", "red tractor", "weak spot", "field scarecrow", "survey flag", "dust", "konya hills"]
+    s.act([(0.03, "look", fl2, 0.6), (0.05, "face", "determined"), (0.5, "look", trc, 0.8), (t_s + 0.02, "look", Vector((Hs.x, Hs.y, 0.0)), 0.9), (t_s + 0.04, "face", "alarmed", 0.9),
+           (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    nm = ["stubble field", "crater limestone", "stubble tuft", "red tractor", "weak spot sod", "survey flag", "dust", "konya hills"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on golden stubble at sunset Data plants a second red survey flag in the ground, a few steps from the first flag; a red tractor rolls up toward the flags and stops short of them, a scarecrow standing between",
-              [fl2, trc], 0.1, 0.92, moves=[fl2])
-    s.push(0.42, 1.0, Vector((tq.x, tq.y, 0.8)), k=0.05)
+    s.happens("on golden stubble at sunset Data plants a second red survey flag in the ground, a red tractor rolls up to the first flag and stops, and the marked ground under that flag sags a hand's depth without falling in",
+              [fl2, trc, ld, fl1], 0.1, 0.92, moves=[fl2])
+    s.orbit(0.0, 1.0, 7)
     return s.done()
 
 
