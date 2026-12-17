@@ -3,230 +3,250 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A teal cartoon scientist leaning on a walking stick on a dry grassy plain watches a puddle-filled dip behind him turn into a big round crater, and a red tractor tilts at its edge.",
+   "sees": "A teal cartoon scientist leaning on a thin stick stands in a dry grass field beside a wooden cabin; the ground opens into a huge round pit, the cabin vanishes between stills, and a dark red tractor tips into the hole.",
    "props": [
     {
      "name": "giant hole",
      "visible": true,
-     "reads_as": "round dirt crater with rocky walls",
-     "size_reads": false
+     "reads_as": "huge round dirt crater with rocky walls",
+     "size_reads": true
     },
     {
      "name": "farm",
      "visible": true,
-     "reads_as": "dry scrubby field with a red tractor",
+     "reads_as": "dry scrubby grass field, no crops",
      "size_reads": null
     },
     {
      "name": "house",
-     "visible": false,
-     "reads_as": "absent",
+     "visible": true,
+     "reads_as": "small wooden cabin",
      "size_reads": false
     }
    ],
-   "he_does": "stands leaning on a stick and reacts; the hole opens behind him without him",
+   "he_does": "stands and reacts, leaning on a thin pole",
    "problems": [
-    "The line says 'big enough to swallow a house' but there is no house, so the size claim is never seen; the tractor is the only scale and it is smaller than a house.",
-    "The tractor tilts at the rim but never falls in, so nothing is actually swallowed.",
-    "Data holds a pole that does nothing while the event happens behind him.",
-    "Still 1 is mostly empty field and sky with a tiny tractor, so it would not stop a thumb in the first second.",
-    "Still 2 reads as a muddy puddle rather than a hole opening, so the opening isn't clear.",
-    "The 'farm' reads as wasteland: no crops, no farmhouse.",
-    "giant hole: its size does not read",
-    "house: not visible",
+    "The house is never seen falling: it is there in stills 1-2 and simply gone in still 3, and a tractor falls in instead, so 'swallow a house' is not shown happening.",
+    "The house and the full-size hole are never in one still together, so the 'big enough to swallow a house' size claim cannot be read.",
+    "Data holds a pole that does nothing while the event happens without him.",
+    "The 'farm' reads as empty scrubland with no crops or fences; it doesn't say Turkey's farmland.",
+    "Still 1 is a calm cabin in a field and would not stop a scrolling thumb in one second; the hole only shows up in still 2.",
+    "Still 4 is mostly empty pit, ground and sky, and the tractor is a tiny dark shape at the bottom.",
+    "Data is small and in the lower left corner, reacting only with his face.",
     "house: its size does not read"
    ],
-   "fix": "Open on a small farmhouse at the centre of the frame (about 40% of the frame wide) next to a crop field. Have the ground crack in still 1, sag in still 2, and in still 3 let the house drop into a crater wider than the house, with the tractor sliding in after it. Put Data in the lower-left third, jumping back with his arms up. Keep the 14\u201328% band as sky.",
+   "fix": "Open with the cabin already tipping: still 1 has a crack ring around the cabin, which fills the upper-middle third of the frame (kept below the 28% band). In stills 2-3 the ground drops and the cabin tilts and slides whole into the pit while it is still in frame. Still 4 shows the cabin's roof deep in the hole, with the pit rim wider than the cabin. Data drops the pole and jumps back from the crumbling rim in the lower left.",
    "line": "Giant holes keep opening under Turkey's farms, some big enough to swallow a house."
   },
   {
    "shot": 2,
-   "sees": "In a dark plowed field, Data stands up front with a sledgehammer beside a small red-and-white post while a bearded farmer works behind him, and a hole appears behind Data's head.",
+   "sees": "Data holds a sledgehammer next to a red-and-white stake on a dark cabbage field while a bearded farmer with a shovel stands behind him; a round pit opens behind them and then spreads into a second broken hole next to Data.",
    "props": [
     {
-     "name": "the hole on Mustafa's farm",
+     "name": "hole on Mustafa's farm",
      "visible": true,
-     "reads_as": "dirt pit half hidden behind Data and cut by the right edge",
+     "reads_as": "round stone-lined pit like a well",
      "size_reads": null
     },
     {
      "name": "brother working",
      "visible": true,
-     "reads_as": "small old man in an apron beside a wooden crate",
+     "reads_as": "bearded man in an apron by a crate and shovel",
      "size_reads": null
     },
     {
-     "name": "second hole ('another one opened')",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "2024 / Karapinar",
-     "visible": false,
-     "reads_as": "absent",
-     "size_reads": null
-    },
-    {
-     "name": "sledgehammer",
+     "name": "just steps away",
      "visible": true,
-     "reads_as": "sledgehammer",
+     "reads_as": "pit a few metres behind the man",
+     "size_reads": false
+    },
+    {
+     "name": "another one opened",
+     "visible": true,
+     "reads_as": "second jagged collapse spreading toward the camera",
+     "size_reads": null
+    },
+    {
+     "name": "Karapinar / 2024",
+     "visible": false,
+     "reads_as": "not shown",
      "size_reads": null
     }
    ],
-   "he_does": "leans on a sledgehammer whose head rests next to a small post; he never swings it",
+   "he_does": "holds a sledgehammer head-down by a striped stake without swinging it",
    "problems": [
-    "Data's head and body cover most of the hole and the farmer, so the event is hidden.",
-    "'Just steps from where his brother was working' isn't shown: the brother is a small figure, and in stills 3\u20134 he is mostly behind Data's head.",
-    "'Then another one opened': only one hole ever appears.",
-    "The hammer and post do nothing and look like he's about to hammer a stake, which the line never mentions.",
-    "The hole is cut off by the right edge of the frame.",
-    "No place or year label for Karapinar 2024.",
-    "Data stands in front of the event instead of acting in it.",
-    "second hole ('another one opened'): not visible",
-    "2024 / Karapinar: not visible"
+    "Data's sledgehammer is never seen touching anything; the hammer and stake suggest he caused the hole, which confuses the story.",
+    "The first hole opens behind Data's big head and body, which hide most of it in stills 3-4.",
+    "Data fills almost half the frame and blocks the event; the farmer is small and partly behind him.",
+    "The pit's neat round stone walls read as a well or a fountain, not a sudden collapse.",
+    "'Steps from where his brother was working' is not readable: we can't see the farmer's feet against the rim distance.",
+    "Nothing places it in Karapinar or in 2024.",
+    "The second hole is a muddle of textures and doesn't read as a separate new hole.",
+    "just steps away: its size does not read",
+    "Karapinar / 2024: not visible"
    ],
-   "fix": "Move Data to the far left edge at about a quarter of frame height and drop the hammer and post. Put the brother centre-right, digging with a shovel. In still 2 a hole collapses about two body-lengths from him and he leaps back. In still 4 a second hole drops open beside the first, with both fully in frame. Add a 'Karapinar, 2024' sign stake in high contrast.",
+   "fix": "Push Data to the far left edge at one third of the height and take away the hammer and stake. Put the farmer in mid-frame, hoeing cabbages. In still 2 a raw dirt pit with a ragged rim opens three body lengths behind him; he spins round. In still 4 a second, separate pit cracks open on the right side of the frame. Add a small sign reading 'KARAPINAR 2024' on a fence post, in high contrast and clear of the edges.",
    "line": "One opened on Mustafa Sik's farm near Karapinar in 2024, just steps from where his brother was working. Then another one opened."
   },
   {
    "shot": 3,
-   "sees": "Data's big head fills the left side as he grips a green lever on a green machine with a red barrel, and grey stone-like stumps with little pumps pop up across a dry field.",
+   "sees": "A big close-up of Data standing on a green machine with a red pipe in the foreground; behind him on brown dirt, a crowd of grey stumpy pillars pops up across the plain.",
    "props": [
+    {
+     "name": "drought",
+     "visible": true,
+     "reads_as": "dry brown dirt",
+     "size_reads": null
+    },
+    {
+     "name": "rain failing",
+     "visible": false,
+     "reads_as": "not shown; clear blue sky",
+     "size_reads": null
+    },
     {
      "name": "wells",
      "visible": true,
-     "reads_as": "mossy grey stone pillars with small brown tops",
-     "size_reads": false
+     "reads_as": "grey stone stumps or tree stumps",
+     "size_reads": null
     },
     {
-     "name": "drought / failed rain",
+     "name": "drill",
      "visible": true,
-     "reads_as": "dry dirt and grass under a clear sky",
+     "reads_as": "green box with a red tube, maybe a tractor",
      "size_reads": null
     },
     {
      "name": "corn and sugar beets",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "not shown",
      "size_reads": null
     },
     {
-     "name": "drilling machine",
-     "visible": true,
-     "reads_as": "green toy cannon or fire extinguisher with a red barrel",
+     "name": "water pumped",
+     "visible": false,
+     "reads_as": "not shown",
      "size_reads": null
     }
    ],
-   "he_does": "grips a green lever on a machine in the foreground; the wells appear far away with no visible link to it",
+   "he_does": "stands on the machine, gripping a green lever",
    "problems": [
-    "Corn and sugar beets aren't in any still.",
-    "The wells read as mossy stone pillars or gravestones, not wells pumping water.",
-    "The foreground machine reads as a cannon, and its contact with the ground (the drilling) is never shown.",
-    "Data's head takes up nearly half the frame and blocks the plain where 'all over the plain' should be seen.",
-    "A blue pool appears among the wells, which reads as plenty of water rather than drought.",
-    "The rain failing isn't shown.",
-    "Wells spreading 'all over the plain' doesn't read; the cluster is small and far off.",
-    "wells: its size does not read",
-    "corn and sugar beets: not visible"
+    "The wells read as grey stumps or gravestones, not wells; no drill rig or pipe is ever seen going into the ground.",
+    "No water is seen being pumped up, so the line's drilling-and-pumping is never shown happening.",
+    "The corn and sugar beets are missing entirely.",
+    "The drought and the rain failing aren't shown: just a clear sky and plain dirt.",
+    "The green machine and red pipe in the foreground are cropped by the frame edge, and a stranger can't tell what they are.",
+    "Data's head fills the left half and partly blocks the wells appearing.",
+    "Data's green lever-pull has no visible link to the wells popping up.",
+    "rain failing: not visible",
+    "corn and sugar beets: not visible",
+    "water pumped: not visible"
    ],
-   "fix": "Wide shot. Still 1: a grey cloud passes overhead with no rain, and rows of wilting corn and leafy beets fill the lower half. Still 2: Data runs a clearly labelled drill rig whose bit is seen boring into the soil. Stills 3\u20134: dozens of well pumps with pipes spraying water onto the crops spread to the horizon. Keep Data's head under 20% of the frame.",
+   "fix": "Still 1: a cracked dry field of wilting corn and beets under a grey cloud that drifts off without raining. Stills 2-3: small drilling rigs with spinning bits slam down one after another across the plain, each spurting a jet of water onto green crops that perk up. Still 4: dozens of rigs and sprinklers to the horizon. Data runs the nearest rig on the lower left, kept small.",
    "line": "It started with drought. When the rain failed, farmers drilled wells all over the plain to keep thirsty corn and sugar beets alive."
   },
   {
    "shot": 4,
-   "sees": "A small Data stands on a rock in an underground cave with turquoise water, a rowboat and a metal pipe, and a slab of the ceiling falls into the water as a rock pile.",
+   "sees": "Data stands on a rock ledge in an underground cave over a turquoise lake with a rowboat; the water drains away, a slab of the ceiling sags, and a big pile of pale rock crashes down beside him.",
    "props": [
     {
-     "name": "water holding up the caves",
+     "name": "water",
      "visible": true,
      "reads_as": "glowing turquoise underground lake",
-     "size_reads": false
+     "size_reads": true
     },
     {
-     "name": "limestone cave roof",
+     "name": "limestone caves",
      "visible": true,
-     "reads_as": "brown crumbly ceiling",
+     "reads_as": "cave with a cracked brown rock ceiling",
+     "size_reads": null
+    },
+    {
+     "name": "roof falling in",
+     "visible": true,
+     "reads_as": "pale rock pile landing in the cave",
      "size_reads": null
     },
     {
      "name": "fields above",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "not shown",
      "size_reads": null
     },
     {
-     "name": "well pipe draining the water",
+     "name": "support pole",
      "visible": true,
-     "reads_as": "thin metal pole",
+     "reads_as": "thin metal pipe from ceiling to water",
      "size_reads": null
     }
    ],
-   "he_does": "stands on a rock and points",
+   "he_does": "stands on the ledge and points at a small rock",
    "problems": [
-    "'Drain it' isn't shown: the water level stays the same in all four stills, so the cause is missing.",
-    "The roof falls but the water is still full, so the stills contradict the line.",
-    "The fields above the cave are never shown, so the link to the farm holes is lost.",
-    "The pipe reads as a support pole rather than a well sucking water out.",
-    "The rowboat adds nothing and distracts.",
-    "Data is a thumbnail-sized figure who only points.",
-    "The falling chunk reads as a grey boulder, not the roof of a limestone cave caving in.",
-    "water holding up the caves: its size does not read",
+    "We never see that the fields sit on top of the cave, so the link between the cave and the farm holes is missing.",
+    "The water isn't shown holding the roof up; the metal pipe reads as the support instead and confuses the idea.",
+    "The roof fall happens between stills 3 and 4, so no still shows rock mid-fall, only before and after.",
+    "Data is tiny at the bottom left and only points at a small stone; he is not part of the collapse.",
+    "The upper third of the frame is a flat ceiling slab that looks the same in every still and doesn't change until it is already down.",
     "fields above: not visible"
    ],
-   "fix": "Use a cutaway cross-section: a green field with a tiny tractor on the top quarter of the frame, the pale cream limestone cave roof below it, and a full water cavern under that with a well pipe running down from the field. Still 2: the pipe sucks and the water level visibly drops to half (mark it with a waterline). Still 3: the roof cracks. Still 4: roof and field collapse together and the tractor tips into the hole. Put Data on a ledge at 30% of frame height, reacting.",
+   "fix": "Use a cutaway: the top 25% shows the green field with a tractor; below it is the cave roof, with lake water filling the cave right up to the roof. Remove the pipe. Still 2: the water level visibly drops (draining out through a well pipe Data is pumping on the side). Still 3: cracks run through the unsupported roof and chunks fall mid-air. Still 4: the roof caves in and the field and tractor drop through into the cave. Data is at mid-size on a ledge, pumping the handle.",
    "line": "But that water was holding up limestone caves under the fields. Drain it, and the roofs fall in."
   },
   {
    "shot": 5,
-   "sees": "Data holds a stake with two red flags on a dusk plain with two holes, a tractor and a scarecrow, and the ground under the scarecrow opens and swallows it.",
+   "sees": "Under a cloudy sky, Data holds a red flag at the front of a dry field; behind him is a second red flag, a crack ring around a scarecrow that sinks into a hole, and an old tractor rolling toward it.",
    "props": [
     {
-     "name": "two more weak spots",
+     "name": "two weak spots",
      "visible": true,
-     "reads_as": "one chalk circle on the ground",
+     "reads_as": "one round crack ring on the dirt and two small red flags",
+     "size_reads": false
+    },
+    {
+     "name": "Mustafa's fields",
+     "visible": true,
+     "reads_as": "bare brown field",
      "size_reads": null
     },
     {
      "name": "geologists",
      "visible": false,
-     "reads_as": "absent",
+     "reads_as": "not shown (only Data)",
      "size_reads": null
     },
     {
-     "name": "Mustafa's fields to plow",
+     "name": "plow",
      "visible": true,
-     "reads_as": "bare dirt plain with a tractor far away",
+     "reads_as": "old red tractor, no plow attached",
      "size_reads": null
     },
     {
-     "name": "flags marking the weak spots",
+     "name": "scarecrow",
      "visible": true,
-     "reads_as": "two red flags on one stake",
+     "reads_as": "scarecrow, could pass as a person sinking",
      "size_reads": null
     }
    ],
-   "he_does": "holds a stake with two flags beside him; the collapse happens behind him without him",
+   "he_does": "stands holding a flag on a stick and reacts",
    "problems": [
-    "Only one weak spot is marked; the second is missing, and the two flags are on Data's single stake rather than on the spots.",
-    "The weak spot collapses on screen, which shows an answer to 'nobody can say when' instead of leaving the threat open.",
-    "There are no geologists.",
-    "No plow or tractor is near the weak spots, so 'would you still plow them?' has no picture.",
-    "Data holds a pole that does nothing.",
-    "Another hole opening repeats shots 1 and 2.",
-    "The frame is mostly empty plain and sky.",
-    "It looks almost the same as shot 1 (flat plain, tractor at the back, Data with a stick, hole).",
+    "Only one weak spot (one crack ring) is visible; the line says two, and the second flag marks nothing.",
+    "Data holds a flag pole that does nothing while the event happens without him.",
+    "The scarecrow sinking reads as a person going down, which is alarming but off-message, and the 'nobody can say when' tension is spent by showing it collapse right away.",
+    "The tractor has no plow, and the 'would you still plow them?' choice isn't framed: we don't see the tractor pointed at the danger in a way that asks the question.",
+    "The last shot doesn't show the answer or end on a clear question image; the bottom 40% of the frame is empty dirt.",
+    "This is another hole opening in a field, a fourth time.",
+    "two weak spots: its size does not read",
     "geologists: not visible"
    ],
-   "fix": "Close shot: Data in a hard hat with a ground-radar cart sweeps across a field. The screen on the cart shows two hollow cavities under the soil (an X-ray-style cutaway below the ground). He plants a flag at each spot, and they sit side by side in the foreground. A tractor with a plow then rolls up to the flags and stops, and Data turns to camera with a shrug. The holes stay unopened.",
+   "fix": "Show a top-down field with plow furrows. Two big glowing ring outlines under the dirt (as if seen on a ground scanner held by Data, whose screen shows 2 red blips) sit in the furrow path. The tractor, pulling a visible plow, rolls along the furrow toward ring 1 and stops just at its edge in still 4. The ground doesn't collapse: a hairline crack trembles and a big question mark settles over the tractor. Data stands mid-right, scanner up, shrugging at the camera.",
    "line": "Geologists found two more weak spots under Mustafa's fields, and nobody can say when they'll go. Would you still plow them?"
   }
  ],
  "unjudged": [],
- "worst": 1,
+ "worst": 3,
  "repeats": [
   {
-   "what": "the ground opening into a hole on a farm",
+   "what": "The ground opens into a round pit in a farm field",
    "shots": [
     1,
     2,
@@ -234,7 +254,7 @@
    ]
   },
   {
-   "what": "Data standing beside the event holding a stick, hammer or flag pole that does nothing",
+   "what": "Data stands beside the event holding a pole or stick (cane, hammer, flag) that does nothing",
    "shots": [
     1,
     2,
@@ -242,7 +262,14 @@
    ]
   },
   {
-   "what": "two shots a stranger couldn't tell apart: flat dry plain, red tractor at the back, Data with a stick on the left, hole opening",
+   "what": "A farm vehicle or machine falls into or approaches a hole",
+   "shots": [
+    1,
+    5
+   ]
+  },
+  {
+   "what": "A stranger could mix up shot 1's still 4 and shot 5's still 4 (dirt plain, Data front left with a stick, pit and tractor behind)",
    "shots": [
     1,
     5
@@ -251,22 +278,18 @@
  ],
  "dull": [
   {
-   "shot": 2,
-   "why": "The hole opens behind Data's head and the farmer barely reacts, so the drama is hidden."
-  },
-  {
    "shot": 3,
-   "why": "Stone-like stumps rise far away behind a big static head; there are no crops wilting and no drilling in action."
+   "why": "Grey stumps pop up behind a big static close-up of Data: no water, no crops, no drilling action, nothing a viewer would call exciting."
   },
   {
    "shot": 5,
-   "why": "It is a quieter rerun of shot 1's hole on the same kind of plain."
+   "why": "A repeat of the hole-opens gag in a flat, mostly empty field; Data stands holding a flag, and the closing question has no tension image."
   }
  ],
- "repeat_fix": "Shot 1 keeps the one big collapse, swallowing a farmhouse. Shot 2 should be about the near miss: the brother leaping back from a crack at his boots and a second, small hole dropping beside it, in a tight close-up and not on a wide plain. Shot 5 should show nothing collapsing: a ground-radar scan revealing two hidden cavities under the soil with a tractor and plow stopped at the flags, which leaves the threat open.",
- "one_line": "The holes open three times on near-identical plains with Data holding sticks and only watching. There's no house to show the size, no crops or drilling for the cause, and the water never drains in the cave, so the cause that explains the story is never seen.",
- "shots_hash": "cd73d2fd04093794",
- "round": 1,
- "rev": "1",
- "sha": "da3220308bec9487205f5b0ac2bf17b6c3fa8135"
+ "repeat_fix": "Shot 1 keeps the big collapse (the house falling in). Shot 2 should show the human near-miss instead of another pit opening: the brother leaps back as the rim crumbles at his boots, then a second crack zigzags across the field. Shot 5 should show no collapse at all: it shows the hidden danger and the choice (scanner showing 2 blips under the furrows, tractor with plow stopped at the edge, question mark). Give Data a different working prop in each shot (none in 1, a pump in 4, a scanner in 5) instead of a cane, hammer and flag.",
+ "one_line": "Shot 4's cave collapse is the strongest; the rest fail on show-don't-tell: the house vanishes instead of falling, the wells read as stumps, the crops are missing, Data props himself on useless sticks, and three shots reuse the hole-opens-in-a-field gag.",
+ "shots_hash": "4a4d15ab489ea758",
+ "round": 2,
+ "rev": "2",
+ "sha": "c90a32e3eab690f9068c3b220d39a2ec68238264"
 }
