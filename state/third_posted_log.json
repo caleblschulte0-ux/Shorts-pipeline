@@ -27851,14 +27851,32 @@
       "director_cut": true
     },
     "clip-20261217-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/lru_rose/clip/SpikyPuzzledTireYouDontSay-CYUYr1G-KZ-kwA8T",
-      "story_key": null,
-      "streamer": "lru_rose",
+      "url": "https://youtube.com/shorts/dtgCoFTVCV4",
       "title": "LRU_ROSE Reacts To A Wild Story About Something In The Car Trunk",
       "kind": "twitch_clip",
-      "ts": "2026-12-17T01:52:06.680439+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-17T01:52:17.124359+00:00",
+      "uploaded_at": "2026-12-17T01:52:17.124374+00:00",
+      "publish_at": "2026-12-17T20:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261217-lru-rose-reacts-to-a-wild-story-about-something--e79d0702",
+        "tiktok": "queued for 2026-12-17T20:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/lru_rose/clip/SpikyPuzzledTireYouDontSay-CYUYr1G-KZ-kwA8T",
+      "streamer": "lru_rose",
+      "series": "chaos",
+      "hook": "Rose hears a wild story about the trunk \ud83d\ude33",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 966,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 30.05
+      },
+      "director_cut": true
     }
   }
 }
