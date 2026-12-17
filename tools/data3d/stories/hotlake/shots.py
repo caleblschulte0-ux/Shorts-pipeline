@@ -96,7 +96,7 @@ def spit(dip=0.3, r=0.36):
     return zf
 
 
-def shore(s, lake_y=1.3, far=40.0, dip=0.0, name="tefe lake", zfn=None, z=0.015, snags=True):
+def shore(s, lake_y=1.3, far=40.0, dip=0.0, name="tefe lake", zfn=None, z=0.015, snags=True, seed=11):
     if zfn is not None and z == 0.015: z = -0.035
     """the brown floodplain lake from lake_y out to a far bank of rainforest; mud shore under and in front of it"""
     pave("shore mud", (-70, 70, -8, far + 2), "brown_mud", tint=MUDC, scale=1.1, bump=1.6,
@@ -105,9 +105,9 @@ def shore(s, lake_y=1.3, far=40.0, dip=0.0, name="tefe lake", zfn=None, z=0.015,
         pave("shore mud near", (-9, 9, -7, 9), "brown_mud", tint=MUDC, scale=1.1, bump=1.6, zfn=lambda x, y: zfn(x, y) + 0.012, step=0.12)
     w = FX.water(area=(-90, 90, lake_y, far + 1), z=z, col=BROWN, wave=0.12, rough=0.12, drift=(0.03, 0.01), name=name)
     gm = FX.ph_mat("leafy_grass", scale=3.0, tint="#2E5A2C", name="far bank canopy", bump=1.5)
-    FX.grid("far bank", -110, 110, far, far + 30, lambda x, y: min(1.0, (y - far) / 4.0) * (3.2 + 2.6 * FX.fbm(x * 0.09, y * 0.2, seed=8)), gm, step=1.5)
-    s.grove(["island_tree_01", "island_tree_02", "shrub_04"], 30, u=(-1.2, 2.2), depth=(far - 1.0, far + 5.0), scale=(3.0, 5.0), clear=1.2, seed=11, name="far forest")
-    if snags: s.grove(["dead_tree_trunk", "dead_tree_trunk_02"], 6, u=(-0.6, 1.6), depth=(4.0, far * 0.7), scale=(0.7, 1.2), clear=2.0, seed=13, name="drowned snag")
+    FX.grid("far bank", -110, 110, far, far + 30, lambda x, y: min(1.0, (y - far) / 4.0) * (3.2 + 2.6 * FX.fbm(x * 0.09, y * 0.2, seed=seed)), gm, step=1.5)
+    s.grove(["island_tree_01", "island_tree_02", "shrub_04"], 30, u=(-1.2, 2.2), depth=(far - 1.0, far + 5.0), scale=(3.0, 5.0), clear=1.2, seed=seed, name="far forest")
+    if snags: s.grove(["dead_tree_trunk", "dead_tree_trunk_02"], 6, u=(-0.6, 1.6), depth=(4.0, far * 0.7), scale=(0.7, 1.2), clear=2.0, seed=seed + 2, name="drowned snag")
     return w["water"]
 
 
@@ -121,6 +121,25 @@ def steam(s, pts, dens=0.9, keys=None, name="lake steam"):
             out.append(v["volume"])
     caused(s, out)
     return out
+
+
+def roll(s, pts, dens=2.2, keys=None, name="lake steam roll"):
+    """thick white steam rolling off the water close to the lens: wide low columns"""
+    out = []
+    for k, (x, y, w, h) in enumerate(pts):
+        v = FX.steam(base=(x, y, 0.02), w=w, h=h, dens=dens, seed=11.0 + 2.3 * k, keys=keys, name=name, lean=(0.12, 0.0))
+        out.append(v["volume"])
+    caused(s, out)
+    return out
+
+
+def bob(s, o, p, yaw, roll_deg=0.0, n=13, amp=0.03, sway=5.0, ph=0.0):
+    """a body floating at the surface: it rides the water, rolling a little"""
+    keys = []
+    for i in range(n):
+        t = i / (n - 1)
+        keys.append((t, Vector((p[0], p[1], p[2] + amp * math.sin(i * 1.3 + ph))), (0, roll_deg + sway * math.sin(i * 0.9 + ph), yaw + 3 * math.sin(i * 0.7 + ph))))
+    s.move(o, keys, by="water", ease=False)
 
 
 def pink(o, hexc="#D9788C", k=0.85):
@@ -161,43 +180,40 @@ def dolphin(s, name, p, yaw=0.0, height=None):
     return pink(s.real("dolphin", at=tuple(p), yaw=yaw, name=name, height=height))
 
 
-# ============================================================ 1: the thermometer and the circling dolphins
+# ============================================================ 1: the thermometer and the floating dolphin
 def shot1():
-    """FEELING: danger. TECHNIQUE: MEDIUM (about 0.3), a push toward the dolphins. Blocking: Data at frame left on the
-    mud shore, the brown lake steaming behind him; two pink dolphins circle at the surface at frame right. Performance:
-    he lifts his thermometer out of the water and up to his eyes, steam coming off it; he reads it, alarmed, looks at
-    the dolphins, then at us."""
+    """FEELING: danger. TECHNIQUE: MEDIUM (about 0.3), a slow orbit. Blocking: Data at frame left on the tip of a mud
+    spit; right beside it, big in the lower right of the frame, a pink river dolphin floats on its side in the
+    steaming brown water, a second one beyond it. Performance: he pulls a big thermometer up out of the water beside
+    the dolphin, steam pouring off it, reads it in alarm, looks down at the dolphin, then at us."""
     s = D.Shot(globals(), "tefe_shore_thermometer_dolphins")
-    s.sky("noon", sun_az=-40, strength=1.15)
-    s.hero(u=0.3, height=0.3, face_v=0.36, cam_h=0.7, yaw=18)
+    s.sky("dawn", sun_az=-40, strength=1.1)
+    s.hero(u=0.28, height=0.3, face_v=0.5, cam_h=0.55, yaw=18)
     rt, fh, yc = basis(s)
-    lake = shore(s, lake_y=-7.0, zfn=spit())
-    C = s.at(0.68, 3.7); R = 1.15; fins = []
-    for j in range(2):
-        d = dolphin(s, f"pink dolphin {j}", (C.x, C.y, -0.28), height=0.78)
-        keys = []
-        for i in range(13):
-            t = i / 12; a = 2 * math.pi * (t * 0.8 + 0.5 * j)
-            keys.append((t, Vector((C.x + R * math.cos(a), C.y + R * math.sin(a), -0.28 + 0.07 * math.sin(6 * a))), (0, 0, math.degrees(a) + 180)))
-        s.move(d, keys, by="self", ease=False); fins.append(d)
-    caused(s, fins)
-    st = steam(s, [(C.x, C.y, 3.2, 3.0), (C.x - 4.0, C.y + 6.0, 4.0, 3.5), (C.x + 5.0, C.y + 9.0, 4.0, 4.0)])
-    th = s.real("thermometer", at=(0, 0, 0), yaw=0, name="lake thermometer")
+    lake = shore(s, lake_y=-7.0, zfn=spit(), seed=11)
+    D0 = Vector((s.C.x, s.C.y, 0)).length
+    a0 = s.at(0.76, D0 - 0.4); a1 = s.at(0.62, D0 + 2.6)
+    d0 = dolphin(s, "pink dolphin 0", (a0.x, a0.y, -0.2), height=0.6)
+    bob(s, d0, (a0.x, a0.y, -0.13), yaw=70, roll_deg=24)
+    d1 = dolphin(s, "pink dolphin 1", (a1.x, a1.y, -0.2), height=0.7)
+    bob(s, d1, (a1.x, a1.y, -0.14), yaw=-40, roll_deg=-22, ph=1.7)
+    fins = [d0, d1]; caused(s, fins)
+    st = roll(s, [(1.2, 1.0, 1.6, 1.5), (-1.2, 2.2, 1.8, 1.8), (2.6, 3.4, 2.2, 2.2)]) + steam(s, [(0.5, 7.0, 3.0, 3.0), (-4.0, 10.0, 3.5, 3.5)])
+    th = s.real("thermometer", at=(0, 0, 0), yaw=0, height=0.62, name="lake thermometer")
     s.act([(0.04, "step", (0.07, -0.16), 1.0)])
-    lo = (0.6, 0.85, -0.5); hi_t = (0.72, 0.45, 0.02)
-    s.handle(th, rel([(0.0, lo), (0.12, lo), (0.32, hi_t), (1.0, hi_t)]), side="R", back=None, both=False, under=0.0, lead=0.9)
-    s.sc.frame_set(D._F(s.T(0.36))); bpy.context.view_layer.update(); hi = th.matrix_world.translation.copy(); s.sc.frame_set(1)
-    puff = FX.steam(base=tuple(hi + Vector((0, 0, 0.1))), w=0.18, h=0.5, dens=2.2, seed=9.0, name="thermometer steam",
-                    keys=[(0.0, 0.0), (s.T(0.26), 0.0), (s.T(0.34), 1.0), (s.T(0.8), 0.5), (s.T(1.0), 0.2)])["volume"]
+    lo = (0.62, 0.85, -0.42); hi_t = (0.74, 0.5, 0.0)
+    s.handle(th, rel([(0.0, lo), (0.14, lo), (0.34, hi_t), (1.0, hi_t)]), side="R", back=None, both=False, under=0.0, lead=0.9)
+    s.sc.frame_set(D._F(s.T(0.38))); bpy.context.view_layer.update(); hi = th.matrix_world.translation.copy(); s.sc.frame_set(1)
+    puff = FX.steam(base=tuple(hi + Vector((0, 0, 0.2))), w=0.3, h=0.9, dens=2.6, seed=9.0, name="thermometer steam",
+                    keys=[(0.0, 0.0), (s.T(0.28), 0.0), (s.T(0.38), 1.0), (s.T(0.85), 0.6), (s.T(1.0), 0.4)])["volume"]
     caused(s, th, puff)
-    s.act([(0.03, "look", th, 0.6), (0.05, "face", "determined"), (0.34, "look", th, 0.9), (0.38, "face", "alarmed", 0.9),
-           (0.58, "look", fins[0], 0.8), (0.62, "face", "sad", 0.7), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["shore mud", "tefe lake", "far forest", "shore ferns", "pink dolphin", "lake steam", "lake thermometer", "thermometer steam"]
-    nm += ["drowned snag", "far bank", "shore mud near"]
+    s.act([(0.03, "look", th, 0.6), (0.05, "face", "determined"), (0.36, "look", th, 0.9), (0.4, "face", "alarmed", 0.9),
+           (0.6, "look", d0, 0.8), (0.64, "face", "sad", 0.7), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
+    nm = ["shore mud", "tefe lake", "far forest", "pink dolphin", "lake steam", "lake thermometer", "thermometer steam"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on the mud shore of a steaming brown Amazon lake Data lifts his thermometer out of the water, steam coming off it, and reads it in alarm while two pink river dolphins circle at the surface in the steam",
-              [th, puff] + fins + st[:1], 0.0, 0.9, moves=[th])
-    s.push(0.25, 1.0, Vector((C.x * 0.7, 1.0, 0.6)), k=0.07, look=Vector((C.x * 0.6, C.y, 0.3)))
+    s.happens("on a mud spit in a steaming brown Amazon lake Data pulls a big thermometer up out of the water, steam pouring off it, and reads it in alarm, while a pink river dolphin floats on its side in the water right beside him and another beyond it",
+              [th, puff] + fins + st[:2], 0.0, 0.9, moves=[th])
+    s.orbit(0.0, 1.0, -9)
     return s.done()
 
 
@@ -216,7 +232,7 @@ def shot2():
         z = -0.0075 * max(0.0, y - 1.5) + 0.035 * FX.fbm(x * 0.45, y * 0.45, seed=3) * min(1.0, max(0.0, y) / 3.0 + 0.3)
         r = math.hypot((x - dp.x) / 1.7, (y - dp.y) / 1.2)
         return z - 0.13 * max(0.0, 1.0 - r * r)
-    lake = shore(s, lake_y=-6.0, far=46.0, zfn=bed, z=0.0)
+    lake = shore(s, lake_y=-6.0, far=46.0, zfn=bed, z=0.0, seed=17)
     _keyloc(s, lake, [(0.0, (0, 0, -0.012)), (0.08, (0, 0, -0.012)), (0.85, (0, 0, -0.33)), (1.0, (0, 0, -0.34))])
     caused(s, lake)
     s.grove(["fern_02", "grass_medium_02", "shrub_04"], 10, u=(-0.5, 0.15), depth=(0.5, 9.0), scale=(0.7, 1.3), clear=1.2, seed=4, name="bank brush")
@@ -227,70 +243,67 @@ def shot2():
     for i in range(17):
         t = i / 16; keys.append((t, Vector((dp.x, dp.y, pz - 0.02)), (6 * math.sin(i * 1.9), 0, 70 + 7 * math.sin(i * 2.4))))
     s.move(d, keys, by="self", ease=False); caused(s, d, pool)
-    # THE CANOE: aground at his right, its rope in his hand; he hauls it a step toward us
-    c0 = Vector((0.75, 1.3, 0.0)); c1 = c0 + Vector((0.0, -0.3, 0.0))
-    canoe = s.real("canoe", at=tuple(c0), yaw=12, name="dugout canoe")
-    s.move(canoe, [(0.0, c0, (0, 0, 12)), (0.3, c0, (0, 0, 12)), (0.5, c1, (0, 0, 14)), (1.0, c1, (0, 0, 14))], by="slide")
-    caused(s, canoe)
-    s.act([(0.3, "step", (0.0, -0.3))])
-    grip = _E("tow toggle")
-    K.cyl("tow toggle wood", (0, 0, 0), 0.02, 0.05, _mat("toggle wood", "#8A6440", rough=0.8), v=10, parent=grip)
-    s.handle(grip, [(k / 20, (0.2, 0.75, -0.35)) for k in range(21)], side="R", back=None, both=False, under=0.0, lead=0.9)
-    s.tether("canoe rope", grip, canoe, r=0.012, m=_mat("rope hemp", "#B79A6A", rough=0.9), sag=0.08, b_at=(0.0, -1.2, 0.3))
+    canoe = s.real("canoe", at=(-1.4, 4.2, bed(-1.4, 4.2)), yaw=40, name="dugout canoe")
+    more = []
+    D0 = Vector((s.C.x, s.C.y, 0)).length
+    for k, (u, dd, yw, rl) in enumerate(((0.6, 0.2, 60, 20), (0.8, 2.2, 110, -18), (0.3, 3.4, 30, 16), (0.62, 5.5, 80, -20), (0.42, 8.0, 120, 14), (0.75, 11.0, 20, 18))):
+        q = s.at(u, D0 + dd)
+        o = dolphin(s, f"shore dolphin {k}", (q.x, q.y, bed(q.x, q.y) + 0.0), yaw=yw, height=0.6); o.rotation_euler = (0, RAD(rl), RAD(yw)); more.append(o)
+    # the old water line: a tall gauge post in the lake bed, its top band where the water stood
+    gp = s.at(0.5, 9.0); gz = bed(gp.x, gp.y); GH = 2.4
+    K.cyl("water gauge post", (gp.x, gp.y, gz + GH / 2), 0.07, GH, _mat("gauge white", "#EEEAE0", rough=0.6), v=16)
+    for k in range(8):
+        K.cyl("water gauge band", (gp.x, gp.y, gz + 0.15 + 0.3 * k), 0.073, 0.05, _mat("gauge black", "#1C1C1C", rough=0.6), v=16)
+    K.cyl("water gauge old line", (gp.x, gp.y, gz + GH - 0.12), 0.085, 0.14, _mat("gauge red", "#C2261C", rough=0.5), v=16)
+    # he walks to the nearest dolphin and lays a hand on it
+    s.act([(0.04, "step", (0.08, -0.16), 1.0)])
+    pat = _E("dolphin flank point")
+    s.handle(pat, rel([(0.0, (0.3, 0.8, -0.45)), (0.4, (0.3, 0.8, -0.45)), (0.62, (0.6, 0.85, -0.4)), (1.0, (0.6, 0.85, -0.4))]), side="R", back=None, both=False, under=0.0, lead=0.9)
+    c1 = Vector((0.9, 0.2, 0.0))
     s.dust(Vector((c1.x, c1.y - 1.0, 0.03)), 0.34, w=0.8, h=0.3, dur=1.0, col=(0.5, 0.42, 0.34), dens=1.2, seed=5)
-    s.act([(0.02, "look", Vector((0, 30.0, 0.0)), 0.8), (0.04, "face", "worried"), (0.28, "face", "determined"), (0.56, "look", d, 0.9), (0.6, "face", "sad", 0.8),
+    s.act([(0.02, "look", more[1], 0.6), (0.04, "face", "worried"), (0.42, "look", more[0], 1.2), (0.6, "face", "sad", 0.8),
            (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["shore mud", "tefe lake", "far forest", "bank brush", "last pool", "stranded dolphin", "dugout canoe", "canoe rope", "tow toggle", "dust"]
+    nm = ["shore mud", "tefe lake", "far forest", "bank brush", "last pool", "stranded dolphin", "shore dolphin", "dugout canoe", "water gauge", "dust"]
     nm += ["drowned snag", "far bank", "shore mud near"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on cracked mud where a lake used to be, Data hauls his canoe by its rope while the brown water slides away into the distance behind him; a pink river dolphin lies stranded in the last film of water, its tail beating on the mud",
-              [canoe, lake, d, grip], 0.05, 0.9, moves=[grip])
+    s.happens("the brown lake drains away down a tall gauge post and off into the distance, leaving cracked mud, a stranded canoe and pink river dolphins lying dead all along the shore; Data walks to the nearest one and lays a hand on it",
+              [lake, d] + more[:3], 0.05, 0.9, whole=True)
     s.crane(0.15, 1.0, 0.4)
     return s.done()
 
 
 # ============================================================ 3: knee deep, and the capybara's hot tub
 def shot3():
-    """FEELING: curiosity (and the gag). TECHNIQUE: CLOSE (about 0.44), a push in. Blocking: Data close at frame left at
-    the water's edge under a hard noon sun; in the brown shallows at frame right a capybara sits up to its chin in
-    the steam like it is a hot spring, a rubber duck drifting past it. Performance: he pushes his banded depth stick
-    into the water and it stops at the first band; he lifts it to look; the capybara sinks lower with the duck going
-    round it; he looks at the capybara, then at us."""
+    """FEELING: curiosity (and the gag). TECHNIQUE: CLOSE (about 0.44), a slow push past him. Blocking: Data close at
+    frame left standing IN the brown water, which comes to his knees; right beside him at frame right a capybara sits
+    up to its chin in the steam like it is a hot spring, a rubber duck riding on its head. Performance: he wades a step
+    toward us, the water round his knees; it is too hot and he jerks in alarm; the capybara just sinks a little
+    lower, the duck still on its head; he looks at it, then at us."""
     s = D.Shot(globals(), "knee_deep_shallows_capybara_soak")
-    s.sky("noon", sun_az=20, strength=1.35)
-    s.hero(u=0.3, height=0.44, face_v=0.52, cam_h=0.85, yaw=16)
+    s.sky("noon", sun_az=20, strength=1.4)
+    s.hero(u=0.3, height=0.44, face_v=0.42, cam_h=0.6, yaw=16)
     rt, fh, yc = basis(s)
-    lake = shore(s, lake_y=-7.0, zfn=spit(dip=0.3), snags=False)
-    cp = s.at(0.74, 1.9)
-    capy = s.real("capybara", at=(cp.x, cp.y, -0.2), yaw=20, name="soaking capybara")
-    s.move(capy, [(0.0, Vector((cp.x, cp.y, -0.2)), (0, 0, 20)), (0.5, Vector((cp.x, cp.y, -0.2)), (0, 0, 20)), (0.66, Vector((cp.x, cp.y, -0.27)), (-4, 0, 14)),
-                  (1.0, Vector((cp.x, cp.y, -0.27)), (-4, 0, 14))], by="self")
-    duck = s.real("rubber_duck", at=(cp.x - 0.5, cp.y - 0.3, 0.0), yaw=0, height=0.12, name="rubber duck")
-    dk = []
-    for i in range(13):
-        t = i / 12; a = RAD(200 + 150 * t)
-        dk.append((t, Vector((cp.x + 0.55 * math.cos(a), cp.y + 0.5 * math.sin(a), 0.0 + 0.008 * math.sin(i * 2.0))), (0, 0, math.degrees(a) + 90)))
-    s.move(duck, dk, by="water", ease=False)
+    lake = shore(s, lake_y=-7.0, zfn=lambda x, y: -0.01 + 0.012 * FX.fbm(x, y, seed=2), z=0.2, snags=False, seed=23)
+    D0 = Vector((s.C.x, s.C.y, 0)).length
+    cp = s.at(0.72, D0 + 0.25)
+    capy = s.real("capybara", at=(cp.x, cp.y, -0.12), yaw=30, height=0.95, name="soaking capybara")
+    duck = s.real("rubber_duck", at=(0, 0, 0), yaw=30, height=0.11, name="rubber duck")
+    bpy.context.view_layer.update()
+    pts = [m.matrix_world @ Vector(c) for m in s.parts(capy) if getattr(m, "type", "") == "MESH" for c in m.bound_box]
+    top = max(pts, key=lambda v: v.z); print("CAPY top", tuple(round(c, 2) for c in top), "size", max(p.x for p in pts) - min(p.x for p in pts), max(p.y for p in pts) - min(p.y for p in pts), max(p.z for p in pts))
+    hang_at = Vector((top.x, top.y, top.z + 0.0))
+    kc = [(0.0, 0.0), (0.56, 0.0), (0.7, -0.08), (1.0, -0.08)]
+    s.move(capy, [(t, Vector((cp.x, cp.y, -0.12 + dz)), (0, 0, 30)) for t, dz in kc], by="self")
+    s.move(duck, [(t, hang_at + Vector((0, 0, dz)), (0, 0, 30)) for t, dz in kc], by="self")
     caused(s, capy, duck)
-    st = steam(s, [(cp.x, cp.y + 0.2, 1.3, 1.6), (cp.x + 1.5, cp.y + 3.0, 2.5, 2.5), (cp.x - 2.5, cp.y + 5.0, 3.0, 3.0)], dens=1.5)
-    # THE DEPTH STICK: red and white bands, pushed down into the water until it stops, then lifted to read
-    L = 0.5; stick = _E("depth stick")
-    K.cyl("depth stick pole", (0, 0, -L / 2), 0.013, L, _mat("stick white", "#EDEAE2", rough=0.5), v=12, parent=stick)
-    for k in range(4):
-        K.cyl("depth stick band", (0, 0, -0.07 - 0.125 * k), 0.0145, 0.05, _mat("stick red", "#C2261C", rough=0.5), v=12, parent=stick)
-    K.cyl("depth stick wet end", (0, 0, -L + 0.06), 0.0148, 0.12, _mat("stick wet mud", "#4A3A2A", rough=0.15), v=12, parent=stick)
-    s.act([(0.56, "step", (0.07, -0.16), 1.0)])
-    up = (0.6, 0.8, -0.05); dn = (0.6, 0.8, -0.3); rd = (0.7, 0.5, 0.05)
-    s.handle(stick, rel([(0.0, up), (0.1, up), (0.22, dn), (0.4, dn), (0.54, rd), (1.0, rd)]), side="R", back=None, both=False, under=0.0, lead=0.9)
-    caused(s, stick)
-    s.act([(0.03, "look", stick, 0.6), (0.05, "face", "determined"), (0.44, "look", stick, 0.9), (0.5, "face", "surprised", 0.7),
-           (0.64, "look", capy, 0.9), (0.7, "face", "wry", 0.8), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
-    nm = ["shore mud", "tefe lake", "far forest", "soaking capybara", "rubber duck", "lake steam", "depth stick"]
-    nm += ["drowned snag", "far bank", "shore mud near"]
+    st = roll(s, [(cp.x + 0.5, cp.y + 0.9, 1.1, 1.3), (-1.0, 1.8, 1.5, 1.6)], dens=1.8) + steam(s, [(2.0, 5.0, 2.5, 2.5), (-3.0, 7.0, 3.0, 3.0)])
+    s.act([(0.04, "step", (0.05, -0.17), 1.0), (0.05, "look", Vector((0.1, -0.4, 0.1)), 0.7), (0.06, "face", "determined"), (0.34, "face", "alarmed", 0.9),
+           (0.62, "look", capy, 0.8), (0.68, "face", "wry", 0.8), (0.87, "look", "lens", 1.0), (0.9, "face", "worried")])
+    nm = ["shore mud", "tefe lake", "far forest", "soaking capybara", "rubber duck", "lake steam"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at the edge of a brown lake under a hard noon sun Data pushes a banded depth stick into the water and it stops knee deep; beside him a capybara sits up to its chin in the steaming shallows like a hot tub, a rubber duck drifting round it, and sinks lower",
-              [stick, capy, duck] + st[:1], 0.05, 0.9, moves=[stick])
-    s.push(0.3, 1.0, Vector((cp.x, cp.y, 0.3)), k=0.06, look=Vector((cp.x * 0.5, cp.y, 0.3)))
+    s.happens("Data wades into a brown lake under a hard noon sun and the water only comes to his knees; it is so hot he jerks in alarm, while right beside him a capybara sits up to its chin in the steaming water like a hot tub with a rubber duck on its head, and sinks a little lower",
+              [capy, duck] + st[:2], 0.05, 0.9, whole=True)
+    s.orbit(0.0, 1.0, 10)
     return s.done()
 
 
@@ -304,11 +317,10 @@ def shot4():
     s.sky("afternoon", sun_az=50, strength=1.15)
     s.hero(u=0.25, height=0.28, face_v=0.4, cam_h=0.85, yaw=14)
     rt, fh, yc = basis(s)
-    lake = shore(s, lake_y=1.6)
-    s.grove(["fern_02", "grass_medium_02"], 7, u=(-0.4, 0.2), depth=(0.3, 1.4), scale=(0.6, 1.0), clear=0.8, seed=6, name="shore ferns")
+    lake = shore(s, lake_y=1.3, seed=29)
     T = 0.5
     fx, fy = 0.62, 0.42
-    fan = s.real("pedestal_fan", at=(fx, fy, 0.0), yaw=180, name="shore fan")
+    fan = s.real("pedestal_fan", at=(fx, fy, 0.0), yaw=180, height=1.5, name="shore fan")
     # THE REMOTE: in his hand from the first frame; he steps up, points it at the fan and thumbs it off
     s.act([(0.03, "step", (0.06, -0.16), 1.0)])
     btn = _E("fan remote")
@@ -322,7 +334,7 @@ def shot4():
     for k in range(4):
         a = Vector((fx + 0.1 * (k - 1.5), fy + 0.3, 0.95 - 0.08 * k)); b = a + Vector((0.4 * (k - 1.5), 5.5, 0.3))
         wind.append(jet(s, "fan wind streak", a, b, 0.0, T, w=0.05))
-    fp = s.at(0.74, 3.2); H = 1.7
+    fp = s.at(0.76, 2.0); H = 1.5
     K.cyl("flag pole", (fp.x, fp.y, H / 2), 0.022, H, _mat("pole alloy", "#C9CDD1", rough=0.3, metal=0.8), v=12)
     piv = _E("flag pivot", loc=(fp.x, fp.y, H - 0.2))
     flag = K.box("green flag cloth", (fp.x + 0.33, fp.y, H - 0.2), (0.62, 0.012, 0.36), _mat("flag green", "#1F8A4C", rough=0.8), bev=0.0, parent=piv)
@@ -334,7 +346,7 @@ def shot4():
         piv.rotation_euler = (0, RAD(a), 0); piv.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
     caused(s, piv, flag)
     kk = [(0.0, 0.0), (s.T(T + 0.04), 0.0), (s.T(T + 0.3), 1.0), (s.T(1.0), 1.0)]
-    st = steam(s, [(fp.x - 0.5, fp.y + 1.5, 2.6, 2.6), (fp.x - 3.5, fp.y + 5.0, 3.5, 3.2), (fp.x + 3.0, fp.y + 7.0, 3.5, 3.5)], dens=1.6, keys=kk)
+    st = roll(s, [(fp.x - 0.9, fp.y + 0.6, 1.5, 2.2), (fp.x - 2.6, fp.y + 1.6, 1.8, 2.4), (fp.x + 1.2, fp.y + 2.0, 1.8, 2.6)], dens=2.4, keys=kk) + steam(s, [(fp.x - 4.0, fp.y + 6.0, 3.5, 3.5)], dens=1.6, keys=kk)
     s.act([(0.03, "look", flag, 0.7), (0.05, "face", "happy"), (T + 0.08, "look", flag, 0.6), (T + 0.1, "face", "surprised", 0.8), (0.78, "face", "worried", 0.8),
            (0.74, "look", st[0], 0.6), (0.88, "look", "lens", 1.0)])
     nm = ["shore mud", "tefe lake", "far forest", "shore ferns", "shore fan", "fan remote", "fan wind streak", "flag pole", "green flag", "flag pivot", "lake steam"]
@@ -342,56 +354,58 @@ def shot4():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on the shore of a brown lake a pedestal fan blows out over the water and a flag flies in its wind; Data points a remote at the fan and thumbs it off, the wind stops, the flag drops down its pole, and steam rises and closes over the lake",
               [btn, piv, flag] + st + wind[:2], 0.3, 0.95, moves=[btn])
-    s.orbit(0.0, 1.0, 8)
+    s.push(0.45, 1.0, Vector((fp.x - 0.9, fp.y + 0.6, 0.9)), k=0.1)
     return s.done()
 
 
-# ============================================================ 5: ice for the lake, and the dolphin's answer
+# ============================================================ 5: ice for the dolphin
 def shot5():
     """FEELING: wonder (the payoff, and the question). TECHNIQUE: MEDIUM-WIDE (about 0.2), a crane up. Blocking: Data at
-    frame left on the shore at dusk, a steel bucket of ice in his hand; the brown lake steams out to the forest.
-    Performance: he tips the bucket and the ice cubes drop into the water and hiss; a pink dolphin rises out of the
-    steam at frame right and spits a jet of water over him; he flinches, then turns to us."""
+    frame left on a mud spit at dusk, a steel bucket of ice in his hand; a live pink dolphin, big in the lower right,
+    rides at the surface of the steaming water beside him the whole shot. Performance: he tips the bucket and fat ice
+    cubes drop into the water round the dolphin and hiss away to steam; the dolphin lifts its head and spits a jet of
+    lake water over him; he flinches, then shrugs at us with the empty bucket."""
     s = D.Shot(globals(), "dusk_shore_ice_bucket_dolphin")
     s.sky("sunset", sun_az=-105, strength=1.05)
-    s.hero(u=0.27, height=0.2, face_v=0.42, cam_h=1.1, yaw=-8)
+    s.hero(u=0.27, height=0.26, face_v=0.42, cam_h=0.9, yaw=-8)
     rt, fh, yc = basis(s)
-    lake = shore(s, lake_y=-7.0, zfn=spit(dip=1.0))
-    st = steam(s, [(2.5, 5.0, 3.0, 3.0), (-3.0, 8.0, 3.5, 3.5), (5.0, 11.0, 4.0, 4.0)], dens=1.2)
+    lake = shore(s, lake_y=-7.0, zfn=spit(dip=1.0), seed=37)
+    st = roll(s, [(2.2, 1.6, 1.8, 1.8), (-1.6, 2.4, 2.0, 2.0)], dens=1.6) + steam(s, [(4.0, 7.0, 3.0, 3.5), (-3.0, 9.0, 3.5, 3.5)])
     bk = _E("ice bucket"); steel = _mat("bucket galvanised", "#A9AEB3", rough=0.32, metal=0.9)
-    K.cyl("ice bucket wall", (0, 0, -0.09), 0.075, 0.16, steel, v=24, parent=bk)
-    K.cyl("ice bucket rim", (0, 0, -0.008), 0.08, 0.014, steel, v=24, parent=bk)
-    K.cyl("ice bucket heap", (0, 0, -0.012), 0.068, 0.02, _mat("ice heap pale", "#DDF0F7", rough=0.1), v=20, parent=bk)
+    K.cyl("ice bucket wall", (0, 0, -0.11), 0.095, 0.2, steel, v=24, parent=bk)
+    K.cyl("ice bucket rim", (0, 0, -0.008), 0.102, 0.016, steel, v=24, parent=bk)
+    K.cyl("ice bucket heap", (0, 0, -0.012), 0.086, 0.03, _mat("ice heap pale", "#DDF0F7", rough=0.1), v=20, parent=bk)
     s.act([(0.02, "step", (0.06, -0.16), 0.9)])
-    s.handle(bk, rel([(0.0, (0.62, 0.85, -0.1)), (1.0, (0.62, 0.85, -0.1))]), side="R", back=None, both=False, under=0.0, lead=0.9)
-    _keyrot(s, bk, [(0.0, (0, 0, 0)), (0.16, (0, 0, 0)), (0.26, (0, 95, 0)), (0.52, (0, 95, 0)), (0.6, (0, 0, 0)), (1.0, (0, 0, 0))])
+    s.handle(bk, rel([(0.0, (0.8, 0.9, -0.24)), (1.0, (0.8, 0.9, -0.24))]), side="R", back=None, both=False, under=0.0, lead=0.9)
+    _keyrot(s, bk, [(0.0, (0, 0, 0)), (0.16, (0, 0, 0)), (0.26, (0, -95, 0)), (0.52, (0, -95, 0)), (0.6, (0, 0, 0)), (1.0, (0, 0, 0))])
     s.sc.frame_set(D._F(s.T(0.3))); bpy.context.view_layer.update()
-    m0 = bk.matrix_world.translation.copy() + Vector((0.09, 0.0, -0.03))
+    m0 = bk.matrix_world.translation.copy() + Vector((-0.11, 0.0, -0.03))
     s.sc.frame_set(1)
+    D0 = Vector((s.C.x, s.C.y, 0)).length; q = s.at(0.74, D0 - 0.05); dp = Vector((q.x, q.y, 0.0)); t_up = 0.6
+    d = dolphin(s, "pink dolphin", (dp.x, dp.y, -0.3), yaw=-70, height=0.65)
+    keys = []
+    for i in range(21):
+        t = i / 20; up = 1.0 if t_up <= t <= 0.86 else 0.0
+        keys.append((t, Vector((dp.x, dp.y, -0.22 + 0.02 * math.sin(i * 1.1) + 0.12 * up)), (4 * math.sin(i * 0.8), 0, -70 + 3 * math.sin(i * 0.6))))
+    s.move(d, keys, by="self", ease=False)
     ice = []; im = _mat("ice cube pale", "#D5ECF5", rough=0.08); rnd = random.Random(4)
-    for k in range(8):
-        t0 = 0.27 + 0.028 * k
-        o = K.box("ice cube", tuple(m0), (0.035, 0.035, 0.035), im, bev=0.006)
-        s.fall(o, m0, Vector((m0.x + rnd.uniform(0.12, 0.3), m0.y + rnd.uniform(-0.12, 0.02), -0.06)), t0, t0 + 0.07, spin=(rnd.uniform(-200, 200), rnd.uniform(-200, 200), 0))
+    for k in range(10):
+        t0 = 0.27 + 0.024 * k
+        o = K.box("ice cube", tuple(m0), (0.065, 0.065, 0.065), im, bev=0.01)
+        s.fall(o, m0, Vector((m0.x + rnd.uniform(-0.1, 0.4), m0.y + rnd.uniform(-0.25, 0.0), -0.04)), t0, t0 + 0.07, spin=(rnd.uniform(-200, 200), rnd.uniform(-200, 200), 0))
         s.appear(o, t0); ice.append(o)
     caused(s, bk, ice)
-    hiss = FX.steam(base=(m0.x + 0.2, m0.y - 0.05, 0.0), w=0.3, h=0.9, dens=2.4, seed=5.0, name="ice hiss steam",
-                    keys=[(0.0, 0.0), (s.T(0.32), 0.0), (s.T(0.42), 1.0), (s.T(0.7), 0.4), (s.T(1.0), 0.1)])["volume"]
+    hiss = FX.steam(base=(m0.x + 0.3, m0.y - 0.12, 0.0), w=0.5, h=1.3, dens=2.6, seed=5.0, name="ice hiss steam",
+                    keys=[(0.0, 0.0), (s.T(0.32), 0.0), (s.T(0.44), 1.0), (s.T(0.8), 0.6), (s.T(1.0), 0.3)])["volume"]
     caused(s, hiss)
-    # THE DOLPHIN: up out of the steam, a jet of lake water over him
-    dp = Vector((1.05, -0.3, 0.0)); t_up = 0.56
-    d = dolphin(s, "pink dolphin", (dp.x, dp.y, -0.9), yaw=-60)
-    s.move(d, [(0.0, Vector((dp.x, dp.y, -0.9)), (0, 0, -60)), (t_up, Vector((dp.x, dp.y, -0.9)), (0, 0, -60)), (t_up + 0.08, Vector((dp.x, dp.y, -0.22)), (-28, 0, -60)),
-               (0.84, Vector((dp.x, dp.y, -0.22)), (-28, 0, -60)), (0.94, Vector((dp.x, dp.y, -0.5)), (-10, 0, -60)), (1.0, Vector((dp.x, dp.y, -0.55)), (-10, 0, -60))], by="self")
-    head = Vector((dp.x, dp.y, 0.25)); to = Vector((0.08, -0.05, 0.72)); dv = (to - head)
-    squirt = jet(s, "dolphin spit", head + dv.normalized() * 0.55, to - dv.normalized() * 0.3, t_up + 0.1, 0.8, w=0.05)
+    head = Vector((dp.x - 0.45, dp.y + 0.1, 0.12)); to = Vector((0.08, -0.2, 0.72)); dv = (to - head)
+    squirt = jet(s, "dolphin spit", head, to - dv.normalized() * 0.5, t_up + 0.04, 0.84, w=0.06)
     caused(s, d, squirt)
-    s.act([(0.03, "look", bk, 0.6), (0.05, "face", "determined"), (0.34, "look", Vector((m0.x + 0.06, m0.y, 0.0)), 0.8), (0.44, "face", "happy", 0.6),
-           (t_up + 0.06, "look", d, 1.0), (t_up + 0.11, "face", "surprised", 1.0), (0.88, "look", "lens", 1.0), (0.9, "face", "wry")])
+    s.act([(0.03, "look", bk, 0.6), (0.05, "face", "determined"), (0.34, "look", d, 0.8), (0.44, "face", "happy", 0.6),
+           (t_up + 0.08, "face", "surprised", 1.0), (0.89, "look", "lens", 1.0), (0.91, "face", "wry")])
     nm = ["shore mud", "tefe lake", "far forest", "lake steam", "ice bucket", "ice cube", "ice hiss steam", "pink dolphin", "dolphin spit"]
-    nm += ["drowned snag", "far bank", "shore mud near"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on the shore of a steaming brown lake at dusk Data tips a steel bucket of ice cubes into the water and they hiss; a pink river dolphin rises out of the steam and spits a jet of lake water over him",
+    s.happens("on a mud spit in a steaming brown lake at dusk Data tips a steel bucket of fat ice cubes into the water round a live pink river dolphin and they hiss away to steam; the dolphin lifts its head and spits a jet of lake water over him",
               [bk, d, squirt, hiss] + ice[:4], 0.15, 0.9, moves=[bk])
     s.crane(0.2, 1.0, 0.3)
     return s.done()
