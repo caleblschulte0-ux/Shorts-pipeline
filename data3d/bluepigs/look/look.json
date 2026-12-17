@@ -1,0 +1,255 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A cartoon teal scientist holds a rope tied to a metal frame with a blank dark panel hanging from it in an empty field, and a small dark boar walks in behind past some little glowing green sticks.",
+   "props": [
+    {
+     "name": "wild pig",
+     "visible": true,
+     "reads_as": "small dark boar",
+     "size_reads": null
+    },
+    {
+     "name": "neon blue inside of the pig",
+     "visible": false,
+     "reads_as": "nothing; the pig is plain dark brown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a slack rope tied to the frame, which does nothing, and stands while the boar walks in behind him.",
+   "problems": [
+    "The blue, the whole point of the hook, is not anywhere on the pig; the only glow is some little green sticks that look unrelated.",
+    "The pig is a tiny far-off figure, under a tenth of the frame, and is missing from the first still.",
+    "The top 45% is empty sky and the bottom third is bare grass, so the frame is mostly empty ground and sky.",
+    "The blank dark panel on the frame shows nothing and reads as a broken billboard.",
+    "Data holds a rope that does nothing while the pig wanders in without him.",
+    "A scrolling viewer sees a man in a field with a brown animal, so nothing stops the thumb in one second.",
+    "neon blue inside of the pig: not visible"
+   ],
+   "fix": "Put a boar in close-up filling the lower 60% of the frame, under 14% and below 28%, with a cutaway or X-ray window in its side showing glowing neon-blue fat and meat. Have Data in the foreground pull the flap open or shine a scanner on it, so the blue glows brighter across the four stills. Keep his face below the 28% line.",
+   "line": "Wild pigs in California are turning neon blue on the inside."
+  },
+  {
+   "shot": 2,
+   "sees": "In a wooden-walled cold room, the scientist stands in front of two hanging pink pig carcasses and lifts a blue gear-shaped piece up to his mouth.",
+   "props": [
+    {
+     "name": "pig meat and fat",
+     "visible": true,
+     "reads_as": "normal pink raw pork carcasses",
+     "size_reads": null
+    },
+    {
+     "name": "bright blue color in the meat and fat",
+     "visible": false,
+     "reads_as": "pale blue cog/cookie in his hand, not part of the meat",
+     "size_reads": null
+    },
+    {
+     "name": "the cut (knife)",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    },
+    {
+     "name": "trapper / caught pigs",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Points at a carcass, then holds a blue gear-shaped piece up at his mouth.",
+   "problems": [
+    "The meat and fat are ordinary pink, so the line's claim that they were bright blue is contradicted by the picture.",
+    "No cut is ever made; there is no knife, no opening and no reveal across the four stills.",
+    "The blue object is a smooth, toothed lump that reads as a blue cookie or gear, not meat or fat.",
+    "He holds the blue object at his mouth, which reads as him eating it, and that is gross next to raw meat.",
+    "His big head covers about a third of the frame and hides most of the carcass.",
+    "There is no trapper and nothing for March 2025 or Salinas.",
+    "bright blue color in the meat and fat: not visible",
+    "the cut (knife): not visible",
+    "trapper / caught pigs: not visible"
+   ],
+   "fix": "Lay one pig carcass on a steel table, filling the frame width. Have Data draw a knife through the side so the knife is touching the meat in stills 2 and 3, and have the cut fall open to show vivid neon-blue fat and marbled blue meat next to normal pink skin. Keep Data's hands at table height, well away from his face. Put a small tag on the carcass reading 'Salinas, March 2025' in dark text on white.",
+   "line": "In March 2025 trapper Dan Burton cut into pigs he caught near Salinas, and the meat and fat were bright blue."
+  },
+  {
+   "shot": 3,
+   "sees": "In a bare grey room, the scientist leans on a lab table while a small blue blob appears on a white tray and spreads into a flat blue puddle.",
+   "props": [
+    {
+     "name": "pig opened up",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    },
+    {
+     "name": "stomach",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    },
+    {
+     "name": "the answer in the stomach (blue contents)",
+     "visible": true,
+     "reads_as": "blue puddle on a white board",
+     "size_reads": null
+    },
+    {
+     "name": "state lab",
+     "visible": true,
+     "reads_as": "empty grey room with a shelf",
+     "size_reads": null
+    },
+    {
+     "name": "hunters eating the pigs",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Rests a hand on the table edge and smiles while a blue blob appears on its own.",
+   "problems": [
+    "No pig is opened; there is no pig and no stomach, just a featureless blue puddle that appears from nowhere.",
+    "The blue blob is a smooth lump with no texture, so it reads as spilled paint or slime, not stomach contents.",
+    "Data only stands beside the tray while the event happens without him.",
+    "Hunters eating the pigs is not shown at all.",
+    "The table, the empty shelf and the blank walls fill most of the frame, so the stage is mostly empty room.",
+    "The blue thing on the tray is small, only about a tenth of the frame width.",
+    "pig opened up: not visible",
+    "stomach: not visible",
+    "hunters eating the pigs: not visible"
+   ],
+   "fix": "Put a pig on its back on the lab table filling the lower half of the frame. Have Data, in gloves, cut it open with a scalpel that is touching the belly in stills 1 and 2. In still 3 he lifts out a pink stomach sac, and in still 4 he slits it to spill bright blue chunky pellets onto the tray. Open the shot with a one-second insert of a hunter's plate of pork.",
+   "line": "Hunters eat these pigs. So a state lab opened one up, and the answer was sitting in its stomach."
+  },
+  {
+   "shot": 4,
+   "sees": "In a dirt field by crops, the scientist pours from a cup into a black box that tips over and spills blue pellets and a blue disc, while a brown boar walks up and sniffs nearby.",
+   "props": [
+    {
+     "name": "rat poison bait",
+     "visible": true,
+     "reads_as": "blue disc and blue beads",
+     "size_reads": null
+    },
+    {
+     "name": "bait dyed blue as a warning",
+     "visible": true,
+     "reads_as": "bright blue pellets",
+     "size_reads": null
+    },
+    {
+     "name": "farm",
+     "visible": true,
+     "reads_as": "field with low leafy crops",
+     "size_reads": null
+    },
+    {
+     "name": "wild pig gobbling it",
+     "visible": true,
+     "reads_as": "brown boar, nose down beside the spill",
+     "size_reads": null
+    },
+    {
+     "name": "rat (what the poison is for)",
+     "visible": false,
+     "reads_as": "missing",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Pours from a grey cup into a black box and tips it over, spilling the blue bait.",
+   "problems": [
+    "The pig never touches or eats the bait; it sniffs the ground beside the pile, so 'gobble it up' is not shown happening.",
+    "Nothing says rat poison: there is no rat, no skull, no warning label on the box.",
+    "The blue disc is a smooth featureless oval that reads as a blue frisbee or plate, not pellets.",
+    "The top 45% of the frame is empty sky.",
+    "The pig is missing from the first two stills.",
+    "rat (what the poison is for): not visible"
+   ],
+   "fix": "Frame lower so the field fills the frame. Put a black bait box with a large yellow skull-and-rat warning label, in high contrast and uncut by the frame edge, on the left third. Have Data pour blue pellets into it in still 1, and have a rat sniff the box and scurry off in still 2. Have the boar charge in, knock the box over with its snout (contact in a still), and in still 4 crunch the pellets with blue crumbs on its tusks.",
+   "line": "It was rat poison. Farms set out bait dyed bright blue as a warning, and wild pigs gobble it up."
+  },
+  {
+   "shot": 5,
+   "sees": "The scientist stands at a backyard grill full of burgers and lifts a blue patty on a spatula that turns pale, looks worried, and a brown animal head peeks over the grill lid.",
+   "props": [
+    {
+     "name": "poison in one of every dozen pigs",
+     "visible": false,
+     "reads_as": "nothing counts to 12",
+     "size_reads": false
+    },
+    {
+     "name": "meat that looks normal",
+     "visible": true,
+     "reads_as": "grilled burgers",
+     "size_reads": null
+    },
+    {
+     "name": "blue poisoned meat",
+     "visible": true,
+     "reads_as": "blue blob on a spatula that fades to grey",
+     "size_reads": null
+    },
+    {
+     "name": "wild pig",
+     "visible": true,
+     "reads_as": "brown bear or dog head behind the grill",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Lifts a spatula holding a blue patty and makes a worried face.",
+   "problems": [
+    "'One of every dozen' is never shown: the burgers are not in a countable row of 12 with one marked out.",
+    "The blue patty is a smooth glossy lump that reads as blue jelly, not meat.",
+    "The animal peeking behind the grill reads as a bear or groundhog, not a pig, and is only in the last still.",
+    "Data's head fills nearly half the frame and covers part of the grill.",
+    "The blue-to-normal fade is the only answer cue, and it is small and too quick to read as 'poisoned meat that looks normal'.",
+    "poison in one of every dozen pigs: not visible",
+    "poison in one of every dozen pigs: its size does not read"
+   ],
+   "fix": "Lay 12 identical pork chops in a single row of 12 on the grill, filling its width, with Data counting along them with his spatula. In still 3 a scanner beam passes over the row and one chop glows neon blue inside through a cutaway. In still 4 he holds up that normal-looking chop and the blue-glowing one side by side at chest height, with a big '1 in 12' card clipped to the grill in black text on white.",
+   "line": "The state found that poison in one of every dozen wild pigs it tested. If the meat looked normal, would you trust it?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "A blue blob or blob-like thing appears or shows up (blue cookie in his hand, blue puddle on a tray, blue disc spilled, blue patty on a spatula); the same blue lump is the reveal every time",
+   "shots": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "A brown boar walks up or peeks in late in the shot and just stands there",
+   "shots": [
+    1,
+    4,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "A tiny brown animal walks into a mostly empty field; nothing blue, nothing glowing and nothing happens."
+  },
+  {
+   "shot": 3,
+   "why": "Data leans on a table while a small blue puddle grows on a tray; there is no pig, no cutting and no surprise."
+  }
+ ],
+ "repeat_fix": "Shot 1: an X-ray scanner sweeps a live boar and its insides light up neon blue. Shot 2: a knife cuts into a carcass and the fat falls open blue. Shot 3: a stomach is lifted out and slit, spilling chunky pellets. Shot 4: the pig crunches the bait out of a skull-labelled box after a rat runs off. Shot 5: a row of 12 chops is counted and one glows blue under a scanner. Each shot then has a different blue event, the boar is used for a real action in shots 1 and 4 only, and the shapeless blue blob is gone.",
+ "one_line": "The blue the whole video is about never appears where the line says it is (not on the pig in shot 1, not in the meat in shot 2, no stomach in shot 3), so it shows up as a shapeless blue blob in shots 2 to 5. Restage every shot around a cut, a spill or a scan that shows the blue inside real pig meat.",
+ "shots_hash": "52f6d7b55dfef10c",
+ "round": 1,
+ "rev": "1",
+ "sha": "29e78f53268a981008e669f22b7383d3a10e9434"
+}
