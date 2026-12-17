@@ -1,0 +1,39 @@
+{
+ "slug": "mexicosink",
+ "lines": [
+  "Mexico City is sinking so fast, its golden angel monument needed fourteen new steps.",
+  "The ground keeps falling, far enough to bend the subway's tracks, and nothing on the surface is pushing it down.",
+  "The trouble is underneath: the whole city stands on the soft wet clay of a lake that dried up long ago.",
+  "The city pumps the water it drinks out of that clay, and the drained clay shrinks like a squeezed sponge.",
+  "NASA's new satellite just caught streets still dropping, some by a whole curb since last year. Should the city stop pumping its water?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.590625
+  ],
+  [
+   5.590625,
+   11.301124999999999
+  ],
+  [
+   11.301124999999999,
+   16.939917
+  ],
+  [
+   16.939917,
+   22.815584
+  ],
+  [
+   22.815584,
+   29.693542
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

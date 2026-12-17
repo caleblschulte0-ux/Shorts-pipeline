@@ -1,0 +1,117 @@
+{
+  "score": 44,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 1,
+    "data_demo": 2,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 0,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: hook@0.3 through seg0:end: Data stands in the same bottom-left spot, pointing a blank red card at nothing, while a subway car slides in behind him on its own. seg1:start-end: he only rests a hand on the core sample. He causes something only in seg2, where he works the pump."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All imagery is the channel's own 3D scenes: street and buckled tracks (seg0:mid), clay core (seg1:start), pump cross-section (seg2:mid). There are no stock photos or AI images."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "hook@0.3 through seg0:end: Data stands in the same bottom-left spot, pointing a blank red card at nothing, while a subway car slides in behind him on its own. seg1:start-end: he only rests a hand on the core sample. He causes something only in seg2, where he works the pump."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. Every frame is an illustrated scene."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. Something moves in every segment: the subway car arrives (seg0:start to seg0:mid) and the water pocket shrinks (seg2:start to seg2:end)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "There are no black voids. The lower half of hook@0.3 to seg0:end is plain grey asphalt, but it is lit ground, not dead space."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are white with a dark outline and readable. In payoff@-1.8 'CITY STOP PUMPING' crosses Data's head, but it can still be read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 91
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.171,
+    "effective_fps": 19.9,
+    "max_dup_run": 18,
+    "measured": true,
+    "frozen_ratio": 0.018,
+    "frozen_fps": 23.6,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.12,
+    "max_dup_at_s": 22.83,
+    "duration_s": 30.46
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "hook",
+    "index": 0,
+    "failure_class": "hook_mismatch",
+    "visible_evidence": "hook@0.3 to hook@2.2: the narration names the golden angel monument and its fourteen new steps, but the picture is a generic street with a kinked rail and Data pointing a blank red card. Nothing on screen is sinking or ties to the hook line.",
+    "root_cause": "The opening shot uses a generic street-and-track set instead of drawing the subject the hook names. The angel column with steps added below its old base, which is the shocking evidence, never appears.",
+    "repair_goal": "Open on the golden angel column at its finished state, with the new steps visibly stacked below the original base and the street sunk away from it. Show the gap at frame one, and have Data laying the last step or climbing down them so the steps measure the sinking."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "machine",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A subway car tilting on buckled track is a real invented form for the subject, but nothing shows the ground falling or how far it fell. Data points beside the scene with a blank card."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A clay core sample with a fish skeleton hints at the old lakebed. It is a static prop, and nothing shows the city resting on soft clay."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A cross-section where Data pumps and the water pocket under the slab shrinks while the ground drops. The subject's own physics carries the claim, and Data causes it."
+    }
+  ],
+  "one_line": "The pump cross-section in seg2 is strong, but the hook never shows the angel monument it promises, Data is a pointing prop for the first 12 seconds, and the closing shows no streets dropping.",
+  "problems": [
+    "The hook says golden angel monument and fourteen steps, but neither appears in hook@0.3 to hook@2.2.",
+    "From hook to seg0:end Data holds the same pose with a meaningless red card. He is decoration, not the cause of anything.",
+    "seg0 never shows the ground falling. The subway car just slides in on already-kinked track.",
+    "seg1: Data leans on a static core sample, and the city on clay is never shown.",
+    "payoff@-1.8 and payoff@-0.4: a rooftop with a satellite and Data idle. No street drops by a curb, so the payoff doesn't land.",
+    "No number gets a yardstick on screen, so the amount of sinking is never demonstrated."
+  ],
+  "fixes": [
+    "Redraw the hook as the angel column with new steps added below its old base, finished state from frame one.",
+    "seg0: show the street dropping relative to a fixed reference such as a curb or the rails, with Data doing work tied to it, for example jacking up a bent rail. Remove the red card.",
+    "seg1: show a cutaway of buildings standing on wet clay, with Data probing or stepping into it so it gives.",
+    "Closing: show the satellite pinging a street that visibly drops one curb-height, with a then_mark ghost of last year's level.",
+    "Keep the seg2 pump-and-shrink scene. It is the template for the rest."
+  ],
+  "run": "49924491389",
+  "best_take": {
+    "run": "49924491389",
+    "verdict": "block",
+    "score": 44
+  }
+}

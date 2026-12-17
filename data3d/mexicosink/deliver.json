@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "44 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Redraw the hook as the angel column with new steps added below its old base, finished state from frame one.",
+    "seg0: show the street dropping relative to a fixed reference such as a curb or the rails, with Data doing work tied to it, for example jacking up a bent rail. Remove the red card.",
+    "seg1: show a cutaway of buildings standing on wet clay, with Data probing or stepping into it so it gives.",
+    "Closing: show the satellite pinging a street that visibly drops one curb-height, with a then_mark ghost of last year's level.",
+    "Keep the seg2 pump-and-shrink scene. It is the template for the rest."
+  ],
+  "best_take": {
+    "run": "49924491389",
+    "verdict": "block",
+    "score": 44
+  }
+}
