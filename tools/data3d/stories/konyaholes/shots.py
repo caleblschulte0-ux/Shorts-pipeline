@@ -277,7 +277,7 @@ def shot3():
         s.move(w, [(0.0, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t + 0.05, Vector((p.x, p.y, 0.06)), (0, 0, yw)), (t + 0.08, Vector((p.x, p.y, 0.0)), (0, 0, yw)), (1.0, Vector((p.x, p.y, 0.0)), (0, 0, yw))], by="machine", ease=False)
         wells.append(w)
     caused(s, wells)
-    s.press(btn, [0.2], side="R", back=1.1)
+    s.press(btn, [0.2, 0.985], side="R", back=1.1)
     s.act([(0.03, "look", btn, 0.6), (0.05, "face", "determined"), (0.3, "look", rig, 0.7), (0.32, "face", "happy", 0.6), (0.46, "look", wells[1], 0.8), (0.5, "face", "surprised", 0.8),
            (0.7, "look", wells[4], 0.7), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
     nm = ["dry field", "corn plant", "drill rig", "pump control post", "pump start button", "pump gush", "ditch water", "well head", "dust", "konya hills"]
