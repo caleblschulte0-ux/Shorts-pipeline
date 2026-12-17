@@ -1,24 +1,170 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "format": "sports_moment",
- "want": 2,
- "dry_run": true,
+ "want": 3,
+ "dry_run": false,
  "slots": [
   {
+   "sub": "nfl",
+   "who": "Travis Hunter",
+   "why": "Live interview right after the DK Metcalf confrontation, with the tension still on his face.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3403,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "Metcalf and Travis Hunter go face to face after the game.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6305,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
    "sub": "nba",
-   "who": "LeBron James",
-   "why": "LeBron says the Magic look like champions against his team but not in the games he watches.",
-   "post_title": "LeBron James On The Orlando Magic: \"What's their record? Vs us they look like they can win a NBA Championship. I watch their other games and they don't look like they can win a playoff series.\"",
-   "upvotes": 3864,
-   "url": "https://streamable.com/3rj0ez",
-   "topic": "https://www.reddit.com/r/nba/comments/1yl7gux/lebron_james_on_the_orlando_magic_whats_their",
-   "title": "LeBron James Says Orlando Magic Don't Look Like Playoff Series Winners",
-   "hook": "LeBron on the Magic: not a playoff team \ud83d\udc40",
+   "who": "De'Aaron Fox",
+   "why": "Fox jokes that Stephon Castle talked him into winning the Cup to pay for his watch and truck.",
+   "post_title": "[Highlight] De\u2019Aaron Fox on his motivation to win the NBA cup: I bought a watch, and then I got a truck, and then Stephon Castle told me that if we win, it\u2019s basically like it was free. That\u2019s Stephon",
+   "upvotes": 4911,
+   "url": "https://streamable.com/l6k7x4",
+   "topic": "https://www.reddit.com/r/nba/comments/1yhs9ed/highlight_deaaron_fox_on_his_motivation_to_win",
+   "title": "De'Aaron Fox Explains Stephon Castle Math For His Watch And Truck",
+   "hook": "Fox's NBA Cup math makes the truck free \ud83d\ude02",
    "ledger": {
     "moves": [
      "push@0",
-     "zoom@7.96",
-     "whoa@13.08"
+     "whoa@8.88",
+     "zoom@13.36"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "wide",
+     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
+     "shots": [],
+     "subtitle_spans": [
+      0.49,
+      0.448,
+      0.703,
+      0.703,
+      0.448
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "De'Aaron Fox@5.88"
+    ],
+    "cut_in_s": 2.4,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 87
+   },
+   "video_url": "https://youtube.com/shorts/DxHBKyOiSxE",
+   "ok": true,
+   "publish_at": "2026-12-17T14:00:00Z",
+   "seconds": 553,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261217-de-aaron-fox-explains-stephon-castle-math-for-hi-f801e690",
+    "tiktok": "queued for 2026-12-17T14:00:00Z"
+   }
+  },
+  {
+   "sub": "nfl",
+   "who": "Chris Simms",
+   "why": "Simms tells Mike Florio to shut up mid-conversation.",
+   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
+   "upvotes": 665,
+   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
+   "title": "Chris Simms Tells Mike Florio To Shut Up Over Clock Talk",
+   "hook": "Simms tells Florio to shut up \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@18.39"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.238,
+      0.238,
+      0.292,
+      0.289,
+      0.289
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.321
+      ],
+      [
+       0.5,
+       0.836
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "NFL fourth quarter game clock@6.87",
+     "Mike Florio@14.37"
+    ],
+    "cut_in_s": 7.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 79,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "Bryce Young",
+   "why": "Young admits he sometimes watches Chuba Hubbard run during plays, and asks us not to tell his QB coach.",
+   "post_title": "[Highlight] Bryce Young speaks glowingly about taking opportunities to watch Chuba Hubbard run the ball during plays: \"You know, honestly, I do sometimes. Don't tell my QB coach about that.\"",
+   "upvotes": 787,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about",
+   "title": "Bryce Young Admits He Watches Chuba Hubbard Run, Don't Tell His QB Coach",
+   "hook": "Bryce Young's QB coach can't find out \ud83d\ude02",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@9.84",
+     "zoom@12.24"
     ],
     "mood": null,
     "shot_plan": {
@@ -28,12 +174,12 @@
       {
        "mode": "camera",
        "t0": 0.0,
-       "t1": 16.47,
-       "reason": "the framer: LeBron's whole face and head sit in columns 2-5, with his raised hand below. The crop leaves out the empty wood wall on the right and the dark locker area on the left. \u2014 moved or widened so no face is cut by the frame edge",
+       "t1": 25.07,
+       "reason": "the framer: Bryce Young speaking at the podium: his face is in columns 4-5, his shoulders and torso span columns 3-6.",
        "crop": [
-        522,
-        698,
-        50,
+        810,
+        1080,
+        554,
         0
        ]
       }
@@ -50,9 +196,9 @@
     },
     "outro": null,
     "cut_in": [
-     "Orlando Magic@2.72"
+     "Chuba Hubbard@5.4"
     ],
-    "cut_in_s": 3.0,
+    "cut_in_s": 3.84,
     "shown": [],
     "music": [],
     "own_captions": false,
@@ -61,7 +207,11 @@
    },
    "repairs": [
     {
-     "score": 75,
+     "score": 79,
+     "reason": ""
+    },
+    {
+     "score": 70,
      "reason": ""
     },
     {
@@ -69,254 +219,32 @@
      "reason": ""
     }
    ],
-   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
-  },
-  {
-   "sub": "nfl",
-   "who": "DK Metcalf",
-   "why": "DK Metcalf and Travis Hunter talk after the game that followed their on-field confrontation.",
-   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
-   "upvotes": 6305,
-   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
-   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
-  },
-  {
-   "sub": "nfl",
-   "who": "Travis Hunter",
-   "why": "Hunter answers Laura Rutledge's questions on camera right after the DK Metcalf confrontation.",
-   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
-   "upvotes": 3403,
-   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
-   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
-  },
-  {
-   "sub": "nba",
-   "who": "Nikola Jokic",
-   "why": "Ja Morant and Jokic get tangled up late in the game and have to be pulled apart.",
-   "post_title": "[Highlight] Ja Morant and Nikola Jokic get tangled late into the game and have to get separated",
-   "upvotes": 2128,
-   "url": "https://streamable.com/fs6a8h",
-   "topic": "https://www.reddit.com/r/nba/comments/1ym32ck/highlight_ja_morant_and_nikola_jokic_get_tangled",
-   "title": "Nikola Jokic And Ja Morant Get Tangled Up In A Late Scrum",
-   "hook": "Jokic and Ja finally boil over \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "zoom@5.46"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "2 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 3.28,
-       "reason": "the framer: Defender and player under the basket in the key (columns 2-4), where the play and the contact happen",
-       "crop": [
-        404,
-        720,
-        246,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 3.28,
-       "t1": 19.78,
-       "reason": "the framer: Johnson 23, Cissoko 91, Jokic (white jersey) and Camara 33 in the middle of the scrum, the confrontation itself",
-       "crop": [
-        540,
-        720,
-        498,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.281,
-      0.036,
-      0.034,
-      0.034,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": null
-   },
-   "repairs": [
-    {
-     "score": 70,
-     "reason": "showrunner BLOCK: A real scrum with Jokic in the middle, but the hook is ordinary wide play where nobody can be identified, and the clip ends on a close-up of the back of someone's head."
-    },
-    {
-     "score": 79,
-     "reason": ""
-    },
-    {
-     "score": 79,
-     "reason": ""
-    }
-   ],
-   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
-  },
-  {
-   "sub": "nba",
-   "who": "Nikola Jokic",
-   "why": "Jokic strolls through a metal detector without ever handing over his phone.",
-   "post_title": "[Highlight] Nikola Jokic's smooth way of walking through the metal detector without needing to hand over his phone",
-   "upvotes": 4982,
-   "url": "https://streamable.com/k6s1d3",
-   "topic": "https://www.reddit.com/r/nba/comments/1ymir81/highlight_nikola_jokics_smooth_way_of_walking",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nfl",
-   "who": "Eli Manning",
-   "why": "Eli and Peyton crack ball jokes while breaking down play calls on the Manningcast.",
-   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
-   "upvotes": 2803,
-   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
-   "title": "Eli Manning Explains Hilarious Snap Count Code Words To Peyton On The Manningcast",
-   "hook": "Eli's call sheet had a very rude snap count \ud83d\ude02",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "zoom@4.09",
-     "whoa@29.05"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 32.7,
-       "reason": "the framer: Eli is talking in the small box at the far left (cols 0-1). The presenter in the tan jacket stands at cols 2-4, and the call sheet with the snap-count text fills cols 4-9. That is too wide for a tall  (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        720,
-        720,
-        24,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.476,
-      0.554,
-      0.183,
-      0.344,
-      0.182
-     ],
-     "n_subjects": 2,
-     "face_bands": []
-    },
-    "outro": null,
-    "cut_in": [
-     "Peyton Manning@8.53",
-     "Manningcast@19.23"
-    ],
-    "cut_in_s": 8.5,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
    "showrunner": {
     "blocked": false,
     "reason": "",
     "score": 83
    },
+   "video_url": "https://youtube.com/shorts/yJ6hShkCE3M",
    "ok": true,
-   "video_url": "(dry-run)",
-   "file": "06_eli-manning.mp4"
-  },
-  {
-   "sub": "soccer",
-   "who": "Erling Haaland",
-   "why": "Haaland, dressed as Santa, asks a kid who he supports and the kid wants Haaland to come to his club.",
-   "post_title": "Erling Haaland (dressed up as Santa to surprise young fans at Christmas) asks this kid who he supports: Kid: Manchester United Haaland: They\u2019re struggling a bit aren\u2019t they Kid: I want Haaland to come",
-   "upvotes": 1,
-   "url": "https://www.reddit.com/r/soccer/comments/1ymmkhb/erling_haaland_dressed_up_as_santa_to_surprise/",
-   "topic": "https://www.reddit.com/r/soccer/comments/1ymmkhb/erling_haaland_dressed_up_as_santa_to_surprise",
-   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+   "publish_at": "2026-12-17T19:00:00Z",
+   "seconds": 838,
+   "crossposts": {
+    "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-trending-20261217-bryce-young-admits-he-watches-chuba-hubbard-run--5eafa411",
+    "tiktok": "queued for 2026-12-17T19:00:00Z"
+   }
   },
   {
    "sub": "nba",
-   "who": "Orlando Magic",
-   "why": "The Magic's dragon mascot climbs a ladder, backflips onto a box with the 76ers logo and daps up the announcer.",
-   "post_title": "The Orlando Magic mascot, Stuff the Magic Dragon, climbs a ladder and does a backflip onto an empty box featuring the Philadelphia 76ers' logo, crushing it before dapping up the NBC announcer.",
-   "upvotes": 2450,
-   "url": "https://streamable.com/n65gef",
-   "topic": "https://www.reddit.com/r/nba/comments/1yl38wl/the_orlando_magic_mascot_stuff_the_magic_dragon",
-   "title": "Orlando Magic Mascot Stuff The Magic Dragon Backflips Off A Ladder Onto A 76ers Box",
-   "hook": "Magic mascot climbs a ladder for a backflip \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "whoa@34.0",
-     "zoom@38.5"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
-     "shots": [
-      {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "crop": [
-      540,
-      720,
-      366,
-      0
-     ]
-    },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": false,
-    "take": null
-   },
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 83
-   },
-   "ok": true,
-   "video_url": "(dry-run)",
-   "file": "08_orlando-magic.mp4"
+   "who": "Baylor Scheierman",
+   "why": "He jokes about his defense and being a white male in the NBA.",
+   "post_title": "Baylor Scheierman jokes about his defense last night: \u201cObviously being a white male in the NBA they\u2019re going to come at me.\u201d",
+   "upvotes": 3112,
+   "url": "https://streamable.com/mef0vu",
+   "topic": "https://www.reddit.com/r/nba/comments/1yj3aij/baylor_scheierman_jokes_about_his_defense_last"
   }
  ],
- "already_today": 3,
- "pool": 236,
- "already_posted": 4,
- "refused_before": 22,
- "shipped": 2
+ "already_today": 0,
+ "pool": 240,
+ "already_posted": 8,
+ "refused_before": 26
 }
