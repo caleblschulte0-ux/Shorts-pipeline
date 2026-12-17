@@ -6,36 +6,144 @@
  "slots": [
   {
    "sub": "nba",
-   "who": "Nikola Jokic",
-   "why": "Jokic swings a foot at Ja Morant's groin and the two soon get tangled and ejected.",
-   "post_title": "Nikola Jokic swings his foot backwards at Ja Morant's groin",
-   "upvotes": 9877,
-   "url": "https://streamable.com/eexmjx",
-   "topic": "https://www.reddit.com/r/nba/comments/1ym3ckh/nikola_jokic_swings_his_foot_backwards_at_ja",
-   "title": "Nikola Jokic Swings His Foot At Ja Morant's Groin As Scuffle Erupts",
-   "hook": "Jokic's foot catches Morant \ud83d\ude33",
+   "who": "LeBron James",
+   "why": "LeBron says the Magic look like champions against his team but not in the games he watches.",
+   "post_title": "LeBron James On The Orlando Magic: \"What's their record? Vs us they look like they can win a NBA Championship. I watch their other games and they don't look like they can win a playoff series.\"",
+   "upvotes": 3864,
+   "url": "https://streamable.com/3rj0ez",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl7gux/lebron_james_on_the_orlando_magic_whats_their",
+   "title": "LeBron James Says Orlando Magic Don't Look Like Playoff Series Winners",
+   "hook": "LeBron on the Magic: not a playoff team \ud83d\udc40",
    "ledger": {
     "moves": [
-     "whoa@9.01",
-     "line2@9.05"
+     "push@0",
+     "zoom@7.96",
+     "whoa@13.08"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "action",
-     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
      "shots": [
       {
-       "mode": "action",
-       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 16.47,
+       "reason": "the framer: LeBron's whole face and head sit in columns 2-5, with his raised hand below. The crop leaves out the empty wood wall on the right and the dark locker area on the left. \u2014 moved or widened so no face is cut by the frame edge",
+       "crop": [
+        522,
+        698,
+        50,
+        0
+       ]
       }
      ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Orlando Magic@2.72"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 75,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 75, the bar is 80"
+  },
+  {
+   "sub": "nfl",
+   "who": "DK Metcalf",
+   "why": "DK Metcalf and Travis Hunter talk after the game that followed their on-field confrontation.",
+   "post_title": "[Highlight] DK Metcalf and Travis Hunter post game",
+   "upvotes": 6305,
+   "url": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yljbkl/highlight_dk_metcalf_and_travis_hunter_post_game",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nfl",
+   "who": "Travis Hunter",
+   "why": "Hunter answers Laura Rutledge's questions on camera right after the DK Metcalf confrontation.",
+   "post_title": "[Highlight] Laura Rutledge Interviews Travis Hunter After DK Metcalf Confrontation (via @ESPNNFL)",
+   "upvotes": 3403,
+   "url": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ylk7yg/highlight_laura_rutledge_interviews_travis_hunter",
+   "skipped": "same story (brain): repeats \"DK Metcalf Is Ejected After The Refs Rule He Went For Cooper DeJean's Eye\" (2026-11-26, https://youtube.com/shorts/u5FUsWokb_c)"
+  },
+  {
+   "sub": "nba",
+   "who": "Nikola Jokic",
+   "why": "Ja Morant and Jokic get tangled up late in the game and have to be pulled apart.",
+   "post_title": "[Highlight] Ja Morant and Nikola Jokic get tangled late into the game and have to get separated",
+   "upvotes": 2128,
+   "url": "https://streamable.com/fs6a8h",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym32ck/highlight_ja_morant_and_nikola_jokic_get_tangled",
+   "title": "Nikola Jokic And Ja Morant Get Tangled Up In A Late Scrum",
+   "hook": "Jokic and Ja finally boil over \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "zoom@5.46"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "2 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 3.28,
+       "reason": "the framer: Defender and player under the basket in the key (columns 2-4), where the play and the contact happen",
+       "crop": [
+        404,
+        720,
+        246,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 3.28,
+       "t1": 19.78,
+       "reason": "the framer: Johnson 23, Cissoko 91, Jokic (white jersey) and Camara 33 in the middle of the scrum, the confrontation itself",
+       "crop": [
+        540,
+        720,
+        498,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.281,
+      0.036,
+      0.034,
+      0.034,
+      0.0
+     ],
      "n_subjects": 0,
-     "crop": [
-      540,
-      720,
-      90,
-      0
-     ]
+     "face_bands": []
     },
     "outro": null,
     "cut_in": [],
@@ -48,163 +156,144 @@
    },
    "repairs": [
     {
-     "score": 66,
-     "reason": "showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads.",
-    "score": 66
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Jokic's foot catching Morant, but no sampled frame clearly shows the kick, and the cut ends on a crop of the backs of heads."
-  },
-  {
-   "sub": "nba",
-   "who": "Max Kellerman",
-   "why": "Kellerman candidly explains what Stephen A. Smith said that ended their First Take partnership.",
-   "post_title": "[Get to the Point] Max Kellerman on leaving First Take: \u201c[Stephen A Smith] said something that led me to believe that the kind of partner he needed was a partner who would give a certain perspective t",
-   "upvotes": 3144,
-   "url": "https://streamable.com/pmtj8g",
-   "topic": "https://www.reddit.com/r/nba/comments/1yid3dn/get_to_the_point_max_kellerman_on_leaving_first",
-   "skipped": "author: no setup or no payoff in the clip"
-  },
-  {
-   "sub": "nba",
-   "who": "Paul George",
-   "why": "Paul George admits Wemby is living rent free in his head and he doesn't know how to attack him.",
-   "post_title": "[Highlight] Paul George: Wemby's living rent free in my head right now. I really need to figure out how to attack him",
-   "upvotes": 1279,
-   "url": "https://streamable.com/sn5doy",
-   "topic": "https://www.reddit.com/r/nba/comments/1yhtvcd/highlight_paul_george_wembys_living_rent_free_in",
-   "title": "Paul George Says Wembanyama Is Living Rent Free In His Head",
-   "hook": "Paul George can't stop thinking about Wemby \ud83d\ude33",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@4.78",
-     "zoom@19.2"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
-     "shots": [],
-     "subtitle_spans": [
-      0.894,
-      0.821,
-      0.822,
-      0.822,
-      0.817
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Paul George vs Spurs@10.18",
-     "Paul George@24.08"
-    ],
-    "cut_in_s": 5.5,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "repairs": [
-    {
      "score": 70,
-     "reason": "showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone."
+     "reason": "showrunner BLOCK: A real scrum with Jokic in the middle, but the hook is ordinary wide play where nobody can be identified, and the clip ends on a close-up of the back of someone's head."
     },
     {
-     "score": 66,
-     "reason": "showrunner BLOCK: Real, correctly attributed interview with a quote worth sharing, but it opens on a small static TV split-screen with the host's intro, and the 'rent free' moment is buried with no punch-in or reaction beat to make it land."
-    }
-   ],
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone.",
-    "score": 70
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: It's a real moment with the right people, but it's a letterboxed TV split-screen with a slow opening, so the 'rent free' quote has little punch on a phone."
-  },
-  {
-   "sub": "nba",
-   "who": "De'Aaron Fox",
-   "why": "Fox jokes that a watch and a truck were basically free once Stephon Castle told him a win would cover them.",
-   "post_title": "[Highlight] De\u2019Aaron Fox on his motivation to win the NBA cup: I bought a watch, and then I got a truck, and then Stephon Castle told me that if we win, it\u2019s basically like it was free. That\u2019s Stephon",
-   "upvotes": 4911,
-   "url": "https://streamable.com/l6k7x4",
-   "topic": "https://www.reddit.com/r/nba/comments/1yhs9ed/highlight_deaaron_fox_on_his_motivation_to_win",
-   "title": "De'Aaron Fox Calls It Stephon Castle Math After Buying A Watch And A Truck",
-   "hook": "Fox bought a watch, then a truck \ud83d\ude02",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "zoom@5.94",
-     "whoa@8.88",
-     "line2@4.7"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "wide",
-     "reason": "the footage has its own subtitles across the frame \u2014 shown whole, not cropped",
-     "shots": [],
-     "subtitle_spans": [
-      0.458,
-      0.511,
-      0.766,
-      0.703,
-      0.766
-     ]
+     "score": 79,
+     "reason": ""
     },
-    "outro": null,
-    "cut_in": [],
-    "cut_in_s": 0,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "repairs": [
     {
      "score": 79,
      "reason": ""
     }
    ],
-   "skipped": "too short: the cut runs 14.4s (< 15s)"
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
   },
   {
    "sub": "nba",
-   "who": "David Locke",
-   "why": "The Jazz radio call of the game-winner plays beside a clearly devastated Lakers fan in the background.",
-   "post_title": "The Utah Jazz radio announcer David Locke, reacting to the game-winner by Keyonte George against the Lakers last night. A Lakers fan in the background, wearing black clothes, is utterly upset",
-   "upvotes": 1603,
-   "url": "https://streamable.com/42slko",
-   "topic": "https://www.reddit.com/r/nba/comments/1yil73n/the_utah_jazz_radio_announcer_david_locke",
+   "who": "Nikola Jokic",
+   "why": "Jokic strolls through a metal detector without ever handing over his phone.",
+   "post_title": "[Highlight] Nikola Jokic's smooth way of walking through the metal detector without needing to hand over his phone",
+   "upvotes": 4982,
+   "url": "https://streamable.com/k6s1d3",
+   "topic": "https://www.reddit.com/r/nba/comments/1ymir81/highlight_nikola_jokics_smooth_way_of_walking",
    "skipped": "author: no setup or no payoff in the clip"
   },
   {
-   "sub": "nba",
-   "who": "VJ Edgecombe",
-   "why": "A rookie tackles Jaylen Brown in practice and everyone reacts.",
-   "post_title": "VJ Edgecombe tackles Jaylen Brown in practise",
-   "upvotes": 1327,
-   "url": "https://streamable.com/pgaeor",
-   "topic": "https://www.reddit.com/r/nba/comments/1yhpvr4/vj_edgecombe_tackles_jaylen_brown_in_practise",
-   "title": "VJ Edgecombe Tackles Jaylen Brown In Practice And Keeps Apologizing",
-   "hook": "VJ Edgecombe tackles Jaylen Brown \ud83d\ude33",
+   "sub": "nfl",
+   "who": "Eli Manning",
+   "why": "Eli and Peyton crack ball jokes while breaking down play calls on the Manningcast.",
+   "post_title": "[Highlight] Eli and Peyton make dick and ball jokes while breaking down play calls on the Manningcast: \"Does it rhyme with rock?\"",
+   "upvotes": 2803,
+   "url": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1yl55ao/highlight_eli_and_peyton_make_dick_and_ball_jokes",
+   "title": "Eli Manning Explains Hilarious Snap Count Code Words To Peyton On The Manningcast",
+   "hook": "Eli's call sheet had a very rude snap count \ud83d\ude02",
    "ledger": {
     "moves": [
-     "whoa@7.97",
-     "zoom@16.35"
+     "push@0",
+     "zoom@4.09",
+     "whoa@29.05"
     ],
     "mood": null,
     "shot_plan": {
-     "layout": "wide",
-     "reason": "no persistent subject \u2014 show the whole frame",
-     "shots": [],
-     "n_subjects": 0
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 32.7,
+       "reason": "the framer: Eli is talking in the small box at the far left (cols 0-1). The presenter in the tan jacket stands at cols 2-4, and the call sheet with the snap-count text fills cols 4-9. That is too wide for a tall  (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        720,
+        720,
+        24,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.476,
+      0.554,
+      0.183,
+      0.344,
+      0.182
+     ],
+     "n_subjects": 2,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Peyton Manning@8.53",
+     "Manningcast@19.23"
+    ],
+    "cut_in_s": 8.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "showrunner": {
+    "blocked": false,
+    "reason": "",
+    "score": 83
+   },
+   "ok": true,
+   "video_url": "(dry-run)",
+   "file": "06_eli-manning.mp4"
+  },
+  {
+   "sub": "soccer",
+   "who": "Erling Haaland",
+   "why": "Haaland, dressed as Santa, asks a kid who he supports and the kid wants Haaland to come to his club.",
+   "post_title": "Erling Haaland (dressed up as Santa to surprise young fans at Christmas) asks this kid who he supports: Kid: Manchester United Haaland: They\u2019re struggling a bit aren\u2019t they Kid: I want Haaland to come",
+   "upvotes": 1,
+   "url": "https://www.reddit.com/r/soccer/comments/1ymmkhb/erling_haaland_dressed_up_as_santa_to_surprise/",
+   "topic": "https://www.reddit.com/r/soccer/comments/1ymmkhb/erling_haaland_dressed_up_as_santa_to_surprise",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "nba",
+   "who": "Orlando Magic",
+   "why": "The Magic's dragon mascot climbs a ladder, backflips onto a box with the 76ers logo and daps up the announcer.",
+   "post_title": "The Orlando Magic mascot, Stuff the Magic Dragon, climbs a ladder and does a backflip onto an empty box featuring the Philadelphia 76ers' logo, crushing it before dapping up the NBC announcer.",
+   "upvotes": 2450,
+   "url": "https://streamable.com/n65gef",
+   "topic": "https://www.reddit.com/r/nba/comments/1yl38wl/the_orlando_magic_mascot_stuff_the_magic_dragon",
+   "title": "Orlando Magic Mascot Stuff The Magic Dragon Backflips Off A Ladder Onto A 76ers Box",
+   "hook": "Magic mascot climbs a ladder for a backflip \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "whoa@34.0",
+     "zoom@38.5"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      540,
+      720,
+      366,
+      0
+     ]
     },
     "outro": null,
     "cut_in": [],
@@ -222,172 +311,12 @@
    },
    "ok": true,
    "video_url": "(dry-run)",
-   "file": "06_vj-edgecombe.mp4"
-  },
-  {
-   "sub": "nba",
-   "who": "Iman Shumpert",
-   "why": "Shumpert says Jalen Brunson's dad taught players to pierce Spurs players' skin through their jerseys.",
-   "post_title": "Iman Shumpert says Jalen Brunson's dad was teaching his son and their players to grab and pierce Spurs players' skin through their jerseys as defense.",
-   "upvotes": 783,
-   "url": "https://streamable.com/j9osmz",
-   "topic": "https://www.reddit.com/r/nba/comments/1yhqy08/iman_shumpert_says_jalen_brunsons_dad_was",
-   "title": "Iman Shumpert Says Jalen Brunson's Dad Taught Them To Pierce Skin Through Jerseys",
-   "hook": "Shumpert says Brunson's dad taught this \ud83d\udc40",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@7.32",
-     "zoom@12.88"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "3 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 5.53,
-       "reason": "the framer: Shaq (glasses, black shirt), the speaker, with his whole face in columns 6-8. The host's face at column 1-2 is too far away to fit in the same crop.",
-       "crop": [
-        332,
-        590,
-        622,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 5.53,
-       "t1": 14.32,
-       "reason": "the framer: Iman Shumpert in a white tee, talking, with his face at columns 5-6 and his gesturing hands at column 6.",
-       "crop": [
-        332,
-        590,
-        412,
-        0
-       ]
-      },
-      {
-       "mode": "camera",
-       "t0": 14.32,
-       "t1": 19.93,
-       "reason": "the framer: Wide shot of all three people: the host at columns 1-2, Shaq at 4-5 and Shumpert at 8-9. They are too far apart for a tall crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
-       "crop": [
-        640,
-        590,
-        410,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ],
-     "n_subjects": 0,
-     "face_bands": [
-      [
-       0.0,
-       0.529
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Jalen Brunson@2.9"
-    ],
-    "cut_in_s": 3.82,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "showrunner": {
-    "blocked": true,
-    "reason": "showrunner BLOCK: The line promises Shumpert's wild claim, but the opening is the host's lead-in, the grab is never shown, and the last 9s is a tiny letterboxed wide shot.",
-    "score": 57
-   },
-   "skipped": "showrunner_block: showrunner BLOCK: The line promises Shumpert's wild claim, but the opening is the host's lead-in, the grab is never shown, and the last 9s is a tiny letterboxed wide shot."
-  },
-  {
-   "sub": "nfl",
-   "who": "Bryce Young",
-   "why": "Young admits he sometimes watches Chuba Hubbard run mid-play and tells the room not to tell his QB coach.",
-   "post_title": "[Highlight] Bryce Young speaks glowingly about taking opportunities to watch Chuba Hubbard run the ball during plays: \"You know, honestly, I do sometimes. Don't tell my QB coach about that.\"",
-   "upvotes": 787,
-   "url": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about/",
-   "topic": "https://www.reddit.com/r/nfl/comments/1ylx2ey/highlight_bryce_young_speaks_glowingly_about",
-   "title": "Bryce Young Admits He Watches Chuba Hubbard Run Instead Of Handing Off",
-   "hook": "Bryce Young's secret about Chuba \ud83d\udc40",
-   "ledger": {
-    "moves": [
-     "push@0",
-     "whoa@8.51",
-     "zoom@22.61"
-    ],
-    "mood": null,
-    "shot_plan": {
-     "layout": "cameras",
-     "reason": "1 camera shot(s), each framed by a look at it",
-     "shots": [
-      {
-       "mode": "camera",
-       "t0": 0.0,
-       "t1": 26.77,
-       "reason": "the framer: Bryce Young at the podium: his face spans columns 4-5, and the shoulders and mics sit around them. \u2014 moved or widened so no face is cut by the frame edge",
-       "crop": [
-        608,
-        1080,
-        644,
-        0
-       ]
-      }
-     ],
-     "subtitle_spans": [
-      0.0,
-      0.0,
-      0.0,
-      0.082,
-      0.0
-     ],
-     "n_subjects": 1,
-     "face_bands": [
-      [
-       0.054,
-       0.561
-      ]
-     ]
-    },
-    "outro": null,
-    "cut_in": [
-     "Chuba Hubbard@5.75"
-    ],
-    "cut_in_s": 2.16,
-    "shown": [],
-    "music": [],
-    "own_captions": false,
-    "talking": true,
-    "take": null
-   },
-   "showrunner": {
-    "blocked": false,
-    "reason": "",
-    "score": 87
-   },
-   "ok": true,
-   "video_url": "(dry-run)",
-   "file": "08_bryce-young.mp4"
+   "file": "08_orlando-magic.mp4"
   }
  ],
  "already_today": 3,
- "pool": 239,
- "already_posted": 7,
- "refused_before": 16,
+ "pool": 236,
+ "already_posted": 4,
+ "refused_before": 22,
  "shipped": 2
 }
