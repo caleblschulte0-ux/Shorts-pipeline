@@ -142,7 +142,21 @@ def bob(s, o, p, yaw, roll_deg=0.0, n=13, amp=0.03, sway=5.0, ph=0.0):
     s.move(o, keys, by="water", ease=False)
 
 
-def pink(o, hexc="#D9788C", k=0.85):
+def boil(s, c, n=16, spread=0.8, r=0.05, seed=3, z=-0.02, name="boil bubble"):
+    """the water BOILS: pale bubbles swell and burst on the surface, one after another, the whole shot"""
+    rnd = random.Random(seed); m = _mat("boil bubble pale", "#E9DCC6", rough=0.08); out = []
+    for k in range(n):
+        a = rnd.uniform(0, 6.283); d = spread * math.sqrt(rnd.random()); rr = r * rnd.uniform(0.6, 1.5)
+        o = K.sph(name, (c[0] + d * math.cos(a), c[1] + d * math.sin(a), z), rr, m, seg=16, ring=8)
+        t = rnd.uniform(0.0, 0.3); keys = []
+        while t < 1.0:
+            keys += [(t, (0.05, 0.05, 0.05)), (min(1.0, t + 0.09), (1, 1, 0.7)), (min(1.0, t + 0.11), (0.05, 0.05, 0.05))]; t += rnd.uniform(0.16, 0.3)
+        _keyscale(s, o, keys); out.append(o)
+    caused(s, out)
+    return out
+
+
+def pink(o, hexc="#C77F8D", k=0.5):
     """the Amazon river dolphin is pink: its scanned skin, tinted"""
     seen = set()
     for x in [o] + list(o.children_recursive):
@@ -188,31 +202,38 @@ def shot1():
     the dolphin, steam pouring off it, reads it in alarm, looks down at the dolphin, then at us."""
     s = D.Shot(globals(), "tefe_shore_thermometer_dolphins")
     s.sky("dawn", sun_az=-40, strength=1.1)
-    s.hero(u=0.28, height=0.3, face_v=0.5, cam_h=0.55, yaw=18)
+    s.hero(u=0.28, height=0.3, face_v=0.52, cam_h=0.5, yaw=18)
     rt, fh, yc = basis(s)
     lake = shore(s, lake_y=-7.0, zfn=spit(), seed=11)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     a0 = s.at(0.76, D0 - 0.4); a1 = s.at(0.62, D0 + 2.6)
     d0 = dolphin(s, "pink dolphin 0", (a0.x, a0.y, -0.2), height=0.6)
-    bob(s, d0, (a0.x, a0.y, -0.13), yaw=70, roll_deg=24)
+    bob(s, d0, (a0.x, a0.y, -0.13), yaw=70, roll_deg=28)
     d1 = dolphin(s, "pink dolphin 1", (a1.x, a1.y, -0.2), height=0.7)
     bob(s, d1, (a1.x, a1.y, -0.14), yaw=-40, roll_deg=-22, ph=1.7)
     fins = [d0, d1]; caused(s, fins)
     st = roll(s, [(1.2, 1.0, 1.6, 1.5), (-1.2, 2.2, 1.8, 1.8), (2.6, 3.4, 2.2, 2.2)]) + steam(s, [(0.5, 7.0, 3.0, 3.0), (-4.0, 10.0, 3.5, 3.5)])
-    th = s.real("thermometer", at=(0, 0, 0), yaw=0, height=0.62, name="lake thermometer")
+    th = _E("lake thermometer"); wm = _mat("thermo white", "#F4F1E8", rough=0.35); rm = _mat("thermo red", "#D8201A", rough=0.3); km = _mat("thermo black", "#161616", rough=0.5)
+    b = K.box("lake thermometer body", (0, 0, -0.2), (0.11, 0.035, 0.95), wm, bev=0.015, parent=th)
+    K.sph("lake thermometer bulb", (0, 0, -0.68), 0.075, rm, parent=th)
+    for k in range(7): K.box("lake thermometer tick", (0.03, -0.019, -0.5 + 0.1 * k), (0.035, 0.004, 0.012), km, parent=th)
+    colE = _E("lake thermometer column root"); colE.parent = th; colE.location = (0, 0, -0.62)
+    col = K.box("lake thermometer column", (-0.012, -0.02, 0.4), (0.03, 0.006, 0.8), rm, parent=None); col.parent = colE; col.location = (-0.012, -0.02, 0.4)
+    _keyscale(s, colE, [(0.0, (1, 1, 0.12)), (0.34, (1, 1, 0.12)), (0.62, (1, 1, 1.0)), (1.0, (1, 1, 1.0))])
+    bub = boil(s, (a0.x - 0.5, a0.y + 0.1), n=40, spread=1.0, r=0.03, seed=3) + boil(s, (a1.x, a1.y - 1.0), n=24, spread=1.3, r=0.045, seed=5)
     s.act([(0.04, "step", (0.07, -0.16), 1.0)])
-    lo = (0.62, 0.85, -0.42); hi_t = (0.74, 0.5, 0.0)
-    s.handle(th, rel([(0.0, lo), (0.14, lo), (0.34, hi_t), (1.0, hi_t)]), side="R", back=None, both=False, under=0.0, lead=0.9)
+    lo = (0.66, 0.9, -0.2); hi_t = (0.9, 0.8, -0.02)
+    s.handle(th, rel([(0.0, hi_t), (0.12, hi_t), (0.3, lo), (1.0, lo)]), side="R", back=None, both=False, under=0.0, lead=0.9)
     s.sc.frame_set(D._F(s.T(0.38))); bpy.context.view_layer.update(); hi = th.matrix_world.translation.copy(); s.sc.frame_set(1)
-    puff = FX.steam(base=tuple(hi + Vector((0, 0, 0.2))), w=0.3, h=0.9, dens=2.6, seed=9.0, name="thermometer steam",
+    puff = FX.steam(base=(hi.x, hi.y, 0.03), w=0.5, h=1.2, dens=3.0, seed=9.0, name="thermometer steam",
                     keys=[(0.0, 0.0), (s.T(0.28), 0.0), (s.T(0.38), 1.0), (s.T(0.85), 0.6), (s.T(1.0), 0.4)])["volume"]
     caused(s, th, puff)
     s.act([(0.03, "look", th, 0.6), (0.05, "face", "determined"), (0.36, "look", th, 0.9), (0.4, "face", "alarmed", 0.9),
            (0.6, "look", d0, 0.8), (0.64, "face", "sad", 0.7), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
-    nm = ["shore mud", "tefe lake", "far forest", "pink dolphin", "lake steam", "lake thermometer", "thermometer steam"]
+    nm = ["shore mud", "tefe lake", "far forest", "pink dolphin", "lake steam", "lake thermometer", "thermometer steam", "boil bubble"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a mud spit in a steaming brown Amazon lake Data pulls a big thermometer up out of the water, steam pouring off it, and reads it in alarm, while a pink river dolphin floats on its side in the water right beside him and another beyond it",
-              [th, puff] + fins + st[:2], 0.0, 0.9, moves=[th])
+    s.happens("on a mud spit in a boiling, steaming brown Amazon lake Data plunges a giant thermometer into the bubbling water and its red column shoots to the top, while a pink river dolphin floats on its side in the water right beside him and another beyond it",
+              [th, col, puff] + fins + bub[:6] + st[:2], 0.0, 0.9, moves=[th])
     s.orbit(0.0, 1.0, -9)
     return s.done()
 
@@ -233,7 +254,7 @@ def shot2():
         r = math.hypot((x - dp.x) / 1.7, (y - dp.y) / 1.2)
         return z - 0.13 * max(0.0, 1.0 - r * r)
     lake = shore(s, lake_y=-6.0, far=46.0, zfn=bed, z=0.0, seed=17)
-    _keyloc(s, lake, [(0.0, (0, 0, -0.012)), (0.08, (0, 0, -0.012)), (0.85, (0, 0, -0.33)), (1.0, (0, 0, -0.34))])
+    _keyloc(s, lake, [(0.0, (0, 0, -0.012)), (0.08, (0, 0, -0.012)), (0.85, (0, 0, -0.2)), (1.0, (0, 0, -0.205))])
     caused(s, lake)
     s.grove(["fern_02", "grass_medium_02", "shrub_04"], 10, u=(-0.5, 0.15), depth=(0.5, 9.0), scale=(0.7, 1.3), clear=1.2, seed=4, name="bank brush")
     pz = bed(dp.x, dp.y)
@@ -297,12 +318,13 @@ def shot3():
     s.move(duck, [(t, hang_at + Vector((0, 0, dz)), (0, 0, 30)) for t, dz in kc], by="self")
     caused(s, capy, duck)
     st = roll(s, [(cp.x + 0.5, cp.y + 0.9, 1.1, 1.3), (-1.0, 1.8, 1.5, 1.6)], dens=1.8) + steam(s, [(2.0, 5.0, 2.5, 2.5), (-3.0, 7.0, 3.0, 3.0)])
+    bub = boil(s, (cp.x - 0.3, cp.y - 0.5), n=34, spread=0.8, r=0.03, z=0.19, seed=7)
     s.act([(0.04, "step", (0.05, -0.17), 1.0), (0.05, "look", Vector((0.1, -0.4, 0.1)), 0.7), (0.06, "face", "determined"), (0.34, "face", "alarmed", 0.9),
            (0.62, "look", capy, 0.8), (0.68, "face", "wry", 0.8), (0.87, "look", "lens", 1.0), (0.9, "face", "worried")])
-    nm = ["shore mud", "tefe lake", "far forest", "soaking capybara", "rubber duck", "lake steam"]
+    nm = ["shore mud", "tefe lake", "far forest", "soaking capybara", "rubber duck", "lake steam", "boil bubble"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("Data wades into a brown lake under a hard noon sun and the water only comes to his knees; it is so hot he jerks in alarm, while right beside him a capybara sits up to its chin in the steaming water like a hot tub with a rubber duck on its head, and sinks a little lower",
-              [capy, duck] + st[:2], 0.05, 0.9, whole=True)
+              [capy, duck] + bub[:6] + st[:2], 0.05, 0.9, whole=True)
     s.orbit(0.0, 1.0, 10)
     return s.done()
 
@@ -334,7 +356,7 @@ def shot4():
     for k in range(4):
         a = Vector((fx + 0.1 * (k - 1.5), fy + 0.3, 0.95 - 0.08 * k)); b = a + Vector((0.4 * (k - 1.5), 5.5, 0.3))
         wind.append(jet(s, "fan wind streak", a, b, 0.0, T, w=0.05))
-    fp = s.at(0.76, 2.0); H = 1.5
+    fp = s.at(0.7, 2.0); H = 1.5
     K.cyl("flag pole", (fp.x, fp.y, H / 2), 0.022, H, _mat("pole alloy", "#C9CDD1", rough=0.3, metal=0.8), v=12)
     piv = _E("flag pivot", loc=(fp.x, fp.y, H - 0.2))
     flag = K.box("green flag cloth", (fp.x + 0.33, fp.y, H - 0.2), (0.62, 0.012, 0.36), _mat("flag green", "#1F8A4C", rough=0.8), bev=0.0, parent=piv)
