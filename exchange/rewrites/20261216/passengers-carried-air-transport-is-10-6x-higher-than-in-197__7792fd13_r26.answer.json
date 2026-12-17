@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r26",
+  "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
+  "title": "Air Passengers Hit 4.27 Billion While Tourism Share Shrunk",
+  "hook": "Mass travel exploded without making tourism a larger export share.",
+  "closing": "More movement does not guarantee tourism captures more of the money crossing borders.",
+  "question": "Which transport shift matters most?",
+  "segments": [
+    {
+      "topic": "passengers air transport",
+      "say": "Air passengers reached 4.27 billion. Flying became mass transportation."
+    },
+    {
+      "topic": "passengers carried railways",
+      "say": "China carried 946,499 million passenger-kilometers. Railways still move people at enormous national scale."
+    },
+    {
+      "topic": "passengers port traffic",
+      "say": "Port traffic reached 913.3 million containers. Trade now moves through a much larger transport network."
+    },
+    {
+      "topic": "passengers international tourism",
+      "say": "Tourism receipts were 7.39 percent of exports. More travel did not increase tourism's export share."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
