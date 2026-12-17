@@ -27897,13 +27897,50 @@
       "ts": "2026-12-17T19:36:44.226259+00:00"
     },
     "clip-20261217-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/shylily/clip/ElegantLightPieMoreCowbell-UpvFZ7XFpQQxUoNB",
-      "story_key": null,
-      "streamer": "shylily",
+      "url": "https://youtube.com/shorts/pCE5R1AFX0A",
       "title": "Shylily Reacts In Shock: \"What Just Happened\" On Stream",
       "kind": "twitch_clip",
-      "ts": "2026-12-17T19:40:04.015080+00:00",
+      "ts": "2026-12-17T19:40:14.617801+00:00",
+      "uploaded_at": "2026-12-17T19:40:14.617815+00:00",
+      "publish_at": "2026-12-17T21:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261217-shylily-reacts-in-shock-what-just-happened-on-st-6dad7938",
+        "tiktok": "queued for 2026-12-17T21:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/shylily/clip/ElegantLightPieMoreCowbell-UpvFZ7XFpQQxUoNB",
+      "streamer": "shylily",
+      "series": "chaos",
+      "hook": "Shylily has no idea what just happened \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 5174,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 18.58
+      },
+      "director_cut": true
+    },
+    "rejected-vainspeedystaplekeepo-lm2v0jzkhjerg7ph": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH",
+      "streamer": "caseoh_",
+      "title": "Thank You Caseoh! Much love! I Voiced the Old People! <3 xD",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (static game dialogue, needs context)",
+      "ts": "2026-12-17T19:40:46.409137+00:00"
+    },
+    "clip-20261217-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/emiru/clip/FaithfulBoldOwlHeyGirl-hbw78yoGZo6DBtQP",
+      "story_key": null,
+      "streamer": "emiru",
+      "title": "Emiru Reacts To Gills Remote Camera Setup And His Hobbies",
+      "kind": "twitch_clip",
+      "ts": "2026-12-17T19:46:19.817681+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
