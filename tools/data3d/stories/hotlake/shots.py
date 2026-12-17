@@ -389,7 +389,7 @@ def shot5():
     lake water over him; he flinches, then shrugs at us with the empty bucket."""
     s = D.Shot(globals(), "dusk_shore_ice_bucket_dolphin")
     s.sky("sunset", sun_az=-105, strength=1.05)
-    s.hero(u=0.27, height=0.26, face_v=0.42, cam_h=0.9, yaw=-8)
+    s.hero(u=0.27, height=0.2, face_v=0.42, cam_h=0.9, yaw=-8)
     rt, fh, yc = basis(s)
     lake = shore(s, lake_y=-7.0, zfn=spit(dip=1.0), seed=37)
     st = roll(s, [(2.2, 1.6, 1.8, 1.8), (-1.6, 2.4, 2.0, 2.0)], dens=1.6) + steam(s, [(4.0, 7.0, 3.0, 3.5), (-3.0, 9.0, 3.5, 3.5)])
