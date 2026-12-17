@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 903,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 907,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 30.234,
+ "bytes": 35317877,
+ "last_word_s": 29.334,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "An Amazon lake got so hot it cooked its own dolphins.",
+  "In the fall of 2023, a drought drained three quarters of Brazil's Lake Tef\u00e9, and scientists found dead dolphins all along its shores.",
+  "The water left was only knee deep and muddy, so the sun cooked it hotter than a hot tub.",
+  "The sun wasn't the real killer, though. Wind cools a lake like blowing on hot soup, and that fall the wind stopped.",
+  "The next fall the drought came back, and the lake cooked again. So when the wind stops next time, who saves the dolphins?"
+ ],
+ "windows": [
+  [
+   0.0,
+   5.756208
+  ],
+  [
+   5.756208,
+   12.974582999999999
+  ],
+  [
+   12.974582999999999,
+   17.398833
+  ],
+  [
+   17.398833,
+   23.387583
+  ],
+  [
+   23.387583,
+   29.454041
+  ]
+ ]
+}

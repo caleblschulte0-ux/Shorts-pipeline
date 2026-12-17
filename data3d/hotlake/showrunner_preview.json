@@ -1,0 +1,116 @@
+{
+  "score": 70,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: Data stands in the same spot from hook@0.3 to seg0:end while the lake drains on its own. In seg2:start to seg2:end he only points at a fan that stops by itself. He causes none of it, so it reads as standing and pointing, not a bit."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "All imagery is the 3D Amazon lake set: pink river dolphins, mud, a depth pole, a capybara and a fan. Everything fits the topic (hook@0.3, seg1:mid, seg2:start)."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "Data stands in the same spot from hook@0.3 to seg0:end while the lake drains on its own. In seg2:start to seg2:end he only points at a fan that stops by itself. He causes none of it, so it reads as standing and pointing, not a bit."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. The drop is shown by the waterline pulling back past the depth pole (seg0:start to seg0:end)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "The measured longest static stretch is 0.0s. The water recedes, steam drifts, the fan spins and the flag falls (seg0, seg1, seg2)."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is a full scene with no dark areas (dark_fraction 0.0). The sky above the drained lake in seg0:end is open but it is scenery."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook title and the white karaoke captions with black outlines are large and stay inside the frame. The caption crosses Data's chest in seg1:mid but is still easy to read."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 91
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.324,
+    "effective_fps": 16.2,
+    "max_dup_run": 12,
+    "measured": true,
+    "frozen_ratio": 0.019,
+    "frozen_fps": 23.5,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 4.25,
+    "max_dup_at_s": 19.08,
+    "duration_s": 30.25
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg1",
+    "index": 2,
+    "failure_class": "weak_demonstration",
+    "visible_evidence": "seg1:start to seg1:end is a close-up of Data standing chest-deep in brown water, with a capybara cut off at the right edge and faint steam. His body fills the frame. Nothing shows the water is knee deep, and nothing shows it getting hotter than a hot tub.",
+    "root_cause": "The camera puts the mascot's face where the scene's claim should be. 'Knee deep' is contradicted, since the water reaches his waist, and the heat is only hinted at by faint haze.",
+    "repair_goal": "Pull the camera back to a wide shot of the shallow mud flat. Have Data wade in with the water at his knees and push a big thermometer into it. The thermometer climbs past a hot-tub mark while thick steam rises, and the dolphins struggle in the warm shallows."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "The lake itself drains past a depth pole and leaves dolphins on the mud. It is made of the subject, but the 'three quarters' amount is not shown clearly."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "The muddy shallows with steam are on-subject, but the close-up of the mascot hides the depth and the heat. It contradicts 'knee deep'."
+    },
+    {
+      "id": "seg2",
+      "kind": "machine",
+      "bespoke": 1,
+      "proves_claim": 2,
+      "note": "A stock electric fan and a flag that goes limp stand in for the wind dying. The fan is a prop, not the lake's own wind on its surface."
+    }
+  ],
+  "one_line": "The draining lake full of dead dolphins is a strong, on-subject opening, but Data only watches and points, and the hot-water beat hides its own claim behind a close-up of his face.",
+  "problems": [
+    "Data stands still and does nothing from the hook through seg0 while the lake drains around him.",
+    "seg1's close-up shows the water at chest height, contradicting 'knee deep', and there is no clear sign of heat.",
+    "seg2 uses a household fan that Data only points at. He does not cause the wind to stop, and a fan is a stock prop rather than wind over the lake.",
+    "The capybara is cut off at the right edge in seg1, with a yellow object on its head.",
+    "The payoff with Data dropping ice beside a pale dolphin under a question is a weak 'whoa' ending."
+  ],
+  "fixes": [
+    "In seg0, have Data do the draining, for example pulling a plug or pumping the water out, so the waterline drops because of his action.",
+    "Redraw seg1 as a wide shot with the water at knee height. Data pushes a thermometer in and it climbs past a hot-tub mark while thick steam rises.",
+    "In seg2, show wind ripples on the lake that go flat. Data cranks a big wind vane or bellows that slows down and stops, so he causes the calm.",
+    "Keep the capybara fully in frame or remove it.",
+    "Make the ending land, for example the ice melting instantly in steaming water before the question."
+  ],
+  "run": "50055031116",
+  "best_take": {
+    "run": "50055031116",
+    "verdict": "block",
+    "score": 70
+  }
+}

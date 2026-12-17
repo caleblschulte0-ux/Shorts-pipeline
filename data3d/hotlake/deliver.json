@@ -1,0 +1,16 @@
+{
+  "deliver": false,
+  "why": "70 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "In seg0, have Data do the draining, for example pulling a plug or pumping the water out, so the waterline drops because of his action.",
+    "Redraw seg1 as a wide shot with the water at knee height. Data pushes a thermometer in and it climbs past a hot-tub mark while thick steam rises.",
+    "In seg2, show wind ripples on the lake that go flat. Data cranks a big wind vane or bellows that slows down and stops, so he causes the calm.",
+    "Keep the capybara fully in frame or remove it.",
+    "Make the ending land, for example the ice melting instantly in steaming water before the question."
+  ],
+  "best_take": {
+    "run": "50055031116",
+    "verdict": "block",
+    "score": 70
+  }
+}
