@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r6",
+  "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
+  "title": "China Published 932,712 Articles As Patent Filings Passed One Million",
+  "hook": "Research scale now determines who publishes discoveries and protects them first.",
+  "closing": "Scientific capacity shapes both who creates knowledge and who controls its commercial use.",
+  "question": "Who leads research next?",
+  "segments": [
+    {
+      "topic": "researchers in R&D",
+      "say": "Researchers reached 1,652 per million people. A larger workforce expanded the capacity to create knowledge."
+    },
+    {
+      "topic": "scientific journal articles",
+      "say": "China published 932,712 scientific articles. One country now anchors global research output."
+    },
+    {
+      "topic": "nonresidents patent applications",
+      "say": "Patent applications reached 1,022,400. Research increasingly crosses borders before becoming protected technology."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
