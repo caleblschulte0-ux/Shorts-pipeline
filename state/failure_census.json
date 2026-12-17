@@ -2,49 +2,82 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 5,
+   "count": 7,
    "stories": {
-    "sports_nikola_jokic_kwards_at_ja": 2,
-    "sports_lebron_james__whats_their": 1,
-    "sports_nikola_jokic__get_tangled": 2
+    "sports_cedric_coward_the_warriors": 2,
+    "sports_travis_hunter_ravis_hunter": 1,
+    "sports_ja_morant__get_tangled": 2,
+    "sports_nikola_jokic_ng_ja_in_the": 1,
+    "sports_doc_rivers_s_credit_for": 1
    },
    "timestamps": [
-    "2026-12-16T22:12:22+00:00",
-    "2026-12-16T22:15:28+00:00",
-    "2026-12-16T23:38:15+00:00",
-    "2026-12-16T23:41:36+00:00",
-    "2026-12-16T23:49:56+00:00"
+    "2026-12-17T02:08:01+00:00",
+    "2026-12-17T02:12:11+00:00",
+    "2026-12-17T03:22:54+00:00",
+    "2026-12-17T03:26:15+00:00",
+    "2026-12-17T03:29:15+00:00",
+    "2026-12-17T03:41:51+00:00",
+    "2026-12-17T03:58:36+00:00"
    ],
    "examples": [
-    "junk_imagery: payoff@-0.4 is a tight crop of the backs of two heads with no player or action visible; mid0 shows Braun and Portland #9 dribbling at half court, not Jokic or Morant, so the promised foo",
-    "junk_imagery: mid0-mid4 show Portland jerseys (AVDIJA 8, CISSOKO 91, HENDERSON 00, 'PORT' on chest), so the title's 'Nuggets Grizzlies Game' names the wrong opponent. In payoff@-0.4 the crop sits on t",
-    "junk_imagery: mid3 (9.68s) and mid4 (12.07s): a staged-looking photo of the trophy on a desk in a White House room, captioned 'The NBA championship trophy', covers LeBron's whole face while he deliver"
+    "junk_imagery: mid2 (6.85s) and mid3 (9.02s) cut away to grainy 1990s Lakers footage of #8 BRYANT and FISHER dunking. That is Kobe Bryant, not Coward or Steph or the Warriors, playing under the line 'C",
+    "junk_imagery: mid2 cuts away to old Cavaliers-vs-Lakers game footage (a yellow #2 player shooting over Lakers defenders). That is not Coward, not Steph Curry and not the Warriors game the line and tit",
+    "junk_imagery: hook@0.3 through payoff@-0.4: this is another account's finished edit played inside our frame. It has its own quote box, a \ud83d\ude05 sticker, a green '- Travis Hunter on DK Metcalf' tag and an @"
+   ],
+   "recurred_after_fix": false
+  },
+  "dead_air": {
+   "count": 2,
+   "stories": {
+    "sports_doc_rivers_s_credit_for": 1,
+    "sports_matvei_michkov_comment_brad": 1
+   },
+   "timestamps": [
+    "2026-12-17T02:42:32+00:00",
+    "2026-12-17T03:43:54+00:00"
+   ],
+   "examples": [
+    "dead_air: The measured max_dup_run is 208 samples (about 8.7s) starting at 12.42s, so the picture freezes on the wide shot across mid1, mid2 and mid3 while only audio carries it.",
+    "dead_air: mid3 to payoff@-0.4 (~17.8s to 30s): Flyers players stand along their own bench and drift toward a faceoff. The 'message' is already over, nobody can be heard and nothing happens for about 1"
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
    "count": 1,
    "stories": {
-    "sports_paul_george_rent_free_in": 1
+    "sports_doc_rivers_s_credit_for": 1
    },
    "timestamps": [
-    "2026-12-16T22:23:55+00:00"
+    "2026-12-17T02:32:08+00:00"
    ],
    "examples": [
-    "empty_void: In hook@0.3, mid4 and payoff@-0.4, the 16:9 broadcast sits in a thin band (about y=275-490) with blurred fill above and below. Roughly 60% of the 9:16 frame is wasted, and the split-screen"
+    "empty_void: In mid2-mid4 the podcast is a small wide shot letterboxed between blurred bands, with Doc a tiny figure at frame-left, so about 40% of the frame is wasted blur"
+   ],
+   "recurred_after_fix": false
+  },
+  "other": {
+   "count": 1,
+   "stories": {
+    "sports_ja_morant__get_tangled": 1
+   },
+   "timestamps": [
+    "2026-12-17T03:26:15+00:00"
+   ],
+   "examples": [
+    "unreadable: From mid1 to payoff@-1.8, our line 'Ja and Jokic finally boil over' sits right on the top edge of the TV scorebug and touches it. In the hook frames the word captions ('GAME JUST UNDER') a"
    ],
    "recurred_after_fix": false
   }
  },
  "weak_dims": {
   "hook": {
-   "median": 3,
+   "median": 2,
    "min": 1,
    "max": 3
   },
   "data_demo": {
-   "median": 3,
-   "min": 2,
+   "median": 2,
+   "min": 1,
    "max": 4
   },
   "mascot": {
@@ -53,13 +86,13 @@
    "max": 4
   },
   "craft": {
-   "median": 2,
+   "median": 1,
    "min": 1,
-   "max": 3
+   "max": 2
   },
   "pace": {
-   "median": 2,
-   "min": 1,
+   "median": 1,
+   "min": 0,
    "max": 2
   },
   "payoff": {
@@ -69,30 +102,30 @@
   },
   "temporal_craft": {
    "median": 3,
-   "min": 3,
+   "min": 2,
    "max": 3
   }
  },
  "scores": [
-  87,
+  74,
+  62,
   66,
-  58,
-  70,
+  62,
+  62,
+  53,
+  74,
+  74,
   66,
+  61,
+  61,
   66,
   79,
-  87,
-  83,
+  66,
+  70,
   57,
-  87,
-  75,
-  70,
-  75,
-  70,
-  79,
-  79,
-  57,
-  83,
+  53,
+  66,
+  49,
   83
  ]
 }
