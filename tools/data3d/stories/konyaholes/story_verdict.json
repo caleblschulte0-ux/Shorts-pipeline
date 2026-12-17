@@ -1,0 +1,85 @@
+{
+ "retell": "Turkish farmers pumped groundwater during a drought to save their crops, and that water had been holding up limestone caves under the fields, so the ground is now caving in. One sinkhole opened steps from a farmer's brother, and geologists say two more are waiting under the same fields.",
+ "twist": "The farmers' own wells are causing the holes: the water they pumped out was what held up the cave roofs under their fields.",
+ "payoff": "Yes. The title asks why the holes keep swallowing farms. Line 4 answers it with the drained water and the collapsing cave roofs. Line 5 then brings the danger back to the same farm: two more weak spots, and nobody knows when they will go. The closing question builds on that and does not replace it.",
+ "chain": "Every line follows from the one before. Line 1 is the promise, line 2 is a real case of it, and line 3 goes back to the cause. Line 4 turns against line 3: the wells that saved the crops are destroying the fields. Line 5 follows from line 4: if the caves are still there, more holes are coming on Mustafa's land. No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wide farm plain in Turkey with a huge round sinkhole in the middle of a field and a farmhouse standing at its edge, the hole as wide as the house.",
+  "Mustafa's field near Karapinar: a fresh sinkhole has just opened a few steps from his brother, who stands by a tractor, and a second hole is opening further across the same field.",
+  "A cracked, dried-out plain with wilting corn and sugar beets, and well rigs dotted all over it pumping water into the rows.",
+  "A cutaway through the field: water drains out of a limestone cave below the crops, and the cave roof sags and then falls in, pulling the field down with it.",
+  "Mustafa's field with two shallow, cracked dips in the soil, a geologist kneeling at one, and a tractor parked at the edge of the field."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Farmers on a plain in Turkey, including Mustafa Sik and his brother",
+  "what": "Giant sinkholes are opening under the farm fields. One opened next to where Mustafa's brother was working, another followed, and two more weak spots have been found",
+  "when": "2024",
+  "where": "Mustafa Sik's farm near Karapinar, Turkey",
+  "why": "During a drought, farmers drilled wells to water their crops. That drained the groundwater that was holding up limestone caves under the fields, and the cave roofs collapsed"
+ },
+ "learned": "Groundwater can hold up the roofs of limestone caves underground. Pump it out and the roofs fall in, opening sinkholes big enough to swallow a house.",
+ "loop": "Why do giant holes keep opening under Turkey's farms?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 82,
+ "pass": true,
+ "problems": [
+  "Line 2 crowds two events into one line. 'Then another one opened.' is vague: it doesn't say where, or whether it was on Mustafa's farm.",
+  "Apart from 'big enough to swallow a house', the story gives no number, so it never says how many holes or how fast they are spreading. 'Keep opening' is never measured.",
+  "Line 4 opens with 'But'. It is a real turn here, not filler, but it is a connector at the start of the line."
+ ],
+ "scores": [
+  80,
+  82,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    5
+   ],
+   "stiff": [
+    2,
+    4
+   ],
+   "loop": "Why do giant holes keep opening under Turkey's farms?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why do giant holes keep opening under Turkey's farms?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why are giant holes opening under Turkey's farms?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "eabe82e4c1ea5d86"
+}
