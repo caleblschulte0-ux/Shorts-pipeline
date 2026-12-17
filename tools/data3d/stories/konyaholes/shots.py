@@ -95,7 +95,7 @@ def field(s, holes=(), aid="leafy_grass", tint=WHEAT, name="field", scale=1.6, f
     for k, (hx, hy, R, dp) in enumerate(holes):
         a = R + 4.5
         FX.grid(f"{name} rim {k}", hx - a, hx + a, hy - a, hy + a,
-                lambda x, y, h=(hx, hy, R, dp): (-h[3] - 2.0 if math.hypot(x - h[0], y - h[1]) < h[2] else 0.02 + 0.02 * FX.fbm(x * 0.5, y * 0.5, seed=2)), fm, step=0.12)
+                lambda x, y: (-inside(x, y)[3] - 2.0 if inside(x, y) else 0.02 + 0.02 * FX.fbm(x * 0.5, y * 0.5, seed=2)), fm, step=0.12)
         def pit(x, y, h=(hx, hy, R, dp)):
             r = math.hypot(x - h[0], y - h[1]); e = h[2] - 0.14
             if r >= e: return -0.06
@@ -148,16 +148,21 @@ def shot1():
     s.hero(u=0.27, height=0.22, face_v=0.42, cam_h=1.05, yaw=14)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
-    H = s.at(0.68, D0 + 2.7); R = 2.0; hole = (H.x, H.y, R, 3.4); t0 = 0.34
+    H = s.at(0.68, D0 + 3.9); R = 2.9; hole = (H.x, H.y, R, 4.4); t0 = 0.34
     fm = field(s, [hole]); hills()
     ld = lid(s, hole, fm, t0)
     crop(s, ["grass_medium_01", "grass_medium_02"], 110, [hole], seed=3, scale=(1.6, 2.6))
     tp = Vector((H.x, H.y, 0)) + (rt * 0.35 + fh * 0.94).normalized() * (R + 1.25)
     tr = s.real("tractor", at=(tp.x, tp.y, 0.0), yaw=math.degrees(yc) + 110, height=2.3, name="red tractor")
     lean = (Vector((H.x, H.y, 0)) - tp).normalized()
+    hs_ = s.real("house", at=(H.x, H.y, 0.0), yaw=math.degrees(yc) + 200, height=3.3, name="farm house")
+    s.fall(hs_, Vector((H.x, H.y, 0.0)), Vector((H.x + 0.2, H.y - 0.1, -3.9)), t0, t0 + 0.2, spin=(9, -7, 0))
+    caused(s, hs_)
     s.move(tr, [(0.0, tp, (0, 0, tr.rotation_euler.z and math.degrees(tr.rotation_euler.z))), (t0 + 0.1, tp, (0, 0, math.degrees(tr.rotation_euler.z))),
-                (t0 + 0.3, tp + lean * 0.45 + Vector((0, 0, -0.12)), (-9 * lean.y, 9 * lean.x, math.degrees(tr.rotation_euler.z))),
-                (1.0, tp + lean * 0.5 + Vector((0, 0, -0.14)), (-10 * lean.y, 10 * lean.x, math.degrees(tr.rotation_euler.z)))], by="slide", ease=True)
+                (t0 + 0.26, tp + lean * 0.6 + Vector((0, 0, -0.12)), (-12 * lean.y, 12 * lean.x, math.degrees(tr.rotation_euler.z))),
+                (t0 + 0.4, tp + lean * 1.9 + Vector((0, 0, -1.6)), (-55 * lean.y, 55 * lean.x, math.degrees(tr.rotation_euler.z))),
+                (t0 + 0.5, tp + lean * 2.3 + Vector((0, 0, -3.6)), (-80 * lean.y, 80 * lean.x, math.degrees(tr.rotation_euler.z))),
+                (1.0, tp + lean * 2.3 + Vector((0, 0, -3.6)), (-80 * lean.y, 80 * lean.x, math.degrees(tr.rotation_euler.z)))], by="slide", ease=False)
     caused(s, tr)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
     def knob(tm): K.box("soil probe grip", (0, 0, 0.012), (0.12, 0.025, 0.025), _mat("probe grip red", "#C8261C", rough=0.5), bev=0.006, parent=tm)
@@ -167,10 +172,10 @@ def shot1():
     caused(s, pr, clods); s.shake(t0, amp=0.03, dur=0.6)
     s.act([(0.03, "look", pr, 0.6), (0.05, "face", "determined"), (t0 + 0.03, "look", Vector((H.x, H.y, -0.5)), 0.9), (t0 + 0.05, "face", "alarmed", 1.0),
            (0.66, "look", tr, 0.7), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["field", "crater limestone", "wheat tuft", "red tractor", "soil probe", "soil clod", "dust", "konya hills"]
+    nm = ["field", "crater limestone", "wheat tuft", "red tractor", "farm house", "soil probe", "soil clod", "dust", "konya hills"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a green wheat field Data pushes a soil probe into the ground and the field right beside him drops out into a round sheer-walled crater as wide as a house; a red tractor on the far rim tips toward the hole",
-              [pr, ld, tr] + list(clods)[:4], 0.12, 0.9, moves=[pr])
+    s.happens("in a green wheat field Data pushes a soil probe into the ground and the field right beside him drops out into a round sheer-walled crater that swallows a whole farm house; a red tractor on the far rim slides in after it",
+              [pr, ld, hs_, tr] + list(clods)[:4], 0.12, 0.9, moves=[pr])
     s.crane(0.36, 1.0, 0.7, look=Vector((H.x, H.y, -0.4)))
     return s.done()
 
@@ -186,11 +191,13 @@ def shot2():
     s.hero(u=0.27, height=0.31, face_v=0.5, cam_h=1.1, yaw=16)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
-    H = s.at(0.8, D0 + 2.3); R = 1.5; hole = (H.x, H.y, R, 3.0); t0 = 0.42
-    fm = field(s, [hole], aid="brown_mud", tint="#7E6245", name="beet field", scale=1.0); hills(seed=9)
-    ld = lid(s, hole, fm, t0, tilt=(-12, 10))
-    crop(s, ["calathea_orbifolia_01", "anthurium_botany_01"], 170, [hole], seed=5, scale=(0.5, 0.8), name="beet plant", depth=(1.2, 11.0), u=(-0.6, 1.6))
-    bp = s.at(0.56, D0 + 1.7)
+    H = s.at(0.8, D0 + 2.5); R = 1.4; hole = (H.x, H.y, R, 3.0); t0 = 0.36
+    H2 = s.at(0.8, D0 + 0.55); hole2 = (H2.x, H2.y, 0.8, 2.4); t2 = 0.68
+    fm = field(s, [hole, hole2], aid="brown_mud", tint="#7E6245", name="beet field", scale=1.0); hills(seed=9)
+    ld = lid(s, hole, fm, t0, tilt=(-12, 10)); ld2 = lid(s, hole2, fm, t2, tilt=(10, 8))
+    s.dust(Vector((H2.x, H2.y, 0.05)), t2 + 0.02, w=0.9, h=0.6, dur=1.6, col=(0.7, 0.62, 0.5), dens=1.1, seed=8.0)
+    crop(s, ["calathea_orbifolia_01", "anthurium_botany_01"], 170, [hole, hole2], seed=5, scale=(0.5, 0.8), name="beet plant", depth=(1.2, 11.0), u=(-0.6, 1.6))
+    bp = s.at(0.58, D0 + 1.5)
     bro = s.real("farmer", at=(bp.x, bp.y, 0.0), yaw=math.degrees(yc) + 20, name="farmer brother")
     yb = math.degrees(bro.rotation_euler.z); away = (Vector((bp.x, bp.y, 0)) - Vector((H.x, H.y, 0))).normalized()
     s.move(bro, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, yb)), (t0 + 0.12, Vector((bp.x, bp.y, 0.18)) + away * 0.35, (0, 0, yb + 10)),
@@ -227,8 +234,8 @@ def shot2():
            (0.7, "look", bro, 0.7), (0.87, "look", "lens", 1.0), (0.89, "face", "worried")])
     nm = ["beet field", "field lid", "crater limestone", "beet plant", "farmer brother", "farm hoe", "beet crate", "sugar beet", "warning stake", "mallet", "dust", "konya hills"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("between rows of sugar beet Data drives a red and white warning stake with a mallet; a few steps behind a farmer with a hoe the ground falls in to a round crater, his crate of beets tips over the edge and he jumps clear",
-              [mal, sk, ld, cr, bro, hoe], 0.1, 0.9, moves=[mal])
+    s.happens("between rows of sugar beet Data drives a red and white warning stake with a mallet; a few steps behind a farmer with a hoe the ground falls in to a round crater, his crate of beets tips over the edge and he jumps clear, then a second smaller hole drops open in the rows nearby",
+              [mal, sk, ld, ld2, cr, bro, hoe], 0.1, 0.94, moves=[mal])
     s.orbit(0.0, 1.0, 10)
     return s.done()
 
@@ -245,7 +252,7 @@ def shot3():
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     field(s, [], aid="brown_mud", tint="#93764F", name="dry field", scale=1.0); hills(seed=5)
-    corn = crop(s, ["grass_medium_02", "grass_medium_01"], 60, [], seed=9, scale=(3.0, 4.2), name="corn plant", depth=(D0 + 4.5, D0 + 16.0), u=(-0.6, 1.6))
+    corn = crop(s, ["grass_medium_02", "grass_medium_01"], 60, [], seed=9, scale=(2.0, 3.0), name="corn plant", depth=(D0 + 7.0, D0 + 18.0), u=(-0.6, 1.6))
     s.act([(0.01, "turn", -40, 1.0)])
     hp = s.hand_point("R", (0.72, 0.36, -0.38), 0.2)
     steel = FX.ph_mat("green_metal_rust", scale=0.5, name="pump green paint", bump=1.2); dark = FX.ph_mat("rust_coarse_01", scale=0.4, tint="#4A4038", name="pump dark iron", bump=1.4)
@@ -268,15 +275,15 @@ def shot3():
     jet = FX.gas("pump gush", (0, 0, 0), w=0.07, h_fire=0.02, h_smoke=max((land - out).length, 0.05), lean=(0.0, 0.0), fire=0.0, flame_d=0.0, smoke_d=9.0,
                  smoke=(0.8, 0.9, 0.97), rise=4.0, keys=[(0.0, 0.0), (s.T(t_on), 0.0), (s.T(t_on + 0.04), 1.0), (s.T(1.0), 1.0)], spread=0.05, foot=0.02)
     dv = land - out; jet.rotation_mode = 'QUATERNION'; jet.rotation_quaternion = dv.to_track_quat('Z', 'Y'); jet.location = out + dv * 0.5
-    ditch = FX.water(area=(-0.3, 0.3, 0.0, 9.0), z=0.012, col="#5E7F86", wave=0.2, rough=0.1, name="ditch water")
+    ditch = FX.water(area=(-0.13, 0.13, 0.0, 9.0), z=0.012, col="#5E7F86", wave=0.2, rough=0.1, name="ditch water")
     dw = ditch["water"] if isinstance(ditch, dict) else ditch
     dw.location = (land.x, land.y, 0.0); dw.rotation_euler = (0, 0, yc - RAD(8))
     _keyscale(s, dw, [(0.0, (1, 0.01, 1)), (t_on + 0.03, (1, 0.01, 1)), (0.8, (1, 1, 1)), (1.0, (1, 1, 1))])
     caused(s, jet, dw, btn)
-    wells = []; spots = [(0.86, 1.3, 0.34), (0.56, 2.0, 0.42), (0.95, 2.8, 0.5), (0.74, 3.4, 0.56), (0.48, 3.8, 0.62), (0.9, 4.6, 0.68), (0.62, 5.2, 0.73), (0.4, 5.8, 0.78), (0.8, 6.4, 0.83)]
+    wells = []; spots = [(0.86, 1.3, 0.34), (0.56, 2.0, 0.42), (0.95, 2.8, 0.5), (0.74, 3.4, 0.56), (0.48, 3.8, 0.62), (0.9, 4.6, 0.68), (0.62, 5.2, 0.73), (0.4, 5.8, 0.78), (0.8, 6.4, 0.83), (1.05, 1.9, 0.38), (0.68, 2.6, 0.46), (0.5, 3.0, 0.53), (1.1, 3.8, 0.6), (0.3, 4.6, 0.66), (0.72, 4.4, 0.7)]
     for k, (u, d, t) in enumerate(spots):
         p = s.at(u, D0 + d)
-        w = s.real("well_pump", at=(p.x, p.y, -1.8), yaw=math.degrees(yc) + 30 * k, height=1.5, name=f"well head {k}")
+        w = s.real("well_pump", at=(p.x, p.y, -1.8), yaw=math.degrees(yc) + 30 * k, height=1.15, name=f"well head {k}")
         yw = math.degrees(w.rotation_euler.z)
         s.move(w, [(0.0, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t, Vector((p.x, p.y, -1.8)), (0, 0, yw)), (t + 0.05, Vector((p.x, p.y, 0.06)), (0, 0, yw)), (t + 0.08, Vector((p.x, p.y, 0.0)), (0, 0, yw)), (1.0, Vector((p.x, p.y, 0.0)), (0, 0, yw))], by="machine", ease=False)
         wells.append(w)
@@ -310,7 +317,7 @@ def shot4():
     def floor(x, y):
         t = max(0.0, min(1.0, (x * ax + y * ay) / (ax * ax + ay * ay)))
         d = math.hypot(x - ax * t, y - ay * t) - 0.9 * (1.0 + 1.5 * t) + 0.15 * (FX.fbm(x * 1.2, y * 1.2, seed=5) - 0.5)
-        return 0.03 * FX.fbm(x * 0.9, y * 0.9, seed=3) if d < 0 else -min(1.7, d * 2.2) - 0.03
+        return 0.03 * FX.fbm(x * 0.9, y * 0.9, seed=3) if d < 0 else -min(1.7, d * 0.75) - 0.03
     lm = FX.ph_mat("rock_face_01", scale=2.2, tint=LIME, name="cave limestone", bump=1.8)
     FX.grid("cave floor", -16, 16, -14, 22, floor, lm, step=0.16)
     CH = 2.3; hc = s.at(0.62, D0 + 3.4); hh = 1.3
@@ -337,7 +344,7 @@ def shot4():
     s.fall(sod, Vector(sod.location), Vector((hc.x + 0.3, hc.y - 0.2, -1.0)), 0.64, 0.82, spin=(25, -18, 0))
     wheat = [sod]
     caused(s, falling, wheat)
-    wz0, wz1 = -0.08, -1.55
+    wz0, wz1 = -0.08, -1.95
     wa = FX.water(area=(-16, 16, -14, 22), z=0.0, col="#2F6E7A", wave=0.1, rough=0.06, drift=(0.01, 0.0), name="cave water")
     w = wa["water"] if isinstance(wa, dict) else wa
     _keyloc(s, w, [(0.0, (0, 0, wz0)), (0.12, (0, 0, wz0)), (0.58, (0, 0, wz1)), (1.0, (0, 0, wz1))])
@@ -388,23 +395,26 @@ def shot5():
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     Hs = s.at(0.7, D0 + 2.2); Ho = s.at(0.45, D0 + 11.0)
-    small = (Hs.x, Hs.y, 0.55, 1.9); old = (Ho.x, Ho.y, 2.6, 3.5)
-    fm = field(s, [small, old], aid="leafy_grass", tint=STUB, name="stubble field", scale=1.4); hills(seed=13)
-    crop(s, ["grass_medium_01", "grass_medium_02"], 80, [small, old], seed=21, scale=(0.9, 1.4), name="stubble tuft")
-    tp = s.at(0.92, D0 + 9.0); s.real("tractor", at=(tp.x, tp.y, 0.0), yaw=math.degrees(yc) + 60, name="red tractor")
+    small = (Hs.x, Hs.y, 0.55, 1.9)
+    fm = field(s, [small], aid="leafy_grass", tint=STUB, name="stubble field", scale=1.4); hills(seed=13)
+    crop(s, ["grass_medium_01", "grass_medium_02"], 80, [small], seed=21, scale=(0.9, 1.4), name="stubble tuft")
+    tp = s.at(0.95, D0 + 12.0); tq = s.at(0.6, D0 + 4.6); trc = s.real("tractor", at=(tp.x, tp.y, 0.0), yaw=math.degrees(math.atan2(tq.y - tp.y, tq.x - tp.x)) + 90, height=2.3, name="red tractor")
+    ytr = math.degrees(trc.rotation_euler.z)
+    s.move(trc, [(0.0, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.3, Vector((tp.x, tp.y, 0)), (0, 0, ytr)), (0.8, Vector((tq.x, tq.y, 0)), (0, 0, ytr)), (1.0, Vector((tq.x, tq.y, 0)), (0, 0, ytr))], by="machine", ease=True)
+    caused(s, trc)
     t_s = 0.4
-    ld = lid(s, small, fm, t_s, name="scarecrow sod", tilt=(0, 0), dur=0.46, sink=1.38)
+    ld = lid(s, small, fm, t_s, name="scarecrow sod", tilt=(0, 0), dur=0.46, sink=0.5)
     sc = s.real("scarecrow", at=(Hs.x, Hs.y, 0.0), yaw=math.degrees(yc) + 180, name="field scarecrow")
     ys = math.degrees(sc.rotation_euler.z); keys = []
     for i in range(21):
         t = i / 20; u = 0.0 if t < t_s else min(1.0, (t - t_s) / 0.46)
-        keys.append((t, Vector((Hs.x, Hs.y, -1.36 * u)), (3 * math.sin(i * 1.7) * (1 if 0 < u < 1 else 0), 0, ys + 4 * math.sin(i * 1.1) * (1 if 0 < u < 1 else 0))))
+        keys.append((t, Vector((Hs.x, Hs.y, -0.45 * u)), (3 * math.sin(i * 1.7) * (1 if 0 < u < 1 else 0), 0, ys + 4 * math.sin(i * 1.1) * (1 if 0 < u < 1 else 0))))
     s.move(sc, keys, by="slide", ease=False)
     caused(s, sc)
     s.dust(Vector((Hs.x, Hs.y, 0.05)), t_s + 0.05, w=0.9, h=0.5, dur=2.2, col=(0.8, 0.7, 0.5), dens=1.1, seed=6.0)
     red = _mat("survey flag red", "#D8281C", rough=0.6)
     def pennant(tm): K.box("survey flag cloth", (0.075, 0, -0.05), (0.15, 0.006, 0.1), red, bev=0.0, parent=tm)
-    f1 = s.at(0.47, D0 - 0.7); fl1 = _E("survey flag one", loc=(f1.x, f1.y, 0.5))
+    f1 = s.at(0.6, D0 + 0.5); fl1 = _E("survey flag one", loc=(f1.x, f1.y, 0.5))
     K.cyl("survey flag one pole", (f1.x, f1.y, 0.25), 0.01, 0.5, _mat("probe steel", "#8A9096", rough=0.3, metal=0.9), v=10, parent=fl1)
     K.box("survey flag one cloth", (f1.x + 0.075, f1.y, 0.45), (0.15, 0.006, 0.1), red, bev=0.0, parent=fl1)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
@@ -414,8 +424,8 @@ def shot5():
            (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
     nm = ["stubble field", "crater limestone", "stubble tuft", "red tractor", "scarecrow sod", "field scarecrow", "survey flag", "dust", "konya hills"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on golden stubble at sunset Data plants a second red survey flag in the ground, and behind him a scarecrow slowly sinks straight down into the field until only its hat shows",
-              [fl2, sc, ld], 0.1, 0.92, moves=[fl2])
+    s.happens("on golden stubble at sunset Data plants a second red survey flag in the ground, a red tractor rolls up toward the flags and stops, and behind him a scarecrow sags knee-deep into the soft ground",
+              [fl2, trc, sc, ld], 0.1, 0.92, moves=[fl2])
     s.push(0.42, 1.0, Vector((Hs.x, Hs.y, 0.5)), k=0.05)
     return s.done()
 
