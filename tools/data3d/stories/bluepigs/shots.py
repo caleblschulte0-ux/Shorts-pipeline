@@ -76,9 +76,6 @@ def rod(s, name, keys, length=0.5, r=0.012, mat=None, top=None, side="R"):
     return tm
 
 
-# ============================================================ 1: the field drops out beside the tractor
-
-
 def hills(name="salinas hills", y0=60.0, y1=130.0, h=11.0, seed=3, tint="#B9A868"):
     m = FX.ph_mat("leafy_grass", scale=9.0, tint=tint, name=f"{name} grass", bump=1.0)
     def zf(x, y):
@@ -114,7 +111,7 @@ def blue(o, emit=0.9, col=BLUE):
 
 
 def pellets(s, p, n, t, seed=0, speed=0.5, spread=0.5, up=0.2, size=(0.012, 0.02), ground_z=0.0):
-    m = _mat("bait pellet blue", "#1466F0", rough=0.5, emit=0.6)
+    m = _mat("bait pellet blue", "#1466F0", rough=0.6, emit=0.25)
     return s.debris(Vector(p), n, t, m, speed=speed, size=size, seed=seed, spread=spread, up=up, ground_z=ground_z)
 
 
@@ -129,183 +126,229 @@ def yaw_to(a, b):
     return math.degrees(math.atan2(b.y - a.y, b.x - a.x)) + 90
 
 
-# ============================================================ 1: the gate drops behind the pig
+def blue_inside(s, o, mode, keys, centre=(0, 0, 0), r=0.3, emit=1.3, col=BLUE):
+    """THE BLUE IS IN THE MEAT (look 1: "a shapeless blue blob ... never where the line says it is"). The scan keeps
+    its own texture; where the mask is, its colour is the dye's and it glows a little. mode "ball": inside r of
+    `centre`, times the keyed value (0..1). mode "above": everything above the keyed height (world z)."""
+    vals = []
+    for x in [o] + list(o.children_recursive):
+        if x.type != 'MESH': continue
+        for sl in x.material_slots:
+            m = sl.material
+            if not m or not m.use_nodes: continue
+            m = m.copy(); m.name = "blue inside " + m.name; sl.link = 'OBJECT'; sl.material = m
+            nt = m.node_tree; b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+            if not b: continue
+            N = nt.nodes.new; L = nt.links.new
+            geo = N('ShaderNodeNewGeometry'); val = N('ShaderNodeValue'); vals.append(val)
+            mr = N('ShaderNodeMapRange'); mr.clamp = True
+            if mode == "ball":
+                dist = N('ShaderNodeVectorMath'); dist.operation = 'DISTANCE'; dist.inputs[1].default_value = tuple(centre)
+                L(geo.outputs['Position'], dist.inputs[0])
+                mr.inputs[1].default_value = r * 0.5; mr.inputs[2].default_value = r; mr.inputs[3].default_value = 1.0; mr.inputs[4].default_value = 0.0
+                L(dist.outputs['Value'], mr.inputs[0])
+                mul = N('ShaderNodeMath'); mul.operation = 'MULTIPLY'; L(mr.outputs[0], mul.inputs[0]); L(val.outputs[0], mul.inputs[1]); mask = mul.outputs[0]
+            else:
+                sep = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sep.inputs[0])
+                sub = N('ShaderNodeMath'); sub.operation = 'SUBTRACT'; L(sep.outputs['Z'], sub.inputs[0]); L(val.outputs[0], sub.inputs[1])
+                mr.inputs[1].default_value = -0.02; mr.inputs[2].default_value = 0.02; mr.inputs[3].default_value = 0.0; mr.inputs[4].default_value = 1.0
+                L(sub.outputs[0], mr.inputs[0]); mask = mr.outputs[0]
+            src = b.inputs['Base Color']
+            if src.links: orig = src.links[0].from_socket
+            else:
+                rgb = N('ShaderNodeRGB'); rgb.outputs[0].default_value = src.default_value; orig = rgb.outputs[0]
+            bw = N('ShaderNodeRGBToBW'); add = N('ShaderNodeMath'); add.operation = 'ADD'; add.inputs[1].default_value = 0.3
+            tint = N('ShaderNodeMixRGB'); tint.blend_type = 'MULTIPLY'; tint.inputs[0].default_value = 1.0; tint.inputs[1].default_value = (*col, 1)
+            add.inputs[1].default_value = 0.12
+            L(orig, bw.inputs[0]); L(bw.outputs[0], add.inputs[0]); L(add.outputs[0], tint.inputs[2])
+            mix = N('ShaderNodeMixRGB'); mix.blend_type = 'MIX'; L(mask, mix.inputs[0]); L(orig, mix.inputs[1]); L(tint.outputs[0], mix.inputs[2]); L(mix.outputs[0], src)
+            if 'Emission Color' in b.inputs:
+                em = N('ShaderNodeMath'); em.operation = 'MULTIPLY'; em.inputs[1].default_value = emit; L(mask, em.inputs[0])
+                L(tint.outputs[0], b.inputs['Emission Color']); L(em.outputs[0], b.inputs['Emission Strength'])
+    for val in vals:
+        for t, v in keys:
+            val.outputs[0].default_value = v; val.outputs[0].keyframe_insert("default_value", frame=D._F(s.T(t)))
+    return o
+
+
+def held(s, what, keys, height, at=(0, 0, 0), yaw=0, name=None, side="R", tilt=None, lead=0.9):
+    """a real scanned tool in his hand, riding body-relative keys"""
+    e = _E(name or what)
+    m = s.real(what, at=at, yaw=yaw, height=height, name=f"{name or what} model"); m.parent = e
+    if tilt: m.rotation_mode = 'XYZ'; m.rotation_euler = tuple(RAD(a) for a in tilt)
+    s.handle(e, rel(keys, n=40), side=side, back=None, both=False, under=0.0, lead=lead)
+    return e, m
+
+
+# ============================================================ 1: the lamp finds the blue
 def shot1():
-    """FEELING: curiosity. TECHNIQUE: WIDE (about 0.15), a slow crane up. Blocking: Data small at frame left holding a
-    rope; a round corral trap of wooden rails at frame centre-right with a steel gate held up over its gap, corn on the
-    ground inside; golden hills and valley oaks behind. Performance: a wild pig trots in after the corn, Data hauls the
-    rope down and the gate drops shut behind it in a puff of dust; the pig spins round; he looks at us."""
+    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.26), a slow orbit. Blocking: Data at frame left in golden oak
+    hills at dawn; a wild pig big in the right foreground, side on. Performance: the pig trots in and stops; he sweeps
+    a hand lamp along its side and where the light passes the pig shows neon blue inside; he looks at us."""
     s = D.Shot(globals(), "oak_hills_corral_trap_dawn")
     s.sky("dawn", sun_az=60, strength=1.0)
-    s.hero(u=0.24, height=0.16, face_v=0.5, cam_h=0.6, yaw=30)
+    s.hero(u=0.26, height=0.26, face_v=0.44, cam_h=0.55, yaw=50)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
-    land(s); hills(seed=4)
-    oaks(s, [(0.05, D0 + 15), (0.95, D0 + 17), (0.5, D0 + 24), (1.25, D0 + 11), (-0.2, D0 + 22), (0.72, D0 + 34)], seed=2)
-    g = s.at(0.64, D0 + 2.6); g = Vector((g.x, g.y, 0)); t0 = 0.5
-    pen = s.at(0.64, D0 + 6.5)
-    s.real("corral", at=(pen.x, pen.y, 0.0), yaw=math.degrees(yc), height=1.5, name="corral rails")
-    gate = s.real("trap_gate", at=(g.x, g.y, 1.0), yaw=math.degrees(yc), height=1.6, name="trap gate")
-    yg = math.degrees(gate.rotation_euler.z)
-    s.move(gate, [(0.0, Vector((g.x, g.y, 1.0)), (0, 0, yg)), (t0, Vector((g.x, g.y, 1.0)), (0, 0, yg)), (t0 + 0.06, Vector((g.x, g.y, 0.0)), (0, 0, yg)), (1.0, Vector((g.x, g.y, 0.0)), (0, 0, yg))], by="hand", ease=False)
-    stl = _mat("trap post steel", "#5B6066", rough=0.45, metal=0.8)
-    for sgn in (-1, 1):
-        tp = g + rt * (1.0 * sgn)
-        K.cyl("trap gate post", (tp.x, tp.y, 1.0), 0.045, 2.0, stl, v=12)
-    K.cyl("trap gate beam", (g.x, g.y, 2.0), 0.045, 2.1, stl, rot=(0, RAD(90), yc), v=12)
-    c = g - fh * 1.55 + rt * 0.15
-    for k in range(5):
-        s.real("corn_cob", at=(c.x + 0.22 * math.cos(k * 1.3), c.y + 0.22 * math.sin(k * 1.3), 0.02), yaw=k * 70, height=0.25, name=f"corn cob {k}")
-    out_p = g + fh * 3.2 + rt * 1.0; mid = g + fh * 0.4; inn = g - fh * 1.3 + rt * 0.1
-    pig = s.real("boar", at=(out_p.x, out_p.y, 0.0), yaw=yaw_to(out_p, mid), height=1.0, name="wild pig")
-    y1 = yaw_to(out_p, mid); y_in = yaw_to(mid, inn)
-    s.move(pig, [(0.0, Vector((out_p.x, out_p.y, 0)), (0, 0, y1)), (0.26, Vector((mid.x, mid.y, 0)), (0, 0, y_in)), (0.44, Vector((inn.x, inn.y, 0)), (0, 0, y_in)),
-                 (t0 + 0.05, Vector((inn.x, inn.y, 0)), (0, 0, y_in)), (t0 + 0.14, Vector((inn.x, inn.y, 0.12)), (0, 0, y_in + 110)), (t0 + 0.22, Vector((inn.x, inn.y, 0)), (0, 0, y_in + 100)), (1.0, Vector((inn.x, inn.y, 0)), (0, 0, y_in + 95))], by="self", ease=False)
-    s.dust(Vector((g.x, g.y, 0.05)), t0 + 0.05, w=1.6, h=0.8, dur=1.6, col=(0.8, 0.72, 0.55), dens=1.2, seed=2.0); s.shake(t0 + 0.06, amp=0.02, dur=0.4)
+    land(s); hills(seed=4, y0=40.0, y1=110.0, h=14.0)
+    oaks(s, [(0.02, D0 + 9), (0.9, D0 + 11), (0.5, D0 + 16), (1.3, D0 + 8), (-0.25, D0 + 14), (0.7, D0 + 24)], seed=2)
+    t0 = 0.34; t1 = 0.62
+    hp = s.hand_point("R", (0.75, 0.55, 0.0), 0.0)
+    stand = Vector((hp.x, hp.y, 0)) + rt * 0.5 - fh * 0.15
+    start = stand + rt * 3.2 + fh * 0.6
+    yp = yaw_to(start, stand)
+    pig = s.real("boar", at=(start.x, start.y, 0.0), yaw=yp, height=1.05, name="wild pig")
+    s.move(pig, [(0.0, Vector((start.x, start.y, 0)), (0, 0, yp)), (0.24, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (t1 + 0.1, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (t1 + 0.18, Vector((stand.x, stand.y, 0)), (-6, 0, yp + 8)), (1.0, Vector((stand.x, stand.y, 0)), (0, 0, yp + 6))], by="self", ease=True)
+    blue_inside(s, pig, "ball", [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], centre=(stand.x, stand.y, 0.3), r=0.3, emit=0.45)
+    s.glow(Vector((stand.x, stand.y, 0.34)) - fh * 0.45, power=10.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.2, name="blue pig glow")
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    grip = _E("rope grip")
-    K.cyl("rope grip toggle", (0, 0, 0), 0.016, 0.12, _mat("rope toggle wood", "#8A6A3E", rough=0.6), rot=(RAD(90), 0, 0), v=10, parent=grip)
-    s.handle(grip, rel([(0.0, (0.5, 0.7, 0.75)), (t0 - 0.08, (0.5, 0.7, 0.75)), (t0, (0.45, 0.75, -0.1)), (1.0, (0.45, 0.75, -0.1))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    s.tether("trap rope", grip, Vector((g.x, g.y, 2.0)), r=0.012, m=_mat("hemp rope", "#B79A62", rough=0.8), sag=0.5)
-    caused(s, gate, pig, grip)
-    s.act([(0.03, "look", pig, 0.6), (0.05, "face", "determined"), (t0 + 0.1, "face", "pleased"), (0.86, "look", "lens", 1.0)])
-    nm = ["golden grass", "salinas hills", "valley oak", "corral rails", "trap gate", "corn cob", "wild pig", "rope grip", "trap rope", "dust"]
+    lamp, lm = held(s, "flashlight", [(0.0, (0.5, 0.35, -0.3)), (t0 - 0.1, (0.5, 0.35, -0.3)), (t0, (0.72, 0.2, 0.0)), (t1, (0.72, 0.75, 0.0)), (1.0, (0.7, 0.6, -0.05))], height=0.16, name="hand lamp", tilt=(0, 0, 0))
+    caused(s, pig, lamp, lm)
+    s.act([(0.04, "look", pig, 0.6), (0.06, "face", "determined"), (t0 + 0.14, "face", "surprised", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["golden grass", "salinas hills", "valley oak", "wild pig", "hand lamp"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dawn in golden oak hills Data hauls down a rope and the steel gate of a round corral trap drops shut behind a wild pig that has trotted in after the corn; the pig spins round inside",
-              [grip, gate, pig], 0.1, 0.9, moves=[grip])
-    s.crane(0.0, 1.0, 0.5)
+    s.happens("at dawn in golden oak hills a wild pig trots up and stops; Data sweeps a hand lamp along its side and where the light passes the pig shows neon blue inside",
+              [lamp, pig], 0.1, 0.9, moves=[lamp])
+    s.orbit(0.0, 1.0, 6)
     return s.done()
 
 
-# ============================================================ 2: the ribs come out blue
+# ============================================================ 2: the knife opens it blue
 def shot2():
     """FEELING: dread. TECHNIQUE: CLOSE (about 0.44), a slow push. Blocking: Data at frame left in a plank butcher shed;
-    a pig carcass hangs from a steel rail at frame right, within his reach. Performance: he reaches into the carcass and
-    pulls a rack of ribs out toward the lens: it is neon blue and lights his face; the carcass swings; he looks at us."""
+    a split pig carcass hangs from a steel rail and fills the right of the frame. Performance: he draws a knife down the
+    carcass and behind the blade the meat and fat are neon blue; he steps back; he looks at us."""
     s = D.Shot(globals(), "ranch_butcher_shed_hanging_pig")
     s.room(floor="concrete_floor_worn_001", wall="weathered_planks", tint="", w=(-1.9, 2.6), d=(-3.6, 1.7), h=1.9, window=(-1.5, -0.7), sky="day", sun_az=-140, lamp=120.0, trim="#6B5A45")
-    s.hero(u=0.3, height=0.44, face_v=0.52, yaw=26)
+    s.hero(u=0.2, height=0.42, face_v=0.48, yaw=46)
     rt, fh, yc = basis(s)
-    t0 = 0.3
+    t0 = 0.28; t1 = 0.74
     hp = s.hand_point("R", (0.72, 0.8, 0.12), 0.0)
-    cp = Vector((hp.x, hp.y, 0)) + fh * 0.1 + rt * 0.06
+    cp = Vector((hp.x, hp.y, 0)) + fh * 0.14 + rt * 0.1
     car = s.real("hanging_carcass", at=(cp.x, cp.y, 0.3), yaw=math.degrees(yc) + 20, height=2.3, name="hanging pig")
-    yk = math.degrees(car.rotation_euler.z)
-    s.move(car, [(0.0, Vector((cp.x, cp.y, 0.3)), (0, 0, yk)), (t0, Vector((cp.x, cp.y, 0.3)), (0, 0, yk)), (t0 + 0.05, Vector((cp.x, cp.y, 0.3)), (5, 0, yk + 9)), (t0 + 0.13, Vector((cp.x, cp.y, 0.3)), (-3, 0, yk - 5)),
-                 (t0 + 0.22, Vector((cp.x, cp.y, 0.3)), (2, 0, yk + 3)), (t0 + 0.32, Vector((cp.x, cp.y, 0.3)), (0, 0, yk)), (1.0, Vector((cp.x, cp.y, 0.3)), (0, 0, yk))], by="hand", ease=True)
+    z_top = s.hand_point("R", (0.6, 0.8, 0.6), 0.0).z; z_bot = s.hand_point("R", (0.6, 0.8, -0.25), 0.0).z
+    blue_inside(s, car, "above", [(0.0, 3.0), (t0, 1.7), (t0 + (t1 - t0) * 0.5, 0.95), (t1, 0.2), (1.0, 0.2)], emit=0.3)
     st = _mat("shed rail steel", "#70757B", rough=0.4, metal=0.9)
-    K.cyl("meat rail", (cp.x, cp.y, 1.72), 0.025, 3.0, st, rot=(0, RAD(90), yc), v=12)
-    K.cyl("meat hook", (cp.x, cp.y, 1.62), 0.01, 0.2, st, v=8)
-    ribs = _E("blue ribs")
-    rb = s.real("pork_slab", at=(0, 0, -0.08), yaw=90, height=0.3, name="blue rib rack"); rb.parent = ribs
-    blue(rb, emit=1.2)
-    s.appear(rb, t0 - 0.04)
-    s.handle(ribs, rel([(0.0, (0.72, 0.8, 0.12)), (t0, (0.72, 0.8, 0.12)), (t0 + 0.16, (0.66, 0.3, 0.3)), (1.0, (0.66, 0.3, 0.3))], n=40), side="R", back=None, both=False, under=0.0, lead=1.1)
-    s.glow(s.hand_point("R", (0.6, 0.3, 0.35), 0.0), power=14.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.16, 1.0), (1.0, 1.0)], r=0.2, name="blue meat glow")
-    caused(s, car, ribs, rb)
-    s.act([(0.03, "turn", 44), (0.04, "look", car, 0.6), (0.06, "face", "determined"), (t0 + 0.14, "look", ribs, 0.9), (t0 + 0.18, "face", "alarmed", 1.2), (0.84, "look", "lens", 1.0), (0.86, "face", "worried")])
-    nm = ["hanging pig", "meat rail", "meat hook", "blue ribs", "blue rib rack", "room"]
+    K.cyl("meat rail", (cp.x, cp.y, 1.74), 0.025, 3.4, st, rot=(0, RAD(90), yc), v=12)
+    s.glow(Vector((cp.x, cp.y, 0.9)) - fh * 0.5 - rt * 0.1, power=12.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.25, name="blue meat glow")
+    s.act([(0.04, "step", (0.06, -0.14), 0.9)])
+    kn, km = held(s, "knife", [(0.0, (0.5, 0.5, 0.0)), (t0 - 0.12, (0.5, 0.5, 0.0)), (t0, (0.66, 0.8, 0.6)), (t1, (0.66, 0.8, -0.25)), (t1 + 0.12, (0.5, 0.55, -0.2)), (1.0, (0.5, 0.55, -0.2))], height=0.27, name="butcher knife", lead=1.1)
+    caused(s, car, kn, km)
+    s.act([(0.04, "look", car, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "alarmed", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["hanging pig", "meat rail", "butcher knife", "room"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a plank butcher shed Data reaches into a hanging pig carcass and pulls out a rack of ribs: it is neon blue, and its glow lights his face while the carcass swings",
-              [ribs, car], 0.12, 0.9, moves=[ribs])
-    s.push(0.0, 1.0, to=s.hand_point("R", (0.66, 0.3, 0.3), 0.0), k=0.14)
+    s.happens("in a plank butcher shed Data draws a knife down a hanging pig carcass and behind the blade the meat and fat show neon blue from top to bottom",
+              [kn, car], 0.12, 0.9, moves=[kn])
+    s.push(0.0, 1.0, to=Vector((cp.x, cp.y, 0.9)), k=0.12)
     return s.done()
 
 
-# ============================================================ 3: the lab pours out the answer
+# ============================================================ 3: the stomach spills the answer
 def shot3():
-    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.28), a slow orbit. Blocking: Data at frame left in a white lab; a
-    steel table at frame centre-right with a white tray on it. Performance: he tips a steel pail over the tray and bright
-    blue pellets pour out and pile up; he leans to look, then to us."""
+    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.3), a slow orbit. Blocking: Data at frame left in a white lab; a
+    steel table with a white tray at frame centre-right, a pale pig stomach on the tray. Performance: he lifts the
+    stomach, tips it, and chunky bright blue pellets pour out of it and pile on the tray; he looks at us."""
     s = D.Shot(globals(), "wildlife_lab_steel_bench")
     s.room(floor="concrete_floor_02", wall="white_plaster_02", tint="#EEF2F3", w=(-2.0, 3.0), d=(-3.6, 2.2), h=1.8, window=(1.2, 2.6), sky="overcast", sun_az=-150, lamp=220.0, trim="#D5DBDD")
-    s.hero(u=0.27, height=0.31, face_v=0.5, cam_h=0.8, yaw=24)
+    s.hero(u=0.24, height=0.33, face_v=0.5, cam_h=0.9, yaw=40)
     rt, fh, yc = basis(s)
     hp = s.hand_point("R", (0.7, 0.75, 0.05), 0.0)
-    tp = Vector((hp.x, hp.y, 0)) + rt * 0.25 + fh * 0.1
-    top = hp.z - 0.03
+    tp = Vector((hp.x, hp.y, 0)) + rt * 0.22 + fh * 0.06
+    top = hp.z - 0.04
     tb = s.real("steel_table", at=(tp.x, tp.y, 0.0), yaw=math.degrees(yc), height=top / D.U, name="lab table")
-    tray = K.box("lab tray", (tp.x, tp.y, top + 0.012), (0.46, 0.32, 0.024), _mat("lab tray enamel", "#F4F6F6", rough=0.25), bev=0.008); tray.rotation_euler.z = yc
+    tray = K.box("lab tray", (tp.x, tp.y, top + 0.012), (0.5, 0.36, 0.024), _mat("lab tray enamel", "#F4F6F6", rough=0.25), bev=0.008); tray.rotation_euler.z = yc
     t0 = 0.26
-    pour = Vector((tp.x, tp.y, top + 0.3)) - rt * 0.08
-    for k in range(6):
-        pellets(s, pour, 22, t0 + 0.02 + k * 0.07, seed=30 + k, speed=0.35, spread=0.35, up=0.05, ground_z=top + 0.03)
-    pile = K.sph("blue pellet pile", (tp.x, tp.y, top + 0.02), 0.09, _mat("bait pellet blue", "#1466F0", rough=0.5, emit=0.6), scale=(1.3, 1.0, 0.45))
-    _keyscale(s, pile, [(0.0, (0.01, 0.01, 0.01)), (t0 + 0.04, (0.01, 0.01, 0.01)), (t0 + 0.5, (1.3, 1.0, 0.45)), (1.0, (1.3, 1.0, 0.45))])
-    pe = _E("specimen pail")
-    pl = s.real("pail", at=(0, 0, -0.14), yaw=0, height=0.26, name="steel pail"); pl.parent = pe
-    s.handle(pe, rel([(0.0, (0.55, 0.6, 0.25)), (t0 - 0.1, (0.55, 0.6, 0.25)), (t0, (0.7, 0.72, 0.42)), (t0 + 0.5, (0.7, 0.72, 0.42)), (t0 + 0.62, (0.55, 0.6, 0.2)), (1.0, (0.55, 0.6, 0.2))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    _keyrot(s, pl, [(0.0, (0, 0, 0)), (t0 - 0.08, (0, 0, 0)), (t0 + 0.02, (0, 115, 0)), (t0 + 0.5, (0, 125, 0)), (t0 + 0.62, (0, 0, 0)), (1.0, (0, 0, 0))])
-    s.glow(Vector((tp.x, tp.y, top + 0.3)), power=6.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.4, 1.0), (1.0, 1.0)], r=0.2, name="blue pellet glow")
-    caused(s, pe, pl, pile)
-    s.act([(0.03, "turn", 40), (0.04, "look", tray, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "surprised", 1.0), (0.84, "look", "lens", 1.0), (0.86, "face", "worried")])
-    for aid, u_, d_, sc_ in (("wooden_bookshelf_worn", 0.55, 2.05, 1.0), ("metal_toolbox", 0.95, 1.6, 1.0), ("cardboard_box_01", 0.1, 1.9, 1.0)):
-        q = s.at(u_, Vector((s.C.x, s.C.y, 0)).length + d_); s.model(aid, at=(q.x, min(q.y, 1.95), 0.0), yaw=math.degrees(yc) + 180, scale=sc_, name=f"lab {aid}")
-    nm = ["lab wooden", "lab metal", "lab cardboard", "lab table", "lab tray", "blue pellet pile", "specimen pail", "steel pail", "debris", "room"]
+    for aid, u_, d_ in (("wooden_bookshelf_worn", 0.6, 2.05), ("metal_toolbox", 0.95, 1.6), ("cardboard_box_01", 0.1, 1.9)):
+        q = s.at(u_, Vector((s.C.x, s.C.y, 0)).length + d_); s.model(aid, at=(q.x, min(q.y, 1.95), 0.0), yaw=math.degrees(yc) + 180, scale=1.0, name=f"lab {aid}")
+    s.act([(0.04, "step", (0.06, -0.14), 0.9)])
+    sac = _E("pig stomach")
+    sm = s.real("ham", at=(0, 0, -0.09), yaw=0, height=0.3, name="pig stomach model"); sm.parent = sac
+    pour_h = (0.62, 0.62, 0.75)
+    s.handle(sac, rel([(0.0, (0.66, 0.66, 0.2)), (t0 - 0.12, (0.66, 0.66, 0.2)), (t0, pour_h), (0.8, pour_h), (1.0, pour_h)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
+    _keyrot(s, sm, [(0.0, (0, 0, 0)), (t0 - 0.06, (0, 0, 0)), (t0 + 0.04, (0, 100, 0)), (1.0, (0, 110, 0))])
+    pour = Vector((tp.x, tp.y, top + 0.2)) + rt * 0.17 - fh * 0.05
+    for k in range(10):
+        pellets(s, pour, 26, t0 + 0.05 + k * 0.05, seed=30 + k, speed=0.32, spread=0.3, up=0.02, size=(0.016, 0.028), ground_z=top + 0.04)
+    s.glow(Vector((tp.x, tp.y, top + 0.3)), power=5.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.4, 1.0), (1.0, 1.0)], r=0.2, name="blue pellet glow")
+    caused(s, sac, sm)
+    s.act([(0.04, "look", tray, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "surprised", 1.0), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["lab wooden", "lab metal", "lab cardboard", "lab table", "lab tray", "pig stomach", "debris", "room"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a white lab Data tips a steel pail over a white tray on a steel table and bright blue pellets pour out of it and pile up",
-              [pe, pile], 0.12, 0.9, moves=[pe])
+    s.happens("in a white lab Data lifts a pale pig stomach off a tray on a steel table and tips it, and chunky bright blue pellets pour out of it and pile up on the tray",
+              [sac], 0.12, 0.9, moves=[sac])
     s.orbit(0.0, 1.0, 6)
     return s.done()
 
 
 # ============================================================ 4: the bait, and who eats it
 def shot4():
-    """FEELING: unease. TECHNIQUE: MEDIUM-WIDE (about 0.19), a slow crane. Blocking: Data at frame left at the edge of
-    a crop field, a black bait box on the ground in front of him; crop rows and golden hills behind. Performance: he
-    pours blue bait from a bucket into the box; a wild pig trots up, shoulders him aside, tips the box and eats."""
+    """FEELING: unease. TECHNIQUE: WIDE (about 0.16), then the lens pushes in on the bait. Blocking: Data at frame left
+    at the edge of a crop field, a black bait box with a yellow RAT POISON label in front of him. Performance: he pours
+    blue bait from a bucket into the box; a rat sniffs it and runs; a wild pig charges up, knocks the box over with its
+    snout and eats the spilled pellets."""
     s = D.Shot(globals(), "lettuce_farm_edge_bait_station")
     s.sky("afternoon", sun_az=-50, strength=1.0)
-    s.hero(u=0.3, height=0.19, face_v=0.5, cam_h=0.7, yaw=28)
+    s.hero(u=0.3, height=0.16, face_v=0.52, cam_h=0.3, yaw=28)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
-    land(s, aid="brown_mud", tint="#7A6248", name="farm soil", scale=1.2); hills(seed=7)
-    oaks(s, [(1.2, D0 + 16), (-0.1, D0 + 20), (0.6, D0 + 30)], seed=5)
+    land(s, aid="brown_mud", tint="#7A6248", name="farm soil", scale=1.2); hills(seed=7, y0=40.0, y1=110.0, h=14.0)
+    oaks(s, [(1.2, D0 + 12), (-0.1, D0 + 15), (0.6, D0 + 22), (0.35, D0 + 30)], seed=5)
     rnd = random.Random(4)
-    for r in range(9):
-        for k in range(16):
-            p = s.at(-0.6 + k * 0.15, D0 + 1.6 + r * 0.9)
-            s.model("calathea_orbifolia_01", at=(p.x + rnd.uniform(-0.05, 0.05), p.y, 0.0), yaw=rnd.uniform(0, 360), scale=rnd.uniform(0.8, 1.05), name=f"lettuce {r} {k}")
+    for r in range(10):
+        for k in range(18):
+            p = s.at(-0.7 + k * 0.14, D0 + 1.3 + r * 0.8)
+            s.model("calathea_orbifolia_01", at=(p.x + rnd.uniform(-0.05, 0.05), p.y, 0.0), yaw=rnd.uniform(0, 360), scale=rnd.uniform(1.0, 1.3), name=f"lettuce {r} {k}")
+    for k in range(26):
+        p = s.at(-0.3 + k * 0.065, D0 - 1.6)
+        s.model("calathea_orbifolia_01", at=(p.x, p.y + rnd.uniform(-0.1, 0.1), 0.0), yaw=rnd.uniform(0, 360), scale=rnd.uniform(0.6, 0.8), name=f"lettuce near {k}")
     hp = s.hand_point("R", (0.6, 0.8, -0.2), 0.0)
-    bp = Vector((hp.x, hp.y, 0)) + rt * 0.2 + fh * 0.05
+    bp = Vector((hp.x, hp.y, 0)) + rt * 0.22 - fh * 0.05
     box = _E("bait box", loc=(bp.x, bp.y, 0.0))
-    bk = _mat("bait station black", "#1C1D1F", rough=0.5)
-    K.box("bait box tray", (bp.x, bp.y, 0.05), (0.42, 0.3, 0.1), bk, bev=0.02, parent=box)
-    K.box("bait box lid", (bp.x, bp.y + 0.14, 0.2), (0.42, 0.03, 0.26), bk, bev=0.01, parent=box)
-    t0 = 0.14; t_pig = 0.5
+    bk = _mat("bait station black", "#1C1D1F", rough=0.5); yl = _mat("warning label yellow", "#F2C81E", rough=0.5); ink = _mat("warning label ink", "#111111", rough=0.6)
+    K.box("bait box tray", (bp.x, bp.y, 0.06), (0.5, 0.34, 0.12), bk, bev=0.02, parent=box)
+    K.box("bait box lid", (bp.x + fh.x * 0.17, bp.y + fh.y * 0.17, 0.26), (0.5, 0.03, 0.3), bk, bev=0.01, parent=box).rotation_euler.z = yc
+    lb = K.box("bait box label", (bp.x + fh.x * 0.15, bp.y + fh.y * 0.15, 0.27), (0.42, 0.006, 0.2), yl, bev=0.002, parent=box); lb.rotation_euler.z = yc
+    for body, dz, sz in (("RAT", 0.045, 0.085), ("POISON", -0.045, 0.085)):
+        K.text("bait box label text", body, (bp.x + fh.x * 0.144, bp.y + fh.y * 0.144, 0.27 + dz - 0.03), sz, (RAD(90), 0, yc), ink, extrude=0.002, parent=box)
+    t0 = 0.1; t_rat = 0.3; t_pig = 0.52
     for k in range(4):
-        pellets(s, Vector((bp.x, bp.y, 0.45)), 16, t0 + 0.03 + k * 0.06, seed=60 + k, speed=0.3, spread=0.3, up=0.05, ground_z=0.11)
-    heap = K.sph("bait heap", (bp.x, bp.y, 0.1), 0.1, _mat("bait pellet blue", "#1466F0", rough=0.5, emit=0.6), scale=(1.5, 1.0, 0.5), parent=box)
-    _keyscale(s, heap, [(0.0, (0.01, 0.01, 0.01)), (t0 + 0.05, (0.01, 0.01, 0.01)), (t0 + 0.32, (1.5, 1.0, 0.5)), (1.0, (1.5, 1.0, 0.5))])
+        pellets(s, Vector((bp.x, bp.y, 0.42)), 16, t0 + 0.03 + k * 0.05, seed=60 + k, speed=0.25, spread=0.25, up=0.02, size=(0.013, 0.022), ground_z=0.13)
     be = _E("bait bucket")
     bu = s.real("bucket", at=(0, 0, -0.16), yaw=0, height=0.3, name="steel bucket"); bu.parent = be
-    s.handle(be, rel([(0.0, (0.5, 0.7, 0.0)), (t0 - 0.06, (0.5, 0.7, 0.0)), (t0, (0.62, 0.8, 0.12)), (t0 + 0.3, (0.62, 0.8, 0.12)), (t0 + 0.38, (0.45, 0.6, -0.05)), (1.0, (0.45, 0.6, -0.05))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    _keyrot(s, bu, [(0.0, (0, 0, 0)), (t0 - 0.04, (0, 0, 0)), (t0 + 0.03, (0, 110, 0)), (t0 + 0.3, (0, 120, 0)), (t0 + 0.38, (0, 0, 0)), (1.0, (0, 0, 0))])
-    far = s.at(1.25, D0 + 7.0); near = Vector((bp.x, bp.y, 0)) + rt * 0.75 + fh * 0.1
+    s.handle(be, rel([(0.0, (0.5, 0.7, 0.0)), (t0 - 0.06, (0.5, 0.7, 0.0)), (t0, (0.62, 0.8, 0.12)), (t0 + 0.24, (0.62, 0.8, 0.12)), (t0 + 0.32, (0.45, 0.6, -0.05)), (1.0, (0.45, 0.6, -0.05))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
+    _keyrot(s, bu, [(0.0, (0, 0, 0)), (t0 - 0.04, (0, 0, 0)), (t0 + 0.03, (0, 110, 0)), (t0 + 0.24, (0, 120, 0)), (t0 + 0.32, (0, 0, 0)), (1.0, (0, 0, 0))])
+    r0 = Vector((bp.x, bp.y, 0)) + rt * 1.6 - fh * 0.3; r1 = Vector((bp.x, bp.y, 0)) + rt * 0.42 - fh * 0.12
+    yr = yaw_to(r0, r1)
+    rat = s.real("rat", at=(r0.x, r0.y, 0.0), yaw=yr, height=0.1, name="field rat")
+    s.move(rat, [(0.0, r0, (0, 0, yr)), (0.14, r0, (0, 0, yr)), (t_rat, r1, (0, 0, yr)), (t_rat + 0.08, r1, (0, 0, yr)), (t_rat + 0.12, r1, (0, 0, yr + 170)), (t_rat + 0.24, r0 + rt * 2.5, (0, 0, yr + 180)), (1.0, r0 + rt * 2.5, (0, 0, yr + 180))], by="self", ease=False)
+    far = s.at(1.3, D0 + 5.0); far = Vector((far.x, far.y, 0)); near = Vector((bp.x, bp.y, 0)) + rt * 0.78 - fh * 0.05
     yp = yaw_to(far, near)
-    pig = s.real("boar", at=(far.x, far.y, 0.0), yaw=yp, name="wild pig")
-    s.move(pig, [(0.0, Vector((far.x, far.y, 0)), (0, 0, yp)), (0.24, Vector((far.x, far.y, 0)), (0, 0, yp)), (t_pig, Vector((near.x, near.y, 0)), (0, 0, yp)), (t_pig + 0.08, Vector((near.x, near.y, 0)) - rt * 0.3, (6, 0, yp)),
-                 (t_pig + 0.2, Vector((near.x, near.y, 0)) - rt * 0.28, (14, 0, yp)), (t_pig + 0.3, Vector((near.x, near.y, 0)) - rt * 0.28, (8, 0, yp)), (t_pig + 0.4, Vector((near.x, near.y, 0)) - rt * 0.28, (14, 0, yp)), (1.0, Vector((near.x, near.y, 0)) - rt * 0.28, (10, 0, yp))], by="self", ease=True)
-    s.move(box, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.06, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.14, Vector((bp.x, bp.y, 0.03)) - rt * 0.1, (0, -55, 12)), (1.0, Vector((bp.x, bp.y, 0.03)) - rt * 0.1, (0, -55, 12))], by="self", ease=True)
-    pellets(s, Vector((bp.x, bp.y, 0.15)) - rt * 0.15, 30, t_pig + 0.1, seed=77, speed=0.9, spread=0.8, up=0.5, size=(0.014, 0.022))
-    caused(s, be, bu, heap, box, pig)
-    s.act([(0.03, "look", box, 0.6), (0.05, "face", "determined"), (0.32, "look", pig, 0.8), (t_pig - 0.02, "face", "alarmed", 1.0), (t_pig, "step", (-0.22, -0.06), 0.6), (0.72, "look", pig, 0.8), (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
-    nm = ["farm soil", "salinas hills", "valley oak", "lettuce", "bait box", "bait heap", "bait bucket", "steel bucket", "wild pig", "debris"]
+    pig = s.real("boar", at=(far.x, far.y, 0.0), yaw=yp, height=1.05, name="wild pig")
+    eat = near - rt * 0.3
+    s.move(pig, [(0.0, far, (0, 0, yp)), (0.36, far, (0, 0, yp)), (t_pig, near, (0, 0, yp)), (t_pig + 0.06, eat, (8, 0, yp)),
+                 (t_pig + 0.16, eat, (16, 0, yp)), (t_pig + 0.24, eat, (9, 0, yp)), (t_pig + 0.32, eat, (16, 0, yp)), (t_pig + 0.4, eat, (10, 0, yp)), (1.0, eat, (16, 0, yp))], by="self", ease=True)
+    s.move(box, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.12, Vector((bp.x, bp.y, 0.04)) - rt * 0.16, (0, -70, 10)), (1.0, Vector((bp.x, bp.y, 0.04)) - rt * 0.16, (0, -70, 10))], by="self", ease=True)
+    pellets(s, Vector((bp.x, bp.y, 0.14)) + rt * 0.05, 60, t_pig + 0.08, seed=77, speed=0.7, spread=0.7, up=0.35, size=(0.014, 0.024))
+    s.dust(Vector((near.x, near.y, 0.05)), t_pig, w=0.8, h=0.4, dur=1.2, col=(0.6, 0.5, 0.4), dens=0.9, seed=4.0)
+    caused(s, be, bu, box, pig, rat)
+    s.act([(0.03, "look", box, 0.6), (0.05, "face", "determined"), (t_rat, "look", rat, 0.7), (0.42, "look", pig, 0.8), (t_pig - 0.03, "face", "alarmed", 1.0), (t_pig, "step", (-0.22, -0.06), 0.6), (0.74, "look", pig, 0.8), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    nm = ["farm soil", "salinas hills", "valley oak", "lettuce", "bait box", "bait bucket", "steel bucket", "wild pig", "field rat", "debris", "dust"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at the edge of a crop field Data pours bright blue pellets from a bucket into a black bait box; a wild pig trots up, shoulders him aside, tips the box over and eats the spilled blue pellets",
-              [be, heap, pig, box], 0.1, 0.92, moves=[be])
-    s.crane(0.0, 1.0, 0.3)
+    s.happens("at the edge of a crop field Data pours bright blue pellets from a bucket into a black bait box labelled RAT POISON; a rat sniffs it and runs off; a wild pig charges up, knocks the box over with its snout and eats the spilled blue pellets",
+              [be, rat, pig, box], 0.08, 0.92, moves=[be])
+    s.push(0.22, 0.52, to=Vector((bp.x, bp.y, 0.3)) - rt * 0.15, k=0.3)
     return s.done()
 
 
-# ============================================================ 5: one burger in twelve
+# ============================================================ 5: one chop in a dozen
 def shot5():
-    """FEELING: unease (the question). TECHNIQUE: CLOSE (about 0.4), a slow orbit. Blocking: Data at frame left at a
-    backyard grill at dusk, twelve burgers on it in rows; a picket fence and golden hills behind. Performance: he flips
-    one burger with a spatula and it lands neon blue side up; a bear's head comes over the fence and takes it."""
+    """FEELING: unease (the question). TECHNIQUE: MEDIUM-CLOSE (about 0.36), a slow push to the grill. Blocking: Data
+    at frame left at a backyard grill at dusk, a dozen pork chops on it in two rows of six, a white card on the open
+    lid reading 1 IN 12. Performance: he flips one chop with a spatula and the side that lands up is neon blue among
+    eleven pink ones; he looks at it, then at us."""
     s = D.Shot(globals(), "backyard_grill_evening_bear")
     s.sky("dusk", sun_az=-120, strength=1.0)
-    s.hero(u=0.27, height=0.4, face_v=0.5, cam_h=1.05, yaw=24)
+    s.hero(u=0.23, height=0.36, face_v=0.46, cam_h=1.3, yaw=26)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     land(s, aid="leafy_grass", tint="#9DBB6C", name="back lawn", scale=1.4); hills(seed=11, tint="#A89A62")
@@ -313,42 +356,35 @@ def shot5():
     gp = Vector((hp.x, hp.y, 0)) + rt * 0.3 + fh * 0.12
     top = hp.z - 0.03
     gr = s.real("grill_open", at=(gp.x, gp.y, 0.0), yaw=math.degrees(yc), height=top / D.U / 0.62, name="backyard grill")
-    burg = []
+    chops = []
     for r in range(2):
         for k in range(6):
-            p = Vector((gp.x, gp.y, top)) + rt * (-0.25 + k * 0.1) + fh * (-0.06 + r * 0.12)
-            burg.append(s.real("burger", at=(p.x, p.y, top), yaw=k * 40, height=0.13, name=f"burger {r} {k}"))
-    one = burg[1]; p1 = Vector(one.location)
-    bl = s.real("burger", at=(p1.x, p1.y, top), yaw=30, height=0.13, name="blue burger"); blue(bl, emit=1.4)
-    t0 = 0.3
-    s.move(one, [(0.0, p1, (0, 0, 0)), (t0, p1, (0, 0, 0)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, 0))], by="hand", ease=False)
+            p = Vector((gp.x, gp.y, top)) + rt * (-0.26 + k * 0.105) + fh * (-0.07 + r * 0.13)
+            chops.append(s.real("pork_slab", at=(p.x, p.y, top), yaw=math.degrees(yc) + 90, height=0.085, name=f"pork chop {r} {k}"))
+    one = chops[2]; p1 = Vector(one.location); y1 = math.degrees(one.rotation_euler.z)
+    bl = s.real("pork_slab", at=(p1.x, p1.y, top), yaw=math.degrees(yc) + 90, height=0.085, name="blue pork chop"); blue(bl, emit=0.5)
+    t0 = 0.34
+    s.move(one, [(0.0, p1, (0, 0, y1)), (t0, p1, (0, 0, y1)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, y1))], by="hand", ease=False)
     s.appear(one, t0 + 0.05, show=False); s.appear(bl, t0 + 0.05)
-    s.move(bl, [(0.0, p1 + Vector((0, 0, 0.16)), (90, 0, 0)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, 0)), (t0 + 0.1, p1, (180, 0, 0)), (0.74, p1, (180, 0, 0))], by="hand", ease=False)
-    s.glow(p1 + Vector((0, 0, 0.12)), power=5.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0 + 0.05, 0.0), (t0 + 0.12, 1.0), (0.8, 1.0), (0.86, 0.0)], r=0.1, name="blue burger glow")
+    s.move(bl, [(0.0, p1 + Vector((0, 0, 0.16)), (90, 0, y1)), (t0 + 0.05, p1 + Vector((0, 0, 0.16)), (90, 0, y1)), (t0 + 0.1, p1 + Vector((0, 0, 0.03)), (180, 0, y1)), (1.0, p1 + Vector((0, 0, 0.03)), (180, 0, y1))], by="hand", ease=False)
+    s.glow(p1 + Vector((0, 0, 0.14)), power=4.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0 + 0.05, 0.0), (t0 + 0.12, 1.0), (1.0, 1.0)], r=0.1, name="blue chop glow")
     s.glow(Vector((gp.x, gp.y, top - 0.1)), power=10.0, col=(1.0, 0.45, 0.12), r=0.2, name="coals glow")
-    fx = gp + fh * 0.95 - rt * 2.6; fy = gp + fh * 0.95 + rt * 2.6; n = 11
+    card = Vector((gp.x, gp.y, top + 0.17)) + fh * 0.19 + rt * 0.02
+    cb = K.box("grill card", tuple(card), (0.34, 0.006, 0.13), _mat("grill card white", "#F5F5F0", rough=0.6), bev=0.002); cb.rotation_euler.z = yc
+    K.text("grill card text", "1 IN 12", tuple(card - fh * 0.006 + Vector((0, 0, -0.035))), 0.085, (RAD(90), 0, yc), _mat("warning label ink", "#111111", rough=0.6), extrude=0.002)
+    fx = gp + fh * 1.6 - rt * 3.0; fy = gp + fh * 1.6 + rt * 3.0; n = 12
     for k in range(n):
         p = Vector(fx).lerp(Vector(fy), k / (n - 1)); s.real("picket", at=(p.x, p.y, 0.0), yaw=math.degrees(yc), height=1.1, name=f"picket fence {k}")
-    oaks(s, [(1.15, D0 + 12), (0.1, D0 + 16)], seed=8)
-    bb = gp + fh * 1.45 + rt * 0.1; t_b = 0.6
-    bear = s.real("bear", at=(bb.x, bb.y, -1.3), yaw=yaw_to(Vector(bb), p1), height=1.5, name="black bear")
-    ybr = math.degrees(bear.rotation_euler.z); bf = (p1 - Vector(bb)); bf.z = 0; bf.normalize()
-    s.move(bear, [(0.0, Vector((bb.x, bb.y, -1.3)), (0, 0, ybr)), (t_b, Vector((bb.x, bb.y, -1.3)), (0, 0, ybr)), (t_b + 0.12, Vector((bb.x, bb.y, 0.15)), (-40, 0, ybr)), (t_b + 0.22, Vector((bb.x, bb.y, 0.15)) + bf * 0.45, (-48, 0, ybr)), (t_b + 0.3, Vector((bb.x, bb.y, 0.15)) + bf * 0.2, (-40, 0, ybr)), (1.0, Vector((bb.x, bb.y, 0.15)) + bf * 0.15, (-38, 0, ybr))], by="self", ease=True)
-    bl2 = s.real("burger", at=(p1.x, p1.y, top), yaw=30, height=0.13, name="blue burger taken"); blue(bl2, emit=1.4)
-    s.appear(bl, 0.74, show=False); s.appear(bl2, 0.74)
-    mouth = Vector((bb.x, bb.y, 0.0)) + bf * 1.15 + Vector((0, 0, 0.75))
-    s.move(bl2, [(0.0, p1, (180, 0, 0)), (0.74, p1, (180, 0, 0)), (t_b + 0.22, mouth, (180, 0, 0)), (t_b + 0.3, mouth - bf * 0.3, (180, 0, 0)), (1.0, mouth - bf * 0.4, (180, 0, 0))], by="self", ease=True)
+    oaks(s, [(1.15, D0 + 9), (0.1, D0 + 12), (0.62, D0 + 15)], seed=8)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    sp = _E("spatula")
-    sx = s.real("spatula", at=(0, 0, -0.02), yaw=90, height=0.045, name="steel spatula"); sx.parent = sp
-    s.handle(sp, rel([(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.05, (0.7, 0.72, 0.28)), (t0 + 0.14, (0.6, 0.6, 0.2)), (1.0, (0.6, 0.6, 0.2))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
-    caused(s, sp, sx, one, bl, bl2, bear)
-    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.12, "face", "alarmed", 1.0), (t_b + 0.14, "look", bear, 0.9), (t_b + 0.16, "face", "alarmed", 1.0), (0.92, "look", "lens", 1.0), (0.94, "face", "worried")])
-    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill grate", "burger", "blue burger", "picket fence", "black bear", "spatula", "steel spatula"]
+    sp, sx = held(s, "spatula", [(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.05, (0.7, 0.72, 0.28)), (t0 + 0.14, (0.6, 0.6, 0.2)), (1.0, (0.6, 0.6, 0.2))], height=0.045, at=(0, 0, -0.02), yaw=90, name="spatula")
+    caused(s, sp, sx, one, bl)
+    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.12, "face", "alarmed", 1.2), (0.6, "look", bl, 0.8), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill card", "pork chop", "blue pork chop", "picket fence", "spatula"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dusk at a backyard grill with twelve burgers Data flips one with a spatula and it lands neon blue side up among the brown ones; a bear's head comes over the picket fence and takes the blue burger",
-              [sp, bl, bear, bl2], 0.12, 0.94, moves=[sp])
-    s.orbit(0.0, 1.0, 6)
+    s.happens("at dusk at a backyard grill with a dozen pork chops in two rows Data flips one with a spatula and the side that lands up is neon blue among eleven pink ones, under a card on the lid that reads 1 IN 12",
+              [sp, bl], 0.12, 0.92, moves=[sp])
+    s.push(0.0, 1.0, to=Vector((gp.x, gp.y, top)), k=0.12)
     return s.done()
 
 
