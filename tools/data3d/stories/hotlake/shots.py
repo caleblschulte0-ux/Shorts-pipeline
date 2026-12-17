@@ -111,14 +111,22 @@ def shore(s, lake_y=1.3, far=40.0, dip=0.0, name="tefe lake", zfn=None, z=0.015,
     return w["water"]
 
 
+def cheap(v, rate=12.0):
+    """soft, featureless steam marches in long steps: it looks the same and renders several times faster"""
+    for sl in getattr(v, "material_slots", []):
+        try: sl.material.cycles.volume_step_rate = rate
+        except Exception: pass
+    return v
+
+
 def steam(s, pts, dens=0.9, keys=None, name="lake steam"):
     """wisps of steam standing on the water: each (x, y, w, h) is a cluster of thin columns"""
     out = []; rnd = random.Random(7)
     for k, (x, y, w, h) in enumerate(pts):
-        for j in range(3):
-            v = FX.steam(base=(x + rnd.uniform(-w, w), y + rnd.uniform(-w, w) * 0.6, 0.03), w=w * rnd.uniform(0.22, 0.36), h=h * rnd.uniform(0.6, 1.0), dens=dens,
+        for j in range(1):   # one column a cluster: three made a frame take minutes on the card
+            v = FX.steam(base=(x + rnd.uniform(-w, w) * 0.4, y + rnd.uniform(-w, w) * 0.3, 0.03), w=w * rnd.uniform(0.4, 0.5), h=h * rnd.uniform(0.6, 1.0), dens=dens,
                          seed=3.0 + 1.7 * k + 0.6 * j, keys=keys, name=name, lean=(0.05, 0.0))
-            out.append(v["volume"])
+            out.append(cheap(v["volume"]))
     caused(s, out)
     return out
 
@@ -126,9 +134,9 @@ def steam(s, pts, dens=0.9, keys=None, name="lake steam"):
 def roll(s, pts, dens=2.2, keys=None, name="lake steam roll"):
     """thick white steam rolling off the water close to the lens: wide low columns"""
     out = []
-    for k, (x, y, w, h) in enumerate(pts):
-        v = FX.steam(base=(x, y, 0.02), w=w, h=h, dens=dens, seed=11.0 + 2.3 * k, keys=keys, name=name, lean=(0.12, 0.0))
-        out.append(v["volume"])
+    for k, (x, y, w, h) in enumerate(pts[:1]):   # ONE near column: every near column doubled the frame time on the card
+        v = FX.steam(base=(x, y, 0.02), w=w * 0.8, h=min(h, 1.4), dens=dens, seed=11.0 + 2.3 * k, keys=keys, name=name, lean=(0.12, 0.0))
+        out.append(cheap(v["volume"]))
     caused(s, out)
     return out
 
