@@ -241,7 +241,7 @@ def shot1():
     print("RING", [round(v, 2) for v in Pc], "pig tall", round(tall, 2))
     s.move(pig, [(0.0, Vector((start.x, start.y, 0)), (0, 0, yp)), (0.22, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (0.7, Vector((stand.x, stand.y, 0)), (0, 0, yp)), (0.78, Vector((stand.x, stand.y, 0)), (-5, 0, yp)), (1.0, Vector((stand.x, stand.y, 0)), (0, 0, yp))], by="self", ease=True)
     cosr = math.cos(math.atan((RR - 0.02) / (Pc - C).length))
-    blue_inside(s, pig, "cone", [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], eye=tuple(C), axis=tuple(d), r=cosr, emit=0.7, col=NEON, neon=True)
+    blue_inside(s, pig, "cone", [(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], eye=tuple(C), axis=tuple(d), r=cosr, emit=0.55, col=NEON)
     s.glow(Pc + dh * 0.2, power=8.0, col=(0.1, 0.5, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t1, 1.0), (1.0, 1.0)], r=0.15, name="blue pig glow")
     s.handle(ring, rel([(0.0, (0.74, 0.95, -0.7)), (t0 - 0.14, (0.74, 0.95, -0.7)), (t0, hold), (1.0, hold)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, pig, ring)
@@ -274,8 +274,8 @@ def shot2():
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
     ka = s.hand_point("R", (0.66, 0.8, 0.6), t0); kb = s.hand_point("R", (0.66, 0.8, -0.25), t1); kc = (ka + kb) / 2
     vd = Vector((kc.x - s.C.x, kc.y - s.C.y, 0)).normalized()
-    blue_inside(s, car, "slit", [(0.0, ka.z + 0.04), (t0, ka.z + 0.04), (t1, kb.z + 0.02), (1.0, kb.z + 0.02)], centre=tuple(kc + rt * 0.16), axis=(-vd.y, vd.x, 0),
-                r=0.024, cap=ka.z + 0.06, emit=0.9, col=NEON, neon=True)
+    blue_inside(s, car, "slit", [(0.0, ka.z + 0.5), (t0, ka.z + 0.5), (t1, kb.z - 0.1), (1.0, kb.z - 0.1)], centre=tuple(kc + rt * 0.26), axis=(-vd.y, vd.x, 0),
+                r=0.2, cap=ka.z + 0.5, emit=0.45, col=NEON)
     kn, km = held(s, "knife", [(0.0, (0.5, 0.5, 0.0)), (t0 - 0.12, (0.5, 0.5, 0.0)), (t0, (0.66, 0.8, 0.6)), (t1, (0.66, 0.8, -0.25)), (t1 + 0.12, (0.5, 0.55, -0.2)), (1.0, (0.5, 0.55, -0.2))], height=0.36, name="butcher knife", lead=1.1)
     caused(s, car, kn, km)
     s.act([(0.04, "look", car, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "alarmed", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
@@ -297,7 +297,7 @@ def shot3():
     along its belly, the cut shows neon blue and a heap of blue pellets pours out onto the tray; he looks at us."""
     s = D.Shot(globals(), "wildlife_lab_steel_bench")
     s.room(floor="concrete_floor_02", wall="white_plaster_02", tint="#EEF2F3", w=(-2.0, 3.0), d=(-3.6, 2.2), h=1.8, window=(1.2, 2.6), sky="overcast", sun_az=-150, lamp=220.0, trim="#D5DBDD")
-    s.hero(u=0.24, height=0.33, face_v=0.5, cam_h=0.9, yaw=40)
+    s.hero(u=0.24, height=0.3, face_v=0.5, cam_h=0.9, yaw=40)
     rt, fh, yc = basis(s)
     hp = s.hand_point("R", (0.7, 0.75, 0.05), 0.0)
     tp = Vector((hp.x, hp.y, 0)) + rt * 0.22 + fh * 0.06
@@ -319,7 +319,7 @@ def shot3():
     tray.location = (tc.x, tc.y, top + 0.012)
     kn, km = held(s, "knife", [(0.0, (0.5, 0.55, 0.3)), (t0 - 0.14, (0.5, 0.55, 0.3)), (t0 - 0.06, cut0), (t0 + 0.04, cut1), (t0 + 0.16, (0.5, 0.6, 0.3)), (1.0, (0.5, 0.6, 0.3))], height=0.3, name="lab knife", lead=1.1)
     for k in range(10):
-        pellets(s, Vector((tc.x, tc.y, belly.z + 0.02)) + fh * 0.08, 30, t0 + 0.06 + k * 0.05, seed=30 + k, speed=0.9, spread=0.8, up=0.02, size=(0.032, 0.048), ground_z=top + 0.04)
+        pellets(s, Vector((tc.x, tc.y, belly.z + 0.02)) + rt * ((k % 5 - 2) * 0.08) + fh * ((k // 5 - 0.5) * 0.14), 14, t0 + 0.06 + k * 0.05, seed=30 + k, speed=0.25, spread=0.5, up=0.02, size=(0.04, 0.058), ground_z=top + 0.045)
     s.glow(Vector((tc.x, tc.y, top + 0.3)), power=5.0, col=(0.15, 0.4, 1.0), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.4, 1.0), (1.0, 1.0)], r=0.2, name="blue pellet glow")
     caused(s, kn, km, pg)
     s.act([(0.04, "look", pg, 0.6), (0.06, "face", "determined"), (t0 + 0.2, "face", "surprised", 1.0), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
@@ -377,7 +377,7 @@ def shot4():
     s.move(pig, [(0.0, far, (0, 0, yp)), (0.36, far, (0, 0, yp)), (t_pig, near, (0, 0, yp)), (t_pig + 0.06, eat, (10, 0, yp)),
                  (t_pig + 0.16, eat, (24, 0, yp)), (t_pig + 0.24, eat, (14, 0, yp)), (t_pig + 0.32, eat, (24, 0, yp)), (t_pig + 0.4, eat, (15, 0, yp)), (1.0, eat, (24, 0, yp))], by="self", ease=True)
     s.move(box, [(0.0, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.04, Vector((bp.x, bp.y, 0)), (0, 0, 0)), (t_pig + 0.12, Vector((bp.x, bp.y, 0.04)) + rt * 0.04 + fh * 0.1, (0, -55, 10)), (1.0, Vector((bp.x, bp.y, 0.04)) + rt * 0.04 + fh * 0.1, (0, -55, 10))], by="self", ease=True)
-    pellets(s, Vector((bp.x, bp.y, 0.14)) + rt * 0.1 - fh * 0.1, 150, t_pig + 0.08, seed=77, speed=0.6, spread=0.6, up=0.3, size=(0.028, 0.042))
+    pellets(s, Vector((bp.x, bp.y, 0.14)) + rt * 0.1 - fh * 0.1, 260, t_pig + 0.08, seed=77, speed=0.8, spread=0.8, up=0.3, size=(0.04, 0.06))
     s.dust(Vector((near.x, near.y, 0.05)), t_pig, w=0.8, h=0.4, dur=1.2, col=(0.6, 0.5, 0.4), dens=0.9, seed=4.0)
     caused(s, be, bu, box, pig, rat)
     s.act([(0.03, "look", box, 0.6), (0.05, "face", "determined"), (t_rat, "look", rat, 0.7), (t_pig - 0.03, "face", "alarmed", 1.0), (t_pig + 0.04, "look", box, 0.5), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
@@ -385,7 +385,7 @@ def shot4():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at the edge of a crop field Data pours bright blue pellets from a bucket into a black bait box labelled RAT POISON; a rat sniffs it and runs off; a wild pig charges up, knocks the box over with its snout and eats the spilled blue pellets",
               [be, rat, pig, box], 0.08, 0.92, moves=[be])
-    s.push(0.22, 0.52, to=Vector((bp.x, bp.y, 0.3)) - rt * 0.15, k=0.3)
+    s.push(0.1, 0.52, to=Vector((bp.x, bp.y, 0.3)) + rt * 0.15, k=0.5)
     return s.done()
 
 
@@ -393,11 +393,11 @@ def shot4():
 def shot5():
     """FEELING: unease (the question). TECHNIQUE: MEDIUM-CLOSE (about 0.36), a slow push to the grill. Blocking: Data
     at frame left at a backyard grill at dusk, a dozen identical pork chops on it in a grid, a white card on the open
-    lid reading 1 IN 12. Performance: he lifts one chop on a spatula and holds it up; it looks like all the others;
+    lid reading 1 IN 12. Performance: he flips one chop with a spatula and the side that lands up is neon blue among eleven normal ones;
     he looks at it, then at us."""
     s = D.Shot(globals(), "backyard_grill_evening_bear")
     s.sky("dusk", sun_az=-120, strength=1.0)
-    s.hero(u=0.15, height=0.36, face_v=0.46, cam_h=1.3, yaw=26)
+    s.hero(u=0.14, height=0.3, face_v=0.46, cam_h=1.3, yaw=26)
     rt, fh, yc = basis(s)
     D0 = Vector((s.C.x, s.C.y, 0)).length
     land(s, aid="leafy_grass", tint="#9DBB6C", name="back lawn", scale=1.4); hills(seed=11, tint="#A89A62")
@@ -410,9 +410,13 @@ def shot5():
         for k in range(4):
             p = Vector((gp.x, gp.y, top)) + rt * (-0.25 + k * 0.165) + fh * (-0.1 + r * 0.1)
             chops.append(s.real("pork_slab", at=(p.x, p.y, top), yaw=math.degrees(yc), height=0.085, name=f"pork chop {r} {k}"))
-    one = chops[4]; p1 = Vector(one.location); y1 = math.degrees(one.rotation_euler.z)
+    one = chops[5]; p1 = Vector(one.location); y1 = math.degrees(one.rotation_euler.z)
     t0 = 0.34; up1 = p1 + Vector((0, 0, 0.17))
-    s.move(one, [(0.0, p1, (0, 0, y1)), (t0, p1, (0, 0, y1)), (t0 + 0.08, up1, (50, 0, y1)), (1.0, up1, (50, 0, y1))], by="hand", ease=False)
+    bl = s.real("pork_slab", at=(p1.x, p1.y, top), yaw=math.degrees(yc), height=0.085, name="blue pork chop"); blue(bl, emit=0.6, col=NEON)
+    s.move(one, [(0.0, p1, (0, 0, y1)), (t0, p1, (0, 0, y1)), (t0 + 0.06, up1, (90, 0, y1))], by="hand", ease=False)
+    s.appear(one, t0 + 0.06, show=False); s.appear(bl, t0 + 0.06)
+    s.move(bl, [(0.0, up1, (90, 0, y1)), (t0 + 0.06, up1, (90, 0, y1)), (t0 + 0.12, p1 + Vector((0, 0, 0.03)), (180, 0, y1)), (1.0, p1 + Vector((0, 0, 0.03)), (180, 0, y1))], by="hand", ease=False)
+    s.glow(p1 + Vector((0, 0, 0.14)), power=4.0, col=(0.1, 0.45, 1.0), keys=[(0.0, 0.0), (t0 + 0.06, 0.0), (t0 + 0.14, 1.0), (1.0, 1.0)], r=0.1, name="blue chop glow")
     s.glow(Vector((gp.x, gp.y, top - 0.1)), power=10.0, col=(1.0, 0.45, 0.12), r=0.2, name="coals glow")
     card = Vector((gp.x, gp.y, top + 0.17)) + fh * 0.19 + rt * 0.02
     cb = K.box("grill card", tuple(card), (0.34, 0.006, 0.13), _mat("grill card white", "#F5F5F0", rough=0.6), bev=0.002); cb.rotation_euler.z = yc
@@ -422,13 +426,13 @@ def shot5():
         p = Vector(fx).lerp(Vector(fy), k / (n - 1)); s.real("picket", at=(p.x, p.y, 0.0), yaw=math.degrees(yc), height=1.1, name=f"picket fence {k}")
     oaks(s, [(1.15, D0 + 9), (0.1, D0 + 12), (0.62, D0 + 15)], seed=8)
     s.act([(0.04, "step", (0.06, -0.14), 0.9)])
-    sp, sx = held(s, "spatula", [(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.08, (0.7, 0.72, 0.34)), (1.0, (0.7, 0.72, 0.34))], height=0.045, at=(0, 0, -0.02), yaw=90, name="spatula")
-    caused(s, sp, sx, one)
-    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.12, "face", "worried", 1.2), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
-    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill card", "pork chop", "picket fence", "spatula"]
+    sp, sx = held(s, "spatula", [(0.0, (0.55, 0.6, 0.2)), (t0 - 0.1, (0.55, 0.6, 0.2)), (t0, (0.7, 0.72, 0.1)), (t0 + 0.06, (0.7, 0.72, 0.3)), (t0 + 0.16, (0.6, 0.6, 0.2)), (1.0, (0.6, 0.6, 0.2))], height=0.045, at=(0, 0, -0.02), yaw=90, name="spatula")
+    caused(s, sp, sx, one, bl)
+    s.act([(0.03, "look", one, 0.6), (0.05, "face", "pleased"), (t0 + 0.14, "face", "alarmed", 1.2), (0.6, "look", bl, 0.8), (0.86, "look", "lens", 1.0), (0.88, "face", "worried")])
+    nm = ["back lawn", "salinas hills", "valley oak", "backyard grill", "grill card", "pork chop", "blue pork chop", "picket fence", "spatula"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dusk at a backyard grill with a dozen identical pork chops in a grid, under a card on the lid that reads 1 IN 12, Data lifts one chop on a spatula, holds it up and looks at it, then at us: it looks like all the others",
-              [sp, one], 0.12, 0.92, moves=[sp])
+    s.happens("at dusk at a backyard grill with a dozen identical pork chops in a grid, under a card on the lid that reads 1 IN 12, Data flips one chop with a spatula and the side that lands up is neon blue among eleven that look normal",
+              [sp, bl], 0.12, 0.92, moves=[sp])
     s.push(0.0, 1.0, to=Vector((gp.x, gp.y, top)) + rt * 0.4, k=0.07)
     return s.done()
 
