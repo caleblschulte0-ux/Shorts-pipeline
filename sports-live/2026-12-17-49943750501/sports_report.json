@@ -1,0 +1,326 @@
+{
+ "date": "2026-12-17",
+ "format": "sports_moment",
+ "want": 3,
+ "dry_run": false,
+ "slots": [
+  {
+   "sub": "nfl",
+   "who": "Chris Simms",
+   "why": "Simms snaps at Mike Florio live on air and tells him to shut up.",
+   "post_title": "[Highlight] Chris Simms tells Mike Florio to shut up.",
+   "upvotes": 665,
+   "url": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up/",
+   "topic": "https://www.reddit.com/r/nfl/comments/1ymkq33/highlight_chris_simms_tells_mike_florio_to_shut_up",
+   "title": "Chris Simms Tells Mike Florio To Shut Up Over A Clock Rant",
+   "hook": "Simms tells Florio to shut up \ud83d\ude33",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@20.99"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "split",
+     "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)",
+     "shots": [
+      {
+       "mode": "split",
+       "reason": "two faces too far apart for one crop \u2014 stacked split keeps both visible (no midpoint, no ping-pong)"
+      }
+     ],
+     "subtitle_spans": [
+      0.238,
+      0.238,
+      0.289,
+      0.136,
+      0.289
+     ],
+     "n_subjects": 2,
+     "face_bands": [
+      [
+       0.0,
+       0.314
+      ],
+      [
+       0.5,
+       0.835
+      ]
+     ]
+    },
+    "outro": null,
+    "cut_in": [
+     "Mike Florio@9.47"
+    ],
+    "cut_in_s": 2.2,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    },
+    {
+     "score": 70,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 79, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Nikola Jokic",
+   "why": "Ja Morant and Jokic tangle, both get ejected, and Jokic hits his signature pose on the way out.",
+   "post_title": "[Highlight] Ja Morant and Nikola Jokic get ejected for their tussle, Jokic hits his signature pose",
+   "upvotes": 2079,
+   "url": "https://streamable.com/s6u433",
+   "topic": "https://www.reddit.com/r/nba/comments/1ym33uc/highlight_ja_morant_and_nikola_jokic_get_ejected",
+   "skipped": "author: no setup or no payoff in the clip"
+  },
+  {
+   "sub": "nba",
+   "who": "Cedric Coward",
+   "why": "After scoring 44 on the Warriors, he says he went from sharing a court with Steph Curry to going at him.",
+   "post_title": "Cedric Coward after dropping 44 on the Warriors: \u201cLast year sharing the court with Steph Curry...it\u2019s like damn, I\u2019m on the court with Steph Curry. Now, you kinda look at it like Steph Curry\u2019s on the ",
+   "upvotes": 3505,
+   "url": "https://streamable.com/8sxoqz",
+   "topic": "https://www.reddit.com/r/nba/comments/1ylf4xz/cedric_coward_after_dropping_44_on_the_warriors",
+   "title": "Cedric Coward Explains Why He Treats Steph Curry Like He's On His Court After Dropping 44",
+   "hook": "Cedric Coward flipped the Steph script",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "whoa@13.7"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "1 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 15.92,
+       "reason": "the framer: Cedric Coward at the press conference: his face is in columns 4-5, with his shoulders and arms spanning columns 3-6.",
+       "crop": [
+        270,
+        360,
+        184,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.079,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Cedric Coward@6.64"
+    ],
+    "cut_in_s": 3.5,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: A decent Coward press clip is broken by a Kobe Bryant Lakers cut-in under 'Coward dropped 44 on Steph's Warriors', and the quote never reaches its punchline before the end."
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  },
+  {
+   "sub": "nba",
+   "who": "Doc Rivers",
+   "why": "Doc Rivers praises Spoelstra and Giannis after earlier criticizing Giannis's playstyle and IQ.",
+   "post_title": "Doc Rivers gives Spoelstra and Giannis credit for making it work in Miami, after previously criticising his playstyle and IQ: \"Spo's done a couple of things that are going unnoticed... Giannis is sett",
+   "upvotes": 352,
+   "url": "https://streamable.com/xuggob",
+   "topic": "https://www.reddit.com/r/nba/comments/1ymjxtu/doc_rivers_gives_spoelstra_and_giannis_credit_for",
+   "title": "Doc Rivers Credits Spoelstra And Giannis For Making It Work In Miami",
+   "hook": "Doc Rivers gives Spo and Giannis their flowers",
+   "ledger": {
+    "moves": [
+     "push@0",
+     "zoom@33.2"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "cameras",
+     "reason": "3 camera shot(s), each framed by a look at it",
+     "shots": [
+      {
+       "mode": "camera",
+       "t0": 0.0,
+       "t1": 6.38,
+       "reason": "the framer: Doc Rivers is talking in the white shirt, with his face at columns 7-8 and his gesturing hand at column 6-7.",
+       "crop": [
+        500,
+        666,
+        706,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 6.38,
+       "t1": 34.92,
+       "reason": "the framer: Wide three-person shot: Larry David at columns 1-2, Doc Rivers at 4-5 and Bill Simmons at 7-8. They are too far apart to crop. (whole frame) \u2014 its faces and its motion, not the whole frame in a band",
+       "crop": [
+        666,
+        666,
+        334,
+        0
+       ]
+      },
+      {
+       "mode": "camera",
+       "t0": 34.92,
+       "t1": 37.43,
+       "reason": "the framer: Doc Rivers is talking and gesturing, with his face at columns 7-8 and his raised hand at column 6.",
+       "crop": [
+        500,
+        666,
+        706,
+        0
+       ]
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 1,
+     "face_bands": []
+    },
+    "outro": null,
+    "cut_in": [
+     "Giannis Antetokounmpo@24.1"
+    ],
+    "cut_in_s": 3.0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": true,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment."
+    },
+    {
+     "score": 62,
+     "reason": "showrunner BLOCK: An all-talk podcast clip that promises an unguardable Giannis play and never shows it. The middle 15 seconds is a tiny wide shot."
+    }
+   ],
+   "showrunner": {
+    "blocked": true,
+    "reason": "showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment.",
+    "score": 62
+   },
+   "skipped": "showrunner_block: showrunner BLOCK: The talking head is correctly framed, but 20 seconds of a locked wide shot and no footage of Giannis or Spoelstra make it a podcast excerpt, not a moment."
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Isiah Thomas",
+   "why": "Isiah answers Jordan calling the Pistons undeserving champions.",
+   "post_title": "isiah Thomas on Michael Jordan calling the Detroit Pistons \"undeserving champions\" to the media.",
+   "upvotes": 125,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yhq4rb/isiah_thomas_on_michael_jordan_calling_the/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yhq4rb/isiah_thomas_on_michael_jordan_calling_the",
+   "skipped": "someone else's edit: the footage already carries burned-in captions of what is said"
+  },
+  {
+   "sub": "NBATalk",
+   "who": "Muggsy Bogues",
+   "why": "Muggsy rips into Michael Jordan.",
+   "post_title": "Muggsy Bogues rips Michael Jordan and Robert Parish gets called for illegal defense",
+   "upvotes": 8,
+   "url": "https://www.reddit.com/r/NBATalk/comments/1yhvzbj/muggsy_bogues_rips_michael_jordan_and_robert/",
+   "topic": "https://www.reddit.com/r/NBATalk/comments/1yhvzbj/muggsy_bogues_rips_michael_jordan_and_robert",
+   "title": "Muggsy Bogues Gets Robert Parish Called For Illegal Defense On Michael Jordan",
+   "hook": "Muggsy got Parish called for illegal defense",
+   "ledger": {
+    "moves": [
+     "whoa@5.56",
+     "zoom@34.33"
+    ],
+    "mood": null,
+    "shot_plan": {
+     "layout": "action",
+     "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame",
+     "shots": [
+      {
+       "mode": "action",
+       "reason": "no persistent subject \u2014 show the whole frame \u2014 cropped to the motion instead of shrinking the whole frame"
+      }
+     ],
+     "subtitle_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n_subjects": 0,
+     "crop": [
+      360,
+      480,
+      140,
+      0
+     ]
+    },
+    "outro": null,
+    "cut_in": [],
+    "cut_in_s": 0,
+    "shown": [],
+    "music": [],
+    "own_captions": false,
+    "talking": false,
+    "take": null
+   },
+   "repairs": [
+    {
+     "score": 74,
+     "reason": ""
+    },
+    {
+     "score": 74,
+     "reason": ""
+    }
+   ],
+   "skipped": "below the channel bar: the judge shipped it at 74, the bar is 80"
+  }
+ ],
+ "already_today": 2,
+ "pool": 218,
+ "already_posted": 4,
+ "refused_before": 16,
+ "shipped": 0
+}
