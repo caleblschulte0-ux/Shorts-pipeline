@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r15",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "title": "Congo Has 29.4 Million Malaria Cases Despite Health Gains",
+  "hook": "Longer lives and better tuberculosis treatment did not erase Congo's malaria burden.",
+  "closing": "Progress against some diseases can coexist with an enormous unresolved malaria crisis.",
+  "question": "Can progress reach malaria?",
+  "segments": [
+    {
+      "topic": "health malaria cases",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. Its burden remains the largest among the listed countries."
+    },
+    {
+      "topic": "health tuberculosis treatment",
+      "say": "Tuberculosis treatment success reached 88 percent. Health systems can improve one disease while another remains overwhelming."
+    },
+    {
+      "topic": "health life expectancy",
+      "say": "Life expectancy reached 73.5 years. Longer lives have not eliminated malaria's national burden."
+    }
+  ],
+  "by": "chatgpt",
+  "written_at": "2026-12-17T12:18:00Z"
+}
