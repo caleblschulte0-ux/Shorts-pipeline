@@ -4387,8 +4387,8 @@
     }
   },
   "recent_commits": [
-    "6752f5b 2026-12-17 claim: mailbox verdicts 2026-12-17T04:48Z [skip ci]",
-    "7955d10 2026-12-17 sports: 2026-12-17 posted log + verdicts [skip ci]"
+    "3d5a693 2026-12-17 third: analytics [skip ci]",
+    "ad3ead5 2026-12-17 third: update posted log + analytics [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4494,28 +4494,28 @@
       "top_by_vph": [
         {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.16,
+          "vph": 1.14,
           "views": 749
         },
         {
-          "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-          "vph": 0.59,
-          "views": 58
-        },
-        {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.55,
+          "vph": 0.53,
           "views": 175
         },
         {
-          "title": "Chiblee Tries To Meet Chatter's Mom After Seeing Her Mom Fit",
-          "vph": 0.51,
-          "views": 3
+          "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
+          "vph": 0.53,
+          "views": 58
         },
         {
           "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
           "vph": 0.33,
-          "views": 136
+          "views": 139
+        },
+        {
+          "title": "Jcbackfire Reacts With 'Oh Okay' After This Happens On Stream",
+          "vph": 0.32,
+          "views": 103
         }
       ],
       "full_data": "state/analytics_third/latest.json"
