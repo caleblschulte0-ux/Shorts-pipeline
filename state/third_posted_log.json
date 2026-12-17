@@ -27934,13 +27934,59 @@
       "ts": "2026-12-17T19:40:46.409137+00:00"
     },
     "clip-20261217-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/emiru/clip/FaithfulBoldOwlHeyGirl-hbw78yoGZo6DBtQP",
-      "story_key": null,
-      "streamer": "emiru",
+      "url": "https://youtube.com/shorts/E_mkYf5mMcg",
       "title": "Emiru Reacts To Gills Remote Camera Setup And His Hobbies",
       "kind": "twitch_clip",
-      "ts": "2026-12-17T19:46:19.817681+00:00",
+      "ts": "2026-12-17T19:46:31.582593+00:00",
+      "uploaded_at": "2026-12-17T19:46:31.582624+00:00",
+      "publish_at": "2026-12-17T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261217-emiru-reacts-to-gills-remote-camera-setup-and-hi-6436036f",
+        "tiktok": "queued for 2026-12-17T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/emiru/clip/FaithfulBoldOwlHeyGirl-hbw78yoGZo6DBtQP",
+      "streamer": "emiru",
+      "series": "chaos",
+      "hook": "Emiru can't believe this guy gets work",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 3953,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 60.0
+      },
+      "director_cut": true
+    },
+    "rejected-belovedtenuousdovethunbeast-zkdlzdmdissblmbz": {
+      "source_url": "https://www.twitch.tv/erobb221/clip/BelovedTenuousDoveThunBeast-zKDLZDMdisSBLmBZ",
+      "streamer": "erobb221",
+      "title": "break",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (explicit animated content, age-restrict )",
+      "ts": "2026-12-17T20:26:20.654481+00:00"
+    },
+    "rejected-helpfulpreciousgaragemorecowbell-uq69vs5zjjkeii3r": {
+      "source_url": "https://www.twitch.tv/jerma985/clip/HelpfulPreciousGarageMoreCowbell-Uq69vs5ZjJkEIi3R",
+      "streamer": "jerma985",
+      "title": "why did he shoot her?",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"the\"",
+      "ts": "2026-12-17T20:27:07.837195+00:00"
+    },
+    "clip-20261217-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jynxzi/clip/TameKitschyStinkbugArsonNoSexy-mz7zRg44IKnry0TE",
+      "story_key": null,
+      "streamer": "jynxzi",
+      "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
+      "kind": "twitch_clip",
+      "ts": "2026-12-17T20:29:58.253655+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
