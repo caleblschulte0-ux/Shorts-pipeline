@@ -350,6 +350,8 @@ def ov_model(uid, loc=(0, 0, 0), yaw=0.0, height=1.0, name=None, drop=(), parent
     for o, c in copies.items():
         c.parent = copies.get(o.parent, foot)
         if o.parent not in copies: c.matrix_parent_inverse = Matrix.Identity(4)
+        for md in getattr(c, "modifiers", ()):          # a rigged model: each copy's skin follows ITS OWN copied skeleton
+            if md.type == 'ARMATURE' and md.object in copies: md.object = copies[md.object]
     root.rotation_euler = Euler((0, 0, yaw))
     return root
 
