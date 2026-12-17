@@ -27775,6 +27775,25 @@
       "rejected_by": "content gate",
       "rejected_why": "0.30 < 0.35 (WoW gameplay, unclear event, needs conte)",
       "ts": "2026-12-16T21:41:00.338745+00:00"
+    },
+    "rejected-yummysupercurlewdxabomb-m7ftbiquzig0ybsh": {
+      "source_url": "https://www.twitch.tv/tminnzy/clip/YummySuperCurlewDxAbomb-m7ftbiquzIG0yBsh",
+      "streamer": "tminnzy",
+      "title": "Tminnzy Celebrates With Jason & Lucia Finally Free, Heading To Jamaica",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin letterboxed strip, about a third of the canvas height. Most of the 9:16 frame is dark or blu; vision: The subject is small and lost. The streamer facecam is tiny, and the GTA characters and action are small and hard to rea; vision: The top and bottom padding is mo",
+      "ts": "2026-12-17T01:10:07.822722+00:00"
+    },
+    "clip-20261217-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tminnzy/clip/HilariousTubularChinchillaPanicBasket-y8OjSlJmPYmFkkR_",
+      "story_key": null,
+      "streamer": "tminnzy",
+      "title": "Tminnzy Rages Over Painting Walls In GTA Instead Of Playing GTA",
+      "kind": "twitch_clip",
+      "ts": "2026-12-17T01:13:07.819891+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
