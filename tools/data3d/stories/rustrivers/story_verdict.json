@@ -1,0 +1,103 @@
+{
+ "retell": "Clear rivers in Alaska's Brooks Range have gone rusty orange in about ten years. No mine or dumping caused it: the frozen ground is thawing, iron is leaching out of the rock, and the fish are disappearing from rivers that villages depend on.",
+ "twist": "No mine or polluter caused it. The rust comes up from the thawing frozen ground.",
+ "payoff": "Yes. The title asks why the rivers are turning orange, and line 4 answers it: thawing ground lets water seep into the rock and carry iron out. Line 5 raises the stakes with how fast it happened and who relies on the water and fish, then ends on the comment question.",
+ "chain": "Mostly a chain. Line 1 makes the claim. Line 2 shows one discovery of it, which mostly restates line 1 with a name and date. Line 3 turns against the obvious cause (BUT it is not a mine) and points underground. Line 4 follows from that (SO the thaw leaches iron and the fish thin out). Line 5's 'All of it took about ten years' is closer to another added fact than a consequence, though it does lead into the villages' stakes.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wide aerial view of a winding Alaskan mountain river glowing bright rust-orange between green tundra banks, with a clear blue side stream joining it for contrast.",
+  "The same Brooks Range river shown twice: clear water over stones on the left, rust-orange on the right. A park ecologist in waders stands knee-deep in the orange half, looking down.",
+  "A sweeping aerial view of empty mountain wilderness with no road, mine or pipe anywhere, and the orange river running through it. The shot dips into a cutaway showing the frozen, ice-veined ground under the riverbank.",
+  "A cutaway through the riverbank: the frozen ground melts and sags, water trickles down into the rock, and orange seeps out into the river. Above it, a school of fish in clear water shrinks to two or three fish in rusty water.",
+  "The same river ten years apart, clear beside orange, with a small village of houses on the bank and a person filling a bucket and drying fish on a rack."
+ ],
+ "unshowable": [
+  5
+ ],
+ "stiff": [],
+ "context": {
+  "who": "Park ecologist Jon O'Donnell, and the villages that drink the river water and live on its fish",
+  "what": "Clear rivers turned rusty orange because thawing frozen ground releases iron into the water, and fish are declining",
+  "when": "Over about ten years; he found the rusty river in 2018",
+  "where": "The Brooks Range, Alaska",
+  "why": "The frozen ground is thawing, so water seeps into the rock and carries iron out. It matters because villages drink this water and depend on the fish"
+ },
+ "learned": "When frozen ground thaws, water seeps into the rock and carries out iron, which can turn a clear river rusty orange and thin out its fish in about ten years, with no mine involved.",
+ "loop": "Why are Alaska's clearest rivers turning bright orange?",
+ "answered_at": 4,
+ "repeats": [
+  2
+ ],
+ "generic_question": false,
+ "score": 74,
+ "pass": false,
+ "problems": [
+  "Line 2 mostly repeats line 1 with a name and date added. It would be stronger if it showed something new, such as how fast the river changed or what O'Donnell first suspected.",
+  "Line 5's 'about ten years' is a length of time that no single frame can show. Only the voice can say it unless the then-beside-now picture carries it.",
+  "'All of it took about ten years' sits on its own as a fact and does not grow out of line 4. Tying the speed to the threat (for example, 'In just ten years...') would keep the chain going.",
+  "The fish decline is tucked into the end of line 4 with no size given, so the stakes for the villages feel thin.",
+  "The score is just under 75.",
+  "lines [2] only say an earlier line again"
+ ],
+ "scores": [
+  71,
+  74,
+  74
+ ],
+ "panel": [
+  {
+   "score": 71,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3
+   ],
+   "unshowable": [
+    3,
+    5
+   ],
+   "stiff": [
+    4,
+    5
+   ],
+   "loop": "Why are Alaska's clearest rivers turning bright orange?",
+   "answered_at": 4,
+   "repeats": [
+    2
+   ],
+   "generic_question": false
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    5
+   ],
+   "stiff": [],
+   "loop": "Why are Alaska's clearest rivers turning bright orange?",
+   "answered_at": 4,
+   "repeats": [
+    2
+   ],
+   "generic_question": false
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [
+    5
+   ],
+   "loop": "Why are Alaska's clearest rivers turning bright orange?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "417726c54baeec93"
+}
