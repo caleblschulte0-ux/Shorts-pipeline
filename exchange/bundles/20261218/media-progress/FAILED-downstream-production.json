@@ -1,0 +1,71 @@
+{
+  "schema": "chatgpt-production-blocker/v1",
+  "date": "20261218",
+  "status": "blocked",
+  "failed_step": "Verify downstream channel uploads against frozen contract using accepted posted-log URLs",
+  "attempted_at": "2026-12-18T12:25:00Z",
+  "attempts": [
+    "Read frozen 20261218 contract and bundle identity from main.",
+    "Committed and read back STARTED before other writes.",
+    "Completed first takeover mailbox round: 0 reviews, 20 capped ask keys already answered and reused, 10 rewrites answered.",
+    "Committed response.json, read it back, validated seven Explainer rewrites, and committed DONE separately.",
+    "Read Phase B report: seven Explainer rewrites applied, zero rejected, zero media or envelope problems.",
+    "Completed second mailbox round and answered the new r31 rewrite filed after r30 was rejected.",
+    "Inspected posted logs and downstream commits for accepted upload URLs."
+  ],
+  "mailboxes": {
+    "reviews": {
+      "open": 0,
+      "answered": 0,
+      "skipped": 0,
+      "reason": "No open review requests in either round."
+    },
+    "asks": {
+      "open_keys": 56,
+      "answered_or_reused_within_cap": 20,
+      "skipped": 36,
+      "reason": "Per-round cap is 20; newest capped keys already had exact answers and were reused without overwriting other keys."
+    },
+    "rewrites": {
+      "initial_open": 84,
+      "first_round_answered": 10,
+      "second_round_new_answered": 1,
+      "second_round_reused": 9,
+      "skipped_beyond_cap": 74,
+      "reason": "Per-round cap is 10; r30 was rejected into r31 and r31 received a new supported answer."
+    }
+  },
+  "remaining_shortfall": {
+    "trending": {
+      "required": 3,
+      "verified_posted": 1,
+      "pending": 2,
+      "accepted_urls": [
+        "https://youtube.com/shorts/przpKiVxCaA"
+      ],
+      "note": "Only one sports_moment has an accepted posted-log URL."
+    },
+    "third": {
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 6,
+      "accepted_urls": [],
+      "note": "clip-20261218-2 is only pending in the posted log and has no accepted URL; pending is not verified."
+    },
+    "explainer": {
+      "required_posted": 0,
+      "verified_posted": 0,
+      "pending": 0,
+      "editorial_applied": 7,
+      "note": "Frozen contract retires data_story posting and requires zero Explainer uploads."
+    }
+  },
+  "media": {
+    "bundle_requests": 0,
+    "verified_checkpoints": 0,
+    "pending": 0,
+    "note": "The bundle requested no generated media; Drive generation and verification were not applicable."
+  },
+  "day_closed": false,
+  "retryable": true
+}
