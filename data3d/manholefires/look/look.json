@@ -3,230 +3,238 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A teal cartoon character holding a metal bucket stands at the left of a snowy street in front of brick row houses, while a manhole on the right spits a column of fire and sparks and a round brown disc floats in the sky at the top right.",
+   "sees": "A teal cartoon scientist holding a small grey bucket stands in the bottom-left corner of a snowy street of brick row houses, while a small orange fire and a few sparks flicker out of a manhole off to the right and a black disc briefly appears at the right edge.",
    "props": [
     {
      "name": "exploding street / manhole",
      "visible": true,
-     "reads_as": "campfire or fire pit ringed by a dark disc",
-     "size_reads": null
+     "reads_as": "small campfire glow in a ring on the road",
+     "size_reads": false
     },
     {
-     "name": "flying manhole lid",
+     "name": "manhole lid (blown off)",
      "visible": false,
-     "reads_as": "brown coin or cookie floating in the sky, seen in only one still",
+     "reads_as": "black circle cut in half by the right frame edge, one still only",
      "size_reads": null
     },
     {
      "name": "road salt (the thing we spread)",
-     "visible": false,
-     "reads_as": "hidden inside a grey bucket; the white lumps on the road read as eggs or pebbles, not salt",
+     "visible": true,
+     "reads_as": "scattered white pebbles and a grey bucket",
      "size_reads": null
     }
    ],
-   "he_does": "Holds a closed bucket at his side and reacts. He never spreads anything.",
+   "he_does": "Holds the bucket at his side and frowns at the camera. He does not spread anything and never looks at the fire.",
    "problems": [
-    "The salt is never seen. The bucket's contents are hidden, and the white lumps on the road read as eggs or stones, not salt crystals or salted snow.",
-    "Nobody spreads anything 'on purpose', so the line's twist about something we spread has no picture.",
-    "The explosion is a steady campfire flame with no blast, and the lid shows up in only one still as a small disc cut off by the right frame edge, so 'exploding' does not read.",
-    "The top 35% of the frame is empty sky and the middle is a flat house wall, so the action sits small at the bottom right and would not stop a scrolling thumb in one second.",
-    "The flying lid in still 2 sits around 25\u201335% down the frame, partly inside the 14\u201328% hook-text band, so the text will cover the one exciting moment.",
-    "Data is cut by the left frame edge and only stands beside the event.",
-    "flying manhole lid: not visible",
-    "road salt (the thing we spread): not visible"
+    "The 'explosion' is a small fire with sparks. Nothing blasts, so this hook would not stop a thumb in one second.",
+    "The flying lid shows up in only one still, as a black half-disc cut off by the right frame edge, and is never seen leaving the hole.",
+    "Salt is never shown being spread on purpose. The white pebbles are just already on the ground, and the bucket's contents are hidden.",
+    "The salt and the fire never read as connected. Data's bucket is in one corner and the manhole is in the other.",
+    "The top 55% of the frame is empty sky and building front. The event is small and low on the right.",
+    "Data takes the bottom-left corner and his face is cut by the left frame edge in still 4.",
+    "The white snow patches read as featureless white blobs or puddles of paint.",
+    "exploding street / manhole: its size does not read",
+    "manhole lid (blown off): not visible"
    ],
-   "fix": "Frame tight and low: the manhole fills the lower middle third. In still 1 Data, centre-left, scoops white salt crystals from a labelled 'ROAD SALT' bag and throws them across the snow so they are seen landing. In stills 2\u20134 the lid blasts upward with a fireball and smoke ring, reaching about 40% of frame width and climbing from 60% to 35% down the frame (below the text band). Data is knocked back with his arms up and his salt scoop still in hand.",
+   "fix": "Put the camera low at street level, with the manhole in the centre-lower third at about 40% of frame width. In still 1 Data, mid-right, flings a big arc of white salt crystals from a labelled 'ROAD SALT' bag onto the manhole. In stills 2\u20134 the lid blasts straight up on a column of flame and smoke and stays fully in frame, filling the upper middle at about 30% of frame width, with Data recoiling and his face kept below 30% down. Keep the 14\u201328% band clear of his face and the lid, or have the lid pass through it only in still 4.",
    "line": "New York's streets keep exploding, and the thing setting them off is something we spread on purpose."
   },
   {
    "shot": 2,
-   "sees": "A teal character holds a long white pole toward a glowing manhole on a white sheet, while a firefighter stands with his back turned in front of a red fire truck and a second hole smokes.",
+   "sees": "A red fire truck and a firefighter stand behind a manhole that is spitting flame and smoke, while the scientist in the foreground points a long pale-blue hose stream at it and blue droplets spatter the lid.",
    "props": [
     {
      "name": "Brooklyn firefighters",
      "visible": true,
-     "reads_as": "one small firefighter standing still, back to camera",
+     "reads_as": "one firefighter seen from behind, standing still",
      "size_reads": null
     },
     {
-     "name": "burning manholes (one after the next)",
+     "name": "burning manhole",
      "visible": true,
-     "reads_as": "one glowing pit with smoke, plus a second dark ring that only smokes",
-     "size_reads": "no: the line says many manholes, one after the next, but at most two show and only one burns"
+     "reads_as": "manhole with a column of flame and smoke",
+     "size_reads": null
     },
     {
-     "name": "snowstorm",
+     "name": "many manholes, one after the next",
      "visible": false,
-     "reads_as": "a white sheet or tarp on the ground and scattered white pebbles",
+     "reads_as": "only one manhole burns",
+     "size_reads": false
+    },
+    {
+     "name": "snowstorm aftermath",
+     "visible": true,
+     "reads_as": "white round lumps like snowballs or pillows on the road",
      "size_reads": null
     },
     {
      "name": "whole weekend (time passing)",
      "visible": false,
-     "reads_as": "nothing: the same dusk light in all four stills",
-     "size_reads": "no time passing is shown"
+     "reads_as": "nothing shows time",
+     "size_reads": false
     }
    ],
-   "he_does": "Holds a white pole, which later becomes a hose end, pointed at the fire. It does nothing: no water comes out and nothing touches the fire.",
+   "he_does": "Holds the hose nozzle and sprays a straight, stiff blue bar at the manhole.",
    "problems": [
-    "Data holds a pole that does nothing while the fire burns without him, and the pole changes into a hose end between stills.",
-    "Nobody races. The firefighter stands frozen in all four stills, and there is no 'one manhole to the next' chain of fires.",
-    "The snowstorm reads as a white tarp or paper sheet on the road, not snow.",
-    "A 'whole weekend' is not shown: no day/night change, clock or calendar.",
-    "The hose never sprays water, so the firefighting is never shown making contact with the fire.",
-    "snowstorm: not visible",
-    "whole weekend (time passing): not visible"
+    "The line says the firefighters raced from one burning manhole to the next, but only one manhole burns and nobody moves. The firefighter stands still with his back to us in all four stills.",
+    "Data does the firefighting while the actual firefighter just watches, which flips the story.",
+    "The 'whole weekend' and 'one after the next' scale is never shown. There is no row of burning lids and no clock or day change.",
+    "The hose water is a rigid, flat pale-blue bar, not a spray, so it reads as a glowing stick.",
+    "The snow lumps are smooth, featureless white ovals that read as pillows or eggs, not snow.",
+    "The four stills are nearly identical, so nothing changes over the shot.",
+    "many manholes, one after the next: not visible",
+    "many manholes, one after the next: its size does not read",
+    "whole weekend (time passing): not visible",
+    "whole weekend (time passing): its size does not read"
    ],
-   "fix": "High three-quarter view down a long snowy street with a row of 4\u20135 manholes stepping into the distance, each flaring in turn across the stills (left to right). Two firefighters run between them dragging a hose that visibly sprays onto the burning hole. Data runs alongside holding a clipboard tally that goes 1\u21922\u21923\u21924, and the sky goes from night to day to night across the stills. Real snowbanks with drifts, not a flat white sheet.",
+   "fix": "Use a long street receding into depth with three or four manholes in a line, each puffing flame in turn. In stills 1\u20134 the fire truck lurches from the first to the next while a firefighter runs with the hose between lids. Data stands foreground-left holding a big wall calendar flipping SAT to SUN, or a tally board with growing tick marks. Make the hose water a real arcing spray.",
    "line": "After one snowstorm last December, Brooklyn firefighters spent a whole weekend racing from one burning manhole to the next."
   },
   {
    "shot": 3,
-   "sees": "A big teal character holding a bucket stands on a street shown in cutaway, with grey concrete, a brick vault and a black pipe below, and a thin clear rod and white flakes dropping onto the pipe in the later stills.",
+   "sees": "In a cutaway of a sidewalk and the vault beneath it, the scientist stands on the pavement holding a bucket above white chunks on the ground, and a thin blue stream drips down into a brick chamber onto a dark pipe at the bottom edge.",
    "props": [
     {
-     "name": "lid (manhole cover)",
-     "visible": true,
-     "reads_as": "flat dark disc on the road, thin and edge-on, easy to miss",
+     "name": "manhole lid",
+     "visible": false,
+     "reads_as": "no lid in the frame, just flat pavement",
      "size_reads": null
     },
     {
      "name": "old power cables",
      "visible": true,
-     "reads_as": "one thick black pipe, cut by the bottom frame edge",
+     "reads_as": "single dark grey drainpipe cut off by the bottom frame edge",
      "size_reads": null
     },
     {
      "name": "melting snow",
      "visible": true,
-     "reads_as": "white lumps that turn into scattered white bits; melting into water does not read",
-     "size_reads": "no: no snow-to-water change is visible"
+     "reads_as": "white chunks like broken styrofoam or popcorn on the pavement",
+     "size_reads": false
     },
     {
      "name": "water draining down",
      "visible": true,
-     "reads_as": "a thin glass rod plus falling white chips, only in stills 3\u20134",
+     "reads_as": "thin pale-blue rod with blue flecks",
      "size_reads": null
     }
    ],
-   "he_does": "Stands on the road holding a bucket at his chest and reacts. The bucket does nothing.",
+   "he_does": "Holds the bucket at chest height and looks down. He does nothing to the snow or the water.",
    "problems": [
-    "Data's huge head and body fill the top half, and his head is cut by the top frame edge.",
-    "The cables read as one black pipe or sewer pipe with no wires, copper or 'old' wear visible.",
-    "The snow is never seen melting. White lumps just break into white crumbs.",
-    "The water is a thin, rigid, clear rod with little contrast against the brick, so it does not read as water.",
-    "The lid is a thin edge-on disc you can barely see, so 'under every lid' has no clear lid.",
-    "Data holds a bucket that does nothing while the event happens without him."
+    "No manhole lid is shown, though the line starts 'under every lid'.",
+    "The power cables read as one plain grey pipe, half cut off by the bottom frame edge. There are no strands, insulation or bundle.",
+    "The snow is not shown melting. The white chunks just appear (still 2) and stay solid while water separately pours from a hidden source.",
+    "The water stream is a stiff blue rod that starts mid-air and does not visibly come from the snow above.",
+    "Data's giant head and the bucket fill the top half while the important underground event is a small strip at the very bottom.",
+    "The bucket is again idle in his hand and does nothing in this shot.",
+    "manhole lid: not visible",
+    "melting snow: its size does not read"
    ],
-   "fix": "Pull back so Data stands at the right, at 40% frame height. Show the manhole lid face-on at the centre, with a split cutaway beneath it showing a bundle of 3\u20134 cables with frayed rubber jackets and copper ends. Across the stills, a snow pile beside the lid shrinks into a blue puddle, and Data pours a kettle on it to speed the thaw. A thick blue stream with drips runs through the lid's holes down onto the cables and pools on them.",
+   "fix": "Pull the cutaway up so the vault takes the bottom 50% of the frame. Put a lid with holes centred on the pavement, and below it a bundle of three thick cables with black insulation and frayed copper ends, fully in frame. Across the stills, a snow mound on the lid shrinks to a puddle (big at still 1, gone by still 4) and drips visibly pour through the lid holes onto the cables. Data crouches beside the lid and points down through it with no bucket.",
    "line": "Under every lid run old power cables, and each time the snow melts, the water drains straight down onto them."
   },
   {
    "shot": 4,
-   "sees": "The same street cutaway again: a teal character with a bucket at the left edge, a red car, small green blobs and sparks on black pipes below, then an orange haze and a brown disc floating at the top.",
+   "sees": "Another sidewalk cutaway, now with a red car parked behind: the scientist at the right edge tosses white chunks from a bucket while a puddle sits on the road, green-and-orange blobs flare on a pipe underground, and later a thin brown sliver flies at the top-left in a haze of orange smoke.",
    "props": [
     {
-     "name": "power company",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
-    },
-    {
      "name": "road salt",
-     "visible": false,
-     "reads_as": "white lumps on the road that look the same as the snow; no salt is shown",
+     "visible": true,
+     "reads_as": "white chunks thrown from a grey bucket",
      "size_reads": null
     },
     {
-     "name": "salty water eating the wires",
+     "name": "salty water",
      "visible": true,
-     "reads_as": "small green blobs on a black pipe",
-     "size_reads": "no: no wire is seen being eaten away"
+     "reads_as": "grey-white puddle on the road",
+     "size_reads": null
     },
     {
-     "name": "spark",
+     "name": "wires being eaten / sparking",
      "visible": true,
-     "reads_as": "tiny orange flecks under the pipe",
+     "reads_as": "green and orange blobs on a grey pipe, like slime or fruit",
      "size_reads": null
     },
     {
      "name": "gas building",
      "visible": false,
-     "reads_as": "an orange haze on the right in stills 3\u20134 only",
+     "reads_as": "faint orange haze at the left edge only",
      "size_reads": null
     },
     {
-     "name": "three-hundred-pound lid flying",
-     "visible": true,
-     "reads_as": "brown egg or potato floating in the sky",
-     "size_reads": "no: nothing of known size or weight is next to it, and it reads as small and light"
+     "name": "300-pound lid flying",
+     "visible": false,
+     "reads_as": "thin brown stick at the top of the frame in one still",
+     "size_reads": false
+    },
+    {
+     "name": "power company (blame)",
+     "visible": false,
+     "reads_as": "nothing represents it",
+     "size_reads": null
     }
    ],
-   "he_does": "Stands at the left edge holding a bucket and reacts.",
+   "he_does": "Throws salt from the bucket onto the pavement, then stands at the right edge looking alarmed.",
    "problems": [
-    "The power company is never shown.",
-    "Salt is not shown, either in the water or as crystals on the wire, so the cause is not visible.",
-    "The wires 'being eaten' are small green blobs on a pipe, with no corrosion, stripped insulation or before/after.",
-    "Gas building is not shown, only a vague orange haze after the fact.",
-    "The 300-pound lid reads as a small brown egg in the sky. No weight is shown, and no launch from the hole is seen.",
-    "Data is cut by the left frame edge and only stands beside the event.",
-    "This shot is nearly the same picture as shot 3.",
-    "power company: not visible",
-    "road salt: not visible",
-    "gas building: not visible"
+    "The climax, a 300-pound lid flying, is a thin brown sliver in one still at the top edge. Its weight and size are never readable against anything.",
+    "The corrosion is not shown. The wires never change from shiny to eaten. The 'sparks' are smooth green and orange blobs that read as slime.",
+    "No gas cloud builds under the lid. The orange haze appears at the frame's left edge, not under the lid.",
+    "There is no lid or manhole on the pavement above the vault, so the lid that flies has no visible source.",
+    "Data is cut off by the right frame edge in stills 2\u20134, and the bucket blocks part of his body.",
+    "The power company's blame has no visual, such as a utility sign or truck.",
+    "The underground cables are again plain grey pipes in a thin strip at the bottom.",
+    "Stills 3 and 4 are almost identical.",
+    "gas building: not visible",
+    "300-pound lid flying: not visible",
+    "300-pound lid flying: its size does not read",
+    "power company (blame): not visible"
    ],
-   "fix": "Drop the cutaway. Go macro inside the vault: in still 1 a cable fills 50% of the frame and salty water with visible white crystals drips onto it. In still 2 the insulation blisters green and peels back to bare copper. In still 3 an arc flash and a yellow gas cloud swell in the vault. In still 4 cut up to the street: the lid launches out of the hole as tall as Data, with a '300 LB' tag in black on yellow, while Data dives aside. A utility-van logo or a hard-hat spokesman pointing at a salt bag can open the shot for 'the power company blames'.",
+   "fix": "Frame the cutaway centred on one manhole, with the vault in the bottom 45% and the lid in mid-frame. Still 1: Data, fully in frame at left, pours salt so the puddle above turns white and drips down. Still 2: the cable insulation turns green and crusty and copper strands snap with bright yellow sparks. Still 3: a yellow-green gas cloud swells to fill the vault. Still 4: the lid, a thick ribbed iron disc as wide as the car's wheel with '300 LB' in white on its side, rockets up past the car's roofline on a flame jet. Put a small 'POWER CO.' van at the curb.",
    "line": "The power company blames road salt. Salty water eats the wires until they spark, gas builds, and a three-hundred-pound lid goes flying."
   },
   {
    "shot": 5,
-   "sees": "A close-up of the teal character holding a dark manhole lid like a tray beside a glowing orange disc on the road, then the lid back in place on an orange ring while he frowns.",
+   "sees": "A close-up of the scientist beside an open manhole glowing orange; he holds a dark disc flat like a tray, then the lid is back on the hole with a few embers while he stands and stares at the camera.",
    "props": [
     {
-     "name": "lids",
+     "name": "vented manhole lid",
      "visible": true,
-     "reads_as": "dark tray or griddle, then a rusty grate lid",
-     "size_reads": null
-    },
-    {
-     "name": "vents",
-     "visible": false,
-     "reads_as": "a waffle surface pattern; no vent holes stand out",
+     "reads_as": "ordinary rusty grid manhole cover, no vents visible",
      "size_reads": null
     },
     {
      "name": "gas leaking out",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "nothing escapes, only a few tiny orange embers",
      "size_reads": null
     },
     {
-     "name": "salt back every winter",
+     "name": "road salt back every winter",
      "visible": false,
-     "reads_as": "white lumps that read as rocks or eggs",
+     "reads_as": "no salt, no bucket, just grey snow lumps",
      "size_reads": null
     },
     {
-     "name": "salted roads vs. no salt (the question)",
+     "name": "salted roads vs safe streets (the choice)",
      "visible": false,
-     "reads_as": "nothing",
-     "size_reads": "no: the two choices are never in one still"
+     "reads_as": "nothing shows the trade-off",
+     "size_reads": null
     }
    ],
-   "he_does": "Holds a lid flat like a waiter's tray, then it is back in the hole. He is never seen placing it.",
+   "he_does": "Holds the lid flat at chest height like a serving tray (still 1), then it is on the hole and he stands and stares.",
    "problems": [
-    "No vents are visible, and no gas leaks out, so the fix the line names is not shown.",
-    "The answer is not shown. The salt never comes back, and the choice between salted roads and something else is never pictured.",
-    "The open hole is a flat glowing orange disc that reads as a hotplate or a pool of lava.",
-    "The lid gets from his hand into the hole between stills 2 and 3, so the act of placing it is never seen.",
-    "Stills 3 and 4 are almost identical, so nothing happens in the second half.",
-    "Data's giant head fills the frame. The street is mostly empty, and the white lumps read as eggs or rocks.",
-    "vents: not visible",
+    "The vent, the whole answer, is not visible. The lid looks like any ordinary cover, with no slots and no gas venting out.",
+    "Gas leaking safely out is not shown. There is no plume through the vents.",
+    "The returning salt and the question 'would you give up salted roads?' have no picture. Salt and the safe lid are never in one still together.",
+    "Holding the lid flat at chest height in still 1 reads as carrying a pizza or tray.",
+    "Data's huge head and body fill two-thirds of the frame while the lid is cut off at the left edge.",
+    "The snow lumps are smooth grey boulders that read as rocks, not snow.",
+    "The last shot does not show the answer or the trade-off. It ends on Data standing still.",
     "gas leaking out: not visible",
-    "salt back every winter: not visible",
-    "salted roads vs. no salt (the question): not visible"
+    "road salt back every winter: not visible",
+    "salted roads vs safe streets (the choice): not visible"
    ],
-   "fix": "Data stands centre on a split road. At the left, an icy road with a car sliding toward the camera; at the right, a salted road with a puffing vented lid. Data sets a new lid with big slotted holes into the hole in still 2, and in stills 3\u20134 visible grey gas wisps rise harmlessly from the vents. A salt truck rolls in behind and sprays white crystals again. In the last still Data holds up two signs, 'SALT' and 'NO SALT', and looks at the camera.",
+   "fix": "Split the frame. On the left, a lid with big visible slot vents, 35% of frame width, puffs a steady thin grey gas plume out of the slots across all stills, with Data kneeling and pointing at it. On the right, a salt truck rolls in over stills 2\u20134 spraying white salt across the road, so lid and salt are in one still. In still 4 Data stands between them, palms up, turning to camera. Keep his face below 30% down.",
    "line": "Now the lids are getting vents so the gas leaks out. But the salt is back every winter. Would you give up salted roads to stop it?"
   }
  ],
@@ -234,16 +242,15 @@
  "worst": 4,
  "repeats": [
   {
-   "what": "Burning or glowing manhole as the main picture (the same fire-in-a-ring event)",
+   "what": "Manhole fire and sparks as the event: the same small flame and sparks coming out of a manhole.",
    "shots": [
     1,
     2,
-    4,
-    5
+    4
    ]
   },
   {
-   "what": "Data standing holding a closed bucket that does nothing",
+   "what": "Data holding or throwing salt from the same grey bucket with white chunks scattered at his feet.",
    "shots": [
     1,
     3,
@@ -251,14 +258,7 @@
    ]
   },
   {
-   "what": "Lid floating as a brown disc in the sky",
-   "shots": [
-    1,
-    4
-   ]
-  },
-  {
-   "what": "Same row-house street with white snow lumps as the backdrop in every shot",
+   "what": "The same brick row-house wall and snowy road as the background in every shot.",
    "shots": [
     1,
     2,
@@ -268,7 +268,7 @@
    ]
   },
   {
-   "what": "Street cutaway with brick vault and black pipes: a stranger could not tell these two shots apart at a glance",
+   "what": "Two sidewalk-cutaway shots with Data on the pavement holding the bucket and a grey pipe at the bottom are hard to tell apart at a glance.",
    "shots": [
     3,
     4
@@ -278,21 +278,21 @@
  "dull": [
   {
    "shot": 3,
-   "why": "Only a thin clear rod and a few white flakes drop onto a pipe while Data stands holding a bucket; nothing breaks, burns or surprises."
+   "why": "A thin blue rod of water trickles onto a pipe at the bottom edge while Data just holds a bucket. Nothing melts, sparks or moves."
   },
   {
    "shot": 5,
-   "why": "Data holds a lid like a tray, then it sits back in the hole; stills 3\u20134 are the same, with no gas, no vents and no payoff."
+   "why": "Data stands in close-up next to an ordinary manhole cover. No vent works, no gas escapes, and nothing shows the choice, so the video ends flat."
   },
   {
    "shot": 2,
-   "why": "Fire truck and firefighter stand frozen, and the 'racing' never happens; it is one glow with smoke."
+   "why": "All four stills are nearly identical. One hose sprays one fire and nobody races anywhere."
   }
  ],
- "repeat_fix": "Shot 1 keeps the one big lid blast. Shot 2 shows a chase along a row of manholes flaring one after another, with firefighters spraying them and a tally going up. Shot 3 is a close macro of melting snow and water pouring through the lid's holes onto frayed cables, with no fire at all. Shot 4 is inside the vault: salt crystals, insulation peeling to bare copper, an arc and a swelling gas cloud, cutting to the 300 LB lid launching as tall as Data. Shot 5 shows vented lids puffing harmless gas, a salt truck returning and Data holding SALT and NO SALT signs. The bucket either gets used (throwing salt in shot 1) or is dropped.",
- "one_line": "Every shot is the same snowy street with a glowing manhole while Data stands holding a bucket. You never see salt, wires being eaten, gas, vents or the 300-pound lid at a readable size, and shots 3 and 4 look like the same picture.",
- "shots_hash": "f8af0a7e24fc18d5",
- "round": 2,
- "rev": "3",
- "sha": "5a1b86707881952e767483b1f9b5a80414f71bc0"
+ "repeat_fix": "Make shot 1 a full lid blast (the only big explosion). Make shot 2 a chain of several lids puffing in turn down a long street with the truck driving between them, not another single fire. Make shot 4's payoff the corroding cables and swelling gas cloud, ending on a lid launch from directly above, not more ground sparks. Show salt being spread only in shot 1 (Data's bag) and shot 5 (a salt truck); in shot 3 he points through the lid with no bucket. Give shots 3 and 4 different framings: shot 3 a close cutaway of snow melting through lid holes onto a cable bundle, shot 4 a wide vault with the gas cloud and the flying lid. Change the backdrop in shot 2 or 5 to a different city block or a night scene.",
+ "one_line": "The story's three key pictures are missing or too small: a big lid blast, wires being eaten, and a vented lid letting gas out. Instead the viewer gets the same small manhole fire three times, an idle salt bucket, and an ending with no answer on screen.",
+ "shots_hash": "5f53cbb66a24b60d",
+ "round": 3,
+ "rev": "4",
+ "sha": "bbbf06ec23f522bfc1dd69832d961c129c7c5e0b"
 }
