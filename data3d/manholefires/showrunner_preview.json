@@ -1,0 +1,116 @@
+{
+  "score": 53,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 2,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 0,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: Only seg1 has a real bit, where Data throws salt and the meltwater drains onto the cables (seg1:start to seg1:end). In seg0:start to seg0:end he stands beside the hose while the firefighter is the actor. In seg2:start to seg2:end he stands holding the bucket while the lid never blows. In payoff@-1.8 and payoff@-0.4 he stands and gestures at a manhole.",
+    "dead_air: Two beats are the same shot. seg2:start, seg2:mid and seg2:end reuse the hook@0.3 and hook@1.5 composition (same car, the same Data with his bucket, the same split cutaway), and across seg2 only a faint orange glow changes."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is a coherent 3D street scene: brownstones, snowy car, fire truck, manholes, cutaway cables (seg0:mid, seg1:end). Nothing is a stock or AI image that doesn't belong."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "Only seg1 has a real bit, where Data throws salt and the meltwater drains onto the cables (seg1:start to seg1:end). In seg0:start to seg0:end he stands beside the hose while the firefighter is the actor. In seg2:start to seg2:end he stands holding the bucket while the lid never blows. In payoff@-1.8 and payoff@-0.4 he stands and gestures at a manhole."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a plain background. The '300-pound lid' in seg2:end is only a caption over a scene."
+    },
+    "dead_air": {
+      "present": true,
+      "evidence": "Two beats are the same shot. seg2:start, seg2:mid and seg2:end reuse the hook@0.3 and hook@1.5 composition (same car, the same Data with his bucket, the same split cutaway), and across seg2 only a faint orange glow changes."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "The frames are full scenes. The dark soil block at lower right in seg2:start is dead-ish but small."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "Captions are large white text with a black outline and easy to read on a phone, for example 'THREE-HUNDRED-POUND LID GOES' in seg2:end."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 92
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.121,
+    "effective_fps": 21.1,
+    "max_dup_run": 12,
+    "measured": true,
+    "frozen_ratio": 0.007,
+    "frozen_fps": 23.8,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.001,
+    "judder_fps": 24.0,
+    "held_s": 1.12,
+    "max_dup_at_s": 28.42,
+    "duration_s": 30.71
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "payoff_never_shown",
+    "visible_evidence": "seg2:start, seg2:mid and seg2:end show the same street and cutaway as the hook. Data holds the bucket, the cables give off a small orange flicker, and the caption says 'THREE-HUNDRED-POUND LID GOES' but no lid lifts, flies or even appears in that frame.",
+    "root_cause": "The beat reuses the hook's scene. Its cause chain (salt water, then eaten insulation, then spark, then gas, then the lid blows) is never animated. The story's biggest moment happens only in the narration.",
+    "repair_goal": "Give seg2 its own shot. Briny water soaks the cables in the cutaway, the insulation corrodes and sparks, gas haze builds under the lid, and the heavy iron lid blasts straight up past the brownstones with flame and smoke. Data should be the cause, scattering salt from his bucket into the slush that drains down. The blast should land by about 70% of the beat and hold."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "A burning manhole beside a fire truck and a firefighter is the real subject. The 'one manhole after the next' race is not shown, since only one fire is ever active."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The cutaway shows Data's salt and snow turning to meltwater that pours straight down onto the cables. It is the subject's own physics and the strongest scene."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 0,
+      "note": "It reuses the hook's scene, and the lid never flies, so nothing proves that salt makes the lids explode."
+    }
+  ],
+  "one_line": "Seg1's meltwater cutaway is good, but the explosion the whole video promises is never shown: seg2 replays the hook and the 300-pound lid never moves.",
+  "problems": [
+    "seg2 is the hook scene reused nearly frame for frame (hook@0.3 vs seg2:mid), so the viewer sees the same shot twice.",
+    "The lid never flies anywhere in the video, though the hook and seg2 both promise explosions.",
+    "In seg0 Data holds a hose beside the firefighter but does not do the firefighting. He is a bystander.",
+    "The closing (payoff@-1.8 and payoff@-0.4) shows Data standing by a manhole with no vented lid, although the narration says the lids are getting vents.",
+    "The hook's bottom-half cutaway has small, murky sparks. The explosion is not the shock in the first second."
+  ],
+  "fixes": [
+    "Redraw seg2 as the full chain in the cutaway: brine, corroded cable, spark, gas haze, then the lid blasting skyward. Data's salt starts it.",
+    "Open the hook on the finished payoff, a lid already airborne in a column of flame, so the first frame is the shock.",
+    "In seg0 let Data drag the hose from one burning manhole to the next so the 'racing' reads.",
+    "In the closing, have Data drop a vented lid into place and show gas escaping through the vents, then salt falling again."
+  ],
+  "run": "50340243409",
+  "best_take": {
+    "run": "50340243409",
+    "verdict": "block",
+    "score": 53
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "frames_rendered": 917,
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "native": true,
+ "fps": 30,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30.0,
+  "codec": "h264",
+  "frames": 921,
+  "pix_fmt": "yuv420p"
+ },
+ "audio": {
+  "codec": "aac",
+  "sample_rate": "44100"
+ },
+ "duration_s": 30.713,
+ "bytes": 28680613,
+ "last_word_s": 29.813,
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ },
+ "lines": [
+  "New York's streets keep exploding, and we spread the thing that sets them off.",
+  "After one snowstorm last December, Brooklyn firefighters spent a whole weekend racing from one burning manhole to the next.",
+  "Under every lid run old power cables, and each time the snow melts, the water drains straight down onto them.",
+  "The power company blames road salt. Salty water eats the wires until they spark, gas builds, and a three-hundred-pound lid goes flying.",
+  "Now the lids are getting vents so the gas leaks out. But the salt is back every winter. Would you give up salted roads to stop it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   4.400917
+  ],
+  [
+   4.400917,
+   10.466292
+  ],
+  [
+   10.466292,
+   15.649625
+  ],
+  [
+   15.649625,
+   23.110333
+  ],
+  [
+   23.110333,
+   29.932625
+  ]
+ ]
+}

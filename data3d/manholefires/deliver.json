@@ -1,0 +1,15 @@
+{
+  "deliver": false,
+  "why": "53 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Redraw seg2 as the full chain in the cutaway: brine, corroded cable, spark, gas haze, then the lid blasting skyward. Data's salt starts it.",
+    "Open the hook on the finished payoff, a lid already airborne in a column of flame, so the first frame is the shock.",
+    "In seg0 let Data drag the hose from one burning manhole to the next so the 'racing' reads.",
+    "In the closing, have Data drop a vented lid into place and show gas escaping through the vents, then salt falling again."
+  ],
+  "best_take": {
+    "run": "50340243409",
+    "verdict": "block",
+    "score": 53
+  }
+}
