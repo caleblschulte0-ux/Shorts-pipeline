@@ -1,0 +1,11 @@
+{
+  "schema": "chatgpt-media-started/v1",
+  "task": "daily_producer_takeover",
+  "date": "20261218",
+  "bundle": {
+    "identity": "cb12f8d805e052d7637341384baa0d9eff34a2befb2635779d676b524df6ebe3",
+    "path": "exchange/bundles/20261218/bundle.json"
+  },
+  "worker": "finalizer",
+  "started_at": "2026-12-18T12:15:00Z"
+}
