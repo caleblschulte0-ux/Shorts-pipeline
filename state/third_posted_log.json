@@ -28006,6 +28006,52 @@
         "end": 30.0
       },
       "director_cut": true
+    },
+    "rejected-smokystylishshieldyee-srg2vicqx1tvmtok": {
+      "source_url": "https://www.twitch.tv/summit1g/clip/SmokyStylishShieldYee-sRg2VICqX1tVMTOK",
+      "streamer": "summit1g",
+      "title": "timing",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (WoW gameplay, needs context, weak payoff)",
+      "ts": "2026-12-18T11:35:47.438003+00:00"
+    },
+    "rejected-optimistictangentialasparaguscopythis-j1b-jq_6zg1kahwx": {
+      "source_url": "https://www.twitch.tv/shylily/clip/OptimisticTangentialAsparagusCopyThis-j1b-jQ_6zg1KahWx",
+      "streamer": "shylily",
+      "title": "BOUNCY",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA6 riding, nothing observable happens)",
+      "ts": "2026-12-18T11:36:35.531078+00:00"
+    },
+    "rejected-benevolentnurturingjayhassanchop-etfousd7hidba0a5": {
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/BenevolentNurturingJayHassanChop-EtfOuSd7hiDbA0A5",
+      "streamer": "ishowspeed",
+      "title": "gchf",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA6 running with hostage, no payoff)",
+      "ts": "2026-12-18T11:37:15.660483+00:00"
+    },
+    "rejected-charmingmanlygoshawkswiftrage-dozn-98etlkhxkne": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/CharmingManlyGoshawkSwiftRage-DOzN-98ETLKhXkNE",
+      "streamer": "jynxzi",
+      "title": "hivise",
+      "qa_rejected": true,
+      "rejected_by": "preflight",
+      "rejected_why": "source too dark (avg luma 25/255) \u2014 unwatchable IRL/night footage",
+      "ts": "2026-12-18T11:37:28.045461+00:00"
+    },
+    "clip-20261218-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jerma985/clip/NaiveSparklyUdonFrankerZ-rpI4_iQmc8uEIRA4",
+      "story_key": null,
+      "streamer": "jerma985",
+      "title": "Jerma985 Launches Into Orbit And Laughs About It",
+      "kind": "twitch_clip",
+      "ts": "2026-12-18T11:39:58.438297+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
