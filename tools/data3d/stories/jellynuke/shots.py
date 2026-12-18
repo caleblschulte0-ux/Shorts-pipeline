@@ -142,8 +142,8 @@ def plant(rt, fh, yc, f, rs, R=1.2, H=2.4, hall=True):
         slab("turbine hall", rt, fh, yc, min(rs) - R, max(rs) + R, f, f + 1.3, 0.0, H * 0.55, hm)
         slab("turbine hall roof", rt, fh, yc, min(rs) - R - 0.05, max(rs) + R + 0.05, f - 0.05, f + 1.35, H * 0.55, H * 0.55 + 0.06, steel("hall roof steel", tint="#5E666C"))
         st = W(rt, fh, max(rs) + R + 1.4, f + 1.0)
-        K.cyl("plant stack", (st.x, st.y, H * 0.9), 0.16, H * 1.8, wallm("stack concrete", tint="#D8D4CC"), v=24, bev=0.0)
-        K.cyl("plant stack band", (st.x, st.y, H * 1.7), 0.165, 0.2, _mat("stack red band", "#B6382C", rough=0.6), v=24, bev=0.0)
+        K.cyl("plant stack", (st.x, st.y, H * 1.3), 0.2, H * 2.6, wallm("stack concrete", tint="#D8D4CC"), v=24, bev=0.0)
+        K.cyl("plant stack band", (st.x, st.y, H * 2.45), 0.205, 0.3, _mat("stack red band", "#B6382C", rough=0.6), v=24, bev=0.0)
 
 
 def dress(s, rt, fh, yc, rail=None, pipes=None, lamps=(), barriers=(), buoys=(), seed=0):
@@ -218,7 +218,7 @@ def shot1():
     for k in range(11):
         c = W(rt, fh, C0 + 0.2 + k * (C1 - C0 - 0.4) / 10, HW - 0.08, -0.35)
         bars.append(K.cyl(f"intake bar {k}", tuple(c), 0.03, 1.8, steel("intake bar steel", tint="#4C545A"), v=10))
-    plant(rt, fh, yc, HW + 2.5, (-0.6, 2.4, 5.4), R=1.3, H=2.7)
+    plant(rt, fh, yc, HW + 1.6, (-1.6, 2.3, 6.2), R=1.9, H=4.6)
     sea(yc, (C0, C1, -8, HW), WZ, drift=(0.0, 0.5), name="channel water")
     dress(s, rt, fh, yc, rail=[(C1 + 0.2, -3.0, HW)], pipes=[(-1.9, -2.0, HW + 2.4)], lamps=[(-0.9, 3.4), (C1 + 0.9, 1.2)], barriers=[(-0.6, 2.2, 0), (-0.6, 3.7, 0)], buoys=[(0.2, 2.9)])
     jl = carpet(s, rt, fh, 34, C0 + 0.2, C1 - 0.2, -4.5, HW - 0.5, WZ, 3)
@@ -230,16 +230,15 @@ def shot1():
     low = (0.3, 0.45, -0.12); high = (0.36, 0.5, 0.2)
     bk, bm = held(s, "bucket", [(0.0, low), (0.16, low), (0.34, high), (0.62, high), (0.8, (0.3, 0.45, 0.05)), (1.0, (0.3, 0.45, 0.05))], height=0.32, name="jellyfish bucket", at=(0, 0, -0.3 * D.U))
     jb = jelly(s, (0, 0, -0.09), 900, h=0.95, squash=0.3); jb.parent = bk; jb.location = (0, 0, -0.09)
-    for k in range(3): splash(s, tuple(W(rt, fh, 0.45, 0.25, 0.05)), 0.2 + 0.05 * k, n=10, seed=k, name="bucket drip", speed=0.5, up=0.3)
     s.real("seagull", at=tuple(W(rt, fh, C1 + 0.25, 2.2, 0.0)), yaw=math.degrees(yc) + 120, name="seagull")
     caused(s, bk, bm, jb, *[j[0] for j in jl])
     look = W(rt, fh, 1.6, 2.6, WZ)
     s.act([(0.05, "look", W(rt, fh, 0.4, 0.3, 0.4), 0.6), (0.36, "face", "pleased", 1.0), (0.4, "look", "lens", 0.8), (0.62, "look", look, 0.6), (0.66, "face", "surprised", 1.0), (0.86, "face", "worried", 1.0)])
-    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "turbine hall", "plant stack", "jellyfish", "seagull", "debris"]
+    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "turbine hall", "plant stack", "jellyfish", "seagull", "quay lamp", "quay barrier", "rail", "pipe", "lifebuoy", "buoy post", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("at dusk on a concrete quay under grey reactor domes Data hauls up a bucket with one pink jellyfish in it and holds it up, pleased; in the channel beside him a thick carpet of pink jellyfish drifts past and is pulled through the steel bars of the plant's water intake",
               [bk] + [j[0] for j in jl[:6]], 0.05, 0.95, moves=[bk])
-    s.push(0.0, 1.0, to=Vector((look.x, look.y, 0.2)), k=0.05)
+    s.push(0.0, 1.0, to=Vector((look.x, look.y, 0.2)), k=0.025)
     return s.done()
 
 
@@ -253,7 +252,7 @@ def shot2():
     s.sky("day", sun_az=-50, strength=1.0)
     s.hero(u=0.2, height=0.16, face_v=0.26, cam_h=0.85, yaw=30)
     rt, fh, yc = basis(s)
-    C0, C1, G, PF, WZ = 0.7, 2.7, 0.9, 7.5, -0.3
+    C0, C1, G, PF, WZ = 0.7, 2.7, 0.9, 10.0, -0.3
     cm = conc()
     slab("quay", rt, fh, yc, -40, C0, -10, 40, -1.6, 0.0, cm)
     slab("far bank", rt, fh, yc, C1, 40, G, 40, -1.6, 0.0, cm)
@@ -262,22 +261,29 @@ def shot2():
         slab(nm, rt, fh, yc, r - 0.06, r + 0.06, G, PF, 0.0, 0.07, _mat("kerb yellow", "#D9B43A", rough=0.7))
     slab("intake headwall", rt, fh, yc, C0 - 0.4, C1 + 0.4, PF, PF + 0.6, -1.6, 1.2, wallm())
     slab("intake mouth", rt, fh, yc, C0 + 0.1, C1 - 0.1, PF - 0.02, PF + 0.02, -1.3, 0.4, _mat("intake dark", "#050607", rough=0.95))
-    plant(rt, fh, yc, PF + 1.0, (-5.4, -2.2, 1.0, 4.2, 7.4, 10.6), R=1.45, H=3.4)
-    dress(s, rt, fh, yc, rail=[(C1 + 0.2, G + 0.4, PF)], pipes=[(-1.6, -1.0, PF + 0.9)], lamps=[(-0.7, 3.0), (C1 + 0.8, 4.2), (-0.7, 6.2)], barriers=[(-0.5, 1.9, 0), (-0.5, 4.4, 0), (C1 + 1.5, 2.2, 90)], buoys=[(0.3, 2.4)])
+    plant(rt, fh, yc, PF + 1.0, (-5.0, -2.4, 0.2, 2.8, 5.4, 8.0), R=1.25, H=3.2)
+    dress(s, rt, fh, yc, rail=[(C1 + 0.2, G + 0.4, PF)], pipes=[(-1.6, -1.0, PF + 0.9)], lamps=[(-0.7, 3.0), (C1 + 0.8, 4.2), (-0.7, 7.2)], barriers=[(-0.5, 1.9, 0), (-0.5, 4.4, 0), (C1 + 1.5, 2.2, 90), (C1 + 1.5, 6.0, 90)], buoys=[(0.3, 2.4)])
     sea(yc, (C0, 60, -12, G), WZ, wave=0.45, drift=(0.1, 0.3), name="open sea")
     ch = sea(yc, (C0, C1, G, PF), 0.0, wave=0.6, drift=(0.0, 1.4), name="channel water")["water"]
     t0 = 0.28
     for t_, z in ((0.0, -1.1), (t0, -1.1), (0.6, WZ), (1.0, WZ)):
         ch.location.z = z; ch.keyframe_insert("location", index=2, frame=D._F(s.T(t_)))
     for k, r in enumerate((C0 - 0.14, C1 + 0.14)):
-        slab(f"gate post {k}", rt, fh, yc, r - 0.14, r + 0.14, G - 0.16, G + 0.16, -1.6, 1.05, wallm("gate concrete"))
-    slab("gate beam", rt, fh, yc, C0 - 0.28, C1 + 0.28, G - 0.14, G + 0.14, 1.05, 1.25, wallm("gate concrete"))
-    gate = slab("sluice gate", rt, fh, yc, C0, C1, G - 0.05, G + 0.05, -1.3, 0.1, _mat("gate blue paint", "#2F78A8", rough=0.5))
+        slab(f"gate post {k}", rt, fh, yc, r - 0.14, r + 0.14, G - 0.16, G + 0.16, -1.6, 0.4, wallm("gate concrete"))
+        K.cyl(f"gate screw {k}", tuple(W(rt, fh, r, G, 0.62)), 0.03, 0.44, steel("gate screw steel", tint="#9AA2A8"), v=10)
+    gate = slab("sluice gate", rt, fh, yc, C0, C1, G - 0.05, G + 0.05, -1.3, 0.12, _mat("gate blue paint", "#2F78A8", rough=0.5))
     g0 = Vector(gate.location)
-    s.move(gate, [(0.0, g0, None), (t0 - 0.06, g0, None), (t0 + 0.16, g0 + Vector((0, 0, 0.85)), None), (1.0, g0 + Vector((0, 0, 0.85)), None)], by="machine")
-    for k in range(2):
-        c = W(rt, fh, C0 + 0.3 + k * (C1 - C0 - 0.6), G, 0.6)
-        K.cyl(f"gate screw {k}", tuple(c), 0.035, 0.9, steel("gate screw steel", tint="#9AA2A8"), v=10)
+    s.move(gate, [(0.0, g0, None), (t0 - 0.06, g0, None), (t0 + 0.16, g0 - Vector((0, 0, 1.3)), None), (1.0, g0 - Vector((0, 0, 1.3)), None)], by="machine")
+    fo = FX.ph_mat("snow_02", scale=0.4, name="surge foam white", bump=2.5) if FX.have("snow_02") else _mat("surge foam white", "#F2F7F8", rough=0.6)
+    rnd = random.Random(4); bore = []
+    for k in range(26):
+        r = rnd.uniform(C0 + 0.15, C1 - 0.15); lag = rnd.uniform(0.0, 0.9)
+        o = K.sph(f"surge foam {k}", tuple(W(rt, fh, r, G + 0.2, -1.0)), rnd.uniform(0.13, 0.26), fo, scale=(1.2, 1.5, 0.55), seg=14, ring=8)
+        ta = t0 + 0.02; tb_ = t0 + 0.34
+        s.move(o, [(0.0, W(rt, fh, r, G + 0.2 - lag, -1.2), None), (ta, W(rt, fh, r, G + 0.2 - lag, -1.2), None), (ta + 0.05, W(rt, fh, r, G + 0.9 - lag, -0.55), None),
+                   (tb_, W(rt, fh, r, PF - 0.4 - lag, -0.3), None), (tb_ + 0.06, W(rt, fh, r, PF - 0.2, -0.8), None), (1.0, W(rt, fh, r, PF - 0.2, -0.8), None)], by="water", ease=False)
+        bore.append(o)
+    s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     grip = (0.3, 0.42, 0.0)
     hp = s.hand_point("R", grip, 0.2)
     wh = s.real("valve_wheel", at=(hp.x, hp.y, 0.0), yaw=0, height=(hp.z - 0.012) / D.U, name="sluice wheel")
@@ -296,14 +302,14 @@ def shot2():
         splash(s, tuple(W(rt, fh, (C0 + C1) / 2 + 0.3, f + 0.4, -0.5)), t0 + 0.06 + 0.035 * k, n=30, seed=20 + k, name="surge foam", speed=1.6, up=1.2)
     s.real("fishing_boat", at=tuple(W(rt, fh, 5.2, -1.6, WZ - 0.25)), yaw=math.degrees(yc) + 60, height=4.0, name="fishing boat")
     s.shake(t0 + 0.02, amp=0.02, dur=0.5)
-    caused(s, gate, wh, e, ch)
+    caused(s, gate, wh, e, ch, *bore)
     far = W(rt, fh, 1.5, PF, 0.5)
     s.act([(0.04, "look", p + Vector((0, 0, 0.5)), 0.6), (0.05, "face", "determined"), (t0 + 0.1, "look", W(rt, fh, 1.5, 3.0, 0.0), 0.5), (t0 + 0.14, "face", "surprised", 1.0), (0.7, "look", far, 0.6), (0.88, "face", "pleased", 1.0)])
-    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "turbine hall", "plant stack", "gate", "sluice", "open sea", "fishing boat", "wheel", "debris"]
+    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "turbine hall", "plant stack", "gate", "sluice", "surge foam", "open sea", "fishing boat", "wheel", "quay lamp", "quay barrier", "rail", "pipe", "lifebuoy", "buoy post", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a bright day at the edge of the sea Data cranks a steel sluice wheel on a concrete quay; a steel gate lifts and white water races from the sea up a long concrete channel to a nuclear plant with six grey reactor domes in a row, a fishing boat riding offshore",
               [wh, gate], 0.05, 0.9, moves=[wh, gate])
-    s.crane(0.0, 1.0, 0.3, to=Vector((far.x, far.y, 1.0)), k=0.04)
+    s.crane(0.0, 1.0, 0.15, to=Vector((far.x, far.y, 1.0)), k=0.0)
     return s.done()
 
 
@@ -315,7 +321,7 @@ def shot3():
     fills the water to the horizon."""
     s = D.Shot(globals(), "warm_sea_kettle_pier")
     s.sky("day", sun_az=-20, strength=0.95)
-    s.hero(u=0.26, height=0.3, face_v=0.5, cam_h=0.5, yaw=30)
+    s.hero(u=0.26, height=0.3, face_v=0.56, cam_h=0.68, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
     WZ = -0.42
@@ -328,7 +334,7 @@ def shot3():
             K.cyl(f"pier post {k} {f_}", tuple(c), 0.06, 1.3, pm, v=12)
     sea(yc, (-60, 60, -14, 70), WZ, wave=0.3, drift=(0.08, 0.15), name="warm sea")
     slab("far shore", rt, fh, yc, -60, 60, 40, 70, -1.0, WZ + 0.12, conc("shore concrete", scale=3.0))
-    plant(rt, fh, yc, 42, (2, 8, 14, 20, 26, 32), R=2.6, H=5.6)
+    plant(rt, fh, yc, 42, (-3, 4, 11, 18, 25, 32), R=3.2, H=7.5)
     s.real("fishing_boat", at=tuple(W(rt, fh, 4.6, 9.0, WZ - 0.25)), yaw=math.degrees(yc) + 100, height=4.0, name="fishing boat")
     s.real("fishing_boat", at=tuple(W(rt, fh, -3.5, 16.0, WZ - 0.25)), yaw=math.degrees(yc) + 250, height=4.0, name="fishing boat far")
     for k, (r, f) in enumerate(((2.2, 4.6), (6.5, 14.0), (-1.5, 7.5))):
@@ -339,7 +345,7 @@ def shot3():
     km.rotation_mode = 'XYZ'
     for t_, a in ((0.0, 0.0), (t0 - 0.06, 0.0), (t0 + 0.02, 55.0), (0.5, 55.0), (0.6, 0.0), (1.0, 0.0)):
         km.rotation_euler.x = RAD(a); km.keyframe_insert("rotation_euler", index=0, frame=D._F(s.T(t_)))
-    top = Vector((hp.x, hp.y, hp.z - 0.1)) + rt * 0.14 - fh * 0.02
+    top = Vector((hp.x, hp.y, hp.z - 0.14)) + rt * 0.1
     st = stream(s, top, top.z - WZ, [(0.0, 0.0), (t0, 0.0), (t0 + 0.07, 1.0), (0.5, 1.0), (0.54, 0.0), (1.0, 0.0)], name="kettle water stream")
     hit = Vector((top.x, top.y, WZ))
     FX.steam(base=(hit.x, hit.y, WZ), w=0.3, h=0.9, dens=4.0, seed=3.0, name="kettle steam", keys=[(0.0, 0.0), (s.T(t0 + 0.04), 0.0), (s.T(t0 + 0.14), 1.0), (s.T(0.5), 0.9), (s.T(0.66), 0.0), (s.T(1.0), 0.0)])
@@ -415,15 +421,23 @@ def shot4():
     for o, a0 in ribs:
         s.move(o, [(t, on_drum(0.0, a0 + ang(t), R + 0.02), (a0 + ang(t), 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
     rnd = random.Random(9); js = []
-    for k in range(56):
-        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.5, 1.5); hh = rnd.uniform(1.7, 2.4); sq = 0.3
+    for k in range(150):
+        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.55, 1.55); hh = rnd.uniform(2.4, 3.3); sq = 0.2
         o = jelly(s, tuple(C), k, h=hh, yaw=0.0, squash=sq)
         rr = R - hh * D.U * sq * 0.84
         s.move(o, [(t, on_drum(x, a0 + ang(t), rr), (a0 + ang(t) - 90.0, 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
-        ta = 0.04 + 0.5 * k / 56
+        ta = 0.03 + 0.52 * k / 150
         _keyscale(s, o, [(0.0, (0.02, 0.02, 0.02)), (ta, (0.02, 0.02, 0.02)), (ta + 0.07, (1, 1, sq)), (1.0, (1, 1, sq))])
         js.append(o)
     rot = drum
+    for k, z in enumerate((2.9, 3.2, 3.5)):
+        c = W(rt, fh, 0.6, BACK - 0.12, z)
+        K.cyl(f"hall pipe {k}", tuple(c), 0.07, 9.4, steel("hall pipe steel", tint=("#7F9AA6", "#B6382C", "#C9B23A")[k]), rot=(0, RAD(90), yc), v=16, bev=0.0)
+        for q in range(8):
+            K.cyl(f"hall pipe {k} flange {q}", tuple(c + rt * (-3.8 + q * 1.2)), 0.095, 0.05, steel("pipe flange steel", tint="#4A5258"), rot=(0, RAD(90), yc), v=16, bev=0.0)
+    for k in range(5):
+        slab(f"hall pilaster {k}", rt, fh, yc, -3.6 + k * 2.1, -3.3 + k * 2.1, BACK - 0.14, BACK, -1.4, 4.6, wallm("hall wall concrete", tint="#8E9690"))
+    dress(s, rt, fh, yc, rail=[(-3.2, -2.5, PIT - 0.15)], lamps=(), barriers=(), buoys=[(-0.9, PIT - 0.3)])
     s.glow(tuple(W(rt, fh, 0.6, -0.6, 3.6)), power=900.0, col=(1.0, 0.95, 0.85), r=0.8, name="hall lamp near")
     s.glow(tuple(W(rt, fh, 2.6, 0.4, 3.9)), power=1200.0, col=(0.85, 0.95, 1.0), r=0.8, name="hall lamp drum")
     s.glow(tuple(W(rt, fh, -1.5, 3.5, 3.5)), power=500.0, col=(0.8, 0.95, 0.9), r=0.8, name="hall lamp back")
@@ -435,18 +449,18 @@ def shot4():
     fl = []
     for k, (dr, df, ta, tb_) in enumerate(((0.34, 0.25, 0.16, 0.3), (0.42, 0.1, 0.38, 0.52))):
         p0 = Vector((hp.x, hp.y, 0.0)) + rt * dr + fh * df
-        o = jelly(s, p0, 800 + k, h=0.9, yaw=40 * k, squash=0.3)
+        o = jelly(s, p0, 800 + k, h=1.7, yaw=40 * k, squash=0.3)
         p1 = W(rt, fh, p0.dot(rt) + 0.25, PIT + 0.25, 0.0); p2 = Vector((p1.x, p1.y, WZ - 0.3))
         s.move(o, [(0.0, p0, None), (ta, p0, None), (tb_, p1 - fh * 0.3, None), (tb_ + 0.05, p1, None), (tb_ + 0.12, p2, None), (1.0, p2, None)], by="hand")
         splash(s, (p1.x, p1.y, WZ), tb_ + 0.1, n=14, seed=k, name="pit splash", speed=0.8, up=0.9)
         fl.append(o)
     caused(s, be, bm, *js, *fl, *[o for o, _ in ribs])
     s.act([(0.05, "look", Vector((hp.x, hp.y, 0.0)) + rt * 0.4, 0.6), (0.06, "face", "determined"), (0.56, "look", C, 0.6), (0.62, "face", "surprised", 1.0), (0.7, "face", "alarmed", 1.0), (0.92, "look", "lens", 1.0)])
-    nm = ["walkway", "pit", "hall", "filter drum", "drum", "jellyfish", "push broom", "debris"]
+    nm = ["walkway", "pit", "hall", "filter drum", "drum", "jellyfish", "push broom", "rail", "lifebuoy", "buoy post", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("in a dark wet concrete hall a steel filter drum as tall as a house turns in a pit of green water; pink jellyfish plaster onto it until it is covered, and it slows and stops under a red alarm lamp, while Data sweeps fallen jellyfish off the walkway into the pit with a push broom",
               [js[0], be], 0.05, 0.95, moves=[be, js[0]])
-    s.push(0.0, 1.0, to=Vector((C.x, C.y, 0.9)), k=0.1)
+    s.push(0.0, 1.0, to=Vector((C.x, C.y, 0.9)), k=0.04)
     return s.done()
 
 
@@ -458,7 +472,7 @@ def shot5():
     lamps go dark one after another and the room turns red."""
     s = D.Shot(globals(), "control_room_plunger")
     s.sky("blue_hour", sun_az=-140, strength=0.2)
-    s.hero(u=0.7, height=0.42, face_v=0.56, yaw=-32)
+    s.hero(u=0.76, height=0.42, face_v=0.56, yaw=-32)
     rt, fh, yc = basis(s)
     s.act([(0.02, "step", (-0.06, -0.14), 0.9)])
     BACK = 1.15
@@ -482,12 +496,12 @@ def shot5():
     on = _mat("reactor lamp on", "#3CFF7A", rough=0.3, emit=7.0); off = _mat("reactor lamp off", "#0B1A10", rough=0.3)
     lamps = []; tk = (0.42, 0.56, 0.7)
     for k in range(6):
-        c = W(rt, fh, -1.08 + k * 0.2, BACK - 0.075, 1.25)
-        K.cyl(f"reactor lamp {k} bezel", tuple(c + fh * 0.01), 0.092, 0.03, steel("lamp bezel steel", tint="#2E3438"), rot=(RAD(90), 0, yc), v=40)
-        g = K.cyl(f"reactor lamp {k}", tuple(c), 0.074, 0.03, on, rot=(RAD(90), 0, yc), v=40)
+        c = W(rt, fh, -1.02 + k * 0.17, BACK - 0.075, 1.25)
+        K.cyl(f"reactor lamp {k} bezel", tuple(c + fh * 0.01), 0.08, 0.03, steel("lamp bezel steel", tint="#2E3438"), rot=(RAD(90), 0, yc), v=40)
+        g = K.cyl(f"reactor lamp {k}", tuple(c), 0.064, 0.03, on, rot=(RAD(90), 0, yc), v=40)
         lamps.append(g)
         if k >= 3:
-            d = K.cyl(f"reactor lamp {k} dark", tuple(c - fh * 0.004), 0.074, 0.03, off, rot=(RAD(90), 0, yc), v=40)
+            d = K.cyl(f"reactor lamp {k} dark", tuple(c - fh * 0.004), 0.064, 0.03, off, rot=(RAD(90), 0, yc), v=40)
             s.appear(d, 0.0, show=False); s.appear(d, tk[k - 3]); s.appear(g, tk[k - 3], show=False)
             s.flash(tuple(c - fh * 0.2), tk[k - 3], power=60.0, col=(1.0, 0.3, 0.2), dur=0.2, r=0.1, name=f"lamp trip {k}")
     s.glow(tuple(W(rt, fh, -0.6, BACK - 0.5, 1.25)), power=22.0, col=(0.3, 1.0, 0.5), keys=[(0.0, 1.0), (tk[0], 1.0), (tk[0] + 0.02, 0.84), (tk[1], 0.84), (tk[1] + 0.02, 0.67), (tk[2], 0.67), (tk[2] + 0.02, 0.5), (1.0, 0.5)], r=0.5, name="lamp wash")
@@ -496,25 +510,25 @@ def shot5():
     s.real("pressure_gauge", at=tuple(W(rt, fh, -1.25, BACK - 0.12, 0.6)), yaw=math.degrees(yc), height=0.5, name="pressure gauge")
     grip = (0.3, 0.42, 0.0); inn = (0.3, 0.47, 0.0)
     hl = s.hand_point("L", grip, 0.2)
-    PL = 0.46 * D.U; TR = 0.085
+    PL = 0.36 * D.U; TR = 0.075
     mouth = Vector((hl.x, hl.y, hl.z)) - rt * (PL + 0.05)
-    tc = mouth - rt * (0.07 + TR)
+    tc = mouth - rt * (0.05 + TR)
     gm = glass(); fl_ = steel("pipe flange steel", tint="#4A5258")
     K.cyl("cooling pipe glass", (tc.x, tc.y, 0.62), TR, 1.2, gm, v=40, bev=0.0)
-    K.cyl("cooling pipe mouth", tuple(mouth - rt * 0.045), 0.05, 0.09, gm, rot=(0, RAD(90), yc), v=24, bev=0.0)
+    K.cyl("cooling pipe mouth", tuple(mouth - rt * 0.03), 0.05, 0.06, gm, rot=(0, RAD(90), yc), v=24, bev=0.0)
     K.cyl("cooling pipe mouth flange", tuple(mouth), 0.062, 0.02, fl_, rot=(0, RAD(90), yc), v=24, bev=0.0)
     for k, z in enumerate((0.03, 1.2)):
         K.cyl(f"cooling pipe flange {k}", (tc.x, tc.y, z), TR + 0.03, 0.06, fl_, v=40, bev=0.0)
     K.cyl("cooling pipe riser", (tc.x, tc.y, 1.9), TR * 0.8, 1.4, steel("wall pipe steel", tint="#7F9AA6"), v=24, bev=0.0)
     pj = []
     for k in range(6):
-        o = jelly(s, (tc.x, tc.y, 0.07 + k * 0.18), 700 + k, h=0.3, yaw=rnd.uniform(0, 360))
+        o = jelly(s, (tc.x, tc.y, 0.07 + k * 0.18), 700 + k, h=0.32, yaw=rnd.uniform(0, 360))
         pj.append((o, Vector(o.location)))
     pumps = (0.14, 0.28, 0.42, 0.56, 0.7)
     ks = [(0.0, grip)]
     for tp in pumps: ks += [(tp - 0.05, grip), (tp, inn), (tp + 0.05, grip)]
     ks.append((1.0, grip))
-    pe, pm = held(s, "plunger", ks, height=0.46, name="plunger", side="L", at=(0, 0, 0))
+    pe, pm = held(s, "plunger", ks, height=0.36, name="plunger", side="L", at=(0, 0, 0))
     pm.rotation_mode = 'XYZ'; pm.rotation_euler = Euler((0, RAD(90), yc)); pm.location = tuple(-rt * PL)
     for o, p0 in pj:
         keys = [(0.0, p0, None)]
