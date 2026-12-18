@@ -28154,14 +28154,32 @@
       "ts": "2026-12-18T12:53:36.922873+00:00"
     },
     "clip-20261218-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tarik/clip/PopularPeacefulLorisPJSalt-of4OLiccP89xtGFb",
-      "story_key": null,
-      "streamer": "tarik",
+      "url": "https://youtube.com/shorts/O0Zj6o5jdro",
       "title": "tarik Asks Friend Do You Dead Ass Think About Me",
       "kind": "twitch_clip",
-      "ts": "2026-12-18T12:55:45.746435+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-18T12:55:51.437456+00:00",
+      "uploaded_at": "2026-12-18T12:55:51.437471+00:00",
+      "publish_at": "2026-12-19T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261218-tarik-asks-friend-do-you-dead-ass-think-about-me-cc7db58c",
+        "tiktok": "queued for 2026-12-19T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tarik/clip/PopularPeacefulLorisPJSalt-of4OLiccP89xtGFb",
+      "streamer": "tarik",
+      "series": "chaos",
+      "hook": "Tarik asks if he thinks about him \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6413,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 11.97
+      },
+      "director_cut": true
     }
   }
 }
