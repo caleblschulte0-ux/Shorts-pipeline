@@ -28200,13 +28200,49 @@
       "ts": "2026-12-18T19:40:30.343772+00:00"
     },
     "clip-20261218-3": {
-      "pending": true,
-      "source_url": "",
-      "story_key": "story-3614822bd4a706c3",
-      "streamer": "stableronaldo",
+      "url": "https://youtube.com/shorts/2X4uaZvX088",
       "title": "Stableronaldo opens the wrong door in GTA 6",
       "kind": "story",
-      "ts": "2026-12-18T20:13:10.000191+00:00",
+      "ts": "2026-12-18T20:13:21.231093+00:00",
+      "uploaded_at": "2026-12-18T20:13:21.231110+00:00",
+      "publish_at": "2026-12-19T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261218-stableronaldo-opens-the-wrong-door-in-gta-6-211c0edf",
+        "tiktok": "queued for 2026-12-19T03:30:00Z"
+      },
+      "story_key": "story-3614822bd4a706c3",
+      "member_keys": [
+        "vodmine://2932442046/33816-34056",
+        "https://www.twitch.tv/stableronaldo/clip/PreciousSaltyPotTheThing-sId0bCRIzpt3S_dX",
+        "vodmine://2932442046/34068-34308"
+      ],
+      "streamer": "stableronaldo",
+      "who": [
+        "stableronaldo"
+      ],
+      "series": "extended",
+      "experiment_arm": "extended",
+      "structure": "extended",
+      "actual_structure": "extended",
+      "n_beats": 3,
+      "story_structure": "chronological",
+      "duration_s": 36.3,
+      "narrative_score": 0,
+      "narrative_summary": "In a GTA 6 club, a man offers Stableronaldo's character five bands for a favor and the woman says no. She then walks him down a hallway and opens a door on something he did not expect, and he backs aw",
+      "revision_count": 1,
+      "used_vod_expansion": true,
+      "used_narration": false,
+      "context_overlay_count": 1,
+      "replay_count": 0
+    },
+    "clip-20261218-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/fuslie/clip/OutstandingLazyBasenjiPunchTrees-NecG32LoUPr1kock",
+      "story_key": null,
+      "streamer": "fuslie",
+      "title": "Fuslie Panics As Robot Tries To Kill Her In Ignite Horror Game",
+      "kind": "twitch_clip",
+      "ts": "2026-12-18T20:50:54.929413+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
