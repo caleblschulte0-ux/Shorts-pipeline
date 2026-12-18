@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r31",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-18T12:24:00Z",
+  "title": "India's 133 Million Pupils Crowd A Widening School Ladder",
+  "hook": "One country's classrooms carry the world's biggest secondary-school load.",
+  "closing": "The education ladder widened, but its heaviest middle rung sits in India.",
+  "question": "Can India widen the middle?",
+  "segments": [
+    {
+      "topic": "School Primary",
+      "say": "Primary school reached 780.9 million pupils. The education ladder now starts with a far wider base."
+    },
+    {
+      "topic": "School Secondary",
+      "say": "India has 133.2 million secondary pupils. One country carries the world's biggest middle-school load."
+    },
+    {
+      "topic": "School Tertiary",
+      "say": "Tertiary enrollment reached 43.6 percent. The ladder now extends much farther beyond secondary school."
+    },
+    {
+      "topic": "School Literacy",
+      "say": "Youth literacy reached 93.1 percent. Wider schooling now leaves far fewer young people behind."
+    },
+    {
+      "topic": "School Preprimary",
+      "say": "Preprimary enrollment reached 60.9 percent. The ladder expanded downward before first grade too."
+    }
+  ]
+}
