@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r21",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-18T12:22:00Z",
+  "title": "Undernourished People Fell Then Rose Again Worldwide",
+  "hook": "Millions returned to the hunger count after a long decline.",
+  "closing": "Reversing hunger means restoring progress globally and in its largest hotspots.",
+  "question": "What reversed the hunger decline?",
+  "segments": [
+    {
+      "topic": "Undernourished Worldwide",
+      "say": "Worldwide undernourishment climbed to 685.6 million after its low. Years of progress reversed."
+    },
+    {
+      "topic": "Undernourished India",
+      "say": "India has 172.1 million undernourished people. One country now weighs heavily on the global total."
+    },
+    {
+      "topic": "Undernourished Reversal",
+      "say": "India climbed back to 172.1 million after its low. The reversal is visible inside the largest hotspot."
+    }
+  ]
+}
