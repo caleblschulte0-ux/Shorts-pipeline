@@ -194,7 +194,7 @@ def water_jar(s, name, fill_hex, height=0.3, wire=0.0, emit=0.5):
     JH = height * D.U; e = _E(name)
     if wire: K.cyl(f"{name} wire", (0, 0, -wire / 2), 0.004, wire, _mat("jar wire steel", "#3A3D42", rough=0.4, metal=0.9), v=8, parent=e)
     jm = s.real("glass_jar", at=(0, 0, -wire - JH), yaw=0, height=height, name=f"{name} glass"); jm.parent = e
-    fill = K.cyl(f"{name} water", (0, 0, -wire - JH * 0.5), JH * 0.44, JH * 0.92, _mat(f"jar water {fill_hex}", fill_hex, rough=0.2, emit=emit), v=24, parent=e)
+    fill = K.cyl(f"{name} water", (0, 0, -wire - JH * 0.63), JH * 0.40, JH * 0.66, _mat(f"jar water {fill_hex}", fill_hex, rough=0.2, emit=emit), v=24, parent=e)
     return e, jm, fill, JH
 
 
@@ -279,7 +279,7 @@ def shot2():
         if r > edge + 0.06 * math.sin(f * 1.3) and r < edge + 6.5: return -0.5
         return n + (0.25 if r > edge + 6.5 else 0.0)
     terrain("cut bank", zf, aid="forrest_ground_01", tint="#6E6A4E", scale=1.2, step=0.25, area=(-40, 40, -8, 50))
-    river("orange river", z=-0.07, col=RUST, other=CLEAR, d=(rt.x, rt.y), keys=[(0.0, edge + 8.0), (0.04, edge + 8.0), (tw, edge - 2.5), (1.0, edge - 2.5)], s=s)
+    river("orange river", z=-0.07, col=RUST, other=CLEAR, d=(rt.x, rt.y), keys=[(0.0, edge - 2.5), (1.0, edge - 2.5)], s=s)
     mountains(seed=9)
     forest(s, rt, fh, 22, r=(-20, 30), f=(3, 38), keep=lambda a, b: a < edge - 2.5 or a > edge + 7, seed=5)
     boulders(s, rt, fh, 8, r=(-6, 14), f=(0.5, 10), keep=lambda a, b: a < edge - 0.8 or a > edge + 6.7, seed=6)
@@ -288,18 +288,20 @@ def shot2():
     s.appear(fill, 0.0, show=False); s.appear(fill, t1 - 0.03)
     stain(s, jm, [(0.0, 0.0), (t0 + 0.02, 0.0), (t0 + 0.08, 1.0), (1.0, 1.0)], emit=0.5)
     top = ho.z - WL - JH - 0.004
-    rc = Vector((ho.x, ho.y, 0)) + rt * 0.08
+    rc = Vector((ho.x, ho.y, 0)) + rt * 0.02
     rk = FX.ph_mat("rock_face", scale=0.5, tint="#8A8C8E", name="sample rock", bump=1.6)
-    rock = K.box("sample rock", (rc.x, rc.y, (top - 0.5) / 2), (0.38, 0.30, top + 0.5), rk, bev=0.04); rock.rotation_euler.z = yc
+    rock = K.box("sample rock", (rc.x, rc.y, (top - 0.5) / 2), (0.24, 0.30, top + 0.5), rk, bev=0.04); rock.rotation_euler.z = yc
+    oc = Vector((ho.x, ho.y, 0)) - rt * 0.23 - fh * 0.35
+    rock2 = K.box("sample rock old", (oc.x, oc.y, (top - 0.5) / 2), (0.24, 0.22, top + 0.5), rk, bev=0.04); rock2.rotation_euler.z = yc
     old, om, of_, _ = water_jar(s, "clear jar", "#7FD4EE", emit=0.35)
-    old.location = (ho.x + rt.x * 0.16, ho.y + rt.y * 0.16, top + JH)
+    old.location = (oc.x, oc.y, top + JH)
     seat, sm, sf, _ = water_jar(s, "rust jar", RUST, emit=0.7)
     seat.location = (ho.x, ho.y, top + JH)
     stain(s, sm, [(0.0, 1.0), (1.0, 1.0)], emit=0.5)
     s.appear(seat, 0.0, show=False); s.appear(seat, t3); s.appear(jar, t3, show=False)
     white = _mat("tag white", "#F5F5F0", rough=0.6); ink = _mat("tag ink", "#111111", rough=0.6)
-    for body, dx in (("2017", 0.16), ("2018", 0.0)):
-        q = Vector((ho.x, ho.y, 0)) + rt * dx - fh * 0.154
+    for body, base, df in (("2017", oc, 0.114), ("2018", Vector((ho.x, ho.y, 0)), 0.154)):
+        q = base - fh * df
         tg = K.box(f"tag {body}", (q.x, q.y, top - 0.075), (0.145, 0.006, 0.09), white, bev=0.002); tg.rotation_euler.z = yc
         K.text(f"tag {body} text", body, (q.x - fh.x * 0.005, q.y - fh.y * 0.005, top - 0.075), 0.05, (RAD(90), 0, yc), ink, extrude=0.002)
     print("JAR rock top", round(top, 2), "dip", round(hl.z - WL - JH, 2), "ho r,f", round(ho.x*rt.x+ho.y*rt.y,2), round(ho.x*fh.x+ho.y*fh.y,2), "hl r,f", round(hl.x*rt.x+hl.y*rt.y,2), round(hl.x*fh.x+hl.y*fh.y,2))
@@ -311,7 +313,7 @@ def shot2():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a cut bank a clear blue river turns bright rust orange from the far bank to Data's feet; he lowers an empty glass jar on a wire into it, lifts it out full of orange water and sets it on a flat rock beside a jar of clear water, over tags that read 2017 and 2018",
               [jar, seat], 0.06, 0.9, moves=[jar])
-    s.push(0.3, 1.0, to=Vector((ho.x, ho.y, top + 0.2)) - rt * 0.04, k=0.06)
+    s.push(0.3, 1.0, to=Vector((ho.x, ho.y, top + 0.2)) - rt * 0.14, k=0.05)
     return s.done()
 
 
@@ -441,13 +443,13 @@ def shot4():
         if r > edge + 0.1 * math.sin(f * 1.1) and r < edge + 7.5: return -0.5
         return n + (0.2 if r > edge + 7.5 else 0.0)
     terrain("river bank", zf, aid="gravel_floor_02", tint="#8E8A7E", scale=1.3, step=0.25, area=(-40, 40, -8, 50))
-    river("orange river", z=-0.05, col=RUST, other=CLEAR, d=(fh.x, fh.y), keys=[(0.0, 16.0), (tw0, 12.0), (tw1, -4.5), (1.0, -4.5)], s=s)
+    river("orange river", z=-0.05, col=RUST, other=CLEAR, d=(fh.x, fh.y), keys=[(0.0, 3.7), (1.0, 3.7)], s=s, flip=True)
     mountains(seed=15)
     forest(s, rt, fh, 26, r=(-24, 34), f=(4, 40), keep=lambda a, b: a < edge - 2.5 or a > edge + 8, seed=7)
     boulders(s, rt, fh, 9, r=(-6, 16), f=(0.5, 10), keep=lambda a, b: a < edge - 0.8 or a > edge + 7.7, seed=9)
     rnd = random.Random(5)
     for k in range(11):
-        r_ = edge + rnd.uniform(0.8, 2.6); f_ = rnd.uniform(0.4, 3.2); tk = 0.01 + k * 0.03
+        r_ = edge + rnd.uniform(0.8, 2.6); f_ = rnd.uniform(4.3, 6.6); tk = 0.01 + k * 0.085
         a = rt * r_ + fh * f_; b = rt * (r_ + rnd.choice((-1, 1)) * rnd.uniform(0.45, 0.7)) + fh * (f_ - 0.15)
         leap(s, k, (a.x, a.y, -0.05), (b.x, b.y, -0.05), tk, dur=0.1, h=rnd.uniform(0.45, 0.7))
     HL = 0.5; HR = 0.17
@@ -501,7 +503,7 @@ def shot5():
         return -0.5 if 2.2 < f < 7.2 else n + 0.03
     terrain("village ground", zf, aid="forrest_ground_01", tint="#76704E", scale=1.3, step=0.3, area=(-40, 40, -8, 50))
     tw0 = 0.16; tw1 = 0.7
-    river("orange river", z=-0.06, col=RUST, other=CLEAR, d=(rt.x, rt.y), keys=[(0.0, 10.0), (tw0, 7.5), (tw1, -9.0), (1.0, -12.0)], s=s)
+    river("orange river", z=-0.06, col=RUST, other=CLEAR, d=(rt.x, rt.y), keys=[(0.0, 2.6), (1.0, -1.0)], s=s)
     mountains(seed=21)
     forest(s, rt, fh, 26, r=(-30, 30), f=(11, 38), seed=9)
     boulders(s, rt, fh, 6, r=(-8, 8), f=(0.9, 2.0), keep=lambda a, b: abs(a) > 1.0 and not (-2.2 < a < -0.2), seed=11)
