@@ -28108,13 +28108,59 @@
       "ts": "2026-12-18T12:47:10.229190+00:00"
     },
     "clip-20261218-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/mcpieoff/clip/RelentlessVastDadPJSugar-QwvuDjI53ApyND7R",
-      "story_key": null,
-      "streamer": "mcpieoff",
+      "url": "https://youtube.com/shorts/bn41GzcsVL4",
       "title": "McPieoff Almost Flies Under The Wheel In GTA 6 Crash",
       "kind": "twitch_clip",
-      "ts": "2026-12-18T12:51:57.040777+00:00",
+      "ts": "2026-12-18T12:52:07.149143+00:00",
+      "uploaded_at": "2026-12-18T12:52:07.149160+00:00",
+      "publish_at": "2026-12-18T23:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261218-mcpieoff-almost-flies-under-the-wheel-in-gta-6-c-1c2dc8e2",
+        "tiktok": "queued for 2026-12-18T23:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/mcpieoff/clip/RelentlessVastDadPJSugar-QwvuDjI53ApyND7R",
+      "streamer": "mcpieoff",
+      "series": "fail",
+      "hook": "McPieoff almost went under the wheel \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 6208,
+      "banger": 0.4,
+      "cut": {
+        "start": 5.5,
+        "end": 31.0
+      },
+      "director_cut": true
+    },
+    "rejected-piercingresourcefulkiwiyee-oa3a9durj3mgrfni": {
+      "source_url": "https://www.twitch.tv/illojuan/clip/PiercingResourcefulKiwiYee-oa3a9durj3MGRFNi",
+      "streamer": "illojuan",
+      "title": "uy lucia",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (GTA 6 boat driving, no visible event)",
+      "ts": "2026-12-18T12:53:09.323105+00:00"
+    },
+    "rejected-assiduousesteemedsrirachaomgscoots-jfpdzb-ithyh8vax": {
+      "source_url": "https://www.twitch.tv/kyootbot/clip/AssiduousEsteemedSrirachaOMGScoots-JFpDZB-ItHYh8vaX",
+      "streamer": "kyootbot",
+      "title": "Driver",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Setup talk, no visible event)",
+      "ts": "2026-12-18T12:53:36.922873+00:00"
+    },
+    "clip-20261218-6": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tarik/clip/PopularPeacefulLorisPJSalt-of4OLiccP89xtGFb",
+      "story_key": null,
+      "streamer": "tarik",
+      "title": "tarik Asks Friend Do You Dead Ass Think About Me",
+      "kind": "twitch_clip",
+      "ts": "2026-12-18T12:55:45.746435+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
