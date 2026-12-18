@@ -1,9 +1,11 @@
 {
  "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r5",
  "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
- "settled": "2026-12-18T12:23:31Z",
+ "settled": "2026-12-18T12:26:10Z",
  "decision": "rejected",
  "problems": [
-  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stakes that viewers can picture."
+  "still held by the gate: thesis: seg0 ('Deforestation Carbon') does not continue the story of the headline (\"Brazil's Deforestation Carbon Rebounded After A Deep Drop\") — brain: Does not address Brazil's rebound; only gives global context, not supporting the headline claim.",
+  "still held by the gate: thesis: seg1 ('Brazil Carbon Lead') does not continue the story of the headline (\"Brazil's Deforestation Carbon Rebounded After A Deep Drop\") — brain: States Brazil's carbon amount but does not mention the rebound after a drop, so it doesn't prove the headline claim.",
+  "still held by the gate: thesis: seg2 ('Brazil Carbon Rebound') does not continue the story of the headline (\"Brazil's Deforestation Carbon Rebounded After A Deep Drop\") — brain: While it mentions the rebound, it does not logically follow from beat 1 which only noted Brazil's lead, lacking a causal"
  ]
 }
