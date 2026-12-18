@@ -7057,5 +7057,415 @@
       "music_vibe": "quiet setup into satisfying payoff",
       "bottom_theme": "auto"
     }
+  },
+  "20260918": {
+    "01_graph-nvidia-passed-intel.json": {
+      "format": "graph_race",
+      "slug": "graph-nvidia-passed-intel",
+      "title": "Nvidia's Data Center Chips Just Passed All Of Intel",
+      "hook": "It now outsells all of Intel.",
+      "y_label": "Annual revenue (billion dollars)",
+      "duration": 13,
+      "source": "NVIDIA quarterly earnings releases (Data Center segment, fiscal-year totals) vs. Intel Corporation 10-K annual total company revenue, FY2020-FY2025, approximate.",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Nvidia Data Center",
+          "color": "#76B900",
+          "icon": "Nvidia",
+          "values": [
+            2.98,
+            6.7,
+            10.61,
+            15.01,
+            47.53,
+            115.19
+          ]
+        },
+        {
+          "name": "Intel (Whole Company)",
+          "color": "#0071C5",
+          "icon": "Intel",
+          "values": [
+            77.9,
+            79.0,
+            63.05,
+            54.23,
+            53.1,
+            52.85
+          ]
+        }
+      ],
+      "hashtags": [
+        "nvidia",
+        "intel",
+        "ai",
+        "semiconductors",
+        "chips",
+        "datacenter",
+        "tech",
+        "stockmarket",
+        "markets",
+        "gpu",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-waymo-passed-lyft-sf.json": {
+      "format": "graph_race",
+      "slug": "graph-waymo-passed-lyft-sf",
+      "title": "Waymo Just Passed Lyft In San Francisco",
+      "hook": "No driver. Still winning.",
+      "y_label": "Share of SF rideshare trips (percent)",
+      "duration": 13,
+      "source": "YipitData / Bond Capital gross-bookings market-share estimates of San Francisco rideshare trips (Waymo vs. Lyft), reported by CleanTechnica, TechCrunch and Underscore SF, 2020-2025, approximate.",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "series": [
+        {
+          "name": "Waymo",
+          "color": "#4285F4",
+          "icon": "Waymo",
+          "values": [
+            0,
+            0,
+            1,
+            4,
+            12,
+            27
+          ]
+        },
+        {
+          "name": "Lyft",
+          "color": "#FF00BF",
+          "icon": "Lyft",
+          "values": [
+            38,
+            36,
+            35,
+            33,
+            29,
+            24
+          ]
+        }
+      ],
+      "hashtags": [
+        "waymo",
+        "lyft",
+        "selfdriving",
+        "robotaxi",
+        "sanfrancisco",
+        "autonomousvehicles",
+        "tech",
+        "ai",
+        "rideshare",
+        "google",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "03_graph-cremation-passed-burial.json": {
+      "format": "graph_race",
+      "slug": "graph-cremation-passed-burial",
+      "title": "Cremation Just Passed Burial In America",
+      "hook": "It flipped around 2015.",
+      "y_label": "Share of US dispositions (percent)",
+      "duration": 13,
+      "source": "National Funeral Directors Association (NFDA) Cremation and Burial Report, US disposition method share, 2000-2024, approximate.",
+      "years": [
+        2000,
+        2005,
+        2010,
+        2015,
+        2020,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Cremation",
+          "color": "#7FDBFF",
+          "values": [
+            26,
+            32,
+            40.6,
+            48.6,
+            56,
+            61.6
+          ]
+        },
+        {
+          "name": "Burial",
+          "color": "#8B4513",
+          "values": [
+            73,
+            67,
+            58,
+            50.5,
+            43,
+            37
+          ]
+        }
+      ],
+      "hashtags": [
+        "cremation",
+        "funeral",
+        "burial",
+        "death",
+        "demographics",
+        "americanculture",
+        "didyouknow",
+        "funfacts",
+        "society",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "04_graph-oatmilk-passed-soymilk.json": {
+      "format": "graph_race",
+      "slug": "graph-oatmilk-passed-soymilk",
+      "title": "Oat Milk Just Passed Soy Milk In America",
+      "hook": "It happened in about 4 years.",
+      "y_label": "US retail sales (million dollars)",
+      "duration": 13,
+      "source": "SPINS / Nielsen US retail sales data for plant-based milk categories, oat milk vs. soy milk, compiled via trade press (Good Food Institute, Food Dive, The Vegan Review), 2017-2023, approximate.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "series": [
+        {
+          "name": "Oat Milk",
+          "color": "#E8C39E",
+          "values": [
+            5,
+            45,
+            120,
+            230,
+            380,
+            480,
+            530
+          ]
+        },
+        {
+          "name": "Soy Milk",
+          "color": "#FFD700",
+          "values": [
+            420,
+            400,
+            385,
+            365,
+            345,
+            335,
+            325
+          ]
+        }
+      ],
+      "hashtags": [
+        "oatmilk",
+        "soymilk",
+        "plantbased",
+        "dairyfree",
+        "groceries",
+        "foodtrends",
+        "veganfood",
+        "didyouknow",
+        "consumerdata",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-return-policy-literal.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "reddit-return-policy-literal",
+      "title": "Corporate Said 'Follow The Return Policy Exactly.' I Did.",
+      "script": "Our new store manager rolled out a strict rule: employees must follow the printed return policy to the letter, no exceptions, no manager overrides, because he was sick of people being too generous. Fine by me. A regular came in trying to return a mattress topper, no receipt, visibly used, four months old. Four months of full use, and he still wanted a refund. Store policy says thirty days, receipt required, unused only. I followed it exactly. Then his own sister called demanding a refund on a blender bought at a different location. Policy says our store only. I followed it exactly. Then the manager himself tried returning his personal laptop bag past the ninety day window. I smiled, pulled up the policy on the screen, and followed it exactly. Within days he had personally overridden three of my by the book rejections just to stop customers from screaming at corporate, then quietly reinstated manager discretion company wide. Turns out the policy was never supposed to be followed that literally.",
+      "shots": [
+        {
+          "phrase": "employees must follow the printed return policy to the letter",
+          "query": "store manager clipboard"
+        },
+        {
+          "phrase": "trying to return a mattress topper",
+          "query": "mattress topper bedroom"
+        },
+        {
+          "phrase": "his own sister called demanding a refund on a blender",
+          "query": "kitchen blender counter"
+        },
+        {
+          "phrase": "tried returning his personal laptop bag past the ninety day window",
+          "query": "laptop bag office desk"
+        },
+        {
+          "phrase": "I smiled, pulled up the policy on the screen",
+          "query": "cashier register screen"
+        },
+        {
+          "phrase": "quietly reinstated manager discretion company wide",
+          "query": "retail store aisle"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "no exceptions, no manager overrides",
+          "text": "NO EXCEPTIONS",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "I followed it exactly",
+          "text": "BY THE BOOK",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "personally overridden three",
+          "text": "3 OVERRIDES",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "the policy was never supposed to be followed that literally",
+          "text": "OOPS",
+          "color": "#ff3030"
+        }
+      ],
+      "hashtags": [
+        "maliciouscompliance",
+        "retail",
+        "storymode",
+        "workstory",
+        "corporate",
+        "customerservice",
+        "reddit",
+        "redditstories",
+        "karma",
+        "justice",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "06_reddit-parking-spot-swap.json": {
+      "subreddit": "pettyrevenge",
+      "slug": "reddit-parking-spot-swap",
+      "title": "She Kept Taking My Reserved Spot. So I Reserved Hers.",
+      "script": "My apartment complex assigns numbered parking spots, and my neighbor upstairs decided spot fourteen was basically a suggestion whenever hers was full. First time, I let it go and parked in a guest spot. Second time, a sticky note. Third time, she left a note back saying I was being dramatic over a parking space. Over a rectangle of asphalt. So I called the leasing office, paid the five dollar transfer fee, and officially swapped my assigned spot for the one directly behind her car, the exact width she needed to back out. Next morning she blocked herself in for forty minutes trying to inch around my bumper before giving up and calling a tow company on her own car. Leasing office reviewed the cameras, confirmed both spots were correctly assigned, and closed the ticket as resident parking dispute, no violation found. She has used her own spot every single day since.",
+      "shots": [
+        {
+          "phrase": "assigns numbered parking spots",
+          "query": "apartment parking lot numbers"
+        },
+        {
+          "phrase": "decided spot fourteen was basically a suggestion",
+          "query": "parking spot sign",
+          "pin_query": "Parking Spot Fourteen",
+          "pin_context": "apartment complex numbered parking space",
+          "news_query": "Parking Spot Fourteen",
+          "news_angle": "Parking Spot Fourteen was the reserved space that the neighbor repeatedly occupied without authorization.",
+          "image_url": "https://live.staticflickr.com/7251/7076049163_344558669e.jpg",
+          "media_evidence": {
+            "url": "https://live.staticflickr.com/7251/7076049163_344558669e.jpg",
+            "source_class": "unverified",
+            "provider": "live.staticflickr.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/jpeg",
+            "verified_at": "2026-09-18T13:48:39Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "a sticky note",
+          "query": "sticky note car windshield"
+        },
+        {
+          "phrase": "paid the five dollar transfer fee",
+          "query": "leasing office front desk",
+          "pin_query": "Five Dollar Transfer Fee",
+          "pin_context": "apartment complex parking administrative cost",
+          "news_query": "Five Dollar Transfer Fee",
+          "news_angle": "The Five Dollar Transfer Fee was paid to the leasing office to officially change the assigned parking space."
+        },
+        {
+          "phrase": "the exact width she needed to back out",
+          "query": "car bumper parking space"
+        },
+        {
+          "phrase": "blocked herself in for forty minutes",
+          "query": "car stuck parking lot"
+        },
+        {
+          "phrase": "calling a tow company on her own car",
+          "query": "tow truck flatbed"
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "being dramatic over a parking space",
+          "text": "DRAMATIC?",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "five dollar transfer fee",
+          "text": "$5",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "forty minutes",
+          "text": "40 MINUTES",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "no violation found",
+          "text": "NO VIOLATION",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "pettyrevenge",
+        "apartmentlife",
+        "neighbors",
+        "storymode",
+        "reddit",
+        "redditstories",
+        "karma",
+        "parking",
+        "justice",
+        "satisfying",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    }
   }
 }
