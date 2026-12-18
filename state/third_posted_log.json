@@ -28262,6 +28262,33 @@
         "end": 58.0
       },
       "director_cut": true
+    },
+    "rejected-abstrusegoldenclamprimeme-tmufiyms27n1ncti": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/AbstruseGoldenClamPrimeMe-TmufiyMS27n1NCti",
+      "streamer": "kaicenat",
+      "title": "\ud83c\udf7f",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Watching a movie trailer, no reaction)",
+      "ts": "2026-12-18T20:55:35.952792+00:00"
+    },
+    "rejected-blightedobesewheelblargnaut-jqcmavxkpz9nh7o1": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/BlightedObeseWheelBlargNaut-jqcMavXkPz9NH7O1",
+      "streamer": "jynxzi",
+      "title": "shouted me out",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (Streamer talking, mod chatter, no event)",
+      "ts": "2026-12-18T20:56:29.417582+00:00"
+    },
+    "rejected-quaintpolitemarjoramblargnaut-qaozrhwcohrr4dx8": {
+      "source_url": "https://www.twitch.tv/illojuan/clip/QuaintPoliteMarjoramBlargNaut-QaOZrhwcoHRr4DX8",
+      "streamer": "illojuan",
+      "title": "cagada viva",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (Static game screen, nothing happens)",
+      "ts": "2026-12-18T20:57:41.526797+00:00"
     }
   }
 }
