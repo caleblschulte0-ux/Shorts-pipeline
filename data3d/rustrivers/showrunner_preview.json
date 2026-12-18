@@ -1,0 +1,111 @@
+{
+  "score": 74,
+  "verdict": "ship",
+  "dimensions": {
+    "hook": 3,
+    "data_demo": 3,
+    "mascot": 3,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 1,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is in-house 3D: river, bear, jars, permafrost wall, cabins (hook@0.3, seg1:mid, payoff@-0.4); no stock or AI images."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data dips a net in the river in the hook, pours orange into the 2018 jar in seg0:mid, swings a pickaxe at the frozen wall in seg1:end and nets a fish skeleton in seg2:end."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "The only numbers are the 2017/2018 jar plinth labels in seg0:start, and the clear-versus-orange jars show the change."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. Something moves in every window: the jar fills (seg0), the wall cracks (seg1), the orange spreads in the closing."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "dark_fraction is 0.0. Every frame is a full landscape or wall shot, and the hook's big orange slab is lit ground, not black."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "All captions are white with a black outline and read clearly. The hook's title and caption stack without overlapping (hook@0.3), and the 2017/2018 plinth labels are large."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 88
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.058,
+    "effective_fps": 22.6,
+    "max_dup_run": 5,
+    "measured": true,
+    "frozen_ratio": 0.011,
+    "frozen_fps": 23.7,
+    "max_frozen_run": 4,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 0.17,
+    "max_dup_at_s": 12.58,
+    "duration_s": 29.25
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "reused_scene_off_narration",
+    "visible_evidence": "seg2:start reuses the hook's set exactly: the same split river, bear and net. The narration talks about water seeping into rock and bleeding out iron like an old mine, but no rock, seep or iron is shown. The orange is one flat untextured slab, and the fish thinning out is a single skeleton in the net (seg2:end).",
+    "root_cause": "The beat fell back to the hook's river scene instead of a scene drawn for its own claim, so the cause (thawed rock leaching iron) is told but never shown, and the orange area stays a flat colour plane.",
+    "repair_goal": "Draw a new seg2 shot: a cross-section of thawing rock with meltwater seeping in and rust-orange water bleeding out into the stream. Data pumps or pries open the seep so he causes the flow. Then a school of fish thins out as the orange plume reaches them. Light the orange water like the seg0 river, not a flat slab."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 3,
+      "note": "2017 and 2018 water-sample jars on plinths: Data pours orange into the 2018 jar beside a rust river. Clear-to-rust in one year shows without reading anything."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "A permafrost wall with ice teeth. Data's pickaxe breaks it open and orange streams out; made of the subject, though the warming itself is implied."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 1,
+      "proves_claim": 1,
+      "note": "The hook's river set reused, with a fish skeleton in the net. The iron leach is not shown and the fish decline is one token skeleton."
+    }
+  ],
+  "one_line": "A strong rust-river story with a real tool bit for Data in seg0 and seg1, but seg2 reuses the hook set and never shows rock bleeding iron, and the closing is a quiet hold.",
+  "problems": [
+    "seg2 reuses the hook's river, bear and net set instead of drawing its own beat about rock leaching iron",
+    "The orange river in the hook and seg2 is a flat untextured colour plane that reads as clip art next to the lit water in seg0",
+    "The fish thinning out is shown by one skeleton in a net, not by a count of fish dropping",
+    "The closing (payoff@-1.8 and -0.4) is Data holding a jar by a fence; the orange reaching the village is small in the background and the shot has little punch"
+  ],
+  "fixes": [
+    "Redraw seg2 as a thawing rock cross-section: Data pries open the seep, iron-orange water bleeds into the stream, and a school of fish visibly thins as the plume passes",
+    "Shade the orange water with the same light model as seg0's river, not a single flat fill",
+    "In the closing, push the orange visibly toward the village water line and put the cabins in the foreground so the threat lands"
+  ],
+  "run": "50246809583",
+  "best_take": {
+    "run": "50246809583",
+    "verdict": "ship",
+    "score": 74
+  }
+}

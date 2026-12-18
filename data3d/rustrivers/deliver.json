@@ -1,0 +1,14 @@
+{
+  "deliver": false,
+  "why": "74 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Redraw seg2 as a thawing rock cross-section: Data pries open the seep, iron-orange water bleeds into the stream, and a school of fish visibly thins as the plume passes",
+    "Shade the orange water with the same light model as seg0's river, not a single flat fill",
+    "In the closing, push the orange visibly toward the village water line and put the cabins in the foreground so the threat lands"
+  ],
+  "best_take": {
+    "run": "50246809583",
+    "verdict": "ship",
+    "score": 74
+  }
+}

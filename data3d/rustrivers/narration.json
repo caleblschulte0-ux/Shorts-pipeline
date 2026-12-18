@@ -1,0 +1,39 @@
+{
+ "slug": "rustrivers",
+ "lines": [
+  "Alaska's clearest rivers are turning bright orange.",
+  "In 2018 park ecologist Jon O'Donnell went back to a Brooks Range river, and in a single year it had gone from clear to rust.",
+  "Nobody dumped anything. The ground here was frozen solid, and as the Arctic warms it is breaking open.",
+  "As it thaws, water seeps into the rock and bleeds out iron, the way an old mine leaks. Where the stream turns orange, the fish thin out.",
+  "Villages downstream drink this water and live on these fish. How long before the orange reaches them?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.407792
+  ],
+  [
+   3.407792,
+   10.741417
+  ],
+  [
+   10.741417,
+   16.423667000000002
+  ],
+  [
+   16.423667000000002,
+   23.839417
+  ],
+  [
+   23.839417,
+   28.515875
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
