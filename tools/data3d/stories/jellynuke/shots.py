@@ -220,6 +220,19 @@ def shot1():
         bars.append(K.cyl(f"intake bar {k}", tuple(c), 0.03, 1.8, steel("intake bar steel", tint="#4C545A"), v=10))
     plant(rt, fh, yc, HW + 1.6, (-1.6, 2.3, 6.2), R=1.9, H=4.6)
     sea(yc, (C0, C1, -8, HW), WZ, drift=(0.0, 0.5), name="channel water")
+    PFR = HW + 1.6; TD = (0.5, 0.58, 0.66, 0.74)
+    won = _mat("hall window lit", "#FFD98A", rough=0.4, emit=9.0); wof = _mat("hall window dark", "#11151A", rough=0.3)
+    for k in range(16):
+        r0 = -3.2 + k * 0.72; td = TD[k // 4]
+        g = slab(f"turbine hall window {k}", rt, fh, yc, r0, r0 + 0.5, PFR - 0.03, PFR, 1.75, 2.25, won)
+        d = slab(f"turbine hall window {k} dark", rt, fh, yc, r0, r0 + 0.5, PFR - 0.035, PFR - 0.005, 1.75, 2.25, wof)
+        s.appear(d, 0.0, show=False); s.appear(d, td); s.appear(g, td, show=False)
+    for k, r in enumerate((-1.6, 2.3, 6.2)):
+        c = W(rt, fh, r, PFR + 1.9 + 1.6, 4.6 + 0.95)
+        FX.steam(base=tuple(c), w=1.1, h=3.2, keys=[(s.T(0.0), 1.0), (s.T(TD[k]), 1.0), (s.T(TD[k] + 0.1), 0.0), (s.T(1.0), 0.0)], lean=(0.25, 0.0), dens=5.0, seed=k, name=f"reactor steam {k}")
+        b = K.sph(f"reactor dome beacon {k}", tuple(c + Vector((0, 0, 0.08))), 0.16, _mat("beacon red", "#FF2A1A", rough=0.3, emit=30.0), seg=12, ring=8)
+        s.appear(b, 0.0, show=False); s.appear(b, TD[k] + 0.04)
+    s.glow(tuple(W(rt, fh, 1.6, HW - 0.6, 1.9)), power=260.0, col=(1.0, 0.2, 0.12), keys=[(0.0, 0.0), (TD[0], 0.0), (TD[0] + 0.04, 0.4), (TD[3], 1.0), (1.0, 1.0)], r=0.6, name="intake alarm wash")
     dress(s, rt, fh, yc, rail=[(C1 + 0.2, -3.0, HW)], pipes=[(-1.9, -2.0, HW + 2.4)], lamps=[(-0.9, 3.4), (C1 + 0.9, 1.2)], barriers=[(-0.6, 2.2, 0), (-0.6, 3.7, 0)], buoys=[(0.2, 2.9)])
     jl = carpet(s, rt, fh, 34, C0 + 0.2, C1 - 0.2, -4.5, HW - 0.5, WZ, 3)
     V = 3.0
@@ -227,16 +240,16 @@ def shot1():
         z = o.location.z; f1 = f + V
         s.move(o, [(0.0, W(rt, fh, r, f, z), None), (1.0, W(rt, fh, r, min(f1, HW + 0.2), z), None)], by="water", ease=False)
         if f1 > HW - 0.25: s.appear(o, max(0.02, (HW - 0.25 - f) / V), show=False)
-    low = (0.3, 0.45, -0.12); high = (0.36, 0.5, 0.2)
-    bk, bm = held(s, "bucket", [(0.0, low), (0.16, low), (0.34, high), (0.62, high), (0.8, (0.3, 0.45, 0.05)), (1.0, (0.3, 0.45, 0.05))], height=0.32, name="jellyfish bucket", at=(0, 0, -0.3 * D.U))
+    low = (0.3, 0.45, -0.12); high = (0.36, 0.5, 0.06)
+    bk, bm = held(s, "bucket", [(0.0, low), (0.16, low), (0.34, high), (0.62, high), (0.8, (0.3, 0.45, -0.04)), (1.0, (0.3, 0.45, -0.04))], height=0.32, name="jellyfish bucket", at=(0, 0, -0.3 * D.U))
     jb = jelly(s, (0, 0, -0.09), 900, h=0.95, squash=0.3); jb.parent = bk; jb.location = (0, 0, -0.09)
     s.real("seagull", at=tuple(W(rt, fh, C1 + 0.25, 2.2, 0.0)), yaw=math.degrees(yc) + 120, name="seagull")
     caused(s, bk, bm, jb, *[j[0] for j in jl])
     look = W(rt, fh, 1.6, 2.6, WZ)
     s.act([(0.05, "look", W(rt, fh, 0.4, 0.3, 0.4), 0.6), (0.36, "face", "pleased", 1.0), (0.4, "look", "lens", 0.8), (0.62, "look", look, 0.6), (0.66, "face", "surprised", 1.0), (0.86, "face", "worried", 1.0)])
-    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "turbine hall", "plant stack", "jellyfish", "seagull", "quay lamp", "quay barrier", "rail", "pipe", "lifebuoy", "buoy post", "debris"]
+    nm = ["quay", "far bank", "channel", "kerb", "intake", "reactor dome", "reactor steam", "turbine hall", "plant stack", "jellyfish", "seagull", "quay lamp", "quay barrier", "rail", "pipe", "lifebuoy", "buoy post", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dusk on a concrete quay under grey reactor domes Data hauls up a bucket with one pink jellyfish in it and holds it up, pleased; in the channel beside him a thick carpet of pink jellyfish drifts past and is pulled through the steel bars of the plant's water intake",
+    s.happens("at dusk on a concrete quay under grey reactor domes Data hauls up a bucket with one pink jellyfish in it and holds it up, pleased; in the channel beside him a thick carpet of pink jellyfish drifts past and is pulled through the steel bars of the plant's water intake, and behind it the plant's lit windows go dark row by row, its steam stops and red beacons come on",
               [bk] + [j[0] for j in jl[:6]], 0.05, 0.95, moves=[bk])
     s.push(0.0, 1.0, to=Vector((look.x, look.y, 0.2)), k=0.025)
     return s.done()
@@ -250,7 +263,7 @@ def shot2():
     sea races up the channel in white water."""
     s = D.Shot(globals(), "coast_plant_sluice_wheel")
     s.sky("day", sun_az=-50, strength=1.0)
-    s.hero(u=0.2, height=0.16, face_v=0.26, cam_h=0.85, yaw=30)
+    s.hero(u=0.2, height=0.16, face_v=0.26, cam_h=1.4, yaw=30)
     rt, fh, yc = basis(s)
     C0, C1, G, PF, WZ = 0.7, 2.7, 0.9, 10.0, -0.3
     cm = conc()
@@ -261,7 +274,7 @@ def shot2():
         slab(nm, rt, fh, yc, r - 0.06, r + 0.06, G, PF, 0.0, 0.07, _mat("kerb yellow", "#D9B43A", rough=0.7))
     slab("intake headwall", rt, fh, yc, C0 - 0.4, C1 + 0.4, PF, PF + 0.6, -1.6, 1.2, wallm())
     slab("intake mouth", rt, fh, yc, C0 + 0.1, C1 - 0.1, PF - 0.02, PF + 0.02, -1.3, 0.4, _mat("intake dark", "#050607", rough=0.95))
-    plant(rt, fh, yc, PF + 1.0, (-5.0, -2.4, 0.2, 2.8, 5.4, 8.0), R=1.25, H=3.2)
+    plant(rt, fh, yc, PF + 1.0, (-3.6, -1.6, 0.4, 2.4, 4.4, 6.4), R=0.95, H=3.0)
     dress(s, rt, fh, yc, rail=[(C1 + 0.2, G + 0.4, PF)], pipes=[(-1.6, -1.0, PF + 0.9)], lamps=[(-0.7, 3.0), (C1 + 0.8, 4.2), (-0.7, 7.2)], barriers=[(-0.5, 1.9, 0), (-0.5, 4.4, 0), (C1 + 1.5, 2.2, 90), (C1 + 1.5, 6.0, 90)], buoys=[(0.3, 2.4)])
     sea(yc, (C0, 60, -12, G), WZ, wave=0.45, drift=(0.1, 0.3), name="open sea")
     ch = sea(yc, (C0, C1, G, PF), 0.0, wave=0.6, drift=(0.0, 1.4), name="channel water")["water"]
@@ -421,15 +434,20 @@ def shot4():
     for o, a0 in ribs:
         s.move(o, [(t, on_drum(0.0, a0 + ang(t), R + 0.02), (a0 + ang(t), 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
     rnd = random.Random(9); js = []
-    for k in range(150):
-        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.55, 1.55); hh = rnd.uniform(2.4, 3.3); sq = 0.2
+    for k in range(260):
+        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.55, 1.55); hh = rnd.uniform(3.2, 4.4); sq = 0.2
         o = jelly(s, tuple(C), k, h=hh, yaw=0.0, squash=sq)
         rr = R - hh * D.U * sq * 0.84
         s.move(o, [(t, on_drum(x, a0 + ang(t), rr), (a0 + ang(t) - 90.0, 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
-        ta = 0.03 + 0.52 * k / 150
+        ta = 0.03 + 0.52 * k / 260
         _keyscale(s, o, [(0.0, (0.02, 0.02, 0.02)), (ta, (0.02, 0.02, 0.02)), (ta + 0.07, (1, 1, sq)), (1.0, (1, 1, sq))])
         js.append(o)
     rot = drum
+    of_ = W(rt, fh, -0.9, BACK - 0.35, 2.3)
+    K.cyl("outfall pipe", tuple(of_ + fh * 0.2), 0.26, 0.5, steel("outfall pipe steel", tint="#5A646A"), rot=(RAD(90), 0, yc), v=28, bev=0.0)
+    K.cyl("outfall pipe flange", tuple(of_ - fh * 0.04), 0.31, 0.05, steel("pipe flange steel", tint="#4A5258"), rot=(RAD(90), 0, yc), v=28, bev=0.0)
+    ow = stream(s, of_ - fh * 0.12 - Vector((0, 0, 0.1)), 2.5, [(0.0, 1.0), (0.4, 1.0), (0.55, 0.6), (0.66, 0.0), (1.0, 0.0)], name="outfall water", r=0.2, col="#CFEFF2")
+    for k in range(5): splash(s, tuple(W(rt, fh, -0.9, BACK - 0.5, WZ)), 0.02 + 0.1 * k, n=30, seed=40 + k, name="outfall foam", speed=1.2, up=1.0)
     for k, z in enumerate((2.9, 3.2, 3.5)):
         c = W(rt, fh, 0.6, BACK - 0.12, z)
         K.cyl(f"hall pipe {k}", tuple(c), 0.07, 9.4, steel("hall pipe steel", tint=("#7F9AA6", "#B6382C", "#C9B23A")[k]), rot=(0, RAD(90), yc), v=16, bev=0.0)
@@ -449,16 +467,16 @@ def shot4():
     fl = []
     for k, (dr, df, ta, tb_) in enumerate(((0.34, 0.25, 0.16, 0.3), (0.42, 0.1, 0.38, 0.52))):
         p0 = Vector((hp.x, hp.y, 0.0)) + rt * dr + fh * df
-        o = jelly(s, p0, 800 + k, h=1.7, yaw=40 * k, squash=0.3)
+        o = jelly(s, p0, 800 + k, h=2.6, yaw=40 * k, squash=0.45)
         p1 = W(rt, fh, p0.dot(rt) + 0.25, PIT + 0.25, 0.0); p2 = Vector((p1.x, p1.y, WZ - 0.3))
         s.move(o, [(0.0, p0, None), (ta, p0, None), (tb_, p1 - fh * 0.3, None), (tb_ + 0.05, p1, None), (tb_ + 0.12, p2, None), (1.0, p2, None)], by="hand")
         splash(s, (p1.x, p1.y, WZ), tb_ + 0.1, n=14, seed=k, name="pit splash", speed=0.8, up=0.9)
         fl.append(o)
-    caused(s, be, bm, *js, *fl, *[o for o, _ in ribs])
+    caused(s, be, bm, ow, *js, *fl, *[o for o, _ in ribs])
     s.act([(0.05, "look", Vector((hp.x, hp.y, 0.0)) + rt * 0.4, 0.6), (0.06, "face", "determined"), (0.56, "look", C, 0.6), (0.62, "face", "surprised", 1.0), (0.7, "face", "alarmed", 1.0), (0.92, "look", "lens", 1.0)])
-    nm = ["walkway", "pit", "hall", "filter drum", "drum", "jellyfish", "push broom", "rail", "lifebuoy", "buoy post", "debris"]
+    nm = ["walkway", "pit", "hall", "filter drum", "drum", "outfall", "jellyfish", "push broom", "rail", "lifebuoy", "buoy post", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("in a dark wet concrete hall a steel filter drum as tall as a house turns in a pit of green water; pink jellyfish plaster onto it until it is covered, and it slows and stops under a red alarm lamp, while Data sweeps fallen jellyfish off the walkway into the pit with a push broom",
+    s.happens("in a dark wet concrete hall a steel filter drum as tall as a house turns in a pit of green water; pink jellyfish plaster onto it until it is covered, and it slows and stops under a red alarm lamp as the thick stream of water pouring from a pipe on the back wall thins and dies, while Data sweeps fallen jellyfish off the walkway into the pit with a push broom",
               [js[0], be], 0.05, 0.95, moves=[be, js[0]])
     s.push(0.0, 1.0, to=Vector((C.x, C.y, 0.9)), k=0.04)
     return s.done()
@@ -482,7 +500,7 @@ def shot5():
     slab("control room wall", rt, fh, yc, -6, 6, BACK, BACK + 0.2, 0.0, 3.0, wm)
     slab("control room roof", rt, fh, yc, -6, 6, -6, BACK + 0.2, 2.6, 2.7, wm)
     pan = steel("console steel", tint="#5C666C")
-    slab("lamp panel", rt, fh, yc, -1.2, 0.05, BACK - 0.06, BACK, 1.0, 1.5, pan)
+    slab("lamp panel", rt, fh, yc, -1.2, 0.05, BACK - 0.06, BACK, 1.2, 1.66, pan)
     slab("console desk", rt, fh, yc, -1.6, -0.62, BACK - 0.5, BACK, 0.0, 0.42, pan, bev=0.01)
     rnd = random.Random(2)
     for k in range(18):
@@ -493,10 +511,10 @@ def shot5():
         K.cyl(f"wall pipe {k}", tuple(c), 0.045, 9.0, steel("wall pipe steel", tint="#7F9AA6"), rot=(0, RAD(90), yc), v=16, bev=0.0)
         for q in range(9):
             K.cyl(f"wall pipe {k} flange {q}", tuple(c + rt * (-3.2 + q * 0.8)), 0.06, 0.04, steel("pipe flange steel", tint="#4A5258"), rot=(0, RAD(90), yc), v=16, bev=0.0)
-    on = _mat("reactor lamp on", "#3CFF7A", rough=0.3, emit=7.0); off = _mat("reactor lamp off", "#0B1A10", rough=0.3)
+    on = _mat("reactor lamp on", "#3CFF7A", rough=0.3, emit=7.0); off = _mat("reactor lamp tripped", "#FF2A1A", rough=0.3, emit=7.0)
     lamps = []; tk = (0.42, 0.56, 0.7)
     for k in range(6):
-        c = W(rt, fh, -1.02 + k * 0.17, BACK - 0.075, 1.25)
+        c = W(rt, fh, -1.02 + k * 0.17, BACK - 0.075, 1.43)
         K.cyl(f"reactor lamp {k} bezel", tuple(c + fh * 0.01), 0.08, 0.03, steel("lamp bezel steel", tint="#2E3438"), rot=(RAD(90), 0, yc), v=40)
         g = K.cyl(f"reactor lamp {k}", tuple(c), 0.064, 0.03, on, rot=(RAD(90), 0, yc), v=40)
         lamps.append(g)
@@ -508,7 +526,7 @@ def shot5():
     s.glow(tuple(W(rt, fh, -0.2, -0.5, 2.2)), power=200.0, col=(1.0, 0.96, 0.9), keys=[(0.0, 1.0), (tk[2], 1.0), (tk[2] + 0.05, 0.5), (1.0, 0.5)], r=0.9, name="room lamp")
     s.glow(tuple(W(rt, fh, -0.7, 0.2, 2.2)), power=200.0, col=(1.0, 0.15, 0.1), keys=[(0.0, 0.0), (tk[0], 0.0), (tk[0] + 0.03, 0.3), (tk[1] + 0.03, 0.6), (tk[2] + 0.03, 1.0), (1.0, 1.0)], r=0.5, name="alarm wash")
     s.real("pressure_gauge", at=tuple(W(rt, fh, -1.25, BACK - 0.12, 0.6)), yaw=math.degrees(yc), height=0.5, name="pressure gauge")
-    grip = (0.3, 0.42, 0.0); inn = (0.3, 0.47, 0.0)
+    grip = (0.32, 0.31, 0.0); inn = (0.32, 0.36, 0.0)
     hl = s.hand_point("L", grip, 0.2)
     PL = 0.36 * D.U; TR = 0.075
     mouth = Vector((hl.x, hl.y, hl.z)) - rt * (PL + 0.05)
@@ -536,11 +554,11 @@ def shot5():
         keys.append((1.0, p0, None))
         s.move(o, keys, by="hand")
     caused(s, pe, pm, *[o for o, _ in pj])
-    lp = W(rt, fh, -0.5, BACK, 1.25)
+    lp = W(rt, fh, -0.5, BACK, 1.43)
     s.act([(0.04, "look", mouth, 0.6), (0.05, "face", "determined"), (tk[0] + 0.03, "look", lp, 0.5), (tk[0] + 0.05, "face", "surprised", 1.0), (tk[2] + 0.04, "face", "alarmed", 1.0), (0.92, "look", "lens", 1.0)])
     nm = ["control room", "lamp panel", "console", "reactor lamp", "cooling pipe", "wall pipe", "pressure gauge", "jellyfish", "plunger", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at night in a nuclear plant's control room six round green reactor lamps glow in a row on the wall; Data pumps a plunger on the mouth of a glass cooling pipe packed with pink jellyfish, and three of the six lamps go dark one after another as the room turns alarm red",
+    s.happens("at night in a nuclear plant's control room six round green reactor lamps glow in a row on the wall; Data pumps a plunger on the mouth of a glass cooling pipe packed with pink jellyfish, and three of the six lamps turn red one after another as the room turns alarm red",
               [pe] + lamps[3:], 0.05, 0.95, moves=[pe])
     s.push(0.0, 1.0, to=Vector((lp.x, lp.y, 1.1)), k=0.06)
     return s.done()
