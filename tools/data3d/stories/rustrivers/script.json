@@ -115,9 +115,9 @@
   "orange_riffle_bear_net",
   "village_fish_rack_cabin"
  ],
- "sets_why": "a gravel bar in a spruce valley of the Brooks Range where a clear blue river and a rust orange one meet and Data floats a yellow duck across the line, a cut bank where he dips a glass jar and lifts it full of orange water, a frozen bluff where his pickaxe breaks off a slab of frozen ground and orange water bleeds out of the dark rock behind it, an orange riffle where he lifts a dip net holding only a fish skeleton while a grizzly watches, and a village fish rack by a log cabin where he hangs the one skeleton among empty poles",
+ "sets_why": "a gravel bar in a clear river in a spruce valley of the Brooks Range where the rust orange spreads across the water and swallows the duck Data throws in, a cut bank where the river turns orange and he sets a jar of it beside a jar of clear water from the year before, a frozen bluff where his pickaxe breaks off a slab and orange water bleeds out of the rock into a creek, a riffle where the fish stop jumping as the orange arrives and his net lifts out only a skeleton while a grizzly gives up, and a river village where he is about to drink a jar of clear water as the orange runs past the cabins",
  "world": {
-  "logline": "Data is a river scientist in Alaska's Brooks Range: he floats a duck from the clear river into the orange one where they meet, fills a jar with orange water, breaks open a frozen bank with a pickaxe and watches orange water bleed from the rock, nets a fish skeleton beside a hungry grizzly, and hangs it on an empty village fish rack",
+  "logline": "Data is a river scientist in Alaska's Brooks Range: the rust orange spreads across the clear river and swallows the duck he throws in, he sets a jar of the orange water beside last year's clear one, breaks open a frozen bank with a pickaxe so orange water bleeds from the rock, nets only a fish skeleton once the orange has passed, and stops before drinking as it runs past a village",
   "place": "a river valley in the Brooks Range, northern Alaska",
   "hero": "Data as a field scientist following one river downstream",
   "goal": "find out what is turning the clear river orange",
@@ -131,9 +131,9 @@
    "village_fish_rack_cabin"
   ],
   "continuity": {
-   "the orange": "the same rust orange water in every shot, in the jar and on the skeleton",
+   "the orange": "the same rust orange water spreading through clear blue water in every shot",
    "the valley": "spruce and grey mountains behind every shot",
-   "the skeleton": "the same fish skeleton in the net and on the rack"
+   "the jar": "the same glass jar in shots 2 and 5"
   }
  },
  "score": [
@@ -166,10 +166,10 @@
   ]
  ],
  "storyboard": [
-  "On a gravel bar in a spruce valley a clear blue river and a bright rust orange river meet and run side by side; Data sets a yellow rubber duck on the blue water and it floats across the line into the orange.",
-  "At a cut bank Data dips a glass jar into the river on a short pole and lifts it up to his face full of bright orange water.",
-  "At a frozen bluff of dark ground Data swings a pickaxe into the bank; a slab of frozen ground breaks off and slides down, and orange water bleeds out of the dark rock behind it into the clear stream.",
-  "In an orange riffle Data lifts a dip net out of the water and the only thing in it is a fish skeleton; a grizzly bear standing in the river looks at it and turns away.",
-  "At a village on the river bank, by a log cabin, a wooden fish drying rack stands empty; Data hangs the one fish skeleton on it."
+  "On a gravel bar in a clear blue river in a spruce valley Data throws a yellow rubber duck onto the water; bright rust orange water spreads across the river from the right, swallows the duck and turns it orange, and closes round his gravel bar.",
+  "On a cut bank a clear blue river turns bright rust orange from the far bank to Data's feet; he lowers an empty glass jar on a wire into it, lifts it out full of orange water and sets it on a flat rock beside a jar of clear water, over tags that read 2017 and 2018.",
+  "At a tall bluff of frozen ground with pale blue ice wedges in it Data swings a pickaxe into the bank; a slab breaks off and drops, dark rock shows behind it, and bright orange water bleeds out of the rock, down the bluff and along the ground toward the lens.",
+  "On the bank of a clear blue river fish are jumping and a grizzly waits in the shallows; rust orange water comes down the river and the fish stop jumping; Data dips his net into the orange water and lifts out only a fish skeleton, and the bear turns and walks away.",
+  "On the bank of a clear blue river, across from a village of log cabins, by a bare fish drying rack, Data lifts a jar of clear river water to drink; rust orange water comes down the river behind him and runs past the cabins; he stops and lowers the jar."
  ]
 }
