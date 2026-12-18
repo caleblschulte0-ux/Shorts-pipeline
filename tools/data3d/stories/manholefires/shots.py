@@ -309,13 +309,13 @@ def shot2():
 
 # ============================================================ 3: the melt runs down onto the cables
 def shot3():
-    """FEELING: curiosity. TECHNIQUE: MEDIUM-CLOSE (about 0.36), a push down into the vault. Blocking: the street is cut
+    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.3), a push down into the vault. Blocking: the street is cut
     open toward the lens: Data on the road at frame left with his bucket, a snowy lid at his right, and under it a brick
     vault with two banded cables. Performance: he throws salt on the snow; it sinks to slush and a stream of melt
     water runs down through the lid onto the cable and pools on the vault floor."""
     s = D.Shot(globals(), "snowy_curb_salt_bucket")
     s.sky("day", sun_az=-50, strength=0.9)
-    s.hero(u=0.3, height=0.36, face_v=0.74, cam_h=0.5, yaw=30)
+    s.hero(u=0.3, height=0.3, face_v=0.8, cam_h=0.5, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
     t0 = 0.2; back_ = (0.3, 0.5, 0.0); fling = (0.4, 0.8, 0.1)
