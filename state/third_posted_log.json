@@ -28236,14 +28236,32 @@
       "replay_count": 0
     },
     "clip-20261218-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/fuslie/clip/OutstandingLazyBasenjiPunchTrees-NecG32LoUPr1kock",
-      "story_key": null,
-      "streamer": "fuslie",
+      "url": "https://youtube.com/shorts/zd-uwqu2vhs",
       "title": "Fuslie Panics As Robot Tries To Kill Her In Ignite Horror Game",
       "kind": "twitch_clip",
-      "ts": "2026-12-18T20:50:54.929413+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-18T20:51:06.713239+00:00",
+      "uploaded_at": "2026-12-18T20:51:06.713257+00:00",
+      "publish_at": "2026-12-19T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261218-fuslie-panics-as-robot-tries-to-kill-her-in-igni-bab1881b",
+        "tiktok": "queued for 2026-12-19T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/fuslie/clip/OutstandingLazyBasenjiPunchTrees-NecG32LoUPr1kock",
+      "streamer": "fuslie",
+      "series": "jumpscare",
+      "hook": "Fuslie's robot is trying to kill her \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2084,
+      "banger": 0.45,
+      "cut": {
+        "start": 10.0,
+        "end": 58.0
+      },
+      "director_cut": true
     }
   }
 }
