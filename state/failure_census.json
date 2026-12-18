@@ -2,69 +2,85 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 7,
+   "count": 10,
    "stories": {
-    "sports_cedric_coward_the_warriors": 2,
-    "sports_travis_hunter_ravis_hunter": 1,
-    "sports_ja_morant__get_tangled": 2,
-    "sports_nikola_jokic_ng_ja_in_the": 1,
-    "sports_doc_rivers_s_credit_for": 1
+    "sports_ja_morant__get_tangled": 3,
+    "sports_peyton_manning_d_an_alltime": 3,
+    "sports_matvei_michkov_comment_brad": 1,
+    "sports_israel_adesanya_rs_backstage": 2,
+    "sports_cedric_coward_the_warriors": 1
    },
    "timestamps": [
-    "2026-12-17T02:08:01+00:00",
-    "2026-12-17T02:12:11+00:00",
-    "2026-12-17T03:22:54+00:00",
-    "2026-12-17T03:26:15+00:00",
-    "2026-12-17T03:29:15+00:00",
-    "2026-12-17T03:41:51+00:00",
-    "2026-12-17T03:58:36+00:00"
+    "2026-12-18T03:29:11+00:00",
+    "2026-12-18T11:49:28+00:00",
+    "2026-12-18T12:01:14+00:00",
+    "2026-12-18T12:14:50+00:00",
+    "2026-12-18T12:23:40+00:00",
+    "2026-12-18T12:27:27+00:00",
+    "2026-12-18T12:32:56+00:00",
+    "2026-12-18T12:35:57+00:00",
+    "2026-12-18T12:38:09+00:00",
+    "2026-12-18T12:47:02+00:00"
    ],
    "examples": [
-    "junk_imagery: mid2 (6.85s) and mid3 (9.02s) cut away to grainy 1990s Lakers footage of #8 BRYANT and FISHER dunking. That is Kobe Bryant, not Coward or Steph or the Warriors, playing under the line 'C",
-    "junk_imagery: mid2 cuts away to old Cavaliers-vs-Lakers game footage (a yellow #2 player shooting over Lakers defenders). That is not Coward, not Steph Curry and not the Warriors game the line and tit",
-    "junk_imagery: hook@0.3 through payoff@-0.4: this is another account's finished edit played inside our frame. It has its own quote box, a \ud83d\ude05 sticker, a green '- Travis Hunter on DK Metcalf' tag and an @"
+    "junk_imagery: The two people the line names are never clearly shown. Ja Morant can't be picked out in any frame, Jokic is only a small face at the back of the scrum (mid4, mid5), and payoff@-0.4 is fi",
+    "junk_imagery: mid3 (21.98s): the punch-in leaves Peyton at the right edge with his back turned and his face partly cut off. In every frame (hook@0.3, mid1, mid5) the top-right panel shows only his jac",
+    "junk_imagery: hook@0.3: Peyton is cut off by the right and top edges, and the call sheet he is pointing at is cut off too. Only 'ON BALLS)' shows, so the key prop is never readable. The source's 'BRB'"
+   ],
+   "recurred_after_fix": false
+  },
+  "other": {
+   "count": 5,
+   "stories": {
+    "sports_ja_morant__get_tangled": 2,
+    "sports_peyton_manning_d_an_alltime": 1,
+    "sports_israel_adesanya_rs_backstage": 2
+   },
+   "timestamps": [
+    "2026-12-18T03:21:40+00:00",
+    "2026-12-18T11:49:28+00:00",
+    "2026-12-18T12:23:40+00:00",
+    "2026-12-18T12:35:57+00:00",
+    "2026-12-18T12:38:09+00:00"
+   ],
+   "examples": [
+    "unreadable: From mid1 to payoff@-1.8, our line 'Ja and Jokic have to be separated' sits right on the DEN/POR TV scorebug, so the text runs over the broadcast's logos and score. At payoff@-0.4 it cover",
+    "unreadable: hook@0.3 and mid2 (15.49s): our line 'Peyton's secret snap count code' sits on top of the call-sheet graphic's own text rows ('STEER GORD', 'G FAR FLEX'), so it competes with on-screen tex",
+    "unreadable: mid1 through mid5: our line 'Ja Morant and Jokic get separated' is printed on top of the TV scorebug (DEN 115 / POR), covering the score. In mid3 and mid4 the yellow word captions are stac"
+   ],
+   "recurred_after_fix": false
+  },
+  "empty_void": {
+   "count": 3,
+   "stories": {
+    "sports_peyton_manning_d_an_alltime": 1,
+    "sports_israel_adesanya_rs_backstage": 2
+   },
+   "timestamps": [
+    "2026-12-18T12:01:14+00:00",
+    "2026-12-18T12:35:57+00:00",
+    "2026-12-18T12:38:09+00:00"
+   ],
+   "examples": [
+    "empty_void: mid0-mid5: the broadcast strip fills only about 38% of the frame height. The rest is a blurred copy of the same footage, and inside the strip a quarter of the picture is a static 'BRB' sti",
+    "empty_void: Measured dark_fraction is 0.861. In mid2 and mid4 (t=11.24s, 19.97s) most of the frame is near-black, and the letterbox bands add more dead space.",
+    "empty_void: Dark fraction is 0.52. payoff@-1.8 is almost all black, and mid4 is a silhouette against darkness."
    ],
    "recurred_after_fix": false
   },
   "dead_air": {
    "count": 2,
    "stories": {
-    "sports_doc_rivers_s_credit_for": 1,
-    "sports_matvei_michkov_comment_brad": 1
+    "sports_matvei_michkov_comment_brad": 1,
+    "sports_israel_adesanya_rs_backstage": 1
    },
    "timestamps": [
-    "2026-12-17T02:42:32+00:00",
-    "2026-12-17T03:43:54+00:00"
+    "2026-12-18T12:32:56+00:00",
+    "2026-12-18T12:38:09+00:00"
    ],
    "examples": [
-    "dead_air: The measured max_dup_run is 208 samples (about 8.7s) starting at 12.42s, so the picture freezes on the wide shot across mid1, mid2 and mid3 while only audio carries it.",
-    "dead_air: mid3 to payoff@-0.4 (~17.8s to 30s): Flyers players stand along their own bench and drift toward a faceoff. The 'message' is already over, nobody can be heard and nothing happens for about 1"
-   ],
-   "recurred_after_fix": false
-  },
-  "empty_void": {
-   "count": 1,
-   "stories": {
-    "sports_doc_rivers_s_credit_for": 1
-   },
-   "timestamps": [
-    "2026-12-17T02:32:08+00:00"
-   ],
-   "examples": [
-    "empty_void: In mid2-mid4 the podcast is a small wide shot letterboxed between blurred bands, with Doc a tiny figure at frame-left, so about 40% of the frame is wasted blur"
-   ],
-   "recurred_after_fix": false
-  },
-  "other": {
-   "count": 1,
-   "stories": {
-    "sports_ja_morant__get_tangled": 1
-   },
-   "timestamps": [
-    "2026-12-17T03:26:15+00:00"
-   ],
-   "examples": [
-    "unreadable: From mid1 to payoff@-1.8, our line 'Ja and Jokic finally boil over' sits right on the top edge of the TV scorebug and touches it. In the hook frames the word captions ('GAME JUST UNDER') a"
+    "dead_air: mid1 to payoff@-0.4: about 10s of the same wide bench shot. Nobody is heard speaking and no event happens. Only the camera wobbles and the bench shifts slightly.",
+    "dead_air: mid4 through payoff@-0.4 is a dark van interior and then near-black frames of a coach. There is no visible reaction, and the promise the line makes is never seen being delivered."
    ],
    "recurred_after_fix": false
   }
@@ -77,7 +93,7 @@
   },
   "data_demo": {
    "median": 2,
-   "min": 1,
+   "min": 0,
    "max": 4
   },
   "mascot": {
@@ -86,13 +102,13 @@
    "max": 4
   },
   "craft": {
-   "median": 1,
+   "median": 2,
    "min": 1,
    "max": 2
   },
   "pace": {
-   "median": 1,
-   "min": 0,
+   "median": 2,
+   "min": 1,
    "max": 2
   },
   "payoff": {
@@ -107,25 +123,25 @@
   }
  },
  "scores": [
-  74,
-  62,
-  66,
-  62,
-  62,
-  53,
-  74,
-  74,
-  66,
+  70,
   61,
-  61,
-  66,
+  70,
+  70,
+  79,
+  79,
   79,
   66,
+  62,
   70,
-  57,
+  83,
+  61,
   53,
+  78,
+  44,
+  62,
+  44,
   66,
-  49,
-  83
+  70,
+  87
  ]
 }
