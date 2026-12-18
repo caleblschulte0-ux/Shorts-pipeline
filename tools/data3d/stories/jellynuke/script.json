@@ -1,0 +1,147 @@
+{
+ "slug": "jellynuke",
+ "pipeline": "daily",
+ "title": "Jellyfish Shut Down France's Biggest Nuclear Plant",
+ "hook_text": "JELLYFISH SHUT DOWN A NUCLEAR PLANT",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-18 (21:17Z run). Second in the stranger's order for the afternoon 2026-12-18 batch. Facts: Fortune/Bloomberg 11 Aug 2026 (a massive influx of jellyfish forced EDF to shut three units at Gravelines and cut a fourth); CP24/AP 11 Aug 2026 (three of six reactors offline just before midnight Sunday; jellyfish in the cooling systems, likely because of rising water temperatures, EDF said); E&E News (two years in a row); Al Jazeera 12 Aug 2025 (filter drums of the pumping stations; warmer water raises jellyfish numbers and breeding).",
+ "pick": {
+  "date": "2026-12-18",
+  "id": "jellyfish_reactor",
+  "why": "The mismatch between jellyfish and a nuclear plant makes you stop, and warming water explains it.",
+  "why_not_first": "The stranger's first, poisoned_sea_lions, needs a sea lion in every shot and the model library holds no scanned sea lion, only toys and statues; the hero would be the worst-looking thing in frame. The second in the order is built instead."
+ },
+ "brief": {
+  "belief": "a nuclear plant is the most heavily defended machine there is",
+  "surprise": "a drifting swarm of jellyfish switched three of its six reactors off in one night",
+  "question": "how can jellyfish shut down a nuclear plant?",
+  "payoff": "the jellyfish packed the plant's filter drums solid, no cooling water got through, and three of six reactors switched themselves off",
+  "payoff_line": 4,
+  "hooks": [
+   "Jellyfish just shut down France's biggest nuclear plant.",
+   "A swarm of jellyfish switched off three nuclear reactors in one night.",
+   "France's biggest nuclear plant has one enemy it cannot stop, and it is made of jelly.",
+   "You'd think nothing gets into a nuclear plant. Jellyfish did, twice.",
+   "Three nuclear reactors went dark before midnight because of jellyfish."
+  ],
+  "hook_pick": "the first: it names the animal, the plant and the shock, and opens the loop (how, and why twice) that lines 4 and 5 pay off"
+ },
+ "learns": [
+  "jellyfish shut down France's biggest nuclear plant",
+  "the plant, Gravelines, pulls in seawater day and night to cool six reactors",
+  "the sea there was unusually warm, warm water grows jellyfish, and a swarm came in with the cooling water",
+  "filter drums meant to stop sea life got packed solid with jellyfish so no water passed",
+  "with no cooling water three of the six reactors shut themselves down before midnight"
+ ],
+ "lines": [
+  "Jellyfish just shut down France's biggest nuclear plant.",
+  "This August the plant, Gravelines, was gulping seawater day and night to keep its six reactors cool.",
+  "The sea off that coast was unusually warm, and warm water grows jellyfish, so a huge swarm rode in with the cooling water.",
+  "Giant spinning filters are meant to stop sea life, but the jellyfish packed the drums solid until no water got through.",
+  "With nothing to cool them, three of the six reactors switched themselves off before midnight. Would you shut the plant every summer, or fish out jellyfish all night?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "Gravelines",
+  "what": "Jellyfish just shut down France's biggest nuclear plant",
+  "when": "This August",
+  "where": "France's",
+  "why": "the jellyfish packed the drums solid until no water got through"
+ },
+ "data": {
+  "finding": "A massive influx of jellyfish forced EDF to shut three of the six reactors at the Gravelines nuclear plant in August 2026 and cut output at a fourth, a year after jellyfish took reactors there offline in August 2025; EDF linked it to rising water temperatures.",
+  "source": "https://fortune.com/2026/08/11/jellyfish-swarms-knock-out-3-2-gigawatts-of-french-nuclear-power/"
+ },
+ "sources": [
+  {
+   "url": "https://fortune.com/2026/08/11/jellyfish-swarms-knock-out-3-2-gigawatts-of-french-nuclear-power/",
+   "says": "A \"massive influx\" of jellyfish forced Electricite de France SA to shut three units at its Gravelines nuclear power plant this week and reduce output at a fourth."
+  },
+  {
+   "url": "https://www.cp24.com/news/world/2026/08/11/jellyfish-swarm-forces-shutdown-of-three-reactors-at-nuclear-plant/",
+   "says": "Three of the six reactors at the Gravelines Nuclear Power Station in northern France went offline just before midnight Sunday, according to plant operator EDF."
+  },
+  {
+   "url": "https://www.cp24.com/news/world/2026/08/11/jellyfish-swarm-forces-shutdown-of-three-reactors-at-nuclear-plant/",
+   "says": "The jellyfish were found in the nuclear power plant cooling systems, likely because of the rising water temperatures, EDF said."
+  },
+  {
+   "url": "https://www.eenews.net/articles/swarming-jellyfish-overrun-french-nuclear-plant-two-years-in-a-row/",
+   "says": "Swarming jellyfish overrun French nuclear plant two years in a row"
+  },
+  {
+   "url": "https://www.aljazeera.com/news/2025/8/12/swarm-of-jellyfish-forces-shutdown-at-french-nuclear-power-plant",
+   "says": "the jellyfish population around Gravelines has increased in recent years, due to the warmer water, which also increases the species reproductive capacity"
+  }
+ ],
+ "sets": [
+  "intake_quay_bucket",
+  "coast_plant_sluice_wheel",
+  "warm_sea_kettle_pier",
+  "filter_drum_hall",
+  "control_room_plunger"
+ ],
+ "sets_why": "a concrete intake quay at dusk where Data hauls up one jellyfish in a bucket while hundreds drift past into the grate, the whole plant on its coast where he cranks the sluice wheel and seawater races up the channel to six domes, a pier on a warm sea where the kettle he pours turns one jellyfish into a swarm that drifts for the plant, a wet dark hall where the giant filter drum he is brushing packs solid and stops, and a control room where he plunges a jellyfish-blocked glass pipe as three of six reactor lamps go dark",
+ "world": {
+  "logline": "Data is the one worker on shift at a seaside nuclear plant: he bucket-hauls one jellyfish at the intake while hundreds drift past, cranks the sluice and sends seawater racing to six domes, pours a kettle into the sea from a pier and watches one jellyfish become a swarm, brushes a giant filter drum that packs solid and stops, and plunges a blocked pipe as three of six reactor lamps go dark",
+  "place": "the Gravelines nuclear plant on the north coast of France",
+  "hero": "Data as the plant's night-shift worker in a hard hat",
+  "goal": "keep the jellyfish out of the cooling water",
+  "time": "one August day: dusk at the intake, then the story told from morning to midnight",
+  "weather": "warm, calm, clear",
+  "path": [
+   "intake_quay_bucket",
+   "coast_plant_sluice_wheel",
+   "warm_sea_kettle_pier",
+   "filter_drum_hall",
+   "control_room_plunger"
+  ],
+  "continuity": {
+   "the jellyfish": "the same pink jellyfish in every shot",
+   "the plant": "the same grey domes and intake channel in shots 1 and 2",
+   "the water": "the same green-grey North Sea water"
+  }
+ },
+ "score": [
+  "curiosity",
+  "curiosity",
+  "unease",
+  "dread",
+  "dread"
+ ],
+ "draft_windows": [
+  [
+   0,
+   5.0
+  ],
+  [
+   5.0,
+   11.2
+  ],
+  [
+   11.2,
+   19.6
+  ],
+  [
+   19.6,
+   26.6
+  ],
+  [
+   26.6,
+   36.0
+  ]
+ ],
+ "storyboard": [
+  "At dusk on a concrete quay beside a barred water intake, a thick pink carpet of jellyfish drifts along the channel and is pulled through the bars; Data, the plant's worker, hauls up a bucket with one jellyfish draped over its rim and holds it up proudly, then looks down at the hundreds still streaming past as another one lands on his head.",
+  "The whole plant on its coast in bright day: six grey reactor domes in a row, a long intake channel from the sea and a fishing boat offshore. Data turns a big red sluice wheel at the channel mouth; the gate lifts and a white rush of seawater races up the channel to the domes.",
+  "Morning at the end of a wooden pier on a calm green sea, a fishing boat offshore and the plant's domes on the horizon. Data pours a steaming kettle into the water beside one jellyfish; the one jellyfish becomes five, then a pink swarm that fills the water round the pier and drifts toward the plant.",
+  "Inside a dark wet hall a giant steel filter drum as tall as a house turns in a pit of water. Jellyfish plaster onto its mesh until it is a solid pink wall; the drum slows and stops, the water behind it drops, and Data scrubbing it with a push broom gets a jellyfish slide off onto his hard hat.",
+  "Night in a control room with six big round reactor lamps glowing green on the wall above a console and a glass cooling pipe stuffed with pink jellyfish. Data works a plunger on the pipe; a gauge needle falls to zero and three of the six lamps turn from green to dark one after another."
+ ]
+}
