@@ -16,7 +16,7 @@
   "belief": "a river in untouched wilderness, with no mine or factory near it, stays clean",
   "surprise": "hundreds of Alaska's wildest streams have turned rust orange by themselves",
   "question": "what turns a wild river orange when nobody dumped anything in it?",
-  "payoff": "the frozen ground is thawing, so water reaches minerals in the rock for the first time and carries iron and acid into the streams, like a mine draining with no mine",
+  "payoff": "warming is thawing the frozen ground, which opens rock that was sealed in ice; water seeps in and bleeds out iron, like a mine draining with no mine",
   "payoff_line": 4,
   "hooks": [
    "Alaska's clearest rivers are turning bright orange.",
@@ -30,16 +30,16 @@
  "learns": [
   "rivers in Alaska that ran clear are turning bright orange",
   "one Brooks Range river went from clear to rusty in a single year, seen by a park ecologist in 2018",
-  "no mine or dumping is behind it; the cause is in the frozen ground",
-  "thawing ground lets water into the rock, where it picks up iron, and fish decline",
-  "it happened in about ten years, on rivers villages drink from and fish"
+  "nobody polluted it: the frozen ground is breaking open as the Arctic warms",
+  "thaw water leaches iron out of the rock like mine drainage, and fish decline where streams turn orange",
+  "villages downstream drink from these rivers and depend on their fish"
  ],
  "lines": [
   "Alaska's clearest rivers are turning bright orange.",
   "In 2018 park ecologist Jon O'Donnell went back to a Brooks Range river, and in a single year it had gone from clear to rust.",
-  "No mine is anywhere near these rivers, and nobody dumped a thing. The answer is under the frozen ground.",
-  "That ground is thawing. Water seeps into the rock and bleeds out iron, and the fish thin out.",
-  "In just ten years it has spread this far, and villages drink this water and live on these fish. How long before the orange reaches them?"
+  "Nobody dumped anything. The ground here was frozen solid, and as the Arctic warms it is breaking open.",
+  "As it thaws, water seeps into the rock and bleeds out iron, the way an old mine leaks. Where the stream turns orange, the fish thin out.",
+  "Villages downstream drink this water and live on these fish. How long before the orange reaches them?"
  ],
  "links": [
   "so",
@@ -52,7 +52,7 @@
   "what": "Alaska's clearest rivers are turning bright orange",
   "when": "In 2018",
   "where": "Brooks Range river",
-  "why": "That ground is thawing. Water seeps into the rock and bleeds out iron"
+  "why": "As it thaws, water seeps into the rock and bleeds out iron"
  },
  "data": {
   "finding": "NASA and the National Park Service report streams turned from clear to orange in more than 200 watersheds across 600 miles of Alaska's Brooks Range, most within the past 10 to 12 years, as thawing permafrost lets water weather iron and sulfide minerals; fish and stream insects decline where it happens.",
@@ -102,6 +102,10 @@
   {
    "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
    "says": "pinpointing 75 locations across a Texas-sized area of northern Alaska’s Brooks Range"
+  },
+  {
+   "url": "https://www.ucdavis.edu/climate/news/alaskas-rusting-waters-pristine-rivers-and-streams-turning-orange",
+   "says": "Thawing permafrost is exposing minerals to weathering, increasing the acidity of the water"
   }
  ],
  "sets": [
