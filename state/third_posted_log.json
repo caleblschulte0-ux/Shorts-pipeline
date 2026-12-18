@@ -28300,14 +28300,32 @@
       "ts": "2026-12-18T22:49:40.233027+00:00"
     },
     "clip-20261218-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/kaicenat/clip/TangentialEndearingKoupreyKreygasm--HBBonV0vH9DZ7cA",
-      "story_key": null,
-      "streamer": "kaicenat",
+      "url": "https://youtube.com/shorts/zbybvxb-gAo",
       "title": "Kai Cenat Explains Twitch Chat To Letitia Wright, Wyatt Russell And Kathryn Newton",
       "kind": "twitch_clip",
-      "ts": "2026-12-18T22:54:26.348007+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-18T22:54:38.429229+00:00",
+      "uploaded_at": "2026-12-18T22:54:38.429242+00:00",
+      "publish_at": "2026-12-19T06:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261218-kai-cenat-explains-twitch-chat-to-letitia-wright-3aea7363",
+        "tiktok": "queued for 2026-12-19T06:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/kaicenat/clip/TangentialEndearingKoupreyKreygasm--HBBonV0vH9DZ7cA",
+      "streamer": "kaicenat",
+      "series": "wholesome",
+      "hook": "Kai explains chat to his famous guests",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 5110,
+      "banger": 0.62,
+      "cut": {
+        "start": 30.3,
+        "end": 59.6
+      },
+      "director_cut": true
     }
   }
 }
