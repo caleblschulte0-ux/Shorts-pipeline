@@ -1,0 +1,119 @@
+{
+  "score": 69,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 3,
+    "mascot": 2,
+    "craft": 2,
+    "pace": 2,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every object fits the story: hanging carcasses (hook@0.3), a lab table with a pig (seg1:start), a RAT POISON bait station (seg2:mid), a grill of pork (payoff@-1.8). Nothing is off-topic stock or AI art."
+    },
+    "decorative_mascot": {
+      "present": false,
+      "evidence": "Data holds a knife by the carcass (seg0:mid), stands over the blue stomach contents (seg1:mid) and holds a bait bucket by the station (seg2:mid). These moves are tied to the story but weak: he never visibly makes the cut that turns the meat blue."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "'1 IN 12' is shown as one blue steak among twelve on a grill (payoff@-1.8), not as a number on a blank background."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Code measured the longest static stretch at 0.0s. Blue spreads over the carcass from seg0:mid to seg0:end, and the pig walks in and eats the bait from seg2:mid to seg2:end."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Measured dark fraction is 0.0. Every frame is a full lit set: meat locker, lab, field, backyard."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "The hook headline and the word captions are white with a black outline and read clearly. The bait label is partly hidden by the pig at seg2:end, but it was readable at seg2:mid."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 82
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.226,
+    "effective_fps": 18.6,
+    "max_dup_run": 18,
+    "measured": true,
+    "frozen_ratio": 0.011,
+    "frozen_fps": 23.7,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 2.46,
+    "max_dup_at_s": 26.71,
+    "duration_s": 27.46
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "hook",
+    "index": 0,
+    "failure_class": "hook_shock_not_shown",
+    "visible_evidence": "From hook@0.3 to hook@2.2 the hanging carcasses are plain pink-red meat while the text says 'THESE PIGS ARE NEON BLUE INSIDE'. The blue first appears at seg0:mid, about 7s in, and Data only waves a knife.",
+    "root_cause": "The hook scene opens on the before state. The finished, shocking picture (blue meat) is held back until beat one, so the opening frame contradicts its own headline.",
+    "repair_goal": "Open on the shock: from frame one, show a carcass cut open with vivid neon-blue fat and meat, and Data mid-slice with the knife in the cut, recoiling. Seg0 can then show the trapper's discovery instead of revealing the blue for the first time."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 2,
+      "note": "The pig carcass itself turns blue, so the picture is made of the subject. But the blue spreads over the surface like a paint wipe, not from a cut, and Data's knife never touches it."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "Blue stomach contents sit on a cutting board beside the pig, but they read as crumpled blue paper. The dark pig model looks crude and is never visibly opened."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "A wild pig walks in and eats the blue bait out of a RAT POISON station. The cause is shown plainly."
+    },
+    {
+      "id": "closing",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "Twelve pork cuts on a grill with one blue, shown as '1 IN 12'. A viewer gets the ratio and the 'would you trust it' stakes at a glance."
+    }
+  ],
+  "one_line": "The story and the payoff grill are strong, but the hook promises neon-blue pigs over normal meat, and Data points instead of doing the cutting.",
+  "problems": [
+    "The hook (hook@0.3 to hook@2.2) shows ordinary pink carcasses under 'NEON BLUE INSIDE', so the shock is missing from the opening seconds.",
+    "In seg0 the blue spreads over the carcass like a paint wipe while Data waves a knife beside it. He is not the cause of the reveal.",
+    "In seg1 the pig is a crude dark model that is never opened, and the stomach contents look like crumpled blue paper rather than bait.",
+    "Data is cropped at the left edge in several frames (seg0:mid, seg2:mid, payoff@-0.4), which makes the framing look cramped."
+  ],
+  "fixes": [
+    "Make the hook's first frame the finished shock: a carcass cut open showing glowing blue fat, with Data's knife in the cut.",
+    "In seg0, have Data draw the knife down the carcass so the blue is revealed along his cut.",
+    "In seg1, have Data open the pig's stomach and lift out recognisable blue bait pellets.",
+    "Pull Data fully into frame, or stage him three-quarter view, so he is not cut off at the left edge."
+  ],
+  "run": "50183306557",
+  "best_take": {
+    "run": "50183306557",
+    "verdict": "block",
+    "score": 69
+  }
+}

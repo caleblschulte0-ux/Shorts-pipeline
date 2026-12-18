@@ -1,0 +1,39 @@
+{
+ "slug": "bluepigs",
+ "lines": [
+  "Wild pigs in California are turning neon blue on the inside.",
+  "In March 2025 trapper Dan Burton cut into pigs he caught near Salinas, and the meat and fat were bright blue.",
+  "Hunters eat these pigs. So a state lab opened one up, and the answer was sitting in its stomach.",
+  "It was rat poison. Farms set out bait dyed bright blue as a warning, and wild pigs gobble it up.",
+  "The state found that poison in one of every dozen wild pigs it tested. If the meat looked normal, would you trust it?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.783917
+  ],
+  [
+   3.783917,
+   9.926209
+  ],
+  [
+   9.926209,
+   14.929459000000001
+  ],
+  [
+   14.929459000000001,
+   20.524667
+  ],
+  [
+   20.524667,
+   26.681125
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}
