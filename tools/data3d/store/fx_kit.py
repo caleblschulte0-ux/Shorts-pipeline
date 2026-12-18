@@ -1545,10 +1545,39 @@ def water(area=(-20, 20, 4, 60), z=0.0, col="#0E2A30", wave=0.5, rough=0.06, dri
     hsum = N("ShaderNodeMath"); hsum.operation = 'MULTIPLY_ADD'; L(fine.outputs["Fac"], hsum.inputs[0]); hsum.inputs[1].default_value = 0.22; L(big.outputs["Fac"], hsum.inputs[2])
     bp = N("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.25 + 0.6 * wave; bp.inputs["Distance"].default_value = 0.08 + 0.25 * wave
     L(hsum.outputs[0], bp.inputs["Height"]); L(bp.outputs["Normal"], bs.inputs["Normal"])
+    # water is never one flat colour (caaleb 2026-12-18, of an orange river: "a flat sheet ... why does it not have any
+    # texture"): currents run through it in darker and lighter streaks, it goes pale and thin in the shallows against a
+    # bank, a rock or a leg, foam gathers where it meets them, and broken foam rides the wave crests. A story that sets
+    # its own colour links it into the reroute "water colour in" and keeps all of that.
+    rgb = N("ShaderNodeRGB"); rgb.name = "water colour"; rgb.outputs[0].default_value = (*K.lin(col), 1)
+    cin = N("NodeReroute"); cin.name = "water colour in"; L(rgb.outputs[0], cin.inputs[0])
+    sm = N("ShaderNodeMapping"); sm.inputs["Scale"].default_value = (0.5, 0.07, 1.0); L(mp.outputs["Vector"], sm.inputs["Vector"])
+    if abs(drift[0]) > abs(drift[1]): sm.inputs["Scale"].default_value = (0.07, 0.5, 1.0)
+    sn = N("ShaderNodeTexNoise"); sn.noise_dimensions = '4D'; sn.inputs["Scale"].default_value = 1.0; sn.inputs["Detail"].default_value = 5; sn.inputs["Roughness"].default_value = 0.6
+    L(sm.outputs["Vector"], sn.inputs["Vector"])
+    deep = N("ShaderNodeMixRGB"); deep.blend_type = 'MULTIPLY'; deep.inputs[0].default_value = 1.0; deep.inputs[2].default_value = (0.5, 0.48, 0.5, 1); L(cin.outputs[0], deep.inputs[1])
+    pale = N("ShaderNodeMixRGB"); pale.inputs[0].default_value = 0.16; pale.inputs[2].default_value = (0.9, 0.92, 0.9, 1); L(cin.outputs[0], pale.inputs[1])
+    sr = N("ShaderNodeMapRange"); sr.clamp = True; sr.inputs[1].default_value = 0.36; sr.inputs[2].default_value = 0.66; L(sn.outputs["Fac"], sr.inputs[0])
+    cur = N("ShaderNodeMixRGB"); L(sr.outputs[0], cur.inputs[0]); L(deep.outputs[0], cur.inputs[1]); L(pale.outputs[0], cur.inputs[2])
+    ao = N("ShaderNodeAmbientOcclusion"); ao.samples = 6; ao.inputs["Distance"].default_value = 0.55
+    near = N("ShaderNodeMapRange"); near.clamp = True; near.inputs[1].default_value = 0.97; near.inputs[2].default_value = 0.55; near.inputs[3].default_value = 0.0; near.inputs[4].default_value = 1.0
+    L(ao.outputs["AO"], near.inputs[0])
+    shal = N("ShaderNodeMixRGB"); shal.inputs[2].default_value = (0.85, 0.88, 0.84, 1); L(cur.outputs[0], shal.inputs[1])
+    sh = N("ShaderNodeMath"); sh.operation = 'MULTIPLY'; sh.inputs[1].default_value = 0.32; L(near.outputs[0], sh.inputs[0]); L(sh.outputs[0], shal.inputs[0])
+    fn = N("ShaderNodeTexNoise"); fn.noise_dimensions = '4D'; fn.inputs["Scale"].default_value = 16.0; fn.inputs["Detail"].default_value = 4; L(mp.outputs["Vector"], fn.inputs["Vector"])
+    edge = N("ShaderNodeMath"); edge.operation = 'MULTIPLY_ADD'; edge.inputs[1].default_value = 1.7; edge.inputs[2].default_value = -0.95; L(near.outputs[0], edge.inputs[0])
+    lace = N("ShaderNodeMath"); lace.operation = 'ADD'; L(edge.outputs[0], lace.inputs[0]); L(fn.outputs["Fac"], lace.inputs[1])
+    ef = N("ShaderNodeMapRange"); ef.clamp = True; ef.inputs[1].default_value = 0.55; ef.inputs[2].default_value = 0.8; L(lace.outputs[0], ef.inputs[0])
+    crest = N("ShaderNodeMapRange"); crest.clamp = True; crest.inputs[1].default_value = 0.98 - 0.12 * wave; crest.inputs[2].default_value = 1.08 - 0.12 * wave; crest.inputs[4].default_value = 0.2 + 0.6 * wave
+    L(hsum.outputs[0], crest.inputs[0])
+    foam = N("ShaderNodeMath"); foam.operation = 'MAXIMUM'; foam.name = "water foam"; L(ef.outputs[0], foam.inputs[0]); L(crest.outputs[0], foam.inputs[1])
+    fc = N("ShaderNodeMixRGB"); fc.inputs[2].default_value = (0.9, 0.9, 0.87, 1); L(foam.outputs[0], fc.inputs[0]); L(shal.outputs[0], fc.inputs[1])
+    L(fc.outputs[0], bs.inputs["Base Color"])
+    fr = N("ShaderNodeMapRange"); fr.inputs[3].default_value = rough; fr.inputs[4].default_value = 0.6; L(foam.outputs[0], fr.inputs[0]); L(fr.outputs[0], bs.inputs["Roughness"])
     for f in (1, _nf() + 1):
         t = (f - 1) / FPS
         mp.inputs["Location"].default_value = (-drift[0] * t, -drift[1] * t, 0); mp.inputs["Location"].keyframe_insert("default_value", frame=f)
-        for nz in (big, fine):
+        for nz in (big, fine, sn, fn):
             nz.inputs["W"].default_value = 0.35 * t; nz.inputs["W"].keyframe_insert("default_value", frame=f)
     _linear(nt, "nodes")
     o = grid(name, area[0], area[1], area[2], area[3], lambda x, y: z, m, step=max(0.5, (area[1] - area[0]) / 60))

@@ -120,7 +120,6 @@ def river(name, z=-0.06, col=RUST, other=None, split=None, area=(-70, 70, -8, 64
     rust is seen spreading through the clear water."""
     w = FX.water(area=area, z=z, col=col, wave=wave, rough=0.16, drift=drift, name=name)
     nt = w["mat"].node_tree; bs = nt.nodes["Principled BSDF"]; N = nt.nodes.new; L = nt.links.new
-    bs.inputs["Specular IOR Level"].default_value = 0.35
     if other:
         geo = N('ShaderNodeNewGeometry'); sep = N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sep.inputs[0])
         nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.55; nz.inputs['Detail'].default_value = 3.0
@@ -135,8 +134,8 @@ def river(name, z=-0.06, col=RUST, other=None, split=None, area=(-70, 70, -8, 64
         if flip: mr.inputs[3].default_value = 1.0; mr.inputs[4].default_value = 0.0
         L(sub.outputs[0], mr.inputs[0])
         mix = N('ShaderNodeMixRGB'); mix.inputs[1].default_value = (*K.lin(other), 1); mix.inputs[2].default_value = (*K.lin(col), 1); L(mr.outputs[0], mix.inputs[0])
-        L(mix.outputs[0], bs.inputs['Base Color'])
-        rg = N('ShaderNodeMapRange'); rg.inputs[3].default_value = 0.05; rg.inputs[4].default_value = 0.28; L(mr.outputs[0], rg.inputs[0]); L(rg.outputs[0], bs.inputs['Roughness'])
+        cin = nt.nodes.get('water colour in')
+        L(mix.outputs[0], cin.inputs[0] if cin else bs.inputs['Base Color'])
         if keys:
             for t, v in keys:
                 x0.outputs[0].default_value = v + 0.55; x0.outputs[0].keyframe_insert("default_value", frame=D._F(s.T(t)))
