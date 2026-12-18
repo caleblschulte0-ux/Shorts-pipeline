@@ -2,12 +2,12 @@
   "mature_hours": 72.0,
   "content_series": {
     "chaos": {
-      "n": 81,
-      "median_vph": 0.0
+      "n": 82,
+      "median_vph": 0.005
     },
     "fail": {
-      "n": 21,
-      "median_vph": 0.01
+      "n": 23,
+      "median_vph": 0.0
     },
     "extended": {
       "n": 14,
@@ -27,7 +27,7 @@
     },
     "wholesome": {
       "n": 4,
-      "median_vph": 0.025
+      "median_vph": 0.02
     },
     "win": {
       "n": 1,
