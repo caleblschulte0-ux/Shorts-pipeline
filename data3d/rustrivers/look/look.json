@@ -3,157 +3,161 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands on a grey stone slab by a bright blue river, first holding a yellow rubber duck against the side of his head, then pointing as an orange flood spreads from the right across the river and tints the floating duck peach.",
+   "sees": "Data stands on a flat grey slab in a bright blue pool below rocky mountains, holding a yellow rubber duck; he sets it down and an orange flood sweeps across the water, turning the duck orange.",
    "props": [
     {
      "name": "clear river",
      "visible": true,
-     "reads_as": "flat bright-blue plane, like a swimming pool",
+     "reads_as": "flat blue swimming-pool water with a hard edge",
      "size_reads": null
     },
     {
-     "name": "orange water",
+     "name": "bright orange water",
      "visible": true,
-     "reads_as": "flat orange paint sweeping across the blue",
+     "reads_as": "orange paint or lava spreading over the blue",
      "size_reads": true
     },
     {
-     "name": "rubber duck (stand-in for the water)",
+     "name": "rubber duck (gag)",
      "visible": true,
-     "reads_as": "yellow rubber duck, later a peach-colored duck",
+     "reads_as": "yellow rubber duck that turns peach-orange",
      "size_reads": null
     }
    ],
-   "he_does": "Holds the duck to his face in still 1, then stands and points while the orange spreads on its own.",
+   "he_does": "Holds the duck up beside his head, then stands and points while the orange spreads",
    "problems": [
-    "In still 1 the duck is pressed against his head and covers half his face. It reads as him nuzzling or biting it.",
-    "The duck is never shown going into the water. It jumps from his hand to floating in the river between stills.",
-    "The duck ends up a pale peach, not 'bright orange', so it looks washed out rather than stained.",
-    "Data only points while the event happens without him.",
-    "The top 40% of the frame is grey mountains and sky, and the hook band (14\u201328%) holds only scenery.",
-    "Nothing says 'clearest'. The blue reads as a pool, not a clear wild river (no visible riverbed or stones under the water).",
-    "The blue river turning orange is the same reveal used again in shots 2, 4 and 5."
+    "The 'clear' river is an opaque, flat cyan sheet with no riverbed, rocks or depth showing through, so it reads as a swimming pool, not a crystal-clear Alaskan river.",
+    "The orange has a hard, paint-like edge with no swirl or texture, so it reads as paint or lava, not rust-stained water.",
+    "The bottom third of the frame is a blank grey concrete-looking slab, which wastes the space where the hook should hit hardest.",
+    "In still 1 the duck is held right against his face, which half reads as him biting or kissing it.",
+    "After still 1, Data stands to the side pointing while the event happens without him.",
+    "At t=0 the frame is mostly a calm blue pool with a small figure, so nothing would stop a scrolling thumb in the first second."
    ],
-   "fix": "Start close on Data's hand dipping a clear glass of water into a see-through river where stones show on the bottom. Frame it at 35\u201360% height, below the hook band. Over the four stills the glass, then the whole river, flushes vivid orange from the edges inward. In still 4 he lifts the glass, now opaque orange, to eye level and recoils. Cut the duck and drop the camera so the river fills most of the frame.",
+   "fix": "Open on a close, low shot of the river with pebbles plainly visible through glassy water, and put the duck at the bottom-centre, between 45% and 70% down. At t=0 an orange plume is already billowing in from upstream with cloudy swirls, and it swallows the duck within 1s. Data kneels at the water's edge in the lower third, scoops clear water in his hand, and it turns orange in his palm. Keep his face and the duck below 30% down, and drop the grey slab.",
    "line": "Alaska's clearest rivers are turning bright orange."
   },
   {
    "shot": 2,
-   "sees": "In a tight shot, Data's huge head fills the left of the frame next to a dark box with two cylinders labelled 2018 and 2017. Behind them the river turns from blue to orange, and one cylinder becomes orange.",
+   "sees": "A close-up of Data beside two stone pedestals labelled 2017 and 2018: a frosted ribbed jar of pale liquid on one, and a jar he dips a stick into on the other, which fills orange.",
    "props": [
     {
-     "name": "2017 clear sample",
+     "name": "the river in 2017 (clear)",
      "visible": true,
-     "reads_as": "pale blue candle or soap bar",
+     "reads_as": "white ribbed tub, like yogurt or milk",
      "size_reads": null
     },
     {
-     "name": "2018 rust sample",
+     "name": "the river in 2018 (rust)",
      "visible": true,
-     "reads_as": "orange candle or block",
+     "reads_as": "small jar of orange juice",
      "size_reads": true
     },
     {
-     "name": "the Brooks Range river",
+     "name": "year labels",
      "visible": true,
-     "reads_as": "generic blue, then orange, water behind him",
-     "size_reads": true
+     "reads_as": "white cards reading 2017 and 2018",
+     "size_reads": null
     },
     {
-     "name": "sampling jar he dips",
+     "name": "Brooks Range river",
+     "visible": true,
+     "reads_as": "orange flat ground behind him",
+     "size_reads": null
+    },
+    {
+     "name": "ecologist going back",
      "visible": false,
-     "reads_as": "faint clear jar hidden behind the box",
+     "reads_as": "absent",
      "size_reads": null
     }
    ],
-   "he_does": "Dips a stick or finger into the jar behind the box, then pokes the top of the orange cylinder.",
+   "he_does": "Dips a thin stick into the 2018 jar, which fills orange, and frowns",
    "problems": [
-    "The labels run backwards in time: 2018 is on the left and 2017 on the right, so the eye reads rust first and clear second.",
-    "The samples are smooth, featureless cylinders with no glass, lid or water line. They read as candles, not jars of river water.",
-    "The jar he fills in still 1 is mostly hidden behind the box and its fill is never seen.",
-    "Data's head and glasses are cut off by the left frame edge and crowd the frame. His eye-mask in still 2 is distorted.",
-    "The pole or stick he pokes into the cylinder does nothing visible.",
-    "The river flipping blue to orange in the background repeats shot 1.",
-    "sampling jar he dips: not visible"
+    "The 2017 'clear water' jar is frosted and ribbed, so it reads as milk or yogurt, not clear water.",
+    "The 2018 jar is small and sits behind and right of the large 2017 tub, so the clear-versus-rust comparison is lopsided and not side by side at the same size.",
+    "The 2017 label sits at the very bottom edge and nearly crops out in stills 3-4.",
+    "The orange fill comes from a stick dip, which reads as stirring in dye, not as a year passing.",
+    "Nothing marks 'went back': no return trip, calendar or before/after of the same river spot.",
+    "Data's huge head fills the top half while the jars are small, so the story's prop is not the hero.",
+    "ecologist going back: not visible"
    ],
-   "fix": "Put two clear glass jars side by side at mid-frame, each a third of the frame tall, with large high-contrast labels '2017' on the LEFT and '2018' on the RIGHT. In still 1 he holds the 2017 jar of crystal water up to the light. In stills 2\u20133 he scoops the 2018 jar from the river and it comes up thick rust with orange sediment settling. In still 4 he holds both up together. Pull the camera back so his whole head sits in frame on the left.",
+   "fix": "Put two identical tall, glass-clear jars side by side at mid-frame, each a third of the frame tall, with labels in black on white on the pedestal fronts and well clear of the frame edge. The 2017 jar should be crystal clear with a pebble visible inside. Data lifts a jar from the river edge and holds it beside the 2017 jar, and it clouds to rust as a calendar card flips from 2017 to 2018 above it. Pull the camera back so Data is half the height.",
    "line": "In 2018 park ecologist Jon O'Donnell went back to a Brooks Range river, and in a single year it had gone from clear to rust."
   },
   {
    "shot": 3,
-   "sees": "Data stands with a pickaxe in front of a brown dirt wall hung with blue icicles. He jabs the pick at a white icy ledge, and orange streams pour out of a dark hole in the wall onto the ground among scattered chunks.",
+   "sees": "Data holds a pickaxe in front of a brown dirt cliff hung with big icicles; an ice slab pulls out like a drawer, then flat orange strips appear on the wall and pebbles scatter.",
    "props": [
     {
-     "name": "frozen ground / permafrost",
+     "name": "frozen ground",
      "visible": true,
-     "reads_as": "brown dirt cliff with blue icicles and a white ice strip at its base",
+     "reads_as": "brown dirt wall with blue icicle bunting",
      "size_reads": null
     },
     {
      "name": "ground breaking open",
      "visible": true,
-     "reads_as": "a square hole leaking flat orange planks",
+     "reads_as": "a dark rectangle on the wall with orange paper strips",
      "size_reads": null
     },
     {
-     "name": "warming Arctic",
+     "name": "Arctic warming",
      "visible": false,
-     "reads_as": "nothing; no sun, heat or melting drips",
+     "reads_as": "absent",
      "size_reads": null
     },
     {
-     "name": "nobody dumped anything",
-     "visible": false,
-     "reads_as": "nothing",
+     "name": "pickaxe",
+     "visible": true,
+     "reads_as": "pickaxe",
      "size_reads": null
     }
    ],
-   "he_does": "Swings a pickaxe into the ice ledge and stands back as orange gushes out.",
+   "he_does": "Pulls at an ice slab, then holds a pickaxe at his shoulder while the wall opens and rubble appears",
    "problems": [
-    "Data breaks the ground with a pickaxe, so it looks like HE caused it. That contradicts both 'nobody dumped anything' and 'the warming breaks it open'.",
-    "The pick's contact is blurred in still 2. We never clearly see the pick biting the ground as it cracks.",
-    "The orange flow is flat, stiff rectangles that read as orange boards or paint, not liquid.",
-    "Warming is not shown at all: the icicles never drip or shrink and there is no sun or heat cue.",
-    "The 'frozen solid' ground reads as an ordinary dirt wall. The white ledge reads as a tray or shelf.",
-    "The orange gushing out repeats the turning-orange reveal for the fourth time.",
-    "warming Arctic: not visible",
-    "nobody dumped anything: not visible"
+    "The pickaxe is never shown touching the wall: it stays raised at his shoulder while the break and rubble just appear.",
+    "Data breaking the ground with a pick contradicts 'Nobody dumped anything'; it tells the viewer a person caused it.",
+    "No warming is shown (no sun, heat shimmer or dripping melt), so 'as the Arctic warms' is not in the picture.",
+    "The icicles hang in a neat row like party bunting, so the wall doesn't read as frozen ground.",
+    "The orange is flat vertical strips with hard edges, which read as paper or paint, not seeping water.",
+    "The ice slab sticking out like a shelf or drawer is unclear.",
+    "Arctic warming: not visible"
    ],
-   "fix": "Drop the pickaxe. Data presses a thermometer into a frost-white, ice-glazed bank of ground. Over the stills the thermometer's red bar climbs, the icicles drip and shrink, and a jagged crack splits the bank top to bottom with chunks slumping out. Have him jump back with empty hands raised ('not me!') as the crack opens, with a clean 'no barrels, no pipes' empty shoreline beside it.",
+   "fix": "Drop the pickaxe. Show a cutaway bank: a layer of frosty, glittering frozen soil with ice lenses, with the sun swinging high and bright in the corner. Across the stills the ice lenses drip and darken, a crack zigzags through the bank, and a chunk slumps into the stream. Data steps back in alarm, holding a thermometer whose red line climbs, at mid-frame beside the crack.",
    "line": "Nobody dumped anything. The ground here was frozen solid, and as the Arctic warms it is breaking open."
   },
   {
    "shot": 4,
-   "sees": "Data holds a long hoop on a pole over a river with dark fish shapes and a brown bear. The river turns orange and he lifts a pale fish skeleton out in the hoop.",
+   "sees": "Data stands on a grey bank and swings a long-handled net over a river that is blue at the back and orange in front, with a brown bear in the blue part; he nets up a fish skeleton and the bear vanishes.",
    "props": [
-    {
-     "name": "fish",
-     "visible": true,
-     "reads_as": "dark grey slivers in still 1, then a white fish skeleton",
-     "size_reads": false
-    },
     {
      "name": "water seeping into rock",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "absent",
      "size_reads": null
     },
     {
      "name": "iron bleeding out",
      "visible": false,
-     "reads_as": "only orange-tinted water and floating flecks",
+     "reads_as": "flat orange floor",
      "size_reads": null
     },
     {
-     "name": "old mine comparison",
+     "name": "old mine (comparison)",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "absent",
      "size_reads": null
+    },
+    {
+     "name": "fish thinning out",
+     "visible": true,
+     "reads_as": "a cartoon fish skeleton in a net",
+     "size_reads": false
     },
     {
      "name": "net",
      "visible": true,
-     "reads_as": "empty hoop on a stick, no mesh",
+     "reads_as": "badminton-racket-like hoop on a pole",
      "size_reads": null
     },
     {
@@ -163,64 +167,64 @@
      "size_reads": null
     }
    ],
-   "he_does": "Holds a hoop on a long pole out over the water and lifts a fish skeleton.",
+   "he_does": "Swings a net and lifts a fish skeleton",
    "problems": [
-    "Water seeping into rock and iron bleeding out are never shown. The line's main process is missing.",
-    "The 'old mine' comparison never appears, so the line compares something that is never in frame.",
-    "'Fish thin out' is not readable: there is no count of many fish becoming few. The fish in still 1 are tiny dark slivers.",
-    "The bear is unexplained and steals focus.",
-    "The hoop has no mesh, so it reads as a stick-and-ring pole he just holds.",
-    "The top 40% of the frame is empty sky and flat ground, and Data is small in the corner.",
-    "This is the third shot where the river flips from blue to orange.",
-    "fish: its size does not read",
+    "The whole first sentence (water seeping into rock, iron bleeding out, like an old mine) has no picture at all.",
+    "'Fish thin out' means fewer fish, but no count is shown: there is no crowd of fish in the blue water versus few in the orange.",
+    "The fish skeleton is a gag that reads as 'the fish died', a different claim than the line makes.",
+    "The orange river is a flat, untextured plane with crumbs on it, so it reads as an orange floor or carpet, not water.",
+    "The bear appears with no purpose and then pops out of existence between stills 3 and 4.",
+    "Data's net is a long pole: he is half the frame away from the action, and the net head reads as a racket.",
+    "The top 30% of the frame is empty sky and flat ground.",
     "water seeping into rock: not visible",
     "iron bleeding out: not visible",
-    "old mine comparison: not visible"
+    "old mine (comparison): not visible",
+    "fish thinning out: its size does not read"
    ],
-   "fix": "Cut to a close side cutaway of a rock bank. Blue water trickles into cracks and red-orange ooze weeps out the other side, with a small labelled 'OLD MINE' tunnel mouth beside it leaking the same orange. Then split the stream: on the left, a clear stretch with a dense school of eight to ten big silver fish; on the right, an orange stretch with one or two thin fish. Data counts them on his fingers, holding up a full hand, then one finger. Remove the bear.",
+   "fix": "Split the shot. In the top half, show a cracked rock seam with water trickling in and rusty orange oozing out of an old mine-tunnel mouth beside it, both labelled. In the bottom half, Data crouches at a stream where the blue section is packed with about 8 darting fish, side by side with the orange section that has 1 sluggish fish. He holds a counter or two tally signs (8 and 1) right next to each section. Remove the bear.",
    "line": "As it thaws, water seeps into the rock and bleeds out iron, the way an old mine leaks. Where the stream turns orange, the fish thin out."
   },
   {
    "shot": 5,
-   "sees": "Data stands on dark grass holding a white mug in front of a fence, two log cabins and a river that goes from blue to orange behind him.",
+   "sees": "Data stands on a dark lawn in front of two log cabins and a blue river with a fence, holding a small frosted jar of water and leaning toward the camera; a sliver of orange creeps in from the right of the river.",
    "props": [
     {
-     "name": "villages",
+     "name": "villages downstream",
      "visible": true,
-     "reads_as": "two small log cabins",
+     "reads_as": "two log cabins",
      "size_reads": null
     },
     {
      "name": "drinking water",
      "visible": true,
-     "reads_as": "plain white mug, contents never seen",
+     "reads_as": "small frosted white jar",
      "size_reads": null
     },
     {
      "name": "fish they live on",
      "visible": false,
-     "reads_as": "nothing",
+     "reads_as": "absent",
      "size_reads": null
     },
     {
-     "name": "orange reaching them",
+     "name": "the orange reaching them",
      "visible": true,
-     "reads_as": "river behind the cabins goes orange",
-     "size_reads": null
+     "reads_as": "a thin orange strip at the far right of the river",
+     "size_reads": false
     }
    ],
-   "he_does": "Holds a mug out and stands looking worried as the river turns orange behind him.",
+   "he_does": "Holds a jar and leans toward the camera",
    "problems": [
-    "The mug is a blank white cylinder and we never see the water inside or what happens to it.",
-    "The fish the villages live on are absent.",
-    "The line asks 'how long before it reaches them' but the picture already shows it reaching them. It undercuts the question.",
-    "The last shot gives no answer or measure (no distance, no map, no timeline).",
-    "Data just stands and reacts. In still 4 the mug drifts up toward his chin.",
-    "The river turning orange behind him is the same reveal for the fifth time.",
-    "The fence posts and rails cut through the cabins and clutter the middle of the frame.",
-    "fish they live on: not visible"
+    "The orange advancing toward the village is a thin strip at the frame edge behind Data, too small to read on a phone.",
+    "No people, fishing racks or fish are shown, so 'live on these fish' has no picture and the village feels empty.",
+    "The jar is frosted and the same white-tub look as shot 2, so it doesn't read as clear drinking water.",
+    "Data's growing head blocks the river and the advancing orange by still 3-4.",
+    "A fence post cuts through the middle of the frame and the bottom quarter is empty dark lawn.",
+    "The ending doesn't pay off: nothing visibly closes in on the village, so the question lands flat.",
+    "fish they live on: not visible",
+    "the orange reaching them: its size does not read"
    ],
-   "fix": "Show a downstream map-like view: an orange stain on the river with a bold distance marker ('120 km') and the village of cabins with a fish-drying rack at the bottom. Over the stills the orange front creeps a visible step closer to the village. In the foreground Data holds a clear glass of tap water and a silver fish side by side at chest height, labelled, and looks from them to the advancing orange.",
+   "fix": "Pull wide and high: the village with a fish-drying rack and villagers' silhouettes sits at the bottom, and the river runs from the top of the frame down to it. Across the four stills an orange front visibly marches downstream from the top edge toward the cabins. Data stands at the riverbank in the lower right, raising a clear glass jar to the light (at chest height) as the first orange wisps reach the water at his feet and tint the jar's bottom.",
    "line": "Villages downstream drink this water and live on these fish. How long before the orange reaches them?"
   }
  ],
@@ -228,51 +232,42 @@
  "worst": 4,
  "repeats": [
   {
-   "what": "Blue river flips to orange as the reveal",
+   "what": "Orange taking over a blue river, shown with the same hard-edged blue/orange split",
    "shots": [
     1,
-    2,
     4,
     5
    ]
   },
   {
-   "what": "Orange liquid spreading or pouring as the payoff of every shot",
+   "what": "A jar of water held up as the 'clear vs. orange' proof, using the same frosted ribbed jar",
    "shots": [
-    1,
     2,
-    3,
-    4,
     5
    ]
   },
   {
-   "what": "Data stands beside the water while it changes color on its own",
+   "what": "Data standing on a grey bank at the left, pointing or reaching toward a blue/orange river with mountains behind (the wide framings of shots 1 and 4 are hard to tell apart)",
    "shots": [
     1,
-    4,
-    5
+    4
    ]
   }
  ],
  "dull": [
   {
    "shot": 5,
-   "why": "Data stands holding a blank mug while the background changes color one more time. Nothing happens to the mug, the fish or the people."
+   "why": "Data just stands holding a jar in front of cabins; the threat is a sliver at the frame edge, so nothing alarming happens on the closing question."
   },
   {
    "shot": 2,
-   "why": "A static close-up of two featureless cylinders on a box. The only change is the background repeating shot 1's color flip."
-  },
-  {
-   "shot": 4,
-   "why": "After three color flips the orange is old news. A mesh-less hoop lifting a skeleton is the only beat, and the bear is a distraction rather than a payoff."
+   "why": "A stick dipped in a jar is a small tabletop action with no sense of a river changing over a year."
   }
  ],
- "repeat_fix": "Keep the river turning orange once, as the shot 1 hook. Shot 2: the two side-by-side glass jars (2017 clear, 2018 rust), with the scoop pulled up thick and orange as the event. Shot 3: a thermometer climbing while the frozen bank cracks open on its own, with no pickaxe. Shot 4: a cutaway of water seeping into rock and orange ooze weeping out next to an 'OLD MINE' tunnel, then a fish count of a full school versus one or two. Shot 5: a distance marker with the orange front creeping toward the village, plus a glass of water and a fish in the foreground. No river color flip.",
- "one_line": "The video tells its story with one trick, the blue river turning orange, shown four or five times. Meanwhile the real causes (thawing ground, iron leaching, fish loss, the villages' stakes) are missing, unreadable, or blamed on Data's own pickaxe.",
- "shots_hash": "8841c5c8b6645973",
- "round": 2,
- "rev": "2",
- "sha": "2c97f9a03ae9bca4eefd2be62e5e5131048fb4cc"
+ "repeat_fix": "Shot 4: show the cause instead of another split river, with a cracked rock seam and a mine mouth oozing rust, and fish fleeing from the orange into a dense school in the clear water. Shot 5: show the orange front moving downstream toward the village from a high wide angle, with a villager's fishing net coming up orange, instead of another blue/orange split and another jar. Shot 2: keep the jars but make them glass-clear and identical so they don't echo shot 5's white tub.",
+ "one_line": "The orange-river reveal works once, but the cause (thaw, iron seeping, mine comparison) and the effects (fewer fish, villages at risk) are never shown: a pickaxe implies a person broke the ground, fish 'thinning' becomes a skeleton gag, and the ending is a man holding a jar on an empty lawn.",
+ "shots_hash": "220f20fd1601ea4c",
+ "round": 3,
+ "rev": "3",
+ "sha": "3b075ad4228c492b2a05da6cb884791e3e6ed14e"
 }
