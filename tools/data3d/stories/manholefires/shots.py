@@ -149,223 +149,284 @@ def lid(s, at, kind="manhole_lid", name="iron lid", height=0.035, frame=True):
     return o, R
 
 
-# ============================================================ 1: the lid that glows
+# ============================================================ shared: snow, the cut street, the stream
+def snow_lumps(s, c, n, r0, r1, seed, melt=None, keep=None):
+    """ploughed snow in small uneven lumps round c (never one smooth blob); melt=(t0, t1): they sink into slush"""
+    snow = FX.ph_mat("snow_02", scale=0.5, name="lumpy snow", bump=2.0) if FX.have("snow_02") else _mat("lumpy snow", "#F1F4F8", rough=0.95)
+    rnd = random.Random(seed); out = []
+    for k in range(n):
+        a = rnd.uniform(0, 6.283); d = rnd.uniform(r0, r1)
+        if keep and not keep(Vector((c.x + math.cos(a) * d, c.y + math.sin(a) * d, 0.0))): continue
+        o = K.sph(f"snow lump {seed} {k}", (c.x + math.cos(a) * d, c.y + math.sin(a) * d, 0.0), rnd.uniform(0.05, 0.1), snow,
+                  scale=(rnd.uniform(1.0, 1.7), rnd.uniform(0.8, 1.3), rnd.uniform(0.45, 0.8)), seg=14, ring=8)
+        o.rotation_euler.z = rnd.uniform(0, 3.14)
+        if melt:
+            ta = melt[0] + rnd.uniform(0, 0.08); tb_ = rnd.uniform(melt[0] + 0.2, melt[1])
+            _keyscale(s, o, [(0.0, tuple(o.scale)), (ta, tuple(o.scale)), (tb_, (o.scale.x * 0.4, o.scale.y * 0.4, 0.03)), (1.0, (o.scale.x * 0.3, o.scale.y * 0.3, 0.02))])
+        out.append(o)
+    return out
+
+
+def vault(s, rt, fh, yc, CUT, VR0, VR1, VZ0, VZ1, LR, CZ=-0.8):
+    """the street cut open toward the lens: soil, a brick vault under the road, two banded lead cables, the shaft
+    under the lid. Returns (hit, the point on the near cable right under the lid)."""
+    soil = FX.ph_mat("brown_mud", scale=0.8, name="street soil", bump=1.5, tint="#8A6A50")
+    brick = FX.ph_mat("red_brick_03", scale=0.7, name="vault brick", bump=1.4) if FX.have("red_brick_03") else _mat("vault brick", "#7A3A2A", rough=0.8)
+    def slab(name, r0, r1, z0, z1, m, f0=CUT, f1=CUT + 0.9):
+        c = W(rt, fh, (r0 + r1) / 2, (f0 + f1) / 2, (z0 + z1) / 2)
+        o = K.box(name, tuple(c), (r1 - r0, f1 - f0, z1 - z0), m, bev=0.0); o.rotation_euler.z = yc; return o
+    slab("soil left", -8, VR0, -2.4, -0.02, soil); slab("soil right", VR1, 8, -2.4, -0.02, soil)
+    slab("soil under", VR0, VR1, -2.4, VZ0, soil); slab("road bed", VR0, VR1, VZ1, -0.02, _mat("road bed", "#55585C", rough=0.8))
+    slab("vault back", VR0, VR1, VZ0, VZ1, brick, f0=CUT + 0.75, f1=CUT + 0.9)
+    slab("vault floor", VR0, VR1, VZ0, VZ0 + 0.05, _mat("vault floor", "#5A564E", rough=0.7), f1=CUT + 0.75)
+    cab = _mat("old cable lead", "#34363B", rough=0.4, metal=0.5); band = _mat("cable band", "#6E7178", rough=0.35, metal=0.8)
+    for k, (cz, cf) in enumerate(((CZ, 0.3), (CZ - 0.24, 0.5))):
+        c = W(rt, fh, (VR0 + VR1) / 2, CUT + cf, cz)
+        K.cyl(f"power cable {k}", tuple(c), 0.075, VR1 - VR0, cab, rot=(0, RAD(90), yc), v=24)
+        n = max(3, int((VR1 - VR0) / 0.22))
+        for q in range(n):
+            r_ = VR0 + (q + 0.5) * (VR1 - VR0) / n
+            if abs(r_ - LR) < 0.2 and k == 0: continue
+            K.cyl(f"power cable {k} band {q}", tuple(W(rt, fh, r_, CUT + cf, cz)), 0.082, 0.03, band, rot=(0, RAD(90), yc), v=24)
+    hit = W(rt, fh, LR, CUT + 0.3, CZ)
+    K.cyl("manhole shaft", tuple(W(rt, fh, LR, CUT + 0.3, (VZ1 - 0.02) / 2)), 0.2, 0.0 - VZ1, _mat("shaft dark", "#141414", rough=0.9), v=24)
+    s.glow(tuple(W(rt, fh, (VR0 + VR1) / 2 - 0.4, CUT - 1.6, -0.5)), power=320.0, col=(1.0, 0.96, 0.9), r=1.2, name="cut face fill")
+    return hit
+
+
+def stream(s, top, H, keys, name="melt water stream", r=0.018, col="#8FC6DC"):
+    """a thin stream of water that grows DOWN from `top` to length H: keys [(t, share of H)]"""
+    o = K.cyl(name, (top.x, top.y, top.z - H / 2), r, H, _mat(f"{name} water", col, rough=0.08, emit=0.5), v=12)
+    for t_, k in keys:
+        f = D._F(s.T(t_)); k = max(k, 0.005)
+        o.scale = (1, 1, k); o.location.z = top.z - k * H / 2
+        o.keyframe_insert("scale", frame=f); o.keyframe_insert("location", frame=f)
+    return o
+
+
+# ============================================================ 1: the blast
 def shot1():
-    """FEELING: dread. TECHNIQUE: MEDIUM (about 0.3), a slow push to the lid. Blocking: Data at frame left on a dusk
-    street, a round iron lid at his right in a ring of melted snow, glowing at its edge. Performance: he pokes it with
-    a long wrench; sparks and smoke burst out; he jumps back."""
+    """FEELING: shock. TECHNIQUE: MEDIUM-WIDE (about 0.22), Data low in the frame, the lens pushing up toward the lid in
+    the air. Blocking: a dusk street of brownstones, a rattling iron lid with fire licking round it at his right, snow
+    in lumps. Performance: he flings road salt from a bucket over the lid; a column of fire throws the lid up past the
+    windows, it turns in the air and slams down on the road beside the hole."""
     s = D.Shot(globals(), "dusk_street_glowing_lid")
     s.sky("dusk", sun_az=-60, strength=0.7)
-    s.hero(u=0.3, height=0.3, face_v=0.56, yaw=32)
+    s.hero(u=0.12, height=0.22, face_v=0.3, cam_h=0.45, yaw=32)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
-    t0 = 0.4; poke = (0.4, 0.8, -0.2); rest = (0.35, 0.6, 0.05)
-    hp = s.hand_point("R", poke, t0)
-    L = 0.45 * D.U
-    la = Vector((hp.x, hp.y, 0.0)) + rt * 0.3
-    street(s, rt, fh, yc, lit=(0, 1, 2, 3), car=(3.4, 3.4, 1), seed=1)
-    snow = _mat("old snow", "#EEF2F6", rough=0.85)
-    K.cyl("melt ring", (la.x, la.y, 0.014), 0.42, 0.006, _mat("wet asphalt", "#1E2022", rough=0.2), v=48)
+    t0 = 0.16; tb = 0.22; back_ = (0.3, 0.5, 0.0); fling = (0.4, 0.8, 0.1)
+    hp = s.hand_point("R", fling, t0)
+    la = W(rt, fh, 1.3, 0.3)
+    street(s, rt, fh, yc, lit=(0, 1, 2, 3), car=(3.6, 3.4, 1), seed=1)
+    snow_lumps(s, la, 26, 0.5, 1.3, 11)
+    K.cyl("melt ring", (la.x, la.y, 0.006), 0.42, 0.006, _mat("wet asphalt", "#1E2022", rough=0.2), v=48)
     lo, R = lid(s, (la.x, la.y, 0.016))
-    s.glow((la.x, la.y, 0.1), power=45.0, col=HOTC, keys=[(0.0, 0.5), (0.1, 0.9), (0.2, 0.4), (0.3, 1.0), (t0, 0.6), (t0 + 0.03, 3.0), (0.6, 1.2), (0.8, 0.7), (1.0, 1.0)], r=0.3, name="lid glow")
     K.cyl("lid hot rim", (la.x, la.y, 0.0165), R + 0.012, 0.004, _mat("lid ember", "#FF6A14", rough=0.4, emit=6.0), v=48)
-    s.move(lo, [(0.0, Vector(lo.location), (0, 0, 0)), (0.12, Vector(lo.location) + Vector((0, 0, 0.02)), (3, 0, 0)), (0.16, Vector(lo.location), (0, 0, 0)), (0.27, Vector(lo.location) + Vector((0, 0, 0.025)), (0, 4, 0)), (0.31, Vector(lo.location), (0, 0, 0)),
-                (t0 + 0.01, Vector(lo.location), (0, 0, 0)), (t0 + 0.05, Vector(lo.location) + Vector((0, 0, 0.16)), (10, 6, 0)), (t0 + 0.12, Vector(lo.location), (0, 0, 0)), (1.0, Vector(lo.location), (0, 0, 0))], by="self", ease=False)
-    FX.embers(origin=(la.x, la.y, 0.05), n=46, speed=3.2, cone=0.7, size=(0.006, 0.016), t0=s.T(t0), t1=s.T(t0 + 0.2), period=0.5, seed=3, ground_z=0.0, splats=0, name="lid sparks")
-    FX.smoke_column(base=(la.x, la.y, 0.02), w=0.5, h=3.2, lean=(0.12, 0.05), dens=5.0, seed=2.0, name="lid smoke",
-                    keys=[(0.0, 0.12), (s.T(t0), 0.15), (s.T(t0 + 0.05), 1.0), (s.T(0.8), 0.6), (s.T(1.0), 0.45)])
-    wr, wm = held(s, "wrench", [(0.0, rest), (t0 - 0.14, rest), (t0, poke), (t0 + 0.03, poke), (t0 + 0.3, rest), (1.0, rest)], height=0.3, name="pipe wrench", tilt=(0, 55, 0))
-    s.shake(t0 + 0.02, amp=0.02, dur=0.4)
-    caused(s, lo, wr, wm)
-    s.act([(0.04, "look", la, 0.8), (0.05, "face", "worried"), (t0 + 0.02, "face", "alarmed", 1.0), (0.86, "look", "lens", 1.0), (0.9, "face", "worried")])
-    nm = ["street", "pavement", "snow", "melt ring", "iron lid", "lid", "pipe wrench", "brownstone", "parked car", "debris"]
+    s.glow((la.x, la.y, 0.12), power=60.0, col=HOTC, keys=[(0.0, 0.6), (0.08, 1.0), (tb, 0.8), (tb + 0.03, 3.0), (0.6, 1.6), (1.0, 1.2)], r=0.3, name="lid glow")
+    FX.fire(base=(la.x, la.y, 0.0), w=0.55, h=3.8, smoke=4.0, lean=(0.06, 0.03), seed=2.0, name="lid fire", brightness=11.0,
+            keys=[(0.0, 0.14), (s.T(tb - 0.01), 0.16), (s.T(tb + 0.03), 1.0), (s.T(0.7), 0.8), (s.T(1.0), 0.6)])
+    p0 = Vector(lo.location); land = Vector((la.x, la.y, 0.03)) + rt * 0.8 + fh * 0.25
+    up_ = lambda z, k: p0.lerp(land, k) + Vector((0, 0, z))
+    s.move(lo, [(0.0, p0, (0, 0, 0)), (0.07, p0 + Vector((0, 0, 0.02)), (3, 0, 0)), (0.11, p0, (0, 0, 0)), (tb, p0, (0, 0, 0)),
+                (tb + 0.04, up_(1.0, 0.1), (140, 20, 0)), (tb + 0.09, up_(1.7, 0.25), (300, 50, 0)), (0.38, up_(2.1, 0.45), (470, 80, 0)),
+                (0.46, up_(1.85, 0.62), (600, 100, 0)), (0.54, up_(1.1, 0.82), (700, 115, 0)), (0.6, land, (720, 120, 0)), (1.0, land, (720, 120, 0))], by="self", ease=False)
+    FX.embers(origin=(la.x, la.y, 0.05), n=50, speed=3.6, cone=0.7, size=(0.006, 0.016), t0=s.T(tb), t1=s.T(tb + 0.25), period=0.5, seed=3, ground_z=0.0, splats=0, name="lid sparks")
+    s.debris(Vector(land), 16, 0.6, _mat("road chips", "#3A3C40", rough=0.9), speed=1.8, size=(0.01, 0.03), seed=5, spread=1.0, up=0.9, ground_z=0.0)
+    s.debris(Vector((hp.x, hp.y, hp.z)) + rt * 0.1, 80, t0 + 0.01, _mat("road salt", "#FFFFFF", rough=0.6), speed=2.2, size=(0.006, 0.013), seed=7, spread=0.7, up=0.7, ground_z=0.02, life=None)
+    bk, bm = held(s, "bucket", [(0.0, back_), (t0 - 0.1, back_), (t0, fling), (t0 + 0.08, fling), (t0 + 0.3, back_), (1.0, back_)], height=0.32, name="salt bucket", at=(0, 0, -0.3 * D.U))
+    s.shake(tb + 0.01, amp=0.05, dur=0.5); s.shake(0.6, amp=0.03, dur=0.3)
+    caused(s, lo, bk, bm)
+    s.act([(0.04, "look", la, 0.8), (0.05, "face", "pleased"), (tb + 0.02, "face", "alarmed", 1.0), (tb + 0.08, "look", up_(2.1, 0.45), 0.5), (0.62, "look", land, 0.5), (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
+    nm = ["street", "pavement", "snow", "melt ring", "iron lid", "lid", "salt bucket", "brownstone", "parked car", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at dusk on a snowy street of brownstone houses a round iron manhole lid glows orange at its rim and rattles in a ring of melted snow; Data pokes it with a long pipe wrench and a burst of sparks and dark smoke jumps out from under it; the lid hops and he jumps back",
-              [lo, wr], 0.05, 0.9, moves=[wr, lo])
-    s.push(0.0, 1.0, to=Vector((la.x, la.y, 0.3)), k=0.1)
+    s.happens("at dusk on a snowy street of brownstone houses Data flings white road salt from a bucket over a glowing iron manhole lid; a column of fire bursts out of the hole and throws the heavy iron lid spinning up past the lit windows, and it slams down on the road beside the burning hole",
+              [lo, bk], 0.05, 0.9, moves=[bk, lo])
+    s.push(0.0, 1.0, to=Vector((la.x, la.y, 1.4)), k=0.1)
     return s.done()
 
 
 # ============================================================ 2: one after another
 def shot2():
-    """FEELING: unease. TECHNIQUE: WIDE (about 0.16), a slow orbit. Blocking: Data at frame left on a block of
-    brownstones, three iron lids in a line running away to the right, a firefighter and a parked car at the far curb.
-    Performance: he stamps the nearest smoking lid flat with a push broom; smoke pops from the next, then the next,
-    then his own again, and he hops."""
+    """FEELING: chaos. TECHNIQUE: WIDE (about 0.16), a slow orbit. Blocking: a fire engine fills the block behind
+    Data, a firefighter stands by, three manholes run away down the street, the nearest one burning. Performance: he
+    hoses the nearest fire out with the engine's hose; the next manhole catches, then the one after."""
     s = D.Shot(globals(), "brownstone_block_smoking_lids")
     s.sky("dusk", sun_az=-30, strength=0.8)
-    s.hero(u=0.28, height=0.16, face_v=0.42, cam_h=1.1, yaw=30)
+    s.hero(u=0.2, height=0.16, face_v=0.34, cam_h=1.0, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
-    t0 = 0.2; down = (0.5, 1.0, -0.5); up = (0.5, 0.8, 0.25)
-    hp = s.hand_point("R", down, t0)
-    A = Vector((hp.x, hp.y, 0.0)) + rt * 0.3
-    street(s, rt, fh, yc, lit=(0, 1, 2, 3), car=(4.6, 3.5, 2), seed=2, houses=7)
-    pts = [A, A + rt * 1.15 + fh * 0.5, A + rt * 2.2 + fh * 1.1]
+    aim = (0.4, 0.8, 0.0)
+    hp = s.hand_point("R", aim, 0.3)
+    street(s, rt, fh, yc, lit=(0, 1, 2, 3), seed=2, houses=7)
+    pts = [W(rt, fh, 1.4, 0.2), W(rt, fh, 1.75, 1.5), W(rt, fh, 2.0, 2.6)]
     los = [lid(s, (p.x, p.y, 0.004), name=f"iron lid {k}")[0] for k, p in enumerate(pts)]
-    pops = [[(0.0, 0.8), (t0 - 0.02, 0.8), (t0 + 0.03, 0.0), (0.72, 0.0), (0.76, 1.0), (1.0, 0.8)],
-            [(0.0, 0.0), (0.32, 0.0), (0.36, 1.0), (0.6, 0.5), (1.0, 0.4)],
-            [(0.0, 0.0), (0.52, 0.0), (0.56, 1.0), (0.8, 0.6), (1.0, 0.5)]]
+    burn = [[(0.0, 1.0), (0.2, 1.0), (0.46, 0.0), (1.0, 0.0)],
+            [(0.0, 0.0), (0.3, 0.0), (0.34, 1.0), (1.0, 0.9)],
+            [(0.0, 0.0), (0.56, 0.0), (0.6, 1.0), (1.0, 1.0)]]
     for k, p in enumerate(pts):
-        FX.smoke_column(base=(p.x, p.y, 0.02), w=0.45, h=3.4, lean=(0.15, 0.04), dens=5.5, seed=4.0 + k, name=f"lid smoke {k}", keys=[(s.T(t), v) for t, v in pops[k]])
-        s.glow((p.x, p.y, 0.12), power=30.0, col=HOTC, keys=[(t, v) for t, v in pops[k]], r=0.25, name=f"lid glow {k}")
-    FX.embers(origin=(A.x, A.y, 0.05), n=30, speed=3.0, cone=0.6, size=(0.006, 0.014), t0=s.T(0.76), t1=s.T(0.92), period=0.5, seed=5, ground_z=0.0, splats=0, name="lid sparks")
-    br, bm = held(s, "push_broom", [(0.0, up), (t0 - 0.1, up), (t0, down), (0.7, down), (0.8, up), (1.0, up)], height=0.8, name="push broom")
-    ff = s.real("firefighter", at=tuple(W(rt, fh, 2.9, 3.6)), yaw=math.degrees(yc) + 200, name="firefighter")
-    s.real("hydrant", at=tuple(W(rt, fh, 1.2, 4.9, 0.08)), yaw=0, name="hydrant", snow=True)
-    hop(s, [(0.0, 0.0), (0.77, 0.0), (0.83, 0.2), (0.9, 0.0)])
-    caused(s, br, bm, *los)
-    s.act([(0.04, "look", A, 0.8), (0.05, "face", "determined"), (0.37, "look", pts[1], 0.6), (0.38, "face", "surprised", 1.0), (0.57, "look", pts[2], 0.6), (0.58, "face", "alarmed", 1.0), (0.77, "look", A, 0.5), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
-    nm = ["street", "pavement", "snow", "iron lid", "lid", "push broom", "brownstone", "parked car", "firefighter", "hydrant", "debris"]
+        FX.fire(base=(p.x, p.y, 0.0), w=0.5, h=2.8, smoke=4.0, lean=(0.1, 0.03), seed=4.0 + k, name=f"lid fire {k}", brightness=10.0, keys=[(s.T(t_), v) for t_, v in burn[k]])
+        snow_lumps(s, p, 10, 0.45, 0.9, 20 + k)
+    truck = s.real("fire_truck", at=tuple(W(rt, fh, 0.5, 3.3)), yaw=math.degrees(yc) + 90, height=3.0, name="fire engine")
+    ff = s.real("firefighter", at=tuple(W(rt, fh, 0.75, 1.3)), yaw=math.degrees(yc) + 200, name="firefighter")
+    e = _E("spray nozzle")
+    K.cyl("brass nozzle", (0, 0, 0), 0.02, 0.16, _mat("nozzle brass", "#C9A03A", rough=0.3, metal=1.0), rot=(0, RAD(90), 0), v=14, parent=e)
+    s.handle(e, rel([(0.0, aim), (1.0, aim)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
+    s.tether("fire hose", tuple(W(rt, fh, 0.3, 2.5, 0.45)), e, r=0.02, m=_mat("fire hose", "#C8B88A", rough=0.8), sag=0.5)
+    tgt = Vector((pts[0].x, pts[0].y, 0.25)); a_ = Vector((hp.x, hp.y, hp.z)); d = tgt - a_
+    jet = K.cyl("water jet", tuple((a_ + tgt) / 2), 0.022, d.length, _mat("hose water", "#CFEAF6", rough=0.1, emit=0.8), v=12)
+    jet.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    s.appear(jet, 0.0, show=False); s.appear(jet, 0.08); s.appear(jet, 0.52, show=False)
+    for k in range(5):
+        splash(s, tuple(tgt), 0.1 + 0.08 * k, n=14, seed=30 + k, name="hose splash")
+    FX.steam(base=(pts[0].x, pts[0].y, 0.03), w=0.3, h=2.0, dens=3.0, seed=9.0, name="doused steam", keys=[(0.0, 0.0), (s.T(0.3), 0.0), (s.T(0.48), 1.0), (s.T(1.0), 0.5)])
+    caused(s, e, jet, *los)
+    s.act([(0.04, "look", pts[0], 0.8), (0.05, "face", "determined"), (0.36, "look", pts[1], 0.6), (0.38, "face", "surprised", 1.0), (0.62, "look", pts[2], 0.6), (0.64, "face", "alarmed", 1.0), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
+    nm = ["street", "pavement", "snow", "iron lid", "lid", "hose", "brownstone", "fire engine", "firefighter", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a snowy block of brownstone houses with a firefighter and a parked car, Data stamps a smoking iron manhole lid flat with a push broom and its smoke stops; smoke pops out of the next lid down the street, then the one after, then his own again with sparks, and he hops",
-              [br] + los, 0.05, 0.94, moves=[br])
+    s.happens("on a snowy block of brownstone houses a red fire engine and a firefighter stand behind Data as he hoses a burning manhole with the engine's hose; the fire dies in steam, and at once the next manhole down the street bursts into flame, and then the one after it",
+              [e] + los, 0.05, 0.94, moves=[e])
     s.orbit(0.0, 1.0, 6)
     return s.done()
 
 
-# ============================================================ 3: the salt, the slush, the holes
+# ============================================================ 3: the melt runs down onto the cables
 def shot3():
-    """FEELING: curiosity. TECHNIQUE: CLOSE (about 0.42), a push down to the lid. Blocking: Data at frame left at a
-    snowy curb with a bucket; a lid in a blanket of snow at his right. Performance: he swings the bucket and white
-    salt flies over the snow; the snow shrinks back into grey slush, and the slush runs to the lid and down its edge."""
+    """FEELING: curiosity. TECHNIQUE: MEDIUM-CLOSE (about 0.36), a push down into the vault. Blocking: the street is cut
+    open toward the lens: Data on the road at frame left with his bucket, a snowy lid at his right, and under it a brick
+    vault with two banded cables. Performance: he throws salt on the snow; it sinks to slush and a stream of melt
+    water runs down through the lid onto the cable and pools on the vault floor."""
     s = D.Shot(globals(), "snowy_curb_salt_bucket")
     s.sky("day", sun_az=-50, strength=0.9)
-    s.hero(u=0.26, height=0.42, face_v=0.62, yaw=34)
+    s.hero(u=0.3, height=0.36, face_v=0.78, cam_h=0.5, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
-    t0 = 0.3; back_ = (0.3, 0.5, 0.0); fling = (0.4, 0.8, 0.1)
+    t0 = 0.2; back_ = (0.3, 0.5, 0.0); fling = (0.4, 0.8, 0.1)
     hp = s.hand_point("R", fling, t0)
-    la = Vector((hp.x, hp.y, 0.0)) + rt * 0.45 - fh * 0.1
-    street(s, rt, fh, yc, lit=(), seed=3)
-    lo, R = lid(s, (la.x, la.y, 0.004))
-    snow = _mat("fresh snow", "#F4F7FA", rough=0.9)
-    slush = _mat("grey slush", "#7E868C", rough=0.15)
-    sl = K.cyl("slush pool", (la.x, la.y, 0.006), 0.8, 0.006, slush, v=48)
-    _keyscale(s, sl, [(0.0, (0.25, 0.25, 1)), (t0 + 0.05, (0.25, 0.25, 1)), (0.75, (1, 1, 1)), (1.0, (1.05, 1.05, 1))])
-    rnd = random.Random(4)
-    lumps = []
-    for k in range(22):
-        a = rnd.uniform(0, 6.283); d = rnd.uniform(R + 0.08, 0.7)
-        p = Vector((la.x + math.cos(a) * d, la.y + math.sin(a) * d, 0.0))
-        o = K.sph(f"snow lump {k}", tuple(p), rnd.uniform(0.1, 0.17), snow, scale=(1.2, 1.1, 0.4), seg=18, ring=10)
-        t1 = rnd.uniform(0.55, 0.85)
-        _keyscale(s, o, [(0.0, tuple(o.scale)), (t0 + 0.06 + rnd.uniform(0, 0.1), tuple(o.scale)), (t1, (0.3, 0.3, 0.02)), (1.0, (0.2, 0.2, 0.01))])
-        lumps.append(o)
-    s.debris(Vector((hp.x, hp.y, hp.z)) + rt * 0.1, 90, t0 + 0.01, _mat("road salt", "#FFFFFF", rough=0.6), speed=1.5, size=(0.006, 0.013), seed=7, spread=0.8, up=0.6, ground_z=0.02, life=None)
-    for k in range(6):                                                 # the slush drains at the lid's rim
-        a = k * 1.05
-        q = Vector((la.x + math.cos(a) * (R + 0.01), la.y + math.sin(a) * (R + 0.01), 0.02))
-        splash(s, tuple(q), 0.6 + 0.06 * k, n=6, seed=20 + k, col="#9AA4AA", name="slush drip")
-    bk, bm = held(s, "bucket", [(0.0, back_), (t0 - 0.12, back_), (t0, fling), (t0 + 0.08, fling), (t0 + 0.22, back_), (1.0, back_)], height=0.32, name="salt bucket", at=(0, 0, -0.3 * D.U))
-    caused(s, bk, bm, sl, *lumps)
-    s.act([(0.04, "look", la, 0.8), (0.05, "face", "pleased"), (0.5, "face", "surprised", 1.0), (0.6, "look", la, 0.6), (0.88, "look", "lens", 1.0), (0.9, "face", "worried")])
-    nm = ["street", "pavement", "snow", "slush", "iron lid", "lid", "salt bucket", "brownstone", "debris"]
+    CUT = -0.45; VZ0 = -1.05; VZ1 = -0.2; VR0 = 0.12; VR1 = 1.0; LR = 0.56; CZ = -0.66
+    street(s, rt, fh, yc, lit=(), cut=CUT, seed=3)
+    hit = vault(s, rt, fh, yc, CUT, VR0, VR1, VZ0, VZ1, LR, CZ=CZ)
+    lo, R = lid(s, tuple(W(rt, fh, LR, CUT + 0.3, 0.004)), frame=False)
+    la = Vector(lo.location)
+    lumps = snow_lumps(s, la, 44, 0.0, 0.42, 4, melt=(t0 + 0.06, 0.62), keep=lambda q: q.dot(fh) > CUT + 0.1)
+    sl = K.cyl("slush pool", (la.x, la.y, 0.012), 0.4, 0.005, _mat("grey slush", "#8E979D", rough=0.12), v=40)
+    _keyscale(s, sl, [(0.0, (0.05, 0.05, 1)), (t0 + 0.08, (0.05, 0.05, 1)), (0.6, (1, 1, 1)), (1.0, (1, 1, 1))])
+    s.debris(Vector((hp.x, hp.y, hp.z)) + rt * 0.1, 80, t0 + 0.01, _mat("road salt", "#FFFFFF", rough=0.6), speed=1.4, size=(0.006, 0.013), seed=7, spread=0.6, up=0.6, ground_z=0.02, life=None)
+    top = Vector((la.x, la.y, 0.0))
+    st = stream(s, top, 0.0 - (CZ + 0.07), [(0.0, 0.0), (0.4, 0.0), (0.56, 1.0), (1.0, 1.0)])
+    pool = K.cyl("vault puddle", tuple(W(rt, fh, LR, CUT + 0.36, VZ0 + 0.056)), 0.36, 0.006, _mat("vault water", "#7FB6CC", rough=0.05, emit=0.25), v=32)
+    _keyscale(s, pool, [(0.0, (0.02, 0.02, 1)), (0.58, (0.02, 0.02, 1)), (0.95, (1, 0.7, 1)), (1.0, (1, 0.7, 1))])
+    for k in range(5):
+        splash(s, (hit.x, hit.y, CZ + 0.09), 0.57 + 0.08 * k, n=8, seed=40 + k, col="#BFE3F0", name="cable splash")
+    bk, bm = held(s, "bucket", [(0.0, back_), (t0 - 0.12, back_), (t0, fling), (t0 + 0.08, fling), (t0 + 0.3, back_), (1.0, back_)], height=0.32, name="salt bucket", at=(0, 0, -0.3 * D.U))
+    caused(s, bk, bm, sl, st, pool, *lumps)
+    s.act([(0.04, "look", la, 0.8), (0.05, "face", "pleased"), (0.58, "look", hit, 0.7), (0.6, "face", "surprised", 1.0), (0.9, "face", "worried")])
+    nm = ["street", "pavement", "snow", "slush", "soil", "road bed", "vault", "power cable", "manhole shaft", "melt water", "iron lid", "lid", "salt bucket", "brownstone", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("at a snowy curb Data swings a metal bucket and throws white road salt over the snow around an iron manhole lid; the snow shrinks away into a spreading pool of grey slush, and the slush runs to the lid and drips down round its rim",
-              [bk, sl], 0.05, 0.92, moves=[bk])
-    s.push(0.1, 1.0, to=Vector((la.x, la.y, 0.15)), k=0.12)
+    s.happens("the street is cut open toward the lens: Data stands on the road and throws white salt from a bucket over the snow on an iron manhole lid; the snow sinks into grey slush, and a stream of melt water runs down through the lid into a brick vault under the road, onto a fat old power cable, and pools on the vault floor",
+              [bk, st], 0.05, 0.94, moves=[bk])
+    s.push(0.3, 1.0, to=Vector((hit.x, hit.y, CZ)), k=0.07)
     return s.done()
 
 
 # ============================================================ 4: under the street, and the blast
 def shot4():
-    """FEELING: dread. TECHNIQUE: MEDIUM-WIDE (about 0.22), the lens cranes up with the lid. Blocking: the street is cut
-    open toward the lens; under the road a brick vault holds two fat cables; Data stands on the street at frame left
-    beside the lid with his bucket; a car is parked behind. Performance: salt water drips from the lid onto a cable, the
-    cable sparks, the vault glows orange, and the lid blasts up on a column of fire and lands on the car."""
+    """FEELING: dread. TECHNIQUE: MEDIUM-WIDE (about 0.22), a slow push on the vault. Blocking: the cut street again but
+    at dusk and wider: the vault and its dripping cable in the lower frame, Data on the road at far left, a car parked
+    across the street. Performance: he tips the last of the salt onto the lid; the wet cable rots to frayed copper with
+    a green crust, arcs, the vault fills with orange light, and the lid is thrown up on fire and comes down on the car."""
     s = D.Shot(globals(), "cutaway_cable_vault_blast")
     s.sky("dusk", sun_az=-80, strength=0.8)
-    s.hero(u=0.15, height=0.22, face_v=0.72, cam_h=0.7, yaw=30)
+    s.hero(u=0.15, height=0.22, face_v=0.6, cam_h=0.7, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
-    CUT = -0.5; VZ0 = -1.25; VZ1 = -0.22; VR0 = 0.5; VR1 = 1.9; LR = 1.2
-    la = W(rt, fh, LR, 0.0)
+    CUT = -0.5; VZ0 = -1.25; VZ1 = -0.22; VR0 = 0.5; VR1 = 1.9; LR = 1.2; CZ = -0.8
+    tip = (0.4, 0.8, 0.1); hold = (0.3, 0.5, 0.0)
+    hp = s.hand_point("R", tip, 0.14)
     street(s, rt, fh, yc, lit=(0, 1, 2, 3), cut=CUT, car=(1.5, 3.1, 3), seed=4)
-    soil = FX.ph_mat("brown_mud", scale=0.8, name="street soil", bump=1.5, tint="#5A4636")
-    brick = FX.ph_mat("red_brick_03", scale=0.7, name="vault brick", bump=1.4) if FX.have("red_brick_03") else _mat("vault brick", "#7A3A2A", rough=0.8)
-    def slab(name, r0, r1, z0, z1, m, f0=CUT, f1=CUT + 0.9):
-        c = W(rt, fh, (r0 + r1) / 2, (f0 + f1) / 2, (z0 + z1) / 2)
-        o = K.box(name, tuple(c), (r1 - r0, f1 - f0, z1 - z0), m, bev=0.0); o.rotation_euler.z = yc; return o
-    slab("soil left", -8, VR0, -1.9, -0.02, soil); slab("soil right", VR1, 8, -1.9, -0.02, soil)
-    slab("soil under", VR0, VR1, -1.9, VZ0, soil); slab("road bed", VR0, VR1, VZ1, -0.02, _mat("road bed", "#3A3C40", rough=0.8))
-    slab("vault back", VR0, VR1, VZ0, VZ1, brick, f0=CUT + 0.75, f1=CUT + 0.9)
-    slab("vault floor", VR0, VR1, VZ0, VZ0 + 0.05, _mat("vault floor", "#4A4640", rough=0.7), f1=CUT + 0.75)
-    cab = _mat("old cable lead", "#2C2E33", rough=0.45, metal=0.3); cu = _mat("bare copper", "#D9782A", rough=0.25, metal=1.0, emit=0.6)
-    CZ = -0.8
-    for k, (cz, cf) in enumerate(((CZ, 0.3), (CZ - 0.22, 0.5))):
-        c = W(rt, fh, (VR0 + VR1) / 2, CUT + cf, cz)
-        K.cyl(f"power cable {k}", tuple(c), 0.07, VR1 - VR0, cab, rot=(0, RAD(90), yc), v=20)
-    hit = W(rt, fh, LR, CUT + 0.3, CZ)
-    bare = K.cyl("bare copper patch", tuple(hit), 0.074, 0.3, cu, rot=(0, RAD(90), yc), v=20)
-    _keyscale(s, bare, [(0.0, (0.2, 0.2, 0.02)), (0.12, (0.2, 0.2, 0.02)), (0.4, (1, 1, 1)), (1.0, (1, 1, 1))])
-    shaft = K.cyl("manhole shaft", tuple(W(rt, fh, LR, CUT + 0.3, (VZ1 - 0.02) / 2)), 0.2, 0.0 - VZ1, _mat("shaft dark", "#141414", rough=0.9), v=24)
-    lo, R = lid(s, (la.x, la.y + 0.0, 0.004), frame=False)
-    lo.location = tuple(W(rt, fh, LR, CUT + 0.3, 0.004)); la = Vector(lo.location)
-    drop = _mat("salt water drop", "#9CC4D8", rough=0.1, emit=0.3)
-    for k in range(5):
-        d = K.sph(f"brine drop {k}", (la.x, la.y, -0.3), 0.03, drop, scale=(1, 1, 1.5))
-        td = 0.04 + k * 0.075
-        s.fall(d, Vector((la.x, la.y, VZ1 - 0.02)), Vector((hit.x, hit.y, CZ + 0.08)), td, td + 0.06)
-        s.appear(d, 0.0, show=False); s.appear(d, td); s.appear(d, td + 0.065, show=False)
-    ts = 0.44; tb = 0.62
-    for k in range(3):
-        s.flash(tuple(hit + Vector((0, 0, 0.1))), ts + k * 0.05, power=500.0, col=(0.7, 0.85, 1.0), dur=0.12, r=0.1, name=f"cable arc {k}")
-    FX.embers(origin=(hit.x, hit.y, hit.z + 0.06), n=26, speed=1.8, cone=1.2, size=(0.005, 0.012), t0=s.T(ts), t1=s.T(tb), period=0.3, seed=6, ground_z=VZ0 + 0.05, splats=0, name="arc sparks")
-    s.glow(tuple(W(rt, fh, LR + 0.1, CUT + 0.35, -0.6)), power=160.0, col=HOTC, keys=[(0.0, 0.0), (ts, 0.0), (ts + 0.05, 0.3), (tb - 0.02, 1.0), (tb + 0.05, 2.5), (1.0, 1.2)], r=0.3, name="vault glow")
-    FX.fire(base=(la.x, la.y, 0.0), w=0.55, h=3.4, smoke=4.0, lean=(0.08, 0.03), seed=3.0, name="lid fire", brightness=11.0,
+    hit = vault(s, rt, fh, yc, CUT, VR0, VR1, VZ0, VZ1, LR, CZ=CZ)
+    lo, R = lid(s, tuple(W(rt, fh, LR, CUT + 0.3, 0.004)), frame=False)
+    la = Vector(lo.location)
+    snow_lumps(s, la, 24, 0.4, 0.9, 15, keep=lambda q: q.dot(fh) > CUT + 0.12)
+    ts = 0.36; tb = 0.5
+    st = stream(s, Vector((la.x, la.y, 0.0)), 0.0 - (CZ + 0.07), [(0.0, 1.0), (tb - 0.02, 1.0), (tb + 0.02, 0.0), (1.0, 0.0)], name="salt water stream")
+    cu = _mat("bare copper", "#D9782A", rough=0.25, metal=1.0, emit=0.5); green = _mat("copper rot", "#3FA98A", rough=0.9)
+    rnd = random.Random(8); rot = []
+    for k in range(9):                                                 # the sheath rots open: frayed copper strands and a green crust
+        a = rnd.uniform(-0.9, 0.9); off = rnd.uniform(-0.13, 0.13)
+        c = hit + rt * off + Vector((0, 0, 0.07))
+        o = K.cyl(f"copper strand {k}", tuple(c), 0.008, rnd.uniform(0.1, 0.18), cu, rot=(rnd.uniform(-0.6, 0.6), a, yc), v=8); rot.append(o)
+        _keyscale(s, o, [(0.0, (1, 1, 0.02)), (0.1, (1, 1, 0.02)), (ts - 0.02, (1, 1, 1)), (1.0, (1, 1, 1))])
+    for k in range(10):
+        c = hit + rt * rnd.uniform(-0.17, 0.17) + Vector((0, 0, 0.06)) - fh * rnd.uniform(0.0, 0.05)
+        o = K.sph(f"green crust {k}", tuple(c), rnd.uniform(0.018, 0.035), green, scale=(1.3, 1, 0.7), seg=10, ring=6); rot.append(o)
+        _keyscale(s, o, [(0.0, (0.02, 0.02, 0.02)), (0.06 + 0.02 * k, (0.02, 0.02, 0.02)), (ts - 0.04, tuple(o.scale)), (1.0, tuple(o.scale))])
+    for k in range(4):
+        s.flash(tuple(hit + Vector((0, 0, 0.12))), ts + k * 0.035, power=600.0, col=(0.7, 0.85, 1.0), dur=0.12, r=0.1, name=f"arc light {k}")
+    FX.embers(origin=(hit.x, hit.y, hit.z + 0.08), n=30, speed=1.8, cone=1.2, size=(0.005, 0.012), t0=s.T(ts), t1=s.T(tb), period=0.3, seed=6, ground_z=VZ0 + 0.05, splats=0, name="arc sparks")
+    s.glow(tuple(W(rt, fh, LR + 0.1, CUT + 0.35, -0.6)), power=180.0, col=HOTC, keys=[(0.0, 0.0), (ts, 0.0), (ts + 0.05, 0.4), (tb - 0.02, 1.0), (tb + 0.05, 2.5), (1.0, 1.2)], r=0.3, name="vault glow")
+    FX.fire(base=(la.x, la.y, 0.0), w=0.55, h=3.2, smoke=4.0, lean=(0.08, 0.03), seed=3.0, name="lid fire", brightness=11.0,
             keys=[(0.0, 0.0), (s.T(tb - 0.01), 0.0), (s.T(tb + 0.03), 1.0), (s.T(0.85), 0.75), (s.T(1.0), 0.55)])
-    s.glow(tuple(W(rt, fh, 0.6, CUT - 1.6, -0.5)), power=260.0, col=(1.0, 0.95, 0.9), r=1.2, name="cut face fill")
     carp = W(rt, fh, 1.5, 3.1)
     roof = Vector((carp.x, carp.y, 1.42 * D.U - 0.02))
-    apex = Vector(((la.x + roof.x) / 2, (la.y + roof.y) / 2, 5.2))
-    s.move(lo, [(0.0, la, (0, 0, 0)), (tb, la, (0, 0, 0)), (tb + 0.05, la.lerp(apex, 0.5), (200, 40, 0)), (tb + 0.13, apex, (560, 90, 0)), (tb + 0.24, apex.lerp(roof, 0.6) + Vector((0, 0, 1.2)), (900, 140, 0)), (0.93, roof, (1080, 180, 0)), (1.0, roof, (1080, 180, 0))], by="self", ease=False)
-    s.debris(Vector((roof.x, roof.y, roof.z)), 14, 0.93, _mat("car glass", "#BFD6E0", rough=0.1), speed=1.6, size=(0.01, 0.03), seed=9, spread=1.0, up=0.9, ground_z=0.0)
-    bk, bm = held(s, "bucket", [(0.0, (0.3, 0.5, 0.0)), (1.0, (0.3, 0.5, 0.0))], height=0.32, name="salt bucket", at=(0, 0, -0.3 * D.U))
-    s.shake(tb, amp=0.05, dur=0.6); s.shake(0.93, amp=0.025, dur=0.3)
-    caused(s, lo, bk, bm, bare)
-    s.act([(0.04, "look", la, 0.8), (0.05, "face", "pleased"), (ts + 0.02, "face", "surprised", 1.0), (tb + 0.01, "face", "alarmed", 1.0), (tb + 0.08, "look", apex, 0.4), (0.9, "look", roof, 0.4), (0.96, "face", "worried")])
-    nm = ["street", "pavement", "snow", "soil", "road bed", "vault", "power cable", "bare copper", "manhole shaft", "brine", "iron lid", "lid", "salt bucket", "brownstone", "parked car", "debris"]
+    arc = lambda z, k: la.lerp(roof, k) + Vector((0, 0, z))
+    s.move(lo, [(0.0, la, (0, 0, 0)), (tb, la, (0, 0, 0)), (tb + 0.05, arc(1.0, 0.08), (160, 30, 0)), (tb + 0.11, arc(1.4, 0.2), (330, 60, 0)), (0.68, arc(1.6, 0.4), (520, 90, 0)),
+                (0.78, arc(1.4, 0.62), (700, 120, 0)), (0.87, arc(0.9, 0.84), (860, 150, 0)), (0.94, roof, (1080, 180, 0)), (1.0, roof, (1080, 180, 0))], by="self", ease=False)
+    s.debris(Vector((roof.x, roof.y, roof.z)), 16, 0.94, _mat("car glass", "#BFD6E0", rough=0.1), speed=1.6, size=(0.01, 0.03), seed=9, spread=1.0, up=0.9, ground_z=0.0)
+    s.debris(Vector((hp.x, hp.y, hp.z)) + rt * 0.1, 50, 0.15, _mat("road salt", "#FFFFFF", rough=0.6), speed=1.6, size=(0.006, 0.013), seed=7, spread=0.6, up=0.5, ground_z=0.02, life=None)
+    bk, bm = held(s, "bucket", [(0.0, hold), (0.04, hold), (0.14, tip), (0.22, tip), (0.42, hold), (1.0, hold)], height=0.32, name="salt bucket", at=(0, 0, -0.3 * D.U))
+    s.shake(tb, amp=0.05, dur=0.6); s.shake(0.94, amp=0.025, dur=0.3)
+    caused(s, lo, bk, bm, st, *rot)
+    s.act([(0.04, "look", la, 0.8), (0.05, "face", "pleased"), (ts + 0.02, "face", "surprised", 1.0), (tb + 0.01, "face", "alarmed", 1.0), (tb + 0.1, "look", arc(1.9, 0.4), 0.4), (0.9, "look", roof, 0.4), (0.96, "face", "worried")])
+    nm = ["street", "pavement", "snow", "soil", "road bed", "vault", "power cable", "copper", "green crust", "manhole shaft", "salt water", "iron lid", "lid", "salt bucket", "brownstone", "parked car", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("the street is cut open toward the lens to show a brick vault under the road with two fat old power cables; salt water drips from the iron manhole lid onto a cable, the cable's cover rots to bare copper and sparks, the vault glows orange, and the iron lid blasts up out of the street on a column of fire past Data, who stands beside it holding his salt bucket, and it lands on the roof of a parked car",
-              [lo, bare], 0.04, 0.95, moves=[lo])
-    s.crane(tb - 0.02, 0.92, 0.55)
+    s.happens("the street is cut open toward the lens to show a brick vault under the road: Data tips salt onto an iron manhole lid and a stream of salt water runs down onto a fat old power cable; the cable rots open into frayed copper strands with a green crust and arcs blue-white, the vault fills with orange light, and the iron lid is thrown up out of the street on a column of fire, turns in the air and comes down on the roof of a parked car",
+              [lo, st], 0.04, 0.95, moves=[lo, bk])
+    s.push(0.0, 0.45, to=Vector((hit.x, hit.y, CZ)), k=0.1)
     return s.done()
 
 
 # ============================================================ 5: the lid with vents
 def shot5():
-    """FEELING: curiosity. TECHNIQUE: MEDIUM (about 0.3), a slow push. Blocking: Data at frame RIGHT on the street,
-    the open manhole at his left hand, brownstones lit behind. Performance: he lowers a new lid full of vent slots into
-    the hole; a thin plume of smoke rises through it instead of a blast; he looks at it, then takes one step away."""
+    """FEELING: uneasy calm. TECHNIQUE: CLOSE (about 0.42), a slow push to the lid. Blocking: Data at frame RIGHT on
+    the street, an open manhole glowing at his left hand, brownstones lit behind. Performance: he lowers a new lid
+    with long vent slots into the hole; thin smoke breathes out through the glowing slots and nothing blows."""
     s = D.Shot(globals(), "vented_lid_crosswalk")
-    s.sky("dusk", sun_az=-140, strength=0.8)
-    s.hero(u=0.68, height=0.3, face_v=0.56, yaw=-32)
+    s.sky("blue_hour", sun_az=-140, strength=1.0)
+    s.hero(u=0.66, height=0.42, face_v=0.62, yaw=-32)
     rt, fh, yc = basis(s)
     s.act([(0.02, "step", (-0.06, -0.14), 0.9)])
-    t0 = 0.22; t1 = 0.42; hi = (0.35, 0.6, 0.15); lowp = (0.4, 0.8, -0.3)
+    t0 = 0.2; t1 = 0.4; hi = (0.35, 0.6, -0.15); lowp = (0.4, 0.8, -0.3)
     hl = s.hand_point("L", lowp, t1)
     street(s, rt, fh, yc, lit=(0, 1, 2, 3), car=(-3.6, 3.4, 4), seed=5)
     away = Vector((hl.x, hl.y, 0.0)).normalized() * 0.16
     la = Vector((hl.x, hl.y, 0.0)) + away
-    K.cyl("open manhole", (la.x, la.y, 0.003), 0.3, 0.006, _mat("shaft dark", "#0C0C0C", rough=0.95), v=40)
+    snow_lumps(s, la, 18, 0.5, 1.1, 25)
+    K.cyl("open manhole", (la.x, la.y, 0.003), 0.3, 0.006, _mat("shaft glow", "#C8500F", rough=0.9, emit=0.5), v=40)
     K.cyl("open manhole frame", (la.x, la.y, 0.002), 0.36, 0.004, _mat("lid frame iron", IRON, rough=0.6, metal=0.7), v=40)
     seat, R = lid(s, (la.x, la.y, 0.008), kind="vent_lid", name="vented lid", height=0.035, frame=False)
     s.appear(seat, 0.0, show=False); s.appear(seat, t1)
+    bpy.context.view_layer.update(); ztop = 0.008 + seat.dimensions.z + 0.001
+    slotm = _mat("vent slot glow", "#FF8A2A", rough=0.6, emit=5.0)
+    for k in range(6):                                                 # the vents: long slots the fire under shows through
+        a = k * math.pi / 3
+        b = K.box(f"vent slot {k}", (la.x + math.cos(a) * R * 0.55, la.y + math.sin(a) * R * 0.55, ztop), (R * 0.6, R * 0.14, 0.003), slotm, bev=0.0)
+        b.rotation_euler.z = a
+        s.appear(b, 0.0, show=False); s.appear(b, t1)
     e = _E("vented lid in hand")
     hm = s.real("vent_lid", at=(0, 0, -0.035 * D.U), yaw=0, height=0.035, name="vented lid carried"); hm.parent = e
     s.handle(e, rel([(0.0, hi), (t0, hi), (t1, lowp), (t1 + 0.04, lowp), (t1 + 0.24, (0.3, 0.3, 0.0)), (1.0, (0.3, 0.3, 0.0))], n=40), side="L", back=None, both=False, under=0.0, lead=0.9)
     s.appear(e, t1, show=False); s.appear(hm, t1, show=False)
-    FX.steam(base=(la.x, la.y, 0.03), w=0.1, h=1.4, dens=4.0, col=(0.55, 0.55, 0.57), seed=8.0, name="vent plume",
-             keys=[(0.0, 0.0), (s.T(t1 + 0.26), 0.0), (s.T(t1 + 0.4), 1.0), (s.T(1.0), 0.9)])
-    s.glow((la.x, la.y, 0.15), power=14.0, col=HOTC, keys=[(0.0, 1.0), (t1, 1.0), (t1 + 0.1, 0.35), (1.0, 0.3)], r=0.2, name="hole glow")
+    FX.steam(base=(la.x, la.y, 0.03), w=0.1, h=1.4, dens=5.0, col=(0.6, 0.6, 0.62), seed=8.0, name="vent plume",
+             keys=[(0.0, 0.0), (s.T(t1 + 0.2), 0.0), (s.T(t1 + 0.34), 1.0), (s.T(1.0), 0.9)])
+    s.glow((la.x, la.y, 0.15), power=40.0, col=HOTC, keys=[(0.0, 1.0), (t1, 1.0), (t1 + 0.1, 0.5), (1.0, 0.45)], r=0.2, name="hole glow")
     caused(s, seat, e, hm)
     s.act([(0.04, "look", la, 0.8), (0.05, "face", "determined"), (t1 + 0.16, "face", "pleased", 1.0), (0.8, "face", "worried", 1.0), (0.9, "look", "lens", 1.0)])
-    nm = ["street", "pavement", "snow", "open manhole", "vented lid", "lid", "brownstone", "parked car", "debris"]
+    nm = ["street", "pavement", "snow", "open manhole", "vented lid", "vent slot", "lid", "brownstone", "parked car", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a snowy street of lit brownstone houses Data lowers a new iron lid full of vent slots into an open manhole that glows orange; a thin grey plume of smoke rises gently through the slots instead of a blast; he looks at it, then takes a careful step away from it",
+    s.happens("just after sunset on a snowy street of lit brownstone houses Data lowers a new iron lid with long vent slots into an open manhole that glows orange; the slots glow, and thin grey smoke breathes gently out through them instead of a blast; he looks at it, then at us",
               [seat, e], 0.05, 0.92, moves=[e])
-    s.push(0.0, 1.0, to=Vector((la.x, la.y, 0.4)), k=0.08)
+    s.push(0.0, 1.0, to=Vector((la.x, la.y, 0.2)), k=0.1)
     return s.done()
 
 
