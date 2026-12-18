@@ -28180,6 +28180,34 @@
         "end": 11.97
       },
       "director_cut": true
+    },
+    "rejected-spikysnappynostrilpmstwin-sxgr4w7yzz8ouiu0": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/SpikySnappyNostrilPMSTwin-SXgr4w7YzZ8ouIU0",
+      "streamer": "caseoh_",
+      "title": "\ud83c\udf84\ud83c\udf81Caseohs New Hit \u201cThis CHRISmas\u201d Song \ud83d\udd25\ud83d\udd25HOLY BANGER Mariah better watch out \u203c\ufe0f\ud83c\udfa4",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (Singing over routine gameplay, nothing v)",
+      "ts": "2026-12-18T19:36:13.301560+00:00"
+    },
+    "rejected-brightenjoyableburritobcwarrior-dnpmp7xhlwnipxru": {
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/BrightEnjoyableBurritoBCWarrior-dNpMp7XhLwNIpXRU",
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed GTA Ending Reaction",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin 16:9 strip, about 30% of the 9:16 canvas, when it should fill roughly three quarters. The re; vision: IShowSpeed's facecam is a tiny inset in the corner and hard to read on a phone. The reaction is the point of the clip.; vision: Most of the footage is distant GTA",
+      "ts": "2026-12-18T19:40:30.343772+00:00"
+    },
+    "clip-20261218-3": {
+      "pending": true,
+      "source_url": "",
+      "story_key": "story-3614822bd4a706c3",
+      "streamer": "stableronaldo",
+      "title": "Stableronaldo opens the wrong door in GTA 6",
+      "kind": "story",
+      "ts": "2026-12-18T20:13:10.000191+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
