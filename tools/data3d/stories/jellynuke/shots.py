@@ -116,7 +116,7 @@ def jelly(s, p, k, h=2.0, yaw=0.0, squash=1.0):
     return o
 
 
-def carpet(s, rt, fh, n, r0, r1, f0, f1, wz, seed, h=(1.6, 2.3), dip=0.86, k0=0):
+def carpet(s, rt, fh, n, r0, r1, f0, f1, wz, seed, h=(1.6, 2.3), dip=0.6, k0=0):
     """jellyfish at the surface: the bell rides just out of the water, the tentacles hang under it"""
     rnd = random.Random(seed); out = []
     for k in range(n):
@@ -240,7 +240,7 @@ def shot1():
         z = o.location.z; f1 = f + V
         s.move(o, [(0.0, W(rt, fh, r, f, z), None), (1.0, W(rt, fh, r, min(f1, HW + 0.2), z), None)], by="water", ease=False)
         if f1 > HW - 0.25: s.appear(o, max(0.02, (HW - 0.25 - f) / V), show=False)
-    low = (0.3, 0.45, -0.12); high = (0.36, 0.5, 0.06)
+    low = (0.3, 0.45, -0.14); high = (0.36, 0.5, -0.02)
     bk, bm = held(s, "bucket", [(0.0, low), (0.16, low), (0.34, high), (0.62, high), (0.8, (0.3, 0.45, -0.04)), (1.0, (0.3, 0.45, -0.04))], height=0.32, name="jellyfish bucket", at=(0, 0, -0.3 * D.U))
     jb = jelly(s, (0, 0, -0.09), 900, h=0.95, squash=0.3); jb.parent = bk; jb.location = (0, 0, -0.09)
     s.real("seagull", at=tuple(W(rt, fh, C1 + 0.25, 2.2, 0.0)), yaw=math.degrees(yc) + 120, name="seagull")
@@ -434,12 +434,12 @@ def shot4():
     for o, a0 in ribs:
         s.move(o, [(t, on_drum(0.0, a0 + ang(t), R + 0.02), (a0 + ang(t), 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
     rnd = random.Random(9); js = []
-    for k in range(260):
-        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.55, 1.55); hh = rnd.uniform(3.2, 4.4); sq = 0.2
+    for k in range(200):
+        a0 = rnd.uniform(0, 360); x = rnd.uniform(-1.55, 1.55); hh = rnd.uniform(2.4, 3.2); sq = 0.5
         o = jelly(s, tuple(C), k, h=hh, yaw=0.0, squash=sq)
         rr = R - hh * D.U * sq * 0.84
         s.move(o, [(t, on_drum(x, a0 + ang(t), rr), (a0 + ang(t) - 90.0, 0, math.degrees(yc))) for t in TS], by="machine", ease=False)
-        ta = 0.03 + 0.52 * k / 260
+        ta = 0.03 + 0.52 * k / 200
         _keyscale(s, o, [(0.0, (0.02, 0.02, 0.02)), (ta, (0.02, 0.02, 0.02)), (ta + 0.07, (1, 1, sq)), (1.0, (1, 1, sq))])
         js.append(o)
     rot = drum
@@ -500,7 +500,7 @@ def shot5():
     slab("control room wall", rt, fh, yc, -6, 6, BACK, BACK + 0.2, 0.0, 3.0, wm)
     slab("control room roof", rt, fh, yc, -6, 6, -6, BACK + 0.2, 2.6, 2.7, wm)
     pan = steel("console steel", tint="#5C666C")
-    slab("lamp panel", rt, fh, yc, -1.2, 0.05, BACK - 0.06, BACK, 1.2, 1.66, pan)
+    slab("lamp panel", rt, fh, yc, -1.05, 0.2, BACK - 0.06, BACK, 1.2, 1.66, pan)
     slab("console desk", rt, fh, yc, -1.6, -0.62, BACK - 0.5, BACK, 0.0, 0.42, pan, bev=0.01)
     rnd = random.Random(2)
     for k in range(18):
@@ -514,7 +514,7 @@ def shot5():
     on = _mat("reactor lamp on", "#3CFF7A", rough=0.3, emit=7.0); off = _mat("reactor lamp tripped", "#FF2A1A", rough=0.3, emit=7.0)
     lamps = []; tk = (0.42, 0.56, 0.7)
     for k in range(6):
-        c = W(rt, fh, -1.02 + k * 0.17, BACK - 0.075, 1.43)
+        c = W(rt, fh, -0.86 + k * 0.17, BACK - 0.075, 1.43)
         K.cyl(f"reactor lamp {k} bezel", tuple(c + fh * 0.01), 0.08, 0.03, steel("lamp bezel steel", tint="#2E3438"), rot=(RAD(90), 0, yc), v=40)
         g = K.cyl(f"reactor lamp {k}", tuple(c), 0.064, 0.03, on, rot=(RAD(90), 0, yc), v=40)
         lamps.append(g)
