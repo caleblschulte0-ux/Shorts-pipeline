@@ -28289,6 +28289,25 @@
       "rejected_by": "content gate",
       "rejected_why": "0.10 < 0.35 (Static game screen, nothing happens)",
       "ts": "2026-12-18T20:57:41.526797+00:00"
+    },
+    "rejected-ignoranthelpfulharessssss-nmtgyno5jei7e6as": {
+      "source_url": "https://www.twitch.tv/avoidingthepuddle/clip/IgnorantHelpfulHareSSSsss-nMTgyno5jEI7e6AS",
+      "streamer": "avoidingthepuddle",
+      "title": "aww man",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.15 < 0.35 (Retro game footage, no visible human dra)",
+      "ts": "2026-12-18T22:49:40.233027+00:00"
+    },
+    "clip-20261218-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/kaicenat/clip/TangentialEndearingKoupreyKreygasm--HBBonV0vH9DZ7cA",
+      "story_key": null,
+      "streamer": "kaicenat",
+      "title": "Kai Cenat Explains Twitch Chat To Letitia Wright, Wyatt Russell And Kathryn Newton",
+      "kind": "twitch_clip",
+      "ts": "2026-12-18T22:54:26.348007+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
