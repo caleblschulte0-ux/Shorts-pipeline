@@ -266,10 +266,10 @@ def shot2():
     lifts it out full of orange water and sets it on the rock beside the clear one, over the tag 2018."""
     s = D.Shot(globals(), "clear_creek_cutbank_jar")
     s.sky("afternoon", sun_az=-40, strength=1.0)
-    s.hero(u=0.3, height=0.42, face_v=0.6, yaw=34)
+    s.hero(u=0.22, height=0.42, face_v=0.6, yaw=34)
     rt, fh, yc = basis(s)
     s.act([(0.03, "step", (0.06, -0.14), 0.9)])
-    lo = (0.25, 1.0, -0.7); up = (0.5, 0.9, 0.35); over = (0.72, 0.9, 0.3)
+    lo = (0.25, 1.0, -0.7); up = (0.5, 0.9, 0.35); over = (0.85, 1.0, 0.3)
     tw = 0.26; t0 = 0.34; t1 = 0.44; t2 = 0.56; t3 = 0.68
     hl = s.hand_point("R", lo, t0); ho = s.hand_point("R", over, t3)
     edge = hl.x * rt.x + hl.y * rt.y - 0.12
@@ -288,21 +288,21 @@ def shot2():
     s.appear(fill, 0.0, show=False); s.appear(fill, t1 - 0.03)
     stain(s, jm, [(0.0, 0.0), (t0 + 0.02, 0.0), (t0 + 0.08, 1.0), (1.0, 1.0)], emit=0.5)
     top = ho.z - WL - JH - 0.004
-    rc = Vector((ho.x, ho.y, 0)) - rt * 0.17
+    rc = Vector((ho.x, ho.y, 0)) + rt * 0.08
     rk = FX.ph_mat("rock_face", scale=0.5, tint="#8A8C8E", name="sample rock", bump=1.6)
-    rock = K.box("sample rock", (rc.x, rc.y, (top - 0.5) / 2), (0.78, 0.36, top + 0.5), rk, bev=0.04); rock.rotation_euler.z = yc
+    rock = K.box("sample rock", (rc.x, rc.y, (top - 0.5) / 2), (0.38, 0.30, top + 0.5), rk, bev=0.04); rock.rotation_euler.z = yc
     old, om, of_, _ = water_jar(s, "clear jar", "#7FD4EE", emit=0.35)
-    old.location = (ho.x - rt.x * 0.36, ho.y - rt.y * 0.36, top + JH)
+    old.location = (ho.x + rt.x * 0.16, ho.y + rt.y * 0.16, top + JH)
     seat, sm, sf, _ = water_jar(s, "rust jar", RUST, emit=0.7)
     seat.location = (ho.x, ho.y, top + JH)
     stain(s, sm, [(0.0, 1.0), (1.0, 1.0)], emit=0.5)
     s.appear(seat, 0.0, show=False); s.appear(seat, t3); s.appear(jar, t3, show=False)
     white = _mat("tag white", "#F5F5F0", rough=0.6); ink = _mat("tag ink", "#111111", rough=0.6)
-    for body, dx in (("2017", -0.36), ("2018", 0.0)):
-        q = Vector((ho.x, ho.y, 0)) + rt * dx - fh * 0.184
-        tg = K.box(f"tag {body}", (q.x, q.y, top - 0.075), (0.26, 0.006, 0.12), white, bev=0.002); tg.rotation_euler.z = yc
-        K.text(f"tag {body} text", body, (q.x - fh.x * 0.005, q.y - fh.y * 0.005, top - 0.075), 0.085, (RAD(90), 0, yc), ink, extrude=0.002)
-    print("JAR rock top", round(top, 2), "dip", round(hl.z - WL - JH, 2))
+    for body, dx in (("2017", 0.16), ("2018", 0.0)):
+        q = Vector((ho.x, ho.y, 0)) + rt * dx - fh * 0.154
+        tg = K.box(f"tag {body}", (q.x, q.y, top - 0.075), (0.145, 0.006, 0.09), white, bev=0.002); tg.rotation_euler.z = yc
+        K.text(f"tag {body} text", body, (q.x - fh.x * 0.005, q.y - fh.y * 0.005, top - 0.075), 0.05, (RAD(90), 0, yc), ink, extrude=0.002)
+    print("JAR rock top", round(top, 2), "dip", round(hl.z - WL - JH, 2), "ho r,f", round(ho.x*rt.x+ho.y*rt.y,2), round(ho.x*fh.x+ho.y*fh.y,2), "hl r,f", round(hl.x*rt.x+hl.y*rt.y,2), round(hl.x*fh.x+hl.y*fh.y,2))
     s.handle(jar, rel([(0.0, (0.5, 0.8, 0.0)), (t0 - 0.08, (0.5, 0.8, 0.0)), (t0, lo), (t1, lo), (t2, up), (t3, over), (t3 + 0.1, (0.5, 0.8, 0.0)), (1.0, (0.5, 0.8, 0.0))], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     splash(s, (hl.x, hl.y, -0.02), t0 + 0.02, n=14, seed=5, col="#F2A15A", name="rust splash")
     caused(s, jar, jm, fill, seat, sm, sf)
@@ -311,7 +311,7 @@ def shot2():
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a cut bank a clear blue river turns bright rust orange from the far bank to Data's feet; he lowers an empty glass jar on a wire into it, lifts it out full of orange water and sets it on a flat rock beside a jar of clear water, over tags that read 2017 and 2018",
               [jar, seat], 0.06, 0.9, moves=[jar])
-    s.push(0.3, 1.0, to=Vector((ho.x, ho.y, top + 0.2)) - rt * 0.18, k=0.08)
+    s.push(0.3, 1.0, to=Vector((ho.x, ho.y, top + 0.2)) - rt * 0.04, k=0.06)
     return s.done()
 
 
@@ -518,7 +518,7 @@ def shot5():
     for k, bz in enumerate((0.5, 0.8, 1.1)):
         K.cyl(f"rack pole {k}", (rc.x, rc.y, bz), 0.022, BW + 0.24, wood, rot=(0, RAD(90), yc), v=10)
     t0 = 0.3; t1 = 0.62
-    rest = (0.6, 0.5, -0.1); sip = (0.75, 0.42, 0.42)
+    rest = (0.6, 0.5, -0.1); sip = (0.95, 0.95, 0.22)
     jar, jm, fill, JH = water_jar(s, "drinking jar", "#7FD4EE", height=0.26, emit=0.35)
     for x in (jm, fill): x.location.z += JH * 0.5
     s.handle(jar, rel([(0.0, rest), (t0 - 0.14, rest), (t0, sip), (t1, sip), (t1 + 0.14, rest), (1.0, rest)], n=40), side="L", back=None, both=False, under=0.0, lead=0.9)
