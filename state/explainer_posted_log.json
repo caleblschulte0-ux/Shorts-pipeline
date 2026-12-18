@@ -6165,12 +6165,13 @@
       }
     },
     "alaska-rivers-turning-orange-3d": {
-      "claimed_at": "2026-12-18T14:03:01.978813+00:00",
+      "url": "https://youtube.com/shorts/tZ3jNO6T9uQ",
       "title": "Why Alaska's Rivers Are Turning Orange",
+      "at": "2026-12-18T14:03:13.837483+00:00",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
-      "style_arm": "3d"
+      "state": "posted",
+      "style_arm": "3d",
+      "duration_s": 29.3
     }
   },
   "uploads": [
@@ -8053,10 +8054,11 @@
       "claimed_at": "2026-12-18T14:03:01.978813+00:00",
       "title": "Why Alaska's Rivers Are Turning Orange",
       "publish_at": null,
-      "url": null,
-      "state": "uploading",
+      "url": "https://youtube.com/shorts/tZ3jNO6T9uQ",
+      "state": "posted",
       "style_arm": "3d",
-      "slug": "alaska-rivers-turning-orange-3d"
+      "slug": "alaska-rivers-turning-orange-3d",
+      "at": "2026-12-18T14:03:13.837483+00:00"
     }
   ]
 }
