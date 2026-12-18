@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r16",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-18T12:22:00Z",
+  "title": "Health Progress Coexists With Congo, Dem. Rep.'s Malaria Burden",
+  "hook": "Congo, Dem. Rep. leads malaria reports despite wider health gains.",
+  "closing": "Broad health progress can coexist with a concentrated disease burden.",
+  "question": "Which health gap needs priority?",
+  "segments": [
+    {
+      "topic": "Health Malaria",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. Its burden leads every country listed."
+    },
+    {
+      "topic": "Health Treatment",
+      "say": "Tuberculosis treatment success reached 88 percent. Wider health systems improved even while malaria remained concentrated."
+    },
+    {
+      "topic": "Health Longevity",
+      "say": "Life expectancy reached 73.5 years. Longer lives do not mean every infectious threat is solved."
+    }
+  ]
+}
