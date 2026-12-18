@@ -1,0 +1,80 @@
+{
+ "retell": "New York's manholes keep blowing up because the road salt we spread every snowstorm drains down onto old power cables, eats them until they spark, and the gas that builds up launches 300-pound lids into the air.",
+ "twist": "The cause isn't some failing machine. It's road salt, the stuff the city spreads on purpose to keep people safe.",
+ "payoff": "Yes. The title asks why the streets explode, and line 1 promises a culprit we spread on purpose. Line 4 names it as road salt and shows the whole chain from salty meltwater to corroded wires to a spark, gas and a flying lid. Line 5's vents-versus-salt turn ends the story before the question.",
+ "chain": "Line 1 is the hook. Line 2 is a real night of it. Line 3 sets up the cables and the meltwater draining onto them. Line 4 gives the cause and follows from line 3. Line 5 turns against it: the vents treat the symptom, but the salt comes back. Line 2 is an example rather than a cause, but it grounds the hook in a real event, so it isn't just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A snowy New York street at night where a manhole lid blasts upward on a column of fire and smoke, while a salt truck sprays white crystals across the road behind it.",
+  "Brooklyn firefighters in a snowy street running from one smoking manhole to the next, with three or four burning manholes in a row down the block.",
+  "A cutaway through a snowy street: salty slush melts, runs through the holes in the manhole lid and drips onto a bundle of old, cracked black power cables below.",
+  "Close cutaway of the salty water on the cables: the insulation crumbles, a bright spark jumps, smoke fills the vault, and the heavy iron lid (as wide as a person standing beside it) flies up into the air.",
+  "A worker fits a new lid with vent slots that let wisps of gas leak out harmlessly, while a salt truck rolls past spraying the road again."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Brooklyn firefighters, the power company, and New Yorkers who spread road salt",
+  "what": "Manholes catching fire and exploding because salty meltwater corrodes underground power cables",
+  "when": "After a snowstorm last December, and every winter",
+  "where": "New York City streets, especially Brooklyn",
+  "why": "Road salt in the meltwater eats the cables until they spark, gas builds up, and the blast throws a 300-pound lid"
+ },
+ "learned": "Road salt washed into manholes corrodes the underground power cables until they spark, and the gas that builds up can throw a 300-pound manhole lid into the air.",
+ "loop": "What is the thing we spread on purpose that sets the streets off?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 4 packs the whole causal chain into one breath (eats, spark, gas, lid), which makes the visual change fast inside a roughly 6-second window.",
+  "Line 2 is an example rather than a cause, though it does give the hook a real event.",
+  "'The power company' is never named (it is presumably Con Edison), so the claim is a little vague."
+ ],
+ "scores": [
+  80,
+  80,
+  80
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What is the thing 'we spread on purpose' that is making the streets explode?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What is the thing we spread on purpose that sets the streets off?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What is the thing we spread on purpose that sets the streets off?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "ca33843004663d86"
+}
