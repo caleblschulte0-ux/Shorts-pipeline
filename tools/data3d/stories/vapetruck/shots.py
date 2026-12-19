@@ -231,14 +231,14 @@ def hinge(root, part, pivot, name="hinge"):
     return piv
 
 
-def char(root, k=0.9):
+def char(root, k=0.9, patchy=False):
     """burn a real model down to a shell: every part wears scanned coarse rust, darkened to soot"""
-    m = FX.ph_mat("rust_coarse_01", scale=1.2, name="burnt shell", tint="#4A3328", bump=1.5) if FX.have("rust_coarse_01") else _mat("burnt shell", "#2A1E18", rough=0.95)
+    m = FX.ph_mat("rust_coarse_01", scale=1.2, name="burnt shell", tint="#B0683C" if patchy else "#4A3328", bump=1.5) if FX.have("rust_coarse_01") else _mat("burnt shell", "#2A1E18", rough=0.95)
     tyre = _mat("burnt tyre", "#0C0B0A", rough=0.98)
     for c in root.children_recursive:
         if c.type != 'MESH': continue
         low = c.name.lower()
-        for sl in c.material_slots:
+        for i, sl in enumerate(c.material_slots):
             sl.link = 'OBJECT'; sl.material = tyre if ("wheel" in low or "tire" in low or "tyre" in low) else m
 
 
@@ -287,11 +287,16 @@ def shot1():
     FX.embers(origin=tuple(hop), n=40, speed=3.5, cone=0.7, size=(0.008, 0.02), t0=s.T(0.0), t1=s.T(1.0), period=0.8, seed=3, ground_z=0.0, wind=(0.3, -0.4), splats=0, name="hopper embers")
     s.enter((-0.3, 0.75), t1=0.3)
     look = Vector((p1.x, p1.y, 1.6))
-    s.act([(0.04, "look", look, 1.2), (0.05, "face", "alarmed", 1.2), (0.6, "face", "worried", 1.0)])
-    nm = ["street", "pavement", "lawn", "house", "street tree", "garbage truck", "hopper fire", "hopper embers", "debris"]
+    show_ = (0.55, 0.36, -0.2)
+    vp, vm = held(s, "vape_mod", [(0.0, (0.3, 0.3, -0.3)), (0.42, (0.3, 0.3, -0.3)), (0.56, show_), (1.0, show_)], height=0.3, name="vape pen", lead=0.9)
+    vm.location.z += 0.06
+    for o in [vm] + list(vm.children_recursive): s.appear(o, 0.0, show=False); s.appear(o, 0.42)
+    caused(s, vp, vm)
+    s.act([(0.04, "look", look, 1.2), (0.05, "face", "alarmed", 1.2), (0.6, "look", s.hand_point("R", show_, 0.62), 1.0), (0.62, "face", "worried", 1.0)])
+    nm = ["vape pen", "street", "pavement", "lawn", "house", "street tree", "garbage truck", "hopper fire", "hopper embers", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
-    s.happens("on a suburban street of houses on collection morning, a blue garbage truck rolls down the road toward us and a jet of white-orange fire and black smoke pours up out of its hopper; Data walks up the pavement toward it and stops dead, staring",
-              [tr], 0.1, 0.95, moves=[tr])
+    s.happens("on a suburban street of houses on collection morning, a blue garbage truck rolls down the road toward us and a jet of white-orange fire and black smoke pours up out of its hopper; Data walks up the pavement, stops dead, then lifts a white box vape out of his coat pocket and looks from it to the fire",
+              [tr, vp], 0.1, 0.95, moves=[tr, vp])
     s.push(0.0, 1.0, to=look, k=0.05)
     return s.done()
 
@@ -302,7 +307,7 @@ def shot2():
     tail toward the lens at centre right, Data at frame left by a control post. Performance: he slams the red button;
     the tailgate swings up and the whole burning load pours onto the asphalt."""
     s = D.Shot(globals(), "parking_lot_dumped_burning_load")
-    s.sky("day", sun_az=-40, strength=1.0)
+    s.sky("day", sun_az=-130, strength=1.0)
     s.hero(u=0.3, height=0.16, face_v=0.4, cam_h=0.55, yaw=80)
     rt, fh, yc = basis(s)
     quad("parking lot", rt, fh, -40, 40, -10, 40, 0.0, asphalt("lot asphalt", tint="#5E6064"))
@@ -351,18 +356,20 @@ def shot2():
     FX.smoke_column(base=(heap.x, heap.y, 0.3), w=1.6, h=5.5, lean=(0.0, 0.0), col=(0.1, 0.1, 0.11), dens=9.0, seed=2.0, name="dumped load smoke",
                     keys=[(0.0, 0.0), (s.T(t0 + 0.14), 0.0), (s.T(t0 + 0.3), 1.0), (s.T(1.0), 1.0)])
     s.glow((heap.x, heap.y, 0.5), power=160.0, col=(1.0, 0.35, 0.08), keys=[(0.0, 0.0), (t0 + 0.2, 0.0), (t0 + 0.34, 1.0), (1.0, 1.0)], r=0.2, name="load glow")
+    FX.fire(base=(heap.x, heap.y, 0.15), w=1.5, h=1.6, smoke=0.0, lean=(0.0, 0.0), seed=2.0, name="dumped load fire", brightness=12.0,
+            keys=[(0.0, 0.0), (s.T(t0 + 0.16), 0.0), (s.T(t0 + 0.32), 1.0), (s.T(1.0), 1.0)])
     hopw = model_point(tr, (4.6, 0.0, 1.8))
     FX.smoke_column(base=tuple(hopw), w=0.7, h=5.0, lean=(0.0, 0.0), col=(0.12, 0.12, 0.13), dens=8.0, seed=5.0, name="truck smoke",
                     keys=[(0.0, 1.0), (s.T(t0 + 0.2), 1.0), (s.T(t0 + 0.45), 0.25), (s.T(1.0), 0.15)])
-    slab("dump control box", rt, fh, yc, Vector((hl.x, hl.y, 0)).dot(rt) - 0.09, Vector((hl.x, hl.y, 0)).dot(rt) + 0.09, Vector((hl.x, hl.y, 0)).dot(fh) + 0.05, Vector((hl.x, hl.y, 0)).dot(fh) + 0.09, hl.z - 0.3, hl.z + 0.02, _mat("control box grey", "#8A8F94", rough=0.5, metal=0.6), bev=0.01)
-    lev = K.cyl("dump lever handle", (hl.x, hl.y, hl.z - 0.05), 0.018, 0.16, _mat("dump lever red", "#D8281C", rough=0.4), rot=(0, RAD(90), yc), v=14)
+    slab("dump control box", rt, fh, yc, Vector((hl.x, hl.y, 0)).dot(rt) - 0.09, Vector((hl.x, hl.y, 0)).dot(rt) + 0.09, Vector((hl.x, hl.y, 0)).dot(fh) + 0.05, Vector((hl.x, hl.y, 0)).dot(fh) + 0.09, hl.z - 0.3, hl.z + 0.02, _mat("control box yellow", "#E8B820", rough=0.5), bev=0.01)
+    lev = K.cyl("dump lever handle", (hl.x, hl.y, hl.z - 0.055), 0.02, 0.19, _mat("dump lever red", "#F0281C", rough=0.4, emit=1.5), rot=(0, RAD(90), yc), v=14)
     p_ = Vector(lev.location); dn = p_ - Vector((0, 0, 0.14))
     s.move(lev, [(0.0, p_, None), (t0, p_, None), (t0 + 0.05, dn, None), (1.0, dn, None)], by="hand")
     e = _E("lever grip"); gd = (LV[0], LV[1], LV[2] - 0.5)
     s.handle(e, rel([(0.22, LV), (t0, LV), (t0 + 0.05, gd), (1.0, gd)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, lev, piv, *load)
     s.act([(0.05, "face", "determined"), (t0 + 0.1, "look", Vector((heap.x, heap.y, 0.5)), 0.6), (t0 + 0.22, "face", "alarmed", 1.2)])
-    nm = ["parking lot", "bay line", "parked car", "lot tree", "house", "garbage truck", "dumped bag", "dumped load smoke", "load glow", "truck smoke", "dump control", "dump lever", "lever grip", "debris"]
+    nm = ["parking lot", "bay line", "parked car", "lot tree", "house", "garbage truck", "dumped bag", "dumped load smoke", "dumped load fire", "load glow", "truck smoke", "dump control", "dump lever", "lever grip", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("in a parking lot Data stands at the side of a smoking blue garbage truck and yanks down the red dump lever on its flank; right beside him the tailgate swings up and the whole load of black bags and paper pours onto the asphalt in a smoking, glowing heap, and he backs away",
               [lev, piv] + load[:3], 0.1, 0.95, moves=[lev, piv] + load[:3])
@@ -381,7 +388,7 @@ def shot3():
     rt, fh, yc = basis(s)
     s.enter((-0.2, 0.7), t1=0.24)
     suburb(s, rt, fh, yc, night=True, seed=2)
-    over = (0.27, 0.56, 0.0); show_ = (0.5, 0.42, -0.3)
+    over = (0.27, 0.56, 0.0); show_ = (0.66, 0.28, -0.34)
     hp = s.hand_point("R", over, 0.42)
     CH = 0.72
     cart = s.real("trash_cart", at=(hp.x, hp.y, 0.0), yaw=math.degrees(yc), height=CH, name="open trash cart")
@@ -396,7 +403,7 @@ def shot3():
     s.glow((lp.x - rt.x * 0.6, lp.y - rt.y * 0.6, 2.4), power=420.0, col=(1.0, 0.86, 0.62), r=0.3, name="lamp light")
     s.glow(tuple(W(rt, fh, 0.2, -1.4, 1.1)), power=120.0, col=(0.75, 0.84, 1.0), r=1.0, name="face fill")
     t0 = 0.6
-    vp, vm = held(s, "vape_mod", [(0.0, show_), (0.4, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.3, name="vape pen", lead=0.9)
+    vp, vm = held(s, "vape_mod", [(0.0, show_), (0.4, show_), (t0 - 0.06, over), (t0, over), (t0 + 0.16, (0.3, 0.3, -0.3)), (1.0, (0.3, 0.3, -0.3))], height=0.3, name="vape pen", lead=0.9)
     vm.location.z += 0.06
     hv = s.hand_point("R", over, t0)
     v2 = s.real("vape_mod", at=(hv.x, hv.y, hv.z - 0.1), yaw=math.degrees(yc) + 80, height=0.3, name="falling vape")
@@ -405,7 +412,7 @@ def shot3():
     s.appear(v2, 0.0, show=False); s.appear(v2, t0)
     for o in [vm] + list(vm.children_recursive): s.appear(o, t0, show=False)
     caused(s, vp, vm, v2)
-    s.act([(0.3, "look", s.hand_point("R", show_, 0.36), 0.6), (0.08, "face", "wry"), (0.44, "face", "pleased", 0.8), (0.5, "look", Vector((hp.x, hp.y, top)), 0.6), (0.9, "look", "lens", 1.0)])
+    s.act([(0.3, "look", s.hand_point("R", show_, 0.36), 0.6), (0.08, "face", "wry"), (0.44, "face", "neutral", 0.8), (0.5, "look", Vector((hp.x, hp.y, top)), 0.6), (0.86, "face", "worried", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "open trash cart", "cart bag", "street lamp", "vape pen", "falling vape", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
     s.happens("at the kerb in the evening under a street lamp, Data holds up a small purple box vape, then drops it into an open trash cart full of black bags",
@@ -434,10 +441,11 @@ def shot4():
     PUSH = 0.5
     B0 = hr + 0.045; R1 = B0 + 1.75; F0, F1, H = hf - 0.42, hf + 0.42, 0.72
     slab("hopper wall right", rt, fh, yc, R1, R1 + 0.06, F0, F1, 0.0, H, sm)
-    slab("hopper wall back", rt, fh, yc, B0 - 0.1, R1 + 0.06, F1, F1 + 0.06, 0.0, H + 0.25, sm)
+    slab("hopper wall back", rt, fh, yc, B0 - 1.6, R1 + 0.06, F1, F1 + 0.06, 0.0, H + 1.5, sm)
+    slab("hopper roof", rt, fh, yc, B0 - 1.6, R1 + 0.06, F1 - 0.5, F1 + 0.06, H + 1.44, H + 1.5, sm)
     slab("hopper floor", rt, fh, yc, B0 + 0.1, R1 + 0.06, F0 - 0.05, F1, 0.0, 0.012, sm)
-    for k in range(6):
-        slab(f"hopper rib {k}", rt, fh, yc, B0 + 0.05 + 0.3 * k, B0 + 0.11 + 0.3 * k, F1 - 0.03, F1, 0.012, H + 0.25, _mat("hopper rib", "#2559A0", rough=0.45, metal=0.3))
+    for k in range(-5, 6):
+        slab(f"hopper rib {k}", rt, fh, yc, B0 + 0.05 + 0.3 * k, B0 + 0.11 + 0.3 * k, F1 - 0.03, F1, 0.012, H + 1.44, _mat("hopper rib", "#2559A0", rough=0.45, metal=0.3))
     for k, (r, f, h) in enumerate(((-3.0, 7.0, 8.0), (0.2, 8.5, 9.0), (3.6, 7.5, 8.5), (7.0, 7.0, 8.0))):
         s.real("oak" if k % 2 else "spruce", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"yard tree {k}")
     t0 = 0.34; t1 = 0.6; tb = 0.8
@@ -455,14 +463,14 @@ def shot4():
         sb = tuple(b.scale); _keyscale(s, b, [(0.0, sb), (t0 + 0.04, sb), (t1, (sb[0] * 0.74, sb[1] * 0.74, sb[2] * 1.12)), (1.0, (sb[0] * 0.74, sb[1] * 0.74, sb[2] * 1.12))])
         bags.append(b)
     v0 = W(rt, fh, B0 + 1.2, F0 + 0.0, 0.02); vp_ = W(rt, fh, R1 - 0.3, F0 + 0.0, 0.02)
-    vape = s.real("battery_cell", at=tuple(v0), yaw=math.degrees(yc), height=0.42, name="squeezed vape battery")
+    vape = s.real("battery_cell", at=tuple(v0), yaw=math.degrees(yc), height=0.6, name="squeezed vape battery")
     m0 = v0 - rt * 0.24; m1 = vp_ - rt * 0.24
     mod = s.real("vape_mod", at=tuple(m0), yaw=math.degrees(yc) + 20, height=0.5, name="squeezed vape body")
     s.move(mod, [(0.0, m0, None), (t0 + 0.04, m0, None), (t1, m1, None), (1.0, m1, None)], by="hand")
     s.move(vape, [(0.0, v0, None), (t0 + 0.04, v0, None), (t1, vp_, None), (1.0, vp_, None)], by="hand")
     sc = tuple(vape.scale)
     _keyscale(s, vape, [(0.0, sc), (t1, sc), (0.75, (sc[0] * 1.9, sc[1] * 1.9, sc[2] * 1.15)), (1.0, (sc[0] * 1.9, sc[1] * 1.9, sc[2] * 1.15))])
-    s.glow((vp_.x - fh.x * 0.1, vp_.y - fh.y * 0.1, vp_.z + 0.02), power=90.0, col=(1.0, 0.25, 0.05), keys=[(0.0, 0.0), (t1, 0.0), (0.73, 1.0), (1.0, 1.4)], r=0.06, name="battery glow")
+    s.glow((vp_.x - fh.x * 0.1, vp_.y - fh.y * 0.1, vp_.z + 0.02), power=500.0, col=(1.0, 0.25, 0.05), keys=[(0.0, 0.0), (t1, 0.0), (0.73, 1.0), (1.0, 1.4)], r=0.1, name="battery glow")
     FX.fire(base=(vp_.x, vp_.y, vp_.z), w=0.6, h=1.7, smoke=3.0, lean=(0.0, 0.0), seed=4.0, name="battery fire jet", brightness=15.0,
             keys=[(0.0, 0.0), (s.T(tb), 0.0), (s.T(tb + 0.05), 1.0), (s.T(1.0), 1.0)])
     FX.embers(origin=(vp_.x, vp_.y, vp_.z + 0.1), n=30, speed=3.0, cone=0.6, size=(0.006, 0.014), t0=s.T(tb), t1=s.T(1.0), period=0.7, seed=5, ground_z=0.0, wind=(0.0, 0.0), splats=0, name="battery sparks")
@@ -490,12 +498,12 @@ def shot5():
     FX.ground("gravel", area=(-30, 30, -12, 40), relief=0.04, seed=6, name="yard gravel")
     tp = []
     for k in range(5):
-        q = W(rt, fh, -1.5 + 1.42 * k, 7.0 + 0.3 * k)
-        t_ = s.real("garbage_truck", at=tuple(q), yaw=math.degrees(yc) - 14, name=f"burnt truck {k}")
-        char(t_); tp.append(q)
+        q = W(rt, fh, -2.6 + 1.3 * k, 6.5 + 1.7 * k)
+        t_ = s.real("garbage_truck", at=tuple(q), yaw=math.degrees(yc) + 62, name=f"burnt truck {k}")
+        char(t_, patchy=True); tp.append(q)
     for k, (r, f, h) in enumerate(((-6.0, 13.0, 9.0), (-2.5, 14.0, 9.5), (1.5, 14.5, 9.0), (5.0, 14.0, 9.5), (9.0, 13.5, 9.0), (13.0, 13.0, 9.0))):
         s.real("oak" if k % 2 else "spruce", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"yard tree {k}")
-    over = (0.5, 0.58, 0.0); show_ = (0.5, 0.42, -0.02)
+    over = (0.5, 0.58, 0.0); show_ = (0.68, 0.4, 0.0)
     hp = s.hand_point("R", over, 0.58)
     DH = hp.z - 0.1
     red = _mat("battery box red", "#D8281C", rough=0.4)
