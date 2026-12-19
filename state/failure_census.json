@@ -2,16 +2,16 @@
  "n_verdicts": 20,
  "classes": {
   "junk_imagery": {
-   "count": 10,
+   "count": 11,
    "stories": {
-    "sports_ja_morant__get_tangled": 3,
     "sports_peyton_manning_d_an_alltime": 3,
+    "sports_ja_morant__get_tangled": 2,
     "sports_matvei_michkov_comment_brad": 1,
-    "sports_israel_adesanya_rs_backstage": 2,
-    "sports_cedric_coward_the_warriors": 1
+    "sports_israel_adesanya_rs_backstage": 3,
+    "sports_cedric_coward_the_warriors": 1,
+    "sports_michael_porter_jr___point_debut": 1
    },
    "timestamps": [
-    "2026-12-18T03:29:11+00:00",
     "2026-12-18T11:49:28+00:00",
     "2026-12-18T12:01:14+00:00",
     "2026-12-18T12:14:50+00:00",
@@ -20,46 +20,49 @@
     "2026-12-18T12:32:56+00:00",
     "2026-12-18T12:35:57+00:00",
     "2026-12-18T12:38:09+00:00",
-    "2026-12-18T12:47:02+00:00"
+    "2026-12-18T12:47:02+00:00",
+    "2026-12-19T02:50:22+00:00",
+    "2026-12-19T02:53:12+00:00"
    ],
    "examples": [
-    "junk_imagery: The two people the line names are never clearly shown. Ja Morant can't be picked out in any frame, Jokic is only a small face at the back of the scrum (mid4, mid5), and payoff@-0.4 is fi",
     "junk_imagery: mid3 (21.98s): the punch-in leaves Peyton at the right edge with his back turned and his face partly cut off. In every frame (hook@0.3, mid1, mid5) the top-right panel shows only his jac",
-    "junk_imagery: hook@0.3: Peyton is cut off by the right and top edges, and the call sheet he is pointing at is cut off too. Only 'ON BALLS)' shows, so the key prop is never readable. The source's 'BRB'"
+    "junk_imagery: hook@0.3: Peyton is cut off by the right and top edges, and the call sheet he is pointing at is cut off too. Only 'ON BALLS)' shows, so the key prop is never readable. The source's 'BRB'",
+    "junk_imagery: mid4 cuts from the ManningCast to a pencil-sketch filtered still of Eli diving, and mid3 shows a bordered 'Eli Manning' photo card over blurred game footage. Both are decoration that sta"
    ],
    "recurred_after_fix": false
   },
   "other": {
    "count": 5,
    "stories": {
-    "sports_ja_morant__get_tangled": 2,
     "sports_peyton_manning_d_an_alltime": 1,
-    "sports_israel_adesanya_rs_backstage": 2
+    "sports_ja_morant__get_tangled": 1,
+    "sports_israel_adesanya_rs_backstage": 3
    },
    "timestamps": [
-    "2026-12-18T03:21:40+00:00",
     "2026-12-18T11:49:28+00:00",
     "2026-12-18T12:23:40+00:00",
     "2026-12-18T12:35:57+00:00",
-    "2026-12-18T12:38:09+00:00"
+    "2026-12-18T12:38:09+00:00",
+    "2026-12-19T02:53:12+00:00"
    ],
    "examples": [
-    "unreadable: From mid1 to payoff@-1.8, our line 'Ja and Jokic have to be separated' sits right on the DEN/POR TV scorebug, so the text runs over the broadcast's logos and score. At payoff@-0.4 it cover",
     "unreadable: hook@0.3 and mid2 (15.49s): our line 'Peyton's secret snap count code' sits on top of the call-sheet graphic's own text rows ('STEER GORD', 'G FAR FLEX'), so it competes with on-screen tex",
-    "unreadable: mid1 through mid5: our line 'Ja Morant and Jokic get separated' is printed on top of the TV scorebug (DEN 115 / POR), covering the score. In mid3 and mid4 the yellow word captions are stac"
+    "unreadable: mid1 through mid5: our line 'Ja Morant and Jokic get separated' is printed on top of the TV scorebug (DEN 115 / POR), covering the score. In mid3 and mid4 the yellow word captions are stac",
+    "unreadable: payoff@-0.4 (t=25.94s): our line 'Adesanya fights back' sits over a burned-in duplicate of the source's own caption, so the letters double and garble ('Adesanya)fights back')."
    ],
    "recurred_after_fix": false
   },
   "empty_void": {
-   "count": 3,
+   "count": 4,
    "stories": {
     "sports_peyton_manning_d_an_alltime": 1,
-    "sports_israel_adesanya_rs_backstage": 2
+    "sports_israel_adesanya_rs_backstage": 3
    },
    "timestamps": [
     "2026-12-18T12:01:14+00:00",
     "2026-12-18T12:35:57+00:00",
-    "2026-12-18T12:38:09+00:00"
+    "2026-12-18T12:38:09+00:00",
+    "2026-12-19T02:53:12+00:00"
    ],
    "examples": [
     "empty_void: mid0-mid5: the broadcast strip fills only about 38% of the frame height. The rest is a blurred copy of the same footage, and inside the strip a quarter of the picture is a static 'BRB' sti",
@@ -102,7 +105,7 @@
    "max": 4
   },
   "craft": {
-   "median": 2,
+   "median": 1,
    "min": 1,
    "max": 2
   },
@@ -123,13 +126,6 @@
   }
  },
  "scores": [
-  70,
-  61,
-  70,
-  70,
-  79,
-  79,
-  79,
   66,
   62,
   70,
@@ -142,6 +138,13 @@
   44,
   66,
   70,
+  87,
+  83,
+  70,
+  66,
+  87,
+  62,
+  57,
   87
  ]
 }
