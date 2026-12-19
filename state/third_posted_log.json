@@ -28571,6 +28571,16 @@
       "rejected_by": "qa",
       "rejected_why": "vision: The sharp picture is a thin horizontal strip, about a quarter of the 9:16 canvas, with large blurred areas above and bel; vision: People in the sharp strip are small and far away. Faces are hard to read on a phone, so the framing looks lost, not crop; vision: The hook caption 'Stable Ronaldo",
       "ts": "2026-12-19T13:57:33.796079+00:00"
+    },
+    "clip-20261219-1": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/SourArtsyRaccoonSSSsss-ePHE69uwpRMy5E_R",
+      "story_key": null,
+      "streamer": "tvgnobrega",
+      "title": "TvgNobrega M\u00e9dico Ia Colocar o Jason Para Mimi",
+      "kind": "twitch_clip",
+      "ts": "2026-12-19T15:57:23.498738+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
