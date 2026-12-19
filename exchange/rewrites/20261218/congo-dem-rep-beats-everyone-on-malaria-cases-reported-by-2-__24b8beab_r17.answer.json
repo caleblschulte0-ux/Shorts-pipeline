@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r17",
+  "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:15:00Z",
+  "title": "Malaria Burden Survives Rising Tuberculosis Success And Life Expectancy",
+  "hook": "Congo, Dem. Rep. leads malaria reports despite broader health gains.",
+  "closing": "Broad health progress can coexist with a concentrated malaria burden.",
+  "question": "Which disease needs more focus?",
+  "segments": [
+    {
+      "topic": "Malaria cases reported",
+      "say": "Congo, Dem. Rep. reported 29.4 million malaria cases. Its burden leads every country listed."
+    },
+    {
+      "topic": "Tuberculosis cases cured",
+      "say": "Tuberculosis treatment success reached 88 percent. Broader health systems improved while malaria remained concentrated."
+    },
+    {
+      "topic": "Life expectancy despite malaria",
+      "say": "Life expectancy reached 73.5 years. Longer lives do not mean every infectious threat is solved."
+    }
+  ]
+}
