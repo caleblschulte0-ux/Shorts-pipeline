@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r32",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:15:00Z",
+  "title": "School Expanded From Preprimary To College While India Packed Secondary",
+  "hook": "The school ladder expanded downward and upward, then jammed in India.",
+  "closing": "A wider school ladder still needs enough strong steps at every level.",
+  "question": "Where is schooling most crowded?",
+  "segments": [
+    {
+      "topic": "Primary school enrollment",
+      "say": "Primary school reached 780.9 million pupils. The ladder built a much wider base."
+    },
+    {
+      "topic": "Secondary pupils India",
+      "say": "India has 133.2 million secondary pupils. The ladder's middle is concentrated in one country."
+    },
+    {
+      "topic": "Tertiary school enrollment",
+      "say": "Tertiary enrollment reached 43.6 percent. School expansion now climbs much farther beyond secondary education."
+    },
+    {
+      "topic": "Youth literacy rate",
+      "say": "Youth literacy reached 93.1 percent. More years in school now translate into near-universal reading."
+    },
+    {
+      "topic": "Preprimary school enrollment",
+      "say": "Preprimary enrollment reached 60.9 percent. The ladder expanded downward before first grade too."
+    }
+  ]
+}
