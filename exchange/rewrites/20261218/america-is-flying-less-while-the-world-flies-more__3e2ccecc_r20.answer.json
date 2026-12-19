@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r20",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:15:00Z",
+  "title": "Airline Flights Rise Worldwide While America Slips",
+  "hook": "The world's flights climbed while America's biggest market pulled back.",
+  "closing": "A leading airline market can shrink even while worldwide flying expands.",
+  "question": "Why did American flights slip?",
+  "segments": [
+    {
+      "topic": "Airline flights worldwide",
+      "say": "Worldwide airline departures reached 34,764,894. The global flight network kept expanding."
+    },
+    {
+      "topic": "Airline flights America",
+      "say": "The United States still leads with 9,267,193 departures. Its scale makes the next turn globally important."
+    },
+    {
+      "topic": "America airline flights",
+      "say": "American departures slipped to 9,267,193. The world's biggest market pulled back from its earlier peak."
+    }
+  ]
+}
