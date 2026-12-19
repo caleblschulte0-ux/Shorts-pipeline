@@ -99,14 +99,14 @@
   "cut_hopper_blade_battery_burst",
   "truck_yard_five_burnt_hulks"
  ],
- "sets_why": "a suburban street where a blue garbage truck rolls past Data with a jet of fire shooting out of its hopper, a parking lot where the red button he slams swings the tailgate up and the whole burning load pours onto the asphalt, a kerbside trash cart the night before where he drops a purple vape pen in among the bags and shuts the lid, a hopper cut open to the lens where the lever he pulls drives the steel blade into the bags until the vape swells and bursts into flame, and a hauler's yard with five burnt black truck hulks in a row where he drops the next vape into an orange battery drum and a rat pops out of a dumpster",
+ "sets_why": "a suburban street where a blue garbage truck rolls up with fire pouring out of its hopper while Data lifts a vape pen out of his pocket, a parking lot where the red button he slams swings the tailgate up and the whole burning load pours onto the asphalt, a kerbside trash cart the evening before where he drops a purple vape pen onto the bag, a blue hopper cut open to the lens where the wheel he spins drives the yellow blade into the bags until the vape swells and bursts into flame, and a hauler's yard with five burnt, smoking trucks in a row where he drops the next vape into a red box marked BATTERIES ONLY",
  "world": {
-  "logline": "Data follows one dead vape pen into a garbage truck and out again as a fire: a truck in flames passes him, in a parking lot he hits the eject button and the burning load pours out, we see the vape he dropped in the cart the night before, the blade squeezes it until it bursts, and in a yard of five burnt trucks he puts the next one in a battery drum",
+  "logline": "Data follows one dead vape pen into a garbage truck and out again as a fire: a truck in flames rolls up as he lifts a vape from his pocket, in a parking lot he hits the eject button and the burning load pours out, we see the vape he dropped in the cart the evening before, the blade squeezes it until it bursts, and in a yard of five burnt trucks he puts the next one in a battery box",
   "place": "a suburb of Boise, Idaho: a street of houses, a parking lot, the hauler's yard",
   "hero": "Data as the neighbour whose trash it was",
   "goal": "find out why the garbage truck caught fire",
-  "time": "one winter collection morning, the night before it, then days later",
-  "weather": "cold, clear and dry",
+  "time": "one collection morning, the evening before it, then days later",
+  "weather": "clear and dry",
   "path": [
    "suburb_kerb_truck_fire_jet",
    "parking_lot_dumped_burning_load",
@@ -150,10 +150,10 @@
   ]
  ],
  "storyboard": [
-  "A suburban street of houses on collection morning. A blue garbage truck rolls past with a jet of white-orange fire shooting up out of its hopper; Data on the kerb with his trash cart stumbles back.",
-  "A wide empty parking lot. Data slams a big red button on a post beside the truck; the tailgate swings up and the whole burning load pours out onto the asphalt in a heap of flames and smoke.",
-  "Close at the kerb the night before, under a street lamp: a trash cart with its lid open, full of bags. Data drops a purple vape pen in among the bags.",
-  "The truck's hopper cut open to the lens, full of bags and paper. Data pulls the packer lever; a steel blade comes across and squeezes the trash, and the vape pen in it swells, glows and bursts into a jet of flame.",
-  "A hauler's yard with five burnt black garbage trucks in a row. Data drops a vape pen into an orange battery drum instead, and a rat pops out of the dumpster beside it."
+  "A suburban street of houses on collection morning. A blue garbage truck rolls up with white-orange fire and black smoke pouring out of its hopper; Data on the pavement lifts a small purple vape pen out of his coat pocket and looks from it to the fire.",
+  "A wide parking lot. Data slams the big red button on a control console; the smoking truck's tailgate swings up and its whole load of black bags pours out onto the asphalt and burns in a heap.",
+  "Close at the kerb the evening before: an open trash cart with a tied black bag in it. Data holds a purple vape pen at his chest, then drops it onto the bag.",
+  "The truck's blue hopper cut open to the lens, full of black bags. Data spins the wheel that drives the ram; a yellow steel blade squeezes the bags against the wall, and the vape pen among them swells, glows red and bursts into a jet of flame.",
+  "A hauler's yard with five burnt, smoking garbage trucks in a row. Data holds up a vape pen and drops it into a red box marked BATTERIES ONLY."
  ]
 }
