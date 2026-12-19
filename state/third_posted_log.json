@@ -28499,6 +28499,78 @@
         "end": 32.5
       },
       "director_cut": true
+    },
+    "rejected-adventurousabstemiousstingraysmoocherz-vh6waapnuthstvds": {
+      "source_url": "https://www.twitch.tv/shylily/clip/AdventurousAbstemiousStingraySmoocherZ-vH6WaAPnutHstvdS",
+      "streamer": "shylily",
+      "title": "\ud83e\udd90 GTA 6 - TITS, ASS, DRUG MONEY \ud83e\ude77 VCard set 4 out now @ !GG - Code: Orca for 10% off \ud83d\udde3\ufe0f\ud83d\udce2",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "clip incomplete (no setup / payoff cut off)",
+      "ts": "2026-12-19T12:45:00.406786+00:00"
+    },
+    "rejected-evilfreezingfloofthunbeast-w_gdfqxeaowmnq7w": {
+      "source_url": "https://www.twitch.tv/michou/clip/EvilFreezingFloofThunBeast-W_gdfQxEAOWmnQ7w",
+      "streamer": "michou",
+      "title": "Distributeur OUI",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (French talking, no visible event)",
+      "ts": "2026-12-19T12:45:39.023667+00:00"
+    },
+    "rejected-drabignorantmosquitoampenergycherry-xo6mjmaszln-zrgr": {
+      "source_url": "https://www.twitch.tv/pokimane/clip/DrabIgnorantMosquitoAMPEnergyCherry-xO6mjMAsZLn-zRGR",
+      "streamer": "pokimane",
+      "title": "Pokimane Reacts To Hacker Reported For Exposing Government Security Flaw In Germany",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, roughly a quarter of the canvas height. It shows the whole stream layout with a tiny ; vision: The subject is small and far away. In many frames (5.7s, 8.0s, 10.3s, 12.6s, 14.8s, 17.1s) only legs and torso are visib; vision: The framing is a wide shot with ",
+      "ts": "2026-12-19T12:50:05.516641+00:00"
+    },
+    "rejected-importantdiligentwatercressplanking-kx8cnlkpoiztjmhj": {
+      "source_url": "https://www.twitch.tv/ohnepixel/clip/ImportantDiligentWatercressPlanking-kX8cnLkpOIZtJMHj",
+      "streamer": "ohnepixel",
+      "title": "\ud83d\udd34NAVI VS FURIA (GRAND FINAL) PGL MAJOR SINGAPORE 2026\ud83d\udd34",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.10 < 0.35 (Streamer browsing skins, nothing happens)",
+      "ts": "2026-12-19T13:45:42.119800+00:00"
+    },
+    "rejected-kawaiitentativetubersraccattack-abf4e8tfsak2t-7a": {
+      "source_url": "https://www.twitch.tv/caseoh_/clip/KawaiiTentativeTubersRaccAttack-ABF4E8TFSAk2T-7A",
+      "streamer": "caseoh_",
+      "title": "CaseOh Gets Chris Redfield Typing In His Chat About Resident Evil",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: For about 40 of the 59 seconds the sharp region is a thin strip showing a full desktop screenshot of Twitch chat. The te; vision: No person or clear action is visible for most of the clip. A small webcam corner",
+      "ts": "2026-12-19T13:49:37.414742+00:00"
+    },
+    "rejected-prettiestwanderingdillcoolstorybro-mhljrmlvxuopn2es": {
+      "source_url": "https://www.twitch.tv/clix/clip/PrettiestWanderingDillCoolStoryBro-MHljRMlvXUoPN2es",
+      "streamer": "clix",
+      "title": "a",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.28 < 0.35 (Standing chat by wheel, no clear event)",
+      "ts": "2026-12-19T13:50:16.824698+00:00"
+    },
+    "rejected-observantbumblingwolverineswiftrage-onobuhlo8tega3sg": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/ObservantBumblingWolverineSwiftRage-onobuhLo8TegA3SG",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Reacts To Chess Opponent Hanging His Queen In Winning Position",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, about 30% of the canvas height. The blurred padding fills the rest. The framing didn'; vision: The subjects are small and far away: Jynxzi's face is tiny in the top-right corner and the other two people are tiny at ; vision: The sharp region is mostly a che",
+      "ts": "2026-12-19T13:52:44.791482+00:00"
+    },
+    "rejected-singletamedelicataphilosoraptor-ahiea1gi9mbxwqga": {
+      "source_url": "https://www.twitch.tv/stableronaldo/clip/SingleTameDelicataPhilosoraptor-aHIeA1GI9mBxwQgA",
+      "streamer": "stableronaldo",
+      "title": "Stable Ronaldo Asks If He's Out In Tense Down To Three Moment",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin horizontal strip, about a quarter of the 9:16 canvas, with large blurred areas above and bel; vision: People in the sharp strip are small and far away. Faces are hard to read on a phone, so the framing looks lost, not crop; vision: The hook caption 'Stable Ronaldo",
+      "ts": "2026-12-19T13:57:33.796079+00:00"
     }
   }
 }

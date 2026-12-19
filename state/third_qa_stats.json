@@ -3,408 +3,6 @@
     {
       "date": "20261214",
       "dry_run": false,
-      "ts": "2026-12-14T03:34:41+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 160,
-        "with_retention": 102,
-        "with_curve": 11,
-        "fetched_at": "2026-12-14T00:03:42.628347+00:00"
-      },
-      "brain": {
-        "ok": 39,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261214-1",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.85,
-              "why": "RDJ Dr. Doom crashes Kai's stream",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "Kai plus MCU Doom, searchable, unclear e",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Kaicenat: Kai Cenat Tries To Hang With The Avengers Cast But Dr. Doom Cuts In"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.8,
-              "problems": [
-                "Caption text is small in a few frames, e.g. 'THAT'S A CROWD.' and 'HOW DOES THIS'",
-                "The bottom third is a blurred panel holding only the hook text, so it is wasted space, but it matches the house style"
-              ]
-            }
-          },
-          "took_s": 333.6
-        },
-        {
-          "slug": "clip-20261214-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "Visible relatable kitchen fail",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "Visible burnt sugar, mild payoff, small ",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Kimmikichi Burns The Sugar And The Whole Room Fills With Smoke"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The middle strip with the stove and smoke action is small on a phone",
-                "The top face crop cuts off the hat or forehead in some frames (1.0s, 19.3s)",
-                "The caption sits over the streamer's torso, but not over the face"
-              ]
-            }
-          },
-          "took_s": 195.7
-        },
-        {
-          "slug": "clip-20261214-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.75,
-              "why": "Marvel president surprise guest, searcha",
-              "blind": false
-            },
-            "content": {
-              "score": 0.78,
-              "why": "Marvel boss visits Kai in costume, shock",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Kaicenat: Kai Cenat Can't Believe Marvel's Kevin Feige Just Sat Down On His Stream"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp picture is only about a third of the canvas height, well under the roughly three quarters target. The rest is ",
-                "In the first ~17s (frames 2.5s, 12.5s, 17.5s) the people are small and far away. Kai in costume is hard to read at phone",
-                "Captions sit on the bottom edge of the sharp region and slightly overlap the lower frame, but no faces are covered.",
-                "The full-width stream scene could be cropped tighter toward the two speakers."
-              ]
-            }
-          },
-          "took_s": 334.4
-        },
-        {
-          "slug": "clip-20261214-4",
-          "ok": false,
-          "render_level": "full",
-          "layout": "wide",
-          "self_healed": false,
-          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.5s of frozen frames (>= 2s) \u2014 stalled render or dead source",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 151,
-                "refused_shown": 15,
-                "scouted": [
-                  {
-                    "premise": "Kai Cenat tries to get the Avengers cast to notice him on his stream, then Robert Downey Jr. (as Dr. Doom) ends the stre",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "After Ziqo admits abusing a WoW exploit and says streamers like Sodapoppin did it too, Forsen calls Soda out over a bugg",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  },
-                  {
-                    "premise": "StableRonaldo's GTA 6 stream goes from a first shocked reaction to the strip club, to a close-up reveal, to getting flas",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Kai Cenat's GTA 6 stream escalates from the first shocked reactions to a steamy scene, then the wild moment that gets hi",
-                    "shape": "one_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "IShowSpeed reacts to GTA 6's Mandy and shower scenes, with each clip louder than the last.",
-                    "shape": "one_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 340,
-                "moments": 40,
-                "candidates": 545,
-                "pool": 2922,
-                "pool_with_vod": 2051,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  3,
-                  4,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:kaicenat/kaicenat-aveng-cast-2026w51",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 60, 62] after 2 revision(s) \u2014 @43s weak_payoff: The cut ends mid-sentence on \"stop. Don't\". Extend the end of the payoff clip to the end of Kai's reaction or to the reveal of what Downey clicked, so the cut ends on a finished line.; @31s missing_context: The click is the whole point, but"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "Ban story, WoW insider-ish",
-              "blind": false
-            },
-            "content": {
-              "score": 0.6,
-              "why": "Bug exploit, instant ban reaction, known",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Grubby Gets Banned From World of Warcraft After This Bug"
-            },
-            "render_qa": {
-              "verdict": "fail",
-              "problems": [
-                "render_qa: freeze: 2.5s of frozen frames (>= 2s) \u2014 stalled render or dead source"
-              ]
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp picture fills only about a third of the 9:16 canvas, a wide 16:9 strip. The game UI and action are small on a ",
-                "The streamer's facecam is small but readable. It was not cropped toward the face or the action.",
-                "The hook card sits on the blurred top padding, not over the face or action. This is fine."
-              ]
-            },
-            "self_heal": {
-              "verdict": "skipped",
-              "why": "the first render was already the blur fill; the simple render is the same picture"
-            }
-          },
-          "took_s": 269.5
-        },
-        {
-          "slug": "clip-20261214-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "clusters": [
-                {
-                  "cluster": "clip-20261214-5",
-                  "outcome": "story_budget",
-                  "why": "run past story_budget_min"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "Vague title, possible stunt",
-              "blind": false
-            },
-            "content": {
-              "score": 0.72,
-              "why": "GTA 6 stunt: launched by water jet",
-              "floor": 0.7,
-              "aspirational": 0.7,
-              "attempt": 1,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Vei Stands In It To See What Happens And Gets Launched"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "Hook caption sits over the VTuber avatar's chest for the whole clip, which is a bit heavy but doesn't cover the face",
-                "Some mid-clip stretches (8-18s) show mostly an empty sidewalk and hydrant, so the action is thin there",
-                "Dark strips at the bottom of the 20.3s and 27.5s frames look a little odd but aren't broken"
-              ]
-            }
-          },
-          "took_s": 313.3
-        },
-        {
-          "slug": "clip-20261214-6",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.62,
-              "why": "visible car destruction, unclear cause, ",
-              "blind": false
-            },
-            "content": {
-              "score": 0.68,
-              "why": "GTA 6 new car crashes, burns, chase",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Joe Joe_Bartolozzi New Car Gets Instantly Destroyed \ud83d\ude2d"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "The facecam is a bit soft, and it shows twice (the top crop plus the in-game overlay).",
-                "The hook caption sits low on the facecam, close to the chin, but it doesn't cover the face.",
-                "The gameplay strip is fairly small, so the car action is small on a phone."
-              ]
-            }
-          },
-          "took_s": 282.3
-        }
-      ]
-    },
-    {
-      "date": "20261214",
-      "dry_run": false,
       "ts": "2026-12-14T12:59:32+00:00",
       "feedback": {
         "snapshot": true,
@@ -5324,6 +4922,372 @@
             }
           },
           "took_s": 270.1
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "dry_run": false,
+      "ts": "2026-12-19T13:57:33+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 101,
+        "with_curve": 8,
+        "fetched_at": "2026-12-19T08:46:37.219692+00:00"
+      },
+      "brain": {
+        "ok": 32,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261219-1",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "sponsor-style title, routine stream",
+              "blind": false
+            },
+            "content": {
+              "score": 0.55,
+              "why": "GTA 6 cutscene, VTuber reacts, murky pay",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 22.1
+        },
+        {
+          "slug": "clip-20261219-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-3",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly a quarter of the canvas height. It shows the whole stream layout with a tiny ; vision: The subject is small and far away. In many frames (5.7s, 8.0s,",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "searchable name, unclear event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Pokimane doing fight moves, unclear payo",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Pokimane Reacts To Hacker Reported For Exposing Government Security Flaw In Germany"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "The sharp picture is a thin strip, roughly a quarter of the canvas height. It shows the whole stream layout with a tiny ",
+                "The subject is small and far away. In many frames (5.7s, 8.0s, 10.3s, 12.6s, 14.8s, 17.1s) only legs and torso are visib",
+                "The framing is a wide shot with nothing tracking the person. It looks like an unedited repost rather than an edited clip",
+                "The source's own captions (IN GERMANY A, FOR EXPOSING A and so on) sit inside the tiny picture. Our hook line sits in th",
+                "Most of the canvas is empty blurred padding, so the viewer's eye has nothing to focus on."
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: The hook card says 'Pokimane reads the hacker news in Germany', but the footage is a different streamer's stream. It sho",
+                "vision: In most frames the subject is a headless torso or legs, cropped off at the neck or waist, so no face or clear action is ",
+                "vision: The framing is tight on the chat panel, so the picture is mostly stream chat text. This is cluttered and hard to read on",
+                "vision: The hook caption sits on top of the stream's own chat text. The two overlap, which looks messy and hurts legibility.",
+                "vision: The title and hook promise a Pokimane reaction to a German hacker story, but the video delivers unrelated gameplay and c"
+              ]
+            }
+          },
+          "took_s": 232.7
+        },
+        {
+          "slug": "clip-20261219-4",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: For about 40 of the 59 seconds the sharp region is a thin strip showing a full desktop screenshot of Twitch ch",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 154,
+                "refused_shown": 8,
+                "scouted": [
+                  {
+                    "premise": "IShowSpeed plays through GTA 6's bedroom scenes on one stream, from the woman climbing into bed beside a sleeping man to",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "CaseOh plays a GTA 6 mission as a hazmat-suited character. He finds Kyle in a barn, then meets Kyle again injured and he",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "xQc's GTA 6 verdict over several days: he calls the game a masterpiece but says consoles can't carry it, then argues tha",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Jynxzi's GTA 6 stream goes from the clip that hit 191k views to him handing over the wheel, with chat swearing she's on ",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Ohnepixel's GTA 6 stream: his first reactions, then calling the game so easy a 10 year old couldn't fail, then a viewer ",
+                    "shape": "one_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 318,
+                "moments": 40,
+                "candidates": 519,
+                "pool": 2943,
+                "pool_with_vod": 2041,
+                "arc_sizes": [
+                  6,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2,
+                  4,
+                  4,
+                  2,
+                  3
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:ishowspeed/ishowspeed-cutscene-ishowspe-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 68, 78] after 2 revision(s) \u2014 @2s pacing: About 5 seconds of the first clip (1.7s to 7.2s) has no speech. Trim it, or start the clip closer to the knockout, so the setup moves faster.; @0s missing_context: 'I knocked this man out' starts mid-action. Optionally add a short overlay such as"
+                },
+                {
+                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                },
+                {
+                  "cluster": "kaicenat@vod2956741889/kaicenat-about-cast-2026w50",
+                  "outcome": "narrative_failed",
+                  "why": "scores [75, 74, 66] after 2 revision(s) \u2014 @8s confusing: The first clip is mostly Kai rambling ('we just came up and watching the Marvel movies live on stream, probably'). Trim it to the introduction of the chat and the guests so the opening creates curiosi; @18s missing_context: The guests are neve"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, unknown event, searchable s",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Chat-reading; needs context, tiny webcam",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "CaseOh Gets Chris Redfield Typing In His Chat About Resident Evil"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "render_qa: freeze: 2.3s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "For about 40 of the 59 seconds the sharp region is a thin strip showing a full desktop screenshot of Twitch chat. The te",
+                "No person or clear action is visible for most of the clip. A small webcam corner is the only person, and it is a few pix",
+                "The sharp strip fills well under half the canvas, with large dark blurred padding above and below, so the framing failed",
+                "The Chris Redfield chat message the hook promises is never legible, so there is no visible payoff.",
+                "The first frames show a person in a dark hoodie with the sharp strip sitting low and an empty dark band above it. The fr"
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 180.6
+        },
+        {
+          "slug": "clip-20261219-5",
+          "ok": false,
+          "render_level": "full",
+          "self_healed": true,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin horizontal strip, about a quarter of the 9:16 canvas, with large blurred areas above and bel; vision: People in the sharp strip are small and far away. Faces are ha",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261219-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, unknown clip content",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "Elimination game, unclear rules, needs c",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Stable Ronaldo Asks If He's Out In Tense Down To Three Moment"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin horizontal strip, about a quarter of the 9:16 canvas, with large blurred areas above and bel",
+                "People in the sharp strip are small and far away. Faces are hard to read on a phone, so the framing looks lost, not crop",
+                "The hook caption 'Stable Ronaldo is down to three' sits on blurred padding for the whole clip. It never changes, and the",
+                "The in-clip captions (DANG IT'S DOWN, AM I OUT, etc.) are fine, but they sit inside a tiny strip. The framing does not l"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: For most of the clip (about 1s and 8\u201327s) the sharp picture is a thin strip across the middle, roughly a third of the ca",
+                "vision: In those strip frames the people are small and far away in a wide room shot. They are hard to read on a phone, so this i",
+                "vision: Framing is inconsistent. At 3.8s and 6.2s and again at 28.8s the picture fills the whole canvas, and in between it drops",
+                "vision: The blurred padding above and below the strip is the dominant visual in many frames. It makes the clip look reposted, no",
+                "vision: The 28.8s frame is a different scene from the rest of the clip, and the cut to it is abrupt."
+              ]
+            }
+          },
+          "took_s": 289.0
+        },
+        {
+          "slug": "clip-20261219-6",
+          "ok": true,
+          "skipped": "already posted"
         }
       ]
     }
