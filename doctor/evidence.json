@@ -1,21 +1,21 @@
 {
   "schema": "shorts-doctor-evidence/v1",
-  "date": "20261218",
-  "judged_date": "20261217",
+  "date": "20261219",
+  "judged_date": "20261218",
   "alarm": {
-    "date": "20261217",
+    "date": "20261218",
     "ok": false,
     "alarms": [
       {
         "code": "short_slate_third",
         "severity": "warning",
-        "detail": "third: 5/6 posted for 20261217.",
+        "detail": "third: 3/6 posted for 20261218.",
         "fix": "Some slots failed or were skipped. The per-video reason is in that day's run log."
       },
       {
         "code": "doctor_reviewer_silent",
         "severity": "critical",
-        "detail": "No doctor findings filed since 20260908 (100 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
+        "detail": "No doctor findings filed since 20260908 (101 days). The evidence pack and triage are still running \u2014 the REVIEWER stopped.",
         "fix": "An empty backlog looks identical whether every finding was ruled or nobody filed one. Check the doctor scheduled task in the ChatGPT app; it writes doctor/reports/<date>.json. The repo side is waiting and needs no changes."
       }
     ],
@@ -207,1303 +207,6 @@
     }
   ],
   "showrunner_recent": [
-    {
-      "ts": "2026-12-16T23:28:02+00:00",
-      "slug": "sports_lebron_james__whats_their",
-      "score": 75,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "It's the right person, cleanly framed, saying the promised line, but it's 16 seconds of one static close-up and nothing in the edit lands the jab.",
-      "auto_fails": [],
-      "problems": [
-        "One unbroken talking-head shot with no punch-in or sound hit on the punchline",
-        "No word captions, so a muted viewer cannot hear the quote the line promises",
-        "Black letterbox bands at the top and bottom waste about a quarter of the frame",
-        "The hook line says the payoff ('not a playoff team') before he does"
-      ],
-      "fixes": [
-        "Punch in on his face with a sound hit at 'they don't look like they can win a playoff series'",
-        "Burn in word captions of his speech above our line",
-        "Crop or scale the shot to remove the black bands",
-        "Rewrite the hook so it holds back the verdict, e.g. 'LeBron was asked about the Magic \ud83d\udc40'"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.816,
-        "sampled": 49
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 4,
-        "failure_class": "static_single_shot_no_payoff_beat",
-        "visible_evidence": "From mid0 to payoff@-0.4 it is the same locked close-up of LeBron with his hand at his mouth. Nothing in the edit marks the jab 'they don't look like they can win a playoff series': no punch-in, no word captions, no second line",
-        "root_cause": "One continuous talking-head shot with the editing kit unused. The punchline depends entirely on the audio, and with no captions a viewer scrolling on mute gets no payoff",
-        "repair_goal": "Add a punch-in aimed at his face, with a sound hit, on the word 'playoff series'. Show word captions of what he says, since the source has none. Crop the black letterbox bands so the shot fills the frame"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.162,
-        "effective_fps": 20.1,
-        "max_dup_run": 7,
-        "measured": true,
-        "frozen_ratio": 0.005,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.88,
-        "max_dup_at_s": 2.42,
-        "duration_s": 16.46
-      },
-      "fingerprint": "?|-|static_single_shot_no_payoff_beat"
-    },
-    {
-      "ts": "2026-12-16T23:32:46+00:00",
-      "slug": "sports_lebron_james__whats_their",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "Real, well-cropped footage of LeBron dissing the Magic, but a flat, vague hook line and no zooms or captions leave a static talking head to carry 19 seconds.",
-      "auto_fails": [],
-      "problems": [
-        "The hook line 'LeBron was asked about the Magic' teases nothing specific; the actual claim (they can't win a playoff series) never appears in our text.",
-        "There are no word captions, so with the sound off a viewer never learns what he said and the payoff does not land.",
-        "No punch-in or sound hit on the reaction: the eye roll at mid3 (~11.4s) goes unmarked.",
-        "Black letterbox bands at the top and bottom waste about 25% of the 9:16 frame."
-      ],
-      "fixes": [
-        "Rewrite the line to carry the stakes: 'LeBron says the Magic can't win a playoff series \ud83d\udc40'.",
-        "Add word captions above the line for his quote ('they don't look like they can win a playoff series').",
-        "Punch in on the eye roll (~11s) and again on the final line, with a boom hit.",
-        "Scale the footage to fill the frame and drop the black bands, keeping his face whole."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.845,
-        "sampled": 58
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "weak_hook",
-        "visible_evidence": "hook@0.3 to hook@2.2: a static close-up of LeBron with his hand over his mouth while the line only says he 'was asked about the Magic'. No zoom or punch-in, and the setup never says what the bold claim is.",
-        "root_cause": "The on-screen line teases a vague question instead of stating the stakes (he says the Magic can't win a playoff series), and the cut adds no moves on the reaction, so the first two seconds look like any press conference.",
-        "repair_goal": "Make the line state the stakes (e.g. 'LeBron doesn't think the Magic can win a playoff series \ud83d\udc40'), add a punch-in on his eye roll around mid3 (~11s) and on the final line, and add word captions so the quote lands with the sound off."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.209,
-        "effective_fps": 19.0,
-        "max_dup_run": 13,
-        "measured": true,
-        "frozen_ratio": 0.015,
-        "frozen_fps": 23.6,
-        "max_frozen_run": 5,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 1.58,
-        "max_dup_at_s": 5.46,
-        "duration_s": 19.38
-      },
-      "fingerprint": "?|-|weak_hook"
-    },
-    {
-      "ts": "2026-12-16T23:38:15+00:00",
-      "slug": "sports_lebron_james__whats_their",
-      "score": 75,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "LeBron's real take lands, but a staged trophy card covers his face for most of his punchline.",
-      "auto_fails": [
-        "junk_imagery: mid3 (9.68s) and mid4 (12.07s): a staged-looking photo of the trophy on a desk in a White House room, captioned 'The NBA championship trophy', covers LeBron's whole face while he delivers the line. It reads as stock or AI art and hides the speaker during the moment."
-      ],
-      "problems": [
-        "From mid3 to mid4 the trophy picture card covers LeBron's face for about 3 or more seconds while he speaks.",
-        "The trophy image in a White House setting looks staged or AI-made and misses the sarcasm: he is saying they can't win, not talking about the trophy.",
-        "Dark letterbox bands take up about 59% of the frame.",
-        "The frames never show the Magic or their record, so a stranger gets the context only from the text line."
-      ],
-      "fixes": [
-        "Remove the trophy cut-in, or make it a small corner insert that never covers the speaker's face.",
-        "If something has to be shown, use the Magic's real record or a clip of them playing the Lakers.",
-        "Crop tighter on the interview to cut down the dark bands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.592,
-        "sampled": 49
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 4,
-        "failure_class": "crop_hides_speaker",
-        "visible_evidence": "From mid3 to mid4 the trophy picture card covers the top half of the frame. Only LeBron's hand and chin show while he says the key line.",
-        "root_cause": "The show_it cut-in was placed over the speaker's face. It is a literal picture of 'championship' that misreads his sarcasm, and the image looks generic or staged.",
-        "repair_goal": "Remove the trophy cut-in, or shrink it and move it off his face to a short corner insert, so his face and expression stay fully visible through the punchline. Find a real photo, or show the Magic's record or a Magic game clip instead."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.157,
-        "effective_fps": 20.2,
-        "max_dup_run": 7,
-        "measured": true,
-        "frozen_ratio": 0.005,
-        "frozen_fps": 23.9,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 1.12,
-        "max_dup_at_s": 2.42,
-        "duration_s": 16.46
-      },
-      "fingerprint": "?|junk_imagery|crop_hides_speaker"
-    },
-    {
-      "ts": "2026-12-16T23:41:36+00:00",
-      "slug": "sports_nikola_jokic__get_tangled",
-      "score": 70,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real scrum with Jokic in the middle, but the hook is ordinary wide play where nobody can be identified, and the clip ends on a close-up of the back of someone's head.",
-      "auto_fails": [
-        "junk_imagery: payoff@-0.4 is a full-frame closeup of the back of someone's curly head, with the scorebug cut off at the right edge. The clip ends on hair, not on Jokic, Ja or the separation. Also, from hook@0.3 to mid0 the play is shot so wide that neither player can be told apart."
-      ],
-      "problems": [
-        "Hook (hook@0.3 to hook@2.2): routine wide half-court play under \"GAME JUST UNDER THREE MINUTES TO\". The tangle isn't visible and neither player can be identified.",
-        "Ja Morant is never clearly identifiable in any sampled frame. Only Jokic is readable, at mid3.",
-        "payoff@-0.4: the last frame is a full-screen back of a head with the scorebug cropped, so the clip ends on nothing."
-      ],
-      "fixes": [
-        "Open on the tangle or the scrum itself, the mid3 framing with Jokic visible, instead of the build-up.",
-        "Cut the tail before the close-up transition so the clip ends on the separation, by about 29.0s.",
-        "Zoom in on Ja during the scrum so both named players are visible on screen."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.022,
-        "sampled": 92
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 11,
-        "failure_class": "crop_misses_subject",
-        "visible_evidence": "payoff@-0.4 is a tight shot of the back of a player's head that fills the frame. The DEN scorebug is half cut off at the right edge. Neither Jokic nor Ja is visible.",
-        "root_cause": "The cut runs into a broadcast close-up or zoom transition at the end. The 9:16 crop is kept on a meaningless subject instead of ending on the scrum or the two players being pulled apart.",
-        "repair_goal": "End the cut by about 29.0s on the wide scrum shot (mid4/payoff@-1.8 framing), or reframe the last shot on Jokic and Ja being separated. In the hook, punch in on the moment the two first tangle so a stranger can see who is fighting in the first two seconds."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.001,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 24.46,
-        "duration_s": 30.79
-      },
-      "fingerprint": "?|junk_imagery|crop_misses_subject"
-    },
-    {
-      "ts": "2026-12-16T23:44:04+00:00",
-      "slug": "sports_nikola_jokic__get_tangled",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The tangle and the scrum are real and on-topic, but the wide, letterboxed scrum shot buries Jokic and Ja, so the boil-over reads as a crowd of backs rather than two stars going at each other.",
-      "auto_fails": [],
-      "problems": [
-        "mid1-payoff: the scrum is a wide broadcast shot squeezed between blur bands. Jokic is a small head at the back, and Ja Morant cannot be identified at all.",
-        "hook: the opening contact is a routine-looking post-up tangle, and the boil-over only becomes clear after the cut at about 3s.",
-        "payoff@-0.4: the clip ends as it calms down, with no final shot of the two named players."
-      ],
-      "fixes": [
-        "Punch in on Jokic during the scrum (mid1-mid5) and aim the zoom at his face so the viewer sees who is fighting.",
-        "Open on the scrum's peak (flash-forward) or start nearer the moment of separation so the first 2s show the confrontation.",
-        "If a replay angle exists, end on a close shot of Jokic and Ja being pulled apart rather than players walking off."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 59
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid3",
-        "index": 3,
-        "failure_class": "payoff_obscured",
-        "visible_evidence": "From mid1 to payoff@-0.4 the scrum is a wall of backs (Johnson #23, Gordon #32, Cissoko #91, coaches in red). Jokic is a small head at the back, and Ja Morant cannot be picked out at all.",
-        "root_cause": "The broadcast's wide scrum angle is letterboxed rather than reframed. The two players the line names are buried behind teammates and staff, so the boil-over reads as a generic crowd.",
-        "repair_goal": "Punch in on Jokic (and Ja, if visible) during the scrum from about 2.5s to 12s, or use a replay angle showing the two of them face to face. Put the separation where the eye lands instead of using a letterboxed wide shot."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.0,
-        "effective_fps": 24.0,
-        "max_dup_run": 1,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 19.75
-      },
-      "fingerprint": "?|-|payoff_obscured"
-    },
-    {
-      "ts": "2026-12-16T23:46:50+00:00",
-      "slug": "sports_nikola_jokic__get_tangled",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The tangle lands clearly in the hook, but the separation is a crowded scrum where you can't find Jokic or Ja, and it ends on the back of someone's head.",
-      "auto_fails": [],
-      "problems": [
-        "Final frame payoff@-0.4 is mostly the back of a staffer's head blocking Jokic, so the clip ends on a blocked shot.",
-        "mid1-mid5: the two named players are hard to find in the scrum and the wide letterboxed shot keeps them small.",
-        "The line says 'pulled apart' but no frame clearly shows Jokic and Ja themselves being held apart."
-      ],
-      "fixes": [
-        "Trim or replace the final blocked close-up with the clearest frame of either named player being restrained.",
-        "Punch in on Jokic or the #1 during mid2-mid4 so the viewer can find who the line names.",
-        "Consider a tall crop on the scrum instead of a letterboxed square with blurred bands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 61
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 11,
-        "failure_class": "weak_payoff_framing",
-        "visible_evidence": "payoff@-0.4 is mostly the back of a bald staffer's head, with Jokic half-hidden behind it. Ja is not visible. In mid1-mid5 the two named players are hard to pick out of the crowd of teammates and staff.",
-        "root_cause": "The cut ends on the broadcast's tight, blocked close-up instead of a clear shot of the two named players being held apart. The letterboxed wide scrum shots keep the subjects small, and nobody guides the viewer to them.",
-        "repair_goal": "End on the clearest moment where Jokic and the #1 can both be seen being held back, or trim the final blocked close-up. Punch in on the two named players during the scrum (mid2-mid4) so a stranger can find them."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.0,
-        "effective_fps": 24.0,
-        "max_dup_run": 1,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 0.0,
-        "duration_s": 20.25
-      },
-      "fingerprint": "?|-|weak_payoff_framing"
-    },
-    {
-      "ts": "2026-12-16T23:49:56+00:00",
-      "slug": "sports_nikola_jokic__get_tangled",
-      "score": 57,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 1,
-        "data_demo": 2,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The promised Jokic-Ja tangle happens half out of frame at the left edge after a dead 5-second walk-up, and the rest is the backs of a scrum where Ja is never seen.",
-      "auto_fails": [
-        "junk_imagery: mid1 (t=7.66s): the moment the line promises, Jokic and Ja tangling, is a blurry pile-up crammed against the left edge and half out of frame; from mid2 to the payoff the crop sits on Johnson #23's back and the refs while Jokic is a small face at the back and Ja is never clearly seen"
-      ],
-      "problems": [
-        "Hook (0-2.5s) is a player walking up the court; nothing happens to make a stranger stay",
-        "mid1: the actual collision is a blurry heap cut off by the left frame edge",
-        "mid2 to the payoff: the frame sits on Johnson #23 and the refs; Jokic is a small face in the back and Ja Morant is never identifiable",
-        "Source is letterboxed with blurred bands from mid1 on, so the real action is shrunk to the middle of the screen",
-        "Payoff: a stranger could not tell who tangled or what set it off"
-      ],
-      "fixes": [
-        "Trim the start to the contact so it happens in the first second",
-        "Reframe the 9:16 crop onto Jokic and Morant during the collision and the separation, keeping both faces whole",
-        "Fill the frame with the footage in place of the blurred letterbox bands",
-        "If a clean angle of both players exists in the source, cut to it for the payoff"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 91
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "junk_imagery"
-      ],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "crop_misses_subject_and_slow_open",
-        "visible_evidence": "hook@0.3 to mid0: a Portland player walks up the floor at 2:49-2:47 with nothing happening; when the tangle comes at mid1 it is jammed at the left frame edge, then mid2 to mid5 show only backs in a scrum, Jokic far back and Ja never identifiable",
-        "root_cause": "The cut opens about 5s before the contact, and the 9:16 reframe stays centred on empty court and bench instead of following where the two players collide",
-        "repair_goal": "Start the cut on the contact (about 2:46 on the game clock), aim the crop at Jokic and Morant so both faces are whole in frame when they collide, and stay on them through the separation instead of the refs' and Johnson's backs"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.001,
-        "effective_fps": 24.0,
-        "max_dup_run": 2,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.0,
-        "max_dup_at_s": 24.46,
-        "duration_s": 30.29
-      },
-      "fingerprint": "?|junk_imagery|crop_misses_subject_and_slow_open"
-    },
-    {
-      "ts": "2026-12-16T23:57:08+00:00",
-      "slug": "sports_eli_manning_d_ball_jokes",
-      "score": 83,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "A genuinely funny Manningcast bit with a clear line and a visible '(ON BALLS)' payoff, but the letterboxed split-screen makes Eli tiny and one cutaway breaks the setup.",
-      "auto_fails": [],
-      "problems": [
-        "Letterboxed 16:9 inside 9:16 leaves about 40% of the frame as blurred bands, and Eli's reaction is a small inset (hook@0.3, payoff@-0.4).",
-        "mid1 cuts to a different episode layout with Shannon Sharpe, and our line disappears.",
-        "The rhyme joke depends on audio. Visually, only the small '(ON BALLS)' cell on the board carries it."
-      ],
-      "fixes": [
-        "Punch in on the board's '(ON BALLS)' row when Peyton points at it, and on Eli's inset when he laughs.",
-        "Trim the off-episode cutaway at mid1, or hold our line through it.",
-        "Crop tighter to the split screen so Peyton and Eli fill more of the 9:16 frame."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 98
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 1,
-        "failure_class": "context_break",
-        "visible_evidence": "mid1 (t=8.14s) cuts to a different Manningcast episode: Peyton in a pink shirt, Shannon Sharpe and Eli in a three-box layout over Seahawks footage. Our line disappears there.",
-        "root_cause": "The source clip contains a cutaway or flashback from another broadcast, and the edit kept it in full frame. It breaks the board-and-Eli setup and the persistent line.",
-        "repair_goal": "Trim or shorten the off-episode cutaway so the clip stays on the call-sheet board and Eli's reaction, or keep our line on screen through it so the viewer knows it belongs to the same bit."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.089,
-        "effective_fps": 21.9,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.79,
-        "max_dup_at_s": 5.75,
-        "duration_s": 32.67
-      },
-      "fingerprint": "?|-|context_break"
-    },
-    {
-      "ts": "2026-12-17T00:02:45+00:00",
-      "slug": "sports_orlando_magic_magic_dragon",
-      "score": 83,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real, fun mascot stunt with a clear setup (the CRUSH THE SIXERS sign) and a strong climb, but the ending drifts into a blurry close-up and a mis-heard 'SNOW.' caption instead of landing the dap.",
-      "auto_fails": [],
-      "problems": [
-        "The promised dap with the announcer is not clearly visible in the payoff frames",
-        "A stray 'SNOW.' word caption appears at mid5 and payoff@-1.8",
-        "The backflip is seen only as a smeared close-up (mid2), with no clean wide angle sampled",
-        "In hook@2.2 and mid0 the mascot drops to the bottom edge while a bystander takes the centre"
-      ],
-      "fixes": [
-        "End the cut on the dap with the NBC announcer, or on the wide shot of the crushed box",
-        "Drop word captions with low confidence or no real meaning, like 'SNOW.'",
-        "Keep a wide-angle replay of the flip so the landing reads on a phone",
-        "Keep the crop on the mascot as he walks to the ladder"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.321,
-        "sampled": 134
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "seg0",
-        "index": 1,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "mid5 and payoff@-1.8 hold a stray 'SNOW.' word caption over a back view of the mascot, and payoff@-0.4 is a blurry close-up of the costume. The dap with the NBC announcer that the title promises is not clearly shown, and the flip itself appears only as a smeared close-up in mid2.",
-        "root_cause": "The cut ends on a loose celebration close-up instead of the dap, and the word captioner turned crowd noise into 'SNOW.'",
-        "repair_goal": "End on the clear dap with the announcer, or hold the wide shot of the landing and box crush longer. Drop the mis-heard 'SNOW.' caption, and keep one wide angle of the backflip so the move reads."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.07,
-        "effective_fps": 22.3,
-        "max_dup_run": 12,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 1.58,
-        "max_dup_at_s": 30.58,
-        "duration_s": 44.54
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T00:26:54+00:00",
-      "slug": "sports_de_aaron_fox_ation_to_win",
-      "score": 87,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 2,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, readable press-conference moment where Fox's laugh sells the Castle joke. Framing and text are correct, but the picture never shows the watch, truck or Castle.",
-      "auto_fails": [],
-      "problems": [
-        "The square-on-blur layout leaves about half the frame as blurred filler (hook@0.3, mid1).",
-        "The punchline is audio-only: nothing on screen shows the watch, truck or Castle (mid0-mid1).",
-        "The hook frames (hook@0.3-2.2) are a static podium shot, and the first two seconds rely on the text line to hold a stranger."
-      ],
-      "fixes": [
-        "Cut in a picture of Stephon Castle on his name, and optionally a truck, using the show_it overlay.",
-        "Add a punch-in with a sound hit on the 'basically free' laugh near payoff@-1.8.",
-        "Consider a tighter tall crop of the podium so less of the frame is blur."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 46
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "seg1",
-        "index": 1,
-        "failure_class": "static_framing",
-        "visible_evidence": "From mid0 to mid1 the picture is one locked press-conference shot, square-on-blur, with only small push-ins. Nothing on screen shows the watch, the truck or Castle while Fox tells the joke.",
-        "root_cause": "A podium interview gives nothing visual to the punchline, so the clip relies entirely on the audio.",
-        "repair_goal": "Cut in a picture of Stephon Castle (or the Cup trophy) for about 1.5s on 'Stephon Castle told me', and add a punch-in with a sound hit on the 'basically like it was free' laugh."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.258,
-        "effective_fps": 17.8,
-        "max_dup_run": 8,
-        "measured": true,
-        "frozen_ratio": 0.014,
-        "frozen_fps": 23.7,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.003,
-        "judder_fps": 23.9,
-        "held_s": 0.75,
-        "max_dup_at_s": 14.08,
-        "duration_s": 15.21
-      },
-      "fingerprint": "?|-|static_framing"
-    },
-    {
-      "ts": "2026-12-17T00:38:01+00:00",
-      "slug": "sports_chris_simms_o_to_shut_up",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "It is the real Simms/Florio moment and both men are framed whole, but the snap sits deep in the clip with no edit to sell it, a stray archive cut-in breaks it up, and a stranger never learns what the clock rant was about.",
-      "auto_fails": [],
-      "problems": [
-        "mid1 (t=6.63s) cuts to a blurry archive close-up of Florio in a suit, boxed on a blur, which breaks the live exchange",
-        "The 'shut up' moment (around mid4, t=19s) has no punch-in, sound hit or hold, so it reads as normal crosstalk",
-        "Nothing on screen tells a stranger what the 'replay clock rant' was, which weakens the payoff",
-        "Static stacked talking heads with a duplicated broadcast lower third make the frame busy and flat",
-        "The clip ends on Florio talking on (payoff@-0.4) instead of on the reaction to the snap"
-      ],
-      "fixes": [
-        "Drop the mid1 archive cut-in and stay on the studio split-screen",
-        "Flash forward to or open on Simms's 'shut up', then rewind for the setup",
-        "Add a punch-in and sound hit on Simms at about 19s and a beat on Florio's reaction",
-        "Trim the tail so the video ends on the reaction, not on Florio's next sentence"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 75
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 1,
-        "failure_class": "off_moment_cutin_and_unclear_payoff",
-        "visible_evidence": "mid1 (t=6.63s) cuts away from the Simms/Florio studio exchange to a low-res archive close-up of Florio in a suit and tie, set as a small square on a blur, with our line across his forehead. Across the rest of the cut the 'shut up' moment (Simms shouting at mid4, t=19.01s) gets no setup a stranger ca",
-        "root_cause": "The cut drops in unrelated archive footage of Florio in the middle of the argument and never shows what the 'replay clock rant' is. Most of the runtime is two static talking heads, and the snap is not punched or held, so it reads as an ordinary debate.",
-        "repair_goal": "Remove the mid1 archive cut-in and stay on the studio exchange. Open on, or flash forward to, Simms's 'shut up' line, with a punch-in and sound hit on him at about 19s and on Florio's reaction. Keep enough of Florio's clock rant before it for the topic to be clear, and end on the reaction rather tha"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.269,
-        "effective_fps": 17.5,
-        "max_dup_run": 23,
-        "measured": true,
-        "frozen_ratio": 0.038,
-        "frozen_fps": 23.1,
-        "max_frozen_run": 5,
-        "judder_ratio": 0.008,
-        "judder_fps": 23.8,
-        "held_s": 3.25,
-        "max_dup_at_s": 22.79,
-        "duration_s": 25.12
-      },
-      "fingerprint": "?|-|off_moment_cutin_and_unclear_payoff"
-    },
-    {
-      "ts": "2026-12-17T00:42:42+00:00",
-      "slug": "sports_chris_simms_o_to_shut_up",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The right people in a clean stacked crop, with the clock cutaway giving context, but the hook opens calm and the 'shut up' moment is not visibly punched, so the snap underdelivers.",
-      "auto_fails": [],
-      "problems": [
-        "The hook (hook@0.3-2.2) shows calm talk and no snap, so a stranger has no reason to stay.",
-        "The 'shut up' moment (mid1, Simms' raised hand) gets no zoom or sound hit, so it reads like normal crosstalk.",
-        "The cut ends (payoff@-0.4) on a neutral smirk, with no reaction shot from Florio to land it.",
-        "The stacked panels are the source's own layout. The bottom lower-third graphic is cut off at the left ('T: 22 total pts')."
-      ],
-      "fixes": [
-        "Flash forward to Simms saying 'shut up' in the first second.",
-        "Punch in on Simms with a sound hit on 'shut up'.",
-        "End on Florio's reaction to the line, held about a second, instead of the neutral smirk.",
-        "Keep the Lions-Bears 0:00 clock cutaway, which is the context, but tie it closer to the line in the argument where the clock comes up."
-      ],
-      "motion": {
-        "longest_static_s": 0.33,
-        "static_at_s": 23.67,
-        "dark_fraction": 0.0,
-        "sampled": 76
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "hook",
-        "index": 0,
-        "failure_class": "slow_open",
-        "visible_evidence": "From hook@0.3 to hook@2.2, Florio stares flatly from the top panel while Simms, in the bottom panel, talks with his eyes closed. Nothing visibly snaps in the first two seconds, and the snap never visibly lands: by payoff@-0.4 Simms is smirking and Florio is looking down.",
-        "root_cause": "The cut opens on calm discussion instead of the moment Simms says 'shut up', and the sound is not punched up at that line, so the promised blow-up reads as an ordinary disagreement.",
-        "repair_goal": "Open on (or flash forward to) the exact second Simms says 'shut up' (his raised hand in mid1), punch in on him with a sound hit there, and end on Florio's reaction rather than a neutral hold."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.355,
-        "effective_fps": 15.5,
-        "max_dup_run": 19,
-        "measured": true,
-        "frozen_ratio": 0.046,
-        "frozen_fps": 22.9,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.017,
-        "judder_fps": 23.6,
-        "held_s": 5.04,
-        "max_dup_at_s": 17.62,
-        "duration_s": 25.29
-      },
-      "fingerprint": "?|-|slow_open"
-    },
-    {
-      "ts": "2026-12-17T00:48:56+00:00",
-      "slug": "sports_chris_simms_o_to_shut_up",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "The 'shut up' outburst is real and visible from the first second, but the cut runs on into calm chatter, so the payoff fades instead of landing.",
-      "auto_fails": [],
-      "problems": [
-        "The ending (mid5 through payoff@-0.4) is a calm aftermath with no beat; the moment peaked earlier",
-        "The mid2/mid3 cut-ins (game clip, an unnamed close-up) break the face-off between the two hosts, and a stranger may not follow the clock context",
-        "No punch-in or sound hit on Simms's yell, unlike the repost style"
-      ],
-      "fixes": [
-        "Trim the tail so the cut ends on Simms's loudest 'shut up' and Florio's reaction",
-        "Add a punch-in on Simms's face at the yell (hook@0.8 / mid4)",
-        "Shorten or drop the mid3 close-up unless the clock argument needs it"
-      ],
-      "motion": {
-        "longest_static_s": 0.33,
-        "static_at_s": 23.67,
-        "dark_fraction": 0.0,
-        "sampled": 76
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 9,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "mid5, payoff@-1.8 and payoff@-0.4: Florio reads calmly with his eyes down while Simms sits back with a slight smirk. The loud 'shut up' (Simms's mouth wide open) happens at hook@0.8 and hook@2.2 and again at mid4, and the clip then ends on a quiet aftermath",
-        "root_cause": "The peak outburst comes in the opening seconds, and the cut runs past it into calm follow-on chatter, so the last seconds have no beat that lands",
-        "repair_goal": "End the cut on, or right after, Simms's loudest 'shut up' and Florio's reaction to it (around mid4, t\u224819s). Trim the calm tail, or add a punch-in and sound hit on the yell, so the clip ends on the moment"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.356,
-        "effective_fps": 15.4,
-        "max_dup_run": 23,
-        "measured": true,
-        "frozen_ratio": 0.045,
-        "frozen_fps": 22.9,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.017,
-        "judder_fps": 23.6,
-        "held_s": 4.88,
-        "max_dup_at_s": 17.62,
-        "duration_s": 25.29
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T00:53:28+00:00",
-      "slug": "sports_chris_simms_o_to_shut_up",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A real on-air spat with both faces cleanly framed, but the cut never marks the 'shut up' and trails off into calm afterwards",
-      "auto_fails": [],
-      "problems": [
-        "No zoom or sound hit on the moment Simms snaps (around mid3/mid4), so the reaction is not emphasised",
-        "The ending (payoff@-1.8 to -0.4) is calm and lingers after the peak",
-        "The first 2s are two static talking heads, with no instant sign of conflict beyond our text line",
-        "The bottom panel's TV lower-third is cropped at the left edge ('IT: 22 total pts')"
-      ],
-      "fixes": [
-        "Add a punch-in on Simms with a sound hit on the 'shut up' line",
-        "Trim the ending to about 1s after the snap",
-        "Open nearer to the heated exchange so the conflict shows in the first 2 seconds"
-      ],
-      "motion": {
-        "longest_static_s": 0.33,
-        "static_at_s": 23.67,
-        "dark_fraction": 0.0,
-        "sampled": 76
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 11,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "payoff@-1.8 and payoff@-0.4 show Simms sitting calmly with a small smirk while Florio looks down and reads. The heat of mid4 (Simms mouth wide open) has already passed, so the cut ends on two calm men.",
-        "root_cause": "The cut runs past the 'shut up' peak into the calm afterwards, and no zoom or sound hit marks the snap, so the moment the line promises is never pointed at",
-        "repair_goal": "End the cut within about a second of the 'shut up' line (around mid4, 19s), with a punch-in on Simms and a sound hit as he says it, so the video ends on the snap"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.355,
-        "effective_fps": 15.5,
-        "max_dup_run": 19,
-        "measured": true,
-        "frozen_ratio": 0.046,
-        "frozen_fps": 22.9,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.017,
-        "judder_fps": 23.6,
-        "held_s": 5.04,
-        "max_dup_at_s": 17.62,
-        "duration_s": 25.29
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T00:56:51+00:00",
-      "slug": "sports_bryce_young_wingly_about",
-      "score": 79,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, well-cropped podium clip with relevant game footage cut in, but it seems to end on 'watch him' before the 'don't tell my QB coach' punchline lands.",
-      "auto_fails": [],
-      "problems": [
-        "The ending reaches 'WATCH HIM.' (payoff@-0.4) but no sampled frame shows the QB-coach joke the title and hook promise",
-        "The cutaways at mid1/mid2 show line-of-scrimmage plays where Chuba is not clearly singled out"
-      ],
-      "fixes": [
-        "Run the cut past 'watch him' to include 'Don't tell my QB coach about that' and his smile",
-        "Choose game footage where Chuba Hubbard visibly breaks a run"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 62
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "payoff",
-        "index": 10,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "payoff@-0.4 ends on the caption 'WATCH HIM.'; the punchline from the title, 'Don't tell my QB coach about that', never appears in any sampled frame",
-        "root_cause": "the cut ends on the admission and leaves out the joke that makes it a moment",
-        "repair_goal": "extend the end of the cut to include 'Don't tell my QB coach about that' and his reaction, so it ends on the laugh"
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.223,
-        "effective_fps": 18.6,
-        "max_dup_run": 10,
-        "measured": true,
-        "frozen_ratio": 0.02,
-        "frozen_fps": 23.5,
-        "max_frozen_run": 2,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 2.0,
-        "max_dup_at_s": 14.42,
-        "duration_s": 20.75
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T01:01:36+00:00",
-      "slug": "sports_bryce_young_wingly_about",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, correctly framed press-conference clip of Bryce Young admitting he watches Chuba run, but it is a low-energy talking head with a soft ending and nothing visual to lift it.",
-      "auto_fails": [],
-      "problems": [
-        "The hook is a static podium shot of a reporter's question with no punch or reaction in the first 2s (hook@0.3 to hook@2.2)",
-        "The payoff is mild: it ends on 'watch him' (payoff@-0.4), and the funny 'don't tell my QB coach' line does not clearly land as the ending",
-        "Letterbox black bands top and bottom waste about a quarter of the frame",
-        "Twenty seconds of one static talking head with no cut-ins or moves"
-      ],
-      "fixes": [
-        "Open on the punchline or his grin, with a punch-in and sound hit on 'don't tell my QB coach'",
-        "Cut in a few seconds of Chuba Hubbard running so viewers see what Young watches",
-        "Crop to fill the 9:16 frame so the black letterbox bands are gone",
-        "End on the QB-coach line and his reaction instead of 'watch him'"
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 62
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "payoff@-0.4 ends on the caption 'WATCH HIM.' with a soft smile: a mild remark, no visible reaction or laugh, and no shot of Chuba running",
-        "root_cause": "A low-energy press-conference quote. The funny part ('don't tell my QB coach') is not clearly shown as the ending, and nothing shows what he is watching.",
-        "repair_goal": "End on the 'don't tell my QB coach' line with a punch-in on his grin, or cut in a few seconds of Chuba Hubbard running so the admission pays off visually."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.243,
-        "effective_fps": 18.2,
-        "max_dup_run": 12,
-        "measured": true,
-        "frozen_ratio": 0.042,
-        "frozen_fps": 23.0,
-        "max_frozen_run": 5,
-        "judder_ratio": 0.01,
-        "judder_fps": 23.8,
-        "held_s": 2.58,
-        "max_dup_at_s": 14.88,
-        "duration_s": 20.75
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T01:03:54+00:00",
-      "slug": "sports_bryce_young_wingly_about",
-      "score": 70,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 1,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A likeable, clean press-conference moment with a readable line, but the joke lands mid-clip and the last 12 seconds trail off into plain explanation.",
-      "auto_fails": [],
-      "problems": [
-        "The punchline lands around 10-11s and the clip runs to 25s without another laugh, so the ending is flat (mid3 to payoff@-0.4).",
-        "Chuba Hubbard is talked about but never shown, so a stranger gets no picture of what he watches.",
-        "The hook frames are a neutral, unsmiling face on 'DO YOU SOMETIMES'; it's a mild opener with no reaction yet.",
-        "The upper fifth and lower sixth of every frame are black letterbox bands, which wastes some of the frame."
-      ],
-      "fixes": [
-        "End the cut about 1-2s after 'don't tell my QB coach about that' and his grin.",
-        "Cut in a 2-3s Chuba Hubbard run when he says 'Chuba'.",
-        "Open on the grin or punch-in moment (flash-forward) instead of the neutral setup.",
-        "Crop tighter to fill the 9:16 frame and remove the black bands."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 75
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 5,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "From mid3 to payoff@-0.4 he is still explaining, with captions 'IT'S JUST SO', 'BE THERE AND', 'TO GO WATCH'. The punchline 'don't tell my QB coach' lands around mid2 (QB COACH ABOUT), and the last ~12s of the 25s cut is ordinary explanation with no laugh or button.",
-        "root_cause": "The cut runs well past the joke, so the clip ends on a flat explanation instead of the funny line. Chuba Hubbard is never shown, so 'watching Chuba' is only words.",
-        "repair_goal": "Trim so the cut ends a beat after 'don't tell my QB coach about that' and his smile (about 11-13s), or cut in a quick Chuba Hubbard run when he names him so the line has a picture."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.216,
-        "effective_fps": 18.8,
-        "max_dup_run": 12,
-        "measured": true,
-        "frozen_ratio": 0.035,
-        "frozen_fps": 23.2,
-        "max_frozen_run": 4,
-        "judder_ratio": 0.008,
-        "judder_fps": 23.8,
-        "held_s": 2.54,
-        "max_dup_at_s": 15.08,
-        "duration_s": 25.08
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T01:07:17+00:00",
-      "slug": "sports_bryce_young_wingly_about",
-      "score": 83,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 3,
-        "data_demo": 4,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A clean, well-framed presser with a good cut-in of Hubbard, but the punchline lands in the middle and the ending trails off.",
-      "auto_fails": [],
-      "problems": [
-        "The 'don't tell my QB coach' laugh comes around mid2 (~10.7s). The last ~10s is earnest talk, so the ending fades out instead of landing.",
-        "The hook opens on a neutral face with only 'DO YOU SOMETIMES', which is a weak first frame for a stranger.",
-        "The last frames (payoff@-1.8, payoff@-0.4) have no word captions while he is still speaking."
-      ],
-      "fixes": [
-        "Trim the cut to end right after the QB-coach line and his grin, or reorder so that line closes the video.",
-        "Open on the smile or the cut-in run so the first second has motion.",
-        "Keep word captions running to the last spoken word."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 75
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid5",
-        "index": 9,
-        "failure_class": "weak_payoff",
-        "visible_evidence": "payoff@-1.8 and payoff@-0.4 show Young still talking mid-thought with no captions. The \"don't tell my QB coach\" line seems to land around mid2 (\"QB COACH ABOUT\"), and the cut runs on past it with nothing after.",
-        "root_cause": "The cut runs past the funny line into a sincere explanation, so the laugh is mid-video and the ending trails off.",
-        "repair_goal": "End the cut within a beat of \"Don't tell my QB coach about that\" plus his smile, or put that line near the end so the video closes on the laugh."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.208,
-        "effective_fps": 19.0,
-        "max_dup_run": 12,
-        "measured": true,
-        "frozen_ratio": 0.037,
-        "frozen_fps": 23.1,
-        "max_frozen_run": 5,
-        "judder_ratio": 0.008,
-        "judder_fps": 23.8,
-        "held_s": 2.54,
-        "max_dup_at_s": 15.08,
-        "duration_s": 25.08
-      },
-      "fingerprint": "?|-|weak_payoff"
-    },
-    {
-      "ts": "2026-12-17T01:12:57+00:00",
-      "slug": "sports_baylor_scheierman_defense_last",
-      "score": 70,
-      "verdict": "block",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 1,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "A funny real moment with a useful game-footage cutaway, but the punch-in puts our line on the broadcast's lower third, and the ending lands on a tiny wide shot.",
-      "auto_fails": [
-        "unreadable: In mid1 (t=8.05s) the punch-in on Baylor drops the broadcast lower third and its blue ticker strip right onto our line. 'Baylor says they come at him' sits across the TV graphic's bottom edge and the blue bar, so our text is printed over a TV graphic."
-      ],
-      "problems": [
-        "mid1 (8.05s): our caption sits on the TV lower third and blue ticker after the punch-in, so it is printed over a source graphic.",
-        "The 16:9 broadcast fills only the middle ~30% of the vertical frame. Faces are small on a phone in hook@0.3, mid2 and payoff@-0.4.",
-        "The hook opens on Blake Griffin speaking while Baylor is small at the left edge, so the frame sits on the host rather than the subject.",
-        "The payoff ends on a far wide panel shot, so the joke's reaction is too small to land. The quote itself is never on screen, so a stranger relies on audio alone."
-      ],
-      "fixes": [
-        "Re-measure the caption zone on every zoomed frame and move our line below the lower third (or cap the zoom) in mid1.",
-        "Crop tighter on Baylor for the hook and his quote, so his face fills the frame while he speaks.",
-        "End on a punch-in of the panel laughing, or of Baylor delivering the 'white male' line, instead of the wide 6-person shot.",
-        "Put the cutaway to game footage (mid3) next to the quote so the joke and the proof land together."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 55
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [
-        "unreadable"
-      ],
-      "weakest_scene": {
-        "id": "mid1",
-        "index": 5,
-        "failure_class": "text_over_source_graphic",
-        "visible_evidence": "At t=8.05s the zoom on Baylor moves the 'BAYLOR SCHEIERMAN JOINS NIGHTCAP' lower third down to y\u2248540-590. Our white line sits on top of its blue ticker strip and collides with it.",
-        "root_cause": "The line's position was measured on the un-zoomed frame. The punch-in moves the broadcast's lower third into the caption zone, and the zone is not re-measured during the zoom.",
-        "repair_goal": "During the mid1 punch-in, move our line clear of the lower third (into the blurred fill below ~y=620), or aim and size the zoom so the TV graphic stays above the caption band. No frame should have our text touching a source graphic."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.155,
-        "effective_fps": 20.3,
-        "max_dup_run": 7,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.67,
-        "max_dup_at_s": 14.96,
-        "duration_s": 18.38
-      },
-      "fingerprint": "?|unreadable|text_over_source_graphic"
-    },
-    {
-      "ts": "2026-12-17T01:14:59+00:00",
-      "slug": "sports_baylor_scheierman_defense_last",
-      "score": 74,
-      "verdict": "ship",
-      "dimensions": {
-        "hook": 2,
-        "data_demo": 3,
-        "mascot": 4,
-        "craft": 2,
-        "pace": 2,
-        "payoff": 1,
-        "temporal_craft": 3
-      },
-      "one_line": "This is a real, correctly identified postgame joke. The cut mostly sits on a small letterboxed broadcast frame and ends on a wide panel shot where Baylor is tiny, so the punchline doesn't land visually.",
-      "auto_fails": [],
-      "problems": [
-        "The hook frames (hook@0.3 to hook@2.2) are a static three-person studio shot with Baylor small on the left, so nothing grabs a stranger in the first two seconds.",
-        "The middle 16:9 strip takes about a third of the 9:16 frame, and the rest is blur.",
-        "The ending wide shot (mid4, payoff@-0.4) makes Scheierman a tiny figure among six people, so the payoff happens off his face.",
-        "There are no word captions in the frames, so the joke is carried by audio alone."
-      ],
-      "fixes": [
-        "Open on the close-up from mid2 or on an immediate zoom onto Baylor as he speaks.",
-        "Punch in on Baylor during the wide panel shots and through the final seconds.",
-        "Add word captions above the broadcast band for the 'white male in the NBA' line so it reads with the sound off."
-      ],
-      "motion": {
-        "longest_static_s": 0.0,
-        "static_at_s": null,
-        "dark_fraction": 0.0,
-        "sampled": 55
-      },
-      "judge": "headless-claude",
-      "model": "opus",
-      "rubric_sha": "923d169cfb",
-      "schema": 2,
-      "format": null,
-      "checks_hit": [],
-      "weakest_scene": {
-        "id": "mid4",
-        "index": 4,
-        "failure_class": "subject_too_small",
-        "visible_evidence": "mid4 and payoff@-0.4 are a wide six-person panel shot inside a letterbox. Scheierman is about a 40px figure in the middle, and the clip ends on this wide shot, not on his face or the joke.",
-        "root_cause": "The broadcast's wide shot was kept as a small 16:9 strip with no reframe, so the speaker loses the frame at the end.",
-        "repair_goal": "Punch in or reframe on Scheierman during the wide panel shots, especially across the closing seconds, so the joke lands on his face. Alternatively, end the cut on the close-up from mid2."
-      },
-      "temporal": {
-        "sample_fps": 24,
-        "duplicate_ratio": 0.159,
-        "effective_fps": 20.2,
-        "max_dup_run": 7,
-        "measured": true,
-        "frozen_ratio": 0.0,
-        "frozen_fps": 24.0,
-        "max_frozen_run": 1,
-        "judder_ratio": 0.0,
-        "judder_fps": 24.0,
-        "held_s": 0.67,
-        "max_dup_at_s": 14.96,
-        "duration_s": 18.38
-      },
-      "fingerprint": "?|-|subject_too_small"
-    },
     {
       "ts": "2026-12-17T01:37:29+00:00",
       "slug": "sports_chris_simms_o_to_shut_up",
@@ -4131,35 +2834,1374 @@
         "duration_s": 25.29
       },
       "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-18T11:49:28+00:00",
+      "slug": "sports_peyton_manning_d_an_alltime",
+      "score": 66,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A good ManningCast moment buried under a bad crop of the broadcast's multi-box layout: half the screen is a jacket or an empty desk, one punch-in loses Peyton, and the code word never lands visibly.",
+      "auto_fails": [
+        "junk_imagery: mid3 (21.98s): the punch-in leaves Peyton at the right edge with his back turned and his face partly cut off. In every frame (hook@0.3, mid1, mid5) the top-right panel shows only his jacket or shoulder, because the broadcast's own multi-box layout was cropped badly instead of reframed on the speaker.",
+        "unreadable: hook@0.3 and mid2 (15.49s): our line 'Peyton's secret snap count code' sits on top of the call-sheet graphic's own text rows ('STEER GORD', 'G FAR FLEX'), so it competes with on-screen text from the broadcast."
+      ],
+      "problems": [
+        "Every frame keeps the broadcast's split layout, so the top half is Eli's box plus a cropped panel that shows only Peyton's jacket or shoulder.",
+        "mid3 (21.98s) has Peyton half out of frame at the edge with his back turned.",
+        "Our caption sits over the call-sheet graphic's own text rows (hook@0.3, mid2).",
+        "The payoff is unclear: no frame shows which word is the code, so a stranger cannot tell what the joke is.",
+        "mid2 adds more stacked mini-feeds (game footage under the panels), which makes the screen busy and hard to read."
+      ],
+      "fixes": [
+        "Crop to the single Peyton-and-call-sheet feed at full 9:16 and drop the duplicate top-right panel.",
+        "Aim every punch-in at Peyton's measured face and keep it whole.",
+        "Move our line off the call-sheet rows, or into a clear band under his chin.",
+        "Punch in on the (ON BALLS) row, or put the code word up as a second line on the reveal, so the payoff reads.",
+        "Cut the busy multi-feed stretch around mid2."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 111
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid3",
+        "index": 3,
+        "failure_class": "bad_crop",
+        "visible_evidence": "At 21.98s the zoom pushes Peyton to the bottom-right edge, turned away, half out of frame. The top half shows the Eli box and an empty MNF desk.",
+        "root_cause": "The framing crops the ManningCast multi-box layout as a whole instead of tracking the speaker, so the zoom lands on the layout, not on Peyton.",
+        "repair_goal": "Reframe on the single Peyton-and-call-sheet feed with his face whole and the board readable. Drop the duplicate jacket-only panel and aim the punch-ins at the face measured at that second."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.009,
+        "effective_fps": 23.8,
+        "max_dup_run": 6,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.21,
+        "max_dup_at_s": 36.5,
+        "duration_s": 36.96
+      },
+      "fingerprint": "?|junk_imagery+unreadable|bad_crop"
+    },
+    {
+      "ts": "2026-12-18T12:01:14+00:00",
+      "slug": "sports_peyton_manning_d_an_alltime",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The joke is good, but the shrunken split-screen crop hides the call sheet that proves it and cuts Peyton off at the edge in the hook.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3: Peyton is cut off by the right and top edges, and the call sheet he is pointing at is cut off too. Only 'ON BALLS)' shows, so the key prop is never readable. The source's 'BRB' sticky note fills the top of Eli's panel in every frame (mid1-mid5).",
+        "empty_void: mid0-mid5: the broadcast strip fills only about 38% of the frame height. The rest is a blurred copy of the same footage, and inside the strip a quarter of the picture is a static 'BRB' sticky note."
+      ],
+      "problems": [
+        "hook@0.3: Peyton is cut off at the right and top edges, and the 'ON BALLS' call sheet is barely visible",
+        "Every frame letterboxes the broadcast into about 38% of the height, with blurred filler above and below",
+        "The BRB sticky note takes up a quarter of the picture in every frame",
+        "The payoff at mid5/payoff@-0.4 is Peyton standing still, with no laugh or reaction beat",
+        "mid2 game footage does not show 'balls' or a snap on two, so it is generic b-roll"
+      ],
+      "fixes": [
+        "Reframe to Peyton's panel full height and punch in on the call sheet when he points at it",
+        "Use a face_and_content split with the call sheet on top and Eli's reaction below, and drop the BRB panel",
+        "End on Eli's laugh or reaction instead of a neutral hold",
+        "Swap mid2 for a clip where a hard count or 'on two' snap is audible or visible"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 121
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "bad_crop_hidden_evidence",
+        "visible_evidence": "hook@0.3: the frame cuts Peyton off at the right edge and the top of his head. The call sheet that proves the joke is cropped down to a sliver ('ON BALLS)'). Eli's half is mostly a static BRB note.",
+        "root_cause": "The split-screen source was letterboxed whole into 9:16, which shrinks it to a thin band. Inside that band, the call sheet sits past the right edge of the source's own frame.",
+        "repair_goal": "Crop to Peyton's panel full height and punch in on the call sheet so 'ON BALLS' is readable in the first 2 seconds. Cut away the BRB note and give Eli's face its own region (face_and_content split) instead of the letterboxed band with blurred fill."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.056,
+        "effective_fps": 22.7,
+        "max_dup_run": 8,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.29,
+        "max_dup_at_s": 39.08,
+        "duration_s": 40.21
+      },
+      "fingerprint": "?|empty_void+junk_imagery|bad_crop_hidden_evidence"
+    },
+    {
+      "ts": "2026-12-18T12:14:50+00:00",
+      "slug": "sports_peyton_manning_d_an_alltime",
+      "score": 70,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "Peyton is well framed and the line hooks, but the cut swaps Eli's laughing reaction for a photo card and a pencil-sketch still, so the payoff never lands.",
+      "auto_fails": [
+        "junk_imagery: mid4 cuts from the ManningCast to a pencil-sketch filtered still of Eli diving, and mid3 shows a bordered 'Eli Manning' photo card over blurred game footage. Both are decoration that stands in for Eli's real reaction, and Eli laughing never appears in the cut."
+      ],
+      "problems": [
+        "Eli's reaction, the moment the title and context promise, never appears.",
+        "mid3 is a bordered UI card ('Eli Manning') over blurred footage.",
+        "mid4 is a cheesy sketch-filtered still that breaks the broadcast feel.",
+        "mid2 archive footage is unrelated filler and does not show the 'balls' cadence.",
+        "The ending (payoff@-1.8, payoff@-0.4) is Peyton with hands in pockets, a soft finish with no visible laugh beat."
+      ],
+      "fixes": [
+        "Remove the mid3 card and the mid4 sketch still.",
+        "Keep the ManningCast split screen or cut to Eli's camera as he laughs.",
+        "End on the laugh or the 'balls' punchline, not on Peyton walking off.",
+        "If b-roll is used, show Peyton at the line calling a cadence, not a generic pile-up."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 98
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid4",
+        "index": 4,
+        "failure_class": "junk_imagery",
+        "visible_evidence": "mid4 is a full-frame pencil-sketch filtered still of Eli in a Giants uniform on a blurred backdrop. mid3 is a bordered 'Eli Manning' card widget over game footage. Eli's on-camera laugh, the reaction the title promises, is never shown.",
+        "root_cause": "The show-it cut-ins replaced the ManningCast split screen with generic Eli pictures, so the second half of the exchange (Eli cracking up) is cut away and the punchline has no reaction.",
+        "repair_goal": "Drop the sketch still and the card. Stay on the ManningCast feed and include Eli's camera (split screen, or cut to Eli) when he laughs, so the joke lands on a visible reaction. Make sure the 'balls' line itself is heard on screen before the end."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.01,
+        "effective_fps": 23.8,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.001,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.001,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 32.58,
+        "duration_s": 32.75
+      },
+      "fingerprint": "?|junk_imagery|junk_imagery"
+    },
+    {
+      "ts": "2026-12-18T12:18:34+00:00",
+      "slug": "sports_chuck_clark__after_being",
+      "score": 83,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A real ejection meltdown with clear restraint shots, but the crop loses Clark during the outburst and the ending fades out with him smiling instead of peaking.",
+      "auto_fails": [],
+      "problems": [
+        "hook@0.3: Clark's face is half cut off at the right edge in the very first frame.",
+        "mid1-mid2 (4.6-6.7s): the crop shows a blurred arm, then empty turf, so the outburst itself is missed.",
+        "payoff@-0.4: it ends on Clark walking off half-smiling with a teammate, which undercuts 'loses it' and gives no final peak."
+      ],
+      "fixes": [
+        "Start on the hook@1.5 framing (Clark whole, shouting) or aim the opening crop at his face.",
+        "Track Clark's measured position through 4-7s, or trim the whip pan.",
+        "End on the restraint (mid3/mid4), or add a punch-in on Clark's reaction as he is led off."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 45
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid1",
+        "index": 5,
+        "failure_class": "crop_misses_subject",
+        "visible_evidence": "mid1 (4.6s) is a motion-blurred close-up of an arm and a referee's hand. Clark's face and reaction are not in frame. At mid2 (6.7s) the camera whip-pans across empty turf, so for a few seconds the person who 'loses it' is not visible.",
+        "root_cause": "A tight static 9:16 window over a broadcast camera that whip-pans. The crop is not tracking Clark during the outburst.",
+        "repair_goal": "Aim the crop at Clark's measured position through 4-7s, or cut that whip-pan stretch, so the outburst itself is on screen before the teammates step in."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 15.0
+      },
+      "fingerprint": "?|-|crop_misses_subject"
+    },
+    {
+      "ts": "2026-12-18T12:23:40+00:00",
+      "slug": "sports_ja_morant__get_tangled",
+      "score": 61,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "There is a real scuffle here, but our line sits on the TV scorebug for most of the clip, the hook opens on ordinary half-court play, and the ending is the back of someone's head instead of Morant and Jokic.",
+      "auto_fails": [
+        "junk_imagery: payoff@-0.4: the frame is filled by the back of a bald man's head with Jokic half-hidden behind it. Neither Morant nor Jokic is clearly shown in mid1-mid4 either; the crop sits on coaches and the backs of jerseys (#23 Johnson, #72 referee).",
+        "unreadable: mid1 through mid5: our line 'Ja Morant and Jokic get separated' is printed on top of the TV scorebug (DEN 115 / POR), covering the score. In mid3 and mid4 the yellow word captions are stacked right above it as well."
+      ],
+      "problems": [
+        "Our line overlaps the broadcast scorebug from mid1 to the end (text on source graphics).",
+        "Hook frames hook@0.3 to hook@2.2 show routine half-court play with no tangle, so nothing makes a stranger stay.",
+        "Neither Morant nor Jokic can be clearly identified in the scrum crops at mid1 and mid2, so the moment the line promises is not shown.",
+        "Payoff@-0.4 ends on a tight crop of the back of a bald head, which hides the people who matter.",
+        "At mid3 and mid4 the yellow word captions are stacked directly above our line and the scorebug, so the bottom third is crowded with text."
+      ],
+      "fixes": [
+        "Move our line to the upper zone above the scrum, or into the top letterbox band, for the whole cut.",
+        "Open on the tangle itself (Jokic and Morant locked up), not the wide play before it.",
+        "Aim the crop at Jokic and Morant during the separation so both are in frame.",
+        "End on the clearest shot of the two being pulled apart, not the close-up of the back of a head.",
+        "Drop the word captions while the scorebug and our line are both in the bottom third."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 92
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid1",
+        "index": 1,
+        "failure_class": "text_on_source_graphics",
+        "visible_evidence": "mid1 (t=7.76s): our white outlined line sits directly over the NBC scorebug bar, so both are hard to read. It stays there through mid5 and the payoff.",
+        "root_cause": "When the cut went from the wide hook shot to the zoomed scrum, the scorebug moved up into the bottom-third caption zone. The line's position was not measured again after that cut.",
+        "repair_goal": "Measure the scorebug position after the 2.5s cut and move our line to an upper zone that has no graphic and no face (above the scrum, in the top letterbox band). Then tighten the crop on the scrum so Morant and Jokic are both in frame at the moment they are separated, and end on that rather than the"
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.001,
+        "effective_fps": 24.0,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 24.46,
+        "duration_s": 30.79
+      },
+      "fingerprint": "?|junk_imagery+unreadable|text_on_source_graphics"
+    },
+    {
+      "ts": "2026-12-18T12:27:27+00:00",
+      "slug": "sports_ja_morant__get_tangled",
+      "score": 53,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "The crop sits on the bench and the referee's back while the tangle happens off-frame, and Ja Morant never appears.",
+      "auto_fails": [
+        "junk_imagery: The crop misses the moment itself. In hook@0.3-hook@2.2 the frame sits on Portland's bench staff and the back of referee #15 while the tangle happens cut off at the left edge. In mid0 the Denver player is hidden behind the ref. Ja Morant can't be picked out in any frame, so the footage never shows the two players the line names."
+      ],
+      "problems": [
+        "The hook frames (hook@0.3 to hook@2.2) show bench staff and the referee's back, not the tangle.",
+        "Ja Morant, who is named in the line and the title, can't be identified in any frame. Players visible are Portland's #91 Cissoko and #33, with Jokic only in mid4 and mid5.",
+        "The actual contact is never cleanly seen; most frames show the aftermath with players being separated.",
+        "The final punch-in (payoff@-0.4) adds dark bands at the top and bottom and crops the broadcast scorebug mid-word."
+      ],
+      "fixes": [
+        "Aim the vertical crop on the two players while they are tangled, from frame one.",
+        "Start the cut on the contact itself, not on the bench reaction.",
+        "Check that Ja Morant actually appears in the source; if he does not, refuse the clip or rename it to what is shown.",
+        "Cap the final zoom so it does not leave black bands or slice the scorebug."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 67
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "crop_misses_subject",
+        "visible_evidence": "From hook@0.3 to hook@2.2 the 9:16 window frames Portland's bench coaches, empty chairs and referee #15's back. The tangle is off the left edge or behind the ref, and neither Ja nor Jokic is visible.",
+        "root_cause": "The vertical crop is centred on the bench and the ref instead of the two players locked up, so the promised moment is not on screen when a stranger decides whether to stay.",
+        "repair_goal": "Re-aim the opening crop on the two players while they are tangled, so both are clearly visible in the first second. If the source never shows Ja Morant in frame, drop the clip or rewrite the line to name only what is visible."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.0,
+        "effective_fps": 24.0,
+        "max_dup_run": 1,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 22.29
+      },
+      "fingerprint": "?|junk_imagery|crop_misses_subject"
+    },
+    {
+      "ts": "2026-12-18T12:30:39+00:00",
+      "slug": "sports_lebron_james__hole_in_one",
+      "score": 78,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 2
+      },
+      "one_line": "A real, clearly shown moment that pays off well (ball in the cup, LeBron celebrating), but the first second is a blurry cap seen from behind and the source carries another account's burned-in stickers.",
+      "auto_fails": [],
+      "problems": [
+        "The hook opens on a blurry back of a cap and the backs of shoulders (hook@0.3, hook@0.8). A stranger cannot see who or what this is for about a second.",
+        "The source footage carries another editor's burned-in 'LEHOLE-IN-ONE / HIS FIRST EVER' stickers for the whole video, so it reads as a repost of someone else's edit.",
+        "The ball's flight from the swing is never seen. The cut goes from the swing (mid1) straight to the walk-up (mid2)."
+      ],
+      "fixes": [
+        "Open on the celebration at the flag or the ball in the cup, or trim the blurry first second.",
+        "Prefer a source without another account's burned-in captions, or crop or cover them.",
+        "If the source has it, keep a beat of the ball landing or rolling between the swing and the walk-up."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 96
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "weak_opening_frame",
+        "visible_evidence": "hook@0.3 is the blurry back of a man's white cap filling the frame, and hook@0.8 is the backs of two people's shoulders. LeBron and the shot do not appear until about 8s (mid1).",
+        "root_cause": "The cut starts at the start of the source, on a reaction filmed from behind, instead of on the moment itself.",
+        "repair_goal": "Open on the clearest shot: LeBron's arms-up celebration at the flag (mid3) or the ball in the cup (mid4), then play the swing. Alternatively, trim the first second of blurry backs."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.164,
+        "effective_fps": 20.1,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.154,
+        "frozen_fps": 20.3,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.111,
+        "judder_fps": 21.3,
+        "held_s": 0.0,
+        "max_dup_at_s": 10.33,
+        "duration_s": 31.88
+      },
+      "fingerprint": "?|-|weak_opening_frame"
+    },
+    {
+      "ts": "2026-12-18T12:32:56+00:00",
+      "slug": "sports_matvei_michkov_comment_brad",
+      "score": 44,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 0,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 3
+      },
+      "one_line": "A distant fan shot of the Flyers bench never shows Michkov saying anything to Marchand, so the promised moment is missing.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 to payoff@-0.4: a far-off phone shot from the upper stands holds on the Flyers bench, with the players as tiny figures. Michkov is never identifiable, Marchand never appears, and no exchange between them is visible, so the footage does not show what the line claims.",
+        "dead_air: mid1 to payoff@-0.4: about 10s of the same wide bench shot. Nobody is heard speaking and no event happens. Only the camera wobbles and the bench shifts slightly."
+      ],
+      "problems": [
+        "The players are tiny specks seen from the upper deck. Michkov is never identifiable (hook@0.3, mid0).",
+        "Marchand does not appear in any frame.",
+        "No spoken exchange is visible or audible, so a stranger cannot tell what happened (payoff@-0.4).",
+        "From mid1 to the end the shot is a near-static bench with nothing happening."
+      ],
+      "fixes": [
+        "Find a broadcast or close angle where Michkov is seen speaking to Marchand.",
+        "If that footage doesn't exist, drop this post. A punch-in on this distant clip would still not show the remark."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 47
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "dead_air",
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid2",
+        "index": 2,
+        "failure_class": "moment_not_shown",
+        "visible_evidence": "mid2 to mid5: a static wide view from the upper deck of the Flyers bench. The players are unidentifiable specks, there is no Michkov close-up and Marchand is not in frame.",
+        "root_cause": "The source is a distant fan phone clip of a bench celebration. It cannot show the remark the title promises, and the cut adds no zoom on the player who matters.",
+        "repair_goal": "Use a source that shows Michkov's face as he says something to Marchand, such as a broadcast angle or a close fan angle. If none exists, drop the clip; the moment cannot be shown from this footage."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.03,
+        "effective_fps": 23.3,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.003,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.003,
+        "judder_fps": 23.9,
+        "held_s": 0.0,
+        "max_dup_at_s": 10.42,
+        "duration_s": 15.54
+      },
+      "fingerprint": "?|dead_air+junk_imagery|moment_not_shown"
+    },
+    {
+      "ts": "2026-12-18T12:35:57+00:00",
+      "slug": "sports_israel_adesanya_rs_backstage",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 2
+      },
+      "one_line": "Strong emotional subject, but the dark crop cuts off his face midway, the ending drifts to van b-roll without him, and our line garbles over the source's own caption.",
+      "auto_fails": [
+        "junk_imagery: mid2 (t=11.24s): the crop leaves only a sliver of Adesanya's face on the far left edge while the rest of the frame is black background. mid3 also pushes his face to the left edge.",
+        "empty_void: Measured dark_fraction is 0.861. In mid2 and mid4 (t=11.24s, 19.97s) most of the frame is near-black, and the letterbox bands add more dead space.",
+        "unreadable: payoff@-0.4 (t=25.94s): our line 'Adesanya fights back' sits over a burned-in duplicate of the source's own caption, so the letters double and garble ('Adesanya)fights back')."
+      ],
+      "problems": [
+        "mid2: the crop pushes Adesanya's face mostly out of frame on the left edge in near darkness",
+        "mid4-mid5 and payoff: the cut ends on van b-roll, so the promise to fight Shara is never clearly landed on his face",
+        "payoff: our caption line overlaps a burned-in source caption and the text doubles",
+        "About 86% of the frames are dark, and the letterbox bands waste the top and bottom of the frame"
+      ],
+      "fixes": [
+        "Re-aim the punch-in or crop on the face measured at each second so his whole face stays in frame",
+        "Trim the van b-roll tail and end on his spoken 'let's fight Shara' line",
+        "Run line_spot across the full cut and move our line off the source caption band, or crop past it",
+        "Brighten or lift the shadows on the backstage footage and fill the frame instead of letterboxing"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.861,
+        "sampled": 79
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "mid5",
+        "index": 5,
+        "failure_class": "text_over_source_caption_and_subject_absent",
+        "visible_evidence": "From t=24.34s to the end, the footage is a dark van interior shot from behind an unidentified man. Adesanya is not visible. Our line doubles over the source's own burned-in caption at the bottom.",
+        "root_cause": "The cut runs past the backstage close-up into b-roll from the source edit. That b-roll already has its own caption in our line's zone, and line_spot did not move our line.",
+        "repair_goal": "End the cut on Adesanya's face delivering the 'fight Shara' promise, so the payoff is seen and heard on him. Re-measure the bottom-third zone across the whole cut and move or drop our line wherever the source has burned-in text. Re-aim the crop at mid2 so his whole face is in frame."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.119,
+        "effective_fps": 21.1,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.108,
+        "frozen_fps": 21.4,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.106,
+        "judder_fps": 21.5,
+        "held_s": 0.0,
+        "max_dup_at_s": 7.67,
+        "duration_s": 26.33
+      },
+      "fingerprint": "?|empty_void+junk_imagery+unreadable|text_over_source_caption_and_subject_absent"
+    },
+    {
+      "ts": "2026-12-18T12:38:09+00:00",
+      "slug": "sports_israel_adesanya_rs_backstage",
+      "score": 44,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 1,
+        "data_demo": 1,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 0,
+        "temporal_craft": 2
+      },
+      "one_line": "The crop cuts Adesanya to half a face at the edge, and the clip ends on near-black frames of a coach, so the promise never lands.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 to hook@2.2: Adesanya is pushed to the right edge with half his face out of frame, and an empty car seat fills the centre. In payoff@-1.8 and payoff@-0.4 the frame is almost black and only a dim coach shows, not the speaker.",
+        "dead_air: mid4 through payoff@-0.4 is a dark van interior and then near-black frames of a coach. There is no visible reaction, and the promise the line makes is never seen being delivered.",
+        "empty_void: Dark fraction is 0.52. payoff@-1.8 is almost all black, and mid4 is a silhouette against darkness.",
+        "unreadable: In mid3, payoff@-1.8 and payoff@-0.4 our line sits across the top of the subject's head or face against footage that runs to the frame top. In mid3 it covers the man's forehead."
+      ],
+      "problems": [
+        "From hook@0.3 to mid0 the speaker is half out of frame on the right and an empty seat fills the centre.",
+        "From mid4 to payoff@-0.4 the frames are a dark silhouette or near-black, so a viewer sees nothing.",
+        "Our line overlaps the subject's head or face in mid3 and the payoff frames.",
+        "The payoff never shows him saying 'Let's fight Shara', so a stranger cannot tell what he is promising."
+      ],
+      "fixes": [
+        "Reframe the crop on Adesanya's face for every shot where he speaks.",
+        "Trim the dark van and coach frames and end on his line about fighting Shara.",
+        "Raise the exposure on the low-light footage.",
+        "Place our line in a band with no face in it."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.52,
+        "sampled": 50
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "dead_air",
+        "empty_void",
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "crop_cuts_subject",
+        "visible_evidence": "From hook@0.3 to mid0, Adesanya is a half face at the right edge, and the centre of the 9:16 frame is an empty car headrest.",
+        "root_cause": "The vertical crop is centred on the frame instead of on the speaker's face, and the dark, low-light source was used without checking whether it was watchable. The clip also ends on near-black frames of a coach rather than the promise.",
+        "repair_goal": "Aim the crop at Adesanya's face for every shot where he speaks. Cut out the near-black coach and van frames so the cut ends on him saying he will fight Shara. Brighten the footage, and move our line into a zone with no face in it."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.134,
+        "effective_fps": 20.8,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.128,
+        "frozen_fps": 20.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.126,
+        "judder_fps": 21.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.12,
+        "duration_s": 16.58
+      },
+      "fingerprint": "?|dead_air+empty_void+junk_imagery+unreadable|crop_cuts_subject"
+    },
+    {
+      "ts": "2026-12-18T12:47:02+00:00",
+      "slug": "sports_cedric_coward_the_warriors",
+      "score": 66,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "",
+      "auto_fails": [
+        "junk_imagery: mid3 (t=9.72s) cuts to an unrelated home video of a toddler in a star hoodie shrugging. It is not Coward, not basketball and not Steph Curry, just a meme insert dropped into a press-conference quote."
+      ],
+      "problems": [],
+      "fixes": [],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 50
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid3",
+        "index": 3,
+        "failure_class": "junk_imagery",
+        "visible_evidence": "mid3 (t=9.72s) shows a toddler in a Mario-star hoodie shrugging in a kitchen, an unrelated meme clip spliced into Coward's quote about Steph Curry.",
+        "root_cause": "The source repost or the editor dropped in a reaction meme with no link to the subject. The footage stops showing who the line is about.",
+        "repair_goal": "Remove the toddler meme insert. Stay on Coward's presser, or cut to checked game footage of Coward scoring against the Warriors or sharing the floor with Curry, so the whole cut shows the people the line names."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.111,
+        "effective_fps": 21.3,
+        "max_dup_run": 7,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.25,
+        "max_dup_at_s": 15.75,
+        "duration_s": 16.54
+      },
+      "fingerprint": "?|junk_imagery|junk_imagery"
+    },
+    {
+      "ts": "2026-12-18T12:50:53+00:00",
+      "slug": "sports_cedric_coward_the_warriors",
+      "score": 70,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, correctly framed Cedric Coward presser, but it is a static talking head with no captions, so the 'now Steph's on the court with me' payoff only lands if the sound is on.",
+      "auto_fails": [],
+      "problems": [
+        "No word captions: the whole quote, including the payoff line, depends on the audio.",
+        "From mid3 to the end it is the same static podium angle, with one hook line for the whole video.",
+        "The hook frames (hook@0.3 to hook@2.2) are a plain talking head with no visual shock to stop a stranger scrolling.",
+        "The game cut-in at mid0 is generic action and does not show the 44-point performance or Curry."
+      ],
+      "fixes": [
+        "Add word captions, or a second on-screen line at the turn of the quote.",
+        "Punch in, with a sound hit, on the line 'Steph Curry's on the court with me'.",
+        "Open on, or cut in, Coward's own buckets against the Warriors, ideally over Curry, to prove the 44."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 46
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid4",
+        "index": 4,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "From mid3 to payoff@-0.4 the frames are a near-identical static podium shot. He looks down and the same hook line stays on screen. There are no word captions, so nothing visible shows the turn of the quote ('now Steph's on the court with ME').",
+        "root_cause": "The cut relies only on the audio for the payoff line. With no captions and the hook line never changing, a muted viewer cannot tell that the punchline landed.",
+        "repair_goal": "Put word captions on the quote, or a second line at the turn ('Now Steph's on the court with ME'), and add a punch-in at the second he says it. A second cut-in of the 44-point game in the middle would also help."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.159,
+        "effective_fps": 20.2,
+        "max_dup_run": 8,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.75,
+        "max_dup_at_s": 10.04,
+        "duration_s": 15.46
+      },
+      "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-18T13:00:03+00:00",
+      "slug": "sports_cedric_coward_the_warriors",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A clean, well-framed podium quote with relevant game cut-ins and a readable two-step line. It lands, but the hook leaves out the 44-point context that makes the quote matter.",
+      "auto_fails": [],
+      "problems": [
+        "The hook never says or shows that he just scored 44 on the Warriors, so a stranger misses the stakes",
+        "The game cut-ins do not clearly show Coward scoring or Curry, so the shift from 'him with Curry' to 'Curry with him' is only told, not shown",
+        "The pronoun 'he' in the hook line is unclear on first read"
+      ],
+      "fixes": [
+        "Cut in a Coward bucket against Golden State within the first 2s",
+        "Show Curry on the floor in one cut-in so the role flip can be seen",
+        "Consider 'He dropped 44 on Curry's Warriors \ud83d\ude33' as the hook line"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 50
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "missing_context",
+        "visible_evidence": "hook@0.3\u20132.2 is a still podium shot under 'Last year he was on the court with Curry'. Nothing says he just scored 44 on the Warriors, and 'he' is unclear because Curry is never on screen",
+        "root_cause": "The on-screen line keeps the quote but leaves out the 44-point game that gives the quote its weight, and the game cut-ins never show Coward scoring or Curry",
+        "repair_goal": "Open on or quickly cut to a Coward bucket against Golden State (or Curry on the floor) during the first seconds, so the stakes of the quote are seen and not just told"
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.058,
+        "effective_fps": 22.6,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 1.08,
+        "duration_s": 16.54
+      },
+      "fingerprint": "?|-|missing_context"
+    },
+    {
+      "ts": "2026-12-19T02:26:12+00:00",
+      "slug": "sports_peyton_manning_and_eli_manning_d_",
+      "score": 83,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "Strong, cleanly framed ManningCast moment with the 'ON BALLS' code word on screen, but it ends on more talk rather than the laugh.",
+      "auto_fails": [],
+      "problems": [
+        "The payoff lands mid-clip (~18s, 'WE'D SAY BALLS') and the last ~10s are more explanation with no reaction.",
+        "Eli is never shown, though the title says Peyton explains it to Eli.",
+        "The word captions sit on the edge of the broadcast's picture-in-picture game feed in the later frames (mid4 onward)."
+      ],
+      "fixes": [
+        "Trim the end to finish right after 'we'd say balls', or follow it with Eli's or the booth's laughter.",
+        "If the source has Eli's reaction box, cut it in so the 'to Eli' in the title pays off.",
+        "Raise the word captions slightly so they clear the PiP box."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 93
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid5",
+        "index": 5,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "payoff@-1.8 to payoff@-0.4 end on Peyton mid-explanation ('I TAUGHT YOU ... TIME AGO'). Eli never appears and there is no reaction, so the clip ends on talk instead of the laugh the 'family-show warning' framing promises. The biggest beat ('WE'D SAY BALLS', mid3 at ~18s) arrives in the middle and no",
+        "root_cause": "The cut runs past the punchline into the next sentence instead of ending on the 'balls' code word and Eli's or the booth's reaction.",
+        "repair_goal": "End the cut about 1s after 'WE'D SAY BALLS' lands, or bring in Eli's reaction or laugh audio right after it, so the clip finishes on the laugh and not on more explanation."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.023,
+        "effective_fps": 23.4,
+        "max_dup_run": 7,
+        "measured": true,
+        "frozen_ratio": 0.001,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.25,
+        "max_dup_at_s": 13.29,
+        "duration_s": 30.92
+      },
+      "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-19T02:32:21+00:00",
+      "slug": "sports_damian_lillard_ll_45_minute",
+      "score": 70,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 3,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "Clean, well-framed Lillard presser clip with readable text, but it is a flat talking head that ends on 'multiple specialists' instead of landing the outright denial the line promises.",
+      "auto_fails": [],
+      "problems": [
+        "The hook frames (hook@0.3-2.2) start mid-sentence on 'and I've done everything', a weak first line for a stranger.",
+        "The promised payoff ('shuts down the blood clot report') never visibly lands: the clip ends on 'multiple specialists' with him glancing away (payoff@-0.4).",
+        "The mid2 overhead rim b-roll (Bobby Portis, a 76ers player) breaks up the statement and illustrates nothing he is saying.",
+        "No reaction moments: it is one continuous static presser shot with no emphasis."
+      ],
+      "fixes": [
+        "Cut the clip to end on his direct denial ('I do not have a blood clot').",
+        "Open on his strongest, most defiant line rather than mid-sentence.",
+        "Drop the unrelated rim b-roll or swap in footage of Lillard himself playing.",
+        "Add a punch-in on the denial line for emphasis."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 96
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "seg1",
+        "index": 1,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "From mid3 to payoff@-0.4 it is the same static talking head repeating 'multiple specialists'. The cut ends on him looking off to the side, with no clear 'I do not have a blood clot' moment landing on screen. The mid2 b-roll of an overhead rim shot interrupts the statement and says nothing about the ",
+        "root_cause": "A 32-second slice of a 4.5-minute statement was cut around the medical-process detail (blood work, specialists) instead of the line where he directly denies the clot. The b-roll is filler and not tied to anything he says.",
+        "repair_goal": "End on the sentence where Lillard says outright he does not have a blood clot, and put it in the last 3 seconds. Open on his sharpest line, such as 'I don't need to be protected'. Drop or replace the unrelated rim b-roll so the statement stays continuous."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.007,
+        "effective_fps": 23.8,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.003,
+        "frozen_fps": 23.9,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.001,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.0,
+        "duration_s": 32.0
+      },
+      "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-19T02:36:50+00:00",
+      "slug": "sports_damian_lillard_ll_45_minute",
+      "score": 66,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "This is the real Lillard presser, but it never shows him saying the clot denial the title promises and ends mid-thought on 'multiple specialists'.",
+      "auto_fails": [],
+      "problems": [
+        "The hook is a low-energy talking head opening on 'THE FIRST THING', with no stakes in the first two seconds beyond our text line.",
+        "The promised moment ('not a clot') is never visibly said; the word captions show only fragments around it.",
+        "The ending (mid5 to payoff@-0.4) holds on 'MULTIPLE SPECIALISTS.' with no landing line.",
+        "The b-roll at mid2 and mid4 is generic old highlight footage that adds nothing to the calf story.",
+        "The punch-in at hook@1.5 is very tight and cuts off his forehead."
+      ],
+      "fixes": [
+        "Choose the window that contains 'I don't have a clot' and end the cut on it.",
+        "Open on the most striking quote or the denial itself rather than the preamble.",
+        "Replace or trim the generic highlight b-roll; if b-roll is used, show the calf or the game where it tightened.",
+        "Loosen the hook punch-in so his whole head stays in frame."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 49
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "payoff",
+        "index": 5,
+        "failure_class": "weak_payoff",
+        "visible_evidence": "From mid3 through payoff@-0.4 the caption sits on 'MULTIPLE SPECIALISTS.' and the clip ends on the same flat talking head. No frame shows him saying the line the title promises ('I don't have a clot'). The captions only show fragments like 'I DON'T NEED', 'I CAN ALSO' and 'TO BE PROTECTED.'.",
+        "root_cause": "The 16 seconds were cut from a 4.5-minute statement, and the window misses the sentence that says the news. The clip trails off mid-explanation instead of landing on the denial.",
+        "repair_goal": "Recut so the clip ends on Lillard plainly saying he does not have a clot, ideally with a punch-in on that line. Open on the strongest quote, not 'the first thing'. A stranger should hear the denial in his own words before the clip ends."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.005,
+        "effective_fps": 23.9,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 14.96,
+        "duration_s": 16.29
+      },
+      "fingerprint": "?|-|weak_payoff"
+    },
+    {
+      "ts": "2026-12-19T02:42:11+00:00",
+      "slug": "sports_damian_lillard_ll_45_minute",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A clean, well-framed Lillard press clip that delivers what the hook line promises: he says on camera that he does not have a clot. The only weak spot is the blur-letterboxed injury b-roll.",
+      "auto_fails": [],
+      "problems": [
+        "The injury b-roll at mid0/mid3 is a landscape broadcast clip letterboxed with blurred bars, and it pushes Lillard to the lower-left edge while Turner's legs dominate the frame.",
+        "The hook opens on a static talking head. The first two seconds have no motion beat or cut-in to grab a scroller."
+      ],
+      "fixes": [
+        "Crop the court b-roll tall on Lillard as he lies on the floor instead of using the blur-fill letterbox.",
+        "Open on the injury moment (Lillard down on the court) for the first second, then cut to him answering, so the hook shows the stakes before the talking head."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 136
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "mid0",
+        "index": 1,
+        "failure_class": "letterboxed_broadcast_insert",
+        "visible_evidence": "At mid0 and mid3 the on-court b-roll of Lillard on the floor sits in a horizontal band with blurred copies above and below. In mid3 Lillard is pushed to the lower-left edge, and the frame centres on Turner's legs.",
+        "root_cause": "The landscape broadcast clip was fitted into 9:16 with a blur fill instead of being cropped tall on Lillard.",
+        "repair_goal": "Crop the injury b-roll tall around Lillard on the floor so he fills the frame, or use a tighter replay angle. Do not use the blur-bar letterbox."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.01,
+        "effective_fps": 23.8,
+        "max_dup_run": 3,
+        "measured": true,
+        "frozen_ratio": 0.002,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.001,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 6.08,
+        "duration_s": 45.17
+      },
+      "fingerprint": "?|-|letterboxed_broadcast_insert"
+    },
+    {
+      "ts": "2026-12-19T02:50:22+00:00",
+      "slug": "sports_michael_porter_jr___point_debut",
+      "score": 62,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 3
+      },
+      "one_line": "A whole repost of another creator's edit, with their caption, letterbox and blur band. It is a postgame talking head with no visible payoff about playing with Z.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 through payoff@-0.4: the footage is another creator's finished edit reposted whole. It has its own baked-in caption ('Big Mike after his 28 point debut \ud83d\udd25', not our hook 'MPJ on his 28 point debut'), its own black letterbox at the top and a blurred strip at the bottom. It is a video inside a video, and in mid4 and payoff@-0.4 the zoom crops the broadcast scorebug to 'RTER JR' / '3-P'."
+      ],
+      "problems": [
+        "The footage is a re-upload of another account's edit: its own caption, a top black bar and a blurred bottom strip (hook@0.3, mid0).",
+        "The on-screen line is the source's caption, not ours ('Big Mike...' vs the hook 'MPJ on his 28 point debut').",
+        "The zoom crops the broadcast scorebug at both edges in mid4 and payoff@-0.4.",
+        "Nothing on screen gives the title's payoff (playing with Z). It is 17 seconds of one face talking."
+      ],
+      "fixes": [
+        "Source the original broadcast interview rather than a social repost.",
+        "Crop full-bleed 9:16 with no letterbox or blur band, and use our own single line in the bottom third.",
+        "Keep the scorebug either whole or fully out of frame.",
+        "End on the quote about Zion so the title's promise lands."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 51
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "junk_imagery"
+      ],
+      "weakest_scene": {
+        "id": "mid4",
+        "index": 4,
+        "failure_class": "restream_repost",
+        "visible_evidence": "mid4 and payoff@-0.4: a reposted edit with someone else's caption, a letterbox and a blurred band. The zoom cuts the scorebug off at both edges, and nothing on screen shows what he says about playing with Z.",
+        "root_cause": "The source is a social repost of an already-edited clip, not the broadcast interview, so the cut carries another channel's caption and framing.",
+        "repair_goal": "Pull the original broadcast or team interview, crop it clean to 9:16 with no foreign caption or letterbox, put our single line in the bottom third, and end on his quote about Z."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.012,
+        "effective_fps": 23.7,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 1.96,
+        "duration_s": 17.08
+      },
+      "fingerprint": "?|junk_imagery|restream_repost"
+    },
+    {
+      "ts": "2026-12-19T02:53:12+00:00",
+      "slug": "sports_israel_adesanya_rs_backstage",
+      "score": 57,
+      "verdict": "block",
+      "dimensions": {
+        "hook": 2,
+        "data_demo": 2,
+        "mascot": 4,
+        "craft": 1,
+        "pace": 1,
+        "payoff": 1,
+        "temporal_craft": 2
+      },
+      "one_line": "The emotional promise is real and present in the middle, but the hook crops Adesanya to the edge, our line collides with burned-in captions, and the cut ends on black footage of an unidentified coach.",
+      "auto_fails": [
+        "junk_imagery: hook@0.3 and hook@1.5: Adesanya, the speaker, is pushed to the right edge with half his face out of frame. Most of the shot is an empty car seat, so the crop cuts off the person who matters.",
+        "empty_void: dark_fraction 0.52. In mid4 the frame is a near-black silhouette of the driver. In mid5 and payoff@-0.4 a coach's face is barely visible in pitch-black footage. In hook@0.3 the top third is black letterbox above an empty seat.",
+        "unreadable: mid1: our line 'Adesanya promises his coaches he'll heal' sits directly on top of the source's own burned-in caption 'GET THAT FOOT HELP', and the two text blocks collide. The word captions also duplicate the source's own subtitles."
+      ],
+      "problems": [
+        "Hook crop puts the speaker half out of frame at the right edge over an empty seat (hook@0.3, hook@1.5).",
+        "Our line sits on top of the source's 'GET THAT FOOT HELP' caption (mid1).",
+        "Our word captions duplicate the source's own subtitles.",
+        "The last third (mid4 to payoff@-0.4) is near-black footage of an unidentified coach, so the payoff does not land on Adesanya.",
+        "Over half the frame is dark (dark_fraction 0.52)."
+      ],
+      "fixes": [
+        "Reframe the hook on Adesanya's face, measured each second.",
+        "Move our line to a zone clear of the source's burned-in text, or drop the word captions where the source already captions itself.",
+        "Trim the dark coach tail and end on Adesanya's 'fight Shara' line or his tearful 'straight to work'.",
+        "Open on the tearful close-up (mid2) as the first frame."
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.52,
+        "sampled": 50
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [
+        "empty_void",
+        "junk_imagery",
+        "unreadable"
+      ],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "crop_cuts_speaker",
+        "visible_evidence": "hook@0.3 to hook@2.2: Adesanya is half out of frame at the right edge while the center shows an empty car-seat headrest. The ending frames (mid4, mid5, payoff@-0.4) are near-black shots of the coach/driver.",
+        "root_cause": "The 9:16 reframe was centered on the frame instead of the speaker's face, and the cut runs on into dark coach footage after Adesanya's promise, so it ends on darkness rather than his emotional line.",
+        "repair_goal": "Aim the crop at Adesanya's face for the whole hook. Move our line off the source's burned-in captions (or drop the duplicate word captions). End the cut on Adesanya's 'straight to work' or 'fight Shara' line instead of the black coach footage."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.103,
+        "effective_fps": 21.5,
+        "max_dup_run": 2,
+        "measured": true,
+        "frozen_ratio": 0.101,
+        "frozen_fps": 21.6,
+        "max_frozen_run": 2,
+        "judder_ratio": 0.098,
+        "judder_fps": 21.6,
+        "held_s": 0.0,
+        "max_dup_at_s": 0.12,
+        "duration_s": 16.58
+      },
+      "fingerprint": "?|empty_void+junk_imagery+unreadable|crop_cuts_speaker"
+    },
+    {
+      "ts": "2026-12-19T02:56:02+00:00",
+      "slug": "sports_lebron_james__hole_in_one",
+      "score": 87,
+      "verdict": "ship",
+      "dimensions": {
+        "hook": 3,
+        "data_demo": 4,
+        "mascot": 4,
+        "craft": 2,
+        "pace": 2,
+        "payoff": 2,
+        "temporal_craft": 3
+      },
+      "one_line": "A real, clear ace: an immediate celebration, the ball shown in the cup, and him picking it out. The main flaw is that the source's own sticker captions sit under our line the whole time.",
+      "auto_fails": [],
+      "problems": [
+        "The source has burned-in 'LEHOLE-IN-ONE / HIS FIRST EVER' stickers, which makes this look like a re-upload of another account's edit",
+        "The tee shot is never shown; the ace is proved only by the reaction and the ball-in-cup shot",
+        "Three text blocks stay on screen for the whole video"
+      ],
+      "fixes": [
+        "Use a clean source without stickers, or crop the sticker band out",
+        "Add a punch-in on the hook@0.3 celebration so the first second hits harder"
+      ],
+      "motion": {
+        "longest_static_s": 0.0,
+        "static_at_s": null,
+        "dark_fraction": 0.0,
+        "sampled": 86
+      },
+      "judge": "headless-claude",
+      "model": "opus",
+      "rubric_sha": "923d169cfb",
+      "schema": 2,
+      "format": null,
+      "checks_hit": [],
+      "weakest_scene": {
+        "id": "hook",
+        "index": 0,
+        "failure_class": "stacked_text_clutter",
+        "visible_evidence": "From hook@0.3 to the end, the source's burned-in white and red stickers ('LEHOLE-IN-ONE', 'HIS FIRST EVER') sit across his legs, and our own line sits above them. That makes three text blocks on screen for the whole video, and the tee shot is never shown.",
+        "root_cause": "The source clip is already another account's edit with its own graphics, so our line is stacked on top of a repost's captions.",
+        "repair_goal": "If a cleaner upload without the stickers exists, use it, or crop/zoom to cut the sticker band. Open on the arms-up celebration with a punch-in on the reaction."
+      },
+      "temporal": {
+        "sample_fps": 24,
+        "duplicate_ratio": 0.004,
+        "effective_fps": 23.9,
+        "max_dup_run": 4,
+        "measured": true,
+        "frozen_ratio": 0.0,
+        "frozen_fps": 24.0,
+        "max_frozen_run": 1,
+        "judder_ratio": 0.0,
+        "judder_fps": 24.0,
+        "held_s": 0.0,
+        "max_dup_at_s": 3.12,
+        "duration_s": 28.75
+      },
+      "fingerprint": "?|-|stacked_text_clutter"
     }
   ],
   "showrunner_recurrence": {
     "?|-|weak_payoff": {
-      "count": 15,
+      "count": 12,
+      "days": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19"
+      ]
+    },
+    "?|junk_imagery|junk_imagery": {
+      "count": 6,
       "days": [
         "2026-12-17",
         "2026-12-18"
       ]
     },
     "?|-|weak_hook": {
-      "count": 6,
+      "count": 5,
       "days": [
-        "2026-12-16",
         "2026-12-17"
-      ]
-    },
-    "?|junk_imagery|junk_imagery": {
-      "count": 4,
-      "days": [
-        "2026-12-17",
-        "2026-12-18"
-      ]
-    },
-    "?|junk_imagery|crop_misses_subject": {
-      "count": 2,
-      "days": [
-        "2026-12-16",
-        "2026-12-18"
       ]
     },
     "?|-|static_talking_head_open": {
@@ -4175,70 +4217,10 @@
         "2026-12-18"
       ]
     },
-    "?|-|static_single_shot_no_payoff_beat": {
-      "count": 1,
+    "?|junk_imagery|crop_misses_subject": {
+      "count": 2,
       "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|junk_imagery|crop_hides_speaker": {
-      "count": 1,
-      "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|-|payoff_obscured": {
-      "count": 1,
-      "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|-|weak_payoff_framing": {
-      "count": 1,
-      "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|junk_imagery|crop_misses_subject_and_slow_open": {
-      "count": 1,
-      "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|-|context_break": {
-      "count": 1,
-      "days": [
-        "2026-12-16"
-      ]
-    },
-    "?|-|static_framing": {
-      "count": 1,
-      "days": [
-        "2026-12-17"
-      ]
-    },
-    "?|-|off_moment_cutin_and_unclear_payoff": {
-      "count": 1,
-      "days": [
-        "2026-12-17"
-      ]
-    },
-    "?|-|slow_open": {
-      "count": 1,
-      "days": [
-        "2026-12-17"
-      ]
-    },
-    "?|unreadable|text_over_source_graphic": {
-      "count": 1,
-      "days": [
-        "2026-12-17"
-      ]
-    },
-    "?|-|subject_too_small": {
-      "count": 1,
-      "days": [
-        "2026-12-17"
+        "2026-12-18"
       ]
     },
     "?|-|static_wide_framing": {
@@ -4348,16 +4330,93 @@
       "days": [
         "2026-12-18"
       ]
+    },
+    "?|junk_imagery+unreadable|bad_crop": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|empty_void+junk_imagery|bad_crop_hidden_evidence": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|-|crop_misses_subject": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|junk_imagery+unreadable|text_on_source_graphics": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|-|weak_opening_frame": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|dead_air+junk_imagery|moment_not_shown": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|empty_void+junk_imagery+unreadable|text_over_source_caption_and_subject_absent": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|dead_air+empty_void+junk_imagery+unreadable|crop_cuts_subject": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|-|missing_context": {
+      "count": 1,
+      "days": [
+        "2026-12-18"
+      ]
+    },
+    "?|-|letterboxed_broadcast_insert": {
+      "count": 1,
+      "days": [
+        "2026-12-19"
+      ]
+    },
+    "?|junk_imagery|restream_repost": {
+      "count": 1,
+      "days": [
+        "2026-12-19"
+      ]
+    },
+    "?|empty_void+junk_imagery+unreadable|crop_cuts_speaker": {
+      "count": 1,
+      "days": [
+        "2026-12-19"
+      ]
+    },
+    "?|-|stacked_text_clutter": {
+      "count": 1,
+      "days": [
+        "2026-12-19"
+      ]
     }
   },
   "recent_commits": [
-    "8f4aa94 2026-12-18 claim: mailbox verdicts 2026-12-18T10:48Z [skip ci]",
-    "62429d9 2026-12-18 watchdog: phase A readiness 20261218 [skip ci]"
+    "e875b86 2026-12-19 claim: mailbox verdicts 2026-12-19T04:48Z [skip ci]",
+    "a7bb3f2 2026-12-19 claim: mailbox verdicts 2026-12-19T03:48Z [skip ci]"
   ],
   "channel_performance": {
     "trending": {
       "posted_by_day_14d": {
-        "2026-12-04": 6,
         "2026-12-05": 6,
         "2026-12-06": 6,
         "2026-12-07": 6,
@@ -4371,10 +4430,11 @@
         "2026-12-15": 3,
         "2026-12-16": 3,
         "2026-12-17": 3,
-        "2026-12-18": 1
+        "2026-12-18": 3,
+        "2026-12-19": 3
       },
-      "total_posted": 692,
-      "attempted": 692,
+      "total_posted": 697,
+      "attempted": 697,
       "rejected_or_pending": 0
     },
     "explainer": {
@@ -4382,15 +4442,15 @@
         "2026-12-06": 1,
         "2026-12-07": 1,
         "2026-12-12": 1,
-        "2026-12-16": 3
+        "2026-12-16": 3,
+        "2026-12-18": 1
       },
-      "total_posted": 437,
-      "attempted": 437,
+      "total_posted": 438,
+      "attempted": 438,
       "rejected_or_pending": 0
     },
     "third": {
       "posted_by_day_14d": {
-        "2026-12-04": 5,
         "2026-12-05": 5,
         "2026-12-06": 6,
         "2026-12-07": 7,
@@ -4404,11 +4464,12 @@
         "2026-12-15": 7,
         "2026-12-16": 6,
         "2026-12-17": 5,
-        "2026-12-18": 1
+        "2026-12-18": 3,
+        "2026-12-19": 4
       },
-      "total_posted": 732,
-      "attempted": 1891,
-      "rejected_or_pending": 1159
+      "total_posted": 738,
+      "attempted": 1913,
+      "rejected_or_pending": 1175
     },
     "analytics_curiosity": {
       "videos": 1,
@@ -4453,40 +4514,40 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 170,
+      "videos": 167,
       "top_by_vph": [
         {
+          "title": "Jerma985 Launches Into Orbit And Laughs About It",
+          "vph": 1.13,
+          "views": 5
+        },
+        {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.11,
+          "vph": 1.08,
           "views": 749
         },
         {
+          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
+          "vph": 0.54,
+          "views": 12
+        },
+        {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.5,
+          "vph": 0.48,
           "views": 175
         },
         {
-          "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.48,
-          "views": 4
-        },
-        {
           "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-          "vph": 0.45,
+          "vph": 0.4,
           "views": 58
-        },
-        {
-          "title": "Hachubby Dances With Father And Daughter Cancer Patients To Move Close",
-          "vph": 0.32,
-          "views": 143
         }
       ],
       "full_data": "state/analytics_third/latest.json"
     },
     "retro_briefs": [
-      "retro/20261215/brief.json",
       "retro/20261216/brief.json",
-      "retro/20261217/brief.json"
+      "retro/20261217/brief.json",
+      "retro/20261218/brief.json"
     ],
     "format_scoreboard": "python scripts/format_scoreboard.py",
     "longform": {
