@@ -3,18 +3,18 @@
   "content_series": {
     "chaos": {
       "n": 82,
-      "median_vph": 0.01
+      "median_vph": 0.005
     },
     "fail": {
       "n": 26,
       "median_vph": 0.0
     },
     "extended": {
-      "n": 13,
+      "n": 14,
       "median_vph": 0.0
     },
     "drama": {
-      "n": 10,
+      "n": 9,
       "median_vph": 0.0
     },
     "argument": {
