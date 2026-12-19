@@ -1,232 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261214",
-      "dry_run": false,
-      "ts": "2026-12-14T14:12:14+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 161,
-        "with_retention": 99,
-        "with_curve": 11,
-        "fetched_at": "2026-12-14T08:46:21.180995+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261214-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-4",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 146,
-                "refused_shown": 14,
-                "scouted": [
-                  {
-                    "premise": "xQc's GTA 6 marathon: he commits his first crime, an NPC calls him out right after, and 23 hours in he says the game hur",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "StableRonaldo walks into GTA 6's strip club and the reactions escalate from the first door to the flash.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Marlon's long GTA 6 stream, from the stalking-scroll bit to chat exploding to him getting cracked.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "CaseOh's GTA 6 roleplay chaos: brakes locked up, a warning to chat not to snitch, and two strangers caught stealing his ",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "StableRonaldo's reactions as GTA 6 keeps walking him into red-lit bedroom scenes in a single stream.",
-                    "shape": "one_stream",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 339,
-                "moments": 40,
-                "candidates": 544,
-                "pool": 2902,
-                "pool_with_vod": 2047,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  4,
-                  3,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:xqc/xqc-about-call-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [66, 71, 68] after 2 revision(s) \u2014 @20s confusing: The NPC fight clip (source 37.0-53.0) opens on 'Don't me' and gives no sign of what the NPC did. Start it a few seconds earlier, or add a context_overlay such as 'An NPC starts a fight', so a stranger; @30s missing_context: The 'Hours later' "
-                },
-                {
-                  "cluster": "ohnepixel@vod2932275268",
-                  "outcome": "already_refused",
-                  "why": "2026-11-19: director judged: not a story \u2014 The only change in these clips is ohnePixel spending his in-game money on a lap dance until he has about 300 left, and the footag"
-                },
-                {
-                  "cluster": "scout:stableronaldo/stableronaldo-charact-city-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [79, 76, 78] after 2 revision(s) \u2014 @0s pacing: The opening has a dead stretch of a dark club interior with a half-heard line ('at a private show'). Start closer to the dancer's invitation, or trim the first 3 seconds.; @33s confusing: The final line ('hold on right oh my god that shit just li"
-                },
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
-                },
-                {
-                  "cluster": "kaicenat@vod2932305259/kaicenat-camera-cenat-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 66, 72] after 2 revision(s) \u2014 @10s confusing: The middle clip is mostly muffled 'mm mm' sounds and a startle with no clear cause. Trim it to the clearest reaction, or add a short overlay saying what Kai ran into, so a stranger knows what happened; @26s missing_context: The red-room lines"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "unclear, possible callout or bit",
-              "blind": false
-            },
-            "content": {
-              "score": 0.55,
-              "why": "Funny watch giveaway bit, weak payoff",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Agent00 Says He'll Hand Deliver Johnny Sins' Watch And Wants The Address"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.6,
-              "problems": [
-                "The sharp stream picture fills only about a third of the canvas height, so the two people are small on a phone.",
-                "The hook card sits over the top face crop, close to the chin and hood, but it does not cover the face."
-              ]
-            }
-          },
-          "took_s": 196.5
-        },
-        {
-          "slug": "clip-20261214-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261215",
       "dry_run": false,
       "ts": "2026-12-15T08:42:18+00:00",
@@ -5217,6 +4991,318 @@
           "slug": "clip-20261219-5",
           "ok": false,
           "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261219-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "dry_run": false,
+      "ts": "2026-12-19T20:31:02+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 101,
+        "with_curve": 8,
+        "fetched_at": "2026-12-19T15:57:38.097990+00:00"
+      },
+      "brain": {
+        "ok": 22,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261219-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-3",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "banger": {
+              "score": 0.5,
+              "why": "Vague title, famous streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 police chase, visible action",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jerma985 Shotgun Clip: Posting Any Available Units To Keep Lotto"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.7,
+              "problems": [
+                "Webcam frames at about 7.1s and 10.2s are dark, with the face partly out of frame",
+                "The hook caption sits low over the gameplay and slightly overlaps the van, but it doesn't cover the main action",
+                "The 'AVAILABLE UNITS TO' word caption appears once and is isolated"
+              ]
+            }
+          },
+          "took_s": 208.2
+        },
+        {
+          "slug": "clip-20261219-4",
+          "ok": true,
+          "render_level": "full",
+          "self_healed": true,
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 142,
+                "refused_shown": 9,
+                "scouted": [
+                  {
+                    "premise": "Kai Cenat's Marvel stream: Kevin Feige sits down on his stream, then Robert Downey Jr. as Dr. Doom clicks and tries to e",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat announces a no-ads Marvel movie marathon, and xQc blows up at viewers and then rants about react content becom",
+                    "shape": "multi_streamer",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Mandy, the GTA 6 character, turns up in streamer after streamer's game, fixing sinks, scrolling profiles and demanding m",
+                    "shape": "multi_streamer",
+                    "n": 4
+                  },
+                  {
+                    "premise": "CaseOh's GTA 6 stream: Kyle in the barn, then Lucia helping him, then an unexpected cutscene.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "xQc's GTA 6 verdicts: the relationship lock-in, his final 9.1 rating, and the gender-violence take.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  }
+                ],
+                "vod_arcs": 315,
+                "moments": 40,
+                "candidates": 520,
+                "pool": 2943,
+                "pool_with_vod": 2042,
+                "arc_sizes": [
+                  4,
+                  2,
+                  5,
+                  4,
+                  2,
+                  3,
+                  2,
+                  3,
+                  2,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-hand-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:kaicenat/kaicenat-cast-cenat-2026w51",
+                  "outcome": "narrative_failed",
+                  "why": "scores [66, 68, 68] after 2 revision(s) \u2014 @48s pacing: The cut ends mid-sentence on 'stop. Don't'. Trim the end of the last clip to a clean break, or extend it a second or two so the line finishes.; @39s confusing: The final beat has no setup for why Downey is clicking or what he clicked. Add a shor"
+                },
+                {
+                  "cluster": "caseoh@momententertainingartisticpuffinjkanstyle-sa4sq_vfsuz",
+                  "outcome": "already_refused",
+                  "why": "2026-12-15: director judged: not a story \u2014 The footage shows CaseOh playing a story-driven game with a sudden shift from a luxury hotel scene to a stark parenting flashback"
+                },
+                {
+                  "cluster": "kaicenat@vod2956741889/kaicenat-about-asks-2026w50",
+                  "outcome": "narrative_failed",
+                  "why": "scores [72, 74, 72] after 2 revision(s) \u2014 @77s other: The cut ends mid-sentence on 'No, no stop don't'. Extend the last clip to the end of that exchange, or trim to the end of a complete line, so it doesn't stop on a dangling word.; @29s confusing: The moth/mask exchange is hard to follow ('got bit."
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "Portuguese, unclear game stunt",
+              "blind": false
+            },
+            "content": {
+              "score": 0.66,
+              "why": "GTA 6 dodo throw fail, funny",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "TvgNobrega Tries To Sell A Dodo That Can't Fly In Game"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.6,
+              "problems": [
+                "The sharp picture is a thin 16:9 strip, about 30% of the canvas height, well under the intended three quarters. Subjects",
+                "The streamer's facecam and the QR/ad overlay sit in the corner of the game footage, and the source's own tiny subtitles ",
+                "The hook text 'Told them dodos fly' sits on the blurred padding, so it covers no face. It is also on screen for the whol"
+              ]
+            },
+            "first_render": {
+              "reframe": "cameras",
+              "layout": "cameras",
+              "problems": [
+                "vision: From about 9s to 20s the sharp picture shrinks to a thin strip in the middle of the canvas. The characters are tiny and ",
+                "vision: At 6.5s the shot is mostly empty foliage and a dark void, with no clear subject.",
+                "vision: At 6.5s the hook text 'Told them dodos fly' runs across the streamer's facecam, over his face.",
+                "vision: At 22.2s and 24.9s the facecam is cut off at the right edge of the frame.",
+                "vision: Framing is inconsistent. It jumps between full-height crops and a thin letterboxed strip, and it does not look intention"
+              ]
+            }
+          },
+          "took_s": 441.6
+        },
+        {
+          "slug": "clip-20261219-5",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261219-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.6,
+              "why": "Searched name, GTA 6 reaction",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA 6 driving, wanted star, no payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.75,
+              "problems": [
+                "The sharp picture fills most of the canvas, but the hook caption sits over the lower part of the gameplay in every frame",
+                "The 9.3s frame is a dark, near-empty map transition, and the map UI is hard to read on a phone. It is brief.",
+                "At 14.7s the on-screen 'Get Shirley's Rum' box is cut off at the right edge. This is the game's own UI, not our overlay."
+              ]
+            }
+          },
+          "took_s": 279.8
         },
         {
           "slug": "clip-20261219-6",

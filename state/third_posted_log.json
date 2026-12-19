@@ -28675,14 +28675,32 @@
       "ts": "2026-12-19T20:25:32.142964+00:00"
     },
     "clip-20261219-5": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/ishowspeed/clip/ImpartialPreciousSwanRaccAttack-Qjp94-XHq1xEudjq",
-      "story_key": null,
-      "streamer": "ishowspeed",
+      "url": "https://youtube.com/shorts/icf5mcN5wc0",
       "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
       "kind": "twitch_clip",
-      "ts": "2026-12-19T20:30:56.397100+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-19T20:31:02.954375+00:00",
+      "uploaded_at": "2026-12-19T20:31:02.954392+00:00",
+      "publish_at": "2026-12-20T06:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261219-ishowspeed-drives-a-busted-car-to-unserly-s-hous-92a98ac5",
+        "tiktok": "queued for 2026-12-20T06:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ImpartialPreciousSwanRaccAttack-Qjp94-XHq1xEudjq",
+      "streamer": "ishowspeed",
+      "series": "fail",
+      "hook": "Speed's GTA 6 car is busted \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1592,
+      "banger": 0.6,
+      "cut": {
+        "start": 0.0,
+        "end": 32.0
+      },
+      "director_cut": true
     }
   }
 }
