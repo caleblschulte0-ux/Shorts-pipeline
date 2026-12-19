@@ -28638,13 +28638,50 @@
       "director_cut": true
     },
     "clip-20261219-4": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tvgnobrega/clip/ExuberantWiseTaroRuleFive-Dn_XG-IbN81rhp_B",
-      "story_key": null,
-      "streamer": "tvgnobrega",
+      "url": "https://youtube.com/shorts/ksD3JLzXm9s",
       "title": "TvgNobrega Tries To Sell A Dodo That Can't Fly In Game",
       "kind": "twitch_clip",
-      "ts": "2026-12-19T20:24:38.350300+00:00",
+      "ts": "2026-12-19T20:24:47.498563+00:00",
+      "uploaded_at": "2026-12-19T20:24:47.498578+00:00",
+      "publish_at": "2026-12-20T05:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261219-tvgnobrega-tries-to-sell-a-dodo-that-can-t-fly-i-24f0129a",
+        "tiktok": "queued for 2026-12-20T05:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/ExuberantWiseTaroRuleFive-Dn_XG-IbN81rhp_B",
+      "streamer": "tvgnobrega",
+      "series": "fail",
+      "hook": "Told them dodos fly \ud83d\udc80",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "simple_fallback",
+      "actual_structure": "simple_fallback",
+      "self_healed": true,
+      "source_views": 3344,
+      "banger": 0.4,
+      "cut": {
+        "start": 0.0,
+        "end": 31.4
+      },
+      "director_cut": true
+    },
+    "rejected-horribleoriginalclipsdadsquadgoals-ystbuvecgtybt4zg": {
+      "source_url": "https://www.twitch.tv/shylily/clip/HorribleOriginalClipsdadSquadGoals-YstBuvECgTyBT4zg",
+      "streamer": "shylily",
+      "title": "\ud83e\udd90 GTA 6 - CHAPTER 4 BABYYY!! IT'S ONLY UP FROM HERE! \ud83e\ude77 VCard set 4 out now @ !GG - Code: Orca for 10% off \ud83d\udde3\ufe0f\ud83d\udce2",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.20 < 0.35 (VTuber chatting, no visible event)",
+      "ts": "2026-12-19T20:25:32.142964+00:00"
+    },
+    "clip-20261219-5": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/ishowspeed/clip/ImpartialPreciousSwanRaccAttack-Qjp94-XHq1xEudjq",
+      "story_key": null,
+      "streamer": "ishowspeed",
+      "title": "IShowSpeed Drives A Busted Car To Unserly's House In GTA 6",
+      "kind": "twitch_clip",
+      "ts": "2026-12-19T20:30:56.397100+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
