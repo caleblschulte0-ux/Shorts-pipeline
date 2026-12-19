@@ -123,8 +123,8 @@ def _keyrot(s, o, keys):
         o.rotation_euler = tuple(RAD(a) for a in v); o.keyframe_insert("rotation_euler", frame=D._F(s.T(t)))
 
 
-def snowm(name="snow white", scale=1.2):
-    return FX.ph_mat("snow_02", scale=scale, name=name, bump=2.0) if FX.have("snow_02") else _mat(name, "#F1F5F8", rough=0.8)
+def snowm(name="snow white", scale=1.2, bump=2.0):
+    return FX.ph_mat("snow_02", scale=scale, name=name, bump=bump) if FX.have("snow_02") else _mat(name, "#F1F5F8", rough=0.8)
 
 
 def peatm(name="black peat", scale=1.0):
@@ -154,6 +154,27 @@ def chunks(s, p, t, n=18, seed=0, name="snow chunk", size=(0.02, 0.06), speed=1.
     return s.debris(Vector(p), n, t, snowm("snow chunk white"), speed=speed, size=size, seed=seed, spread=1.0, up=up, ground_z=p[2] - 0.02, life=None)
 
 
+def patch(name, p, r, m, rnd, n=6, squash=0.12):
+    """an irregular flat patch (never a neat disc): n flattened lumps scattered round p"""
+    out = []
+    for k in range(n):
+        a = rnd.uniform(0, 6.28); d = rnd.uniform(0.0, 0.55) * r
+        o = K.sph(f"{name} {k}", (p[0] + math.cos(a) * d, p[1] + math.sin(a) * d, p[2]), r * rnd.uniform(0.4, 0.62), m, scale=(rnd.uniform(0.9, 1.4), rnd.uniform(0.7, 1.1), squash), seg=18, ring=10)
+        o.rotation_euler.z = rnd.uniform(0, 6.28); out.append(o)
+    return out
+
+
+def run_along(s, name, a, b, rad, m, t0, t1):
+    """a glowing run that GROWS from a to b (a moving front, not blobs popping in)"""
+    a = Vector(a); b = Vector(b); d = b - a; L = d.length
+    piv = _E(f"{name} pivot", loc=tuple(a)); piv.rotation_mode = 'QUATERNION'; piv.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    o = K.cyl(name, (0, 0, L / 2), rad, L, m, v=12, bev=0.0)
+    o.parent = piv; o.location = (0, 0, L / 2)
+    _keyscale(s, piv, [(0.0, (1, 1, 0.001)), (t0, (1, 1, 0.001)), (t1, (1, 1, 1)), (1.0, (1, 1, 1))])
+    s.appear(o, 0.0, show=False); s.appear(o, t0)
+    return piv, o
+
+
 def grow(s, o, t0, t1, full=(1, 1, 1), seed=(0.001, 0.001, 0.001)):
     _keyscale(s, o, [(0.0, seed), (t0, seed), (t1, full), (1.0, full)])
     s.appear(o, 0.0, show=False); s.appear(o, t0)
@@ -166,7 +187,7 @@ def shot1():
     Performance: he swings a pickaxe into the drift; it breaks, smoke bursts out and the hole glows orange."""
     s = D.Shot(globals(), "snowfield_pickaxe_smoke")
     s.sky("overcast", sun_az=-50, strength=0.9)
-    s.hero(u=0.28, height=0.3, face_v=0.46, cam_h=0.7, yaw=30)
+    s.hero(u=0.16, height=0.26, face_v=0.46, cam_h=0.7, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     FX.ground("snow", area=(-26, 26, -10, 40), relief=0.1, seed=3, name="snowfield")
@@ -179,20 +200,25 @@ def shot1():
     t0 = 0.3
     rest = (0.3, 0.42, 0.0); up_ = (0.26, 0.54, 0.3); strike = (0.4, 0.48, -0.16)
     hp = s.hand_point("R", strike, 0.2)
-    hole = Vector((hp.x, hp.y, 0.0)) + rt * 0.6 + fh * 0.12
-    d0 = drift("smoking drift", (hole.x, hole.y, 0.03), 0.5, rnd, squash=0.42)
+    hole = Vector((hp.x, hp.y, 0.0)) + rt * 0.74
+    d0 = drift("smoking drift", (hole.x, hole.y, 0.02), 0.42, rnd, squash=0.5, m=snowm("drift snow soft", scale=0.5, bump=0.5))
     _keyscale(s, d0, [(0.0, tuple(d0.scale)), (t0, tuple(d0.scale)), (t0 + 0.05, (d0.scale[0] * 1.15, d0.scale[1] * 1.15, d0.scale[2] * 0.12)), (1.0, (d0.scale[0] * 1.15, d0.scale[1] * 1.15, d0.scale[2] * 0.12))])
-    K.cyl("burn hole black", (hole.x, hole.y, 0.05), 0.3, 0.02, peatm("hole peat"), v=24, bev=0.0)
-    em = K.cyl("burn hole ember", (hole.x, hole.y, 0.065), 0.22, 0.02, ember(), v=24, bev=0.0)
-    s.appear(em, 0.0, show=False); s.appear(em, t0)
+    patch("burn hole black", (hole.x, hole.y, 0.03), 0.42, peatm("hole peat"), rnd, n=8, squash=0.1)
+    ems = patch("burn hole ember", (hole.x, hole.y, 0.05), 0.24, ember(), rnd, n=6, squash=0.16)
+    em = ems[0]
+    for e_ in ems: s.appear(e_, 0.0, show=False); s.appear(e_, t0)
+    for k in range(7):
+        a_ = 0.9 * k + 0.3
+        drift(f"far drift rim {k}", (hole.x + math.cos(a_) * 0.5, hole.y + math.sin(a_) * 0.5, 0.0), rnd.uniform(0.14, 0.22), rnd, squash=0.45, m=snowm("drift snow soft", scale=0.5, bump=0.5))
     for k in range(3): chunks(s, (hole.x, hole.y, 0.2), t0 + 0.01 * k, n=22, seed=k, size=(0.03, 0.09), speed=2.2, up=1.8)
-    FX.smoke_column(base=(hole.x, hole.y, 0.08), w=0.5, h=4.2, lean=(0.1, 0.02), col=(0.3, 0.3, 0.31), dens=5.0, seed=1.0, rise=2.2, name="drift smoke",
+    FX.smoke_column(base=(hole.x, hole.y, 0.08), w=0.6, h=4.2, lean=(0.0, 0.0), col=(0.16, 0.16, 0.17), dens=10.0, seed=1.0, rise=2.2, name="drift smoke",
                     keys=[(0.0, 0.0), (s.T(t0), 0.0), (s.T(t0 + 0.08), 1.0), (s.T(1.0), 0.85)])
     s.glow((hole.x, hole.y, 0.3), power=160.0, col=(1.0, 0.42, 0.08), keys=[(0.0, 0.0), (t0, 0.0), (t0 + 0.05, 1.0), (1.0, 0.9)], r=0.3, name="hole glow")
-    pk, pm = held(s, "pickaxe", [(0.0, rest), (t0 - 0.2, rest), (t0 - 0.08, up_), (t0, strike), (0.62, strike), (0.8, rest), (1.0, rest)], height=0.8, yaw=90, name="pickaxe", side="R", lead=1.1)
-    _keyrot(s, pm, [(0.0, (-10, 0, 90)), (t0 - 0.2, (-10, 0, 90)), (t0 - 0.08, (30, 0, 90)), (t0, (-84, 0, 90)), (0.62, (-84, 0, 90)), (0.8, (-10, 0, 90)), (1.0, (-10, 0, 90))])
+    pk, pm = held(s, "pickaxe", [(0.0, rest), (t0 - 0.2, rest), (t0 - 0.08, up_), (t0, strike), (0.7, strike), (0.86, rest), (1.0, rest)], height=0.8, yaw=90, name="pickaxe", side="R", lead=1.1)
+    YC = math.degrees(yc) + 90
+    _keyrot(s, pm, [(0.0, (12, 0, YC)), (t0 - 0.2, (12, 0, YC)), (t0 - 0.08, (-35, 0, YC)), (t0, (104, 0, YC)), (0.7, (104, 0, YC)), (0.86, (12, 0, YC)), (1.0, (12, 0, YC))])
     s.shake(t0, amp=0.02, dur=0.3)
-    caused(s, pk, pm, d0, em)
+    caused(s, pk, pm, d0, *ems)
     s.act([(0.06, "look", hole + Vector((0, 0, 0.2)), 0.6), (0.07, "face", "determined"), (t0 + 0.06, "face", "alarmed", 1.2), (0.7, "look", hole + Vector((0, 0, 1.6)), 0.6), (0.9, "look", "lens", 1.0), (0.92, "face", "worried")])
     nm = ["snowfield", "spruce", "far drift", "smoking drift", "burn hole", "pickaxe", "snow smoke", "drift smoke", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
@@ -209,7 +235,7 @@ def shot2():
     flames at his right. Performance: he waters the flames; they hiss out to steam, the cracks keep glowing."""
     s = D.Shot(globals(), "summer_burn_watering_can")
     s.sky("dusk", sun_az=-70, strength=0.9)
-    s.hero(u=0.26, height=0.2, face_v=0.4, cam_h=1.0, yaw=30)
+    s.hero(u=0.18, height=0.19, face_v=0.4, cam_h=1.0, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     FX.ground("burned", area=(-26, 26, -10, 40), relief=0.08, seed=5, name="burnt ground")
@@ -219,22 +245,20 @@ def shot2():
     for k, (r, f) in enumerate(((-1.6, 3.2), (0.4, 4.4), (1.9, 5.6), (3.6, 3.4), (-0.6, 6.0), (4.6, 5.8), (-2.8, 5.0))):
         h = rnd.uniform(1.6, 2.8); c = W(rt, fh, r, f, h / 2)
         o = K.cyl(f"charred trunk {k}", tuple(c), rnd.uniform(0.06, 0.1), h, bark, v=10, bev=0.0); o.rotation_euler = (RAD(rnd.uniform(-5, 5)), RAD(rnd.uniform(-5, 5)), 0)
-    s.real("fire_truck", at=tuple(W(rt, fh, 2.6, 4.4)), yaw=math.degrees(yc) + 70, height=3.0, name="fire truck")
-    s.real("firefighter", at=tuple(W(rt, fh, 1.2, 3.3)), yaw=math.degrees(yc) + 160, height=1.8, name="firefighter")
-    t0 = 0.34; FR = 1.3
-    spots = [(FR, 0.2), (FR + 0.25, 0.85), (FR + 0.1, 1.5)]
+    s.real("fire_truck", at=tuple(W(rt, fh, 3.4, 7.0)), yaw=math.degrees(yc) + 70, height=3.0, name="fire truck")
+    t0 = 0.34; FR = 1.2
+    spots = [(FR, 0.25), (FR + 0.2, 1.0), (FR - 0.05, 1.8)]
     em = ember("crack ember", fresh=0.6)
     for k, (r, f) in enumerate(spots):
         b = W(rt, fh, r, f, 0.0); td = t0 + 0.06 + 0.07 * k
-        FX.fire(base=tuple(b), w=0.7, h=1.2, smoke=2.6, lean=(0.1, 0.05), seed=2.0 + k, name=f"ground fire {k}", brightness=10.0,
+        FX.fire(base=tuple(b), w=0.6, h=1.3, smoke=2.6, lean=(0.0, 0.0), seed=2.0 + k, name=f"ground fire {k}", brightness=10.0,
                 keys=[(0.0, 1.0), (s.T(td), 1.0), (s.T(td + 0.1), 0.0), (s.T(1.0), 0.0)])
         FX.steam(base=(b.x, b.y, 0.03), w=0.5, h=1.6, dens=4.0, seed=6.0 + k, name=f"doused steam {k}", keys=[(0.0, 0.0), (s.T(td), 0.0), (s.T(td + 0.08), 1.0), (s.T(td + 0.4), 0.2), (s.T(1.0), 0.1)])
-        for q in range(4):
-            a = rnd.uniform(0, math.pi); L = rnd.uniform(0.4, 0.8)
-            o = K.box(f"glowing crack {k} {q}", (b.x + rnd.uniform(-0.15, 0.15), b.y + rnd.uniform(-0.15, 0.15), 0.035), (L, 0.035, 0.02), em, bev=0.0); o.rotation_euler.z = a
-        s.glow((b.x, b.y, 0.15), power=40.0, col=(1.0, 0.4, 0.08), r=0.25, name=f"crack glow {k}")
+        patch(f"scorched patch {k}", (b.x, b.y, 0.0), 0.4, peatm("scorch peat"), rnd, n=6, squash=0.06)
+        FX.smoke_column(base=(b.x, b.y, 0.03), w=0.16, h=2.4, lean=(0.0, 0.0), col=(0.5, 0.5, 0.51), dens=7.0, seed=11.0 + k, rise=0.8, name=f"ground seep smoke {k}",
+                        keys=[(0.0, 0.0), (s.T(td + 0.3), 0.0), (s.T(td + 0.42), 1.0), (s.T(1.0), 1.0)])
     can = s.real("watering_can", at=(0, 0, 0), height=0.24, name="watering can")
-    rest = (0.34, 0.42, 0.02); pour = (0.4, 0.5, 0.14)
+    rest = (0.34, 0.44, -0.16); pour = (0.36, 0.54, -0.08)
     s.handle(can, rel([(0.0, rest), (t0 - 0.16, rest), (t0 - 0.04, pour), (0.74, pour), (0.86, rest), (1.0, rest)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     _keyrot(s, can, [(0.0, (0, 0, math.degrees(yc) - 90)), (t0 - 0.16, (0, 0, math.degrees(yc) - 90)), (t0 - 0.04, (0, 38, math.degrees(yc) - 90)), (0.74, (0, 38, math.degrees(yc) - 90)), (0.86, (0, 0, math.degrees(yc) - 90)), (1.0, (0, 0, math.degrees(yc) - 90))])
     hp = s.hand_point("R", pour, 0.4)
@@ -249,9 +273,9 @@ def shot2():
     caused(s, can, *arc)
     look = W(rt, fh, FR, 0.8, 0.1)
     s.act([(0.06, "look", look, 0.6), (0.07, "face", "determined"), (0.62, "face", "pleased", 1.0), (0.78, "look", look, 0.5), (0.84, "face", "worried", 1.0), (0.93, "look", "lens", 1.0)])
-    nm = ["burnt ground", "spruce", "charred trunk", "fire truck", "firefighter", "ground fire", "doused steam", "glowing crack", "watering can", "can water", "debris"]
+    nm = ["burnt ground", "spruce", "charred trunk", "fire truck", "ground fire", "doused steam", "scorched patch", "ground seep smoke", "watering can", "can water", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
-    s.happens("at dusk on a burnt black forest floor with charred trunks, a red fire truck and a firefighter behind, Data tips a watering can and a stream of water arcs onto a line of low flames; the flames hiss out into white steam, but the cracks in the black ground go on glowing orange",
+    s.happens("at dusk on a burnt black forest floor with charred trunks, a red fire truck far behind, Data tips a watering can held low at his side and a stream of water arcs onto a line of flames; the flames hiss out into white steam, but thin grey smoke goes on seeping straight up out of the scorched ground where each fire was",
               [can] + arc[:3], 0.1, 0.95, moves=[can])
     s.crane(0.0, 1.0, 0.25, to=Vector((look.x, look.y, 0.2)), k=0.04)
     return s.done()
@@ -290,13 +314,18 @@ def shot3():
     a steel probe into the ground; smoke puffs from the hole and an orange front creeps along the roots; a spruce sinks."""
     s = D.Shot(globals(), "peat_cut_face_probe")
     s.sky("evening", sun_az=-60, strength=0.8)
-    s.hero(u=0.3, height=0.42, face_v=0.74, cam_h=0.5, yaw=30)
+    s.hero(u=0.2, height=0.42, face_v=0.74, cam_h=0.5, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     F1 = 0.36
     top = FX.ph_mat(first("burned_ground_01", "brown_mud"), scale=1.2, name="burnt turf", bump=1.5)
     bank(s, rt, fh, yc, top, F1=F1)
-    roots(rt, fh, yc, F1, [(0.5, -0.3, 0.6, 20), (0.75, -0.52, 0.7, -12), (0.4, -0.72, 0.5, 35), (0.95, -0.25, 0.5, -30), (0.62, -0.95, 0.8, 8)])
+    RS = [(0.5, -0.36, 0.5, 20), (0.72, -0.5, 0.55, -14), (0.52, -0.74, 0.55, 30), (0.74, -0.9, 0.55, -8)]
+    roots(rt, fh, yc, F1, RS)
+    slab("soaked top soil", rt, fh, yc, 0.22, 14, F1 - 0.012, F1, -0.17, -0.06, _mat("soaked soil blue", "#2F5F8A", rough=0.12, emit=0.15))
+    wm = _mat("rain drop", "#BFE6F2", rough=0.08, emit=0.5)
+    for k in range(9):
+        s.debris(W(rt, fh, 0.45 + 0.22 * (k % 3), F1 + 0.12, 1.5), 7, 0.02 + 0.1 * k, wm, speed=0.25, size=(0.008, 0.014), seed=40 + k, spread=1.0, up=0.0, ground_z=0.0, life=0.5)
     trees(s, rt, fh, yc, [(-1.2, 4.5, 6.0), (2.2, 5.5, 7.0), (0.3, 7.0, 8.0)])
     sp = s.real("spruce", at=tuple(W(rt, fh, 0.86, F1 + 0.5)), yaw=20, height=2.6, name="sinking spruce")
     p0 = Vector(sp.location)
@@ -308,26 +337,27 @@ def shot3():
     PL = 1.0
     pr = _E("steel probe")
     rod = K.cyl("steel probe rod", (0, 0, -PL / 2 + 0.06), 0.014, PL, steel("probe steel", tint="#B8C0C6"), v=12, bev=0.0); rod.parent = pr
-    tb = K.cyl("steel probe grip", (0, 0, 0.06), 0.04, 0.03, _mat("probe grip red", "#C8382A", rough=0.5), rot=(RAD(90), 0, yc), v=12, bev=0.0); tb.parent = pr
+    tb = K.cyl("steel probe grip", (0, 0, 0.07), 0.012, 0.14, steel("probe steel", tint="#B8C0C6"), rot=(0, RAD(90), yc + RAD(90)), v=12, bev=0.0); tb.parent = pr
     s.handle(pr, rel([(0.0, hi), (t0 - 0.1, hi), (t0, lo), (1.0, lo)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     tip = Vector((hp.x, hp.y, hp.z - PL + 0.06))
     FX.steam(base=(hp.x + rt.x * 0.05, hp.y + rt.y * 0.05, 0.0), w=0.22, h=1.1, dens=4.5, col=(0.4, 0.4, 0.41), seed=3.0, name="probe smoke",
              keys=[(0.0, 0.0), (s.T(t0), 0.0), (s.T(t0 + 0.06), 1.0), (s.T(1.0), 0.7)])
-    em = ember("root ember", fresh=1.0); rnd = random.Random(5); fr = []
-    path = [(0.52, -0.42), (0.52, -0.34), (0.62, -0.3), (0.72, -0.36), (0.8, -0.48), (0.7, -0.56), (0.58, -0.62), (0.48, -0.7), (0.56, -0.82), (0.68, -0.9), (0.82, -0.94), (0.92, -0.8), (0.98, -0.6), (0.9, -0.3), (1.02, -0.2)]
-    for k, (r, z) in enumerate(path):
-        o = K.sph(f"root ember {k}", tuple(W(rt, fh, r, F1 - 0.03, z)), rnd.uniform(0.07, 0.1), em, scale=(1.3, 0.5, 1.0), seg=14, ring=8); o.rotation_euler.z = yc
-        ta = t0 + 0.06 + 0.5 * k / len(path); full = tuple(o.scale)
-        grow(s, o, ta, ta + 0.06, full=full); fr.append(o)
+    em = ember("root ember", fresh=1.0); fr = []
+    for k, (r, z, L, a) in enumerate(RS):
+        dv = rt * math.cos(RAD(a)) + Vector((0, 0, math.sin(RAD(a))))
+        c = W(rt, fh, r, F1 - 0.04, z); sgn = 1 if k % 2 == 0 else -1
+        ta = t0 + 0.06 + 0.15 * k
+        piv, o = run_along(s, f"root ember {k}", c - dv * (L / 2) * sgn, c + dv * (L / 2) * sgn, 0.036, em, ta, ta + 0.17)
+        fr += [piv, o]
     s.glow(tuple(W(rt, fh, 0.7, F1 - 0.4, -0.55)), power=70.0, col=(1.0, 0.4, 0.08), keys=[(0.0, 0.0), (t0 + 0.06, 0.0), (0.5, 0.5), (0.85, 1.0), (1.0, 1.0)], r=0.4, name="peat glow")
     caused(s, pr, rod, tb, sp, *fr)
     lk = W(rt, fh, 0.7, F1, -0.55)
     s.act([(0.05, "look", Vector((hp.x, hp.y, 0.0)), 0.6), (0.06, "face", "determined"), (t0 + 0.08, "face", "surprised", 1.0), (0.5, "look", lk, 0.5), (0.66, "face", "alarmed", 1.0), (0.92, "look", "lens", 1.0)])
-    nm = ["bank", "pit floor", "peat root", "spruce", "sinking spruce", "steel probe", "probe smoke", "root ember", "debris"]
+    nm = ["bank", "pit floor", "soaked top soil", "peat root", "spruce", "sinking spruce", "steel probe", "probe smoke", "root ember", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
-    s.happens("on a ledge of burnt ground beside a bank cut open to show black peat and tree roots in section, Data drives a long steel probe down into the ground; smoke puffs out of the hole, and in the cut face an orange glowing front creeps along the roots with no flame, and a small spruce above it sinks and tilts",
+    s.happens("on a ledge of burnt ground beside a bank cut open to show black peat and tree roots in section, Data drives a long steel probe down into the ground; smoke puffs out of the hole; rain falls and only a thin blue band at the top of the cut face is soaked, while below it an orange glowing line creeps along one root after another with no flame, and a small spruce above sinks and tilts",
               [pr] + fr[:4] + [sp], 0.1, 0.95, moves=[pr, sp])
-    s.push(0.0, 1.0, to=Vector((lk.x, lk.y, 0.1)), k=0.025)
+    s.orbit(0.0, 1.0, -6)
     return s.done()
 
 
@@ -339,11 +369,11 @@ def shot4():
     smoke stops, the tunnel below burns brighter and longer, and a yeti rises at the far vent warming its hands."""
     s = D.Shot(globals(), "snow_blanket_cutaway_yeti")
     s.sky("overcast", sun_az=-40, strength=0.85)
-    s.hero(u=0.22, height=0.16, face_v=0.8, cam_h=0.5, yaw=30)
+    s.hero(u=0.22, height=0.16, face_v=0.7, cam_h=0.5, yaw=30)
     rt, fh, yc = basis(s)
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     F1 = 0.4
-    bank(s, rt, fh, yc, snowm("snow top", scale=1.6), snow=True, F1=F1, DEEP=-2.6)
+    bank(s, rt, fh, yc, snowm("snow top", scale=1.6), snow=True, F1=F1, DEEP=-1.9)
     trees(s, rt, fh, yc, [(-2.0, 5.5, 7.0), (0.8, 6.5, 8.0), (3.4, 5.5, 7.5), (5.6, 7.0, 8.5), (-4.2, 8.0, 8.5), (2.0, 9.0, 9.0)], snow=True)
     roots(rt, fh, yc, F1, [(0.9, -0.55, 0.8, 15), (1.8, -0.7, 0.9, -10), (2.7, -0.5, 0.7, 25), (1.3, -1.5, 1.0, 5), (2.4, -1.7, 0.9, -20), (3.4, -1.2, 0.8, 12)])
     em = ember("tunnel ember", fresh=1.0)
@@ -371,15 +401,21 @@ def shot4():
     K.cyl("snow vent 1", (v2.x, v2.y, 0.004), 0.14, 0.02, peatm("vent peat"), v=20, bev=0.0)
     FX.smoke_column(base=(v2.x, v2.y, 0.03), w=0.3, h=3.6, lean=(0.08, 0.0), col=(0.4, 0.4, 0.41), dens=3.5, seed=5.0, name="vent smoke 1")
     drift("yeti drift", W(rt, fh, 1.75, F1 + 0.5, 0.02), 0.55, rnd, squash=0.5)
+    pile = []; sm_ = snowm("drift snow soft", scale=0.5, bump=0.5); fl = _mat("snowflake", "#FFFFFF", rough=0.6, emit=0.6)
+    for k, (r, f, rr) in enumerate(((0.75, F1 + 0.9, 0.5), (2.5, F1 + 0.45, 0.6), (3.2, F1 + 1.2, 0.7), (-0.9, F1 + 1.0, 0.55), (0.3, F1 + 1.9, 0.7), (2.2, F1 + 2.2, 0.8))):
+        o_ = drift(f"blanket drift {k}", W(rt, fh, r, f, 0.0), rr, rnd, squash=0.55, m=sm_); sc = tuple(o_.scale); pile.append(o_)
+        _keyscale(s, o_, [(0.0, (sc[0] * 0.5, sc[1] * 0.5, sc[2] * 0.1)), (0.7, sc), (1.0, sc)])
+    for k in range(18):
+        s.debris(W(rt, fh, -0.6 + 0.75 * (k % 6), F1 + 0.2 + 0.5 * (k % 3), 2.3), 14, 0.0 + 0.05 * k, fl, speed=0.5, size=(0.03, 0.05), seed=60 + k, spread=1.0, up=0.0, ground_z=0.0, life=0.6)
     yp = W(rt, fh, 1.75, F1 + 1.05, 0.0)
     ye = s.real("yeti", at=tuple(yp), yaw=math.degrees(yc) + 200, height=2.0, name="yeti")
     y0 = Vector(ye.location)
     s.move(ye, [(0.0, y0 - Vector((0, 0, 1.3)), None), (0.6, y0 - Vector((0, 0, 1.3)), None), (0.72, y0, None), (1.0, y0, None)], by="self")
-    caused(s, be, bm, heap, tun, piv, ye)
+    caused(s, be, bm, heap, tun, piv, ye, *pile)
     s.act([(0.05, "look", vent, 0.6), (0.06, "face", "determined"), (0.48, "face", "pleased", 1.0), (0.74, "look", yp + Vector((0, 0, 1.0)), 0.6), (0.76, "face", "alarmed", 1.2)])
-    nm = ["bank", "snow layer", "pit floor", "peat root", "spruce", "peat fire tunnel", "snow vent", "vent smoke", "broomed snow heap", "push broom", "yeti drift", "yeti", "debris"]
+    nm = ["bank", "snow layer", "pit floor", "peat root", "spruce", "peat fire tunnel", "snow vent", "vent smoke", "broomed snow heap", "push broom", "yeti drift", "blanket drift", "yeti", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
-    s.happens("in winter, a bank cut open shows a white layer of snow lying on black peat with a glowing orange tunnel burning inside it; on top Data pushes a heap of snow over a smoking vent with a broom and the smoke stops, while below the glowing tunnel grows longer and brighter under the snow, and a white yeti rises from behind a drift at the next smoking vent",
+    s.happens("in winter, a bank cut open shows a white layer of snow lying on black peat with a glowing orange tunnel burning inside it; snow is falling and drifts pile up deeper; on top Data pushes a heap of snow over a smoking vent with a broom and the smoke stops, while below the glowing tunnel grows longer and brighter under the snow, and a white yeti rises from behind a drift at the next smoking vent",
               [be, heap, tun, ye], 0.1, 0.95, moves=[be, heap, ye])
     s.reveal(0.0, 0.5, tight=0.34, face=(0.3, 0.78))
     return s.done()
@@ -392,29 +428,32 @@ def shot5():
     Performance: he presses the fan's switch; the smoke turns to flames that climb out and up a spruce."""
     s = D.Shot(globals(), "spring_thaw_fan_flames")
     s.sky("day", sun_az=-50, strength=1.0)
-    s.hero(u=0.26, height=0.26, face_v=0.46, cam_h=0.75, yaw=30)
+    s.hero(u=0.16, height=0.26, face_v=0.46, cam_h=0.75, yaw=30)
     rt, fh, yc = basis(s)
     FX.ground("mud", area=(-26, 26, -10, 40), relief=0.07, seed=8, name="thawed ground")
-    rnd = random.Random(4)
+    rnd = random.Random(4); melt = []
     for k, (r, f, rr) in enumerate(((-1.2, 1.6, 0.7), (2.6, 2.6, 0.9), (0.6, 3.4, 0.8), (-2.6, 4.0, 1.0), (4.0, 4.4, 1.0), (1.2, -0.4, 0.4))):
-        drift(f"old snow patch {k}", W(rt, fh, r, f, 0.0), rr, rnd, squash=0.1)
+        o_ = drift(f"old snow patch {k}", W(rt, fh, r, f, 0.0), rr, rnd, squash=0.1); sc = tuple(o_.scale); melt.append(o_)
+        _keyscale(s, o_, [(0.0, (sc[0] * 2.2, sc[1] * 2.2, sc[2] * 3.0)), (0.5, sc), (1.0, (sc[0] * 0.8, sc[1] * 0.8, sc[2] * 0.6))])
     trees(s, rt, fh, yc, [(-2.4, 6.5, 7.0), (0.2, 8.0, 8.5), (3.6, 7.0, 7.5), (5.8, 8.5, 8.5), (-4.6, 9.0, 8.5), (7.4, 6.0, 7.0)])
-    hole = W(rt, fh, 1.25, 1.05, 0.0)
-    K.cyl("thaw hole", (hole.x, hole.y, 0.01), 0.34, 0.02, peatm("hole peat"), v=24, bev=0.0)
-    em = K.cyl("thaw hole ember", (hole.x, hole.y, 0.025), 0.24, 0.02, ember(), v=24, bev=0.0)
+    hole = W(rt, fh, 1.22, 0.75, 0.0)
+    patch("thaw hole", (hole.x, hole.y, 0.0), 0.42, peatm("hole peat"), rnd, n=8, squash=0.08)
+    hs = drift("thaw hole last snow", (hole.x, hole.y, 0.0), 0.36, rnd, squash=0.3); sc = tuple(hs.scale); melt.append(hs)
+    _keyscale(s, hs, [(0.0, sc), (0.1, sc), (0.34, (sc[0] * 0.2, sc[1] * 0.2, sc[2] * 0.05)), (1.0, (sc[0] * 0.2, sc[1] * 0.2, sc[2] * 0.05))])
+    em = btn_ = None
     t0 = 0.36
     sw = (0.34, 0.5, -0.06)
     hp = s.hand_point("R", sw, 0.2)
     fp = Vector((hp.x, hp.y, 0.0)) + fh * 0.1
-    s.real("pedestal_fan", at=tuple(fp), yaw=math.degrees(yc) + 90, height=1.45, name="thaw fan")
+    s.real("pedestal_fan", at=tuple(fp), yaw=math.degrees(yc) + 215, height=1.45, name="thaw fan")
     box = K.box("fan switch box", (hp.x, hp.y, hp.z - 0.045), (0.05, 0.05, 0.05), _mat("switch box grey", "#3A3F44", rough=0.5), bev=0.004)
     btn = K.cyl("fan switch", (hp.x, hp.y, hp.z - 0.012), 0.022, 0.016, _mat("switch red", "#D8382A", rough=0.4, emit=1.5), v=14)
     s.press(btn, [0.12, t0], side="R", lift=0.04, back=None, lead=0.9)
     FX.smoke_column(base=(hole.x, hole.y, 0.04), w=0.4, h=3.0, lean=(0.05, 0.0), col=(0.4, 0.4, 0.41), dens=3.5, seed=2.0, name="hole smoke",
                     keys=[(0.0, 1.0), (s.T(t0 + 0.06), 1.0), (s.T(t0 + 0.2), 0.0), (s.T(1.0), 0.0)])
-    FX.fire(base=(hole.x, hole.y, 0.0), w=0.7, h=1.9, smoke=4.5, lean=(0.0, 0.0), seed=1.0, name="reborn fire", brightness=11.0,
+    FX.fire(base=(hole.x, hole.y, 0.0), w=0.55, h=1.9, smoke=4.5, lean=(0.0, 0.0), seed=1.0, name="reborn fire", brightness=11.0,
             keys=[(0.0, 0.0), (s.T(t0 + 0.06), 0.0), (s.T(t0 + 0.2), 0.6), (s.T(0.6), 1.0), (s.T(1.0), 1.0)])
-    tp = W(rt, fh, 1.7, 2.5, 0.0)
+    tp = W(rt, fh, 1.5, 2.6, 0.0)
     s.real("spruce", at=tuple(tp), yaw=40, height=4.0, name="burning spruce")
     FX.fire(base=(tp.x, tp.y, 0.5), w=1.0, h=2.6, smoke=4.0, lean=(0.0, 0.0), seed=3.0, name="spruce fire", brightness=11.0,
             keys=[(0.0, 0.0), (s.T(0.56), 0.0), (s.T(0.74), 0.8), (s.T(1.0), 1.0)])
@@ -422,12 +461,12 @@ def shot5():
     wm = _mat("wind streak", "#F4F6F8", rough=0.6)
     for k in range(5):
         s.debris(Vector(fp) + rt * 0.3 + Vector((0, 0, 0.75)), 8, t0 + 0.03 + 0.12 * k, wm, speed=2.6, size=(0.006, 0.012), seed=20 + k, spread=0.25, up=0.1, ground_z=0.0, life=0.4)
-    caused(s, btn, em)
+    caused(s, btn, *melt)
     s.act([(0.05, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (0.06, "face", "determined"), (t0 + 0.1, "look", hole + Vector((0, 0, 0.8)), 0.5), (t0 + 0.16, "face", "surprised", 1.0), (0.62, "look", tp + Vector((0, 0, 1.2)), 1.2), (0.66, "face", "alarmed", 1.2), (0.7, "turn", 58, 1.6)])
-    nm = ["thawed ground", "old snow patch", "spruce", "burning spruce", "thaw hole", "thaw fan", "fan switch", "hole smoke", "reborn fire", "spruce fire", "wind embers", "debris"]
+    nm = ["thawed ground", "old snow patch", "spruce", "burning spruce", "thaw hole", "thaw hole last snow", "thaw fan", "fan switch", "hole smoke", "reborn fire", "spruce fire", "wind embers", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
-    s.happens("in spring on brown thawed ground with patches of old snow, Data presses the red switch of a tall fan that points at a smoking hole in the ground; the smoke turns into flames that climb out of the hole and spread up a spruce tree behind it",
-              [btn, em], 0.1, 0.95, moves=[btn])
+    s.happens("in spring on brown thawed ground where the last patches of snow shrink away, Data presses the red switch of a tall fan that points at a hole in the ground the melting snow has just uncovered; its smoke turns into flames that climb out of the hole and spread up a spruce tree behind it",
+              [btn, hs], 0.1, 0.95, moves=[btn, hs])
     s.orbit(0.0, 1.0, 7)
     return s.done()
 
