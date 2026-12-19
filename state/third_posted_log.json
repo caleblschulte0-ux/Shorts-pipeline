@@ -28326,6 +28326,43 @@
         "end": 59.6
       },
       "director_cut": true
+    },
+    "rejected-colorfulauspiciousayeayekapow-tbh2noeoiqicvv5s": {
+      "source_url": "https://www.twitch.tv/irissiri129/clip/ColorfulAuspiciousAyeayeKAPOW-tbH2NOeoIQiCvv5S",
+      "streamer": "\u827e\u6021",
+      "title": "1 Beer Bobby",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (unknown streamer, mostly sitting, minor )",
+      "ts": "2026-12-19T11:35:28.684447+00:00"
+    },
+    "rejected-smoothaggressivewebkeepo-vohwsvpot_dbaiqm": {
+      "source_url": "https://www.twitch.tv/jynxzi/clip/SmoothAggressiveWebKeepo-vohWsvpoT_dBAIqm",
+      "streamer": "jynxzi",
+      "title": "Jynxzi Rages At Chess After Hanging A Piece",
+      "qa_rejected": true,
+      "rejected_by": "qa",
+      "rejected_why": "vision: The sharp picture is a thin strip, roughly a quarter of the canvas height. The rest is blurred padding, so the framing f; vision: Jynxzi is tiny in the bottom-right corner of the sharp strip, and his reactions are hard to read on a phone.; vision: The chess board and the stream UI take up mo",
+      "ts": "2026-12-19T11:38:00.932060+00:00"
+    },
+    "rejected-adventurousfamousclintmullinsnomnom-pdj3wt5zv_sueimy": {
+      "source_url": "https://www.twitch.tv/isthisemmiep/clip/AdventurousFamousClintmullinsNomNom-pDj3Wt5ZV_sueImY",
+      "streamer": "isthisemmiep",
+      "title": "ARE WE BOB THE BUILDER! !socials !discord",
+      "qa_rejected": true,
+      "rejected_by": "content gate",
+      "rejected_why": "0.30 < 0.35 (talking, no visible event, thirst-only)",
+      "ts": "2026-12-19T11:39:14.711067+00:00"
+    },
+    "clip-20261219-2": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/fuslie/clip/WealthyOddChickpeaKreygasm-0Yin1VTZ5BNjDjtz",
+      "story_key": null,
+      "streamer": "fuslie",
+      "title": "Fuslie Says Getting High Feels Good In Clip",
+      "kind": "twitch_clip",
+      "ts": "2026-12-19T11:41:31.726682+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
