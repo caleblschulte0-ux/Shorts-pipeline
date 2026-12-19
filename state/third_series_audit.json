@@ -10,7 +10,7 @@
       "median_vph": 0.0
     },
     "extended": {
-      "n": 14,
+      "n": 13,
       "median_vph": 0.0
     },
     "drama": {
@@ -23,11 +23,11 @@
     },
     "rage": {
       "n": 5,
-      "median_vph": 0.04
+      "median_vph": 0.03
     },
     "wholesome": {
-      "n": 4,
-      "median_vph": 0.02
+      "n": 5,
+      "median_vph": 0.04
     },
     "win": {
       "n": 1,
@@ -44,7 +44,11 @@
   },
   "excluded": {
     "story": {
-      "n": 5,
+      "n": 4,
+      "median_vph": 0.0
+    },
+    "unknown": {
+      "n": 1,
       "median_vph": 0.0
     }
   }

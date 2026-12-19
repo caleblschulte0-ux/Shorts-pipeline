@@ -4,11 +4,11 @@
 |---|---|---|
 | chaos | 81 | 0.01 |
 | fail | 25 | 0.0 |
-| extended | 14 | 0.0 |
+| extended | 13 | 0.0 |
 | drama | 10 | 0.0 |
 | argument | 7 | 0.01 |
-| rage | 5 | 0.04 |
-| wholesome | 4 | 0.02 |
+| rage | 5 | 0.03 |
+| wholesome | 5 | 0.04 |
 | win | 1 | 0.0 |
 | clutch | 1 | 0.0 |
 | jumpscare | 1 | 0.0 |
@@ -17,4 +17,5 @@ Excluded from the content-mix comparison (unclassified / non-series structure):
 
 | label | n | median VPH |
 |---|---|---|
-| story | 5 | 0.0 |
+| story | 4 | 0.0 |
+| unknown | 1 | 0.0 |
