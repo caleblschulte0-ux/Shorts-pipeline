@@ -28599,6 +28599,25 @@
         "end": 30.08
       },
       "director_cut": true
+    },
+    "rejected-billowingelegantzucchinioskomodo-luuv_se7bupry2c9": {
+      "source_url": "https://www.twitch.tv/kaicenat/clip/BillowingElegantZucchiniOSkomodo-lUuv_se7BuPRy2c9",
+      "streamer": "kaicenat",
+      "title": "Ray's Birthday Gift To Kai",
+      "qa_rejected": true,
+      "rejected_by": "director",
+      "rejected_why": "the clip ends mid-sentence on \"a\"",
+      "ts": "2026-12-19T19:08:56.602075+00:00"
+    },
+    "clip-20261219-3": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/jerma985/clip/WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
+      "story_key": null,
+      "streamer": "jerma985",
+      "title": "Jerma985 Shotgun Clip: Posting Any Available Units To Keep Lotto",
+      "kind": "twitch_clip",
+      "ts": "2026-12-19T19:12:15.674098+00:00",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
 }
