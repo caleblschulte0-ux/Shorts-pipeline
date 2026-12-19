@@ -1,0 +1,79 @@
+{
+ "retell": "A garbage truck in Boise caught fire because someone threw a dead vape pen in their kitchen trash, and the truck's compactor crushed the battery until it burst into flame. That same company has lost five trucks this way in two years.",
+ "twist": "The fire that forced the driver to dump a whole burning load came from a tiny vape pen battery thrown out with the kitchen trash the night before.",
+ "payoff": "Yes. The title asks why garbage trucks keep catching fire. Line 4 answers it: the compactor squeezes a thrown-out battery until it swells and ignites. Line 5's five trucks in two years backs up the word 'keep'. Line 1 promised the cause 'fits in your pocket', and the vape pen delivers on that.",
+ "chain": "Each line follows from the one before. The fire (1) forced the dump (2). Line 3 goes back to the cause, a battery thrown out the night before. Line 4 shows how it caught fire inside the truck. Line 5 widens out to how often it happens. One weak spot: line 3 already says 'battery', so the vape reveal in line 4 hits a little softer.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A garbage truck on a street with flames and black smoke pouring out of its hopper, and a small vape pen in the foreground.",
+  "A parking lot in Boise where the truck has dumped a burning heap of trash on the asphalt, with the driver standing back from it.",
+  "At night in a kitchen, a hand drops a vape pen into the trash bin on top of food scraps.",
+  "Inside the truck's compactor, the blade presses the trash flat and the vape pen in the middle swells, splits and flares into flame.",
+  "A company yard with five burned-out garbage trucks parked side by side."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "A garbage truck driver and their waste company in Boise",
+  "what": "A truck's load caught fire after a thrown-out vape pen battery was crushed, and the driver had to dump the burning load",
+  "when": "January 2026",
+  "where": "Boise, Idaho",
+  "why": "Garbage trucks crush lithium batteries thrown out with household trash, and a crushed battery heats up and ignites. This company has lost five trucks that way in two years."
+ },
+ "learned": "A dead vape battery thrown in household trash can ignite when a garbage truck's compactor crushes it. One Boise company has lost five trucks to fires like this in two years.",
+ "loop": "What pocket-sized thing set a garbage truck on fire?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 3 says 'dead battery' before line 4 reveals the vape pen, which takes some of the surprise out of the twist. Line 3 could say 'something small' instead and keep the battery for line 4.",
+  "The first line people hear is fairly generic ('a garbage truck burst into flames'). Naming the vape pen as the cause in the hook would give viewers a stronger reason to keep watching."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What pocket-sized thing set a whole garbage truck on fire?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What pocket-sized thing set a garbage truck on fire?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "What pocket-sized thing set a garbage truck on fire?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "a7105a4f66765160"
+}
