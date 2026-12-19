@@ -1,7 +1,7 @@
 {
   "schema": "shorts-retro-brief/v1",
   "date": "20261218",
-  "generated_at": "2026-12-18T23:31:09Z",
+  "generated_at": "2026-12-19T00:31:16Z",
   "problem_classes": {
     "audience_performance": "real viewers saw it and did not stay",
     "editorial_quality": "the idea or the writing was weak",
@@ -36,7 +36,7 @@
         {
           "id": "20260924-third-story-arm-slot-beats-mature-clip-baseline-on",
           "hypothesis": "Third story-arm slot beats mature clip baseline on views-per-hour",
-          "days": 85.76,
+          "days": 85.8,
           "samples": 5,
           "needs": "28d / 25 samples",
           "status": "running",
@@ -1583,10 +1583,12 @@
     "note": "Detects the SHAPE of an aside, not whether it is funny. A low number is a real finding; a high one is not proof the channel is entertaining."
   },
   "repo": {
-    "head": "ec16f58",
-    "commits_since": "2026-12-17",
+    "head": "254e44e",
+    "commits_since": "2026-12-18",
     "commit_count": 50,
     "commits": [
+      "254e44e claim: mailbox verdicts 2026-12-18T23:48Z [skip ci]",
+      "c6e75f2 retro: brief + triage for 20261218 [skip ci]",
       "ec16f58 claim: mailbox verdicts 2026-12-18T22:59Z [skip ci]",
       "b4abd1c third: analytics [skip ci]",
       "ec9fbbe third: update posted log + analytics [skip ci]",
@@ -1624,9 +1626,7 @@
       "2ae0943 third: analytics snapshot [skip ci]",
       "a57d120 claim: mailbox verdicts 2026-12-18T14:48Z [skip ci]",
       "b4db89c watchdog: chatgpt task verdicts 20261218 [skip ci]",
-      "fa1ef34 claim: mailbox verdicts 2026-12-18T14:13Z [skip ci]",
-      "756ae81 explainer: posted alaska-rivers-turning-orange-3d [skip ci]",
-      "e6decf8 explainer: claim upload slot alaska-rivers-turning-orange-3d [skip ci]"
+      "fa1ef34 claim: mailbox verdicts 2026-12-18T14:13Z [skip ci]"
     ],
     "test_files": [
       "test_a_backfill_story_is_fiction_on_a_universal_premise.py",
