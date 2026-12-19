@@ -3,7 +3,7 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "A blue-and-white garbage truck parked on a suburban street with a tall orange flame and smoke rising from its hopper, while a small teal cartoon scientist stands in the lower-left corner looking at it.",
+   "sees": "On a suburban street, flames and smoke rise from the top of a blue garbage truck while a small teal cartoon scientist stands in the bottom-left corner, staring, and later lifts something tiny and white toward his chin.",
    "props": [
     {
      "name": "garbage truck",
@@ -14,197 +14,212 @@
     {
      "name": "flames",
      "visible": true,
-     "reads_as": "orange fire column with smoke",
+     "reads_as": "orange fire and smoke column over the truck roof",
      "size_reads": null
     },
     {
-     "name": "the pocket-sized cause (vape pen/battery)",
+     "name": "the cause that fits in your pocket (vape battery)",
      "visible": false,
-     "reads_as": "not present",
+     "reads_as": "a white speck in Data's hand, too small to name",
      "size_reads": false
     }
    ],
-   "he_does": "stands and reacts",
+   "he_does": "stands and reacts, then raises a tiny white object to his chin",
    "problems": [
-    "The line says the cause fits in your pocket, but no vape, battery or pocket appears in any still, so the hook's main point has no picture.",
-    "The flame column fills the 14% to 28% band in stills 2 to 4, so the hook text will cover the most exciting part of the frame.",
-    "The truck is cut off by the right frame edge, and the 'CONSOLIDATED DISPOSAL' sign is sliced to 'CONS... DISPO...'.",
-    "Data only stands small in the corner beside the event; he does nothing.",
-    "The bottom quarter of the frame is empty grey pavement.",
-    "Still 1 shows a small flame on a mostly cut-off truck, so it would not stop a scrolling thumb in one second.",
-    "the pocket-sized cause (vape pen/battery): not visible",
-    "the pocket-sized cause (vape pen/battery): its size does not read"
+    "The pocket-sized cause is a white speck of a few pixels in stills 3\u20134 and is missing in stills 1\u20132, so 'fits in your pocket' has nothing to measure against (no pocket, no hand-size close-up).",
+    "Data holds the object at his chin and mouth, so it reads as him vaping or eating it.",
+    "The fire column sits inside the 14\u201328% hook-text band and will be covered by the hook text.",
+    "The truck is cut off at the right edge, and so is its logo ('CONS\u2026 DISPO\u2026').",
+    "Data is tiny and off in a corner, and the bottom third of the frame is empty grey pavement.",
+    "Fire is already burning in still 1; it never 'bursts', so there is no ignition moment to stop a scrolling thumb.",
+    "The truck and the tiny cause are never shown big together in one still, so the contrast between them (huge fire, small cause) is lost.",
+    "the cause that fits in your pocket (vape battery): not visible",
+    "the cause that fits in your pocket (vape battery): its size does not read"
    ],
-   "fix": "Frame the whole truck across the middle 30-65% of the frame with the fire bursting out of the hopper from 30-45%, below the text band. Put Data large in the lower-left foreground holding a white vape pen up at chest height toward the lens, about 10% of the frame high. The flames flare up behind it, so the tiny cause and the huge fire are in one still.",
+   "fix": "Frame the truck whole, filling the top half below 28%, with the hopper erupting into flame between stills 1 and 2. Put Data large in the lower foreground, facing camera, holding the vape at arm's length beside his lab-coat pocket (thumbnail-size, white on dark background). In still 4 he slides it into the pocket, so it plainly fits while the truck burns behind him.",
    "line": "A garbage truck burst into flames, and the cause fits in your pocket."
   },
   {
    "shot": 2,
-   "sees": "The back of a blue 'Consolidated Disposal Service' truck lifts its rear gate and drops a pile of black bags and white scraps onto dark asphalt, with a few embers and smoke at the right edge while the teal scientist stands sideways by the wheels.",
+   "sees": "In a parking lot at dusk, a blue 'Consolidated Disposal Service' truck lifts its rear hopper; black bags and white bits appear on the asphalt and burn at the right edge while Data stands by the wheels holding a yellow box.",
    "props": [
     {
      "name": "garbage truck",
      "visible": true,
-     "reads_as": "blue garbage truck rear",
+     "reads_as": "blue garbage truck side panel",
      "size_reads": null
     },
     {
-     "name": "the whole burning load",
+     "name": "whole burning load",
      "visible": true,
-     "reads_as": "heap of black bags and white bits with a faint glow",
+     "reads_as": "a small heap of black bags and white scraps on fire, half cut off by the right edge",
      "size_reads": false
     },
     {
      "name": "parking lot",
      "visible": true,
-     "reads_as": "dark asphalt with a couple of faint white lines",
+     "reads_as": "dark asphalt with faint painted lines",
      "size_reads": null
     },
     {
-     "name": "Boise, Idaho / January 2026",
+     "name": "driver",
      "visible": false,
-     "reads_as": "not present",
+     "reads_as": "absent",
+     "size_reads": null
+    },
+    {
+     "name": "January 2026 / Boise, Idaho",
+     "visible": false,
+     "reads_as": "nothing on screen",
      "size_reads": null
     }
    ],
-   "he_does": "stands sideways with his back half to camera; does nothing",
+   "he_does": "stands beside the truck holding a yellow box that does nothing",
    "problems": [
-    "The dumped load barely burns: only a few orange specks at the frame's right edge, so 'burning load' reads as a pile of trash bags.",
-    "The pile and the truck's lifted gate are cut by the right frame edge.",
-    "The 'whole load' reads as a small heap, not a full truckload.",
-    "The shot is dim and dark, and the heap is black on black asphalt with little contrast.",
-    "Data faces sideways and away, small and partly against the wheels; he only stands beside the event.",
-    "Nothing signals Boise, January (no snow, no sign) or a parking lot (only faint lines).",
-    "The lower 30% of the frame is empty dark pavement.",
-    "the whole burning load: its size does not read",
-    "Boise, Idaho / January 2026: not visible"
+    "The dump itself is never shown: the load is simply there in still 3, with nothing falling or sliding out across the stills.",
+    "The burning load is a small pile pushed against the right edge and cropped, not a 'whole load'. It is no bigger than Data.",
+    "There is no driver, so 'the driver had to dump' has no actor.",
+    "Nothing shows January, 2026, Boise or Idaho: no snow, no sign, no caption prop.",
+    "Data holds a yellow box that does nothing while the event happens without him.",
+    "Data stands with his back to the fire, at the wheel, and only witnesses.",
+    "The hopper's opening is cut off at the top right, so it is unclear what lifted.",
+    "whole burning load: its size does not read",
+    "driver: not visible",
+    "January 2026 / Boise, Idaho: not visible"
    ],
-   "fix": "Pull back to a three-quarter view with the truck on the left half and the gate tilting up. A big flaming heap pours out onto a striped, snowy parking lot in the center-right, fully in frame, with flames 20% of the frame tall. Add a 'BOISE, ID \u2013 JAN 2026' sign on a lamppost. Data stands in the foreground facing camera, jumping back and pointing at the heap.",
+   "fix": "Pull back so the truck's rear is center frame and the hopper tilts fully up across the stills. A truck-sized mound of burning bags pours out onto lined asphalt with snow banks and a 'BOISE' street sign, still 2 mid-pour and still 3 a heap as tall as the truck's wheels. Show a driver figure jumping clear, and have Data run in with a fire extinguisher, spraying it in still 4.",
    "line": "In January 2026 in Boise, Idaho, the driver had to dump the whole burning load in a parking lot."
   },
   {
    "shot": 3,
-   "sees": "At dusk in front of a modern house, the teal scientist stands beside a teal wheelie bin topped with a black trash bag and holds a small white object, his face growing to fill the upper frame as the camera moves in.",
+   "sees": "Data stands next to a battered blue wheelie bin topped with a black trash bag in front of a modern house and drops a small white gadget into it.",
    "props": [
     {
-     "name": "dead battery / vape",
+     "name": "dead battery (vape)",
      "visible": true,
-     "reads_as": "small white bottle or lighter",
+     "reads_as": "small white gadget with a blue screen, like a phone charger",
      "size_reads": null
     },
     {
-     "name": "kitchen trash (bag)",
+     "name": "kitchen trash",
      "visible": true,
-     "reads_as": "black trash bag in a teal wheelie bin",
+     "reads_as": "black garbage bag in a curbside bin",
      "size_reads": null
     },
     {
-     "name": "night before",
-     "visible": true,
-     "reads_as": "dusk purple sky",
+     "name": "the night before",
+     "visible": false,
+     "reads_as": "overcast grey daylight",
      "size_reads": null
     }
    ],
-   "he_does": "holds the white object up beside his face, then rests his hand on the bag; the object is never seen going in",
+   "he_does": "holds the white gadget up by his cheek, then pushes it into the bag in the bin",
    "problems": [
-    "In still 2 the white object is held right at his mouth, so it reads as him drinking or eating it.",
-    "The object is never seen dropping into the bag; it just ends up half-hidden behind the bin rim and his arm in stills 3 and 4.",
-    "The battery is not visibly a battery and not visibly 'dead'; the small white stick reads as a bottle.",
-    "The 'kitchen' is not shown: no kitchen and no food waste, just a bag in a curbside bin.",
-    "Data's huge face fills the top half and crowds out the event, which is a grin at the camera.",
-    "The house background is generic and the same street look as shot 1."
+    "It is plainly daytime grey; nothing says 'the night before' (no dark sky, porch light or moon).",
+    "The gadget reads as a charger or phone, not a battery, and nothing marks it as 'dead' (no empty-battery icon on its screen).",
+    "In still 2 the gadget is held right beside his mouth and chin, which reads as vaping.",
+    "In stills 3\u20134 the gadget is mostly hidden under his hand and the bag, at thumbnail size or smaller.",
+    "Data's giant head and body fill half the frame while the event (a small drop into a bin) is tiny; nothing exciting or alarming happens.",
+    "Nothing says 'kitchen': no food scraps or kitchen visible.",
+    "the night before: not visible"
    ],
-   "fix": "Stage it in a night-lit kitchen. Data holds the white vape at arm's length, chest height, 8% of the frame, with a red empty-battery icon floating beside it. Across the four stills he drops it into an open kitchen trash bag full of peels and cartons, and we see it fall in and the bag get tied. Then cut to the bag on the curb under a streetlight.",
+   "fix": "Night scene: a dark blue sky, a lit kitchen window behind, and the bin under a streetlight. Data holds the vape at arm's length beside the bin with a big red empty-battery icon on its screen, then tosses it in an arc into an open kitchen bag full of banana peels and pizza crusts. The last still holds on the vape sitting on top of the trash, glowing faintly.",
    "line": "It began the night before, when a dead battery went out with somebody's kitchen trash."
   },
   {
    "shot": 4,
-   "sees": "Inside an open blue box lined with shiny black and bronze garbage bags, a yellow panel stands at the left with the teal scientist hidden behind it, a small white gadget and a white tube sit at the front, and an orange glow blooms at the bottom-right in the last still.",
+   "sees": "In a tall blue corrugated box like a shipping container, black trash bags, a white gadget and a paper-towel roll sit on the floor; Data peeks around a yellow board at the left as an orange glow and smoke appear at the right edge.",
    "props": [
     {
      "name": "vape pen",
      "visible": true,
-     "reads_as": "small white box-shaped gadget",
+     "reads_as": "small white box with a screen (a phone charger, not a pen)",
      "size_reads": null
     },
     {
-     "name": "battery",
+     "name": "battery inside it",
      "visible": false,
-     "reads_as": "not shown separately; a white cylinder nearby could be a paper roll",
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "the truck squeezing (compactor)",
+     "visible": true,
+     "reads_as": "a yellow board standing still in a blue shed",
      "size_reads": false
     },
     {
-     "name": "truck compactor squeezing the trash",
+     "name": "heat / bulge / flame",
      "visible": true,
-     "reads_as": "blue open crate with a yellow board",
-     "size_reads": false
-    },
-    {
-     "name": "heat / bulge / burst into flame",
-     "visible": true,
-     "reads_as": "blurry orange haze at the bottom-right edge",
+     "reads_as": "orange glow and haze off to the right, not on the gadget",
      "size_reads": false
     }
    ],
-   "he_does": "hides behind the yellow panel, apparently pushing it; only his head peeks out",
+   "he_does": "hides behind the yellow board and peeks",
    "problems": [
-    "The blue box with a yellow board does not read as the inside of a garbage truck.",
-    "The squeeze is not visible: the yellow panel barely moves, and the bags shift around instead of being crushed.",
-    "The battery is never shown heating (no red glow on the pen), bulging (no swelling) or bursting; the flame appears as a soft haze at the frame edge.",
-    "The flame starts near the white cylinder, not clearly at the vape pen, so the cause is ambiguous.",
-    "The vape pen is tiny, about 5% of the frame, at the bottom edge.",
-    "Data is mostly hidden behind the panel; his body is blocked.",
-    "The bags read as shiny bronze-black blobs with a plastic, molten look rather than trash bags.",
-    "The top 50% of the frame is sky and trees, which is wasted space for an interior event.",
-    "battery: not visible",
-    "battery: its size does not read",
-    "truck compactor squeezing the trash: its size does not read",
-    "heat / bulge / burst into flame: its size does not read"
+    "The box reads as a blue shipping container or shed, not the inside of a garbage truck.",
+    "Nothing squeezes: the yellow panel never pushes and the bags are not crushed between stills; they just rearrange.",
+    "The vape is a box, not a pen, and the battery inside it is never shown.",
+    "The vape never heats (no red glow), never bulges and never bursts; the flame appears beside it, off at the right edge.",
+    "Data is half-hidden behind the panel and only peeks; he does nothing.",
+    "The paper-towel roll adds a second white object that competes with the vape.",
+    "The top third of the frame is empty blue wall.",
+    "battery inside it: not visible",
+    "the truck squeezing (compactor): its size does not read",
+    "heat / bulge / flame: its size does not read"
    ],
-   "fix": "Show a cutaway of the truck's hopper with the truck's blue steel walls and hydraulic rams visible. The yellow compactor blade moves from left edge to center across the four stills, visibly crushing bags flat. Put a large white vape pen (15% of the frame) in the center foreground, pinched under the blade. Still 2: it glows red. Still 3: it bulges and splits. Still 4: a jet of flame shoots out of it. Data watches from outside a side window, recoiling.",
+   "fix": "Cutaway of the truck hopper, with a big yellow compactor blade visibly sliding from left to right across the four stills and crushing the bags flat. Put a large, pen-shaped vape in the center foreground (a quarter of the frame wide) with a clear window showing its cylinder battery. Still 2: blade presses it, battery glows red. Still 3: the battery bulges and splits. Still 4: a jet of flame bursts out of it. Data in a cutaway beside the hopper points a thermometer gun at it, its readout climbing.",
    "line": "It was inside a vape pen. The truck squeezed the trash until that battery heated up, bulged, and burst into flame."
   },
   {
    "shot": 5,
-   "sees": "In a parking lot lined with five black dumpsters, the teal scientist walks up to a red box labelled 'BATTERIES ONLY' and slides a small black object into its slot.",
+   "sees": "On a dirt lot, a row of rusty brown truck shells lines the background while Data walks to a red box labelled 'BATTERIES ONLY' and pushes a black object into its slot.",
    "props": [
     {
      "name": "five burned trucks",
      "visible": true,
-     "reads_as": "five clean black dumpsters",
+     "reads_as": "a row of rusty brown wagons or old trailers, hard to count, small in the distance",
      "size_reads": false
     },
     {
-     "name": "dead vape",
+     "name": "two years",
+     "visible": false,
+     "reads_as": "nothing",
+     "size_reads": null
+    },
+    {
+     "name": "your dead vape",
      "visible": true,
-     "reads_as": "small black slab",
+     "reads_as": "a black rectangle (the vape was white in shots 3\u20134)",
      "size_reads": null
     },
     {
      "name": "battery drop-off box (the answer)",
      "visible": true,
-     "reads_as": "red box labelled 'BATTERIES ONLY'",
+     "reads_as": "red box with 'BATTERIES ONLY' in white",
      "size_reads": null
     }
    ],
-   "he_does": "walks to the red box and posts a black object into its slot",
+   "he_does": "walks to the red box and posts the black object through its slot",
    "problems": [
-    "The 'five trucks burned up' are five intact black dumpsters: they aren't trucks and show no burn damage.",
-    "The count 'five in two years' is never tied to anything burned and has no label or charred marks.",
-    "The object he posts is black, while the vape in shots 3 and 4 was white, so it is not read as the same vape.",
-    "Still 1 is mostly empty ground with Data and the box small.",
-    "The posting is a gentle tap with no payoff moment, which makes for a weak ending.",
-    "five burned trucks: its size does not read"
+    "The trucks read as rusty or old, not burned: no char, soot or melted parts. They are small and overlapping, so a stranger cannot count five.",
+    "'Two years' is not shown.",
+    "The vape Data deposits is black, but it was white earlier, so it does not read as the same vape.",
+    "The deposit is small and low in the frame, and the drop through the slot is not seen.",
+    "Half the frame is empty dirt ground and sky.",
+    "The 'BATTERIES ONLY' text sits low and near the bottom edge in still 1; it is otherwise fine on red.",
+    "five burned trucks: its size does not read",
+    "two years: not visible"
    ],
-   "fix": "Behind Data, line up five charred, blackened garbage truck cabs with scorched paint and a '5 TRUCKS / 2 YEARS' sign. In the foreground, Data holds up the same white vape at chest height (10% of the frame) and drops it into the big red 'BATTERIES ONLY' box, which lights up green with a check mark. Keep the box and Data at 50% of the frame height.",
+   "fix": "Line up exactly five charred black truck skeletons, each with a big white number (1 to 5) on its door and soot streaks, filling the upper half. In the foreground a large red 'BATTERIES ONLY' drop box stands beside a household trash can with a red X over it. Data holds up the same white vape, tosses it toward the trash can, stops, and in still 4 drops it into the battery box with the slot visibly swallowing it.",
    "line": "Five of that company's trucks have burned up in two years. Where does your dead vape go?"
   }
  ],
  "unjudged": [],
- "worst": 4,
+ "worst": 2,
  "repeats": [
   {
-   "what": "Fire bursting from garbage (truck hopper on fire, dumped load smouldering, haze in the bag pile)",
+   "what": "A garbage-truck load on fire with Data standing beside it (top fire, dumped pile fire, hopper fire): the same fire reveal three times",
    "shots": [
     1,
     2,
@@ -212,33 +227,43 @@
    ]
   },
   {
-   "what": "Generic exterior with sky, trees and a modern house taking the top half of the frame",
+   "what": "Data holding up the small vape/gadget beside him and putting it somewhere (by his chin, into a bin, into a box)",
    "shots": [
     1,
     3,
-    4,
     5
+   ]
+  },
+  {
+   "what": "Data standing still beside a big blue truck body, watching",
+   "shots": [
+    1,
+    2
    ]
   }
  ],
  "dull": [
   {
    "shot": 3,
-   "why": "Data just poses and grins next to a wheelie bin; the vape is never seen going into the trash."
-  },
-  {
-   "shot": 5,
-   "why": "A static row of clean dumpsters and a gentle tap into a box; no burned trucks and no payoff moment."
+   "why": "A cartoon drops a small gadget into a bin in daylight. Nothing alarming happens, and his head fills the frame."
   },
   {
    "shot": 2,
-   "why": "It's a dim, dark shot of a truck tipping black bags with barely any fire, and Data faces away."
+   "why": "The dump is never seen happening; the pile just appears at the cropped edge while Data stands with his back to it."
+  },
+  {
+   "shot": 5,
+   "why": "Static row of distant rusty trucks and a small posting gesture; nothing moves or burns."
+  },
+  {
+   "shot": 4,
+   "why": "The promised squeeze-heat-bulge-burst never happens to the vape; only an off-edge glow appears."
   }
  ],
- "repeat_fix": "Shot 1 keeps the big truck fire as the hook. Shot 2 should show a different event instead: the driver's view of the truck backing into a snowy Boise parking lot and the rear gate opening to release a cascade of burning trash. Shot 4 should be an X-ray close-up of the vape cell swelling and splitting under the compactor blade, not a third generic fire. Vary the backgrounds: a night kitchen for shot 3, the hopper interior for shot 4, and a lot of charred trucks for shot 5.",
- "one_line": "The pocket-sized cause is never shown in the hook, the battery's heat-bulge-burst never visibly happens, the 'five burned trucks' are clean dumpsters, and fire is the only kind of event in three of five shots.",
- "shots_hash": "e0ebeb908b5bbea3",
- "round": 4,
- "rev": "4",
- "sha": "dacd68a6fd78f111b3b687a674e6b0ab91f63b12"
+ "repeat_fix": "Shot 1: make it the single exterior 'truck on fire' money shot (ignition burst). Shot 2: replace a second burning truck with the dump in motion: the load pouring out, the driver fleeing, and Data spraying an extinguisher on snow-edged asphalt. Shot 4: make it a close-up cutaway of the compactor blade crushing the vape until its battery glows, bulges and jets flame, a different picture from a truck on fire. Shot 3: show only the night toss into kitchen scraps, without Data holding the vape up again. Shot 5: replace the hold-and-post with a wrong-bin vs. right-bin choice (red X on the trash can, the vape swallowed by the battery-box slot) against five numbered charred trucks.",
+ "one_line": "The strongest beats never happen on camera: no dump in motion, no squeeze, and no vape heating, bulging or bursting. Fire repeats three times, the pocket-sized cause is a speck held at Data's mouth, and the 'five burned trucks' read as rusty wagons.",
+ "shots_hash": "4831874f7a56dcac",
+ "round": 5,
+ "rev": "5",
+ "sha": "488c760e002bb307404fd9803ec5979dbb8aef0c"
 }
