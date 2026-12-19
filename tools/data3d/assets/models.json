@@ -187,6 +187,17 @@
    "url": "https://sketchfab.com/3d-models/none-5b1aa5d30f9645f382ce5c77669c3f01"
   }
  ],
+ "dumpster": [
+  {
+   "author": "jmarcos28",
+   "drop": [],
+   "height": 1.5,
+   "license": "CC Attribution",
+   "name": "Dumpster",
+   "uid": "f80a2a0af6924562be10be7354b7a72f",
+   "url": "https://sketchfab.com/3d-models/none-f80a2a0af6924562be10be7354b7a72f"
+  }
+ ],
  "excavator": [
   {
    "author": "thesidekick",
@@ -284,6 +295,33 @@
    "name": "Flashlight",
    "uid": "5fa9a65e7b0141ee877ed18f4f42d953",
    "url": "https://sketchfab.com/3d-models/none-5fa9a65e7b0141ee877ed18f4f42d953"
+  }
+ ],
+ "garbage_bag": [
+  {
+   "author": "Bailief",
+   "drop": [],
+   "height": 0.6,
+   "license": "CC Attribution",
+   "name": "Garbage Bag",
+   "uid": "bf200222d79d4411aade19ddf312f122",
+   "url": "https://sketchfab.com/3d-models/none-bf200222d79d4411aade19ddf312f122"
+  }
+ ],
+ "garbage_truck": [
+  {
+   "author": "Trashbulldogproductions",
+   "drop": [
+    "Plane",
+    "Dumpster",
+    "Icosphere"
+   ],
+   "height": 4.0,
+   "license": "CC Attribution",
+   "name": "Autocar McNeilus Pacific Front Load Refuse Truck",
+   "turn": 90,
+   "uid": "21d0c35687894e3aa2ee2814da21fcf2",
+   "url": "https://sketchfab.com/3d-models/none-21d0c35687894e3aa2ee2814da21fcf2"
   }
  ],
  "gas_meter": [
@@ -871,6 +909,28 @@
    "url": "https://sketchfab.com/3d-models/none-6154a6180f804157a8c110a1b07a2de5"
   }
  ],
+ "trash_bin": [
+  {
+   "author": "Tim0",
+   "drop": [],
+   "height": 0.75,
+   "license": "CC Attribution",
+   "name": "Trash Can",
+   "uid": "0ad3407cd8104ba58f71885c0e58ca9a",
+   "url": "https://sketchfab.com/3d-models/none-0ad3407cd8104ba58f71885c0e58ca9a"
+  }
+ ],
+ "trash_cart": [
+  {
+   "author": "Holydust",
+   "drop": [],
+   "height": 1.15,
+   "license": "CC Attribution",
+   "name": "Trash can",
+   "uid": "576e6bcadb764bb5ad91bf48d93a95a5",
+   "url": "https://sketchfab.com/3d-models/none-576e6bcadb764bb5ad91bf48d93a95a5"
+  }
+ ],
  "valve_wheel": [
   {
    "author": "zdenkoroman",
@@ -880,6 +940,19 @@
    "name": "Valve Wheel 3D scan",
    "uid": "0264beb63c214817be93b57b23b6e6b3",
    "url": "https://sketchfab.com/3d-models/none-0264beb63c214817be93b57b23b6e6b3"
+  }
+ ],
+ "vape": [
+  {
+   "author": "violetboom",
+   "drop": [
+    "Cylinder_0"
+   ],
+   "height": 0.02,
+   "license": "CC Attribution",
+   "name": "Vape Pen",
+   "uid": "431f57b5815749db89004a08cd8c9d5e",
+   "url": "https://sketchfab.com/3d-models/none-431f57b5815749db89004a08cd8c9d5e"
   }
  ],
  "vent_lid": [
