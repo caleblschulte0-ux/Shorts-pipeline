@@ -1,279 +1,6 @@
 {
   "runs": [
     {
-      "date": "20261213",
-      "dry_run": false,
-      "ts": "2026-12-13T13:40:23+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 162,
-        "with_retention": 102,
-        "with_curve": 11,
-        "fetched_at": "2026-12-13T08:51:05.014669+00:00"
-      },
-      "brain": {
-        "ok": 21,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261213-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261213-2",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "banger": {
-              "score": 0.74,
-              "why": "Avengers cast, funny attention-seeking",
-              "blind": false
-            },
-            "content": {
-              "score": 0.62,
-              "why": "Kai among Avengers cast, mild banter",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Kaicenat: Kai Cenat Tries To Get The Whole Avengers Cast To Notice Him"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.7,
-              "problems": [
-                "The wide shot in the middle panel is small, so Kai is tiny there, but the close-up reaction crop above it makes up for t",
-                "The bottom third is mostly blurred padding with the hook caption, which is the house style."
-              ]
-            }
-          },
-          "took_s": 369.3
-        },
-        {
-          "slug": "clip-20261213-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "facecam_gameplay",
-          "self_healed": false,
-          "judges": {
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "VRChat insider roleplay",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "VRChat couch bit, needs context",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Blau Reacts To The Best Tony RP He's Ever Seen"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "The gameplay panel is fairly small, so the avatars are small on a phone, but it is readable and the layout is consistent",
-                "The hook caption sits in the blurred bottom area and covers nothing important."
-              ]
-            }
-          },
-          "took_s": 201.9
-        },
-        {
-          "slug": "clip-20261213-4",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261213-5",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 144,
-                "refused_shown": 14,
-                "scouted": [],
-                "vod_arcs": 345,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2931,
-                "pool_with_vod": 2058,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  4,
-                  2,
-                  4
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp/isho",
-                  "outcome": "structure_failed",
-                  "why": "4.6s of dead air at 4s; trails 32s past the picked moment"
-                },
-                {
-                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
-                  "outcome": "already_refused",
-                  "why": "2026-11-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "jynxzi@momentonerouscoldwebtbcheesepull-jhj_mzwekg7vi3oh",
-                  "outcome": "starved",
-                  "why": "<2 analyzable sources (0) \u2014 preflight:source only 5.3s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
-                  "outcome": "already_refused",
-                  "why": "2026-11-23: extended clip failed its checks: 4.9s of dead air at 4s"
-                },
-                {
-                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
-                  "outcome": "structure_ok",
-                  "why": "kept"
-                },
-                {
-                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
-                  "outcome": "qa_failed",
-                  "why": "vision: The sharp picture is a thin 16:9 strip of about 30-35% of the 9:16 canvas, not the roughly 75% required. Most of the fra; vision: Th"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.40 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.3,
-              "why": "Vague title, unknown streamer",
-              "blind": false
-            },
-            "content": {
-              "score": 0.5,
-              "why": "chaotic car bit, caught stealing, unclea",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Agent00 Flew All The Way To New York And Got Caught Stealing"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "pass",
-              "confidence": 0.72,
-              "problems": [
-                "Hook card and speech captions are stacked close together near the bottom, which looks a little busy but covers no faces",
-                "Frames at 10.8s and 22.5s show the car interior with no person visible, and the 4.9s frame is motion-blurred; all are br"
-              ]
-            }
-          },
-          "took_s": 208.8
-        },
-        {
-          "slug": "clip-20261213-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
       "date": "20261214",
       "dry_run": false,
       "ts": "2026-12-14T03:34:41+00:00",
@@ -5175,6 +4902,428 @@
           "slug": "clip-20261218-6",
           "ok": true,
           "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "dry_run": false,
+      "ts": "2026-12-19T12:39:40+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 101,
+        "with_curve": 8,
+        "fetched_at": "2026-12-19T08:46:37.219692+00:00"
+      },
+      "brain": {
+        "ok": 49,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:deshaefrost": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261219-1",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, roughly a quarter of the canvas height. The rest is blurred padding, so the framing f; vision: Jynxzi is tiny in the bottom-right corner of the sharp strip, ",
+          "judges": {
+            "banger": {
+              "score": 0.62,
+              "why": "visible rage, searched streamer",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "visible rage, but no clear payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Jynxzi Rages At Chess After Hanging A Piece"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.85,
+              "problems": [
+                "The sharp picture is a thin strip, roughly a quarter of the canvas height. The rest is blurred padding, so the framing f",
+                "Jynxzi is tiny in the bottom-right corner of the sharp strip, and his reactions are hard to read on a phone.",
+                "The chess board and the stream UI take up most of the strip, and the pieces are too small to follow the hung piece.",
+                "The crop doesn't follow the action. It stays on the full 16:9 desktop capture and never zooms in on the facecam or the b",
+                "The captions are cramped against the strip's bottom edge and overlap the facecam area."
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 152.2
+        },
+        {
+          "slug": "clip-20261219-2",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "searched name, vague title",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA 6 in-game phone meme, mild",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Fuslie Says Getting High Feels Good In Clip"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.78,
+              "problems": [
+                "The hook line and word captions sit over the top of the phone screen in the lower panel. They cover a little of the acti",
+                "Emoji at the end (7.4s, 8.1s) overlap the top edge of the phone. This is minor."
+              ]
+            }
+          },
+          "took_s": 145.3
+        },
+        {
+          "slug": "clip-20261219-3",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: frozen video at 12.6s; render_qa: freeze: 4.9s of frozen frames (>= 2s) \u2014 stalled render or dead source; vision: The sharp picture is a thin strip, about 10-15% of the canvas height, and the subject i",
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.35,
+              "why": "foreign title, unclear content",
+              "blind": false
+            },
+            "content": {
+              "score": 0.62,
+              "why": "GTA 6 crashes mid-drive, visible fail",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "LRU_ROSE On 70 Years Of Development And A 22,000 Car"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": [
+                "frozen video at 12.6s",
+                "render_qa: freeze: 4.9s of frozen frames (>= 2s) \u2014 stalled render or dead source"
+              ]
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.93,
+              "problems": [
+                "The sharp picture is a thin strip, about 10-15% of the canvas height, and the subject is tiny and unreadable on a phone.",
+                "From about 7s to the end, the footage is a static PS5 crash/error screen (Russian text, 'Grand Theft Auto VI') and not g",
+                "The first 5s of footage is very dark with nothing identifiable, so the opening has no hook.",
+                "The hook caption '70 years of development for a car?' doesn't match what's on screen, which is an error dialog. The payo",
+                "The blurred padding enlarges the error text ('d Theft', 'inment') into big, distracting blocks."
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 175.2
+        },
+        {
+          "slug": "clip-20261219-4",
+          "ok": false,
+          "render_level": "full",
+          "layout": "wide",
+          "self_healed": false,
+          "error": "RuntimeError: qa_rejected: vision: The sharp picture is a thin strip, about a third of the canvas height. The subjects are small and far away, so the frami; vision: The source is a screen recording of a YouTube page. Browser ch",
+          "judges": {
+            "story_director": {
+              "supply": {
+                "catalogue": 440,
+                "catalogue_watched": 153,
+                "refused_shown": 7,
+                "scouted": [
+                  {
+                    "premise": "IShowSpeed's GTA 6 stream goes from a bedroom scene to the sleep prompt to a naked man being confronted, and he reacts t",
+                    "shape": "one_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Kai Cenat's GTA 6 run goes from hitting 6 stars as Lucia to ending with the worst ending and crying.",
+                    "shape": "multi_stream",
+                    "n": 3
+                  },
+                  {
+                    "premise": "Tminnzy's GTA 6 playthrough runs from losing control of his car and raging at the garage and the wall-painting missions ",
+                    "shape": "multi_stream",
+                    "n": 4
+                  },
+                  {
+                    "premise": "CaseOh's GTA 6 driving chaos escalates from locked brakes and a homicide report to an almost-caught body and a 'Nice Sco",
+                    "shape": "multi_stream",
+                    "n": 4
+                  }
+                ],
+                "vod_arcs": 318,
+                "moments": 40,
+                "candidates": 518,
+                "pool": 2941,
+                "pool_with_vod": 2040,
+                "arc_sizes": [
+                  6,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2,
+                  4,
+                  4,
+                  3,
+                  2
+                ]
+              },
+              "clusters": [
+                {
+                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
+                  "outcome": "duration",
+                  "why": "21s outside 25-90s"
+                },
+                {
+                  "cluster": "scout:ishowspeed/ishowspeed-charact-dark-2026w47",
+                  "outcome": "narrative_failed",
+                  "why": "scores [74, 72, 74] after 2 revision(s) \u2014 @12s repetition: Trim the first clip so 'this is getting too crazy' is said once or twice, not four or five times. Cut about 10 seconds from 0-24s and start close to the 'I don't know if this is TOS or not' line.; @27s pacing: The 'It's not TOS / It's not ok"
+                },
+                {
+                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
+                  "outcome": "starved",
+                  "why": "<2 analyzable sources (1) \u2014 vod_before:unavailable; vod_after:unavailable"
+                }
+              ]
+            },
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.4,
+              "why": "vague title, streamer searchable, unclea",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "Bodycam reaction, hard to follow, stolen",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "MoistCr1TiKaL Begs Garbage Truck Guy To Flip It, Then Thanks Him Anyway"
+            },
+            "render_qa": {
+              "verdict": "fail",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "reject",
+              "confidence": 0.8,
+              "problems": [
+                "The sharp picture is a thin strip, about a third of the canvas height. The subjects are small and far away, so the frami",
+                "The source is a screen recording of a YouTube page. Browser chrome, the taskbar, a webcam inset and player UI all show i",
+                "The source video sits in a small window inside that screen recording, so it is even smaller than the strip suggests. The",
+                "The hook caption sits in the blurred area above the picture and stays there the whole clip. It is legible but disconnect",
+                "There is no sign of cropping toward the action. The webcam reactor and the screen borders are left in frame."
+              ]
+            },
+            "self_heal": {
+              "verdict": "skipped",
+              "why": "the first render was already the blur fill; the simple render is the same picture"
+            }
+          },
+          "took_s": 245.2
+        },
+        {
+          "slug": "clip-20261219-5",
+          "ok": false,
+          "error": "RuntimeError: director: clip incomplete (no setup / payoff cut off)",
+          "judges": {
+            "story_director": {
+              "clusters": [
+                {
+                  "cluster": "clip-20261219-5",
+                  "outcome": "story_budget",
+                  "why": "run past story_budget_min"
+                }
+              ]
+            },
+            "banger": {
+              "score": 0.5,
+              "why": "vague title, surprise unclear, big name",
+              "blind": false
+            },
+            "content": {
+              "score": 0.42,
+              "why": "Storytelling talking head, no visible ev",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            }
+          },
+          "took_s": 59.5
+        },
+        {
+          "slug": "clip-20261219-6",
+          "ok": true,
+          "render_level": "full",
+          "layout": "action",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "vague title, niche streamer, unclear eve",
+              "blind": false
+            },
+            "content": {
+              "score": 0.5,
+              "why": "GTA 6 pileup, vague payoff",
+              "floor": 0.35,
+              "aspirational": 0.7,
+              "attempt": 3,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "Vinesauce Hunts For A Missing Item After A Glitch"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.68,
+              "problems": [
+                "Footage is very dark in several frames, so the subject is hard to read on a phone",
+                "The hook caption overlaps the bike and rider's lower body in a few frames (4.1s, 6.8s, 23.0s, 31.1s)",
+                "The 'WHERE IS IT?' word caption sits over the rider's back at 25.7s",
+                "Some wide frames (12.2s, 28.4s) show the subject fairly small"
+              ]
+            }
+          },
+          "took_s": 270.1
         }
       ]
     }

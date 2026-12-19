@@ -28473,14 +28473,32 @@
       "ts": "2026-12-19T12:35:10.074658+00:00"
     },
     "clip-20261219-6": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/vinesauce/clip/EagerInnocentTildePeteZaroll-m8QcElDqYN2bsLM0",
-      "story_key": null,
-      "streamer": "vinesauce",
+      "url": "https://youtube.com/shorts/S5Lv1kD6Imc",
       "title": "Vinesauce Hunts For A Missing Item After A Glitch",
       "kind": "twitch_clip",
-      "ts": "2026-12-19T12:39:30.225917+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-19T12:39:40.157195+00:00",
+      "uploaded_at": "2026-12-19T12:39:40.157211+00:00",
+      "publish_at": "2026-12-20T00:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261219-vinesauce-hunts-for-a-missing-item-after-a-glitc-279d408b",
+        "tiktok": "queued for 2026-12-20T00:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/vinesauce/clip/EagerInnocentTildePeteZaroll-m8QcElDqYN2bsLM0",
+      "streamer": "vinesauce",
+      "series": "fail",
+      "hook": "Vinesauce glitched it and now it's gone \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1406,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 32.5
+      },
+      "director_cut": true
     }
   }
 }
