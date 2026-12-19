@@ -1,0 +1,118 @@
+{
+  "score": 61,
+  "verdict": "block",
+  "dimensions": {
+    "hook": 2,
+    "data_demo": 3,
+    "mascot": 1,
+    "craft": 2,
+    "pace": 1,
+    "payoff": 2,
+    "temporal_craft": 3
+  },
+  "auto_fails": [
+    "decorative_mascot: In seg2:start, seg2:mid and seg2:end Data stands still beside the clogging drum holding a broom he never uses. In seg0:start to seg0:end he holds a pump handle in the same pose while the channel flows by itself. In hook@0.3 and seg1:mid his teapot pours into nothing. He reacts to the data and never causes it."
+  ],
+  "checks": {
+    "junk_imagery": {
+      "present": false,
+      "evidence": "Every frame is the same 3D world: dock, intake channel, filter drum, control room (hook@0.3 through payoff@-0.4). There are no stock or AI cutouts."
+    },
+    "decorative_mascot": {
+      "present": true,
+      "evidence": "In seg2:start, seg2:mid and seg2:end Data stands still beside the clogging drum holding a broom he never uses. In seg0:start to seg0:end he holds a pump handle in the same pose while the channel flows by itself. In hook@0.3 and seg1:mid his teapot pours into nothing. He reacts to the data and never causes it."
+    },
+    "bare_number_card": {
+      "present": false,
+      "evidence": "No beat is a number on a background. Every beat is a staged scene, and the payoff shows a reactor light panel (payoff@-1.8)."
+    },
+    "dead_air": {
+      "present": false,
+      "evidence": "Measured longest_static_s is 0.0. The jellyfish swarm grows across seg1 and the drum fills across seg2."
+    },
+    "empty_void": {
+      "present": false,
+      "evidence": "Every frame is filled with set: sky, plant and water in the hook, a full intake channel in seg0, a wall-to-wall filter drum in seg2."
+    },
+    "unreadable": {
+      "present": false,
+      "evidence": "All captions are white with a black outline and readable. In hook@0.3 the title plate and caption both read clearly, though the caption sits over Data's body. In payoff@-1.8 the caption reads cleanly over his arm."
+    }
+  },
+  "motion": {
+    "longest_static_s": 0.0,
+    "static_at_s": null,
+    "dark_fraction": 0.0,
+    "sampled": 91
+  },
+  "temporal": {
+    "sample_fps": 24,
+    "duplicate_ratio": 0.23,
+    "effective_fps": 18.5,
+    "max_dup_run": 18,
+    "measured": true,
+    "frozen_ratio": 0.012,
+    "frozen_fps": 23.7,
+    "max_frozen_run": 5,
+    "judder_ratio": 0.0,
+    "judder_fps": 24.0,
+    "held_s": 3.79,
+    "max_dup_at_s": 26.5,
+    "duration_s": 30.33
+  },
+  "judge": "headless-claude",
+  "weakest_scene": {
+    "id": "seg2",
+    "index": 2,
+    "failure_class": "decorative_mascot",
+    "visible_evidence": "seg2:start, seg2:mid and seg2:end: jellyfish pack the spinning filter drum while Data stands in the bottom-left corner with a broom held upright and still, the same pose in all three frames.",
+    "root_cause": "The scene was authored with Data as a bystander holding a prop. He is not the agent fighting the clog, so the story's climax happens around him and not through him.",
+    "repair_goal": "Make Data the cause: have him rake or sweep jellyfish off the drum in one wind-up, strike, hold arc while more pile on faster than he can clear them, until the drum seals and the water behind it stops. That gives a clear setup, action and loss tied to 'no water got through'."
+  },
+  "depictions": [
+    {
+      "id": "seg0",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 1,
+      "note": "A real intake channel at the plant with water flowing toward the reactors, but it doesn't show 'day and night' or six reactors. Data's pump handle drives nothing visible."
+    },
+    {
+      "id": "seg1",
+      "kind": "bespoke",
+      "bespoke": 2,
+      "proves_claim": 2,
+      "note": "The swarm grows from one jellyfish to dozens in the water, which reads as 'a huge swarm rode in'. Warm water is not shown, and it reuses the hook's dock set."
+    },
+    {
+      "id": "seg2",
+      "kind": "bespoke",
+      "bespoke": 3,
+      "proves_claim": 3,
+      "note": "The filter drum clogging solid with jellyfish is made of the subject, and a viewer gets 'packed until no water got through' without reading. The jellyfish look like glossy blobs."
+    }
+  ],
+  "one_line": "The jellyfish-clogged drum and the 3-of-6 red reactor lights work, but Data is a bystander holding props (teapot, pump handle, broom) in every beat, and the opening is a calm dock with one jellyfish, not the shutdown.",
+  "problems": [
+    "Hook (hook@0.3 to hook@2.2): Data pours a teapot on a calm dock with a single jellyfish in the corner, which does not show a shut-down nuclear plant. The opening is not the shock.",
+    "seg0: Data stands still in the bottom-left holding a pump handle that drives nothing while the channel flows on its own.",
+    "seg1 reuses the hook's dock, teapot and pose, so beat one feels like a repeat of the opening.",
+    "seg2: Data stands idle with a broom beside the clogging drum, the story's climax.",
+    "The jellyfish are rendered as smooth pink domes with stubby tentacles and read as gummy blobs more than jellyfish.",
+    "Payoff: the 3 red of 6 lights are good, but Data's plunger is pointed at a tank and he does not switch anything off or cause the shutdown."
+  ],
+  "fixes": [
+    "Open on the finished shutdown: the light panel with reactors going red, or the clogged drum, with the title plate over it.",
+    "seg0: have Data crank a pump wheel that visibly drives the seawater surge into the intake.",
+    "seg1: give it its own shot, such as warm water (a heat shimmer or thermometer on the buoy) with the swarm riding the intake current. Do not reuse the hook's dock.",
+    "seg2: Data rakes jellyfish off the drum in one decisive strike while more pile on, until the drum seals.",
+    "Closing: Data pulls the last lever or watches each of three lights flip red in turn as water stops, so the '3 of 6' lands with a cause.",
+    "Give the jellyfish translucent bells with longer trailing tentacles so they read as jellyfish at phone size."
+  ],
+  "run": "50413640204",
+  "best_take": {
+    "run": "50413640204",
+    "verdict": "block",
+    "score": 61
+  }
+}

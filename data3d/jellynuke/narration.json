@@ -1,0 +1,39 @@
+{
+ "slug": "jellynuke",
+ "lines": [
+  "Jellyfish just shut down France's biggest nuclear plant.",
+  "This August the plant, Gravelines, was gulping seawater day and night to keep its six reactors cool.",
+  "The sea off that coast was unusually warm, and warm water grows jellyfish, so a huge swarm rode in with the cooling water.",
+  "Giant spinning filters are meant to stop sea life, but the jellyfish packed the drums solid until no water got through.",
+  "With nothing to cool them, three of the six reactors switched themselves off before midnight. Would you shut the plant every summer, or fish out jellyfish all night?"
+ ],
+ "windows": [
+  [
+   0.0,
+   3.029667
+  ],
+  [
+   3.029667,
+   8.37975
+  ],
+  [
+   8.37975,
+   15.105792000000001
+  ],
+  [
+   15.105792000000001,
+   21.012959000000002
+  ],
+  [
+   21.012959000000002,
+   29.542292000000003
+  ]
+ ],
+ "tts": {
+  "engine": "gemini",
+  "voice": "gemini Charon",
+  "why_not_elevenlabs": null,
+  "why_not_chatterbox": null,
+  "why_not_gemini": null
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "deliver": false,
+  "why": "61 is under the target of 85: reshoot the shots the fixes name (reshoot=, reuse_run=, polish=1), do not bring this take",
+  "fixes": [
+    "Open on the finished shutdown: the light panel with reactors going red, or the clogged drum, with the title plate over it.",
+    "seg0: have Data crank a pump wheel that visibly drives the seawater surge into the intake.",
+    "seg1: give it its own shot, such as warm water (a heat shimmer or thermometer on the buoy) with the swarm riding the intake current. Do not reuse the hook's dock.",
+    "seg2: Data rakes jellyfish off the drum in one decisive strike while more pile on, until the drum seals.",
+    "Closing: Data pulls the last lever or watches each of three lights flip red in turn as water stops, so the '3 of 6' lands with a cause.",
+    "Give the jellyfish translucent bells with longer trailing tentacles so they read as jellyfish at phone size."
+  ],
+  "best_take": {
+    "run": "50413640204",
+    "verdict": "block",
+    "score": 61
+  }
+}
