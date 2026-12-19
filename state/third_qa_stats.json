@@ -3,219 +3,6 @@
     {
       "date": "20261214",
       "dry_run": false,
-      "ts": "2026-12-14T12:59:32+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 13,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 161,
-        "with_retention": 99,
-        "with_curve": 11,
-        "fetched_at": "2026-12-14T08:46:21.180995+00:00"
-      },
-      "brain": {
-        "ok": 8,
-        "fail": 0
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261214-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-3",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-4",
-          "ok": false,
-          "error": "RuntimeError: content gate: transcript-aware score 0.20 < 0.35 (Gameplay tutorial talk, insider mechanic)",
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 147,
-                "refused_shown": 14,
-                "scouted": [
-                  {
-                    "premise": "StableRonaldo's first hours of GTA 6: he walks into a red-lit strip club scene, gets a shock, and ends up flashed.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "StableRonaldo opens a door in GTA 6 and walks in on a bedroom scene, and the stream keeps reacting as it escalates.",
-                    "shape": "one_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Kai Cenat's marathon GTA 6 stream escalates from his early reactions to a suggestive cutscene that draws a ban.",
-                    "shape": "one_stream",
-                    "n": 4
-                  },
-                  {
-                    "premise": "Ziqo laughs about farming gold with a WoW exploit and says streamers like Sodapoppin abused it too. Forsen later calls S",
-                    "shape": "multi_streamer",
-                    "n": 6
-                  },
-                  {
-                    "premise": "xQc's GTA 6 run from his first crimes and police chase to finishing the game with a 9/10 rating.",
-                    "shape": "multi_stream",
-                    "n": 3
-                  },
-                  {
-                    "premise": "Mandy in GTA 6: she fixes the sink and tells the player she knows everything about them from scrolling, then asks Jason ",
-                    "shape": "multi_streamer",
-                    "n": 3
-                  }
-                ],
-                "vod_arcs": 339,
-                "moments": 40,
-                "candidates": 545,
-                "pool": 2911,
-                "pool_with_vod": 2046,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  2,
-                  3,
-                  4,
-                  3,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "scout:ohnepixel/ohnepixel-bikini-leopard-2026w40",
-                  "outcome": "duration",
-                  "why": "21s outside 25-90s"
-                },
-                {
-                  "cluster": "scout:stableronaldo/stableronaldo-charact-club-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [76, 79, 77] after 2 revision(s) \u2014 @27s confusing: The cut at about 27.6s jumps to a sunset skyline shot with no explanation, and the cash is spent with no visible tipping in between. Trim that frame or tighten the join so the tipping flows straight i; @46s other: The final line opens mid-phr"
-                },
-                {
-                  "cluster": "ohnepixel@vod2932275268",
-                  "outcome": "already_refused",
-                  "why": "2026-11-19: director judged: not a story \u2014 The only change in these clips is ohnePixel spending his in-game money on a lap dance until he has about 300 left, and the footag"
-                },
-                {
-                  "cluster": "scout:stableronaldo/stableronaldo-charact-facecam-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [74, 66, 74] after 2 revision(s) \u2014 @10s confusing: The middle clip shows a woman crawling on the floor and a woman shouting 'Hey!'. It does not show the green-dress woman in the neon hallway that the plan describes. Pick a window from that clip where ; @8s pacing: Clip one's gameplay half goe"
-                },
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
-                },
-                {
-                  "cluster": "kaicenat@vod2932305259/kaicenat-behind-cenat-2026w47",
-                  "outcome": "narrative_failed",
-                  "why": "scores [72, 62, 72] after 2 revision(s) \u2014 @16s misleading: The overlays 'Ten minutes later' and 'A minute later' state time gaps the footage doesn't confirm. Replace them with neutral bridges such as 'Next clip' or 'Then it gets weird', or drop them unless th; @31s other: The bedroom scene's audio i"
-                }
-              ]
-            },
-            "banger": {
-              "score": 0.5,
-              "why": "xQc stunt, name searched, unclear",
-              "blind": false
-            },
-            "content": {
-              "score": 0.2,
-              "why": "Gameplay tutorial talk, insider mechanic",
-              "floor": 0.35,
-              "aspirational": 0.7,
-              "attempt": 3,
-              "saw_frames": true,
-              "verdict": "reject"
-            }
-          },
-          "took_s": 24.2
-        },
-        {
-          "slug": "clip-20261214-5",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261214-6",
-          "ok": true,
-          "skipped": "already posted"
-        }
-      ]
-    },
-    {
-      "date": "20261214",
-      "dry_run": false,
       "ts": "2026-12-14T14:12:14+00:00",
       "feedback": {
         "snapshot": true,
@@ -5283,6 +5070,153 @@
             }
           },
           "took_s": 289.0
+        },
+        {
+          "slug": "clip-20261219-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "dry_run": false,
+      "ts": "2026-12-19T15:57:31+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 101,
+        "with_curve": 8,
+        "fetched_at": "2026-12-19T14:28:24.246066+00:00"
+      },
+      "brain": {
+        "ok": 6,
+        "fail": 0
+      },
+      "dead_sources": {
+        "twitch:kaysan": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:nmplol": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:mizkif": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:trainwreckstv": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yourrage": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:cdawgva": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:filian": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:koil": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:ramee": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:buddha": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        },
+        "twitch:yugi": {
+          "ok": 2,
+          "fail": 0,
+          "clips": 0
+        }
+      },
+      "clips": [
+        {
+          "slug": "clip-20261219-1",
+          "ok": true,
+          "render_level": "full",
+          "layout": "facecam_gameplay",
+          "self_healed": false,
+          "judges": {
+            "selection": {
+              "verdict": "rescue",
+              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
+            },
+            "banger": {
+              "score": 0.3,
+              "why": "Portuguese, vague, no visible event",
+              "blind": false
+            },
+            "content": {
+              "score": 0.68,
+              "why": "GTA 6 Jason chokes vet, visible",
+              "floor": 0.525,
+              "aspirational": 0.7,
+              "attempt": 2,
+              "saw_frames": true,
+              "verdict": "pass"
+            },
+            "title": {
+              "source": "authored",
+              "title": "TvgNobrega M\u00e9dico Ia Colocar o Jason Para Mimi"
+            },
+            "render_qa": {
+              "verdict": "pass",
+              "problems": []
+            },
+            "vision": {
+              "verdict": "pass",
+              "confidence": 0.8,
+              "problems": [
+                "The hook caption sits across the middle of the gameplay for the whole clip. It never covers a face, but it does overlap ",
+                "The facecam panel is fairly small, with a lot of the streamer's background and chair showing."
+              ]
+            }
+          },
+          "took_s": 278.9
+        },
+        {
+          "slug": "clip-20261219-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-3",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261219-4",
+          "ok": false,
+          "skipped": "next wave"
+        },
+        {
+          "slug": "clip-20261219-5",
+          "ok": false,
+          "skipped": "next wave"
         },
         {
           "slug": "clip-20261219-6",

@@ -28573,14 +28573,32 @@
       "ts": "2026-12-19T13:57:33.796079+00:00"
     },
     "clip-20261219-1": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/tvgnobrega/clip/SourArtsyRaccoonSSSsss-ePHE69uwpRMy5E_R",
-      "story_key": null,
-      "streamer": "tvgnobrega",
+      "url": "https://youtube.com/shorts/1_uX-85verY",
       "title": "TvgNobrega M\u00e9dico Ia Colocar o Jason Para Mimi",
       "kind": "twitch_clip",
-      "ts": "2026-12-19T15:57:23.498738+00:00",
-      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
+      "ts": "2026-12-19T15:57:31.125989+00:00",
+      "uploaded_at": "2026-12-19T15:57:31.126003+00:00",
+      "publish_at": "2026-12-20T02:00:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261219-tvgnobrega-m-dico-ia-colocar-o-jason-para-mimi-81c8cec0",
+        "tiktok": "queued for 2026-12-20T02:00:00Z"
+      },
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/SourArtsyRaccoonSSSsss-ePHE69uwpRMy5E_R",
+      "streamer": "tvgnobrega",
+      "series": "chaos",
+      "hook": "O m\u00e9dico ia colocar o Jason pra mimi \ud83d\ude2d",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 2880,
+      "banger": 0.3,
+      "cut": {
+        "start": 0.0,
+        "end": 30.08
+      },
+      "director_cut": true
     }
   }
 }
