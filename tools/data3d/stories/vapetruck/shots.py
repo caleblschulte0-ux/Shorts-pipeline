@@ -195,7 +195,7 @@ def suburb(s, rt, fh, yc, night=False, houses=4, seed=0):
     him, then the far pavement, lawns and a row of real houses"""
     quad("street", rt, fh, -40, 40, 0.9, 6.2, 0.0, asphalt())
     cm = conc("pavement concrete", scale=1.2)
-    slab("near pavement", rt, fh, yc, -40, 40, -9, 0.9, -0.3, 0.05, cm)
+    slab("near pavement", rt, fh, yc, -40, 40, -9, 0.9, -0.3, 0.0, cm)
     slab("far pavement", rt, fh, yc, -40, 40, 6.2, 7.4, -0.3, 0.05, cm)
     FX.ground("lawn", area=(-30, 30, -30, 30), relief=0.03, seed=seed, name="lawn")
     for o in bpy.data.objects:
@@ -293,7 +293,7 @@ def shot1():
     FX.embers(origin=tuple(hop), n=40, speed=3.5, cone=0.7, size=(0.008, 0.02), t0=s.T(0.62), t1=s.T(1.0), period=0.8, seed=3, ground_z=0.0, wind=(0.3, -0.4), splats=0, name="hopper embers")
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     look = Vector((p1.x, p1.y, 1.6))
-    s.act([(0.05, "look", Vector((p0.x, p0.y, 1.4)), 0.6), (t0 + 0.04, "face", "alarmed", 1.2), (t0 + 0.1, "look", look, 0.8), (0.62, "step", (-0.05, 0.16), 0.9), (0.9, "look", "lens", 1.0)])
+    s.act([(0.08, "look", Vector((p0.x, p0.y, 1.4)), 1.4), (t0 + 0.04, "face", "alarmed", 1.2), (0.5, "look", look, 1.6)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "his trash cart", "garbage truck", "hopper fire", "hopper embers", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a suburban street of houses on collection morning, a blue garbage truck rolls down the road toward us and a jet of white-orange fire and black smoke bursts up out of its hopper; Data, on the pavement beside his trash cart, stumbles back",
@@ -322,14 +322,15 @@ def shot2():
     s.real("house", at=tuple(W(rt, fh, -9.0, 17.0)), yaw=math.degrees(yc), pick=1, name="house 0")
     s.real("house", at=tuple(W(rt, fh, 9.5, 17.5)), yaw=math.degrees(yc), pick=2, name="house 1")
     fwd = (rt * 0.5 + fh * 0.87).normalized()
-    c = W(rt, fh, 2.7, 4.7)
+    c = W(rt, fh, 3.3, 5.0)
     YT = math.degrees(math.atan2(fwd.y, fwd.x)) + 90
     tr = s.real("garbage_truck", at=tuple(c), yaw=YT, name="garbage truck")
     tail = model_point(tr, (5.9, 0.0, 0.0)); tail.z = 0.0
     piv = hinge(tr, "Tailgate", TAIL_HINGE, name="garbage truck tailgate hinge")
     t0 = 0.3
     _keyrot(s, piv, [(0.0, (0, 0, 0)), (t0, (0, 0, 0)), (t0 + 0.12, (0, -72, 0)), (1.0, (0, -72, 0))])
-    heap = tail - fwd * 0.8 + rt * 0.25
+    heap = tail - fwd * 0.5 + rt * 0.5
+    print("HEAP from Data", round(Vector((heap.x, heap.y, 0)).length, 2))
     rnd = random.Random(7); load = []
     for k in range(14):
         a = rnd.uniform(0, 6.28); d_ = rnd.uniform(0.0, 0.9)
@@ -352,9 +353,9 @@ def shot2():
                     keys=[(0.0, 1.0), (s.T(t0 + 0.2), 1.0), (s.T(t0 + 0.45), 0.25), (s.T(1.0), 0.15)])
     bt = (0.34, 0.5, -0.02)
     hp = s.hand_point("R", bt, 0.2)
-    K.cyl("eject post", (hp.x, hp.y, (hp.z - 0.07) / 2), 0.025, hp.z - 0.07, steel("post steel"), v=12, bev=0.0)
-    K.box("eject box", (hp.x, hp.y, hp.z - 0.05), (0.09, 0.09, 0.07), _mat("eject box yellow", "#E0B020", rough=0.5), bev=0.006)
-    btn = K.cyl("eject button", (hp.x, hp.y, hp.z - 0.006), 0.03, 0.02, _mat("eject red", "#D8281C", rough=0.4, emit=1.2), v=16)
+    K.cyl("eject post", (hp.x, hp.y, (hp.z - 0.11) / 2), 0.025, hp.z - 0.11, steel("post steel"), v=12, bev=0.0)
+    K.box("eject box", (hp.x, hp.y, hp.z - 0.085), (0.09, 0.09, 0.07), _mat("eject box yellow", "#E0B020", rough=0.5), bev=0.006)
+    btn = K.cyl("eject button", (hp.x, hp.y, hp.z - 0.025), 0.03, 0.055, _mat("eject red", "#D8281C", rough=0.4, emit=1.2), v=16)
     s.press(btn, [0.12, t0], side="R", lift=0.05, back=None, lead=0.9)
     caused(s, btn, piv, *load)
     s.act([(0.05, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (0.06, "face", "determined"), (t0 + 0.08, "look", Vector((heap.x, heap.y, 0.6)), 0.6), (t0 + 0.2, "face", "alarmed", 1.2), (0.72, "turn", 55, 1.6)])
@@ -377,9 +378,9 @@ def shot3():
     rt, fh, yc = basis(s)
     s.act([(0.0, "step", (0.06, -0.14), 0.9)])
     suburb(s, rt, fh, yc, night=True, seed=2)
-    over = (0.1, 0.66, 0.0); show_ = (0.42, 0.34, 0.2)
+    over = (0.27, 0.56, 0.0); show_ = (0.46, 0.4, 0.1)
     hp = s.hand_point("R", over, 0.3)
-    CH = 0.8
+    CH = 0.72
     cart = s.real("trash_cart", at=(hp.x, hp.y, 0.0), yaw=math.degrees(yc) + 180, height=CH, name="open trash cart")
     for c_ in list(cart.children_recursive):
         if "Cap" in c_.name or "Handle" in c_.name: bpy.data.objects.remove(c_, do_unlink=True)
@@ -457,7 +458,7 @@ def shot4():
     FX.fire(base=(vp_.x, vp_.y, vp_.z), w=0.6, h=1.7, smoke=3.0, lean=(0.0, 0.0), seed=4.0, name="battery fire jet", brightness=15.0,
             keys=[(0.0, 0.0), (s.T(tb), 0.0), (s.T(tb + 0.05), 1.0), (s.T(1.0), 1.0)])
     FX.embers(origin=(vp_.x, vp_.y, vp_.z + 0.1), n=30, speed=3.0, cone=0.6, size=(0.006, 0.014), t0=s.T(tb), t1=s.T(1.0), period=0.7, seed=5, ground_z=0.0, wind=(0.0, 0.0), splats=0, name="battery sparks")
-    grip = (0.1, 0.6, 0.0)
+    grip = (0.27, 0.5, 0.0)
     hp = s.hand_point("R", grip, 0.2)
     wh = s.real("valve_wheel", at=(hp.x, hp.y, 0.0), yaw=0, height=(hp.z - 0.012) / D.U, name="packer valve wheel")
     p = Vector(wh.location)
@@ -499,13 +500,13 @@ def shot5():
         FX.smoke_column(base=(tp[k].x + fh.x * 1.5, tp[k].y + fh.y * 1.5, 1.6), w=0.6, h=4.5, lean=(0.1, 0.0), col=(0.3, 0.3, 0.31), dens=3.0, seed=2.0 + k, name=f"hulk smoke {k}")
     for k, (r, f, h) in enumerate(((-6.0, 13.0, 9.0), (-2.5, 14.0, 9.5), (1.5, 14.5, 9.0), (5.0, 14.0, 9.5), (9.0, 13.5, 9.0), (13.0, 13.0, 9.0))):
         s.real("oak" if k % 2 else "spruce", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"yard tree {k}")
-    over = (0.1, 0.62, 0.0); show_ = (0.42, 0.34, 0.2)
+    over = (0.3, 0.64, 0.0); show_ = (0.46, 0.4, 0.1)
     hp = s.hand_point("R", over, 0.3)
     DH = hp.z - 0.1
     dm = _mat("battery drum orange", "#F07A14", rough=0.4, metal=0.2)
-    K.cyl("battery drum", (hp.x, hp.y, DH / 2), 0.15, DH, dm, v=24, bev=0.01)
-    K.cyl("battery drum rim", (hp.x, hp.y, DH), 0.155, 0.02, steel("drum steel"), v=24, bev=0.0)
-    K.cyl("battery drum dark", (hp.x, hp.y, DH + 0.011), 0.135, 0.004, _mat("drum inside", "#151515", rough=0.9), v=24, bev=0.0)
+    K.cyl("battery drum", (hp.x, hp.y, DH / 2), 0.08, DH, dm, v=24, bev=0.01)
+    K.cyl("battery drum rim", (hp.x, hp.y, DH), 0.085, 0.02, steel("drum steel"), v=24, bev=0.0)
+    K.cyl("battery drum dark", (hp.x, hp.y, DH + 0.011), 0.07, 0.004, _mat("drum inside", "#151515", rough=0.9), v=24, bev=0.0)
     t0 = 0.4
     vp, vm = held(s, "vape", [(0.0, show_), (0.22, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.032, name="vape pen", tilt=(90, 0, 0), lead=0.9)
     hv = s.hand_point("R", over, t0)
