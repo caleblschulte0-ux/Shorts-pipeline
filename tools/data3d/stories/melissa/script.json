@@ -1,0 +1,180 @@
+{
+ "slug": "melissa",
+ "pipeline": "daily",
+ "title": "Why Hurricanes Now Blow Up Overnight",
+ "hook_text": "THE STRONGEST WIND EVER MEASURED",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-09 (the 23:17 Central run of 12-08). The stranger's ranking of the 2026-12-09 batch put hurricane_melissa first (stop 8, pictures 8, why 9). The storm is staged as a real spinning cloud wall over the sea, and the record as a big wind dial in the hurricane plane's cabin.",
+ "pick": {
+  "date": "2026-12-09",
+  "id": "hurricane_melissa",
+  "why": "A record gust measured from inside a bucking plane makes a strong first frame, and the five pictures are all different, from the drop to the hot-water fuel to the wrecked street, but most viewers won't feel the danger is theirs.",
+  "why_not_first": ""
+ },
+ "lines": [
+  "In October 2025, Hurricane Melissa tossed a hurricane hunter plane like a toy.",
+  "Hours later it slammed into Jamaica and blew the roof off almost every house in the town of Black River.",
+  "Days before, Melissa was a weak storm. Then, in a single day, it grew into a monster.",
+  "The sea was hot far below the surface, so the churning storm kept sucking up warm water and feeding itself.",
+  "Melissa wasn't a fluke. As seas warm, storms blow up this fast nearly three times as often as in the 1970s. Is your coast next?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "a hurricane hunter plane",
+  "what": "Hurricane Melissa tossed a hurricane hunter plane like a toy",
+  "when": "In October 2025",
+  "where": "Jamaica",
+  "why": "The sea was hot far below the surface"
+ },
+ "data": {
+  "finding": "a dropsonde released from a NOAA Hurricane Hunter measured a 252 mph gust in Hurricane Melissa, the strongest ever recorded by a dropsonde; Melissa struck southwest Jamaica on 28 October 2025 at 185 mph after extreme rapid intensification over unusually deep warm water; Atlantic storms rapidly intensifying rose from 3% (1971-1990) to 8% (2001-2020)",
+  "source": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html"
+ },
+ "sources": [
+  {
+   "claim": "Melissa's winds were the strongest ever measured by a dropsonde from a Hurricane Hunter plane",
+   "says": "A record-breaking 252 mph [wind] reading measured by a dropsonde launched from an NOAA Hurricane Hunter airplane",
+   "url": "https://www.foxweather.com/extreme-weather/hurricane-melissa-registers-unearthly-252-mph-wind-reading",
+   "publisher": "FOX Weather",
+   "year": 2025
+  },
+  {
+   "claim": "it was the strongest gust ever measured that way",
+   "says": "the strongest hurricane wind ever captured by a dropsonde, according to the USNSF NCAR.",
+   "url": "https://www.foxweather.com/extreme-weather/hurricane-melissa-registers-unearthly-252-mph-wind-reading",
+   "publisher": "FOX Weather",
+   "year": 2025
+  },
+  {
+   "claim": "hours later (the record reading came just before it struck Jamaica)",
+   "says": "he processed a dropsonde wind gust reading of 219 knots, or 252 miles per hour ... just before it struck Jamaica",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "Melissa hit Jamaica at 185 miles an hour",
+   "says": "Melissa roared ashore in southwest Jamaica on Oct. 28 as a Category 5 hurricane with top winds of 185 miles per hour.",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "the strongest storm ever to strike the island",
+   "says": "it was the strongest storm to ever make landfall in Jamaica",
+   "url": "https://scientificamerican.com/article/hurricane-melissas-252-mph-gust-sets-new-wind-record",
+   "publisher": "Scientific American",
+   "year": 2025
+  },
+  {
+   "claim": "days before, Melissa was a weak storm",
+   "says": "Up until about Oct. 24, Melissa couldn't really get its act together",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "in a single day it grew into a monster (gained at least 58 mph in 24 hours)",
+   "says": "extreme rapid intensification (gaining at least 58 miles per hour over a 24-hour period), rarely seen in a hurricane",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "the Caribbean was hot far below the surface",
+   "says": "The water below the surface was warmer than usual ... because the Caribbean is so warm way down, Melissa was churning up water that was still warm.",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "the churning storm kept sucking up warm water and feeding itself",
+   "says": "So, it was able to just keep feeding itself.",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "storms blow up this fast nearly three times as often as in the 1970s (3% in 1971-1990, 8% in 2001-2020)",
+   "says": "from 1971 to 1990 there was only a three per cent chance storms would rapidly strengthen ... for 2001 to 2020 the figure was an eight per cent chance",
+   "url": "https://www.cbc.ca/news/canada/nova-scotia/more-hurricanes-rapidly-intensifying-atlantic-study-1.7003312",
+   "publisher": "CBC News (Scientific Reports study, Andra Garner)",
+   "year": 2023
+  },
+  {
+   "claim": "In October 2025, Hurricane Melissa tossed a hurricane hunter plane like a toy",
+   "says": "The turbulence tossed the P-3 Orion around like a toy.",
+   "url": "https://news.miami.edu/stories/2025/11/how-hurricane-melissa-exploded-into-a-monster.html",
+   "publisher": "University of Miami News",
+   "year": 2025
+  },
+  {
+   "claim": "it blew the roof off almost every house in the town of Black River",
+   "says": "'Almost Every Roof' Blown Off In Black River As Hurricane Melissa Slams Jamaica With 185 MPH Winds",
+   "url": "https://www.aol.com/news/almost-every-roof-blown-off-213423997.html",
+   "publisher": "HuffPost via AOL News",
+   "year": 2025
+  },
+  {
+   "claim": "as the seas warm, scientists found",
+   "says": "Atlantic hurricanes rapidly churning into intense storms over warming water, study finds",
+   "url": "https://www.cbc.ca/news/canada/nova-scotia/more-hurricanes-rapidly-intensifying-atlantic-study-1.7003312",
+   "publisher": "CBC News",
+   "year": 2023
+  }
+ ],
+ "sets": [
+  "hurricane_plane_cabin_storm",
+  "jamaica_black_river_landfall",
+  "open_sea_buoy_spinup",
+  "warm_sea_pump_dock_night",
+  "roofless_street_after_morning"
+ ],
+ "sets_why": "the grey metal cabin of a hurricane plane with storm-lit round windows, a Jamaican shore of palms and tin-roofed houses under a black sky, an open sea with a weather buoy under bright sun, a wooden dock on hot dark water at night, and a sunny morning street of roofless houses: five different floors, skies and lights",
+ "world": {
+  "logline": "In a bucking hurricane plane he hits the launch button and the big wind dial on the wall whips round to its record as the cabin shakes; on the Jamaican shore the storm hits, palms bend flat and tin roofs tear off past him; on a calm sunny sea he starts a big day clock on a buoy and a small cloud swirl beside him spins up into a giant storm before the hand goes round; at night on a dock he works a pump and the hot water steams up into the spinning storm above, feeding it; on a roofless street the next morning he hoists the second hurricane warning flag and asks us.",
+  "hero": "Data as the storm chaser: measures the record wind, is hit by it on the coast, clocks its overnight growth, shows what feeds it, and raises the warning.",
+  "goal": "show why hurricanes now grow monstrous overnight",
+  "place": "the Caribbean Sea and southwest Jamaica",
+  "time": "late October 2025",
+  "weather": "from a calm sunny sea to a Category 5 storm and the morning after",
+  "path": [
+   "hurricane_plane_cabin_storm",
+   "jamaica_black_river_landfall",
+   "open_sea_buoy_spinup",
+   "warm_sea_pump_dock_night",
+   "roofless_street_after_morning"
+  ],
+  "continuity": {
+   "the storm": "the same grey spinning wall of cloud with a clear eye in every outdoor place"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   6.0
+  ],
+  [
+   6.0,
+   12.5
+  ],
+  [
+   12.5,
+   19.0
+  ],
+  [
+   19.0,
+   25.0
+  ],
+  [
+   25.0,
+   32.0
+  ]
+ ]
+}

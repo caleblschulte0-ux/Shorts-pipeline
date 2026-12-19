@@ -1,0 +1,80 @@
+{
+ "retell": "In May 2025 a brown wall of dust swallowed Chicago for the first time since the 1934 Dust Bowl, and it came from Illinois's own farm fields, plowed bare for spring with no roots left to hold the soil down.",
+ "twist": "Chicago's dust did not blow in from some distant desert or the old Dust Bowl plains. It came from Illinois farm fields right next door, left bare after spring plowing.",
+ "payoff": "Yes. The title and line 1 promise a dust storm swallowing Chicago and leave open where the dust came from. Lines 4 and 5 answer that: bare, freshly plowed Illinois fields, no roots holding the soil, and one windy afternoon. The words before the question close the loop by carrying the dirt into Chicago.",
+ "chain": "Mostly a chain. Line 2 builds on line 1 by bringing the storm down to the drivers on the highway. Line 3 turns the story: this has not happened since the Dust Bowl. Line 4 turns again ('This time') to name the local source. Line 5 follows from line 4 (because no roots held the soil). Line 2 comes closest to 'here is another fact', but it adds a new human consequence, so it carries weight.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A towering brown dust wall rolling over the Chicago skyline, the Willis Tower half swallowed, the lakefront going dim.",
+  "An interstate into Chicago turned brown, a row of cars stopped on the shoulder with hazards blinking, and Data squinting from behind the wheel, unable to see the car ahead.",
+  "A 1934 Dust Bowl farm: a sepia black blizzard lifting a farmhouse's topsoil and fence line into the sky, the same brown wall seen 90 years earlier.",
+  "A flat Illinois field of freshly plowed, bare brown furrows under spring sky, with Data on a tractor dragging the plow and no green anywhere.",
+  "A cutaway through the bare field showing loose soil with no roots in it, then a gust lifting a sheet of that topsoil into a brown plume streaming toward the distant Chicago skyline."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "Chicago and drivers on the highways into the city; Illinois farm fields",
+  "what": "A dust storm swallowed the skyline and blinded highway drivers",
+  "when": "May 2025, the first since 1934",
+  "where": "Chicago and the Illinois farmland around it",
+  "why": "Fields plowed for spring planting were left bare, with no crop roots to hold the soil, so a windy afternoon blew it into the city"
+ },
+ "learned": "Freshly plowed fields with no crop roots can lose their topsoil to a single windy afternoon, and in 2025 that was enough to bury Chicago in its first dust storm since the 1934 Dust Bowl.",
+ "loop": "Where did a wall of dust big enough to swallow Chicago come from?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "Line 2 mostly sits on line 1's image with a date added. It survives because of the blind drivers, but it is the weakest link in the chain.",
+  "The 'learned' number is a date (first since 1934), not a measured size. A figure like how much soil blew or how far you could see would make the finding hit harder.",
+  "'Should farms stay planted?' is specific to this story, but it is loosely worded. Asking whether fields should be kept covered with cover crops would make the dilemma sharper."
+ ],
+ "scores": [
+  77,
+  78,
+  78
+ ],
+ "panel": [
+  {
+   "score": 77,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How does a dust storm hit Chicago, and where did all that dirt come from?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Where did a wall of dust big enough to swallow Chicago come from?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 78,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Where did a wall of dust over Chicago come from?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "81de0799d8115b70"
+}

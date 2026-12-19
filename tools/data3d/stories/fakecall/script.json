@@ -1,0 +1,119 @@
+{
+ "slug": "fakecall",
+ "pipeline": "daily",
+ "title": "He Sent $25 Million After a Video Call Where Everyone Was Fake",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-02. The Arup deepfake video call fraud (Hong Kong, reported February 2024, Arup named May 2024). Topic from the stranger's pick (daily/picks/2026-12-02.pick.json, first). Built places only. Data plays the worker: the faces fall off the call, he bins the email he doubted, he presses the button that sends the money, he finds the machine that makes the faces, and he cannot tell which call from mom is real.",
+ "pick": {
+  "date": "2026-12-02",
+  "id": "fake_boss_video_call",
+  "why": "It's a threat to anyone who's ever been on a work call, there's a jaw-dropping $25M number, and the twist that the faces were fake makes you rethink every call you've had.",
+  "why_not_first": ""
+ },
+ "lines": [
+  "A man joined a video call with his boss and his coworkers, and every single person on it was fake.",
+  "He got an email asking for a secret payment and smelled a scam, but the faces and voices on the call looked real.",
+  "So he wired out twenty five million dollars of his company's money, one transfer after another.",
+  "But every face was made by a computer from old videos, and he only found out when he asked head office.",
+  "So a face and a voice on a screen no longer prove who is calling. What would you ask to know it is really them?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "a finance worker joined a video call with what he thought were the chief financial officer and other staff, and all of them were deepfakes",
+   "says": "The elaborate scam saw the worker duped into attending a video call with what he thought were several other members of staff, but all of whom were in fact deepfake recreations, Hong Kong police said at a briefing on Friday.",
+   "url": "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",
+   "publisher": "CNN",
+   "year": 2024
+  },
+  {
+   "claim": "the email spoke of a secret transaction and he first suspected it was a scam",
+   "says": "Initially, the worker suspected it was a phishing email, as it talked of the need for a secret transaction to be carried out.",
+   "url": "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",
+   "publisher": "CNN",
+   "year": 2024
+  },
+  {
+   "claim": "he put his doubts aside because the people on the call looked and sounded like his colleagues",
+   "says": "However, the worker put aside his early doubts after the video call because other people in attendance had looked and sounded just like colleagues he recognized, Chan said.",
+   "url": "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",
+   "publisher": "CNN",
+   "year": 2024
+  },
+  {
+   "claim": "he sent about twenty five million dollars over fifteen transactions",
+   "says": "After putting aside his initial suspicions, the employee later transferred $25.6 million (200 million Hong Kong dollars) to the fraudsters over 15 transactions.",
+   "url": "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/",
+   "publisher": "Fortune",
+   "year": 2024
+  },
+  {
+   "claim": "it was the company's money: the firm, Arup, confirmed it was the victim",
+   "says": "Cybercriminals utilized AI deepfakes to falsely pose as Arup's CFO and other employees, leading a staff member to transfer $25 million to Hong Kong bank accounts.",
+   "url": "https://www.cfodive.com/news/scammers-siphon-25m-engineering-firm-arup-deepfake-cfo-ai/716501/",
+   "publisher": "CFO Dive",
+   "year": 2024
+  },
+  {
+   "claim": "the faces were made with deepfake technology from publicly available video and other footage",
+   "says": "The case is one of several recent episodes in which fraudsters are believed to have used deepfake technology to modify publicly available video and other footage to cheat people out of money.",
+   "url": "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",
+   "publisher": "CNN",
+   "year": 2024
+  },
+  {
+   "claim": "he only found out when he checked with head office",
+   "says": "The scam involving the fake CFO was only discovered when the employee later checked with the corporation's head office.",
+   "url": "https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html",
+   "publisher": "CNN",
+   "year": 2024
+  },
+  {
+   "claim": "seeing a face is no longer proof",
+   "says": "Seeing is no longer believing Arup's deepfake encounter adds to the list of recent high-profile targets involving false images, videos or audio recordings used to misrepresent people.",
+   "url": "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/",
+   "publisher": "Fortune",
+   "year": 2024
+  }
+ ],
+ "sets": [
+  "call_screen_office",
+  "email_desk",
+  "bank_vault",
+  "mask_machine_den",
+  "evening_sofa"
+ ],
+ "sets_why": "the fraud in the order it happened: the night office where the call fills a wall screen, the daytime desk where the email arrives, the bank vault the money leaves, the dark den where a machine prints the faces, and a living room where the same call could come for anyone",
+ "world": {
+  "logline": "A finance worker doubts an email, is convinced by a video call full of familiar faces, sends a fortune, and then learns every face was a computer's mask.",
+  "hero": "Data as the worker on the call",
+  "place": "an office tower in Hong Kong, its bank, the scammers' den, and a home anywhere"
+ },
+ "draft_windows": [
+  [
+   0,
+   7.4
+  ],
+  [
+   7.4,
+   15.4
+  ],
+  [
+   15.4,
+   21.6
+  ],
+  [
+   21.6,
+   29.2
+  ],
+  [
+   29.2,
+   37.2
+  ]
+ ]
+}

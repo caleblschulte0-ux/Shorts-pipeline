@@ -1,0 +1,324 @@
+{
+ "date": "2026-12-14",
+ "note": "Batch for the 13:17Z fire. Most like: rodanthe ~ sinkhole/blatten (houses lost, did fine); too_hot_to_fly ~ turbulence (flying, a HIT pick); sahara_lakes ~ yamal (strange landscape); joro ~ tarantulas/tickmeat (creatures spreading). None most like a FLOP (tumbleweeds/honey).",
+ "candidates": [
+  {
+   "id": "rodanthe_houses_falling",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Beach houses in North Carolina keep falling into the ocean, and eleven are already gone.",
+   "story": "Families bought stilt houses on the beach at Rodanthe on North Carolina's Outer Banks when the sand stretched far in front of them. The shore kept moving back, about six to twelve feet a year near the collapses. Since 2020 at least eleven houses have toppled into the surf, seven in 2024 alone, and in August 2025 Hurricane Erin's waves pounded the pilings of two more. The why: the Outer Banks are barrier islands that naturally roll toward the mainland, and rising seas plus stronger storm swells speed up the erosion, so houses built on the old shoreline end up standing in the ocean.",
+   "seen": "A two-storey beach house on stilts leaning and crashing into the waves.",
+   "question": "Why are beach houses in North Carolina falling into the ocean?",
+   "data": {
+    "finding": "The National Park Service says at least 11 Rodanthe houses have toppled into the surf in the past five years; two more were near collapse as Hurricane Erin's waves hit in August 2025.",
+    "publisher": "Associated Press via CBS News",
+    "url": "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin"
+   },
+   "w5": {
+    "who": "Homeowners in Rodanthe, NC; the National Park Service at Cape Hatteras",
+    "what": "Beach houses collapsing into the Atlantic",
+    "when": "2020 to August 2025",
+    "where": "Rodanthe, Outer Banks, North Carolina",
+    "why": "Barrier-island erosion sped up by rising seas and storm swells"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin",
+    "https://www.npr.org/2024/11/16/nx-s1-5193808/house-collapse-outer-banks-rodanthe-north-carolina",
+    "https://www.smithsonianmag.com/smart-news/why-homes-are-collapsing-on-cape-hatteras-national-seashore-180980077/"
+   ],
+   "beats": [
+    "Waves smash the pilings under a beach house until it tips into the surf",
+    "An old photo-style beach shows the house far back from the water, then the sand slides away",
+    "The whole island creeps toward the mainland like a conveyor",
+    "A storm swell climbs the stilts of the next house",
+    "Debris from a house washes up miles down the beach"
+   ]
+  },
+  {
+   "id": "too_hot_to_fly",
+   "stake": "you",
+   "when": 2026,
+   "hook": "Your flight can be too hot to take off, and it's happening twice as often.",
+   "story": "Passengers in Las Vegas and Phoenix board in summer and wait while the crew asks for volunteers to get off. Hot air is thinner, so wings make less lift and engines less thrust; planes lose about 1% of lift for every 5.4 degrees F. An AP analysis in August 2026 found Las Vegas's airport hit the too-hot threshold about 18 days a year from 2020 to 2025, more than double the 1940s to 1960s. In July 2023 a Delta flight in Vegas heat asked people off, then was cancelled after hours on the hot plane.",
+   "seen": "An airliner roaring down a shimmering runway and failing to lift its nose.",
+   "question": "Why are planes getting too hot to take off?",
+   "data": {
+    "finding": "Harry Reid International Airport reached the heat threshold about 18 days a year in 2020-2025, more than double the 1940s-1960s average.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/Business/wireStory/rising-temperatures-flights-taking-off-time-135380063"
+   },
+   "w5": {
+    "who": "Airline passengers and crews in Las Vegas and Phoenix",
+    "what": "Flights weight-restricted, delayed or cancelled by heat",
+    "when": "Summers 2020-2026",
+    "where": "Harry Reid International Airport, Las Vegas",
+    "why": "Hot air is thinner, cutting wing lift and engine thrust"
+   },
+   "sources": [
+    "https://abcnews.com/Business/wireStory/rising-temperatures-flights-taking-off-time-135380063",
+    "https://www.reviewjournal.com/business/tourism/why-las-vegas-extreme-heat-can-force-airlines-to-leave-passengers-behind-3859595/"
+   ],
+   "beats": [
+    "A jet runs out of runway in a heat shimmer",
+    "Air molecules spread apart in the heat and slip under the wing",
+    "Bags and cargo are pulled off the plane",
+    "Passengers are asked to step off",
+    "A thermometer sign over the strip climbs past 115"
+   ]
+  },
+  {
+   "id": "sahara_lakes",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "It rained so hard in the Sahara that the desert grew a lake seven feet deep.",
+   "story": "In September 2024 a storm drenched the northwestern Sahara across Morocco and Algeria. Runoff filled dry lakebeds; NASA satellites showed Algeria's Sebkha el Melah spread over 70 square miles and over 7 feet deep, enough water to last a year. Of hundreds of storms since 2000, only six filled that lake at all. The why: the belt where wet tropical air meets dry desert air is shifting north as the planet warms, scientists say, though they have not proven it caused this storm.",
+   "seen": "Palm trees and sand dunes reflected in a huge blue lake in the middle of the Sahara.",
+   "question": "Why did the Sahara desert suddenly fill with lakes?",
+   "data": {
+    "finding": "Sebkha el Melah in Algeria spanned more than 70 square miles and reached more than 7 feet deep after the September 7-8, 2024 storm.",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/"
+   },
+   "w5": {
+    "who": "Desert towns in Morocco and Algeria; NASA scientists",
+    "what": "A storm filled dry desert lakes",
+    "when": "September 7-8, 2024",
+    "where": "Northwestern Sahara, Morocco and Algeria",
+    "why": "Wet tropical air reached unusually far north"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/",
+    "https://earthobservatory.nasa.gov/images/153475/water-for-a-desert-lake-in-algeria"
+   ],
+   "beats": [
+    "Rain pours on red dunes",
+    "A flash flood rushes down a dry canyon",
+    "A lake spreads between the dunes",
+    "Wet air from the south climbs north over the map",
+    "Camels wade where sand was"
+   ]
+  },
+  {
+   "id": "ocean_darkening",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A fifth of the ocean has gone darker in twenty years, and scientists are worried.",
+   "story": "Scientists at Plymouth used twenty years of satellite data and found that from 2003 to 2022, 21% of the global ocean got darker, its sunlit top layer getting shallower. That layer is where 90% of ocean life lives. Near coasts, heavy rain washes sediment and nutrients into the sea and plankton blooms block the light; in the open ocean, warming and shifting currents are suspected but not proven.",
+   "seen": "A diver's light fading as the blue water turns murky green-brown around them.",
+   "question": "Why is the ocean getting darker?",
+   "data": {
+    "finding": "Between 2003 and 2022, 21% of the global ocean became darker.",
+    "publisher": "Plymouth Marine Laboratory / University of Plymouth",
+    "url": "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/"
+   },
+   "w5": {
+    "who": "Thomas Davies and Tim Smyth, Plymouth",
+    "what": "The sunlit layer of the ocean shrank across 21% of the sea",
+    "when": "2003-2022, published May 2025",
+    "where": "The global ocean",
+    "why": "Runoff and plankton near coasts; warming and currents offshore"
+   },
+   "sources": [
+    "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/",
+    "https://www.plymouth.ac.uk/news/is-the-ocean-getting-darker"
+   ],
+   "beats": [
+    "Sunbeams shrink in deep water",
+    "Muddy river water pours into a bay",
+    "A plankton bloom turns the sea green",
+    "Fish rise toward a light that no longer reaches them",
+    "A satellite paints the dark patches"
+   ]
+  },
+  {
+   "id": "glacier_volcanoes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Melting glaciers could wake up the volcanoes hiding under them.",
+   "story": "Researchers studying six volcanoes in southern Chile found that when the ice sheet sat thick on top of them, eruptions were held down. When the ice melted at the end of the ice age, eruptions became two to six times more frequent and more explosive, because the weight came off the magma chambers. In July 2025 they warned the same thing can happen as glaciers melt now, with hundreds of volcanoes under ice, many in Antarctica.",
+   "seen": "A volcano blasting up through a cracking glacier.",
+   "question": "Why could melting glaciers make volcanoes erupt?",
+   "data": {
+    "finding": "As the Patagonian ice retreated, volcanic activity increased two to six times.",
+    "publisher": "AccuWeather, reporting a University of Wisconsin-Madison study at Goldschmidt 2025",
+    "url": "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005"
+   },
+   "w5": {
+    "who": "Pablo Moreno-Yaeger and UW-Madison researchers",
+    "what": "Ice loss unloads magma chambers and raises eruptions",
+    "when": "Presented July 2025",
+    "where": "Southern Chile, with risk in Antarctica",
+    "why": "Removing the ice's weight lets gas-rich magma rise"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005",
+    "https://www.livescience.com/planet-earth/volcanos/melting-glaciers-could-trigger-volcanic-eruptions-around-the-globe-study-finds"
+   ],
+   "beats": [
+    "Ice presses down on a glowing magma chamber like a lid",
+    "The glacier melts and retreats",
+    "The lid lifts and magma swells",
+    "The volcano bursts through the ice",
+    "Ash and steam over a white continent"
+   ]
+  },
+  {
+   "id": "joro_spiders",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Spiders the size of your hand are spreading up the East Coast.",
+   "story": "Joro spiders from East Asia arrived in Georgia around 2013, likely in a shipping container. Their bright yellow bodies and golden webs now cover porches across the South, with sightings from Florida to Ohio and, in 2025, Bucks County, Pennsylvania. Babies spread by ballooning on silk on the wind a few dozen miles, but the big jumps follow interstates: they hitch rides on cars and trucks. They survive cold better than their cousins, so they can keep moving north. Harmless to people, but they crowd out native spiders.",
+   "seen": "A porch wrapped in golden webs with huge yellow-striped spiders.",
+   "question": "Why are giant Joro spiders spreading so fast?",
+   "data": {
+    "finding": "Joro spiders were spotted numerous times in Bucks County, Pennsylvania in 2025.",
+    "publisher": "Scientific American / National Geographic",
+    "url": "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia"
+   },
+   "w5": {
+    "who": "Homeowners; UGA researcher Andy Davis",
+    "what": "An invasive giant spider spreading north",
+    "when": "2013 to 2025",
+    "where": "Eastern US, Georgia to Pennsylvania",
+    "why": "Ballooning on silk plus hitching rides on vehicles"
+   },
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia",
+    "https://www.scientificamerican.com/article/millions-of-joro-spiders-are-moving-up-the-east-coast-heres-what-to-expect/"
+   ],
+   "beats": [
+    "Golden webs across a front door",
+    "A shipping container opens at a port",
+    "Baby spiders float away on silk threads",
+    "A spider rides a truck mirror up the interstate",
+    "Frost on a web and the spider still moving"
+   ]
+  },
+  {
+   "id": "palos_verdes_sliding_town",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "A whole California neighborhood is sliding into the Pacific, four inches every week.",
+   "story": "Families in Rancho Palos Verdes bought ocean-view homes on a hill that had crept slowly for decades. After record rain in 2023 and a soaking early 2024, the ground under the Portuguese Bend neighborhood woke up. NASA's Jet Propulsion Laboratory flew radar over it and found the land moving about 4 inches a week between Sept. 18 and Oct. 17, 2024, and the moving zone had grown. Hundreds of buildings were hit, roads tore apart and houses were red-tagged. The why: water soaked into a buried layer of slippery clay, and a whole hillside started riding on it toward the sea.",
+   "seen": "A big house on a hillside cracked in half, one side lower than the other, the ocean right behind it.",
+   "question": "Why is a whole neighborhood in California sliding into the ocean?",
+   "data": {
+    "finding": "NASA JPL radar found the Portuguese Bend landslide moving an average of about 4 inches per week between Sept. 18 and Oct. 17, 2024.",
+    "publisher": "ABC7 Los Angeles, reporting NASA Jet Propulsion Laboratory data",
+    "url": "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/"
+   },
+   "w5": {
+    "who": "Residents of Rancho Palos Verdes, California; NASA JPL",
+    "what": "An ancient landslide accelerated to about 4 inches a week, damaging hundreds of buildings",
+    "when": "Fall 2024 (measured Sept. 18 to Oct. 17, 2024)",
+    "where": "Portuguese Bend, Rancho Palos Verdes, Los Angeles County",
+    "why": "Record 2023 rain and heavy early-2024 rain soaked into the hillside and lubricated the slip surface it rides on"
+   },
+   "sources": [
+    "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/"
+   ],
+   "beats": [
+    "A driveway splits open as one half drops below the other",
+    "A swimming pool tilts and spills over its own edge",
+    "Rain pours down and soaks into a hillside like a sponge",
+    "A radar plane flies over the coast at night",
+    "A road ends in a cliff of fresh dirt above the waves"
+   ]
+  },
+  {
+   "id": "valley_fever_dust_fungus",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A fungus that lives in California dirt just put a record number of people in the hospital.",
+   "story": "Most people think a dust storm just makes you sneeze. In California, the dirt itself holds a fungus called Coccidioides, and when the ground is disturbed its spores float up and get breathed in. In 2024 the state reported nearly 12,500 cases of Valley fever, the highest year on record and far above the 7,000 to 9,000 a year from 2017 to 2023. And 2025 kept climbing, with over 5,500 provisional cases in just the first six months. The why: wet winters grow the fungus, then hot dry summers turn the soil to dust that carries spores into lungs.",
+   "seen": "A farm tractor dragging a huge cloud of dust across a field, with a person coughing at the edge.",
+   "question": "Why is a fungus hiding in California dirt making record numbers of people sick?",
+   "data": {
+    "finding": "California reported nearly 12,500 Valley fever cases in 2024, the highest year on record, up from 7,000 to 9,000 a year in 2017-2023.",
+    "publisher": "California Department of Public Health",
+    "url": "https://www.cdph.ca.gov/Programs/OPA/Pages/NR25-010.aspx"
+   },
+   "w5": {
+    "who": "Californians and their pets; CDPH",
+    "what": "Record Valley fever (coccidioidomycosis) cases, still rising in 2025",
+    "when": "2024 record; 2025 release Aug. 14, 2025",
+    "where": "Mostly the Central Valley and Central Coast of California",
+    "why": "Spores of the soil fungus Coccidioides get kicked into the air with dust and inhaled"
+   },
+   "sources": [
+    "https://www.cdph.ca.gov/Programs/OPA/Pages/NR25-010.aspx"
+   ],
+   "beats": [
+    "Rain soaks a cracked desert field and white threads spread through the soil",
+    "The summer sun bakes that field into powder",
+    "A gust lifts a wall of dust over a highway",
+    "Tiny spores drift into a jogger's open mouth",
+    "A dog sniffs the ground and a puff of dust rises around its nose"
+   ]
+  },
+  {
+   "id": "great_salt_lake_arsenic_dust",
+   "stake": "threat",
+   "when": 2024,
+   "hook": "The dried-up bed of the Great Salt Lake is blowing arsenic dust toward Salt Lake City.",
+   "story": "Salt Lake City grew up next to a giant salty lake that kept its toxic lakebed underwater. As the lake shrank, the bottom was exposed, and University of Utah scientists went out to test the dust it throws into the air. They found arsenic and lithium in the sediments above the EPA's residential soil screening levels, and about 43,000 acres of exposed lakebed actively emitting dust where the crust is broken. The playa dust turned out to be potentially more harmful than other major dust sources on the Wasatch Front. The why: decades of metals washed into the lake settle on its floor, and once the water is gone, wind can pick them up.",
+   "seen": "A brown dust cloud rolling off a white, cracked lakebed toward city towers and mountains.",
+   "question": "Why is the bottom of the Great Salt Lake blowing poison dust over Salt Lake City?",
+   "data": {
+    "finding": "Great Salt Lake playa sediments had arsenic and lithium above EPA residential soil screening levels, and about 43,000 acres (175 sq km, 9% of the exposed lakebed) is emitting dust.",
+    "publisher": "University of Utah (study in Atmospheric Environment, Sept. 2024)",
+    "url": "https://attheu.utah.edu/?p=106011"
+   },
+   "w5": {
+    "who": "University of Utah researchers; Wasatch Front residents",
+    "what": "Dust from the exposed lakebed carries arsenic and lithium above EPA screening levels",
+    "when": "Published September 2024",
+    "where": "Great Salt Lake, Utah, upwind of Salt Lake City",
+    "why": "Metals collect in lakebed sediment; as the lake shrinks, wind lifts the dust where the protective crust is broken"
+   },
+   "sources": [
+    "https://attheu.utah.edu/?p=106011"
+   ],
+   "beats": [
+    "A boat dock sits stranded on dry white ground far from any water",
+    "An ATV wheel cracks through the salty crust",
+    "Wind rips a plume of dust off the broken crust",
+    "The dust cloud rolls over rooftops and a school playground",
+    "A scientist scoops lakebed mud into a jar that glows under lab light"
+   ]
+  },
+  {
+   "id": "juneau_glacier_dam_burst",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A glacier above Alaska's capital holds back a lake, and every summer it lets go.",
+   "story": "Juneau families live along a river fed by the Mendenhall Glacier, a tourist icon. But a smaller glacier beside it retreated and left Suicide Basin, a bowl that fills with snowmelt and rain, held back by Mendenhall's ice like a dam. When the water lifts the ice, the lake bursts out underneath, and in August 2025 the river crested at a record 16.65 feet, beating 2024's record of 15.99 feet, when nearly 300 homes were damaged. This time the city lined the river with 10,000 giant sandbag barriers to protect more than 460 properties. The why: the melting glacier keeps making a bigger lake behind an ice dam that floats loose once the water gets deep enough.",
+   "seen": "A wall of giant gray sandbags along a raging, ice-filled river with houses right behind it.",
+   "question": "Why does a glacier above Juneau burst a hidden lake on the town every summer?",
+   "data": {
+    "finding": "The Mendenhall River crested at 16.65 feet on Aug. 13, 2025, exceeding the previous record of 15.99 feet set in 2024.",
+    "publisher": "Eos (American Geophysical Union)",
+    "url": "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau"
+   },
+   "w5": {
+    "who": "Juneau residents, the National Weather Service, the City and Borough of Juneau",
+    "what": "Record glacial lake outburst flood from Suicide Basin",
+    "when": "Aug. 12-13, 2025",
+    "where": "Mendenhall River, Juneau, Alaska",
+    "why": "A retreating side glacier left a basin dammed by Mendenhall Glacier ice; when it fills, the water lifts and escapes under the ice"
+   },
+   "sources": [
+    "https://eos.org/research-and-developments/glacial-lake-outburst-causes-record-river-crest-in-juneau",
+    "https://www.pbs.org/newshour/nation/floodwaters-from-mendenhall-glacier-near-juneau-break-record-levels-and-prompt-evacuations"
+   ],
+   "beats": [
+    "A turquoise lake full of icebergs sits trapped behind a wall of glacier ice",
+    "The ice dam lifts and water roars out beneath it",
+    "Icebergs tumble down a river past backyards",
+    "A house's back deck collapses into the churning water",
+    "Workers stack giant gray sandbag cubes along the riverbank"
+   ]
+  }
+ ]
+}

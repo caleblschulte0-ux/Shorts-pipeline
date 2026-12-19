@@ -1,0 +1,254 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "A teal cartoon scientist stands beside a rocky mountain stream under brown cliffs, and the water turns from grey-green to a glowing orange, spreading from the back to the front of the frame.",
+   "props": [
+    {
+     "name": "mountain river",
+     "visible": true,
+     "reads_as": "rocky stream, then a glowing orange flow that looks like lava",
+     "size_reads": null
+    },
+    {
+     "name": "clear-to-orange change",
+     "visible": true,
+     "reads_as": "orange spreading down the stream toward the camera",
+     "size_reads": true
+    }
+   ],
+   "he_does": "stands and reacts, mouth open; never looks down at or touches the water",
+   "problems": [
+    "The bright, glowing, flat orange reads as lava or molten metal, not as rusty river water. A stranger could think the river is on fire.",
+    "'Ran clear for centuries' has no picture: the 'before' water is a murky grey-green, not clear, so the before/after contrast is weak.",
+    "Data only stands beside the change and is turned away from it, with no gesture or touch.",
+    "The top of Data's head and his antenna sit at the bottom of the 14\u201328% hook-text band, so the caption will clip his head. The upper third is all cliff and sky.",
+    "The orange arrives in the background first, so the first second is a grey stream with a man standing by it. That is not a thumb-stopper."
+   ],
+   "fix": "Open low and close on the water: Data crouches in the foreground (head below 30% of the frame) and scoops up a glass of truly clear water with pebbles visible through it. Behind him, a matte, cloudy, rust-brown orange front with foam and silt streaks rolls down the stream and swallows the clear water around his boots by still 2. He jumps back with the glass. Keep the orange opaque and sediment-textured, not glowing.",
+   "line": "Alaska's mountain rivers ran clear for centuries. Now they're turning bright orange."
+  },
+  {
+   "shot": 2,
+   "sees": "Data holds a long wooden pole next to a wooden tripod on a dock beside an orange river, and a copper wire cylinder rises into view at the right edge while he looks down glumly.",
+   "props": [
+    {
+     "name": "fish trap",
+     "visible": true,
+     "reads_as": "copper wire cylinder or barrel cage, half cut off by the right frame edge",
+     "size_reads": null
+    },
+    {
+     "name": "the river it was hauled from",
+     "visible": true,
+     "reads_as": "thin orange path behind the dock",
+     "size_reads": null
+    },
+    {
+     "name": "emptiness (no fish)",
+     "visible": false,
+     "reads_as": "nothing shows that it is empty; the inside of the cage cannot be read",
+     "size_reads": null
+    },
+    {
+     "name": "2018 / park scientist",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a pole that touches nothing while the trap rises on its own",
+   "problems": [
+    "Data holds a pole that does nothing; the trap rises without him hauling it. The line says he hauled it.",
+    "The trap is cut in half by the right frame edge, and its inside is never shown clearly enough to read as empty.",
+    "'Came up empty' needs a contrast (a fish expected, nothing there). Nothing in frame shows what should have been inside.",
+    "The trap is never seen coming out of the water: it appears in mid-air beside the tripod, and the water it was in is far behind.",
+    "Data's big head fills the left half while the story's object is squeezed to the edge.",
+    "Nothing marks it as 2018 or as a park scientist's field work.",
+    "The trap itself does not move after still 3. Stills 3 and 4 are nearly the same.",
+    "emptiness (no fish): not visible",
+    "2018 / park scientist: not visible"
+   ],
+   "fix": "Put the trap in the centre, about 40% of the frame width. Data grips the rope with both hands and pulls it up out of the orange water, dripping rust-coloured water. He turns it toward the camera so the open, empty inside faces the lens. Pin a small photo or tag on the trap showing a salmon, to show what should be there. A '2018' tag on the trap in dark letters on a white card helps. Drop the pole.",
+   "line": "In 2018 park scientist Jon O'Donnell hauled his fish trap out of one, and it came up empty."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands on a flat sandy foreground by a greenish stream with a dirt bank behind it; brown clods rain down from the bank and the water turns muddy brown.",
+   "props": [
+    {
+     "name": "frozen ground / permafrost",
+     "visible": false,
+     "reads_as": "plain brown dirt wall; no ice, frost or white",
+     "size_reads": null
+    },
+    {
+     "name": "thawing",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "bank slumping into the water",
+     "visible": true,
+     "reads_as": "a sprinkle of small brown pebbles falling from a wall",
+     "size_reads": false
+    },
+    {
+     "name": "warming Arctic",
+     "visible": false,
+     "reads_as": "absent; clear dark-blue sky, no sun or heat cue",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, arms out",
+   "problems": [
+    "No frozen ground is visible: the bank is plain brown dirt with no ice lenses, frost or snow, so 'thaws' is never shown.",
+    "The line says 'whole banks slump', but the picture shows a few small clods dribbling; the bank shape is unchanged in still 4.",
+    "The bottom half of the frame is empty grey sand; the event is small in the back right.",
+    "Data only stands beside the event, far from it.",
+    "Nothing signals warming (no sun, no dripping, no thermometer).",
+    "frozen ground / permafrost: not visible",
+    "thawing: not visible",
+    "bank slumping into the water: its size does not read",
+    "warming Arctic: not visible"
+   ],
+   "fix": "Frame the bank big, filling the right two-thirds: a cut-away bank with white ice veins and a frosty top. A sun or thermometer climbs at the top. The ice drips and darkens in still 2. In still 3 the whole bank, with grass and a small spruce on top, tilts and slides into the river with a big splash. Data is standing on top of the bank and has to jump clear in still 3, pointing back at the collapse in still 4. Drop the empty sand foreground.",
+   "line": "As the Arctic warms, the frozen ground along the banks thaws, and whole banks slump into the water."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands at a stone pedestal by an orange river; a dark slab on top turns orange, and a small rusty rod appears beside it while thin white streaks fall far behind on the mountain.",
+   "props": [
+    {
+     "name": "buried rock full of iron",
+     "visible": true,
+     "reads_as": "dark tray or tablet that becomes an orange board or cracker",
+     "size_reads": null
+    },
+    {
+     "name": "rusting (air turning it orange)",
+     "visible": true,
+     "reads_as": "the slab swaps from grey to orange",
+     "size_reads": null
+    },
+    {
+     "name": "nail",
+     "visible": true,
+     "reads_as": "small orange rod or pencil lying flat; the head is barely visible",
+     "size_reads": null
+    },
+    {
+     "name": "rain",
+     "visible": true,
+     "reads_as": "a few white tick marks on the distant mountain, not falling on the nail",
+     "size_reads": null
+    }
+   ],
+   "he_does": "touches the slab's edge, then stands with hand near it",
+   "problems": [
+    "The 'rock' is a thin flat slab that reads as a tray or tablet, not a chunk of rock dug out of a bank. Nothing shows the iron (no metallic flecks or veins).",
+    "'Uncovers' is never shown: nothing is dug up or exposed.",
+    "The rust appears as a sudden colour swap between stills 2 and 3, not seen spreading. It is also the same orange-takeover gag as shots 1, 3 and 5.",
+    "The nail is small, half hidden behind the slab, and reads as a pencil or rod. Rain never falls on it; the rain is tiny ticks far away on the cliff.",
+    "The nail and the rock are compared, but the nail only arrives in still 3 and is too small to read as a twin of the rock's change.",
+    "The stone pedestal is an odd, unexplained base for a lab demo outdoors."
+   ],
+   "fix": "Close-up: Data scrapes thawed mud off a chunky grey rock studded with shiny metallic flecks, filling the centre of the frame. Beside it, a big shiny nail stands upright on a block, as tall as his hand. A small rain cloud hangs over both and drips on them. Over stills 2\u20134, orange rust blooms in patches from the flecks outward and from the nail tip downward, at the same rate. Data taps the rusting rock with a finger at the end.",
+   "line": "That uncovers buried rock full of iron, and the air rusts it bright orange, like a nail left in the rain."
+  },
+  {
+   "shot": 5,
+   "sees": "Data pumps a black hand pump in front of colourful village houses across an orange river, filling a glass beaker with orange water, then turns to the camera.",
+   "props": [
+    {
+     "name": "rusty water",
+     "visible": true,
+     "reads_as": "orange liquid in a glass beaker",
+     "size_reads": true
+    },
+    {
+     "name": "fish driven out",
+     "visible": false,
+     "reads_as": "a tiny white sliver flying over the river in still 2 only, unreadable",
+     "size_reads": null
+    },
+    {
+     "name": "villages",
+     "visible": true,
+     "reads_as": "row of wooden houses",
+     "size_reads": null
+    },
+    {
+     "name": "drinking water / pump",
+     "visible": true,
+     "reads_as": "black hand pump with spout into beaker",
+     "size_reads": null
+    }
+   ],
+   "he_does": "pushes the pump handle, then lets go and faces the camera",
+   "problems": [
+    "'Drove the fish out' is a white fleck in one still; no fish is readable fleeing.",
+    "The water does not visibly flow from the river to the village; the pump stands in the dirt with no visible pipe to the river.",
+    "In still 4 Data's body covers the pump and half the beaker; the answer prop is partly hidden at the end.",
+    "There is no 'Would you?' moment: no cup offered to the viewer or to his own lips. The ending is a beaker on a box, which is weak as a final answer.",
+    "It repeats the 'clear thing fills or turns orange' reveal used in shots 1, 3 and 4.",
+    "fish driven out: not visible"
+   ],
+   "fix": "Still 1: a big orange salmon leaps out of the river and flops away downstream past the camera. Stills 2\u20133: an orange stream runs in a visible ditch from the river to the village pump; Data pumps and a tall drinking glass fills with cloudy orange water, centred and unblocked. Still 4: Data holds the glass out toward the lens at arm's length (not at his mouth), eyebrow raised, the houses sharp behind.",
+   "line": "That rusty water drove the fish out, and it flows on toward villages that drink it. Would you?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 2,
+ "repeats": [
+  {
+   "what": "Something clear or grey turns orange as the reveal (river floods orange, stream goes muddy, rock slab swaps to orange, beaker fills orange)",
+   "shots": [
+    1,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Orange river strip as the background in every shot, so every frame shares the same palette and the shots blur together",
+   "shots": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Data stands to one side reacting while the event happens beside him",
+   "shots": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "A pole, a tripod and a half-visible cage rise slowly; no fish, no catch, no surprise, and stills 3\u20134 are the same picture."
+  },
+  {
+   "shot": 3,
+   "why": "A few pebbles trickle from a dirt wall far back while half the frame is empty sand; no big slump, no ice, nothing alarming."
+  },
+  {
+   "shot": 4,
+   "why": "A flat slab changes colour on a pedestal; the rust happens off-camera between stills and the nail is tiny."
+  }
+ ],
+ "repeat_fix": "Shot 1 keeps the river turning orange as the hook. Shot 3: instead of the water browning, show a whole frozen, ice-veined bank with a tree on top crashing into the river. Shot 4: show the rust bloom growing as spreading patches on a metal-flecked rock beside a rain-soaked nail, rusting at the same rate, with no water colour change. Shot 5: show a salmon leaping out and fleeing, then a glass held out to the viewer as the payoff, instead of another container filling with orange.",
+ "one_line": "The hook works but the orange reads as lava, and the same 'turns orange' reveal is reused in four of five shots. Data mostly stands beside the action. The trap's emptiness, the frozen ground, the bank slump, the iron rock and the fleeing fish are never shown clearly.",
+ "shots_hash": "6761a646a1b1e675",
+ "round": 3,
+ "rev": "3",
+ "sha": "6ca2639d9aa9a788d086595dc76fa2dcae57b8fe"
+}

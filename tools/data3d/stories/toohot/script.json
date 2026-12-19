@@ -1,0 +1,153 @@
+{
+ "slug": "toohot",
+ "pipeline": "daily",
+ "title": "It Got So Hot in Vegas, Half a Plane Got Kicked Off",
+ "hook_text": "TOO HOT FOR PLANES TO FLY",
+ "cold_open_shot": 4,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-15 (the 23:17 Central fire, 05:17 UTC). The stranger's first pick of the 2026-12-15 batch. Facts from the AP (Aug 5, 2026: hot air is thinner, harder for wings to lift and engines to push; airlines remove passengers, cargo or fuel; Las Vegas hit the 110 F threshold about 18 days a year in 2020-2025, more than double the 1940s-1960s; American offered compensation on a July 24 flight at 114 F) and KSNV News 3 (July 25, 2026: about half the plane had to get off, a passenger was offered $2,500, more than 450 flights delayed), checked 2026-12-15.",
+ "pick": {
+  "date": "2026-12-15",
+  "id": "too_hot_to_fly",
+  "why": "the stranger: stop 8, learn 8, mine 8: hits your own flight and your own trip, with real physics and a worsening thing you can see, like the turbulence video",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "planes fly whatever the weather, unless there is a storm",
+  "surprise": "on a clear, sunny day the heat alone can keep a full jet on the ground",
+  "question": "why would heat make half a plane get off?",
+  "payoff": "hot air is thinner, so a full jet cannot lift before the runway ends; every person off makes it lighter until it can",
+  "payoff_line": 4,
+  "hooks": [
+   "It got so hot in Las Vegas, half a plane got kicked off.",
+   "There wasn't a cloud in the sky, and the plane still couldn't take off.",
+   "In Vegas you can get paid thousands to get off a plane because it's hot.",
+   "One family's vacation ended at the gate because the air was too thin.",
+   "You think storms ground planes. In Vegas, sunshine does."
+  ],
+  "hook_pick": "the first: it names the place and the shock, and leaves open why heat empties a plane until line 3 and 4"
+ },
+ "learns": [
+  "in Las Vegas it got so hot that half a plane was kicked off",
+  "last July the crew walked passengers off a full jet row after row",
+  "one passenger was offered $2,500 to get off; the jet was fine, the heat was the problem",
+  "in thin hot air the wings get less lift, so a heavy jet runs out of runway",
+  "with enough people off, the same jet lifts"
+ ],
+ "lines": [
+  "It got so hot in Las Vegas, half a plane got kicked off.",
+  "Last July, the crew started walking passengers off a full jet, one row after another, back to the gate.",
+  "One woman was offered twenty-five hundred dollars to walk off. The jet itself was fine. The heat wasn't.",
+  "In thin, hot air the wings can't grab enough, so a heavy jet just runs out of runway.",
+  "Walk enough people off, and the same jet finally lifts. Next summer, would you take the cash?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "one woman",
+  "what": "the crew started walking passengers off a full jet",
+  "when": "Last July",
+  "where": "Las Vegas",
+  "why": "In thin, hot air the wings can't grab enough"
+ },
+ "data": {
+  "finding": "Hot air is thinner than cool air, making it harder for a plane's wings to generate lift; on the hottest days airlines lighten the load by removing passengers, cargo or fuel. One Las Vegas passenger was offered $2,500 to deplane in July 2026.",
+  "source": "https://www.fox5vegas.com/2026/08/05/rising-temperatures-could-keep-more-flights-taking-off-time/"
+ },
+ "sources": [
+  {
+   "claim": "It got so hot in Las Vegas, half a plane got kicked off.",
+   "year": 2026,
+   "says": "the flight attendants announced the heat meant weight restrictions and that about half the plane would need to get off",
+   "url": "https://news3lv.com/news/local/travelers-offered-thousands-to-give-up-seats-during-las-vegas-heat-wave",
+   "publisher": "KSNV News 3 Las Vegas"
+  },
+  {
+   "claim": "Last July, the crew started walking passengers off a full jet, one row after another, back to the gate.",
+   "year": 2026,
+   "says": "The hottest day of the year brought disruptions to air travel at Harry Reid International Airport ... the heat meant weight restrictions and that about half the plane would need to get off",
+   "url": "https://news3lv.com/news/local/travelers-offered-thousands-to-give-up-seats-during-las-vegas-heat-wave",
+   "publisher": "KSNV News 3 Las Vegas"
+  },
+  {
+   "claim": "One woman was offered twenty-five hundred dollars to walk off. The jet itself was fine. The heat wasn't.",
+   "year": 2026,
+   "says": "We got offered $2,500 to volunteer to deplane ... airlines worked to ensure planes were light enough to take off in extreme heat",
+   "url": "https://news3lv.com/news/local/travelers-offered-thousands-to-give-up-seats-during-las-vegas-heat-wave",
+   "publisher": "KSNV News 3 Las Vegas"
+  },
+  {
+   "claim": "In thin, hot air the wings can't grab enough, so a heavy jet just runs out of runway.",
+   "year": 2026,
+   "says": "Hot air is thinner than cool air, making it harder for a plane's wings to generate lift ... On the hottest days, thinner air can make it harder for aircraft to get off the ground safely",
+   "url": "https://www.fox5vegas.com/2026/08/05/rising-temperatures-could-keep-more-flights-taking-off-time/",
+   "publisher": "Associated Press (via FOX5 Las Vegas)"
+  },
+  {
+   "claim": "Walk enough people off, and the same jet finally lifts. Next summer, would you take the cash?",
+   "year": 2026,
+   "says": "Airlines may have to lighten the load by removing passengers or cargo, or carrying less fuel.",
+   "url": "https://www.fox5vegas.com/2026/08/05/rising-temperatures-could-keep-more-flights-taking-off-time/",
+   "publisher": "Associated Press (via FOX5 Las Vegas)"
+  }
+ ],
+ "sets": [
+  "scorching_tarmac_airstairs_jet",
+  "desert_parking_lot_giant_thermometer",
+  "hangar_wing_air_tunnel",
+  "runway_heat_shimmer_takeoff",
+  "terminal_gate_window_dusk"
+ ],
+ "sets_why": "a white-hot noon tarmac under a jet's door, a sun-baked desert parking lot under a giant thermometer sign, a cool grey hangar with a wing in a wind tunnel, a shimmering runway with the desert mountains behind, a terminal gate window at orange dusk: five different grounds, skies and lights",
+ "world": {
+  "logline": "Data is marched down the airstairs of a full jet with his suitcase in the white noon heat; in a desert parking lot a giant thermometer climbs to 114 while he fries an egg on a car hood and fans himself with cash; in a hangar he turns up a heater and the air balls flowing under a wing spread apart until the wing sags; on the runway a heavy jet roars at him and cannot lift until bags drop out of its hold, then it clears his head; at the gate at dusk he watches the plane leave without him, cash in hand",
+  "place": "Harry Reid International Airport, Las Vegas",
+  "hero": "Data as a passenger bumped off his own flight by the heat",
+  "goal": "show how heat alone keeps a jet on the ground",
+  "time": "July 2026",
+  "weather": "white-hot noon, baking afternoon, indoor shade, shimmering heat, orange dusk",
+  "path": [
+   "scorching_tarmac_airstairs_jet",
+   "desert_parking_lot_giant_thermometer",
+   "hangar_wing_air_tunnel",
+   "runway_heat_shimmer_takeoff",
+   "terminal_gate_window_dusk"
+  ],
+  "continuity": {
+   "the jet": "the same white airliner with a blue tail in every shot it appears, and the same red-orange desert mountains behind Las Vegas"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.2
+  ],
+  [
+   4.2,
+   11.0
+  ],
+  [
+   11.0,
+   16.4
+  ],
+  [
+   16.4,
+   22.4
+  ],
+  [
+   22.4,
+   29.6
+  ]
+ ],
+ "score": [
+  "danger",
+  "danger",
+  "mystery",
+  "danger",
+  "resolve"
+ ]
+}

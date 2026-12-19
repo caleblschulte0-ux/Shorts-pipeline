@@ -1,0 +1,82 @@
+{
+ "retell": "A drought shrank a lake in Brazil to knee-deep mud, and when the wind that normally cools it stopped, the water heated past hot-tub temperature and killed its dolphins. Then it happened again the next year.",
+ "twist": "The sun wasn't the real killer: the wind stopped, and a lake with no wind can't cool itself.",
+ "payoff": "Yes. The title asks how a lake got hot enough to cook its dolphins, and lines 3-4 answer it: the water was shallow enough for the sun to heat it, and the wind that should have cooled it died. Line 5 raises the stakes because it happened again. Before the question, though, it never says whether dolphins died the second time, so the ending lands a little soft.",
+ "chain": "Every line follows from the one before. 2 sets the scene for 1. 3 happens because of 2 (most of the water drained, so what was left was shallow). 4 turns against 3 ('the sun wasn't the real killer'). 5 follows from 4 (the same conditions came back). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "Lake Tefé from above, low and brown, with steam over the water and a pink river dolphin floating belly-up near the muddy edge.",
+  "The same lake shown twice: full to the tree line, then shrunk to a quarter of that inside wide cracked mudflats, with dead dolphins lying along the new shoreline.",
+  "Data standing in the brown water with it only up to his knees, heat shimmer and steam rising off it, and a steaming hot tub on the bank for comparison.",
+  "Two views of the same water: on the left, wind ripples, bending trees and steam blowing away; on the right, drooping leaves, a mirror-flat surface and steam hanging still over it.",
+  "The following year: the same shoreline drained again, the same mirror-flat steaming water, and a dolphin at the surface."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "The dolphins of Lake Tefé and the scientists who found them",
+  "what": "A drought drained most of the lake, the shallow water overheated when the wind stopped, and the dolphins died",
+  "when": "Fall 2023, then again the next fall",
+  "where": "Lake Tefé, Brazil, in the Amazon",
+  "why": "Shallow water heats fast in the sun, and without wind to cool it, the lake got hot enough to kill the dolphins"
+ },
+ "learned": "Wind cools a lake. When a lake is drained to knee depth and the wind stops, it can heat past hot-tub temperature and kill the dolphins in it.",
+ "loop": "How does a lake get hot enough to cook dolphins?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 79,
+ "pass": true,
+ "problems": [
+  "Line 5 says the lake 'cooked again' but never says whether dolphins died again, so the stakes before the question are only implied.",
+  "Line 2 packs a date, a share, a place and a finding into one sentence. It can be said aloud, but it's the most crowded line.",
+  "No temperature is given anywhere; 'hotter than a hot tub' is the only measure of the heat."
+ ],
+ "scores": [
+  74,
+  79,
+  80
+ ],
+ "panel": [
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    3
+   ],
+   "stiff": [],
+   "loop": "How could a lake possibly get hot enough to cook dolphins?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 79,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How does a lake get hot enough to cook dolphins?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "How could a lake get hot enough to cook dolphins?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "d6872938c5fac198"
+}

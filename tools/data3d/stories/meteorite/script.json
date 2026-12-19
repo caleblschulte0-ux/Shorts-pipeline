@@ -1,0 +1,177 @@
+{
+  "slug": "meteorite",
+  "pipeline": "daily",
+  "title": "How a Space Rock Ended Up in a Houston Bedroom",
+  "hook_text": "A SPACE ROCK EXPLODED OVER HOUSTON",
+  "cold_open_shot": 3,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-05 (third of the day). A GROUNDED explainer asked as a HOW: how a one-ton rock from space ends up beside a TV in a Houston bedroom. The March 21, 2026 fireball over southeast Texas (NASA via Smithsonian): one ton, three feet wide, broke apart 29 miles above Bammel with the energy of 26 tons of TNT, booms shook houses, and a golf-ball-size suspected piece came through Sherrie James's roof in Cypress Station, bounced off the bedroom floor, hit the ceiling and landed by the TV; no one was hurt. The how is the American Meteor Society's: the air strips the rock's skin away in light, then brakes the pieces to free fall, so they land barely warm. Topic: first in the stranger's ranking of the second batch of 2026-12-05. Not the spacejunk short (a man-made pallet, a hole in a living room floor): here the beats are a daytime fireball over a pool, the bounce round a game room, the air blast in a lab, the breakup seen from a balloon 29 miles up, and a catch at a sandlot.",
+  "pick": {
+    "date": "2026-12-05",
+    "id": "houston_meteorite",
+    "why": "A rock from space crashing through a normal person's roof into their bedroom is a threat to anyone, and the five pictures tell a story from the sky down to the living room.",
+    "why_not_first": "first in the second batch's order (the first batch's top three were made today or had no true face)."
+  },
+  "lines": [
+    "In March 2026, a one-ton space rock blew up over Houston.",
+    "One piece would land in Sherrie James's bedroom, but first it hit our air so fast the air couldn't get out of its way, and its skin burned off in a blaze of light.",
+    "So the rock cracked apart high over the city, with a bang that shook the James family's house.",
+    "But that same thick air braked every piece, until they weren't flying anymore, just falling.",
+    "So of a one-ton rock, a piece the size of a golf ball bounced off Sherrie's floor and stopped by her TV. Would you keep it?"
+  ],
+  "links": [
+    "so",
+    "so",
+    "but",
+    "so"
+  ],
+  "context": {
+    "who": "sherrie james",
+    "what": "a one-ton space rock blew up",
+    "when": "in march 2026",
+    "where": "over houston",
+    "why": "the air couldn't get out of its way"
+  },
+  "data": {
+    "finding": "NASA: a one-ton, three-foot-wide meteor broke apart 29 miles above Bammel, north of Houston, on March 21, 2026, releasing the energy of 26 tons of TNT; surviving pieces slow to free fall and land at only slightly above air temperature (American Meteor Society)",
+    "source": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/"
+  },
+  "sources": [
+    {
+      "claim": "on March 21, 2026 a bright fireball exploded over southeast Texas in the afternoon",
+      "says": "Eyewitnesses in Texas observed a bright fireball today, March 21, at 4:40 p.m. CDT.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine (quoting NASA)",
+      "year": 2026
+    },
+    {
+      "claim": "NASA confirmed it was a one-ton rock",
+      "says": "NASA later confirmed that a one-ton, three-foot-wide meteor had zoomed across the sky above part of Texas.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "a piece crashed through Sherrie James's roof",
+      "says": "A suspected piece of it crashed through the roof of her home",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "it bounced off the floor, hit the ceiling and stopped by the TV",
+      "says": "it bounced off the floor of an upstairs bedroom, hit the ceiling and finally landed by a TV",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "her home is in Cypress Station",
+      "says": "Scientists said it then broke apart near Cypress Station.",
+      "url": "https://abc7chicago.com/post/meteor-houston-woman-living-cypress-station-says-piece-pierced-homes-roof-nasa-confirms/18751016/",
+      "publisher": "ABC7 / KTRK",
+      "year": 2026
+    },
+    {
+      "claim": "the air strips the rock's outer layer away as light",
+      "says": "the outer layer of the meteoroid is continuously vaporized and stripped away due to high speed collision with air molecules.",
+      "url": "https://www.amsmeteors.org/fireballs/faqf/",
+      "publisher": "American Meteor Society",
+      "year": 2025
+    },
+    {
+      "claim": "it broke apart 29 miles up",
+      "says": "Then, the meteor traveled southeast at 35,000 miles per hour and exploded 29 miles above Bammel,",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine (quoting NASA)",
+      "year": 2026
+    },
+    {
+      "claim": "the boom shook houses",
+      "says": "creating a pressure wave that caused loud booms, according to NASA.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "the boom shook houses",
+      "says": "Others say the sounds shook their houses.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "the air brakes the pieces to free fall",
+      "says": "the stones will rapidly decelerate further until they are falling at their terminal velocity",
+      "url": "https://www.amsmeteors.org/fireballs/faqf/",
+      "publisher": "American Meteor Society",
+      "year": 2025
+    },
+    {
+      "claim": "they land barely warm",
+      "says": "During the final free-fall portion of their flight, meteorites undergo very little frictional heating, and probably reach the ground at only slightly above ambient temperature.",
+      "url": "https://www.amsmeteors.org/fireballs/faqf/",
+      "publisher": "American Meteor Society",
+      "year": 2025
+    },
+    {
+      "claim": "no one was hurt",
+      "says": "the incident didn't harm anyone.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    },
+    {
+      "claim": "the bang spooked the James family at their home",
+      "says": "The loud bang spooked the James family at their home on Saturday afternoon.",
+      "url": "https://abc7chicago.com/post/meteor-houston-woman-living-cypress-station-says-piece-pierced-homes-roof-nasa-confirms/18751016/",
+      "publisher": "ABC7 / KTRK",
+      "year": 2026
+    },
+    {
+      "claim": "the piece was the size of a golf ball",
+      "says": "The rock is roughly the size of a golf ball and unusually heavy, per KPRC 2 Click2Houston.",
+      "url": "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+      "publisher": "Smithsonian Magazine",
+      "year": 2026
+    }
+  ],
+  "sets": [
+    "afternoon_backyard_pool_grill",
+    "white_lab_air_cannon",
+    "stratosphere_balloon_gondola",
+    "sunset_sandlot_backstop",
+    "upstairs_bedroom_tv"
+  ],
+  "sets_why": "a Houston backyard with a pool and a grill in the afternoon, a white test lab with an air cannon, a balloon gondola in the black-blue sky high over the curve of the Earth, a sandlot ball field at sunset, and an upstairs bedroom with a TV: five different grounds and skies",
+  "world": {
+    "logline": "A one-ton rock from space streaks over Houston in daylight and bursts; a piece bounces round a bedroom and stops by the TV; the air in front of it tears its skin off in light, cracks it apart high up with a boom, and then brakes the pieces so the last one drops like a stone and lands barely warm.",
+    "hero": "Data as the one it happens to and the one who shows it: grilling by a pool when the fireball bursts overhead, pulling the lever of an air cannon that blasts a stone on a stand until its face glows and peels, in a balloon gondola when the rock cracks apart beside him and the bang swings him, at a sandlot catching a dropping stone in a ball glove, and in a bedroom where a golf-ball stone bounces floor, ceiling and stops by the TV beside him.",
+    "place": "north Houston, Texas",
+    "continuity": {
+      "the stone": "a dark pitted rock: whole and burning over the pool, on a stand in the lab, cracking apart beside the balloon, falling into his glove at the sandlot, a golf ball by the TV at the end"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      5.0
+    ],
+    [
+      5.0,
+      11.5
+    ],
+    [
+      11.5,
+      18.5
+    ],
+    [
+      18.5,
+      24.5
+    ],
+    [
+      24.5,
+      32.0
+    ]
+  ]
+}

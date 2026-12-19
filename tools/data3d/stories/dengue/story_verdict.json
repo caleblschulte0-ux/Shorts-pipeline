@@ -1,0 +1,83 @@
+{
+ "retell": "A striped mosquito hitched a ride to California on cargo ships and stayed, and now people in Los Angeles are catching dengue, a tropical fever, without ever leaving town.",
+ "twist": "The person who caught a tropical fever had never been anywhere tropical, and fourteen people had already caught it the same way the year before.",
+ "payoff": "Yes. The title promises to explain how the fever moved into LA. Lines 3 and 4 explain it: the mosquito arrived on cargo and spreads the virus from sick travelers to the next person it bites. The words before the closing question bring it home with 'it lays its eggs in a flower pot, so your yard could be next', which ends on the viewer's own backyard.",
+ "chain": "Mostly a chain. Line 2 builds on line 1 (not the first). Line 3 answers how it happened. Line 4 turns that into the mechanism. Line 5 follows from it: where the mosquito breeds, and so the threat to you. Line 2 is closest to 'here is another fact', but it raises the stakes, so it earns its place.",
+ "cut": [],
+ "physical": [
+  1,
+  2
+ ],
+ "pictures": [
+  "A feverish person in bed in an LA bungalow, palm trees and the Hollywood hills through the window, with a passport and an unused suitcase gathering dust in the corner",
+  "Fourteen front doors along one LA street, each with a sick person on the porch under a blanket",
+  "A cargo ship unloading at the Port of Los Angeles, with a striped black-and-white mosquito climbing out of a stacked container's water-pooled corner into the city",
+  "The striped mosquito biting a feverish traveler with a luggage tag, its belly glowing red, then flying next door and biting a healthy neighbour",
+  "A cracked flower-pot saucer of standing water on a sunny LA patio, tiny eggs at the waterline and wrigglers in the water, a back door behind it"
+ ],
+ "unshowable": [
+  1,
+  2
+ ],
+ "stiff": [],
+ "context": {
+  "who": "An unnamed person in Los Angeles, and fourteen others the year before",
+  "what": "They caught dengue locally, spread by an invasive striped mosquito",
+  "when": "October 2025, and the year before (2024)",
+  "where": "Los Angeles, California",
+  "why": "The striped mosquito arrived on shipped cargo, settled in, and passes the virus from sick travelers to locals, breeding in backyard standing water"
+ },
+ "learned": "An invasive striped mosquito that came in on cargo now spreads dengue inside Los Angeles: fourteen people caught it there in one year without traveling.",
+ "score": 74,
+ "pass": false,
+ "problems": [
+  "Line 1's twist, 'hadn't been anywhere tropical', is a negative only the voice can state. No frame proves someone did NOT travel.",
+  "Line 2's 'fourteen' is too many to count at a glance on a phone, and 'the same way' is a fact only the voice carries.",
+  "No one is credited with the finding (health officials? doctors?), so a viewer may ask 'who says?'.",
+  "Line 4 is a textbook mechanism, not a story beat. It explains, but it adds no tension or turn."
+ ],
+ "scores": [
+  74,
+  74,
+  78
+ ],
+ "panel": [
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    1
+   ],
+   "stiff": [
+    2
+   ]
+  },
+  {
+   "score": 74,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    1,
+    2
+   ],
+   "unshowable": [
+    1,
+    2
+   ],
+   "stiff": []
+  },
+  {
+   "score": 78,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    1
+   ],
+   "stiff": []
+  }
+ ],
+ "key": "e32ce863ee82a0d8"
+}

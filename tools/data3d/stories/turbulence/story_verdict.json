@@ -1,0 +1,102 @@
+{
+ "retell": "A Singapore Airlines jet dropped 178 feet in seconds in May 2024 and a man died. Scientists say warming is making the invisible, clear-sky kind of turbulence more common, and it now happens 55% more over the North Atlantic than in 1979.",
+ "twist": "The worst turbulence isn't in storms at all. It's in clear blue sky, where no radar can see it, and warming is making more of it.",
+ "payoff": "Mostly. The title promises turbulence is 'getting worse', and line 5 backs that with a number (55% more than in 1979). But it only covers one region and one kind of bump. It also never says whether the Singapore drop was the clear-sky kind, so the opening disaster and the trend never quite join up.",
+ "chain": "Lines 1→2 are cause and effect. Line 3 is the weak link: it says radar 'missed the storm behind it', then jumps with 'And…' to a different, invisible kind. The viewer can't tell whether that kind caused the Singapore drop, so the turn is muddy instead of a clean 'but'. Line 4 follows from line 3 by explaining how it happens. Line 5 follows from line 4 as the measured result.",
+ "cut": [],
+ "physical": [
+  3,
+  5
+ ],
+ "pictures": [
+  "A Singapore Airlines jet over a cloud deck, a ghost outline of it 178 feet higher (about the height of a 17-storey building beside it), and the drop happening in a blur",
+  "Inside the cabin: unbelted passengers and drinks lifted off their seats toward the ceiling; then the jet on a Bangkok runway with ambulances",
+  "The jet's nose radar cone sweeping a storm ahead while a dark storm sits unseen behind the tail. A second picture would be needed for the 'scientists found' half",
+  "Clear blue sky at cruising height with a contrail being torn apart: one stream of fast wind shown by streaking ice crystals shearing past slow air, the trail ripping into eddies",
+  "North Atlantic from above with jets crossing it. It can't honestly show 'lasts 55% longer a year'. The closest is two strips of the same sky, 1979 and now, the rough patch one and a half times as long"
+ ],
+ "unshowable": [
+  3,
+  5
+ ],
+ "stiff": [
+  3,
+  5
+ ],
+ "context": {
+  "who": "Passengers on a Singapore Airlines jet, one of whom died; University of Reading scientists",
+  "what": "The jet dropped 178 feet in under five seconds and made an emergency landing; clear-sky turbulence is increasing",
+  "when": "May 2024; the trend is measured since 1979",
+  "where": "The flight landed in Bangkok; the trend is over the North Atlantic",
+  "why": "Warming makes fast high-altitude winds shear harder against slower air, which tears up clear sky that radar can't see"
+ },
+ "learned": "Over the North Atlantic, severe clear-sky turbulence now adds up to 55% more time each year than in 1979, because warming makes the fast winds up high shear harder against the air around them.",
+ "score": 66,
+ "pass": false,
+ "problems": [
+  "Line 3 crams two ideas together. 'Its radar missed the storm behind it' is about the storm, and 'And University of Reading scientists found a kind no radar can see is growing' turns to invisible turbulence. The garden-path 'found a kind no radar can see is growing' trips the ear, and the 'And' opener is filler.",
+  "Line 3 never says whether the Singapore drop was clear-air turbulence. That leaves the opening disaster disconnected from the trend the title promises, so the twist lands on a different event than the hook.",
+  "Line 5's 'the worst clear-sky bumps now last 55% longer a year than in 1979' is awkward to say and hard to follow. It's a total time per year, which no single frame can show.",
+  "Line 3 is a radar gap plus a lab finding, with no single physical event in one place.",
+  "The payoff covers only the North Atlantic, a narrower claim than the title's general 'getting worse'."
+ ],
+ "scores": [
+  66,
+  66,
+  70
+ ],
+ "panel": [
+  {
+   "score": 66,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    5
+   ],
+   "unshowable": [
+    3,
+    5
+   ],
+   "stiff": [
+    3,
+    5
+   ]
+  },
+  {
+   "score": 66,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    5
+   ],
+   "unshowable": [
+    3,
+    5
+   ],
+   "stiff": [
+    3,
+    5
+   ]
+  },
+  {
+   "score": 70,
+   "pass": false,
+   "cut": [],
+   "physical": [
+    3,
+    5
+   ],
+   "unshowable": [
+    3,
+    5
+   ],
+   "stiff": [
+    3,
+    5
+   ]
+  }
+ ],
+ "key": "7f9853118fd2ce5e"
+}

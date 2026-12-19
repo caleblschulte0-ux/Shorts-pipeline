@@ -1,0 +1,38 @@
+{
+ "retell": "During a heat wave near Bordeaux this July, a wildfire burned so hot that its smoke built a thundercloud, and that storm's lightning started new fires ahead of it, so whole villages had to run.",
+ "twist": "Line 4: you expect the fire's own storm to rain it out, but its lightning starts new fires in the fields ahead instead.",
+ "payoff": "Yes. The title promises a fire that builds its own thunderstorm. Line 3 shows the storm forming, and lines 4 and 5 show what that storm does: it spreads the fire from the sky and drives people out of their villages. The closing question 'Could yours be next?' is tacked on and isn't earned by anything in the story, but the title's promise is kept.",
+ "chain": "Every line follows from the one before. Line 2 explains why line 1 happened (the heat wave made the fire burn hot enough to send smoke straight up). Line 3 happens because of line 2 (the rising smoke freezes and piles into a cloud). Line 4 turns against what you'd expect (the storm spreads the fire instead of putting it out). Line 5 happens because of line 4 (new fires mean villages have to flee). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A wall of flames in French pine forest at dusk, firefighters in yellow helmets by their red truck in the foreground, staring up at a towering dark cloud forming over the fire.",
+  "Close on the fire in a summer field, its thick grey smoke rising as one straight, narrow column like a factory chimney, with heat shimmer around it.",
+  "Wide shot: the smoke column turns into a huge white anvil-topped thundercloud, its frozen top far above the small orange line of flames, with a farmhouse for scale.",
+  "From under the dark fire-cloud, a lightning bolt strikes a golden wheat field well ahead of the fire line, and a new fire flares up where it hit, with no rain falling.",
+  "A village street with stone houses, families loading cars and running, the sky behind them orange, lightning overhead and new fires on the hills around the village."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "French firefighters and the villagers near Bordeaux",
+  "what": "A wildfire made its own thunderstorm, and the storm's lightning started new fires",
+  "when": "This July",
+  "where": "Near Bordeaux, France",
+  "why": "A heat wave made the fire burn hot enough to send its smoke miles up, where the water in it froze and built a thundercloud. It matters because that lightning lets a fire jump ahead and reach towns."
+ },
+ "learned": "A fire that burns hot enough sends its smoke miles up, where the water in it freezes into a thundercloud, and that cloud's lightning can start new fires ahead of the flames instead of raining them out.",
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "The short is supposed to explain a measured finding, but it has no number at all: not how high the smoke rose, how many new fires the lightning started, or how many people left. 'Miles up' and 'whole villages' are vague, so what the viewer learns has no measured size.",
+  "'Could yours be next?' is clickbait the story never earns, because nothing says how common these fire-made storms are or that they are becoming more common.",
+  "Line 5 gives the villages no name or count, so the ending is only a vague crowd running."
+ ],
+ "scores": [
+  79,
+  80,
+  80
+ ],
+ "key": "e8b2b6fe1cc7a3a9"
+}

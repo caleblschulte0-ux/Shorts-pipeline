@@ -1,0 +1,133 @@
+{
+ "slug": "planeflip",
+ "pipeline": "daily",
+ "title": "This Jet Flipped Upside Down on Landing and Everyone Walked Out",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-11-30. Delta Connection 4819 (Endeavor CRJ-900), Toronto Pearson, 17 February 2025. Topic taken from the stranger's pick (daily/picks/2026-12-01.pick.json, first); caaleb 2026-11-30: 'Just do the top one now'. Built places only; no airline name or logo on the model. In every beat Data does it or it happens to him: he walks out of the wreck with his bag, the wing skids past him on the runway, bags rain on him in the upside-down cabin, he hoses the fire, he holds the cheque.",
+ "pick": {
+  "date": "2026-12-01",
+  "why": "An airliner on its roof is extreme enough to stop anyone, and every flyer pictures themselves hanging from that seat belt.",
+  "why_not_first": "",
+  "id": "plane_upside_down"
+ },
+ "lines": [
+  "A passenger jet landed in Toronto, flipped onto its roof and burst into flames, and all eighty people lived.",
+  "It came down too fast in gusting wind, so the landing gear snapped and the right wing tore off.",
+  "So the plane rolled over, and everyone inside was left dangling upside down from their seat belts.",
+  "But all eighty climbed out of the upside down jet while fire crews put out the burning fuel.",
+  "So the airline offered every passenger thirty thousand dollars, no strings attached. Would you get back on a plane?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "a Delta regional jet flipped onto its roof on landing at Toronto Pearson on 17 February 2025 and burst into flames; all 80 aboard survived",
+   "says": "burst into flames upon landing and flipped upside down on the runway",
+   "url": "https://www.nbcnews.com/news/us-news/delta-offering-30000-passengers-plane-crash-landed-toronto-rcna192918",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "all 80 people on board survived",
+   "says": "All 80 people on board the Delta flight survived.",
+   "url": "https://abc7.com/16056902",
+   "publisher": "ABC7 / TSB preliminary report",
+   "year": 2025
+  },
+  {
+   "claim": "it came down at a high rate of descent, 1,110 feet a minute",
+   "says": "The rate of descent was recorded as 1,110 feet per minute, according to the report.",
+   "url": "https://abc7.com/16056902",
+   "publisher": "ABC7 / TSB preliminary report",
+   "year": 2025
+  },
+  {
+   "claim": "wind gusts up to 40 mph were reported at the time",
+   "says": "wind gusts up to 40 mph were reported at the time of the crash",
+   "url": "https://www.nbcnews.com/news/us-news/delta-offering-30000-passengers-plane-crash-landed-toronto-rcna192918",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "the right main landing gear's side stay broke on landing and the right wing detached; its fuel caught fire",
+   "says": "The side stay attached to the aircraft's right main landing gear fractured on landing",
+   "url": "https://abc7.com/16056902",
+   "publisher": "ABC7 / TSB preliminary report",
+   "year": 2025
+  },
+  {
+   "claim": "the right wing came off",
+   "says": "causing the right wing to release a \"cloud of jet fuel\" when it detached from the fuselage",
+   "url": "https://abc7.com/16056902",
+   "publisher": "ABC7 / TSB preliminary report",
+   "year": 2025
+  },
+  {
+   "claim": "passengers and crew were left dangling upside down from their seat belts",
+   "says": "who were left dangling from their seat belts",
+   "url": "https://www.nbcnews.com/news/us-news/delta-offering-30000-passengers-plane-crash-landed-toronto-rcna192918",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "everyone got out of the upside-down plane",
+   "says": "Footage shared on social media showed passengers exiting the upside-down CRJ-900 plane",
+   "url": "https://www.aljazeera.com/news/2025/2/17/at-least-eight-injured-as-delta-plane-flips-upon-arrival-in-toronto-airport",
+   "publisher": "Al Jazeera",
+   "year": 2025
+  },
+  {
+   "claim": "fire crews put the flames out",
+   "says": "prompting fire crews to extinguish them",
+   "url": "https://www.aljazeera.com/news/2025/2/18/toronto-plane-crash-why-the-delta-aircraft-flipped-upside-down-on-landing",
+   "publisher": "Al Jazeera",
+   "year": 2025
+  },
+  {
+   "claim": "Delta offered each passenger $30,000 with no strings attached",
+   "says": "has no strings attached and does not affect rights,",
+   "url": "https://www.nbcnews.com/news/us-news/delta-offering-30000-passengers-plane-crash-landed-toronto-rcna192918",
+   "publisher": "NBC News",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "runway_wreck",
+  "hard_landing",
+  "cabin_upside_down",
+  "foam_line",
+  "terminal_gate"
+ ],
+ "sets_why": "one landing from outside and in: the wreck on the snowy runway, the touchdown that tore the wing off, the cabin hanging upside down, the fire line beside the fuselage, and the terminal where the money is offered",
+ "world": {
+  "logline": "A passenger rides a jet that lands too hard, loses a wing and ends on its roof; he hangs from his belt, gets out, and is handed thirty thousand dollars.",
+  "hero": "Data as a passenger and then a firefighter's hands, in his own white coat",
+  "place": "a winter runway at Toronto's airport and its terminal"
+ },
+ "draft_windows": [
+  [
+   0.0,
+   6.55
+  ],
+  [
+   6.55,
+   13.1
+  ],
+  [
+   13.1,
+   18.97
+  ],
+  [
+   18.97,
+   25.17
+  ],
+  [
+   25.17,
+   31.72
+  ]
+ ]
+}

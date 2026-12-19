@@ -1,0 +1,140 @@
+{
+ "slug": "louvre",
+ "pipeline": "daily",
+ "title": "Thieves Robbed the Louvre in 7 Minutes With a Furniture Lift",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-01. The Louvre crown jewel heist of 19 October 2025. Topic from the stranger's pick (daily/picks/2026-12-01.pick.json, second; the first, the jet on its roof, was made on 2026-11-30). Built places only. Data re-enacts it with his own hands in every beat: he works the lift, cuts the window, smashes the case and lifts the tiara, drops the crown, and opens the empty jewel box.",
+ "pick": {
+  "date": "2026-12-01",
+  "id": "louvre_heist",
+  "why": "The image of a truck lift at a palace window is absurd and funny, and the dropped crown is the detail people pass on.",
+  "why_not_first": "the first pick, plane_upside_down, was already made and posted on 2026-11-30 (story planeflip)"
+ },
+ "lines": [
+  "Thieves robbed the Louvre in broad daylight in just seven minutes, and they got in with a furniture lift.",
+  "Dressed as workmen, they rode the lift up to a balcony and cut through the window with a power tool.",
+  "So they smashed two glass cases and grabbed crown jewels worth around one hundred million dollars.",
+  "But on the way out they dropped an empress's crown in the street, then fled on scooters.",
+  "So the four suspects are in jail, but a year later the jewels are still missing. Where would you hide them?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "thieves robbed the Louvre in daylight, about 30 minutes after it opened, on 19 October 2025",
+   "says": "The daylight heist about 30 minutes after opening, with visitors already inside, was among the highest-profile museum thefts in living memory",
+   "url": "https://www.pbs.org/newshour/world/crown-jewels-stolen-from-louvre-in-4-minute-operation-by-thieves-in-broad-daylight",
+   "publisher": "PBS NewsHour / AP",
+   "year": 2025
+  },
+  {
+   "claim": "the heist lasted seven minutes",
+   "says": "The daring morning heist, which lasted just seven minutes, forced the museum to close for the day",
+   "url": "https://www.nbcnews.com/news/rcna238425",
+   "publisher": "NBC News",
+   "year": 2025
+  },
+  {
+   "claim": "they got in with a furniture lift",
+   "says": "relying on a lift used to hoist furniture into buildings",
+   "url": "https://www.aljazeera.com/news/2025/10/19/four-minute-heist-at-the-louvre-how-priceless-jewels-were-stolen-in-france",
+   "publisher": "Al Jazeera",
+   "year": 2025
+  },
+  {
+   "claim": "they were dressed as workmen",
+   "says": "Thieves disguised as workmen sliced their way into the museum with industrial disc-cutters",
+   "url": "https://tribune.com.pk/story/2635899/louvres-100m-crown-jewels-still-missing-one-year-after-daring-heist",
+   "publisher": "AFP / The Express Tribune",
+   "year": 2026
+  },
+  {
+   "claim": "the lift went up to a balcony window",
+   "says": "Footage showed the hoist braced to the Seine-facing facade and leading up to a balcony window",
+   "url": "https://www.aljazeera.com/news/2025/10/19/four-minute-heist-at-the-louvre-how-priceless-jewels-were-stolen-in-france",
+   "publisher": "Al Jazeera",
+   "year": 2025
+  },
+  {
+   "claim": "they cut the window with a disc cutter",
+   "says": "cut panes with a disc cutter and went straight for the glass display cases",
+   "url": "https://www.pbs.org/newshour/world/crown-jewels-stolen-from-louvre-in-4-minute-operation-by-thieves-in-broad-daylight",
+   "publisher": "PBS NewsHour / AP",
+   "year": 2025
+  },
+  {
+   "claim": "they smashed two display cases",
+   "says": "entered the Galerie d\u2019Apollon - home to France\u2019s Crown Jewels - and smashed open two display cases",
+   "url": "https://www.connexionfrance.com/a/749769",
+   "publisher": "The Connexion",
+   "year": 2025
+  },
+  {
+   "claim": "the crown jewels taken were worth about $100 million",
+   "says": "making off with eight irreplaceable items worth an estimated $100 million",
+   "url": "https://tribune.com.pk/story/2635899/louvres-100m-crown-jewels-still-missing-one-year-after-daring-heist",
+   "publisher": "AFP / The Express Tribune",
+   "year": 2026
+  },
+  {
+   "claim": "they dropped Empress Eugenie's crown outside as they fled",
+   "says": "The crown of Empress Eugenie was recovered outside the walls of the museum, the ministry said, where it was dropped by the thieves as they fled.",
+   "url": "https://www.aljazeera.com/news/2025/10/19/four-minute-heist-at-the-louvre-how-priceless-jewels-were-stolen-in-france",
+   "publisher": "Al Jazeera",
+   "year": 2025
+  },
+  {
+   "claim": "they fled on scooters",
+   "says": "According to police, the thieves fled on scooters after trying unsuccessfully to set fire to their vehicle.",
+   "url": "https://www.connexionfrance.com/a/749769",
+   "publisher": "The Connexion",
+   "year": 2025
+  },
+  {
+   "claim": "the four main suspects are in jail and the jewels have not been found a year later",
+   "says": "the four main suspects are in jail awaiting trial, but police appear to have run out of leads to locate the stolen crown jewels",
+   "url": "https://tribune.com.pk/story/2635899/louvres-100m-crown-jewels-still-missing-one-year-after-daring-heist",
+   "publisher": "AFP / The Express Tribune",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "palace_lift",
+  "balcony_window",
+  "jewel_gallery",
+  "river_quay",
+  "evidence_room"
+ ],
+ "sets_why": "the heist in the order it happened: the truck and its lift under the palace window, the balcony where the glass is cut, the gilded gallery with the jewel cases, the street by the river where the crown is dropped, and the police evidence room where the jewel box is still empty",
+ "world": {
+  "logline": "A crew in work vests parks a furniture lift under a palace window, cuts in, smashes the jewel cases, drops a crown running away, gets caught, and the jewels never turn up.",
+  "hero": "Data re-enacting the heist with his own hands, then looking for the jewels",
+  "place": "the Louvre's river side in Paris on an October morning, and a police evidence room a year later"
+ },
+ "draft_windows": [
+  [
+   0,
+   7.41
+  ],
+  [
+   7.41,
+   15.18
+  ],
+  [
+   15.18,
+   21.5
+  ],
+  [
+   21.5,
+   28.18
+  ],
+  [
+   28.18,
+   36.32
+  ]
+ ]
+}

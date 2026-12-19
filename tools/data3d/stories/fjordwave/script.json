@@ -1,0 +1,145 @@
+{
+  "slug": "fjordwave",
+  "pipeline": "daily",
+  "title": "How a Falling Mountain Made the Whole Earth Hum",
+  "hook_text": "THE WHOLE EARTH HUMMED",
+  "cold_open_shot": 4,
+  "voice": "am_fenrir",
+  "note": "Daily-pipeline 3D short, 2026-12-10 (the 23:17 Central run of 12-09). The stranger's 2026-12-09 ranking ordered turbulence_sq321, phoenix_pavement, greenland_tsunami; the first two are made. Facts from the USGS record of Svennevig et al. (Science, 2024).",
+  "pick": {
+    "date": "2026-12-09",
+    "id": "greenland_tsunami",
+    "why": "the stranger: truly never-heard-of-it strange, with five different pictures",
+    "why_not_first": "turbulence_sq321 and phoenix_pavement, first and second in the order, were made by the two earlier runs on 2026-12-09"
+  },
+  "lines": [
+    "A falling mountain in Greenland made the whole planet hum for nine days.",
+    "In September 2023, earthquake scientists everywhere picked up the same strange beat, every minute and a half, and nobody knew why.",
+    "It was coming from Dickson Fjord, where a glacier had melted thin and the cliff above it crashed into the water.",
+    "That threw a wave up the far cliff taller than a skyscraper, and the narrow fjord trapped it.",
+    "The water sloshed end to end like bathwater, and every slosh was one beat. Which mountain falls next?"
+  ],
+  "links": [
+    "so",
+    "but",
+    "so",
+    "so"
+  ],
+  "context": {
+    "who": "earthquake scientists everywhere",
+    "what": "A falling mountain in Greenland made the whole planet hum",
+    "when": "In September 2023",
+    "where": "Greenland",
+    "why": "a glacier had melted thin and the cliff above it crashed into the water"
+  },
+  "data": {
+    "finding": "a 25 million cubic metre rock-ice avalanche, set off by a thinning glacier, fell into Dickson Fjord in September 2023, raised a 200 m tsunami, and the seiche it left made a 92-second seismic signal felt around the globe for 9 days (USGS / Science 2024)",
+    "source": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days"
+  },
+  "sources": [
+    {
+      "claim": "a falling mountain made the whole Earth hum for nine days",
+      "says": "In September 2023, we detected the start of a 9-day-long, global 10.88-millihertz (92-second) monochromatic very-long-period (VLP) seismic signal, originating from East Greenland.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "(the hum came from a rock avalanche, a falling mountainside)",
+      "says": "a glacial thinning–induced rock-ice avalanche of 25 × 10^6 cubic meters plunging into Dickson Fjord, triggering a 200-meter-high tsunami.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "in September 2023, sensors around the world caught the same hum from East Greenland",
+      "says": "In September 2023, we detected the start of a 9-day-long, global 10.88-millihertz (92-second) monochromatic very-long-period (VLP) seismic signal, originating from East Greenland.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "a glacier had thinned and the cliff above it crashed into Dickson Fjord",
+      "says": "a glacial thinning–induced rock-ice avalanche of 25 × 10^6 cubic meters plunging into Dickson Fjord, triggering a 200-meter-high tsunami.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "a wave taller than a skyscraper (200 m)",
+      "says": "a glacial thinning–induced rock-ice avalanche of 25 × 10^6 cubic meters plunging into Dickson Fjord, triggering a 200-meter-high tsunami.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "the water sloshed end to end (a seiche)",
+      "says": "Simulations show that the tsunami stabilized into a 7-meter-high long-duration seiche with a frequency (11.45 millihertz) and slow amplitude decay that were nearly identical to the seismic signal.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "that slosh rocked the planet for days",
+      "says": "demonstrating how a seiche directly caused the 9-day-long seismic signal.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    },
+    {
+      "claim": "glaciers are thinning; more such collapses",
+      "says": "Our findings highlight how climate change is causing cascading, hazardous feedbacks between the cryosphere, hydrosphere, and lithosphere.",
+      "url": "https://www.usgs.gov/publications/a-rockslide-generated-tsunami-a-greenland-fjord-rang-earth-9-days",
+      "publisher": "USGS (Svennevig et al., Science 2024)",
+      "year": 2024
+    }
+  ],
+  "sets": [
+    "dickson_fjord_cliff_fall",
+    "seismograph_vault_night",
+    "glacier_toe_ice_cave",
+    "fjord_far_shore_wave",
+    "bathroom_tub_globe_shelf"
+  ],
+  "sets_why": "a grey Arctic fjord under a falling cliff, a dark seismograph vault lit by a desk lamp, a blue ice cave at a glacier's foot, the far shore of the fjord with a tower for scale as the wave climbs, and a warm tiled bathroom: five different floors, skies and lights",
+  "world": {
+    "logline": "In a grey Arctic fjord the mountainside comes down and the splash throws Data off his rowing boat's seat; in a seismograph vault the pens all scrawl the same wave and he tears off the strip; at the glacier's foot he pulls out the thin ice prop and the cliff above slides; on the far shore a wave taller than a tower climbs past him; in a bathroom he shoves the bathwater and it sloshes end to end while a globe on the shelf rocks.",
+    "hero": "Data as a seismic detective: rocked by the fall, catches the signal, finds the cause, shows the wave and how it sloshed.",
+    "goal": "show how a falling mountain made the Earth hum for nine days",
+    "place": "Dickson Fjord, a deep narrow inlet on the east coast of Greenland",
+    "time": "September 2023",
+    "weather": "grey Arctic overcast",
+    "path": [
+      "dickson_fjord_cliff_fall",
+      "seismograph_vault_night",
+      "glacier_toe_ice_cave",
+      "fjord_far_shore_wave",
+      "bathroom_tub_globe_shelf"
+    ],
+    "continuity": {
+      "the fjord water": "the same dark green fjord water in the fjord shots"
+    }
+  },
+  "draft_windows": [
+    [
+      0,
+      4.5
+    ],
+    [
+      4.5,
+      11.0
+    ],
+    [
+      11.0,
+      18.5
+    ],
+    [
+      18.5,
+      25.0
+    ],
+    [
+      25.0,
+      30.5
+    ]
+  ]
+}

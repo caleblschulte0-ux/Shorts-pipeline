@@ -1,0 +1,294 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands on a lawn in front of grey clapboard houses holding a tray with a green cylinder on it, while a huge tan cloud rises behind the roofs and turns the whole sky brown; by the end the green cylinder has turned brown.",
+   "props": [
+    {
+     "name": "dried-up lake",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    },
+    {
+     "name": "wind-blown poison dust",
+     "visible": true,
+     "reads_as": "tan cotton-wool cloud / brown sky",
+     "size_reads": null
+    },
+    {
+     "name": "Salt Lake City",
+     "visible": true,
+     "reads_as": "a row of small grey wooden houses",
+     "size_reads": null
+    },
+    {
+     "name": "green cylinder on tray (what it stands for is unclear)",
+     "visible": true,
+     "reads_as": "green jar lid or puck on a baking tray, then a brown cake",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands holding a tray at chest height and frowns while the sky goes brown",
+   "problems": [
+    "The dried-up lake the dust comes from is never shown, so nothing tells you where the dust comes from or that it is poison.",
+    "The dust cloud reads as a soft tan cotton blob or a big tree, not a dust storm, and in stills 3 and 4 it becomes a flat brown sky with no movement in it.",
+    "The dust cloud sits in the 14\u201328% band in stills 1\u20132, where the hook text will cover it.",
+    "Nothing shows the wind blowing dust across the frame or settling on the houses. The houses stay clean.",
+    "The green puck on a tray means nothing to a stranger. It turning brown is a puzzle, not a hook.",
+    "A row of four houses doesn't read as a city.",
+    "A grey tray with a cylinder held at the chest is a lot like a waiter serving food.",
+    "Mostly calm suburban scenery: this wouldn't stop a scrolling thumb in one second.",
+    "dried-up lake: not visible"
+   ],
+   "fix": "Use a low camera on a cracked white lakebed in the foreground. A wall of brown dust rolls toward a city skyline filling the lower-middle frame, with visible streaks blowing left to right. Data, on the right at 40% frame height, turns and holds up a clear jar labelled 'DUST' in big black letters as it fills brown. Keep the skyline and dust below 30% down the frame so they stay clear of the hook text, and show the dust layering onto rooftops by still 4.",
+   "line": "The wind is blowing a dried-up lake's poison onto Salt Lake City."
+  },
+  {
+   "shot": 2,
+   "sees": "A small Data stands beside a long dock and a striped measuring pole while the blue water drains away, leaving a white sandy flat, the dock high and dry, and a sailboat tilted on the sand.",
+   "props": [
+    {
+     "name": "lake",
+     "visible": true,
+     "reads_as": "blue water, then white sand",
+     "size_reads": false
+    },
+    {
+     "name": "twenty-foot drop",
+     "visible": true,
+     "reads_as": "brown pole with red and white stripes",
+     "size_reads": false
+    },
+    {
+     "name": "boats on dry ground",
+     "visible": true,
+     "reads_as": "white sailboat tipped on sand",
+     "size_reads": null
+    },
+    {
+     "name": "since the 1980s",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands at the foot of the dock and gestures weakly",
+   "problems": [
+    "The water is already almost gone by still 2, so the drop happens off-camera between two stills instead of being seen happening.",
+    "The pole has stripes but no numbers or '20 FT' label, so the size of the drop can't be read. Without the old waterline marked, nothing shows how much it dropped.",
+    "'Since the 1980s' (then versus now) has no picture: no date, no before/after side by side.",
+    "Data is tiny (about 12% of frame height) and only stands beside the event. He doesn't measure or touch anything.",
+    "The sailboat is cut by the right frame edge, and the white sand fills the lower half as empty ground.",
+    "lake: its size does not read",
+    "twenty-foot drop: its size does not read",
+    "since the 1980s: not visible"
+   ],
+   "fix": "Put Data at the base of a tall gauge pole with bold '1985' and 'TODAY' tags and a 0\u201325 ft scale in big black numbers on white. Across the four stills the waterline slides down the pole as Data pulls a bright tape measure from the old line to the new one, reading '20 FT'. The whole sailboat sits mid-frame and sinks onto the mud as the water leaves, with Data at 30%+ frame height.",
+   "line": "Since the 1980s, Utah scientists have watched this lake drop over twenty feet, leaving boats on dry ground."
+  },
+  {
+   "shot": 3,
+   "sees": "A big close-up Data leans on a sledgehammer standing on grey tiles laid on white ground; the tiles shatter apart to reveal black soil underneath, and he looks dismayed.",
+   "props": [
+    {
+     "name": "thin salt crust",
+     "visible": true,
+     "reads_as": "grey stone paving slabs / floor tiles",
+     "size_reads": null
+    },
+    {
+     "name": "arsenic mud",
+     "visible": true,
+     "reads_as": "black soil",
+     "size_reads": null
+    },
+    {
+     "name": "crust crumbling",
+     "visible": true,
+     "reads_as": "tiles sliding apart",
+     "size_reads": null
+    },
+    {
+     "name": "storm winds",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    },
+    {
+     "name": "the city",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    }
+   ],
+   "he_does": "leans on a sledgehammer whose head rests on the tiles while they break apart",
+   "problems": [
+    "No still shows the hammer swinging or striking. It just rests on the slab while the tiles fly apart, so there's no contact.",
+    "The crust reads as thick paving stones, not a thin crunchy salt layer, so it isn't made of what the line says.",
+    "The mud reads as plain dark soil. Nothing marks it as poison: no ARSENIC label, no warning colour or symbol.",
+    "Storm winds lifting the mud and carrying it to the city never appear. Half the line is missing.",
+    "Data's huge head takes up the left half and covers the event. The scattered white chips are tiny and unreadable.",
+    "storm winds: not visible",
+    "the city: not visible"
+   ],
+   "fix": "Pull the camera back so Data is about 40% of frame height on the left. In still 1 he raises the hammer; in still 2 it hits a thin, glittery, sugar-like salt crust with visible crack lines; in still 3 the crust crumbles over grey-green mud marked with a skull 'ARSENIC' sign; in still 4 a gust rips a brown plume off the mud and streaks it right toward a small skyline on the horizon.",
+   "line": "Under a thin salt crust lies arsenic mud, and when the crust crumbles, storm winds carry it to the city."
+  },
+  {
+   "shot": 4,
+   "sees": "Data holds a green garden hose coming from a grey post on a lawn, and sprinklers come on and spray across the grass behind him.",
+   "props": [
+    {
+     "name": "rivers",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    },
+    {
+     "name": "pump",
+     "visible": true,
+     "reads_as": "grey metal post / pipe",
+     "size_reads": null
+    },
+    {
+     "name": "farms",
+     "visible": false,
+     "reads_as": "flat green field in the distance",
+     "size_reads": null
+    },
+    {
+     "name": "green lawns",
+     "visible": true,
+     "reads_as": "lawn with sprinklers",
+     "size_reads": null
+    },
+    {
+     "name": "the lake that should be filled",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds the hose loosely while the sprinklers run by themselves",
+   "problems": [
+    "No river is shown, so 'rivers get pumped away' has nothing to happen to.",
+    "The lake isn't in any still, so the river-to-farm versus river-to-lake comparison is never seen together.",
+    "The pump reads as a plain grey post. No pumping or diverting water is seen.",
+    "The faint sprinkler spray is thin white lines that barely show against the grass.",
+    "Farms read as a flat green rectangle, not crops.",
+    "Data holds a hose that does nothing. The sprinklers run without him.",
+    "'This isn't drought' is never shown (for example, rain or snow arriving normally).",
+    "rivers: not visible",
+    "farms: not visible",
+    "the lake that should be filled: not visible"
+   ],
+   "fix": "Use a high wide shot. A blue river runs from snowy mountains at the top toward a shrunken white lake at the bottom, labelled 'LAKE'. Midway, big pipes split the river: thick blue streams flow sideways into a crop field and a bright suburban lawn while the river below thins to a trickle across the four stills. Data stands at the split pointing at the trickle with a dismayed face.",
+   "line": "But this isn't drought: the rivers that should fill the lake get pumped onto farms and green lawns before they arrive."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands by a grey box with a red knob in front of a concrete wall with a metal gate; the gate lifts and blue water floods across the white salty ground at his feet.",
+   "props": [
+    {
+     "name": "river reaching the lake",
+     "visible": true,
+     "reads_as": "flat blue floor flooding out from under a raised gate",
+     "size_reads": null
+    },
+    {
+     "name": "lever/control",
+     "visible": true,
+     "reads_as": "grey post with a red knob",
+     "size_reads": null
+    },
+    {
+     "name": "crust stays wet",
+     "visible": true,
+     "reads_as": "white ground replaced by a flat blue sheet",
+     "size_reads": null
+    },
+    {
+     "name": "poison stays down",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    },
+    {
+     "name": "your lawn",
+     "visible": false,
+     "reads_as": "not present",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands with a hand on the grey post while the gate rises",
+   "problems": [
+    "The water appears in one jump between stills 2 and 3 and reads as a flat blue floor that suddenly exists, not water flowing in.",
+    "Data's hand on the lever never visibly pulls it, so the cause of the gate opening isn't seen.",
+    "The lawn the question asks you to give up is never shown, so the trade-off ending has no picture.",
+    "'The poison stays down' isn't shown: no dust staying put, no clear sky over the city.",
+    "Data is small (about 15% of frame height), and the wall and empty white ground make most of the frame dull concrete and flats.",
+    "The gate reads as a grey screen or billboard, not a dam gate.",
+    "poison stays down: not visible",
+    "your lawn: not visible"
+   ],
+   "fix": "Use a split frame. On the left, a lawn with a sprinkler shuts off and goes brown as Data yanks a big red lever. On the right, the same water gushes down a channel onto the cracked white lakebed, the crust darkens to wet, and the brown dust plume above sinks and clears to blue sky over a small skyline. Make Data 35% of frame height in the middle, looking to camera with a shrug on the question.",
+   "line": "Let more of the river reach the lake and the crust stays wet and the poison stays down. Would you give up your lawn for that?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 4,
+ "repeats": [
+  {
+   "what": "Small Data standing at the lower left beside the event while the landscape changes on its own (water drains, sprinklers start, water floods)",
+   "shots": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Same white salt flat with brown hills behind used as the setting",
+   "shots": [
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Water level changing by itself across the frame (lake drains, then lake floods)",
+   "shots": [
+    2,
+    5
+   ]
+  },
+  {
+   "what": "Shots 2 and 5 are hard to tell apart at a glance: tiny Data on the left, white salt ground, a structure behind, brown hills",
+   "shots": [
+    2,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 2,
+   "why": "Water quietly vanishes off-camera, and a tiny Data just stands there. No visible scale or drama."
+  },
+  {
+   "shot": 4,
+   "why": "A man holding a garden hose on a lawn while faint sprinklers come on is everyday and not alarming. The stolen river is never seen."
+  },
+  {
+   "shot": 5,
+   "why": "A grey gate lifts and a flat blue floor appears. No cause, no payoff and no lawn trade-off are seen."
+  }
+ ],
+ "repeat_fix": "Shot 2: Data stretches a tape measure down a gauge from the '1985' line to today's line ('20 FT') while a boat thumps onto the mud, so Data is the measurer and not a bystander. Shot 4: switch to a high overhead map-like view of the river being split by pipes into a farm and a lawn, so there's no white salt flat and Data is pointing at the split. Shot 5: a split-screen lawn-versus-lake trade, where Data yanks the lever, the lawn browns and the lakebed darkens wet as the dust over the city clears, so the change has a visible cause and a payoff.",
+ "one_line": "The story's key things never appear on screen: the lakebed's poison, the city under dust, the river being diverted, the lawn trade-off. The hook is a calm suburb with a cotton-wool cloud, the hammer never strikes, and in three shots a tiny Data stands by while the scenery changes on its own.",
+ "shots_hash": "474ddc390fd75540",
+ "round": 3,
+ "rev": "3",
+ "sha": "7c32068bcb3c9d66b53865b6fd1d4c511622f116"
+}

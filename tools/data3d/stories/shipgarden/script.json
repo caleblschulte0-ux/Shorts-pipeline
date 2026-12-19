@@ -1,0 +1,114 @@
+{
+ "slug": "shipgarden",
+ "pipeline": "daily",
+ "title": "A Cargo Ship Crashed Into His Garden and He Slept Through It",
+ "hook_text": "A ship crashed into his garden",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-02 (second of the three-a-day schedule's first night). The NCL Salten grounding at Byneset on the Trondheim Fjord, Norway (22 May 2025; refloated 27 May). Topic from the stranger's pick (daily/picks/2026-12-03.pick.json). Built places only. Data plays the homeowner, the officer on watch and the salvage crew.",
+ "pick": {
+  "date": "2026-12-03",
+  "id": "ship_in_the_garden",
+  "why": "The picture is absurd enough to stop anyone, and the guy sleeping through it while the officer falls asleep at the wheel gives it a human angle.",
+  "why_not_first": "skydiver_on_the_tail and gold_bar_courier were made today; power_bank_burned_a_plane is a second plane-cabin story on the day of the skydiver's plane, so the next one in order with different pictures was taken"
+ },
+ "lines": [
+  "A cargo ship as long as a city block ran aground in a man's garden, and he slept right through it.",
+  "But nobody was steering: the officer on watch fell asleep alone on the bridge, and none of the collision alarms worked.",
+  "So the ship sailed straight out of the fjord and up onto the lawn, just a stone's throw from the house.",
+  "But the man inside kept on sleeping, and only found out when a panicked neighbour rang his doorbell.",
+  "So salvage crews dragged the ship back into the water, and the officer was charged. Could you sleep through that?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "the 443-foot (135-metre) cargo ship NCL Salten ran aground beside a house and the homeowner slept through it",
+   "says": "443-foot ship finally pulled free after nearly hitting Norway home as owner slept",
+   "url": "https://www.cbsnews.com/news/cargo-ship-nearly-hit-home-norway-pulled-free",
+   "publisher": "CBS News / AFP",
+   "year": 2025
+  },
+  {
+   "claim": "the officer on watch said he fell asleep while on duty alone",
+   "says": "During questioning, he stated that he fell asleep while on duty alone, which led to the vessel running aground.",
+   "url": "https://www.cbc.ca/news/world/norway-house-cargo-ship-runs-aground-1.7542721",
+   "publisher": "CBC News",
+   "year": 2025
+  },
+  {
+   "claim": "none of the collision alarms worked",
+   "says": "The Ukrainian seaman has said none of the cargo ship's collision alarms had worked",
+   "url": "https://www.cbsnews.com/news/cargo-ship-nearly-hit-home-norway-pulled-free",
+   "publisher": "CBS News / AFP",
+   "year": 2025
+  },
+  {
+   "claim": "the ship sailed up onto the shore a stone's throw from a wooden house",
+   "says": "The 443-foot NCL Salten sailed up onto shore just a stone's throw from a wooden house around dawn on Thursday.",
+   "url": "https://www.cbsnews.com/news/cargo-ship-nearly-hit-home-norway-pulled-free",
+   "publisher": "CBS News / AFP",
+   "year": 2025
+  },
+  {
+   "claim": "he slept through it and a neighbour rang his doorbell",
+   "says": "Helberg told Norwegian broadcaster NRK that he'd slept through the whole thing — and a neighbour rang his doorbell to try to get his attention.",
+   "url": "https://www.cbc.ca/news/world/norway-house-cargo-ship-runs-aground-1.7542721",
+   "publisher": "CBC News",
+   "year": 2025
+  },
+  {
+   "claim": "salvagers pulled the ship back into the water",
+   "says": "Salvagers on Tuesday pulled a massive cargo ship, which made world headlines for running aground just meters away from a house in Norway, back into the water",
+   "url": "https://www.cbsnews.com/news/cargo-ship-nearly-hit-home-norway-pulled-free",
+   "publisher": "CBS News / AFP",
+   "year": 2025
+  },
+  {
+   "claim": "the officer was charged with negligent navigation",
+   "says": "police said one person has subsequently been charged with negligent navigation",
+   "url": "https://www.cbc.ca/news/world/norway-house-cargo-ship-runs-aground-1.7542721",
+   "publisher": "CBC News",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "morning_lawn_bow",
+  "night_bridge",
+  "dawn_fjord_shore",
+  "bedroom_red_window",
+  "tug_deck_fjord"
+ ],
+ "sets_why": "the grounding in the order it happened, each a different place: the lawn where the bow stands in the morning, the dark bridge where the officer nods off, the fjord shore the bow ploughs onto, the bedroom whose window is filled with red steel, and the tug's deck on the water as it is dragged off",
+ "world": {
+  "logline": "An officer falls asleep on watch, his ship sails into a garden, the man in the house sleeps through it, and tugs drag it off.",
+  "hero": "Data as the homeowner, the officer and the tug's crew",
+  "place": "a wooden house on the Trondheim Fjord in Norway"
+ },
+ "draft_windows": [
+  [
+   0,
+   6.8
+  ],
+  [
+   6.8,
+   14.4
+  ],
+  [
+   14.4,
+   21.0
+  ],
+  [
+   21.0,
+   27.0
+  ],
+  [
+   27.0,
+   34.4
+  ]
+ ]
+}

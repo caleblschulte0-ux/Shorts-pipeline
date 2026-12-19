@@ -1,0 +1,92 @@
+{
+ "slug": "hailstone",
+ "pipeline": "daily",
+ "title": "The Biggest Hailstone in Texas History Got Thrown Away",
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-11-29. Giant hail was approved as a topic by caaleb 2026-11-23. Vigo Park, Texas, 2 June 2024; record confirmed 30 April 2026. Built places only (operator 2026-11-28); Data carries the stone himself (s.handle).",
+ "lines": [
+  "The biggest hailstone in Texas history was the size of a pineapple, and the man who found it threw it away.",
+  "A storm chaser found it in a ditch with hail still falling, and at first he thought it was a jug of milk.",
+  "He had no ruler, so he set an empty energy drink can beside it and took a picture.",
+  "But it was melting fast and he had no cooler, so he tossed it back and drove on.",
+  "Two years later, experts measured that photo and made it the state record, seven inches wide. Would you have kept it?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "but"
+ ],
+ "sources": [
+  {
+   "claim": "a storm chaser found it lying in a roadside ditch near Vigo Park, Texas on 2 June 2024, about the size of a pineapple",
+   "says": "discovered lying in a roadside ditch by Val Castor ... It was about the size and shape of a good size pineapple.",
+   "url": "https://www.ncei.noaa.gov/node/8886",
+   "publisher": "NOAA NCEI",
+   "year": 2026
+  },
+  {
+   "claim": "large hail was still falling; he first thought it was a gallon of milk",
+   "says": "I started to notice large hail on the ground the size of softballs and some still falling sporadically. / The stone was found lying in a roadside ditch by storm tracker Val Castor, who initially thought it was a discarded gallon of milk.",
+   "url": "https://www.foxweather.com/extreme-weather/experts-confirm-record-breaking-texas-hailstone-biggest-history",
+   "publisher": "FOX Weather / NOAA NCEI",
+   "year": 2026
+  },
+  {
+   "claim": "he had nothing to measure it with but an empty energy drink can, and photographed it beside the can",
+   "says": "about the only thing I had to compare it to was an empty monster energy drink can.",
+   "url": "https://www.ncei.noaa.gov/node/8886",
+   "publisher": "NOAA NCEI",
+   "year": 2026
+  },
+  {
+   "claim": "it was melting, he had no ice chest, and he threw it back",
+   "says": "He had no way of accurately measuring it and no means of preserving the quickly melting stone. / I didn't have an ice chest or any way to keep it so sadly, I had to throw it back.",
+   "url": "https://www.ncei.noaa.gov/node/8886",
+   "publisher": "NOAA NCEI",
+   "year": 2026
+  },
+  {
+   "claim": "in 2026 the State Climate Extremes Committee accepted it from the photographs as the Texas record, 7.1 inches",
+   "says": "the State Climate Extremes Committee (SCEC) voted unanimously that the Vigo Park hailstone be accepted as the new largest diameter hailstone in the state of Texas, with a value of 7.1\".",
+   "url": "https://www.ncei.noaa.gov/node/8886",
+   "publisher": "NOAA NCEI",
+   "year": 2026
+  }
+ ],
+ "sets": [
+  "storm_road",
+  "hail_ditch",
+  "gravel_shoulder",
+  "clearing_field",
+  "records_office"
+ ],
+ "sets_why": "one storm chaser's afternoon and what came of it: the road under the storm, the ditch where it lay, the shoulder where he photographed it, the field he threw it into as the sky cleared, and the office where the photo became a record",
+ "world": {
+  "logline": "A storm chaser finds the biggest hailstone Texas has ever seen, cannot keep it, throws it away, and two years later his one photo makes it the record.",
+  "hero": "Data as the storm chaser, in his own white coat",
+  "place": "a farm road on the Texas plains under a hail storm, and a records office two years on"
+ },
+ "draft_windows": [
+  [
+   0.0,
+   8.136
+  ],
+  [
+   8.136,
+   17.0
+  ],
+  [
+   17.0,
+   24.045
+  ],
+  [
+   24.045,
+   31.09
+  ],
+  [
+   31.09,
+   39.226
+  ]
+ ]
+}

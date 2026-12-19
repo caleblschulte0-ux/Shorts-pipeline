@@ -1,0 +1,147 @@
+{
+ "slug": "saltdust",
+ "pipeline": "daily",
+ "title": "Why Utah's Great Salt Lake Is Turning Into Poison Dust",
+ "hook_text": "THIS LAKE IS TURNING TO POISON",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-16 (21:17Z run). The stranger's pick from the fourth 2026-12-16 batch. Facts: University of Utah (Kevin Perry, PBSUtah segment Jan 2025, page Sept 2025): overuse exposed 800 square miles of lakebed; every arsenic measurement above what the EPA deems healthy, more than a factor of ten; 'not being caused by drought'; 'we use 30% more water than what is sustainable'. Think Global Health (2024): 2.5 million Wasatch Front residents exposed; crust of evaporite minerals and clay; dust storms with cold fronts. Gardner Institute: 2025 water year ended third-lowest on record. Checked 2026-12-16.",
+ "pick": {
+  "date": "2026-12-16",
+  "id": "salt_lake_poison_dust",
+  "why": "Poison blowing onto two million Americans is a real threat to people like the viewer, and the cause is clear and easy to repeat.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "a lake that dries up just leaves a harmless salt flat",
+  "surprise": "the dry bed hides arsenic mud under its crust, the wind carries it into a city, and people, not drought, are draining the lake",
+  "question": "why is the Great Salt Lake drying up at all?",
+  "payoff": "the lake is drying because people take its rivers for farms and lawns, not drought, so sending water back keeps the poison down",
+  "payoff_line": 4,
+  "hooks": [
+   "Utah's Great Salt Lake is drying up, and the wind is blowing its poisoned bed straight into Salt Lake City.",
+   "A city of millions is breathing a lake that isn't there anymore.",
+   "The Great Salt Lake didn't just shrink. It turned into arsenic dust.",
+   "Salt Lake City watched its lake turn into a dust storm.",
+   "People think a dried-up lake is just salt. This one is poison."
+  ],
+  "hook_pick": "the first: it names the lake, the city and the threat in one line, and leaves why it is drying for line 4"
+ },
+ "learns": [
+  "the Great Salt Lake is drying and its dust blows onto Salt Lake City",
+  "the lake has dropped over twenty feet and left miles of bare white bed behind",
+  "a salt crust holds down arsenic mud until it dries and crumbles, then storm wind carries it over the city",
+  "the lake is drying because its rivers are taken for farms and lawns, not because of drought",
+  "more river water reaching the lake keeps the crust wet and the poison down"
+ ],
+ "lines": [
+  "The wind is blowing a dried-up lake's poison onto Salt Lake City.",
+  "Since the 1980s, Utah scientists have watched this lake drop over twenty feet, leaving boats on dry ground.",
+  "Under a thin salt crust lies arsenic mud, and when the crust crumbles, storm winds carry it to the city.",
+  "But this isn't drought: the rivers that should fill the lake get pumped onto farms and green lawns before they arrive.",
+  "Let more of the river reach the lake and the crust stays wet and the poison stays down. Would you give up your lawn for that?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "but"
+ ],
+ "context": {
+  "who": "Utah scientists",
+  "what": "a dried-up lake",
+  "when": "since the 1980s",
+  "where": "Salt Lake City",
+  "why": "the rivers that should fill the lake get pumped onto farms and green lawns before they arrive"
+ },
+ "data": {
+  "finding": "Every arsenic measurement over 800 square miles of exposed Great Salt Lake bed was higher than the EPA deems healthy, by more than a factor of ten; the lake is shrinking from water overuse, not drought (University of Utah, 2025).",
+  "source": "https://science.utah.edu/faculty/faculty-research/gsl-dust/"
+ },
+ "sources": [
+  {
+   "url": "https://science.utah.edu/faculty/faculty-research/gsl-dust/",
+   "says": "That overuse, he said, has exposed 800 square miles of lakebed. Every single measurement that I took over the 800 square miles of lakebed had higher arsenic concentrations in it than the EPA would deem healthy. More than a factor of ten. It's not being caused by drought. It's not being caused by climate change. We use 30% more water than what is sustainable for the lake. When the wind gets strong and the playa is dry, it can create dust storms that go into the surrounding communities."
+  },
+  {
+   "url": "https://thinkglobalhealth.org/article/shrinking-shores-rising-risks-great-salt-lake",
+   "says": "Water levels in the Great Salt Lake have dropped nearly seven meters since the mid-1980s. Although much of this playa (dry lake bed) is protected by a surface crust composed of evaporite minerals and clay, dust is routinely emitted from the exposed sediments when the surface is dry and the winds are strong. Dust storms are most likely to occur during spring and fall when strong cold fronts pass through the area. Those wind patterns ensure that all 2.5 million residents along the Wasatch Front can be exposed to GSL dust. The decline of GSL is largely attributable to human water diversions and can be mitigated by concerted human effort."
+  },
+  {
+   "url": "https://www.usu.edu/ilwa/reports/2022/great-salt-lake/5d-toxic-dust",
+   "says": "Under increasingly dry conditions, with more of the protective salt crust weathering away, some locations on the playa have been transformed into major dust hotspots. Dust samples contain relatively high concentrations of arsenic, cadmium, lead, copper, and mercury."
+  },
+  {
+   "url": "https://gardner.utah.edu/news/great-salt-lake-ends-2025-water-year-at-third-lowest-level-on-record-as-recovery-work-continue/",
+   "says": "The lake's South Arm finished the 2025 water year at 4,191.1 feet, the third-lowest elevation recorded since 1903."
+  },
+  {
+   "url": "https://thinkglobalhealth.org/article/shrinking-shores-rising-risks-great-salt-lake",
+   "says": "Utah's rapid population growth has increased water diversions for human use. A rapidly growing population, climate change and drought conditions, unsustainable landscape practices, and outdated water management will continue to strain Utah's water resources."
+  }
+ ],
+ "sets": [
+  "city_park_jello_dust_wall",
+  "white_lakebed_far_shore_dig",
+  "dry_marina_crust_storm",
+  "farm_canal_lawn_sprinklers",
+  "river_headgate_back_to_lake"
+ ],
+ "sets_why": "a Salt Lake City park where a brown dust wall rolls in over a picnic of green Jell-O, the white bare lakebed where Data digs under the crust into dark arsenic mud and a meter swings past the safe line, the old marina where a sailboat sits on dry cracked bed as a storm peels the crust up and blows it toward the city, a farm canal where the river is pumped onto green lawns and sprinklers, and a river headgate where he cranks the gate open and the water runs back onto the lakebed and darkens the crust",
+ "world": {
+  "logline": "Data is a Utah ranger on the Great Salt Lake: his picnic Jell-O turns brown in a dust storm, he digs arsenic mud out from under the lakebed's crust, he watches a storm peel the crust off a waterless marina, he finds the river sprayed onto lawns, and he cranks a gate to send it back to the lake",
+  "place": "Salt Lake City, Utah, and the dry shores of the Great Salt Lake below the Wasatch mountains",
+  "hero": "Data as a Utah ranger: he tests the lake's air and water",
+  "goal": "show why the Great Salt Lake is turning into poison dust",
+  "time": "now, an autumn of cold fronts",
+  "weather": "dry, hazy autumn light with brown dust on the wind",
+  "path": [
+   "city_park_jello_dust_wall",
+   "white_lakebed_far_shore_dig",
+   "dry_marina_crust_storm",
+   "farm_canal_lawn_sprinklers",
+   "river_headgate_back_to_lake"
+  ],
+  "continuity": {
+   "the brown dust": "the same brown lakebed dust rolling in shots 1 and 3",
+   "the white crust": "the same white salt crust on the bed in shots 2, 3 and 5",
+   "the river": "the same river water in shots 4 and 5"
+  }
+ },
+ "score": [
+  "danger",
+  "curiosity",
+  "dread",
+  "unease",
+  "wonder"
+ ],
+ "draft_windows": [
+  [
+   0,
+   5.6
+  ],
+  [
+   5.6,
+   12.4
+  ],
+  [
+   12.4,
+   19.0
+  ],
+  [
+   19.0,
+   26.0
+  ],
+  [
+   26.0,
+   34.0
+  ]
+ ],
+ "storyboard": [
+  "In a Salt Lake City park he carries a green Jell-O tray as a wall of brown dust rolls in and turns it brown.",
+  "Out on the dry white crust of the old lakebed he waters the bare bed where boats once floated, beside a stranded sailboat.",
+  "At a dry marina he cracks the white crust with a rock hammer and the storm blows the brown dust off it.",
+  "At a farm canal he finds the river sprayed onto green lawns by sprinklers while the lake channel runs dry.",
+  "At a river headgate he cranks the wheel and the river runs back onto the white crust, wetting it down."
+ ]
+}

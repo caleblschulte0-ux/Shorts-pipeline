@@ -1,0 +1,159 @@
+{
+ "slug": "bluepigs",
+ "pipeline": "daily",
+ "title": "Why California's Wild Pigs Are Turning Blue Inside",
+ "hook_text": "THESE PIGS ARE NEON BLUE INSIDE",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-17 (21:17Z run). The stranger's first pick of the second 2026-12-17 batch. Facts: California Department of Fish and Wildlife release, 30 July 2025 (a wildlife trapper reported blue muscle and fat in wild pigs in March in the Monterey County area; the lab found the anticoagulant rodenticide diphacinone in the stomach and liver; baits are dyed to mark them as poison; a 2018 study found residue in 10 of 120 wild pigs and 10 of 12 bears; do not eat an animal with blue fat or muscle; deer, bear and geese may be contaminated); Popular Science, 11 Aug 2025 (trapper Dan Burton, near Salinas; bait set out by farmers and agricultural companies for rats and squirrels; exposed over an extended period; cooking does not remove the poison; game may carry it without turning blue). Checked 2026-12-17. The batch first said 8 in 10 pigs; the release says 8 in 100 pigs and 10 of 12 bears, and the script uses the bear figure. Most like brainplastic and tickmeat (poison in what you eat), never posted; nearest posted is the banana clone short (STALLED, 1,031). Process change after hotlake 70 and konyaholes 61 (Data a bystander): in every shot the event starts from Data's hands.",
+ "pick": {
+  "date": "2026-12-17",
+  "id": "blue_pigs",
+  "why": "Neon blue meat is a first frame you can't scroll past, and it ends somewhere personal: rat poison in game meat, with 8 in 10 pigs testing positive.",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "wild meat is the clean, natural kind",
+  "surprise": "wild pigs in California are bright blue inside, dyed by the rat poison they eat on farms",
+  "question": "what turns a wild pig's meat neon blue?",
+  "payoff": "farm rat bait is dyed blue as a warning; pigs eat it for weeks, and the dye and the poison stay in the meat and move on to whatever eats the pig",
+  "payoff_line": 4,
+  "hooks": [
+   "Wild pigs in California are turning neon blue on the inside.",
+   "A trapper cut open a wild pig and the meat was the color of a blueberry.",
+   "California is warning hunters: if the meat is blue, do not eat it.",
+   "Something on California's farms is dyeing wild pigs blue from the inside.",
+   "Hunters think wild meat is the clean kind. In California some of it is blue."
+  ],
+  "hook_pick": "the first: it names the animal, the place and the strange thing in eleven words and leaves the why for the middle"
+ },
+ "learns": [
+  "wild pigs in California are turning up bright blue inside",
+  "a trapper near Salinas found it in March 2025 when he cut into pigs he had caught",
+  "hunters eat wild pig, and a state lab found the cause in a blue pig's stomach",
+  "the blue is the warning dye in farm rat poison, and wild pigs eat the bait",
+  "one in a dozen wild pigs the state tested carried rat poison, blue or not"
+ ],
+ "lines": [
+  "Wild pigs in California are turning neon blue on the inside.",
+  "In March 2025 trapper Dan Burton cut into pigs he caught near Salinas, and the meat and fat were bright blue.",
+  "Hunters eat these pigs. So a state lab opened one up, and the answer was sitting in its stomach.",
+  "It was rat poison. Farms set out bait dyed bright blue as a warning, and wild pigs gobble it up.",
+  "The state found that poison in one of every dozen wild pigs it tested. If the meat looked normal, would you trust it?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "trapper Dan Burton",
+  "what": "Wild pigs in California are turning neon blue on the inside",
+  "when": "In March 2025",
+  "where": "near Salinas",
+  "why": "Farms set out bait dyed bright blue as a warning, and wild pigs gobble it up"
+ },
+ "data": {
+  "finding": "California's Department of Fish and Wildlife found the blue-dyed rat poison diphacinone in the stomach and liver of a blue-fleshed wild pig from the Monterey County area (2025); its 2018 study found rat poison in 10 of 120 wild pigs tested near farms and homes.",
+  "source": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife"
+ },
+ "sources": [
+  {
+   "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+   "says": "In March, a wildlife trapper reported multiple observations of blue muscle or fat found in wild pigs."
+  },
+  {
+   "url": "https://www.popsci.com/environment/blue-pigs-california/",
+   "says": "Burton saw his first blue pigs in March while butchering animals he captured near Salinas."
+  },
+  {
+   "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+   "says": "finding the anticoagulant rodenticide diphacinone in the stomach and liver contents of one of the wild pigs that was recovered with blue tissues."
+  },
+  {
+   "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+   "says": "Rodenticide baits often contain dye to identify them as a poison."
+  },
+  {
+   "url": "https://www.popsci.com/environment/blue-pigs-california/",
+   "says": "CDFW officials say the wild pigs likely came across the rodenticide in bait traps set out by farmers and agricultural companies."
+  },
+  {
+   "url": "https://www.popsci.com/environment/blue-pigs-california/",
+   "says": "frequently used by farmers to control rat, squirrel, and other small mammal populations"
+  },
+  {
+   "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+   "says": "not to consume any part of an animal with blue fat or muscle or other abnormalities."
+  },
+  {
+   "url": "https://wildlife.ca.gov/News/Archive/poison-detection-in-wild-pigs-brings-attention-to-pesticide-exposure-in-hunter-harvested-wildlife",
+   "says": "10 out of 120 (8.3%) of the wild pig and 10 out of 12 (83%) of the bear tissue samples collected."
+  }
+ ],
+ "sets": [
+  "oak_hills_corral_trap_dawn",
+  "ranch_butcher_shed_hanging_pig",
+  "wildlife_lab_steel_bench",
+  "lettuce_farm_edge_bait_station",
+  "backyard_grill_evening_bear"
+ ],
+ "sets_why": "golden oak hills near Salinas at dawn where Data sweeps a hand lamp along a wild pig and it shows neon blue inside, the ranch butcher shed where he draws a knife down the hanging pig and the meat behind the blade is blue, a wildlife lab where he tips the pig's stomach and blue pellets pour onto a steel tray, the edge of a farm field where he pours blue bait into a RAT POISON box and a wild pig knocks it over and eats it, and a backyard grill at dusk where he flips one pork chop out of a dozen and its cooked side is blue",
+ "world": {
+  "logline": "Data is a wildlife trapper near Salinas, California: he lights up a wild pig in the oak hills and it shows blue inside, cuts the hanging carcass open blue in the butcher shed, pours the blue pellets out of its stomach at the state lab, pours the same blue rat bait at a farm's edge where a pig eats it, and flips one blue chop in a dozen on a backyard grill",
+  "place": "the hills, farms and forests around Salinas in Monterey County, California",
+  "hero": "Data as a wildlife trapper: he catches the pigs and finds out what is in them",
+  "goal": "find out why the pigs are blue inside",
+  "time": "one day, from dawn to night",
+  "weather": "dry and clear, California late winter",
+  "path": [
+   "oak_hills_corral_trap_dawn",
+   "ranch_butcher_shed_hanging_pig",
+   "wildlife_lab_steel_bench",
+   "lettuce_farm_edge_bait_station",
+   "backyard_grill_evening_bear"
+  ],
+  "continuity": {
+   "the pigs": "the same dark bristly wild pig in shots 1 and 4, and its hanging carcass in shot 2",
+   "the blue": "the same neon blue in the ribs, the pellets in the lab tray, the bait pellets and the burger",
+   "the hills": "golden grass hills with oaks behind shots 1, 4 and 5"
+  }
+ },
+ "score": [
+  "curiosity",
+  "dread",
+  "curiosity",
+  "unease",
+  "unease"
+ ],
+ "draft_windows": [
+  [
+   0,
+   4.4
+  ],
+  [
+   4.4,
+   12.4
+  ],
+  [
+   12.4,
+   18.8
+  ],
+  [
+   18.8,
+   26.4
+  ],
+  [
+   26.4,
+   33.2
+  ]
+ ],
+ "storyboard": [
+  "At dawn in golden oak hills a wild pig trots up and stops; Data sweeps a hand lamp along its side and where the light passes the pig shows neon blue inside.",
+  "In a ranch butcher shed a split pig carcass hangs from a rail; Data draws a knife down it and behind the blade the meat and fat show neon blue from top to bottom.",
+  "In a wildlife lab Data lifts a pale pig stomach off a white tray on a steel table and tips it, and chunky bright blue pellets pour out and pile up on the tray.",
+  "At the edge of a crop field Data pours bright blue pellets from a bucket into a black bait box labelled RAT POISON; a rat sniffs it and runs; a wild pig charges up, knocks the box over and eats the spilled pellets.",
+  "At dusk at a backyard grill a dozen pork chops cook in two rows under a card reading 1 IN 12; Data flips one with a spatula and the side that lands up is neon blue among eleven pink ones."
+ ]
+}

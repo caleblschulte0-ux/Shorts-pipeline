@@ -1,0 +1,325 @@
+{
+ "date": "2026-12-05",
+ "note": "second batch for the 15:17 lane; the first batch is 2026-12-05.first.json",
+ "candidates": [
+  {
+   "id": "salt_lake_dust",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Salt Lake City is breathing its own dried-up lake.",
+   "story": "The Great Salt Lake has shrunk so far that miles of old lakebed lie bare, laced with arsenic and other metals. On July 8, 2026 a dust storm off that bed pushed the air at the airport to 665 micrograms per cubic meter, and on 26 days this year the dust passed the EPA's hazardous line.",
+   "seen": "a brown wall of dust rolling off a white dry lakebed toward the city skyline",
+   "question": "Why is the Great Salt Lake turning into dust?",
+   "data": {
+    "finding": "26 days in 2026 with dust above the EPA hazardous level for at least an hour",
+    "publisher": "Salt Lake Tribune",
+    "url": "https://www.sltrib.com/news/2026/07/20/great-salt-lake-dust-storm-pushed/"
+   },
+   "w5": {
+    "who": "the people of Salt Lake City",
+    "what": "toxic dust storms off the dry lakebed",
+    "when": "summer 2026",
+    "where": "the Great Salt Lake, Utah",
+    "why": "rivers that fed the lake are drained for farms and cities, and the snowpack was the worst on record"
+   },
+   "sources": [
+    "https://www.sltrib.com/news/2026/07/20/great-salt-lake-dust-storm-pushed/",
+    "https://www.nationalgeographic.com/environment/article/great-salt-lake-snowpack"
+   ],
+   "beats": [
+    "an old dock ending in dry white crust far from the water",
+    "a river channel diverted into green fields",
+    "wind lifting dust off the cracked bed",
+    "a brown wall rolling over the city",
+    "an air monitor flashing purple on a rooftop"
+   ]
+  },
+  {
+   "id": "mexico_city_sinking",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Mexico City is sinking so fast a satellite can see it.",
+   "story": "In April 2026 NASA's new NISAR satellite mapped parts of Mexico City dropping almost an inch a month, around the airport and the Angel of Independence monument. The city pumps its drinking water out of the clay of an old lakebed, so the ground squeezes down like a wrung sponge; the Angel has needed fourteen extra steps added to its base.",
+   "seen": "a golden monument standing on a column while new steps keep appearing under it as the street drops away",
+   "question": "Why is Mexico City sinking?",
+   "data": {
+    "finding": "hotspots sink about 2 centimeters (0.8 inches) a month, roughly 9.5 inches a year",
+    "publisher": "NASA JPL",
+    "url": "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/"
+   },
+   "w5": {
+    "who": "the people of Mexico City, around its airport and the Angel of Independence",
+    "what": "the ground is sinking almost an inch a month",
+    "when": "NASA's map from October 2025 to January 2026, released April 2026",
+    "where": "Mexico City",
+    "why": "pumping groundwater out of an old lakebed squeezes the clay down"
+   },
+   "sources": [
+    "https://www.jpl.nasa.gov/news/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+    "https://www.space.com/astronomy/earth/mexico-city-is-sinking-up-to-14-inches-per-year-satellite-images-show"
+   ],
+   "beats": [
+    "the Angel of Independence with a fresh row of steps under its base",
+    "a well pump drawing water up out of grey lakebed clay",
+    "the clay layers squashing flat like a sponge as the water leaves",
+    "a satellite sweeping over the city and the streets turning red where they drop",
+    "a cracked street and a church leaning off true"
+   ]
+  },
+  {
+   "id": "houston_meteorite",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A one-ton space rock blew up over Houston.",
+   "story": "On March 21, 2026 a space rock about a ton in weight hit the air over Texas at about 35,000 miles an hour and blew apart 29 miles up near Cypress Station. The blast carried the energy of 26 tons of TNT, the boom shook houses, and a fist-sized piece punched through Sherrie James's roof, bounced off her bedroom floor and stopped by the TV.",
+   "seen": "a daylight fireball streaking over Houston rooftops, then a smoking rock beside a TV under a hole in the ceiling",
+   "question": "How does a space rock end up in your living room?",
+   "data": {
+    "finding": "about one ton at 35,000 mph, breaking up 29 miles up with the energy of 26 tons of TNT",
+    "publisher": "NASA (via Live Science / Smithsonian)",
+    "url": "https://www.livescience.com/space/meteoroids/cannonball-size-meteorite-crashes-through-roof-of-texas-home-as-multiple-fireballs-rain-down-on-the-us"
+   },
+   "w5": {
+    "who": "Sherrie James and the people of north Houston",
+    "what": "a meteor exploded and a piece went through a roof",
+    "when": "March 21, 2026",
+    "where": "Cypress Station, Houston, Texas",
+    "why": "air in front of the rock squeezes and heats until the rock shatters, and the pieces slow to falling speed"
+   },
+   "sources": [
+    "https://www.livescience.com/space/meteoroids/cannonball-size-meteorite-crashes-through-roof-of-texas-home-as-multiple-fireballs-rain-down-on-the-us",
+    "https://www.smithsonianmag.com/smart-news/this-suspected-meteorite-tore-through-the-roof-of-a-suburban-houston-home-180988396/",
+    "https://ares.jsc.nasa.gov/meteorite-falls/events/houston-tx"
+   ],
+   "beats": [
+    "a glowing rock tearing into the sky with air piling up in front of it",
+    "the rock cracking apart high above a city",
+    "a boom rattling windows on a suburban street",
+    "a stone punching through shingles and bouncing off a bedroom floor",
+    "a rock resting by a TV under a hole in the ceiling"
+   ]
+  },
+  {
+   "id": "grand_canyon_flood",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two inches of rain turned the Grand Canyon into a firehose.",
+   "story": "Over August 29-31, 2026 monsoon storms dropped about two inches of rain on the Grand Canyon, and flash floods killed two people. The bare rock soaks up almost nothing, so every drop runs downhill into narrow side canyons that funnel it together; hikers watched waterfalls appear out of nowhere and a wall of mud and boulders come down the trail.",
+   "seen": "a waterfall bursting off a red canyon rim and a brown wall of water rolling down a slot canyon toward hikers",
+   "question": "How can two inches of rain kill people in a desert?",
+   "data": {
+    "finding": "about 2 inches of rain triggered floods that killed 2 people",
+    "publisher": "Fox Weather / Scientific American",
+    "url": "https://www.fox19.com/2026/09/02/why-2of-rain-triggered-deadly-grand-canyon-flooding/"
+   },
+   "w5": {
+    "who": "hikers and rafters in the Grand Canyon",
+    "what": "flash floods killed two people",
+    "when": "August 29-31, 2026",
+    "where": "Grand Canyon, Arizona",
+    "why": "bare rock sheds rain into narrow channels that pile it into one wave"
+   },
+   "sources": [
+    "https://www.fox19.com/2026/09/02/why-2of-rain-triggered-deadly-grand-canyon-flooding/",
+    "https://www.scientificamerican.com/article/why-the-grand-canyon-flash-flood-was-so-devastating/",
+    "https://www.adn.com/nation-world/2026/09/03/hikers-describe-intense-rain-and-wind-before-floodwaters-ravage-grand-canyon/"
+   ],
+   "beats": [
+    "storm clouds over a dry red canyon with hikers far below",
+    "rain sheeting off bare rock instead of sinking in",
+    "streams joining in a slot canyon and climbing the walls",
+    "waterfalls bursting off the rim",
+    "a brown wall of mud and boulders coming down the trail"
+   ]
+  },
+  {
+   "id": "nepal_ice_avalanche",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A glacier fell 6,000 feet and buried a town.",
+   "story": "On August 26, 2026 several million cubic meters of ice and rock broke off a glacier at about 5,000 meters near the Nepal-China border and fell nearly 1,900 meters. It became a debris flow that buried a village, wrecked the highway to China at Gyirong and killed more than 200 people; warming loosens the frozen ground that holds these high slopes together.",
+   "seen": "a cliff of glacier ice breaking off a peak and a grey river of ice and mud pouring through a valley town",
+   "question": "How does a glacier wipe out a town miles below it?",
+   "data": {
+    "finding": "several million cubic meters of ice and debris fell about 1,900 meters and killed more than 200 people",
+    "publisher": "USGS",
+    "url": "https://www.usgs.gov/programs/landslide-hazards/science/2026-nepal-debris-avalanche-and-flash-flood"
+   },
+   "w5": {
+    "who": "villagers along the Nepal-China border",
+    "what": "an ice-rock avalanche turned into a debris flood",
+    "when": "August 26, 2026",
+    "where": "the Nepal-Tibet border near Gyirong",
+    "why": "warming thaws the frozen rock that holds high glaciers in place"
+   },
+   "sources": [
+    "https://www.usgs.gov/programs/landslide-hazards/science/2026-nepal-debris-avalanche-and-flash-flood",
+    "https://www.sciencenews.org/article/nepal-debris-flow-risk-mountain-climate"
+   ],
+   "beats": [
+    "a hanging glacier high above a valley village",
+    "meltwater seeping under the ice",
+    "the ice cliff breaking away",
+    "a grey flood of ice and mud racing down the valley",
+    "a road and houses buried under rubble"
+   ]
+  },
+  {
+   "id": "starship_beach_debris",
+   "stake": "villain",
+   "when": 2026,
+   "hook": "A rocket blew up and washed onto a Mexican beach.",
+   "story": "On November 13, 2026 a SpaceX Super Heavy booster exploded just above the Gulf during a recovery attempt, and fragments washed up on Bagdad Beach near Matamoros, Mexico, alongside dead turtles and dolphins. Mexican authorities are investigating and say SpaceX will be asked to take responsibility; the cause of the animals' deaths is not confirmed.",
+   "seen": "a giant steel rocket stage bursting into flame over the sea and twisted metal lying on a beach",
+   "question": "Why did pieces of a rocket wash up on a Mexican beach?",
+   "data": {
+    "finding": "booster exploded meters above the water on 13 November 2026; debris found on Bagdad Beach",
+    "publisher": "IBTimes",
+    "url": "https://www.ibtimes.co.uk/spacex-starship-debris-mexico-beach-wildlife-1833504"
+   },
+   "w5": {
+    "who": "beachgoers and wildlife near Matamoros, Mexico",
+    "what": "SpaceX booster debris washed ashore",
+    "when": "November 13, 2026",
+    "where": "Bagdad Beach, Tamaulipas, Mexico",
+    "why": "a failed booster recovery blew up over the water"
+   },
+   "sources": [
+    "https://www.ibtimes.co.uk/spacex-starship-debris-mexico-beach-wildlife-1833504"
+   ],
+   "beats": [
+    "a booster dropping toward the sea on its engines",
+    "a fireball just above the waves",
+    "metal pieces drifting toward shore",
+    "twisted steel on the sand beside a turtle",
+    "an inspector with a clipboard on the beach"
+   ]
+  },
+  {
+   "id": "enid_tornado",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A tornado tore through Enid and scientists flew drones into the wreck.",
+   "story": "On April 23, 2026 a tornado rated EF4 tore through Enid, Oklahoma. Tornadoes are rated by what they destroy, so NSSL scientists flew drones over the damage path to read the wreckage, and the Weather Service is weighing whether it was the country's second EF5 in thirteen years.",
+   "seen": "a dark funnel crossing a town and a drone flying low over flattened houses",
+   "question": "How do scientists measure a tornado they can't touch?",
+   "data": {
+    "finding": "rated EF4, with an EF5 upgrade under review",
+    "publisher": "NOAA NSSL",
+    "url": "https://inside.nssl.noaa.gov/nsslnews/?p=7074"
+   },
+   "w5": {
+    "who": "the people of Enid and NOAA storm scientists",
+    "what": "an EF4 tornado and its damage survey",
+    "when": "April 23, 2026",
+    "where": "Enid, Oklahoma",
+    "why": "a tornado's wind speed is judged from what it destroyed"
+   },
+   "sources": [
+    "https://inside.nssl.noaa.gov/nsslnews/?p=7074",
+    "https://www.disasteraware.com/news-event/ef5-tornadoes"
+   ],
+   "beats": [
+    "a funnel dropping from a wall cloud over grain silos",
+    "a roof peeling off a brick house",
+    "the funnel moving on, leaving a stripe of wreckage",
+    "a drone flying the damage path",
+    "a surveyor reading a bent steel beam"
+   ]
+  },
+  {
+   "id": "cuba_blackout",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Cuba's whole power grid died six times this year.",
+   "story": "On August 3, 2026 Cuba's national grid collapsed for the sixth time in 2026, leaving millions in the dark. Its oil-fired plants are decades past their design life and fuel has been scarce since January, so when one plant trips the others can't take the load and the whole grid falls like dominoes.",
+   "seen": "a city skyline going dark block by block while one old power plant smokes and stops",
+   "question": "How does a whole country's power go out at once?",
+   "data": {
+    "finding": "the sixth nationwide grid collapse of 2026",
+    "publisher": "AP via Local10",
+    "url": "https://www.local10.com/news/world/2026/08/03/cuba-begins-restoring-power-after-sixth-nationwide-electrical-grid-collapse-of-2026/"
+   },
+   "w5": {
+    "who": "about ten million Cubans",
+    "what": "nationwide blackouts",
+    "when": "2026, the sixth on August 3",
+    "where": "Cuba",
+    "why": "old plants and scarce fuel mean one failure overloads the rest"
+   },
+   "sources": [
+    "https://www.local10.com/news/world/2026/08/03/cuba-begins-restoring-power-after-sixth-nationwide-electrical-grid-collapse-of-2026/",
+    "https://www.aljazeera.com/amp/news/2026/7/14/cubas-power-grid-collapses-again-triggering-third-blackout-in-10-days"
+   ],
+   "beats": [
+    "Havana lit up at night",
+    "an old power plant sputtering",
+    "the plant tripping off and the load jumping to the others",
+    "neighbourhoods blinking out one after another",
+    "families cooking by candlelight on a balcony"
+   ]
+  },
+  {
+   "id": "utah_firenado",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A wildfire in Utah spun up its own tornado.",
+   "story": "In July 2026 the Widemouth 2 Fire in Utah threw up a fire whirl, a spinning column of flame. The fire heats the air so fast it rushes upward, wind shear sets the rising column spinning, and like a skater pulling in her arms it spins faster, flinging embers far ahead of the fire.",
+   "seen": "a towering spinning column of flame lifting off a burning hillside",
+   "question": "How does a wildfire make its own tornado?",
+   "data": {
+    "finding": "a fire whirl formed on the Widemouth 2 Fire in July 2026",
+    "publisher": "NOAA / news reports",
+    "url": "https://www.noaa.gov"
+   },
+   "w5": {
+    "who": "firefighters on the Widemouth 2 Fire",
+    "what": "a fire whirl",
+    "when": "July 2026",
+    "where": "Utah",
+    "why": "rising hot air plus wind shear spins into a vortex"
+   },
+   "sources": [
+    "https://www.noaa.gov"
+   ],
+   "beats": [
+    "flames racing up a dry hillside",
+    "hot air shooting upward",
+    "a crosswind tipping the column into a spin",
+    "the column tightening into a whirl of flame",
+    "embers flung across a fire line"
+   ]
+  },
+  {
+   "id": "us_outage_every_month",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "America lost major power every single month of 2026.",
+   "story": "An Electrek analysis in July 2026 found the US had a major power outage every month that year, mostly from winter storms, severe storms and heat, with one month passing a million customers. Most of the grid's lines run on wooden poles above ground, built for a milder climate.",
+   "seen": "an ice-coated power line snapping and a street going dark",
+   "question": "Why does America keep losing power?",
+   "data": {
+    "finding": "a major outage every month of 2026, one month over a million customers",
+    "publisher": "Electrek",
+    "url": "https://electrek.co/2026/07/15/new-normal-the-us-has-suffered-a-major-power-outa"
+   },
+   "w5": {
+    "who": "American households",
+    "what": "major power outages",
+    "when": "every month of 2026",
+    "where": "the United States",
+    "why": "storms hitting old overhead lines"
+   },
+   "sources": [
+    "https://electrek.co/2026/07/15/new-normal-the-us-has-suffered-a-major-power-outa"
+   ],
+   "beats": [
+    "ice building on a power line",
+    "the line sagging and snapping",
+    "a transformer flashing blue",
+    "a street going dark",
+    "a family in coats by a candle"
+   ]
+  }
+ ]
+}

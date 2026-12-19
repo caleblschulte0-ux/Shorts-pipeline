@@ -1,0 +1,266 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands close-up on a lawn by a sidewalk, then the camera pulls back to show a crack opening in the ground between him and a two-storey house and palm tree on a seaside bluff.",
+   "props": [
+    {
+     "name": "California neighborhood (houses)",
+     "visible": true,
+     "reads_as": "one grey-and-white two-storey house on a lawn",
+     "size_reads": false
+    },
+    {
+     "name": "ocean",
+     "visible": true,
+     "reads_as": "flat blue sea behind the lawn",
+     "size_reads": null
+    },
+    {
+     "name": "sliding ground",
+     "visible": true,
+     "reads_as": "a dark strip of dirt across the lawn",
+     "size_reads": false
+    },
+    {
+     "name": "people living there",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts",
+   "problems": [
+    "In still 1 Data's face and glasses fill the 14\u201328% band, so the hook text will cover him.",
+    "Still 1 is just a cartoon face on a lawn, with no house moving and no sea danger, so it would not stop a scrolling thumb in one second.",
+    "A 'whole neighborhood' is one house, so the amount the line claims is not visible.",
+    "Nothing slides: the house and the lawn stay in the same place across stills 2\u20134, and only a dirt trench sits there.",
+    "The line says 'people still live there', but there are no people, lights, cars or signs of life.",
+    "Data only stands in the foreground while nothing happens.",
+    "More than half of every wide still is empty grass and sky.",
+    "California neighborhood (houses): its size does not read",
+    "sliding ground: its size does not read",
+    "people living there: not visible"
+   ],
+   "fix": "Open on a high wide shot of a row of 4\u20135 houses on a bluff edge above the sea. The whole block visibly drops and tilts toward the water across the 4 stills, a crack yawns open under one house and a fence snaps. Put a lit window and a car in a driveway in frame. Put Data in the bottom third, gripping a tilting mailbox post as the ground under him shifts. Keep the band 14\u201328% down the frame to sky and roofline only.",
+   "line": "A whole California neighborhood is sliding into the ocean, and people still live there."
+  },
+  {
+   "shot": 2,
+   "sees": "Data stands on rocky ground in front of a coastal road with a guardrail and holds a yellow tape line, and a dark crack runs across the asphalt and widens a little.",
+   "props": [
+    {
+     "name": "hill",
+     "visible": false,
+     "reads_as": "flat rocky ground and a flat road, not a hill",
+     "size_reads": null
+    },
+    {
+     "name": "road torn in half",
+     "visible": true,
+     "reads_as": "grey road with a thin dark crack, then a dark strip at the right edge",
+     "size_reads": false
+    },
+    {
+     "name": "one-foot slide measure (tape)",
+     "visible": true,
+     "reads_as": "a thin yellow string tied to a stake",
+     "size_reads": false
+    },
+    {
+     "name": "one week of time",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a yellow tape line out to the side while the crack changes behind him",
+   "problems": [
+    "The one-foot drop is not visible: the tape has no markings, and nothing of known size sits across the break.",
+    "The road is never torn in half, only hairline-cracked, and the torn slab ends up cut off at the right frame edge.",
+    "There is no sign of a week passing, such as a calendar or day counter.",
+    "Data's big head covers the left half of the road where the event is.",
+    "Data holds a string that does nothing; the tape never spans the break or reads a number.",
+    "No hill reads; the ground looks flat.",
+    "hill: not visible",
+    "road torn in half: its size does not read",
+    "one-foot slide measure (tape): its size does not read",
+    "one week of time: not visible"
+   ],
+   "fix": "Make the camera low and side-on to a road crossing a slope. The road splits and the downhill half drops a clear step, with the yellow centerline offset by a foot. Data kneels at the step and holds a big ruler against the edge, with '1 FT' in black on yellow. A tear-off calendar on a post flips from Mon to Sun across the stills. Keep Data to the left third so the whole break shows.",
+   "line": "In Rancho Palos Verdes in 2024, parts of the hill slid a foot in a single week, tearing roads in half."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands behind a wooden rack holding a dark cylinder sample, in front of a modern white house with an orange drilling rig and a capped well pipe on the lawn.",
+   "props": [
+    {
+     "name": "cliffs",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "whole hill",
+     "visible": false,
+     "reads_as": "a flat lawn",
+     "size_reads": null
+    },
+    {
+     "name": "buried layer (core sample)",
+     "visible": true,
+     "reads_as": "black tube with a brown dirt end on a wooden trough",
+     "size_reads": null
+    },
+    {
+     "name": "geologists' drill",
+     "visible": true,
+     "reads_as": "orange machine with a mast behind him",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands behind the core sample and gestures at it with one hand",
+   "problems": [
+    "The line's contrast, 'not the cliffs' versus 'the whole hill riding on something', is never shown: there are no cliffs, no hill and no cut-away of the layer under it.",
+    "The core is a black featureless tube, and only its end shows soil; you can't tell that it shows a buried slippery layer.",
+    "Nothing happens in all four stills except Data's head turning.",
+    "The drill rig is half-hidden behind Data's head and never drills.",
+    "The house is a second, different-looking house, so the neighborhood loses continuity.",
+    "cliffs: not visible",
+    "whole hill: not visible"
+   ],
+   "fix": "Cut away the hill side-on like a cake slice: houses on top, the sea at the left base, cliffs intact, and a thin shiny blue-grey band deep down. An arrow-shaped slide shows the whole block above the band sliding as one piece. Data points a laser at the band as the drill bit punches into it and pulls up a core with the same blue-grey stripe.",
+   "line": "Geologists found it wasn't the cliffs giving way. The whole hill was riding on something buried deep under it."
+  },
+  {
+   "shot": 4,
+   "sees": "Under a dark grey sky, Data holds a small blue cup next to a table-sized slice of earth with a model house on it, then the slice lifts and slides away off a pale slab.",
+   "props": [
+    {
+     "name": "clay layer",
+     "visible": true,
+     "reads_as": "pale bluish-grey flat slab under brown dirt",
+     "size_reads": null
+    },
+    {
+     "name": "two record wet winters (rain/water)",
+     "visible": false,
+     "reads_as": "only a grey overcast sky and a tiny blue cup",
+     "size_reads": false
+    },
+    {
+     "name": "soap (slickness)",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": null
+    },
+    {
+     "name": "model hill with house",
+     "visible": true,
+     "reads_as": "green-topped dirt block with a tiny white house",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds a small blue cup near his chest while the block slides by itself",
+   "problems": [
+    "Data holds the blue cup near his chin/mouth, so he reads as drinking it.",
+    "No rain falls and no water soaks into the clay; the 'two winters' are not shown.",
+    "There is no soap or shine, so the slab doesn't read as 'slick as soap'.",
+    "The clay reads as a plain grey slab and the block as a featureless lump of earth.",
+    "Data never pours the cup; the slide happens without him.",
+    "Still 4 crops the block and house at the right edge.",
+    "Most of the frame is empty dark ground and sky.",
+    "two record wet winters (rain/water): not visible",
+    "two record wet winters (rain/water): its size does not read",
+    "soap (slickness): not visible"
+   ],
+   "fix": "Make the cut-away model waist-high and centered. Heavy rain falls from a cloud labelled '2 WINTERS', and the blue clay band darkens and glistens. Data pours a big jug onto the top at arm's length (away from his mouth) and rubs a soap bar on the clay surface so it foams. The top block with the house visibly skids 30 cm downslope, and Data's hand slips on the slick band.",
+   "line": "Two record wet winters in a row had soaked a layer of clay down there until it was slick as soap."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands on a seaside lawn beside a green pump pipe and a white control box with a dial, presses its button, and a faint puff of steam rises as the camera moves behind him.",
+   "props": [
+    {
+     "name": "pumps",
+     "visible": true,
+     "reads_as": "green fire-hydrant-like pipe with a white box",
+     "size_reads": null
+    },
+    {
+     "name": "clay being drained (water out)",
+     "visible": false,
+     "reads_as": "only a faint grey steam puff",
+     "size_reads": null
+    },
+    {
+     "name": "slowing slide",
+     "visible": false,
+     "reads_as": "not shown",
+     "size_reads": false
+    },
+    {
+     "name": "hill held up by pumps",
+     "visible": false,
+     "reads_as": "a flat lawn by the sea",
+     "size_reads": null
+    }
+   ],
+   "he_does": "leans his face to the dial and then presses the button",
+   "problems": [
+    "No water comes out; the drained clay is not shown, and the steam reads as smoke.",
+    "'It's slowing' is not visible: the dial is a tiny white disk with no readable number or change.",
+    "In still 2 Data's head covers the pump top.",
+    "Only one small pump is shown, so 'day and night' and 'held up by pumps' don't read.",
+    "The last shot does not show the answer: there's no hill, no houses on it, no slowing slide.",
+    "Over half the frame is grass and sky.",
+    "clay being drained (water out): not visible",
+    "slowing slide: not visible",
+    "slowing slide: its size does not read",
+    "hill held up by pumps: not visible"
+   ],
+   "fix": "Make a wide cut-away of the hill with houses on top and a row of pumps drilled down into the blue clay band. Thick jets of muddy water gush from the outlet pipes into a ditch while a day-to-night sky swaps behind. A big gauge beside Data reads 'SLIDE: 1 FT/WEEK' and drops to '0.1 IN/WEEK' across the stills, as he cranks the pump handle. In the end still he stands on the hilltop with a house leaning behind him and shrugs at camera.",
+   "line": "Now pumps drain that clay day and night, and it's slowing. Would you live on a hill held up by pumps?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "repeats": [
+  {
+   "what": "Data standing on a seaside lawn with a white two-storey house and a palm tree behind him (same setting, similar framing)",
+   "shots": [
+    1,
+    5
+   ]
+  },
+  {
+   "what": "Data stands while the ground cracks or slides beside him without his touch",
+   "shots": [
+    1,
+    2,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "Opens on a static face close-up and then a lawn with a dirt trench; nothing falls, slides or breaks."
+  },
+  {
+   "shot": 3,
+   "why": "Data stands behind a black tube for four seconds while only his head turns; no drilling or reveal."
+  },
+  {
+   "shot": 5,
+   "why": "Data presses a button on a box; a faint puff is the only change and there's no water, no number and no answer."
+  }
+ ],
+ "repeat_fix": "Shot 1: show a whole street tilting toward the sea, with houses lurching, as the only full-scale slide. Shot 2: keep the cracking to one close-up of the road splitting with a ruler measuring the one-foot step. Shot 4: make it a soaking-and-soap experiment on the model, with Data pouring and rubbing, instead of another self-moving slide. Shot 5: move to a hill cut-away with pumps gushing muddy water and a gauge falling, not the shot-1 lawn.",
+ "one_line": "The stills never show the neighborhood sliding, the foot-long tear, the buried clay or the pumps draining it: Data mostly stands on flat lawns while small, unreadable props do little, and the hook frame is a face close-up under the text band.",
+ "shots_hash": "4e48150bbefd5cac",
+ "round": 3,
+ "rev": "5",
+ "sha": "afab3c25ddbeeb987d2b627276e1010851ccb217"
+}

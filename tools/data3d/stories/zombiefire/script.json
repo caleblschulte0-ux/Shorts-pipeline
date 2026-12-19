@@ -1,0 +1,153 @@
+{
+ "slug": "zombiefire",
+ "pipeline": "daily",
+ "title": "Canada's Wildfires Hid Under the Snow",
+ "hook_text": "THE FIRE IS UNDER THE SNOW",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-13 (the 15:17 Central fire, 21:17 UTC). Third in the stranger's order for 2026-12-12; the first two (screwworm, aurora) are already made. Facts from the Globe and Mail / CTV (106 fires on New Year's Day 2024), CBC (holdover fires, Patry Creek reigniting in May 2024, Fort Nelson evacuated) and the BC Wildfire Service (winter infrared scans), checked 2026-12-13.",
+ "pick": {
+  "date": "2026-12-12",
+  "id": "zombie_fires_under_snow",
+  "why": "the stranger: stop 8, rare 9, why 8: smoke rising out of a perfect snowfield is a scroll-stopping, never-seen-before picture with a real why",
+  "why_not_first": "the first two in order (screwworm, aurora) are already made"
+ },
+ "brief": {
+  "belief": "winter puts wildfires out: snow on a forest means the fire season is over",
+  "surprise": "after Canada's record 2023 season, over a hundred fires kept smouldering underground all winter, under the snow",
+  "question": "what happens to a fire hiding under the snow when spring comes, and how did it survive?",
+  "payoff": "it comes back: in May 2024 one burst out of the melting snow and Fort Nelson fled; it lived on in moss the record dry summer had baked",
+  "payoff_line": 4,
+  "hooks": [
+   "Canada's wildfires didn't go out when winter came in 2023. They hid under the snow.",
+   "Smoke is rising out of fresh snow in Canada, and that is a fire.",
+   "Winter was supposed to put Canada's fires out. It didn't.",
+   "A town fled a wildfire in May that started the summer before.",
+   "You think snow puts out a forest fire. Under it, the ground is still burning."
+  ],
+  "hook_pick": "the first: it names the thing and the surprise, and leaves open whether a hidden fire can come back until line 4"
+ },
+ "learns": [
+  "Canada's wildfires kept burning under the snow after winter came in 2023",
+  "on New Year's Day 2024 British Columbia had four fires still burning under the snow for every one in a normal winter",
+  "in May 2024 a fire that slept under the snow came back out and raced toward Fort Nelson, and the whole town fled",
+  "they survived because the record dry 2023 summer baked the deep moss, so the fire burned down into it and slept there all winter",
+  "crews now hunt hidden fires all winter with heat cameras from the air"
+ ],
+ "lines": [
+  "Canada's wildfires didn't die when winter came. They hid under the snow.",
+  "On New Year's Day, BC's fire service counted four fires still smoking where a normal winter has one.",
+  "In May 2024, one burst out of the melting snow toward Fort Nelson, and the whole town fled.",
+  "A record dry summer had baked the deep, rotten moss, so the fire slept down there all winter.",
+  "Crews now hunt them all winter with heat cameras. Would you live beside a forest burning under snow?"
+ ],
+ "links": [
+  "so",
+  "so",
+  "but",
+  "so"
+ ],
+ "context": {
+  "who": "BC's fire service",
+  "what": "Canada's wildfires didn't go out when winter came in 2023",
+  "when": "2023",
+  "where": "BC",
+  "why": "A record dry summer had baked the deep, rotten moss, so the fire slept down there all winter"
+ },
+ "data": {
+  "finding": "106 wildfires were still listed as active in British Columbia on New Year's Day 2024, after its record 2023 season; the BC Wildfire Service said the number burning through winter usually hovers around a couple dozen. Holdover fires smoulder deep in dried organic soil under the snow; the Patry Creek fire, started by lightning in July 2023, reignited in early May 2024 and led to the evacuation of Fort Nelson.",
+  "source": "https://www.theglobeandmail.com/canada/british-columbia/article-more-than-100-wildfires-still-not-considered-out-after-bcs-record/"
+ },
+ "sources": [
+  {
+   "claim": "Canada's wildfires didn't go out when winter came in 2023. They hid under the snow",
+   "says": "holdover or 'zombie' fires from the record 2023 season kept smouldering underground through the winter beneath the snowpack",
+   "url": "https://www.cbc.ca/news/climate/zombie-fires-canada-wildfires-1.7207765",
+   "publisher": "CBC News",
+   "year": 2024
+  },
+  {
+   "claim": "On New Year's Day, BC's fire service counted four fires still smoking where a normal winter has one",
+   "says": "the BC Wildfire Service's Forrest Tower said the number of fires burning through winter usually hovers around a couple dozen, not the 106 that were listed as active on New Year's Day",
+   "url": "https://www.theglobeandmail.com/canada/british-columbia/article-more-than-100-wildfires-still-not-considered-out-after-bcs-record/",
+   "publisher": "The Globe and Mail",
+   "year": 2024
+  },
+  {
+   "claim": "In May 2024, one burst out of the melting snow toward Fort Nelson, and the whole town fled",
+   "says": "the Patry Creek fire, sparked by lightning in July 2023, smouldered through the winter, reignited in early May 2024 and grew toward Fort Nelson, contributing to the evacuation orders for Fort Nelson and the Fort Nelson First Nation (with the new Parker Lake fire)",
+   "url": "https://bc.ctvnews.ca/holdover-fire-near-fort-nelson-b-c-no-longer-being-held-now-out-of-control-again-1.6954214",
+   "publisher": "CTV News",
+   "year": 2024
+  },
+  {
+   "claim": "A record dry summer had baked the deep, rotten moss, so the fire slept down there all winter",
+   "says": "holdover fires burn deep in dried peat and organic soil, where drought lets them keep enough fuel and oxygen to smoulder beneath the snow",
+   "url": "https://www.cbc.ca/lite/story/1.7206823",
+   "publisher": "CBC News",
+   "year": 2024
+  },
+  {
+   "claim": "Crews now hunt them all winter with heat cameras. Would you live beside a forest burning under snow?",
+   "says": "the BC Wildfire Service monitors overwintering fires through the winter, mapping hot spots beneath the ground's surface with satellite and aircraft infrared scans, and in the Fort Nelson Zone used the frozen ground to dig into deep organic soils at known hot spots",
+   "url": "https://blog.gov.bc.ca/bcwildfire/overwintering-fires/",
+   "publisher": "BC Wildfire Service",
+   "year": 2024
+  }
+ ],
+ "sets": [
+  "bc_spruce_snowfield_smoking_hole",
+  "frozen_lake_night_shore_many_smokes",
+  "fort_nelson_spring_melt_highway",
+  "peat_trench_cutaway_glowing_roots",
+  "winter_crew_camp_heat_camera_night"
+ ],
+ "sets_why": "a snowy spruce forest by day with smoke curling out of the snow, a frozen lake at dusk with glowing smoke holes all over the far shore, a dug cutaway trench through snow and peat with orange veins in the roots, the highway out of a small northern town in spring, the dry spruce ridge beyond its houses bursting into flame out of the melting snow, and a crew camp in the snow at night under floodlights where a heat camera finds the glow: five different grounds, skies and lights",
+ "world": {
+  "logline": "In a snowy spruce forest Data digs at a curl of smoke and the snow under his shovel glows orange; on a frozen lake at dusk smoke holes light up all over the far shore, four beside the one a normal winter has; on the highway out of a small northern town the ridge beyond the houses bursts into flame out of the melting snow, throwing him back, and the cars race out of town past him; down in a cutaway trench through the peat he drives a probe into the roots and orange fire creeps along them like veins; at a crew camp in the snow at night he sweeps a heat camera over the white ground and an orange blob blooms on its screen right under his boots",
+  "place": "British Columbia's northern forest",
+  "hero": "Data as the fire watcher following one hidden fire from the snow to the city",
+  "goal": "show how a wildfire survives the winter under snow and comes back",
+  "time": "winter 2023-24 into May 2024",
+  "weather": "a cold bright winter day, a frozen dusk, spring melt, a floodlit winter night",
+  "path": [
+   "bc_spruce_snowfield_smoking_hole",
+   "frozen_lake_night_shore_many_smokes",
+   "fort_nelson_spring_melt_highway",
+   "peat_trench_cutaway_glowing_roots",
+   "winter_crew_camp_heat_camera_night"
+  ],
+  "continuity": {
+   "the hidden fire": "the same deep orange glow and blue-grey smoke in every forest shot"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   4.6
+  ],
+  [
+   4.6,
+   11.0
+  ],
+  [
+   11.0,
+   17.0
+  ],
+  [
+   17.0,
+   23.4
+  ],
+  [
+   23.4,
+   29.6
+  ]
+ ],
+ "score": [
+  "mystery",
+  "dread",
+  "danger",
+  "dread",
+  "resolve"
+ ]
+}

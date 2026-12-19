@@ -1,0 +1,342 @@
+{
+ "date": "2026-12-18",
+ "note": "Afternoon batch for 2026-12-18. Scoreboard: 9 judged, median 930, no HIT; the one volcano short (Grindavik walls) is a FLOP at 127, so the Kilauea fountain idea was not written. Nearest posted for each: trash_geyser and zombie_fires are a threat with a visible cause, most like Lightning (STALLED 1,045); jellyfish_reactor and falling_iguanas are an animal doing something absurd, nearest is none posted (most like tumbleweeds, STALLED 719, but with a stake); sargassum_wall most like tumbleweeds (STALLED 719); rising_town most like Grindavik (FLOP 127) in place only, the picture is a harbor lifted dry, not lava; poisoned_sea_lions nearest none; vape_truck_fires most like the $25M fake call (STALLED 1,042); heathrow_fatberg and michigan_ice_shove carried unchanged.",
+ "candidates": [
+  {
+   "id": "trash_geyser",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "A landfill outside Los Angeles just erupted like a volcano made of trash.",
+   "story": "A closed landfill near Los Angeles has been cooking itself from the inside since 2022. Buried garbage got so hot it started to break down into gas and a black boiling liquid, and the heat keeps spreading under the cover. On November sixteenth, 2026, a crew drilled a new well to let the pressure out, hit a gas pocket a hundred and fifty feet down, and the hole blew a geyser of rotting trash into the sky. Six workers were hosed down by hazmat teams and the county told neighbors to go to hotels.",
+   "seen": "A drill rig on a tarp-covered hill of garbage, and a brown geyser of trash and gas blasting out of the hole high over the workers.",
+   "question": "Why did a landfill erupt like a volcano?",
+   "data": {
+    "finding": "Chiquita Canyon Landfill has had an underground heat-producing reaction since 2022 that liquefies trash and builds up gas; on Nov. 16, 2026 crews drilling a relief well hit a pressurized gas pocket about 150 feet down and it erupted, sending four workers to hospital and prompting an emergency health order.",
+    "publisher": "KTLA / U.S. EPA",
+    "url": "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/"
+   },
+   "w5": {
+    "who": "Drill crews at Chiquita Canyon Landfill and the families living beside it in Castaic",
+    "what": "A relief well hit a gas pocket and a geyser of rotting trash and gas erupted",
+    "when": "November 16, 2026; the underground reaction began in 2022",
+    "where": "Castaic, Los Angeles County, California",
+    "why": "Buried trash is reacting and heating itself deep in the mound, turning garbage into trapped gas and boiling liquid until something lets the pressure out"
+   },
+   "sources": [
+    "https://ktla.com/news/local-news/massive-geyser-of-rotting-trash-prompts-emergency-health-order-in-l-a-county/amp/",
+    "https://www.bostonglobe.com/2026/11/30/nation/trash-geyser-is-latest-trouble-closed-california-landfill/",
+    "https://epa.gov/ca/chiquita-canyon-landfill",
+    "https://calepa.ca.gov/chiquita-canyon-response/"
+   ],
+   "beats": [
+    "A drill bites into a tarp-covered hill and a brown geyser of trash blasts out of the hole",
+    "Cut-open hill: deep inside, the garbage glows and smokes with no flame",
+    "A black liquid boils up a pipe and fills a row of tanks to the brim",
+    "The plastic cover over the hill swells into a giant bubble and splits",
+    "Neighbors' houses below the hill: a brown cloud rolls down and families load cars"
+   ]
+  },
+  {
+   "id": "jellyfish_reactor",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "Jellyfish just shut down France's biggest nuclear plant. Again.",
+   "story": "Gravelines is the biggest nuclear plant in western Europe, and it drinks seawater to stay cool. In August 2026, for the second summer in a row, a wall of jellyfish got sucked into its intake and packed the giant filter drums solid. With no cooling water three reactors switched themselves off before midnight. The plant had spent hundreds of thousands of euros to stop exactly this. The why: the sea off northern France keeps getting warmer, and warm water lets jellyfish breed faster and swarm bigger.",
+   "seen": "A nuclear plant on the coast with a thick pink carpet of jellyfish being sucked into its water intake, and the cooling pumps stopping.",
+   "question": "How can jellyfish shut down a nuclear plant?",
+   "data": {
+    "finding": "A massive influx of jellyfish forced EDF to shut three of the six reactors at Gravelines in August 2026 and cut output at a fourth, a year after the same thing took four reactors offline; EDF linked it to rising water temperatures.",
+    "publisher": "Fortune / Bloomberg, EDF",
+    "url": "https://fortune.com/2026/08/11/jellyfish-swarms-knock-out-3-2-gigawatts-of-french-nuclear-power/"
+   },
+   "w5": {
+    "who": "Operators at the Gravelines nuclear plant, run by EDF",
+    "what": "A jellyfish swarm clogged the seawater filters and three reactors shut down",
+    "when": "August 2026, a year after the same thing in August 2025",
+    "where": "Gravelines, on the north coast of France",
+    "why": "Warmer seas let jellyfish breed faster and swarm, and a plant that pulls in seawater to cool itself sucks the whole swarm into its filters"
+   },
+   "sources": [
+    "https://fortune.com/2026/08/11/jellyfish-swarms-knock-out-3-2-gigawatts-of-french-nuclear-power/",
+    "https://www.eenews.net/articles/swarming-jellyfish-overrun-french-nuclear-plant-two-years-in-a-row/",
+    "https://www.neimagazine.com/news/second-jellyfish-swarm-disrupts-gravelines/",
+    "https://www.cp24.com/news/world/2026/08/11/jellyfish-swarm-forces-shutdown-of-three-reactors-at-nuclear-plant/"
+   ],
+   "beats": [
+    "A pink carpet of jellyfish drifts into the plant's water intake and vanishes down it",
+    "A giant turning filter drum packs solid with jelly and grinds to a stop",
+    "A control room: three reactor lights go from green to dark one after another",
+    "Boats with nets scoop jellyfish around the clock and dump them out at sea",
+    "A warm sea: one jellyfish becomes ten, becomes a swarm as wide as the harbor"
+   ]
+  },
+  {
+   "id": "falling_iguanas",
+   "stake": "you",
+   "when": 2026,
+   "hook": "It got so cold in Florida that lizards rained out of the trees.",
+   "story": "In February 2026 Florida had its coldest snap in years, eighty-seven record lows in a week. Green iguanas sleep high in trees, and they are cold-blooded: under about fifty degrees their muscles stop working, their grip lets go, and they drop like fruit, stiff but alive. The state warned people about falling iguanas, then let anyone collect them, and more than five thousand were hauled away. When the sun came back, the ones left on lawns woke up and walked off.",
+   "seen": "A palm-lined Florida street at dawn with stiff green iguanas dropping out of the trees onto cars, lawns and sidewalks.",
+   "question": "Why do iguanas fall out of trees when Florida gets cold?",
+   "data": {
+    "finding": "During the late January to early February 2026 cold snap, which broke 87 daily record lows across Florida, cold-stunned iguanas fell from trees and more than 5,000 were removed after the state lifted its rules.",
+    "publisher": "AccuWeather / Axios",
+    "url": "https://www.accuweather.com/en/winter-weather/florida-cold-snap-delivers-falling-iguanas-snow-flurries-and-record-breaking-lows/1859306"
+   },
+   "w5": {
+    "who": "South Florida residents and wildlife crews",
+    "what": "Cold-stunned iguanas fell out of trees by the thousands",
+    "when": "Late January to early February 2026",
+    "where": "South Florida",
+    "why": "Iguanas are cold-blooded, so below about fifty degrees their muscles shut down and they lose their grip on the branch"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/winter-weather/florida-cold-snap-delivers-falling-iguanas-snow-flurries-and-record-breaking-lows/1859306",
+    "https://www.axios.com/local/miami/2026/02/02/florida-cold-snap-invasive-iguanas-removal-fwc-south-florida",
+    "https://fortune.com/2026/02/02/its-so-cold-in-florida-that-iguanas-are-falling-out-of-trees/",
+    "https://www.nationalgeographic.com/animals/article/frozen-iguanas-falling-florida-freeze"
+   ],
+   "beats": [
+    "Dawn on a palm street: a stiff iguana drops out of a tree onto a car roof",
+    "A thermometer falls past fifty and an iguana's grip on its branch slowly opens",
+    "A lawn covered in stiff iguanas, legs in the air",
+    "A truck bed fills with collected iguanas as crews work down the street",
+    "The sun comes up and one iguana on the lawn blinks, rolls over and walks away"
+   ]
+  },
+  {
+   "id": "sargassum_wall",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A belt of rotting seaweed wider than the Atlantic is burying beaches.",
+   "story": "Before 2011 this seaweed belt did not exist. Now it stretches from Africa to Mexico, and scientists say it has more than doubled every five years. In June 2026 the Gulf alone held five million tons, nearly double its old record. It lands on beaches in brown walls, and as it rots it gives off the gas that smells like rotten eggs. Mexico can only haul away about twelve hundred tons a day. The why: rivers carry farm fertilizer into the ocean, and the seaweed feeds on it.",
+   "seen": "A white Caribbean resort beach buried under a waist-high brown wall of seaweed, with a tractor trying to push it back.",
+   "question": "Why is a giant belt of seaweed burying beaches?",
+   "data": {
+    "finding": "University of South Florida satellite counts put the Gulf at 5 million metric tons of sargassum in June 2026, nearly double its previous record, and the Atlantic belt has more than doubled every five years since it appeared in 2011.",
+    "publisher": "NASA Earth Observatory / University of South Florida",
+    "url": "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/"
+   },
+   "w5": {
+    "who": "Beach towns from the Caribbean to Florida and Mexico",
+    "what": "Record amounts of sargassum seaweed piling onto beaches and rotting",
+    "when": "Summer 2026; the belt first appeared in 2011",
+    "where": "The Atlantic, the Caribbean and the Gulf",
+    "why": "Fertilizer washed down rivers feeds the seaweed, and warm water lets it grow into a belt that currents push onto the shore"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/sizing-up-the-sargassum-belt/",
+    "https://www.pbs.org/newshour/science/huge-blankets-of-seaweed-are-smothering-coastlines-from-the-caribbean-to-mexico",
+    "https://gizmodo.com/nasa-map-reveals-record-blob-of-vacation-wrecking-seaweed-2000792400",
+    "https://e360.yale.edu/features/sargassum-belt"
+   ],
+   "beats": [
+    "A brown wave rolls onto a white resort beach and leaves a waist-high wall of seaweed",
+    "From space: a brown belt stretching from Africa to Mexico",
+    "A river mouth pours green farm water into the sea and the seaweed swells",
+    "The pile rots, yellow gas rises and beach chairs empty",
+    "A tractor pushes the wall back while the next brown wave arrives behind it"
+   ]
+  },
+  {
+   "id": "zombie_fires",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "These wildfires never went out. They are burning under the snow right now.",
+   "story": "In northern Canada some of last summer's wildfires did not die when winter came. They sank into the ground, into deep dry peat, and kept smoldering under the snow for months; people near two of them watched smoke rise out of white drifts all winter. In spring the snow melts, the wind gets in, and the same fire climbs back out and starts again. In one British Columbia region, nearly one in five fires in 2025 was a fire that had never gone out.",
+   "seen": "A flat white snowfield with thin columns of smoke rising straight out of the snow, and an orange glow in a melted hole.",
+   "question": "How does a wildfire keep burning under snow all winter?",
+   "data": {
+    "finding": "Researchers attributed 18% of the Prince George Fire Centre's 2025 blazes to overwintering fires, and residents near the Nogah Creek and Patry Creek fires reported smoke rising from the snow through the winter.",
+    "publisher": "Sierra Magazine / NASA Earth Observatory",
+    "url": "https://www.sierraclub.org/sierra/zombie-fires-are-taking-over-north"
+   },
+   "w5": {
+    "who": "Fire crews and towns in northern British Columbia and Alberta",
+    "what": "Wildfires that smolder underground through winter and flare up again in spring",
+    "when": "Winter 2025 to 2026 and the 2026 fire season",
+    "where": "Northern Canada's forests and peat bogs",
+    "why": "Dry peat burns slowly without flame, and snow on top keeps the heat in like a blanket until spring wind feeds it again"
+   },
+   "sources": [
+    "https://www.sierraclub.org/sierra/zombie-fires-are-taking-over-north",
+    "https://science.nasa.gov/earth/earth-observatory/overwintering-fires-on-the-rise-148342",
+    "https://eos.org/articles/the-rise-of-zombie-fires",
+    "https://www.scientificamerican.com/article/how-zombie-fires-rise-from-the-dead-in-spring/"
+   ],
+   "beats": [
+    "A snowfield with smoke rising straight out of the drifts",
+    "Cut-open ground: under the snow, a glowing tunnel eats through black peat",
+    "A snowmobile's track caves into a smoking hole",
+    "Spring: the snow pulls back and flames climb out of the same spot",
+    "A map of the north: last summer's burn scars light up again one by one"
+   ]
+  },
+  {
+   "id": "rising_town",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "The ground under this Italian town has risen five feet, and it is still going.",
+   "story": "Pozzuoli, near Naples, sits inside a giant volcano. Since 2005 the ground under the town has swelled upward more than five feet, ten inches of it since the start of 2025, and the harbor floor has risen so far that fishing boats sit stranded above the water. Every push comes with earthquakes, the strongest in forty years. Half a million people live in the danger zone. The why: hot gas and fluid from deep below are pumping up the rock like a blister.",
+   "seen": "A small Italian harbor where the seabed has been pushed up out of the water, boats sitting on dry rock beside a quay that is now far too high.",
+   "question": "Why is the ground under an Italian town rising?",
+   "data": {
+    "finding": "Italy's Civil Protection reports about 163.5 cm of uplift at Rione Terra, Pozzuoli by the end of March 2026, about 25.5 cm of it since January 2025, with earthquakes growing in number and size.",
+    "publisher": "Italian Civil Protection Department",
+    "url": "https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/bradyseism-phlegraean-fields/current-crisis/"
+   },
+   "w5": {
+    "who": "The people of Pozzuoli and the half million living in the Campi Flegrei danger zone",
+    "what": "The ground is swelling upward and shaking",
+    "when": "Rising since 2005, faster since 2025, still rising in 2026",
+    "where": "Pozzuoli, in the Campi Flegrei volcano near Naples, Italy",
+    "why": "Hot gas and fluid rising from deep under the volcano pressurize the rock and lift the ground like a blister"
+   },
+   "sources": [
+    "https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/bradyseism-phlegraean-fields/current-crisis/",
+    "https://www.npr.org/2025/11/25/g-s1-93589/campi-flegrei-italy-super-volcano-earthquakes-evacuate-potential-eruption",
+    "https://www.eurekalert.org/news-releases/1121521"
+   ],
+   "beats": [
+    "A harbor floor lifts out of the water and fishing boats settle onto dry rock",
+    "Cut-open ground: gas bubbles rise and the rock above them bulges like a blister",
+    "A street shakes, a crack runs up a church wall and plaster falls",
+    "A yellow crater steams and hisses at the edge of town",
+    "A line of cars practices the evacuation past a sign showing the way out"
+   ]
+  },
+  {
+   "id": "poisoned_sea_lions",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "California's sea lions are being poisoned, and it is making them attack.",
+   "story": "Sea lions do not attack people. But along California a tiny ocean plant is blooming in huge slicks and making a nerve poison. Small fish eat it, sea lions eat the fish, and the poison goes to their brains: they have seizures on the sand, and some have bitten surfers and swimmers. The rescue center that treats them calls 2026 the biggest outbreak in its history, more than a hundred cases before the usual season was over.",
+   "seen": "A beach lined with sea lions bobbing their heads and shaking, and one charging out of the surf at a surfer.",
+   "question": "Why are sea lions suddenly attacking people?",
+   "data": {
+    "finding": "The Marine Mammal Center, which usually sees 70 to 90 domoic acid cases a year, logged more than 100 along California's coast in 2026 and called it its largest outbreak.",
+    "publisher": "The Marine Mammal Center / SFGate",
+    "url": "https://www.marinemammalcenter.org/news/sf-gate-sick-disoriented-sea-lions-are-washing-up-on-california-beaches"
+   },
+   "w5": {
+    "who": "California sea lions, their rescuers, and surfers and swimmers",
+    "what": "A toxic algae bloom is poisoning sea lions' brains",
+    "when": "2026, after attacks on people in spring 2025",
+    "where": "The California coast",
+    "why": "Algae make a nerve poison that builds up in the fish sea lions eat"
+   },
+   "sources": [
+    "https://www.marinemammalcenter.org/news/sf-gate-sick-disoriented-sea-lions-are-washing-up-on-california-beaches",
+    "https://www.nationalgeographic.com/animals/article/poisoned-sea-lions",
+    "https://www.smithsonianmag.com/smart-news/algae-is-making-sea-lions-more-aggressive-in-california-180982483/"
+   ],
+   "beats": [
+    "A sea lion charges out of the surf at a surfer on a board",
+    "Under the water: a rust-colored cloud of algae and a school of fish swimming through it",
+    "A sea lion swallows fish after fish and its head starts to bob",
+    "A beach lined with shaking sea lions and rescuers with boards and nets",
+    "A rescue pen: a sea lion gets fluids from a bag and lifts its head"
+   ]
+  },
+  {
+   "id": "vape_truck_fires",
+   "stake": "you",
+   "when": 2026,
+   "hook": "One vape in the trash can burn a garbage truck down to its frame.",
+   "story": "Ten years ago this kind of fire barely existed. In 2025 waste and recycling plants in the US and Canada burned 448 times, the most ever counted, and August 2026 tied the record month; one hauler lost five trucks at four hundred thousand dollars each, and drivers now dump burning loads in the street to save the cab. The why: a throwaway vape hides a lithium battery, the truck's blade crushes it, the layers inside touch, and it heats itself until it jets flame into a hopper full of paper.",
+   "seen": "A garbage truck rolling down a suburban street with a jet of white fire shooting out of its back, then tipping the whole burning load onto the road.",
+   "question": "Why are garbage trucks suddenly bursting into flames?",
+   "data": {
+    "finding": "Fire Rover counted 448 fires at US and Canadian waste and recycling facilities in 2025, the highest yearly total since its count began in 2016, and blames lithium batteries, above all disposable vapes.",
+    "publisher": "Resource Recycling / Fire Rover",
+    "url": "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly"
+   },
+   "w5": {
+    "who": "Garbage truck drivers and recycling plant crews, and anyone who throws a vape in the bin",
+    "what": "Record numbers of truck and plant fires started by crushed lithium batteries",
+    "when": "2025 record year; August 2026 tied the record month",
+    "where": "Across the United States and Canada",
+    "why": "A crushed lithium battery shorts inside and heats itself until it bursts into flame in a truck full of paper and plastic"
+   },
+   "sources": [
+    "https://resource-recycling.com/e-scrap/2025/12/10/vape-fires-cost-waste-recycling-sector-2-5b-yearly",
+    "https://resource-recycling.com/e-scrap/2026/09/23/facility-fires-remain-high-across-us-canada-in-august/",
+    "https://www.roseville.ca.us/news/what_s_happening_in_roseville/three_truck_fires__one_cause__batteries",
+    "https://www.boisestatepublicradio.org/news/2026-04-22/trash-rechargable-batteries-fire"
+   ],
+   "beats": [
+    "A hand drops a spent vape into a kitchen bin full of paper",
+    "A garbage truck's blade comes down and a white jet of flame shoots out of the hopper",
+    "A cut-open battery: the thin layers touch, glow and the cell swells like a balloon",
+    "The driver tips the whole burning load onto the street and a fire crew hoses it",
+    "A recycling plant's conveyor: one vape among the cans, and a sprinkler robot swings to it"
+   ]
+  },
+  {
+   "id": "heathrow_fatberg",
+   "stake": "you",
+   "when": 2026,
+   "hook": "A half-kilometre monster grew in the sewer under Heathrow, and your wet wipes built it.",
+   "story": "In March 2026 sewer crews near Heathrow Airport found a fatberg 500 metres long, months after 100 and 120 tonne ones were dug out of London and Oxford. The why: a wipe labelled flushable does not fall apart, it snags, cooking fat poured down sinks cools and sets around it like candle wax, and the lump grows until the sewer backs up into homes.",
+   "seen": "A brick sewer tunnel plugged wall to wall by a pale greasy mass with wipes hanging out of it, a worker with a shovel beside it for scale.",
+   "question": "How does a sewer grow a monster?",
+   "data": {
+    "finding": "Water UK says about 2.9 billion wet wipes are flushed in Britain each year and wipes are in 94% of sewer blockages; the fatberg found near Heathrow in March 2026 was 500 metres long.",
+    "publisher": "Water UK / Thames Water",
+    "url": "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes"
+   },
+   "w5": {
+    "who": "Thames Water's sewer crews, and every household that flushes a wipe",
+    "what": "A 500 metre fatberg blocking the sewers by Heathrow Airport",
+    "when": "March 2026",
+    "where": "West London, England",
+    "why": "Wet wipes do not break down, and cooking fat cools and hardens around them"
+   },
+   "sources": [
+    "https://water.org.uk/news-views-publications/views/one-year-go-upcoming-ban-plastic-wet-wipes",
+    "https://www.thameswater.co.uk/news/2025/oct/thames-water-removes-100-tonne-fatberg",
+    "https://www.thameswater.co.uk/news/2025/aug/120-tonne-fatberg-removed-from-oxford-sewer"
+   ],
+   "beats": [
+    "A sewer tunnel plugged wall to wall by a pale greasy mass",
+    "A wipe goes down a toilet and comes out of the pipe whole, snagging on a brick",
+    "A frying pan of fat is poured down a sink and sets white around the wipe",
+    "The lump rolls and grows like a snowball until it fills the tunnel",
+    "A street manhole burps and a bathroom floor floods"
+   ]
+  },
+  {
+   "id": "michigan_ice_shove",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "In Michigan the frozen lake climbed out of the water and smashed into people's houses.",
+   "story": "In April 2026, after heavy rain and snowmelt flooded Cheboygan County, wind drove the breaking lake ice of Black Lake and Mullett Lake onto shore. The sheets piled into walls of ice that rammed through windows, doors and walls of lakeside homes, in places as high as the roof; one woman's house was damaged beyond repair. The why: a lake's ice sheet is a raft miles wide; when a thaw loosens it from the shore and floodwater lifts it, a steady wind pushes the whole sheet, and the shore is where it has to go.",
+   "seen": "A wall of broken lake ice grinding up a lawn and punching through the side of a lake cottage.",
+   "question": "How does a frozen lake crawl into people's houses?",
+   "data": {
+    "finding": "In April 2026 wind-driven ice shoves on Black Lake and Mullett Lake pushed ice into homes, in places reaching rooftop height, after nearly every waterway in Cheboygan County overflowed.",
+    "publisher": "Associated Press (via WTOP)",
+    "url": "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/"
+   },
+   "w5": {
+    "who": "Lakeside homeowners in Cheboygan County, Michigan",
+    "what": "Ice shoves: lake ice pushed ashore into houses",
+    "when": "April 2026",
+    "where": "Black Lake and Mullett Lake, northern Michigan",
+    "why": "Floodwater lifted and loosened the ice sheet and the wind shoved the whole sheet ashore"
+   },
+   "sources": [
+    "https://wtop.com/national/2026/04/heavy-rain-and-snowmelt-are-hurtling-large-chunks-of-ice-into-northeastern-michigan-homes/",
+    "https://bridgemi.com/michigan-environment-watch/after-floods-ice-chunks-battering-homes-in-northern-michigan/",
+    "https://fortune.com/2026/04/23/its-raining-ice-in-michigan-theyre-mini-glaciers-if-you-will/"
+   ],
+   "beats": [
+    "A wall of ice punches through a lake cottage",
+    "Rain and snowmelt flood the lake and lift the ice",
+    "The ice sheet breaks free of the shore",
+    "Wind shoves the whole sheet up the lawn",
+    "Ice stacks as high as the roof"
+   ]
+  }
+ ]
+}

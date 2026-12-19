@@ -1,0 +1,264 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Outside a ranch fence with a 'TEXAS CATTLE CO.' sign and a Texas flag, a tan cow covered in small teal-and-red bug shapes stands behind Data, who points a magnifying glass at it. A red sore shows on its flank in one still.",
+   "props": [
+    {
+     "name": "flesh-eating fly",
+     "visible": true,
+     "reads_as": "sprinkle of tiny teal-and-red specks, like confetti or thumbtacks",
+     "size_reads": null
+    },
+    {
+     "name": "Texas cattle",
+     "visible": true,
+     "reads_as": "smooth tan cow, partly blocked by Data",
+     "size_reads": null
+    },
+    {
+     "name": "being eaten alive (wound)",
+     "visible": true,
+     "reads_as": "pink-red spot with white flecks, seen in only one still",
+     "size_reads": null
+    },
+    {
+     "name": "'wiped out / back this year'",
+     "visible": false,
+     "reads_as": "nothing shows the fly was gone and has come back",
+     "size_reads": false
+    }
+   ],
+   "he_does": "Points a magnifying glass at the cow from a step away and reacts. The glass never comes near the flies.",
+   "problems": [
+    "The flies are speck-sized and read as confetti, not flies, at thumbnail size.",
+    "The wound shows in only one still, and in the other stills the cow looks fine, so 'eating alive' doesn't read.",
+    "Data's body covers the front half of the cow and the middle of the fly cloud.",
+    "The 'TEXAS CATTLE CO.' sign is cut by Data's head in stills 3 and 4.",
+    "Nothing shows 'wiped out, now back'.",
+    "The top half of the frame is just trees and sky, and the cow sits small in the middle distance, so it wouldn't stop a scrolling thumb.",
+    "The cow is a smooth, featureless plastic shape.",
+    "The magnifying glass is a held prop that does nothing; the event happens without Data.",
+    "'wiped out / back this year': not visible",
+    "'wiped out / back this year': its size does not read"
+   ],
+   "fix": "Fill the lower two-thirds of the frame with the cow's flank, close up. Show a raw red wound, fist-sized relative to Data, with a few large, clearly winged flies (each about the size of Data's hand) landing on it and the wound growing across the four stills. Data stands on the left, below the 28% line, and swats one fly off with his magnifying glass so we see it touch. Show the sign whole in the background, clear of his head. Add a stamped 'ERADICATED 1966' sign with a red X falling over in the last still.",
+   "line": "A flesh-eating fly America wiped out is back this year, eating Texas cattle alive."
+  },
+  {
+   "shot": 2,
+   "sees": "In a hospital room, Data's huge head leans over a disembodied fake human arm on a steel tray. The arm has a pink patch with white bits on it, and an IV pole stands beside it.",
+   "props": [
+    {
+     "name": "maggots",
+     "visible": true,
+     "reads_as": "a few tiny white grains on a pink patch, like rice",
+     "size_reads": null
+    },
+    {
+     "name": "living person",
+     "visible": true,
+     "reads_as": "a lone mannequin arm lying on a tray that runs to the bed; no person, no face",
+     "size_reads": null
+    },
+    {
+     "name": "cow (the 'don't stop at cows' comparison)",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Leans in and stares, then pulls back and gapes. He never touches the arm or the maggots.",
+   "problems": [
+    "The maggots are rice-sized white grains, too small to read on a phone.",
+    "'Burrow into' isn't shown happening: nothing moves into the skin across the four stills.",
+    "The arm reads as a severed mannequin arm, not a living person.",
+    "There's no cow, so 'don't stop at cows' has nothing to compare with.",
+    "Data's head fills half the frame and is cut by the left edge in stills 3 and 4.",
+    "In stills 1 and 2 Data's face is right over the arm, which reads like he's sniffing or about to bite it.",
+    "The arm is a smooth tube with no skin detail.",
+    "cow (the 'don't stop at cows' comparison): not visible"
+   ],
+   "fix": "Show a whole cartoon patient lying on the bed with a visible worried face and a bandaged forearm. Data holds a magnifying glass over the forearm, at arm's length and nowhere near his mouth. Inside the glass, make the maggots thumb-sized and segmented, and across the four stills show them wriggling down into the skin until only their tails show. Put a small inset of the cow from shot 1 on a wall monitor so cow and person share one still.",
+   "line": "Its maggots don't stop at cows: they burrow into living people too."
+  },
+  {
+   "shot": 3,
+   "sees": "Inside a dark ribbed tunnel with yellow boxes and a roller conveyor, Data points out an open round hatch at flat green land. A dark cloud of specks pours out and settles on the ground.",
+   "props": [
+    {
+     "name": "plane",
+     "visible": true,
+     "reads_as": "a round tunnel or pipe; nothing says aircraft",
+     "size_reads": null
+    },
+    {
+     "name": "clouds of sterile flies",
+     "visible": true,
+     "reads_as": "a speckled smudge, like smoke or pepper",
+     "size_reads": null
+    },
+    {
+     "name": "'sterile' (can't breed)",
+     "visible": false,
+     "reads_as": "nothing marks the flies as sterile",
+     "size_reads": null
+    },
+    {
+     "name": "wild flies",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Points out the hatch, then stands and grins. He doesn't release anything.",
+   "problems": [
+    "The interior doesn't read as a plane: no wings, windows or seats, and the ground isn't far below.",
+    "The flies are a smudge of specks with no fly shape.",
+    "Nothing shows 'sterile'.",
+    "Wild flies are never shown, so 'couldn't breed' has no picture.",
+    "The yellow boxes are blank, featureless cubes that never open, so where the flies come from is unclear.",
+    "Data only stands beside the drop.",
+    "The hatch view is mostly empty flat ground and grey sky.",
+    "'sterile' (can't breed): not visible",
+    "wild flies: not visible"
+   ],
+   "fix": "Shoot from outside, with a propeller plane flying across the top third and the ground far below. Data leans out of the open door and tips a box labelled 'STERILE' so we see the box at the door edge. A stream of large, clearly winged flies, each marked with a crossed-out heart or 'X' badge, pours down. In the last still, on the ground, a wild fly meets a sterile one, and an egg pops into a big red X.",
+   "line": "Last time, America won by dropping clouds of sterile flies from planes, so the wild ones couldn't breed."
+  },
+  {
+   "shot": 4,
+   "sees": "Data stands small in a dark jungle before a tall wire fence signed 'PANAMA FLY BARRIER', holding a rope that runs off through the fence. A cloud of red-and-teal specks behind the mesh grows until big winged flies stream toward the camera.",
+   "props": [
+    {
+     "name": "wild swarm",
+     "visible": true,
+     "reads_as": "speck cloud at first, then big orange-headed winged flies in the last still",
+     "size_reads": null
+    },
+    {
+     "name": "Panama jungle",
+     "visible": true,
+     "reads_as": "dark leafy undergrowth behind a fence",
+     "size_reads": null
+    },
+    {
+     "name": "barrier being burst",
+     "visible": true,
+     "reads_as": "an intact wire fence; it never visibly breaks",
+     "size_reads": null
+    },
+    {
+     "name": "2023 / heading north",
+     "visible": false,
+     "reads_as": "absent",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds a slack rope that leads to a white object behind the fence, doing nothing with it while the swarm comes through.",
+   "problems": [
+    "The fence never breaks, so 'burst out' isn't shown.",
+    "Data holds a rope that does nothing while the event happens without him.",
+    "Data is tiny in stills 2-4, and in still 1 his head fills the frame and hides everything.",
+    "The 'PANAMA FLY BARRIER' sign is cut by the frame edge and Data's head in still 1.",
+    "Nothing shows 2023 or the swarm heading north (no arrow, map or compass).",
+    "The white shape behind the fence can't be identified.",
+    "The frame is very dark, so the speck cloud has low contrast against the foliage.",
+    "2023 / heading north: not visible"
+   ],
+   "fix": "Use a medium-wide shot with Data at a third of the frame height, the sign whole and lit at top left, and a big '2023' stencilled on the fence. Across the stills, the mesh bulges, then a panel rips open, and hand-sized flies blast through toward the camera. Data, propping the fence up with both hands, gets knocked back. A ground arrow painted 'NORTH \u2192 USA' points the way the swarm flies.",
+   "line": "Then in 2023, a wild swarm burst out of the Panama jungle and headed north."
+  },
+  {
+   "shot": 5,
+   "sees": "Data stands under a red patio umbrella on an empty town street with two smokestacks in the distance. A swarm of big cartoon flies gathers above him, and a plane appears at the top-left corner.",
+   "props": [
+    {
+     "name": "giant fly factory",
+     "visible": false,
+     "reads_as": "two thin distant smokestacks, a generic power plant",
+     "size_reads": false
+    },
+    {
+     "name": "flies dropped",
+     "visible": true,
+     "reads_as": "big winged flies hovering",
+     "size_reads": null
+    },
+    {
+     "name": "plane",
+     "visible": true,
+     "reads_as": "white plane, cut by the frame edge, in the last still only",
+     "size_reads": null
+    },
+    {
+     "name": "your town",
+     "visible": true,
+     "reads_as": "an empty suburban street",
+     "size_reads": null
+    }
+   ],
+   "he_does": "Holds an umbrella and looks up as the flies arrive.",
+   "problems": [
+    "The 'giant fly factory' isn't shown: two thin smokestacks in the haze don't read as a fly factory or as giant.",
+    "The plane appears only in the last still and is cut by the top-left edge.",
+    "The flies hover rather than fall, so 'dropped' isn't clearly shown.",
+    "The answer (Texas is building it) has no picture: no Texas, no construction.",
+    "The lower half of the frame is empty road.",
+    "giant fly factory: not visible",
+    "giant fly factory: its size does not read"
+   ],
+   "fix": "Open on a huge factory under construction, with cranes and a 'TEXAS STERILE FLY FACTORY' banner across the top half and Data tiny at its gate for scale. Then cut, inside the same shot, to Data under the umbrella on a town street. A whole plane crosses mid-frame and flies rain down, visibly bouncing off the umbrella canopy (contact in frame), while a neighbour at a window gapes.",
+   "line": "Texas is building a giant fly factory to do it all again. Want flies dropped over your town?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "repeats": [
+  {
+   "what": "A swarm of flies gathers into a cloud and pours toward the camera or ground",
+   "shots": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "what": "Flies dropped from a plane (the hatch drop, then the plane over the town)",
+   "shots": [
+    3,
+    5
+   ]
+  },
+  {
+   "what": "Data stands to one side and stares at a fly-covered thing he never touches",
+   "shots": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 3,
+   "why": "A dark tunnel with blank boxes, and a far-off smudge drifting onto flat land while Data stands and smiles. Nothing reads as a plane or a dramatic drop."
+  },
+  {
+   "shot": 4,
+   "why": "For most of the shot Data is tiny in a dark jungle facing an intact fence, and the speck cloud barely shows until the last still."
+  },
+  {
+   "shot": 1,
+   "why": "The hook is a wide, calm farm with a cow that looks mostly fine. The 'eaten alive' horror is a speck-sized detail."
+  }
+ ],
+ "repeat_fix": "Shot 3: replace the swarm cloud with a close-up of individual flies. A conveyor of glowing 'STERILE' flies goes into a big chute, then one sterile fly lands beside a wild fly and their egg pops into a red X. The plane is shown from outside only briefly. Shot 4: make the event the fence physically ripping open, plus a map arrow racing north from Panama to Texas, instead of another cloud. Shot 5: make the event the giant factory being built, then a short umbrella gag with flies bouncing off. Show the dropping only as a plane shadow, not a third swarm. Shots 1-4: have Data do something different each time (swat, magnify, tip a box, brace the fence) instead of standing and staring.",
+ "one_line": "The topic is great, but the flies read as confetti specks, the key acts never happen in frame (maggots burrowing, sterile flies, the fence bursting, the factory), Data mostly stands and points, and three shots in a row end on the same swarm cloud.",
+ "shots_hash": "a76265b0529642cf",
+ "round": 3,
+ "rev": "3",
+ "sha": "6846907686324b8790496ff060a76752c27b316a"
+}

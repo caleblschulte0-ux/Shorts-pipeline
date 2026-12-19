@@ -1,0 +1,268 @@
+{
+ "ok": false,
+ "shots": [
+  {
+   "shot": 1,
+   "sees": "Data stands in a dim grey room with a window; through it a small white-and-red plane tips over, two cups fly off a shelf and land on the floor, and a wall gauge reads 252 MPH.",
+   "props": [
+    {
+     "name": "hurricane hunter plane",
+     "visible": true,
+     "reads_as": "small white toy airplane seen through a window",
+     "size_reads": null
+    },
+    {
+     "name": "the hurricane (Melissa)",
+     "visible": false,
+     "reads_as": "dark grey jagged band behind the window glass",
+     "size_reads": null
+    },
+    {
+     "name": "the tossing (plane thrown around)",
+     "visible": true,
+     "reads_as": "plane tilted nose-up in one still, gone in the next",
+     "size_reads": null
+    },
+    {
+     "name": "wind gauge 252 MPH",
+     "visible": true,
+     "reads_as": "white wall clock",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts; his mouth falls open",
+   "problems": [
+    "The plane is a small model outside a window, about 1/6 of the frame wide, so it reads as a toy on a shelf, not a real aircraft caught in a storm.",
+    "The 'tossed' moment shows up in only one still (still 3). In still 4 the plane has simply vanished, so the viewer never sees it thrown.",
+    "The room does not tilt or shake, so the camera is calm while the line says the plane was thrown around.",
+    "No storm can be read: the window shows a grey smear, not hurricane clouds or an eyewall.",
+    "Data only stands beside the event, doing nothing with it.",
+    "The bottom 40% of the frame is empty brown floor.",
+    "'252 MPH' is tiny text on a small gauge, unreadable on a phone.",
+    "Nothing here would stop a scrolling thumb in one second: still 1 is a man in a quiet room.",
+    "The cabin setting is confusing: it looks like an office looking out at a plane, not the inside of the plane.",
+    "the hurricane (Melissa): not visible"
+   ],
+   "fix": "Put the camera inside the plane's cockpit, looking out through the windscreen into a wall of spiralling grey cloud with lightning. Data is strapped into the co-pilot seat in the lower third, below the 14-28% band. In still 1 the whole cabin rolls 30\u00b0 and the horizon tilts. In still 2 Data's coffee cup and clipboard float up past his face. In still 3 the cabin drops and Data's glasses lift off his nose. In still 4 the 252 MPH dial, filling 1/4 of the frame, redlines and shakes in close-up. Open on the roll in frame 1.",
+   "line": "In October 2025, Hurricane Melissa tossed a hurricane hunter plane like a toy."
+  },
+  {
+   "shot": 2,
+   "sees": "Data stands in heavy rain by a 'BLACK RIVER' sign in front of a row of colourful box houses; one brown roof lifts off and flies up, and afterwards every house is an open topless box.",
+   "props": [
+    {
+     "name": "houses of Black River",
+     "visible": true,
+     "reads_as": "pastel cardboard boxes with doors",
+     "size_reads": null
+    },
+    {
+     "name": "roofs blowing off",
+     "visible": true,
+     "reads_as": "a flat brown slab flying up, cut off by the top edge",
+     "size_reads": "partly: the roofs are gone after the cut, but only one is seen leaving"
+    },
+    {
+     "name": "Black River sign",
+     "visible": true,
+     "reads_as": "green wooden town sign",
+     "size_reads": null
+    },
+    {
+     "name": "the hurricane slamming in",
+     "visible": true,
+     "reads_as": "diagonal grey rain and bent palm trees",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, looking up worriedly",
+   "problems": [
+    "The roof coming off appears in only one still, and the flying roof is cut off by the top edge of the frame.",
+    "'Almost every house' is not seen happening: the other roofs simply disappear between stills 2 and 3.",
+    "Without their roofs the houses are smooth, featureless pastel boxes with no tin, beams or debris, so they read as cardboard props, not wrecked homes.",
+    "Data's big head covers the lower-left quarter of the frame and hides the foreground houses.",
+    "Data only stands and watches.",
+    "The rain lines are dense enough to grey out the whole picture and lower the contrast on the houses."
+   ],
+   "fix": "Lower the camera behind Data's shoulder, with Data small at bottom-left clutching the sign post as his coat flaps sideways. Line up 5 houses with corrugated red-and-silver tin roofs across the middle of the frame. Peel the roofs off one after another from left to right over the four stills, each sheet curling and tumbling across the frame, and show torn beams and a flying sheet of tin hitting the sign in the last still. Keep the roofs fully inside the frame.",
+   "line": "Hours later it slammed into Jamaica and blew the roof off almost every house in the town of Black River."
+  },
+  {
+   "shot": 3,
+   "sees": "Data stands on a sea platform beside a monitor whose small green swirl, timestamped 0h to 24h, swells into a large pink-orange ring labelled CAT 5.",
+   "props": [
+    {
+     "name": "Melissa as a weak storm",
+     "visible": true,
+     "reads_as": "small green swirl icon on a screen",
+     "size_reads": null
+    },
+    {
+     "name": "Melissa as a monster",
+     "visible": true,
+     "reads_as": "pink-orange donut / candy disc",
+     "size_reads": "partly: it grows against the fixed screen frame, but the swirl is a screen graphic"
+    },
+    {
+     "name": "single day (time)",
+     "visible": true,
+     "reads_as": "small yellow '0h/6h/12h/24h' text in the corner",
+     "size_reads": null
+    },
+    {
+     "name": "TROPICAL STORM / CAT 5 labels",
+     "visible": true,
+     "reads_as": "small labels under the swirl",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts; glances at the screen, then looks back worried",
+   "problems": [
+    "This is a TV screen showing a graphic, not a storm: it is the most abstract shot in the video.",
+    "The 'monster' is a pink donut with a hole and reads as candy, not a hurricane.",
+    "The time stamps and the 'TROPICAL STORM'/'CAT 5' labels are small enough to be unreadable on a phone.",
+    "'Days before' versus 'single day' never has its two states in one still: the weak storm is gone by the time the monster appears.",
+    "Data only stands beside a screen.",
+    "There are big areas of sky and empty dark deck."
+   ],
+   "fix": "Drop the screen. Put a real 3D cloud swirl over the sea, starting as a fist-sized wisp beside Data. Over the four stills it spins up into a towering white hurricane with a clear eye, until it fills the upper 2/3 of the frame and dwarfs him. A big day/night sun-and-moon dial in the corner sweeps through one turn, and a ghost outline of the small storm stays in place for comparison. Data stumbles backward and grips the rail as the wind pulls at his coat.",
+   "line": "Days before, Melissa was a weak storm. Then, in a single day, it grew into a monster."
+  },
+  {
+   "shot": 4,
+   "sees": "In a cutaway of the ocean, Data stands on a ledge pushing a long striped thermometer into orange water; its red column rises to the top while orange funnels rise from the water into a dark swirling ceiling, under the caption 'HOT ALL THE WAY DOWN'.",
+   "props": [
+    {
+     "name": "hot sea far below the surface",
+     "visible": true,
+     "reads_as": "flat orange gradient block",
+     "size_reads": "partly: the long thermometer shows depth, but there is no scale or depth marker"
+    },
+    {
+     "name": "thermometer measuring it",
+     "visible": true,
+     "reads_as": "thin striped pole turning red",
+     "size_reads": null
+    },
+    {
+     "name": "churning storm",
+     "visible": true,
+     "reads_as": "dark brown wood-grain ceiling",
+     "size_reads": null
+    },
+    {
+     "name": "warm water being sucked up",
+     "visible": true,
+     "reads_as": "small orange smoke columns in the background",
+     "size_reads": null
+    }
+   ],
+   "he_does": "holds the thermometer down into the water",
+   "problems": [
+    "The thermometer cuts through the caption 'HOT ALL THE WAY DOWN' and hides the E of THE.",
+    "The storm overhead reads as a brown wooden ceiling, not churning cloud.",
+    "The warm water being sucked up is small orange plumes far in the background and never visibly connects to the storm in a way that reads as 'feeding'.",
+    "The sea is a flat orange gradient with no water surface detail, so it reads as a coloured wall rather than ocean.",
+    "The white bubble blobs are featureless and scattered at random.",
+    "The ledge Data stands on reads as a wooden shelf, not a sea surface."
+   ],
+   "fix": "Move the thermometer to the left third and the caption to the top-right so they never overlap. Make the overhead storm a spinning grey-white cloud base. In the foreground, show one thick spiralling waterspout of glowing orange water rising from deep in the cutaway, up past Data, into the cloud, which visibly swells larger in each still. Have the water darken from orange to deep red with depth to show heat far below, and add depth marks of 50 m and 100 m on the side.",
+   "line": "The sea was hot far below the surface, so the churning storm kept sucking up warm water and feeding itself."
+  },
+  {
+   "shot": 5,
+   "sees": "Two tall glass tubes stand on a beach, labelled '1970s' and 'NOW'; the 1970s tube holds one white swirl while the NOW tube fills to three, then a yellow 'x3' tag pops up as Data walks in front.",
+   "props": [
+    {
+     "name": "1970s storm count",
+     "visible": true,
+     "reads_as": "glass tube with one white shell / cinnamon roll",
+     "size_reads": "yes"
+    },
+    {
+     "name": "now storm count (3x)",
+     "visible": true,
+     "reads_as": "glass tube stacked with three white shells",
+     "size_reads": "yes, side by side, labelled and seen filling"
+    },
+    {
+     "name": "warming seas",
+     "visible": false,
+     "reads_as": "calm grey sea in the background",
+     "size_reads": null
+    },
+    {
+     "name": "your coast",
+     "visible": true,
+     "reads_as": "tiny toy houses and palms on the left",
+     "size_reads": null
+    },
+    {
+     "name": "x3 label",
+     "visible": true,
+     "reads_as": "small yellow tag",
+     "size_reads": null
+    }
+   ],
+   "he_does": "stands and reacts, stepping in front of the NOW tube",
+   "problems": [
+    "In stills 3-4 Data's body covers the 'NOW' label, cutting it to 'NO', and crowds the x3 tag.",
+    "The white swirls read as seashells or cinnamon rolls, not hurricanes.",
+    "'As seas warm' is never shown: no hot water, colour or heat.",
+    "'Is your coast next?' has no picture: the coast is tiny, half-hidden houses on the left and nothing threatens them.",
+    "The x3 tag is small and only shows up in the last still.",
+    "Data only stands beside the tubes.",
+    "warming seas: not visible"
+   ],
+   "fix": "Keep the two tubes, but move Data to the far left, pointing at them, so both labels stay clear. Make the swirls grey spinning clouds with a red eye. Put a big 'x3' in large white-on-red text above the NOW tube from still 3 onward. For the end, swing the camera round: the three storms burst out of the NOW tube and head for a close-up beach town with houses at 1/3 of the frame, and Data turns to the camera.",
+   "line": "Melissa wasn't a fluke. As seas warm, storms blow up this fast nearly three times as often as in the 1970s. Is your coast next?"
+  }
+ ],
+ "unjudged": [],
+ "worst": 1,
+ "repeats": [
+  {
+   "what": "Data stands still and stares worriedly while the event happens beside or behind him, with no physical part in it",
+   "shots": [
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "what": "A storm shown as a white or coloured flat swirl icon that grows or multiplies (a screen swirl growing, then shell-swirls stacking in tubes)",
+   "shots": [
+    3,
+    5
+   ]
+  },
+  {
+   "what": "A 'the count/size goes up over four stills' reveal with a label stepping up (0h to 24h with TROPICAL STORM to CAT 5; 1970s/NOW with x3)",
+   "shots": [
+    3,
+    5
+   ]
+  }
+ ],
+ "dull": [
+  {
+   "shot": 1,
+   "why": "The plane being thrown happens as a tiny model through a far window. Data stands in a quiet room and only two cups fall, so there is no jolt to grab the viewer."
+  },
+  {
+   "shot": 3,
+   "why": "A man stands looking at a TV screen where a graphic grows; there is no wind, no ocean, no danger."
+  },
+  {
+   "shot": 5,
+   "why": "Swirls stack up in glass tubes while Data stands; the 'is your coast next' threat is never shown, so the ending has no punch."
+  }
+ ],
+ "repeat_fix": "Make Data physically caught in each event instead of standing beside it: shot 1 thrown around inside the cockpit; shot 2 clinging to the sign as roofs fly past; shot 3 on a boat deck as a real cloud storm spins up over him; shot 4 stays as the thermometer measurement; shot 5 with storms bursting out of the tube toward a beach town. In shot 3, replace the screen-swirl growth with a real 3D storm towering over him, so shot 5 is the only counting gag.",
+ "one_line": "The facts land, but every shot is Data standing and staring at a distant or abstract event (a toy plane through a window, a TV graphic, shell-swirls in tubes). The hook doesn't jolt, the roofs mostly vanish off-screen, and Data hides the NOW label at the payoff.",
+ "shots_hash": "a0a083724798f6f7",
+ "round": 3,
+ "rev": "3",
+ "sha": "7eb183386bbd2db938970276d02f46cfa582509e"
+}

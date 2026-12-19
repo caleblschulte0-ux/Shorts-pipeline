@@ -1,0 +1,38 @@
+{
+ "retell": "In March 2026 a one-ton space rock exploded over Houston, and because our thick air slowed every piece down, the bit that crashed into Sherrie James's bedroom was only the size of a golf ball, and it came to rest by her TV.",
+ "twist": "A one-ton fireball shook a whole city, but the piece that came through the roof was only a golf ball that bounced off the floor and rolled to a stop beside the TV. The same air that blew the rock apart also slowed every piece down to an ordinary fall.",
+ "payoff": "Yes. The title asks how a space rock ended up in a bedroom, and line 5 shows it: a golf-ball piece bouncing off Sherrie's floor and stopping by her TV. Line 4 explains why it did not wreck the house, because the air braked it. The scale drop from one ton to a golf ball is the payoff.",
+ "chain": "Mostly a good chain. Line 2 (the air can't get out of the way, so it burns) leads to line 3 ('So' it cracked apart with a bang), line 4 turns against it ('But' the same air braked the pieces), and line 5 follows ('So' a golf ball lands gently). Line 2 carries two jobs at once: it teases the bedroom ending and also explains why the rock burns. That makes it the hardest line to follow on one listen, but it is not filler.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "Night sky over the Houston skyline: a fireball about the size of a delivery van tears across it and flashes white over the downtown towers.",
+  "A close chase on the rock: a glowing wall of compressed air piles up in front of it, its outer skin peels off in burning flakes, and a long blazing trail stretches behind it.",
+  "High over Houston's lit grid of streets, the fireball splits into a spray of glowing shards. Below, a suburban house's windows rattle and a porch light swings.",
+  "The glowing shards' trails gutter out one by one. The dark pieces stop streaking sideways and drop straight down like falling pebbles over the rooftops.",
+  "Inside a bedroom: a small charred rock the size of a golf ball, sitting beside a real golf ball on the carpet next to the TV stand, with a small hole in the ceiling above."
+ ],
+ "unshowable": [],
+ "context": {
+  "who": "Sherrie James and her family",
+  "what": "A one-ton space rock exploded over the city, and a golf-ball-sized piece landed in Sherrie's bedroom",
+  "when": "March 2026",
+  "where": "Houston",
+  "why": "Thick air burned off the rock's skin, cracked it apart, then braked the pieces to an ordinary fall, so it arrived as a harmless golf ball instead of a one-ton impact"
+ },
+ "learned": "The atmosphere slows meteor fragments until they are just falling, so a one-ton space rock can reach the ground as golf-ball-sized pieces that bounce off a floor instead of blasting a crater.",
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "Line 2 is overloaded. The tease about Sherrie's bedroom and the explanation of why the rock burns compete in one breath. Split the tease off or shorten it to one idea.",
+  "Line 4 gives no number for how slow 'just falling' is (for example, about highway speed), so 'braked' stays abstract.",
+  "'Would you keep it?' is a weak closing question. A sharper one would tie to the stakes, such as whether a falling space rock is worth money or who it legally belongs to.",
+  "The hook line is factual rather than a threat or shock. Opening on the bedroom, with a rock from space next to the TV, would grab harder than the date."
+ ],
+ "scores": [
+  72,
+  78,
+  79
+ ],
+ "key": "07c4e35ea026d9de"
+}

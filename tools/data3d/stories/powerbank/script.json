@@ -1,0 +1,100 @@
+{
+ "slug": "powerbank",
+ "pipeline": "daily",
+ "title": "One Phone Charger Burned an Entire Passenger Plane",
+ "hook_text": "One charger burned a plane",
+ "cold_open_shot": 3,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-03 (third of the three-a-day schedule's first night). Air Busan Flight 391, Gimhae, 28 January 2025: a power bank in an overhead bin caught fire before takeoff; all 176 aboard slid out; the airliner burned to a total loss; South Korea then banned power banks from overhead bins. Topic from the stranger's pick (daily/picks/2026-12-03.pick.json, third). Built places only. Data is a passenger: flames roll out of the bin over his row, he opens the bin on a swelling, smoking battery pack, he pulls passengers off the bottom of the slide in the dark, he aims a fire truck's cannon at the burning roof at dawn, and at security he pulls the same little charger out of his own backpack.",
+ "pick": {
+  "date": "2026-12-03",
+  "id": "power_bank_burned_a_plane",
+  "why": "It ends on the charger in your own bag, which makes it personal, and the burned-out plane shell is a strong picture.",
+  "why_not_first": "the first two picks, skydiver_on_the_tail and gold_bar_courier, were made tonight as tailhang and goldbars; this is the next in the stranger's order"
+ },
+ "lines": [
+  "One phone charger in an overhead bin burned a whole passenger plane.",
+  "But nobody saw it coming: a power bank in a bag overhead started smoking before takeoff.",
+  "So all one hundred seventy six people slid down the emergency slides into the dark, and every one got out.",
+  "But the fire kept going, burning holes along the roof until the whole plane was a total loss.",
+  "So South Korea banned power banks from overhead bins. Is one in your bag right now?"
+ ],
+ "links": [
+  "but",
+  "so",
+  "but",
+  "so"
+ ],
+ "sources": [
+  {
+   "claim": "a power bank in an overhead compartment caused the fire that destroyed the plane",
+   "says": "Power bank likely caused S Korea plane fire - investigators",
+   "url": "https://www.bbc.com/news/articles/cj3n25rdr3lo",
+   "publisher": "BBC",
+   "year": 2025
+  },
+  {
+   "claim": "the fire broke out before takeoff, in an overhead bin, on Air Busan Flight 391 at Gimhae, 28 January 2025",
+   "says": "South Korea says battery pack is possible cause of Air Busan fire",
+   "url": "https://www.reuters.com/world/asia-pacific/south-korea-probe-finds-battery-pack-possible-source-air-busan-fire-2025-03-14/",
+   "publisher": "Reuters",
+   "year": 2025
+  },
+  {
+   "claim": "all 176 people on board got out down the slides",
+   "says": "All 176 people on board evacuated safely using inflatable slides.",
+   "url": "https://en.wikipedia.org/wiki/Air_Busan_Flight_391",
+   "publisher": "Wikipedia",
+   "year": 2025
+  },
+  {
+   "claim": "the fire burned holes along the roof and the plane was a total loss",
+   "says": "The fire generated holes along the length of the fuselage roof. ... destroyed by the flames and deemed a total loss",
+   "url": "https://en.wikipedia.org/wiki/Air_Busan_Flight_391",
+   "publisher": "Wikipedia",
+   "year": 2025
+  },
+  {
+   "claim": "South Korea banned power banks from overhead bins",
+   "says": "S. Korea bans power banks, e-cigarettes in overhead bins on planes",
+   "url": "https://en.yna.co.kr/view/AEN20250213005900320",
+   "publisher": "Yonhap",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "cabin_bin_fire_night",
+  "boarding_rear_cabin_bin",
+  "night_apron_slide",
+  "dawn_apron_burned_shell",
+  "airport_security_lane"
+ ],
+ "sets_why": "the fire in the order a passenger lives it: flames out of the bin over his row, the bag in the bin it started in, the slide into the dark, the burned shell at dawn, and the security lane where the next one is already in his bag",
+ "world": {
+  "logline": "A passenger's power bank catches fire in an overhead bin and burns a whole airliner to a shell; everyone gets out; the rules change.",
+  "hero": "Data as a passenger",
+  "place": "an airliner's cabin, its slide on the night apron, the burned shell at dawn, an airport security lane"
+ },
+ "draft_windows": [
+  [
+   0,
+   4.5
+  ],
+  [
+   4.5,
+   11.0
+  ],
+  [
+   11.0,
+   18.2
+  ],
+  [
+   18.2,
+   24.6
+  ],
+  [
+   24.6,
+   30.5
+  ]
+ ]
+}

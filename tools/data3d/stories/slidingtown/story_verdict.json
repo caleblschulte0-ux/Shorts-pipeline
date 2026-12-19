@@ -1,0 +1,87 @@
+{
+ "retell": "A neighborhood in Rancho Palos Verdes, California is sliding toward the ocean because two record wet winters soaked a slick clay layer deep under the whole hill, and now pumps drain it around the clock to slow the slide while people still live there.",
+ "twist": "Line 3: it isn't the cliffs crumbling. The entire hill is riding on a buried layer, like a rug sliding on a wet floor.",
+ "payoff": "Mostly yes. The title and line 1 promise a neighborhood sliding into the sea with people still living there. The lines before the question explain why it slides (soaked clay) and what keeps the residents there (pumps that are slowing it). It does not say how close the homes are to the sea or whether the slide has stopped, so 'into the sea' is never fully closed. The closing question fits.",
+ "chain": "Strong. 2 shows the sliding that 1 claims. 3 turns against the obvious explanation (not the cliffs). 4 explains why the buried layer gave way. 5 follows from 4 (so they drain the clay). No line is just another fact.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A row of real hillside houses above the Pacific, tilted and cracked, with a car parked in a driveway and someone at a window. People still live there.",
+  "A residential road split by a fresh step about a foot high, about the height of a car tire beside it, with the downhill half dropped and shoved sideways.",
+  "A cutaway of the hill: houses and road on top, and the whole block of earth sitting on one dark buried band and sliding seaward as one piece while the cliff face stays intact.",
+  "The same cutaway with two big winter storms of rain soaking down through the hill until the deep clay band turns glossy and wet like soap.",
+  "Pumps on wellheads across the hill pouring water out of pipes from that deep clay band, with the houses above still standing."
+ ],
+ "unshowable": [
+  2,
+  5
+ ],
+ "stiff": [],
+ "context": {
+  "who": "The people living in a Rancho Palos Verdes neighborhood",
+  "what": "The whole hill is sliding toward the ocean on a buried clay layer, tearing roads in half",
+  "when": "2024, after two record wet winters",
+  "where": "Rancho Palos Verdes, California",
+  "why": "Two record wet winters soaked a deep clay layer until it was slick, so the hill above it slides"
+ },
+ "learned": "A whole hillside can slide, up to a foot in a week, on a buried clay layer that heavy rain has soaked slick, and pumping the water out of that clay slows it down.",
+ "loop": "Why is a whole neighborhood sliding into the ocean, and why do people still live there?",
+ "answered_at": 4,
+ "repeats": [],
+ "generic_question": false,
+ "score": 80,
+ "pass": true,
+ "problems": [
+  "Line 2: 'a foot in a single week' is a rate. One frame can show a foot-wide break but not the week, so the speed only exists in the voice.",
+  "Line 5: 'it's slowing' is a change in rate that no single frame can show. The payoff picture shows pumps working, not the slide slowing.",
+  "The payoff does not fully close 'into the sea': it never says how near the homes are to the water or whether the slide has stopped.",
+  "Line 5 says the hill is 'held up by pumps', but the pumps drain the clay, they don't hold anything up. It is a small slip, but the closing question rests on it."
+ ],
+ "scores": [
+  80,
+  80,
+  82
+ ],
+ "panel": [
+  {
+   "score": 80,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a whole neighborhood sliding into the ocean, and why are people still living there?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 80,
+   "pass": false,
+   "cut": [],
+   "physical": [],
+   "unshowable": [
+    2,
+    5
+   ],
+   "stiff": [],
+   "loop": "Why is a whole neighborhood sliding into the ocean, and why do people still live there?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  },
+  {
+   "score": 82,
+   "pass": true,
+   "cut": [],
+   "physical": [],
+   "unshowable": [],
+   "stiff": [],
+   "loop": "Why is a whole neighborhood sliding into the ocean, and can anything stop it?",
+   "answered_at": 4,
+   "repeats": [],
+   "generic_question": false
+  }
+ ],
+ "key": "c55208146781ec6b"
+}

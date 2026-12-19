@@ -1,0 +1,153 @@
+{
+ "slug": "slidingtown",
+ "pipeline": "daily",
+ "title": "This California Neighborhood Is Sliding Into the Sea",
+ "hook_text": "A TOWN SLIDING INTO THE SEA",
+ "cold_open_shot": 2,
+ "voice": "am_fenrir",
+ "note": "Daily-pipeline 3D short, 2026-12-14 (the 7:17 Central fire, 13:17 UTC). First in the stranger's order for 2026-12-14. Facts from ABC7 (NASA JPL radar, about 4 inches a week, Sept 18 to Oct 17, 2024), ABC7/LAist (SoCalGas cut gas to 135 Portuguese Bend homes, July 29, 2024), LAist (the slide rides a buried layer of bentonite clay; record rain in 2023 and early 2024 soaked it) and the City of Rancho Palos Verdes (deep dewatering wells pump about a million gallons a day; the Portuguese Bend slide slowed 26%), checked 2026-12-14.",
+ "pick": {
+  "date": "2026-12-14",
+  "id": "palos_verdes_sliding_town",
+  "why": "the stranger: stop 8, pictures 8: a house cracked in half with the ocean behind it stops the thumb, the five pictures are all different, and the buried-clay explanation is a real why",
+  "why_not_first": ""
+ },
+ "brief": {
+  "belief": "the ground under a house is solid; land does not move under you",
+  "surprise": "a whole neighbourhood of ocean-view homes in Los Angeles County is riding downhill toward the Pacific, inches every week",
+  "question": "why is solid ground carrying a whole neighborhood toward the sea, and can it be stopped?",
+  "payoff": "the hill rides a buried clay layer that rain made slick as soap; pumping the water out slowed it by a quarter",
+  "payoff_line": 3,
+  "hooks": [
+   "A whole California neighborhood is sliding into the ocean, a little more every week.",
+   "These million-dollar homes are moving toward the sea while people still live in them.",
+   "This driveway was flat last year. Now half of it is a foot lower.",
+   "A family's ocean view is getting closer every week, because their house is moving.",
+   "You think the ground under your house can't move. In this town, it slides."
+  ],
+  "hook_pick": "the first: it names the thing and the threat, and leaves open why the ground moves until line 4"
+ },
+ "learns": [
+  "a whole California neighborhood is sliding toward the ocean with people still living in it",
+  "it is Rancho Palos Verdes, and parts of the hill moved as much as a foot in one week, tearing roads",
+  "the cliffs are not collapsing: the entire hill is sliding as one piece on something buried",
+  "what it slides on is a clay layer that two record wet winters soaked until it was slippery",
+  "pumping the water out of the clay is slowing the slide, so the neighborhood is held up by pumps"
+ ],
+ "lines": [
+  "A whole California neighborhood is sliding into the ocean, and people still live there.",
+  "In Rancho Palos Verdes in 2024, parts of the hill slid a foot in a single week, tearing roads in half.",
+  "Geologists found it wasn't the cliffs giving way. The whole hill was riding on something buried deep under it.",
+  "Two record wet winters in a row had soaked a layer of clay down there until it was slick as soap.",
+  "Now pumps drain that clay day and night, and it's slowing. Would you live on a hill held up by pumps?"
+ ],
+ "links": [
+  "so",
+  "but",
+  "so",
+  "so"
+ ],
+ "context": {
+  "who": "Geologists",
+  "what": "A whole California neighborhood is sliding into the ocean",
+  "when": "2024",
+  "where": "Rancho Palos Verdes",
+  "why": "Two record wet winters had soaked a layer of clay down there until it was slick as soap"
+ },
+ "data": {
+  "finding": "NASA Jet Propulsion Laboratory radar found the Portuguese Bend landslide in Rancho Palos Verdes moving an average of about 4 inches per week between Sept. 18 and Oct. 17, 2024.",
+  "source": "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/"
+ },
+ "sources": [
+  {
+   "claim": "A whole California neighborhood is sliding into the ocean, and people still live there.",
+   "says": "the Rancho Palos Verdes landslide area shifts about 4 inches closer to the ocean each week, according to NASA",
+   "url": "https://abc7.com/post/rancho-palos-verdes-landslide-area-shifts-4-inches-closer-ocean-each-week-according-nasa/15873316/",
+   "publisher": "ABC7 Los Angeles",
+   "year": 2024
+  },
+  {
+   "claim": "In Rancho Palos Verdes in 2024, parts of the hill slid a foot in a single week, tearing roads in half.",
+   "says": "land movement in the Portuguese Bend landslide reached as much as about a foot a week at its fastest, before dewatering wells slowed it; NASA JPL radar measured an average of about 4 inches a week in fall 2024",
+   "url": "https://www.geoengineer.org/index.php/news/geotechnical-fight-back-to-mitigate-the-once-thought-unstoppable-landlide-in-rancho-palos-verdes",
+   "publisher": "Geoengineer.org",
+   "year": 2024
+  },
+  {
+   "claim": "Geologists found it wasn't the cliffs giving way. The whole hill was riding on something buried deep under it.",
+   "says": "the Portuguese Bend complex is an ancient landslide: a huge block of the hill moves as one mass on a deep slip surface in bentonite clay, not a cliff face crumbling",
+   "url": "https://laist.com/news/climate-environment/rancho-palos-verdes-landslide-geology",
+   "publisher": "LAist",
+   "year": 2024
+  },
+  {
+   "claim": "Two record wet winters in a row had soaked a layer of clay down there until it was slick as soap.",
+   "says": "the ancient Portuguese Bend landslide slides on a layer of slippery bentonite clay, and record rain in 2023 and early 2024 soaked into the hill and sped it up",
+   "url": "https://laist.com/news/climate-environment/rancho-palos-verdes-landslide-geology",
+   "publisher": "LAist",
+   "year": 2024
+  },
+  {
+   "claim": "Now pumps drain that clay day and night, and it's slowing. Would you live on a hill held up by pumps?",
+   "says": "the city's deep dewatering wells have removed over 370 million gallons of groundwater, eight wells pumping about 1 million gallons per day, and land movement in the Portuguese Bend landslide decelerated by an average of 26%; residents remain in the slide area under evacuation warnings while the city pumps",
+   "url": "https://rpvca.gov/1768/2025-Community-Updates-Archive",
+   "publisher": "City of Rancho Palos Verdes",
+   "year": 2025
+  }
+ ],
+ "sets": [
+  "ocean_view_driveway_house_splits",
+  "coast_road_crack_tape_measure",
+  "backyard_core_drill_clay",
+  "storm_hillside_cutaway_clay",
+  "bluff_top_well_pump_sunset"
+ ],
+ "sets_why": "a golden-hour cul-de-sac high over the Pacific, a noon coast road with a yellow line, a night-storm cutaway of the hill, a shady stucco side yard, a sunset bluff with a well pump: five different grounds, skies and lights",
+ "world": {
+  "logline": "On an ocean-view driveway in Rancho Palos Verdes the concrete cracks between Data's feet and the far half of a white house drops away toward the sea; on the coast road below he stretches a tape across a crack in the yellow line and the far side drops and slides away, yanking the tape out of his hand; in a backyard beside a pool he pulls a long core sample up out of the drill hole and the bottom of it is wet grey clay; inside a storm-lit cutaway of the hill he pours water down a crack, it sinks to the grey clay layer that turns glossy, and the land above slides on it; on the bluff at sunset he throws the lever of a well pump, water gushes out of the hill, and the crack beside him stops opening",
+  "place": "Rancho Palos Verdes, on the Los Angeles coast",
+  "hero": "Data as the man measuring a hill that won't stay still",
+  "goal": "show why solid ground is sliding into the ocean and what slows it",
+  "time": "2024 into 2025",
+  "weather": "golden hour, coastal noon, shady afternoon, a night storm, sunset",
+  "path": [
+   "ocean_view_driveway_house_splits",
+   "coast_road_crack_tape_measure",
+   "backyard_core_drill_clay",
+   "storm_hillside_cutaway_clay",
+   "bluff_top_well_pump_sunset"
+  ],
+  "continuity": {
+   "the moving hill": "the same white houses, palms and blue Pacific in every outdoor shot, and the crack always opens downhill toward the sea"
+  }
+ },
+ "draft_windows": [
+  [
+   0,
+   5.4
+  ],
+  [
+   5.4,
+   11.6
+  ],
+  [
+   11.6,
+   17.4
+  ],
+  [
+   17.4,
+   23.6
+  ],
+  [
+   23.6,
+   30.4
+  ]
+ ],
+ "score": [
+  "dread",
+  "danger",
+  "mystery",
+  "mystery",
+  "resolve"
+ ]
+}

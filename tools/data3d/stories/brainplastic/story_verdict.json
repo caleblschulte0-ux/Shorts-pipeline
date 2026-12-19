@@ -1,0 +1,38 @@
+{
+ "retell": "Scientists in New Mexico found about a spoonful of plastic in human brains, mostly flakes of bags and bottles that slip past the brain's own barrier. Brains held far more than livers, the organ meant to filter the blood, and the amount is still going up.",
+ "twist": "The brain, which is built to keep junk out, held far more plastic than the liver, whose whole job is cleaning the blood.",
+ "payoff": "Mostly. The title and line 1 promise a spoon of plastic in your brain, and line 5 comes back to that same spoon: it was two-thirds full in 2016 and is still filling. It ends on an open question ('Where does it stop?') instead of saying what that means for the viewer, so the threat is left hanging rather than landed.",
+ "chain": "1 is the hook. 2 says what the plastic is. 3 follows BECAUSE of 2 (how the flakes get there). 4 turns AGAINST what you'd expect (the filter organ holds less). 5 follows BECAUSE of 4 (it's building up over time). Line 2 is the closest to 'here is another fact', but it sets up the flakes that line 3 needs.",
+ "cut": [],
+ "physical": [],
+ "pictures": [
+  "A cutaway of a person's head in profile with an ordinary plastic spoon heaped with grey flakes sitting inside the brain.",
+  "A plastic shopping bag and a water bottle on a lab bench, cracking apart into a drift of tiny flakes that pour into the spoon.",
+  "A cutaway of a neck artery carrying glinting flakes upward. At a glowing wall around the brain, normal grit bounces off while the plastic flakes slip through.",
+  "Side by side in the same lab: a brain with a heaped spoon of flakes beside it, and a liver with only a small pinch.",
+  "The same spoon twice on one bench: one labelled 2016 and two-thirds full, the other brimming and still being topped up by falling flakes."
+ ],
+ "unshowable": [],
+ "stiff": [],
+ "context": {
+  "who": "scientists in New Mexico, and the viewer's own brain",
+  "what": "they measured about a spoonful of bag and bottle plastic in human brains, more than in livers",
+  "when": "last year, compared with 2016",
+  "where": "New Mexico",
+  "why": "the plastic gets past the barrier meant to protect your brain and the amount keeps rising"
+ },
+ "learned": "Human brains now hold about a spoonful of microplastic, more than livers do, and up by about half since 2016 (from two-thirds full to a full spoon).",
+ "score": 78,
+ "pass": true,
+ "problems": [
+  "The closing asks 'Where does it stop?' but never says why a viewer should care (any harm, or what it means for them), so the stakes stay implied.",
+  "Line 1's 'may be' hedges the hook. 'There's a spoonful of plastic in your brain right now' hits harder.",
+  "Line 2's 'most of it' is a share the picture only roughly shows. Keep the bag and bottle pieces clearly recognisable in the flakes."
+ ],
+ "scores": [
+  78,
+  78,
+  80
+ ],
+ "key": "7958c10bbce7f12c"
+}

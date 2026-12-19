@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-15",
+ "note": "Batch for the 05:17Z fire. Most like: phoenix_twin_haboobs ~ lightning/hail (weather spectacle, STALLED ~1k); sargassum ~ banana (strange nature, STALLED ~1k); king tides ~ hailstone (STALLED); greenland ~ fjordwave; too_hot_to_fly ~ turbulence. None most like a FLOP (tumbleweeds, self-checkout, jet flip).",
+ "candidates": [
+  {
+   "id": "rodanthe_houses_falling",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Beach houses in North Carolina keep falling into the ocean, and eleven are already gone.",
+   "story": "Families bought stilt houses on the beach at Rodanthe on North Carolina's Outer Banks when the sand stretched far in front of them. The shore kept moving back, about six to twelve feet a year near the collapses. Since 2020 at least eleven houses have toppled into the surf, seven in 2024 alone, and in August 2025 Hurricane Erin's waves pounded the pilings of two more. The why: the Outer Banks are barrier islands that naturally roll toward the mainland, and rising seas plus stronger storm swells speed up the erosion, so houses built on the old shoreline end up standing in the ocean.",
+   "seen": "A two-storey beach house on stilts leaning and crashing into the waves.",
+   "question": "Why are beach houses in North Carolina falling into the ocean?",
+   "data": {
+    "finding": "The National Park Service says at least 11 Rodanthe houses have toppled into the surf in the past five years; two more were near collapse as Hurricane Erin's waves hit in August 2025.",
+    "publisher": "Associated Press via CBS News",
+    "url": "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin"
+   },
+   "w5": {
+    "who": "Homeowners in Rodanthe, NC; the National Park Service at Cape Hatteras",
+    "what": "Beach houses collapsing into the Atlantic",
+    "when": "2020 to August 2025",
+    "where": "Rodanthe, Outer Banks, North Carolina",
+    "why": "Barrier-island erosion sped up by rising seas and storm swells"
+   },
+   "sources": [
+    "https://www.cbsnews.com/news/photos-rodanthe-homes-near-collapse-outer-banks-hurricane-erin",
+    "https://www.npr.org/2024/11/16/nx-s1-5193808/house-collapse-outer-banks-rodanthe-north-carolina",
+    "https://www.smithsonianmag.com/smart-news/why-homes-are-collapsing-on-cape-hatteras-national-seashore-180980077/"
+   ],
+   "beats": [
+    "Waves smash the pilings under a beach house until it tips into the surf",
+    "An old photo-style beach shows the house far back from the water, then the sand slides away",
+    "The whole island creeps toward the mainland like a conveyor",
+    "A storm swell climbs the stilts of the next house",
+    "Debris from a house washes up miles down the beach"
+   ]
+  },
+  {
+   "id": "too_hot_to_fly",
+   "stake": "you",
+   "when": 2026,
+   "hook": "Your flight can be too hot to take off, and it's happening twice as often.",
+   "story": "Passengers in Las Vegas and Phoenix board in summer and wait while the crew asks for volunteers to get off. Hot air is thinner, so wings make less lift and engines less thrust; planes lose about 1% of lift for every 5.4 degrees F. An AP analysis in August 2026 found Las Vegas's airport hit the too-hot threshold about 18 days a year from 2020 to 2025, more than double the 1940s to 1960s. In July 2023 a Delta flight in Vegas heat asked people off, then was cancelled after hours on the hot plane.",
+   "seen": "An airliner roaring down a shimmering runway and failing to lift its nose.",
+   "question": "Why are planes getting too hot to take off?",
+   "data": {
+    "finding": "Harry Reid International Airport reached the heat threshold about 18 days a year in 2020-2025, more than double the 1940s-1960s average.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/Business/wireStory/rising-temperatures-flights-taking-off-time-135380063"
+   },
+   "w5": {
+    "who": "Airline passengers and crews in Las Vegas and Phoenix",
+    "what": "Flights weight-restricted, delayed or cancelled by heat",
+    "when": "Summers 2020-2026",
+    "where": "Harry Reid International Airport, Las Vegas",
+    "why": "Hot air is thinner, cutting wing lift and engine thrust"
+   },
+   "sources": [
+    "https://abcnews.com/Business/wireStory/rising-temperatures-flights-taking-off-time-135380063",
+    "https://www.reviewjournal.com/business/tourism/why-las-vegas-extreme-heat-can-force-airlines-to-leave-passengers-behind-3859595/"
+   ],
+   "beats": [
+    "A jet runs out of runway in a heat shimmer",
+    "Air molecules spread apart in the heat and slip under the wing",
+    "Bags and cargo are pulled off the plane",
+    "Passengers are asked to step off",
+    "A thermometer sign over the strip climbs past 115"
+   ]
+  },
+  {
+   "id": "glacier_volcanoes",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Melting glaciers could wake up the volcanoes hiding under them.",
+   "story": "Researchers studying six volcanoes in southern Chile found that when the ice sheet sat thick on top of them, eruptions were held down. When the ice melted at the end of the ice age, eruptions became two to six times more frequent and more explosive, because the weight came off the magma chambers. In July 2025 they warned the same thing can happen as glaciers melt now, with hundreds of volcanoes under ice, many in Antarctica.",
+   "seen": "A volcano blasting up through a cracking glacier.",
+   "question": "Why could melting glaciers make volcanoes erupt?",
+   "data": {
+    "finding": "As the Patagonian ice retreated, volcanic activity increased two to six times.",
+    "publisher": "AccuWeather, reporting a University of Wisconsin-Madison study at Goldschmidt 2025",
+    "url": "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005"
+   },
+   "w5": {
+    "who": "Pablo Moreno-Yaeger and UW-Madison researchers",
+    "what": "Ice loss unloads magma chambers and raises eruptions",
+    "when": "Presented July 2025",
+    "where": "Southern Chile, with risk in Antarctica",
+    "why": "Removing the ice's weight lets gas-rich magma rise"
+   },
+   "sources": [
+    "https://www.accuweather.com/en/climate/study-melting-glaciers-could-cause-more-volcanic-eruptions/1793005",
+    "https://www.livescience.com/planet-earth/volcanos/melting-glaciers-could-trigger-volcanic-eruptions-around-the-globe-study-finds"
+   ],
+   "beats": [
+    "Ice presses down on a glowing magma chamber like a lid",
+    "The glacier melts and retreats",
+    "The lid lifts and magma swells",
+    "The volcano bursts through the ice",
+    "Ash and steam over a white continent"
+   ]
+  },
+  {
+   "id": "joro_spiders",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "Spiders the size of your hand are spreading up the East Coast.",
+   "story": "Joro spiders from East Asia arrived in Georgia around 2013, likely in a shipping container. Their bright yellow bodies and golden webs now cover porches across the South, with sightings from Florida to Ohio and, in 2025, Bucks County, Pennsylvania. Babies spread by ballooning on silk on the wind a few dozen miles, but the big jumps follow interstates: they hitch rides on cars and trucks. They survive cold better than their cousins, so they can keep moving north. Harmless to people, but they crowd out native spiders.",
+   "seen": "A porch wrapped in golden webs with huge yellow-striped spiders.",
+   "question": "Why are giant Joro spiders spreading so fast?",
+   "data": {
+    "finding": "Joro spiders were spotted numerous times in Bucks County, Pennsylvania in 2025.",
+    "publisher": "Scientific American / National Geographic",
+    "url": "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia"
+   },
+   "w5": {
+    "who": "Homeowners; UGA researcher Andy Davis",
+    "what": "An invasive giant spider spreading north",
+    "when": "2013 to 2025",
+    "where": "Eastern US, Georgia to Pennsylvania",
+    "why": "Ballooning on silk plus hitching rides on vehicles"
+   },
+   "sources": [
+    "https://www.nationalgeographic.com/animals/article/invasive-joro-spiders-spreading-boston-philadelphia",
+    "https://www.scientificamerican.com/article/millions-of-joro-spiders-are-moving-up-the-east-coast-heres-what-to-expect/"
+   ],
+   "beats": [
+    "Golden webs across a front door",
+    "A shipping container opens at a port",
+    "Baby spiders float away on silk threads",
+    "A spider rides a truck mirror up the interstate",
+    "Frost on a web and the spider still moving"
+   ]
+  },
+  {
+   "id": "sahara_lakes",
+   "stake": "extreme",
+   "when": 2024,
+   "hook": "It rained so hard in the Sahara that the desert grew a lake seven feet deep.",
+   "story": "In September 2024 a storm drenched the northwestern Sahara across Morocco and Algeria. Runoff filled dry lakebeds; NASA satellites showed Algeria's Sebkha el Melah spread over 70 square miles and over 7 feet deep, enough water to last a year. Of hundreds of storms since 2000, only six filled that lake at all. The why: the belt where wet tropical air meets dry desert air is shifting north as the planet warms, scientists say, though they have not proven it caused this storm.",
+   "seen": "Palm trees and sand dunes reflected in a huge blue lake in the middle of the Sahara.",
+   "question": "Why did the Sahara desert suddenly fill with lakes?",
+   "data": {
+    "finding": "Sebkha el Melah in Algeria spanned more than 70 square miles and reached more than 7 feet deep after the September 7-8, 2024 storm.",
+    "publisher": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/"
+   },
+   "w5": {
+    "who": "Desert towns in Morocco and Algeria; NASA scientists",
+    "what": "A storm filled dry desert lakes",
+    "when": "September 7-8, 2024",
+    "where": "Northwestern Sahara, Morocco and Algeria",
+    "why": "Wet tropical air reached unusually far north"
+   },
+   "sources": [
+    "https://science.nasa.gov/earth/earth-observatory/a-deluge-for-the-sahara-153320/",
+    "https://earthobservatory.nasa.gov/images/153475/water-for-a-desert-lake-in-algeria"
+   ],
+   "beats": [
+    "Rain pours on red dunes",
+    "A flash flood rushes down a dry canyon",
+    "A lake spreads between the dunes",
+    "Wet air from the south climbs north over the map",
+    "Camels wade where sand was"
+   ]
+  },
+  {
+   "id": "ocean_darkening",
+   "stake": "threat",
+   "when": 2025,
+   "hook": "A fifth of the ocean has gone darker in twenty years, and scientists are worried.",
+   "story": "Scientists at Plymouth used twenty years of satellite data and found that from 2003 to 2022, 21% of the global ocean got darker, its sunlit top layer getting shallower. That layer is where 90% of ocean life lives. Near coasts, heavy rain washes sediment and nutrients into the sea and plankton blooms block the light; in the open ocean, warming and shifting currents are suspected but not proven.",
+   "seen": "A diver's light fading as the blue water turns murky green-brown around them.",
+   "question": "Why is the ocean getting darker?",
+   "data": {
+    "finding": "Between 2003 and 2022, 21% of the global ocean became darker.",
+    "publisher": "Plymouth Marine Laboratory / University of Plymouth",
+    "url": "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/"
+   },
+   "w5": {
+    "who": "Thomas Davies and Tim Smyth, Plymouth",
+    "what": "The sunlit layer of the ocean shrank across 21% of the sea",
+    "when": "2003-2022, published May 2025",
+    "where": "The global ocean",
+    "why": "Runoff and plankton near coasts; warming and currents offshore"
+   },
+   "sources": [
+    "https://pml.ac.uk/news/new-study-reveals-global-ocean-darkening-threatens-marine-life/",
+    "https://www.plymouth.ac.uk/news/is-the-ocean-getting-darker"
+   ],
+   "beats": [
+    "Sunbeams shrink in deep water",
+    "Muddy river water pours into a bay",
+    "A plankton bloom turns the sea green",
+    "Fish rise toward a light that no longer reaches them",
+    "A satellite paints the dark patches"
+   ]
+  },
+  {
+   "id": "phoenix_twin_haboobs",
+   "stake": "threat",
+   "when": 2026,
+   "hook": "Two walls of dust swallowed Phoenix in one week, and that never happened before.",
+   "story": "In August 2026 two Category 5 haboobs hit Phoenix days apart, with 50 mph winds and a dust wall that turned noon dark; one lasted a record 16 hours. Researchers at Arizona State say it was unprecedented in their records: only the fifth and sixth Category 5 dust storms in 16 years. A storm's cold downdraft slams into dry ground and shoves the dust ahead of it as a wall, and the drier the desert, the more dust it lifts. Drought and heavier storms are expected to make them worse.",
+   "seen": "A brown wall of dust a mile high rolling over Phoenix's freeways and swallowing the skyline.",
+   "question": "How does a thunderstorm build a mile-high wall of dust?",
+   "data": {
+    "finding": "Two Category 5 haboobs struck Phoenix in one week in August 2026, only the fifth and sixth in 16 years; one lasted a record 16 hours.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676"
+   },
+   "w5": {
+    "who": "Drivers and residents of Phoenix",
+    "what": "Two Category 5 dust storms blacked out the city",
+    "when": "August 2026",
+    "where": "Phoenix, Arizona",
+    "why": "A storm's downdraft hits bone-dry ground and pushes the dust ahead as a wall"
+   },
+   "sources": [
+    "https://abcnews.com/US/wireStory/unusually-intense-haboob-dust-storms-strike-phoenix-week-135437676",
+    "https://ktar.com/arizona-weather-news/twin-category-5-haboobs-a-first"
+   ],
+   "beats": [
+    "A dust wall rolls over a Phoenix freeway and turns noon dark",
+    "A thunderstorm's cold air crashes down and spreads along the ground",
+    "Dry cracked desert dirt is ripped up into the wind",
+    "A car's headlights vanish a few feet ahead in the brown-out",
+    "A second wall comes back days later, bigger"
+   ]
+  },
+  {
+   "id": "sargassum_record",
+   "stake": "extreme",
+   "when": 2026,
+   "hook": "A seaweed blob bigger than the US is rotting on beaches and gassing tourists.",
+   "story": "In June 2026 about 34 million tons of sargassum floated in the Atlantic belt, and the Gulf of Mexico had almost twice its previous June record. It piles meters high on beaches from Florida to Mexico; as it rots it gives off hydrogen sulfide, the rotten-egg gas. The Great Atlantic Sargassum Belt has grown since 2011, fed by warm water and nutrient-rich currents, and last year's record bloom left enough behind to seed this one.",
+   "seen": "A beach buried under a brown wall of seaweed, waves pushing more in.",
+   "question": "Why is a giant seaweed belt burying beaches every summer now?",
+   "data": {
+    "finding": "About 34 million metric tons of sargassum in June 2026; Gulf June levels almost twice the previous June record.",
+    "publisher": "Associated Press",
+    "url": "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046"
+   },
+   "w5": {
+    "who": "Beachgoers and towns from Florida to Mexico",
+    "what": "Record seaweed piles rotting on beaches",
+    "when": "Summer 2026",
+    "where": "Caribbean and Gulf of Mexico coasts",
+    "why": "Warm water and nutrient-rich currents feed a belt that has grown since 2011"
+   },
+   "sources": [
+    "https://abcnews.com/International/wireStory/caribbean-gulf-mexico-beaches-swathed-record-levels-seaweed-135269046",
+    "https://www.wlrn.org/2026-06-09/record-sargassum-bloom-makes-landfall-along-coastlines-from-florida-to-texas"
+   ],
+   "beats": [
+    "Waves dump a wall of seaweed on a resort beach",
+    "The floating belt stretches across the ocean from space",
+    "Warm river water full of fertilizer feeds it",
+    "Rotting piles bubble rotten-egg gas",
+    "Bulldozers push mountains of it off the sand"
+   ]
+  },
+  {
+   "id": "sunny_day_king_tides",
+   "stake": "you",
+   "when": 2026,
+   "hook": "The ocean is flooding California streets on perfectly sunny days.",
+   "story": "In late October 2026 four California tide gauges hit their all-time highest water levels, and near-record king tides flooded low streets before Thanksgiving with no storm in the sky. King tides come when the moon and sun line up, but the 2026 super El Nino and higher seas lift them higher; a June 2026 study found floods that used to be 1-in-100-year events are now about 12 times more likely. What floods once every few years could flood every day by mid-century.",
+   "seen": "Sea water bubbling up out of a storm drain onto a sunny street, cars driving through it.",
+   "question": "How can the ocean flood a street when it isn't even raining?",
+   "data": {
+    "finding": "Floods with a historical 1% annual chance are now about 12 times more likely on average (Nature Climate Change, June 2026).",
+    "publisher": "Associated Press",
+    "url": "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise"
+   },
+   "w5": {
+    "who": "People living on low streets in coastal California",
+    "what": "Sunny-day flooding from king tides",
+    "when": "October-November 2026",
+    "where": "California coast and San Francisco Bay",
+    "why": "Moon-and-sun tides ride on higher seas and El Nino"
+   },
+   "sources": [
+    "https://www.ktvu.com/news/what-are-king-tides-coastal-flooding-sea-level-rise",
+    "https://www.clickondetroit.com/tech/2026/06/10/human-driven-sea-level-rise-has-increased-frequency-of-extreme-coastal-flooding-study-says/"
+   ],
+   "beats": [
+    "Sea water gushes up out of a drain on a sunny street",
+    "The moon and sun line up and pull the sea up",
+    "The whole ocean sits higher than it used to",
+    "Water creeps over a sea wall into a parking lot",
+    "A house's floor floods with not a cloud in the sky"
+   ]
+  },
+  {
+   "id": "greenland_lake_explodes",
+   "stake": "extreme",
+   "when": 2025,
+   "hook": "A hidden lake exploded up through Greenland's ice and left a crater.",
+   "story": "Scientists reported in 2025 that a lake hidden under the Greenland ice sheet burst upward through the ice, carving out a flood scar of about 2.3 square miles, twice the size of Central Park, and leaving a crater. It happened where models said the ice was frozen to the ground. Meltwater pooling under the ice builds pressure until it breaks out, and warmer summers send more water down.",
+   "seen": "Water and ice blocks blasting up out of a crack in a white ice sheet.",
+   "question": "How can a lake explode up through solid ice?",
+   "data": {
+    "finding": "The flood carved about 2.3 square miles of the ice sheet, twice the size of Central Park.",
+    "publisher": "Lancaster University",
+    "url": "https://www.lancaster.ac.uk/news/huge-hidden-flood-bursts-through-the-greenland-ice-sheet-surface"
+   },
+   "w5": {
+    "who": "Glaciologists tracking the Greenland ice sheet",
+    "what": "A hidden lake burst up through the ice",
+    "when": "Reported 2025",
+    "where": "Northern Greenland",
+    "why": "Meltwater pressure under the ice broke out where the bed was thought frozen"
+   },
+   "sources": [
+    "https://www.lancaster.ac.uk/news/huge-hidden-flood-bursts-through-the-greenland-ice-sheet-surface",
+    "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Greenland_subglacial_flood_bursts_through_ice_sheet_surface"
+   ],
+   "beats": [
+    "Ice blocks blast up out of a white ice sheet",
+    "Meltwater trickles down cracks and pools under the ice",
+    "Pressure lifts and bulges the ice",
+    "The flood tears a channel across the surface",
+    "A crater is left where the lake was"
+   ]
+  }
+ ]
+}

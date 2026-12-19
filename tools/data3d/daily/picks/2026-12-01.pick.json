@@ -1,0 +1,107 @@
+{
+ "ok": true,
+ "pick": "plane_upside_down",
+ "order": [
+  "plane_upside_down",
+  "louvre_heist",
+  "neighborhood_on_a_mine",
+  "sinkhole_not_covered",
+  "blatten_glacier",
+  "atm_jackpot"
+ ],
+ "ranking": [
+  {
+   "id": "plane_upside_down",
+   "stop": 9,
+   "send": 8,
+   "so_what": false,
+   "message_to_friend": "people were hanging upside down from their seats like bats and everyone walked out?? i'm never flying in winter again",
+   "why": "An airliner on its roof is extreme enough to stop anyone, and every flyer pictures themselves hanging from that seat belt.",
+   "score": 17
+  },
+  {
+   "id": "louvre_heist",
+   "stop": 9,
+   "send": 8,
+   "so_what": false,
+   "message_to_friend": "they robbed the LOUVRE with a ladder truck in 7 minutes and dropped the crown on the way out lmao",
+   "why": "The image of a truck lift at a palace window is absurd and funny, and the dropped crown is the detail people pass on.",
+   "score": 17
+  },
+  {
+   "id": "neighborhood_on_a_mine",
+   "stop": 8,
+   "send": 7,
+   "so_what": false,
+   "message_to_friend": "imagine still paying a mortgage on a house you can't live in because nobody mentioned the MINE under it",
+   "why": "It has a clear villain and the 'still owe on them' line makes any homeowner furious.",
+   "score": 15
+  },
+  {
+   "id": "sinkhole_not_covered",
+   "stop": 8,
+   "send": 7,
+   "so_what": false,
+   "message_to_friend": "they literally bought sinkhole insurance and it won't cover the sinkhole. insurance is a scam",
+   "why": "Paying for coverage and getting denied is anger anyone can relate to, though one couple's yard is smaller stakes than a whole street.",
+   "score": 15
+  },
+  {
+   "id": "blatten_glacier",
+   "stop": 8,
+   "send": 6,
+   "so_what": false,
+   "message_to_friend": "an entire village just got buried by a glacier, they evacuated it 9 days before, insane",
+   "why": "The footage is spectacular, but the evacuation takes away the human threat and it ends up as a far-away disaster I watch rather than feel.",
+   "score": 14
+  },
+  {
+   "id": "atm_jackpot",
+   "stop": 7,
+   "send": 6,
+   "so_what": false,
+   "message_to_friend": "they're opening ATMs with a generic key and making them dump all the cash \ud83d\udc80",
+   "why": "An ATM firing cash into a bag grabs attention, but since no customer's account is touched there's nothing at stake for me.",
+   "score": 13
+  },
+  {
+   "id": "five_second_blackout",
+   "stop": 6,
+   "send": 5,
+   "so_what": false,
+   "message_to_friend": "spain and portugal lost power in 5 seconds, this could happen anywhere",
+   "why": "The 'could happen where you live' threat is real, but the picture of dead traffic lights is less striking than the others and it's old news to many.",
+   "score": 11
+  },
+  {
+   "id": "rocket_rain",
+   "stop": 7,
+   "send": 5,
+   "so_what": true,
+   "message_to_friend": "planes had to dodge exploding starship debris??",
+   "why": "The sky footage is pretty and a bit scary, but nobody got hurt and by now it feels like 'another Musk rocket blew up'.",
+   "score": 12
+  },
+  {
+   "id": "egg_heist",
+   "stop": 6,
+   "send": 5,
+   "so_what": true,
+   "message_to_friend": "someone stole 100,000 eggs lol the egg mafia is real",
+   "why": "It's a funny line on price inflation, but it's a meme with no payoff beyond the opening.",
+   "score": 11
+  },
+  {
+   "id": "glacier_flood_wall",
+   "stop": 4,
+   "send": 2,
+   "so_what": true,
+   "message_to_friend": "",
+   "why": "The wall held and nothing happened, so there's no event, and the long opening line loses me before the picture makes its point.",
+   "score": 6
+  }
+ ],
+ "note": "Most of the batch is spectacle without a personal stake. Only the mine and sinkhole stories have someone to be angry at and a threat to your own money, and they could push further with a named company or official who refuses to pay.",
+ "why_not": "",
+ "date": "2026-12-01"
+}
