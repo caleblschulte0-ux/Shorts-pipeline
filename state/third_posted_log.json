@@ -28610,13 +28610,41 @@
       "ts": "2026-12-19T19:08:56.602075+00:00"
     },
     "clip-20261219-3": {
-      "pending": true,
-      "source_url": "https://www.twitch.tv/jerma985/clip/WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
-      "story_key": null,
-      "streamer": "jerma985",
+      "url": "https://youtube.com/shorts/grVlyAZqS0g",
       "title": "Jerma985 Shotgun Clip: Posting Any Available Units To Keep Lotto",
       "kind": "twitch_clip",
-      "ts": "2026-12-19T19:12:15.674098+00:00",
+      "ts": "2026-12-19T19:12:24.845279+00:00",
+      "uploaded_at": "2026-12-19T19:12:24.845295+00:00",
+      "publish_at": "2026-12-20T03:30:00Z",
+      "crossposts": {
+        "github_release": "https://github.com/caleblschulte0-ux/Shorts-pipeline/releases/tag/video-third-20261219-jerma985-shotgun-clip-posting-any-available-unit-2bd7a517",
+        "tiktok": "queued for 2026-12-20T03:30:00Z"
+      },
+      "source_url": "https://www.twitch.tv/jerma985/clip/WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
+      "streamer": "jerma985",
+      "series": "chaos",
+      "hook": "Jerma gets a dispatch call in the middle of a stream",
+      "experiment_arm": "clip",
+      "title_arm": "search",
+      "structure": "clip",
+      "actual_structure": "clip",
+      "self_healed": false,
+      "source_views": 1530,
+      "banger": 0.5,
+      "cut": {
+        "start": 0.0,
+        "end": 18.9
+      },
+      "director_cut": true
+    },
+    "clip-20261219-4": {
+      "pending": true,
+      "source_url": "https://www.twitch.tv/tvgnobrega/clip/ExuberantWiseTaroRuleFive-Dn_XG-IbN81rhp_B",
+      "story_key": null,
+      "streamer": "tvgnobrega",
+      "title": "TvgNobrega Tries To Sell A Dodo That Can't Fly In Game",
+      "kind": "twitch_clip",
+      "ts": "2026-12-19T20:24:38.350300+00:00",
       "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight"
     }
   }
