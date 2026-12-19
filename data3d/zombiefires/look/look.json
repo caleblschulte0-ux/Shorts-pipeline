@@ -3,199 +3,185 @@
  "shots": [
   {
    "shot": 1,
-   "sees": "Data stands in a snowy pine forest with a pickaxe behind his back. A big white snow mound next to him bursts apart and shows a glowing orange disc of embers inside a white rim, and chunks fly through the air.",
+   "sees": "Data stands in a snowy pine forest, swings a pickaxe at a ring of smooth white snow lumps, and chunks fly off to show a glowing orange-red patch in a dark pit while grey smoke rises behind.",
    "props": [
+    {
+     "name": "wildfire",
+     "visible": true,
+     "reads_as": "flat orange-and-white marbled disc, like a pizza or a slice of salami in a puddle",
+     "size_reads": null
+    },
     {
      "name": "snow",
      "visible": true,
-     "reads_as": "white boulder or rock (still 1), then a white stone basin or bowl",
+     "reads_as": "smooth white boulders or pillows",
      "size_reads": null
     },
     {
-     "name": "wildfire burning under the snow",
+     "name": "pickaxe (tool he uses)",
      "visible": true,
-     "reads_as": "glowing orange disc in a ring, like a pizza or lava in a fire pit",
-     "size_reads": null
-    },
-    {
-     "name": "pickaxe (not named in the line, but it's the tool that opens the mound)",
-     "visible": true,
-     "reads_as": "pickaxe",
+     "reads_as": "thin brown pickaxe",
      "size_reads": null
     }
    ],
-   "he_does": "Holds a pickaxe behind his shoulder while the mound blows open by itself, then looks shocked.",
+   "he_does": "Holds a pickaxe out to one side. The snow shatters, but the pick never touches a lump; it ends up pointing at the hole.",
    "problems": [
-    "The pickaxe never touches the mound. It stays raised behind him while the mound bursts on its own, so you never see the contact.",
-    "In still 1 the snow mound reads as a grey-white boulder, not snow.",
-    "Once it opens, the burning part reads as a round fire pit, lava dish or pizza in a stone bowl. It doesn't look like a forest fire smouldering under a snowfield: no smoke, no steam, no snow melting around it.",
-    "It's one small round patch. 'Wildfires', plural and forest-sized, aren't shown. It looks like a campfire.",
-    "The fire disc is cut off at the right edge and sits in the bottom-right corner. Data takes the left half of the frame, and the top third is grey sky and trees.",
-    "As a hook, a cartoon hitting a white rock isn't clear enough to stop a scrolling thumb in one second."
+    "The fire reads as a pizza or a slice of salami in a puddle, not burning ground. There are no flames, embers or heat shimmer, and the smoke sits in a separate column off to the side.",
+    "The snow reads as round white boulders or pillows, not a snow layer sitting on top of something.",
+    "The pick is never seen hitting the snow. It is held level while the chunks burst on their own, which is the same failed tool-contact mistake as the plastic-brain short.",
+    "The line says the fire is burning UNDER the snow, but the picture shows a hole sitting beside the snow lumps, not under a snow cover.",
+    "The glowing patch is small, in the bottom-right corner and partly cut off by the frame edge. It would not stop a scrolling thumb in one second.",
+    "Still 1 is a calm snowy forest with grey boulders, so nothing grabs the viewer at t=0.",
+    "A third of the frame is empty grey sky."
    ],
-   "fix": "Wide snowfield with burnt black trunks sticking up. Smoke and steam rise from a few holes in the snow. Data swings the pick down and it visibly bites into the snow crust in still 2. A ragged hole opens across the middle of the frame, about 40% of the width, showing glowing orange peat with melt-water dripping. Data's face is kept below 30% down the frame.",
+   "fix": "Open on a tight, low shot of one flat sheet of snow filling the lower half of the frame, with a thick band of white snow over glowing orange peat shown in cut-away. Wisps of smoke already rise through the snow surface at t=0. Data kneels at the left and drives the pick into the snow (contact visible in still 2). In stills 3\u20134 a slab breaks off and shows red embers under it, with smoke rushing out. The ember layer should be at least a third of the frame wide, crossed by black char lines, and sit below 30% of the frame height.",
    "line": "Some wildfires don't die in winter. They keep burning under the snow."
   },
   {
    "shot": 2,
-   "sees": "Data holds a small dark gadget on a forest floor of brown needles, with a fire truck, a firefighter and burnt black poles behind him. An orange haze of flame at the right edge fades away, a dotted arc runs from his gadget to it, and orange cracks are left glowing in the ground.",
+   "sees": "In a cleared, burnt-looking forest with a red fire truck parked behind, Data squirts a dotted white arc of water at a small flame, and the flame turns into flat black puddles.",
    "props": [
     {
      "name": "flames",
      "visible": true,
-     "reads_as": "blurry orange haze or smoke at the right edge",
+     "reads_as": "blurry orange flame",
+     "size_reads": null
+    },
+    {
+     "name": "the fire sinking into the ground",
+     "visible": false,
+     "reads_as": "flat black puddles or shadows",
      "size_reads": null
     },
     {
      "name": "NASA scientists / tracking",
      "visible": false,
-     "reads_as": "small dark mug or gadget in Data's hand with a dotted line",
+     "reads_as": "nothing; Data holds a small dark gadget that reads as a spray bottle",
      "size_reads": null
     },
     {
-     "name": "Alaska",
-     "visible": false,
-     "reads_as": "generic brown pine forest",
-     "size_reads": null
-    },
-    {
-     "name": "September 2015",
+     "name": "September 2015 / Alaska",
      "visible": false,
      "reads_as": "nothing",
      "size_reads": null
-    },
-    {
-     "name": "fire sinking into the ground",
-     "visible": true,
-     "reads_as": "orange glowing cracks or twig shapes lying on the surface",
-     "size_reads": false
     }
    ],
-   "he_does": "Holds a small gadget at chest height, aimed at the fire, and stands and reacts.",
+   "he_does": "Points a small dark nozzle and sprays a dotted water arc at the flame.",
    "problems": [
-    "The gadget is held near his mouth (stills 2\u20133) and reads as him drinking from a mug.",
-    "Nothing says NASA, satellite or Alaska. There is no date and no tracking map.",
-    "'Sunk into the ground' isn't shown. The glow stays on the surface as flat cracks and never moves downward.",
-    "The flames are a soft orange blur cut off by the right edge. They read as smoke or a lens smudge, not fire.",
-    "The fire truck and firefighter take attention away and don't do anything.",
-    "The lower half of the frame is mostly empty brown ground.",
+    "The key point, that the fire sank into the ground, is never shown. The flames just turn into black puddles on the surface with no cut-away and no glow going down.",
+    "Nothing shows NASA, tracking, a satellite or a sensor. Data is putting out a fire, which is the opposite of the line's point.",
+    "No date or place shows on screen; 'September 2015' and 'Alaska' are absent.",
+    "The water arc is a row of white dots that read as beads or pearls, not water.",
+    "In stills 1\u20132 the nozzle he holds is near his mouth and could read as drinking or smoking.",
+    "The black puddles read as tar or holes, not burnt ground.",
+    "The bare black poles and the fire truck are set dressing that nothing in the line calls for.",
+    "the fire sinking into the ground: not visible",
     "NASA scientists / tracking: not visible",
-    "Alaska: not visible",
-    "September 2015: not visible",
-    "fire sinking into the ground: its size does not read"
+    "September 2015 / Alaska: not visible"
    ],
-   "fix": "Split the frame. Top: a satellite labelled NASA over a map of Alaska with a red hotspot and the date 'SEP 2015'. Bottom: a cutaway where the visible flames on the surface shrink out while an orange glow slides down through the soil layers. Data holds a tablet at arm's length and points it at the satellite.",
+   "fix": "Use a split frame. The top half is the surface of an Alaskan forest with a large tag reading 'SEPT 2015', where flames shrink to nothing. The bottom half is a cut-away of the soil, where an orange glow sinks down through the layers over the four stills. Data holds a tablet with a NASA-style satellite heat map that shows a red dot staying red after the flames vanish, and he taps it.",
    "line": "NASA scientists tracked one in Alaska: the flames died in September 2015, but the fire had already sunk into the ground."
   },
   {
    "shot": 3,
-   "sees": "A cutaway block of ground: Data stands on top holding a tall pole with a red ball on the end, which runs down into the dark soil below. Orange lumpy glowing blobs appear and multiply among brown roots in the bottom-right corner.",
+   "sees": "A huge close-up of Data standing on a cut-away block of ground beside a vertical pole, while underground brown logs light up orange one after another below a blue water layer.",
    "props": [
     {
-     "name": "smouldering fire",
+     "name": "smouldering fire (no flame)",
      "visible": true,
-     "reads_as": "orange cauliflower or popcorn or brain-like blobs",
+     "reads_as": "glowing orange-marbled bars like lava sticks",
      "size_reads": null
     },
     {
      "name": "deep peat",
      "visible": false,
      "reads_as": "flat black void",
-     "size_reads": false
+     "size_reads": null
     },
     {
      "name": "tree roots",
      "visible": true,
-     "reads_as": "brown sticks or planks",
+     "reads_as": "straight brown sticks or pipes",
      "size_reads": null
     },
     {
-     "name": "water that can't reach it",
-     "visible": false,
-     "reads_as": "nothing",
+     "name": "water that does not reach it",
+     "visible": true,
+     "reads_as": "flat blue stripe like a pool",
      "size_reads": null
     }
    ],
-   "he_does": "Holds a pole with a red ball on top (it reads as a microphone or lollipop) and stands and reacts. The pole does nothing.",
+   "he_does": "Stands with one hand on a tall thin pole and reacts with an open mouth.",
    "problems": [
-    "Data takes up most of the frame, and his head gets cropped by the top edge in still 4. The event is crammed into the bottom-right corner and cut off by the frame edge.",
-    "The smoulder reads as orange cauliflower or popcorn, or as brains, not as glowing embers in peat.",
-    "Peat isn't shown: the soil is flat black with no fibrous, mossy texture, so 'deep' doesn't read.",
-    "'No water reaches it' isn't shown. There's no water at all.",
-    "The pole he holds does nothing. There's no readout and no visible probe tip touching the glow.",
-    "'Creeping' reads as blobs popping into place, not spreading along the roots.",
-    "deep peat: not visible",
-    "deep peat: its size does not read",
-    "water that can't reach it: not visible"
+    "Data's head fills the top third of the frame while he only holds a pole that does nothing. That is the same 'holding a stick' problem the operator flagged before.",
+    "The peat is a flat black void with no fibrous, spongy or earthy surface.",
+    "The roots are straight parallel sticks. They read as pipes or chopsticks, not branching roots, and do not connect to the trees above.",
+    "The burning roots read as glowing lava rods, not slow smouldering. There are no smoke wisps and no dull red ember texture.",
+    "The blue stripe reads as a swimming pool sitting on top of the ground, not rain that cannot soak down. No water is ever seen trying to get through.",
+    "'Creeping' is shown as sticks lighting up all at once, not a glow front moving along a root.",
+    "The pole reads as a microphone stand or a stray stick.",
+    "deep peat: not visible"
    ],
-   "fix": "Make the cutaway fill the frame and put Data small at the top. Thick brown fibrous peat with tree roots runs through it, and a red ember front creeps along a root from left to right across the four stills. Rain falls on the surface and soaks only the top layer (blue wet band) and stops well above the glow. Data pushes a thermometer probe down so its tip touches the ember and the dial jumps.",
+   "fix": "Pull wide to a full cut-away. Show a tree at the top with branching roots that twist down into brown, fibrous peat. A slow red glow front moves along one root from left to right across stills 1\u20134, with grey wisps rising. Rain falls on the surface and the drops stop and bead up halfway down. Data crouches at the side, pointing a thermometer probe into the peat, and the readout climbs.",
    "line": "Down there it smoulders with no flame, creeping through deep peat and tree roots where no water reaches it."
   },
   {
    "shot": 4,
-   "sees": "A cutaway of snowy ground with a glowing orange slab of fire underground that grows wider. Data is tiny at the top left holding a stick, and a white yeti-like figure appears behind the snow in the last still.",
+   "sees": "In a snowy forest, Data stands on a snow-topped cut-away block while a glowing orange slab in the ground below gets longer, and a white furry creature appears on the snow at the right in still 4.",
    "props": [
     {
      "name": "snow",
      "visible": true,
-     "reads_as": "thin white crust on top of a block",
-     "size_reads": false
+     "reads_as": "white lumpy covering, like pillows",
+     "size_reads": null
     },
     {
-     "name": "buried fire",
+     "name": "the heat held in (blanket)",
      "visible": true,
-     "reads_as": "lava brick or fireplace slab",
+     "reads_as": "glowing orange-lava rectangle in a dark box",
      "size_reads": null
     },
     {
-     "name": "heat held in like a blanket",
+     "name": "the time span to April",
      "visible": false,
      "reads_as": "nothing",
-     "size_reads": null
-    },
-    {
-     "name": "April / passage of months",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
+     "size_reads": true
     }
    ],
-   "he_does": "Stands tiny at the top holding a stick and does nothing.",
+   "he_does": "Stands far back on the left block holding a thin pole and does nothing.",
    "problems": [
-    "Snow 'burying' it isn't shown happening. The snow is already there in still 1 and no snow falls.",
-    "The blanket effect isn't shown. There's no heat shimmer trapped under the snow and no temperature contrast.",
-    "'All the way to April' isn't shown. There's no calendar, no time passing.",
-    "An unexplained white yeti or ghost figure pops up in still 4 and reads as silly or confusing.",
-    "Data is tiny and holds a stick that does nothing.",
-    "The bottom third is empty dark ground.",
-    "The glow reads as a lava brick or fireplace, not smouldering peat.",
-    "snow: its size does not read",
-    "heat held in like a blanket: not visible",
-    "April / passage of months: not visible"
+    "Snow burying the fire is never seen happening. The snow is already there in still 1, and no snow falls or piles up.",
+    "The blanket comparison is not shown. Nothing shows the snow trapping the heat, such as heat arrows bouncing back down or a thermometer staying warm under the snow.",
+    "'All the way to April' is never shown: there is no calendar, no passing months and no day\u2013night change.",
+    "A white furry creature (it reads as a yeti or a snowman) appears in still 4 for no reason and pulls attention from the story.",
+    "Data is small, far away and only holds a pole while the event happens without him.",
+    "The glow is a flat lava rectangle and does not read as peat.",
+    "Half the frame is a dark empty box and brown floor under the cut-away.",
+    "the time span to April: not visible"
    ],
-   "fix": "Same cutaway, but snow falls and piles up thick on top from still 1 to still 3. Data pulls a giant quilt-patterned blanket over the snow while red heat-arrows bounce back down off the underside. A wall calendar beside him flips from NOV to APR, and the ember stays glowing throughout. Remove the yeti.",
+   "fix": "Show the cut-away tight and fill the frame with it. Snow falls and stacks up thickly on top across stills 1\u20132, like a quilt. A drawn quilt edge or a red heat arrow pushes up and bounces back down. Data peels a corner of the snow up like a blanket lid, and warm steam puffs out. A wall calendar or flip counter beside him runs from DEC to APR across stills 3\u20134 while the glow stays red. Remove the yeti.",
    "line": "Then snow buried it, and the snow held the heat in like a blanket all the way to April."
   },
   {
    "shot": 5,
-   "sees": "Data stands on brown dirt with a few leftover snow patches, holding a round fan or gong on a stand. A glowing disc on the ground at right bursts into a tall flame that is cut off by the right edge.",
+   "sees": "In a spring forest with patches of snow, Data stands holding a black stand with a round grille, while a dark hole opens in the ground and a tree catches fire next to it.",
    "props": [
     {
      "name": "snow melting",
      "visible": true,
-     "reads_as": "flat white puddles or rugs already on the ground",
-     "size_reads": false
+     "reads_as": "flat white stepping-stone discs that shrink",
+     "size_reads": true
     },
     {
      "name": "air getting back in",
-     "visible": true,
-     "reads_as": "black desk fan or gong on a mic stand facing the camera",
+     "visible": false,
+     "reads_as": "nothing",
      "size_reads": null
     },
     {
-     "name": "same fire climbing out",
+     "name": "the same fire climbing out",
      "visible": true,
-     "reads_as": "orange flame column",
+     "reads_as": "tree catching fire from a black hole",
      "size_reads": null
     },
     {
@@ -203,27 +189,21 @@
      "visible": false,
      "reads_as": "nothing",
      "size_reads": null
-    },
-    {
-     "name": "dig up vs fight twice choice",
-     "visible": false,
-     "reads_as": "nothing",
-     "size_reads": null
     }
    ],
-   "he_does": "Holds the fan on its stand next to his face. It faces the camera, not the fire, while the fire erupts on its own.",
+   "he_does": "Stands holding a black stand-mounted microphone or magnifier near his face and looks worried.",
    "problems": [
-    "The snow melting isn't shown happening. The patches are already melted puddles in still 1.",
-    "The fan points at the camera, not at the hole, so 'air got back in' doesn't read. It looks like a gong or microphone stand.",
-    "The flame is cut off by the right edge and half is out of frame.",
-    "'Same fire climbing out' doesn't read as climbing out of the ground. A flame just appears on a disc.",
-    "The closing question has no picture: neither a shovel-in-winter option nor firefighters fighting a second time.",
-    "Data stands beside the event and doesn't cause or react to it.",
-    "snow melting: its size does not read",
-    "late May: not visible",
-    "dig up vs fight twice choice: not visible"
+    "Data holds a black stand that reads as a microphone or a fan. It does nothing while the fire happens on its own, and it sits near his mouth.",
+    "The melting snow is seen only as white discs shrinking a little. There is no water, slush or meltdown happening.",
+    "'Air got back in' is never shown, with no inrush or swirl and no glow brightening as oxygen arrives.",
+    "The fire 'climbing out' is not seen rising from underground. A flame just appears on a tree beside the hole, with no glow coming up through it.",
+    "The question at the end, dig them up in winter or fight them twice, is not shown: no digging versus second fire, and no two options side by side.",
+    "The large white disc in the foreground reads as a smooth featureless lump and takes up a third of the frame.",
+    "The ending answer (that it is the same fire, it survived) is not made explicit; there is nothing linking it to the earlier glow, such as matching colour or a tag.",
+    "air getting back in: not visible",
+    "late May: not visible"
    ],
-   "fix": "Still 1: a snow blanket over a glowing hole. Stills 1\u20132: the snow shrinks to bare ground (sun overhead, 'MAY' sign). Data points the fan straight at the hole and blue air lines stream in. Still 3: the ember flares and flames climb up out of the hole, framed fully in the centre. Still 4: Data holds a shovel in one hand and a fire hose in the other, labelled DIG / FIGHT TWICE.",
+   "fix": "Show a cut-away of the same soil as shots 3\u20134, with a 'LATE MAY' tag. The snow on top drips and drains away in stills 1\u20132, then blue air arrows rush down into the peat and the dull red glow flares bright orange. In stills 3\u20134 the glow climbs up a root and bursts out as flames at the base of a tree. End on a split frame: on the left Data digs into the snowy ground with a shovel touching the ember layer, on the right a second wildfire with a '2\u00d7' label, so the viewer can pick.",
    "line": "In late May the snow melted, air got back in, and the same fire climbed out again. Would you dig them up in winter, or fight them twice?"
   }
  ],
@@ -231,35 +211,24 @@
  "worst": 2,
  "repeats": [
   {
-   "what": "A glowing orange lava/ember patch revealed in or under the ground",
+   "what": "Data standing still beside the event holding a thin vertical pole or stick that does nothing",
    "shots": [
-    1,
-    2,
     3,
     4,
     5
    ]
   },
   {
-   "what": "Data holding a pole-type prop (pickaxe raised, probe pole, stick, fan stand) that does nothing while the event happens by itself",
-   "shots": [
-    1,
-    3,
-    4,
-    5
-   ]
-  },
-  {
-   "what": "Underground cutaway with Data on top and glow below; a stranger could barely tell shots 3 and 4 apart",
+   "what": "Underground orange glowing slab or bars in a dark cut-away block, the same lava-look reveal",
    "shots": [
     3,
     4
    ]
   },
   {
-   "what": "Blurry orange flame cut off by the right edge",
+   "what": "Glowing patch revealed in a hole in the ground surrounded by white lumps",
    "shots": [
-    2,
+    1,
     5
    ]
   }
@@ -267,21 +236,17 @@
  "dull": [
   {
    "shot": 2,
-   "why": "Data stands with a mug-like gadget while a blurry glow fades at the edge. Nothing surprising happens."
-  },
-  {
-   "shot": 3,
-   "why": "Static Data with a pole, and orange blobs appearing in a corner. Nothing creeps and nothing is at stake."
+   "why": "A small blurry flame gets sprayed out and leaves black puddles. It reads as an ordinary campfire being put out, with no hint of the surprise that it went underground."
   },
   {
    "shot": 4,
-   "why": "A static lava slab under snow that just gets wider. Nothing happens apart from a random yeti."
+   "why": "Data stands far away while a rectangle of glow stretches out a little. The only motion is a random yeti, which is a distraction rather than the story."
   }
  ],
- "repeat_fix": "Shot 2: show a satellite map with a hotspot and the flames diving downward, not another glowing patch. Shot 3: show a moving ember front crawling along a root while rain fails to soak down to it. Shot 4: show snow piling up, a blanket gag and a calendar flipping, not a glowing slab. Shot 5: show melting snow with the fan blowing in and the fire bursting up, so it's the only shot where open flame erupts. Shot 1 keeps the single burst-open reveal, with the pick seen hitting the snow. Give Data's prop a real job in each shot.",
- "one_line": "Every shot shows the same orange glow on the ground, while Data holds props that do nothing. None of the line's actual events is shown happening: snow falling or melting, the fire sinking, NASA tracking it, months passing, air getting in. Restage each shot as a different event.",
- "shots_hash": "f3fca00426d1502d",
- "round": 1,
- "rev": "1",
- "sha": "7f013b7efcf2bd00deb9787c07caa65c8e11ba76"
+ "repeat_fix": "Shot 3: drop the pole and have Data push a thermometer probe into fibrous peat while a red front creeps along a branching root. Shot 4: Data lifts the snow up like a quilt corner and steam puffs out, with a calendar flipping DEC\u2192APR, so it is not another static glowing box. Shot 5: Data has no pole; the fire bursts up out of the ground through the drained snow, and the shot ends on a split choice of shovel-dig versus second fire. Shot 1 keeps the only pickaxe reveal, now with the pick seen striking the snow.",
+ "one_line": "Every shot shows the fire as a pizza-like disc or lava bars with Data holding a useless pole. It never shows the fire sinking down, the snow trapping the heat over months, or air feeding it back up, so a muted stranger sees glowing sticks, not a fire hiding under snow.",
+ "shots_hash": "5022a466881540fc",
+ "round": 2,
+ "rev": "2",
+ "sha": "5693c13b166930e2e832500db31b869438f186fa"
 }
