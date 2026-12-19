@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r23",
+  "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:26:00Z",
+  "title": "Global Hunger Rose Again With India Carrying The Largest Load",
+  "hook": "India carries the largest hunger load as global progress reverses.",
+  "closing": "The reversal will persist unless progress returns globally and inside its largest hotspot.",
+  "question": "What reversed hunger progress?",
+  "segments": [
+    {
+      "topic": "Global hunger reversal",
+      "say": "Worldwide undernourishment climbed to 685.6 million after its low. Years of hunger progress reversed."
+    },
+    {
+      "topic": "India hunger load",
+      "say": "India has 172.1 million undernourished people. One country carries a huge share of the global load."
+    },
+    {
+      "topic": "India hunger reversal",
+      "say": "India returned to 172.1 million after its low. The global reversal is visible inside its largest hotspot."
+    }
+  ]
+}
