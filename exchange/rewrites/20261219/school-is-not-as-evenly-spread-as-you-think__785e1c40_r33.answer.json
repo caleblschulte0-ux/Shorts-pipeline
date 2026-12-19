@@ -1,0 +1,33 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r33",
+  "slug": "school-is-not-as-evenly-spread-as-you-think",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:26:00Z",
+  "title": "Education Expanded From Preprimary Through College As Youth Literacy Rose",
+  "hook": "India packs the middle while education reaches younger children and more college students.",
+  "closing": "Education now begins earlier, runs longer, and reaches more learners at every rung.",
+  "question": "Which education rung grew most?",
+  "segments": [
+    {
+      "topic": "Primary education",
+      "say": "Primary school reached 780.9 million pupils. Education built a much wider base."
+    },
+    {
+      "topic": "Secondary education",
+      "say": "India has 133.2 million secondary pupils. Education's middle is concentrated in one country."
+    },
+    {
+      "topic": "Tertiary education",
+      "say": "Tertiary enrollment reached 43.6 percent. Education now climbs much farther beyond secondary school."
+    },
+    {
+      "topic": "Youth education literacy",
+      "say": "Youth literacy reached 93.1 percent. Expanded education now translates into near-universal reading."
+    },
+    {
+      "topic": "Preprimary education",
+      "say": "Preprimary enrollment reached 60.9 percent. Education also expanded downward before first grade."
+    }
+  ]
+}
