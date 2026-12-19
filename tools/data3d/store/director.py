@@ -462,13 +462,20 @@ class Shot:
         then the shudders on top; the lens length and the focus are keyed with it"""
         pushes = getattr(self, "_pushes", []); opn = getattr(self, "_open", None); orbs = getattr(self, "_orbits", [])
         dz = getattr(self, "_dz", None); racks = getattr(self, "_racks", [])
-        moving = bool(pushes or opn or orbs or dz)
+        fol = getattr(self, "_follow", None)
+        moving = bool(pushes or opn or orbs or dz or fol)
         if not (moving or self._shakes or racks): return
         C0 = self.cam.location.copy(); A0 = self.cam.matrix_world.to_3x3() @ Vector((0, 0, -1)); L0 = self.cam.data.lens
         him = lambda: self.data.pos() + Vector((0, 0, 0.5))
         sm = lambda x, a, b: (lambda u: u * u * (3 - 2 * u))(max(0.0, min(1.0, (x - a) / max(1e-6, b - a))))
         for f in range(1, self.NF + 1):
             x = (f - 1) / FPS; pos = C0.copy(); aim = A0.copy(); lens = L0
+            if fol:
+                self.sc.frame_set(f); hp_ = self.data.pos()
+                w = 1.0 if fol[0] <= x <= fol[1] else 0.0
+                if x > fol[1]: self.sc.frame_set(_F(fol[1])); hp_ = self.data.pos(); w = 1.0
+                elif x < fol[0]: self.sc.frame_set(_F(fol[0])); hp_ = self.data.pos(); w = 1.0
+                pos = pos + Vector((hp_.x, hp_.y, 0.0)) * (fol[2] * w)
             if opn:
                 a, b, Cs, As = opn; u = sm(x, a, b)
                 pos = Cs.lerp(C0, u); aim = As.lerp(A0, u).normalized()
@@ -572,6 +579,39 @@ class Shot:
             last_t = max(last_t, t)
         self._acts = beats
 
+    # HE IS PART OF THE PLACE (caaleb 2026-12-19: "he's always standing in the same spot ... he has no life ... he feels
+    # like he's not part of the thing"). hero() composes the lens on his MARK, and every shot used to begin and end
+    # with him planted on it. These let a shot be blocked like a scene: he comes in from somewhere, works at his mark,
+    # crosses to a second place, and the lens can travel with him. Call enter() right after hero(), before any hand
+    # work (a hand point is measured where he stands at that moment), and go() after the hand work has let go.
+    def _lens_xy(self, p):
+        """(right, away) metres from his mark, in the lens's own frame, as a world point on the ground"""
+        fh = Vector((self.fw.x, self.fw.y, 0)).normalized(); rt = Vector((self.rt.x, self.rt.y, 0)).normalized()
+        return rt * p[0] + fh * p[1]
+
+    def enter(self, frm, t1=0.3, t0=0.0, yaw=None):
+        """he starts at `frm` (right, away) from his mark and walks to it between shares t0 and t1, then squares up to
+        the shot's yaw (or `yaw`): he ARRIVES at the thing he is about to work"""
+        d = self.data; p = self._lens_xy(frm)
+        if p.length < 0.05: return
+        dirn = (-p).normalized()
+        d._kobj(0.0, loc=(p.x, p.y, 0.0), rot=math.atan2(dirn.x, -dirn.y))
+        d.walk_to((0.0, 0.0), self.T(t0), self.T(t1))
+        d.turn_to(self.yaw if yaw is None else yaw, self.T(t1), self.T(t1) + 0.4)
+        self._settle = self.T(t1) + 0.45
+
+    def go(self, to, t0, t1, yaw=None):
+        """he walks from where he stands to `to` (right, away from his mark) between shares t0 and t1 and, with `yaw`,
+        turns to it on arrival: he crosses to the next thing, backs off from the fire, chases what rolled away"""
+        d = self.data; p = self._lens_xy(to)
+        d.walk_to((p.x, p.y), self.T(t0), self.T(t1))
+        if yaw is not None: d.turn_to(yaw, self.T(t1), self.T(t1) + 0.4)
+
+    def follow(self, k=1.0, t0=0.0, t1=1.0):
+        """THE LENS TRAVELS WITH HIM: it trucks k of the way he moves off his mark between shares t0 and t1 (1.0 keeps
+        him where hero() framed him; 0.5 lets him cross half the frame), so a walk can cover real ground"""
+        self._follow = (self.T(t0), self.T(t1), k)
+
     # HE DOES IT (the showrunner held the first two daily shorts, 44 and 57, as `decorative_mascot`: "Data only reacts
     # and gestures in every scene ... He never drops, carries or compares the fragment himself". act() had no verb
     # that puts a hand on a thing, so he could not.)
@@ -657,7 +697,7 @@ class Shot:
         t0, t1 = self.T(keys[0][0]), self.T(keys[-1][0])
         def fn(t, o=o, off=off):
             self.sc.frame_set(_F(t)); bpy.context.view_layer.update(); return o.matrix_world.translation - off
-        d.reach(side, fn, t0, t1, back=back, lead=lead)
+        d.reach(side, fn, t0, t1, back=back, lead=lead, after=getattr(self, "_settle", 0.0))
         self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + (back or 0.0) if back is not None else self.DUR + 1.0)]
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o
@@ -687,7 +727,7 @@ class Shot:
         t0, t1 = max(0.0, self.T(times[0]) - D_ * 4), min(self.DUR, self.T(times[-1]) + D_ * 3)
         def fn(t):
             return top + Vector((0, 0, hover * 0 + up(t) - depth * max(0.0, dip(t))))
-        d.reach(side, fn, t0, t1, lead=lead, back=back)       # back: seconds his hand takes to fall relaxed after the last press
+        d.reach(side, fn, t0, t1, lead=lead, back=back, after=getattr(self, "_settle", 0.0))       # back: seconds his hand takes to fall relaxed after the last press
         self._held = getattr(self, "_held", []) + [(side, t0 - 0.5, t1 + 0.4)]
         self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(ps))
         return o

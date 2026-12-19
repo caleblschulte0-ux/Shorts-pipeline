@@ -195,11 +195,11 @@ def suburb(s, rt, fh, yc, night=False, houses=4, seed=0):
     him, then the far pavement, lawns and a row of real houses"""
     quad("street", rt, fh, -40, 40, 0.9, 6.2, 0.0, asphalt())
     cm = conc("pavement concrete", scale=1.2)
-    slab("near pavement", rt, fh, yc, -40, 40, -9, 0.9, -0.3, 0.0, cm)
+    slab("near pavement", rt, fh, yc, -40, 40, -9, 0.9, -0.3, -0.02, cm)
     slab("far pavement", rt, fh, yc, -40, 40, 6.2, 7.4, -0.3, 0.05, cm)
     FX.ground("lawn", area=(-30, 30, -30, 30), relief=0.03, seed=seed, name="lawn")
     for o in bpy.data.objects:
-        if o.name == "lawn": o.location.z = -0.02
+        if o.name == "lawn": o.location.z = -0.07
     hs = []
     for k in range(houses):
         r_ = (k - (houses - 1) / 2) * 6.5 + 1.0
@@ -285,13 +285,13 @@ def shot1():
         if hasattr(v, "name"): ride(tr, v)
     s.move(tr, [(0.0, p0, (0, 0, YT)), (0.72, p1, (0, 0, YT)), (1.0, p1, (0, 0, YT))], by="self")
     FX.embers(origin=tuple(hop), n=40, speed=3.5, cone=0.7, size=(0.008, 0.02), t0=s.T(0.0), t1=s.T(1.0), period=0.8, seed=3, ground_z=0.0, wind=(0.3, -0.4), splats=0, name="hopper embers")
-    s.act([(0.0, "step", (0.06, -0.14), 0.9)])
+    s.enter((-0.3, 0.75), t1=0.3)
     look = Vector((p1.x, p1.y, 1.6))
     show_ = (0.5, 0.42, -0.22)
-    vp, vm = held(s, "vape", [(0.0, (0.3, 0.3, -0.3)), (0.2, (0.3, 0.3, -0.3)), (0.36, show_), (1.0, show_)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
+    vp, vm = held(s, "vape", [(0.0, (0.3, 0.3, -0.3)), (0.4, (0.3, 0.3, -0.3)), (0.54, show_), (1.0, show_)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
     fat(vm)
     caused(s, vp, vm)
-    s.act([(0.04, "look", look, 1.2), (0.05, "face", "alarmed", 1.2), (0.4, "look", s.hand_point("R", show_, 0.4), 1.4), (0.45, "face", "worried", 1.0), (0.8, "look", look, 1.2)])
+    s.act([(0.04, "look", look, 1.2), (0.05, "face", "alarmed", 1.2), (0.58, "look", s.hand_point("R", show_, 0.6), 1.2), (0.6, "face", "worried", 1.0), (0.85, "look", look, 1.2)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "vape pen", "garbage truck", "hopper fire", "hopper embers", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("on a suburban street of houses on collection morning, a blue garbage truck rolls down the road toward us and a jet of white-orange fire and black smoke pours up out of its hopper; Data, on the pavement, lifts a small purple vape pen out of his coat pocket and looks from it to the fire",
@@ -325,7 +325,8 @@ def shot2():
     tr = s.real("garbage_truck", at=tuple(c), yaw=YT, name="garbage truck")
     tail = model_point(tr, (5.9, 0.0, 0.0)); tail.z = 0.0
     piv = hinge(tr, "Tailgate", TAIL_HINGE, name="garbage truck tailgate hinge")
-    t0 = 0.3
+    s.enter((-0.6, 0.25), t1=0.14)
+    t0 = 0.42
     _keyrot(s, piv, [(0.0, (0, 0, 0)), (t0, (0, 0, 0)), (t0 + 0.12, (0, -72, 0)), (1.0, (0, -72, 0))])
     heap = tail - fwd * 0.5 + rt * 0.3
     print("HEAP from Data", round(Vector((heap.x, heap.y, 0)).length, 2))
@@ -349,16 +350,17 @@ def shot2():
             keys=[(0.0, 1.0), (s.T(t0 + 0.2), 1.0), (s.T(t0 + 0.45), 0.3), (s.T(1.0), 0.2)])
     FX.smoke_column(base=tuple(hopw), w=0.7, h=5.0, lean=(0.0, 0.0), col=(0.12, 0.12, 0.13), dens=8.0, seed=5.0, name="truck smoke",
                     keys=[(0.0, 1.0), (s.T(t0 + 0.2), 1.0), (s.T(t0 + 0.45), 0.25), (s.T(1.0), 0.15)])
-    bt = (0.34, 0.5, -0.02)
-    hp = s.hand_point("R", bt, 0.2)
-    h2 = Vector((hp.x, hp.y, 0)); cr_, cf_ = h2.dot(rt) + 0.06, h2.dot(fh) + 0.05
-    slab("eject console", rt, fh, yc, cr_ - 0.09, cr_ + 0.09, cf_ - 0.09, cf_ + 0.09, 0.0, hp.z - 0.12, _mat("eject console grey", "#5A6068", rough=0.5, metal=0.6), bev=0.008)
-    slab("eject box", rt, fh, yc, cr_ - 0.1, cr_ + 0.1, cf_ - 0.1, cf_ + 0.1, hp.z - 0.12, hp.z - 0.05, _mat("eject box yellow", "#E0B020", rough=0.5), bev=0.006)
-    btn = K.cyl("eject button", (hp.x, hp.y, hp.z - 0.025), 0.035, 0.055, _mat("eject red", "#D8281C", rough=0.4, emit=1.2), v=16)
-    s.press(btn, [0.12, t0], side="R", lift=0.05, back=None, lead=0.9)
+    bt = (0.27, 0.5, 0.0)
+    hp = s.hand_point("R", bt, 0.23)
+    K.cyl("eject post", (hp.x, hp.y, (hp.z - 0.14) / 2), 0.022, hp.z - 0.14, _mat("eject post yellow", "#E0B020", rough=0.5), v=14, bev=0.0)
+    btn = K.cyl("eject lever knob", (hp.x, hp.y, hp.z - 0.03), 0.045, 0.024, _mat("eject red", "#D8281C", rough=0.4, emit=1.2), v=16)
+    p_ = Vector(btn.location); dn = p_ - Vector((0, 0, 0.06))
+    s.move(btn, [(0.0, p_, None), (t0, p_, None), (t0 + 0.05, dn, None), (1.0, dn, None)], by="hand")
+    e = _E("lever grip"); gd = (bt[0], bt[1], bt[2] - 0.22)
+    s.handle(e, rel([(0.22, bt), (t0, bt), (t0 + 0.05, gd), (1.0, gd)], n=40), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, btn, piv, *load)
-    s.act([(0.05, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (0.06, "face", "determined"), (t0 + 0.08, "look", Vector((heap.x, heap.y, 0.6)), 0.6), (t0 + 0.2, "face", "alarmed", 1.2), (0.72, "turn", 55, 1.6)])
-    nm = ["parking lot", "bay line", "parked car", "lot tree", "house", "garbage truck", "dumped bag", "dumped load fire", "truck fire top", "truck smoke", "eject", "debris"]
+    s.act([(0.06, "face", "determined"), (0.3, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (t0 + 0.08, "look", Vector((heap.x, heap.y, 0.6)), 0.6), (t0 + 0.2, "face", "alarmed", 1.2)])
+    nm = ["parking lot", "bay line", "parked car", "lot tree", "house", "garbage truck", "dumped bag", "dumped load fire", "truck fire top", "truck smoke", "eject", "lever grip", "debris"]
     s.touch = tuple(f"{a}:{b}" for a in nm for b in nm)
     s.happens("in a wide empty parking lot Data slams a big red button on a yellow box; the smoking garbage truck's tailgate swings up and its whole load of black bags and paper pours out onto the asphalt and goes up in a heap of flames and black smoke",
               [btn, piv] + load[:3], 0.1, 0.95, moves=[btn, piv] + load[:3])
@@ -375,10 +377,10 @@ def shot3():
     s.sky("dusk", sun_az=-140, strength=0.6)
     s.hero(u=0.3, height=0.46, face_v=0.56, cam_h=0.6, yaw=30)
     rt, fh, yc = basis(s)
-    s.act([(0.0, "step", (0.06, -0.14), 0.9)])
+    s.enter((-0.2, 0.7), t1=0.24)
     suburb(s, rt, fh, yc, night=True, seed=2)
-    over = (0.27, 0.56, 0.0); show_ = (0.5, 0.42, -0.02)
-    hp = s.hand_point("R", over, 0.3)
+    over = (0.27, 0.56, 0.0); show_ = (0.5, 0.42, -0.3)
+    hp = s.hand_point("R", over, 0.42)
     CH = 0.72
     cart = s.real("trash_cart", at=(hp.x, hp.y, 0.0), yaw=math.degrees(yc), height=CH, name="open trash cart")
     for c_ in list(cart.children_recursive):
@@ -391,8 +393,8 @@ def shot3():
     K.sph("street lamp head", (lp.x, lp.y, 3.02), 0.1, _mat("lamp glow", "#FFE2A8", rough=0.4, emit=14.0), seg=16, ring=8)
     s.glow((lp.x - rt.x * 0.6, lp.y - rt.y * 0.6, 2.4), power=420.0, col=(1.0, 0.86, 0.62), r=0.3, name="lamp light")
     s.glow(tuple(W(rt, fh, 0.2, -1.4, 1.1)), power=120.0, col=(0.75, 0.84, 1.0), r=1.0, name="face fill")
-    t0 = 0.56
-    vp, vm = held(s, "vape", [(0.0, show_), (0.34, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
+    t0 = 0.6
+    vp, vm = held(s, "vape", [(0.0, show_), (0.4, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
     fat(vm)
     hv = s.hand_point("R", over, t0)
     v2 = s.real("vape", at=(hv.x, hv.y, hv.z), yaw=math.degrees(yc) + 80, height=0.034, name="falling vape")
@@ -402,7 +404,7 @@ def shot3():
     s.appear(v2, 0.0, show=False); s.appear(v2, t0)
     for o in [vm] + list(vm.children_recursive): s.appear(o, t0, show=False)
     caused(s, vp, vm, v2)
-    s.act([(0.05, "look", s.hand_point("R", show_, 0.2), 0.6), (0.08, "face", "wry"), (0.38, "face", "pleased", 0.8), (0.44, "look", Vector((hp.x, hp.y, top)), 0.6), (0.9, "look", "lens", 1.0)])
+    s.act([(0.3, "look", s.hand_point("R", show_, 0.36), 0.6), (0.08, "face", "wry"), (0.44, "face", "pleased", 0.8), (0.5, "look", Vector((hp.x, hp.y, top)), 0.6), (0.9, "look", "lens", 1.0)])
     nm = ["street", "pavement", "lawn", "house", "street tree", "open trash cart", "cart bag", "street lamp", "vape pen", "falling vape", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
     s.happens("at the kerb in the evening under a street lamp, Data holds up a small purple vape pen, then drops it into an open trash cart full of black bags",
@@ -421,7 +423,7 @@ def shot4():
     s.sky("day", sun_az=-150, strength=1.0)
     s.hero(u=0.14, height=0.22, face_v=0.36, cam_h=0.7, yaw=30)
     rt, fh, yc = basis(s)
-    s.act([(0.0, "step", (0.06, -0.14), 0.9)])
+    s.enter((-0.6, 0.25), t1=0.14)
     quad("yard floor", rt, fh, -40, 40, -10, 40, 0.0, conc("yard concrete", scale=1.6))
     sm = _mat("hopper blue", "#2F6FC2", rough=0.45, metal=0.3)
     bm_ = _mat("blade yellow", "#E2B21C", rough=0.45, metal=0.3)
@@ -434,7 +436,7 @@ def shot4():
         s.real("oak" if k % 2 else "spruce", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"yard tree {k}")
     for k in range(4):
         slab(f"hopper rib {k}", rt, fh, yc, R0 + 0.1 + 0.3 * k, R0 + 0.16 + 0.3 * k, F1 - 0.03, F1, 0.05, H + 0.25, _mat("hopper rib", "#2559A0", rough=0.45, metal=0.3))
-    t0 = 0.1; t1 = 0.34; tb = 0.78
+    t0 = 0.24; t1 = 0.44; tb = 0.8
     B0, B1 = R0 + 0.08, R0 + 0.52
     blade = slab("packer blade", rt, fh, yc, -0.04, 0.04, F0 + 0.02, F1 - 0.02, 0.06, H - 0.04, bm_)
     ram = K.cyl("packer ram", tuple(W(rt, fh, -0.5, (F0 + F1) / 2, 0.36)), 0.045, 0.95, _mat("ram chrome", "#D8DCE0", rough=0.25, metal=1.0), rot=(0, RAD(90), yc), v=14, bev=0.0)
@@ -455,7 +457,7 @@ def shot4():
     fat(vape, 2.2)
     s.move(vape, [(0.0, v0, None), (t0 + 0.03, v0, None), (t1, vp_, None), (1.0, vp_, None)], by="machine")
     sc = tuple(vape.scale)
-    _keyscale(s, vape, [(0.0, sc), (t1, sc), (0.64, (sc[0] * 2.6, sc[1] * 1.15, sc[2] * 2.6)), (1.0, (sc[0] * 2.6, sc[1] * 1.15, sc[2] * 2.6))])
+    _keyscale(s, vape, [(0.0, sc), (t1, sc), (0.66, (sc[0] * 2.6, sc[1] * 1.15, sc[2] * 2.6)), (1.0, (sc[0] * 2.6, sc[1] * 1.15, sc[2] * 2.6))])
     for b_ in bags:
         sb = tuple(b_.scale); _keyscale(s, b_, [(0.0, sb), (t0 + 0.03, sb), (t1, (sb[0] * 0.72, sb[1] * 0.72, sb[2] * 1.12)), (1.0, (sb[0] * 0.72, sb[1] * 0.72, sb[2] * 1.12))])
     s.glow((vp_.x - fh.x * 0.1, vp_.y - fh.y * 0.1, vp_.z + 0.02), power=90.0, col=(1.0, 0.25, 0.05), keys=[(0.0, 0.0), (t1, 0.0), (0.6, 1.0), (1.0, 1.4)], r=0.06, name="battery glow")
@@ -464,19 +466,19 @@ def shot4():
     FX.embers(origin=(vp_.x, vp_.y, vp_.z + 0.1), n=30, speed=3.0, cone=0.6, size=(0.006, 0.014), t0=s.T(tb), t1=s.T(1.0), period=0.7, seed=5, ground_z=0.0, wind=(0.0, 0.0), splats=0, name="battery sparks")
     slab("ram gearbox", rt, fh, yc, 0.2, R0 - 0.06, (F0 + F1) / 2 - 0.12, (F0 + F1) / 2 + 0.12, 0.0, 0.5, _mat("gearbox grey", "#5A6068", rough=0.5, metal=0.6))
     grip = (0.27, 0.5, 0.0)
-    hp = s.hand_point("R", grip, 0.2)
+    hp = s.hand_point("R", grip, 0.23)
     wh = s.real("valve_wheel", at=(hp.x, hp.y, 0.0), yaw=0, height=(hp.z - 0.012) / D.U, name="packer valve wheel")
     p = Vector(wh.location)
-    s.move(wh, [(0.0, p, (0, 0, 0)), (0.06, p, (0, 0, 0)), (t1, p, (0, 0, 540)), (1.0, p, (0, 0, 540))], by="hand")
+    s.move(wh, [(0.0, p, (0, 0, 0)), (t0, p, (0, 0, 0)), (t1, p, (0, 0, 540)), (1.0, p, (0, 0, 540))], by="hand")
     e = _E("wheel grip")
-    ks = [(0.0, grip), (0.06, grip)]
+    ks = [(0.22, grip), (t0, grip)]
     for k in range(1, 13):
-        a = k * math.pi / 2; t_ = 0.06 + k * (t1 - 0.08) / 12
+        a = k * math.pi / 2; t_ = t0 + k * (t1 - t0 - 0.02) / 12
         ks.append((t_, (grip[0] + 0.05 * math.sin(a), grip[1] + 0.05 * (1 - math.cos(a)) - 0.05, grip[2])))
     ks += [(t1 + 0.05, grip), (1.0, grip)]
     s.handle(e, rel(ks, n=60), side="R", back=None, both=False, under=0.0, lead=0.9)
     caused(s, be, blade, ram, vape, wh, *bags)
-    s.act([(0.04, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (0.05, "face", "determined"), (t0 + 0.1, "look", vp_, 0.6), (0.5, "face", "worried", 1.0), (tb + 0.04, "face", "alarmed", 1.2), (0.92, "look", "lens", 1.0)])
+    s.act([(0.18, "look", Vector((hp.x, hp.y, hp.z)), 0.5), (0.05, "face", "determined"), (t0 + 0.12, "look", vp_, 0.6), (0.56, "face", "worried", 1.0), (tb + 0.04, "face", "alarmed", 1.2), (0.92, "look", "lens", 1.0)])
     nm = ["yard floor", "hopper", "yard tree", "ram gearbox", "packer", "hopper bag", "squeezed vape", "battery fire", "battery sparks", "wheel grip", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
     s.happens("a garbage truck's steel hopper cut open to us, full of black bags with a purple vape pen among them; Data spins a valve wheel and a yellow steel blade on a ram slides in and squeezes the bags against the far wall; the vape swells, glows orange and bursts into a jet of flame",
@@ -494,7 +496,7 @@ def shot5():
     s.sky("day", sun_az=-150, strength=1.0)
     s.hero(u=0.22, height=0.16, face_v=0.3, cam_h=0.7, yaw=30)
     rt, fh, yc = basis(s)
-    s.act([(0.0, "step", (0.06, -0.14), 0.9)])
+    s.enter((-0.5, 2.2), t1=0.46)
     FX.ground("gravel", area=(-30, 30, -12, 40), relief=0.04, seed=6, name="yard gravel")
     tp = []
     for k in range(5):
@@ -504,11 +506,11 @@ def shot5():
     wisps(s, [Vector((q.x + fh.x * 1.2, q.y + fh.y * 1.2, 1.6)) for q in tp], "hulk smoke", dens=4.0)
     for k, (r, f, h) in enumerate(((-6.0, 13.0, 9.0), (-2.5, 14.0, 9.5), (1.5, 14.5, 9.0), (5.0, 14.0, 9.5), (9.0, 13.5, 9.0), (13.0, 13.0, 9.0))):
         s.real("oak" if k % 2 else "spruce", at=tuple(W(rt, fh, r, f)), yaw=31.0 * k, height=h, name=f"yard tree {k}")
-    over = (0.3, 0.64, 0.0); show_ = (0.5, 0.42, -0.02)
-    hp = s.hand_point("R", over, 0.3)
+    over = (0.5, 0.58, 0.0); show_ = (0.5, 0.42, -0.02)
+    hp = s.hand_point("R", over, 0.58)
     DH = hp.z - 0.1
     red = _mat("battery box red", "#D8281C", rough=0.4)
-    h2 = Vector((hp.x, hp.y, 0)); br, bf = h2.dot(rt) + 0.13, h2.dot(fh) + 0.05
+    h2 = Vector((hp.x, hp.y, 0)); br, bf = h2.dot(rt) + 0.15, h2.dot(fh) + 0.02
     bc = W(rt, fh, br, bf)
     slab("battery box", rt, fh, yc, br - 0.17, br + 0.17, bf - 0.17, bf + 0.17, 0.0, DH, red, bev=0.01)
     K.box("battery box slot", (hp.x, hp.y, DH + 0.003), (0.16, 0.16, 0.006), _mat("slot dark", "#111111", rough=0.9), bev=0.0)
@@ -516,9 +518,10 @@ def shot5():
     fq = bc - fh * 0.173
     K.text("battery box word 1", "BATTERIES", (fq.x, fq.y, DH * 0.6), 0.062, (RAD(90), 0, yc), ink, extrude=0.002)
     K.text("battery box word 2", "ONLY", (fq.x, fq.y, DH * 0.3), 0.1, (RAD(90), 0, yc), ink, extrude=0.002)
-    t0 = 0.4
-    vp, vm = held(s, "vape", [(0.0, show_), (0.22, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
+    t0 = 0.74
+    vp, vm = held(s, "vape", [(0.56, (0.3, 0.3, -0.3)), (0.64, show_), (t0 - 0.06, over), (t0, over), (1.0, over)], height=0.034, name="vape pen", tilt=(90, 0, 0), lead=0.9)
     fat(vm)
+    for o in [vm] + list(vm.children_recursive): s.appear(o, 0.0, show=False); s.appear(o, 0.56)
     hv = s.hand_point("R", over, t0)
     v2 = s.real("vape", at=(hv.x, hv.y, hv.z), yaw=math.degrees(yc) + 80, height=0.034, name="falling vape")
     fat(v2)
@@ -527,7 +530,7 @@ def shot5():
     s.appear(v2, 0.0, show=False); s.appear(v2, t0); s.appear(v2, t0 + 0.06, show=False)
     for o in [vm] + list(vm.children_recursive): s.appear(o, t0, show=False)
     caused(s, vp, vm, v2)
-    s.act([(0.05, "look", s.hand_point("R", show_, 0.2), 0.6), (0.07, "face", "determined"), (0.3, "look", Vector((hp.x, hp.y, DH)), 0.5), (t0 + 0.1, "face", "pleased", 1.0), (0.7, "look", "lens", 1.2)])
+    s.act([(0.07, "face", "determined"), (0.6, "look", s.hand_point("R", show_, 0.62), 0.5), (0.68, "look", Vector((hp.x, hp.y, DH)), 0.5), (t0 + 0.1, "face", "pleased", 1.0), (0.85, "look", "lens", 1.0)])
     nm = ["yard gravel", "burnt truck", "hulk smoke", "yard tree", "battery box", "vape pen", "falling vape", "debris"]
     s.touch = tuple(f"{a_}:{b_}" for a_ in nm for b_ in nm)
     s.happens("in a hauler's gravel yard five burnt black garbage trucks stand in a row; Data holds up a purple vape pen and drops it into a red box marked BATTERIES ONLY",

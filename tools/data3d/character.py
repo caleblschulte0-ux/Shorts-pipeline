@@ -832,7 +832,7 @@ class Data:
         if t1 is not None:
             self._arm_ik('L', Vector(pL), t1, elbow_out); self._arm_ik('R', Vector(pR), t1, elbow_out)
 
-    def reach(self, side, fn, t0, t1, lead=0.4, back=0.45, elbow_out=0.45):
+    def reach(self, side, fn, t0, t1, lead=0.4, back=0.45, elbow_out=0.45, after=0.0):
         """ONE HAND DOES A JOB, and only then: the arm hangs relaxed (FK, RELAXED: the hand clear of the coat), swings to
         the job over `lead`, is ON the moving point fn(t) every frame of t0..t1, and falls back relaxed over `back`
         (back=None: it stays where the job left it). (An IK 'hang' point kept the mitten 3 cm inside his coat on every
@@ -843,6 +843,7 @@ class Data:
             self.sc.frame_set(F(max(0.0, t0 - lead)))
             d = ((self.arm.matrix_world @ self.pb[f'fore.{side}'].tail) - Vector(fn(t0))).length
             lead = min(max(lead, d / self.REACH_SPEED), max(lead, t0))
+            if after and t0 - lead < after < t0: lead = max(0.25, t0 - after)      # he has only just arrived: the swing starts once he stands (director.enter/go)
         # a hand already ON a job at the start (an IK key: the last frame of an earlier reach) leaves from that solve; an
         # FK copy of it there drops out of _resolve_hands, so the body's later lean moved it off the path (helium shot 5)
         on_job = (side, F(max(0.0, t0 - lead))) in self._ik_keys
