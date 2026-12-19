@@ -3,227 +3,6 @@
     {
       "date": "20261215",
       "dry_run": false,
-      "ts": "2026-12-15T12:02:39+00:00",
-      "feedback": {
-        "snapshot": true,
-        "prior_streamers": 12,
-        "opening_steer": false,
-        "retention_scope": true,
-        "videos": 164,
-        "with_retention": 100,
-        "with_curve": 12,
-        "fetched_at": "2026-12-15T08:46:11.325959+00:00"
-      },
-      "brain": {
-        "ok": 6,
-        "fail": 0,
-        "limited_at": "2026-12-15T11:37:16+00:00",
-        "limit_detail": "You've hit your weekly limit \u00b7 resets 12am (UTC)"
-      },
-      "dead_sources": {
-        "twitch:kaysan": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:mizkif": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:deshaefrost": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:trainwreckstv": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yourrage": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:cdawgva": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:filian": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:ramee": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:koil": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:buddha": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        },
-        "twitch:yugi": {
-          "ok": 2,
-          "fail": 0,
-          "clips": 0
-        }
-      },
-      "clips": [
-        {
-          "slug": "clip-20261215-1",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261215-2",
-          "ok": true,
-          "skipped": "already posted"
-        },
-        {
-          "slug": "clip-20261215-3",
-          "ok": true,
-          "render_level": "full",
-          "layout": "cameras",
-          "self_healed": false,
-          "judges": {
-            "story_director": {
-              "supply": {
-                "catalogue": 440,
-                "catalogue_watched": 155,
-                "refused_shown": 18,
-                "scouted": [],
-                "vod_arcs": 343,
-                "moments": 40,
-                "candidates": 40,
-                "pool": 2935,
-                "pool_with_vod": 2066,
-                "arc_sizes": [
-                  3,
-                  4,
-                  4,
-                  2,
-                  4,
-                  4,
-                  2,
-                  3,
-                  2,
-                  2
-                ]
-              },
-              "clusters": [
-                {
-                  "cluster": "kaicenat@momentexquisiteinnocentgaragepoooound-mldj-ot7fg9jj",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show Kai Cenat playing Grand Theft Auto VI and reacting to random in-game events, but there is no overarching narrative arc, conflict, or resolution linking the gameplay moments into a mea"
-                },
-                {
-                  "cluster": "ishowspeed@momentlightevilquelealitfam-ues9l-nllxkdrclp",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: extended clip failed its checks: 4.6s of dead air at 4s; trails 32s past the picked moment"
-                },
-                {
-                  "cluster": "ishowspeed@momentlongheartlesswhalemau5-b9nbfquvbphrrgp4",
-                  "outcome": "already_refused",
-                  "why": "2026-11-23: its VOD is unavailable: vod_before:unavailable; vod_after:unavailable"
-                },
-                {
-                  "cluster": "jynxzi@momentonerouscoldwebtbcheesepull-jhj_mzwekg7vi3oh",
-                  "outcome": "already_refused",
-                  "why": "2026-12-13: its VOD is unavailable: preflight:source only 5.3s \u2014 too short to edit"
-                },
-                {
-                  "cluster": "caseoh@momententertainingartisticpuffinjkanstyle-sa4sq_vfsuz",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The footage shows CaseOh playing a story-driven game with a sudden shift from a luxury hotel scene to a stark parenting flashback. While it contains humorous streamer reactions, it lacks a cohesive, e"
-                },
-                {
-                  "cluster": "stableronaldo@momentprecioussaltypotthething-sid0bcrizpt3s_d",
-                  "outcome": "already_refused",
-                  "why": "2026-11-23: extended clip failed its checks: 4.9s of dead air at 4s"
-                },
-                {
-                  "cluster": "ishowspeed@momenthumblegeniusstrawberrybleedpurple-cyhei_lzy",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 A streamer reacting to mature content in a video game is a collection of funny moments without a narrative arc, escalation, or resolution."
-                },
-                {
-                  "cluster": "ishowspeed@momentbombasticspookyalpacabiblethump-ro8z9xgpjaa",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story"
-                },
-                {
-                  "cluster": "stableronaldo@momentamorphoussnappyaardvarkwoofer-2svutl7cmp",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show Stableronaldo wandering around in Grand Theft Auto VI, reading random dialogue, and talking to chat without any overarching conflict, escalation, or payoff. It is a collection of funn"
-                },
-                {
-                  "cluster": "mokrivskyi@momentbraveanimatedlampsupervinlin-y1jct500qvz2yj",
-                  "outcome": "not_a_story",
-                  "why": "director judged: not a story \u2014 The sources show random hotel room banter, walking around, and drinking without a clear narrative arc, meaningful conflict, escalation, or resolution. It is a collection of funny or casual stream mome"
-                }
-              ]
-            },
-            "selection": {
-              "verdict": "rescue",
-              "why": "best title score 0.45 < 0.5; escalated to the transcript judge (bar 0.70) instead of skipping"
-            },
-            "banger": {
-              "score": 0.45,
-              "why": "vague title and generic content",
-              "blind": false
-            },
-            "content": {
-              "score": 0.72,
-              "why": "Jynxzi hits an insane trivia score",
-              "floor": 0.525,
-              "aspirational": 0.7,
-              "attempt": 2,
-              "saw_frames": true,
-              "verdict": "pass"
-            },
-            "title": {
-              "source": "authored",
-              "title": "Jynxzi Plays Streamer Trivia And Reacts To North Dakota"
-            },
-            "render_qa": {
-              "verdict": "pass",
-              "problems": []
-            },
-            "vision": {
-              "verdict": "unavailable"
-            }
-          },
-          "took_s": 162.7
-        },
-        {
-          "slug": "clip-20261215-4",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261215-5",
-          "ok": false,
-          "skipped": "next wave"
-        },
-        {
-          "slug": "clip-20261215-6",
-          "ok": false,
-          "skipped": "next wave"
-        }
-      ]
-    },
-    {
-      "date": "20261215",
-      "dry_run": false,
       "ts": "2026-12-15T12:25:56+00:00",
       "feedback": {
         "snapshot": true,
@@ -5108,6 +4887,58 @@
         "with_retention": 101,
         "with_curve": 8,
         "fetched_at": "2026-12-19T15:57:38.097990+00:00"
+      },
+      "brain": {
+        "ok": 0,
+        "fail": 0
+      },
+      "dead_sources": {},
+      "clips": [
+        {
+          "slug": "clip-20261219-1",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-2",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-3",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-4",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-5",
+          "ok": true,
+          "skipped": "already posted"
+        },
+        {
+          "slug": "clip-20261219-6",
+          "ok": true,
+          "skipped": "already posted"
+        }
+      ]
+    },
+    {
+      "date": "20261219",
+      "dry_run": false,
+      "ts": "2026-12-19T22:06:53+00:00",
+      "feedback": {
+        "snapshot": true,
+        "prior_streamers": 12,
+        "opening_steer": false,
+        "retention_scope": true,
+        "videos": 170,
+        "with_retention": 104,
+        "with_curve": 8,
+        "fetched_at": "2026-12-19T20:34:56.054419+00:00"
       },
       "brain": {
         "ok": 0,
