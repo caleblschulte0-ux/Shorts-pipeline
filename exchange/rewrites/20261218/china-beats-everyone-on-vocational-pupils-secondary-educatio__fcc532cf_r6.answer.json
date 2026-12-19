@@ -1,0 +1,29 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r6",
+  "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
+  "by": "chatgpt",
+  "written_at": "2026-12-19T12:15:00Z",
+  "title": "School Gaps Persist While Vocational, Arms, And Tuberculosis Capacity Expands",
+  "hook": "China leads vocational education while Nigeria leads children out of school.",
+  "closing": "Capacity matters most when it reaches children, skills, security and health.",
+  "question": "Where should capacity expand next?",
+  "segments": [
+    {
+      "topic": "Primary children out-of-school",
+      "say": "Nigeria has 9.1 million primary children out of school. The education gap remains enormous."
+    },
+    {
+      "topic": "Vocational pupils secondary education",
+      "say": "China has 15.9 million vocational pupils. Training capacity can also operate at enormous scale."
+    },
+    {
+      "topic": "Arms imports",
+      "say": "Arms imports reached 33.3 billion indicator units. Capacity also flows toward weapons."
+    },
+    {
+      "topic": "Tuberculosis case detection rate",
+      "say": "Tuberculosis detection reached 78 percent. Capacity can also reach people through public health."
+    }
+  ]
+}
