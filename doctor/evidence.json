@@ -4411,8 +4411,8 @@
     }
   },
   "recent_commits": [
-    "e875b86 2026-12-19 claim: mailbox verdicts 2026-12-19T04:48Z [skip ci]",
-    "a7bb3f2 2026-12-19 claim: mailbox verdicts 2026-12-19T03:48Z [skip ci]"
+    "41d8e0d 2026-12-19 watchdog: phase A readiness 20261219 [skip ci]",
+    "182cc7b 2026-12-19 exchange: phase A bundle for 20261219 [skip ci]"
   ],
   "channel_performance": {
     "trending": {
@@ -4514,31 +4514,31 @@
       "full_data": "state/analytics_explainer/latest.json"
     },
     "analytics_third": {
-      "videos": 167,
+      "videos": 170,
       "top_by_vph": [
         {
-          "title": "Jerma985 Launches Into Orbit And Laughs About It",
-          "vph": 1.13,
-          "views": 5
-        },
-        {
           "title": "Alanzoka Reacts To Mandy And Can't Believe What He Just Saw",
-          "vph": 1.08,
+          "vph": 1.07,
           "views": 749
         },
         {
+          "title": "Jerma985 Launches Into Orbit And Laughs About It",
+          "vph": 0.77,
+          "views": 11
+        },
+        {
           "title": "Jynxzi Reacts To Mbappe Goal After He Breaks Defender's Ankles",
-          "vph": 0.54,
-          "views": 12
+          "vph": 0.71,
+          "views": 23
         },
         {
           "title": "Rubius Reacts As Niko Bellic Begs For One More Chance In GTA 6",
-          "vph": 0.48,
+          "vph": 0.47,
           "views": 175
         },
         {
           "title": "Ishowspeed Dies And Loses It After This Slow Core Moment",
-          "vph": 0.4,
+          "vph": 0.38,
           "views": 58
         }
       ],
