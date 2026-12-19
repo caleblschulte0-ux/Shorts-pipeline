@@ -607,6 +607,28 @@ class Shot:
         d.walk_to((p.x, p.y), self.T(t0), self.T(t1))
         if yaw is not None: d.turn_to(yaw, self.T(t1), self.T(t1) + 0.4)
 
+    def shove(self, o, by, t0, t1, grip=(0.72, 0.12, 0.0), hold=None):
+        """HE PUSHES IT THERE HIMSELF: both hands on the thing in front of him, he walks `by` (right, away) between
+        shares t0 and t1 leaning into it, and the thing travels exactly as far as he does (the blade, the cart, the
+        boulder, the door). Stand it within his reach first (s.hand_point("R", grip, t0) is where his right palm will
+        be); he has to face the way he pushes (hero yaw, or enter(yaw=)). His hands stay on it until `hold` (a share;
+        default: the end of the shot). Call BEFORE s.act()."""
+        d = self.data; T0, T1 = self.T(t0), self.T(t1)
+        p0 = d._obj_loc(T0)[0].copy(); v = self._lens_xy(by)
+        home = Vector(o.location)
+        d.walk_to((p0.x + v.x, p0.y + v.y), T0, T1, pushing=True)
+        self._caused = getattr(self, "_caused", set()) | {o.name}
+        for f in range(1, self.NF + 1):
+            self.sc.frame_set(max(f, _F(T0))); q = d.pos() - p0
+            o.location = home + Vector((q.x, q.y, 0.0)); o.keyframe_insert("location", frame=f)
+        tg = max(0.0, t0 - 0.03); te = 1.0 if hold is None else hold; n = max(8, int((te - tg) * 60))
+        for sd in ("R", "L"):
+            e = bpy.data.objects.new(f"{o.name} grip {sd}", None); bpy.context.collection.objects.link(e)
+            self.handle(e, [(tg + (te - tg) * i / n, grip) for i in range(n + 1)], side=sd, back=None if hold is None else 0.5, both=False, under=0.0, lead=0.5)
+        self.grips = tuple(self.grips) + tuple(x.name for x in [o] + list(self.parts(o) or []))
+        self._settle = T1
+        return o
+
     def follow(self, k=1.0, t0=0.0, t1=1.0):
         """THE LENS TRAVELS WITH HIM: it trucks k of the way he moves off his mark between shares t0 and t1 (1.0 keeps
         him where hero() framed him; 0.5 lets him cross half the frame), so a walk can cover real ground"""
