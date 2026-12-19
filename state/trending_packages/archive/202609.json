@@ -7467,5 +7467,670 @@
       "music_vibe": "dark",
       "bottom_theme": "auto"
     }
+  },
+  "20260919": {
+    "01_graph-windsolar-passed-coal.json": {
+      "format": "graph_race",
+      "slug": "graph-windsolar-passed-coal",
+      "title": "Wind And Solar Just Passed Coal In US Power",
+      "hook": "Coal just hit an all-time low.",
+      "y_label": "share of US electricity generation (%)",
+      "duration": 13,
+      "source": "US Energy Information Administration (EIA) Electric Power Monthly / Today in Energy, wind+solar and coal share of total US utility-scale generation, 2017-2024, approximate.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Wind + Solar",
+          "color": "#50C878",
+          "values": [
+            8.0,
+            8.5,
+            9.8,
+            11.5,
+            12.5,
+            14.0,
+            16.0,
+            17.0
+          ]
+        },
+        {
+          "name": "Coal",
+          "color": "#3A3A3A",
+          "values": [
+            30.1,
+            27.4,
+            23.5,
+            19.3,
+            21.8,
+            19.5,
+            16.2,
+            15.0
+          ]
+        }
+      ],
+      "hashtags": [
+        "renewableenergy",
+        "solarpower",
+        "windpower",
+        "coal",
+        "cleanenergy",
+        "climate",
+        "energydata",
+        "electricity",
+        "didyouknow",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "02_graph-ev-passed-diesel-europe.json": {
+      "format": "graph_race",
+      "slug": "graph-ev-passed-diesel-europe",
+      "title": "Electric Cars Just Passed Diesel In Europe",
+      "hook": "Diesel just lost its own continent.",
+      "y_label": "share of EU new car registrations (%)",
+      "duration": 13,
+      "source": "ACEA (European Automobile Manufacturers' Association) new car registrations by fuel type, battery-electric vs diesel share of EU registrations, 2017-2024, compiled from year-end press releases, approximate.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Battery Electric",
+          "color": "#4FC3F7",
+          "values": [
+            1.2,
+            1.5,
+            1.9,
+            5.4,
+            9.1,
+            12.1,
+            14.6,
+            13.6
+          ]
+        },
+        {
+          "name": "Diesel",
+          "color": "#6B4F3A",
+          "values": [
+            44.0,
+            35.9,
+            30.5,
+            28.0,
+            19.6,
+            16.0,
+            13.6,
+            11.9
+          ]
+        }
+      ],
+      "hashtags": [
+        "electriccars",
+        "ev",
+        "diesel",
+        "europe",
+        "cars",
+        "automotive",
+        "cleanenergy",
+        "energydata",
+        "didyouknow",
+        "data",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "hiphop",
+      "bottom_theme": "auto"
+    },
+    "03_graph-vinyl-passed-cds.json": {
+      "format": "graph_race",
+      "slug": "graph-vinyl-passed-cds",
+      "title": "Vinyl Just Passed CDs In Music Revenue",
+      "hook": "The comeback nobody saw coming.",
+      "y_label": "US revenue (million dollars)",
+      "duration": 13,
+      "source": "RIAA (Recording Industry Association of America) year-end music revenue reports, vinyl vs CD US revenue, 2017-2024, approximate.",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Vinyl",
+          "color": "#E8B4B8",
+          "values": [
+            220,
+            260,
+            310,
+            626,
+            1000,
+            1200,
+            1400,
+            1400
+          ]
+        },
+        {
+          "name": "CDs",
+          "color": "#C0C0C0",
+          "values": [
+            1160,
+            700,
+            615,
+            531,
+            420,
+            480,
+            400,
+            350
+          ]
+        }
+      ],
+      "hashtags": [
+        "vinyl",
+        "vinylrecords",
+        "cds",
+        "musicindustry",
+        "recordstore",
+        "nostalgia",
+        "musicdata",
+        "didyouknow",
+        "data",
+        "shorts",
+        "trending",
+        "music"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "04_graph-heatpumps-passed-furnaces.json": {
+      "format": "graph_race",
+      "slug": "graph-heatpumps-passed-furnaces",
+      "title": "Heat Pumps Just Passed Gas Furnaces In America",
+      "hook": "And the gap keeps growing.",
+      "y_label": "share of US heating equipment shipments (%)",
+      "duration": 13,
+      "source": "AHRI (Air-Conditioning, Heating & Refrigeration Institute) US heating equipment shipment data, heat pumps' share of combined heat-pump-plus-gas-furnace shipments, compiled via trade press (Canary Media, ACHR News, Utility Dive), 2012-2024, approximate.",
+      "years": [
+        2012,
+        2014,
+        2016,
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "series": [
+        {
+          "name": "Heat Pumps",
+          "color": "#FF8C42",
+          "values": [
+            25,
+            30,
+            35,
+            40,
+            46,
+            52,
+            58
+          ]
+        },
+        {
+          "name": "Gas Furnaces",
+          "color": "#5B7C99",
+          "values": [
+            75,
+            70,
+            65,
+            60,
+            54,
+            48,
+            42
+          ]
+        }
+      ],
+      "hashtags": [
+        "heatpump",
+        "hvac",
+        "gasfurnace",
+        "energyefficiency",
+        "cleanenergy",
+        "homeheating",
+        "climatetech",
+        "didyouknow",
+        "data",
+        "shorts",
+        "trending",
+        "energydata"
+      ],
+      "music_vibe": "cinematic",
+      "bottom_theme": "auto"
+    },
+    "05_reddit-clock-in-exact-second.json": {
+      "subreddit": "MaliciousCompliance",
+      "slug": "reddit-clock-in-exact-second",
+      "title": "She Said No Early Clock-Ins. So I Stopped Coming Early.",
+      "script": "My new supervisor sent out a memo: no clocking in before your exact scheduled shift time, not even one minute early, per corporate policy \u2014 fine, I used to show up ten minutes early to prep the register and be ready for customers right at nine sharp, not anymore. From that day on I stood outside the door until 8:59, badge in hand, and clocked in the literal second my shift started. That meant nothing was counted, nothing was stocked, and the customers who showed up right at opening waited while I did the setup I used to finish for free. Within a week corporate was fielding complaints about the nine a.m. line stretching out the door. My supervisor asked why I stopped coming in early. I told her I was just following her memo, word for word. She tried to walk it back out loud. I told her I'd need that in writing too, per policy. The memo got officially rescinded, with my setup time now paid.",
+      "shots": [
+        {
+          "phrase": "no clocking in before your exact scheduled shift time",
+          "query": "time clock punch card",
+          "image_url": "https://drive.google.com/uc?export=download&id=17lDAAtjCO3qmM_KUkMtFO1acziyf34Xx",
+          "media_origin": "chatgpt",
+          "media_file_id": "17lDAAtjCO3qmM_KUkMtFO1acziyf34Xx",
+          "media_sha256": "96f0cd850924779d92fee26eb3ba12ecfe7fabc36689fe049cd08ec1b30a9c41",
+          "media_bytes": 1880316,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=17lDAAtjCO3qmM_KUkMtFO1acziyf34Xx",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:05Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "prep the register and be ready for customers right at nine sharp",
+          "query": "cash register store opening",
+          "image_url": "https://drive.google.com/uc?export=download&id=1QE3K0NepFB-V28gcOuyFx4AO9B0khZj-",
+          "media_origin": "chatgpt",
+          "media_file_id": "1QE3K0NepFB-V28gcOuyFx4AO9B0khZj-",
+          "media_sha256": "20137e253ee15a9ee50755746e6044cceb7f2788b2d9838f1dfefb87f1b162e3",
+          "media_bytes": 1609718,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1QE3K0NepFB-V28gcOuyFx4AO9B0khZj-",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:06Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "stood outside the door until 8:59",
+          "query": "employee waiting outside store",
+          "image_url": "https://drive.google.com/uc?export=download&id=1_fUnimkYa1wpTPoaFTN01ytV4atchuOM",
+          "media_origin": "chatgpt",
+          "media_file_id": "1_fUnimkYa1wpTPoaFTN01ytV4atchuOM",
+          "media_sha256": "ae77ca8fc85db1d5691b88e0d1c859d504f19c70bedd5a2058a5bebc7aa42551",
+          "media_bytes": 2111678,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1_fUnimkYa1wpTPoaFTN01ytV4atchuOM",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:07Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "clocked in the literal second my shift started",
+          "query": "digital time clock",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Y9PmtTctC9iK24wAuyVvGc7Ikb_gnHul",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Y9PmtTctC9iK24wAuyVvGc7Ikb_gnHul",
+          "media_sha256": "5e54214c076b7e29c4ae012f48f23e87295fe05454910c5fd0a78567a11b51f1",
+          "media_bytes": 1544104,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1Y9PmtTctC9iK24wAuyVvGc7Ikb_gnHul",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:08Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the customers who showed up right at opening waited",
+          "query": "customers waiting in line",
+          "image_url": "https://drive.google.com/uc?export=download&id=1dcWTkAUmmaGNUQwHdzbxS42wix7cH0QD",
+          "media_origin": "chatgpt",
+          "media_file_id": "1dcWTkAUmmaGNUQwHdzbxS42wix7cH0QD",
+          "media_sha256": "600a9b45002c6b1654f6110875d0142636563061734f7f93aa333d4ec4da805e",
+          "media_bytes": 1979167,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1dcWTkAUmmaGNUQwHdzbxS42wix7cH0QD",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:09Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "corporate was fielding complaints about the nine a.m. line",
+          "query": "office phone complaints",
+          "image_url": "https://drive.google.com/uc?export=download&id=1ZlotO-EAtbziW8o8Bijy3dLh8aBaNogQ",
+          "media_origin": "chatgpt",
+          "media_file_id": "1ZlotO-EAtbziW8o8Bijy3dLh8aBaNogQ",
+          "media_sha256": "1153f6ddc7ebe2debf8d0af09010e4ad4770afe285ca38dc54329aa3d1c5cb0a",
+          "media_bytes": 1883572,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1ZlotO-EAtbziW8o8Bijy3dLh8aBaNogQ",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:10Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "just following her memo, word for word",
+          "query": "printed office memo",
+          "image_url": "https://drive.google.com/uc?export=download&id=1-VLpO0ufmS5iElR4Q368m2GfrUB5_n6d",
+          "media_origin": "chatgpt",
+          "media_file_id": "1-VLpO0ufmS5iElR4Q368m2GfrUB5_n6d",
+          "media_sha256": "d430e526bece86edb1511417b4d63515185a6117f91c36d099fe250bcbdda178",
+          "media_bytes": 2259438,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1-VLpO0ufmS5iElR4Q368m2GfrUB5_n6d",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:11Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "The memo got officially rescinded",
+          "query": "shredded paper memo",
+          "image_url": "https://drive.google.com/uc?export=download&id=1tZUwmJSVNGzEd_qMDX6J0kUi7BGRPnZn",
+          "media_origin": "chatgpt",
+          "media_file_id": "1tZUwmJSVNGzEd_qMDX6J0kUi7BGRPnZn",
+          "media_sha256": "aaf3106f701ff4ceae3be985a35bd2137ed5b968b74a5cfa509285b5bd798663",
+          "media_bytes": 2077646,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1tZUwmJSVNGzEd_qMDX6J0kUi7BGRPnZn",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:12Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "not even one minute early",
+          "text": "NOT ONE MINUTE",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "8:59",
+          "text": "8:59 SHARP",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "fielding complaints about the nine a.m. line",
+          "text": "COMPLAINTS",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "officially rescinded",
+          "text": "RESCINDED",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "setup time now paid",
+          "text": "NOW PAID",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "maliciouscompliance",
+        "workplace",
+        "reddit",
+        "redditstories",
+        "storymode",
+        "karma",
+        "corporatelife",
+        "9to5",
+        "retailworker",
+        "satisfying",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    },
+    "06_reddit-clearance-backpack-coupon.json": {
+      "subreddit": "TalesFromTheCustomer",
+      "slug": "reddit-clearance-backpack-coupon",
+      "title": "She Wanted 6 Free Backpacks Off One Coupon.",
+      "script": "A woman came through my register with a cart full of clearance-tagged backpacks and one expired coupon for buy one backpack, get one free. She had six backpacks stacked up, expecting the coupon to chain down the whole pile, one pair after another. When I explained the coupon covered exactly one pair, she demanded my manager, loudly, in front of the whole line, saying she had shopped here for fifteen years and knew the policy better than I did. My manager walked up, read the coupon out loud, then pointed at the fine print excluding clearance items entirely. Every backpack in her cart was clearance. The coupon did not apply to a single one. She argued the clearance rule was new, so my manager pulled up the same coupon from three months earlier, identical fine print, still on file. She left with one backpack, full price, and a sharper opinion about reading before you argue. The people behind her in line clapped once the doors closed.",
+      "shots": [
+        {
+          "phrase": "a cart full of clearance-tagged backpacks",
+          "query": "clearance rack backpacks store",
+          "image_url": "https://drive.google.com/uc?export=download&id=159p3cAXXu8uH6bBnTIU1dO-_61hi4oiR",
+          "media_origin": "chatgpt",
+          "media_file_id": "159p3cAXXu8uH6bBnTIU1dO-_61hi4oiR",
+          "media_sha256": "b8bdf762a22276d47af1169d028fe3f0d3eac3eca44b326489377dcdcd253d1f",
+          "media_bytes": 2248709,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=159p3cAXXu8uH6bBnTIU1dO-_61hi4oiR",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:13Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "one expired coupon for buy one backpack, get one free",
+          "query": "paper coupon closeup",
+          "image_url": "https://drive.google.com/uc?export=download&id=1fKxtYVWkOVRCUVJ-dW1O21L-3o3aVpp7",
+          "media_origin": "chatgpt",
+          "media_file_id": "1fKxtYVWkOVRCUVJ-dW1O21L-3o3aVpp7",
+          "media_sha256": "511c6eb6c2e48cea812eb05d9b09c0ae80e0dda064b0601116785cdb1a5017fe",
+          "media_bytes": 2394360,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1fKxtYVWkOVRCUVJ-dW1O21L-3o3aVpp7",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:14Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "six backpacks stacked up",
+          "query": "stack of backpacks cart",
+          "image_url": "https://drive.google.com/uc?export=download&id=1Gsw3cm-RxiLmiLsAeez7v54VbGKE11fl",
+          "media_origin": "chatgpt",
+          "media_file_id": "1Gsw3cm-RxiLmiLsAeez7v54VbGKE11fl",
+          "media_sha256": "4d694bca4196c421afbfee318c09e12b46047e16b6ee777f8cf381400a56f9d4",
+          "media_bytes": 1973252,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1Gsw3cm-RxiLmiLsAeez7v54VbGKE11fl",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:15Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "she demanded my manager, loudly",
+          "query": "customer arguing at register",
+          "image_url": "https://drive.google.com/uc?export=download&id=1rZcY4xrW_j2QmIpuaUEcNrgiBKqVhoK7",
+          "media_origin": "chatgpt",
+          "media_file_id": "1rZcY4xrW_j2QmIpuaUEcNrgiBKqVhoK7",
+          "media_sha256": "2b611c5874d641e02298f295fe52009c2def96e64f36799f0d021657bf020949",
+          "media_bytes": 1910575,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1rZcY4xrW_j2QmIpuaUEcNrgiBKqVhoK7",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:16Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "read the coupon out loud",
+          "query": "manager reading paper",
+          "image_url": "https://drive.google.com/uc?export=download&id=1DYvyfu7I4ffS2jkL_8XStKp5k9xovSgb",
+          "media_origin": "chatgpt",
+          "media_file_id": "1DYvyfu7I4ffS2jkL_8XStKp5k9xovSgb",
+          "media_sha256": "b39f08cb418a56d4290ae70d430b219e14bc70f0fb29422c8cdb8ae6266ce68f",
+          "media_bytes": 1833945,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1DYvyfu7I4ffS2jkL_8XStKp5k9xovSgb",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:17Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "pointed at the fine print excluding clearance items entirely",
+          "query": "fine print magnifying glass",
+          "image_url": "https://drive.google.com/uc?export=download&id=1sgsxS0F3lzKtTPTf-7CM6U9jjJkA_Kik",
+          "media_origin": "chatgpt",
+          "media_file_id": "1sgsxS0F3lzKtTPTf-7CM6U9jjJkA_Kik",
+          "media_sha256": "54c0df8f7b2a0c130579dc20ae45d632189f694eb09c4d299a7fb7eb3ecc3fcb",
+          "media_bytes": 1875659,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1sgsxS0F3lzKtTPTf-7CM6U9jjJkA_Kik",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:18Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "pulled up the same coupon from three months earlier",
+          "query": "office filing cabinet paperwork",
+          "image_url": "https://drive.google.com/uc?export=download&id=1G_ikglGXRh9J6bLeXHIIR_Kb2hXxz_wm",
+          "media_origin": "chatgpt",
+          "media_file_id": "1G_ikglGXRh9J6bLeXHIIR_Kb2hXxz_wm",
+          "media_sha256": "19b21e1dfe4100065d932a8a5c145d123dced26f36f977479d64f48dd7744450",
+          "media_bytes": 1571701,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1G_ikglGXRh9J6bLeXHIIR_Kb2hXxz_wm",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:19Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        },
+        {
+          "phrase": "the doors closed",
+          "query": "store doors closing",
+          "image_url": "https://drive.google.com/uc?export=download&id=1onAnx8y0KHFHSlvlGpEUYetUM35PA81f",
+          "media_origin": "chatgpt",
+          "media_file_id": "1onAnx8y0KHFHSlvlGpEUYetUM35PA81f",
+          "media_sha256": "a6a263bd0364ce6f45b60ec15bbc2a540fc61283037bdad790cf3413b2a6d49e",
+          "media_bytes": 1743630,
+          "media_evidence": {
+            "url": "https://drive.google.com/uc?export=download&id=1onAnx8y0KHFHSlvlGpEUYetUM35PA81f",
+            "source_class": "unverified",
+            "provider": "drive.google.com",
+            "width": 0,
+            "height": 0,
+            "content_type": "image/png",
+            "verified_at": "2026-09-19T13:23:20Z",
+            "resolved_by": "verify_shot_urls"
+          }
+        }
+      ],
+      "punches": [
+        {
+          "phrase": "fifteen years",
+          "text": "15 YEARS",
+          "color": "#ffaa30"
+        },
+        {
+          "phrase": "Every backpack in her cart was clearance",
+          "text": "ALL CLEARANCE",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "The coupon did not apply to a single one",
+          "text": "$0 OFF",
+          "color": "#ff3030"
+        },
+        {
+          "phrase": "one backpack, full price",
+          "text": "FULL PRICE",
+          "color": "#50ff80"
+        },
+        {
+          "phrase": "clapped once the doors closed",
+          "text": "APPLAUSE",
+          "color": "#50ff80"
+        }
+      ],
+      "hashtags": [
+        "talesfromthecustomer",
+        "retail",
+        "reddit",
+        "redditstories",
+        "storymode",
+        "karma",
+        "customerservice",
+        "entitled",
+        "cashier",
+        "satisfying",
+        "shorts",
+        "trending"
+      ],
+      "music_vibe": "dark",
+      "bottom_theme": "auto"
+    }
   }
 }
