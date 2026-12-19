@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "pakistan-has-more-teachers-than-america__496d1940_r25",
- "filed": "2026-12-19T12:27:48Z",
+ "filed": "2026-12-19T12:30:17Z",
  "status": "open",
  "channel": "explainer",
  "slug": "pakistan-has-more-teachers-than-america",
@@ -159,8 +159,8 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg1 ('Primary teachers worldwide') does not continue the story of the headline ('Pakistan Teacher Force Beats America While Military Budgets Squeeze Schools') — brain: Introduces worldwide primary teachers, not supporting the claim about Pakistan vs America teacher numbers.",
-  "still held by the gate: thesis: seg2 ('Teachers versus military') does not continue the story of the headline ('Pakistan Teacher Force Beats America While Military Budgets Squeeze Schools') — brain: Discusses military spending but does not logically follow from the unrelated primary‑teacher statistic in beat 1."
+  "still held by the gate: thesis: seg1 ('Primary teachers worldwide') does not continue the story of the headline ('Pakistan Teacher Force Beats America While Military Budgets Squeeze Schools') — brain: Irrelevant to Pakistan vs America claim",
+  "still held by the gate: thesis: seg2 ('Teachers versus military') does not continue the story of the headline ('Pakistan Teacher Force Beats America While Military Budgets Squeeze Schools') — brain: Doesn't follow from previous beat"
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
