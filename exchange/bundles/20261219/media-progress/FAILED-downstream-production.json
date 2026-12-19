@@ -1,0 +1,83 @@
+{
+  "schema": "chatgpt-exchange-blocker/v1",
+  "date": "20261219",
+  "status": "blocked",
+  "recorded_at": "2026-12-19T12:27:00Z",
+  "bundle_identity": "56d90c83d0a855c4b7934607f6fed75beb61b0b779199908fbe297866d0fd7d0",
+  "failed_step": "Verify required Third channel uploads against accepted public URLs",
+  "attempts": [
+    "Read frozen contract and live posted logs on main.",
+    "Verified sports_report evidence at commit 5b9993cfa4f496270329cba6f3d5c602a1a79b36: three accepted YouTube Shorts URLs.",
+    "Read state/third_posted_log.json on main: three candidates rejected and clip-20261219-2 remains pending after upload started.",
+    "Completed two Section 7 takeover rounds: no reviews, capped asks reused, ten rewrites answered in each round.",
+    "Allowed Phase B and the first rewrite claim workflow to complete; Phase B accepted seven Explainer rewrites with no contract or media refusals."
+  ],
+  "channels": {
+    "trending": {
+      "format": "sports_moment",
+      "required": 3,
+      "verified_posted": 3,
+      "pending": 0,
+      "shortfall": 0
+    },
+    "third": {
+      "format": "clip",
+      "required": 6,
+      "verified_posted": 0,
+      "pending": 1,
+      "shortfall": 6
+    },
+    "explainer": {
+      "format": "data_story",
+      "required_posted": 0,
+      "accepted_editorial": 7,
+      "pending": 0,
+      "shortfall": 0
+    }
+  },
+  "pending_evidence": [
+    {
+      "key": "clip-20261219-2",
+      "title": "Fuslie Says Getting High Feels Good In Clip",
+      "state": "pending",
+      "note": "upload started; entry is upgraded on success and left pending if the upload died mid-flight",
+      "accepted_url": null
+    }
+  ],
+  "rejected_third_candidates": [
+    {
+      "title": "1 Beer Bobby",
+      "reason": "content gate: 0.30 < 0.35 (unknown streamer, mostly sitting, minor)"
+    },
+    {
+      "title": "Jynxzi Rages At Chess After Hanging A Piece",
+      "reason": "QA: sharp picture is a thin strip; subject tiny; board and UI dominate"
+    },
+    {
+      "title": "ARE WE BOB THE BUILDER! !socials !discord",
+      "reason": "content gate: 0.30 < 0.35 (talking, no visible event, thirst-only)"
+    }
+  ],
+  "mailboxes": {
+    "reviews": {
+      "open": 0,
+      "answered": 0,
+      "skipped": 0
+    },
+    "asks": {
+      "open_keys": 56,
+      "selected_per_round": 20,
+      "answered_reused": 20,
+      "skipped_due_to_cap": 36
+    },
+    "rewrites": {
+      "open_first_round": 84,
+      "answered_first_round": 10,
+      "followups_filed": 10,
+      "answered_second_round": 10,
+      "remaining_unselected_at_round_start": 74
+    }
+  },
+  "remaining_shortfall": "Third channel requires 6 verified posts; 0 accepted upload URLs are verified and 1 upload remains pending.",
+  "day_closed": false
+}
