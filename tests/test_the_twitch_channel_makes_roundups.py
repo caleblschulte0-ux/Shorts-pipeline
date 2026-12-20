@@ -107,6 +107,96 @@ class ThePlanIsChecked(unittest.TestCase):
         self.assertIn("COULD NOT BE CUT", asked[1])
 
 
+class SomebodyLooksBeforeItIsCut(unittest.TestCase):
+    """Dry run 50633638410: the first roundup the pipeline cut by itself
+    put a streamer at his desk into a ski trip and ended on a fall too
+    far away to see."""
+    PLAN = {"parts": [{"streamer": "adapt"}, {"streamer": "silky"},
+                      {"streamer": "marlon"}]}
+
+    def _look(self, claude=None, gemini=None):
+        import tempfile
+        from third_capture import author
+        old = (author._call_claude, author._call_gemini_vision, ru.sheet)
+        author._call_claude = lambda *a, **k: claude
+        author._call_gemini_vision = lambda *a, **k: gemini
+        ru.sheet = lambda plan, out: out
+        try:
+            return ru.look(self.PLAN, "the trip went wrong",
+                           Path(tempfile.mkdtemp()))
+        finally:
+            author._call_claude, author._call_gemini_vision, ru.sheet = old
+
+    def _rows(self, *flags):
+        return {"parts": [{"row": i + 1, "about": a, "seen": s, "why": "w"}
+                          for i, (a, s) in enumerate(flags)]}
+
+    def test_a_part_that_is_not_the_event_or_cannot_be_seen_is_named(self):
+        got = self._look(self._rows((True, True), (False, True),
+                                    (True, False)))
+        self.assertEqual(got[0], "")
+        self.assertIn("not about", got[1])
+        self.assertIn("cannot be seen", got[2])
+
+    def test_nobody_looking_is_no_roundup(self):
+        self.assertIsNone(self._look(None, None))
+
+    def test_half_an_answer_is_no_answer(self):
+        self.assertIsNone(self._look(self._rows((True, True)), None))
+
+    def test_the_other_viewer_looks_when_the_first_cannot(self):
+        got = self._look(None, self._rows((True, True), (True, True),
+                                          (True, True)))
+        self.assertEqual(got, ["", "", ""])
+
+    def test_a_yes_has_to_be_said(self):
+        got = self._look({"parts": [{"row": 1}, {"row": 2}, {"row": 3}]})
+        self.assertTrue(all(got))
+
+    def test_make_looks_before_it_renders(self):
+        import inspect
+        src = inspect.getsource(ru.make)
+        self.assertLess(src.index("look("), src.index("render("))
+
+
+class TwoStreamsOfOneCameraAreOneSeat(unittest.TestCase):
+    """Sample 12-20: two streamers on the same trip carried the SAME
+    camera feed, so a "third streamer" was the second one again."""
+
+    def _frames(self, seed, n=20):
+        import numpy as np
+        a = np.random.default_rng(seed).random((n, 32 * 18)).astype("float32")
+        a -= a.mean(1, keepdims=True)
+        a /= a.std(1, keepdims=True) + 1e-6
+        return a
+
+    def test_the_same_picture_is_measured(self):
+        a = self._frames(1)
+        self.assertGreater(ru.shared(a[4:14], a), 0.9)
+        self.assertEqual(ru.shared(a, self._frames(2)), 0.0)
+        self.assertEqual(ru.shared(None, a), 0.0)
+
+    def test_the_more_watched_copy_is_kept_and_order_is_not_changed(self):
+        t = {"a": self._frames(1), "b": self._frames(1)[3:],
+             "c": self._frames(3), "d": self._frames(4)}
+        clips = [{"path": k, "streamer": k, "views": v}
+                 for k, v in (("a", 5), ("b", 90), ("c", 7), ("d", 1))]
+        kept = ru.one_seat_each(clips, thumbs=lambda p: t[p])
+        self.assertEqual([c["path"] for c in kept], ["b", "c", "d"])
+
+    def test_a_clip_that_cannot_be_read_is_kept(self):
+        clips = [{"path": k, "streamer": k, "views": 1} for k in "abc"]
+        self.assertEqual(len(ru.one_seat_each(clips, thumbs=lambda p: None)), 3)
+
+    def test_the_maker_asks_before_it_counts_streamers(self):
+        src = ast.get_source_segment(
+            Path(ru.__file__).read_text(),
+            next(n for n in ast.parse(Path(ru.__file__).read_text()).body
+                 if isinstance(n, ast.FunctionDef) and n.name == "make"))
+        self.assertLess(src.index("one_seat_each("),
+                        src.index("event_problems("))
+
+
 class ThePictureKeepsItsSubject(unittest.TestCase):
     def test_a_wide_shot_is_cropped_to_where_it_moves(self):
         energy = [0.0] * 1920
