@@ -1,21 +1,21 @@
 {
  "schema": "shorts-rewrite-index/v1",
- "updated": "2026-12-20T12:20:21Z",
+ "updated": "2026-12-20T12:22:50Z",
  "open": [
   {
-   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r35",
+   "id": "school-is-not-as-evenly-spread-as-you-think__785e1c40_r36",
    "slug": "school-is-not-as-evenly-spread-as-you-think",
-   "filed": "2026-12-20T12:20:21Z",
+   "filed": "2026-12-20T12:22:50Z",
    "why": [
     "premise: brain: The hook is vague and the beats just list statistics without a concrete, surprising contrast or stakes for the viewer."
    ],
-   "request": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r35.request.json",
-   "answer_path": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r35.answer.json"
+   "request": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r36.request.json",
+   "answer_path": "exchange/rewrites/20261220/school-is-not-as-evenly-spread-as-you-think__785e1c40_r36.answer.json"
   },
   {
    "id": "passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r31",
    "slug": "passengers-carried-air-transport-is-10-6x-higher-than-in-197",
-   "filed": "2026-12-20T12:20:15Z",
+   "filed": "2026-12-20T12:22:44Z",
    "why": [
     "narration: beat 1 reads off 3 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -25,20 +25,9 @@
    "answer_path": "exchange/rewrites/20261220/passengers-carried-air-transport-is-10-6x-higher-than-in-197__7792fd13_r31.answer.json"
   },
   {
-   "id": "pakistan-has-more-teachers-than-america__496d1940_r26",
-   "slug": "pakistan-has-more-teachers-than-america",
-   "filed": "2026-12-20T12:20:14Z",
-   "why": [
-    "thesis: seg1 ('Teachers primary education') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Discusses global primary teacher growth, not Pakistan vs America and doesn't follow from beat 0.",
-    "thesis: seg2 ('Military expenditure') does not continue the story of the headline ('Pakistan Has More Teachers Than America') — brain: Talks about military spending, unrelated to teacher numbers and not a logical continuation."
-   ],
-   "request": "exchange/rewrites/20261220/pakistan-has-more-teachers-than-america__496d1940_r26.request.json",
-   "answer_path": "exchange/rewrites/20261220/pakistan-has-more-teachers-than-america__496d1940_r26.answer.json"
-  },
-  {
    "id": "hunger-was-falling-worldwide-then-it-turned-back-up__dd3096f6_r25",
    "slug": "hunger-was-falling-worldwide-then-it-turned-back-up",
-   "filed": "2026-12-20T12:20:13Z",
+   "filed": "2026-12-20T12:22:42Z",
    "why": [
     "premise: brain: The hook is vague and lacks a concrete, picture‑able surprise or stakes, making the pitch too generic."
    ],
@@ -48,7 +37,7 @@
   {
    "id": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r20",
    "slug": "congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-",
-   "filed": "2026-12-20T12:20:12Z",
+   "filed": "2026-12-20T12:22:41Z",
    "why": [
     "thesis: seg1 ('Tuberculosis cases cured') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Discusses tuberculosis cures, which does not support or explain the headline about Congo's malaria case numbers.",
     "thesis: seg2 ('Life expectancy despite malaria') does not continue the story of the headline ('Congo, Dem. Rep. Beats Everyone On Malaria cases reported — By 2.5x') — brain: Focuses on life expectancy improvements, not directly proving the malaria case claim."
@@ -57,9 +46,19 @@
    "answer_path": "exchange/rewrites/20261220/congo-dem-rep-beats-everyone-on-malaria-cases-reported-by-2-__24b8beab_r20.answer.json"
   },
   {
+   "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11",
+   "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
+   "filed": "2026-12-20T12:22:40Z",
+   "why": [
+    "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
+   ],
+   "request": "exchange/rewrites/20261220/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11.request.json",
+   "answer_path": "exchange/rewrites/20261220/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11.answer.json"
+  },
+  {
    "id": "china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r9",
    "slug": "china-beats-everyone-on-vocational-pupils-secondary-educatio",
-   "filed": "2026-12-20T12:20:11Z",
+   "filed": "2026-12-20T12:22:40Z",
    "why": [
     "narration: beat 1 reads off 2 numbers: say one, and what it means",
     "narration: beat 2 reads off 2 numbers: say one, and what it means",
@@ -69,19 +68,9 @@
    "answer_path": "exchange/rewrites/20261220/china-beats-everyone-on-vocational-pupils-secondary-educatio__fcc532cf_r9.answer.json"
   },
   {
-   "id": "china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11",
-   "slug": "china-beats-everyone-on-scientific-and-technical-journal-art",
-   "filed": "2026-12-20T12:20:10Z",
-   "why": [
-    "premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake for the viewer."
-   ],
-   "request": "exchange/rewrites/20261220/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11.request.json",
-   "answer_path": "exchange/rewrites/20261220/china-beats-everyone-on-scientific-and-technical-journal-art__b03d4c90_r11.answer.json"
-  },
-  {
    "id": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by__287673a5_r21",
    "slug": "belarus-beats-everyone-on-lifetime-risk-of-maternal-death-by",
-   "filed": "2026-12-20T12:20:09Z",
+   "filed": "2026-12-20T12:22:39Z",
    "why": [
     "premise: brain: The pitch is vague and lacks a concrete, surprising hook or specific stake for viewers."
    ],
@@ -91,7 +80,7 @@
   {
    "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r9",
    "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
-   "filed": "2026-12-20T12:20:09Z",
+   "filed": "2026-12-20T12:22:39Z",
    "why": [
     "story: fatal: invented_fact, unrenderable_visual, missing_payoff — fix the words so it is true and pays off what it promises"
    ],
@@ -101,7 +90,7 @@
   {
    "id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r23",
    "slug": "america-is-flying-less-while-the-world-flies-more",
-   "filed": "2026-12-20T12:20:08Z",
+   "filed": "2026-12-20T12:22:38Z",
    "why": [
     "story: fatal: invented_fact — fix the words so it is true and pays off what it promises"
    ],
