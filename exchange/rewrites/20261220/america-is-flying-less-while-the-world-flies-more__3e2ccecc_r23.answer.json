@@ -1,0 +1,25 @@
+{
+  "schema": "shorts-rewrite-answer/v1",
+  "request_id": "america-is-flying-less-while-the-world-flies-more__3e2ccecc_r23",
+  "slug": "america-is-flying-less-while-the-world-flies-more",
+  "by": "chatgpt",
+  "written_at": "2026-12-20T12:31:00Z",
+  "title": "America Still Leads Air Travel, But Its Flight Count Has Slipped",
+  "hook": "The world added flights while America’s huge market quietly moved backward.",
+  "closing": "America can lead and still shrink, proving market rank and market momentum tell different stories.",
+  "question": "Are you flying less than before?",
+  "segments": [
+    {
+      "topic": "Global Air Flights",
+      "say": "Global airlines flew 34.8 million departures, showing the world’s air network kept expanding."
+    },
+    {
+      "topic": "American Air Lead",
+      "say": "The United States logged 9.27 million departures, still the largest listed air market."
+    },
+    {
+      "topic": "American Air Trend",
+      "say": "American departures slipped to 9.27 million, leaving the leader below its earlier peak."
+    }
+  ]
+}
