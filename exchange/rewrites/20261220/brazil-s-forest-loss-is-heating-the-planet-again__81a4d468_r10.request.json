@@ -1,7 +1,7 @@
 {
  "schema": "shorts-rewrite-request/v1",
  "id": "brazil-s-forest-loss-is-heating-the-planet-again__81a4d468_r10",
- "filed": "2026-12-20T12:27:43Z",
+ "filed": "2026-12-20T12:30:22Z",
  "status": "open",
  "channel": "explainer",
  "slug": "brazil-s-forest-loss-is-heating-the-planet-again",
@@ -157,8 +157,7 @@
  ],
  "judge": null,
  "prior_rejection": [
-  "still held by the gate: thesis: seg0 ('Global Deforestation Carbon') does not continue the story of the headline ('Brazil’s Deforestation Carbon Rebounded After Years Of Progress') — brain: Beat 0 is about global deforestation carbon, not Brazil, so it doesn't support the headline claim about Brazil's rebound",
-  "still held by the gate: thesis: seg1 ('Brazil Deforestation Carbon') does not continue the story of the headline ('Brazil’s Deforestation Carbon Rebounded After Years Of Progress') — brain: Beat 1 states Brazil's emission total but does not illustrate the rebound after prior progress, only gives a figure."
+  "still held by the gate: premise: brain: The pitch is vague and lacks a concrete, pictureable surprise or stake beyond generic emission numbers."
  ],
  "rules": [
   "The PREMISE must be CONCRETE: the TITLE or HOOK names the story's own subject plainly (a word its topics or data are labelled with) and promises a specific surprise, threat or scale the viewer can picture. The video says the number; the hook says what it means.",
